@@ -1,0 +1,597 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "tag-kanaler-och-emigranter",
+  "group": "tid",
+  "title": {
+    "sv": "Tåg, kanaler och emigranter: 1800-talet",
+    "en": "Trains, canals and emigrants: the 1800s",
+    "de": "Züge, Kanäle und Auswanderer: das 19. Jahrhundert",
+    "es": "Trenes, canales y emigrantes: el siglo XIX",
+    "fr": "Trains, canaux et émigrants : le XIXe siècle"
+  },
+  "summary": {
+    "sv": "Från Göta kanal 1832 till telefonen 1876: Sverige får kanaler och järnväg och många reser till Amerika. Vad hände samtidigt på andra håll i världen?",
+    "en": "From the Göta Canal in 1832 to the telephone in 1876: Sweden gets canals and railways, and many people travel to America. What happened at the same time elsewhere in the world?",
+    "de": "Vom Göta-Kanal 1832 bis zum Telefon 1876: Schweden bekommt Kanäle und Eisenbahnen, und viele reisen nach Amerika. Was geschah zur gleichen Zeit anderswo auf der Welt?",
+    "es": "Del canal de Göta en 1832 al teléfono en 1876: Suecia tiene canales y ferrocarriles, y mucha gente viaja a América. ¿Qué pasaba al mismo tiempo en otras partes del mundo?",
+    "fr": "Du canal Göta en 1832 au téléphone en 1876 : la Suède se dote de canaux et de chemins de fer, et beaucoup partent pour l’Amérique. Que se passait-il au même moment ailleurs dans le monde ?"
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Folkökning, ändrade maktförhållanden och emigration, cirka 1800–1900: översiktligt om den tidiga industrialiseringen i Sverige och olika orsaker till och konsekvenser av emigrationen från Sverige.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, Population growth, changing power relations and emigration, c. 1800–1900: an overview of early industrialisation in Sweden and the different causes and consequences of emigration from Sweden.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Bevölkerungswachstum, veränderte Machtverhältnisse und Auswanderung, ca. 1800–1900: ein Überblick über die frühe Industrialisierung in Schweden und die verschiedenen Ursachen und Folgen der Auswanderung aus Schweden.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Crecimiento de la población, cambios en las relaciones de poder y emigración, c. 1800–1900: una visión general de la primera industrialización en Suecia y las distintas causas y consecuencias de la emigración desde Suecia.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 4 à 6 (numérotation suédoise), Croissance démographique, rapports de force modifiés et émigration, v. 1800–1900 : un aperçu de l’industrialisation précoce en Suède et des différentes causes et conséquences de l’émigration depuis la Suède."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6: vad historiska källor från tidsperioden, till exempel fotografier, kan berätta om det förflutna.",
+          "en": "Linked to Lgr22, history in Swedish school years 4–6: what historical sources from the period, for example photographs, can tell us about the past.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 4–6: was historische Quellen aus der Zeit, zum Beispiel Fotografien, über die Vergangenheit erzählen können.",
+          "es": "Vinculado a Lgr22, historia en los cursos 4–6: qué pueden contar sobre el pasado las fuentes históricas de la época, por ejemplo las fotografías.",
+          "fr": "En lien avec Lgr22, histoire en classes 4 à 6 : ce que les sources historiques de la période, par exemple les photographies, peuvent nous apprendre sur le passé."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna vet ungefär var Sverige, Europa och Nordamerika ligger på en karta. Inget annat behövs.",
+      "en": "The students know roughly where Sweden, Europe and North America are on a map. Nothing else is needed.",
+      "de": "Die Schülerinnen und Schüler wissen ungefähr, wo Schweden, Europa und Nordamerika auf einer Karte liegen. Mehr ist nicht nötig.",
+      "es": "El alumnado sabe más o menos dónde están Suecia, Europa y América del Norte en un mapa. No hace falta nada más.",
+      "fr": "Les élèves savent à peu près où se trouvent la Suède, l’Europe et l’Amérique du Nord sur une carte. Rien d’autre n’est nécessaire."
+    },
+    "teacher": {
+      "sv": "Öppna För lärare, välj Starta som lektion och välj Tåg, kanaler och emigranter: 1800-talet. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 9 steg i tre kapitel och går mellan Europa, Asien, Afrika, Nordamerika och Oceanien. Låt eleverna peka ut var på globen varje steg utspelar sig och säga vilken världsdel det är. Fem steg har en fråga att fundera på (Egypten, Göteborg, Promontory, Suezkanalen och Boston). Frågorna handlar om varför människor reste, vad som är lika mellan platser och hur vi vet saker: källor som ger olika år och ett fotografi där många inte syns. Steget om Göteborg nämner nödåren 1867–1869 kort och sakligt; ta det lugnt om någon elev blir berörd. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket). Förväntade svar och ordförklaringar står på bladen.",
+      "en": "Open “For teachers” and choose “Start as a lesson” next to “Trains, canals and emigrants: the 1800s”. Use the “Presentation mode” button or let the students go through it in pairs. The tour has 9 steps in three chapters and moves between Europe, Asia, Africa, North America and Oceania. Ask the students to point out where on the globe each step takes place and say which continent it is. Five steps have a question to think about (Egypt, Gothenburg, Promontory, the Suez Canal and Boston). The questions are about why people travelled, what places have in common and how we know things: sources that give different years and a photograph in which many people are missing. The Gothenburg step mentions the famine years 1867–1869 briefly and factually; take it calmly if a student is affected. Suggested timing: 5 minutes to start, 20 minutes for the tour and questions, and 5 minutes for the last question (exit ticket). Expected answers and word explanations are on the sheets.",
+      "de": "Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Züge, Kanäle und Auswanderer: das 19. Jahrhundert“. Verwenden Sie die Schaltfläche „Präsentationsmodus“ oder lassen Sie die Schülerinnen und Schüler sie zu zweit durchgehen. Die Tour hat 9 Schritte in drei Kapiteln und wechselt zwischen Europa, Asien, Afrika, Nordamerika und Ozeanien. Lassen Sie die Klasse zeigen, wo auf dem Globus jeder Schritt spielt, und sagen, welcher Kontinent es ist. Fünf Schritte haben eine Frage zum Nachdenken (Ägypten, Göteborg, Promontory, der Suezkanal und Boston). Die Fragen handeln davon, warum Menschen reisten, was Orte gemeinsam haben und woher wir etwas wissen: Quellen, die verschiedene Jahre nennen, und ein Foto, auf dem viele fehlen. Der Schritt über Göteborg erwähnt die Hungerjahre 1867–1869 kurz und sachlich; gehen Sie ruhig darauf ein, wenn ein Kind betroffen ist. Vorschlag für die Zeit: 5 Minuten Einstieg, 20 Minuten Tour mit Fragen und 5 Minuten für die letzte Frage (Exit Ticket). Erwartete Antworten und Worterklärungen stehen auf den Blättern.",
+      "es": "Abra Para docentes, elija Empezar como lección y elija Trenes, canales y emigrantes: el siglo XIX. Use el botón Modo presentación o deje que el alumnado lo recorra en parejas. El recorrido tiene 9 pasos en tres capítulos y alterna entre Europa, Asia, África, América del Norte y Oceanía. Pida al alumnado que señale en el globo dónde ocurre cada paso y diga de qué continente se trata. Cinco pasos tienen una pregunta para pensar (Egipto, Gotemburgo, Promontory, el canal de Suez y Boston). Las preguntas tratan de por qué la gente viajaba, qué tienen en común los lugares y cómo sabemos las cosas: fuentes que dan años distintos y una fotografía en la que faltan muchas personas. El paso de Gotemburgo menciona los años de hambruna de 1867–1869 de forma breve y objetiva; trátelo con calma si a algún alumno le afecta. Tiempo sugerido: 5 minutos de inicio, 20 minutos de recorrido con preguntas y 5 minutos para la última pregunta (exit ticket). Las respuestas esperadas y las explicaciones de palabras están en las hojas.",
+      "fr": "Ouvrez Pour les enseignants, choisissez Commencer comme leçon puis Trains, canaux et émigrants : le XIXe siècle. Utilisez le bouton Mode présentation ou laissez les élèves la parcourir en binômes. La visite compte 9 étapes en trois chapitres et passe de l’Europe à l’Asie, l’Afrique, l’Amérique du Nord et l’Océanie. Demandez aux élèves de montrer sur le globe où se déroule chaque étape et de dire de quel continent il s’agit. Cinq étapes ont une question à méditer (l’Égypte, Göteborg, Promontory, le canal de Suez et Boston). Les questions portent sur les raisons des départs, sur ce que les lieux ont en commun et sur la façon dont nous savons les choses : des sources qui donnent des années différentes et une photographie où beaucoup de gens manquent. L’étape de Göteborg mentionne brièvement et sobrement les années de famine 1867–1869 ; abordez-les calmement si un élève est touché. Durée suggérée : 5 minutes de démarrage, 20 minutes de visite avec les questions et 5 minutes pour la dernière question (ticket de sortie). Les réponses attendues et les explications de mots figurent sur les fiches."
+    },
+    "exitTicket": {
+      "sv": "Välj två saker i turen som hände nästan samtidigt i olika världsdelar. Hur gjorde de det lättare att resa eller skicka meddelanden?",
+      "en": "Choose two things in the tour that happened at almost the same time on different continents. How did they make it easier to travel or send messages?",
+      "de": "Wähle zwei Dinge aus der Tour, die fast gleichzeitig auf verschiedenen Kontinenten geschahen. Wie machten sie es leichter, zu reisen oder Nachrichten zu schicken?",
+      "es": "Elige dos cosas del recorrido que ocurrieron casi al mismo tiempo en continentes distintos. ¿Cómo hicieron más fácil viajar o enviar mensajes?",
+      "fr": "Choisis deux choses de la visite qui se sont produites presque au même moment sur des continents différents. Comment ont-elles rendu plus facile de voyager ou d’envoyer des messages ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: Förstlingen kör sin första tur i Sverige den 2 juni 1853 (Europa), och samma år går Indiens första persontåg 34 kilometer mellan Bombay och Thane med omkring 400 passagerare (Asien). Eller: järnvägen över Nordamerika blir klar i maj 1869, och resan tar dagar i stället för månader. I november samma år öppnar Suezkanalen i Egypten (Afrika), och fartyg mellan Europa och Asien behöver inte längre segla runt Afrika. Eller: telegraflinjen genom Australien blir klar 1872 (Oceanien), och ett meddelande till Europa tar timmar i stället för månader.",
+        "en": "For example: Förstlingen makes its first run in Sweden on 2 June 1853 (Europe), and the same year India’s first passenger train runs 34 kilometres between Bombay and Thane with about 400 passengers (Asia). Or: the railway across North America is finished in May 1869, and the journey takes days instead of months. In November the same year the Suez Canal opens in Egypt (Africa), and ships between Europe and Asia no longer need to sail around Africa. Or: the telegraph line across Australia is finished in 1872 (Oceania), and a message to Europe takes hours instead of months.",
+        "de": "Zum Beispiel: Förstlingen fährt am 2. Juni 1853 zum ersten Mal in Schweden (Europa), und im selben Jahr fährt Indiens erster Personenzug 34 Kilometer zwischen Bombay und Thane mit etwa 400 Fahrgästen (Asien). Oder: Die Eisenbahn quer durch Nordamerika wird im Mai 1869 fertig, und die Reise dauert Tage statt Monate. Im November desselben Jahres wird der Suezkanal in Ägypten eröffnet (Afrika), und Schiffe zwischen Europa und Asien müssen nicht mehr um Afrika herumfahren. Oder: Die Telegrafenlinie durch Australien wird 1872 fertig (Ozeanien), und eine Nachricht nach Europa braucht Stunden statt Monate.",
+        "es": "Por ejemplo: Förstlingen hace su primer viaje en Suecia el 2 de junio de 1853 (Europa), y ese mismo año el primer tren de pasajeros de la India recorre 34 kilómetros entre Bombay y Thane con unos 400 pasajeros (Asia). O bien: el ferrocarril que cruza América del Norte se termina en mayo de 1869, y el viaje dura días en lugar de meses. En noviembre de ese mismo año se abre el canal de Suez en Egipto (África), y los barcos entre Europa y Asia ya no tienen que rodear África. O bien: la línea de telégrafo que cruza Australia se termina en 1872 (Oceanía), y un mensaje a Europa tarda horas en lugar de meses.",
+        "fr": "Par exemple : Förstlingen fait son premier trajet en Suède le 2 juin 1853 (Europe), et la même année le premier train de voyageurs de l’Inde parcourt 34 kilomètres entre Bombay et Thane avec environ 400 passagers (Asie). Ou bien : le chemin de fer qui traverse l’Amérique du Nord est terminé en mai 1869, et le voyage prend des jours au lieu de mois. En novembre de la même année, le canal de Suez ouvre en Égypte (Afrique), et les navires entre l’Europe et l’Asie n’ont plus besoin de contourner l’Afrique. Ou bien : la ligne télégraphique qui traverse l’Australie est terminée en 1872 (Océanie), et un message vers l’Europe met des heures au lieu de mois."
+      },
+      "sources": [
+        "wp-sv-forstlingen",
+        "wp-rail-transport-in-india",
+        "wp-first-transcontinental-railroad",
+        "wp-suez-canal",
+        "wp-australian-overland-telegraph-line"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "kanal",
+          "en": "canal",
+          "de": "Kanal",
+          "es": "canal",
+          "fr": "canal"
+        },
+        "text": {
+          "sv": "En grävd vattenväg för fartyg. Göta kanal och Suezkanalen binder båda ihop två hav.",
+          "en": "A dug waterway for ships. The Göta Canal and the Suez Canal both join two seas.",
+          "de": "Ein gegrabener Wasserweg für Schiffe. Der Göta-Kanal und der Suezkanal verbinden beide zwei Meere.",
+          "es": "Una vía de agua excavada para barcos. El canal de Göta y el canal de Suez unen dos mares.",
+          "fr": "Une voie d’eau creusée pour les navires. Le canal Göta et le canal de Suez relient tous deux deux mers."
+        },
+        "sources": [
+          "wp-sv-gota-kanal",
+          "wp-suez-canal"
+        ]
+      },
+      {
+        "term": {
+          "sv": "ånglok",
+          "en": "steam locomotive",
+          "de": "Dampflok",
+          "es": "locomotora de vapor",
+          "fr": "locomotive à vapeur"
+        },
+        "text": {
+          "sv": "Ett lok som drivs med ånga och drar tågets vagnar. Förstlingen var det första som byggdes och användes i Sverige.",
+          "en": "A locomotive powered by steam that pulls the train’s carriages. Förstlingen was the first one built and used in Sweden.",
+          "de": "Eine Lok, die mit Dampf fährt und die Wagen des Zuges zieht. Förstlingen war die erste, die in Schweden gebaut und benutzt wurde.",
+          "es": "Una locomotora que funciona con vapor y tira de los vagones del tren. Förstlingen fue la primera construida y usada en Suecia.",
+          "fr": "Une locomotive qui fonctionne à la vapeur et tire les wagons du train. Förstlingen fut la première construite et utilisée en Suède."
+        },
+        "sources": [
+          "wp-sv-forstlingen",
+          "wp-rail-transport-in-india"
+        ]
+      },
+      {
+        "term": {
+          "sv": "emigrant",
+          "en": "emigrant",
+          "de": "Auswanderer",
+          "es": "emigrante",
+          "fr": "émigrant"
+        },
+        "text": {
+          "sv": "En person som flyttar från sitt land för att bo i ett annat. Omkring 1,3 miljoner svenskar emigrerade till USA.",
+          "en": "A person who moves from their country to live in another. About 1.3 million Swedes emigrated to the United States.",
+          "de": "Ein Mensch, der sein Land verlässt, um in einem anderen zu leben. Etwa 1,3 Millionen Schwedinnen und Schweden wanderten in die USA aus.",
+          "es": "Una persona que deja su país para vivir en otro. Unos 1,3 millones de suecos emigraron a Estados Unidos.",
+          "fr": "Une personne qui quitte son pays pour vivre dans un autre. Environ 1,3 million de Suédois ont émigré aux États-Unis."
+        },
+        "sources": [
+          "wp-swedish-emigration-to-the-us"
+        ]
+      },
+      {
+        "term": {
+          "sv": "nödår",
+          "en": "famine years",
+          "de": "Hungerjahre",
+          "es": "años de hambruna",
+          "fr": "années de famine"
+        },
+        "text": {
+          "sv": "År då skörden slår fel och det inte finns mat nog. I Sverige var 1867–1869 sådana år.",
+          "en": "Years when the harvest fails and there is not enough food. In Sweden, 1867–1869 were such years.",
+          "de": "Jahre, in denen die Ernte ausfällt und es nicht genug zu essen gibt. In Schweden waren 1867–1869 solche Jahre.",
+          "es": "Años en que la cosecha se pierde y no hay comida suficiente. En Suecia, 1867–1869 fueron años así.",
+          "fr": "Des années où la récolte échoue et où il n’y a pas assez à manger. En Suède, 1867–1869 furent de telles années."
+        },
+        "sources": [
+          "wp-swedish-famine-1867-1869"
+        ]
+      },
+      {
+        "term": {
+          "sv": "telegraf",
+          "en": "telegraph",
+          "de": "Telegraf",
+          "es": "telégrafo",
+          "fr": "télégraphe"
+        },
+        "text": {
+          "sv": "Ett sätt att skicka meddelanden genom en lång tråd. Med telegrafen tog ett meddelande från Australien till Europa timmar i stället för månader.",
+          "en": "A way of sending messages through a long wire. With the telegraph, a message from Australia to Europe took hours instead of months.",
+          "de": "Eine Art, Nachrichten durch einen langen Draht zu schicken. Mit dem Telegrafen brauchte eine Nachricht von Australien nach Europa Stunden statt Monate.",
+          "es": "Una forma de enviar mensajes por un cable largo. Con el telégrafo, un mensaje de Australia a Europa tardaba horas en lugar de meses.",
+          "fr": "Un moyen d’envoyer des messages par un long fil. Avec le télégraphe, un message de l’Australie vers l’Europe mettait des heures au lieu de mois."
+        },
+        "sources": [
+          "wp-australian-overland-telegraph-line"
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1832,
+        1876
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "gota-kanal",
+      "at": 1832,
+      "camera": {
+        "lat": 58.5,
+        "lon": 15.2,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "1832–1854: kanaler och de första tågen",
+        "en": "1832–1854: canals and the first trains",
+        "de": "1832–1854: Kanäle und die ersten Züge",
+        "es": "1832–1854: canales y los primeros trenes",
+        "fr": "1832–1854 : les canaux et les premiers trains"
+      },
+      "title": {
+        "sv": "Göta kanal, 26 september 1832",
+        "en": "Göta Canal, 26 September 1832",
+        "de": "Göta-Kanal, 26. September 1832",
+        "es": "Canal de Göta, 26 de septiembre de 1832",
+        "fr": "Canal Göta, 26 septembre 1832"
+      },
+      "text": {
+        "sv": "Göta kanal öppnas efter 22 års arbete. Den är omkring 190 kilometer lång, har 58 slussar och går genom Sverige från Östersjön till Kattegatt. Nu kan fartygen slippa segla genom Öresund, där Danmark tog betalt i tull. De flesta som grävde var soldater.",
+        "en": "The Göta Canal opens after 22 years of work. It is about 190 kilometres long, has 58 locks and crosses Sweden from the Baltic Sea to the Kattegat. Now ships can avoid sailing through the Öresund, where Denmark charged a toll. Most of the people who dug it were soldiers.",
+        "de": "Der Göta-Kanal wird nach 22 Jahren Arbeit eröffnet. Er ist etwa 190 Kilometer lang, hat 58 Schleusen und führt quer durch Schweden von der Ostsee zum Kattegat. Jetzt müssen Schiffe nicht mehr durch den Öresund fahren, wo Dänemark Zoll verlangte. Die meisten, die ihn gruben, waren Soldaten.",
+        "es": "El canal de Göta se abre tras 22 años de trabajo. Mide unos 190 kilómetros, tiene 58 esclusas y cruza Suecia desde el mar Báltico hasta el Kattegat. Ahora los barcos pueden evitar el estrecho de Öresund, donde Dinamarca cobraba un peaje. La mayoría de quienes lo excavaron eran soldados.",
+        "fr": "Le canal Göta ouvre après 22 ans de travaux. Il mesure environ 190 kilomètres, compte 58 écluses et traverse la Suède de la mer Baltique au Kattegat. Les navires peuvent désormais éviter l’Øresund, où le Danemark prélevait un péage. La plupart de ceux qui l’ont creusé étaient des soldats."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "gota-kanal-invigs",
+      "sources": [
+        "wp-sv-gota-kanal"
+      ]
+    },
+    {
+      "id": "forstlingen",
+      "at": 1853,
+      "camera": {
+        "lat": 59.37,
+        "lon": 16.51,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Eskilstuna, 2 juni 1853",
+        "en": "Eskilstuna, 2 June 1853",
+        "de": "Eskilstuna, 2. Juni 1853",
+        "es": "Eskilstuna, 2 de junio de 1853",
+        "fr": "Eskilstuna, 2 juin 1853"
+      },
+      "text": {
+        "sv": "Förstlingen, det första ånglok som byggs och används i Sverige, kör sin första tur. Det byggdes i en verkstad i Eskilstuna och skulle hjälpa till när en järnväg byggdes. Loket fungerade dåligt, men 1859 trycktes ändå en sång som hyllade det. Många hoppades på snabbare resor.",
+        "en": "Förstlingen, the first steam locomotive built and used in Sweden, makes its first run. It was built in a workshop in Eskilstuna and was meant to help when a railway was being built. The locomotive worked badly, but in 1859 a song praising it was still printed. Many people hoped for faster journeys.",
+        "de": "Förstlingen, die erste Dampflok, die in Schweden gebaut und benutzt wird, fährt zum ersten Mal. Sie wurde in einer Werkstatt in Eskilstuna gebaut und sollte beim Bau einer Eisenbahn helfen. Die Lok funktionierte schlecht, aber 1859 wurde trotzdem ein Lied gedruckt, das sie lobte. Viele hofften auf schnellere Reisen.",
+        "es": "Förstlingen, la primera locomotora de vapor construida y usada en Suecia, hace su primer viaje. Se construyó en un taller de Eskilstuna y debía ayudar en la construcción de un ferrocarril. La locomotora funcionaba mal, pero en 1859 se imprimió igualmente una canción que la elogiaba. Mucha gente esperaba viajes más rápidos.",
+        "fr": "Förstlingen, la première locomotive à vapeur construite et utilisée en Suède, fait son premier trajet. Elle a été construite dans un atelier d’Eskilstuna et devait servir à la construction d’un chemin de fer. La locomotive fonctionnait mal, mais en 1859 on imprima quand même une chanson à sa gloire. Beaucoup espéraient des voyages plus rapides."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "forstlingen",
+      "sources": [
+        "wp-sv-forstlingen"
+      ]
+    },
+    {
+      "id": "bombay-thane",
+      "at": 1853,
+      "camera": {
+        "lat": 19.1,
+        "lon": 72.9,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Bombay och Thane, 1853",
+        "en": "Bombay and Thane, 1853",
+        "de": "Bombay und Thane, 1853",
+        "es": "Bombay y Thane, 1853",
+        "fr": "Bombay et Thane, 1853"
+      },
+      "text": {
+        "sv": "Samma år går det första persontåget i Indien. Det kör 34 kilometer mellan Bombay och Thane. Tåget har 14 vagnar med omkring 400 passagerare och dras av tre ånglok som heter Sahib, Sindh och Sultan.",
+        "en": "The same year, the first passenger train in India runs. It travels 34 kilometres between Bombay and Thane. The train has 14 carriages with about 400 passengers and is pulled by three steam locomotives called Sahib, Sindh and Sultan.",
+        "de": "Im selben Jahr fährt der erste Personenzug in Indien. Er fährt 34 Kilometer zwischen Bombay und Thane. Der Zug hat 14 Wagen mit etwa 400 Fahrgästen und wird von drei Dampfloks gezogen, die Sahib, Sindh und Sultan heißen.",
+        "es": "Ese mismo año circula el primer tren de pasajeros de la India. Recorre 34 kilómetros entre Bombay y Thane. El tren tiene 14 vagones con unos 400 pasajeros y lo arrastran tres locomotoras de vapor llamadas Sahib, Sindh y Sultan.",
+        "fr": "La même année, le premier train de voyageurs de l’Inde circule. Il parcourt 34 kilomètres entre Bombay et Thane. Le train compte 14 voitures avec environ 400 passagers et il est tiré par trois locomotives à vapeur nommées Sahib, Sindh et Sultan."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "forsta-passagerartaget-i-indien",
+      "sources": [
+        "wp-rail-transport-in-india"
+      ]
+    },
+    {
+      "id": "egypten",
+      "at": 1854,
+      "camera": {
+        "lat": 30.9,
+        "lon": 30.4,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Alexandria, 1853 eller 1854",
+        "en": "Alexandria, 1853 or 1854",
+        "de": "Alexandria, 1853 oder 1854",
+        "es": "Alejandría, 1853 o 1854",
+        "fr": "Alexandrie, 1853 ou 1854"
+      },
+      "text": {
+        "sv": "I Egypten bygger ingenjören Robert Stephenson en järnväg åt landets härskare Abbas I. Den första sträckan går från Alexandria vid Medelhavet till Kafr el-Zayyat vid Nilen. Det är den första järnvägen i Afrika. Källorna skiljer sig om året.",
+        "en": "In Egypt, the engineer Robert Stephenson builds a railway for the country’s ruler Abbas I. The first section runs from Alexandria on the Mediterranean to Kafr el-Zayyat on the Nile. It is the first railway in Africa. The sources differ about the year.",
+        "de": "In Ägypten baut der Ingenieur Robert Stephenson eine Eisenbahn für den Herrscher des Landes, Abbas I. Die erste Strecke führt von Alexandria am Mittelmeer nach Kafr el-Zayyat am Nil. Es ist die erste Eisenbahn in Afrika. Die Quellen nennen verschiedene Jahre.",
+        "es": "En Egipto, el ingeniero Robert Stephenson construye un ferrocarril para el gobernante del país, Abbás I. El primer tramo va de Alejandría, en el Mediterráneo, a Kafr el-Zayyat, junto al Nilo. Es el primer ferrocarril de África. Las fuentes no coinciden en el año.",
+        "fr": "En Égypte, l’ingénieur Robert Stephenson construit un chemin de fer pour le souverain du pays, Abbas Ier. Le premier tronçon va d’Alexandrie, sur la Méditerranée, à Kafr el-Zayyat, sur le Nil. C’est le premier chemin de fer d’Afrique. Les sources ne sont pas d’accord sur l’année."
+      },
+      "question": {
+        "sv": "En källa säger att järnvägen grundades 1853, en annan säger 1854. Hur kan två källor ge olika år för samma sak?",
+        "en": "One source says the railway was founded in 1853, another says 1854. How can two sources give different years for the same thing?",
+        "de": "Eine Quelle sagt, die Eisenbahn wurde 1853 gegründet, eine andere sagt 1854. Wie können zwei Quellen für dieselbe Sache verschiedene Jahre nennen?",
+        "es": "Una fuente dice que el ferrocarril se fundó en 1853 y otra dice que en 1854. ¿Cómo pueden dos fuentes dar años distintos para lo mismo?",
+        "fr": "Une source dit que le chemin de fer a été fondé en 1853, une autre dit 1854. Comment deux sources peuvent-elles donner des années différentes pour la même chose ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Engelska Wikipedia säger att järnvägen grundades och att den första sträckan öppnades 1854. Wikidata anger 1853 som året den grundades och hänvisar till arabiska Wikipedia. Källorna skiljer sig, och därför visar globen 1853–1854. Ett rimligt resonemang är att en källa kan räkna från när något bestämdes eller började byggas och en annan från när tåget började gå.",
+          "en": "English Wikipedia says the railway was founded and the first section opened in 1854. Wikidata gives 1853 as the year it was founded and refers to Arabic Wikipedia. The sources differ, so the globe shows 1853–1854. A reasonable line of thought is that one source may count from when something was decided or started to be built and another from when the train began to run.",
+          "de": "Die englische Wikipedia sagt, die Eisenbahn wurde 1854 gegründet und die erste Strecke im selben Jahr eröffnet. Wikidata nennt 1853 als Gründungsjahr und verweist auf die arabische Wikipedia. Die Quellen weichen voneinander ab, deshalb zeigt der Globus 1853–1854. Eine sinnvolle Überlegung ist, dass eine Quelle ab dem Beschluss oder Baubeginn zählen kann und eine andere ab dem Tag, an dem der Zug fuhr.",
+          "es": "La Wikipedia en inglés dice que el ferrocarril se fundó y que el primer tramo se abrió en 1854. Wikidata da 1853 como año de fundación y remite a la Wikipedia en árabe. Las fuentes difieren, por eso el globo muestra 1853–1854. Un razonamiento posible es que una fuente puede contar desde que algo se decidió o se empezó a construir y otra desde que el tren empezó a funcionar.",
+          "fr": "Wikipédia en anglais dit que le chemin de fer a été fondé et que le premier tronçon a ouvert en 1854. Wikidata donne 1853 comme année de fondation et renvoie à Wikipédia en arabe. Les sources divergent, c’est pourquoi le globe affiche 1853–1854. Un raisonnement possible : une source peut compter à partir du moment où l’on a décidé ou commencé à construire, une autre à partir du moment où le train a commencé à rouler."
+        },
+        "sources": [
+          "wp-egyptian-national-railways",
+          "wikidata"
+        ]
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "egyptens-forsta-jarnvag",
+      "sources": [
+        "wp-egyptian-national-railways",
+        "wikidata"
+      ]
+    },
+    {
+      "id": "goteborg",
+      "at": 1869,
+      "camera": {
+        "lat": 57.71,
+        "lon": 11.97,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1869: människor och varor över haven",
+        "en": "1869: people and goods across the seas",
+        "de": "1869: Menschen und Waren über die Meere",
+        "es": "1869: personas y mercancías a través de los mares",
+        "fr": "1869 : des personnes et des marchandises à travers les mers"
+      },
+      "title": {
+        "sv": "Göteborg, 1869",
+        "en": "Gothenburg, 1869",
+        "de": "Göteborg, 1869",
+        "es": "Gotemburgo, 1869",
+        "fr": "Göteborg, 1869"
+      },
+      "text": {
+        "sv": "Från 1840-talet till 1920-talet emigrerar omkring 1,3 miljoner svenskar till USA. En annan källa säger omkring 1,25 miljoner. Åren 1867–1869 var somrarna kalla eller torra i norra Sverige, skörden slog fel och det blev svält. Omkring 60 000 svenskar reste till USA under de åren. De flesta åkte båt från Göteborg till England och sedan vidare över Atlanten.",
+        "en": "From the 1840s to the 1920s, about 1.3 million Swedes emigrate to the United States. Another source says about 1.25 million. In 1867–1869 the summers in northern Sweden were cold or dry, the harvest failed and there was famine. About 60,000 Swedes went to the United States during those years. Most took a boat from Gothenburg to England and then travelled on across the Atlantic.",
+        "de": "Von den 1840er- bis zu den 1920er-Jahren wandern etwa 1,3 Millionen Schwedinnen und Schweden in die USA aus. Eine andere Quelle sagt etwa 1,25 Millionen. In den Jahren 1867–1869 waren die Sommer in Nordschweden kalt oder trocken, die Ernte fiel aus und es gab eine Hungersnot. Etwa 60 000 Menschen aus Schweden reisten in diesen Jahren in die USA. Die meisten fuhren mit dem Schiff von Göteborg nach England und dann weiter über den Atlantik.",
+        "es": "Desde la década de 1840 hasta la de 1920, unos 1,3 millones de suecos emigran a Estados Unidos. Otra fuente habla de unos 1,25 millones. En 1867–1869 los veranos en el norte de Suecia fueron fríos o secos, la cosecha se perdió y hubo hambruna. Unos 60 000 suecos se fueron a Estados Unidos en esos años. La mayoría viajó en barco de Gotemburgo a Inglaterra y luego siguió a través del Atlántico.",
+        "fr": "Des années 1840 aux années 1920, environ 1,3 million de Suédois émigrent aux États-Unis. Une autre source parle d’environ 1,25 million. En 1867–1869, les étés du nord de la Suède furent froids ou secs, la récolte échoua et il y eut la famine. Environ 60 000 Suédois partirent pour les États-Unis pendant ces années. La plupart prenaient le bateau de Göteborg jusqu’en Angleterre, puis traversaient l’Atlantique."
+      },
+      "question": {
+        "sv": "Varför kunde människor vilja lämna Sverige och flytta till Amerika?",
+        "en": "Why might people have wanted to leave Sweden and move to America?",
+        "de": "Warum wollten Menschen vielleicht Schweden verlassen und nach Amerika ziehen?",
+        "es": "¿Por qué podía querer la gente dejar Suecia y mudarse a América?",
+        "fr": "Pourquoi des gens pouvaient-ils vouloir quitter la Suède et partir pour l’Amérique ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Källan nämner flera skäl. Nödåren 1867–1869 fick många att resa. I Amerika fanns billig jord att köpa för fattiga bönder. Brev från släktingar som redan rest, så kallade Amerikabrev, lockade fler att följa efter. En del lämnade Sverige av religiösa skäl, eftersom de inte ville höra till statskyrkan. Ångbåtarna gjorde också resan billigare, men forskarna är inte överens om hur viktigt det var.",
+          "en": "The source gives several reasons. The famine years 1867–1869 made many leave. In America there was cheap land for poor farmers to buy. Letters from relatives who had already left, known as America letters, drew more people to follow. Some left Sweden for religious reasons, because they did not want to belong to the state church. Steamships also made the journey cheaper, but researchers do not agree on how important that was.",
+          "de": "Die Quelle nennt mehrere Gründe. Die Hungerjahre 1867–1869 brachten viele zum Aufbruch. In Amerika gab es billiges Land, das arme Bauern kaufen konnten. Briefe von Verwandten, die schon fortgegangen waren, sogenannte Amerikabriefe, lockten weitere, ihnen zu folgen. Manche verließen Schweden aus religiösen Gründen, weil sie nicht zur Staatskirche gehören wollten. Dampfschiffe machten die Reise auch billiger, aber die Forschung ist sich nicht einig, wie wichtig das war.",
+          "es": "La fuente da varios motivos. Los años de hambruna de 1867–1869 hicieron partir a muchos. En América había tierra barata que los campesinos pobres podían comprar. Las cartas de parientes que ya se habían ido, las llamadas cartas de América, animaban a otros a seguirlos. Algunos dejaron Suecia por motivos religiosos, porque no querían pertenecer a la iglesia del Estado. Los barcos de vapor también abarataron el viaje, pero los investigadores no se ponen de acuerdo sobre lo importante que fue.",
+          "fr": "La source cite plusieurs raisons. Les années de famine 1867–1869 ont poussé beaucoup de gens à partir. En Amérique, il y avait des terres bon marché que les paysans pauvres pouvaient acheter. Les lettres de parents déjà partis, appelées lettres d’Amérique, incitaient d’autres à les suivre. Certains quittaient la Suède pour des raisons religieuses, parce qu’ils ne voulaient pas appartenir à l’Église d’État. Les bateaux à vapeur rendaient aussi le voyage moins cher, mais les chercheurs ne sont pas d’accord sur l’importance de ce facteur."
+        },
+        "sources": [
+          "wp-swedish-emigration-to-the-us"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "emigrationen-fran-sverige",
+      "sources": [
+        "wp-swedish-emigration-to-the-us",
+        "wp-swedish-famine-1867-1869"
+      ]
+    },
+    {
+      "id": "promontory",
+      "at": 1869,
+      "camera": {
+        "lat": 41.62,
+        "lon": -112.55,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Promontory, 10 maj 1869",
+        "en": "Promontory, 10 May 1869",
+        "de": "Promontory, 10. Mai 1869",
+        "es": "Promontory, 10 de mayo de 1869",
+        "fr": "Promontory, 10 mai 1869"
+      },
+      "text": {
+        "sv": "I Utah möts två järnvägsbyggen, och järnvägen tvärs över Nordamerika blir klar. Nu tar resan över landet dagar i stället för månader. Många av arbetarna hade själva kommit långt ifrån. Sommaren 1868 var två tredjedelar av arbetarna på den västra delen kineser, och på den östra delen fanns många från Irland.",
+        "en": "In Utah two railway building projects meet, and the railway across North America is finished. Now the journey across the country takes days instead of months. Many of the workers had themselves come from far away. In summer 1868 two thirds of the workers on the western part were Chinese, and on the eastern part there were many from Ireland.",
+        "de": "In Utah treffen sich zwei Eisenbahnbaustellen, und die Eisenbahn quer durch Nordamerika ist fertig. Jetzt dauert die Reise durch das Land Tage statt Monate. Viele Arbeiter waren selbst von weit her gekommen. Im Sommer 1868 waren zwei Drittel der Arbeiter auf dem westlichen Teil Chinesen, und auf dem östlichen Teil arbeiteten viele aus Irland.",
+        "es": "En Utah se encuentran dos obras de ferrocarril, y la línea que cruza América del Norte queda terminada. Ahora el viaje a través del país dura días en lugar de meses. Muchos de los trabajadores habían llegado ellos mismos desde lejos. En el verano de 1868, dos tercios de los obreros del tramo oeste eran chinos, y en el tramo este había muchos irlandeses.",
+        "fr": "Dans l’Utah, deux chantiers de chemin de fer se rejoignent, et la ligne qui traverse l’Amérique du Nord est terminée. Le voyage à travers le pays prend désormais des jours au lieu de mois. Beaucoup d’ouvriers venaient eux-mêmes de loin. À l’été 1868, deux tiers des ouvriers de la partie ouest étaient chinois, et sur la partie est il y avait beaucoup d’Irlandais."
+      },
+      "question": {
+        "sv": "På det mest kända fotot från dagen syns inte de kinesiska arbetarna. Vad kan ett fotografi missa?",
+        "en": "The best-known photograph from the day does not show the Chinese workers. What can a photograph miss?",
+        "de": "Auf dem bekanntesten Foto des Tages sind die chinesischen Arbeiter nicht zu sehen. Was kann ein Foto übersehen?",
+        "es": "En la foto más conocida de aquel día no aparecen los trabajadores chinos. ¿Qué puede dejar fuera una fotografía?",
+        "fr": "La photographie la plus connue de cette journée ne montre pas les ouvriers chinois. Qu’est-ce qu’une photographie peut laisser de côté ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Enligt källan hade de kinesiska arbetarna fotograferats tidigare under ceremonin, men de hade gått därifrån för att äta när det kända fotot togs. Källan kopplar också deras frånvaro till fientlighet mot kineser i USA. Först 2019, 150 år senare, hyllades de 15 000 kinesiska järnvägsarbetarna officiellt. Ett foto visar bara de som var med när bilden togs, och någon har valt vad som kom med.",
+          "en": "According to the source, the Chinese workers had been photographed earlier during the ceremony, but they had left to eat when the famous photograph was taken. The source also links their absence to hostility towards Chinese people in the United States. Only in 2019, 150 years later, were the 15,000 Chinese railway workers officially honoured. A photograph only shows those who were there when it was taken, and someone has chosen what to include.",
+          "de": "Laut der Quelle waren die chinesischen Arbeiter früher bei der Feier fotografiert worden, aber sie waren zum Essen gegangen, als das berühmte Foto gemacht wurde. Die Quelle bringt ihr Fehlen auch mit Feindseligkeit gegenüber Chinesen in den USA in Verbindung. Erst 2019, 150 Jahre später, wurden die 15 000 chinesischen Eisenbahnarbeiter offiziell gewürdigt. Ein Foto zeigt nur, wer da war, als es gemacht wurde, und jemand hat ausgewählt, was darauf kommt.",
+          "es": "Según la fuente, a los trabajadores chinos los habían fotografiado antes durante la ceremonia, pero se habían ido a comer cuando se tomó la foto famosa. La fuente relaciona también su ausencia con la hostilidad hacia los chinos en Estados Unidos. Solo en 2019, 150 años después, se rindió homenaje oficial a los 15 000 trabajadores chinos del ferrocarril. Una foto solo muestra a quienes estaban allí cuando se tomó, y alguien ha elegido qué incluir.",
+          "fr": "Selon la source, les ouvriers chinois avaient été photographiés plus tôt pendant la cérémonie, mais ils étaient partis manger quand la photo célèbre a été prise. La source relie aussi leur absence à l’hostilité envers les Chinois aux États-Unis. Ce n’est qu’en 2019, 150 ans plus tard, que les 15 000 ouvriers chinois du chemin de fer ont été officiellement honorés. Une photo ne montre que ceux qui étaient là au moment où elle a été prise, et quelqu’un a choisi ce qui y figure."
+        },
+        "sources": [
+          "wp-promontory-utah"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "transkontinentala-jarnvagen-1869",
+      "sources": [
+        "wp-first-transcontinental-railroad",
+        "wp-promontory-utah"
+      ]
+    },
+    {
+      "id": "suezkanalen",
+      "at": 1869,
+      "camera": {
+        "lat": 30.6,
+        "lon": 32.34,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Suezkanalen, 17 november 1869",
+        "en": "The Suez Canal, 17 November 1869",
+        "de": "Der Suezkanal, 17. November 1869",
+        "es": "El canal de Suez, 17 de noviembre de 1869",
+        "fr": "Le canal de Suez, 17 novembre 1869"
+      },
+      "text": {
+        "sv": "Samma år öppnas Suezkanalen i Egypten. Den binder ihop Medelhavet med Röda havet, så att fartyg mellan Europa och Asien inte längre behöver segla runt hela Afrika. Bygget tog tio år. Över 30 000 människor arbetade där samtidigt, och fram till 1864 tvingades många av dem att arbeta.",
+        "en": "The same year, the Suez Canal opens in Egypt. It joins the Mediterranean with the Red Sea, so ships between Europe and Asia no longer need to sail all the way around Africa. Building it took ten years. Over 30,000 people worked there at the same time, and until 1864 many of them were forced to work.",
+        "de": "Im selben Jahr wird in Ägypten der Suezkanal eröffnet. Er verbindet das Mittelmeer mit dem Roten Meer, sodass Schiffe zwischen Europa und Asien nicht mehr um ganz Afrika herumfahren müssen. Der Bau dauerte zehn Jahre. Über 30 000 Menschen arbeiteten dort gleichzeitig, und bis 1864 wurden viele von ihnen zur Arbeit gezwungen.",
+        "es": "Ese mismo año se abre el canal de Suez en Egipto. Une el Mediterráneo con el mar Rojo, así que los barcos entre Europa y Asia ya no tienen que rodear toda África. La obra duró diez años. Más de 30 000 personas trabajaban allí al mismo tiempo, y hasta 1864 muchas de ellas fueron obligadas a trabajar.",
+        "fr": "La même année, le canal de Suez ouvre en Égypte. Il relie la Méditerranée à la mer Rouge, si bien que les navires entre l’Europe et l’Asie n’ont plus à contourner toute l’Afrique. Le chantier a duré dix ans. Plus de 30 000 personnes y travaillaient en même temps, et jusqu’en 1864 beaucoup d’entre elles étaient forcées de travailler."
+      },
+      "question": {
+        "sv": "Jämför Suezkanalen med Göta kanal. Vad är lika, och vad är olika?",
+        "en": "Compare the Suez Canal with the Göta Canal. What is the same, and what is different?",
+        "de": "Vergleiche den Suezkanal mit dem Göta-Kanal. Was ist gleich, und was ist anders?",
+        "es": "Compara el canal de Suez con el canal de Göta. ¿Qué tienen en común y en qué se diferencian?",
+        "fr": "Compare le canal de Suez avec le canal Göta. Qu’est-ce qui est pareil, et qu’est-ce qui est différent ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Lika: båda binder ihop två hav, så att fartygen slipper en längre eller dyrare väg. Göta kanal går förbi Öresund och dess tull, och Suezkanalen gör att fartygen slipper segla runt Afrika. Båda byggdes av väldigt många arbetare. Olika: Göta kanal tog 22 år och byggdes mest av svenska soldater. Suezkanalen tog tio år, och fram till 1864 användes tvångsarbete. Resan från Arabiska havet till London blev omkring 8 900 kilometer kortare.",
+          "en": "The same: both join two seas, so that ships avoid a longer or more expensive route. The Göta Canal bypasses the Öresund and its toll, and the Suez Canal means ships no longer have to sail around Africa. Both were built by very many workers. Different: the Göta Canal took 22 years and was built mostly by Swedish soldiers. The Suez Canal took ten years, and forced labour was used until 1864. The journey from the Arabian Sea to London became about 8,900 kilometres shorter.",
+          "de": "Gleich: Beide verbinden zwei Meere, sodass Schiffe einen längeren oder teureren Weg vermeiden. Der Göta-Kanal umgeht den Öresund und seinen Zoll, und durch den Suezkanal müssen Schiffe nicht mehr um Afrika herumfahren. Beide wurden von sehr vielen Arbeitern gebaut. Anders: Der Göta-Kanal dauerte 22 Jahre und wurde vor allem von schwedischen Soldaten gebaut. Der Suezkanal dauerte zehn Jahre, und bis 1864 gab es Zwangsarbeit. Die Reise vom Arabischen Meer nach London wurde etwa 8900 Kilometer kürzer.",
+          "es": "En común: los dos unen dos mares, para que los barcos eviten una ruta más larga o más cara. El canal de Göta evita el Öresund y su peaje, y el canal de Suez hace que los barcos ya no tengan que rodear África. Los dos los construyeron muchísimos trabajadores. Diferencias: el canal de Göta tardó 22 años y lo construyeron sobre todo soldados suecos. El canal de Suez tardó diez años, y hasta 1864 se usó trabajo forzado. El viaje del mar Arábigo a Londres se acortó unos 8900 kilómetros.",
+          "fr": "Pareil : les deux relient deux mers, pour que les navires évitent une route plus longue ou plus chère. Le canal Göta contourne l’Øresund et son péage, et le canal de Suez évite aux navires de contourner l’Afrique. Les deux ont été construits par un très grand nombre d’ouvriers. Différent : le canal Göta a pris 22 ans et a été construit surtout par des soldats suédois. Le canal de Suez a pris dix ans, et le travail forcé y a été utilisé jusqu’en 1864. Le trajet de la mer d’Arabie à Londres a raccourci d’environ 8 900 kilomètres."
+        },
+        "sources": [
+          "wp-suez-canal",
+          "wp-sv-gota-kanal"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "suezkanalen-oppnas",
+      "sources": [
+        "wp-suez-canal",
+        "wp-sv-gota-kanal"
+      ]
+    },
+    {
+      "id": "telegraf-australien",
+      "at": 1872,
+      "camera": {
+        "lat": -24.0,
+        "lon": 134.0,
+        "zoom": 1.2
+      },
+      "chapter": {
+        "sv": "1872–1876: meddelanden blir snabba",
+        "en": "1872–1876: messages become fast",
+        "de": "1872–1876: Nachrichten werden schnell",
+        "es": "1872–1876: los mensajes se vuelven rápidos",
+        "fr": "1872–1876 : les messages deviennent rapides"
+      },
+      "title": {
+        "sv": "Australien, 22 augusti 1872",
+        "en": "Australia, 22 August 1872",
+        "de": "Australien, 22. August 1872",
+        "es": "Australia, 22 de agosto de 1872",
+        "fr": "Australie, 22 août 1872"
+      },
+      "text": {
+        "sv": "En telegraflinje på omkring 3 200 kilometer blir klar mellan Darwin i norr och Adelaide i söder. Genom det torra inlandet följde linjen till stor del vattenkällor som aboriginerna kände till. Linjen kopplades sedan ihop med en kabel under havet från Java. Då tog ett meddelande till Europa timmar i stället för månader.",
+        "en": "A telegraph line about 3,200 kilometres long is finished between Darwin in the north and Adelaide in the south. Through the dry interior, the line largely followed water sources that Aboriginal people knew about. The line was then connected to a cable under the sea from Java. After that, a message to Europe took hours instead of months.",
+        "de": "Eine etwa 3200 Kilometer lange Telegrafenlinie wird zwischen Darwin im Norden und Adelaide im Süden fertig. Durch das trockene Landesinnere folgte die Linie weitgehend Wasserstellen, die die Aborigines kannten. Danach wurde die Linie mit einem Kabel unter dem Meer von Java verbunden. Dann brauchte eine Nachricht nach Europa Stunden statt Monate.",
+        "es": "Se termina una línea de telégrafo de unos 3200 kilómetros entre Darwin, en el norte, y Adelaida, en el sur. Por el interior seco, la línea siguió en gran parte fuentes de agua que conocían los aborígenes. Después la línea se conectó a un cable bajo el mar que venía de Java. Entonces un mensaje a Europa tardaba horas en lugar de meses.",
+        "fr": "Une ligne télégraphique d’environ 3 200 kilomètres est achevée entre Darwin au nord et Adélaïde au sud. Dans l’intérieur aride, la ligne suivait en grande partie des points d’eau que connaissaient les Aborigènes. La ligne fut ensuite reliée à un câble sous-marin venant de Java. Dès lors, un message vers l’Europe mettait des heures au lieu de mois."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "telegraflinjen-genom-australien",
+      "sources": [
+        "wp-australian-overland-telegraph-line"
+      ]
+    },
+    {
+      "id": "telefonen",
+      "at": 1876,
+      "camera": {
+        "lat": 42.36,
+        "lon": -71.06,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Boston, 7 mars 1876",
+        "en": "Boston, 7 March 1876",
+        "de": "Boston, 7. März 1876",
+        "es": "Boston, 7 de marzo de 1876",
+        "fr": "Boston, 7 mars 1876"
+      },
+      "text": {
+        "sv": "Alexander Graham Bell får patent på telefonen i USA. Tre dagar senare säger han i telefonen till sin medhjälpare Watson att han ska komma. Nu kan människor prata med varandra på avstånd, inte bara skicka meddelanden.",
+        "en": "Alexander Graham Bell receives a patent for the telephone in the United States. Three days later he tells his assistant Watson through the telephone to come to him. Now people can talk to each other at a distance, not just send messages.",
+        "de": "Alexander Graham Bell erhält in den USA ein Patent auf das Telefon. Drei Tage später sagt er seinem Helfer Watson durch das Telefon, er solle kommen. Jetzt können Menschen über eine Entfernung miteinander sprechen, nicht nur Nachrichten schicken.",
+        "es": "Alexander Graham Bell obtiene en Estados Unidos la patente del teléfono. Tres días después le dice por teléfono a su ayudante Watson que venga. Ahora la gente puede hablar a distancia, no solo enviar mensajes.",
+        "fr": "Alexander Graham Bell obtient aux États-Unis un brevet pour le téléphone. Trois jours plus tard, il demande par téléphone à son assistant Watson de venir. Désormais, on peut se parler à distance, et pas seulement s’envoyer des messages."
+      },
+      "question": {
+        "sv": "I olika länder säger man att olika personer uppfann telefonen. Varför kan det bli så?",
+        "en": "In different countries people say that different people invented the telephone. Why might that be?",
+        "de": "In verschiedenen Ländern heißt es, verschiedene Menschen hätten das Telefon erfunden. Woran kann das liegen?",
+        "es": "En distintos países se dice que el teléfono lo inventaron personas diferentes. ¿Por qué puede pasar eso?",
+        "fr": "Dans différents pays, on dit que ce sont des personnes différentes qui ont inventé le téléphone. Pourquoi ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Källan berättar att flera personer arbetade med liknande idéer. Samma dag som Bell lämnade in sin ansökan lämnade Elisha Gray in en egen. I Italien lyfter man fram Antonio Meucci, som byggde apparater på 1840- och 1850-talen, och i Tyskland Johann Philipp Reis. År 2002 erkände USA:s representanthus Meuccis bidrag, medan Kanadas parlament i stället nämnde Bell. Ett rimligt resonemang är att en uppfinning ofta växer fram hos flera samtidigt, och att länder gärna lyfter fram sina egna.",
+          "en": "The source says that several people were working on similar ideas. On the same day that Bell filed his application, Elisha Gray filed one of his own. Italy highlights Antonio Meucci, who built devices in the 1840s and 1850s, and Germany Johann Philipp Reis. In 2002 the US House of Representatives recognised Meucci’s contribution, while Canada’s parliament named Bell instead. A reasonable line of thought is that an invention often grows out of the work of several people at once, and that countries like to highlight their own.",
+          "de": "Die Quelle berichtet, dass mehrere Menschen an ähnlichen Ideen arbeiteten. Am selben Tag, an dem Bell seinen Antrag einreichte, reichte Elisha Gray einen eigenen ein. In Italien wird Antonio Meucci hervorgehoben, der in den 1840er- und 1850er-Jahren Geräte baute, in Deutschland Johann Philipp Reis. 2002 würdigte das US-Repräsentantenhaus Meuccis Beitrag, während das kanadische Parlament stattdessen Bell nannte. Eine sinnvolle Überlegung ist, dass eine Erfindung oft bei mehreren gleichzeitig entsteht und dass Länder gern ihre eigenen Leute hervorheben.",
+          "es": "La fuente cuenta que varias personas trabajaban en ideas parecidas. El mismo día en que Bell presentó su solicitud, Elisha Gray presentó la suya. En Italia se destaca a Antonio Meucci, que construyó aparatos en las décadas de 1840 y 1850, y en Alemania a Johann Philipp Reis. En 2002 la Cámara de Representantes de Estados Unidos reconoció la aportación de Meucci, mientras que el Parlamento de Canadá nombró en cambio a Bell. Un razonamiento posible es que un invento suele surgir en varias personas a la vez, y que los países prefieren destacar a los suyos.",
+          "fr": "La source raconte que plusieurs personnes travaillaient sur des idées semblables. Le jour même où Bell a déposé sa demande, Elisha Gray en a déposé une aussi. En Italie, on met en avant Antonio Meucci, qui construisit des appareils dans les années 1840 et 1850, et en Allemagne Johann Philipp Reis. En 2002, la Chambre des représentants des États-Unis a reconnu la contribution de Meucci, tandis que le Parlement du Canada a cité Bell. Un raisonnement possible : une invention naît souvent chez plusieurs personnes à la fois, et les pays aiment mettre en avant les leurs."
+        },
+        "sources": [
+          "wp-telephone"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "telefonen",
+      "sources": [
+        "wp-telephone"
+      ]
+    }
+  ]
+}
