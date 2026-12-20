@@ -1,6 +1,6 @@
 # Expertgranskning före nästa release (2026-12-20)
 
-**Inget är släppt och inget är rättat i den här pull requesten.** Rapporten är batchgranskningen före release enligt [beslutet 2026-11-23](../beslut/2026-11-23-farre-granskningar-sparar-tokens.md) och [arbetssatt.md](../referens/arbetssatt.md) (rad 48). Experterna arbetade read-only; ingen fil i `data/` har ändrats.
+**Inget är släppt.** A-fynden och två B-fynd är rättade i samma pull request efter DasKrokodils ja (2026-12-20); se punkt 6. Rapporten är batchgranskningen före release enligt [beslutet 2026-11-23](../beslut/2026-11-23-farre-granskningar-sparar-tokens.md) och [arbetssatt.md](../referens/arbetssatt.md) (rad 48). Experterna arbetade read-only; ingen fil i `data/` har ändrats.
 
 **Omfång:** allt på `main` mellan taggen `v6.8.0` (2026-12-14) och `daa84b0b2` (2026-12-20), 296 commits. Två senare commits (`efa4e9a95` bildsökning, `8cfe67515` Anacaona) är inte granskade.
 
@@ -129,3 +129,22 @@ Inga oöversatta texter har tillkommit (`python3 tools/oversattning.py`), inga `
 - Firefox och WebKit, uppläsning med en riktig skärmläsare, kontrast mätt i pixlar. Dessutom Lyssna, Följ i en minut, banor runt jorden, terränglagret, Apollo 11-färden, I perspektiv och lärarbladet Metern.
 - Översättningarna i de äldre turerna. Cirka 95 % av de ändrade händelsetexterna per språk är bara maskinellt sökta, inte lästa.
 - Commits efter `daa84b0b2`.
+
+## 6. Rättat efter DasKrokodils ja (2026-12-20)
+
+- **Fakta:** Gallipoli ("I slutet av oktober 1914"), Fjärde fitnan och Kalambofallen (hak, eld osäker, minimiålder `../Y-475999~`, ny källa `barham-2023-kalambo`, CC BY 4.0) på alla fem språk.
+- **Århundradena:** när källorna öppnades visade det sig att det var **svenskan** som var fel, inte tyskan. Rättat i sv för Nagarjuna (100- eller 200-talet), mancala i Matara och Yeha (100- och 200-talen), Mahabharata (200-talet f.Kr. till 200-talet e.Kr.) och Gilgamesh (1200- till 900-talen f.Kr.). Översättningarna stämde redan och godtogs med `tools/oversattning.py --godta-inaktuella`.
+- **Kyiv** på franska i `ortnamn/kiev.json`, `ortnamn/ryssland.json` och `platser.json`. Svenskan är orörd (#2780).
+- **Översättning:** alla A-fynd i punkt 4, och dessutom du-formen i `teacher.metre` på es och fr.
+- **Gränssnitt:**
+  - Escape stänger bara den översta ytan i en tur.
+  - "Fortsätt läsa" döljs när raden skulle täcka en knapp.
+  - Dubbel punkt efter "f.Kr." rättas i `ui()` för alla språk.
+  - Fyndet att "Lämna turen" inte fungerar med öppet händelsekort var ett fel i mätskriptet. Det är rättat i `tools/anvandartest/stangmatning.mjs`.
+- **B, Tro utan stat:**
+  - Länken `#y=…&f=religion:<kort>` öppnar kortet direkt. En länk utan `y=` läses inte, och det gäller alla länkar.
+  - Korten listas i religionsförklaringen.
+  - Inuitkortets sista mening är omformulerad.
+- **B, humorläget:** kryssrutan döljs tills någon variant i `data/humor/humor.json` är godkänd.
+
+B-fynden i övrigt och luckorna är inte åtgärdade.
