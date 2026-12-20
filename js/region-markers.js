@@ -43,6 +43,8 @@ export function km([lon1, lat1], [lon2, lat2]) {
  */
 export function wholePlace(e, place, places = []) {
   if (e?.scope !== 'place' || !e.locationPrecision || !place || e._lon == null) return false;
+  // Listan (#4255): tools/dela_platser.py har redan räknat den minsta platsen med samma regel bland alla synliga platser
+  if (Array.isArray(place.eventIds) && places.length) return (place.wholeEvents ?? []).includes(e.id);
   const type = e.locationPrecision === 'country' ? 'country' : undefined;
   return smallestPlace(places, e._lon, e._lat, type)?.id === place.id;
 }

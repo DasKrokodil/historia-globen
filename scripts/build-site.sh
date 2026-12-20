@@ -10,6 +10,7 @@
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
+#   data/platser/gransen/ platsernas gränser, en fil per plats (#4255), som tools/dela_platser.py skriver ur data/platser.json
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
 #                         data/events.json och data/empires/index.json; validate-site.py kontrollerar att de stämmer
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
@@ -113,9 +114,12 @@ for l in json.load(open('data/ui/sprak.json'))['languages']:
 PY
 )
 
-# Uppdelade filer (#337): alla filer som tools/dela_data.py skriver
+# Uppdelade filer (#337): alla filer som tools/dela_data.py skriver (också platslistan data/genererat/platser.json, #4255)
 ls data/genererat/*.json >/dev/null 2>&1 || fail "inga filer i data/genererat/ (kör python3 tools/dela_data.py)"
 for f in data/genererat/*.json; do copy "$f"; done
+# Platsernas gränser (#4255): en fil per plats, som tools/dela_platser.py (via tools/dela_data.py) skriver ur data/platser.json
+ls data/platser/gransen/*.json >/dev/null 2>&1 || fail "inga filer i data/platser/gransen/ (kör python3 tools/dela_data.py)"
+for f in data/platser/gransen/*.json; do copy "$f"; done
 
 # Riken: index.json och filerna den pekar på
 copy data/empires/index.json

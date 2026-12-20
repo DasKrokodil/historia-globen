@@ -74,6 +74,10 @@ const browserType = { chromium: playwright.chromium, firefox: playwright.firefox
 if (!browserType) throw new Error(`Okänd webbläsarmotor: ${BROWSER}`);
 const target = process.env.BASE_URL || `http://localhost:${PORT}/`;
 const BASE = target.endsWith('/') ? target : `${target}/`;
+// Platslistan som sidan laddar (#4255): tools/dela_platser.py skriver den ur källfilen data/platser.json. Kontrollerna som fördröjer eller
+// stoppar hämtningen av platserna fångar den; källfilen hämtas av sidan inte längre (kontrollerna läser den för att jämföra).
+const PLATSLISTA_URL = '/data/genererat/platser.json';
+const PLATSLISTA = `**${PLATSLISTA_URL}*`;
 const OUT = path.resolve(process.env.SKARMBILDER || path.join(os.tmpdir(), 'historia-globen-webblasartest'));
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const THREE_LOCAL = process.env.THREE_LOCAL || '';
@@ -8157,13 +8161,13 @@ async function run(browser, vp) {
   };
   await check('Länder och landskap: fliken visar laddningsfel och går att försöka igen (#2354)', async () => {
     const { tp, tctx, errs } = await touchPage();
-    const placesFile = '**/data/platser.json*';
+    const placesFile = PLATSLISTA;
     let requests = 0;
     try {
       await tp.route(placesFile, route => ++requests === 1 ? route.abort('failed') : route.continue());
       tp.on('console', msg => {
         const url = msg.location().url;
-        if (msg.type() === 'error' && !isFont(url) && !url.includes('/data/platser.json')) errs.push(msg.text());
+        if (msg.type() === 'error' && !isFont(url) && !url.includes(PLATSLISTA_URL)) errs.push(msg.text());
       });
       await tp.goto(`${BASE}?ny=platsfel2354#y=1600`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -8194,7 +8198,7 @@ async function run(browser, vp) {
     let release;
     const held = new Promise(resolve => { release = resolve; });
     try {
-      await tp.route('**/data/platser.json*', async route => {
+      await tp.route(PLATSLISTA, async route => {
         await held;
         await route.continue();
       });
@@ -8225,10 +8229,10 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     let fail = true;
     try {
-      await tp.route('**/data/platser.json*', route => fail ? route.abort('failed') : route.continue());
+      await tp.route(PLATSLISTA, route => fail ? route.abort('failed') : route.continue());
       tp.on('console', msg => {
         const url = msg.location().url;
-        if (msg.type() === 'error' && !isFont(url) && !url.includes('/data/platser.json')) errs.push(msg.text());
+        if (msg.type() === 'error' && !isFont(url) && !url.includes(PLATSLISTA_URL)) errs.push(msg.text());
       });
       await tp.goto(`${BASE}?ny=platsfel2781#y=1600&f=place:egypten`, { waitUntil: 'domcontentloaded' });
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -13524,7 +13528,7 @@ async function run(browser, vp) {
   await check('platsens adress: ett nätverksfel vid laddning av platserna ger besked om det, och länken fungerar när nätet är tillbaka (#2491)', async () => {
     const { tp, tctx, errs, aw } = await placeAddrPage();
     try {
-      await tp.route('**/data/platser.json', r => r.abort());
+      await tp.route(PLATSLISTA, r => r.abort());
       await addrOpen(aw, tp, `${BASE}?ny=pbesked3#y=1000&f=place:gronland`);
       await tp.waitForFunction(() => {
         const notice = document.getElementById('focus-notice');
@@ -13532,7 +13536,7 @@ async function run(browser, vp) {
       }, null, { timeout: T.step });
       const failed = await viewNow(tp);
       if (/inte tillgänglig/.test(failed.notice ?? '') || failed.focus || failed.card) throw new Error(`fel besked eller läge vid nätverksfel: ${JSON.stringify(failed)}`);
-      await tp.unroute('**/data/platser.json');
+      await tp.unroute(PLATSLISTA);
       await addrOpen(aw, tp, `${BASE}?ny=pbesked4#y=1000&f=place:gronland`);
       await focusIs(tp, /Grönland/);
       // Ett besked från ett nätverksfel får inte bli kvar när platsen laddas
@@ -13559,7 +13563,7 @@ async function run(browser, vp) {
       await addrOpen(aw, tp, `${BASE}?ny=pbesked1#y=1000&f=place:finns-inte`);
       await unavailable('plats som saknas');
       // En plats som är utkast (review: draft) laddas aldrig, så länken ger samma besked och platsen finns inte i Sök och följ
-      await tp.route('**/data/platser.json', async r => {
+      await tp.route(PLATSLISTA, async r => {
         const j = await (await r.fetch()).json();
         j.places.find(p => p.id === 'gronland').review = 'draft';
         await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(j) });
@@ -13585,7 +13589,7 @@ async function run(browser, vp) {
     const DELAY = 2000;
     let slow = false, released = 0;
     try {
-      await tp.route('**/data/platser.json', async r => {
+      await tp.route(PLATSLISTA, async r => {
         if (slow) await new Promise(res => setTimeout(res, DELAY));
         await r.continue().catch(() => {});
         released++;

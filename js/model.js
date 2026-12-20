@@ -5,7 +5,7 @@
 // Gränssnittets texter hämtas med ui('nyckel') ur data/ui/<språk>.json.
 import { LANG, ui, hasUi } from './i18n.js';
 import { HUMAN_SCALE, HISTORY_FIRST } from './time-scale.js';
-import { linkIncludeEvents } from './place-geo.js';
+import { linkIncludeEvents, hasBoundary } from './place-geo.js';
 import { splitGlobal } from './global-events.js';
 export { LANG, ui };
 const FALLBACK = ['en', 'sv'];
@@ -738,19 +738,23 @@ export function loadPerioder() {
  * fil som saknas eller inte går att läsa ger en tom lista; sidan fungerar ändå.
  */
 /**
- * Platser (data/platser.json, #579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första
- * gången Fokusmenyn öppnas eller en plats i adressen börjar. Bara kontrollerade platser (inte draft) behålls; en
+ * Platser (#579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första gången Fokusmenyn öppnas
+ * eller en plats i adressen börjar. Sidan läser listan data/genererat/platser.json (#4255, beslut 2026-12-20), som
+ * tools/dela_platser.py skriver ur källfilen data/platser.json: utan gränsens geometri, men med platsens ruta och händelser
+ * uträknade (js/place-geo.js). Gränsen laddas per plats med loadBoundary. Bara kontrollerade platser (inte draft) behålls; en
  * fil som saknas eller inte går att läsa ger en tom lista.
  */
+/** Platslistan som sidan laddar (#4255); källfilen data/platser.json läses bara av verktygen och proven. */
+export const PLACES_LIST = 'data/genererat/platser.json';
 let placesPromise = null, placesList = [], placesStatus = 'idle';
 export const placesLoadStatus = () => placesStatus;
 export function loadPlaces({ retry = false } = {}) {
   if (retry && placesStatus === 'error') placesPromise = null;
   if (!placesPromise) {
     placesStatus = 'loading';
-    placesPromise = getJSON('data/platser.json').then(doc => {
-      if (!Array.isArray(doc?.places)) throw new Error('Ogiltig lista i data/platser.json');
-      return doc.places.filter(p => p && typeof p.id === 'string' && p.boundary?.geometry && isVisibleReview(p.review));
+    placesPromise = getJSON(PLACES_LIST).then(doc => {
+      if (!Array.isArray(doc?.places)) throw new Error(`Ogiltig lista i ${PLACES_LIST}`);
+      return doc.places.filter(p => p && typeof p.id === 'string' && hasBoundary(p) && isVisibleReview(p.review));
     }).then(linkIncludeEvents).then(list => { // #2333
       placesStatus = 'ready';
       placesList = list;
@@ -765,6 +769,41 @@ export function loadPlaces({ retry = false } = {}) {
 }
 /** Platserna som redan har laddats (tom lista före loadPlaces). Regionvyn öppnas från ett platskort, så då finns de (#1674). */
 export const loadedPlaces = () => placesList;
+
+/**
+ * Platsens gräns (data/platser/gransen/<id>.json, #4255): läggs på platsen som `boundary.geometry` första gången den behövs (platsen
+ * följs, ett turssteg visar den, regionvyn öppnas, konturerna syns inzoomat eller ett tryck på kartan prövas). En gång per plats.
+ * Samma felhantering som loadOrtnamn: en fil som saknas eller inte går att läsa ger null och en varning, och nästa gång försöker
+ * den igen. Ger platsen när gränsen finns, annars null. En plats som redan har sin gräns (källfilen, proven) ges direkt.
+ */
+const boundaryPromises = new Map();
+export function loadBoundary(place) {
+  if (!place) return Promise.resolve(null);
+  if (place.boundary?.geometry) return Promise.resolve(place);
+  const id = place.id;
+  if (!/^[a-z0-9-]+$/.test(String(id)) || !place.bbox) return Promise.resolve(null);
+  if (!boundaryPromises.has(id)) {
+    boundaryPromises.set(id, getJSON(`data/platser/gransen/${id}.json`).then(doc => (doc?.place === id && doc.geometry ? doc.geometry : null)).catch(err => {
+      console.warn('Platsens gräns kunde inte laddas', err);
+      boundaryPromises.delete(id); // ett tillfälligt nätfel: nästa gång försöker den igen
+      return null;
+    }));
+  }
+  return boundaryPromises.get(id).then(geometry => {
+    if (!geometry) return null;
+    if (!place.boundary?.geometry) place.boundary = { ...place.boundary, geometry };
+    return place;
+  });
+}
+/** Gränserna för flera platser; ger dem vars gräns finns. */
+export const loadBoundaries = places => Promise.all(places.map(loadBoundary)).then(list => list.filter(Boolean));
+/**
+ * Platsen och det som ritas med den (#4255): för ett landskap också syskonlandskapens gränser (`_siblings`, grannarnas linjer i platsens
+ * karta, #2698). Ger platsen när dess egen gräns finns, annars null; ett syskon som inte gick att ladda ritas bara inte.
+ */
+export function loadPlaceBoundary(place) {
+  return Promise.all([loadBoundary(place), ...(place?._siblings ?? []).map(loadBoundary)]).then(([own]) => own);
+}
 
 /**
  * Ortnamn för regionvyn (data/ortnamn/<plats>.json, #1643, #1642): orter, grannländer och hav runt en plats, skrivna av

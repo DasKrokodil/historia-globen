@@ -14,7 +14,7 @@ const POLL_MS = 250;
 
 /**
  * Platserna med kort vars gräns innehåller punkten, de minsta (landskap) först, högst `max`. Rent urval utan webbläsare, för prov.
- * Bara dagens gräns räknas, som vid ett tryck (placeAt).
+ * Bara dagens gräns räknas, som vid ett tryck (placeAt), och bara platser vars gräns har laddats (#4255).
  */
 export function placesHere(cards, lon, lat, max = HERE_MAX) {
   if (lon == null || lat == null) return [];
@@ -45,7 +45,7 @@ export function createPlacesHere(app) {
   const masthead = document.querySelector('header.masthead');
   if (masthead) masthead.after(box); else document.body.append(box);
 
-  let key = '', lastLon = null, lastLat = null;
+  let key = '', lastLon = null, lastLat = null, lastLoaded = 0;
 
   function setLabels(ids) {
     const next = new Set(ids), same = next.size === layer.labelIds?.size && [...next].every(id => layer.labelIds.has(id));
@@ -58,8 +58,11 @@ export function createPlacesHere(app) {
     const on = !!state.labels?.placeHints && !state.focus && app.places.allowed();
     if (!on) { if (!box.hidden) { box.hidden = true; key = ''; } if (layer.labelIds?.size) setLabels([]); return; }
     const { lon, lat } = app.places.centre();
-    if (!box.hidden && lastLon != null && Math.abs(lon - lastLon) < MOVE_DEG && Math.abs(lat - lastLat) < MOVE_DEG) return;
-    lastLon = lon; lastLat = lat;
+    // Raden räknas också om när fler gränser har laddats (#4255), även om mitten står still
+    const loaded = app.places.cards().reduce((n, p) => n + (p.boundary?.geometry ? 1 : 0), 0);
+    if (!box.hidden && lastLon != null && loaded === lastLoaded && Math.abs(lon - lastLon) < MOVE_DEG && Math.abs(lat - lastLat) < MOVE_DEG) return;
+    lastLon = lon; lastLat = lat; lastLoaded = loaded;
+    app.places.loadVisible?.(); // gränserna för platserna i bild (#4255); raden räknas om när de har kommit (nästa varv)
     const list = placesHere(app.places.cards(), lon, lat);
     const next = list.map(p => p.id).join();
     if (next === key && !box.hidden) return;

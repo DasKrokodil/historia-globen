@@ -198,7 +198,8 @@ data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelse
 data/funfacts.json    fun facts, kopplade till händelser
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
-data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth (landskapens ur Lantmäteriets distriktsindelning, #1847)
+data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth (landskapens ur Lantmäteriets distriktsindelning, #1847); källfilen: sidan läser listan data/genererat/platser.json och gränserna i data/platser/gransen/ (#4255)
+data/platser/gransen/  platsernas gränser, en fil per plats, skrivna av tools/dela_platser.py (genereras, redigeras inte, #4255)
 data/ortnamn/              ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json            teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
@@ -252,7 +253,8 @@ tools/riken_bevara.py det riken.py behåller vid ombyggnad: handskrivna fält so
 tools/riken_namn.py   hämtar rikenas namn på tyska, spanska och franska ur Wikidata; riken.py bevarar dem (#676, #644)
 tools/forenkling_matning.py mäter överlapp mellan grannriken när de förenklas var för sig eller tillsammans (shapely.coverage_simplify), ändrar inga filer (#1765)
 tools/ne_omstridda.py tar ut omstridda områden ur Natural Earth till tools/ne-omstridda-omraden.geojson, som riken.py läser (#644)
-tools/dela_data.py    bygger events.json ur data/handelser/ och delar upp händelser och riken i data/genererat/, med en fil per språk (körs efter varje ändring)
+tools/dela_data.py    bygger events.json ur data/handelser/ och delar upp händelser och riken i data/genererat/, med en fil per språk, och kör tools/dela_platser.py (körs efter varje ändring)
+tools/dela_platser.py delar data/platser.json i listan data/genererat/platser.json (med bbox, bounds och platsens händelser uträknade) och en gränsfil per plats i data/platser/gransen/ (#4255)
 tools/oversattning.py spärren mot oöversatta texter och kontrollen av inaktuella översättningar (#675)
 tools/markortak.mjs   räknar hur många markörer som syns samtidigt i vanligt läge, år för år, och varnar över taket 60 (#1192)
 tools/tackning.py     skriver täckningsrapporten med luckor per period, världsdel och kategori i docs/granskningar/ (#563)
@@ -267,7 +269,7 @@ tools/istidens_kust.py  gör bilderna till bildlagret Istidens kust ur PaleoMIST
 data/empires/         riken med utbredning per period, en fil per rike och index.json (Cliopatria)
 data/borders.json     dagens landsgränser (Natural Earth)
 data/routes/          vägar och resor (lagertyp linje): index.json och en fil per resa eller väg
-data/genererat/       händelser och riken uppdelade i mindre filer som sidan laddar, med en fil per språk (genereras, redigeras inte)
+data/genererat/       händelser, riken och platslistan uppdelade i mindre filer som sidan laddar, med en fil per språk (genereras, redigeras inte)
 data/oversattning.json baslinjen för oöversatta texter och registret över översättningar (genereras av tools/oversattning.py)
 data/textlangd.json   baslinjen för sammanfattningar över 300 tecken (genereras av tools/textlangd.py, #1599)
 data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och punkt ur Wikidata, för tools/ortnamn.py (#1676); publiceras inte
