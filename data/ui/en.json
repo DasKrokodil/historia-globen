@@ -1064,6 +1064,7 @@
   "ff.kind.funfact": "Did you know?",
   "ff.kind.war": "When a war broke out",
   "ff.warStarts": "{war} breaks out in {year}. At the same time in the world:",
+  "ff.warStartedEarlier": "{war} broke out in {year}. At the same time in the world then:",
   "ff.kind.empire": "The empire's story",
   "ff.kind.vanished": "The country's story",
   "ff.relation.together": "At the same time",

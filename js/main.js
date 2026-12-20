@@ -91,6 +91,8 @@ function warCards(events) {
       review: RANK[Math.min(...evs.map(e => Math.max(0, RANK.indexOf(e.review))))],
       // Texten på valt språk (#1240); språkbyte laddar om sidan, så den byggs en gång
       text: { sv: ui('ff.warStarts', { war: t(war.title), year: formatYear(war.start) }) },
+      // Ett senare år än starten (#4266): "bröt ut 1967" på 1969 ska inte låta som om det hände nu
+      textLater: { sv: ui('ff.warStartedEarlier', { war: t(war.title), year: formatYear(war.start) }) },
     }];
   });
 }

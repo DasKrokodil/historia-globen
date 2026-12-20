@@ -1064,6 +1064,7 @@
   "ff.kind.funfact": "Wussten Sie?",
   "ff.kind.war": "Als ein Krieg ausbrach",
   "ff.warStarts": "Kriegsbeginn {year}: {war}. Gleichzeitig in der Welt:",
+  "ff.warStartedEarlier": "{war} brach {year} aus. Gleichzeitig in der Welt damals:",
   "ff.kind.empire": "Die Geschichte des Reiches",
   "ff.kind.vanished": "Die Geschichte des Landes",
   "ff.relation.together": "Gleichzeitig",

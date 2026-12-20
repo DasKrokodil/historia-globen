@@ -1064,6 +1064,7 @@
   "ff.kind.funfact": "¿Sabía que…?",
   "ff.kind.war": "Cuando estalló una guerra",
   "ff.warStarts": "Estalla una guerra en {year}: {war}. Al mismo tiempo en el mundo:",
+  "ff.warStartedEarlier": "{war} estalló en {year}. Al mismo tiempo en el mundo entonces:",
   "ff.kind.empire": "La historia del imperio",
   "ff.kind.vanished": "La historia del país",
   "ff.relation.together": "Al mismo tiempo",
