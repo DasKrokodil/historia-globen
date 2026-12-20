@@ -3533,7 +3533,6 @@ async function run(browser, vp) {
         await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await fp.route(u => isFont(u.href), r => r.abort());
       }
-<<<<<<< HEAD
       if (vp.width > 760) await fp.setViewportSize({ width: 1280, height: 800 }); // den bredd där glöden klipptes (designgranskningen 2026-12-20); mobilen har sin egen bredd
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -3556,22 +3555,6 @@ async function run(browser, vp) {
       if (box.y < 120) return `kortet börjar för högt (${Math.round(box.y)} px) för att mäta ovanför det`;
       if (skilda > 20) throw new Error(`${skilda} av ${antal} bildpunkter ovanför kortet (x ${x0}–${x1}, y ${y0}–${y1}) skiljer sig mellan "med kortet" och "utan kortet": globens canvas ritas inte hel`);
       return `${skilda} av ${antal} bildpunkter ovanför kortet skiljer`;
-=======
-      await fp.goto(`${BASE}?lang=sv`);
-      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      const m = await fp.evaluate(() => {
-        const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
-        return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
-      });
-      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
-      const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
-      const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
-      const c = kontrast(skrift, botten);
-      if (c < 4.5) throw new Error(`"${m.text}" (${m.color} mot ${m.fill} över ${m.card}) har kontrasten ${c.toFixed(2)}:1, under 4,5:1`);
-      return `"${m.text}": ${c.toFixed(1)}:1`;
->>>>>>> origin/main
     } finally { await fp.close(); }
   });
 
@@ -3585,31 +3568,6 @@ async function run(browser, vp) {
         await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await fp.route(u => isFont(u.href), r => r.abort());
       }
-      if (vp.width > 760) await fp.setViewportSize({ width: 1280, height: 800 }); // den bredd där glöden klipptes (designgranskningen 2026-12-20); mobilen har sin egen bredd
-      await fp.goto(`${BASE}?lang=sv`);
-      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      await fp.waitForTimeout(800);
-      const box = await fp.evaluate(() => { const r = document.getElementById('funfact').getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; });
-      const med = PNG.sync.read(await fp.screenshot());
-      await fp.addStyleTag({ content: '#funfact { visibility: hidden !important }' });
-      await fp.waitForTimeout(500);
-      const utan = PNG.sync.read(await fp.screenshot());
-      const sx = med.width / fp.viewportSize().width, sy = med.height / fp.viewportSize().height;
-      const x0 = Math.max(0, Math.floor(box.x * sx)), x1 = Math.min(med.width, Math.floor((box.r - 2) * sx));
-      const y0 = Math.max(0, Math.floor((box.y - 90) * sy)), y1 = Math.max(y0 + 1, Math.floor((box.y - 24) * sy));
-      let skilda = 0, antal = 0;
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-        const i = (y * med.width + x) * 4; antal++;
-        if (Math.abs(med.data[i] - utan.data[i]) > 6 || Math.abs(med.data[i + 1] - utan.data[i + 1]) > 6 || Math.abs(med.data[i + 2] - utan.data[i + 2]) > 6) skilda++;
-      }
-      if (box.y < 120) return `kortet börjar för högt (${Math.round(box.y)} px) för att mäta ovanför det`;
-      if (skilda > 20) throw new Error(`${skilda} av ${antal} bildpunkter ovanför kortet (x ${x0}–${x1}, y ${y0}–${y1}) skiljer sig mellan "med kortet" och "utan kortet": globens canvas ritas inte hel`);
-      return `${skilda} av ${antal} bildpunkter ovanför kortet skiljer`;
-    } finally { await fp.close(); }
-  });
-
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
