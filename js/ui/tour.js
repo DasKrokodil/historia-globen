@@ -306,11 +306,21 @@ export class TourPlayer {
    * Startar turen med id, vid steget stepId om det finns (en länk med t och s, #736), annars vid första steget.
    * Besökarens lager, fokus och kamera sparas, så att Avsluta kan återställa dem. Ger false för en okänd tur.
    */
-  start(id, opener = null, stepId = null, confirmed = false) {
+  start(id, opener = null, stepId = null, confirmed = false, warned = false) {
     const tour = this.tours.find(x => x.id === id);
     if (!tour) return false;
     const { app } = this;
     if (app.store?.state?.domain === 'geologic') return false; // turerna hör till människans år (#3779)
+    // Förvarning (#4183): en tur med contentWarning frågar först (Fortsätt börjar turen, Tillbaka börjar ingen). Ger true: turen är på väg, inte avvisad,
+    // så att en länk eller lektionsstart inte tolkar frågan som en trasig tur. Tillbaka lämnar en lektion som redan hunnit börja.
+    if (tour.contentWarning && !warned && app.contentWarning?.needs(tour.contentWarning)) {
+      app.contentWarning.ask(tour.contentWarning, {
+        opener,
+        onContinue: () => this.start(id, opener, stepId, confirmed, true),
+        onBack: () => { if (app.lesson?.active && !this.tour) app.lesson.leave(); },
+      });
+      return true;
+    }
     // En resa börjar inte tyst över en jakt eller lektion som pågår (#2625): två val, Avsluta det du gör och börja resan eller Tillbaka (Stäng)
     if (tour.group === 'resa' && !confirmed && (app.hunt?.active || app.lesson?.active) && app.linkNotice) {
       app.linkNotice.showText(ui('tour.trip.confirm'), {

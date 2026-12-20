@@ -6,6 +6,7 @@
 //   war     valfritt: kriget (händelse-id) som turen berättar om; krigets första kort får då "Följ berättelsen" (#247)
 //   empire  valfritt: riket (grupp-id i data/empires/index.json) vars fall turen följer; rikets faktaruta får då en knapp (#499)
 //   group   valfritt: gruppen i Turer-menyn (#1573): kallkritik, krig, tid eller fall. Saknas fältet följer gruppen av war (krig) och empire (fall)
+//   contentWarning  valfritt (#4183): nyckel till en förvarning (warning.<nyckel> i data/ui/<språk>.json) som visas med Fortsätt och Tillbaka innan turen börjar
 //   lesson  valfritt: lärarfält för en lektionstur (skolpiloten, #737):
 //           { grades, minutes, curriculum: [{ text, sources }], prerequisites?, teacher, exitTicket }
 //           grades     årskurs: F-3, 4-6, 7-9 eller gy
@@ -96,6 +97,7 @@ export function tourProblems(tour, known = {}) {
   if (tour.war != null && (typeof tour.war !== 'string' || (known.events && !known.events.has(tour.war)))) say(`kriget ${tour.war} finns inte.`);
   if (tour.empire != null && (typeof tour.empire !== 'string' || (known.empires && !known.empires.has(tour.empire)))) say(`riket ${tour.empire} finns inte.`);
   if (tour.group != null && !TOUR_GROUPS.includes(tour.group)) say(`okänd grupp ${tour.group} (${TOUR_GROUPS.join(', ')}).`);
+  if (tour.contentWarning != null && !/^[a-z0-9-]+$/.test(String(tour.contentWarning))) say('contentWarning ska vara en nyckel av gemener, siffror och bindestreck.');
   if (tour.lesson != null) lessonProblems(tour.lesson, known, tour).forEach(say);
   if (tour.takeaways != null) takeawayProblems(tour, known).forEach(say);
   if (!Array.isArray(tour.steps) || !tour.steps.length) { say('har inga steg.'); return out; }

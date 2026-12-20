@@ -5248,6 +5248,142 @@ async function run(browser, vp) {
     return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
   });
 
+  // #4183: tema och tur om Förintelsen har en förvarning med Fortsätt och Tillbaka (fältet contentWarning). Eget sammanhang: sessionStorage
+  // minns att förvarningen är sedd, så varje delmoment får en egen sida.
+  await check('Förvarning före Förintelsen: tur, tema och djuplänk, Tillbaka, Fortsätt och Escape (#4183)', async () => {
+    const wctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    const errs = [];
+    const fresh = async hash => {
+      const wp = await wctx.newPage();
+      wp.on('pageerror', e => errs.push(e.message));
+      wp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errs.push(m.text()); });
+      await wp.addInitScript(stubbaTurnstile);
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await wp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await wp.route(u => isFont(u.href), r => r.abort());
+      }
+      await wp.goto(`${BASE}?ny=4183&lang=sv${hash}`);
+      await wp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      return wp;
+    };
+    const warnOpen = wp => wp.waitForSelector('#content-warning', { state: 'visible', timeout: T.step });
+    const warnShut = wp => wp.waitForSelector('#content-warning', { state: 'hidden', timeout: T.step });
+    const menu = async (wp, sel) => {
+      if (await wp.isHidden(sel) && await wp.isVisible('#more-toggle')) await wp.click('#more-toggle');
+      if (await wp.isHidden(sel) && await wp.isVisible('#btn-more')) await wp.click('#btn-more');
+      await wp.click(sel);
+    };
+    const tourOn = wp => wp.evaluate(() => !document.getElementById('tour-card').hidden);
+    const focusOn = wp => wp.evaluate(() => document.getElementById('app').classList.contains('focusing'));
+    try {
+      // 1. Turen ur Turer-menyn: förvarning, fokus på Tillbaka, texten, 44 px-knappar, ingen horisontell scroll
+      let wp = await fresh('#y=1940');
+      await menu(wp, '#btn-tour');
+      await wp.click('#tour-menu details.tour-row[data-tour="forintelsen"] > summary');
+      await wp.click('#tour-menu .tour-start-btn[data-tour="forintelsen"]');
+      await warnOpen(wp);
+      if (await tourOn(wp)) throw new Error('turen började före förvarningen');
+      const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+      if ((await wp.textContent('#content-warning-text')).trim() !== sv['warning.forintelsen']) throw new Error('förvarningen visar fel text');
+      if ((await wp.textContent('#content-warning-title')).trim() !== sv['warning.title']) throw new Error('förvarningen visar fel rubrik');
+      if (await wp.evaluate(() => document.activeElement?.id) !== 'content-warning-back') throw new Error('fokus ligger inte på Tillbaka');
+      for (const id of ['content-warning-continue', 'content-warning-back']) {
+        const b = await wp.locator(`#${id}`).boundingBox();
+        if (!b || b.height < 44 || b.width < 44) throw new Error(`${id} är ${b?.width} × ${b?.height} px, under 44 × 44`);
+      }
+      if (await wp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('förvarningen ger horisontell scroll');
+      await wp.keyboard.press('Tab');
+      if (await wp.evaluate(() => document.activeElement?.id) !== 'content-warning-continue') throw new Error('Tab stannar inte i dialogen');
+      await wp.keyboard.press('Tab');
+      if (await wp.evaluate(() => document.activeElement?.id) !== 'content-warning-back') throw new Error('Tab går inte runt i dialogen');
+      await wp.screenshot({ path: path.join(OUT, `${vp.name}-forvarning-forintelsen.png`) });
+      // Tillbaka: ingen tur
+      await wp.click('#content-warning-back');
+      await warnShut(wp);
+      if (await tourOn(wp)) throw new Error('turen började trots Tillbaka');
+      // Escape är Tillbaka, och fokus går till knappen som började (Starta turen i menyn är då stängd: ett synligt element ska ha fokus)
+      await menu(wp, '#btn-tour');
+      await wp.click('#tour-menu details.tour-row[data-tour="forintelsen"] > summary');
+      await wp.click('#tour-menu .tour-start-btn[data-tour="forintelsen"]');
+      await warnOpen(wp);
+      await wp.keyboard.press('Escape');
+      await warnShut(wp);
+      if (await tourOn(wp)) throw new Error('turen började trots Escape');
+      if (!(await wp.evaluate(() => document.activeElement?.offsetParent !== null))) throw new Error('fokus hamnade på en dold knapp efter Escape');
+      // Fortsätt: turen startar, och förvarningen visas inte igen under besöket
+      await menu(wp, '#btn-tour');
+      await wp.click('#tour-menu details.tour-row[data-tour="forintelsen"] > summary');
+      await wp.click('#tour-menu .tour-start-btn[data-tour="forintelsen"]');
+      await warnOpen(wp);
+      await wp.click('#content-warning-continue');
+      await warnShut(wp);
+      await wp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (!(await tourOn(wp))) throw new Error('turen började inte efter Fortsätt');
+      await wp.evaluate(() => document.getElementById('tour-end').click());
+      await wp.waitForFunction(() => document.getElementById('tour-card').hidden, null, { timeout: T.step });
+      await menu(wp, '#btn-tour');
+      await wp.click('#tour-menu details.tour-row[data-tour="forintelsen"] > summary');
+      await wp.click('#tour-menu .tour-start-btn[data-tour="forintelsen"]');
+      await wp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (await wp.isVisible('#content-warning')) throw new Error('förvarningen visas igen i samma besök');
+      // En annan tur har ingen förvarning
+      await wp.evaluate(() => document.getElementById('tour-end').click());
+      await wp.close();
+
+      // 2. Temat ur Teman-menyn: förvarning, Tillbaka börjar inget, Fortsätt börjar temat; ett annat tema frågar inte
+      wp = await fresh('#y=1940');
+      await menu(wp, '#btn-themes');
+      await wp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await wp.click('#theme-list [data-key="theme:forintelsen"]');
+      await warnOpen(wp);
+      if (await focusOn(wp)) throw new Error('temat började före förvarningen');
+      await wp.click('#content-warning-back');
+      await warnShut(wp);
+      if (await focusOn(wp)) throw new Error('temat började trots Tillbaka');
+      await menu(wp, '#btn-themes');
+      await wp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await wp.click('#theme-list [data-key="theme:forintelsen"]');
+      await warnOpen(wp);
+      await wp.click('#content-warning-continue');
+      await warnShut(wp);
+      await wp.waitForFunction(() => document.getElementById('app').classList.contains('focusing'), null, { timeout: T.step });
+      await wp.close();
+
+      // 3. Djuplänkarna: länken till turen och länken till temat visar förvarningen; Fortsätt börjar, och Tillbaka lämnar en vanlig vy
+      wp = await fresh('#t=forintelsen');
+      await warnOpen(wp);
+      if (await tourOn(wp)) throw new Error('länken till turen började före förvarningen');
+      await wp.click('#content-warning-continue');
+      await wp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      await wp.close();
+      wp = await fresh('#y=1942&f=theme:forintelsen');
+      await warnOpen(wp);
+      if (await focusOn(wp)) throw new Error('länken till temat började före förvarningen');
+      await wp.keyboard.press('Escape');
+      await warnShut(wp);
+      if (await focusOn(wp)) throw new Error('länken till temat började trots Escape');
+      if (await wp.isVisible('#link-notice:not([hidden])')) throw new Error('Tillbaka gav beskedet om en trasig länk');
+      await wp.close();
+      wp = await fresh('#y=1942&f=theme:forintelsen');
+      await warnOpen(wp);
+      await wp.click('#content-warning-continue');
+      await wp.waitForFunction(() => document.getElementById('app').classList.contains('focusing'), null, { timeout: T.step });
+      await wp.close();
+
+      // 4. Ett tema utan fältet frågar inte
+      wp = await fresh('#y=1500');
+      await menu(wp, '#btn-themes');
+      await wp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await wp.click('#theme-list [data-key="theme:teknik"]');
+      await wp.waitForFunction(() => document.getElementById('app').classList.contains('focusing'), null, { timeout: T.step });
+      if (await wp.isVisible('#content-warning')) throw new Error('ett tema utan förvarning visade en förvarning');
+      await wp.close();
+    } finally { await wctx.close(); }
+    if (errs.length) throw new Error(errs.join('; '));
+    return 'tur ur menyn och länk, tema ur menyn och länk: förvarning med Fortsätt och Tillbaka, Escape är Tillbaka, fokus in och tillbaka, en gång per besök';
+  });
+
   // #3649: raden Dagens citat har ett × som minns valet (localStorage), och döljs medan ett tema följs. Kortet under Mer finns kvar.
   // Eget sammanhang, så att det sparade valet inte läcker till andra kontroller.
   await check('Dagens citat: × minns valet, och raden döljs medan ett tema följs (#3649)', async () => {

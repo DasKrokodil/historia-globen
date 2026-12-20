@@ -1351,6 +1351,11 @@ body {
 .intro-choice { min-height: 42px; padding: 9px 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--night); color: var(--parchment); font: 600 13px/1.25 var(--f-body); cursor: pointer; text-align: left; }
 .intro-choice:hover { border-color: var(--brass); }
 .intro-choice.primary { border-color: var(--brass); background: var(--brass); color: var(--night); }
+/* Förvarning före känsligt innehåll (#4183): två knappar, minst 44 px höga (WCAG 2.5.8), Tillbaka som ram utan fyllning */
+.content-warning-box .intro-actions { justify-content: flex-start; flex-wrap: wrap; }
+.content-warning-box .focus-action { min-height: 46px; min-width: 46px; padding: 10px 18px; font-size: 13px; }
+.content-warning-box .content-warning-back { color: var(--parchment); background: transparent; border-color: var(--brass); }
+.content-warning-box .content-warning-back:hover { background: rgba(255, 255, 255, .08); }
 .intro-choice:focus-visible, .intro-actions button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 /* Samtidighetsjakten (#741): rutan under knapparna (som Hjälp) och knappen i faktarutan */
 .hunt-card { z-index: var(--z-kort); }
