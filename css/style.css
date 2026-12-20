@@ -11,6 +11,8 @@
   --parchment: #ecdfc2;    /* text, som pergament */
   --parchment-dim: #a9a08c;/* sekundär text */
   --brass: #d6b06a;        /* accent: mässing */
+  --qr-dark: #000;         /* QR-kodens mörka moduler (#4185): svart på vitt oavsett tema, annars går koden inte att skanna */
+  --qr-light: #fff;        /* QR-kodens botten och tysta zon */
   --brass-deep: #9c7a3c;
   --focus-ring: #4a2f10;   /* fokusring på ljusa ytor (pergamentkortet Visste du?, faktarutans ljusa ramar), #4212: mörkbrun, 9,3:1 mot --parchment och minst 7,7:1 mot de ljusa kortens bakgrunder; mörka ytor behåller mässingen (--brass, --brass-light) */
   --brass-light: color-mix(in srgb, var(--brass) 70%, #fff); /* ljusare mässing (#e2c897): fokusring, rubrik på epokgrupperna och hovring på fokusknappen (#1471). 11,6:1 mot --night, 10,6:1 mot --night-2 */
@@ -1071,7 +1073,7 @@ body {
 .ff-sep { opacity: .6; }
 .ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
   min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
-  font: 500 12px/1 var(--f-body); color: #7a5a1f;
+  font: 500 12px/1 var(--f-body); color: var(--vellum-ink); /* 4,2:1 med --ff-ink-soft på knappens bakgrund (#4214); --vellum-ink är cirka 10:1 */
   background: rgba(34,25,12,.07); border: 1px solid rgba(34,25,12,.18);
   cursor: pointer;
 }
@@ -1496,6 +1498,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   /* Lärarens knapp (#885): titeln får en egen rad och knapparna en rad under, som förklaringen ovan */
   .app.lesson-teacher .lesson-band { flex-wrap: wrap; justify-content: flex-end; }
   .app.lesson-teacher .lesson-band-title { flex: 1 1 100%; }
+  #lesson-qr { display: none; } /* QR-knappen (#4185) ryms inte i bandets två rader i smal skärm; koden nås där via Dela, som visar knappen Visa QR-kod i rutan */
   .app.lesson-teacher .masthead { top: calc(env(safe-area-inset-top, 0px) + 92px); }
   .app.lesson-teacher .top-actions { top: calc(env(safe-area-inset-top, 0px) + 96px); }
 }
@@ -2219,6 +2222,30 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail .moment-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .detail .moment-btn[aria-disabled="true"] { opacity: 0.7; cursor: default; }
 .moment-btn-icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brass); background: radial-gradient(circle, var(--brass) 0 2px, transparent 3px); flex: none; }
+/* QR-kod och länk i lektionsläget (#4185, js/ui/qr-sheet.js): ett ark som Om källorna. Koden är svart på vitt med tyst zon (--qr-dark, --qr-light) och
+   så stor som skärmen tillåter, så att den syns på en projektor. I bred skärm står koden till vänster och texten till höger, i smal skärm under varandra. */
+.qr-sheet:not([hidden]) { animation: moon-fade .28s ease-out; }
+.qr-inner { width: min(1000px, 100%); }
+.qr-head h2 { outline: none; }
+.qr-head h2:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; border-radius: 2px; }
+.qr-body { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.sheet-body .qr-lead { margin: 0; color: var(--parchment); font-size: 1.1rem; line-height: 1.4; }
+.qr-code { width: min(100%, 520px, calc(100dvh - 300px)); min-width: 220px; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.qr-code[hidden] { display: none; }
+.qr-svg { display: block; width: 100%; height: 100%; }
+.qr-bg { fill: var(--qr-light); }
+.qr-fg { fill: var(--qr-dark); }
+.sheet-body .qr-note { margin: 0; color: var(--parchment-dim); font-size: .95rem; }
+.sheet-body .qr-url { margin: 0; color: var(--parchment); font: 500 15px/1.45 var(--f-mono); overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 760px) { .qr-head .chip-btn { min-height: 44px; min-width: 44px; } } /* Stäng når 44 px tryckyta på mobil */
+@media (min-width: 761px) {
+  .qr-body { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "code lead" "code note" "code url"; align-content: center; align-items: start; column-gap: 28px; text-align: left; }
+  .qr-body > .qr-code { grid-area: code; width: min(520px, calc(100dvh - 190px)); min-width: 0; align-self: center; }
+  .qr-body > .qr-code[hidden] { display: none; }
+  .qr-body > .qr-lead { grid-area: lead; font-size: 1.35rem; }
+  .qr-body > .qr-note { grid-area: note; font-size: 1.05rem; }
+  .qr-body > .qr-url { grid-area: url; font-size: 18px; }
+}
 /* Dialogen (js/ui/moon.js): ett ark som Om källorna, med bandet överst och Tillbaka till jorden underst. Ingen flygning eller zoom
    mellan kloten, bara en kort toning, som stängs av vid prefers-reduced-motion och Lugn rörelse (.calm). */
 .moon-sheet:not([hidden]) { animation: moon-fade .28s ease-out; }
@@ -2476,7 +2503,7 @@ details.used-by summary:hover { color: var(--parchment); }
   /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
   .app:has(.flat-view:not([hidden])) .link-notice { left: var(--gut); transform: none; max-width: calc(100vw - var(--gut) - var(--gut-r) - 78px); }
 }
-.link-notice-text { margin: 0; flex: 1 1 auto; }
+.link-notice-text { margin: 0; flex: 1 1 auto; white-space: pre-line; overflow-wrap: anywhere; } /* pre-line: Dela visar länken på en egen rad (#4185) */
 .link-notice-card .link-btn { flex: none; min-height: 32px; font: inherit; white-space: nowrap; }
 @media (max-width: 760px) { .link-notice-card .link-btn { min-height: 44px; } }
 /* Fokusåtgärden samlar uppspelningen i samma rad, så tidsraden inte visar två primära knappar. */
