@@ -609,6 +609,8 @@ Små kostnader, varje punkt kan bli ett eget issue:
 
 ## D. Beslut åt DasKrokodil (tio stycken)
 
+**DasKrokodil sa ja till alla tio 2026-12-20.** Issues #4177–#4186. Se [beslutsfilen](../beslut/2026-12-20-anvandargranskning-tio-beslut.md).
+
 1. **Samtidigt vid första trycket.** Fråga: ska ett tryck på Samtidigt slå på Händelser direkt? Startvyn ändras inte. **Rekommendation: ja.** Kärnfunktionen är tom för 12 av 19 personor. Gäller S-01.
 2. **Dagens citat på startsidan.** Fråga: ska citatet börja hopfällt som en rad? **Rekommendation: ja.** Det stör 11 personor och skymmer globen på iPad. Gäller S-02.
 3. **Visste du? på iPad.** Fråga: ska kortet börja hopfällt även på iPad, som på mobil? **Rekommendation: ja.** Gäller S-16.
