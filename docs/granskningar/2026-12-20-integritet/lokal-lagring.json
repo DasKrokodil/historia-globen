@@ -1,0 +1,61 @@
+{
+ "storage": {
+  "local": {
+   "hg-ff-min": "0"
+  },
+  "session": {},
+  "cookie": "",
+  "href": "http://localhost:8301/#y=1939&c=34,-50,1&l=areas,events,funfacts,moments&g=oversikt"
+ },
+ "cookies": [],
+ "serviceWorkers": 0,
+ "indexedDB": [],
+ "caches": [],
+ "ownReqs": [
+  {
+   "url": "http://localhost:8301/",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/swords.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/css/style.css",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/treaty.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/star.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/cross.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/aquila.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/img/icons/hammer-sickle.svg",
+   "status": 200,
+   "setCookie": null
+  },
+  {
+   "url": "http://localhost:8301/js/main.js",
+   "status": 200,
+   "setCookie": null
+  }
+ ]
+}
