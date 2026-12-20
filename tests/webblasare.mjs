@@ -397,7 +397,9 @@ async function run(browser, vp) {
   const hidden = sel => page.waitForSelector(sel, { state: 'hidden', timeout: T.step });
   // Samtidigt har en flik per världsdel, ett ihopfällt filter och högst sex rader per avsnitt (#1782). Hjälparna gör som en besökare:
   // öppnar filtret, och väljer fliken och fäller ut "Visa N till" tills raden syns.
-  const openPanelFilters = async pg => { if ((await pg.getAttribute('#panel-filter-toggle', 'aria-expanded')) !== 'true') await pg.click('#panel-filter-toggle'); };
+  // I mobil öppnas Samtidigt som ett kompakt ark utan kategorifilter (#4202): handtaget gör det stort, som en besökare som vill filtrera
+  const bigPanel = async pg => { if (await pg.locator('#panel-handle').isVisible() && await pg.locator('#panel[data-size="compact"]').count()) await pg.click('#panel-handle'); };
+  const openPanelFilters = async pg => { await bigPanel(pg); if ((await pg.getAttribute('#panel-filter-toggle', 'aria-expanded')) !== 'true') await pg.click('#panel-filter-toggle'); };
   const panelEvent = async (pg, { id, text }) => {
     const row = id ? pg.locator(`#event-list .event-btn[data-id="${id}"]`).first() : pg.locator('#event-list .event-btn', { hasText: text }).first();
     if (await row.isVisible()) return row;
@@ -2033,6 +2035,105 @@ async function run(browser, vp) {
         // 4. Förklaringen av flikarnas siffror står direkt efter flikarna, inte uppe i rubriken
         if (!efter.noteAfterTabs) throw new Error(`${bredd}: förklaringsraden ligger inte direkt efter flikarna`);
         rapport.push(`${size.width} px: ${efter.items} rader efter ett tryck`);
+      } finally { await fresh.close(); }
+    }
+    return rapport.join('; ');
+  });
+
+  // #4202 (beslut 1 i designgranskningen 2026-12-20, ID-01, ID-02, ID-09, MD-05, MD-11, MD-16, TG-13): Samtidigt är en växel (Händelser) och en lista (Samtidigt).
+  // Händelser tänder och släcker markörerna, är fylld med aria-pressed när den är på, och "av" går att nå igen. Listan öppnas för sig, i mobil som ett kompakt ark
+  // (cirka 22 dvh) som handtaget byter till stort, på iPad stående slutar den ovanför stegknapparna, och förvalet "I bild" i flikarna är en tunn ram, inte en fylld knapp.
+  // Startvalet från 2026-12-10 är orört: Händelser är av vid första besöket. Egen sida per storlek.
+  await check('Samtidigt-panelen: Händelser är en växel, listan öppnas för sig och är ett kompakt ark i mobil, I bild är en ram (#4202)', async () => {
+    const smal = page.viewportSize().width <= 760;
+    const sizes = smal ? [{ width: 400, height: 800 }, { width: 375, height: 667 }] : [{ width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 820, height: 1180 }];
+    const rapport = [];
+    for (const size of sizes) {
+      const fresh = await context.newPage();
+      const bredd = `${size.width} px`;
+      const nu = () => fresh.evaluate(() => {
+        const b = document.getElementById('btn-events'), p = document.getElementById('panel'), c = document.getElementById('panel-count');
+        const layer = document.querySelector('#layer-menu input[data-layer="events"]');
+        return { pressed: b.getAttribute('aria-pressed'), name: b.getAttribute('aria-label'), badge: c.textContent.trim(), layer: layer ? layer.checked : null,
+          open: p.classList.contains('open'), expanded: document.getElementById('btn-panel').getAttribute('aria-expanded'), size: p.dataset.size ?? null,
+          h: p.classList.contains('open') ? p.getBoundingClientRect().height : 0 };
+      });
+      try {
+        await fresh.setViewportSize(size);
+        await fresh.goto(BASE);
+        await fresh.evaluate(() => { try { localStorage.removeItem('hg-vy'); localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
+        await fresh.reload();
+        await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        // 1. Startvalet: Händelser är av, knappen är inte fylld, och panelen är stängd
+        const start = await nu();
+        if (start.pressed !== 'false' || start.badge !== 'av' || start.open || start.expanded !== 'false') throw new Error(`${bredd}: starten ändrades: ${JSON.stringify(start)}`);
+        if (!/^Händelser /.test(start.name ?? '')) throw new Error(`${bredd}: knappens namn börjar inte med ordet: "${start.name}"`);
+        // 2. Ett tryck på Händelser tänder markörerna utan att öppna listan, och är fylld med aria-pressed
+        await fresh.click('#btn-events');
+        await fresh.waitForFunction(() => document.getElementById('btn-events').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+        const på = await nu();
+        if (på.open || på.layer !== true || !/^\d+$/.test(på.badge)) throw new Error(`${bredd}: efter ett tryck på Händelser: ${JSON.stringify(på)}`);
+        const fyllning = await fresh.evaluate(() => ({ på: getComputedStyle(document.getElementById('btn-events')).backgroundColor, ur: getComputedStyle(document.getElementById('btn-panel')).backgroundColor }));
+        if (fyllning.på === 'rgba(0, 0, 0, 0)' || fyllning.på === fyllning.ur) throw new Error(`${bredd}: Händelser är inte fylld när den är på (${JSON.stringify(fyllning)})`);
+        // 3. Ett andra tryck släcker dem igen: "av" kommer tillbaka (ID-01)
+        await fresh.click('#btn-events');
+        await fresh.waitForFunction(() => document.getElementById('btn-events').getAttribute('aria-pressed') === 'false', null, { timeout: T.step });
+        const av = await nu();
+        if (av.layer !== false || av.badge !== 'av') throw new Error(`${bredd}: efter två tryck är lagret inte av: ${JSON.stringify(av)}`);
+        // 4. Samtidigt öppnar listan; är Händelser av tänds de så att listan inte är tom (#4177), och knappen Händelser står då på
+        await fresh.click('#btn-panel');
+        await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        const öppen = await nu();
+        if (öppen.pressed !== 'true' || öppen.expanded !== 'true') throw new Error(`${bredd}: efter att listan öppnats: ${JSON.stringify(öppen)}`);
+        // 5. Händelser kan släckas medan listan är öppen: listan stannar öppen och säger att lagret är av
+        await fresh.click('#btn-events');
+        await fresh.waitForSelector('#event-list .panel-off-help', { state: 'attached', timeout: T.step });
+        if (!(await nu()).open) throw new Error(`${bredd}: listan stängdes av Händelser`);
+        await fresh.click('#btn-events');
+        await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        // 6. Förvalet "I bild" är en ram utan fyllning; en flik som besökaren väljer är fylld med bock
+        const flik = await fresh.evaluate(() => {
+          const a = document.querySelector('#panel .panel-tab.is-auto'), cs = e => getComputedStyle(e);
+          const brass = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();
+          return a ? { bg: cs(a).backgroundColor, border: cs(a).borderTopWidth, note: a.querySelector('.tab-note')?.textContent ?? '', brass } : null;
+        });
+        if (!flik) throw new Error(`${bredd}: ingen flik har förvalet I bild`);
+        if (flik.bg !== 'rgba(0, 0, 0, 0)' || !flik.note || parseFloat(flik.border) < 1) throw new Error(`${bredd}: I bild är inte en ram utan fyllning: ${JSON.stringify(flik)}`);
+        // 7. Mobil: kompakt först, handtaget byter till stort och tillbaka. Annars: panelen slutar ovanför stegknapparna
+        if (size.width <= 760) {
+          if (!(await fresh.isVisible('#panel-handle'))) {
+            // handtaget syns bara i smal skärm
+            throw new Error(`${bredd}: handtaget syns inte`);
+          }
+          const kompakt = await nu();
+          if (kompakt.size !== 'compact' || kompakt.h > Math.max(168, size.height * 0.22) + 4) throw new Error(`${bredd}: arket är inte kompakt: ${JSON.stringify(kompakt)}`);
+          await fresh.click('#panel-handle');
+          await fresh.waitForFunction(() => document.getElementById('panel').dataset.size === 'full', null, { timeout: T.step });
+          const stor = await nu();
+          if (stor.h <= kompakt.h + 60 || stor.h > size.height * 0.6 + 4) throw new Error(`${bredd}: det stora läget har höjden ${stor.h} (kompakt ${kompakt.h})`);
+          if ((await fresh.getAttribute('#panel-handle', 'aria-expanded')) !== 'true') throw new Error(`${bredd}: handtaget säger inte att arket är stort`);
+          await fresh.focus('#panel-handle'); await fresh.keyboard.press('ArrowDown');
+          await fresh.waitForFunction(() => document.getElementById('panel').dataset.size === 'compact', null, { timeout: T.step });
+          // Stänger och öppnar man igen börjar arket kompakt
+          await fresh.click('#panel-handle'); await fresh.click('#panel-close');
+          await fresh.click('#btn-panel');
+          await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+          if ((await nu()).size !== 'compact') throw new Error(`${bredd}: arket öppnades inte kompakt`);
+          // Ingen sidscroll
+          if (await fresh.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error(`${bredd}: horisontell scroll`);
+        } else {
+          if (await fresh.isVisible('#panel-handle')) throw new Error(`${bredd}: handtaget syns i bred skärm`);
+          const rum = await fresh.evaluate(() => ({ botten: document.getElementById('panel').getBoundingClientRect().bottom, steg: document.querySelector('.controls').getBoundingClientRect().top }));
+          if (rum.botten > rum.steg) throw new Error(`${bredd}: panelen (slutar vid ${rum.botten.toFixed(0)}) täcker stegknapparna (börjar vid ${rum.steg.toFixed(0)})`);
+        }
+        // 8. Besökarens eget val fyller fliken och sätter en bock
+        const andra = fresh.locator('#panel-tabs .panel-tab:not(.is-auto)').first();
+        await andra.scrollIntoViewIfNeeded();
+        await andra.click();
+        const vald = await fresh.evaluate(() => { const t = document.querySelector('#panel-tabs [aria-selected="true"]'); return { auto: t.classList.contains('is-auto'), bg: getComputedStyle(t).backgroundColor, bock: getComputedStyle(t, '::before').content }; });
+        if (vald.auto || vald.bg === 'rgba(0, 0, 0, 0)' || !/✓/.test(vald.bock)) throw new Error(`${bredd}: en vald flik är inte fylld med bock: ${JSON.stringify(vald)}`);
+        rapport.push(`${size.width} px: av → på → av, listan för sig${size.width <= 760 ? ', kompakt ark och stort' : ', ovanför stegknapparna'}`);
       } finally { await fresh.close(); }
     }
     return rapport.join('; ');
@@ -6508,6 +6609,7 @@ async function run(browser, vp) {
       await lp.click('#btn-panel');
       await lp.waitForSelector('#panel.open .event-btn', { timeout: T.step });
       const lasFiltret = async () => { // fäll upp kategorierna så att chipsen syns, och slå av ett
+        await bigPanel(lp);
         if (await lp.locator('.panel-filter-toggle').count() && await lp.locator('.panel-filter-toggle').getAttribute('aria-expanded') !== 'true') await lp.click('.panel-filter-toggle');
         await lp.waitForSelector('#panel-filters .filter', { state: 'visible', timeout: T.step });
         await lp.locator('#panel-filters .filter').nth(2).click({ force: true });
@@ -15191,7 +15293,8 @@ async function run(browser, vp) {
       const button = page.locator('#panel-tag-all');
       if ((await button.evaluate(el => el.tagName)) !== 'BUTTON' || (await button.textContent()).trim() !== 'Visa alla') throw new Error('Visa alla är ingen knapp med rätt text');
       if (!(await button.getAttribute('aria-label'))) throw new Error('knappen saknar tillgängligt namn');
-      // Raden ligger överst i rutan, ovanför kategorierna och listan, och ger ingen sidscroll
+      // Raden ligger överst i rutan, ovanför kategorierna och listan, och ger ingen sidscroll (i mobil är kategorierna dolda i det kompakta arket, #4202: gör det stort)
+      await bigPanel(page);
       const order = await page.evaluate(() => {
         const y = id => document.getElementById(id).getBoundingClientRect().top;
         return y('panel-tag-note') < y('panel-filter-toggle') && y('panel-filter-toggle') < y('event-list'); // chipsen är ihopfällda bakom filterknappen (#1782)
@@ -23823,7 +23926,10 @@ async function run(browser, vp) {
     // Årtalen under reglaget (.tick) är dolda medan engångstipset syns (första besöket), så tipset stängs först; de var 10,5 px i liggande telefon (#1713, omgång 3)
     { namn: 'start och tidsreglaget', hash: '#y=1325', gor: async p => { if (await p.isVisible('#year-tip-close')) await p.click('#year-tip-close'); await p.waitForTimeout(150); },
       mal: ['.top-actions .chip-btn:not([hidden])', '.timebar .step', '.timebar .play'], text: ['.timebar .tick'] },
-    { namn: 'Samtidigt-listan', hash: '#y=1325', gor: async p => { await p.click('#btn-panel'); await p.waitForSelector('#panel', { state: 'visible', timeout: T.step }); },
+    // I mobil öppnas Samtidigt som ett kompakt ark utan kategorifilter (#4202): först arket med flikarna, stängknappen och handtaget, sedan det stora läget med filtret
+    { namn: 'Samtidigt-listan, kompakt ark', hash: '#y=1325', gor: async p => { await p.click('#btn-panel'); await p.waitForSelector('#panel', { state: 'visible', timeout: T.step }); },
+      mal: ['#panel .panel-tab', '#panel-close'], valfri: ['#panel-handle'], text: [] }, // handtaget finns bara i smal skärm (≤ 760 px), inte i liggande telefon
+    { namn: 'Samtidigt-listan', hash: '#y=1325', gor: async p => { await p.click('#btn-panel'); await p.waitForSelector('#panel', { state: 'visible', timeout: T.step }); if (await p.locator('#panel-handle').isVisible()) await p.click('#panel-handle'); },
       mal: ['#panel .panel-tab', '#panel .panel-filter-toggle', '#panel-close'], text: [] },
     { namn: 'händelsekortet (Avignon)', hash: '#y=1325', gor: async p => { await p.click('#btn-panel'); await p.waitForSelector('#panel', { state: 'visible', timeout: T.step }); await p.click('#event-list .event-item >> nth=0'); await p.waitForSelector('#detail', { state: 'visible', timeout: T.step }); },
       mal: ['#detail .review-info', '#detail .report-btn', '#detail .unc-mark'], valfri: ['#detail .evidence-group li > a'], text: ['#detail .meta', '#detail .review-info', '#detail .report-btn', '#detail summary'] },

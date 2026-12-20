@@ -201,7 +201,7 @@ async function start() {
   };
   const panel = new Panel({
     root: $('panel'), list: $('event-list'), filters: $('filters'), chips: $('panel-filters'), detail: $('detail'),
-    sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'),
+    sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'), eventsToggle: $('btn-events'),
   }, data, { empireLegend: views?.empireLegend, uncertainty: views?.uncertainty, panel: views?.panel, tags: views?.tags });
   bindStatus($('screen-reader-status')); // statusraden för skärmläsare har en enda väg in (js/ui/status.js, #1419)
   const ff = new FunFacts({
@@ -211,7 +211,7 @@ async function start() {
   }, { funfacts: [...data.funfacts, ...warCards(data.events), ...perspectiveCards(data.perspektiv, data.byId)], byId: data.byId, srcById: data.srcById, styles: data.styles, surprise: $('ff-surprise') });
   // Smal skärm (#361): faktarutan som ark nedifrån med tre lägen, och mobilmenyn (#530): Samtidigt och Meny i raden överst
   const detailSheet = new Sheet($('detail'));
-  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), keep: $('btn-panel'), label: t(views?.menu?.label) });
+  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), keep: $('samtidigt-split'), label: t(views?.menu?.label) });
   const extraMenu = new ExtraMenu({ toggle: $('btn-more'), menu: $('extra-menu') });
   const sources = new SourcesDialog({ root: $('sources-dialog'), body: $('sources-body'), close: $('sources-close'), openBtn: $('btn-sources') }, data);
 
@@ -289,6 +289,11 @@ async function start() {
   panel.onEnableEvents = () => {
     layers.set('events', true);
     layers.onChange('events', true);
+  };
+  // Knappen Händelser bredvid Samtidigt tänder och släcker markörerna (#4202): samma lager som i Lager, så kryssrutan där följer med
+  panel.onToggleEvents = on => {
+    layers.set('events', on);
+    layers.onChange('events', on);
   };
   state.pause = layers.pause;
   store.setLayers(layers.on); store.setCalm(layers.calm);

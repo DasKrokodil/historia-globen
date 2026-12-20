@@ -128,8 +128,9 @@ test('knappen Teman står först under Utforska bland knapparna som blir kvar i 
   const html = read('index.html');
   const group = html.slice(html.indexOf('id="ag-explore"'), html.indexOf('<div class="extra-wrap">'));
   const ids = [...group.matchAll(/<button id="([^"]+)"/g)].map(m => m[1]);
-  // Samtidigt flyttas ut ur gruppen i smal skärm (js/ui/viewmenu.js), så Teman blir först kvar
-  assert.deepEqual(ids.slice(0, 3), ['btn-panel', 'btn-themes', 'btn-focus']);
+  // Samtidigt och Händelser flyttas ut ur gruppen i smal skärm (js/ui/viewmenu.js), så Teman blir först kvar
+  // Händelser (#4202) står bredvid Samtidigt och följer med det ut ur gruppen
+  assert.deepEqual(ids.slice(0, 4), ['btn-panel', 'btn-events', 'btn-themes', 'btn-focus']);
   assert.match(html, /id="theme-menu"[^>]*class="[^"]*layer-menu/);
   // Lägenas Escape (Platt vy, Fokus, regionvyn) ser menyn genom registret (surfaces.anyOpen(), #3495 ersatte listan OVERLAY_IDS): den måste ha isOpen
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'[^\n]*isOpen: \(\) => focusCtl\.themeMenu\.isOpen/);

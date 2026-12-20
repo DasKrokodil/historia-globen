@@ -7,7 +7,7 @@
 const narrow = matchMedia('(max-width: 760px)');
 
 export class ViewMenu {
-  /** toggle: knappen Meny. menu: panelen. keep: knappen som står kvar i sidhuvudet i smal skärm (Samtidigt). */
+  /** toggle: knappen Meny. menu: panelen. keep: det som står kvar i sidhuvudet i smal skärm (Samtidigt och Händelser, #4202). */
   constructor({ toggle, menu, keep, label }) {
     Object.assign(this, { toggle, menu, keep, root: toggle.closest('.top-actions') ?? toggle.parentElement });
     this.onOpen = () => {}; // fylls i av main.js: meddelar stängregistret att Meny öppnades (#3533)
@@ -28,7 +28,7 @@ export class ViewMenu {
     // När en panel (Lager, Fokus, Hjälp …) stängs går fokus tillbaka till sin knapp. Ligger knappen i den stängda
     // menyn syns den inte, och då får Meny fokus i stället (#530).
     for (const b of menu.querySelectorAll('button')) {
-      if (b === keep) continue;
+      if (b === keep || keep?.contains(b)) continue; // Samtidigt och Händelser står tillsammans (#4202)
       const own = b.focus.bind(b);
       b.focus = opts => (this.hidesButtons ? toggle.focus(opts) : own(opts));
     }
@@ -63,10 +63,10 @@ export class ViewMenu {
   /** Samtidigt står bredvid Meny i smal skärm och i gruppen Utforska i datorn. */
   place() {
     if (!this.keep) return;
-    const had = document.activeElement === this.keep;
+    const had = this.keep.contains(document.activeElement) ? document.activeElement : null; // en av knapparna i paret (#4202)
     if (narrow.matches) { if (this.keep.nextElementSibling !== this.toggle) this.toggle.before(this.keep); }
     else if (this.keep.parentElement !== this.home.parent) this.home.parent.insertBefore(this.keep, this.home.next);
-    if (had) this.keep.focus({ preventScroll: true });
+    if (had) had.focus({ preventScroll: true });
   }
 
   /** Sätter has-more-below när Meny är öppen, rullbar (smal skärm) och har mer innehåll under den synliga delen. */
