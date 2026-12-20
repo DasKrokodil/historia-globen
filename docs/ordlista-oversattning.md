@@ -227,6 +227,8 @@ Titel och epitet skrivs med liten bokstav i löpande text (`el rey Luis XIV`, `l
 | Southern Song | dinastía Song meridional | Song du Sud | – (fr rättat i sprak-fr-granskningen, #2002) |
 | Vakataka empire | Dinastía Vakataka | – | – (accent rättad i sprak-es-granskningen, #2002) |
 | Italian Somaliland | Somalia italiana | – | – (versalregeln, avsnitt 3, #2002) |
+| Oyo Empire | Imperio de Oyo (inte *Imperio oyo*) | Empire d’Oyo | es rättat i #1715 |
+| Wadai Empire | Imperio de Uadai (inte *Imperio uadai*) | Royaume du Ouaddaï | es rättat i #1715 |
 | Egypt under the Muhammad Ali dynasty | Egipto bajo la dinastía de Mehmet Alí | Égypte sous la dynastie de Méhémet Ali | fr 2026-11-20: fr.wikipedia "Dynastie de Méhémet Ali" (sprak-fr, #2002); inte "Alaouites", som förväxlas med Marockos och Syriens alawiter |
 | Nazi Germany (Nazityskland) | Alemania nazi | Allemagne nazie | 2026-11-20: DasKrokodils beslut i #2007: det neutrala namnet, inte regimens egen beteckning *Troisième Reich*. es Wikidata Q7318 (etiketten); fr fr.wikipedia "Troisième Reich" (inledningen: "ou l'Allemagne nazie") (#2007) |
 | Srivijaya (Shrivijaya) | Srivijaya | Sriwijaya | 2026-11-20: Wikidata Q234197 (etiketterna), fr.wikipedia "Sriwijaya" (#2007, oförändrat) |
@@ -1005,7 +1007,7 @@ Rättat 2026-11-14 efter [expertgranskningen före v6.3.0](granskningar/2026-11-
 | Svenska | Engelska | Tyska | Spanska | Franska |
 |---|---|---|---|---|
 | söva (före en operation) | *anaesthetise* (inte *put to sleep*, som också betyder avliva) | – | – | – |
-| Källorna skiljer sig | The sources differ | – | *Las fuentes difieren* (inte *Las fuentes no coinciden*) | *Les sources divergent* (13.4) |
+| Källorna skiljer sig (rubrik) | The sources differ | *Die Quellen weichen voneinander ab* (enhetlig rubrik sedan #1715; inte *unterscheiden sich* eller *weichen ab*) | *Las fuentes difieren* (inte *Las fuentes no coinciden* eller *discrepan*) | *Les sources divergent* (13.4) |
 | Om tiden (rubrik i en anteckning om datering) | About the time | *Zur Datierung* (inte *Zur Zeit*, som betyder "för närvarande") | – | – |
 | folkvandringstiden, folkvandringen | – | *Völkerwanderung* | – | – |
 | lager (i Lager-menyn och teckenförklaringen) | layer | Ebene | capa | *calque* överallt (inte *couche*; *couche* får stå om jordlager i händelsetexter) |
