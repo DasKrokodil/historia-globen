@@ -1,0 +1,260 @@
+/* PROTOTYP: Berättelsen först (stora grepp 2026-12-20). Foajén, biografen och bryggan.
+   Samma palett som resten av sidan (natt, pergament, mässing); bara nya mått och en typskala för berättelsen. */
+:root {
+  --bio-cap: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);  /* berättelsens brödtext */
+  --bio-title: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);    /* scenens rubrik */
+  --bio-year: clamp(3rem, 2rem + 5vw, 6.5rem);           /* det stora årtalet */
+  --bio-veil: linear-gradient(180deg, rgba(8,13,19,0) 0%, rgba(8,13,19,.82) 38%, rgba(8,13,19,.96) 100%);
+}
+
+/* ---------- Hem-knappen i sidhuvudet ---------- */
+.bio-home {
+  display: inline-flex; align-items: center; gap: .4em; margin: 4px 0 6px;
+  font: 500 .85rem/1 'Instrument Sans', sans-serif; color: var(--brass); background: transparent;
+  border: 1px solid var(--brass-deep); border-radius: 999px; padding: .45em .9em; min-height: 36px; cursor: pointer;
+}
+.bio-home:hover { background: rgba(214,176,106,.12); }
+/* PROTOTYP, mobil: Dagens citat lämnar toppen (S-02, GD-05) och Berättelser tar platsen */
+@media (max-width: 640px) { .app #quote-strip { display: none !important; } .masthead .bio-home { min-height: 40px; margin-top: 6px; } }
+
+/* ---------- Läget: under foajén och berättelsen syns bara globen ---------- */
+.app.bio-foyer-on > :not(.globe-canvas):not(#labels):not(#bio-foyer):not(#loading),
+.app.bio-on > :not(.globe-canvas):not(#labels):not(#bio-player):not(#loading):not(#screen-reader-status) {
+  visibility: hidden !important; pointer-events: none !important;
+}
+.app.bio-foyer-on #labels { opacity: .0; }
+.app.bio-on #labels { opacity: .9; }
+
+/* ---------- Foajén ---------- */
+.bio-foyer {
+  position: fixed; inset: 0; z-index: 60; overflow-y: auto; overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 42%, rgba(11,18,25,0) 0%, rgba(11,18,25,.35) 55%, rgba(11,18,25,.92) 100%),
+    linear-gradient(90deg, rgba(11,18,25,.95) 0%, rgba(11,18,25,.7) 42%, rgba(11,18,25,.1) 72%, rgba(11,18,25,.3) 100%);
+  color: var(--parchment);
+}
+.bio-foyer-inner { max-width: 1180px; padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 56px) 48px; box-sizing: border-box; }
+.bio-brand { font: 400 clamp(2.2rem, 1.6rem + 3vw, 4.2rem)/1 'IM Fell English', serif; margin: 0; letter-spacing: .01em; }
+.bio-tagline { font: 400 clamp(1.05rem, 1rem + .5vw, 1.4rem)/1.35 'Instrument Sans', sans-serif; color: var(--parchment-dim); margin: .4em 0 0; max-width: 26em; }
+.bio-kicker { font: 500 .78rem/1.2 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0 0 .5em; }
+
+.bio-hero {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center;
+  margin: 28px 0 8px; max-width: 760px; padding: 16px; border-radius: 14px;
+  background: rgba(18,28,38,.78); border: 1px solid var(--line); backdrop-filter: blur(6px);
+}
+.bio-hero-art { aspect-ratio: 4/3; }
+.bio-hero-title { font: 400 clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem)/1.05 'IM Fell English', serif; margin: 0 0 .3em; }
+.bio-hero-teaser { font: 400 1.05rem/1.5 'Instrument Sans', sans-serif; margin: 0 0 1em; color: var(--parchment); }
+.bio-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bio-meta { font: 400 .85rem/1.2 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.bio-primary {
+  font: 600 1.1rem/1 'Instrument Sans', sans-serif; color: #1a1408; background: var(--brass); border: 0; border-radius: 999px;
+  padding: .85em 1.6em; min-height: 48px; cursor: pointer; box-shadow: 0 0 0 0 rgba(214,176,106,.5); animation: bio-pulse 2.8s ease-out 1.2s 2;
+}
+.bio-primary:hover { background: var(--brass-light); }
+@keyframes bio-pulse { 0% { box-shadow: 0 0 0 0 rgba(214,176,106,.55); } 100% { box-shadow: 0 0 0 18px rgba(214,176,106,0); } }
+
+.bio-row { margin-top: 30px; max-width: 100%; }
+.bio-row-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
+.bio-row-title { font: 400 1.5rem/1.1 'IM Fell English', serif; margin: 0; }
+.bio-row-note { font: 400 .95rem/1.4 'Instrument Sans', sans-serif; color: var(--parchment-dim); margin: 0; }
+.bio-shelf {
+  list-style: none; margin: 0; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 14px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--brass-deep) transparent;
+}
+.bio-shelf > li { scroll-snap-align: start; }
+.bio-tile {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; padding: 0; background: none; border: 0; color: inherit; cursor: pointer;
+}
+.bio-tile-art, .bio-hero-art {
+  position: relative; display: flex; overflow: hidden; border-radius: 10px; background: var(--night-3); border: 1px solid var(--line); aspect-ratio: 16/10;
+}
+.bio-tile-art img, .bio-hero-art img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.15) saturate(.9); transition: transform .5s ease; }
+.bio-tile-art.is-split img + img, .bio-hero-art.is-split img + img { border-left: 2px solid var(--brass); }
+.bio-tile:hover .bio-tile-art img, .bio-tile:focus-visible .bio-tile-art img { transform: scale(1.05); }
+.bio-tile:focus-visible .bio-tile-art { outline: 3px solid var(--brass-light); outline-offset: 2px; }
+.bio-tile-kort .bio-tile-art::after {
+  content: 'Samtidigt'; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  font: 500 .68rem/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #1a1408; background: var(--brass); padding: 4px 7px; border-radius: 4px;
+}
+.bio-tile-art.is-empty, .bio-hero-art.is-empty { align-items: center; justify-content: center; background: radial-gradient(circle at 40% 40%, #23415a, var(--ocean) 60%, var(--night-2)); }
+.bio-poster-globe { font-size: 3rem; color: var(--land); opacity: .8; }
+.bio-poster-tag { position: absolute; top: 6px; left: 6px; font: 500 .62rem/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; background: rgba(11,18,25,.85); color: var(--parchment); padding: 3px 5px; border-radius: 3px; }
+.bio-tile-title { font: 600 1rem/1.25 'Instrument Sans', sans-serif; }
+.bio-tile-meta { font: 400 .8rem/1 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+
+.bio-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 34px; max-width: 760px; }
+.bio-door {
+  display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px 18px; border-radius: 12px; min-height: 48px; cursor: pointer;
+  background: rgba(18,28,38,.8); border: 1px solid var(--control-line); color: var(--parchment); font: 400 .95rem/1.4 'Instrument Sans', sans-serif;
+}
+.bio-door strong { font: 400 1.25rem/1.2 'IM Fell English', serif; color: var(--brass); }
+.bio-door:hover { border-color: var(--brass); }
+
+/* ---------- Biografen ---------- */
+.bio-player { position: fixed; inset: 0; z-index: 60; pointer-events: none; color: var(--parchment); }
+.bio-player > * { pointer-events: auto; }
+.bio-player::before, .bio-player::after { /* bioduken: smala svarta band upptill och nertill */
+  content: ''; position: fixed; left: 0; right: 0; height: 4.5vh; background: #05080c; pointer-events: none; transition: height .8s ease;
+}
+.bio-player::before { top: 0; } .bio-player::after { bottom: 0; }
+.bio-player.is-paused::before, .bio-player.is-paused::after { height: 0; }
+
+.bio-top { position: absolute; top: 0; left: 0; right: 0; padding: 8px clamp(12px, 3vw, 32px) 0; z-index: 2; }
+.bio-progress { display: flex; gap: 4px; height: 4px; }
+.bio-seg { flex: 1; background: rgba(236,223,194,.22); border-radius: 2px; overflow: hidden; }
+.bio-seg i { display: block; height: 100%; width: 0; background: var(--brass); }
+.bio-seg.is-done i { width: 100%; }
+.bio-seg.is-now i { animation: bio-fill linear forwards; }
+.bio-player.is-paused .bio-seg.is-now i { animation-play-state: paused; }
+.bio-klass .bio-seg.is-now i, .bio-player.is-waiting .bio-seg.is-now i { animation: none; width: 50%; }
+@keyframes bio-fill { from { width: 0; } to { width: 100%; } }
+.bio-topline { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 400 .85rem/1.2 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.bio-story-title { color: var(--parchment); font: 400 1.05rem/1.2 'IM Fell English', serif; }
+.bio-scene-count { margin-right: auto; }
+.bio-icon {
+  min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--control-line); background: rgba(11,18,25,.7);
+  color: var(--parchment); font-size: 1.05rem; cursor: pointer;
+}
+.bio-icon:hover, .bio-chip:hover { border-color: var(--brass); }
+.bio-chip {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--control-line); background: rgba(11,18,25,.7);
+  color: var(--parchment); font: 500 .9rem/1 'Instrument Sans', sans-serif; cursor: pointer;
+}
+.bio-chip[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+
+.bio-year {
+  position: absolute; top: 64px; left: clamp(12px, 3vw, 40px); pointer-events: none;
+  font: 400 var(--bio-year)/1 'IM Fell English', serif; color: var(--parchment); text-shadow: 0 2px 24px rgba(0,0,0,.7);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Bildtexten: som en dokumentärs undertext, nere till vänster */
+.bio-caption {
+  position: absolute; left: clamp(12px, 3vw, 40px); bottom: calc(4.5vh + 72px); width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 4.5vh - 72px - 200px); overflow-y: auto; box-sizing: border-box;
+  padding: 20px 22px; border-radius: 14px; background: rgba(11,18,25,.86); border: 1px solid var(--line); backdrop-filter: blur(8px);
+}
+.bio-caption.is-in { animation: bio-in .7s ease both; }
+@keyframes bio-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bio-caption.is-in { animation: none; } .bio-seg.is-now i { animation: none; width: 50%; } }
+.bio-title { font: 400 var(--bio-title)/1.08 'IM Fell English', serif; margin: 0 0 .35em; outline: none; }
+.bio-text p { font: 400 var(--bio-cap)/1.55 'Instrument Sans', sans-serif; margin: 0 0 .7em; }
+.bio-fig { margin: 0 0 14px; }
+.bio-fig img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; filter: sepia(.12); }
+.bio-fig figcaption { font: 400 .78rem/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); margin-top: 6px; }
+.bio-fig.is-illustration figcaption::before { content: '◆ '; color: var(--brass); }
+
+/* Samtidigt-klippet: delad duk */
+.bio-split {
+  position: absolute; top: 64px; right: clamp(12px, 3vw, 40px); display: flex; gap: 0; width: min(520px, 44vw);
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--brass-deep); animation: bio-in .8s ease both;
+}
+.bio-split-cell { position: relative; flex: 1; aspect-ratio: 3/4; background: var(--night-3); }
+.bio-split-cell + .bio-split-cell { border-left: 3px solid var(--brass); }
+.bio-split-cell img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15); }
+.bio-split-year { position: absolute; left: 10px; bottom: 34px; font: 400 2rem/1 'IM Fell English', serif; text-shadow: 0 2px 12px #000; }
+.bio-split-name { position: absolute; left: 10px; right: 8px; bottom: 12px; font: 500 .8rem/1.2 'IBM Plex Mono', monospace; text-shadow: 0 1px 6px #000; }
+.bio-player.is-samtidigt .bio-title { color: var(--brass); }
+.bio-player.is-samtidigt .bio-caption { border-color: var(--brass-deep); }
+
+.bio-controls {
+  position: absolute; left: clamp(12px, 3vw, 40px); bottom: calc(4.5vh + 14px); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.bio-play { min-width: 56px; min-height: 56px; font-size: 1.3rem; background: var(--brass); color: #1a1408; border: 0; }
+
+/* Barnens uppgifter */
+.bio-task { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(214,176,106,.1); border: 1px dashed var(--brass-deep); }
+.bio-task-label { font: 600 1.05rem/1.4 'Instrument Sans', sans-serif; margin: 0 0 10px; }
+.bio-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.bio-choice {
+  min-height: 52px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--brass-deep); background: var(--night-2);
+  color: var(--parchment); font: 600 1.05rem/1 'Instrument Sans', sans-serif; cursor: pointer;
+}
+.bio-choice.is-right { border-color: var(--ok); background: rgba(143,196,142,.18); }
+.bio-choice.is-wrong { border-color: var(--parchment-dim); opacity: .7; }
+.bio-task-ok { font: 400 1.4rem/1.2 'IM Fell English', serif; color: var(--ok); margin: 10px 0 4px; }
+.bio-task-explain { font: 400 1rem/1.5 'Instrument Sans', sans-serif; margin: 0; }
+.bio-player.is-waiting .bio-play::after { content: ''; }
+
+/* Fundera tillsammans (klassrummet) */
+.bio-question { margin-top: 12px; padding: 14px 16px; border-left: 4px solid var(--brass); background: rgba(214,176,106,.08); }
+.bio-question-label { font: 500 .78rem/1 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.bio-question p { font: 400 1.35rem/1.35 'IM Fell English', serif; margin: .4em 0 0; }
+
+/* Klassrumsläget: större text, läraren styr */
+.bio-klass { --bio-cap: clamp(1.3rem, 1rem + 1vw, 1.75rem); --bio-title: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); }
+.bio-klass .bio-caption { width: min(820px, calc(100vw - 24px)); }
+.bio-klass .bio-player::before, .bio-klass .bio-player::after { height: 0; }
+
+/* Eftertexterna */
+.bio-end {
+  position: absolute; inset: 64px clamp(12px, 3vw, 40px) calc(4.5vh + 14px) auto; width: min(520px, calc(100vw - 24px)); overflow-y: auto;
+  box-sizing: border-box; padding: 22px; border-radius: 14px; background: rgba(11,18,25,.92); border: 1px solid var(--brass-deep);
+}
+.bio-player.is-ending .bio-caption, .bio-player.is-ending .bio-split, .bio-player.is-ending .bio-prev, .bio-player.is-ending .bio-play, .bio-player.is-ending .bio-next, .bio-player.is-ending .bio-explore { display: none; }
+.bio-end-title { font: 400 2rem/1.1 'IM Fell English', serif; margin: 0 0 .4em; outline: none; }
+.bio-end-h { font: 500 .78rem/1.2 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 18px 0 8px; }
+.bio-end-list { margin: 0; padding-left: 1.1em; font: 400 1rem/1.5 'Instrument Sans', sans-serif; }
+.bio-end-list li { margin-bottom: .4em; }
+.bio-end-sources { list-style: none; margin: 0; padding: 0; font: 400 .85rem/1.5 'IBM Plex Mono', monospace; }
+.bio-end-sources a { color: var(--parchment); text-decoration-color: var(--brass-deep); }
+.bio-shelf-small { grid-auto-columns: 150px; }
+.bio-end-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.bio-nextup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font: 400 .85rem/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.bio-tile-inline { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--brass); background: transparent; color: var(--brass); font: 600 .95rem/1 'Instrument Sans', sans-serif; cursor: pointer; }
+
+/* Bryggan: pillret när man tittar själv */
+.bio-pill {
+  position: fixed; z-index: 55; left: 0; right: 0; margin-inline: auto; width: max-content; top: 12px; display: flex; gap: 6px; align-items: center;
+  max-width: calc(100vw - 24px); padding: 4px; border-radius: 999px; background: rgba(11,18,25,.92); border: 1px solid var(--brass);
+  box-shadow: 0 6px 24px rgba(0,0,0,.5); animation: bio-in .5s ease both;
+}
+.bio-pill-back {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--brass); color: #1a1408; cursor: pointer;
+  font: 600 .92rem/1.2 'Instrument Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70vw;
+}
+.app.bio-explore-on .top-actions { margin-top: 56px; }
+
+/* ---------- Mobil 400 px ---------- */
+@media (max-width: 640px) {
+  .bio-foyer { background: linear-gradient(180deg, rgba(11,18,25,.55) 0%, rgba(11,18,25,.92) 34%, rgba(11,18,25,.98) 100%); }
+  .bio-foyer-inner { padding: 22px 16px 40px; }
+  .bio-foyer-head { min-height: 26vh; }
+  .bio-hero { grid-template-columns: 1fr; gap: 12px; padding: 12px; margin-top: 12px; }
+  .bio-hero-art { aspect-ratio: 16/9; }
+  .bio-primary { width: 100%; }
+  .bio-shelf { grid-auto-columns: 62vw; gap: 10px; margin-right: -16px; padding-right: 16px; }
+  .bio-player::before, .bio-player::after { height: 0; }
+  .bio-year { top: 66px; left: 14px; font-size: 3rem; }
+  .bio-topline { gap: 8px; }
+  .bio-story-title { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+  .bio-scene-count { flex: 0 0 auto; }
+  .bio-caption { left: 8px; right: 8px; width: auto; bottom: 66px; max-height: 46vh; padding: 14px 16px; }
+  .bio-title { font-size: 1.6rem; }
+  .bio-fig img { max-height: 120px; }
+  .bio-split { top: auto; bottom: calc(46vh + 76px); right: 8px; left: 8px; width: auto; height: 22vh; }
+  .bio-split-cell { aspect-ratio: auto; }
+  .bio-controls { left: 8px; right: 8px; bottom: 8px; flex-wrap: nowrap; overflow: hidden; }
+  .bio-controls .bio-chip { padding: 0 10px; font-size: .82rem; white-space: nowrap; }
+  .bio-klass-btn { display: none; }
+  .bio-end { inset: 56px 8px 66px 8px; width: auto; padding: 16px; }
+  .bio-pill { top: auto; bottom: 150px; }
+  .bio-pill-back { max-width: calc(100vw - 90px); }
+  .app.bio-explore-on .top-actions { margin-top: 0; }
+}
+
+/* Spotlighten: scenen tonas mot kanterna så att ögat hamnar på platsen (som ett strålkastarljus) */
+.bio-vignette {
+  position: fixed; inset: 0; pointer-events: none !important;
+  background: radial-gradient(ellipse 34% 40% at 50% 46%, rgba(5,8,12,0) 0%, rgba(5,8,12,.25) 55%, rgba(5,8,12,.78) 100%);
+  transition: opacity .8s ease;
+}
+.bio-player.is-paused .bio-vignette, .bio-player.is-ending .bio-vignette { opacity: .5; }
+@media (max-width: 640px) {
+  .bio-vignette { background: radial-gradient(ellipse 60% 26% at 50% 34%, rgba(5,8,12,0) 0%, rgba(5,8,12,.3) 60%, rgba(5,8,12,.75) 100%); }
+  .bio-controls .bio-chip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bio-controls .bio-voice { min-width: 44px; padding: 0; }
+}
+.bio-player.is-ending .bio-controls { display: none; }

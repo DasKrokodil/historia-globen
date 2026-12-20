@@ -70,6 +70,7 @@ import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
 import { perspectiveCards } from './perspektiv.js';
+import { Biograf, loadBiograf, FIRST_SEARCH, FIRST_HASH } from './ui/biograf.js'; // PROTOTYP: berättelsen först (stora grepp 2026-12-20)
 
 const $ = id => document.getElementById(id);
 
@@ -1084,6 +1085,13 @@ async function start() {
   panel.empireTourFor = id => { const x = tour.forEmpire(id); return x && { id: x.id, label: tour.storyLabel(x, 'fall') }; };
   panel.onTour = (id, btn) => tour.start(id, btn);
   panel.howTour = () => { const x = tour.tours?.find(y => y.id === 'hur-vet-vi-det-har'); return x ? { id: x.id, label: t(x.title) } : null; };
+  // PROTOTYP (stora grepp 2026-12-20): foajén och biografen, byggda av turerna och Visste du?-korten
+  const biograf = new Biograf({
+    app: { ...app, root: $('app') }, timeline, globe, flatMap, layers, toursData, data, narrow,
+    select: (id, jump) => app.select(id, jump),
+    mark: id => { panel.showDetail(null); store.setSelected(id); app.refresh(); },
+  }, await loadBiograf());
+  app.biograf = biograf;
   tour.onOpen = () => surfaces.opened('tours'); // Turer-menyn är en egen yta i gruppen meny (#1323): closeAll() skulle stänga den nyss öppnade menyn
   // Dialogerna och Escape (#1323, js/surfaces.js). Dialogerna är en grupp: bara en är öppen, och en öppnad dialog pausar
   // uppspelningen och nedräkningen, som inte fortsätter av sig själva. Registret märker öppnandet på attributet hidden, så att
@@ -1200,6 +1208,8 @@ async function start() {
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
   // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion, och inte i smal skärm (#3412).
   if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart(true)) app.refresh?.();
+  // PROTOTYP: ett nytt besök utan adress börjar i foajén (?foaje visar den alltid, ?utforska aldrig)
+  if (!/[?&]utforska/.test(FIRST_SEARCH) && ((!FIRST_SEARCH && !FIRST_HASH) || /[?&]foaje/.test(FIRST_SEARCH))) app.biograf?.openFoyer();
   // Dela (#64): bekräftelsen visas i besked-raden (#3406, U-05), där ögat är. Knappen ligger i en meny som stängs av klicket, så texten på knappen syntes aldrig.
   // Skärmläsaren får samma text i statusraden (say), och raden läses därför inte upp en gång till (announce: false). Ingen rad när länken ska kopieras för hand: då visar webbläsaren en egen ruta.
   const SHARE_NOTICE_MS = 4000;
