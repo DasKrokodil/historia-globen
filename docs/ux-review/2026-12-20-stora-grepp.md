@@ -110,6 +110,8 @@ Kontrollerat i `docs/beslut/` 2026-12-20.
 
 ## Beslut DasKrokodil behöver ta
 
+**DasKrokodil sa ja till alla nio 2026-12-20.** Besluten finns som issues #4222–#4226. Se [beslutsfilen](../beslut/2026-12-20-stora-grepp-nio-beslut.md).
+
 1. **Ska Samtidighetens dubbelspår byggas in i Visste du?-kortet som första steg?** Rekommendation: **ja.**
 2. **Ska Klassrummets duk byggas som lektionsläge för befintliga lektionslänkar, efter #4185 och tillsammans med #4205?** Rekommendation: **ja.**
 3. **Ska de fyra klasslägena bli ett enda, med Klassrummets duk som grund?** Rekommendation: **ja.**
