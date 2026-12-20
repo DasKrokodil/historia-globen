@@ -20339,10 +20339,12 @@ async function run(browser, vp) {
         const items = [...document.querySelectorAll('#religion-legend .rl-spread-item')];
         return items.map(li => {
           const sp = li.querySelector('.rl-species'), svg = sp?.querySelector('svg.species-mark');
-          return { name: sp?.textContent.trim() ?? '', letter: svg?.querySelector('text')?.textContent ?? '', fill: svg?.querySelector('g')?.getAttribute('fill') ?? '', hidden: svg?.getAttribute('aria-hidden') };
+          return { name: sp?.textContent.trim() ?? '', letter: svg?.querySelector('text')?.textContent ?? '', fill: svg?.querySelector('g')?.getAttribute('fill') ?? '', hidden: svg?.getAttribute('aria-hidden'), w: svg ? svg.getBoundingClientRect().width : 0, letterPx: svg ? svg.getBoundingClientRect().width / 24 * 11.5 : 0 };
         });
       });
       if (!got.length) throw new Error('listan är tom år 60 000 f.Kr.');
+      const small = got.filter(g => g.letterPx < 11); // bokstaven i märket ska gå att läsa (granskningen 2026-12-19: 16 px gav cirka 7,7 px)
+      if (small.length) throw new Error(`märkets bokstav är under 11 px: ${JSON.stringify(small.slice(0, 2))}`);
       const bad = got.filter(g => !g.name || !g.letter || g.hidden !== 'true' || /^(undefined|null)$/.test(g.name));
       if (bad.length) throw new Error(`poster utan artens märke eller namn: ${JSON.stringify(bad.slice(0, 3))}`);
       const sap = got.find(g => g.letter === want.marker.letter);
