@@ -27,6 +27,7 @@
 import { toJSON, geologicAllowed } from '../state.js';
 import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
 import { ui } from '../i18n.js';
+import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
 
 const POLL_MS = 700;
@@ -273,19 +274,42 @@ export function createAddress(app) {
     return `${location.origin}${location.pathname}${search()}${hashOf(current(), position())}`;
   }
 
-  /** Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text, slag) visar resultatet; slag är 'copied' eller 'manual'. */
-  async function share(status) {
+  /**
+   * Vart länken leder, som en kort rad (#4185): lektionen eller turen med steget, annars året och det man följer i Fokus. Raden följer
+   * det som länken bär (encodeHash): en lektion eller tur med steg, annars året (jordens läge: tiden) och Fokus.
+   */
+  function opens() {
+    const tour = app.tour?.tour, step = app.tour?.index ?? 0;
+    if (tour && position()) {
+      return ui(mode() ? 'share.opens.lesson' : 'share.opens.tour', { title: t(tour.title), n: step + 1, total: tour.steps.length });
+    }
+    const when = state.domain === 'geologic' ? formatMa(state.ma) : formatYear(Math.round(state.year));
+    const f = state.focus?.short ?? state.focus?.title;
+    return f ? ui('share.opens.focus', { when, what: String(f) }) : ui('share.opens.year', { when });
+  }
+
+  /** Länken till vyn nu och raden om vart den leder, för QR-rutan i lektionsläget (#4185). Skriver länken i adressen, som Dela. */
+  function describe() {
     const url = link();
     history.replaceState(null, '', url);
     settle();
+    return { url, opens: opens() };
+  }
+
+  /**
+   * Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text, slag, info) visar resultatet; slag är 'copied' eller
+   * 'manual' och info är { url, opens } (länken och raden om vart den leder, #4185), så att bekräftelsen kan visa länken.
+   */
+  async function share(status) {
+    const { url, opens: leads } = describe();
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err?.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(url);
-      status(ui('share.copied'), 'copied');
+      status(ui('share.copied'), 'copied', { url, opens: leads });
     } catch {
-      status(ui('share.manual'), 'manual');
+      status(ui('share.manual'), 'manual', { url, opens: leads });
       window.prompt(ui('share.prompt'), url);
     }
   }
@@ -297,5 +321,5 @@ export function createAddress(app) {
    */
   function flush({ push = false } = {}) { write(true, push); }
 
-  return { start, link, share, flush };
+  return { start, link, share, describe, flush };
 }

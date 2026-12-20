@@ -113,6 +113,7 @@
   <section id="lesson-band" class="lesson-band" aria-labelledby="lesson-band-title" hidden>
     <p id="lesson-band-title" class="lesson-band-title"></p>
     <button id="lesson-print" class="lesson-exit" type="button" hidden></button>
+    <button id="lesson-qr" class="lesson-exit" type="button" hidden data-i18n="qr.show">Visa QR-kod</button>
     <button id="lesson-exit" class="lesson-exit" type="button" data-i18n="lesson.exit">Lämna lektionen</button>
     <p id="lesson-print-status" class="lesson-print-status" role="status" hidden></p>
   </section>
@@ -927,6 +928,22 @@
         <button id="sources-close" class="chip-btn" type="button" data-i18n="common.close">Stäng</button>
       </div>
       <div id="sources-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- QR-kod och länk i lektionsläget (#4185): läraren visar koden stort på projektorn, eleverna skannar eller skriver in länken (js/ui/qr-sheet.js) -->
+  <div id="qr-dialog" class="sheet qr-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="qr-title" aria-describedby="qr-lead qr-note">
+    <div class="sheet-inner qr-inner">
+      <div class="sheet-head qr-head">
+        <h2 id="qr-title" tabindex="-1"></h2>
+        <button id="qr-close" class="chip-btn" type="button" data-i18n="common.close">Stäng</button>
+      </div>
+      <div class="sheet-body qr-body">
+        <p id="qr-lead" class="qr-lead" hidden></p>
+        <div id="qr-code" class="qr-code"></div>
+        <p id="qr-note" class="qr-note"></p>
+        <p id="qr-url" class="qr-url"></p>
+      </div>
     </div>
   </div>
 
