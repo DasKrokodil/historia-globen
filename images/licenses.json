@@ -4755,6 +4755,21 @@
       }
     },
     {
+      "eventId": "fere-seyons-triptyk-etiopien",
+      "eventTitle": "Fǝre Ṣǝyons triptyk med Maria och Jesusbarnet målas",
+      "file": "images/events/fere-seyons-triptyk-etiopien.webp",
+      "kind": "historisk",
+      "credit": "Ethiopian Orthodox (okänd konstnär) / Smithsonian National Museum of African Art via Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-fere-seyons-triptyk-etiopien",
+        "title": "NMAfA-D20120036-000002 – Ethiopian Orthodox (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:NMAfA-D20120036-000002.jpg",
+        "license": "CC0",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "festac-77",
       "eventTitle": "Festac ’77, den stora afrikanska kulturfestivalen i Lagos",
       "file": "images/events/festac-77.webp",
@@ -6585,6 +6600,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Deklarasyon_Endepandans_Ayiti.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "haito-ediktet-1876",
+      "eventTitle": "Haitō-ediktet förbjuder svärd",
+      "file": "images/events/haito-ediktet-1876.webp",
+      "kind": "historisk",
+      "credit": "Kusakabe Kimbei / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-haito-ediktet-1876",
+        "title": "Kusakabe Kimbei - 109. Samurais In Armour – Kusakabe Kimbei (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kusakabe_Kimbei_-_109._Samurais_In_Armour.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -10743,6 +10773,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Members_of_an_Explosive_Ordnance_Disposal_(EOD)_team_patrol_the_bay_in_a_Zodiac_inflatable_boat_as_a_security_measure_in_preparation_for_the_December_2-3_summit_meeting_between_Pres_-_DPLA_-_45cc940c17c8b7686a735126331631d5.jpeg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "mamlukerna-tar-makten-i-egypten-1250",
+      "eventTitle": "Mamlukerna tar makten i Egypten",
+      "file": "images/events/mamlukerna-tar-makten-i-egypten-1250.webp",
+      "kind": "historisk",
+      "credit": "Stanley Lane-Poole / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mamlukerna-tar-makten-i-egypten-1250",
+        "title": "Dinar sheger ed durr – Stanley Lane Poole (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dinar_sheger_ed_durr.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -22392,6 +22437,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Details_of_fabric_of_Yingpan_Man.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "yirrkala-barkpetitionerna-1963",
+      "eventTitle": "Barkpetitionerna från Yirrkala lämnas till parlamentet",
+      "file": "images/events/yirrkala-barkpetitionerna-1963.webp",
+      "kind": "historisk",
+      "credit": "Henry Skerritt (ArtHistorian Hank) / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-yirrkala-barkpetitionerna-1963",
+        "title": "NonggirrngaMarawili – ArtHistorian Hank (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:NonggirrngaMarawili.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-20"
       }
     },
     {

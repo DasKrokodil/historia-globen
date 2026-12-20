@@ -20,6 +20,7 @@ import { Panel } from './ui/panel.js';
 import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
+import { QrSheet } from './ui/qr-sheet.js';
 import { LineageSheet } from './ui/lineage-sheet.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
 import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
@@ -1070,8 +1071,8 @@ async function start() {
   // Lektionsläget (#795): en lektionslänk (m=lektion) startar turen med menyerna dolda och bandet överst
   app.lesson = new LessonMode({
     band: $('lesson-band'), title: $('lesson-band-title'), exit: $('lesson-exit'), printBtn: $('lesson-print'), printStatus: $('lesson-print-status'),
-    confirm: $('lesson-confirm'), confirmNo: $('lesson-confirm-no'), confirmYes: $('lesson-confirm-yes'), notice: $('lesson-notice'), noticeText: $('lesson-notice-text'), retry: $('lesson-retry'), noticeClose: $('lesson-notice-close'), endLinks: $('tour-lesson-end'), endList: $('tour-lesson-end-list'),
-  }, { root: $('app'), printRoot: $('print-sheet'), timeline, tour, hunt, toursData, store, layers, snapshot: () => app.modeSnapshot(), closeMenus: () => { surfaces.closeAll(); help.close(false); teacher?.close(false); } });
+    confirm: $('lesson-confirm'), confirmNo: $('lesson-confirm-no'), confirmYes: $('lesson-confirm-yes'), notice: $('lesson-notice'), noticeText: $('lesson-notice-text'), retry: $('lesson-retry'), noticeClose: $('lesson-notice-close'), endLinks: $('tour-lesson-end'), endList: $('tour-lesson-end-list'), qrBtn: $('lesson-qr'),
+  }, { showQr: opener => app.showQr?.(opener), root: $('app'), printRoot: $('print-sheet'), timeline, tour, hunt, toursData, store, layers, snapshot: () => app.modeSnapshot(), closeMenus: () => { surfaces.closeAll(); help.close(false); teacher?.close(false); } });
   // För lärare (#1315): lektionerna, utskriften, quizet, jakten och presentationsläget under Mer
   teacher = new TeacherGuide({
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
@@ -1134,6 +1135,7 @@ async function start() {
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
+  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr.close(refocus !== false), { opener: () => app.qr.opener });
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
   // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
@@ -1202,11 +1204,20 @@ async function start() {
   if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart(true)) app.refresh?.();
   // Dela (#64): bekräftelsen visas i besked-raden (#3406, U-05), där ögat är. Knappen ligger i en meny som stängs av klicket, så texten på knappen syntes aldrig.
   // Skärmläsaren får samma text i statusraden (say), och raden läses därför inte upp en gång till (announce: false). Ingen rad när länken ska kopieras för hand: då visar webbläsaren en egen ruta.
-  const SHARE_NOTICE_MS = 4000;
-  $('btn-share').addEventListener('click', () => address.share((text, kind) => {
-    say(text, 'dela', { priority: 1, immediate: true });
-    if (kind === 'copied') app.linkNotice.showText(text, { ms: SHARE_NOTICE_MS, announce: false });
+  // Länken och raden om vart den leder står också i rutan (#4185), och i en lektion får rutan knappen Visa QR-kod
+  const SHARE_NOTICE_MS = 8000;
+  $('btn-share').addEventListener('click', () => address.share((text, kind, info) => {
+    const detail = info ? `${info.opens}\n${info.url}` : '';
+    say(info ? `${text} ${info.opens}` : text, 'dela', { priority: 1, immediate: true });
+    if (kind === 'copied') {
+      app.linkNotice.showText(detail ? `${text}\n${detail}` : text, { ms: SHARE_NOTICE_MS, announce: false,
+        action: app.lesson?.active ? { label: ui('qr.show'), run: () => app.showQr() } : null });
+    }
   }));
+  // QR-kod och länk till samma lektionssteg (#4185): knappen i lektionsbandet (läraren) och i rutan efter Dela. Ytan är en dialog i stängregistret
+  const qrSheet = new QrSheet({ root: $('qr-dialog'), title: $('qr-title'), lead: $('qr-lead'), code: $('qr-code'), url: $('qr-url'), note: $('qr-note'), close: $('qr-close') });
+  app.qr = qrSheet;
+  app.showQr = opener => { const { url, opens } = address.describe(); qrSheet.open({ url, opens, opener: opener ?? (() => [$('lesson-qr'), $('year-jump')].find(b => b?.getClientRects().length)) }); };
 }
 
 
