@@ -1360,9 +1360,9 @@ async function run(browser, vp) {
     await openJump();
     await input.fill('19861340'); await page.locator('#jump-pop').evaluate(form => form.requestSubmit());
     if (!(await page.locator('#jump-msg').textContent()).includes('Ogiltigt datum')) throw new Error('ogiltigt datum visar inte felmeddelande');
-    const beforeInvalidYear = await yearNumber();
+    // Minustecken betyder f.Kr. och tolkningen står kvar i rutan (#4265, ändrar #1075): −2600 är 2600 f.Kr., astronomiskt −2599
     await page.fill('#jump-input', '-2600'); await page.locator('#jump-pop').evaluate(form => form.requestSubmit());
-    if (await yearNumber() !== beforeInvalidYear || !(await page.textContent('#jump-msg')).trim()) throw new Error('minustecken avvisas inte utan att ändra året (#1075)');
+    if (await yearNumber() !== -2599 || (await page.textContent('#jump-note')).trim() !== 'Tolkat som 2600 f.Kr.' || await page.isHidden('#jump-pop')) throw new Error(`minustecken gav ${await yearNumber()} och "${await page.textContent('#jump-note')}" i stället för 2600 f.Kr. med tolkning (#4265)`);
     await openJump();
     await page.fill('#jump-input', '20240229'); await page.locator('#jump-pop').evaluate(form => form.requestSubmit());
     if (!/29 februari 2024: \d+ händelser? med dagsdatum/.test((await page.textContent('#jump-date-summary')) ?? '')) throw new Error('skottdag tolkas inte som giltigt datum');
@@ -1373,7 +1373,7 @@ async function run(browser, vp) {
     if (await page.getAttribute('#jump-pop .jump-era-btn[data-era="bce"]', 'aria-pressed') !== 'true') throw new Error('knappen f.Kr. slås inte på');
     await page.fill('#jump-input', '500'); await page.locator('#jump-pop').evaluate(form => form.requestSubmit());
     if ((await yearNumber()) !== -499) throw new Error(`500 med f.Kr. gav ${await yearNumber()} i stället för -499`);
-    return 'år, datum och skottdag fungerar; fel och minustecken avvisas, båda erorna kan väljas';
+    return 'år, datum och skottdag fungerar; fel avvisas, minustecken tolkas som f.Kr. med förklaring (#4265), båda erorna kan väljas';
   });
 
   await check('årshoppet: aktivt eraval, år 0 och ogiltig inmatning på fem språk (#1075)', async () => {
@@ -1393,7 +1393,12 @@ async function run(browser, vp) {
           await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           const copy = await pp.evaluate(async () => {
             const { ui } = await import('./js/i18n.js');
-            return { bce: ui('time.bce'), ce: ui('time.ce'), era: ui('jump.era'), negative: ui('jump.error.negative') };
+            const { formatYear } = await import('./js/model.js'), { MIN_YEAR, MAX_YEAR } = await import('./js/timeline.js');
+            const one = text => text.replace(/(?<!\.)\.\.(?!\.)/g, '.');
+            return { bce: ui('time.bce'), ce: ui('time.ce'), era: ui('jump.era'), minusEra: ui('jump.error.minusEra'),
+              // en punkt efter årtal som slutar med punkt ("500 f.Kr.", "500 a. C.")
+              minus500: one(ui('jump.interpreted', { year: formatYear(-499) })), zero: one(ui('jump.noYearZero', { year: formatYear(0) })),
+              deep: `${one(ui('jump.interpreted', { year: formatYear(1 - 66000000) }))} ${ui('jump.outsideBounds', { from: formatYear(MIN_YEAR), to: formatYear(MAX_YEAR) })}` };
           });
           const era = name => pp.locator(`#jump-pop [data-era="${name}"]`);
           const chosen = async name => {
@@ -1410,6 +1415,7 @@ async function run(browser, vp) {
           await submit('0'); await chosen('bce');
           await pp.waitForFunction(() => /(?:#|&)y=0(?:&|$)/.test(location.hash), null, { timeout: T.step });
           if (await pp.inputValue('#jump-input') !== '1' || (await pp.textContent('#year-big')).trim() !== '1' || (await pp.textContent('#year-era')).trim() !== copy.bce) throw new Error(`${lang}: 0 normaliserades inte till 1 f.Kr.`);
+          if ((await pp.textContent('#jump-note')).trim() !== copy.zero) throw new Error(`${lang}: 0 säger inte att det inte finns något år 0 (#4265)`);
           await pp.screenshot({ path: path.join(OUT, `${vp.name}-1075-${lang}-noll.png`) });
           await open(); await era('bce').click(); await submit('0'); await chosen('bce');
           if (await pp.inputValue('#jump-input') !== '1') throw new Error(`${lang}: 0 med f.Kr. valt`);
@@ -1418,12 +1424,28 @@ async function run(browser, vp) {
           await open(); await era('ce').click(); await submit('500');
           await pp.waitForFunction(() => /(?:#|&)y=500(?:&|$)/.test(location.hash), null, { timeout: T.step });
           await open();
-          for (const bad of ['-500', '−500', '–500', '500.5', '1e3', '500abc', '9999']) {
+          for (const bad of ['-500 f.Kr.', 'AD -500', '500.5', '1e3', '500abc', '9999', '-66000000']) {
             const before = pp.url();
             await submit(bad);
             if (!(await pp.textContent('#jump-msg')).trim() || (await pp.textContent('#year-big')).trim() !== '500' || pp.url() !== before || await pp.isHidden('#jump-pop')) throw new Error(`${lang}: ogiltigt ${bad} ändrade året eller saknar fel`);
-            if (/^[-−–]/.test(bad) && (await pp.textContent('#jump-msg')).trim() !== copy.negative) throw new Error(`${lang}: minustecknets feltext`);
+            if (/^(?:AD )?[-−–]\d+ /.test(bad) && (await pp.textContent('#jump-msg')).trim() !== copy.minusEra) throw new Error(`${lang}: feltexten för minus och era`);
+            // Minus i miljoner år (jordens historia) säger både tolkningen och gränserna (#4265)
+            if (bad === '-66000000' && (await pp.textContent('#jump-msg')).trim() !== copy.deep) throw new Error(`${lang}: minus i miljoner år: "${await pp.textContent('#jump-msg')}"`);
           }
+          // Minustecknen betyder f.Kr. även med e.Kr. valt, och rutan står kvar med tolkningen (#4265, ändrar #1075); −0 är samma som 0
+          for (const minus of ['-500', '−500', '–500']) {
+            await era('ce').click(); await submit(minus); await chosen('bce');
+            await pp.waitForFunction(() => /(?:#|&)y=-499(?:&|$)/.test(location.hash), null, { timeout: T.step });
+            if (await pp.inputValue('#jump-input') !== '500' || (await pp.textContent('#jump-note')).trim() !== copy.minus500 || await pp.isHidden('#jump-pop') || (await pp.textContent('#jump-msg')).trim()) throw new Error(`${lang}: ${minus} tolkades inte som 500 f.Kr. med förklaring`);
+          }
+          await pp.screenshot({ path: path.join(OUT, `${vp.name}-4265-${lang}-minus.png`) });
+          await submit('-0'); await chosen('bce');
+          await pp.waitForFunction(() => /(?:#|&)y=0(?:&|$)/.test(location.hash), null, { timeout: T.step });
+          if (await pp.inputValue('#jump-input') !== '1' || (await pp.textContent('#jump-note')).trim() !== copy.zero) throw new Error(`${lang}: −0 blev inte 1 f.Kr. med förklaring`);
+          await pp.fill('#jump-input', '5'); if ((await pp.textContent('#jump-note')).trim()) throw new Error(`${lang}: tolkningen står kvar när fältet ändras`);
+          await era('ce').click(); await submit('500');
+          await pp.waitForFunction(() => /(?:#|&)y=500(?:&|$)/.test(location.hash), null, { timeout: T.step });
+          await open();
           await era('bce').click(); await submit('1986-04-26'); await chosen('ce');
           await pp.waitForSelector('#jump-date-result:not([hidden])', { timeout: T.step });
           if ((await pp.textContent('#year-big')).trim() !== '1986') throw new Error(`${lang}: datum med f.Kr. valt`);
@@ -1439,7 +1461,7 @@ async function run(browser, vp) {
         } finally { await pp.close(); }
       }
     } finally { await isolated.close(); }
-    return 'fem språk: två eror med tangentbord, 0 → 1 f.Kr. från båda erorna, minustecken/skräp/gräns avvisas, datum synkar eran; inga sidfel eller sidscroll';
+    return 'fem språk: två eror med tangentbord, 0 → 1 f.Kr. från båda erorna, minus som f.Kr. med tolkning och −0 som 1 f.Kr. (#4265), minus med era/skräp/gräns avvisas, datum synkar eran; inga sidfel eller sidscroll';
   });
 
   // #979: tidslinjens segment är en skala och heter bara årtal; epoknamnen finns bara i data/perioder.json

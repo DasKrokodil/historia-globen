@@ -1061,20 +1061,24 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
   const showError = text => {
     msg.textContent = text;
     if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    if (text && note) note.textContent = '';
   };
+  // Hur ett minustecken eller år 0 tolkades (#4265): en statusrad under fältet, och rutan står kvar öppen så att tolkningen syns
+  const note = pop.querySelector('#jump-note');
+  const showNote = text => { if (note) note.textContent = text; };
   let era = 'ce';
   const setEra = e => {
     era = e;
     for (const b of pop.querySelectorAll('.jump-era-btn')) b.setAttribute('aria-pressed', String(b.dataset.era === era));
   };
-  const close = () => { clearResult(); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
   const open = () => {
     setEra('ce'); input.value = ''; showError(''); clearResult();
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
     input.focus();
   };
-  const jump = y => {
+  const jump = (y, told = '') => {
     timeline.pause();
     timeline.year = y;
     // I fokusläget för korta krig hamnar ett år inom kriget på krigets första dag det året (#204)
@@ -1082,7 +1086,8 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
       showError(ui('jump.outsideFocus', { from: timeline.format(timeline.focus.from), to: timeline.format(timeline.focus.to) }));
       return;
     }
-    close(); button.focus();
+    // Ett tolkat år (#4265) lämnar rutan öppen med tolkningen, som ett datumresultat; annars stängs den
+    if (told) showNote(told); else { close(); button.focus(); }
     onJump?.(y, timeline); // bara hopp, inte uppspelning eller stegknappar (#165)
   };
   const showDateResult = (date, year, found) => {
@@ -1145,13 +1150,19 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
     (pop.hidden ? open() : close());
   };
   primaryButton.addEventListener('click', () => toggleFor(primaryButton, primaryTimeline));
-  for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); input.focus(); });
+  for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); showNote(''); input.focus(); });
   pop.addEventListener('submit', ev => {
     ev.preventDefault();
+    showNote('');
     const parsed = parseYearInput(input.value, era === 'bce' ? 'bce' : 'ce');
     if (parsed.type === 'invalid') { clearResult(); showError(parsed.error); return; }
     const y = parsed.year;
-    if (y < MIN_YEAR || y > MAX_YEAR) { clearResult(); showError(ui('jump.outsideBounds', { from: formatYear(MIN_YEAR), to: formatYear(MAX_YEAR) })); return; }
+    // Tolkningen i klartext (#4265): "Tolkat som 2500 f.Kr.", och för 0 och −0 att det inte finns något år 0
+    // (en punkt, inte två, när årtalet slutar med "f.Kr.": samma regel som oneStop i js/ui/panel.js)
+    const told = (parsed.read === 'minus' ? ui('jump.interpreted', { year: formatYear(y) }) : parsed.read === 'zero' ? ui('jump.noYearZero', { year: formatYear(y) }) : '')
+      .replace(/(?<!\.)\.\.(?!\.)/g, '.');
+    // Ett minus före människans tidslinje (miljoner år, jordens historia) säger både tolkningen och gränserna
+    if (y < MIN_YEAR || y > MAX_YEAR) { clearResult(); showError([told, ui('jump.outsideBounds', { from: formatYear(MIN_YEAR), to: formatYear(MAX_YEAR) })].filter(Boolean).join(' ')); return; }
     // Datum och en era i texten bestämmer året; knapparna speglar samma tolkning.
     setEra(isBCE(y) ? 'bce' : 'ce');
     if (parsed.type === 'year') input.value = String(isBCE(y) ? bce(y) : y);
@@ -1176,9 +1187,9 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
       }
       return;
     }
-    jump(y);
+    jump(y, told);
   });
-  input.addEventListener('input', () => { showError(''); clearResult(); });
+  input.addEventListener('input', () => { showError(''); showNote(''); clearResult(); });
   pop.addEventListener('keydown', ev => { if (ev.key === 'Escape') { close(); button.focus(); } });
   document.addEventListener('pointerdown', ev => { if (!pop.hidden && !pop.contains(ev.target) && !button.contains(ev.target)) close(); });
   return {
