@@ -125,6 +125,8 @@ js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och 
 js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
 js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
 js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)
+js/ui/qr.js           egen QR-kodare för lektionsläget (byte-läge, L och M, version 1–40, SVG), utan beroenden (#4185)
+js/ui/qr-sheet.js     QR-kod och länk i lektionsläget: dialogen som visar koden stort (#4185)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
 js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta öppnar ett ark med före-kolumn, riket och efter-kolumn (#3782)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)

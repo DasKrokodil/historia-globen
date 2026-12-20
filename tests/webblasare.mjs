@@ -2107,7 +2107,11 @@ async function run(browser, vp) {
       await share();
       await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
       const said = (await fresh.textContent('#link-notice-text')).trim();
-      if (said !== 'Länken är kopierad. Klistra in den i ett meddelande.') throw new Error(`bekräftelsen säger "${said}"`);
+      // Sedan #4185 står också vart länken leder och länken själv i rutan, på egna rader efter bekräftelsen
+      const [first, opens, shown] = said.split('\n').map(x => x.trim());
+      if (first !== 'Länken är kopierad. Klistra in den i ett meddelande.') throw new Error(`bekräftelsen säger "${said}"`);
+      if (!/^Länken öppnar .+\.$/.test(opens ?? '')) throw new Error(`raden om vart länken leder saknas: "${said}"`);
+      if (!shown || !(await fresh.evaluate(l => window.__shared.at(-1) === l, shown))) throw new Error(`länken i rutan är inte den som kopierades: "${shown}"`);
       if (/^share\./.test(said)) throw new Error('en rå språknyckel syns');
       if (!(await fresh.evaluate(() => window.__shared.length === 1 && /^https?:\/\//.test(window.__shared[0])))) throw new Error('länken kopierades inte');
       // Skärmläsaren får texten i statusraden en gång, och besked-raden läser inte upp den igen
@@ -2125,7 +2129,7 @@ async function run(browser, vp) {
       await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
       await fresh.click('#link-notice-close');
       await fresh.waitForSelector('#link-notice-card', { state: 'hidden', timeout: T.step });
-      return `"${said}" syns i besked-raden och försvinner av sig själv efter cirka ${Math.round(shownMs / 1000)} s (Stäng tar bort den direkt)`;
+      return `"${first}" syns i besked-raden och försvinner av sig själv efter cirka ${Math.round(shownMs / 1000)} s (Stäng tar bort den direkt)`;
     } finally { await fresh.close(); }
   });
 
@@ -5789,6 +5793,101 @@ async function run(browser, vp) {
       return `${marks.length} synliga riksmärken, inga över varandra`;
     } finally {
       await lp.close();
+    }
+  });
+
+  // #4185: QR-kod och länk i lektionsläget. Länken ska öppna samma steg som lektionen står på, koden ska vara svart på vitt med tyst zon, och
+  // ytan följer stängreglerna (Esc, Stäng, fokusfälla). Kodens innehåll provas i tests/qr.test.mjs (avläsning och jämförelse med en annan kodare).
+  await check('QR-kod och länk i lektionsläget: länken öppnar samma steg, koden är svart på vitt och dialogen följer stängreglerna (#4185)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    tp.setDefaultTimeout(T.step);
+    try {
+      await tp.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
+      });
+      await tp.goto(`${BASE}?ny=4185#t=andra-varldskriget&m=lektion&r=lararen&s=stalingrad`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#lesson-band:not([hidden])', { timeout: T.step });
+      await tp.waitForSelector('#tour-title', { state: 'visible', timeout: T.step });
+      const stegTitel = await tp.evaluate(() => document.getElementById('tour-title').textContent.trim());
+      let opener;
+      if (smal) {
+        // Smal skärm: bandet har bara två rader, så QR-knappen där döljs och koden nås via Dela, som visar länken och knappen Visa QR-kod
+        if (await tp.isVisible('#lesson-qr')) throw new Error('knappen Visa QR-kod i bandet ska vara dold i smal skärm (bandet ryms inte)');
+        await tp.click(await tp.isVisible('#more-toggle') ? '#more-toggle' : '#btn-more');
+        await tp.click('#btn-share');
+        await tp.waitForSelector('#link-notice-card:not([hidden])');
+        const rad = await tp.evaluate(() => document.getElementById('link-notice-text').textContent);
+        if (!/m=lektion/.test(rad) || !/steg \d+ av \d+/i.test(rad)) throw new Error(`rutan efter Dela visar inte länken och vart den leder: ${rad}`);
+        await tp.click('#link-notice-action');
+      } else {
+        await tp.click('#lesson-qr');
+      }
+      await tp.waitForSelector('#qr-dialog:not([hidden])');
+      const d = await tp.evaluate(() => {
+        const q = sel => document.querySelector(sel), box = el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; };
+        const svg = q('#qr-code svg.qr-svg');
+        return {
+          url: q('#qr-url').textContent, lead: q('#qr-lead').textContent, title: q('#qr-title').textContent, focus: document.activeElement.id,
+          svg: !!svg, label: svg?.getAttribute('aria-label'), box: svg ? box(svg) : null,
+          bg: svg ? getComputedStyle(svg.querySelector('.qr-bg')).fill : null, fg: svg ? getComputedStyle(svg.querySelector('.qr-fg')).fill : null,
+          scroll: document.scrollingElement.scrollWidth > innerWidth + 1, role: q('#qr-dialog').getAttribute('role'), modal: q('#qr-dialog').getAttribute('aria-modal'),
+          closeBox: box(q('#qr-close')), others: ['help', 'sources-dialog', 'teacher'].filter(id => !document.getElementById(id).hidden),
+        };
+      });
+      if (!d.svg) throw new Error('ingen QR-kod ritades');
+      if (d.bg !== 'rgb(255, 255, 255)' || d.fg !== 'rgb(0, 0, 0)') throw new Error(`koden är inte svart på vitt: botten ${d.bg}, moduler ${d.fg}`);
+      if (d.box.w < (smal ? 280 : 400) || Math.abs(d.box.w - d.box.h) > 1) throw new Error(`koden är för liten eller inte kvadratisk: ${JSON.stringify(d.box)}`);
+      if (d.scroll) throw new Error('QR-dialogen ger horisontell scroll');
+      if (d.focus !== 'qr-title') throw new Error(`fokus ska gå till rubriken, men står på ${d.focus}`);
+      if (d.role !== 'dialog' || d.modal !== 'true') throw new Error('dialogen är inte märkt som modal dialog');
+      if (!d.label || d.label === 'qr.label') throw new Error('koden saknar textalternativ');
+      if (d.others.length) throw new Error(`andra dialoger är öppna: ${d.others.join(', ')}`);
+      if (smal && (d.closeBox.w < 43.5 || d.closeBox.h < 43.5)) throw new Error(`Stäng är ${Math.round(d.closeBox.w)}×${Math.round(d.closeBox.h)} px (minst 44×44 på mobil)`);
+      // Länken: lektionen, steget och läget, men inte lärarens väg (eleven får inga lärarknappar)
+      if (!/[#&]t=andra-varldskriget(&|$)/.test(d.url) || !/[#&]s=stalingrad(&|$)/.test(d.url) || !/[#&]m=lektion(&|$)/.test(d.url)) throw new Error(`länken saknar lektionen, steget eller läget: ${d.url}`);
+      if (/r=lararen/.test(d.url)) throw new Error(`elevlänken ska inte bära lärarens väg: ${d.url}`);
+      if (!/steg \d+ av \d+/i.test(d.lead)) throw new Error(`raden om vart länken leder: ${d.lead}`);
+      // Fokusfällan: Tab stannar i dialogen, och Esc stänger och ger fokus tillbaka
+      for (let i = 0; i < 3; i++) {
+        await tp.keyboard.press('Tab');
+        const inne = await tp.evaluate(() => document.getElementById('qr-dialog').contains(document.activeElement));
+        if (!inne) throw new Error(`Tab lämnade dialogen (tryck ${i + 1})`);
+      }
+      await tp.keyboard.press('Shift+Tab');
+      if (!(await tp.evaluate(() => document.getElementById('qr-dialog').contains(document.activeElement)))) throw new Error('Shift+Tab lämnade dialogen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#qr-dialog', { state: 'hidden' });
+      opener = await tp.evaluate(() => document.activeElement.id);
+      if (!smal && opener !== 'lesson-qr') throw new Error(`fokus ska gå tillbaka till Visa QR-kod, men står på ${opener || 'inget'}`);
+      // Stäng-knappen gör samma sak som Esc
+      await tp.evaluate(() => window.scrollTo(0, 0));
+      if (smal) { await tp.click(await tp.isVisible('#more-toggle') ? '#more-toggle' : '#btn-more'); await tp.click('#btn-share'); await tp.waitForSelector('#link-notice-card:not([hidden])'); await tp.click('#link-notice-action'); }
+      else await tp.click('#lesson-qr');
+      await tp.waitForSelector('#qr-dialog:not([hidden])');
+      await tp.click('#qr-close');
+      await tp.waitForSelector('#qr-dialog', { state: 'hidden' });
+      // Eleven öppnar länken: samma lektion, samma steg, lektionsläget på, och inga lärarknappar
+      const elev = await tctx.newPage();
+      const elevFel = [];
+      elev.on('pageerror', e => elevFel.push(e.message));
+      try {
+        await elev.goto(d.url.replace(/^https?:\/\/[^/]+/, new URL(BASE).origin));
+        await elev.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await elev.waitForSelector('#lesson-band:not([hidden])', { timeout: T.step });
+        await elev.waitForSelector('#tour-title', { state: 'visible', timeout: T.step });
+        const e = await elev.evaluate(() => ({ title: document.getElementById('tour-title').textContent.trim(), lesson: document.getElementById('app').classList.contains('lesson'), teacher: document.getElementById('app').classList.contains('lesson-teacher'), hash: location.hash }));
+        if (!e.lesson || e.teacher) throw new Error(`elevens sida ska vara lektionsläge utan lärarknappar: ${JSON.stringify(e)}`);
+        if (e.title !== stegTitel) throw new Error(`elevens länk öppnade ett annat steg: "${e.title}" i stället för "${stegTitel}"`);
+        if (!/[#&]s=stalingrad(&|$)/.test(e.hash)) throw new Error(`elevens adress har tappat steget: ${e.hash}`);
+        if (elevFel.length) throw new Error(`sidfel hos eleven: ${elevFel.join('; ')}`);
+      } finally { await elev.close(); }
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${smal ? 'via Dela' : 'knappen i bandet'}: koden ${Math.round(d.box.w)} px, länken öppnar steget "${stegTitel}", Esc och Stäng ger fokus tillbaka`;
+    } finally {
+      await tctx.close();
     }
   });
 
@@ -24482,6 +24581,10 @@ async function run(browser, vp) {
       intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },
       quiz: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-quiz'); }, stang: '#quiz-close', kryss: true },
       feedback: { dialog: true, oppna: async p => { await klick(p, '#btn-help'); await p.click('#help-feedback'); }, stang: '#fb-close', kryss: true },
+      // Förvarningen före tema och tur om Förintelsen (#4183) saknade recept när den kom in; Tillbaka är dess stängsätt (Esc gör detsamma)
+      'content-warning': { dialog: true, oppna: p => p.evaluate(h => window[h].app.contentWarning.ask('forintelsen', {}), '__stangregler'), stang: '#content-warning-back' },
+      // QR-kod och länk i lektionsläget (#4185): öppnas med länken till vyn som den står
+      qr: { dialog: true, oppna: p => p.evaluate(h => window[h].app.showQr(), '__stangregler'), stang: '#qr-close' },
       moon: { dialog: true, oppna: async p => {
         await p.evaluate(h => { window[h].app.timeline.year = 1969; }, '__stangregler');
         if (!(await p.isVisible('#panel.open'))) await p.click('#btn-panel');

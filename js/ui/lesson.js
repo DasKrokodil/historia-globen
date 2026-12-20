@@ -31,6 +31,7 @@ export class LessonMode {
     this.confirmYes?.addEventListener('click', () => { this.hideConfirm(); this.exitToGlobe(); });
     this.confirm?.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancelExit(); } });
     this.printBtn?.addEventListener('click', () => this.print());
+    this.qrBtn?.addEventListener('click', () => this.app.showQr?.(this.qrBtn)); // QR-kod och länk till steget (#4185)
     // Adressen skrivs om till den vanliga vyn när länken inte blev en lektion, så länken sparas här (explain)
     this.retry?.addEventListener('click', () => { if (this.noticeUrl) history.replaceState(null, '', this.noticeUrl); location.reload(); });
     this.noticeClose?.addEventListener('click', () => this.hideNotice());
@@ -127,6 +128,7 @@ export class LessonMode {
   /** Knappen för elev- och lärarblad syns bara för läraren (#885). */
   showTeacherTools() {
     if (this.printBtn) { this.printBtn.hidden = !this.teacher; this.printBtn.textContent = ui('print.button'); }
+    if (this.qrBtn) this.qrBtn.hidden = !this.teacher;
     if (this.printStatus) this.printStatus.hidden = true;
     this.app.root.classList.toggle('lesson-teacher', this.teacher); // bandet blir högre i smal skärm (css)
   }
