@@ -4041,7 +4041,9 @@ async function run(browser, vp) {
         const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
         return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
       });
-      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
+      // Kortets bakgrund är en color-mix (#4213), och Chrome ger då "color(srgb 0.93 0.87 0.76 / 0.99)" med färgerna 0–1, inte rgb() med 0–255 (#4274):
+      // lästes de som 0–255 blev kortet nästan svart och kontrasten 1,36:1 trots att knappen ser likadan ut för besökaren. Därför skalas color() upp.
+      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map((v, i) => Number(v) * (/^color\(/.test(str) && i < 3 ? 255 : 1));
       const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
       const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
       const c = kontrast(skrift, botten);
