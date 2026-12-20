@@ -15,3 +15,6 @@ I faktarutan visas en kort förhandsrad på högst cirka 80 tecken, hämtad frå
    Rutin för riktiga bilder: docs/bilder-riktiga.md.
 7. **Platshållare** har `"placeholder": true` och märks "Platshållare" i kortet tills den riktiga bilden finns.
 8. **Människoarter:** riktiga fynd först, inga ansiktsrekonstruktioner som standard och aldrig egna genererade ansikten (undantag i #1877: öppna, gråa approximationer och foton av skulpturer med dokumenterat tillstånd från skulptören, [beslut 2026-12-15](../beslut/2026-12-15-forstudie-svar-1877.md), skulptörens rätt är ett krav), fast bildtext på illustrationer och granskning av `forhistoriker` ([docs/beslut/2026-11-14-rekonstruktioner-av-manniskoarter.md](../beslut/2026-11-14-rekonstruktioner-av-manniskoarter.md), #1105).
+
+## Händelse utan bild: liten symbol vid rubriken (#4184, beslut 2026-12-20)
+En händelse utan `image` visar ingen bildruta i faktarutan. En liten symbol (händelsens ikon eller kategorins) står före rubriken, märkt "Grafisk symbol, ingen bild ännu" i `aria-label` och `title`; det är aldrig en bild av händelsen. Beslut: [2026-12-20-liten-symbol-vid-rubriken-4184.md](../beslut/2026-12-20-liten-symbol-vid-rubriken-4184.md).

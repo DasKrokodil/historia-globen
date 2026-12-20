@@ -862,6 +862,7 @@
   "watch.channel.other-education": "une chaîne éducative",
   "detail.empiresInWar": "Empires dans la guerre",
   "detail.showPlace": "Montrer sur le globe",
+  "detail.noImageYet": "pas encore d’image",
   "detail.showPlaceLabel": "{place} : montrer sur le globe",
   "detail.showRoute": "Montrer la ligne sur la carte",
   "detail.showRouteLabel": "Montrer la ligne sur la carte : {title}",
