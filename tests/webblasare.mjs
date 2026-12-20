@@ -2167,6 +2167,69 @@ async function run(browser, vp) {
     return rapport.join('; ');
   });
 
+  // #4267: ett årshopp väljer fliken i Samtidigt efter året (där årets mest framträdande händelse finns), inte efter fliken man hade
+  // för ett annat år; globen vänder sig mot samma händelse. Förvalet är fortfarande "I bild" (#4202), och ett eget val står kvar när året stegas.
+  await check('Samtidigt följer årshoppet: fliken väljs efter året och globen vänder sig dit (#4267)', async () => {
+    const rapport = [];
+    const JUMP = 1969, START = 1325;
+    const fresh = await context.newPage();
+    const errors = [];
+    fresh.on('pageerror', e => errors.push(e.message));
+    try {
+      await fresh.goto(`${BASE}#y=${START}`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fresh.evaluate(() => {
+        window.__hgOrientationRequests = [];
+        document.getElementById('globe-canvas').addEventListener('hg:globe-orientation-request', e => window.__hgOrientationRequests.push(e.detail));
+      });
+      const openPanel = async () => {
+        if (!(await fresh.evaluate(() => document.getElementById('panel').classList.contains('open')))) await fresh.click('#btn-panel');
+        await fresh.waitForSelector('#panel-tabs .panel-tab', { state: 'visible', timeout: T.step });
+      };
+      const selected = () => fresh.evaluate(() => {
+        const t = document.querySelector('#panel-tabs [aria-selected="true"]');
+        return t ? { region: t.dataset.tab, auto: t.classList.contains('is-auto'), note: t.querySelector('.tab-note')?.textContent ?? '' } : null;
+      });
+      const jump = async y => {
+        await fresh.evaluate(() => { window.__hgOrientationRequests = []; });
+        if (await fresh.isHidden('#jump-input')) await fresh.click('#year-jump');
+        await fresh.fill('#jump-input', String(y));
+        await fresh.press('#jump-input', 'Enter');
+        await fresh.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y), { timeout: T.step });
+      };
+      await openPanel();
+      const tabs = await fresh.$$eval('#panel-tabs .panel-tab', ts => ts.map(t => t.dataset.tab));
+      if (tabs.length < 2) throw new Error(`${START} har för få världsdelar (${tabs.join(', ')}) för provet`);
+      const after = [];
+      // Börja från två olika, själv valda flikar: före rättelsen stod fliken kvar, så att samma år gav olika världsdelar
+      for (const start of tabs.slice(0, 2)) {
+        if (await fresh.evaluate(() => Number(document.getElementById('year-big').textContent.replace(/\s/g, ''))) !== START) await jump(START);
+        await openPanel();
+        await fresh.click(`#panel-tabs [data-tab="${start}"]`);
+        const own = await selected();
+        if (own.region !== start || own.auto) throw new Error(`fliken ${start} blev inte besökarens eget val: ${JSON.stringify(own)}`);
+        // Ett steg med stegknappen är inget årshopp: besökarens val står kvar
+        await fresh.evaluate(() => document.querySelector('.controls .step[data-step="1"]').click()); // i mobil kan arket ligga över knappen
+        await fresh.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(START + 1), { timeout: T.step });
+        const stepped = await selected();
+        if (stepped && stepped.region !== start) throw new Error(`stegknappen bytte besökarens flik ${start} till ${stepped.region}`);
+        await jump(JUMP);
+        await openPanel();
+        await fresh.waitForFunction(() => window.__hgOrientationRequests.length, null, { timeout: T.step });
+        const got = await selected();
+        const lead = await fresh.evaluate(() => window.__hgOrientationRequests.at(-1).id);
+        const inTab = await fresh.evaluate(([region, id]) => !!document.querySelector(`#event-list [data-panel-region="${region}"] .event-btn[data-id="${CSS.escape(id)}"]`), [got.region, lead]);
+        if (!got.auto || !got.note) throw new Error(`efter årshoppet är fliken inte förvalet "I bild": ${JSON.stringify(got)}`);
+        if (!inTab) throw new Error(`globen vände sig mot ${lead}, som inte står i fliken ${got.region}`);
+        after.push(got.region);
+        rapport.push(`från ${start}: ${got.region} (I bild, globen mot ${lead})`);
+      }
+      if (after[0] !== after[1]) throw new Error(`samma år gav olika flikar beroende på fliken före hoppet: ${after.join(' / ')}`);
+      if (errors.length) throw new Error(errors.join(' | '));
+    } finally { await fresh.close(); }
+    return `${JUMP}: ${rapport.join('; ')}`;
+  });
+
   await check('introduktionen säger i förväg att året flyttas och ger en Tillbaka-rad när den stängs (#3404)', async () => {
     const fresh = await context.newPage();
     const yearNow = () => fresh.textContent('#year-big').then(s => s.trim());
