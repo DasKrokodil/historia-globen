@@ -63,6 +63,15 @@ test('före kristnandet är riket germansk och nordisk religion, osäkert; från
   assert.deepEqual(fel, []);
 });
 
+test('Norse Greenland är kristet från omkring år 1000 enligt källan (#866)', () => {
+  assert.equal(register.get('Norse Greenland').conversion.since, 1000);
+  assert.deepEqual(register.get('Norse Greenland').conversion.sources, ['wp-norse-greenland']);
+  for (const ar of [1100, 1200, 1250]) {
+    const r = religionsAt('Norse Greenland', ar);
+    assert.ok(r.some(x => x.id === 'kristendom' && x.sure === true), `Norse Greenland ${ar}: ${JSON.stringify(r)}`);
+  }
+});
+
 test('ingen ögonblicksbild av germansk religion över Norden är markerad som säker', () => {
   const g = data.religions.find(r => r.id === 'germansk');
   for (const s of g.snapshots) {

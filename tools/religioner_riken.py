@@ -63,7 +63,7 @@ def main():
     # rikets namn -> år då en ögonblicksbild med riket börjar
     wanted = {}
     for r in rel['religions']:
-        for s in r['snapshots']:
+        for s in r.get('snapshots') or []:
             for name in s['polities']:
                 wanted.setdefault(name, set()).add(s['start'])
     src = las_cliopatria(sys.argv[1])  # Cliopatrias -N (N f.Kr.) blir astronomiskt 1 - N (#1989)
