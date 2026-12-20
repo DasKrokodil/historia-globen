@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Hues de gutt geschlof....ogg",
+   "id": "luxemburgska-blir-nationalsprak-2",
+   "status": "ok",
+   "fil": "luxemburgska-blir-nationalsprak-2__Hues_de_gutt_geschlof.ogg",
+   "bytes": 46428,
+   "sha256": "3b41989e6900b9f524075307e1f829012938b195d79d937a657794604275e647",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hues_de_gutt_geschlof....ogg",
+   "datum": "2026-12-20"
+  }
+ ],
+ "stoppad": null
+}
