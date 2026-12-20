@@ -5268,7 +5268,7 @@ async function run(browser, vp) {
   // en källänk och en knapp som visar originalet på originalspråket. Raden "även N år före och efter" under årtalet är borttagen.
   await check('Dagens citat i toppen: syns utan meny, med person, källänk och original, och utan sidscroll (#3558)', async () => {
     const notes = [];
-    for (const [width, lang] of [[1280, 'sv'], [400, 'sv'], [400, 'en']]) {
+    for (const [width, lang] of [[1280, 'sv'], [820, 'sv'], [400, 'sv'], [400, 'en']]) {
       const lp = await context.newPage();
       const errs = [];
       lp.on('pageerror', e => errs.push(e.message));
@@ -5285,7 +5285,7 @@ async function run(browser, vp) {
         await lp.waitForTimeout(500);
         if (registerHamtat) throw new Error(`${width} px ${lang}: källregistret hämtades redan vid sidstart, bara för raden med dagens citat`);
         // Smal skärm (#4134): raden är en liten rad med en knapp som fäller ut citatet, hopfälld som förval; valet minns under sessionen
-        if (width <= 760) {
+        { // alla bredder (#4178): hopfälld som förval, även på dator
           const f = await lp.evaluate(() => {
             const strip = document.getElementById('quote-strip'), r = strip.getBoundingClientRect(), b = strip.querySelector('.qs-fold'), br = b.getBoundingClientRect();
             const shown = sel => { const e = strip.querySelector(sel); return !!e && e.getClientRects().length > 0; };
@@ -5296,7 +5296,21 @@ async function run(browser, vp) {
           if (f.text || f.by || f.actions || f.wideLabel) throw new Error(`${width} px ${lang}: raden är inte hopfälld som förval: ${JSON.stringify(f)}`);
           if (!f.close) throw new Error(`${width} px ${lang}: × saknas på den hopfällda raden`);
           if (f.h > 48) throw new Error(`${width} px ${lang}: den hopfällda raden är ${f.h} px hög (högst 48 px, ska vara en liten rad)`);
-          if (f.btn.h < 24) throw new Error(`${width} px ${lang}: knappen är ${f.btn.h} px hög, under 24 px`);
+          const ov = await lp.evaluate(() => { const q = document.getElementById('quote-strip').getBoundingClientRect(), c = document.getElementById('funfact'); if (!c || c.hidden || !c.getClientRects().length) return null; const b = c.getBoundingClientRect(); return b.left < q.right && b.right > q.left && b.top < q.bottom && b.bottom > q.top ? { strip: [q.top, q.bottom], card: [b.top, b.bottom], mh: getComputedStyle(c).maxHeight, bottom: getComputedStyle(c).bottom, tah: getComputedStyle(document.querySelector(".masthead")).getPropertyValue("--tablet-actions-height"), app: document.getElementById("app")?.className } : null; });
+          if (ov) throw new Error(`${width} px ${lang}: Visste du?-kortet ligger över den hopfällda citatraden: ${JSON.stringify(ov)}`);
+          if (f.btn.h < 44) throw new Error(`${width} px ${lang}: knappen är ${f.btn.h} px hög, under 44 px (tryckyta på pekskärm, #4178)`);
+          const x = await lp.evaluate(() => { const b = document.querySelector('#quote-strip .qs-close').getBoundingClientRect(); return { w: b.width, h: b.height, tab: document.querySelector('#quote-strip .qs-close').tabIndex, year: document.querySelector('#quote-strip .qs-fold-year')?.textContent ?? '' }; });
+          if (x.w < 44 || x.h < 44) throw new Error(`${width} px ${lang}: × är ${x.w}×${x.h} px, under 44×44 (#4178)`);
+          if (x.tab !== -1) throw new Error(`${width} px ${lang}: × är en tabbstopp medan raden är hopfälld (ska bara fold-knappen vara före menyerna)`);
+          if (!/\d/.test(x.year)) throw new Error(`${width} px ${lang}: årtalet syns inte på den hopfällda raden: "${x.year}"`);
+          // Vid sidstart har varken raden eller dess knappar fokus, och Tab når raden en gång (knappen) innan eller efter menyerna men aldrig × förrän raden är utfälld
+          if (await lp.evaluate(() => !!document.activeElement?.closest('#quote-strip'))) throw new Error(`${width} px ${lang}: citatraden tog fokus vid sidstart`);
+          await lp.focus('#quote-strip .qs-fold');
+          await lp.keyboard.press('Enter');
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'visible', timeout: T.step });
+          if (await lp.getAttribute('#quote-strip .qs-fold', 'aria-expanded') !== 'true' || await lp.evaluate(() => document.querySelector('#quote-strip .qs-close').tabIndex) !== 0) throw new Error(`${width} px ${lang}: Enter på knappen fällde inte ut raden med × nåbart`);
+          await lp.keyboard.press('Enter');
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'hidden', timeout: T.step });
           // Tryck fäller ut, tryck igen fäller ihop; valet ligger kvar efter omladdning (sessionStorage)
           await lp.click('#quote-strip .qs-fold');
           await lp.waitForSelector('#quote-strip .qs-text', { state: 'visible', timeout: T.step });
@@ -5337,7 +5351,7 @@ async function run(browser, vp) {
         });
         if (!m.visible || m.menuOpen) throw new Error(`${width} px ${lang}: raden ska synas utan meny: ${JSON.stringify({ visible: m.visible, menuOpen: m.menuOpen })}`);
         if (!m.text) throw new Error(`${width} px ${lang}: citatet saknas`);
-        if (!m.label || await lp.locator(width <= 760 ? '#quote-strip .qs-fold-label' : '#quote-strip .qs-label').evaluate(e => getComputedStyle(e).display === 'none' || parseFloat(getComputedStyle(e).fontSize) < 12)) throw new Error(`${width} px ${lang}: etiketten Dagens citat syns inte eller är för liten: "${m.label}"`);
+        if (!m.label || await lp.locator('#quote-strip .qs-fold-label').evaluate(e => getComputedStyle(e).display === 'none' || parseFloat(getComputedStyle(e).fontSize) < 12)) throw new Error(`${width} px ${lang}: etiketten Dagens citat syns inte eller är för liten: "${m.label}"`);
         if (m.toggle && !m.own) throw new Error(`${width} px ${lang}: översatt citat utan märkning av översättningen`);
         if (m.toggle && !/\(.+\)/.test(m.toggleText)) throw new Error(`${width} px ${lang}: originalknappen säger inte originalets språk: "${m.toggleText}"`);
         // Visa hela finns bara när texten är kapad, och fäller ut den utan att röra originalet
