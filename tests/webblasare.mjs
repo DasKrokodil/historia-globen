@@ -3269,6 +3269,53 @@ async function run(browser, vp) {
     return 'tre steg med år, lager och paus; Nästa är enda framåtknappen; Föregående och Avsluta fungerar';
   });
 
+  // #4248: jordtexturen är 2048 på svaga enheter (högst 4 kärnor eller 4 GB) och telefoner, 4096 på övriga; Platt vy behåller 4096 och
+  // ?textur=2048|4096 tvingar fram en storlek för prov. Storleken står i data-texture på globens canvas. Kärnor och minne sätts per sida.
+  await check('jordtexturen: 2048 på svaga enheter och telefoner, 4096 på övriga, Platt vy behåller 4096 och ?textur tvingar fram en storlek (#4248)', async () => {
+    const stand = vp.width <= 760 && vp.height > vp.width; // telefon (stående): 2048 som förut
+    const read = async (query, { cores, memory }, flat = false) => {
+      const lp = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        await lp.addInitScript(({ cores, memory }) => {
+          Object.defineProperty(navigator, 'hardwareConcurrency', { value: cores, configurable: true });
+          Object.defineProperty(navigator, 'deviceMemory', { value: memory, configurable: true });
+        }, { cores, memory });
+        await lp.goto(`${BASE}?ny=4248${query}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const size = () => lp.evaluate(() => Number(document.getElementById('globe-canvas').dataset.texture));
+        const first = await size();
+        if (!flat) return { first };
+        const flatBtn = async () => { // i smal skärm ligger knappen under Mer
+          if (await lp.isHidden('#btn-flat') && await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
+          if (await lp.isHidden('#btn-flat') && await lp.isVisible('#btn-more')) await lp.click('#btn-more');
+          await lp.click('#btn-flat');
+        };
+        await flatBtn();
+        await lp.waitForFunction(() => document.getElementById('btn-flat').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+        const inFlat = await size();
+        await flatBtn();
+        await lp.waitForFunction(() => document.getElementById('btn-flat').getAttribute('aria-pressed') === 'false', null, { timeout: T.step });
+        return { first, inFlat, back: await size() };
+      } finally { await lp.close(); }
+    };
+    const want = (what, got, size) => { if (got !== size) throw new Error(`${what}: texturen är ${got}, väntat ${size}`); };
+    const strong = { cores: 8, memory: 8 };
+    want('stark enhet', (await read('', strong)).first, stand ? 2048 : 4096);
+    want('svag enhet (2 kärnor)', (await read('', { cores: 2, memory: 8 })).first, 2048);
+    want('svag enhet (4 GB)', (await read('', { cores: 8, memory: 4 })).first, 2048);
+    want('?textur=2048 på stark enhet', (await read('&textur=2048', strong)).first, 2048);
+    want('?textur=4096 på svag enhet', (await read('&textur=4096', { cores: 2, memory: 2 })).first, 4096);
+    const flat = await read('', { cores: 2, memory: 2 }, true);
+    want('svag enhet i Platt vy', flat.inFlat, 4096);
+    want('svag enhet efter Platt vy', flat.back, 2048);
+    return `${stand ? 'telefon' : 'dator'}: stark enhet ${stand ? 2048 : 4096}, svag 2048, ?textur tvingar fram en storlek, Platt vy 4096 och tillbaka till 2048`;
+  });
+
   // #1280: fall-turerna står under en egen rubrik i Turer-menyn, och turkortet har en stegindikator, en större statusmarkör,
   // en Nästa-knapp på minst 44 px och en förklaring till varför tidsknapparna är låsta.
   await check('Turer-menyn grupperar fall-turerna, och turkortet har stegindikator och större markör (#1280)', async () => {
