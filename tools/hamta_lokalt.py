@@ -2339,8 +2339,9 @@ ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
 ALLT_KVAR = [
     ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
     ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
-    ('bilder-kvar-3', ['--bildsok', 'slaget-vid-maling-342-fkr,mamlukerna-tar-makten-i-egypten-1250,haito-ediktet-1876,tionde-kavalleriet-bildas-1866,yirrkala-barkpetitionerna-1963,fere-seyons-triptyk-etiopien', '--sok-om', '--per-handelse', '6'],
-     'tredje bildsökningen för de sex händelser som fortfarande saknar bild, med nya handskrivna söktermer ur data/utkast/bildsok-termer.json (#2655, #436, #2652)'),
+    ('bilder-kvar-4', ['--bildsok', 'slaget-vid-maling-342-fkr,tionde-kavalleriet-bildas-1866', '--sok-om', '--per-handelse', '14'],
+     'fjärde bildsökningen för de två händelser som fortfarande saknar bild (Maling och tionde kavalleriet), med kategorier och handskrivna söktermer ur data/utkast/bildsok-termer.json och fler kandidater per händelse (#2655, #436)'),
+    ('ljud', ['--original', '--lista', 'data/utkast/ljud/hamta.txt'], 'ljudklippen till pilotens händelser, originalfiler från Commons (#2628, del av #2407; läses in med tools/ljud_in.py)'),
     ('ljud-2', ['--original', '--lista', 'data/utkast/ljud/hamta-2.txt'], 'meningsklippet till luxemburgskan, originalfil från Commons (#4199, del av #2628; läses in med tools/ljud_in.py)'),
 ]
 
