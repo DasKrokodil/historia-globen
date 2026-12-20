@@ -77,8 +77,10 @@ export class ViewMenu {
   }
 
   set(open) {
+    const opening = open && !this.isOpen;
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
+    if (opening) this.menu.scrollTop = 0; // öppnas alltid överst (#4203, TG-09): den förra rullningen ska inte dölja början
     this.updateScrollCue();
     if (open) {
       this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)
