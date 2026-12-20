@@ -17,7 +17,7 @@ const VIETNAM = { Saigon: [106.7, 10.8], Pleiku: [108.0, 14.0], 'Huế': [107.6,
 test('ingen religion över södra Vietnam 1967–2005 räknar upp USA', () => {
   const fel = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (s.end < 1967 || s.start > 2005 || !(s.polities || []).includes(USA)) continue;
       for (const [ort, [lon, lat]] of Object.entries(VIETNAM)) {
         if (inGeometry(s.geometry, lon, lat)) fel.push(`${ort} i ${r.id} ${s.start}–${s.end}`);

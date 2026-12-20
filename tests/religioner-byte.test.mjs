@@ -22,7 +22,7 @@ const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
 function religionsHere(year, [lon, lat]) {
   const out = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (!s.inherited && s.start <= year && year <= s.end && inGeometry(s.geometry, lon, lat)) {
         out.push({ id: r.id, sure: s.sure, polities: s.polities });
       }
@@ -85,7 +85,7 @@ test('Visigoterna och Kaukasiska Iberien: en mening om att källorna skiljer sig
 test('efter bytet är riket säkert i den nya religionen i varje egen ögonblicksbild', () => {
   const fel = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (s.inherited) continue;
       for (const name of s.polities) {
         const c = register.get(name)?.conversion;

@@ -18,7 +18,7 @@ const register = new Map(data.polities.map(p => [p.name, p]));
 function religionsAt(polity, year) {
   const out = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (!s.inherited && s.start <= year && year <= s.end && (s.polities || []).includes(polity)) out.push({ id: r.id, sure: s.sure });
     }
   }
