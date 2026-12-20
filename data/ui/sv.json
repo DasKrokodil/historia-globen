@@ -640,6 +640,7 @@
   "watch.channel.other-education": "en utbildningskanal",
   "detail.empiresInWar": "Riken i kriget",
   "detail.showPlace": "Visa på globen",
+  "detail.noImageYet": "ingen bild ännu",
   "detail.showPlaceLabel": "{place}: visa på globen",
   "detail.showRoute": "Visa linjen på kartan",
   "detail.showRouteLabel": "Visa linjen på kartan: {title}",

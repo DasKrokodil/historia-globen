@@ -387,21 +387,18 @@ function captionLine(caption, kind) {
 }
 
 /**
- * Grafisk symbol (#3654, beslut 2026-12-14 punkt 9) för en händelse utan bild: händelsens egen ikon, annars kategorins, stor på en
- * ram i kategorins färg, med märket "Grafisk symbol" synligt i ramen (aldrig "Illustration" eller foto, det är en teckning
- * som inte visar något som hände). Ikonen är dekoration (alt="" och aria-hidden); händelsens text står under.
+ * Liten symbol vid rubriken för en händelse utan bild (#4184, beslut 2026-12-20; ersätter den stora rutan från #3654):
+ * händelsens egen ikon, annars kategorins, 22 px i kategorins färg. Märkningen (en symbol, inte en bild av händelsen)
+ * står i aria-label och title: "Grafisk symbol, ingen bild ännu". Aldrig "Illustration" eller foto.
  */
-export function symbolFigure(e) {
-  const icon = e.icon || CAT_ICON[e.category] || 'star';
-  return `<div class="detail-symbol" aria-hidden="true" style="--sym-color:${esc(CAT[e.category]?.color || 'var(--brass)')}">
-    <span class="detail-symbol-badge">${esc(ui('ff.symbol'))}</span>
-    <img src="img/icons/${esc(icon)}.svg" alt="" width="56" height="56">
-  </div>`;
+export function symbolMark(e) {
+  const icon = e.icon || CAT_ICON[e.category] || 'star', label = `${ui('ff.symbol')}, ${ui('detail.noImageYet')}`;
+  return `<span class="detail-sym" role="img" aria-label="${esc(label)}" title="${esc(label)}" style="--sym-color:${esc(CAT[e.category]?.color || 'var(--brass)')}"><img src="img/icons/${esc(icon)}.svg" alt="" width="18" height="18"></span>`;
 }
 
 export function figure(e, srcById, evidence = '') {
   const img = e.image;
-  if (!img) return symbolFigure(e);
+  if (!img) return '';
   const caption = t(img.caption);
   const { short, marker } = captionLine(caption, img.kind);
   const credit = imageCredit(e, srcById);
@@ -1758,7 +1755,7 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
-      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${esc(t(e.title))}</h3>
+      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>

@@ -862,6 +862,7 @@
   "watch.channel.other-education": "einem Bildungskanal",
   "detail.empiresInWar": "Reiche im Krieg",
   "detail.showPlace": "Auf dem Globus zeigen",
+  "detail.noImageYet": "noch kein Bild",
   "detail.showPlaceLabel": "{place}: auf dem Globus zeigen",
   "detail.showRoute": "Linie auf der Karte zeigen",
   "detail.showRouteLabel": "Linie auf der Karte zeigen: {title}",

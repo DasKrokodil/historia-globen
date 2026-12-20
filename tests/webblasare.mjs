@@ -26999,11 +26999,12 @@ async function runCategoryShapes(browser) {
   }
 }
 
-// Grafisk symbol (#3654): en händelse utan bild får en märkt symbolruta överst i faktarutan, aldrig en bild eller ett foto
+// Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
 async function runGraphicSymbol(browser) {
   const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
   await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
   const page = await context.newPage();
+ 
   if (THREE_LOCAL) {
     const body = fs.readFileSync(THREE_LOCAL, 'utf8');
     await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
@@ -27023,15 +27024,35 @@ async function runGraphicSymbol(browser) {
       if (await reserve.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) { await reserve.evaluate(el => el.click()); opened = true; break; }
     }
     if (!opened) throw new Error('hittade ingen bildlös händelse i Samtidigt-kortet att öppna');
-    await page.waitForSelector('#detail:not([hidden]) .detail-symbol', { state: 'visible', timeout: T.step });
+    await page.waitForSelector('#detail:not([hidden]) h3 .detail-sym', { state: 'visible', timeout: T.step });
     const r = await page.evaluate(() => {
-      const d = document.getElementById('detail'), s = d.querySelector('.detail-symbol');
-      return { badge: s.querySelector('.detail-symbol-badge').textContent.trim(), hidden: s.getAttribute('aria-hidden'), alt: s.querySelector('img').getAttribute('alt'), fig: !!d.querySelector('.detail-fig'), h: Math.round(s.getBoundingClientRect().height) };
+      const d = document.getElementById('detail'), s = d.querySelector('h3 .detail-sym'), b = s.getBoundingClientRect();
+      return { label: s.getAttribute('aria-label'), title: s.getAttribute('title'), role: s.getAttribute('role'), alt: s.querySelector('img').getAttribute('alt'), fig: !!d.querySelector('.detail-fig'),
+        bigBox: !!d.querySelector('.detail-symbol, .detail-symbol-badge'), badgeText: /GRAFISK SYMBOL/i.test(d.textContent), w: Math.round(b.width), h: Math.round(b.height), cardH: Math.round(d.getBoundingClientRect().height) };
     });
-    if (r.badge !== 'Grafisk symbol') throw new Error(`märket säger "${r.badge}"`);
-    if (r.hidden !== 'true' || r.alt !== '') throw new Error('symbolen är inte dold för skärmläsare');
+    if (r.bigBox) throw new Error('den stora symbolrutan finns kvar');
+    if (r.badgeText) throw new Error('texten GRAFISK SYMBOL syns som synlig text i kortet');
+    if (r.label !== 'Grafisk symbol, ingen bild ännu' || r.title !== r.label || r.role !== 'img') throw new Error(`märkningen är "${r.label}" / "${r.title}" / ${r.role}`);
+    if (r.alt !== '') throw new Error('ikonen i symbolen har alt-text (dubbel uppläsning)');
     if (r.fig) throw new Error('en bildlös händelse visar både symbol och bild');
-    return [{ name: 'grafisk symbol', ok: true, ms: 0, note: `symbolen märkt "${r.badge}", ${r.h} px hög` }];
+    if (r.w > 32 || r.h > 32) throw new Error(`symbolen är inte liten: ${r.w}×${r.h} px`);
+    // En händelse med bild är oförändrad: bild i figuren, ingen liten symbol vid rubriken
+    await page.click('#detail [data-close]');
+    let withImg = null;
+    for (const y of [1876, 1861, 1839, 1791]) {
+      await page.click('#year-jump');
+      await page.fill('#jump-input', String(y));
+      await page.press('#jump-input', 'Enter');
+      await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y), { timeout: T.step });
+      const pic = page.locator('#ff-pics .ff-pic:not(.ff-reserve)').first();
+      if (await pic.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) { await pic.evaluate(el => el.click()); withImg = y; break; }
+    }
+    if (withImg === null) throw new Error('hittade ingen händelse med bild att öppna');
+    await page.waitForSelector('#detail:not([hidden]) h3', { state: 'visible', timeout: T.step });
+    await page.waitForSelector('#detail .detail-fig', { state: 'attached', timeout: T.step });
+    const w = await page.evaluate(() => ({ sym: !!document.querySelector('#detail h3 .detail-sym'), fig: !!document.querySelector('#detail .detail-fig') }));
+    if (w.sym || !w.fig) throw new Error(`händelsen med bild (${withImg}): liten symbol ${w.sym}, bild ${w.fig}`);
+    return [{ name: 'grafisk symbol', ok: true, ms: 0, note: `liten symbol ${r.w}×${r.h} px vid rubriken, märkt "${r.label}", ingen stor ruta; händelse med bild (${withImg}) oförändrad` }];
   } catch (e) {
     return [{ name: 'grafisk symbol', ok: false, ms: 0, note: String(e.message).split('\n')[0] }];
   } finally {
