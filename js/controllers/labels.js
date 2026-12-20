@@ -91,7 +91,7 @@ export function createLabels(app) {
       // Klustra händelser som ligger nära varandra på skärmen (#26)
       // De pågående krigen (högst 3, som i placeLabels) klustras aldrig bort (#1022, mobil): andra markörer klustras i stället
       const warsNow = new Set(order.filter(v => isWarNow(v.e)).slice(0, 3).map(v => v.e.id));
-      const items = order.map(v => ({ e: v.e, p: globe.project(v.e._pos), keep: v.e.id === state.selectedId || hl.has(v.e.id) || warsNow.has(v.e.id) }));
+      const items = order.map(v => ({ e: v.e, near: !v.inside, p: globe.project(v.e._pos), keep: v.e.id === state.selectedId || hl.has(v.e.id) || warsNow.has(v.e.id) }));
       const { singles, clusters } = cluster(items.filter(it => it.p.facing > 0.05));
       const clustered = new Set(clusters.flatMap(c => c.members.map(m => m.e.id)));
       // Händelsen där en religion uppstod ligger under religionens symbol (#271): bara symbolen och etiketten syns
@@ -158,7 +158,7 @@ export function createLabels(app) {
       }
       const soft = globeEmpireBlocks(areas, globe); // rikesnamn och medaljer (#358): etiketterna viker, de pågående krigen i nödfall inte (#1022)
       const seen = new Set();
-      for (const { e, p, text, x, y } of placeLabels(singles, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
+      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? singles.filter(it => !it.near || it.e.id === state.selectedId) : singles, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
         let el = pool.get(e.id);
         if (!el) {
           el = document.createElement('button');

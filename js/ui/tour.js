@@ -372,11 +372,13 @@ export class TourPlayer {
     if (step.line) app.places?.lineStep({ file: step.line.file, label: t(step.line.label), current: () => this.stepVersion === stepVersion });
     this.card.dataset.line = step.line ? step.line.file : '';
     this.card.dataset.mark = step.mark ? t(step.mark.label) : ''; // för webbläsartestet
-    if (step.open && !app.narrow.matches && !holdOpen) app.select(step.open, false);
+    // Lektionsläget (#4180): bara stegkortet syns; händelsens och platsens kort ligger bakom knappen i stegkortet (Visa händelsen), som i smal skärm
+    const inline = !app.narrow.matches && !app.lesson?.active;
+    if (step.open && inline && !holdOpen) app.select(step.open, false);
     else if (step.open) app.mark(step.open);
     else app.select(null, false);
     // Ett steg med en plats (#1163): konturen på kartan och, utom i smal skärm, platsens kort (inget Fokus, turen pågår)
-    const placeShown = step.place ? this.showPlace(step, !app.narrow.matches) : null;
+    const placeShown = step.place ? this.showPlace(step, inline) : null;
     globe.flyTo(step.camera.lat, step.camera.lon);
     globe.setZoom(step.camera.zoom);
     flatMap.setView?.(step.camera.lat, step.camera.lon, step.camera.zoom);
@@ -417,7 +419,7 @@ export class TourPlayer {
     // Kortet som steget öppnar på dator (en händelse eller en plats) säger sin rubrik när det öppnas (main.js, prioritet 2) och tog förut bort
     // stegets text. Nu sägs stegets text och kortets rubrik som en enda uppläsning ("Steg 2 av 3. Platsen. Plats: Grönland", #1464).
     // En händelses kort öppnas direkt, en plats laddas först (showPlace): uppläsningen väntar då tills kortet har öppnats.
-    const cardOpens = !app.narrow.matches && !!((step.open && !holdOpen) || step.place);
+    const cardOpens = inline && !!((step.open && !holdOpen) || step.place);
     const speak = heading => {
       const text = sentences([say, heading, end]);
       // Prioritet 3 för slutannonsen (#878): den ska inte tappas när slutstegets faktaruta, som har prioritet 2 i statusraden (#1419), öppnas samtidigt
@@ -933,7 +935,10 @@ export class TourPlayer {
   }
 
   /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). */
-  readLabel(step) { return t(this.labels[step.place ? 'readPlace' : 'read']); }
+  readLabel(step) {
+    if (this.app.lesson?.active) return ui(step.place ? 'lesson.showPlace' : 'lesson.showEvent'); // i en lektion är kortet bakom knappen (#4180)
+    return t(this.labels[step.place ? 'readPlace' : 'read']);
+  }
 
   /**
    * Rubriken som faktarutan eller platsens kort läses upp med (som main.js, "Plats: Grönland" eller "Om händelsen: …"), eller tomt när

@@ -1170,6 +1170,8 @@
   "hunt.hidden": "L’événement ne peut pas compter.",
   "lesson.band": "Mode leçon : {title}",
   "lesson.exit": "Quitter la leçon",
+  "lesson.showEvent": "Afficher l’événement",
+  "lesson.showPlace": "Afficher le lieu",
   "lesson.confirm": "Quitter la leçon ? Le globe entier s’affichera.",
   "lesson.confirmView": "L’année reste la même, mais la vue du globe et les calques reviennent comme avant la leçon.",
   "lesson.confirmYes": "Oui, quitter",
