@@ -9,7 +9,7 @@ och läses sedan in här:
 
 Verktyget kodar om varje fil till mono-mp3 (högst 15 sekunder, högst cirka 100 kB, spelas i alla webbläsare; omkodningen är en
 bearbetning som CC BY och CC BY-SA tillåter), sparar den som audio/<händelse-id>-<n>.mp3, lägger filsidans källpost sist i
-data/sources.json och fältet `audio` på händelsens rad i data/handelser/<period>.json. Det väljer ingenting själv: ett klipp som
+data/sources.json (och `extra_kallor` för faktarutan om språket, `about`) och fältet `audio` på händelsens rad i data/handelser/<period>.json. Det väljer ingenting själv: ett klipp som
 inte står i urval.json, eller som saknar källpost, läses aldrig in. Kör efteråt python3 tools/dela_data.py.
 Kräver ffmpeg med libmp3lame.
 """
@@ -43,6 +43,16 @@ def kontrollera_post(post):
     for f in ('speaker', 'lang', 'text', 'translation', 'reconstructed'):
         if f not in (post.get('audio') or {}):
             fel.append(f'audio saknar {f}')
+    for k2 in post.get('extra_kallor') or []:
+        for f in ('id', 'title', 'url', 'license', 'checked'):
+            if not k2.get(f):
+                fel.append(f'extra_kallor: källposten {k2.get("id", "?")} saknar {f}')
+    about = (post.get('audio') or {}).get('about')
+    if about:
+        ids = {k['id'] for k in post.get('extra_kallor') or [] if k.get('id')}
+        for s in about.get('sources') or []:
+            if s not in ids:
+                fel.append(f'about.sources: {s} saknas i extra_kallor (och finns kanske inte i sources.json)')
     if (post.get('audio') or {}).get('reconstructed') and not (post['audio'].get('reconstruction') or {}).get('source'):
         fel.append('ett rekonstruerat klipp kräver reconstruction med källa')
     return fel
@@ -86,6 +96,9 @@ def lagg_audio(rot, handelse, klipp):
             if any(c['file'] == klipp['file'] for c in lista):
                 return fil
             e['audio'] = lista + [klipp]
+            for s in (klipp.get('about') or {}).get('sources', []):  # källan ska också räknas under Om uppgifterna
+                if s not in e.get('sources', []):
+                    e['sources'] = e.get('sources', []) + [s]
             indent = rad[:len(rad) - len(rad.lstrip())]
             rader[i] = indent + json.dumps(e, ensure_ascii=False, separators=(', ', ': ')) + (',' if komma else '')
             fil.write_text('\n'.join(rader), encoding='utf-8')
@@ -117,6 +130,8 @@ def las_in(mapp, rot=ROOT, torr=False, logg=print):
             logg(f'{namn}: {f}')
             continue
         lagg_kalla(rot, post['kalla'])
+        for extra in post.get('extra_kallor') or []:
+            lagg_kalla(rot, extra)
         klipp = {'file': rel, 'source': post['kalla']['id'], **post['audio']}
         fil = lagg_audio(rot, post['handelse'], klipp)
         if fil is None:

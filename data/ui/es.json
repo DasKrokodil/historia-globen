@@ -172,6 +172,7 @@
   "top.menu": "Menú",
   "top.explore": "Explorar",
   "top.panel": "Al mismo tiempo",
+  "top.events": "Acontecimientos",
   "top.layers": "Capas",
   "top.compare": "Comparar",
   "top.compareTitle": "Ver dos años en el mismo globo con un control deslizante en medio",
@@ -269,7 +270,7 @@
   "panel.filters": "Categorías en la lista y en el globo",
   "detail.label": "Sobre el acontecimiento",
   "ff.card": "La tarjeta «¿Sabía que…?»",
-  "ff.dragHint": "Arrastre hacia arriba para ver más",
+  "ff.dragHint": "Ver más",
   "ff.minLabel": "Ocultar la tarjeta «¿Sabía que…?»",
   "ff.min": "Ocultar",
   "common.next": "Siguiente",
@@ -743,7 +744,7 @@
   ],
   "status.noCard": "No hay tarjeta «¿Sabía que…?» para este año.",
   "panel.near": "{count} más en {within}",
-  "panel.countNote": "Los números de las pestañas cuentan lo que está en curso y lo que está cerca en el tiempo. El número del botón Al mismo tiempo cuenta solo lo que está en curso.",
+  "panel.countNote": "Los números de las pestañas cuentan lo que está en curso y lo que está cerca en el tiempo. El número del botón Acontecimientos cuenta solo lo que está en curso.",
   "panel.earlier": [
     "{n} año antes",
     "{n} años antes"
@@ -1857,5 +1858,6 @@
   "detail.audio.means": "significa: «{text}»",
   "detail.audio.play": "Escuchar: {text}",
   "detail.audio.speaker": "Voz: {speaker}",
-  "detail.audio.file": "Página del archivo"
+  "detail.audio.file": "Página del archivo",
+  "detail.audio.about": "Sobre la lengua:"
 }
