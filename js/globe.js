@@ -55,15 +55,19 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   const { grid = 1.5, equator = 2, coast = 1.6 * W / land.width } = widths;
   const X = lon => (lon + 180) / 360 * W, Y = lat => (90 - lat) / 180 * H;
 
+  // PROTOTYP "Dokumentären": grundkartans färger kan sättas med CSS-variabler (--globe-*); utan dem ritas den som förut
+  const cv = (n, f) => (typeof document !== 'undefined' && getComputedStyle(document.documentElement).getPropertyValue(n).trim()) || f;
+  const SEA_EDGE = cv('--globe-sea-edge', '#1b3b55'), SEA_MID = cv('--globe-sea', '#15354f'), LAND = cv('--globe-land', '#cdb88d');
+  const GRID = cv('--globe-grid', 'rgba(214,190,140,0.16)'), EQ = cv('--globe-equator', 'rgba(214,176,106,0.35)'), COAST = cv('--globe-coast', 'rgba(80,58,25,0.55)');
   const sea = ctx.createLinearGradient(0, 0, 0, H);
-  sea.addColorStop(0, '#1b3b55'); sea.addColorStop(0.5, '#15354f'); sea.addColorStop(1, '#1b3b55');
+  sea.addColorStop(0, SEA_EDGE); sea.addColorStop(0.5, SEA_MID); sea.addColorStop(1, SEA_EDGE);
   ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
 
   // Gradnät var 15:e grad
-  ctx.strokeStyle = 'rgba(214,190,140,0.16)'; ctx.lineWidth = grid;
+  ctx.strokeStyle = GRID; ctx.lineWidth = grid;
   for (let lon = -180; lon <= 180; lon += 15) { ctx.beginPath(); ctx.moveTo(X(lon), 0); ctx.lineTo(X(lon), H); ctx.stroke(); }
   for (let lat = -75; lat <= 75; lat += 15) { ctx.beginPath(); ctx.moveTo(0, Y(lat)); ctx.lineTo(W, Y(lat)); ctx.stroke(); }
-  ctx.strokeStyle = 'rgba(214,176,106,0.35)'; ctx.lineWidth = equator;
+  ctx.strokeStyle = EQ; ctx.lineWidth = equator;
   ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
 
   // Land: färdigprojicerad path (klippt vid datumlinjen) i 4096x2048
@@ -82,17 +86,17 @@ export function paintBase(ctx, W, H, land, widths = {}) {
       scaledPaths.set(land, cached = { kx, ky, path: p });
     }
     const scaled = cached.path;
-    ctx.fillStyle = '#cdb88d';
+    ctx.fillStyle = LAND;
     ctx.fill(scaled);
-    ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
+    ctx.strokeStyle = COAST; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
   }
   ctx.save();
   ctx.scale(W / land.width, H / land.height);
-  ctx.fillStyle = '#cdb88d';
+  ctx.fillStyle = LAND;
   ctx.fill(path);
-  ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
+  ctx.strokeStyle = COAST; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();
 }
@@ -143,7 +147,7 @@ export class Globe {
       new THREE.SphereGeometry(R * 1.12, 64, 32),
       new THREE.ShaderMaterial({
         side: THREE.BackSide, transparent: true, depthWrite: false,
-        uniforms: { c: { value: new THREE.Color('#7fa6c9') } },
+        uniforms: { c: { value: new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--globe-glow').trim() || '#7fa6c9') } },
         vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
         fragmentShader: 'uniform vec3 c; varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0.0,0.0,1.0)), 3.0); gl_FragColor = vec4(c, clamp(i,0.0,1.0)*0.55); }',
       }),
