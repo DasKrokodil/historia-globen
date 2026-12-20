@@ -536,7 +536,7 @@ export class Biograf {
 
   key(e) {
     if (this.player.hidden || e.target.closest?.('input,textarea')) return;
-    if (e.key === 'Escape') { e.preventDefault(); this.finish(true); }
+    if (e.key === 'Escape') { e.preventDefault(); this.player.classList.contains('is-ending') ? this.finish(false) : this.exploreHere(); } // Esc avbryter inget (TG-04): berättelsen pausar och pillret tar en tillbaka
     else if (e.key === 'ArrowRight') { e.preventDefault(); this.go(this.i + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(this.i - 1); }
     else if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); this.klass ? this.go(this.i + 1) : (this.playing ? this.pause() : this.resume()); }
