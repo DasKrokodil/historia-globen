@@ -28,7 +28,7 @@ const DISMISS_KEY = 'hg-citat-dolt'; // × på raden i toppen (#3649): valet min
 const stored = () => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; } };
 
 // Smal skärm (#4134): raden är hopfälld till en liten rad tills besökaren trycker på den. Valet (utfälld eller hopfälld) minns under sessionen,
-// så att raden inte fälls ut igen vid varje omritning. På bred skärm styr det inget (CSS visar hela raden).
+// så att raden inte fälls ut igen vid varje omritning. Hopfälld är förvalet på alla skärmbredder (beslut 2026-12-20, #4178).
 const OPEN_KEY = 'hg-citat-utfallt';
 const openStored = () => { try { return sessionStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } };
 const storeOpen = open => { try { sessionStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* utan lagring: valet gäller tills sidan laddas om */ } };
@@ -82,7 +82,7 @@ export class QuoteCard {
     const sameLang = quote.original.lang.split('-')[0] === LANG;
     const translated = !sameLang && !!quote.translation;
     this.strip.classList.remove('is-full');
-    this.strip.classList.toggle('is-open', openStored()); // bara smal skärm: utan is-open visas raden som en liten rad (#4134)
+    this.strip.classList.toggle('is-open', openStored()); // utan is-open visas raden som en liten rad (#4134, #4178)
     const head = el('p', 'qs-head');
     const label = el('span', 'qs-label', ui('quote.title'));
     label.setAttribute('aria-hidden', 'true'); // rubriken finns redan som dold h2 för skärmläsare
@@ -95,11 +95,15 @@ export class QuoteCard {
     foldLabel.setAttribute('aria-hidden', 'true');
     const chevron = el('span', 'qs-chevron', '▾');
     chevron.setAttribute('aria-hidden', 'true');
-    fold.append(foldLabel, chevron);
+    const foldYear = el('span', 'qs-fold-year', formatEventTime(span(quote))); // hopfälld rad: årtalet syns utan att man fäller ut (S-02)
+    foldYear.setAttribute('aria-hidden', 'true');
+    fold.append(foldLabel, foldYear, chevron);
     const syncFold = () => {
       const open = this.strip.classList.contains('is-open');
       fold.setAttribute('aria-expanded', String(open));
       fold.setAttribute('aria-label', ui(open ? 'quote.strip.collapse' : 'quote.strip.expand'));
+      const x = this.strip.querySelector('.qs-close'); // hopfälld rad: bara en tabbstopp (knappen som fäller ut) före menyerna; × nås när raden är utfälld (S-02)
+      if (x) x.tabIndex = open ? 0 : -1;
     };
     fold.addEventListener('click', () => {
       const open = !this.strip.classList.contains('is-open');
@@ -205,6 +209,7 @@ export class QuoteCard {
     });
     actions.append(more);
     this.stripBody.replaceChildren(...parts);
+    syncFold(); // sätter × som tabbstopp efter att raden finns i sidan
     this.strip.hidden = false;
     const measure = () => {
       if (this.strip.classList.contains('is-full')) { more.hidden = false; return; }

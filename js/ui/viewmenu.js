@@ -46,7 +46,11 @@ export class ViewMenu {
     // Surfplattans årtalsblock ligger under knappradens verkliga höjd (#992), även efter radbrytning och fontladdning.
     const masthead = this.root.parentElement.querySelector('.masthead');
     if (masthead) {
-      const reserve = () => masthead.style.setProperty('--tablet-actions-height', `${this.root.getBoundingClientRect().height}px`);
+      const reserve = () => {
+        const h = `${this.root.getBoundingClientRect().height}px`;
+        masthead.style.setProperty('--tablet-actions-height', h);
+        this.root.parentElement.style.setProperty('--tablet-actions-reserve', h); // också för Visste du?-kortet (#4178), som inte ligger inuti masthead
+      };
       new ResizeObserver(reserve).observe(this.root);
       reserve();
     }
