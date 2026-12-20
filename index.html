@@ -743,7 +743,7 @@
   <button id="ff-tab" class="ff-tab" type="button" hidden aria-label="Visste du? 1: visa kortet"><span data-i18n="ff.title">Visste du?</span> <span id="ff-tab-count" class="count">1</span></button>
 
   <!-- Kortet för en guidad tur (#47): ett steg i taget; Fortsätt i pausraden går också till nästa steg -->
-  <section id="tour-card" class="tour-card" aria-labelledby="tour-name" hidden>
+  <section id="tour-card" class="tour-card" role="region" aria-labelledby="tour-name" hidden>
     <div class="tour-head">
       <p id="tour-progress" class="tour-progress"></p>
       <!-- Lyssna (#2625): läser upp kortet med webbläsarens talsyntes (speechSynthesis); visas bara i en resa och bara när webbläsaren har en röst på språket -->
@@ -758,6 +758,8 @@
       <h3 id="tour-title" class="tour-title" tabindex="-1"></h3>
     </div>
     <p id="tour-status" class="tour-status" hidden></p>
+    <!-- Esc i en tur (#4209): första trycket visar den här raden (och läser upp den), ett andra tryck inom fem sekunder avslutar turen -->
+    <p id="tour-esc-hint" class="tour-status" role="status" hidden></p>
     <!-- Bild i steget (#1794): en riktig, licenskontrollerad bild; saknas fältet image i steget är figuren dold.
          Är texten lång (#1866) dras bilden ihop: i smal skärm flyttas länken till en tumnagel bredvid rubriken, och bildtexten
          flyttas under texten (js/ui/tour.js, renderFigure). -->

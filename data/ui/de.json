@@ -281,6 +281,7 @@
   "ff.startLayers": "Weitere Ebenen",
   "ff.show": "Wussten Sie? {n}: Karte zeigen",
   "tour.close": "Tour beenden",
+  "tour.escAgain": "Drücken Sie erneut Esc, um die Tour zu beenden.",
   "focus.play": "▶ Abspielen",
   "focus.facts": "Fakten",
   "focus.prevEvent": "Vorheriges Ereignis",

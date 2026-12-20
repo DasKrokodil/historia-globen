@@ -281,6 +281,7 @@
   "ff.startLayers": "More layers",
   "ff.show": "Did you know? {n}: show the card",
   "tour.close": "End the tour",
+  "tour.escAgain": "Press Esc again to end the tour.",
   "focus.play": "▶ Play",
   "focus.facts": "Facts",
   "focus.prevEvent": "Previous event",
