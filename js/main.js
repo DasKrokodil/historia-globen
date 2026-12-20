@@ -91,6 +91,8 @@ function warCards(events) {
       review: RANK[Math.min(...evs.map(e => Math.max(0, RANK.indexOf(e.review))))],
       // Texten på valt språk (#1240); språkbyte laddar om sidan, så den byggs en gång
       text: { sv: ui('ff.warStarts', { war: t(war.title), year: formatYear(war.start) }) },
+      // Ett senare år än starten (#4266): "bröt ut 1967" på 1969 ska inte låta som om det hände nu
+      textLater: { sv: ui('ff.warStartedEarlier', { war: t(war.title), year: formatYear(war.start) }) },
     }];
   });
 }
@@ -243,7 +245,7 @@ async function start() {
   ff.setSurpriseRange(() => timeline.focus);
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
+    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755) och Samtidigt följer året (#4267); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
