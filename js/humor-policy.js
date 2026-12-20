@@ -43,3 +43,8 @@ export function humorText(doc, eventId, lang) {
   const text = v.text?.[lang];
   return typeof text === 'string' && text.trim() ? text.trim() : null;
 }
+
+/** Finns minst en godkänd variant (approved: true) i filen? Annars döljs kryssrutan i Inställningar (granskningen 2026-12-20, B2). */
+export function hasApproved(doc) {
+  return Object.values(doc?.humor ?? {}).some(v => v?.approved === true);
+}

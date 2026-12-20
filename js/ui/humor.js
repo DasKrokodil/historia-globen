@@ -3,7 +3,7 @@
 // Reglerna (när humor visas) står i js/humor-policy.js. Satiren ersätter aldrig faktatexten, källorna eller granskningsstatusen,
 // och den ritas bara i faktarutan: aldrig på kartmarkörer, i etiketter, sökresultat, utskrifter eller affischer.
 import { LANG, ui } from '../i18n.js';
-import { HUMOR_KEY, effectiveHumor, humorLocked, humorText, parsePref } from '../humor-policy.js';
+import { HUMOR_KEY, effectiveHumor, hasApproved, humorLocked, humorText, parsePref } from '../humor-policy.js';
 import { say } from './status.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,6 +22,11 @@ export class Humor {
   constructor({ input = null, note = null, store, lang = LANG, storage = globalThis.localStorage } = {}) {
     Object.assign(this, { input, note, store, lang, storage });
     this.doc = null; this.loading = false;
+    // Kryssrutan (och rubriken Visning ovanför den) syns först när filen har minst en godkänd variant (granskningen 2026-12-20, B2):
+    // utan någon finns inget att slå på. Filen är liten och hämtas därför direkt för att räkna.
+    const row = input?.closest('.layer-row'), head = row?.previousElementSibling?.matches('.layer-subheading') ? row.previousElementSibling : null;
+    this.rows = [row, head].filter(Boolean);
+    for (const el of this.rows) el.style.display = 'none';
     this.pref = false;
     try { this.pref = parsePref(storage?.getItem(HUMOR_KEY)); } catch { /* utan lagring */ }
     this.onChange = () => {};
@@ -29,6 +34,7 @@ export class Humor {
     store?.subscribe?.(({ type }) => { if (type === 'mode') this.refresh(); });
     globalThis.addEventListener?.('hashchange', () => this.refresh());
     this.refresh(false);
+    if (this.rows.length) this.load();
   }
 
   /** Spärren: m=lektion i adressen, eller lektionen eller jakten pågår. */
@@ -64,7 +70,11 @@ export class Humor {
     if (this.doc || this.loading) return;
     this.loading = true;
     fetch('data/humor/humor.json').then(r => { if (!r.ok) throw new Error(`humor.json ${r.status}`); return r.json(); })
-      .then(doc => { this.doc = doc; this.onChange(); })
+      .then(doc => {
+        this.doc = doc;
+        if (hasApproved(doc)) for (const el of this.rows) el.style.display = '';
+        this.onChange();
+      })
       .catch(err => { console.warn('Humorvarianterna kunde inte laddas', err); })
       .finally(() => { this.loading = false; });
   }

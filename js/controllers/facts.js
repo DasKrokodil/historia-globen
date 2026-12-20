@@ -69,6 +69,8 @@ export function createFacts(app) {
     if (!religions.religions.length) religions.setData(doc.religions);
     religions.setPolities(doc.polities);
     religions.setOrigins(new Map(doc.religions.filter(r => data.byId[r.facts?.origin]).map(r => [r.id, data.byId[r.facts.origin]])));
+    // Religionsförklaringen listar tro utan stat (granskningen 2026-12-20, B1)
+    if (app.relLegend) { app.relLegend.cards = doc.religions.filter(r => isReligionCard(r) && r.facts); app.relLegend.render(); }
   }
   function showReligionFacts(id, fly = true) {
     const r = data.religionsDoc?.religions.find(x => x.id === id);

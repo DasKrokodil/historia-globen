@@ -29,8 +29,9 @@ export function entry(app) {
       app.setReligions(doc);
       const r = doc.religions.find(x => x.id === id);
       if (!r) return null;
-      // Tro utan stat (#2615) är ett tidlöst kort utan områden: det finns inget spann att följa. Kortet öppnas under Lager → Religioner
-      if (isReligionCard(r)) return { unavailable: 'focus.religionCard' };
+      // Tro utan stat (#2615) är ett tidlöst kort utan områden: det finns inget spann att följa. En länk (#f=religion:<id>) öppnar kortet
+      // direkt i stället (card, granskningen 2026-12-20, B1); kortet finns också i Lager → Religioner och i religionsförklaringen
+      if (isReligionCard(r)) return r.facts ? { card: () => app.showReligionFacts(r.id, false) } : { unavailable: 'focus.religionCard' };
       // Fokus börjar när religionen grundades, om det finns en sådan händelse (#123)
       const f = first(id), st = stated(r);
       const from = Math.min(f?.start ?? Infinity, st[0].start), to = Math.max(st.at(-1).end, f?.end ?? -Infinity);

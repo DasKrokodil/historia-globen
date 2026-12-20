@@ -63,3 +63,13 @@ test('humorn gäller bara händelser som finns och inte krig, sjukdom eller kata
     assert.ok(!['krig', 'halsa', 'katastrofer'].includes(byId[id].category), `${id} har förbjuden kategori`);
   }
 });
+
+test('hasApproved: kryssrutan visas bara när någon variant är godkänd (granskningen 2026-12-20, B2)', async () => {
+  const { hasApproved } = await import('../js/humor-policy.js');
+  assert.equal(hasApproved(null), false);
+  assert.equal(hasApproved({ humor: {} }), false);
+  assert.equal(hasApproved({ humor: { a: { approved: false }, b: {} } }), false);
+  assert.equal(hasApproved({ humor: { a: { approved: false }, b: { approved: true } } }), true);
+  assert.equal(hasApproved({ humor: { a: { approved: 'true' } } }), false, 'bara true räknas');
+  assert.equal(hasApproved(doc), Object.values(doc.humor).some(v => v.approved === true));
+});

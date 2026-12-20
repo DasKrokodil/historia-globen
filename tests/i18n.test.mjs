@@ -221,3 +221,12 @@ for (const lang of ['en', 'de', 'es', 'fr']) {
     assert.deepEqual(untranslated, [], `${lang}.json: svenska tecken: ${untranslated.join(', ')}`);
   });
 }
+
+// Dubbel punkt (granskningen 2026-12-20, A3): ett årtal som slutar på punkt ("2600 f.Kr.") före en punkt i texten ger bara en punkt
+test('ui(): ingen dubbel punkt efter ett årtal som slutar på punkt', async () => {
+  const { ui } = await import('../js/i18n.js');
+  assert.equal(ui('tour.left', { year: '2600 f.Kr.' }), sv['tour.left'].replace('{year}.', '2600 f.Kr.'));
+  assert.equal(ui('tour.left', { year: '1250' }), sv['tour.left'].replace('{year}', '1250'));
+  assert.equal(ui('tour.task.doneYear', { year: '2600 f.Kr.' }), sv['tour.task.doneYear'].replace('{year}.', '2600 f.Kr.'));
+  for (const lang of ['en', 'de', 'es', 'fr']) for (const key of ['tour.left', 'tour.task.doneYear']) assert.match(json(`data/ui/${lang}.json`)[key], /\{year\}/, `${lang} ${key}`);
+});

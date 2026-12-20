@@ -15,7 +15,8 @@
 //   load(id)    laddar det som behövs och ger fokusets fält: title, short, from, to, center ([lat, lon]), zoom,
 //               valfritt fine (dag för dag) och typens egna fält. Här räknas spannet. Ger null när id:t inte finns
 //               (inget fokus börjar), eller { unavailable: '<ui-nyckel>' } när urvalet saknas eller inget av det
-//               syns (raden visas i Fokus-menyn). En urvalstyp ger alltid themeEvents (händelserna i tidsordning)
+//               syns (raden visas i Fokus-menyn), eller { card: () => bool } när id:t är ett kort utan fokus (tro utan
+//               stat): startFocus öppnar då kortet i stället, utan att något fokus börjar (granskningen 2026-12-20, B1). En urvalstyp ger alltid themeEvents (händelserna i tidsordning)
 //               och eventIds (deras id som Set). load() körs innan läget Fokus har börjat och kan bli utan fokus
 //               (biljetten, #865): den får lägga till data (rikets gränser, religionerna) men inte ändra vyn
 //   menu()      gruppen eller grupperna i Sök och följ: [{ title, note, items, loading, all }]. title är flikens
