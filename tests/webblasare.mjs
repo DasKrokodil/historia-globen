@@ -4772,8 +4772,8 @@ async function run(browser, vp) {
         };
       });
       if (card.action !== 'Visa på kartan') throw new Error(`knappen heter "${card.action}"`);
-      if (card.exit !== 'Sluta följa platsen' || !card.exitIsLink) throw new Error(`utgången är "${card.exit}" (länk: ${card.exitIsLink})`);
-      if (!card.order || card.eventsOpen) throw new Error(`ordningen är inte knapp, händelselista, Om kartan och källor, Sluta följa (listan öppen: ${card.eventsOpen})`);
+      if (card.exit !== 'Lämna Följ' || !card.exitIsLink) throw new Error(`utgången är "${card.exit}" (länk: ${card.exitIsLink})`);
+      if (!card.order || card.eventsOpen) throw new Error(`ordningen är inte knapp, händelselista, Om kartan och källor, Lämna Följ (listan öppen: ${card.eventsOpen})`);
       if (card.aboutOpen || card.aboutNotes !== 3 || card.notesOutside !== 0) throw new Error(`Om kartan och källor: öppen ${card.aboutOpen}, ${card.aboutNotes} anteckningar i raden, ${card.notesOutside} utanför`);
       if (card.sample !== 'Du ser ett urval av händelser inom dagens gränser, även från tiden innan staten fanns.') throw new Error('urvalsraden ligger inte direkt i landskortet');
       if (!/Wikimedia Commons/.test(card.credit)) throw new Error(`flaggans källa ligger inte i raden: "${card.credit}"`);
@@ -4871,7 +4871,7 @@ async function run(browser, vp) {
       if (!(await lp.evaluate(() => location.hash.includes('f=place:skane')))) throw new Error('trycket ändrade Fokus');
       }
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `knapp, händelselista, Om kartan och källor (hopfälld, två anteckningar, flaggans källa) och Sluta följa platsen; regionvyn döljer knappen och säger hur man får fakta; ${mouseTap ? 'ett tryck på Skåne öppnar kortet utan nytt Fokus' : 'trycket på platsen provas bara med mus på dator'}`;
+      return `knapp, händelselista, Om kartan och källor (hopfälld, två anteckningar, flaggans källa) och Lämna Följ; regionvyn döljer knappen och säger hur man får fakta; ${mouseTap ? 'ett tryck på Skåne öppnar kortet utan nytt Fokus' : 'trycket på platsen provas bara med mus på dator'}`;
     } finally {
       await lp.close();
     }
@@ -6260,6 +6260,50 @@ async function run(browser, vp) {
     } finally {
       await lp.close();
     }
+  });
+
+  // #4208: efter en tur står året kvar där turen slutade, och raden har Tillbaka till {året du stod på} bredvid Starta om turen. Fokus går tillbaka till
+  // knappen man kom från (Turer-menyn är stängd, så knappen Turer), och orden för att lämna är Lämna turen, Lämna lektionen och Lämna Följ. Dator och mobil (400 px).
+  await check('tur: Tillbaka till året man stod på och fokus tillbaka efter Lämna turen (#4208)', async () => {
+    const seen = [];
+    for (const vp of [{ width: 1280, height: 800 }, { width: 400, height: 800 }]) {
+      const lp = await context.newPage();
+      try {
+        await lp.setViewportSize(vp);
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        await lp.goto(`${BASE}?ny=1#y=1325`);
+        await lp.waitForSelector('#year-jump', { timeout: T.load });
+        if (await lp.isHidden('#btn-tour') && await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
+        if (await lp.isHidden('#btn-tour') && await lp.isVisible('#btn-more')) await lp.click('#btn-more');
+        await lp.click('#btn-tour');
+        await lp.click('#tour-menu details.tour-row[data-tour="vikingatiden-och-varlden"] > summary');
+        await lp.click('#tour-menu .tour-start-btn[data-tour="vikingatiden-och-varlden"]');
+        await lp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+        const yearInTour = await lp.evaluate(() => document.getElementById('year-jump').textContent.trim());
+        await lp.click('#tour-end');
+        await lp.waitForFunction(() => /^Turen är slut\. Du står kvar på år/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
+        const back = lp.locator('#link-notice-back');
+        if (!(await back.isVisible()) || (await back.textContent()).trim() !== 'Tillbaka till 1325') throw new Error(`länken är "${await back.textContent()}"`);
+        if (!(await lp.locator('#link-notice-action').isVisible())) throw new Error('Starta om turen försvann när länken tillkom');
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`horisontell scroll vid ${vp.width} px`);
+        const small = await lp.evaluate(() => ['link-notice-back', 'link-notice-action', 'link-notice-close'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { id, h: r.height, right: r.right }; }));
+        if (vp.width <= 760 && small.some(b => b.h < 43.5 || b.right > vp.width)) throw new Error(`knapparna i raden är för små eller utanför: ${JSON.stringify(small)}`);
+        if (!(await lp.evaluate(() => document.activeElement?.matches('#more-toggle, #btn-more, #btn-tour'))))
+          throw new Error(`fokus gick inte tillbaka till knappen man kom från: ${await lp.evaluate(() => document.activeElement?.id)}`);
+        await lp.screenshot({ path: path.join(OUT, `${vp.width}-tur-tillbaka-till-aret.png`) });
+        await back.click();
+        await lp.waitForFunction(() => /1325/.test(document.getElementById('year-jump')?.textContent ?? ''), null, { timeout: T.step });
+        if (await lp.isVisible('#link-notice-card')) throw new Error('raden ligger kvar efter Tillbaka till 1325');
+        seen.push(`${vp.width} px: turen på ${yearInTour}, tillbaka till 1325`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return seen.join('; ');
   });
 
   // #1570 (beslut 2026-11-14, alternativ D): formen säger vad tecknet är. En flagga är en rektangel i 3:2, en symbol och en
@@ -8257,7 +8301,7 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => location.hash.includes('f=place:gronland'), null, { timeout: T.step });
       await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
       const msg = (await tp.textContent('#hunt-message')).trim();
-      if (!/Platsen/.test(msg) || !/Sluta följa platsen/.test(msg)) throw new Error(`jakten sa inte att uppdraget inte går att klara inom platsen: "${msg}"`);
+      if (!/Platsen/.test(msg) || !/Lämna Följ/.test(msg)) throw new Error(`jakten sa inte att uppdraget inte går att klara inom platsen: "${msg}"`);
       if (!(await tp.getAttribute('#hunt-message', 'class')).includes('is-no')) throw new Error('meddelandet har inte det röda tillståndet');
       if (await tp.getAttribute('#hunt-message', 'aria-live') !== 'polite') throw new Error('meddelanderaden är ingen live-region');
       // Jakten och platsen pågår samtidigt, och jakten går att avsluta med knappen
@@ -9908,7 +9952,7 @@ async function run(browser, vp) {
       if (r.sw) throw new Error('horisontell scroll');
       // 5. Utgångarna heter olika, och genvägen i fokusraden (en tredje väg ut) är dold
       const back = (await tp.textContent('#flat-region-back')).trim(), exit = (await tp.textContent('#focus-exit')).trim();
-      if (back !== sv['regionView.leave'] || exit !== sv['focus.exitPlace'].replace('{place}', 'Blekinge') || back === exit) throw new Error(`utgångarna heter "${back}" och "${exit}"`);
+      if (back !== sv['regionView.leave'] || exit !== sv['focus.exit'] || back === exit) throw new Error(`utgångarna heter "${back}" och "${exit}"`);
       if (await tp.isVisible('#focus-region')) throw new Error('genvägen i fokusraden syns medan platsens karta är öppen');
       // 6. Fokusraden har två rader av knappar, och alla knappar har 44 px träffyta
       const bar = await tp.evaluate(() => [...document.querySelectorAll('#focus-bar button')].filter(b => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden')
@@ -9926,7 +9970,7 @@ async function run(browser, vp) {
       // 8. Stäng platsens karta lämnar vyn, platsen följs kvar och utgången i fokusraden heter som förut
       await tp.click('#flat-region-back');
       await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
-      if ((await tp.textContent('#focus-exit')).trim() !== sv['focus.exit']) throw new Error('utgången i fokusraden heter fortfarande Sluta följa efter att kartan stängts');
+      if ((await tp.textContent('#focus-exit')).trim() !== sv['focus.exit']) throw new Error('utgången i fokusraden har ändrat text efter att kartan stängts');
       if (!(await tp.isVisible('#focus-bar'))) throw new Error('platsen följs inte längre efter Stäng platsens karta');
       // 9. Ett annat landskap: kortet göms, och Escape lämnar vyn i första trycket (ingen osynlig kortstängning först)
       await tp.click('#focus-exit');
@@ -12900,7 +12944,7 @@ async function run(browser, vp) {
     const b = await placeTapPage('#y=1942&f=war:andra-varldskriget', 'platsenter2');
     try {
       await b.tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Andra världskriget/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
-      await enterSays(b.tp, /Enter öppnar ingen plats medan du följer något\. Välj ”Tillbaka till hela tiden” först\./, 'krig');
+      await enterSays(b.tp, /Enter öppnar ingen plats medan du följer något\. Välj ”Lämna Följ” först\./, 'krig');
       if (!/Andra världskriget/.test(await b.tp.textContent('#focus-title'))) throw new Error('Enter ändrade vad som följs');
       // Stäng tar bort raden, och en ny Enter visar den igen. Raden försvinner av sig själv efter 10 s (BUSY_NOTICE_MS); i en långsam körning
       // kan den hinna det innan Stäng trycks, så den visas igen först (#2491, flaka i CI)
@@ -26533,7 +26577,7 @@ async function run(browser, vp) {
       if ((await yearNow()) === '1492') throw new Error('året flyttades av steget till 1492; det ska stå kvar tills barnet trycker');
       await tp.waitForFunction(() => ['tour-title', 'tour-name'].includes(document.activeElement?.id), null, { timeout: T.step });
       if (!/Provresa|Biljetten/.test(await tp.evaluate(() => document.activeElement.textContent))) throw new Error('fokus ligger inte på rubriken');
-      if (!/Avsluta resan/.test(await tp.textContent('#tour-end'))) throw new Error(`utgången heter ${await tp.textContent('#tour-end')}, inte Avsluta resan`);
+      if (!/Lämna resan/.test(await tp.textContent('#tour-end'))) throw new Error(`utgången heter ${await tp.textContent('#tour-end')}, inte Avsluta resan`);
       // Ledtråden visas först på begäran
       if (await tp.isVisible('#tour-task-hint')) throw new Error('ledtråden syns innan man bett om den');
       await tp.click('#tour-task-hint-btn');
