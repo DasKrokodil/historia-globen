@@ -149,6 +149,29 @@ def test_andra_forsoket():
     assert bk.kort_text(handelse('x', title={'en': 'Battle of X (1066)'})) == 'Battle of X'
 
 
+def test_handskrivna_soktermer():
+    """Termer ur data/utkast/bildsok-termer.json ger extra kandidater (märkta commons-sok-manuell), utan dubbletter."""
+    with tempfile.TemporaryDirectory() as t:
+        f = Path(t) / 'termer.json'
+        f.write_text(json.dumps({'termer': {'a': ['Annan sökning', ' '], 'x': ['bort']}}), encoding='utf-8')
+        assert bk.las_termer(f) == {'a': ['Annan sökning'], 'x': ['bort']}
+        assert bk.las_termer(Path(t) / 'finns-inte.json') == {}
+    po = bk.kor([handelse('a')], klient(Last()), idag='2026-01-01', termer={'a': ['Annan sökning']})
+    filer = [c['fil'] for c in po['a']['kandidater']]
+    assert len(filer) == len(set(filer)), 'samma träff läggs inte in två gånger'
+    assert not any('söktermer' in x for x in po['a'].get('anmarkningar', [])), 'inga nya kandidater: ingen anmärkning'
+
+    class Tom(Last):
+        def __call__(self, url):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            if q.get('generator', [''])[0] == 'search' and 'Bara manuell' in q['gsrsearch'][0]:
+                return fix('commons-search.json')
+            return {'query': {'pages': {}}}
+    po = bk.kor([handelse('c')], klient(Tom()), idag='2026-01-01', termer={'c': ['Bara manuell']})
+    assert po['c']['kandidater'] and all(c['kalla'] == 'commons-sok-manuell' for c in po['c']['kandidater'])
+    assert any('söktermer' in a for a in po['c']['anmarkningar'])
+
+
 def test_batch_om_50():
     ls = Last()
     k = klient(ls)
