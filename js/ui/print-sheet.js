@@ -43,7 +43,8 @@ const lines = n => {
 };
 
 /** Årskursen som den skrivs: 7–9, F–3 eller Gymnasiet. */
-const gradeText = g => (g === 'gy' ? ui('print.gy') : String(g).replace('-', '–'));
+// Utanför Sverige förstås inte årskurserna: varje språk har egen text per årskurs (#4186), svenskan oförändrad, de andra med ålder.
+export const gradeText = g => ui(`grades.${g}`)
 
 /** Länken till turen, så att läraren kan öppna den direkt (#736). */
 /** Länken som läraren delar: turen som lektion (#795). Bladen skrivs bara ut för turer med lärarfält. */

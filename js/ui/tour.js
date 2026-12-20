@@ -8,7 +8,7 @@
 // annars hoppar tidslinjen. Avsluta återställer besökarens lager, fokus och kamera och lämnar året där turen var.
 import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../model.js';
 import { tourProblems, LOW_WINDOW } from '../tour-format.js';
-import { teacherLink } from './print-sheet.js';
+import { teacherLink, gradeText } from './print-sheet.js';
 import { ui } from '../i18n.js';
 import { takeawaysHtml } from './panel.js';
 import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
@@ -248,8 +248,7 @@ export class TourPlayer {
 
   /** "Lektion · årskurs 7–9 · 30 min" ur turens lärarfält (Turer-menyn och För lärare, #1315). */
   lessonMeta(tour) {
-    const grades = tour.lesson.grades === 'gy' ? ui('print.gy') : String(tour.lesson.grades).replace('-', '–');
-    return ui('tour.lessonMeta', { grades, n: tour.lesson.minutes });
+    return ui('tour.lessonMeta', { grades: gradeText(tour.lesson.grades), n: tour.lesson.minutes });
   }
 
   /** Startar turen som lektion med lärarens verktyg (#885): den som väljer Starta som lektion är läraren. */
