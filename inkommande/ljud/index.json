@@ -1,0 +1,28 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Lb-lëtzebuergesch.ogg",
+   "id": "luxemburgska-blir-nationalsprak-1",
+   "status": "ok",
+   "fil": "luxemburgska-blir-nationalsprak-1__Lb-lëtzebuergesch.ogg",
+   "bytes": 13177,
+   "sha256": "5d20161b0dd5225f348b0f74e77c697e1aa6a1e974105c49a710264fc39c493d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lb-l%C3%ABtzebuergesch.ogg",
+   "datum": "2026-12-20"
+  },
+  {
+   "ref": "File:Roh-Sursilvan-Romontsch.ogg",
+   "id": "retoromanska-blir-nationalsprak-1",
+   "status": "ok",
+   "fil": "retoromanska-blir-nationalsprak-1__Roh-Sursilvan-Romontsch.ogg",
+   "bytes": 34421,
+   "sha256": "a9e92e5bf13b64b73f7a9964f90b1dbeb9e2f76e2d18739f78de6cb00c3d0bc1",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh-Sursilvan-Romontsch.ogg",
+   "datum": "2026-12-20"
+  }
+ ],
+ "stoppad": null
+}
