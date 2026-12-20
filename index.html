@@ -520,6 +520,18 @@
     <button id="hunt-end" class="chip-btn hunt-end" type="button" data-i18n="hunt.end">Avsluta jakten</button>
   </aside>
 
+  <!-- Förvarning före känsligt innehåll (#4183): texten sätts av js/ui/content-warning.js ur warning.<nyckel>; Escape är Tillbaka -->
+  <aside id="content-warning" class="intro-dialog" role="alertdialog" aria-modal="true" aria-labelledby="content-warning-title" aria-describedby="content-warning-text" hidden>
+    <div class="quiz-box content-warning-box">
+      <h2 id="content-warning-title" class="intro-title" data-i18n="warning.title">Förvarning</h2>
+      <p id="content-warning-text" class="intro-text"></p>
+      <div class="intro-actions">
+        <button id="content-warning-continue" class="focus-action" type="button" data-i18n="warning.continue">Fortsätt</button>
+        <button id="content-warning-back" class="focus-action content-warning-back" type="button" data-i18n="warning.back">Tillbaka</button>
+      </div>
+    </div>
+  </aside>
+
   <!-- Quiz (#65): samma dialog som introduktionen. Frågan, svaren och källorna skrivs av js/ui/quiz.js. -->
   <aside id="quiz" class="intro-dialog quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-title" hidden>
     <div class="quiz-box">

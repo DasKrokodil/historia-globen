@@ -20,6 +20,7 @@
           "intro": { "$ref": "#/$defs/text" },
           "events": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "species": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "uniqueItems": true },
+          "contentWarning": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "view": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "sources": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },

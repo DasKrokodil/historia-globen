@@ -28,6 +28,7 @@ import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
+import { ContentWarning } from './ui/content-warning.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
 import { TourPlayer, loadTours } from './ui/tour.js';
@@ -1046,6 +1047,7 @@ async function start() {
     get lesson() { return app.lesson; }, // lektionsläget (#795) skapas efter spelaren
     get places() { return app.places; }, // turens steg med en plats (#1163)
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
+    get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)
     timeline, globe, flatMap, layers, narrow, root: $('app'), events: data.byId, srcById: data.srcById,
     layerIds: new Set(registry.entries.map(e => e.id)), controlled: registry.viewLayers(views?.groups), empires: new Set(data.empireGroups.map(g => g.id)),
@@ -1099,6 +1101,9 @@ async function start() {
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
   surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
+  // Förvarningen före känsligt innehåll (#4183): Escape, ett tryck utanför och en annan öppnad dialog är Tillbaka; fokus går tillbaka till knappen som startade
+  app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
+  surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
   surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });
   // Källor, Kom igång och Lämna förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas

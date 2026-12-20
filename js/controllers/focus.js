@@ -5,7 +5,7 @@
 //
 // Varje typ är en post i js/focus/ (#1327, kontraktet står överst i js/focus/registry.js): posten laddar och räknar
 // spannet, säger vad kortet visar och ger sin grupp i menyn. Här står bara det som är lika för alla typer.
-import { formatYear, groupDigits, placesLoadStatus } from '../model.js';
+import { formatYear, groupDigits, placesLoadStatus, loadThemes } from '../model.js';
 import { FocusMenu } from '../ui/focusmenu.js';
 import { ThemeMenu } from '../ui/thememenu.js';
 import { ui } from '../i18n.js';
@@ -53,6 +53,26 @@ export function createFocus(app) {
   };
 
   /**
+   * Förvarning (#4183): ett tema med contentWarning (data/teman.json) frågar först, i alla vägar in (menyerna, Sök och följ, länkar och Följ-knappar).
+   * Fortsätt börjar temat med samma val, Tillbaka börjar inget. Ger true medan frågan väntar: temat är på väg, länken är inte trasig.
+   * Ett annat fokus eller en tur som hunnit börja under tiden stoppar Fortsätt (startFocusNow kontrollerar biljetten).
+   */
+  async function startFocus(key, opts = {}) {
+    const [type, id] = key.split(':');
+    if (type === 'theme' && app.contentWarning) {
+      const warning = (await loadThemes()).find(x => x.id === id)?.contentWarning;
+      if (warning && app.contentWarning.needs(warning)) {
+        app.contentWarning.ask(warning, {
+          opener: opts.announce ?? document.activeElement,
+          onContinue: () => { if (app.store.canEnter('fokus')) startFocusNow(key, opts); },
+        });
+        return true;
+      }
+    }
+    return startFocusNow(key, opts);
+  }
+
+  /**
    * Börjar läget Fokus (#893). Fokuset börjar bara om biljetten fortfarande gäller när det har laddats: ingen nyare
    * begäran om Fokus (en annan länk, Bakåt, Avsluta) och ingen tur, lektion eller intervall har börjat under tiden
    * (#865). Ger true när fokuset började.
@@ -72,7 +92,7 @@ export function createFocus(app) {
    * En typ med startsAtFirst (temat) börjar då vid sin första händelse, med kameran där, och raden "Vi hoppade från … till … · Tillbaka
    * till …" (jump-back, #997) ger vägen tillbaka, som efter Kom igång (#3404). Utan announce (adress, en turs utgång) börjar den som förut.
    */
-  async function startFocus(key, { within = null, origin = null, fromAddress = false, announce = null } = {}) {
+  async function startFocusNow(key, { within = null, origin = null, fromAddress = false, announce = null } = {}) {
     const ticket = app.store.ticket('fokus');
     const [type, id] = key.split(':');
     clearNotice();
