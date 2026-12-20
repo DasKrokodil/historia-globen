@@ -483,7 +483,7 @@ def main():
            'polities': sorted(polities.values(), key=lambda p: p['name'])}
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
     print('regler', dict(Counter(p['rule'] for p in polities.values())))
-    print('religioner', [(r['id'], len(r['snapshots']), sum('inherited' in s for s in r['snapshots'])) for r in rels])
+    print('religioner', [(r['id'], len(r.get('snapshots') or []), sum('inherited' in s for s in r.get('snapshots') or [])) for r in rels])
     print(f'{path.stat().st_size // 1000} kB')
 
 

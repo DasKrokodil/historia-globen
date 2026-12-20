@@ -22,3 +22,6 @@
 - **Webbtypsnitten** (IM Fell English, Instrument Sans) hämtas från Google Fonts och var spärrade i molnet: rubriker och brödtext i provet är reservtypsnitt, så radbrytningarna kan skilja något på din dator.
 - Frågorna till DasKrokodil i steg 2-beslutet är obesvarade: ska vyn ersätta knappen Affisch, och ska fler år få handplockade blad? Ingen länk från appen och ingen ändring av nuvarande affisch görs före svar.
 - Granskning av urvalet och fakta (`historiker`) och av gränssnittet (`ux-tillganglighet`) görs i batchen före release.
+
+## Uppföljning 2026-12-20: text i utskrift minst 8 pt
+`ux-tillganglighet` mätte utskriftstexten i Affisch A till 6,8–7,6 pt (kartbildtext, "inget orsakssamband", källor, kicker, metarad, fot). DasKrokodil sa ja till 8 pt (#2582). All utskriftstext under 8 pt är nu 8 pt i `css/affisch-a.css`; A3 skalas med samma faktor och blir därmed större. Allt ryms fortfarande på en sida (riktig PDF, A4 och A3, fem språk, tre år) och ett nytt prov i `tests/affisch-a.webblasare.mjs` kräver minst 8 pt på alla fem språk. Skärmens 11 px och verktygsfältens 36 px är oförändrade (inte beställt).

@@ -63,8 +63,8 @@ test('de 26 kristnade rikena har samma år och källa som i christianSince före
     Nobatia: [543, 'wp-nobatia'], 'Roman Empire': [380, 'wp-edict-thessalonica'], Visigoths: [390, 'wp-gothic-christianity'],
   };
   const kristna = data.polities.filter(p => p.conversion?.religion === 'kristendom').map(p => p.name).sort();
-  // #866: Norge och Jämtland har fått ett byte (och "(Kingdom of Denmark)" samma byte som Danmark), utöver de 26
-  const nya = ['(Kingdom of Denmark)', 'Jaemtland', 'Old Kingdom of Norway'];
+  // #866: Norge, Jämtland och Norse Greenland har fått ett byte (och "(Kingdom of Denmark)" samma byte som Danmark), utöver de 26
+  const nya = ['(Kingdom of Denmark)', 'Jaemtland', 'Norse Greenland', 'Old Kingdom of Norway'];
   assert.deepEqual(kristna, [...Object.keys(fore), ...nya].sort());
   // Sedan #2271 har Visigoths och Caucasian Iberia också en note (källorna skiljer sig), och Visigoths en andra källa
   // (wp-visigoths); året och den första källan är desamma
