@@ -2340,6 +2340,21 @@
       }
     },
     {
+      "eventId": "bonampaks-vaggmalningar-790",
+      "eventTitle": "Väggmålningarna i Bonampak målas",
+      "file": "images/events/bonampaks-vaggmalningar-790.webp",
+      "kind": "historisk",
+      "credit": "Arian Zwegers / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-bonampaks-vaggmalningar-790",
+        "title": "Bonampak, Temple of the Murals, musicians – Arian Zwegers (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bonampak,_Temple_of_the_Murals,_musicians.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "bonderna-i-merimde",
       "eventTitle": "Bönderna i Merimde Beni Salama",
       "file": "images/events/bonderna-i-merimde.webp",
@@ -3285,6 +3300,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Clovis_spear_point,_British_Museum.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "codex-mendoza-malas-omkring-1541",
+      "eventTitle": "Codex Mendoza målas",
+      "file": "images/events/codex-mendoza-malas-omkring-1541.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-codex-mendoza-malas-omkring-1541",
+        "title": "Bodl Arch.Selden.A.1 roll113D frame40 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bodl_Arch.Selden.A.1_roll113D_frame40.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -10695,6 +10725,21 @@
       }
     },
     {
+      "eventId": "marius-reformer-av-armen-107-fkr",
+      "eventTitle": "Marius reformer av den romerska armén",
+      "file": "images/events/marius-reformer-av-armen-107-fkr.webp",
+      "kind": "historisk",
+      "credit": "Notafly / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-marius-reformer-av-armen-107-fkr",
+        "title": "Legionaria (3) – Notafly (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Legionaria_(3).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "markkonfiskeringarna-1863",
       "eventTitle": "New Zealand Settlements Act: maorisk mark konfiskeras",
       "file": "images/events/markkonfiskeringarna-1863.webp",
@@ -16053,6 +16098,21 @@
       }
     },
     {
+      "eventId": "satsumaupproret-1877",
+      "eventTitle": "Satsumaupproret",
+      "file": "images/events/satsumaupproret-1877.webp",
+      "kind": "historisk",
+      "credit": "Yamazaki Toshinobu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-satsumaupproret-1877",
+        "title": "NDL-DC 1312613-Yamazaki Toshinobu-鹿児島紀聞-cmb – Yamazaki Toshinobu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:NDL-DC_1312613-Yamazaki_Toshinobu-%E9%B9%BF%E5%85%90%E5%B3%B6%E7%B4%80%E8%81%9E-cmb.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "schamanens-grav-i-hilazon-tachtit",
       "eventTitle": "En schamans grav i Hilazon Tachtit",
       "file": "images/events/schamanens-grav-i-hilazon-tachtit.webp",
@@ -16200,6 +16260,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cimeti%C3%A8re_M%C3%A9morial_de_la_guerre_de_2000.JPG",
         "license": "CC BY 2.5",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "shah-tahmasps-shahnameh-illustreras",
+      "eventTitle": "Shah Tahmasps Shahnameh illustreras i Tabriz",
+      "file": "images/events/shah-tahmasps-shahnameh-illustreras.webp",
+      "kind": "historisk",
+      "credit": "Mir Sayyid Ali / Sultan Muhammad / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-shah-tahmasps-shahnameh-illustreras",
+        "title": "Qaran Unhorses Barman, a folio from the Shahnameh of Shah Tahmasp, Tabriz, about 1523 – 35. The Sarikhani Collection, I.MS.4025 – Mir Sayyid Ali / Sultan Muhammad (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Qaran_Unhorses_Barman,_a_folio_from_the_Shahnameh_of_Shah_Tahmasp,_Tabriz,_about_1523_%E2%80%93_35._The_Sarikhani_Collection,_I.MS.4025.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -16971,6 +17046,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-blood-river-1838",
+      "eventTitle": "Slaget vid Blood River",
+      "file": "images/events/slaget-vid-blood-river-1838.webp",
+      "kind": "historisk",
+      "credit": "Adulphe Delegorgue / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-blood-river-1838",
+        "title": "Affaire du Dimanche (16 décembre 1838) – Guerre des Amazoulous – from Voyage dans l'Afrique Australe (1847) – Adulphe Delegorgue (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Affaire_du_Dimanche_(16_d%C3%A9cembre_1838)_%E2%80%93_Guerre_des_Amazoulous_%E2%80%93_from_Voyage_dans_l%27Afrique_Australe_(1847).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "slaget-vid-boyaca",
       "eventTitle": "Slaget vid Boyacá",
       "file": "images/events/slaget-vid-boyaca.webp",
@@ -17073,6 +17163,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:%27Battle_of_Clontarf%27,_oil_on_canvas_painting_by_Hugh_Frazer,_1826.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "slaget-vid-crecy-1346",
+      "eventTitle": "Slaget vid Crécy",
+      "file": "images/events/slaget-vid-crecy-1346.webp",
+      "kind": "historisk",
+      "credit": "Paul Hermans / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-slaget-vid-crecy-1346",
+        "title": "Crécy-en-Ponthieu 24-09-2008 12-13-34 – Paul Hermans (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cr%C3%A9cy-en-Ponthieu_24-09-2008_12-13-34.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -17745,6 +17850,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-nagashino-1575",
+      "eventTitle": "Slaget vid Nagashino",
+      "file": "images/events/slaget-vid-nagashino-1575.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-nagashino-1575",
+        "title": "Battle of Nagashino (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Nagashino.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "slaget-vid-nahavand",
       "eventTitle": "Slaget vid Nahavand",
       "file": "images/events/slaget-vid-nahavand.webp",
@@ -17811,6 +17931,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Historia_de_la_conquista_del_Per%C3%BA,_1851_427026_(3970910539).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-omdurman-1898",
+      "eventTitle": "Slaget vid Omdurman",
+      "file": "images/events/slaget-vid-omdurman-1898.webp",
+      "kind": "historisk",
+      "credit": "Robert Talbot Kelly / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-omdurman-1898",
+        "title": "Battle of Omdurman-1 – Robert Talbot Kelly (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Omdurman-1.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -18084,6 +18219,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-shiroyama-1877",
+      "eventTitle": "Slaget vid Shiroyama",
+      "file": "images/events/slaget-vid-shiroyama-1877.webp",
+      "kind": "historisk",
+      "credit": "Mōsai Nagashima (Yoshitora Utagawa) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-shiroyama-1877",
+        "title": "ShiroyamaBattle – Mosai Nagashima (Yoshitora Utagawa) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ShiroyamaBattle.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "slaget-vid-somme",
       "eventTitle": "Slaget vid Somme",
       "file": "images/events/slaget-vid-somme.webp",
@@ -18255,6 +18405,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:French_soldier_with_kit_1916.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "slaget-vid-vertieres-1803",
+      "eventTitle": "Slaget vid Vertières",
+      "file": "images/events/slaget-vid-vertieres-1803.webp",
+      "kind": "historisk",
+      "credit": "Kitanago / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-slaget-vid-vertieres-1803",
+        "title": "Vertieres – Kitanago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vertieres.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-20"
       }
     },
     {

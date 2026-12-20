@@ -1795,6 +1795,7 @@
   "geo.overview.phan": "Le Phanérozoïque, pour lequel il existe des cartes, couvre les {ma} derniers millions d’années environ, soit près de {pct} % de la ligne.",
   "geo.overview.human": "L’histoire de l’humanité sur le globe, environ {years} ans, représente environ {pct} % de la ligne et ne tient pas dans un pixel. C’est pourquoi elle n’est pas dessinée.",
   "speciesCompare.sizeOne": "{value} {unit} · un squelette · estimé",
+  "speciesCompare.sizeSpanOne": "{lo}–{hi} {unit} · un squelette, plusieurs estimations · estimé",
   "speciesCompare.shape": "Silhouette du corps",
   "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
   "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image.",

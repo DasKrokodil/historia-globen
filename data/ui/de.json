@@ -1795,6 +1795,7 @@
   "geo.overview.phan": "Das Phanerozoikum, für das es Karten gibt, umfasst die letzten etwa {ma} Millionen Jahre, rund {pct} % der Zeile.",
   "geo.overview.human": "Die Menschheitsgeschichte auf dem Globus, etwa {years} Jahre, macht etwa {pct} % der Zeile aus und passt nicht in einen Bildpunkt. Deshalb ist sie nicht eingezeichnet.",
   "speciesCompare.sizeOne": "{value} {unit} · ein Skelett · geschätzt",
+  "speciesCompare.sizeSpanOne": "{lo}–{hi} {unit} · ein Skelett, mehrere Schätzungen · geschätzt",
   "speciesCompare.shape": "Körperumriss",
   "speciesCompare.shapeCaption": "Umriss bei {cm} cm (Mitte der Spanne)",
   "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor.",

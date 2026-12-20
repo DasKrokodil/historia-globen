@@ -273,7 +273,8 @@ export function speciesComparisonHtml(rows, axis, srcById = {}, reference = null
   const size = (key, unit) => s => {
     const m = s.size?.[key];
     if (!m) return missing();
-    const value = m.lo === m.hi ? ui('speciesCompare.sizeOne', { value: number(m.lo), unit }) : ui('speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n });
+    const value = m.lo === m.hi ? ui('speciesCompare.sizeOne', { value: number(m.lo), unit })
+      : ui(m.n === 1 ? 'speciesCompare.sizeSpanOne' : 'speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n }); // ett skelett med flera uppskattningar (LB1) är inte n = 1 mätning
     return `<span class="species-size">${esc(value)}</span><p class="species-size-scope"${langAttr(s.size.scope)}>${esc(t(s.size.scope))}</p>`;
   };
   // Kroppskontur (#3725): schematisk, samma kroppsform för alla, skalad efter spannets mitt, bredvid nutida referens på samma längdskala. Bara för arter med längd.
