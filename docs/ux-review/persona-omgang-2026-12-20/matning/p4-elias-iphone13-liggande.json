@@ -1,0 +1,266 @@
+{
+ "enhet": "iphone13-liggande",
+ "språk": "sv",
+ "frö": 3,
+ "jitter": 8,
+ "handlingar": 31,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 266,
+ "sista_mått": {
+  "vyn": "750×342",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 39,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "p#tour-chapter.tour-chapter \"Hur kriget började\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Osmanska riket: rikets flagga. Öppnar fa\"",
+    "tacks_av": "span#pause-text \"Turen: Första världskriget på fyra konti\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Etiopiska kejsardömet: rikets flagga. Öp\"",
+    "tacks_av": "div.seg",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gcluster \"15 händelser nära varandra: 9 riken och \"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 vetenskapli\"",
+    "tacks_av": "p#lesson-band-title.lesson-band-title \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 1 hälsohändel\"",
+    "tacks_av": "footer.timebar \"Turen: Första världskriget på fyra konti\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "footer.timebar \"Turen: Första världskriget på fyra konti\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "p#tour-chapter.tour-chapter \"Hur kriget började\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "tacks_av": "p#lesson-band-title.lesson-band-title \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 3 riken och c\"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 5 riken och c\"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "h3#tour-title.tour-title \"Sarajevo, 28 juni 1914\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Brittiska imperiet: rikets flagga. Öppna\"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "tacks_av": "section#tour-card.tour-card.tour-mer-nedan \"Steg 1 av 14 Lyssna × Första världskrige\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Ryska imperiet: rikets flagga. Öppnar fa\"",
+    "tacks_av": "p#lesson-band-title.lesson-band-title \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Somaliland: rikets flagga. Öp\"",
+    "tacks_av": "div#track.track.time-locked \"År, 3000 f.Kr.–i dag\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "tacks_av": "div#pause-note.pause-note \"Turen: Första världskriget på fyra konti\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Titanic sjunker, 15 april 1912: har reda\"",
+    "tacks_av": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "rutor": "196×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 3 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Osmanska riket: rikets flagga. Öppnar fa\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Etiopiska kejsardömet: rikets flagga. Öp\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gcluster \"15 händelser nära varandra: 9 riken och \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 1 hälsohändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"15 händelser nära varandra: 6 riken och \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 3 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 5 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Brittiska imperiet: rikets flagga. Öppna\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Ryska imperiet: rikets flagga. Öppnar fa\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Tyska riket: rikets flagga. Öppnar fakta\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Somaliland: rikets flagga. Öp\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Titanic sjunker, 15 april 1912: har reda\"",
+    "storlek": "196×24"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år bakåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år bakåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år bakåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Fortsätt\"",
+    "storlek": "46×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år framåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år framåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år framåt\"",
+    "storlek": "44×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "storlek": "50×34"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Titanic sjunker, 15 april 1912: har reda\"",
+    "b": "section#lesson-band.lesson-band \"Lektionsläge: Första världskriget på fyr\"",
+    "yta": 4712
+   },
+   {
+    "a": "header.masthead \"Historia-globen Före 1914 Efter 1900-tal\"",
+    "b": "section#tour-card.tour-card.tour-mer-nedan \"Steg 1 av 14 Lyssna × Första världskrige\"",
+    "yta": 12341
+   }
+  ],
+  "fri_glob_procent": 13
+ }
+}

@@ -1,0 +1,486 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 32,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 276,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 67,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.glabel \"Bantuexpansionen, cirka 4000 f.Kr.–500 e\"",
+    "tacks_av": "div.chap.chap-auto \"Fram till Slaget vid Marathon (490 f.Kr.\"",
+    "rutor": "134×24"
+   },
+   {
+    "knapp": "button.tspan \"De antika olympiska spelen · 776 f.Kr.–3\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Perserkrigen · 499 f.Kr.–449 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Salamis · 480 f.Kr.\"",
+    "tacks_av": "div.wmark.major \"Slaget vid Thermopyle, 480 f.Kr. · Slage\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Konfucius lever · 551 f.Kr.–479 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Fram till Slaget vid Salamis (480 f.Kr.)\"",
+    "rutor": "143×4"
+   },
+   {
+    "knapp": "button.tspan \"Sokrates lever · 470 f.Kr.–399 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "150×4"
+   },
+   {
+    "knapp": "button.tspan \"Buddha grundar buddhismen · 600 f.Kr.–40\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nok-kulturen och dess terrakottaskulptur\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Hanno seglar längs Västafrikas kust · 50\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nazcalinjerna · 500 f.Kr.–500\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Mayastaden El Mirador blomstrar · 600 f.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Riket D'mt på Etiopiens och Eritreas hög\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Garamanternas rike i Sahara · 1000 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Paracaskulturen och dess textilier · 800\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Adenakulturen bygger gravhögar · 500 f.K\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Izapas stelar och altare · 850 f.Kr.–100\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Polynesisk kultur växer fram i Tonga · 7\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nortontraditionen: oljelampor och lerkär\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Dorsetkulturen i Nordamerikas Arktis · 5\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Trepanation i Paracaskulturen · 800 f.Kr\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Handelsstaden Tak'alik Ab'aj · 900 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Stenbyarna vid Dhar Tichitt · 2000 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Kushkungarnas pyramider i Nuri · 670 f.K\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Babyloniska astronomiska dagböcker · 747\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Händerna i Cueva de las Manos · 7300 f.K\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bantuexpansionen · 4000 f.Kr.–500\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Offerplatsen Skedemosse på Öland · 500 f\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Popocatépetl begraver byn Tetimpa · 800 \"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Saladoiderna tar sig ut till Antillerna \"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Urewekulturen framställer järn kring Vic\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Koppar bryts och smälts vid Akjoujt · 10\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bronstrummorna från Đông Sơn · 1000 f.Kr\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Dösarna i Gochang · 700 f.Kr.–201 f.Kr.\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Pāṇinis grammatik för sanskrit · 600 f.K\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Kungsvägen mellan Susa och Sardes · 500 \"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Risodlingen når Japan · 1000 f.Kr.–300 f\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Arvsmassa från Watom under lapitatiden ·\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Från havets mat till odlingarnas på Urip\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bärnsten och bronsgjutning i Kukuliškiai\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Olbia gjuter mynt formade som delfiner ·\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Mjölkproteiner i tandsten från skytisk t\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Ökenkulturen i Danger Cave · 9000 f.Kr.–\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Hällristningarna i Twyfelfontein · 4050 \"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Akropolis byggnader uppförs under Perikl\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Upanishaderna växer fram · 600 f.Kr.–300\"",
+    "tacks_av": "div.chap.chap-auto \"Efter Slaget vid Plataiai (479 f.Kr.) ti\"",
+    "rutor": "358×4"
+   },
+   {
+    "knapp": "button.tdot \"Tolvtavellagen kungörs i Rom · 449 f.Kr.\"",
+    "tacks_av": "div.wmark.unsure \"Kalliasfreden (omstridd), 449 f.Kr., osä\"",
+    "rutor": "6×6"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 händelse i \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 5 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Bantuexpansionen, cirka 4000 f.Kr.–500 e\"",
+    "storlek": "134×24"
+   },
+   {
+    "knapp": "button.just-nu-x \"Ta bort Krig: Perserkrigen (tillbaka til\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.just-nu-x \"Ta bort Förval ändrat (Lager går tillbak\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button#focus-exit.chip-btn \"Tillbaka till hela tiden\"",
+    "storlek": "139×34"
+   },
+   {
+    "knapp": "button.tspan \"De antika olympiska spelen · 776 f.Kr.–3\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Perserkrigen · 499 f.Kr.–449 f.Kr.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Salamis · 480 f.Kr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Konfucius lever · 551 f.Kr.–479 f.Kr.\"",
+    "storlek": "143×4"
+   },
+   {
+    "knapp": "button.tspan \"Sokrates lever · 470 f.Kr.–399 f.Kr.\"",
+    "storlek": "150×4"
+   },
+   {
+    "knapp": "button.tspan \"Buddha grundar buddhismen · 600 f.Kr.–40\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nok-kulturen och dess terrakottaskulptur\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Hanno seglar längs Västafrikas kust · 50\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nazcalinjerna · 500 f.Kr.–500\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Mayastaden El Mirador blomstrar · 600 f.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Riket D'mt på Etiopiens och Eritreas hög\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Garamanternas rike i Sahara · 1000 f.Kr.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Paracaskulturen och dess textilier · 800\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Adenakulturen bygger gravhögar · 500 f.K\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Izapas stelar och altare · 850 f.Kr.–100\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Polynesisk kultur växer fram i Tonga · 7\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Nortontraditionen: oljelampor och lerkär\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Dorsetkulturen i Nordamerikas Arktis · 5\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Trepanation i Paracaskulturen · 800 f.Kr\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Handelsstaden Tak'alik Ab'aj · 900 f.Kr.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Stenbyarna vid Dhar Tichitt · 2000 f.Kr.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Kushkungarnas pyramider i Nuri · 670 f.K\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Babyloniska astronomiska dagböcker · 747\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Händerna i Cueva de las Manos · 7300 f.K\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bantuexpansionen · 4000 f.Kr.–500\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Offerplatsen Skedemosse på Öland · 500 f\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Popocatépetl begraver byn Tetimpa · 800 \"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Saladoiderna tar sig ut till Antillerna \"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Urewekulturen framställer järn kring Vic\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Koppar bryts och smälts vid Akjoujt · 10\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bronstrummorna från Đông Sơn · 1000 f.Kr\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Dösarna i Gochang · 700 f.Kr.–201 f.Kr.\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Pāṇinis grammatik för sanskrit · 600 f.K\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Kungsvägen mellan Susa och Sardes · 500 \"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Risodlingen når Japan · 1000 f.Kr.–300 f\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Arvsmassa från Watom under lapitatiden ·\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Från havets mat till odlingarnas på Urip\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Bärnsten och bronsgjutning i Kukuliškiai\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Olbia gjuter mynt formade som delfiner ·\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Mjölkproteiner i tandsten från skytisk t\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Ökenkulturen i Danger Cave · 9000 f.Kr.–\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Hällristningarna i Twyfelfontein · 4050 \"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Akropolis byggnader uppförs under Perikl\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tspan \"Upanishaderna växer fram · 600 f.Kr.–300\"",
+    "storlek": "358×4"
+   },
+   {
+    "knapp": "button.tdot \"Tolvtavellagen kungörs i Rom · 449 f.Kr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "span.chap-label.chap-label-current \"Efter Slaget vid Plataiai\"",
+    "storlek": "9.5 px",
+    "text": "Efter Slaget vid Plataiai"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Bantuexpansionen, cirka 4000 f.Kr.–500 e\"",
+    "b": "footer.timebar \"Pausad: kriget är slut Står still tills \"",
+    "yta": 3207
+   },
+   {
+    "a": "div#focus-bar.focus-bar \"Följer Perserkrigen cirka 499–449 f.Kr. \"",
+    "b": "footer.timebar \"Pausad: kriget är slut Står still tills \"",
+    "yta": 3938
+   }
+  ],
+  "fri_glob_procent": 60
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "enhet": "zoom200",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 17,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 104,
+ "sista_mått": {
+  "vyn": "640×400",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 39,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"9 händelser nära varandra: 4 kulturhände\"",
+    "tacks_av": "div.panel-head \"× Samtidigt i världen 64 händelser pågår\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 4 kulturhände\"",
+    "tacks_av": "h2 \"Samtidigt i världen\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 religiösa h\"",
+    "tacks_av": "h2 \"Samtidigt i världen\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "div.panel-filterbar \"Kategorier: alla 14▾\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "button.filter \"Sport\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "aside#panel.panel.open \"Samtidigt i världen\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "button.filter \"Sport\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 upptäcktsre\"",
+    "tacks_av": "button#panel-filter-toggle.panel-filter-toggle \"Kategorier: alla 14▾\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div.panel-head \"× Samtidigt i världen 64 händelser pågår\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "button.filter \"Ekonomi och handel\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "46×34"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "44×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "p#panel-count-note.panel-count-note \"Flikarnas siffror räknar det som pågår o\"",
+    "rutor": "50×34"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "tacks_av": "button.event-btn \"cirka 1301–1600, Swahilistaden Songo Mna\"",
+    "rutor": "126×28"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "tacks_av": "button.event-btn \"cirka 1301–1600, Swahilistaden Songo Mna\"",
+    "rutor": "113×28"
+   },
+   {
+    "knapp": "div#track.track \"År, 3000 f.Kr.–i dag\"",
+    "tacks_av": "span.meta \"Civilisationer och riken · cirka 1301–16\"",
+    "rutor": "608×44"
+   }
+  ],
+  "sma": [],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "header.masthead \"Historia-globen Före 1325 Efter 1300-tal\"",
+    "b": "aside#panel.panel.open \"Samtidigt i världen\"",
+    "yta": 14098
+   },
+   {
+    "a": "aside#panel.panel.open \"Samtidigt i världen\"",
+    "b": "footer.timebar \"Står still tills du trycker Fortsätt. Sp\"",
+    "yta": 72352
+   }
+  ],
+  "fri_glob_procent": 11
+ }
+}

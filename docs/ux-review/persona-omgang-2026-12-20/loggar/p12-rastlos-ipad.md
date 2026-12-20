@@ -1,0 +1,79 @@
+# Logg – rastlös besökare, iPad stående
+
+| steg | mål | jag förväntade mig | jag gjorde | det hände | stämde det? | irr | bild |
+|---|---|---|---|---|---|---|---|
+| 0 | se startsidan | glob | skärmbild | Glob med år 1325, en stor beige ruta (Visste du?) täcker halva globen och ett citat-kort ligger under/bakom den; text avklippt ("ATT ett stort antal kvinnor…" klipps av av bilderna). Små kontroller, "Dra, eller tryck på året" längst ner | – | 3 | steg-001-005215.png |
+| 1 | öppna Samtidigt | en lista med samtidiga händelser | tryckpa "Samtidigt" | Ruta "Samtidigt i världen": "Händelser är avstängda, så listan är tom" + knapp "Slå på Händelser". Knappen visar "av" men jag har aldrig slagit av något. Rutan ligger över Visste du?-kortet och citatet delvis | nej, tom lista | 3 | steg-002-012493.png |
+| 2 | öppna nästa meny utan att stänga Samtidigt | Samtidigt-rutan ligger kvar bredvid | tryckpa "Teman" | Samtidigt-rutan försvann av sig själv, Teman-panel öppnades (lista med teman, avklippt längst ner, ingen tydlig rullning). Bra att de inte staplas, men jag stängde inget själv | delvis | 2 | steg-003-019027.png |
+| 3 | välj tema Kvinnors historia | se temat | tryckpa "Kvinnors historia" | Hoppade till 1505 f.Kr., Händelser slogs på av sig själv (Samtidigt-knappen visar nu "1"), stor Tema-ruta + "Följer"-fält nere + "Just nu"-ruta uppe, tre lager ovanpå globen. Tidslinjen ändrade skala. Första händelsen verkar vara Hatshepsut, men jag ser inte hela. Mycket på en gång, jag fattar inte vad "Förval ändrat" är | delvis | 3 | steg-005-026864.png |
+| 4 | byta till Platt karta mitt i tur | kartan byts, turen fortsätter | tryckpa "Platt karta" | Kartan bytte, temat låg kvar. MEN: zoomknapparna (+, −, glob-symbol) ligger under/halvt gömda bakom "Just nu"-rutan, och en liten ruta "Affisch" hänger löst under dem. Jag förstår inte vad "Affisch" är. Pekskärm: knapparna går inte att nå | delvis | 4 | steg-007-034114.png |
+| 5 | Spela + öppna panel samtidigt | tur rullar, panel öppnas | tryckpa "Spela", sen "Lager" | Spela blev genast "Fortsätt" och "Pausad vid Hatshepsut – Står still tills du trycker Fortsätt". Lager-panelen öppnades över kartan (8 förval, Anpassat, "Vad betyder symbolerna?"). Panelen täcker halva kartan och Just nu-rutan. Kändes som att Spela inte gjorde något. Ny gul "Fortsätt"-ruta + grå rad nere = tre staplade fält i botten | delvis | 3 | steg-010-045403.png |
+| 6 | bakåt mitt i temat | gå ur temat eller lämna sidan | bakat | Temat och 1505 f.Kr. försvann, tillbaka till 1325 med Visste du?-kort. Platt karta och Lager-panelen låg kvar, "Visste du?" är nu markerat som förval (det valde jag aldrig). Lager-panelen ligger över Visste du?-kortet (kortet klipps av vid "1 AV"). Bakåt ångrade bara en del = halvt läge | delvis | 3 | steg-012-053677.png |
+| 7 | ladda om | behålla läge | ladda | Allt nollställdes: Glob, 1325, samma stora kort. Inget minne av vy/lager (väntat men tråkigt). Citatraden och Visste du?-kortet täcker fortfarande globen, citatet klipps av mitt i meningen | stämde | 2 | steg-014-066647.png |
+| 8 | öppna Turer | lista med turer | tryckpa "Turer" | Lång lista (Källkritik, Krig, Samtidigt…). "Lektion · årskurs 7–9" förstår jag inte direkt som besökare; pilarna (v) vet jag inte om de expanderar eller startar. Skärmen har ingen synlig rullning, listan klipps vid "Vikingatiden…" | ja | 2 | steg-016-073675.png |
+| 9 | starta Kalla kriget | tur startar | tryckpa titeln | Raden fälldes ut (pilen vände), med knapparna "Starta turen" / "Starta som lektion". Panelens rubrik scrollades halvt bort uppe ("En tur bläddrar du i själv" klipps), ändrade sig själv. Dessutom förklarar den inte vad skillnaden är för mig som inte är lärare | delvis | 2 | steg-018-080781.png |
+| 10 | starta lektion | lektion | tryckpa "Starta som lektion" | Helt nytt läge: "Lektionsläge" i toppen, 1948, två stora rutor (steg 1 av 7 + händelsekort) över kartan. Ett Samtidigt-märke "23" dök upp. Menyn krympte. Två rutor som täcker mest av skärmen, kartan syns knappt. "Grafisk symbol" med en krona på Berlinblockaden – krona? Förstår inte. Kontrollerna längst ner är nedtonade (grå) och låsta. Text smått och svagt på tidslinjen | ja | 3 | steg-020-090102.png |
+| 11 | byta språk mitt i lektionen | språklista | tryckpa "SV" | Språkmeny (Svenska, English, Français/Deutsch/Español med "beta"-märken i tre olika stavningar: bêta/Beta/beta). Samtidigt hände något oväntat: Berlinblockaden-kortet höger försvann, kartan flyttades österut mot Mellanöstern/Svarta havet, utan att jag rört något. Varning om att översättningen inte är färdig. Dött/rörigt: fler etiketter över varandra (Gulag, Arabisk-israeliska kriget) som inte hör till steg 1 | delvis | 4 | steg-022-100506.png |
+| 12 | välja English | texten byts | tryckpa "English" | Allt blev engelska direkt, lektionen låg kvar på steg 1, händelsekortet var tillbaka (så försvinnandet var tillfälligt). Men knappen "Skriv ut elev- och lärarblad" är borta i övre raden (bara "Leave the lesson" kvar) – fick den inte plats? Rubriken "Historia-globen" förblev svensk. Fokusring (dubbel ring) kring Next-knappen dök upp av sig själv | delvis | 3 | steg-024-116240.png |
+| 13 | tryck snabbt 3 ggr på Next | hoppa tre steg | tryckpa "Next" x3 | Steg 4 av 7 (1955), alla tre trycken gick igenom. Kortet fick ett foto. Händelsekortet och steg-kortet täcker 2/3 av skärmen; jag ser knappt var på kartan det hände (Warszawa ligger under kortet). Bildtext avklippt med "…". Fint att det gick snabbt | ja | 2 | steg-028-141837.png |
+| 14 | öppna Mer i lektionen | meny | tryckpa "More" | Meny: Help, Sources, About, Quote of the day, Settings, Share, Send a suggestion, Reset the view. Händelsekortet höger stängdes av sig själv. Ingen Platt karta/Glob i lektionsläget – kan inte byta vy här. "Reset the view" är väg tillbaka tror jag | ja | 2 | steg-030-152893.png |
+| 15 | söka hjälp | hjälptext | tryckpa "Help" | Ruta "How to use the globe" med 3 korta steg och fällbara avsnitt. Tydlig och hjälpte. Men steg-kortet flyttade sig neråt och bannern "Tour: … The tour controls the time" försvann, utan att jag gjort det. Hjälpen nämner Search and follow/Themes men inget om lektionsläget jag är i | ja, hjälpte | 2 | steg-032-160350.png |
+| 16 | öppna Meanwhile (23) medan Hjälp är öppen | ny panel | tryckpa "Meanwhile" | Hjälpen stängdes, men ingen Samtidigt-panel öppnades. Knappen är grå (avstängd?) men visar ändå "23", så jag fattar inte om den ska gå att trycka. Dött klick. Ingen förklaring varför | nej | 3 | steg-034-167955.png |
+| 17 | bakåt mitt i lektionen | lämna sidan eller ingenting | bakat | Gick ett lektionssteg bakåt (steg 3 av 7, Koreakriget 1950), Samtidigt-räknaren ändrades 23→17 och knappen blev ljusare. Bra att bakåt följer stegen, men jag väntade mig att lämna sidan. Händelsekortet öppnades igen och täcker halva skärmen, bildtexten klipps ("…head for th…") och "Tour"-bannern ligger ovanpå kortets nederkant | delvis | 3 | steg-036-175872.png |
+| 18 | ladda om mitt i lektionen | nollställt | ladda | Lektion, steg 3, English och Koreakriget-kortet bevarades helt. Bra. (Hade tvärtom nollställt vid ladda i grundläget – inkonsekvent mot steg 7, där Platt karta/Lager försvann) | delvis | 1 | steg-038-190787.png |
+| 19 | lämna lektionen | tillbaka till grundläget | tryckpa "Leave the lesson" | Bekräftelserad i toppen: text i två rader + "Stay" / "Yes, leave". Tydlig text, men raden ligger tätt och är liten; stora kort ligger kvar under. Bra att den frågar och förklarar (året stannar, vy och lager återställs) | ja | 1 | steg-040-202365.png |
+| 20 | bekräfta, tillbaka till grundläget | start | tryckpa "Yes, leave" | Tillbaka på Glob, året 1950 kvar, engelska kvar. Citatrutan öppen igen (den jag stängde aldrig? jag stängde den inte), Visste du?-kortet har krympt till en pill "Did you know? 2". Nu med politisk karta (länder, flaggor) – annan look än i början (då var globen bara land). Jag vet inte varför. Pillerna överst har flyttat (EN-knapp ersatte SV, hela raden omordnad) | ja | 2 | steg-042-217163.png |
+| 21 | öppna Samtidigt, tryck händelse, byt år | lista, sen kort | tryckpa "Meanwhile" | Panel med "Ongoing then 1" och "Shortly before or after 5", flikar Europe 2 / Asia 6 / Americas 1; globen snurrade själv till Asien. Många siffror (1, 8 more, 120, 6, 5) som jag inte får ihop: knappen säger 1, flikarna 2+6+1. Panelen täcker +1/+10/+100-knapparna delvis (nedre kanten går över dem) och citatet bakom ligger under | delvis | 3 | steg-044-229665.png |
+| 22 | tryck på händelsen Korean War i listan | kort öppnas | tryckpa "Korean War" | Ingenting syntes förändras (identisk bild). Dött klick, ingen markering, ingen återkoppling | nej | 4 | steg-046-238869.png |
+| 23 | trycka på samma rad med koordinat | kort | tryck 487 567 | Nu öppnades Korean War-kortet och Samtidigt-listan försvann (ersatt). Så första trycket via text gjorde ingenting, men andra gick. Jag vet inte om det var min träff eller sidan. Kortet ligger över globen och Koreakartan; knappen "Follow the war slowly" klipps av nertill | delvis | 3 | steg-048-247547.png |
+| 24 | byta år medan kortet är öppet | året ändras | tryckpa "+100" | Hoppade från 1950 till 2026 (max, inte 2050). Kortet låg kvar med ny rad "From 1950–1953 · you are now at 2026" – bra. Samtidigt-räknaren blev 0, Visste du?-pillen 1. Play-knappen blev en rundpil (↻) utan förklaring, och en text längst ner: "Time moves slower here: each step is shorter." (förstår inte). Citatrutan ligger kvar bakom | delvis | 2 | steg-050-259428.png |
+| 25 | snabbt trycka -10 tre gånger | −30 år | tryckpa "-10" (fel text – knappen heter "−10" med riktigt minustecken, träffade inte), sen tryck 266 948 x3 | Textsökningen hittade ingen knapp ("-10"), men koordinattryck x3 gick: 2026→1996, varje tryck registrerades. Året ändrades med kortet öppet, kortets rad uppdaterades. Bra | ja | 2 | steg-058-277178.png |
+| 26 | starta uppspelning och öppna panel direkt | spelar medan panel öppen | tryck på ▶, tryckpa "Layers" | Uppspelningen löpte 1996→2026 på några sekunder och stannade (knappen blev ↻). Lager-panelen öppnades, Korean War-kortet stängdes av sig själv. Förvalet "Overview" är markerat. Panelen ligger över globen, "COVID-19"-etiketten halvt gömd. Hann inte se om spelet pågick bakom panelen | delvis | 2 | steg-061-289936.png |
+| 27 | byta Stil medan Lager är öppet | stil byts | tryckpa "Voyages of discovery" | Hela kartan blev gammaldags pergament, Lager-panelen stängdes av sig själv, och en ny ruta "Coverage in the current map data … 76%" dök upp över globen. Jag förstår inte vad "76%" mäter ("not a measure of all human knowledge"). Året är fortfarande 2026 – en gammal karta för 2026 känns fel. COVID-etiketten ligger halvt genomskinlig ovanpå rutan (två saker över varandra). Rutorna "How to read this view"/"Map images · 30 file pages" – förstår inte "file pages" | delvis | 4 | steg-063-323263.png |
+| 28 | Flat map + öppna Mer | platt karta, meny | tryckpa "Flat map", tryckpa "More" | Platt karta i pergamentstil. Ny ruta uppe "Countries and provinces here · Follow South Korea" dök upp utan att jag bett (och ligger tätt mot rubriken). Zoomknapparna är gömda bakom året-rutan/Mer-menyn igen. Mer-menyn är längre i grundläget (även "Get started", "For teachers"). Äldre-kartans rutor ("Voyages…") ligger kvar vänster och täcker Kina; "COVID-19 pandemic" ligger över rutans kant, nästan oläslig (grå på grå). "Historia-globen" överlappas av rutan under | delvis | 4 | steg-066-335394.png |
+| 29 | ta mig tillbaka till grundläget | allt som i början | tryckpa "Reset the view" | Året gick till 1325 med "From 2026 · Back"-länk (bra), Visste du?-kortet öppnades, stilen blev vanlig, Samtidigt "off". MEN Platt karta låg kvar (Glob var inte valt), så "återställ" är inte riktigt återställt. Nu syns zoomknapparna och "Poster" (samma som "Affisch" tidigare – jag förstår fortfarande inte vad den gör). Citatrutan är borta. Kortet täcker västra halvklotet och Visste du?-texten har "491 BC" där svenska hade "491 f.Kr." | delvis | 3 | steg-068-345768.png |
+
+---
+
+## Resultat per uppgift
+Det fanns inga fasta uppgifter, bara att prova allt i konstig ordning. Gjorde alla 8 punkterna: (1) Meny över meny – delvis (sidan stänger själv den förra), (2) Samtidigt + händelse + årsbyte – klart (men första trycket på en händelse var dött), (3) lektion + språkbyte – klart, (4) Platt karta under tur – klart men zoom gömd, (5) Spela + panel – delvis, (6) bakåt och ladda – klart, (7) snabbtryck – klart, (8) tillbaka till grundläget – delvis (Reset the view lämnade Platt karta). Ca 45 handlingar av 60. Svårast: att förstå vad som är vad när 3–4 rutor ligger över varandra.
+
+## Där jag tvekade eller blev förvirrad
+- Steg 0: stora kortet täcker globen, jag visste inte vad jag skulle trycka först.
+- Steg 3: Tema ger tre lager samtidigt (Tema-ruta, Följer, Just nu).
+- Steg 16: Meanwhile grå men med siffra 23.
+- Steg 21: alla siffror i Samtidigt (1, 8, 120, 2/6/1).
+- Steg 27: "Coverage 76%".
+
+## Där det jag förväntade mig inte hände
+- Steg 5: Spela gjorde att turen pausade vid första händelsen direkt.
+- Steg 6: bakåt ångrade bara temat, inte Platt karta/Lager.
+- Steg 16 och 22: Meanwhile (grå, i lektion) och Korean War-raden (första trycket) gjorde inget.
+- Steg 17: bakåt gick ett lektionssteg, inte ut ur sidan.
+- Steg 29: Reset the view behöll Platt karta.
+
+## Ord eller saker jag inte förstod
+"Förval ändrat", "Affisch/Poster", "Just nu", "Coverage 76%", "Map images · 30 file pages", "Time moves slower here: each step is shorter", ↻-knappen, kronan som "grafisk symbol" på Berlinblockaden, "bêta/Beta/beta", "Lektion · årskurs 7–9" för en besökare, "Samtidigt … av".
+
+## Det som fungerade bra och borde behållas
+Bekräftelsen vid "Leave the lesson" med förklaring; Hjälpen (kort, tydlig); lektionen överlevde ladda om; Next tålde snabbtryck; språkbytet mitt i lektionen gav engelska direkt utan att tappa steget; "From 2026 · Back"-länken; kortet visar "you are now at 2026" när året byts; −10/+100 fungerade.
+
+## Det jag skulle ändra
+- Stapla färre rutor: Citatet + Visste du? + Samtidigt + Tema täcker globen. Stäng citatet själv efter några sekunder.
+- Låt Reset the view återställa Glob också.
+- Flytta zoomknapparna så de inte hamnar bakom året-rutan.
+- Gör Spela-knappen tydlig i en tur (förklara pausen).
+- Förklara siffrorna i Samtidigt, och varför knappen är grå i lektionsläget.
+- Enhetlig "beta"-stavning; översätt "Historia-globen"; visa "f.Kr." eller "BC" konsekvent.
+- Visa varför Spela slutar vid 2026 (↻).
+
+## Irritationer (en och en)
+- Rutor ovanpå varandra på startsidan (4) · Samtidigt-rutan som ersätts utan att jag stängt (2) · Zoomknappar gömda (4) · "Affisch" som hänger (3) · dött klick på Korean War (4) · dött klick på Meanwhile i lektion (3) · panel som flyttar sig själv i lektion (3) · kort täcker 2/3 av skärmen i lektion (3) · avklippt text (bildtext, citat, knappar) (3) · tre staplade fält nere i turläget (3) · mycket liten, svag text i tidslinjen i lektionsläget (3) · konstig politisk karta som dyker upp efter lektion (2) · gammal karta på 2026 (3) · "bêta/Beta/beta" (1) · det som ändrar sig själv (kortet som försvinner vid språkmenyn) (4).
+
+## Att kolla
+- Steg 20: Citatet "THAT large numbers of Women in the Colony … – Women's suffrage petition · 1893" visas som dagens citat; ordet THAT skrivs med versaler först, och "Colony" utan namn. Verkar konstigt.
+- Steg 42: På 1950-kartan stod en etikett "Franc… Spain" över Spanien (svårläst), kolla att den stämmer.
+- Steg 20: "10 YEARS BEFORE, 5 YEARS AFTER" under 1950 är oklart.
+- Steg 28: "COVID-19 pandemic · 3 years before (2023)" visas som händelse vid 2026 – kolla.
+- Visste du?: "1324 når Mansa Musa Kairo … Samma år grundas Tenochtitlan" – kolla årtalet (1325 för Tenochtitlan?) jag bedömer inte.
+- Berlinblockaden: "(11 eller 12 maj)" står med, kolla att den ska stå så.

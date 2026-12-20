@@ -1,0 +1,145 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 48,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 309,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 37,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 imperios y \"",
+    "tacks_av": "div.ff-eyebrow \"¿Sabía que…? · ¿Sabía que…? · Distancias\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 imperio o c\"",
+    "tacks_av": "button#ff-handle.ff-handle \"La tarjeta «¿Sabía que…?», cerrada. Toqu\"",
+    "rutor": "28×28"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 imperios y \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 imperios y \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"21 händelser nära varandra: 5 acontecimi\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 imperios y \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 3 imperios y \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 imperio o c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 imperios y \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 4 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 3 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 acontecimientos cercanos: 1 acontecimi\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.qs-fold \"Mostrar la cita del día\"",
+    "storlek": "109×28"
+   },
+   {
+    "knapp": "button.qs-close \"Ocultar la cita del día (sigue en Más)\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button#ff-handle.ff-handle \"La tarjeta «¿Sabía que…?», cerrada. Toqu\"",
+    "storlek": "358×36"
+   },
+   {
+    "knapp": "button.step \"100 años hacia atrás\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 años hacia atrás\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 año hacia atrás\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 año hacia delante\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 años hacia delante\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 años hacia delante\"",
+    "storlek": "41×44"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 48
+ }
+}

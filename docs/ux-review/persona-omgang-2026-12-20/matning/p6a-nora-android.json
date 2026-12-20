@@ -1,0 +1,84 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 3,
+ "jitter": 8,
+ "handlingar": 10,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 112,
+ "sista_mått": {
+  "vyn": "360×740",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 22,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 religiös hä\"",
+    "tacks_av": "span.tz.tz-ff",
+    "rutor": "28×28"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 händelse om\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Rökta mumier i Sydostasien, cirka 10 000\"",
+    "storlek": "183×24"
+   },
+   {
+    "knapp": "button.glabel \"Tsunamier i Aceh långt före 2004, cirka \"",
+    "storlek": "213×24"
+   },
+   {
+    "knapp": "button.glabel \"Liangzhu och dammarna vid Yangtzedeltat,\"",
+    "storlek": "267×24"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 55
+ }
+}
