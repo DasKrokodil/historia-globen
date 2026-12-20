@@ -213,7 +213,12 @@
       </div>
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
-        <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
+        <!-- Samtidigt är två knappar i en pillerform (#4202, beslut 1 i designgranskningen 2026-12-20): Samtidigt öppnar listan, Händelser tänder och släcker markörerna.
+             Siffran (eller "av") hör till Händelser: den säger hur många som pågår, eller att lagret är av. Texten Händelser syns i datorbredd; i mobil står bara siffran. -->
+        <span id="samtidigt-split" class="split-btn">
+          <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt</button>
+          <button id="btn-events" data-human-only class="chip-btn events-toggle" type="button" aria-pressed="false"><span class="ev-word" data-i18n="top.events">Händelser</span> <span id="panel-count" class="count">0</span></button>
+        </span>
         <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
         <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
@@ -707,14 +712,14 @@
     <!-- En flik per världsdel (beslut i #1782, alternativ C); fylls av js/ui/panel.js -->
     <div id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Världsdel" data-i18n-aria-label="panel.regionsLabel" hidden></div>
     <!-- Förklarar flikarnas siffror mot talet på knappen (#2956); står direkt under flikarna, där siffrorna syns (#3498) -->
-    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.</p>
+    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Händelser räknar bara det som pågår.</p>
     <div id="event-list" class="event-list"></div>
   </aside>
 
   <section id="detail" class="detail detail-card" hidden aria-label="Om händelsen" data-i18n-aria-label="detail.label"></section>
 
   <section id="funfact" class="funfact" hidden aria-label="Visste du?-kortet" data-i18n-aria-label="ff.card">
-    <button id="ff-handle" class="ff-handle" type="button" aria-expanded="true" aria-label="Visste du?-kortet: visa mer"><span class="ff-grip" aria-hidden="true"></span><span class="ff-chev" aria-hidden="true"></span><span id="ff-drag-hint" class="ff-drag-hint" aria-hidden="true" hidden data-i18n="ff.dragHint">Dra upp för mer</span></button>
+    <button id="ff-handle" class="ff-handle" type="button" aria-expanded="true" aria-label="Visste du?-kortet: visa mer"><span class="ff-grip" aria-hidden="true"></span><span class="ff-chev" aria-hidden="true"></span><span id="ff-drag-hint" class="ff-drag-hint" aria-hidden="true" hidden data-i18n="ff.dragHint">Visa mer</span></button>
     <div id="ff-pics" class="ff-pics" hidden></div>
     <div class="ff-eyebrow">
       <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span></span>

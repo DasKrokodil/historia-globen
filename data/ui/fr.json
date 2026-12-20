@@ -172,6 +172,7 @@
   "top.menu": "Menu",
   "top.explore": "Explorer",
   "top.panel": "Au même moment",
+  "top.events": "Événements",
   "top.layers": "Calques",
   "top.compare": "Comparer",
   "top.compareTitle": "Voir deux années sur le même globe avec un curseur entre elles",
@@ -269,7 +270,7 @@
   "panel.filters": "Catégories dans la liste et sur le globe",
   "detail.label": "À propos de l’événement",
   "ff.card": "La carte « Le saviez-vous ? »",
-  "ff.dragHint": "Glissez vers le haut pour en voir plus",
+  "ff.dragHint": "Voir plus",
   "ff.minLabel": "Masquer la carte « Le saviez-vous ? »",
   "ff.min": "Masquer",
   "common.next": "Suivant",
@@ -743,7 +744,7 @@
   ],
   "status.noCard": "Pas de carte « Le saviez-vous ? » pour cette année.",
   "panel.near": "{count} de plus dans {within}",
-  "panel.countNote": "Les nombres des onglets comptent ce qui est en cours et ce qui est proche dans le temps. Le nombre sur le bouton Au même moment ne compte que ce qui est en cours.",
+  "panel.countNote": "Les nombres des onglets comptent ce qui est en cours et ce qui est proche dans le temps. Le nombre sur le bouton Événements ne compte que ce qui est en cours.",
   "panel.earlier": [
     "{n} an avant",
     "{n} ans avant"

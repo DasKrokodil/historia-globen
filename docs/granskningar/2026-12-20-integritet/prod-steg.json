@@ -1,0 +1,151 @@
+{
+ "steps": [
+  [
+   "Visste du?",
+   true,
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "sök (Fokus)",
+   true
+  ],
+  [
+   "sök (Fokus)",
+   "skrev Rom"
+  ],
+  [
+   "Platt vy",
+   true
+  ],
+  [
+   "Platt vy",
+   true
+  ],
+  [
+   "dela",
+   true
+  ],
+  [
+   "förslagsformulär (öppnas, skickas ej)",
+   true
+  ],
+  [
+   "förslagsformulär (öppnas, skickas ej)",
+   {
+    "hidden": false,
+    "ts": true,
+    "iframes": []
+   }
+  ]
+ ],
+ "console": [
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x340401250600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x340401250600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x340401250600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x340401250600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "No available adapters."
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "WebGL: INVALID_VALUE: getVertexAttrib: index out of range"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "No available adapters."
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "error",
+   "text": "%c%d font-size:0;color:transparent NaN"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "error",
+   "text": "%c%d font-size:0;color:transparent NaN"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "error",
+   "text": "%c%o font-size:0;color:transparent {}"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "error",
+   "text": "%c%o font-size:0;color:transparent {}"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "%c%d font-size:0;color:transparent NaN"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "%c%d font-size:0;color:transparent NaN"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "%c%o font-size:0;color:transparent {}"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "%c%o font-size:0;color:transparent {}"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "OTS parsing error: Size of decompressed WOFF 2.0 is less than compressed size"
+  }
+ ]
+}
