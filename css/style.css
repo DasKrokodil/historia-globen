@@ -315,6 +315,8 @@ body {
 .jump-go { padding: 0 12px; border-radius: 8px; background: var(--brass); color: var(--night); font-weight: 600; }
 .jump-msg { min-height: 0; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--danger); }
 .jump-msg:not(:empty) { margin-top: 8px; }
+.jump-note { margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); } /* tolkningen av minus och år 0 (#4265) */
+.jump-note:not(:empty) { margin-top: 8px; }
 .jump-epochs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 .jump-epoch {
   display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left;
