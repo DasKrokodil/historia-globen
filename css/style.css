@@ -1070,7 +1070,7 @@ body {
 .ff-sep { opacity: .6; }
 .ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
   min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
-  font: 500 12px/1 var(--f-body); color: #7a5a1f;
+  font: 500 12px/1 var(--f-body); color: var(--vellum-ink); /* 4,2:1 med --ff-ink-soft på knappens bakgrund (#4214); --vellum-ink är cirka 10:1 */
   background: rgba(34,25,12,.07); border: 1px solid rgba(34,25,12,.18);
   cursor: pointer;
 }
