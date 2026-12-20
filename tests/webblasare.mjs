@@ -3517,6 +3517,43 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4213: med Visste du?-kortet öppet släppte Chromium delar av globens canvas ovanför och bredvid kortet (på dator klipptes glöden av en
+  // lodlinje vid kortets högerkant, på mobil försvann klotet ovanför kortet). Orsaken var ett ogenomskinligt kort som rullar. Provet tar en
+  // skärmbild med kortet och en utan (kortet dolt med visibility, så att inget flyttar sig), och jämför ytan ovanför kortet: där ska bilderna
+  // vara lika, eftersom kortet inte täcker den. Ett fåtal bildpunkter får skilja (pulserande markörer).
+  await check('globens glöd och klot ritas hela ovanför det öppna Visste du?-kortet (#4213)', async () => {
+    const fp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      if (vp.width > 760) await fp.setViewportSize({ width: 1280, height: 800 }); // den bredd där glöden klipptes (designgranskningen 2026-12-20); mobilen har sin egen bredd
+      await fp.goto(`${BASE}?lang=sv`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
+      await vantaAnimationer(fp);
+      await fp.waitForTimeout(800);
+      const box = await fp.evaluate(() => { const r = document.getElementById('funfact').getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; });
+      const med = PNG.sync.read(await fp.screenshot());
+      await fp.addStyleTag({ content: '#funfact { visibility: hidden !important }' });
+      await fp.waitForTimeout(500);
+      const utan = PNG.sync.read(await fp.screenshot());
+      const sx = med.width / fp.viewportSize().width, sy = med.height / fp.viewportSize().height;
+      const x0 = Math.max(0, Math.floor(box.x * sx)), x1 = Math.min(med.width, Math.floor((box.r - 2) * sx));
+      const y0 = Math.max(0, Math.floor((box.y - 90) * sy)), y1 = Math.max(y0 + 1, Math.floor((box.y - 24) * sy));
+      let skilda = 0, antal = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * med.width + x) * 4; antal++;
+        if (Math.abs(med.data[i] - utan.data[i]) > 6 || Math.abs(med.data[i + 1] - utan.data[i + 1]) > 6 || Math.abs(med.data[i + 2] - utan.data[i + 2]) > 6) skilda++;
+      }
+      if (box.y < 120) return `kortet börjar för högt (${Math.round(box.y)} px) för att mäta ovanför det`;
+      if (skilda > 20) throw new Error(`${skilda} av ${antal} bildpunkter ovanför kortet (x ${x0}–${x1}, y ${y0}–${y1}) skiljer sig mellan "med kortet" och "utan kortet": globens canvas ritas inte hel`);
+      return `${skilda} av ${antal} bildpunkter ovanför kortet skiljer`;
+    } finally { await fp.close(); }
+  });
+
   // #1867 (beslut 2026-11-17): kortet öppnas när besökaren startar uppspelningen med Spela, och inte av något annat som flyttar tiden. Den
   // automatiska öppningen sparas inte som besökarens val (hg-ff-min), ett kort som besökaren stänger står stängt, ett medvetet ihopfällt kort
   // ger ingen paus och ett redan öppet kort förblir öppet.
