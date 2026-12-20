@@ -91,20 +91,20 @@ test('artigt tilltal i de nya hjälptexterna: Sie, usted och vous (inte du, tú 
   assert.match(dicts.fr['help.s4k'], /\bdéplacez\b/);
 });
 
-test('Mer-menyn: Hjälp och guide överst, Återställ vyn sist och avskild från Kom igång', () => {
+test('Mer-menyn: Börja om från början överst och avskild, sedan Hjälp och guide (#4182)', () => {
   const order = [...menuHtml.matchAll(/<(span|button|a) id="(btn-[a-z]+)"|<span class="extra-label"[^>]*data-i18n="([^"]+)"|<span class="extra-sep"/g)]
     .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'sep'));
   assert.deepEqual(order, [
+    'btn-restart', 'sep',
     'label:more.help', 'btn-help', 'btn-intro',
     'label:more.school', 'btn-teacher',
     'label:more.learn', 'btn-sources', 'btn-about', 'btn-quote',
     'label:more.customize', 'btn-settings',
     'label:more.project', 'btn-share', 'btn-feedback', 'btn-support',
-    'sep', 'btn-restart',
   ]);
-  // Återställ vyn (#3501, tidigare Börja om): samma id och samma nycklar för namn och förklaring
-  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Återställ vyn<\/button>/);
-  assert.match(css, /\.extra-sep \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen före Återställ vyn syns');
+  // Börja om från början (#4182, hette Återställ vyn #3501): samma id och samma nycklar för namn och förklaring
+  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Börja om från början<\/button>/);
+  assert.match(css, /\.extra-sep \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen under Börja om från början syns');
 });
 
 test('gruppnamnen i Mer finns på alla fem språk och skiljer sig från knapparna', () => {

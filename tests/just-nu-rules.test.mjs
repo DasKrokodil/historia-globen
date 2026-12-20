@@ -36,7 +36,7 @@ test('raden har märken i ordningen läge, vy, tidsfönster, kategorier och en �
   assert.equal(model.chips[1].text, 'Visste du?');
   assert.equal(model.chips[2].text, 'Visar 83 år före och efter');
   assert.equal(model.chips[3].text, 'Alla kategorier');
-  assert.equal(model.reset.text, 'Återställ vyn');
+  assert.equal(model.reset.text, 'Börja om från början');
   assert.equal(model.reset.text, textFor('sv').ui('restart.button'), 'samma knapptext som Återställ vyn i Mer (#3501)');
 });
 

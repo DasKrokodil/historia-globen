@@ -2180,6 +2180,42 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #4182 (S-22): en rad under titeln säger vad sidan är. Den syns på dator (stor och hög skärm), är dold på mobil 400 px, iPad och låg skärm så att
+  // globen inte tappar plats, och finns på alla fem språk. Mobilens sidhuvud (årtalet) får inte bli högre av raden.
+  await check('Raden under titeln säger vad sidan är: syns på dator, dold på mobil, iPad och låg skärm, på fem språk (#4182)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await fresh.goto(`${BASE}?ny=4182`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const läs = () => fresh.evaluate(() => {
+        const t = document.querySelector('.masthead .brand-tag');
+        const r = t.getBoundingClientRect();
+        return { vis: t.getClientRects().length > 0 && r.height > 0, text: t.textContent.trim(), h: Math.round(document.querySelector('.masthead').getBoundingClientRect().height), sida: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      await fresh.setViewportSize({ width: 1280, height: 800 });
+      const dator = await läs();
+      if (!dator.vis || dator.text !== 'Dra i tiden och se vad som hände samtidigt i världen.') throw new Error(`på dator: ${JSON.stringify(dator)}`);
+      const mobil = {};
+      for (const [namn, w, h] of [['mobil', 400, 800], ['iPad', 820, 1180], ['låg dator', 1280, 600]]) {
+        await fresh.setViewportSize({ width: w, height: h });
+        const r = await läs();
+        if (r.vis) throw new Error(`raden ska vara dold på ${namn}: ${JSON.stringify(r)}`);
+        if (r.sida > 0) throw new Error(`sidscroll på ${namn}`);
+        mobil[namn] = r.h;
+      }
+      await fresh.setViewportSize({ width: 1280, height: 800 });
+      const språk = await fresh.evaluate(async () => {
+        const ut = {};
+        for (const l of ['sv', 'en', 'de', 'es', 'fr']) ut[l] = (await (await fetch(`data/ui/${l}.json`)).json())['brand.tagline'];
+        return ut;
+      });
+      const saknas = Object.entries(språk).filter(([, v]) => !v || v.length < 20 || v.length > 100);
+      if (saknas.length || new Set(Object.values(språk)).size !== 5) throw new Error(`raden finns inte på alla fem språk: ${JSON.stringify(språk)}`);
+      return `syns på 1280 × 800, dold på mobil, iPad och låg skärm (sidhuvudets höjd ${JSON.stringify(mobil)}), fem språk`;
+    } finally { await fresh.close(); }
+  });
+
   // #3501 (beslut D4, ändrar #3415): Återställ vyn är den enda återställningen. Knappen i Mer (#btn-restart) och knappen i raden Just nu gör samma sak,
   // och efteråt är läget detsamma som vid ett färskt första besök: adressen (år, lager, kategorier, inget fokus; kameran inom en grad), förvalet i Lager,
   // Upptäcktsresor av, alla kategorier, standardfarten, inga sparade val för förval och fart, och stängda kort och menyer. Språk, Glob/Platt karta
@@ -2234,9 +2270,11 @@ async function run(browser, vp) {
         return taps;
       };
       const label = (await fresh.textContent('#btn-restart')).trim();
-      if (label !== 'Återställ vyn') throw new Error(`knappen i Mer heter "${label}"`);
+      if (label !== 'Börja om från början') throw new Error(`knappen i Mer heter "${label}"`);
       const extra = await fresh.evaluate(() => [...document.querySelectorAll('#extra-menu button')].map(b => b.textContent.trim()));
-      if (extra.includes('Börja om') || extra.filter(t => t === 'Återställ vyn').length !== 1) throw new Error(`Mer ska ha en enda återställning: ${extra.join(', ')}`);
+      if (extra.includes('Börja om') || extra.filter(t => t === 'Börja om från början').length !== 1) throw new Error(`Mer ska ha en enda återställning: ${extra.join(', ')}`);
+      // #4182 (S-11): Börja om från början är första posten i Mer, före Hjälp
+      if (extra[0] !== 'Börja om från början') throw new Error(`Börja om från början ska vara första posten i Mer: ${extra.join(', ')}`);
       // Inställningar: Lugn rörelse slås om (ska stå kvar efter återställningen)
       const calmBefore = first.calm;
       await fresh.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); });
@@ -9419,7 +9457,7 @@ async function run(browser, vp) {
         throw new Error(`tidsfönstret ska stå i klartext, med förklaring och utan ×: ${JSON.stringify(byId.window)}`);
       }
       if (byId.categories.text !== 'Alla kategorier' || byId.categories.x || !/oavsett dina kategorival/.test(byId.categories.title)) throw new Error(`kategorimärket: ${JSON.stringify(byId.categories)}`);
-      if (sv.reset !== 'Återställ vyn' || !sv.resetTitle) throw new Error(`återställningsknappen: ${sv.reset}`);
+      if (sv.reset !== 'Börja om från början' || !sv.resetTitle) throw new Error(`återställningsknappen: ${sv.reset}`);
       if (sv.minFont < 12) throw new Error(`texten är ${sv.minFont} px, under 12 px`);
       // Träffytor: minst 24 px, och ett tryck i mitten når knappen själv (ingen ruta ligger över)
       for (const b of sv.buttons) {
@@ -21061,10 +21099,12 @@ async function run(browser, vp) {
       if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const order = await lp.evaluate(() => {
-        const kids = [...document.querySelectorAll('#extra-menu > .extra-label, #extra-menu > .chip-btn')].filter(e => e.offsetParent !== null);
+        const alla = [...document.querySelectorAll('#extra-menu > .extra-label, #extra-menu > .chip-btn')].filter(e => e.offsetParent !== null);
+        const kids = alla.filter(e => e.id !== 'btn-restart'); // Börja om från början är överst och står före grupperna (#4182)
         const teacher = kids.findIndex(e => e.id === 'btn-teacher');
-        return { first: kids[0]?.textContent.trim(), second: kids[1]?.id, teacherLabel: kids[teacher - 1]?.textContent.trim(), teacherAt: teacher, labels: [...document.querySelectorAll('#extra-menu .extra-label')].map(e => e.textContent.trim()) };
+        return { restartForst: alla[0]?.id === 'btn-restart', first: kids[0]?.textContent.trim(), second: kids[1]?.id, teacherLabel: kids[teacher - 1]?.textContent.trim(), teacherAt: teacher, labels: [...document.querySelectorAll('#extra-menu .extra-label')].map(e => e.textContent.trim()) };
       });
+      if (!order.restartForst) throw new Error(`Börja om från början ska vara första posten i Mer: ${JSON.stringify(order)}`);
       if (order.first !== 'Hjälp och guide' || order.second !== 'btn-help') throw new Error(`Mer börjar med ${JSON.stringify(order)}, väntade Hjälp och guide och Hjälp`);
       // För lärare står kvar högt upp (grupp två, före Källor, Inställningar och Dela) under rubriken För skolan
       if (order.teacherLabel !== 'För skolan' || order.teacherAt > 5) throw new Error(`För lärare ligger inte som första val under För skolan direkt efter Hjälp och Kom igång: ${JSON.stringify(order)}`);
@@ -23147,7 +23187,7 @@ async function run(browser, vp) {
   // #3500 (del av #3489, #3460): Hjälp i två nivåer och en omgjord Mer-meny. Dator (1280 × 800, mus och tangentbord): tangentbordsraderna syns när
   // de hopfällda raderna är öppna. Mobil (390 × 844 och 400 × 800, pekskärm med isMobile, alltså hover: none och pointer: coarse): inga
   // tangentbordsord syns ens med alla rader öppna, de tre första stegen rymms utan rullning, och "Mer om tidslinjen" är hopfälld och öppnas
-  // med tangentbordet (fokus på rubriken, Enter). Inget ger horisontell scroll. Mer: Hjälp och guide överst, Börja om sist, avskild med en linje.
+  // med tangentbordet (fokus på rubriken, Enter). Inget ger horisontell scroll. Mer: Börja om från början överst, avskild med en linje, sedan Hjälp och guide.
   await check('Hjälp i två nivåer och Mer-menyn: tre steg, tangentbordsraderna bara med mus, hopfälld rad och nya grupper (#3500)', async () => {
     const konfig = vp.width > 760
       ? [{ width: 1280, height: 800, mus: true }]
@@ -23164,7 +23204,7 @@ async function run(browser, vp) {
         const medMus = await tp.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
         if (medMus !== mus) throw new Error(`${label}: (hover: hover) and (pointer: fine) är ${medMus}`);
 
-        // Mer-menyn: grupperna i ordning, Hjälp först, Börja om sist och avskild från Kom igång
+        // Mer-menyn: Börja om från början överst och avskild med en linje (#4182), sedan grupperna i ordning med Hjälp först
         await tp.click(await tp.isVisible('#more-toggle') ? '#more-toggle' : '#btn-more');
         await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
         const mer = await tp.evaluate(() => {
@@ -23175,17 +23215,17 @@ async function run(browser, vp) {
           const sr = sep.getBoundingClientRect(), rr = restart.getBoundingClientRect(), ir = document.getElementById('btn-intro').getBoundingClientRect();
           return {
             ordning: kids.map(namn), introGrupp: grupp('btn-intro'), helpGrupp: grupp('btn-help'), restartGrupp: grupp('btn-restart'),
-            sepOver: Math.round(rr.top - sr.bottom), linje: getComputedStyle(sep).borderTopWidth, introNedre: Math.round(ir.bottom), restartOvre: Math.round(rr.top), sepY: Math.round(sr.top),
+            sepOver: Math.round(sr.top - rr.bottom), linje: getComputedStyle(sep).borderTopWidth, introNedre: Math.round(ir.bottom), restartOvre: Math.round(rr.top), sepY: Math.round(sr.top),
             restartText: restart.textContent.trim(), restartTitle: restart.getAttribute('title'),
             doc: document.documentElement.scrollWidth > innerWidth + 1,
           };
         });
-        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', ...(width <= 760 ? ['btn-support'] : []), '---', 'btn-restart'];
+        const vantat = ['btn-restart', '---', '## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', ...(width <= 760 ? ['btn-support'] : [])];
         if (mer.ordning.join(' ') !== vantat.join(' ')) throw new Error(`${label}: Mer har ordningen ${mer.ordning.join(' ')}`);
         if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
         if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);
-        if (mer.linje !== '1px' || mer.sepOver < 0 || mer.sepOver > 12) throw new Error(`${label}: linjen före Börja om saknas eller ligger fel: ${JSON.stringify(mer)}`);
-        if (mer.restartText !== 'Återställ vyn' || !/startåret/.test(mer.restartTitle)) throw new Error(`${label}: Återställ vyn har ändrats: ${mer.restartText} / ${mer.restartTitle}`);
+        if (mer.linje !== '1px' || mer.sepOver < 0 || mer.sepOver > 12) throw new Error(`${label}: linjen under Börja om från början saknas eller ligger fel: ${JSON.stringify(mer)}`);
+        if (mer.restartText !== 'Börja om från början' || !/startåret/.test(mer.restartTitle)) throw new Error(`${label}: Börja om från början har ändrats: ${mer.restartText} / ${mer.restartTitle}`);
         if (mer.doc) throw new Error(`${label}: Mer ger horisontell scroll`);
         await tp.click('#btn-help');
         await tp.waitForSelector('#help:not([hidden])', { state: 'visible', timeout: T.step });
