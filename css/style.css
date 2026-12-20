@@ -2822,6 +2822,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .audio-translation { color: var(--parchment-dim); }
 .audio-clip audio { display: block; width: 100%; max-width: 100%; height: 36px; margin: 6px 0; }
 .audio-credit { font-size: 12px; }
+.audio-about { font-size: 14px; margin-top: 6px; }
+.audio-about-src { display: block; font-size: 12px; }
 .detail-myth .myth-review { margin-top: 6px; }
 /* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
 .detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }

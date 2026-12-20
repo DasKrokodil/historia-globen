@@ -138,11 +138,14 @@ export function audioHtml(e, srcById, pending = false) {
       ? `${esc(ui('detail.audio.reconstructed', { basis: t(rec.text) }))}${recSrc ? ` (${link(recSrc, recSrc.title)})` : ''}`
       : esc(ui('detail.audio.recording'));
     const id = `audio-${esc(e.id)}-${i}`;
+    const aboutSrcs = (c.about?.sources ?? []).map(sid => srcById?.[sid]).filter(Boolean);
+    const about = c.about?.text && aboutSrcs.length
+      ? `\n      <p class="audio-about"${langAttr(c.about.text)}><b>${esc(ui('detail.audio.about'))}</b> ${esc(t(c.about.text))} <span class="audio-about-src meta">${esc(ui('detail.source'))} ${aboutSrcs.map(s => link(s, s.title)).join(', ')}</span></p>` : '';
     return `<li class="audio-clip${rec ? ' is-reconstructed' : ''}" data-audio-clip>
       <p class="audio-marker" id="${id}-m">${marker}</p>
       <p class="audio-text"><span lang="${esc(c.lang)}">${esc(c.text)}</span>${c.translation ? ` <span class="audio-translation"${langAttr(c.translation)}>${esc(ui('detail.audio.means', { text: t(c.translation) }))}</span>` : ''}</p>
       <audio controls preload="none" src="${esc(c.file)}" aria-label="${esc(ui('detail.audio.play', { text: c.text }))}" aria-describedby="${id}-m"></audio>
-      <p class="audio-credit meta">${esc(ui('detail.audio.speaker', { speaker: c.speaker }))} · ${link(src, src.license || ui('detail.audio.file'))}</p>
+      <p class="audio-credit meta">${esc(ui('detail.audio.speaker', { speaker: c.speaker }))} · ${link(src, src.license || ui('detail.audio.file'))}</p>${about}
     </li>`;
   }).join('');
   return items ? `<section class="detail-note detail-audio" aria-label="${esc(ui('detail.audio.label'))}"><h4>${esc(ui('detail.audio.label'))}</h4><ul class="audio-list">${items}</ul></section>` : '';

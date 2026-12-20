@@ -23,8 +23,12 @@ def check(villkor, text):
 
 post = {'handelse': 'prov', 'ref': 'File:Prov.ogg',
         'kalla': {'id': 'k', 'title': 't', 'url': 'https://example.org/k', 'license': 'CC BY-SA 3.0', 'checked': '2026-12-19'},
-        'audio': {'speaker': 'A', 'lang': 'xx', 'text': 'x', 'translation': {'sv': 'y'}, 'reconstructed': False}}
+        'extra_kallor': [{'id': 'x', 'title': 'X', 'url': 'https://example.org/x', 'license': 'CC BY-SA 4.0', 'checked': '2026-12-20'}],
+        'audio': {'speaker': 'A', 'lang': 'xx', 'text': 'x', 'translation': {'sv': 'y'}, 'reconstructed': False,
+                  'about': {'text': {'sv': 'Fakta.'}, 'sources': ['x']}}}
 check(li.kontrollera_post(post) == [], 'ett giltigt urval ska godkännas')
+saknas = json.loads(json.dumps(post)); saknas['extra_kallor'] = []
+check(any('about.sources' in f for f in li.kontrollera_post(saknas)), 'about utan källpost i extra_kallor ska avvisas')
 nc = json.loads(json.dumps(post)); nc['kalla']['license'] = 'CC BY-NC 4.0'
 check(any('inte tillåten' in f for f in li.kontrollera_post(nc)), 'NC ska avvisas')
 rek = json.loads(json.dumps(post)); rek['audio']['reconstructed'] = True
@@ -54,12 +58,13 @@ if shutil.which('ffmpeg'):
         check(mp3.is_file() and 0 < mp3.stat().st_size <= li.MAX_BYTES, 'mp3-filen ska finnas och vara under gränsen')
         check(mp3.read_bytes()[:3] == b'ID3' or mp3.read_bytes()[0] == 0xFF, 'filen ska vara en riktig mp3')
         srcs = json.loads((rot / 'data/sources.json').read_text(encoding='utf-8'))['sources']
-        check([s['id'] for s in srcs] == ['a', 'k'], 'källposten ska läggas sist, en gång')
+        check([s['id'] for s in srcs] == ['a', 'k', 'x'], 'källposten ska läggas sist, en gång')
         ev = {e['id']: e for e in json.loads((rot / 'data/handelser/p.json').read_text(encoding='utf-8'))['events']}
         check(ev['prov']['audio'][0]['file'] == 'audio/prov-1.mp3' and ev['prov']['audio'][0]['source'] == 'k', 'audio ska ligga på rätt händelse')
+        check(ev['prov']['sources'] == ['x'], f"about-källan ska läggas i händelsens sources: {ev['prov'].get('sources')}")
         check('audio' not in ev['andra'] and 'audio' not in ev['tredje'], 'andra händelser ska vara orörda')
         check(li.las_in(mapp, rot, logg=logg.append) == 1 and len(json.loads((rot / 'data/handelser/p.json').read_text(encoding='utf-8'))['events'][1]['audio']) == 1
-              and [s['id'] for s in json.loads((rot / 'data/sources.json').read_text(encoding='utf-8'))['sources']] == ['a', 'k'], 'en andra körning ska inte dubblera')
+              and [s['id'] for s in json.loads((rot / 'data/sources.json').read_text(encoding='utf-8'))['sources']] == ['a', 'k', 'x'], 'en andra körning ska inte dubblera')
 else:
     print('ljud-in-test: ffmpeg saknas, omkodningen provas inte')
 

@@ -455,6 +455,9 @@ with tempfile.TemporaryDirectory() as tmp:
         e = copy.deepcopy(aevent); e['audio'] = [{**aclip, **changes}]; return e
     if schema_errors({'schema': event_doc['schema'], 'events': [with_clip()]}, event_schema) or audio_problems(with_clip(), asrc, root):
         raise SystemExit('Ett giltigt ljudklipp ska godkännas av schemat och valideringen.')
+    about_ok = with_clip(about={'text': {'sv': 'Fakta.'}, 'sources': ['a']}); about_ok['sources'] = ['a']
+    if schema_errors({'schema': event_doc['schema'], 'events': [about_ok]}, event_schema) or audio_problems(about_ok, asrc, root):
+        raise SystemExit('Ett klipp med about ska godkännas.')
     rec_ok = with_clip(reconstructed=True, reconstruction={'text': {'sv': 'Metoden'}, 'source': 'r'})
     if schema_errors({'schema': event_doc['schema'], 'events': [rec_ok]}, event_schema) or audio_problems(rec_ok, asrc, root):
         raise SystemExit('Ett giltigt rekonstruerat klipp ska godkännas.')
@@ -467,6 +470,9 @@ with tempfile.TemporaryDirectory() as tmp:
         ('rekonstruktion saknas', audio_problems(with_clip(reconstructed=True), asrc, root), 'reconstruction (text och källa) saknas'),
         ('rekonstruktion på inspelning', audio_problems(with_clip(reconstruction={'text': {'sv': 'x'}, 'source': 'r'}), asrc, root), 'hör bara till ett rekonstruerat klipp'),
         ('rekonstruktionens källa', audio_problems(with_clip(reconstructed=True, reconstruction={'text': {'sv': 'x'}, 'source': 'nej'}), asrc, root), 'reconstruction.source nej finns inte'),
+        ('about: okänd källa', audio_problems({**with_clip(about={'text': {'sv': 'x'}, 'sources': ['finns-inte']}), 'sources': ['a']}, asrc, root), 'about.sources: källan finns-inte finns inte'),
+        ('about: källan utanför händelsen', audio_problems({**with_clip(about={'text': {'sv': 'x'}, 'sources': ['r']}), 'sources': ['a']}, asrc, root), 'about.sources: källan r saknas i händelsens sources'),
+        ('about: saknad källa', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(about={'text': {'sv': 'x'}, 'sources': []})]}, event_schema), 'sources'),
         ('tom text', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(text=' ')]}, event_schema), 'text'),
         ('fel filsökväg', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(file='images/x.mp3')]}, event_schema), 'file'),
     ]

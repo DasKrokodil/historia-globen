@@ -1858,5 +1858,6 @@
   "detail.audio.means": "signifie : « {text} »",
   "detail.audio.play": "Écouter : {text}",
   "detail.audio.speaker": "Voix : {speaker}",
-  "detail.audio.file": "Page du fichier"
+  "detail.audio.file": "Page du fichier",
+  "detail.audio.about": "À propos de la langue :"
 }

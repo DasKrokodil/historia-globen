@@ -1729,5 +1729,6 @@
   "detail.audio.means": "betyder: ”{text}”",
   "detail.audio.play": "Lyssna: {text}",
   "detail.audio.speaker": "Talare: {speaker}",
-  "detail.audio.file": "Filsida"
+  "detail.audio.file": "Filsida",
+  "detail.audio.about": "Om språket:"
 }
