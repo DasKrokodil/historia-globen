@@ -1,0 +1,31 @@
+{
+ "enhet": "projektor",
+ "språk": "sv",
+ "frö": 3,
+ "jitter": 0,
+ "handlingar": 11,
+ "möjliga_döda_klick": 3,
+ "konsolfel": 0,
+ "tid_s": 133,
+ "sista_mått": {
+  "vyn": "1920×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 41,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [],
+  "litenText": [
+   {
+    "var": "span.ff-year \"1914\"",
+    "storlek": "11 px",
+    "text": "1914"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 74
+ }
+}

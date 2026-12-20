@@ -1,0 +1,73 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 14,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 269,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 20,
+  "tidslinjemarkeringar": {
+   "antal": 2,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 händelser o\"",
+    "tacks_av": "span#year-big.year-big \"98 000\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Denisovaner på Tibetanska högplatån, cir\"",
+    "tacks_av": "div#places-here.places-here \"Länder och landskap härFölj Kina\"",
+    "rutor": "239×24"
+   },
+   {
+    "knapp": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "tacks_av": "span.level-name \"3000 f.Kr.–i dag\"",
+    "rutor": "182×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 händelser o\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Denisovaner på Tibetanska högplatån, cir\"",
+    "storlek": "239×24"
+   },
+   {
+    "knapp": "button.glabel \"Omstridda tidiga fynd av Homo sapiens i \"",
+    "storlek": "385×24"
+   },
+   {
+    "knapp": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "storlek": "182×24"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Denisovaner på Tibetanska högplatån, cir\"",
+    "b": "div#places-here.places-here \"Länder och landskap härFölj Kina\"",
+    "yta": 5682
+   },
+   {
+    "a": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "b": "footer.timebar \"Pausad vid ett nytt Visste du?-kort Står\"",
+    "yta": 4361
+   }
+  ],
+  "fri_glob_procent": 53
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "enhet": "dator125",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 9,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 89,
+ "sista_mått": {
+  "vyn": "1024×640",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 44,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 Kulturereig\"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 Kulturereig\"",
+    "tacks_av": "span.fig-credit \"Bild: Mit ChatGPT KI-generiert, 2026-10-\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 3 Reiche und \"",
+    "tacks_av": "button.qs-close \"Zitat des Tages ausblenden (bleibt unter\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"3 nahe beieinanderliegende Ereignisse: 2\"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 Kulturereig\"",
+    "tacks_av": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Mount Churchill überzieht Yukon mit Asch\"",
+    "tacks_av": "div.top-actions \"Präsentationsmodus beenden DE SvenskaEng\"",
+    "rutor": "399×24"
+   },
+   {
+    "knapp": "button.glabel \"Die Norton-Tradition: Öllampen und Tonge\"",
+    "tacks_av": "span#panel-count.count \"37\"",
+    "rutor": "401×24"
+   }
+  ],
+  "sma": [],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Mount Churchill überzieht Yukon mit Asch\"",
+    "b": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "yta": 919
+   }
+  ],
+  "fri_glob_procent": 32
+ }
+}

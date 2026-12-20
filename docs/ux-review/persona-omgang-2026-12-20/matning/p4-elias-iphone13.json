@@ -1,0 +1,62 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 34,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 276,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 17,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button.step.time-locked \"100 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Fortsätt\"",
+    "storlek": "45×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "storlek": "50×34"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 27
+ }
+}

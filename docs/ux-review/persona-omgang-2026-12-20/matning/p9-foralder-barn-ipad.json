@@ -1,0 +1,389 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 12,
+ "handlingar": 24,
+ "möjliga_döda_klick": 4,
+ "konsolfel": 0,
+ "tid_s": 204,
+ "sista_mått": {
+  "vyn": "810×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 80,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.troute \"Zheng Hes första resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes femte resa börjar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes första resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes femte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes andra resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes femte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes andra resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes femte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes tredje resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes femte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes tredje resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes fjärde resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes fjärde resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes femte resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes femte resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjunde och sista resa börjar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjätte resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjunde och sista resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjunde och sista resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjunde och sista resa börjar\"",
+    "tacks_av": "button.troute \"Zheng Hes sjunde och sista resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus första resa börjar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa börjar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus första resa slutar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa börjar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus andra resa börjar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa börjar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus andra resa slutar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus tredje resa börjar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus tredje resa slutar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus fjärde resa börjar\"",
+    "tacks_av": "button.troute \"Columbus fjärde resa slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Magellans och Elcanos världsomsegling bö\"",
+    "tacks_av": "button.troute \"Magellans och Elcanos världsomsegling sl\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Ingólfr Arnarson bosätter sig på Island \"",
+    "tacks_av": "button.troute \"Ingólfr Arnarson bosätter sig på Island \"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Erik Röde till Grönland börjar\"",
+    "tacks_av": "button.troute \"Leif Eriksson till Vinland slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Erik Röde till Grönland slutar\"",
+    "tacks_av": "button.troute \"Leif Eriksson till Vinland slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Leif Eriksson till Vinland börjar\"",
+    "tacks_av": "button.troute \"Leif Eriksson till Vinland slutar\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks första resa (Endeavour) börjar\"",
+    "tacks_av": "button.troute \"Cooks andra resa (Resolution och Adventu\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks första resa (Endeavour) slutar\"",
+    "tacks_av": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks andra resa (Resolution och Adventu\"",
+    "tacks_av": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks andra resa (Resolution och Adventu\"",
+    "tacks_av": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "tacks_av": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Lindbergh flyger ensam över Atlanten bör\"",
+    "tacks_av": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Lindbergh flyger ensam över Atlanten slu\"",
+    "tacks_av": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "tacks_av": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "rutor": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Hōkūleʻa seglar till Tahiti utan instrum\"",
+    "tacks_av": "button.troute \"Hōkūleʻa seglar till Tahiti utan instrum\"",
+    "rutor": "3×16"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.rl-toggle \"Upptäcktsresor\"",
+    "storlek": "238×28"
+   },
+   {
+    "knapp": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "storlek": "44×26"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "126×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes första resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes första resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes andra resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes andra resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes tredje resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes tredje resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes fjärde resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes fjärde resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes femte resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes femte resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjätte resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjätte resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjunde och sista resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Zheng Hes sjunde och sista resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus första resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus första resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus andra resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus andra resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus tredje resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus tredje resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus fjärde resa börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Columbus fjärde resa slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Magellans och Elcanos världsomsegling bö\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Magellans och Elcanos världsomsegling sl\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Ingólfr Arnarson bosätter sig på Island \"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Ingólfr Arnarson bosätter sig på Island \"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Erik Röde till Grönland börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Erik Röde till Grönland slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Leif Eriksson till Vinland börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Leif Eriksson till Vinland slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks första resa (Endeavour) börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks första resa (Endeavour) slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks andra resa (Resolution och Adventu\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks andra resa (Resolution och Adventu\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Cooks tredje resa (Resolution och Discov\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Ibn Battutas resor börjar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Ibn Battutas resor slutar\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Lindbergh flyger ensam över Atlanten bör\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Lindbergh flyger ensam över Atlanten slu\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Southern Cross flyger över Stilla havet \"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Hōkūleʻa seglar till Tahiti utan instrum\"",
+    "storlek": "3×16"
+   },
+   {
+    "knapp": "button.troute \"Hōkūleʻa seglar till Tahiti utan instrum\"",
+    "storlek": "3×16"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 45
+ }
+}

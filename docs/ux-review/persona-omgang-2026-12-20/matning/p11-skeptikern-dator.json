@@ -1,0 +1,206 @@
+{
+ "enhet": "dator",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 34,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 296,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 70,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "button.gorigin.gempire \"Brittiska imperiet: rikets symbol. Öppna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"9 händelser nära varandra: 4 händelser i\"",
+    "tacks_av": "button#btn-themes.chip-btn \"Teman\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 hälsohändel\"",
+    "tacks_av": "button.gorigin.gempire \"Brittiska imperiet: rikets symbol. Öppna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 kulturhände\"",
+    "tacks_av": "button#btn-themes.chip-btn \"Teman\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "section#detail.detail.detail-card \"Om händelsen\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets symbol. Öppnar faktaruta\"",
+    "tacks_av": "button#btn-themes.chip-btn \"Teman\"",
+    "rutor": "47×47"
+   },
+   {
+    "knapp": "button.glabel \"Haitiska revolutionen, 1791–1804: pågår \"",
+    "tacks_av": "section#detail.detail.detail-card \"Om händelsen\"",
+    "rutor": "146×24"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Ryska imperiet: rikets symbol. Öppnar fa\"",
+    "tacks_av": "div.top-actions \"Avsluta presentationsläge SV SvenskaEngl\"",
+    "rutor": "47×47"
+   },
+   {
+    "knapp": "button.rl-toggle \"Religioner\"",
+    "tacks_av": "span.rl-title \"Stater och områden\"",
+    "rutor": "208×28"
+   },
+   {
+    "knapp": "button.rl-hint-close \"Stäng tipset\"",
+    "tacks_av": "p.el-heading \"Kolonialvälden\"",
+    "rutor": "24×24"
+   },
+   {
+    "knapp": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "tacks_av": "span.rl-name \"Franska kolonialväldet · kolonier\"",
+    "rutor": "147×25"
+   },
+   {
+    "knapp": "li \"Kristendom\"",
+    "tacks_av": "span.rl-name \"Nederländska kolonialväldet · kolonier\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Islam\"",
+    "tacks_av": "span.rl-name \"Portugisiska imperiet · kolonier\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Buddhism\"",
+    "tacks_av": "span.rl-name \"Spanska imperiet · kolonier\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Hinduism\"",
+    "tacks_av": "p.el-heading \"Stater utan känd gräns\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Sikhism\"",
+    "tacks_av": "li \"Dahomey, Stat utan känd gräns\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Kinesisk religion (konfucianism, daoism)\"",
+    "tacks_av": "span.rl-name \"Kungariket Kaffa\"",
+    "rutor": "216×51"
+   },
+   {
+    "knapp": "li \"Tengrism (ärvt)\"",
+    "tacks_av": "summary \"Fler stater och områden (66)\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Traditionell afrikansk religion\"",
+    "tacks_av": "summary \"Fler stater och områden (66)\"",
+    "rutor": "216×18"
+   },
+   {
+    "knapp": "li \"Annan traditionell religion (osäkert)\"",
+    "tacks_av": "p.rl-note.el-note \"Peka eller tryck för att lyfta fram områ\"",
+    "rutor": "216×34"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "li \"Kristendom\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Islam\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Buddhism\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Hinduism\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Sikhism\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Tengrism (ärvt)\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Traditionell afrikansk religion\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Brittiska imperiet · kolonier\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Portugisiska imperiet · kolonier\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Spanska imperiet · kolonier\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Dahomey, Stat utan känd gräns\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Kungariket Benin, Stat utan känd gräns\"",
+    "storlek": "216×18"
+   },
+   {
+    "knapp": "li \"Kungariket Kaffa, Stat utan känd gräns\"",
+    "storlek": "216×18"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "span \"Klicka på ett färgat område för att se r\"",
+    "storlek": "11.5 px",
+    "text": "Klicka på ett färgat område fö"
+   },
+   {
+    "var": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "storlek": "11 px",
+    "text": "Läs om religionerna"
+   },
+   {
+    "var": "p.el-heading \"Kolonialvälden\"",
+    "storlek": "10.5 px",
+    "text": "Kolonialvälden"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Haitiska revolutionen, 1791–1804: pågår \"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 2086
+   },
+   {
+    "a": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "b": "aside#empire-legend.religion-legend.empire-legend \"Teckenförklaring för stater och områden\"",
+    "yta": 81240
+   }
+  ],
+  "fri_glob_procent": 51
+ }
+}
