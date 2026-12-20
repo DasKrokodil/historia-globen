@@ -172,6 +172,7 @@
   "top.menu": "Menü",
   "top.explore": "Entdecken",
   "top.panel": "Gleichzeitig",
+  "top.events": "Ereignisse",
   "top.layers": "Ebenen",
   "top.compare": "Vergleichen",
   "top.compareTitle": "Zwei Jahre auf demselben Globus mit einem Regler dazwischen ansehen",
@@ -743,7 +744,7 @@
   ],
   "status.noCard": "Keine Karte „Wussten Sie?“ für dieses Jahr.",
   "panel.near": "{count} weitere im Zeitfenster {within}",
-  "panel.countNote": "Die Zahlen auf den Reitern zählen, was läuft und was zeitlich nahe liegt. Die Zahl auf der Schaltfläche Gleichzeitig zählt nur, was läuft.",
+  "panel.countNote": "Die Zahlen auf den Reitern zählen, was läuft und was zeitlich nahe liegt. Die Zahl auf der Schaltfläche Ereignisse zählt nur, was läuft.",
   "panel.earlier": [
     "{n} Jahr davor",
     "{n} Jahre davor"

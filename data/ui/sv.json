@@ -518,7 +518,7 @@
   ],
   "status.noCard": "Inget Visste du?-kort för det här året.",
   "panel.near": "{count} till inom {within}",
-  "panel.countNote": "Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.",
+  "panel.countNote": "Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Händelser räknar bara det som pågår.",
   "panel.earlier": [
     "{n} år före",
     "{n} år före"
@@ -1265,7 +1265,8 @@
   "top.flat": "Platt karta",
   "top.discovery": "Upptäckts&shy;resor",
   "top.explore": "Utforska",
-  "top.panel": "Samtidigt 0",
+  "top.panel": "Samtidigt",
+  "top.events": "Händelser",
   "top.tours": "Turer",
   "top.themes": "Teman",
   "top.layers": "Lager",
