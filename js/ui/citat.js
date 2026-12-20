@@ -24,8 +24,10 @@ function span(quote) {
   return { start, end, edtf: quote.edtf ?? '' };
 }
 
-const DISMISS_KEY = 'hg-citat-dolt'; // × på raden i toppen (#3649): valet minns i webbläsaren
-const stored = () => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; } };
+// Raden i toppen är avstängd från början (#4207, GD-05, ID-07: citatets årtal läses som ett andra årtal bredvid året). Dagens citat finns i Mer; den som vill
+// ha raden under årtalet slår på den med knappen i kortet. × på raden stänger den igen. Valet minns i webbläsaren ('hg-citat-visa' = 1).
+const SHOW_KEY = 'hg-citat-visa';
+const stored = () => { try { return localStorage.getItem(SHOW_KEY) === '1'; } catch { return false; } };
 
 // Smal skärm (#4134): raden är hopfälld till en liten rad tills besökaren trycker på den. Valet (utfälld eller hopfälld) minns under sessionen,
 // så att raden inte fälls ut igen vid varje omritning. Hopfälld är förvalet på alla skärmbredder (beslut 2026-12-20, #4178).
@@ -76,7 +78,7 @@ export class QuoteCard {
    */
   async renderStrip(date = new Date()) {
     if (!this.strip) return;
-    if (stored()) { this.strip.hidden = true; return; } // besökaren har stängt raden (#3649); kortet under Mer finns kvar
+    if (!stored()) { this.strip.hidden = true; return; } // raden är avstängd från början (#4207); kortet under Mer finns kvar och har knappen som slår på den
     const quote = await this.today(date); // källregistret (2,4 MB) laddas inte här utan när någon närmar sig källänken (se nedan)
     if (!quote) { this.strip.hidden = true; return; }
     const sameLang = quote.original.lang.split('-')[0] === LANG;
@@ -167,7 +169,7 @@ export class QuoteCard {
     const mark = el('span', null, '×'); mark.setAttribute('aria-hidden', 'true');
     close.append(mark);
     close.addEventListener('click', () => {
-      try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* utan lagring: raden är dold tills sidan laddas om */ }
+      try { localStorage.removeItem(SHOW_KEY); } catch { /* utan lagring: raden är dold tills sidan laddas om */ }
       this.stripObserver?.disconnect();
       this.strip.hidden = true;
       document.getElementById('year-jump')?.focus({ preventScroll: true });
@@ -264,12 +266,12 @@ export class QuoteCard {
       go.addEventListener('click', () => this.onGo?.(q));
       out.push(go);
     }
-    // Har raden i toppen stängts med × (#3649) finns vägen tillbaka här: knappen visar raden igen och försvinner
-    if (stored()) {
+    // Raden i toppen är avstängd från början (#4207): knappen slår på den under årtalet, och den försvinner när raden visas
+    if (!stored()) {
       const show = el('button', 'focus-action quote-restore', ui('quote.restoreStrip'));
       show.type = 'button';
       show.addEventListener('click', () => {
-        try { localStorage.removeItem(DISMISS_KEY); } catch { /* utan lagring: raden visas tills sidan laddas om */ }
+        try { localStorage.setItem(SHOW_KEY, '1'); } catch { /* utan lagring: raden visas tills sidan laddas om */ }
         this.renderStrip();
         show.remove();
         document.getElementById('quote-close')?.focus({ preventScroll: true });
