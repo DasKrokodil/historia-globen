@@ -2412,6 +2412,90 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #4207 (GD-05, ID-03, MD-09): startbilden. Dagens citat ligger inte i årtalsrutan från början (det finns i Mer, och knappen där slår på raden), namnet är cirka 22 px
+  // i pergament och raden under 14 px i pergament, på låg mobil (iPhone SE) är plattan bakom sidhuvudet en gradient, och Hjälpen har avsnitt om Samtidigt och Lager
+  // som beskriver det som finns i gränssnittet (knapparnas namn, listans grupper, förvalen, Fler val, Stäng av alla, Återställ, symbolerna).
+  await check('Startbilden: citatet är inte i årtalsrutan, namnet är tydligare, låg mobil har gradient, Hjälpen beskriver Samtidigt och Lager (#4207)', async () => {
+    const fresh = await context.newPage();
+    const errs = [];
+    fresh.on('pageerror', e => errs.push(e.message));
+    try {
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.removeItem('hg-citat-visa'); } catch { /* utan lagring */ } });
+      await fresh.setViewportSize({ width: 1280, height: 800 });
+      await fresh.goto(`${BASE}?ny=4207&lang=sv#y=1325`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fresh.waitForTimeout(600);
+      const mat = () => fresh.evaluate(() => {
+        const cs = (sel, prop) => getComputedStyle(document.querySelector(sel))[prop];
+        const strip = document.getElementById('quote-strip');
+        const plate = document.querySelector('.masthead');
+        return {
+          strip: !strip.hidden && strip.getClientRects().length > 0, brandPx: parseFloat(cs('.masthead .brand', 'fontSize')), brandColor: cs('.masthead .brand', 'color'),
+          tagPx: parseFloat(cs('.masthead .brand-tag', 'fontSize')), tagColor: cs('.masthead .brand-tag', 'color'), tagShown: document.querySelector('.masthead .brand-tag').getClientRects().length > 0,
+          parchment: getComputedStyle(document.documentElement).getPropertyValue('--parchment').trim(), plateImage: getComputedStyle(plate).backgroundImage,
+          sida: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      const rgb = hex => { const n = parseInt(hex.replace('#', ''), 16); return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`; };
+      const d = await mat();
+      if (d.strip) throw new Error('Dagens citat står i årtalsrutan vid ett första besök');
+      if (d.brandPx !== 22 || d.brandColor !== rgb(d.parchment)) throw new Error(`namnet är ${d.brandPx} px i ${d.brandColor}, ska vara 22 px i pergament`);
+      if (!d.tagShown || d.tagPx !== 14 || d.tagColor !== rgb(d.parchment)) throw new Error(`raden under namnet: ${JSON.stringify({ px: d.tagPx, färg: d.tagColor, syns: d.tagShown })}, ska vara 14 px i pergament`);
+      if (d.sida > 0) throw new Error('sidscroll på dator');
+      // Citatet finns i Mer, och knappen där slår på raden under årtalet; × stänger den igen och valet minns
+      await fresh.click('#btn-more');
+      await fresh.click('#btn-quote');
+      await fresh.waitForSelector('#quote:not([hidden]) .quote-original', { state: 'visible', timeout: T.step });
+      await fresh.locator('#quote .quote-restore').click();
+      await fresh.waitForSelector('#quote-strip:not([hidden]) .qs-fold', { timeout: T.step });
+      await fresh.locator('#quote-strip .qs-fold').focus();
+      // På låg mobil (iPhone SE 375 × 667): citatraden är gömd även om den slagits på, och plattan är en gradient
+      for (const [w, h] of [[375, 667], [400, 800]]) {
+        await fresh.setViewportSize({ width: w, height: h });
+        await fresh.waitForTimeout(250);
+        const m = await mat();
+        if (m.sida > 0) throw new Error(`sidscroll vid ${w} × ${h}`);
+        if (h < 700 && (m.strip || !/linear-gradient/.test(m.plateImage))) throw new Error(`${w} × ${h}: citatraden ska vara gömd och plattan en gradient: ${JSON.stringify({ strip: m.strip, bild: m.plateImage.slice(0, 40) })}`);
+        if (h >= 700 && (!m.strip || /linear-gradient/.test(m.plateImage))) throw new Error(`${w} × ${h}: över 700 px höjd ska raden synas och plattan vara som förut: ${JSON.stringify({ strip: m.strip, bild: m.plateImage.slice(0, 40) })}`);
+      }
+      await fresh.evaluate(() => localStorage.removeItem('hg-citat-visa'));
+      // Hjälpen: avsnitten om Samtidigt och Lager finns, är hopfällda och beskriver det som finns i gränssnittet
+      await fresh.setViewportSize({ width: 1280, height: 800 });
+      await fresh.reload();
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fresh.click('#btn-more');
+      await fresh.click('#btn-help');
+      await fresh.waitForSelector('#help:not([hidden])', { timeout: T.step });
+      const hj = await fresh.evaluate(() => {
+        const ui = id => { const el = document.getElementById(id); return { open: el.open, summary: el.querySelector('summary').textContent.trim(), text: el.textContent.replace(/\s+/g, ' ').trim() };
+        };
+        const lbl = id => document.getElementById(id)?.textContent.replace(/\s+/g, ' ').trim();
+        return { samt: ui('help-samtidigt'), lager: ui('help-lager'), knappar: { panel: lbl('btn-panel'), events: lbl('btn-events'), layers: lbl('btn-layers'), customize: lbl('layer-customize') } };
+      });
+      if (hj.samt.open || hj.lager.open) throw new Error('avsnitten i Hjälpen ska vara hopfällda från början');
+      for (const [namn, a] of [['Samtidigt', hj.samt], ['Lager', hj.lager]]) if (!a.summary || a.text.length < 120) throw new Error(`Hjälpens avsnitt om ${namn} är tomt: ${JSON.stringify(a)}`);
+      const alla = `${hj.samt.text} ${hj.lager.text}`;
+      for (const ord of ['Samtidigt', 'Händelser', 'Kategorier', 'Lager', 'Förval', 'Fler val', 'Stäng av alla', 'Återställ', 'Vad betyder symbolerna?']) {
+        if (ord === 'Förval') continue; // texten säger "ett förval"; knappnamnen nedan kontrolleras mot gränssnittet
+        if (!alla.includes(ord)) throw new Error(`Hjälpen nämner inte "${ord}"`);
+      }
+      if (!/^Samtidigt\b/.test(hj.knappar.panel) || !/^Händelser/.test(hj.knappar.events) || hj.knappar.layers !== 'Lager' || hj.knappar.customize !== 'Fler val') throw new Error(`knapparna i gränssnittet heter inte som Hjälpen säger: ${JSON.stringify(hj.knappar)}`);
+      // Texterna stämmer mot gränssnittet: Lager-menyn har förval, Fler val, Stäng av alla och Återställ
+      await fresh.keyboard.press('Escape');
+      await fresh.click('#btn-layers');
+      await fresh.click('#layer-customize');
+      const meny = await fresh.evaluate(() => document.getElementById('layer-menu').innerText);
+      for (const ord of ['Översikt', 'Makt och gränser', 'Fler val', 'Stäng av alla', 'Återställ', 'Kategorier', 'Vad betyder symbolerna?']) if (!meny.toLowerCase().includes(ord.toLowerCase())) throw new Error(`Lager-menyn har inte "${ord}", som Hjälpen nämner`);
+      await fresh.keyboard.press('Escape');
+      await fresh.click('#btn-panel');
+      await fresh.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
+      const lista = await fresh.evaluate(() => document.getElementById('panel').innerText);
+      for (const ord of ['Kategorier', 'Pågick då']) if (!lista.toLowerCase().includes(ord.toLowerCase())) throw new Error(`Samtidigt-listan har inte "${ord}", som Hjälpen beskriver`);
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return 'citatet är inte i årtalsrutan men finns i Mer med knapp, namnet 22 px och raden 14 px i pergament, gradient och gömd rad på 375 × 667, Hjälpen med Samtidigt och Lager stämmer mot menyerna';
+    } finally { await fresh.close(); }
+  });
+
   // #3501 (beslut D4, ändrar #3415): Återställ vyn är den enda återställningen. Knappen i Mer (#btn-restart) och knappen i raden Just nu gör samma sak,
   // och efteråt är läget detsamma som vid ett färskt första besök: adressen (år, lager, kategorier, inget fokus; kameran inom en grad), förvalet i Lager,
   // Upptäcktsresor av, alla kategorier, standardfarten, inga sparade val för förval och fart, och stängda kort och menyer. Språk, Glob/Platt karta
@@ -4246,7 +4330,7 @@ async function run(browser, vp) {
       tp.on('pageerror', e => errs.push(e.message));
       try {
         // Ett nytt besök: inget eget val för kortet (kontextens startskript låtsas annars att kortet har öppnats)
-        await tp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+        await tp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-citat-visa', '1'); } catch { /* utan lagring */ } });
         if (THREE_LOCAL) {
           await tp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
           await tp.route(u => isFont(u.href), r => r.abort());
@@ -5880,6 +5964,8 @@ async function run(browser, vp) {
     lp.on('pageerror', e => errs.push(e.message));
     try {
       await lp.addInitScript(stubbaTurnstile);
+      // Raden är avstängd från början (#4207): provet slår på den en gång (sessionStorage hindrar att den slås på igen vid omladdningen efter ×)
+      await lp.addInitScript(() => { try { if (!sessionStorage.getItem('prov4207')) { sessionStorage.setItem('prov4207', '1'); localStorage.setItem('hg-citat-visa', '1'); } } catch { /* utan lagring */ } });
       if (THREE_LOCAL) {
         const body = fs.readFileSync(THREE_LOCAL, 'utf8');
         await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
@@ -5947,6 +6033,7 @@ async function run(browser, vp) {
       lp.on('request', r => { if (/\/data\/sources\.json/.test(r.url())) registerHamtat = true; });
       try {
         await lp.addInitScript(stubbaTurnstile);
+        await lp.addInitScript(() => { try { localStorage.setItem('hg-citat-visa', '1'); } catch { /* utan lagring */ } }); // raden är avstängd från början (#4207)
         await lp.setViewportSize({ width, height: 800 });
         await lp.goto(`${BASE}?ny=3558-${width}-${lang}&lang=${lang}#y=1325`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -13950,6 +14037,7 @@ async function run(browser, vp) {
   await check('raden "Länder och landskap här": knapp för platsen under mitten, når med Tab, följer direkt, ingen sidleds rullning (#1954)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-citat-visa', '1'); } catch { /* utan lagring */ } }); // citatraden är avstängd från början (#4207); provet kräver att den ändå står undan
       await tp.goto(`${BASE}?ny=platsrad#y=1850&c=-41,174,4`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.step * 3 });

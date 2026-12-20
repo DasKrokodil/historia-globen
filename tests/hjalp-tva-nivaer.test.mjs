@@ -119,3 +119,26 @@ test('gruppnamnen i Mer finns på alla fem språk och skiljer sig från knapparn
   assert.deepEqual(['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => dicts.sv[k]),
     ['Hjälp och guide', 'För skolan', 'Läs mer', 'Anpassa', 'Dela och bidra']);
 });
+
+test('Hjälpen har hopfällda avsnitt om Samtidigt och Lager (#4207, ID-03), på alla fem språk, och de nämner knapparnas riktiga namn', () => {
+  for (const id of ['help-samtidigt', 'help-lager']) {
+    const tag = new RegExp(`<details id="${id}"[^>]*>`).exec(helpHtml)?.[0];
+    assert.ok(tag, `${id} är en <details> i Hjälpen`);
+    assert.doesNotMatch(tag, /\sopen[\s>=]/, `${id} är stängd från början`);
+  }
+  const keys = ['help.samtidigt', 'help.samtidigtT', 'help.samtidigtE', 'help.lager', 'help.lagerT', 'help.lagerS'];
+  for (const k of keys) assert.ok(helpHtml.includes(`data-i18n="${k}"`), `${k} står i Hjälpen`);
+  for (const l of LANGS) for (const k of keys) assert.ok(dicts[l][k]?.length > 15, `${l}: ${k} saknas`);
+  // Svenska HTML-texten är samma som i sv.json (HTML-texten visas innan språkfilen hunnit laddas)
+  for (const k of keys.filter(k => k.endsWith('T') || k.endsWith('E') || k.endsWith('S'))) assert.ok(helpHtml.includes(`>${dicts.sv[k]}<`), `${k}: texten i index.html skiljer sig från sv.json`);
+  // Namnen i texterna är de som står på knapparna och i menyerna på varje språk (top.panel, top.events, top.layers, Fler val, Stäng av alla, Återställ)
+  const views = json('data/vyer.json');
+  for (const l of LANGS) {
+    const sa = `${dicts[l]['help.samtidigtT']} ${dicts[l]['help.samtidigtE']}`;
+    const la = `${dicts[l]['help.lagerT']} ${dicts[l]['help.lagerS']}`;
+    for (const name of [dicts[l]['top.panel'], dicts[l]['top.events'], dicts[l]['layers.categories']]) assert.ok(sa.includes(name), `${l}: avsnittet om Samtidigt nämner inte "${name}"`);
+    for (const name of [dicts[l]['top.layers'], views.customize[l], views.layerActions.disableAll[l], views.layerActions.restore[l], dicts[l]['legend.symbols']]) assert.ok(la.replace(/\u00a0/g, ' ').includes(name.replace(/\u00a0/g, ' ')), `${l}: avsnittet om Lager nämner inte "${name}"`);
+  }
+  // Tangentbordsord får inte stå i texter som syns på pekskärm
+  for (const l of LANGS) for (const k of keys) assert.doesNotMatch(dicts[l][k], KEYBOARD[l], `${l}: ${k} nämner tangentbord`);
+});
