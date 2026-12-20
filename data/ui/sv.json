@@ -944,6 +944,8 @@
   "hunt.hidden": "Händelsen kan inte räknas.",
   "lesson.band": "Lektionsläge: {title}",
   "lesson.exit": "Lämna lektionen",
+  "lesson.showEvent": "Visa händelsen",
+  "lesson.showPlace": "Visa platsen",
   "lesson.confirm": "Lämna lektionen? Då visas hela globen.",
   "lesson.confirmView": "Året står kvar, men globens vy och lagren går tillbaka till hur de stod innan lektionen.",
   "lesson.confirmYes": "Ja, lämna",

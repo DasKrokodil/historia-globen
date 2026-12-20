@@ -1174,6 +1174,8 @@
   "hunt.hidden": "The event cannot count.",
   "lesson.band": "Lesson mode: {title}",
   "lesson.exit": "Leave the lesson",
+  "lesson.showEvent": "Show the event",
+  "lesson.showPlace": "Show the place",
   "lesson.confirm": "Leave the lesson? The whole globe will be shown.",
   "lesson.confirmView": "The year stays, but the globe view and the layers go back to how they were before the lesson.",
   "lesson.confirmYes": "Yes, leave",

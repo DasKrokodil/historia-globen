@@ -194,8 +194,8 @@ export class FlatMap {
    * userData ({ event, color, info, big, activity }), labeled de händelser som får klustras och etikett
    * (samma urval som listan Samtidigt), keep de som aldrig klustras (Samtidigt-kortets händelser).
    */
-  setMarkers({ list, labeled, keep, selectedId }) {
-    this._marks = { list, labeled, keep, selectedId };
+  setMarkers({ list, labeled, keep, selectedId, quiet = null }) {
+    this._marks = { list, labeled, keep, selectedId, quiet };
     // Renderingsstatus: samma urval som faktiskt ritas, även när en medalj blir en klunga eller saknar etikett vid låg zoom.
     this.root.dataset.visibleEvents = list.filter(u => u.activity > 0).map(u => u.event.id).join(' ');
     this.draw();
@@ -763,7 +763,7 @@ export class FlatMap {
 
   /** Medaljer, klungor och etiketter (#313), samma urval och regler som på globen (globe.onFrame i main.js). */
   _renderMarkers(ctx) {
-    const { list, labeled, keep, selectedId } = this._marks;
+    const { list, labeled, keep, selectedId, quiet } = this._marks;
     // Markörerna växer med zoomen som förut, men i regionvyn inte mer än vid Platt vys största zoom (#1641)
     const s = Math.min(this.scale, Math.max(this.w / IMG_W, this.h / IMG_H) * MAX_ZOOM), hl = keep ?? new Set();
     const hoverId = this.hoverId;
@@ -845,7 +845,7 @@ export class FlatMap {
     const pxOf = new Map(items.map(it => [it.e.id, it.px]));
     const markers = singles.map(it => ({ id: it.e.id, box: dotBox(it.p.x, it.p.y, Math.max(9, it.px / 2)) }));
     const badges = clusters.map(c => dotBox(c.x, c.y, 16));
-    const named = singles.filter(it => labeled?.has(it.e.id));
+    const named = singles.filter(it => labeled?.has(it.e.id) && !quiet?.has(it.e.id));
     const seen = new Set();
     // Rikesnamnen ritas inte i regionvyn (#1641): där finns inget att vika för
     // Rutorna är i kartbildens grundmått; i öst–väst gäller kartans öst–västskala kx (#2573)

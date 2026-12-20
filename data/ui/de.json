@@ -1174,6 +1174,8 @@
   "hunt.hidden": "Das Ereignis kann nicht zählen.",
   "lesson.band": "Unterrichtsmodus: {title}",
   "lesson.exit": "Unterrichtsstunde verlassen",
+  "lesson.showEvent": "Ereignis anzeigen",
+  "lesson.showPlace": "Ort anzeigen",
   "lesson.confirm": "Unterrichtsstunde verlassen? Dann wird der ganze Globus angezeigt.",
   "lesson.confirmView": "Das Jahr bleibt, aber Globusansicht und Ebenen kehren zum Stand vor der Unterrichtsstunde zurück.",
   "lesson.confirmYes": "Ja, verlassen",

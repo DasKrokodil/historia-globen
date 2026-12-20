@@ -1174,6 +1174,8 @@
   "hunt.hidden": "El acontecimiento no puede contar.",
   "lesson.band": "Modo lección: {title}",
   "lesson.exit": "Salir de la lección",
+  "lesson.showEvent": "Mostrar el acontecimiento",
+  "lesson.showPlace": "Mostrar el lugar",
   "lesson.confirm": "¿Salir de la lección? Se mostrará todo el globo.",
   "lesson.confirmView": "El año se mantiene, pero la vista del globo y las capas vuelven a como estaban antes de la lección.",
   "lesson.confirmYes": "Sí, salir",
