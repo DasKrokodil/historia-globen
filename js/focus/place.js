@@ -167,7 +167,36 @@ export function rangeEndedNote(range, year, events = []) {
 }
 
 /** Händelserna inom platsens gräns i tidsordning, bara de som syns (draft visas aldrig). */
-export const visibleEvents = (place, events) => placeEvents(place, events).filter(e => isVisibleReview(e.review));
+const visibleCache = new WeakMap();
+/** Ger tillbaka kontrollen till webbläsaren mellan delarna av ett långt arbete (#4245). */
+const yieldToBrowser = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise(r => setTimeout(r, 0)));
+/**
+ * Beräkningen kostar (varje plats gräns mot alla händelser, #4245), så svaret sparas per plats och händelselista; samma lista och
+ * samma urval som utan minnet. En kopia ges tillbaka, så att den som ändrar den inte rör minnet.
+ */
+export function visibleEvents(place, events) {
+  let hit = visibleCache.get(place);
+  if (hit?.events !== events) { hit = { events, list: placeEvents(place, events).filter(e => isVisibleReview(e.review)) }; visibleCache.set(place, hit); }
+  return hit.list.slice();
+}
+/**
+ * Räknar ut visibleEvents för alla platser i omgångar (högst sliceMs ms i taget, sedan lämnas huvudtråden), så att Sök och följ inte
+ * fryser sidan medan platsernas gränser prövas mot händelserna (#4245). Också en enskild plats delas i bitar om händelser: en stor
+ * plats (Ryssland, Kanada) tar annars flera hundra ms på en svag dator. Samma resultat som visibleEvents, som sedan svarar ur minnet.
+ */
+export async function warmVisibleEvents(places, events, sliceMs = 40, chunk = 50) {
+  let t0 = performance.now();
+  const tick = async () => { if (performance.now() - t0 > sliceMs) { await yieldToBrowser(); t0 = performance.now(); } };
+  for (const place of places) {
+    if (visibleCache.get(place)?.events === events) continue;
+    const found = [];
+    for (let i = 0; i < events.length; i += chunk) {
+      found.push(...placeEvents(place, events.slice(i, i + chunk))); // sorterad per bit; hela listan sorteras nedan, som placeEvents gör
+      await tick();
+    }
+    visibleCache.set(place, { events, list: found.sort((a, b) => a.start - b.start).filter(e => isVisibleReview(e.review)) });
+  }
+}
 
 /**
  * Ett land utan en enda synlig händelse har ändå kort (beslut 2026-12-11, alla-lander-far-kort): flagga, huvudstad och en kort historia.
@@ -214,7 +243,7 @@ export function entry(app) {
       if (!fromAddress) app.region?.autoOpen(f.place);
     },
     facts: { has: () => true, show: f => showCard(f) },
-    menuLoad: loadPlaces,
+    async menuLoad(opts) { await warmVisibleEvents(await loadPlaces(opts), data.events); },
     // Spannet gäller händelser inom dagens gräns, inte när platsen existerade (#1956).
     // Listan är ett träd (#1947): världsdel → land → landskap. tree säger det till menyn, region är världsdelen (som i Samtidigt, ur
     // platsens mittpunkt med region() i model.js; ett landskap ärver landets) och parent landets id (partOf) för en plats i ett land.
