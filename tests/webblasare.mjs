@@ -17883,7 +17883,10 @@ async function run(browser, vp) {
       });
       const setYear = y => pg.evaluate(y => { const j = window.__jamfor; j.app.timeline.year = y; j.app.refresh(); }, y);
       const p1 = await settle();
-      if (!p1.size?.startsWith(vp.name === 'mobil' ? '1111,2048x1024,' : '1111,4096x2048,')) throw new Error(`den andra bilden har fel år eller storlek: ${p1.size}`);
+      // Den andra bilden har samma storlek som globens egen textur (2048 på mobil och svaga enheter, 4096 annars, #4248): storleken läses ur sidan
+      const tex = await pg.evaluate(() => Number(document.getElementById('globe-canvas').dataset.texture));
+      if (!(tex === 2048 || tex === 4096) || (vp.name === 'mobil' && tex !== 2048)) throw new Error(`globens textur är ${tex}`);
+      if (!p1.size?.startsWith(`1111,${tex}x${tex / 2},`)) throw new Error(`den andra bilden har fel år eller storlek: ${p1.size} (texturen är ${tex})`);
       if (p1.a.hash === p1.b.hash) throw new Error('de två åren ger samma bild: provet kan inte skilja dem åt');
       // Två bilder av samma år ritade i olika omgångar kan skilja en nivå i alfakanalen på några hundra kantpixlar (texternas utkanter): lika betyder här
       // högst 0,5 % av de ritade pixlarna skiljer och ingen med mer än två nivåer per kanal. Sparar huvudtidens och den andra tidens första bild att jämföra mot
