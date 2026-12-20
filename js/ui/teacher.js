@@ -30,7 +30,7 @@ export class TeacherGuide extends Help {
   /** Lektionerna är turerna med lärarfält. Listan byggs om varje gång kortet öppnas, så att språk och laddning stämmer. */
   build() {
     const { tour, quiz, hunt } = this.app;
-    const lessons = (tour?.tours ?? []).filter(x => x.lesson);
+    const lessons = (tour?.entries ?? []).filter(x => x.lesson);
     this.list.replaceChildren(...lessons.map(x => this.row(x)));
     this.list.hidden = !lessons.length;
     if (this.linkStatus) this.linkStatus.hidden = true;

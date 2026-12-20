@@ -21,7 +21,7 @@ const check = async (name, fn) => {
 async function open({ lang = 'sv', width = 1400, height = 900, touch = false, hash = '#y=1889' } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, locale: 'sv-SE' });
   if (process.env.THREE_LOCAL) {
-    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', route => route.fulfill({
+    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', route => route.fulfill({
       contentType: 'application/javascript', body: fs.readFileSync(process.env.THREE_LOCAL, 'utf8') }));
   }
   await context.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort());

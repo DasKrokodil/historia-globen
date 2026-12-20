@@ -15,4 +15,11 @@
   Cache-Control: no-cache
 /data/*
   Cache-Control: no-cache
-
+# Bilder, ljud och bildmappen img/ byter inte innehåll under samma filnamn (#4247): de sparas en vecka i webbläsaren i stället för
+# att kontrolleras vid varje besök. Byts en bild ut under samma namn kan den gamla visas i upp till en vecka.
+/images/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800

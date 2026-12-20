@@ -24,18 +24,34 @@ async function getJSON(path) {
   return res.json();
 }
 
-/** Registret data/turer/index.json och turerna det listar. En tur som inte går att läsa hoppas över. */
+/** Hämtar turfilerna med id. En tur som inte går att läsa hoppas över; failed säger att minst en saknas. */
+async function readTours(ids) {
+  let failed = false;
+  const tours = await Promise.all(ids.map(id => getJSON(`data/turer/${id}.json`).catch(err => {
+    console.warn(`Turen ${id} kunde inte laddas`, err);
+    failed = true;
+    return null;
+  })));
+  return { tours: tours.filter(Boolean), failed };
+}
+
+/**
+ * Registret data/turer/index.json (#4247). Vid start hämtas bara det: det bär en post per tur (meta: rubrik, grupp, krig eller rike,
+ * sammanfattning, lärarfält, antal steg), så att menyn, krigskorten och För lärare kan ritas utan turfilerna. Själva turerna hämtas
+ * först när de behövs (TourPlayer.load). Saknas en post för en tur i registret (ett register som inte är genererat med
+ * node tools/tur_index.mjs) hämtas alla turer direkt, som före #4247.
+ */
 export async function loadTours() {
   try {
     const index = await getJSON('data/turer/index.json');
-    const tours = await Promise.all((index.tours ?? []).map(id => getJSON(`data/turer/${id}.json`).catch(err => {
-      console.warn(`Turen ${id} kunde inte laddas`, err);
-      return null;
-    })));
-    return { labels: index.labels ?? {}, tours: tours.filter(Boolean), ids: index.tours ?? [], failed: false };
+    const ids = index.tours ?? [], meta = index.meta ?? {};
+    const data = { labels: index.labels ?? {}, ids, entries: [], tours: [], failed: false };
+    if (ids.every(id => meta[id])) data.entries = ids.map(id => ({ id, ...meta[id] }));
+    else data.tours = (await readTours(ids)).tours;
+    return data;
   } catch (err) {
     console.warn('Turerna kunde inte laddas', err);
-    return { labels: {}, tours: [], ids: [], failed: true };
+    return { labels: {}, tours: [], entries: [], ids: [], failed: true };
   }
 }
 
@@ -70,7 +86,7 @@ const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.re
 export class TourPlayer {
   /**
    * els: knappen, menyn, listan och kortets delar (index.html).
-   * data: { labels, tours } från loadTours.
+   * data: { labels, entries, ids, tours } från loadTours: entries är registrets poster, tours bara fyllt när turerna redan är hämtade.
    * app: det som turen styr, se main.js (timeline, globe, flatMap, layers, controlled, select, mark, focusKey,
    *      startFocus, endFocus, openSources, events, layerIds, narrow, root).
    */
@@ -79,17 +95,16 @@ export class TourPlayer {
     // Medan turen styr tiden är turkortets Nästa den enda framåtknappen (#999). Låset ligger i lägeskontraktet (timeLock i js/state.js, #1322);
     // här finns bara förklaringen som visas som hovertext på de låsta stegknapparna (#1280).
     app.timeline.lockReason = t(this.labels.locked) || '';
-    const known = { events: new Set(Object.keys(app.events)), layers: app.layerIds, empires: app.empires };
-    // Bara hela turer som har passerat källkontrollen visas (draft visas aldrig, källpolicyn)
-    this.tours = (data.tours ?? []).filter(tour => {
-      const problems = tourProblems(tour, known);
-      for (const p of problems) console.warn(p);
-      return !problems.length && isVisibleReview(tour.review);
-    });
+    // Registrets poster (rubrik, grupp, lärarfält): menyn och krigskorten ritas ur dem. Bara turer som har passerat källkontrollen visas (draft visas aldrig, källpolicyn)
+    this.data = data;
+    this.entries = (data.entries ?? []).filter(x => isVisibleReview(x.review));
+    this.tours = []; // de hämtade och kontrollerade turerna (load)
+    this.loaded = false; this.loading = null;
     this.tour = null; this.index = 0; this.target = null; this.opener = null; this.huntHidden = false; this.stepVersion = 0; this.ending = false; this.finishing = false;
     this.doneTasks = new Set(); this.picked = null; // klara uppgifter i resan (steg-id) och valt svar i steget (#2625)
-    this.button.hidden = !this.tours.length;
-    if (!this.tours.length) return;
+    if (data.tours?.length) this.adopt(data.tours); // turerna var redan hämtade (register utan poster)
+    this.button.hidden = !this.entries.length;
+    if (!this.entries.length) return;
 
     const label = key => t(this.labels[key]) || '';
     this.button.textContent = label('button') || ui('tour.button');
@@ -148,12 +163,53 @@ export class TourPlayer {
     timeline.hasMore = () => (this.tour && !this.last) || hasMore();
   }
 
+  /**
+   * Tar emot de hämtade turerna: bara hela turer som följer formatet och har passerat källkontrollen blir spelbara. Poster i registret
+   * utan spelbar tur försvinner ur menyn (som en tur som inte gick att läsa före #4247).
+   */
+  adopt(tours, prune = true) {
+    const { app } = this;
+    const known = { events: new Set(Object.keys(app.events)), layers: app.layerIds, empires: app.empires };
+    this.tours = tours.filter(tour => {
+      const problems = tourProblems(tour, known);
+      for (const p of problems) console.warn(p);
+      return !problems.length && isVisibleReview(tour.review);
+    });
+    this.loaded = true;
+    if (!this.data.entries?.length) this.entries = this.tours; // register utan poster: turerna själva är posterna
+    if (!prune) return; // något gick inte att hämta: posten får stå kvar till nästa försök
+    const before = this.entries.length;
+    this.entries = this.entries.filter(x => this.tours.some(tour => tour.id === x.id));
+    if (this.entries.length !== before && this.list) { this.buildMenu(); this.button.hidden = !this.entries.length; }
+  }
+
+  /**
+   * Hämtar turfilerna när de behövs (#4247): när Turer-menyn öppnas, och när en tur eller lektion startar via länk eller knapp.
+   * Går något inte att hämta försöker nästa anrop igen. Ger samma löfte medan hämtningen pågår.
+   */
+  load() {
+    if (this.loaded) return Promise.resolve(this.tours);
+    this.loading ??= readTours(this.data.ids ?? []).then(({ tours, failed }) => {
+      this.adopt(tours, !failed);
+      if (failed) this.loaded = false;
+      this.loading = null;
+      return this.tours;
+    });
+    return this.loading;
+  }
+
+  /** Startar turen id när turfilerna är hämtade (menyn, krigskorten); annars hämtas de först. Ger som start om turen började. */
+  async open(id, opener = null, stepId = null) {
+    if (!this.loaded) await this.load();
+    return this.start(id, opener, stepId);
+  }
+
   /** Turen som berättar om kriget med id (fältet war), eller null (#247). */
-  forWar(id) { return this.tours?.find(x => x.war === id) ?? null; }
+  forWar(id) { return this.entries?.find(x => x.war === id) ?? null; }
   /** Turen som följer rikets fall (fältet empire, #499), eller null. */
-  forEmpire(id) { return this.tours?.find(x => x.empire === id) ?? null; }
+  forEmpire(id) { return this.entries?.find(x => x.empire === id) ?? null; }
   /** Knappens text i krigets första kort, ur data/turer/index.json (labels.story). */
-  storyLabel(tour, key = 'story') { return fill(t(this.labels[key]) || '{title}', { title: t(tour.title), total: tour.steps.length }); }
+  storyLabel(tour, key = 'story') { return fill(t(this.labels[key]) || '{title}', { title: t(tour.title), total: tour.stepCount ?? tour.steps.length }); }
 
   get step() { return this.tour?.steps[this.index] ?? null; }
   get last() { return !!this.tour && this.index >= this.tour.steps.length - 1; }
@@ -172,10 +228,10 @@ export class TourPlayer {
     const heading = id => t(this.labels[`group-${id}`]);
     const grouped = order.every(id => heading(id));
     const rows = [];
-    if (!grouped) rows.push(...this.tours.map(tour => this.menuItem(tour)));
+    if (!grouped) rows.push(...this.entries.map(tour => this.menuItem(tour)));
     else {
       for (const id of order) {
-        const tours = this.tours.filter(tour => groupOf(tour) === id);
+        const tours = this.entries.filter(tour => groupOf(tour) === id);
         if (!tours.length) continue;
         const group = document.createElement('li');
         group.setAttribute('role', 'presentation');
@@ -187,7 +243,7 @@ export class TourPlayer {
         rows.push(group, ...tours.map(tour => this.menuItem(tour)));
       }
       // Turer utan grupp (ett nytt slag som ännu inte har fått rubrik) står sist, så att ingen tur försvinner ur menyn
-      rows.push(...this.tours.filter(tour => !order.includes(groupOf(tour))).map(tour => this.menuItem(tour)));
+      rows.push(...this.entries.filter(tour => !order.includes(groupOf(tour))).map(tour => this.menuItem(tour)));
     }
     this.list.replaceChildren(...rows);
   }
@@ -228,7 +284,7 @@ export class TourPlayer {
     play.type = 'button'; play.className = 'tour-start-btn'; play.dataset.tour = tour.id;
     play.textContent = ui('tour.start');
     play.setAttribute('aria-label', ui('tour.startLabel', { title: t(tour.title) }));
-    play.addEventListener('click', () => { this.closeMenu(false); this.start(tour.id, this.button); });
+    play.addEventListener('click', () => { this.closeMenu(false); this.open(tour.id, this.button); });
     actions.append(play);
     if (tour.lesson) { // lektionsläget skapas efter spelaren, så bara lärarfältet avgör här (som canStart)
       info.textContent = this.lessonMeta(tour);
@@ -252,8 +308,9 @@ export class TourPlayer {
   }
 
   /** Startar turen som lektion med lärarens verktyg (#885): den som väljer Starta som lektion är läraren. */
-  startAsLesson(id) {
+  async startAsLesson(id) {
     const { lesson } = this.app;
+    if (!this.loaded) await this.load();
     lesson?.enter(id, { teacher: true });
     if (!this.start(id, this.button)) lesson?.leave();
   }
@@ -268,6 +325,7 @@ export class TourPlayer {
     fitAboveTourExit(this.menu); // och under en tur i smal skärm ovanför turkortets Lämna turen (#3522)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen?.();
+    this.load(); // turfilerna hämtas nu, medan besökaren väljer (#4247)
     this.menu.querySelector('.tour-pick')?.focus({ preventScroll: true });
   }
 

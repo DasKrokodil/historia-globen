@@ -506,3 +506,16 @@ test('turens egna punkter att ta med sig kontrolleras och finns på pilotturen (
     for (const id of x.sources) assert.ok(sources.has(id), id);
   }
 });
+
+test('turregistret bär en post per tur och stämmer med turfilerna (#4247)', async () => {
+  const { buildIndex, format } = await import('../tools/tur_index.mjs');
+  const index = read('data/turer/index.json');
+  assert.deepEqual(Object.keys(index.meta), index.tours, 'en post per tur, i registrets ordning');
+  for (const id of index.tours) {
+    const m = index.meta[id], t = read(`data/turer/${id}.json`);
+    assert.deepEqual(m.title, t.title, `${id}: rubriken`);
+    assert.equal(m.stepCount, t.steps.length, `${id}: antal steg`);
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(m.title[lang], `${id}: rubriken saknar ${lang}`);
+  }
+  assert.equal(readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8'), format(buildIndex(index)), 'kör node tools/tur_index.mjs och checka in data/turer/index.json');
+});

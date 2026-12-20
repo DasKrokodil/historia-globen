@@ -177,9 +177,10 @@ export function createAddress(app) {
    * lektionstur (#795). Läget börjar före turen, så att första steget redan ligger inom låset. Ger false när turen
    * inte finns. Utan m, eller för en tur som inte är en lektion, blir det en vanlig tur.
    */
-  function applyTour(tl, lessonWanted = false, teacher = false) {
+  async function applyTour(tl, lessonWanted = false, teacher = false) {
     const tour = app.tour, lesson = app.lesson;
     if (!tl || !tour) return false;
+    await tour.load(); // turfilerna hämtas först nu, när en länk behöver dem (#4247)
     const asLesson = lessonWanted && !!lesson?.canStart(tl.id);
     if (lessonWanted && !asLesson) lesson?.explain(tl.id); // länken ville ha en lektion men blev en vanlig tur eller ingen alls (#877)
     if (tour.active && tour.position?.id === tl.id) {
@@ -217,7 +218,7 @@ export function createAddress(app) {
   async function start({ read = true } = {}) {
     // Bakåt, Framåt och en ändrad hash lyssnas på före startens egen inställning: ett fokus i länken kan ta tid att
     // ladda, och en vy som byts under tiden ska gälla (fyndet från #888 i #893)
-    addEventListener('popstate', () => {
+    addEventListener('popstate', async () => {
       // Turen och lektionsläget först, sedan elevuppdraget: i en lektion (#795) avgör låset om jakten får börja, och
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {
@@ -231,7 +232,7 @@ export function createAddress(app) {
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
-        if (applyTour(tl, lessonWanted)) { followMission(); done = mine; settle(); return; }
+        if (await applyTour(tl, lessonWanted)) { followMission(); done = mine; settle(); return; }
         done = mine;
         if (!lessonWanted) found.push(tourProblem(tl.id)); // en lektionslänk förklaras av bandet (#877)
       }
@@ -247,7 +248,7 @@ export function createAddress(app) {
     // En länk med d=geologic (#3779) har varken tur, lektion, uppdrag eller jämförelse: de hör till människans år
     const geoLink = isGeoLink(hash);
     const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
-    const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
+    const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
     const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;
