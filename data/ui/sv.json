@@ -839,6 +839,7 @@
   "ff.kind.funfact": "Visste du?",
   "ff.kind.war": "När ett krig bröt ut",
   "ff.warStarts": "{war} bryter ut {year}. Samtidigt i världen:",
+  "ff.warStartedEarlier": "{war} bröt ut {year}. Samtidigt i världen då:",
   "ff.kind.empire": "Rikets berättelse",
   "ff.kind.vanished": "Landets berättelse",
   "ff.relation.together": "Samtidigt",

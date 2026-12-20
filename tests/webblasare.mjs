@@ -19238,6 +19238,43 @@ async function run(browser, vp) {
     return seen.join(' | ');
   });
 
+  // Krigskortet säger inte "bryter ut 1967" när man står på 1969 (#4266): startåret behåller presens, senare år får förfluten tid
+  await check('krigskortet: startåret och ett senare år (Biafrakriget, #4266)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      await pp.goto(`${BASE}?lang=sv#y=1967`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('#ff-text', { timeout: T.load });
+      // Kortets text för Biafrakriget vid ett år: bläddrar bland korten tills krigskortet med kriget visas
+      const biafra = async () => {
+        for (let i = 0; i < 12; i++) {
+          const text = (await pp.textContent('#ff-text')).trim();
+          if (/Biafrakriget/.test(text) && /Samtidigt i världen/.test(text)) return text;
+          if (await pp.locator('#ff-next').isVisible()) { await pp.click('#ff-next'); await pp.waitForTimeout(150); } else break;
+        }
+        return null;
+      };
+      const atStart = await biafra();
+      if (!atStart) throw new Error('inget krigskort för Biafrakriget år 1967');
+      if (!/bryter ut 1967/.test(atStart)) throw new Error(`startåret ska säga "bryter ut 1967": ${atStart}`);
+      await pp.evaluate(() => { location.hash = '#y=1969'; });
+      await pp.waitForTimeout(600);
+      const later = await biafra();
+      if (!later) throw new Error('inget krigskort för Biafrakriget år 1969');
+      if (/bryter ut/.test(later) || !/bröt ut 1967/.test(later)) throw new Error(`år 1969 ska säga "bröt ut 1967", inte presens: ${later}`);
+      if (errors.length) throw new Error(errors[0]);
+      return `1967: ${atStart} | 1969: ${later}`;
+    } finally { await pp.close(); }
+  });
+
   // Stoppets datum med årstid (edtf 1405-23) kommer ur språkfilen, inte ur koden (#1473): Zheng Hes första stopp
   await check('resans stopp på valt språk: årstiden i stoppets datum (#1473)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';

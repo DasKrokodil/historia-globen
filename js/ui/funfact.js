@@ -176,7 +176,8 @@ export class FunFacts {
       f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))
       // Kort som jämför flera händelser (samtidighet) först, sedan det som började senast, så att det nya syns
       .sort((a, b) => (b.events.length > 1) - (a.events.length > 1) || b.show[0] - a.show[0]))];
-    const key = active.map(f => f.id).join('|');
+    this.year = year;
+    const key = active.map(f => f.id + (f.textLater && year > f.show[0] ? '+' : '')).join('|');
     const requestedIndex = this.requestedId ? active.findIndex(f => f.id === this.requestedId) : -1;
     if (key === this.shownKey && requestedIndex < 0) return;
     // Rikets berättelse pausar uppspelningen själv (main.js), med egen orsak och eget val i Lager
@@ -479,7 +480,7 @@ export class FunFacts {
       this.text.innerHTML = this.perspectiveHtml(f.perspective);
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
-    } else this.text.textContent = t(f.text);
+    } else this.text.textContent = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
     this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     const rv = REVIEW[f.review] ?? REVIEW.draft;
