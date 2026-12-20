@@ -1191,6 +1191,8 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // PROTOTYP Klassrummet (stora grepp 2026-12-20): ?klass eller ?k=KOD öppnar läget, annars rörs ingenting
+  { const p = new URLSearchParams(location.search); if (p.has('klass') || p.has('k')) { const { mountKlassrum } = await import('./ui/klassrum.js'); mountKlassrum(app); } }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
     try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }

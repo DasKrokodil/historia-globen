@@ -1,0 +1,219 @@
+/* PROTOTYP Klassrummet (stora grepp 2026-12-20). Egen fil så att prototypen är lätt att ta bort.
+   Färger och typsnitt är sidans egna (--night, --parchment, --brass, IM Fell English, Instrument Sans, IBM Plex Mono).
+   Avsteg som motiveras i konceptet: på duken skrivs årtalet i Instrument Sans (siffrorna i IM Fell läses som bokstäver på avstånd, GD-01),
+   och texten är minst 24 px vid 1280 px bredd. */
+:root {
+  --qr-dark: #000; --qr-light: #fff; /* som i #4185 */
+  --kr-fs-duk: clamp(22px, 1.9vw, 34px);
+  --kr-proto: #c96b5a;
+}
+/* Allt från den vanliga sidan som inte hör till läget döljs. Globen, markörerna och etiketterna står kvar. */
+.app.klass .masthead, .app.klass .top-actions, .app.klass .timebar, .app.klass #tour-card, .app.klass .lesson-band,
+.app.klass #funfact, .app.klass #ff-tab, .app.klass #panel, .app.klass #detail, .app.klass .focus-bar, .app.klass #link-notice,
+.app.klass #quote, .app.klass .brand-tag, .app.klass #religion-legend, .app.klass #empire-legend, .app.klass #pause-note,
+.app.klass #focus-notice, .app.klass #help, .app.klass #globe-region-chip { display: none !important; }
+.app.klass-sida .labels { opacity: .35; }
+
+.klassrum { position: fixed; inset: 0; z-index: 30; pointer-events: none; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--parchment); }
+.klassrum * { box-sizing: border-box; }
+.klassrum button, .klassrum input, .klassrum textarea, .klassrum a, .klassrum details, .klassrum form, .klassrum .kr-page, .klassrum .kd-card,
+.klassrum .ke-sheet, .klassrum .kd-qr, .klassrum .ke-bigview { pointer-events: auto; }
+.kr-proto { font: 600 11px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--kr-proto); padding: 4px 7px; border-radius: 4px; }
+.kr-fine { font-size: 14px; color: var(--parchment-dim); margin: 6px 0; }
+.kr-btn { font: 600 16px/1.2 'Instrument Sans', sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--control-line); background: var(--night-3); color: var(--parchment); cursor: pointer; }
+.kr-btn:hover { border-color: var(--brass); }
+.kr-btn:disabled { opacity: .4; cursor: default; }
+.kr-primary { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.kr-big { font-size: 19px; padding: 14px 22px; }
+.klassrum :focus-visible { outline: 3px solid var(--brass-light); outline-offset: 2px; }
+
+/* ---------- Sidorna: start och plan ---------- */
+.kr-page { position: absolute; inset: 0; overflow-y: auto; background: color-mix(in srgb, var(--night) 88%, transparent); padding: 0 clamp(16px, 4vw, 56px) 48px; }
+.kr-head { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--night); z-index: 2; }
+.kr-brand { font: 22px/1 'IM Fell English', serif; color: var(--parchment); text-decoration: none; }
+.kr-mode { font: 500 13px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); margin-right: auto; }
+.kr-back { background: none; border: 0; color: var(--brass); font: 600 16px 'Instrument Sans', sans-serif; cursor: pointer; min-height: 44px; padding: 0; }
+.kr-intro { max-width: 820px; padding: 28px 0 8px; }
+.kr-intro h1, .kr-plan h1 { font: 400 clamp(34px, 5vw, 56px)/1.05 'IM Fell English', serif; margin: 0 0 10px; }
+.kr-intro p { font-size: 19px; line-height: 1.45; margin: 0; }
+.kr-doors { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); gap: 24px; align-items: start; margin-top: 20px; }
+.kr-door { background: var(--night-2); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.kr-door h2, .kr-plan h2 { font: 400 26px/1.1 'IM Fell English', serif; margin: 0 0 8px; color: var(--brass); }
+.kr-door-elev { position: sticky; top: 90px; }
+.kr-door-elev label { display: block; font-size: 16px; margin: 6px 0 8px; }
+.kr-row { display: flex; gap: 8px; }
+.kr-input { flex: 1; min-width: 0; font: 600 26px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--control-line); background: var(--night); color: var(--parchment); }
+.kr-input::placeholder { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--parchment-dim); }
+.kr-msg { color: var(--brass-light); min-height: 1.2em; font-size: 15px; }
+.kr-lead { font-size: 17px; line-height: 1.45; }
+.kr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.kr-chip { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--control-line); background: transparent; color: var(--parchment); font: 600 15px 'Instrument Sans', sans-serif; cursor: pointer; }
+.kr-chip[aria-pressed="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.kr-lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.kr-lesson { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--night-3); color: var(--parchment); cursor: pointer; }
+.kr-lesson:hover { border-color: var(--brass); }
+.kr-lesson-meta { font: 500 13px/1.3 'IBM Plex Mono', monospace; color: var(--brass); }
+.kr-lesson-title { font: 400 21px/1.15 'IM Fell English', serif; }
+.kr-lesson-sum { font-size: 15px; line-height: 1.4; color: var(--parchment-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.kr-plan { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 32px; padding-top: 24px; max-width: 1240px; }
+.kr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 10px; }
+.kr-check { display: flex; gap: 10px; align-items: center; font-size: 16px; min-height: 44px; }
+.kr-check input { width: 22px; height: 22px; accent-color: var(--brass); }
+.kr-plan h2 { margin-top: 26px; }
+.kr-steps { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--brass-deep); }
+.kr-step { position: relative; padding: 10px 0 14px 20px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 4px; }
+.kr-step::before { content: ''; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--night); border: 2px solid var(--brass); }
+.kr-step-chapter { grid-column: 1 / -1; font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.kr-step-year { font: 500 15px/1.5 'IBM Plex Mono', monospace; color: var(--parchment-dim); white-space: nowrap; }
+.kr-step-title { font-size: 18px; font-weight: 600; }
+.kr-step-tags { grid-column: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+.kr-tag { font: 500 12px/1 'IBM Plex Mono', monospace; padding: 4px 7px; border-radius: 4px; border: 1px solid var(--control-line); color: var(--parchment-dim); }
+.kr-tag-samtal { border-color: var(--brass); color: var(--brass); }
+.kr-q { grid-column: 2; font-size: 16px; line-height: 1.45; }
+.kr-q summary { cursor: pointer; color: var(--parchment); }
+.kr-q summary::marker { color: var(--brass); }
+.kr-a { margin-top: 6px; padding: 10px 12px; background: var(--night-2); border-radius: 8px; color: var(--parchment-dim); }
+.kr-step-exit::before { background: var(--brass); }
+.kr-plan-side { display: flex; flex-direction: column; gap: 14px; }
+.kr-box { background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5; }
+.kr-box h2 { font-size: 20px; margin: 0 0 8px !important; }
+.kr-box p { margin: 0 0 8px; }
+.kr-code-big { font: 600 44px/1 'IBM Plex Mono', monospace !important; letter-spacing: .1em; color: var(--brass-light); }
+.klassrum .qr-bg { fill: var(--qr-light); }
+.klassrum .qr-fg { fill: var(--qr-dark); }
+.kr-qr-small svg { width: 132px; height: 132px; display: block; background: #fff; border-radius: 6px; }
+.kr-src a { color: var(--brass); font-size: 13px; }
+.kr-gloss dt { font-weight: 700; margin-top: 6px; }
+.kr-gloss dd { margin: 0; color: var(--parchment-dim); }
+
+/* ---------- Duken ---------- */
+.klassrum-duk { font-size: var(--kr-fs-duk); }
+.kd-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 28px; background: linear-gradient(var(--night) 0%, color-mix(in srgb, var(--night) 70%, transparent) 60%, transparent); }
+.kd-year { display: flex; align-items: baseline; gap: .3em; }
+.kd-year-n { font: 700 clamp(56px, 6.5vw, 120px)/1 'Instrument Sans', sans-serif; font-variant-numeric: tabular-nums; color: var(--parchment); letter-spacing: -.02em; }
+.kd-year-e { font: 400 clamp(26px, 2.6vw, 46px)/1 'IM Fell English', serif; color: var(--brass); }
+.kd-lesson { font: 500 clamp(15px, 1.1vw, 20px)/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); margin-top: 6px; }
+.kd-top-r { display: flex; align-items: center; gap: 12px; pointer-events: auto; }
+.kd-code { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; background: var(--night-2); border: 1px solid var(--brass-deep); border-radius: 12px; padding: 8px 14px; color: var(--parchment); cursor: pointer; }
+.kd-code-l { font: 500 13px 'IBM Plex Mono', monospace; color: var(--parchment-dim); text-transform: uppercase; letter-spacing: .08em; }
+.kd-code-c { font: 700 clamp(26px, 2.4vw, 42px)/1 'IBM Plex Mono', monospace; letter-spacing: .08em; color: var(--brass-light); }
+.kd-exit { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--control-line); background: var(--night-2); color: var(--parchment-dim); font: 600 15px 'Instrument Sans', sans-serif; cursor: pointer; }
+.kd-stage { position: absolute; left: 28px; right: 28px; bottom: 132px; display: flex; justify-content: flex-start; }
+.kd-card { max-width: min(860px, 62vw); background: color-mix(in srgb, var(--night) 92%, transparent); border: 1px solid var(--brass-deep); border-radius: 18px; padding: 22px 28px; box-shadow: 0 16px 50px #0009; }
+.kd-phase { font: 500 clamp(14px, 1vw, 19px)/1.2 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 0 0 8px; }
+.kd-title { font: 400 clamp(36px, 3.4vw, 64px)/1.05 'IM Fell English', serif; margin: 0 0 12px; }
+.kd-text p { font-size: var(--kr-fs-duk); line-height: 1.4; margin: 0 0 .5em; }
+.kd-links { display: flex; gap: 18px; margin-top: 8px; flex-wrap: wrap; }
+.kd-link { background: none; border: 0; padding: 6px 0; color: var(--brass); font: 600 clamp(16px, 1.2vw, 22px) 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; }
+.kd-big { font: 400 clamp(40px, 4vw, 76px)/1.08 'IM Fell English', serif; margin: 0 0 14px; }
+.kd-sub { font-size: var(--kr-fs-duk); line-height: 1.4; color: var(--parchment-dim); margin: 0; }
+.app.klass-duk[data-kd-phase="samtal"] .labels, .app.klass-duk[data-kd-phase="exit"] .labels { opacity: .25; }
+.klassrum-duk:has(.kd-talk) .kd-stage, .klassrum-duk:has(.kd-slut) .kd-stage { inset: 120px 28px 132px; align-items: center; justify-content: center; }
+.kd-talk, .kd-slut { max-width: min(1100px, 86vw); width: 100%; background: color-mix(in srgb, var(--night) 95%, transparent); }
+.kd-q { font: 400 clamp(36px, 3.6vw, 68px)/1.12 'IM Fell English', serif; margin: 0 0 22px; }
+.kd-epa-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kd-epa { display: flex; flex-direction: column; align-items: flex-start; min-width: 140px; min-height: 64px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--control-line); background: var(--night-3); color: var(--parchment); cursor: pointer; }
+.kd-epa.is-on { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.kd-epa-n { font: 700 clamp(18px, 1.4vw, 26px) 'Instrument Sans', sans-serif; }
+.kd-epa-t { font: 500 14px 'IBM Plex Mono', monospace; opacity: .8; }
+.kd-clock { font: 700 clamp(36px, 3.4vw, 64px)/1 'Instrument Sans', sans-serif; font-variant-numeric: tabular-nums; color: var(--brass-light); margin-left: 12px; }
+.kd-reveal { margin-top: 20px; font-size: clamp(16px, 1.2vw, 22px); }
+.kd-answer { margin-top: 14px; padding: 16px 20px; border-left: 4px solid var(--brass); background: var(--night-2); border-radius: 8px; }
+.kd-answer p:last-child { font-size: clamp(18px, 1.5vw, 28px); line-height: 1.4; margin: 0; }
+.kd-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 28px 20px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; background: linear-gradient(transparent, var(--night) 55%); pointer-events: auto; }
+.kd-ribbon { position: relative; height: 64px; margin: 0 40px; }
+.kd-ribbon-line { position: absolute; left: 0; right: 0; top: 22px; height: 3px; background: var(--brass-deep); border-radius: 2px; }
+.kd-dot { position: absolute; top: 15px; width: 17px; height: 17px; margin-left: -8px; border-radius: 50%; background: var(--night); border: 3px solid var(--brass-deep); }
+.kd-dot.is-done { background: var(--brass-deep); }
+.kd-dot.is-now { background: var(--brass-light); border-color: var(--brass-light); transform: scale(1.5); box-shadow: 0 0 0 6px color-mix(in srgb, var(--brass) 30%, transparent); }
+.kd-ribbon-end { position: absolute; top: 42px; font: 500 clamp(14px, 1vw, 20px) 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.kd-ribbon-a { left: -20px; } .kd-ribbon-b { right: -20px; }
+.kd-controls { display: flex; align-items: center; gap: 12px; }
+.kd-count { font: 500 clamp(15px, 1.1vw, 21px) 'IBM Plex Mono', monospace; color: var(--parchment-dim); margin-right: 8px; white-space: nowrap; }
+.kd-nav { min-width: 64px; min-height: 64px; border-radius: 14px; border: 1px solid var(--control-line); background: var(--night-2); color: var(--parchment); font: 700 22px 'Instrument Sans', sans-serif; cursor: pointer; }
+.kd-next { background: var(--brass); color: var(--night); border-color: var(--brass); padding: 0 26px; }
+.kd-nav:disabled { opacity: .35; }
+.kd-qr { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: color-mix(in srgb, var(--night) 85%, transparent); }
+.kd-qr[hidden] { display: none; }
+.kd-qr-card { background: var(--night-2); border: 1px solid var(--brass-deep); border-radius: 20px; padding: 28px 40px; text-align: center; }
+.kd-qr-h { font: 400 clamp(32px, 3vw, 54px)/1.1 'IM Fell English', serif; margin: 0 0 16px; }
+.kd-qr-code svg { width: min(46vh, 420px); height: min(46vh, 420px); background: #fff; border-radius: 10px; display: block; margin: 0 auto; }
+.kd-qr-code-text { font: 700 clamp(48px, 5vw, 96px)/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--brass-light); margin: 16px 0 6px; }
+.kd-qr-url { font: 500 clamp(16px, 1.3vw, 24px) 'IBM Plex Mono', monospace; color: var(--parchment); margin: 0; }
+.kd-keys { position: absolute; right: 28px; bottom: 92px; margin: 0; font: 12px 'IBM Plex Mono', monospace; color: var(--parchment-dim); opacity: .7; }
+
+/* Duken i smal skärm (läraren styr från telefonen, eller en speglad mobil) */
+@media (max-width: 760px) {
+  .klassrum-duk { font-size: 18px; }
+  .kd-top { padding: 10px 12px; }
+  .kd-top-r { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .kd-year-n { font-size: 44px; }
+  .kd-year-e { font-size: 20px; }
+  .kd-stage { left: 10px; right: 10px; bottom: 120px; }
+  .kd-card { max-width: 100%; padding: 16px; }
+  .kd-title { font-size: 30px; }
+  .kd-text p, .kd-sub { font-size: 17px; }
+  .kd-big, .kd-q { font-size: 28px; }
+  .klassrum-duk:has(.kd-talk) .kd-stage, .klassrum-duk:has(.kd-slut) .kd-stage { inset: 120px 10px 120px; align-items: flex-end; }
+  .kd-talk { max-height: calc(100dvh - 250px); overflow-y: auto; }
+  .kd-epa { min-width: 0; flex: 1; }
+  .kd-clock { font-size: 30px; }
+  .kd-bottom { grid-template-columns: 1fr; gap: 6px; padding: 8px 10px 12px; }
+  .kd-ribbon { height: 50px; margin: 0 26px; }
+  .kd-controls { justify-content: flex-end; }
+  .kd-keys { display: none; }
+}
+
+/* ---------- Elevens skärm ---------- */
+.ke-sheet { position: absolute; display: flex; flex-direction: column; background: var(--night-2); border: 1px solid var(--line); box-shadow: 0 -10px 40px #0008; }
+.ke-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ke-code { font: 700 15px 'IBM Plex Mono', monospace; color: var(--night); background: var(--brass); padding: 4px 8px; border-radius: 6px; letter-spacing: .08em; }
+.ke-count { font: 500 15px 'IBM Plex Mono', monospace; color: var(--parchment-dim); margin-right: auto; }
+.ke-leave { min-height: 44px; background: none; border: 0; color: var(--brass); font: 600 16px 'Instrument Sans', sans-serif; cursor: pointer; }
+.ke-body { flex: 1; overflow-y: auto; padding: 14px 16px 18px; }
+.ke-year { font: 500 15px 'IBM Plex Mono', monospace; color: var(--brass); margin: 0 0 4px; }
+.ke-chapter { color: var(--parchment-dim); }
+.ke-title { font: 400 28px/1.1 'IM Fell English', serif; margin: 0 0 10px; }
+.ke-text p { font-size: 18px; line-height: 1.5; margin: 0 0 .6em; }
+.ke-status { font-size: 16px; color: var(--brass-light); border-left: 3px solid var(--brass); padding-left: 10px; }
+.ke-gloss { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.ke-gloss details { border: 1px solid var(--control-line); border-radius: 999px; padding: 6px 12px; font-size: 16px; }
+.ke-gloss details[open] { border-radius: 10px; flex-basis: 100%; }
+.ke-gloss summary { cursor: pointer; font-weight: 600; }
+.ke-gloss details p { margin: 6px 0 0; color: var(--parchment-dim); }
+.ke-task { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--night-3); border: 1px solid var(--brass-deep); }
+.ke-task-l { font: 500 13px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--brass); margin: 0 0 6px; }
+.ke-task-q { font-size: 19px; line-height: 1.4; font-weight: 600; margin: 0 0 10px; }
+.ke-ta { width: 100%; font: 18px/1.4 'Instrument Sans', sans-serif; padding: 10px; border-radius: 8px; border: 1px solid var(--control-line); background: var(--night); color: var(--parchment); resize: vertical; }
+.ke-task-row { display: flex; gap: 8px; }
+.ke-ans { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+.ke-ans summary { cursor: pointer; color: var(--brass); min-height: 44px; display: flex; align-items: center; }
+.ke-nav { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.ke-nav .kr-btn { flex: 1; }
+.ke-bigview { position: absolute; inset: 0; z-index: 3; background: var(--parchment); color: var(--night); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; }
+.ke-bigview[hidden] { display: none; }
+.ke-bigview p { font: 700 clamp(28px, 7vw, 64px)/1.2 'Instrument Sans', sans-serif; margin: 0 0 20px; overflow-wrap: anywhere; }
+.ke-proto { position: absolute; top: 8px; left: 8px; }
+@media (max-width: 760px) {
+  .ke-sheet { left: 0; right: 0; bottom: 0; height: 56dvh; border-radius: 18px 18px 0 0; }
+}
+@media (min-width: 761px) {
+  .ke-sheet { top: 16px; right: 16px; bottom: 16px; width: min(440px, 40vw); border-radius: 18px; }
+}
+
+/* Start och plan i smal skärm */
+@media (max-width: 860px) {
+  .kr-doors, .kr-plan { grid-template-columns: minmax(0, 1fr); }
+  .kr-lessons { grid-template-columns: minmax(0, 1fr) !important; }
+  .kr-door-elev { position: static; order: -1; }
+  .kr-head { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+  .kr-intro p { font-size: 17px; }
+  .kr-lessons { grid-template-columns: 1fr; }
+  .kr-step { grid-template-columns: 1fr; }
+  .kr-step-tags, .kr-q { grid-column: 1; }
+}
+.kr-warn { margin: 8px 0 10px; padding: 12px 14px; border-left: 4px solid var(--danger); background: var(--night-2); border-radius: 8px; font-size: 16px; line-height: 1.45; }
+.klassrum .kr-warn .kr-fine { display: block; }
+.kr-entry { color: var(--brass); }
+.ke-bigview .kr-fine { color: #5a4a2a; }
