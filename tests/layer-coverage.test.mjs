@@ -157,7 +157,7 @@ test('religionerna: ögonblicksbildernas start och slut, okänd före laddning',
   assert.equal(layer.coverage(), null);
   layer.setData(read('data/religions.json').religions);
   const span = layer.coverage();
-  const snaps = read('data/religions.json').religions.flatMap(r => r.snapshots);
+  const snaps = read('data/religions.json').religions.flatMap(r => r.snapshots ?? []);
   assert.equal(span.from, Math.min(...snaps.map(x => x.start)));
   assert.equal(span.to, Math.max(...snaps.map(x => x.end)));
   assert.deepEqual(outsideCoverage(span, -20000), { side: 'before', limit: span.from, approx: false });
