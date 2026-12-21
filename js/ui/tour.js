@@ -1152,7 +1152,7 @@ export class TourPlayer {
     const opener = this.opener;
     const visible = el => el?.isConnected && el.offsetParent !== null;
     // Är knappen dold (Turer står i Mer i smal skärm och Mer är stängd) tas Mer-knappen, som förvarningen (js/ui/content-warning.js)
-    const back = [opener, this.button, document.getElementById('more-toggle'), document.getElementById('btn-more')].find(visible) ?? null;
+    const back = [opener, this.button, document.getElementById('more-toggle')].find(visible) ?? null;
     (back ?? app.fallbackFocus?.())?.focus({ preventScroll: true });
     // Besked efter utgången (#1572): turen är slut, vilket år man står på, och ett sätt att börja om. Inte när ett annat läge tog över.
     // Efter en lektion och när slutkortet (#1866) redan har sagt det och stängdes med Stäng visas bara vägen tillbaka, om året har flyttats.

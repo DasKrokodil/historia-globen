@@ -40,3 +40,23 @@ export function progress(visible, limit) {
   const shown = visible.filter(Boolean).length;
   return { shown, total, rest: total - shown, next: Math.min(total - shown, stepFor(limit)) };
 }
+
+/**
+ * Ett antal med språkets tusentalsavstånd ("11 986" på svenska, "11.986" på tyska), så att stora tal går att läsa i Om källorna (#4340).
+ */
+export function formatCount(n, lang = 'sv') {
+  return new Intl.NumberFormat(lang, { useGrouping: true, maximumFractionDigits: 0 }).format(n);
+}
+
+/**
+ * Raden "Läget just nu": hur många uppgifter som har kontrollerad källa och hur många som stämmer mot en andra källa, och sedan
+ * en hel mening om utkasten ("1 uppgift är ett utkast", i ental och flertal) som utelämnas när det inte finns några (#4340).
+ * `ui` är textfunktionen (nyckel, variabler) och `lang` språket för tusentalsavstånden.
+ */
+export function totalText(counts, ui, lang = 'sv') {
+  const checked = counts.checked + counts.two;
+  const head = ui('sources.total', { checked: formatCount(checked, lang), two: formatCount(counts.two, lang) });
+  if (!counts.draft) return head;
+  const draft = ui(counts.draft === 1 ? 'sources.draftOne' : 'sources.draftMany', { draft: formatCount(counts.draft, lang) });
+  return `${head} ${draft}`;
+}
