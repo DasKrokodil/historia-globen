@@ -86,10 +86,10 @@ export class ViewMenu {
     this.updateScrollCue();
   }
 
-  /** Sätter has-more-below när Meny är öppen och har mer innehåll under den synliga delen. */
+  /** Sätter has-more-below när Meny är öppen, rullbar (smal skärm) och har mer innehåll under den synliga delen. */
   updateScrollCue() {
     const m = this.menu;
-    const more = this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
+    const more = narrow.matches && this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
     m.classList.toggle('has-more-below', more);
   }
 

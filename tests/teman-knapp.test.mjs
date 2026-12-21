@@ -113,13 +113,12 @@ test('texterna för knappen Teman och temakortet finns på alla fem språk med s
   assert.equal(dicts.sv['top.themes'], 'Teman');
 });
 
-test('Kom igång, Hjälp och Sök och följ nämner knappen Teman på alla fem språk', () => {
+test('Kom igång och Hjälp nämner knappen Teman på alla fem språk', () => {
   const WORD = { sv: /knappen Teman/, en: /Themes button/, de: /Schaltfläche Themen/, es: /botón Temas/, fr: /bouton Thèmes/ };
   const intro = json('data/intro.json').steps.find(s => s.kind === 'choices');
   for (const l of LANGS) {
     assert.match(intro.text[l], WORD[l], `${l}: Kom igång nämner inte knappen`);
     assert.match(dicts[l]['help.s3t'], WORD[l], `${l}: Hjälp nämner inte knappen`);
-    assert.match(dicts[l]['focus.themesHint'], WORD[l], `${l}: meningen i Sök och följ nämner inte knappen`);
   }
   assert.ok(read('index.html').includes(`>${dicts.sv['help.s3t']}</span>`), 'reservtexten i index.html är samma som sv.json');
 });

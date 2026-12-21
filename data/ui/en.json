@@ -411,7 +411,6 @@
   "focus.results": "{count} results",
   "focus.clearAll": "Clear all",
   "focus.nearFirst": "What is going on {window}, nearest first. We show events from a wider time window than the one visible on the globe.",
-  "focus.themesHint": "Themes, selections of events that belong together, are under the Themes button.",
   "focus.window": "within ±{years} years of {year}",
   "focus.windowAsym": "within {before} years before and {after} years after {year}",
   "focus.rangeYear": "The list follows the year, not the time range",

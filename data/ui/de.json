@@ -411,7 +411,6 @@
   "focus.results": "{count} Treffer",
   "focus.clearAll": "Alles zurücksetzen",
   "focus.nearFirst": "Was {window} geschieht, das Nächste zuerst. Wir zeigen Ereignisse aus einem größeren Zeitfenster, als auf dem Globus zu sehen ist.",
-  "focus.themesHint": "Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter der Schaltfläche Themen.",
   "focus.window": "innerhalb von ±{years} Jahren um {year}",
   "focus.windowAsym": "Zeitraum um {year} mit {before} Jahren davor und {after} Jahren danach",
   "focus.rangeYear": "Die Liste folgt dem Jahr, nicht dem Zeitraum",

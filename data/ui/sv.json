@@ -170,7 +170,6 @@
   "focus.results": "{count} resultat",
   "focus.clearAll": "Rensa allt",
   "focus.nearFirst": "Det som pågår {window}, närmast först. Vi visar händelser från ett bredare tidsfönster än det som syns på globen.",
-  "focus.themesHint": "Teman, urval av händelser som hör ihop, finns under knappen Teman.",
   "focus.window": "inom ±{years} år från {year}",
   "focus.windowAsym": "inom {before} år före och {after} år efter {year}",
   "focus.rangeYear": "Listan följer året, inte tidsintervallet",
