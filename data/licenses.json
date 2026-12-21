@@ -767,6 +767,7 @@
         "sirak-2021-kulubnarti",
         "siriman-wang-jordarkitektur",
         "stamov-2026-goter-bulgarien",
+        "sutton-2020-smong-simeulue",
         "swali-2023-pest-britannien",
         "ucdp-brd-261",
         "ucdp-prio-acd-261",
@@ -1688,6 +1689,7 @@
         "wp-1894-hong-kong-plague",
         "wp-1896-summer-olympics",
         "wp-1897-assam-earthquake",
+        "wp-1907-sumatra-earthquake",
         "wp-1911-revolution",
         "wp-1911-swedish-general-election",
         "wp-1920-summer-olympics",
@@ -1771,6 +1773,7 @@
         "wp-abd-al-latif-al-baghdadi",
         "wp-abdias-do-nascimento",
         "wp-abel-tasman",
+        "wp-abeokuta",
         "wp-abeokuta-womens-revolt",
         "wp-abisko-national-park",
         "wp-abolition-of-slavery-in-france",
@@ -4465,6 +4468,7 @@
         "wp-kigali",
         "wp-kigali-amendment",
         "wp-kikai-caldera",
+        "wp-kilauea",
         "wp-kilkenny",
         "wp-kilu-cave",
         "wp-kilwa-kisiwani",
@@ -4693,6 +4697,7 @@
         "wp-lanyon-homestead",
         "wp-laos",
         "wp-lapa-do-santo",
+        "wp-laperouse-expedition",
         "wp-lapita-culture",
         "wp-laponian-area",
         "wp-large-holocene-volcanic-eruptions",
@@ -4799,6 +4804,7 @@
         "wp-lithuania",
         "wp-lithuanian-press-ban",
         "wp-little-ice-age",
+        "wp-lituya-bay",
         "wp-liu-song-dynasty",
         "wp-liuhe-taicang",
         "wp-liverpool",
@@ -6181,6 +6187,7 @@
         "wp-silla",
         "wp-siloam-tunnel",
         "wp-silphium",
+        "wp-simeulue",
         "wp-simon-de-la-loubere",
         "wp-simon-kimbangu",
         "wp-sinagua",
@@ -7235,6 +7242,7 @@
         "wp-white-wolf-mountain",
         "wp-wieliczka-salt-mine",
         "wp-wik-v-queensland",
+        "wp-willapa-bay",
         "wp-willem-janszoon",
         "wp-william-hobson",
         "wp-william-rowan-hamilton",
@@ -10045,6 +10053,7 @@
         "dnb-bain",
         "dnb-cook",
         "downing-1737-indian-wars",
+        "eb1911-abeokuta",
         "eb1911-chicago",
         "eb1911-columbus",
         "eb1911-cook",
@@ -10138,6 +10147,12 @@
       "license": "Public domain (FN-dokument enligt ST/AI/189/Add.9/Rev.2); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "ws-en-udhr"
+      ]
+    },
+    {
+      "license": "Public domain (Johnson död 1901, utgiven 1921)",
+      "sourceIds": [
+        "johnson-1921-history-of-the-yorubas"
       ]
     },
     {
@@ -11488,9 +11503,21 @@
       ]
     },
     {
+      "license": "Public domain (USGS-publikation)",
+      "sourceIds": [
+        "usgs-pp1707-orphan-tsunami"
+      ]
+    },
+    {
       "license": "Public domain (USGS; metadata i MOON_nomenclature_center_pts.zip)",
       "sourceIds": [
         "usgs-gazetteer-statio-tranquillitatis"
+      ]
+    },
+    {
+      "license": "Public domain (amerikansk federal myndighet, NPS)",
+      "sourceIds": [
+        "nps-havo-keonehelelei"
       ]
     },
     {
@@ -11536,6 +11563,30 @@
       "license": "Public domain (tryckt 1875)",
       "sourceIds": [
         "smith-1875-signa-militaria"
+      ]
+    },
+    {
+      "license": "Public domain (utgiven 1798)",
+      "sourceIds": [
+        "la-perouse-1798-voyage"
+      ]
+    },
+    {
+      "license": "Public domain (utgiven 1827)",
+      "sourceIds": [
+        "ellis-1827-narrative-tour-hawaii"
+      ]
+    },
+    {
+      "license": "Public domain (utgiven 1870)",
+      "sourceIds": [
+        "swan-1870-indians-of-cape-flattery"
+      ]
+    },
+    {
+      "license": "Public domain (utgiven 1911; Emmons död 1945)",
+      "sourceIds": [
+        "emmons-1911-lituya-la-perouse"
       ]
     },
     {
