@@ -1085,6 +1085,12 @@
     "Zeitlich nah: etwa {n} Jahre auseinander"
   ],
   "ff.relation.apart": "Zeitabstände im Vergleich",
+  "ff.gap.approx": "etwa",
+  "ff.gap.unit": [
+    "Jahr auseinander",
+    "Jahre auseinander"
+  ],
+  "ff.ruler.label": "Zeitspur: wann die Ereignisse stattfanden",
   "ff.sheet.closed": "geschlossen",
   "ff.sheet.half": "halb offen",
   "ff.sheet.full": "ganz offen",

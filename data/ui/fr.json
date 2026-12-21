@@ -1085,6 +1085,12 @@
     "Proches dans le temps : environ {n} ans d’écart"
   ],
   "ff.relation.apart": "Distances dans le temps comparées",
+  "ff.gap.approx": "environ",
+  "ff.gap.unit": [
+    "an d’écart",
+    "ans d’écart"
+  ],
+  "ff.ruler.label": "Frise : quand les événements ont eu lieu",
   "ff.sheet.closed": "fermé",
   "ff.sheet.half": "à moitié ouvert",
   "ff.sheet.full": "entièrement ouvert",

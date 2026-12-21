@@ -4,7 +4,7 @@
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
 import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
-import { funfactTiming } from '../samtidighet.js';
+import { funfactTiming, gapFigure, rulerLayout, arcLit } from '../samtidighet.js';
 import { compare } from '../perspektiv.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
@@ -170,6 +170,7 @@ export class FunFacts {
 
   /** themeIds: händelserna i temat man följer (#398), eller null. Då visas bara kort vars händelser alla ingår i temat. */
   update(year, filters, themeIds = null) {
+    this.year = year;
     this._prepareSurprise();
     // Rikets berättelse hör till fokusläget och visas även när Samtidigt-lagret är av, först i kortet
     const story = this.story.filter(f => year >= f.show[0] && year <= f.show[1] && isVisibleReview(f.review));
@@ -182,7 +183,7 @@ export class FunFacts {
     this.year = year;
     const key = active.map(f => f.id + (f.textLater && year > f.show[0] ? '+' : '')).join('|');
     const requestedIndex = this.requestedId ? active.findIndex(f => f.id === this.requestedId) : -1;
-    if (key === this.shownKey && requestedIndex < 0) return;
+    if (key === this.shownKey && requestedIndex < 0) { this._syncYear(); return; } // samma kort: bara årslinjen och bågarna följer året (#4222)
     // Rikets berättelse pausar uppspelningen själv (main.js), med egen orsak och eget val i Lager
     const fresh = active.some(f => f.kind !== 'empire' && !this.active.includes(f));
     this.shownKey = key; this.active = active; this.index = requestedIndex >= 0 ? requestedIndex : 0;
@@ -452,6 +453,59 @@ export class FunFacts {
       + `<span class="ff-persp-calc"><b>${esc(ui('ff.perspective.calc'))}</b> ${esc(ui('ff.perspective.calcLine', { big: `${num(c.big.value)}\u00a0${t(c.big.unit)}`, small: `${num(c.small.value)}\u00a0${t(c.small.unit)}`, ratio: num(c.rounded) }))}</span>`;
   }
 
+  /**
+   * Dubbelspåret (#4222, samtidighetslinjalen): en rad per händelse med namn och tid och ett band som visar när den pågick, på en
+   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas. Den stora siffran
+   * ("cirka 1 år isär") räknas med regeln i js/samtidighet.js och skrivs med "cirka" när något årtal är ungefärligt. Raderna är
+   * knapparna som öppnar händelsen (samma klass som förut, ff-chip). Allt kommer ur händelsernas start och slut.
+   */
+  _rulerHtml(evs, f) {
+    const L = rulerLayout(evs, this.year);
+    const rows = evs.map((e, i) => {
+      const b = L.bars[i];
+      return `<button type="button" class="ff-chip ff-row" data-id="${esc(e.id)}"${langAttr(e.title)}>
+        <span class="ff-row-head"><span class="ff-row-title">${esc(t(e.title))}</span><span class="ff-row-when">${esc(formatEventTime(e))}</span></span>
+        <span class="ff-row-bar" aria-hidden="true"><i class="ff-span" style="left:${b.left.toFixed(2)}%;width:${b.width.toFixed(2)}%"></i></span>
+      </button>`;
+    }).join('');
+    const ov = L.overlap;
+    const gap = gapFigure(f, this.byId);
+    const num = gap ? gap.years.toLocaleString(LANG) : '';
+    const figure = gap ? `<p class="ff-gap"><span class="ff-gap-approx">${gap.approx ? esc(ui('ff.gap.approx')) : ''}</span> <b class="ff-gap-n">${esc(num)}</b> <span class="ff-gap-unit">${esc(pluralUi('ff.gap.unit', gap.years))}</span></p>` : '';
+    return `<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>${figure}`;
+  }
+
+  /** Flyttar årstråden i dubbelspåret när året ändras utan att kortet byts. */
+  _moveRuler() {
+    const now = this.events?.querySelector('.ff-now');
+    const f = this.active[this.index];
+    if (!now || !f || !Number.isFinite(this.year)) return;
+    const { now: p } = rulerLayout(f.events.map(id => this.byId[id]), this.year);
+    now.style.left = `${p}%`;
+    now.querySelector('.ff-now-label').textContent = formatYear(this.year);
+  }
+
+  /**
+   * Bågarna mellan platserna (#4222): en båge från första händelsen till en annan lyser bara när det valda året ligger där båda
+   * pågår. Ändras bara när uppsättningen ändras, så att bågarna inte byggs om för varje steg på tidslinjen.
+   */
+  _syncArcs(force = false) {
+    const f = this.active[this.index];
+    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed');
+    const [a, ...rest] = hidden ? [] : f.events.map(id => this.byId[id]);
+    const lit = rest.filter(b => arcLit(a, b, this.year));
+    const key = lit.map(b => b.id).join('|') + (hidden ? '!' : '');
+    if (!force && key === this._arcKey) return;
+    this._arcKey = key;
+    this.root.dataset.arcs = String(lit.length); // hur många bågar som lyser nu (för proven och för stilen)
+    this.onArcs(lit.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+  }
+
+  _syncYear() {
+    this._moveRuler();
+    this._syncArcs();
+  }
+
   _syncScrollCue() {
     const r = this.root;
     r.classList.toggle('ff-scrolls', !r.hidden && r.scrollHeight - r.clientHeight - r.scrollTop > 2);
@@ -468,7 +522,7 @@ export class FunFacts {
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
-    if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this.onArcs([]); return; }
+    if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
     this.root.classList.toggle('ff-story', story);
@@ -489,7 +543,12 @@ export class FunFacts {
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
     } else this.text.textContent = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
-    this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
+    // Två till fyra händelser på en vanlig fun fact får dubbelspåret (#4222); krigskort, perspektiv och rikets berättelse behåller knapparna
+    const ruler = !story && !f.kind && evs.length >= 2 && evs.length <= 4;
+    this.events.classList.toggle('ff-ruler', ruler);
+    if (ruler) { this.events.setAttribute('role', 'group'); this.events.setAttribute('aria-label', ui('ff.ruler.label')); } else { this.events.removeAttribute('role'); this.events.removeAttribute('aria-label'); }
+    this.events.innerHTML = ruler ? this._rulerHtml(evs, f) : evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
+    if (ruler) this._moveRuler();
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     const rv = REVIEW[f.review] ?? REVIEW.draft;
     this.review.className = `review-badge ${rv.cls}`;
@@ -503,9 +562,8 @@ export class FunFacts {
     this.root.hidden = false;
     this._announce(f);
     this._maybeHint();
-    // Bågar från första händelsen till de övriga (inte när panelen är stängd)
-    const [a, ...rest] = evs;
-    this.onArcs(story || (asSheet && this.sheetState === 'closed') ? [] : rest.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+    // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
+    this._syncArcs(true);
     this._syncScrollCue();
   }
 }

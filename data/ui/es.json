@@ -1085,6 +1085,12 @@
     "Cerca en el tiempo: unos {n} años de diferencia"
   ],
   "ff.relation.apart": "Distancias en el tiempo comparadas",
+  "ff.gap.approx": "aproximadamente",
+  "ff.gap.unit": [
+    "año de diferencia",
+    "años de diferencia"
+  ],
+  "ff.ruler.label": "Línea de tiempo: cuándo ocurrieron los hechos",
   "ff.sheet.closed": "cerrada",
   "ff.sheet.half": "medio abierta",
   "ff.sheet.full": "abierta del todo",

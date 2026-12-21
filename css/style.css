@@ -83,6 +83,10 @@
   --print-ink: #111;       /* utskriften av en lektionstur (#738): svart text på vitt papper */
   --print-paper: #fff;
   --print-line: #666;      /* skrivrader och avdelare på papperet */
+  --ff-brass: #8a6420;      /* dubbelspåret i Visste du?-kortet (#4222): mässing på pergament, banden och årstråden; 3,9:1 mot --parchment (grafik, minst 3:1) */
+  --ff-brass-deep: #6b4a12; /* mässing som text och som bakgrund för årsetiketten på pergament: 6,1:1 mot --parchment */
+  --ff-track: rgba(34,25,12,.10);   /* bandens spår */
+  --ff-overlap: rgba(138,100,32,.20); /* där händelserna pågår samtidigt */
   --ff-ink-soft: #7a5a1f;   /* Samtidigt-kortets dämpade bläck på pergament: pilen och "Visa mer" (#310) */
   /* Upptäcktsvyn (#101), ritas på lagerbilden: åldrad papperskarta, dimma över det okända och portolanlinjer */
   --discovery-fog: #ddd3b7;          /* dimman över det okända */
@@ -1131,6 +1135,40 @@ body {
 }
 .ff-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
 .ff-thumb { width: 28px; height: 21px; margin: -3px 0 -3px -5px; border-radius: 3px; object-fit: cover; } /* händelsens bild (#129) */
+
+/* Dubbelspåret i Visste du?-kortet (#4222): en rad per händelse, ett band per rad på en gemensam skala, överlappet tonat och en årstråd i mässing.
+   Raderna är knapparna som förut var piller (samma klass ff-chip, så att tryckytorna och fokusringen är desamma). */
+#funfact .ff-events.ff-ruler { display: block; position: relative; padding: 0; }
+.ff-ruler .ff-ruler-rows { position: relative; display: flex; flex-direction: column; padding-top: 16px; }
+.ff-ruler .ff-row {
+  display: block; width: 100%; box-sizing: border-box; text-align: left; white-space: normal; line-height: 1.2;
+  background: none; border: 0; border-radius: 0;
+  padding: 4px 0; font: 400 15px/1.2 var(--f-display);
+}
+.funfact .ff-ruler .ff-row { min-height: 0; } /* raden är cirka 36 px hög; tryckytan blir 44 px med ::after, så att dubbelspåret inte tar mer plats än knapparna gjorde */
+.ff-ruler .ff-row::after { inset: -4px -3px; }
+.ff-ruler .ff-row:hover .ff-row-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ff-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ff-row-title { font: 400 16px/1.2 var(--f-display); color: #22190c; }
+.ff-row-when { flex: none; font: 500 11.5px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
+.ff-row-bar { position: relative; display: block; height: 5px; margin-top: 2px; border-radius: 3px; background: var(--ff-track); }
+.ff-span { position: absolute; top: 0; bottom: 0; min-width: 5px; border-radius: 3px; background: var(--ff-brass); box-shadow: inset 0 0 0 1px rgba(34,25,12,.25); }
+.ff-overlap { position: absolute; top: 16px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
+.ff-now { position: absolute; top: 12px; bottom: 2px; width: 0; border-left: 1.5px solid var(--ff-brass-deep); pointer-events: none; transition: left .25s ease-out; }
+.ff-now-label {
+  position: absolute; top: -15px; left: 0; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; white-space: nowrap;
+  font: 600 11px/1.3 var(--f-mono); color: var(--parchment); background: var(--ff-brass-deep);
+}
+/* Den stora siffran: avståndet i år, räknat ur årtalen (js/samtidighet.js); "cirka" när något årtal är ungefärligt */
+.ff-gap { margin: 4px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; color: #22190c; }
+.ff-gap-n { font: 400 26px/1 var(--f-display); color: var(--ff-brass-deep); }
+.ff-gap-approx, .ff-gap-unit { font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ff-ink-soft); }
+.ff-gap-approx:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ff-now { transition: none; } }
+@media (max-width: 760px) {
+  .ff-gap { margin-top: 2px; }
+  .ff-gap-n { font-size: 22px; }
+}
 .ff-foot { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
 /* Startvyn (#2559): en kort rad med vägen vidare, bara medan vyn Visste du? är vald */
 .ff-start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgba(34,25,12,.14); font: 400 13px/1.4 var(--f-body); color: #6b5a3a; }

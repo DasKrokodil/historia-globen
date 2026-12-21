@@ -853,6 +853,12 @@
     "Nära i tid: cirka {n} år isär"
   ],
   "ff.relation.apart": "Jämför avstånd i tid",
+  "ff.gap.approx": "cirka",
+  "ff.gap.unit": [
+    "år isär",
+    "år isär"
+  ],
+  "ff.ruler.label": "Tidsspår: när händelserna pågick",
   "ff.sheet.closed": "stängt",
   "ff.sheet.half": "halvt",
   "ff.sheet.full": "helt",
