@@ -70,3 +70,59 @@ test('det texten säger stämmer med koden: inga cookies, bara Turnstile utanfö
     assert.doesNotMatch(tagg, /(?:src|href)="(?:https?:)?\/\//, `index.html hämtar något från en annan domän: ${tagg}`);
   }
 });
+
+// Lättläst del och förslagsformulärets ordning (#4361, T-24 och T-23)
+const NYCKLAR_I_FULLA_TEXTEN = ['privacy.intro', 'privacy.cookies.title', 'privacy.cookies.text', 'privacy.stored.title', 'privacy.stored.text', 'privacy.stored.clear', 'privacy.openSettings',
+  'privacy.calls.title', 'privacy.calls.text', 'privacy.form.title', 'privacy.form.text', 'privacy.contact.title', 'privacy.contact.text', 'privacy.contact.issue',
+  'privacy.complain.title', 'privacy.complain.text', 'privacy.complain.link'];
+const lattlast = html.slice(html.indexOf('<section id="privacy-easy"'), html.indexOf('</section>', html.indexOf('<section id="privacy-easy"')));
+const fullDel = html.slice(html.indexOf('<details id="privacy-full"'), html.indexOf('</details>', html.indexOf('<details id="privacy-full"')));
+
+test('Om dina uppgifter: lättläst del överst med högst fyra rader, på alla fem språk, utan utvecklarord', () => {
+  assert.ok(lattlast.length > 0, 'index.html saknar den lättlästa delen');
+  assert.ok(html.indexOf('id="privacy-easy"') < html.indexOf('id="privacy-full"'), 'den lättlästa delen ska ligga före Läs mer');
+  const rader = [...lattlast.matchAll(/<li data-i18n="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(rader.length >= 1 && rader.length <= 4, `${rader.length} rader, högst 4`);
+  for (const l of SPRAK) {
+    for (const k of [...rader, 'privacy.easy.title', 'privacy.full']) assert.ok(String(ui[l][k] ?? '').trim(), `${l}: ${k} saknas`);
+    for (const k of rader) {
+      assert.ok(ui[l][k].length <= 160, `${l}: ${k} är inte kort (${ui[l][k].length} tecken)`);
+      assert.doesNotMatch(ui[l][k], /localStorage|sessionStorage|\brepo\b|\bissue\b|\bticket\b|incidencia|Turnstile/i, `${l}: ${k} har utvecklarord`);
+      assert.doesNotMatch(ui[l][k], /@/, `${l}: ${k}`);
+    }
+  }
+});
+
+test('Om dina uppgifter: den fullständiga texten ligger kvar under Läs mer, oförändrad i sak', () => {
+  assert.match(fullDel, /<summary data-i18n="privacy\.full">/);
+  const nycklar = [...fullDel.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]);
+  for (const k of NYCKLAR_I_FULLA_TEXTEN) assert.ok(nycklar.includes(k), `Läs mer saknar ${k}`);
+  // Länkar och knappar i den fullständiga texten finns kvar
+  for (const id of ['privacy-settings', 'privacy-feedback', 'privacy-issue', 'privacy-imy']) assert.ok(fullDel.includes(`id="${id}"`), `Läs mer saknar #${id}`);
+  // Den lättlästa delen säger inget som den fullständiga texten inte säger: det den nämner finns i den
+  for (const l of SPRAK) {
+    const full = NYCKLAR_I_FULLA_TEXTEN.map(k => ui[l][k]).join(' ');
+    for (const ord of ['Cloudflare', 'GitHub', 'IP']) assert.ok(full.includes(ord), `${l}: den fullständiga texten nämner inte ${ord}`);
+    const lattl = ['privacy.easy.1', 'privacy.easy.2', 'privacy.easy.3', 'privacy.easy.4'].map(k => ui[l][k]).join(' ');
+    for (const ord of ['Cloudflare', 'GitHub', 'IP']) if (lattl.includes(ord)) assert.ok(full.includes(ord), `${l}: ${ord}`);
+    assert.doesNotMatch(lattl, /anonym|aldrig automatiskt|never published|nunca se publica|nie automatisch|jamais publi/i, `${l}: lovar något som den fullständiga texten inte lovar`);
+  }
+});
+
+test('förslagsformuläret: ett stycke före första fältet och Om dina uppgifter under Skicka', () => {
+  const form = html.slice(html.indexOf('<form id="fb-form"'), html.indexOf('</form>', html.indexOf('<form id="fb-form"')));
+  const fore = form.slice(0, form.indexOf('<div class="fb-field">'));
+  const utanReserv = fore.replace(/<div id="fb-closed"[\s\S]*?<\/ul>\s*<p class="fb-hint"[^>]*>[^<]*<\/p>\s*<\/div>/, '');
+  assert.equal((utanReserv.match(/<p[\s>]/g) ?? []).length, 1, 'ett stycke före första fältet');
+  assert.match(utanReserv, /<p id="fb-privacy" class="fb-privacy" data-i18n="feedback\.privacy">/);
+  const skicka = form.indexOf('id="fb-submit"');
+  for (const id of ['fb-privacy-open', 'fb-privacy-more', 'fb-expect']) assert.ok(form.indexOf(`id="${id}"`) > skicka, `#${id} ska ligga efter Skicka`);
+  assert.ok(form.indexOf('<details class="help-marks fb-about">') > skicka, 'Om dina uppgifter ska ligga efter Skicka');
+  for (const l of SPRAK) {
+    assert.ok(ui[l]['feedback.privacy'].length <= 90, `${l}: det korta stycket är inte kort`);
+    for (const k of ['feedback.privacyMore', 'feedback.expect', 'feedback.about.title', 'feedback.about.retention', 'feedback.about.delete']) assert.ok(ui[l][k]?.trim(), `${l}: ${k} saknas`);
+  }
+  // Det som stod i de två styckena finns kvar: sv-texten är orörd under de nya nycklarna
+  assert.match(ui.sv['feedback.privacyMore'], /^Vi sparar bara det du skriver här.*publiceras aldrig automatiskt.*E-post är frivillig/);
+  assert.match(ui.sv['feedback.expect'], /ideellt projekt/);
+});
