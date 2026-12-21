@@ -1,0 +1,9 @@
+# #4322: ersätter illustrationerna med riktiga Commons-bilder. Listan kommer från data/utkast/bildbatch/4322-lista.txt på grenen claude/issue-4322-bilder (rad: File:Namn, tabb, <händelse-id>__<Commons-namn>); de fyra sista är reserverna (--fil i hemmakommandot). Läs in med bild_hamta.py --lokal-mapp inkommande/issue-4322.
+File:Ruinas del Templo Mayor - Centro Histórico de Ciudad de México.jpg	tenochtitlan__Ruinas del Templo Mayor - Centro Histórico de Ciudad de México.jpg
+File:Machu Picchu, Peru.jpg	machu-picchu__Machu Picchu, Peru.jpg
+File:Nuuanu Pali (1252).JPG	slaget-vid-nuuanu__Nuuanu Pali (1252).JPG
+File:Quba Mosque.jpg	hijra__Quba Mosque.jpg
+File:First European map of Tenochtitlan.jpg	tenochtitlan__First European map of Tenochtitlan.jpg
+File:Templo Mayor 2007.JPG	tenochtitlan__Templo Mayor 2007.JPG
+File:MachuPicchuPeru.jpg	machu-picchu__MachuPicchuPeru.jpg
+File:Pali Lookout.jpg	slaget-vid-nuuanu__Pali Lookout.jpg
