@@ -5412,3 +5412,15 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 .btn-secondary:hover:not(:disabled) { border-color: var(--brass-deep); }
 .btn-tertiary { font: 500 var(--btn-fs)/1 var(--f-body); color: var(--brass); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-tertiary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Lager och Teman som låga ark i mobil (#4261, S-04): ligger längst ner och tar högst cirka 45 % av höjden, så att globen syns ovanför och går att dra i.
+   Bara i stående mobil (smal och minst 561 px hög); i liggande eller låga fönster gäller menyernas egna regler (#4204). JS sätter top och max-height
+   inline (de räknar med en meny under knappen), därför !important. */
+@media (max-width: 760px) and (min-height: 561px) {
+  #layer-menu, .theme-menu {
+    top: auto !important; bottom: 0; max-height: 45dvh !important; box-sizing: border-box;
+    border-radius: var(--r) var(--r) 0 0; border-bottom: 0;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, .45);
+  }
+}

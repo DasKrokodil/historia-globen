@@ -146,3 +146,14 @@ test('Hjälpen har hopfällda avsnitt om Samtidigt och Lager (#4207, ID-03), på
   // Tangentbordsord får inte stå i texter som syns på pekskärm
   for (const l of LANGS) for (const k of keys) assert.doesNotMatch(dicts[l][k], KEYBOARD[l], `${l}: ${k} nämner tangentbord`);
 });
+
+test('Lager och Teman är låga ark i stående mobil, högst 45 % av höjden (#4261, S-04)', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const i = css.indexOf('Lager och Teman som låga ark i mobil');
+  assert.ok(i > 0, 'regeln finns');
+  const block = css.slice(i, i + 900);
+  assert.match(block, /max-width: 760px\) and \(min-height: 561px\)/);
+  assert.match(block, /#layer-menu, \.theme-menu/);
+  assert.match(block, /max-height: 45dvh !important/);
+  assert.match(block, /bottom: 0/);
+});
