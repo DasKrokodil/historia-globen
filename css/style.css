@@ -261,7 +261,8 @@ body {
 }
 .year-readout { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; }
 .year-big {
-  font-family: var(--f-display);
+  font-family: var(--f-mono); /* #4211: 1 kan läsas som I i IM Fell English; bara siffrorna i det stora årtalet */
+  font-weight: 400;
   font-size: clamp(44px, 7vw, 76px);
   line-height: 1;
   color: var(--parchment);
@@ -1164,6 +1165,7 @@ body {
 .ff-gap-n { font: 400 26px/1 var(--f-display); color: var(--ff-brass-deep); }
 .ff-gap-approx, .ff-gap-unit { font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ff-ink-soft); }
 .ff-gap-approx:empty { display: none; }
+.ff-distance { margin: 0 0 4px; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--ff-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .ff-now { transition: none; } }
 @media (max-width: 760px) {
   .ff-gap { margin-top: 2px; }
@@ -1191,6 +1193,10 @@ body {
 /* Händelsernas bilder överst i Samtidigt-kortet (#190), högst tre sida vid sida. Hela rutan är en Läs mer-knapp
    som öppnar faktarutan. Ramens färger kommer från .frame-* längre ner (som linje och bakgrund när bild saknas). */
 .ff-pics { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 2px; margin: -14px -16px 10px; }
+/* Större bild först (#4264): den första bilden får tre delar av raden mot två för var och en av de andra, utan att raden blir högre i smal skärm. */
+.ff-pics.ff-hero-2 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ff-pics.ff-hero-3 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); }
+@media (min-width: 761px) { .ff-pics:is(.ff-hero-2, .ff-hero-3) .ff-pic.ff-pic { height: 150px; } }
 .ff-pic {
   --card-bg: color-mix(in srgb, var(--night-2) 96%, transparent);
   --card-ink: var(--parchment); --card-dim: var(--parchment-dim); --card-accent: var(--brass); --card-line: var(--line);
@@ -1353,6 +1359,13 @@ body {
 .settings-rows { margin-top: 4px; }
 .settings-rows .layer-row { padding: 9px 6px; }
 .settings-rows .layer-subheading { margin: 10px 6px 2px; }
+.forget-note { margin: 2px 6px 6px; }
+.forget-row { margin: 0 6px; }
+.forget-row .chip-btn, .forget-actions .chip-btn { min-height: 44px; }
+.forget-confirm[hidden] { display: none; }
+.forget-confirm { margin: 10px 6px 4px; padding: 10px 12px; border: 1px solid var(--brass-deep); border-radius: 8px; }
+.forget-text { margin: 0 0 10px; font: 400 14px/1.5 var(--f-body); color: var(--parchment); }
+.forget-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 760px) { .settings-card { width: auto; } .settings-card .panel-x { min-width: 44px; min-height: 44px; } .settings-rows .layer-row { min-height: 44px; } }
 .teacher-intro, .teacher-text { margin: 8px 0 0; font: 400 13px/1.45 var(--f-body); color: var(--parchment-dim); }
 .teacher-section { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -2576,6 +2589,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .app:has(.flat-view:not([hidden])) .link-notice { left: var(--gut); transform: none; max-width: calc(100vw - var(--gut) - var(--gut-r) - 78px); }
 }
 .link-notice-text { margin: 0; flex: 1 1 auto; white-space: pre-line; overflow-wrap: anywhere; } /* pre-line: Dela visar länken på en egen rad (#4185) */
+/* Tillbaka till {året} och Starta om turen (#4208): texten får en egen rad och knapparna radbryts under den, så att raden ryms i 400 px */
+.link-notice-card:has(#link-notice-back:not([hidden])) { flex-wrap: wrap; row-gap: 0; }
+.link-notice-card:has(#link-notice-back:not([hidden])) .link-notice-text { flex-basis: 100%; }
 .link-notice-card .link-btn { flex: none; min-height: 32px; font: inherit; white-space: nowrap; }
 @media (max-width: 760px) { .link-notice-card .link-btn { min-height: 44px; } }
 /* Fokusåtgärden samlar uppspelningen i samma rad, så tidsraden inte visar två primära knappar. */

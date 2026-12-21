@@ -123,3 +123,37 @@ export function rulerLayout(events, year) {
   const ov = overlapOf(events);
   return { lo, hi, bars: spans.map(bar), overlap: ov ? bar(ov) : null, now: Number.isFinite(year) ? pct(year) : null };
 }
+
+// ---------- Avståndet mellan platserna i Visste du?-kortet (#4263) ----------
+// Regeln kommer från historikern och geografen (kommentar i issuet): avståndet visas bara när det går att räkna ärligt.
+
+/** Jordens medelradie i km och gränsen under vilken inget avstånd visas (samma stad eller trakt) respektive stegen vi avrundar till. */
+export const EARTH_RADIUS_KM = 6371;
+export const MIN_DISTANCE_KM = 100;
+export const DISTANCE_STEP_KM = 100;
+
+/** Storcirkelavståndet i km mellan två punkter (haversine), ur gradtal: [longitud, latitud] som i GeoJSON. Aldrig ur pixlar. */
+export function haversineKm(a, b) {
+  const rad = d => d * Math.PI / 180;
+  const dLat = rad(b[1] - a[1]), dLon = rad(b[0] - a[0]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[1])) * Math.cos(rad(b[1])) * Math.sin(dLon / 2) ** 2;
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Har händelsen en exakt punkt? Inte ett område (locationPrecision), inte en vid eller global händelse (scope) och inte ett krig. */
+export const hasExactPoint = e => !!e && e.location?.type === 'Point' && Array.isArray(e.location.coordinates)
+  && e.location.coordinates.every(Number.isFinite) && !e.locationPrecision && !e.scope && e.kind !== 'war';
+
+/**
+ * Avståndet mellan platserna för en fun fact: { km } avrundat till hela hundratal (visas med "cirka"), eller null när regeln inte
+ * tillåter det: kortet ska ha exakt två händelser, båda med en exakt punkt, och avståndet ska vara minst 100 km.
+ */
+export function distanceFigure(funfact, byId) {
+  const ids = funfact?.events ?? [];
+  if (ids.length !== 2) return null;
+  const [a, b] = ids.map(id => byId[id]);
+  if (!hasExactPoint(a) || !hasExactPoint(b)) return null;
+  const km = haversineKm(a.location.coordinates, b.location.coordinates);
+  if (km < MIN_DISTANCE_KM) return null;
+  return { km: Math.round(km / DISTANCE_STEP_KM) * DISTANCE_STEP_KM };
+}
