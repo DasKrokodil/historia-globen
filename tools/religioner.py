@@ -31,10 +31,16 @@ Regler för ett rikes religion ett visst år (religion_at):
   utom när faktarutan anger religionen som officiell utan årtal (till exempel Ryska imperiet).
 - Från 1900 används Wikipedias tabell Religion by country för länder vars faktaruta saknar
   religion (modern).
+- Kolonier och kolonialvälden (colonial = {"sources": [källor], "home": "europe" eller [[väst, syd, öst, nord], ...], "until": år},
+  #4317, beslut 2026-12-21 fråga 7) får ingen religion: varken kolonialmaktens religion ur faktarutan eller en ärvd religion.
+  Utan "home" gäller det hela rikets område (till exempel German Africa); med "home" bara delen utanför kolonialmaktens eget
+  land (HOME_EUROPE eller rutorna), så att till exempel Kingdom of Portugal behåller sin religion i Portugal men inte i Angola.
+  Med "until" gäller det bara till och med det året (Australien som brittisk dominion till 1939). Kolonialområdena tar bort
+  arvet där de ligger (som ett rike med angiven religion), men visas inte: där står "uppgift saknas" i teckenförklaringen.
 - Rikesdelar som Cliopatria har fel tas bort före allt annat (KLIPP, #2162): USA:s del över södra Vietnam 1967–2005,
   samma ruta som tools/riken.py klipper bort i rikeslagret (#2151).
 
-Arv (#269, gäller alla religioner): ett område som har haft en religion behåller den när rikena
+Arv (#269, gäller alla religioner utom i kolonier, se colonial ovan): ett område som har haft en religion behåller den när rikena
 som följer där saknar religion i faktarutan (eller bara har en religion som enligt reglerna ovan
 inte gäller det året), tills ett rike med en annan angiven religion täcker området. Arvet kräver att
 ett rike i Cliopatria täcker platsen; utan rike försvinner området. Ärvda områden blir egna
@@ -91,6 +97,39 @@ def klipp(name, a, b, geometry):
         ruta = shape({'type': 'Polygon', 'coordinates': [[(w, s), (e, s), (e, n), (w, n), (w, s)]]})
         geometry = geometry.difference(ruta)
     return geometry
+
+# Kolonialmaktens eget land för "home": "europe" i colonial (#4317): Europa utan Nordafrika, Cypern och Malta, med Atlantöarna
+# Azorerna, Madeira och Kanarieöarna. Rutor (väst, syd, öst, nord) i grader; Afrikas nordligaste udde ligger på 37,3 grader nord.
+HOME_EUROPE = [(-25.0, 37.5, 60.0, 72.0),    # Europa norr om 37,5 grader (Afrika når inte dit)
+               (-10.0, 35.95, -1.5, 37.5),   # södra Iberiska halvön (Tanger och Ceuta ligger söder om 35,95)
+               (12.0, 36.6, 15.7, 37.5),     # Sicilien (Kap Bon i Tunisien ligger väster om 12 grader öst)
+               (19.5, 34.7, 29.7, 37.5),     # södra Grekland, Kreta och Egeiska öarna
+               (-32.0, 27.5, -13.3, 40.0)]   # Azorerna, Madeira och Kanarieöarna (Afrikas kust ligger öster om 13,3 grader väst)
+
+
+def boxes(rutor):
+    return unary_union([shape({'type': 'Polygon', 'coordinates': [[(w, s), (e, s), (e, n), (w, n), (w, s)]]})
+                        for w, s, e, n in rutor])
+
+
+def colonial(name, col):
+    """(hemlandets område eller None, sista år eller None) för ett rikes colonial (#4317). Kastar ValueError när källa saknas,
+    "home" varken är "europe" eller en lista med rutor, eller "until" inte är ett heltal, så att ett trasigt val stoppar bygget."""
+    srcs = col.get('sources')
+    if not isinstance(srcs, list) or not srcs or not all(isinstance(x, str) and x for x in srcs):
+        raise ValueError(f'{name}: colonial saknar sources (minst en källa i sources.json)')
+    home = col.get('home')
+    if home == 'europe':
+        home = boxes(HOME_EUROPE)
+    elif home is not None:
+        if not (isinstance(home, list) and home and all(isinstance(b, list) and len(b) == 4 and b[0] < b[2] and b[1] < b[3]
+                                                       and all(isinstance(v, (int, float)) for v in b) for b in home)):
+            raise ValueError(f'{name}: colonial.home {home!r} är varken "europe" eller rutor [väst, syd, öst, nord]')
+        home = boxes(home)
+    until = col.get('until')
+    if until is not None and (not isinstance(until, int) or isinstance(until, bool)):
+        raise ValueError(f'{name}: colonial.until {until!r} är inget år (heltal)')
+    return home, until
 
 # (id, svenskt namn, färg, mönster). Ordningen avgör vid lika träff.
 RELIGIONS = [
@@ -296,9 +335,9 @@ def merge(snaps):
 
 class Row:
     """En period av ett rike i Cliopatria med uppgifterna om religion."""
-    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'before', 'modern', 'since', '_s')
+    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'before', 'modern', 'since', '_s', 'part', 'col')
 
-    def __init__(self, props, geometry, rec, entry):
+    def __init__(self, props, geometry, rec, entry, part=None, col=None):
         self.a, self.b, self.name, self.g = props['FromYear'], props['ToYear'], props['Name'], geometry
         self.text = rec.get('text')
         self.rel, self.sure, self.rule = classify(self.text)
@@ -309,12 +348,25 @@ class Row:
         override = entry.get('religionOverride')
         if override:  # handplockat val med källa (#2140): ersätter religionen som texten gav, inte regeln eller säkerheten
             self.rel = override_religion(entry['name'], override)
+        # Kolonier (#4317): part = ('in' eller 'out', hemlandets område) delar riket i hemland och kolonier; col = None för ett
+        # område som inte är koloni, annars (sista år eller None) för kolonialdelen
+        self.part, self.col = part, col
         self._s = None
 
     def shape(self):
         if self._s is None:
-            self._s = klipp(self.name, self.a, self.b, shape(self.g).buffer(0)).simplify(TOL / 2, preserve_topology=True)
+            g = klipp(self.name, self.a, self.b, shape(self.g).buffer(0))
+            if self.part:
+                side, home = self.part
+                g = g.intersection(home) if side == 'in' else g.difference(home)
+                if g.geom_type == 'GeometryCollection':  # bara ytor, inte linjer och punkter längs rutornas kanter
+                    g = unary_union([q for q in g.geoms if q.geom_type in ('Polygon', 'MultiPolygon')])
+            self._s = g.simplify(TOL / 2, preserve_topology=True)
         return self._s
+
+    def colonial_at(self, y):
+        """Är det här området en koloni året y (#4317)? Då får det ingen religion och ärver ingen."""
+        return self.col is not None and (self.col[0] is None or y <= self.col[0])
 
     def religion_at(self, y):
         """(religion, säker) det här året, eller (None, False) om faktarutan inte anger någon som gäller då."""
@@ -357,7 +409,15 @@ def main():
             entry = {'name': p['Name'], 'wikipedia': None, 'text': None}
             register[p['Name']] = entry
         rec = entry.get('variants', {}).get(p['Wikipedia'], entry)
-        rows.append(Row(p, f['geometry'], rec, entry))
+        if 'colonial' in entry:  # kolonier (#4317): hela riket, eller hemlandet och kolonierna som två delar
+            home, until = colonial(entry['name'], entry['colonial'])
+            if home is None:
+                rows.append(Row(p, f['geometry'], rec, entry, col=(until,)))
+            else:
+                rows.append(Row(p, f['geometry'], rec, entry, part=('in', home)))
+                rows.append(Row(p, f['geometry'], rec, entry, part=('out', home), col=(until,)))
+        else:
+            rows.append(Row(p, f['geometry'], rec, entry))
     if missing:
         print('nya riken utan text i registret (räknas som saknas):', sorted(missing))
 
@@ -372,7 +432,7 @@ def main():
             info['since'] = r.since
         if r.modern:
             info['modern'] = r.modern
-        for k in ('conversion', 'before', 'religionOverride', 'variants'):
+        for k in ('conversion', 'before', 'religionOverride', 'colonial', 'variants'):
             if k in e:
                 info[k] = e[k]
         polities[r.name] = info
@@ -384,9 +444,12 @@ def main():
     memory = {i: [] for i, *_ in RELIGIONS}
     for idx, y in enumerate(years):
         end = years[idx + 1] - 1 if idx + 1 < len(years) else 2024
-        live = [r for r in rows if r.a <= y <= r.b]
-        groups, blank = {}, []
+        live = [r for r in rows if r.a <= y <= r.b and not r.shape().is_empty]
+        groups, blank, colonies = {}, [], []
         for r in live:
+            if r.colonial_at(y):  # koloni (#4317): ingen religion och inget arv, men arvet tas bort där
+                colonies.append(r)
+                continue
             rel, sure = r.religion_at(y)
             if rel:
                 groups.setdefault((rel, sure), []).append(r)
@@ -396,8 +459,10 @@ def main():
             g = clean(unary_union([r.shape() for r in rs]))
             if g:
                 out[rel].append({'start': y, 'end': end, 'sure': sure, 'polities': sorted({r.name for r in rs}), 'geometry': g})
-        # Riken med angiven religion tar bort arvet där de ligger. Små öar räknas inte, eftersom de inte ritas.
-        decl_parts = [q for rs in groups.values() for r in rs for q in polys(r.shape()) if q.area > MIN_AREA]
+        # Riken med angiven religion tar bort arvet där de ligger, och kolonier också (#4317). Små öar räknas inte, eftersom de
+        # inte ritas.
+        decl_parts = [q for r in [r for rs in groups.values() for r in rs] + colonies for q in polys(r.shape())
+                      if q.area > MIN_AREA]
         blank_shapes = [r.shape() for r in blank]
         decl_tree, blank_tree = STRtree(decl_parts), STRtree(blank_shapes)
 
@@ -476,6 +541,11 @@ def main():
              'religionen först från det året (since i polities). Arv (#269): ett område som har haft en religion behåller den när '
              'rikena som följer där inte anger någon religion som gäller, tills ett rike med en annan angiven religion täcker området. '
              'Sådana områden har inherited (until = sista året religionen stod i faktarutan där, from = de rikena) och visas som osäkra. '
+             'Kolonier (#4317, beslut 2026-12-21): kolonier och kolonialvälden med colonial i polities (sources, home, until) får '
+             'ingen religion, varken kolonialmaktens religion ur faktarutan eller en ärvd religion, eftersom kolonialmaktens religion '
+             'inte säger något om befolkningens tro. Med home gäller det bara delen utanför kolonialmaktens eget land ("europe" = '
+             'Europa utan Nordafrika, Cypern och Malta, med Azorerna, Madeira och Kanarieöarna), med until bara till och med det året. '
+             'Där visas inget område (uppgift saknas), och arvet tas bort. '
              'Ändring av Cliopatria (#2162): USA-postens del över södra Vietnam 1967–2005 (103,0–110,5 grader öst, 8,0–17,6 nord) '
              'är borttagen, som i rikeslagret (#2151). '
              'Byggt med tools/religioner.py.')

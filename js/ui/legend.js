@@ -161,7 +161,9 @@ export class ReligionLegend {
       `<li data-religion="${esc(r.id)}" tabindex="0" role="button" aria-pressed="${this.pinned === r.id}" class="${this.highlight === r.id ? 'on' : ''}" title="${esc(ui('legend.highlightReligion', { religion: religionName(r) }))}"><span class="swatch" style="background:${esc(r.color)}"></span>${symbolImg(r)}<span class="rl-name">${esc(t(r.name))}${
         sure ? '' : u ? ` <em>${esc(ui('legend.unsure'))}</em>` : i ? ` <em>${esc(ui('legend.inherited'))}</em>` : ''}</span></li>`).join('')}</ul>${
       unsure ? `<p class="rl-note"><span class="swatch rl-unsure"></span>${esc(ui('legend.unsureNote'))}</p>` : ''}${
-      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}`;
+      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}${
+      // Uppgift saknas (#4317): områden utan färg, också kolonier, där kolonialmaktens religion inte visas
+      `<p class="rl-note rl-missing"><span class="swatch" aria-hidden="true" style="background:transparent;border:1px solid var(--line)"></span>${esc(ui('legend.missingNote'))}</p>`}`;
     // Krigsskådeplatsen: skraffering i krigets färg med hel kantlinje, som på kartan (wars.js)
     const warHtml = !war ? '' : `<div class="rl-war"><p class="rl-note rl-row"><span class="swatch rl-hatch" style="--war:${esc(CAT.krig.color)}"></span>${esc(ui('legend.warNote'))}</p>
       <p class="rl-note">${esc(ui('legend.continentNote'))}</p></div>`;
