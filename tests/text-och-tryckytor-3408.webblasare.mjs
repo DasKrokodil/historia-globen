@@ -28,7 +28,7 @@ const PROFILER = {
 async function open(profil, hash = '#y=1889&lang=sv') {
   const context = await browser.newContext({ ...PROFILER[profil], locale: 'sv-SE' });
   if (process.env.THREE_LOCAL) {
-    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', route => route.fulfill({
+    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', route => route.fulfill({
       contentType: 'application/javascript', body: fs.readFileSync(process.env.THREE_LOCAL, 'utf8') }));
   }
   await context.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort());

@@ -29,7 +29,7 @@ const ut = path.resolve(arg('ut'));
 const enheter = arg('enheter', 'iphone13,ipad,dator').split(',');
 const ar = arg('ar', null);
 const THREE_LOCAL = arg('three', process.env.THREE_LOCAL || '');
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const SPELA_S = Number(arg('spela', '0')) || 0; // spela vidare så här många sekunder i följ-lägena (0 = bara första pausen)
 const UTAN_PROV = process.argv.includes('--utan-prov'); // hoppa över håll-kvar-provet och Meny-provet
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };

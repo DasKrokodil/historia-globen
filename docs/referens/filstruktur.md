@@ -158,7 +158,7 @@ data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, by
 data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
-data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)
+data/turer/           guidade turer: index.json (id, etiketter och en kort post per tur i meta, skriven av tools/tur_index.mjs; det enda som hämtas vid start) och en fil per tur, som hämtas när Turer-menyn öppnas eller en tur startar via länk (#47, #4247)
 data/sources.json     källregister
 data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
 data/humor/           humor.json: satirvarianter per händelse, bara sv och en, approved: true sätts av en människa (#924, #2623)

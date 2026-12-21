@@ -123,7 +123,7 @@ export class LessonMode {
   get layers() { return this.lock?.layers ?? null; }
 
   /** Kan turen id köras som lektion? Bara turer med lärarfält (lesson) kan det. */
-  canStart(id) { return !!this.app.tour?.tours.find(x => x.id === id)?.lesson; }
+  canStart(id) { return !!this.app.tour?.entries.find(x => x.id === id)?.lesson; }
 
   /** Knappen för elev- och lärarblad syns bara för läraren (#885). */
   showTeacherTools() {

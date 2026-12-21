@@ -75,7 +75,7 @@ if (!browserType) throw new Error(`Okänd webbläsarmotor: ${BROWSER}`);
 const target = process.env.BASE_URL || `http://localhost:${PORT}/`;
 const BASE = target.endsWith('/') ? target : `${target}/`;
 const OUT = path.resolve(process.env.SKARMBILDER || path.join(os.tmpdir(), 'historia-globen-webblasartest'));
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const THREE_LOCAL = process.env.THREE_LOCAL || '';
 // #1100: läs samma tidsgränser som sidan använder, även på testernas egna sidor.
 const timelineBounds = page => page.evaluate(async () => {
@@ -3506,6 +3506,47 @@ async function run(browser, vp) {
     want('svag enhet i Platt vy', flat.inFlat, 4096);
     want('svag enhet efter Platt vy', flat.back, 2048);
     return `${stand ? 'telefon' : 'dator'}: stark enhet ${stand ? 2048 : 4096}, svag 2048, ?textur tvingar fram en storlek, Platt vy 4096 och tillbaka till 2048`;
+  });
+
+  // #4247: vid start hämtas bara turregistret (data/turer/index.json); turfilerna hämtas när Turer-menyn öppnas eller när en länk startar en tur.
+  // Titlarna i menyn kommer ur registret, och krigskortets berättelseknapp ritas före turfilerna.
+  await check('start hämtar bara turregistret, och turfilerna hämtas när Turer-menyn öppnas eller en länk startar en tur (#4247)', async () => {
+    const open = async (hash, seen) => {
+      const lp = await context.newPage();
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      lp.on('request', r => { const m = r.url().match(/data\/turer\/([a-z0-9-]+)\.json/); if (m) seen.push(m[1]); });
+      await lp.goto(`${BASE}?ny=4247${hash}`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      return lp;
+    };
+    const index = JSON.parse(fs.readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8'));
+    const startSeen = [];
+    const lp = await open('', startSeen);
+    try {
+      await lp.waitForTimeout(1500);
+      if (startSeen.join() !== 'index') throw new Error(`vid start hämtades ${startSeen.join(', ')}, inte bara index`);
+      if (await lp.locator('#btn-tour').isHidden()) throw new Error('Turer-knappen saknas fast registret är hämtat');
+      await lp.click('#btn-tour');
+      await lp.waitForSelector('#tour-menu:not([hidden])', { timeout: T.step });
+      const titles = await lp.evaluate(() => [...document.querySelectorAll('#tour-list .tour-pick-title')].map(x => x.textContent.trim()));
+      if (titles.length !== index.tours.length || titles.some(x => !x)) throw new Error(`menyn har ${titles.length} rubriker av ${index.tours.length}`);
+      await lp.waitForFunction(n => performance.getEntriesByType('resource').filter(r => /data\/turer\/[a-z0-9-]+\.json/.test(r.name)).length > n, 1, { timeout: T.load });
+      // Starta turen i menyn: turfilerna är då hämtade och turkortet visas
+      await lp.click('#tour-list details.tour-row[data-tour="hanrikets-fall"] summary');
+      await lp.click('#tour-list details.tour-row[data-tour="hanrikets-fall"] .tour-start-btn');
+      await lp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+    } finally { await lp.close(); }
+    const linkSeen = [];
+    const lk = await open('#t=hanrikets-fall', linkSeen);
+    try {
+      await lk.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (!linkSeen.includes('index') || !linkSeen.includes('hanrikets-fall')) throw new Error(`länken hämtade ${linkSeen.join(', ')}`);
+    } finally { await lk.close(); }
+    return `vid start bara index.json; menyn ritas ur registret (${index.tours.length} rubriker) och hämtar turerna när den öppnas; länken #t=… hämtar turerna och startar`;
   });
 
   // #1280: fall-turerna står under en egen rubrik i Turer-menyn, och turkortet har en stegindikator, en större statusmarkör,
