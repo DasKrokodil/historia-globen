@@ -987,6 +987,7 @@
   "legend.hintClose": "Close the tip",
   "legend.title": "Map key",
   "legend.empires": "States and areas",
+  "legend.noBorders": "Empty areas do not mean that there were no states or societies: the source (Cliopatria) does not draw borders for all of them, especially not before the colonial era in Africa, the Americas and Oceania.",
   "legend.warAreas": "War areas",
   "legend.followLayers": "Layers while following",
   "legend.themeLayers": "The theme shows: {layers}.",

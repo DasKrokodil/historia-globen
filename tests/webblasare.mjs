@@ -16094,6 +16094,9 @@ async function run(browser, vp) {
     await visible('#empire-legend');
     const empireBody = page.locator('#empire-legend #el-body');
     if (await empireBody.isHidden()) await page.click('#empire-legend .el-toggle');
+    // Noten om tomma ytor (#4318): står i den öppna rikesförklaringen, med texten på sidans språk
+    const noBorders = await page.evaluate(() => document.querySelector('#empire-legend #el-body .el-no-borders')?.textContent.trim() ?? '');
+    if (!noBorders.includes('Cliopatria')) throw new Error('rikesförklaringen saknar noten om områden där källan inte ritar gränser (#4318)');
     const colonialRows = page.locator('#empire-legend .el-heading + ul > li[data-empire]');
     if (await colonialRows.count() < 1) throw new Error('rikesförklaringen saknar en rad under Kolonialvälden');
     const empireRow = colonialRows.first();
