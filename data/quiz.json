@@ -15,7 +15,7 @@
     { "id": "ordna-lindisfarne-gustav-vasa", "kind": "order", "events": ["gustav-vasa", "lindisfarne", "konstantinopels-fall", "lanse-aux-meadows"] },
     { "id": "ordna-columbus-kopernikus-watt", "kind": "order", "events": ["watt-separat-kondensor", "columbus", "kopernikus-de-revolutionibus"] },
     { "id": "ordna-bastiljen-webben", "kind": "order", "events": ["om-arternas-uppkomst", "www", "stormningen-av-bastiljen", "oktoberrevolutionen"] },
-    { "id": "ordna-karthago-diamantsutran", "kind": "order", "events": ["diamantsutran-trycks", "karthago-grundas", "muhammeds-forsta-uppenbarelse", "vastromerska-rikets-fall"] },
+    { "id": "ordna-karthago-diamantsutran", "kind": "order", "events": ["diamantsutran-trycks", "karthago-grundas", "pakal-i-palenque", "vastromerska-rikets-fall"] },
     { "id": "ordna-mansa-musa-kapkolonin", "kind": "order", "events": ["kapkolonin-1652", "mansa-musa-kairo", "gustav-vasa", "konstantinopels-fall"] },
     { "id": "ordna-wright-sputnik-paris", "kind": "order", "events": ["parisavtalet", "wright", "sputnik"] },
     { "id": "ordna-slavhandel-saltmarsch", "kind": "order", "events": ["sydafrikas-forsta-fria-val", "slavhandeln-forbjuds-1807", "saltmarschen"] },
