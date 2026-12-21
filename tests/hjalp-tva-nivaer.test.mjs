@@ -151,9 +151,9 @@ test('Lager och Teman är låga ark i stående mobil, högst 45 % av höjden (#4
   const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
   const i = css.indexOf('Lager och Teman som låga ark i mobil');
   assert.ok(i > 0, 'regeln finns');
-  const block = css.slice(i, i + 900);
+  const block = css.slice(i, i + 1500);
   assert.match(block, /max-width: 760px\) and \(min-height: 561px\)/);
-  assert.match(block, /#layer-menu, \.theme-menu/);
+  assert.match(block, /#layer-menu, #app:not\(\.touring\) \.theme-menu/);
   assert.match(block, /max-height: 45dvh !important/);
   assert.match(block, /bottom: 0/);
 });

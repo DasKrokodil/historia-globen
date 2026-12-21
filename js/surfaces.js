@@ -111,7 +111,7 @@ export function createSurfaces(closes = CLOSES) {
         top.close(true); // true: ytan lägger själv tillbaka fokus (de flesta ignorerar det); sedan knappen nedan
         const opener = typeof top.opener === 'function' ? top.opener() : top.opener;
         // En knapp i den stängda menyn är dold; Meny har då bytt ut dess focus() mot sin egen knapp (js/ui/viewmenu.js, #4261), så anropet görs också för den när fokus annars blivit utan plats
-        const tappat = !document.activeElement || document.activeElement === document.body;
+        const tappat = typeof document !== 'undefined' && (!document.activeElement || document.activeElement === document.body);
         if (opener?.isConnected && (opener.offsetParent !== null || tappat)) opener.focus({ preventScroll: true });
         return true;
       }
