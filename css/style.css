@@ -5417,10 +5417,17 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
    Bara i stående mobil (smal och minst 561 px hög); i liggande eller låga fönster gäller menyernas egna regler (#4204). JS sätter top och max-height
    inline (de räknar med en meny under knappen), därför !important. */
 @media (max-width: 760px) and (min-height: 561px) {
-  #layer-menu, .theme-menu {
+  #app:not(.touring) #layer-menu, #app:not(.touring) .theme-menu { /* under en tur ligger turkortet längst ner: menyerna slutar då ovanför dess Lämna turen (#3522) */
     top: auto !important; bottom: 0; max-height: 45dvh !important; box-sizing: border-box;
     border-radius: var(--r) var(--r) 0 0; border-bottom: 0;
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
     box-shadow: 0 -6px 24px rgba(0, 0, 0, .45);
   }
+}
+
+/* Telefonbredd (#4261): knappnamnen på spanska, franska och tyska ryms inte i en rad bredvid årtalet. Raden får därför samma två rader på alla språk:
+   språk och Samtidigt överst, Turer och Meny under, åt höger, så att inget växer över årtalet. */
+@media (max-width: 430px) {
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 104px); }
+  .app.focusing .just-nu { max-width: calc(100vw - 176px); } /* raden under årtalet slutar före andra radens knappar */
 }

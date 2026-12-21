@@ -50,7 +50,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { oppnaMenyval } from './meny-hjalp.mjs';
+import { oppnaMenyval, installeraMenyklick } from './meny-hjalp.mjs';
 import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
@@ -2660,7 +2660,7 @@ async function run(browser, vp) {
       if (!flat.flat || flat.discovery !== 'false' || flat.preset !== first.preset) throw new Error(`i Platt karta: ${JSON.stringify(flat)}`);
       if (await fresh.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
       if (await fresh.isVisible('#more-menu')) await fresh.keyboard.press('Escape');
-      if (await fresh.isHidden('#btn-globe') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+      await oppnaMenyval(fresh, '#btn-globe');
       await fresh.click('#btn-globe');
       // I en tur är reglaget låst: ingenting återställs och besked-raden säger varför
       await fresh.evaluate(() => { location.hash = '#t=forsta-varldskriget'; });
@@ -4154,7 +4154,7 @@ async function run(browser, vp) {
       await vantaAnimationer(fp);
       const fore = await syns();
       if (!fore.kort && !fore.flik) throw new Error(`Visste du?-kortet syns inte innan jämförelsen: ${JSON.stringify(fore)}`);
-      if (mobil) { await fp.click('#more-toggle'); await fp.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); }
+      await oppnaMenyval(fp, '#btn-compare');
       await fp.click('#btn-compare');
       await fp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
       await fp.waitForFunction(() => document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
@@ -8097,7 +8097,7 @@ async function run(browser, vp) {
       if (!(await tp.isHidden('#detail')) || await tp.isHidden('#focus-bar')) throw new Error('första Escape ska bara stänga temakortet');
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
-      const returnButton = vp.width <= 760 ? 'more-toggle' : 'btn-focus'; // mobilens stängda meny använder sin synliga Meny-knapp (#530)
+      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
       if (await tp.evaluate(id => document.activeElement?.id !== id, returnButton)) throw new Error('fokus återgår inte till Sök och följ/Meny när temat avslutas');
 
       // 3. Temagruppen ligger först under Alla, fliken listar temat och raden startar det
@@ -8322,13 +8322,11 @@ async function run(browser, vp) {
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const noHScroll = what => lp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1).then(ok => { if (!ok) throw new Error(`horisontell scroll ${what}`); });
 
-      // 1. Knappen finns, heter Teman och ligger i huvudraden (dator) eller först under Utforska i Meny (mobil)
-      if (narrow) {
-        if (await lp.isVisible('#btn-themes')) throw new Error('Teman syns fast menyn är stängd');
-        await lp.click('#more-toggle');
-        const first = await lp.evaluate(() => [...document.querySelectorAll('#ag-explore ~ button')].find(b => b.getClientRects().length)?.id);
-        if (first !== 'btn-themes') throw new Error(`första knappen under Utforska i Meny är ${first}, väntade btn-themes`);
-      } else if (await lp.evaluate(() => !document.getElementById('btn-themes').closest('.top-actions'))) throw new Error('Teman ligger inte i huvudraden');
+      // 1. Knappen finns, heter Teman och ligger i Meny, i gruppen Visa mellan Lager och Sök (#4261)
+      if (await lp.isVisible('#btn-themes')) throw new Error('Teman syns fast menyn är stängd');
+      await oppnaMenyval(lp, '#btn-themes');
+      const grupp = await lp.evaluate(() => [...document.querySelectorAll('.menu-group[data-group="show"] .menu-group-body > *')].map(b => b.id).join(','));
+      if (grupp !== 'btn-layers,btn-themes,btn-focus') throw new Error(`gruppen Visa har ${grupp}, väntade btn-layers,btn-themes,btn-focus`);
       const label = (await lp.textContent('#btn-themes')).trim();
       if (label !== 'Teman') throw new Error(`knappen heter "${label}"`);
 
@@ -8358,8 +8356,8 @@ async function run(browser, vp) {
       // Escape stänger listan; på dator går fokus tillbaka till knappen
       await lp.keyboard.press('Escape');
       await lp.waitForSelector('#theme-menu', { state: 'hidden', timeout: T.step });
-      if (!narrow && await lp.evaluate(() => document.activeElement?.id) !== 'btn-themes') throw new Error('fokus gick inte tillbaka till knappen Teman efter Escape');
-      if (narrow) await lp.click('#more-toggle');
+      if (await lp.evaluate(() => document.activeElement?.id) !== 'more-toggle') throw new Error('fokus gick inte tillbaka till Meny-knappen efter Escape');
+      await oppnaMenyval(lp, '#btn-themes');
 
       // 3. Ett val startar temat: kortlistan stängs, temakortet visar vad som ingår, och linjerna härleds ur route.event
       await lp.click('#btn-themes');
@@ -10477,7 +10475,7 @@ async function run(browser, vp) {
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.focus('#globe-canvas');
       await tp.keyboard.press('Enter');
-      await tp.waitForFunction(() => /Ingen plats med eget kort ligger i mitten\. Välj en plats under Sök och följ → Länder och landskap\./.test(document.getElementById('screen-reader-status').textContent), null, { timeout: T.step });
+      await tp.waitForFunction(() => /Ingen plats med eget kort ligger i mitten\. Välj en plats under Sök → Länder och landskap\./.test(document.getElementById('screen-reader-status').textContent), null, { timeout: T.step });
       if (!(await tp.isHidden('#focus-bar'))) throw new Error('Enter startade ett fokus utan plats i mitten');
       // Globens text nämner tangenten
       if (!/Enter/.test(await tp.getAttribute('#globe-canvas', 'aria-label'))) throw new Error('globens beskrivning nämner inte Enter');
@@ -13670,7 +13668,7 @@ async function run(browser, vp) {
   await check('fokus efter Escape: ett kort som öppnades från Sök och följ ger fokus tillbaka dit, med mus och tangentbord (#1696)', async () => {
     const { tp, tctx, errs } = await placeTapPage('#y=1827', 'escape1696');
     try {
-      const returnButton = vp.width <= 760 ? 'more-toggle' : 'btn-focus'; // mobilens stängda meny använder sin synliga Meny-knapp (#530)
+      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
       const out = [];
       // Länder, inte landskap: ett landskap öppnar platsens karta av sig själv (#2514) och lägger fokus på Lämna platsens karta
       for (const [how, place, query] of [['mus', 'sverige', 'Sverige'], ['tangentbord', 'danmark', 'Danmark']]) {
@@ -16097,8 +16095,8 @@ async function run(browser, vp) {
     await hidden('#empire-legend');
     await page.waitForFunction(() => {
       const menu = document.getElementById('layer-menu');
-      // I mobilen ligger Lager i den stängda menyn Meny, och då går fokus till Meny (#530)
-      const layersButton = innerWidth > 760 ? document.getElementById('btn-layers') : document.getElementById('more-toggle');
+      // Lager ligger i den stängda menyn Meny i alla bredder, och då går fokus till Meny (#530, #4261)
+      const layersButton = document.getElementById('more-toggle');
       const expected = menu?.hidden ? layersButton : document.querySelector('.empire-legend-button');
       return document.activeElement === expected;
     }, null, { timeout: T.step });
@@ -16476,7 +16474,7 @@ async function run(browser, vp) {
       await tagPage.goto(`${BASE}#y=1969`);
       await tagPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const tagView = async sel => {
-        if (await tagPage.isHidden(sel) && await tagPage.isVisible('#more-toggle')) await tagPage.click('#more-toggle');
+        await oppnaMenyval(tagPage, sel);
         await tagPage.click(sel);
       };
       await tagView('#btn-layers');
@@ -16538,7 +16536,7 @@ async function run(browser, vp) {
           const r = document.querySelector(s).getBoundingClientRect();
           return r.left >= 0 && r.right <= innerWidth + 0.5 && document.documentElement.scrollWidth <= document.documentElement.clientWidth;
         }, sel);
-        if (await tp.isHidden('#btn-layers') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+        await oppnaMenyval(tp, '#btn-layers');
         await tp.click('#btn-layers');
         await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
         const status = tp.locator('#layer-menu .layer-view-status');
@@ -17582,7 +17580,7 @@ async function run(browser, vp) {
       await sp.keyboard.press('Escape');
       await sp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
       // I smal skärm ligger Sök och följ i menyn Meny, som inte är öppen: fokus går då till menyknappen
-      const want = vp.width <= 760 ? 'more-toggle' : 'btn-focus';
+      const want = 'more-toggle';
       const got = await sp.evaluate(() => document.activeElement?.id);
       if (got !== want) throw new Error(`fokus gick inte till ${want} efter Escape: ${got}`);
       return 'länken till Lissabon visar stoppet med båda knapparna; Escape lämnar resan';
@@ -18646,7 +18644,7 @@ async function run(browser, vp) {
     const varFlat = await page.isVisible('#flat-view');
     if (varFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
     try {
-      if (mobil) { await page.click('#more-toggle'); await page.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); } // mobilens knapp ligger i menyn (#3550)
+      await oppnaMenyval(page, '#btn-compare'); // mobilens knapp ligger i menyn (#3550)
       await page.click('#btn-compare');
       await page.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
       const read = () => page.evaluate(() => ({
@@ -18696,7 +18694,7 @@ async function run(browser, vp) {
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
       const r5 = await read();
-      if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== (mobil ? 'year-jump' : 'btn-compare')) throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
+      if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== 'year-jump') throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
       if (await page.isVisible('#compare-bar') || await page.isVisible('#year-jump-2') || await page.isVisible('#compare-divider')) throw new Error('jämförelsens delar syns efter att den lämnats');
       return `startade med före ${r.big} och efter ${r.big2}, knoppen flyttade linjen ${r.splitValue}→${r2.splitValue}, ${before.paints} ritningar kvar när bara huvudtiden flyttades`;
     } finally {
@@ -20336,7 +20334,7 @@ async function run(browser, vp) {
               out.hasModern = ticks.some(e => e.textContent === out.last && (out.reglage !== 'human-pre' || e.classList.contains('last')));
               document.querySelectorAll('.controls .step, .controls .play').forEach(e => { if (shown(e)) inside(e, 'knapp'); });
               // Årtalet i huvudet får inte täckas av knapparna bredvid
-              const big = document.getElementById('year-big').getBoundingClientRect(), row = document.querySelector('.top-actions').getBoundingClientRect();
+              const big = document.getElementById('year-big').getBoundingClientRect(), rects = [...document.querySelectorAll('.top-actions > *')].filter(e => e.getClientRects().length && getComputedStyle(e).position !== 'absolute').map(e => e.getBoundingClientRect()), row = { left: Math.min(...rects.map(r => r.left)), right: Math.max(...rects.map(r => r.right)), top: Math.min(...rects.map(r => r.top)), bottom: Math.max(...rects.map(r => r.bottom)), width: 1 }; // knapparna, inte radens ruta (som kan vara bredare när raden bryts, #4261)
               if (innerWidth <= 760 && row.width && big.right > row.left + 0.5 && big.bottom > row.top && big.top < row.bottom) out.problems.push(`årtalet "${document.getElementById('year-big').textContent}" täcks av knapparna (${big.right.toFixed(0)} mot ${row.left.toFixed(0)})`);
               const note = document.getElementById('year-segment');
               if (note.getBoundingClientRect().right > innerWidth + 0.5) out.problems.push(`tidsfönstrets rad går utanför skärmen: ${note.textContent}`);
@@ -21315,7 +21313,7 @@ async function run(browser, vp) {
       }
       // Stil-gruppen (#1577, #1917) är ett eget block under Vy: hela gruppen och Upptäcktsresor-knappen ska vara dolda med display:none, så att
       // de inte heller går att nå med tangentbord. Regeln kontrolleras direkt eftersom Meny-panelen kan vara stängd.
-      for (const sel of ['.view-mode', '.style-mode']) {
+      for (const sel of ['.map-pick', '.menu-group[data-group="show"]']) {
         if (await lessonPage.evaluate(s => getComputedStyle(document.querySelector(s)).display, sel) !== 'none') throw new Error(`${sel} är inte dold i lektionsläget (Stil-knappen får inte nås av elever)`);
       }
       // Knappen själv ärver bara dolden från gruppen: ingen yta (ingen tangentbordsfokus) och gruppen ovan är dold.
@@ -21418,8 +21416,7 @@ async function run(browser, vp) {
       if (await lessonPage.isVisible('#lesson-confirm')) throw new Error('frågan ligger kvar efter att lektionen lämnats');
       await lessonPage.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
       if ((await lessonPage.textContent('#year-big')).trim() !== last) throw new Error('"Lämna lektionen" ändrade året');
-      if (await lessonPage.isVisible('#more-toggle')) await lessonPage.click('#more-toggle'); // i mobilen ligger knapparna i menyn
-      for (const sel of ['#btn-layers', '#btn-focus', '#btn-globe']) if (!(await shown(sel))) throw new Error(`${sel} kom inte tillbaka`);
+      for (const sel of ['#btn-layers', '#btn-focus', '#btn-globe']) { await oppnaMenyval(lessonPage, sel); if (!(await shown(sel))) throw new Error(`${sel} kom inte tillbaka`); } // knapparna ligger i Meny (#4261)
       await lessonPage.waitForFunction(() => !/[?&#]m=|t=/.test(location.hash), null, { timeout: T.step });
       const focusOk = await lessonPage.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0; });
       if (!focusOk) throw new Error('fokus hamnade på ingenting efter "Lämna lektionen"');
@@ -24245,8 +24242,7 @@ async function run(browser, vp) {
       await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
       await tp.goto(`${BASE}?ny=vrid3610#y=1500`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await tp.click('#more-toggle');
-      await tp.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step });
+      await oppnaMenyval(tp, '#btn-compare');
       await tp.click('#btn-compare');
       await tp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
       if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('comparing')))) throw new Error('jämförelsen startade inte i stående mobil');
@@ -24945,7 +24941,7 @@ async function run(browser, vp) {
         const mer = await tp.evaluate(() => {
           const grupper = [...document.querySelectorAll('#more-menu .menu-group')].map(g => ({ id: g.dataset.group, knappar: [...g.querySelectorAll('.menu-group-body > *')].map(e => e.id) }));
           const restart = document.getElementById('btn-restart'), end = document.querySelector('#more-menu .menu-end');
-          const sr = end.getBoundingClientRect(), last = document.querySelector('#more-menu .menu-group:last-of-type').getBoundingClientRect();
+          const sr = end.getBoundingClientRect(), last = [...document.querySelectorAll('#more-menu .menu-group')].at(-1).getBoundingClientRect();
           return {
             grupper, restartSist: end === document.querySelector('#more-menu').lastElementChild, linje: getComputedStyle(end).borderTopWidth,
             glapp: Math.round(sr.top - last.bottom), restartText: restart.textContent.trim(), restartTitle: restart.getAttribute('title'),
@@ -25038,7 +25034,7 @@ async function run(browser, vp) {
         pics.appendChild(pic);
         const px = e => parseFloat(getComputedStyle(e).fontSize);
         const ut = {
-          '.action-label': [...document.querySelectorAll('.action-label')].map(px),
+          '.menu-label': [...document.querySelectorAll('.menu-label')].map(px),
           '.segment-note': [...document.querySelectorAll('.segment-note')].map(px),
           '.count': [...document.querySelectorAll('.chip-btn .count')].map(px),
           '.ff-kind': [px(document.getElementById('ff-kind'))],
@@ -29162,6 +29158,7 @@ const LAUNCH = {
   webkit: {},
 };
 const browser = await browserType.launch({ ...LAUNCH[BROWSER], headless: process.env.HEADLESS !== '0' });
+await installeraMenyklick(browser);
 let failed = 0;
 try {
   for (const vp of VIEWPORTS) {

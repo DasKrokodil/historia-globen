@@ -14,3 +14,26 @@ export async function oppnaMenyval(page, sel) {
 export async function menyOppen(page) {
   return page.evaluate(() => document.querySelector('.top-actions')?.classList.contains('more-open') ?? false);
 }
+
+const FLYTTADE = /^#btn-(layers|themes|focus|flat|globe|discovery|compare|help|intro|teacher|about|sources|settings|quote|share|feedback|restart|privacy)$/;
+
+/**
+ * Knapparna som låg i toppraden och i Mer ligger nu i Meny (#4261). Ett tryck på en av dem via page.click eller locator.click öppnar först menyn och fäller ut
+ * gruppen, som en besökare gör, om knappen inte redan syns. Det håller proven om vad knapparna gör oförändrade; vägen dit prövas av kontrollen för menyn.
+ */
+export async function installeraMenyklick(browser) {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const P = Object.getPrototypeOf(page), Lc = Object.getPrototypeOf(page.locator('body'));
+  const pageClick = P.click, locClick = Lc.click;
+  P.click = async function (sel, ...rest) {
+    if (typeof sel === 'string' && FLYTTADE.test(sel)) await oppnaMenyval(this, sel).catch(() => {});
+    return pageClick.call(this, sel, ...rest);
+  };
+  Lc.click = async function (...rest) {
+    const m = /^locator\('(#btn-[a-z]+)'\)$/.exec(String(this));
+    if (m && FLYTTADE.test(m[1])) await oppnaMenyval(this.page(), m[1]).catch(() => {});
+    return locClick.apply(this, rest);
+  };
+  await ctx.close();
+}
