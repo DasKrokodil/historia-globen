@@ -321,10 +321,13 @@ async function newTestContext(browser, opts) {
   // #4239: räkna förfrågningar till andra domäner. En besökare som själv följer en länk till en annan sida (till exempel Ko-fi) räknas inte,
   // bara det som sidan hämtar: skript, stilmallar, typsnitt, bilder, fetch och inbäddade ramar.
   c.on('request', r => {
-    try { if (r.isNavigationRequest() && !r.frame().parentFrame()) return; } catch { /* service worker: ingen ram */ }
+    try { if (r.isNavigationRequest() && !r.frame().parentFrame()) return; } catch { if (r.isNavigationRequest()) return; /* en ny flik har ännu ingen ram; service worker: ingen ram */ }
     let u;
     try { u = new URL(r.url()); } catch { return; }
     if (!/^(https?|wss?):$/.test(u.protocol) || u.host === SIDANS_VARD || TILLATNA_EXTERNA.includes(u.hostname)) return;
+    // En flik som besökaren öppnat mot en annan sida (Ko-fi-länken har target="_blank") hämtar sina egna skript och typsnitt: de hör inte till
+    // vår sida (#4368). Bara förfrågningar från sidor vars huvudram ligger på vår värd (eller ännu är tom) räknas.
+    try { const topp = new URL(r.frame().page().mainFrame().url()); if (/^(https?):$/.test(topp.protocol) && topp.host !== SIDANS_VARD) return; } catch { /* ingen ram eller tom adress: räkna som förut */ }
     EXTERNA_ANROP.push(`${u.hostname} (${r.resourceType()}: ${u.pathname.slice(0, 60)})`);
   });
   // WebKits ofarliga "ResizeObserver loop completed …" når aldrig en kontrolls sidfelslyssnare, vilken sida kontrollen än öppnar (#3600)
