@@ -20503,8 +20503,8 @@ async function run(browser, vp) {
     if (await page.evaluate(() => document.activeElement?.id) !== 'src-status') throw new Error('statusfiltret nås inte med Tab från sökrutan');
     // Listan ritas i omgångar (#3529): antalet rader i listan är "av N" i raden Listan visar …, inte antalet ritade rader
     const rowTotal = async () => {
-      const m = /Listan visar (\d+) av (\d+) rader/.exec(await page.textContent('.src-hits'));
-      return m ? Number(m[2]) : await page.locator('.src-list tbody tr').count();
+      const m = /Listan visar ([\d\s]+) av ([\d\s]+) rader/.exec(await page.textContent('.src-hits'));
+      return m ? Number(m[2].replace(/\D/g, '')) : await page.locator('.src-list tbody tr').count();
     };
     const before = await rowTotal();
     await page.selectOption('#src-status', 'two');
@@ -20549,7 +20549,7 @@ async function run(browser, vp) {
         return {
           FIRST_ROWS, rows: root.querySelectorAll('.src-list tbody tr').length, nodes: root.querySelectorAll('*').length,
           chars: root.innerText.replace(/\s+/g, ' ').trim().length, moreShown: !more.hidden,
-          status: more.querySelector('.src-more-status').textContent, label: more.querySelector('.src-more-btn').textContent,
+          status: more.querySelector('.src-more-status')?.textContent ?? null, label: more.querySelector('.src-more-btn').textContent,
           live: root.querySelector('.src-hits').getAttribute('aria-live'), hits: root.querySelector('.src-hits').textContent,
           wide: document.documentElement.scrollWidth > document.documentElement.clientWidth || body.scrollWidth > body.clientWidth + 1,
         };
@@ -20561,11 +20561,12 @@ async function run(browser, vp) {
       if (first.chars > 4000) throw new Error(`första vyn har ${first.chars} synliga tecken (högst 4 000)`);
       if (first.wide) throw new Error('första vyn har horisontell scroll');
       if (first.live !== 'polite') throw new Error('träffraden är ingen aria-live-yta, så Visa fler läses inte upp');
-      const m = /^Listan visar (\d+) av (\d+) rader\.$/.exec(first.status);
-      if (!m || Number(m[1]) !== first.rows) throw new Error(`raden under listan säger inte hur många rader som visas: "${first.status}"`);
-      const total = Number(m[2]);
+      // #4340: antalet står en gång (raden över listan, aria-live) och med tusentalsavstånd; raden under listan har bara knappen
+      const m = /^Listan visar (\d+) av (\d{1,3}(?:[\s\u00a0\u202f]\d{3})+) rader\.$/.exec(first.hits);
+      if (!m || Number(m[1]) !== first.rows) throw new Error(`raden över listan säger inte hur många rader som visas, med tusentalsavstånd: "${first.hits}"`);
+      const total = Number(m[2].replace(/\D/g, ''));
       if (total < 5000) throw new Error(`registret har bara ${total} rader, så provet mäter inget`);
-      if (first.hits !== first.status) throw new Error(`träffraden (aria-live) ska visa samma antal rader som under listan: "${first.hits}"`);
+      if (first.status !== null) throw new Error(`antalet rader står två gånger: "${first.hits}" och "${first.status}"`);
       const step = Number((/^Visa (\d+) rader till$/.exec(first.label.trim()) ?? [])[1]);
       if (!step) throw new Error(`knappen ska ange antalet nya rader: "${first.label}"`);
       // 2. Tangentbord: Enter på Visa fler ritar exakt så många rader som knappen lovar och flyttar fokus till den första nya raden
@@ -20578,7 +20579,7 @@ async function run(browser, vp) {
         return { inRow: !!a && row.contains(a), isRow: a === row, tag: a?.tagName };
       }, first.rows);
       if (!focus.inRow) throw new Error(`fokus hamnade inte på den första nya raden efter Visa fler: ${JSON.stringify(focus)}`);
-      if (!(await page.locator('#sources-body .src-hits').textContent()).includes(`Listan visar ${afterOne.rows} av ${total} rader`)) throw new Error('träffraden uppdaterades inte efter Visa fler');
+      if (!(await page.locator('#sources-body .src-hits').textContent()).replace(/[\s\u00a0\u202f]/g, '').includes(`Listanvisar${afterOne.rows}av${total}rader`)) throw new Error('träffraden uppdaterades inte efter Visa fler');
       // 3. Allt går att nå: tryck Visa fler tills knappen försvinner (varje tryck ger fler rader och behåller fokus i listan)
       const presses = await visaAllaKallor(page);
       const all = await measure();

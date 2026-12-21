@@ -2442,7 +2442,6 @@ html.calm .year-tip { animation: none; }
 /* Registret i omgångar (#3529): raden under listan med hur många rader som visas och knappen Visa fler */
 .src-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 4px; }
 .src-more[hidden] { display: none; }
-.sheet-body .src-more-status { margin: 0; font: 500 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .src-more-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .used-by mark { background: color-mix(in srgb, var(--brass) 30%, transparent); color: var(--parchment); border-radius: 2px; }
 details.used-by summary { cursor: pointer; }
@@ -5426,7 +5425,7 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 }
 
 /* Brödtext i panelerna i Instrument Sans (T-12). Årtal, siffror och metadata (.meta, .theme-pick-sub, Lektion · årskurs) står kvar i IBM Plex Mono. */
-.layer-note, .focus-note, .focus-moved, .src-hits, .src-more-status, .help-teacher { font-family: var(--f-body); font-size: var(--fs-2); line-height: 1.45; }
+.layer-note, .focus-note, .focus-moved, .src-hits, .help-teacher { font-family: var(--f-body); font-size: var(--fs-2); line-height: 1.45; }
 .layer-note.pad, .layer-note[class~="pad"] { padding-left: 10px; padding-right: 10px; }
 
 /* Tre knapptyper (GD-11). Primär: den enda åtgärden som för framåt, fylld i mässing (nu en stil i stället för fem). Sekundär: ett val bredvid andra, ramad med
