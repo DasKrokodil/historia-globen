@@ -390,6 +390,8 @@ För temat Miljöhistoria (#2658) är de nya händelserna kontrollerade mot enge
 
 Temats första globala händelse (#3386), att 2024 blev det första kalenderåret över 1,5 °C, är kontrollerad mot [Copernicus Climate Change Service: Global Climate Highlights 2024](https://climate.copernicus.eu/global-climate-highlights-2024) (C3S/ECMWF; villkoren tillåter återgivning med källangivelse) och WMO:s [pressmeddelande 10 januari 2025](https://wmo.int/media/press-release/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level) och [State of the Global Climate 2024](https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024) (© WMO). Alla tre är länkade faktakällor; ingen text eller data är kopierad, och händelsetexten är projektets egen.
 
+För zulufolkets, romernas, khoikhoi- och San-folkens egen historia utanför krig och förföljelse (#4304) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per post). Mail & Guardian och Nature (återgiven i Scientific American) om San-folkets etiska kod 2017, och Archaeology Magazine och University of the Witwatersrands pressmeddelande på EurekAlert om dateringen av hällmålningar i Botswana, används bara som länkade källor för årtal, plats och påståenden; ingen text är kopierad, och händelsetexterna är projektets egna.
+
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
 - **Koden** är licensierad under [GNU GPL v3.0](LICENSE). Du får använda, ändra och sprida den, men det du sprider vidare måste också vara öppet under GPL.
