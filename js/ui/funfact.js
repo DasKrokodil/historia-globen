@@ -4,7 +4,7 @@
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
 import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
-import { funfactTiming, gapFigure, rulerLayout, arcLit } from '../samtidighet.js';
+import { funfactTiming, gapFigure, distanceFigure, rulerLayout, arcLit } from '../samtidighet.js';
 import { compare } from '../perspektiv.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
@@ -472,7 +472,10 @@ export class FunFacts {
     const gap = gapFigure(f, this.byId);
     const num = gap ? gap.years.toLocaleString(LANG) : '';
     const figure = gap ? `<p class="ff-gap"><span class="ff-gap-approx">${gap.approx ? esc(ui('ff.gap.approx')) : ''}</span> <b class="ff-gap-n">${esc(num)}</b> <span class="ff-gap-unit">${esc(pluralUi('ff.gap.unit', gap.years))}</span></p>` : '';
-    return `<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>${figure}`;
+    // Avståndet mellan platserna (#4263): bara när regeln i js/samtidighet.js tillåter det. Platstexten visas inte här.
+    const dist = distanceFigure(f, this.byId);
+    const distance = dist ? `<p class="ff-distance">${esc(ui('ff.distance', { n: dist.km.toLocaleString(LANG) }))}</p>` : '';
+    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>${figure}`;
   }
 
   /** Flyttar årstråden i dubbelspåret när året ändras utan att kortet byts. */

@@ -1090,6 +1090,7 @@
     "año de diferencia",
     "años de diferencia"
   ],
+  "ff.distance": "unos {n} km entre los lugares",
   "ff.ruler.label": "Línea de tiempo: cuándo ocurrieron los hechos",
   "ff.sheet.closed": "cerrada",
   "ff.sheet.half": "medio abierta",

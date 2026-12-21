@@ -3797,7 +3797,7 @@ async function run(browser, vp) {
           ruler: ev.classList.contains('ff-ruler'), rows: rows.length, arcs: ff.dataset.arcs,
           spans: rows.map(r => box(r.querySelector('.ff-span'))), bars: rows.map(r => box(r.querySelector('.ff-row-bar'))), ruleBox: box(ev.querySelector('.ff-ruler-rows')),
           overlap: box(ev.querySelector('.ff-overlap')), now: box(ev.querySelector('.ff-now')), nowPct: parseFloat(ev.querySelector('.ff-now')?.style.left), nowLabel: ev.querySelector('.ff-now-label')?.textContent.trim(),
-          gap: ev.querySelector('.ff-gap')?.textContent.replace(/\s+/g, ' ').trim() ?? null, card: box(ff), scroll: document.documentElement.scrollWidth > innerWidth,
+          dist: ev.querySelector('.ff-distance')?.textContent.replace(/\s+/g, ' ').trim() ?? null, gap: ev.querySelector('.ff-gap')?.textContent.replace(/\s+/g, ' ').trim() ?? null, card: box(ff), scroll: document.documentElement.scrollWidth > innerWidth,
           titles: rows.map(r => r.querySelector('.ff-row-title').textContent.trim()), row0: box(rows[0]),
         };
       });
@@ -3807,6 +3807,7 @@ async function run(browser, vp) {
       let r = await read();
       if (!r.ruler || r.rows !== 2) throw new Error(`dubbelspåret saknas på mammut-pyramid: ${JSON.stringify({ ruler: r.ruler, rows: r.rows })}`);
       if (!r.overlap || r.overlap.w < 2) throw new Error('det gemensamma överlappet syns inte');
+      if (r.dist !== 'cirka 8 500 km mellan platserna') throw new Error(`avståndet mellan platserna (#4263) ska vara "cirka 8 500 km mellan platserna": ${JSON.stringify(r.dist)}`);
       if (r.gap) throw new Error(`"samtidigt" ska inte få en stor siffra: "${r.gap}"`);
       if (r.arcs !== '1') throw new Error(`bågen ska lysa när båda pågår (-2599) men lyser ${r.arcs}`);
       for (const [i, s] of r.spans.entries()) {

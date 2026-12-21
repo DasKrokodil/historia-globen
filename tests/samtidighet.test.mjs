@@ -110,3 +110,42 @@ test('spårets skala går från första start till sista slut och står still n�
   assert.equal(rulerLayout([ev('a', 1900), ev('b', 1950)], 1925).overlap, null, 'inget överlapp ritas när händelserna inte pågår samtidigt');
   assert.equal(rulerLayout([ev('a', 1900), ev('b', 1900)], 1900).now, 50, 'ett enda år ger inte division med noll');
 });
+
+// ---------- Avståndet mellan platserna (#4263) ----------
+import { haversineKm, hasExactPoint, distanceFigure } from '../js/samtidighet.js';
+const pt = (id, lon, lat, over = {}) => ({ id, start: 0, end: 0, location: { type: 'Point', coordinates: [lon, lat] }, ...over });
+const km = (a, b) => distanceFigure({ events: [a.id, b.id] }, { [a.id]: a, [b.id]: b });
+
+test('avståndet räknas med haversine ur gradtal och visas bara för två exakta punkter', () => {
+  const a = pt('a', 0, 0), b = pt('b', 10, 0);
+  assert.ok(Math.abs(haversineKm(a.location.coordinates, b.location.coordinates) - 1111.95) < 0.1, '10 grader längs ekvatorn med radien 6 371 km');
+  assert.equal(haversineKm([179, 0], [-179, 0]) < 223, true, 'datumgränsen klaras');
+  assert.deepEqual(km(a, b), { km: 1100 });
+  for (const over of [{ locationPrecision: 'region' }, { locationPrecision: 'country' }, { scope: 'wide' }, { scope: 'place' }, { scope: 'global' }, { kind: 'war' }]) {
+    assert.equal(hasExactPoint(pt('x', 0, 0, over)), false, JSON.stringify(over));
+    assert.equal(km(a, pt('b', 10, 0, over)), null, `område eller krig: ${JSON.stringify(over)}`);
+  }
+  assert.equal(km(a, { id: 'b', location: { type: 'Polygon', coordinates: [] } }), null, 'område (Polygon)');
+  assert.equal(km(a, { id: 'b' }), null, 'saknar plats');
+});
+
+test('avståndet kräver exakt två händelser och minst 100 km, och avrundas till hela hundratal', () => {
+  const a = pt('a', 0, 0), c = pt('c', 20, 0);
+  assert.equal(distanceFigure({ events: ['a'] }, { a }), null);
+  assert.equal(distanceFigure({ events: ['a', 'a', 'c'] }, { a, c }), null, 'tre händelser: inget avstånd');
+  assert.equal(km(a, pt('n', 0.5, 0)), null, 'cirka 56 km: under 100 km');
+  assert.equal(km(a, pt('n', 0.89, 0)), null, 'cirka 99 km: under 100 km');
+  assert.equal(km(a, pt('n', 0.9, 0))?.km, 100, 'cirka 100 km är med');
+  assert.equal(km(a, pt('n', 0.99, 0))?.km, 100, 'avrundas till hundratal');
+  assert.equal(km(a, c).km, 2200, '2 224 km blir 2 200');
+});
+
+test('de tre exemplen ur historikerns kommentar, räknade ur datan', () => {
+  const byId = {}, all = {};
+  const src = json('data/events.json');
+  const list = Array.isArray(src) ? src : (src.events ?? []);
+  for (const e of list) all[e.id] = e;
+  for (const f of json('data/funfacts.json').funfacts ?? json('data/funfacts.json')) byId[f.id] = f;
+  const want = { 'mammut-pyramid': 8500, 'konfucius-sokrates': 7900, 'www-berlinmuren': 900 };
+  for (const [id, km_] of Object.entries(want)) assert.equal(distanceFigure(byId[id], all)?.km, km_, id);
+});
