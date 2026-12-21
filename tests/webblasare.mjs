@@ -7540,6 +7540,128 @@ async function run(browser, vp) {
     return `ingen klippt bildtextrad med "…" och märkningen synlig (${seen.join(', ')} rader)`;
   });
 
+  // #4343: samma sak för vanliga historiska bilder (foton, målningar). Ett urval med Thermopyle och Plataiai mäts i faktarutan på alla språk, därefter
+  // varje bildtext i data (bilden byts mot en tom bild, så att bara raden mäts). Ingen rad klipps med "…" eller i sidled, raden är en oförändrad början av
+  // bildtexten, hela texten står kvar under "Om bilden och källan" och raden tar högst tre rader på dator och fyra på mobil.
+  await check('faktarutan: ingen vanlig historisk bild har en klippt bildtextrad, Thermopyle och Plataiai, alla språk (#4343)', async () => {
+    const narrow = (vp.width ?? 1400) <= 760;
+    const maxRows = narrow ? 4 : 3;
+    const seen = [];
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const lp = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        const openCard = async (year, id) => {
+          if (await lp.isVisible('#detail [data-close]')) {
+            await lp.click('#detail [data-close]');
+            await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+          }
+          await lp.goto(`${BASE}?ny=1571&lang=${lang}#y=${year}`);
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
+          await lp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+          const ev = await panelEvent(lp, { id });
+          await ev.waitFor({ state: 'visible', timeout: T.step });
+          await ev.click();
+          await lp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
+          if (narrow && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+            await lp.click('#detail .sheet-handle');
+            await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+          }
+          await lp.waitForSelector('#detail .detail-fig figcaption', { state: 'visible', timeout: T.step });
+        };
+        const measure = el => {
+          const text = el.querySelector('.fig-caption-text');
+          const lh = parseFloat(getComputedStyle(el).lineHeight);
+          return { text: el.textContent.replace(/\s+/g, ' ').trim(), head: text.textContent.replace(/\s+/g, ' ').trim(), rows: Math.round(el.getBoundingClientRect().height / lh), clipped: el.scrollWidth > el.clientWidth + 1 || text.scrollWidth > text.clientWidth + 1 };
+        };
+        const full = id => lp.evaluate(async id => {
+          const events = await fetch('data/events.json').then(r => r.json());
+          return events.events.find(e => e.id === id).image.caption[document.documentElement.lang];
+        }, id);
+        const check1 = (id, row, caption) => {
+          if (row.head.endsWith('…')) throw new Error(`${lang}: bildtextraden för ${id} är klippt med "…": ${row.text}`); // ett "…" inne i bildtexten (titeln "Azul…") är originalets
+          if (row.clipped) throw new Error(`${lang}: bildtextraden för ${id} är klippt i sidled: ${row.text}`);
+          if (!caption.replace(/\s+/g, ' ').trim().startsWith(row.head)) throw new Error(`${lang}: bildtextraden för ${id} är omskriven: ${row.text}`);
+        };
+        // Thermopyle och Plataiai är delhändelser i Perserkrigen och saknas som egna rader i panelen: kortet öppnas för en annan händelse (Hijra) och bildrutan
+        // byts mot den som figure() ritar för dem, med en riktig bild. Raden mäts, och hela bildtexten ska stå under "Om bilden och källan".
+        await openCard(622, 'hijra');
+        for (const id of ['slaget-vid-thermopyle', 'slaget-vid-plataiai']) {
+          await lp.evaluate(async id => {
+            const { figure } = await import('/js/ui/panel.js');
+            const [events, sources] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/sources.json').then(r => r.json())]);
+            const srcById = Object.fromEntries((sources.sources ?? sources).map(s => [s.id, s]));
+            const holder = document.createElement('template');
+            holder.innerHTML = figure(events.events.find(e => e.id === id), srcById);
+            document.querySelector('#detail .detail-fig').replaceWith(holder.content.firstElementChild);
+          }, id);
+          const row = await lp.locator('#detail .detail-fig > figcaption > .fig-caption').evaluate(measure);
+          const caption = await full(id);
+          check1(id, row, caption);
+          if (row.rows > maxRows) throw new Error(`${lang}: bildtextraden för ${id} tar ${row.rows} rader (högst ${maxRows}): ${row.text}`);
+          const about = lp.locator('#detail details.detail-image-about');
+          if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Om bilden och källan är öppen från början`);
+          await about.locator(':scope > summary').click();
+          const shown = (await lp.locator('#detail .fig-caption-full').textContent()).replace(/\s+/g, ' ').trim();
+          if (shown !== caption.replace(/\s+/g, ' ').trim()) throw new Error(`${lang}: hela bildtexten under "Om bilden och källan" saknas eller är ändrad för ${id}: ${shown}`);
+        }
+        // Varje bildtext i data på språket, ritad av figure() i samma kort
+        const result = await lp.evaluate(async () => {
+          const { figure } = await import('/js/ui/panel.js');
+          const [events, sources] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/sources.json').then(r => r.json())]);
+          const srcById = Object.fromEntries((sources.sources ?? sources).map(s => [s.id, s]));
+          const lang = document.documentElement.lang;
+          const blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+          const out = [];
+          for (const e of events.events) {
+            const img = e.image;
+            if (!img?.caption?.[lang]) continue;
+            const holder = document.createElement('template');
+            holder.innerHTML = figure(e, srcById).replace(/(<img src=")[^"]*"/, `$1${blank}"`);
+            const fig = holder.content.firstElementChild;
+            const marked = img.kind === 'illustration' || /rekonstruktion|reconstruction|reconstrucci[oó]n|reconstitution/i.test(img.caption[lang]);
+            const head = fig.querySelector('.fig-caption-text').textContent.replace(/\s+/g, ' ').trim();
+            const text = fig.querySelector('.fig-caption').textContent.replace(/\s+/g, ' ').trim();
+            const row = { id: e.id, marked, caption: img.caption[lang], text, head, rows: 0, clipped: false };
+            row.fig = fig;
+            out.push(row);
+          }
+          // Alla bildrutor läggs in i kortet på en gång och mäts i en enda omflödning (en i taget tar över en minut per språk), därefter tas de bort
+          const host = document.querySelector('#detail .detail-fig').parentElement;
+          for (const row of out) host.append(row.fig);
+          for (const row of out) {
+            const el = row.fig.querySelector('.fig-caption');
+            const span = el.querySelector('.fig-caption-text');
+            const lh = parseFloat(getComputedStyle(el).lineHeight);
+            row.rows = Math.round(el.getBoundingClientRect().height / lh);
+            row.clipped = el.scrollWidth > el.clientWidth + 1 || span.scrollWidth > span.clientWidth + 1;
+          }
+          for (const row of out) { row.fig.remove(); delete row.fig; }
+          return out;
+        });
+        if (result.length < 1400) throw new Error(`${lang}: bara ${result.length} bildtexter hittades`);
+        const rowsSeen = {};
+        for (const row of result) {
+          check1(row.id, row, row.caption);
+          rowsSeen[row.rows] = (rowsSeen[row.rows] ?? 0) + 1;
+        }
+        // Märkta rader (illustration, rekonstruktion) får ta fyra rader även på dator (kontrollen ovan, #4343); vanliga bilder högst tre på dator och fyra på mobil
+        const tooTall = result.filter(r => r.rows > (r.marked ? 4 : maxRows));
+        if (tooTall.length) throw new Error(`${lang}: ${tooTall.length} bildtextrader tar för många rader, till exempel ${tooTall[0].id} (${tooTall[0].rows}): ${tooTall[0].text}`);
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}: faktarutan ger horisontell scroll`);
+        seen.push(`${lang} ${result.length} bildtexter, rader: ${Object.entries(rowsSeen).map(([r, n]) => `${n}×${r}`).join(' ')}`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return `ingen klippt bildtextrad, högst ${maxRows} rader (${seen.join('; ')})`;
+  });
+
   // #2661: uppläsningen startar bara på knapptryck, använder en röst för sidans språk och saknar knapp utan röst.
   await check('faktarutan: röstuppläsning följer valt språk och går att stoppa (#2661)', async () => {
     const lp = await context.newPage();
