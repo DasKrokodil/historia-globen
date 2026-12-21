@@ -145,6 +145,8 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 // Listan omfattar även gemensamma ord; att de råkar stavas lika är inget översättningsfel.
 const identicalUiExceptions = {
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
+  'duk.tipStepKeys': ['en'], // Tangentnamnen PageDown och PageUp är engelska på tangentbordet (#4364); de andra språken har egna tangentnamn.
+  'duk.tipEscKeys': ['en', 'de', 'es'], // Tangenten heter Esc på tangentbordet (franskt tangentbord: Échap) (#4364).
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
