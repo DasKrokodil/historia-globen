@@ -20,7 +20,7 @@ Exempel: Lämna förslag, sedan Hoppa till år (eller Lager, Teman): Escape stä
 ### 2. Förslagsformuläret är modalt (S-02)
 
 - Registret får `register(…, { modal: true })`, `modalOpen()`, `sync()` och `onStateChange({ dialog, modal })`. Registret rör ingen DOM; `js/main.js` sätter klasserna `dialog-open` (någon dialog är öppen) och `dialog-modal` (en modal yta är öppen) på `#app`.
-- Medan formuläret är öppet är **toppraden** (`.top-actions`: Samtidigt, Händelser, Meny, Mer, språk; och `.year-readout`: årtalet som öppnar Hoppa till år) `inert`: den går inte att trycka på eller nå med tangentbordet, och den läses inte upp av skärmläsare. Toppradens utseende och struktur är oförändrade; bara attributet sätts och tas bort.
+- Medan formuläret är öppet är **toppraden** (`.top-actions`: Samtidigt, Händelser, Turer, Meny och språk; och `.year-readout`: årtalet som öppnar Hoppa till år) `inert`: den går inte att trycka på eller nå med tangentbordet, och den läses inte upp av skärmläsare. Toppradens utseende och struktur är oförändrade; bara attributet sätts och tas bort.
 - Samtidigt-panelen öppnas inte bakom formuläret: `Panel.setOpen(true)` gör ingenting medan en modal yta är öppen (`panel.blocked`).
 - Formuläret har `aria-modal="true"`, och Tab stannar i formuläret (från sista kontrollen till första, och från fokus utanför in i formuläret), som i Hjälp-korten för lärare och Inställningar (#1713).
 - Det modala läget släpps **innan** fokus går tillbaka till knappen: `Feedback.close()` anropar `surfaces.sync()` direkt (`onToggle`), och Escape gör det i registret, eftersom en `inert` knapp inte tar emot fokus.
@@ -35,8 +35,8 @@ Exempel: Lämna förslag, sedan Hoppa till år (eller Lager, Teman): Escape stä
 ### 4. Fokus går in i dialogen och tillbaka (S-10)
 
 - `surfaces.watch()` flyttar fokus till första synliga kontrollen i en nyöppnad dialog (som regel Stäng) om dialogens egen kod inte redan har flyttat det dit.
-- En dialog som stängs av att en annan öppnas (`close(false)`) lägger **inte** tillbaka fokus. Förslagsformuläret (`Feedback.close(refocus)`) och Källor (`SourcesDialog.hide(refocus)`) ignorerade förut det och stal fokus tillbaka till knappen i Mer, så att fokus stod kvar på Mer i stället för i Hjälp.
-- Vid Escape och Stäng går fokus tillbaka till knappen som öppnade dialogen, eller till Mer eller Meny när knappen ligger i en stängd meny (oförändrat).
+- En dialog som stängs av att en annan öppnas (`close(false)`) lägger **inte** tillbaka fokus. Förslagsformuläret (`Feedback.close(refocus)`) och Källor (`SourcesDialog.hide(refocus)`) ignorerade förut det och stal fokus tillbaka till knappen i Meny, så att fokus stod kvar på Meny i stället för i Hjälp.
+- Vid Escape och Stäng går fokus tillbaka till knappen som öppnade dialogen, eller till Meny när knappen ligger i en stängd meny (oförändrat, #4261).
 
 ## Varför
 
@@ -45,7 +45,7 @@ Granskningen (#4334) hittade fyra buggar som alla rör samma register: Escape st
 ## Prov
 
 - `tests/surfaces.test.mjs`: Escape stänger den senast öppnade över grupperna (årshopp före formulär, meny före dialog, dialog efter popover), en bekräftelse har företräde, lika `openedAt` ger gruppernas gamla ordning, `modalOpen`, `sync` och `onStateChange`, och att det modala läget släpps före fokus. Provet "Escape stänger det senast öppnade i den första gruppen som har något öppet" angav den gamla ordningen för ytor som öppnats i ordningen dialog, popover, jakt; det är omskrivet till den nya regeln (lika `openedAt` ger fortfarande den gamla ordningen, och ordningen vid olika tid har egna prov). Ingen kontroll är borttagen.
-- Webbläsarkontrollen "stängregistret: dialoger och fokus …" (`tests/webblasare.mjs`, dator 1280 px och mobil 400 px): Escape (årshopp och Lager öppnade med skript medan formuläret är öppet), toppraden `inert` och riktiga tryck på Samtidigt, årtalet och Meny/Mer öppnar inget, Tab stannar, släpps vid Escape, Stäng och Avbryt med fokus tillbaka i toppraden, lagernamnen (varje dialog över Följ-fältet, turkortet, banden, beskedet och panelen, under knapparna), Följ-fältet dolt i smal skärm och ritas inte över Hjälp, fokus in i Hjälp, Inställningar och formuläret, och Hjälp efter formuläret får fokus.
+- Webbläsarkontrollen "stängregistret: dialoger och fokus …" (`tests/webblasare.mjs`, dator 1280 px och mobil 400 px): Escape (årshopp och Lager öppnade med skript medan formuläret är öppet), toppraden `inert` och riktiga tryck på Samtidigt, årtalet och Meny öppnar inget, Tab stannar, släpps vid Escape, Stäng och Avbryt med fokus tillbaka i toppraden, lagernamnen (varje dialog över Följ-fältet, turkortet, banden, beskedet och panelen, under knapparna), Följ-fältet dolt i smal skärm och ritas inte över Hjälp, fokus in i Hjälp, Inställningar och formuläret, och Hjälp efter formuläret får fokus.
 
 ## Berör
 `js/surfaces.js`, `js/main.js`, `js/ui/feedback.js`, `js/ui/sources.js`, `js/ui/panel.js`, `css/style.css`, `index.html` (`aria-modal` på formuläret), `docs/arkitektur.md`, `tests/surfaces.test.mjs`, `tests/webblasare.mjs`; #4336, #4334, #1323, #3495, #3518, #4209, #4210.
