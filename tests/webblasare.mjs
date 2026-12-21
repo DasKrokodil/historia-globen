@@ -10570,6 +10570,9 @@ async function run(browser, vp) {
         await tp.waitForSelector('#jump-input', { state: 'visible', timeout: T.step });
         await tp.fill('#jump-input', String(year));
         await tp.locator('#jump-pop').evaluate(form => form.requestSubmit());
+        // På smal skärm stänger Hoppa till år platskortet (en ruta åt gången, RUTREGEL #4354); platsen följs kvar och Om platsen öppnar kortet igen
+        if (narrow && await tp.isHidden('#detail')) await tp.click('#focus-facts');
+        await tp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
       };
       await jump(want.first - 300);
       await tp.waitForFunction(() => !document.querySelector('#detail [data-place-state]').hidden, null, { timeout: T.step });
