@@ -11,6 +11,9 @@
   "data/routes/cook.json", "data/routes/ibn-battuta.json",
   "data/routes/slavhandeln.json",
   "data/routes/transport.json",
-  "data/routes/mat.json"
+  "data/routes/mat.json",
+  "data/routes/sahara.json",
+  "data/routes/qhapaq-nan.json",
+  "data/routes/stillahavet.json"
  ]
 }
