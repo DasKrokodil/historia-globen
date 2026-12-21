@@ -358,6 +358,16 @@
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
       <div class="layer-subheading" data-i18n="humor.heading">Visning</div>
       <label class="layer-row"><input type="checkbox" data-humor> <span data-i18n="humor.label">Humorläge</span> <span class="layer-note" data-humor-note data-i18n="humor.note">Visa tydligt märkt satir bredvid faktatexten.</span></label>
+      <div class="layer-subheading" data-i18n="forget.heading">Sparat i webbläsaren</div>
+      <p class="layer-note forget-note" data-i18n="forget.note">Dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, sparas bara i den här webbläsaren. Inget skickas till någon server.</p>
+      <div class="forget-row"><button id="settings-forget" class="chip-btn" type="button" aria-expanded="false" aria-controls="settings-forget-confirm" data-i18n="forget.button">Glöm mina inställningar</button></div>
+      <div id="settings-forget-confirm" class="forget-confirm" role="group" aria-labelledby="settings-forget-text" hidden>
+        <p id="settings-forget-text" class="forget-text" data-i18n="forget.confirm">Glömma allt som sidan har sparat i den här webbläsaren? Sidan laddas om och börjar om med grundinställningarna.</p>
+        <div class="forget-actions">
+          <button id="settings-forget-no" class="chip-btn" type="button" data-i18n="forget.no">Avbryt</button>
+          <button id="settings-forget-yes" class="chip-btn" type="button" data-i18n="forget.yes">Ja, glöm allt</button>
+        </div>
+      </div>
     </div>
     <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
@@ -380,6 +390,10 @@
       <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
       <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
       <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i Hjälp. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="about-saved-h">
+      <h3 id="about-saved-h" class="teacher-h" data-i18n="about.saved.title">Sparade val</h3>
+      <p class="teacher-text" data-i18n="about.saved.text">Sidan sparar dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, bara i din egen webbläsare. Inget skickas till oss. Under Inställningar finns knappen Glöm mina inställningar som tar bort allt som sparats. Den är bra på en dator som flera delar.</p>
     </section>
     <p class="teacher-text about-links">
       <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
