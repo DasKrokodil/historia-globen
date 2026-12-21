@@ -6379,6 +6379,29 @@ async function run(browser, vp) {
     }
   });
 
+  // #4246: lektionen Andra världskriget hämtade 274 rikesfiler (±100 år i förhämtningen); nu högst 240 i hela flödet (sidan öppnas vid år 1325, där cirka 75 filer hämtas först, och 156 för lektionen; med ±100 år var det 391)
+  await check('lektionen Andra världskriget hämtar högst 240 rikesfiler (förut 391) och Nazityskland kommer med (#4246)', async () => {
+    const lp = await context.newPage();
+    const files = new Set();
+    lp.on('request', r => { const m = /\/data\/empires\/(?!index\.json)([^/?]+\.json)/.exec(r.url()); if (m) files.add(m[1]); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=4246#t=andra-varldskriget&m=lektion`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      await lp.waitForTimeout(3000);
+      if (files.size > 240) throw new Error(`${files.size} rikesfiler hämtades (högst 240)`);
+      if (files.size < 50 || !files.has('nazityskland.json')) throw new Error(`rikena som täcker 1939 saknas: ${files.size} filer, nazityskland ${files.has('nazityskland.json')}`);
+      return `${files.size} rikesfiler hämtades i lektionen (förut 391)`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1584: två riken som ligger fritt på kartan kan hamna tätt på klotet nära kanten; markörerna kontrolleras mot varandra i skärmpixlar
   await check('riksmärkena ligger inte över varandra på klotet vid år 1420 (#1584)', async () => {
     const lp = await context.newPage();
