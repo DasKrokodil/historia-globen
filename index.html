@@ -131,7 +131,7 @@
     <div class="duk-controls">
       <div class="duk-side">
         <button id="duk-exit" class="duk-btn duk-quiet" type="button" data-i18n="lesson.exit">Lämna lektionen</button>
-        <button id="duk-plain" class="duk-btn duk-quiet" type="button" data-i18n="duk.plain">Vanlig lektionsvy</button>
+        <button id="duk-plain" class="duk-btn duk-quiet" type="button" data-i18n="duk.plain">Tillbaka till lektionen</button>
         <button id="duk-qr" class="duk-btn duk-quiet" type="button" hidden data-i18n="qr.show">Visa QR-kod</button>
       </div>
       <p id="duk-count" class="duk-count" role="status" aria-live="polite"></p>
@@ -140,7 +140,11 @@
         <button id="duk-next" class="duk-btn duk-nav duk-primary" type="button"></button>
       </div>
     </div>
-    <p class="duk-keys" data-i18n="duk.keys">Byt steg med PageDown och PageUp, eller med pilarna. S visar ett möjligt svar. Esc frågar om du vill lämna lektionen.</p>
+    <!-- Två tangenttips, stora nog för en projektor (#4364): tangenterna som kbd, vad de gör som text -->
+    <p class="duk-keys">
+      <span class="duk-tip"><kbd data-i18n="duk.tipStepKeys">PageDown · PageUp</kbd> <span data-i18n="duk.tipStep">byter steg, och pilarna går också</span></span>
+      <span class="duk-tip"><kbd data-i18n="duk.tipEscKeys">Esc</kbd> <span data-i18n="duk.tipEsc">frågar om du vill lämna lektionen</span></span>
+    </p>
   </nav>
   <!-- Eleven bekräftar innan lektionen lämnas (#1572); läraren lämnar direkt. Samma plats och utseende som förklaringen nedan (js/ui/lesson.js) -->
   <section id="lesson-confirm" class="lesson-band lesson-notice" role="group" aria-labelledby="lesson-confirm-text" hidden>
