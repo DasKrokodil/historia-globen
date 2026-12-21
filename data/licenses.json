@@ -232,6 +232,7 @@
       "sourceIds": [
         "arenas-2020-philippines-mtdna",
         "beyer-2021-climatic-windows",
+        "borrell-2019-gava",
         "bradshaw-2021-sahul",
         "clarkson-2020-dhaba",
         "curnoe-2025-gua-dagang",
@@ -240,13 +241,17 @@
         "florin-2020-madjedbebe",
         "freidline-2023-tam-pa-ling",
         "fu-2025-harbin-mtdna",
+        "fuentes-2025-naledi-elife",
         "gandini-2025-sahul",
+        "gandini-2025-sahul-genomik",
         "hallett-2025-human-niche",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
         "jacobs-2025-denisova-chronology",
         "kaifu-2024-mata-menge",
+        "kennedy-2026-mustatil-khaybar",
         "louys-2022-lida-ajer",
+        "petrovic-2025-zvejnieki",
         "pmc-oleni-ostrov-paleodiet-2026",
         "politis-2016-arroyo-seco",
         "posth-2023-hunter-gatherers",
@@ -768,6 +773,7 @@
         "vallebueno-2023-majs-paredones",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
+        "weber-2022-willendorf",
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
@@ -1765,6 +1771,7 @@
         "wp-abd-al-latif-al-baghdadi",
         "wp-abdias-do-nascimento",
         "wp-abel-tasman",
+        "wp-abeokuta-womens-revolt",
         "wp-abisko-national-park",
         "wp-abolition-of-slavery-in-france",
         "wp-abolition-of-the-caliphate",
@@ -2634,6 +2641,7 @@
         "wp-chungju-1592",
         "wp-chunkey",
         "wp-church-of-christ-lds",
+        "wp-church-of-christ-scientist",
         "wp-church-of-st-panteleimon-gorno-nerezi",
         "wp-chuschi",
         "wp-chuuk-lagoon",
@@ -3444,8 +3452,10 @@
         "wp-flight-recorder",
         "wp-flims",
         "wp-flimsskredet",
+        "wp-flora-nwapa",
         "wp-florence",
         "wp-florence-cathedral",
+        "wp-florence-li-tim-oi",
         "wp-florentine-codex",
         "wp-florin",
         "wp-flower-war",
@@ -4328,6 +4338,7 @@
         "wp-judenplatz",
         "wp-june-deportation",
         "wp-juneteenth",
+        "wp-junko-tabei",
         "wp-jutland",
         "wp-kaahumanu",
         "wp-kaali-crater",
@@ -4726,6 +4737,7 @@
         "wp-laws-of-burgos",
         "wp-lazica",
         "wp-lazzarettos-of-dubrovnik",
+        "wp-lc-39b",
         "wp-le-chambon-sur-lignon",
         "wp-le-dynasty",
         "wp-leaning-tower-of-pisa",
@@ -4864,6 +4876,7 @@
         "wp-madura-western-australia",
         "wp-madurai",
         "wp-madurai-nayak-dynasty",
+        "wp-mae-jemison",
         "wp-magelang",
         "wp-magellan-expedition",
         "wp-magema-fuze",
@@ -4913,6 +4926,7 @@
         "wp-mansura-sindh",
         "wp-manx-language",
         "wp-maori-king-movement",
+        "wp-maori-land-march",
         "wp-maori-language-act-1987",
         "wp-mapungubwe",
         "wp-maragheh-observatory",
@@ -4947,9 +4961,11 @@
         "wp-martianus-capella",
         "wp-martin-fierro",
         "wp-marubi-national-museum-of-photography",
+        "wp-mary-baker-eddy",
         "wp-mary-wollstonecraft",
         "wp-mascapaicha",
         "wp-masovian-voivodeship",
+        "wp-masp",
         "wp-massachusetts-supreme-judicial-court",
         "wp-massalia",
         "wp-master-paul-of-levoca",
@@ -5092,6 +5108,7 @@
         "wp-mosque-cathedral-cordoba",
         "wp-mossel-bay",
         "wp-mosul",
+        "wp-mothers-plaza-de-mayo",
         "wp-moturiki",
         "wp-moundville",
         "wp-mount-aso",
@@ -5169,6 +5186,7 @@
         "wp-nabataeans",
         "wp-nabta-playa",
         "wp-nader-shahs-invasion-of-india",
+        "wp-nadia-comaneci",
         "wp-nag-hammadi",
         "wp-nag-hammadi-library",
         "wp-nagano-city",
@@ -6186,6 +6204,7 @@
         "wp-sintashta-culture",
         "wp-sir-alexander-mackenzie-provincial-park",
         "wp-sirhind",
+        "wp-sirimavo-bandaranaike",
         "wp-sissano-lagoon",
         "wp-sistine-chapel",
         "wp-sistine-chapel-ceiling",
@@ -6347,6 +6366,7 @@
         "wp-story-of-the-kelly-gang",
         "wp-stratford",
         "wp-sts-1",
+        "wp-sts-47",
         "wp-studio-misr",
         "wp-su-song",
         "wp-sudan",
@@ -7238,6 +7258,7 @@
         "wp-witwatersrand-gold-rush",
         "wp-wofla",
         "wp-wolfsburg",
+        "wp-womens-march-south-africa",
         "wp-womens-suffrage",
         "wp-womens-suffrage-austria",
         "wp-womens-suffrage-denmark",
@@ -7260,6 +7281,7 @@
         "wp-wright",
         "wp-wright-flyer",
         "wp-wright-patterson-afb",
+        "wp-wu-experiment",
         "wp-wu-state",
         "wp-wu-zetian",
         "wp-wuchang-uprising",
@@ -7373,7 +7395,8 @@
         "wp-zuiderzee",
         "wp-zulu-kingdom",
         "wp-zvejnieki-burial-ground",
-        "wp-zwentendorf-nuclear-power-plant"
+        "wp-zwentendorf-nuclear-power-plant",
+        "wpzh-li-tim-oi"
       ]
     },
     {
@@ -8067,6 +8090,7 @@
         "wd-q1337854",
         "wd-q133940540",
         "wd-q13469680",
+        "wd-q1347616",
         "wd-q1358798",
         "wd-q13605720",
         "wd-q1395011",
@@ -8175,6 +8199,7 @@
         "wd-q213638",
         "wd-q215",
         "wd-q215871",
+        "wd-q216862",
         "wd-q217",
         "wd-q218",
         "wd-q2184",
@@ -8321,6 +8346,7 @@
         "wd-q398",
         "wd-q399",
         "wd-q40",
+        "wd-q401",
         "wd-q403",
         "wd-q41",
         "wd-q4120399",
@@ -8359,6 +8385,7 @@
         "wd-q5288789",
         "wd-q5296214",
         "wd-q5324",
+        "wd-q53443604",
         "wd-q5465",
         "wd-q55",
         "wd-q55264655",
@@ -8946,6 +8973,12 @@
       ]
     },
     {
+      "license": "Författarmanus i PMC under Natures användarvillkor, ingen CC-licens: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "groucutt-2018-al-wusta"
+      ]
+    },
+    {
       "license": "Historiska museet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historiska-akermyra-paddeln",
@@ -8961,6 +8994,12 @@
         "historiska-rodockragravar",
         "historiska-stenalder",
         "historiska-timra"
+      ]
+    },
+    {
+      "license": "Ingen CC-licens angiven i Europe PMC: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "lazaridis-2014-europeiska-genom"
       ]
     },
     {
@@ -10077,6 +10116,8 @@
         "nf-skane",
         "nf-skane-historia",
         "nf-snapphanekrig",
+        "nist-2011-dc-historic-site",
+        "nist-fall-parity-reversal",
         "park-1799-travels",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
@@ -11749,6 +11790,13 @@
       ]
     },
     {
+      "license": "Stängd artikel, länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "henshilwood-2018-blombos",
+        "richter-2017-jebel-irhoud"
+      ]
+    },
+    {
       "license": "Stängd artikel, länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
         "bennett-2021-white-sands",
@@ -12141,6 +12189,12 @@
       "license": "© Riksantikvarieämbetet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-bjorketorp"
+      ]
+    },
+    {
+      "license": "© Royal Society, ingen CC-licens angiven: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "dee-2013-egypten-kronologi"
       ]
     },
     {
