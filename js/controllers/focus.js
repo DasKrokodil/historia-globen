@@ -63,6 +63,7 @@ export function createFocus(app) {
       const warning = (await loadThemes()).find(x => x.id === id)?.contentWarning;
       if (warning && app.contentWarning.needs(warning)) {
         app.contentWarning.ask(warning, {
+          kind: 'theme', // Välj ett annat tema (#4208)
           opener: opts.announce ?? document.activeElement,
           onContinue: () => { if (app.store.canEnter('fokus')) startFocusNow(key, opts); },
         });

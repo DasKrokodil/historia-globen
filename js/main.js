@@ -1067,6 +1067,8 @@ async function start() {
     store, snapshot: () => app.modeSnapshot(),
     openSources: ids => sources.open(() => ids, 'tour'), // "det här steget i turen" (#1860)
     fallbackFocus: () => $('track'),
+    refresh: () => app.refresh(), // Tillbaka till året före turen (#4208)
+    get address() { return app.address; },
   });
   app.tour = tour;
   // Lägeskontraktet (#893): så avslutas varje läge när ett annat läge som avslutar det börjar (MODE_RULES i js/state.js)
