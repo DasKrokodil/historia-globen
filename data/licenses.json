@@ -781,6 +781,12 @@
       ]
     },
     {
+      "license": "CC BY 4.0 (NZGOAL, enligt Ministry of Justice upphovsrättssida)",
+      "sourceIds": [
+        "waitangitribunalen-fordragets-texter"
+      ]
+    },
+    {
       "license": "CC BY 4.0 (enligt artikeln och Europe PMC)",
       "sourceIds": [
         "baab-2016-lb1",
@@ -4129,6 +4135,7 @@
         "wp-inauguration-of-the-commonwealth",
         "wp-inca-civil-war",
         "wp-inca-empire",
+        "wp-incas-in-central-chile",
         "wp-incas-parakeet",
         "wp-incoherence-of-the-philosophers",
         "wp-indanan",
@@ -4551,6 +4558,7 @@
         "wp-konstanz",
         "wp-konya",
         "wp-konye-urgench",
+        "wp-koordinater-vagar-4319",
         "wp-kora",
         "wp-korean-armistice",
         "wp-korean-empire",
@@ -6146,6 +6154,7 @@
         "wp-sigeberht-east-anglia",
         "wp-sigiriya",
         "wp-sigmund-freud",
+        "wp-sijilmasa",
         "wp-sikh-confederacy",
         "wp-sikh-empire",
         "wp-sikhism",
@@ -6860,6 +6869,7 @@
         "wp-trans-australian-railway",
         "wp-trans-caspian-railway",
         "wp-trans-saharan-slave-trade",
+        "wp-trans-saharan-trade",
         "wp-trans-siberian-railway",
         "wp-transatlantic-telegraph-cable",
         "wp-transistor",
@@ -8902,6 +8912,12 @@
       "sourceIds": [
         "piperno-2009-xihuatoxtla",
         "ranere-2009-xihuatoxtla"
+      ]
+    },
+    {
+      "license": "Fritt tillgänglig (PNAS open access), ingen CC-licens; bara länkad för årtal och plats, ingen text kopierad",
+      "sourceIds": [
+        "wilmshurst-2011-ostpolynesien"
       ]
     },
     {
