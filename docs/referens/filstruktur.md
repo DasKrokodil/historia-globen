@@ -151,7 +151,8 @@ data/events.json      alla händelser i en fil, byggs av tools/dela_data.py ur d
 data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelser (#2619)
 data/funfacts.json    fun facts (kopplade till händelse-id)
 data/missuppfattningar.json vanliga historiska missuppfattningar: påstående, vad källorna säger och ursprung (#838); visas i faktarutan för händelserna i `events`
-data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth
+data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth; källfilen: sidan läser listan data/genererat/platser.json och data/platser/gransen/ (#4255)
+data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivna av tools/dela_platser.py ur data/platser.json (#4255); redigeras inte
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/perspektiv.json  I perspektiv: jämförelser med två led, värde och källa; kvoten räknas i js/perspektiv.js (#128)
@@ -175,7 +176,7 @@ data/land.json        grundkarta: Natural Earth 1:50m, färdigprojicerad SVG-pat
 data/land-10m.json    finare kust: Natural Earth 1:10m, samma format; laddas först när utsnittet vid inzoomning används (tools/land_10m.mjs)
 data/empires/         riken: index.json och en fil per rike, byggs med tools/riken.py ur Cliopatria
 data/routes/          vägar och resor: index.json listar filerna, en fil per resa eller väg (#38)
-data/genererat/       händelser och riken uppdelade i mindre filer som sidan laddar (#337), med en fil per språk ovanpå (#675); skrivs av tools/dela_data.py, redigeras inte
+data/genererat/       händelser och riken uppdelade i mindre filer som sidan laddar (#337), med en fil per språk ovanpå (#675), och platslistan platser.json med härledda fält (#4255); skrivs av tools/dela_data.py, redigeras inte
 data/oversattning.json spärren mot oöversatta texter och registret över översättningar (#675); skrivs av tools/oversattning.py, publiceras inte
 data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och punkt ur Wikidata (CC0), som tools/ortnamn.py lägger till (#1676); publiceras inte
 data/textlangd.json   spärren mot långa faktatexter: sammanfattningar över 300 tecken per fil, som bara får minska (#1599); skrivs av tools/textlangd.py, publiceras inte
@@ -206,7 +207,7 @@ images/rymd/          månkartan i månvyn: LROC WAC Global Morphology Mosaic, 2
 images/incoming/      Rikards nya bilder, innan de konverteras
 img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/
 schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden, Dagens citat (#2616) och religionerna med tro utan stat (#2615)
-tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/ eller empires/index.json
+tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/, empires/index.json eller data/platser.json (den kör också tools/dela_platser.py, #4255)
 docs/                 dokumentation: produkt (vision, användare, användningsfall, UX, granskningslinser i docs/produkt/), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, publicering (DEPLOYMENT.md), besökarnas förslag (feedback.md), externa granskningar (granskningar/)
 scripts/              build-site.sh kopierar webbplatsens filer till dist/ och kör validate-site.py (publicering, ingen kodändring); pages-function-check.sh startar formulärets funktion som Cloudflare (#663); kontrolltackning.mjs bevisar att varje webbläsarkontroll ligger i exakt ett CI-jobb (#864)
 .orchestra/           dirigenten och orkestern: project.md (projektets policy) och shared/ (fäst version, redigeras inte)

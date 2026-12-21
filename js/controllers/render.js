@@ -152,7 +152,7 @@ export function createRender(app) {
     // Namn och symboler på lagerbilden efter zoom och vy (#154, #271, #301)
     const [scale, alpha] = nameStyle();
     state.labels = { scale, alpha, religionNames: religionNames(), empireNames: empireNames(), modernFlags: modernFlags(), placeHints: placeHints(), placePx: placePx(), flatPx: flatPx() };
-    if (state.labels.placeHints) app.places.ensure(); // platsernas gränser (165 kB) laddas först när man har zoomat in
+    if (state.labels.placeHints) app.places.ensure().then(() => app.places.loadVisible?.()); // platslistan laddas först när man har zoomat in, och gränserna för platserna i bild (#4255)
     // I fokusläget för korta krig är året ett decimaltal (#204). Händelser och krig får då sina
     // datum ur edtf (span), medan riken, religioner och fun facts får det hela året som förut.
     const year = timeline.year, wholeYear = Math.floor(year), fine = !!focus?.fine;
