@@ -1,4 +1,4 @@
-// #4344 (T-25), följd upp efter menyn i två nivåer (#4261): Om projektet/Om källorna hänvisar till Lämna förslag.
+// #4344 (T-25), följd upp efter menyn i två nivåer (#4261): Om projektet/Om källorna hänvisar till Skicka förslag (namnet sedan #4355; filens namn är kvar från #4344).
 // Knappen #btn-feedback ligger i gruppen Dela (data-group="share") i menyn Meny (#more-menu), inte i Hjälp och inte
 // i den gamla Mer-menyn. Hänvisningen ska nämna knappens namn, menyns namn (top.menu) och gruppens namn (menu.share),
 // på alla fem språk. Kör: node --test tests/lamna-forslag-hanvisning.test.mjs
@@ -12,7 +12,7 @@ const SPRAK = ['sv', 'en', 'de', 'es', 'fr'];
 const ui = Object.fromEntries(SPRAK.map(l => [l, JSON.parse(lasa(`data/ui/${l}.json`))]));
 const html = lasa('index.html');
 
-test('Lämna förslag-knappen ligger i gruppen Dela i menyn Meny och använder nyckeln help.feedbackBtn', () => {
+test('Skicka förslag-knappen ligger i gruppen Dela i menyn Meny och använder nyckeln help.feedbackBtn', () => {
   const meny = html.slice(html.indexOf('id="more-menu"'));
   assert.ok(meny.length < html.length, 'more-menu ska finnas');
   const grupp = meny.indexOf('data-group="share"');
