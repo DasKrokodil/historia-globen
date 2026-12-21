@@ -520,6 +520,7 @@ async function start() {
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
   ff.onReveal = () => app.select(null); // samma som × i faktarutan
+  ff.onOpen = () => panel.setOpen(false); // mobil och surfplatta (#4338): handtaget/fliken ger Visste du? läsytan
   ff.onArcs = pairs => { globe.setArcs(pairs); flatMap.setArcs(pairs); };
   // På dator och surfplatta får faktarutan ensam vara läsytan. FunFacts behåller
   // däremot sitt eget hopfällda/öppna val och visar det igen när rutan stängs.
@@ -838,7 +839,7 @@ async function start() {
   // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
   menu('viewmenu', () => viewMenu.isOpen, () => viewMenu.set(false), 'more-toggle');
   menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
-  panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
+  panel.onOpen = () => { surfaces.opened('panel'); ff.yieldToSurface({ tablet: true }); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
   viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny och Mer anmäler sig som öppnade (#3533): de stänger Hoppa till år och andra menyer också med tangentbord
   extraMenu.onOpen = () => surfaces.opened('extra');

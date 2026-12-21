@@ -4499,6 +4499,60 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Samtidigt och Visste du? delar läsyta på mobil och iPad i båda ordningarna (#4338)', async () => {
+    const sizes = vp.width <= 760
+      ? [[400, 800, true, true], [800, 360, true, true]]
+      : [[820, 1180, true, true], [1180, 820, true, true], [1400, 900, false, false]];
+    const notes = [];
+    for (const [width, height, touch, exclusive] of sizes) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { hasTouch: touch, isMobile: touch });
+      try {
+        tp.setDefaultTimeout(T.step);
+        // 1325 har det befintliga startkortet med flera händelser. Egen kontext: inga tidigare menyval påverkar provet.
+        // Engångstipset döljer avsiktligt kortet vid första besöket i låg liggande yta (#3610); här provas öppna läsytor.
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        await tp.goto(`${BASE}?lang=sv#y=1325&l=areas,events,funfacts`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+        const press = async sel => touch ? tp.locator(sel).tap() : tp.locator(sel).click();
+        if (await tp.isVisible('#ff-tab')) await press('#ff-tab');
+        await tp.waitForSelector('#funfact', { state: 'visible', timeout: T.step });
+        const ffOpen = () => tp.evaluate(() => {
+          const el = document.getElementById('funfact');
+          return !el.hidden && !el.classList.contains('ff-s-closed') && getComputedStyle(el).visibility !== 'hidden';
+        });
+        if (!await ffOpen()) await press('#ff-handle');
+        const saved = await tp.evaluate(() => localStorage.getItem('hg-ff-min'));
+        // Visste du? → Samtidigt: arket viker ner utan att skriva över besökarens sparade val.
+        await press('#btn-panel');
+        await tp.waitForSelector('#panel.open', { state: 'visible', timeout: T.step });
+        if (await ffOpen() === exclusive) throw new Error(`${width}×${height}: fel läsläge efter Samtidigt (ensam läsyta ${exclusive})`);
+        if (await tp.evaluate(() => localStorage.getItem('hg-ff-min')) !== saved) throw new Error('Samtidigt ändrade det sparade valet för Visste du?');
+        // Samtidigt → Visste du?: verklig tryckning på handtaget/fliken, panelen ska släppa läsytan direkt.
+        if (exclusive) {
+          const opener = width <= 760 ? '#ff-handle' : '#ff-tab';
+          await press(opener);
+          await tp.waitForFunction(() => !document.getElementById('panel').classList.contains('open'), null, { timeout: T.step });
+          if (!await ffOpen()) throw new Error(`${width}×${height}: Visste du? syns inte efter tryck`);
+          if (await tp.getAttribute('#btn-panel', 'aria-expanded') !== 'false') throw new Error('Samtidigt-knappen står kvar som öppen');
+          // Handtaget kan också öppnas med tangentbord. En andra växling fångar den tillfälliga nedfällningen ('yield').
+          await press('#btn-panel');
+          await tp.waitForSelector('#panel.open', { state: 'visible', timeout: T.step });
+          await tp.focus(opener);
+          await tp.keyboard.press(width <= 760 ? 'ArrowUp' : 'Enter');
+          await tp.waitForFunction(() => !document.getElementById('panel').classList.contains('open'), null, { timeout: T.step });
+          if (!await ffOpen()) throw new Error('Tangentbordet öppnade inte Visste du?');
+        }
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+        if (errs.length) throw new Error(errs[0]);
+        await vantaAnimationer(tp);
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-4338-${width}-${height}.png`) });
+        notes.push(`${width}×${height}: ${exclusive ? 'en läsyta, pekning och tangentbord' : 'dator behåller båda'}`);
+      } finally { await stangSida(tctx); }
+    }
+    return notes.join('; ');
+  });
+
   // Surfplatta (#4179, S-16): Visste du?-kortet börjar hopfällt (som flik) på iPad, stående och liggande, och går att fälla ut; dator oförändrad
   await check('surfplatta: Visste du?-kortet börjar hopfällt på iPad och går att fälla ut, dator och mobil som förut (#4179)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';

@@ -92,6 +92,7 @@ export class FunFacts {
     this.onArcs = () => {};
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
+    this.onOpen = () => {}; // en läsyta åt gången på mobil och surfplatta (#4338)
     this.onSources = () => {};
     this.onNew = () => {};
     this._announcedKey = '';
@@ -202,6 +203,7 @@ export class FunFacts {
   openForPlay() {
     if (!this.minimized || this.chosen) return false;
     this.minimized = false; this.autoClosed = false;
+    this._opened();
     this._show();
     return true;
   }
@@ -221,6 +223,7 @@ export class FunFacts {
   /** Fäll ihop kortet till en flik, eller öppna det igen. Valet sparas. */
   setMinimized(on) {
     this.minimized = on; this.autoClosed = false; this.chosen = true;
+    if (!on) this._opened();
     try { localStorage.setItem('hg-ff-min', on ? '1' : '0'); } catch { /* utan lagring */ }
     this._show();
     if (!narrow.matches) (on ? this.tab : this.min).focus?.();
@@ -239,9 +242,14 @@ export class FunFacts {
   /** Byt panelens läge. Att stänga med handtaget är samma val som att fälla ihop kortet (sparas, ingen paus). */
   setSheet(state) {
     if (state === 'closed') return this.setMinimized(true);
+    const wasClosed = this.sheetState === 'closed';
     this.sheet = state;
     if (this.minimized) this.setMinimized(false);
-    else { this.autoClosed = false; this._show(); }
+    else { this.autoClosed = false; if (wasClosed) this._opened(); this._show(); }
+  }
+
+  _opened() {
+    if (narrow.matches || tabletStart.matches) this.onOpen();
   }
 
   /** Stäng panelen när man drar i globen (bara smal skärm). Valet sparas inte. */
@@ -255,9 +263,10 @@ export class FunFacts {
    * En meny, panel eller dialog öppnades (#4203, ID-04): i smal skärm fälls arket ner till handtaget, så att det inte ligger över eller
    * bakom ytan. Valet sparas inte (som autoClose), men till skillnad från det öppnar inte ett nytt kort arket igen (`autoClosed` är
    * 'yield', inte true); bara ett tryck på handtaget eller kortet öppnar det. Fokus flyttas inte: ytan som öppnades har fokus.
+   * Samtidigt-panelen använder tablet: true för att också fälla ner kortet till fliken på iPad (#4338).
    */
-  yieldToSurface() {
-    if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
+  yieldToSurface({ tablet = false } = {}) {
+    if ((!narrow.matches && !(tablet && tabletStart.matches)) || this.sheetState === 'closed' || this.root.hidden) return;
     this.autoClosed = 'yield';
     this._show();
   }
@@ -522,14 +531,15 @@ export class FunFacts {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
     const asSheet = narrow.matches;
-    this.tab.hidden = !f || (!this.minimized && !this.detailOpen) || asSheet;
+    const minimized = this.minimized || (tabletStart.matches && this.autoClosed === 'yield');
+    this.tab.hidden = !f || (!minimized && !this.detailOpen) || asSheet;
     // Siffran är antalet kort i "Visste du?" (inte händelserna i Samtidigt-listan); fliken, raden i den stängda panelen och knappens namn säger samma sak
     const count = String(this.active.length);
     this.tabCount.textContent = count;
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
-    if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
+    if (!f || (minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
     this.root.classList.toggle('ff-story', story);
