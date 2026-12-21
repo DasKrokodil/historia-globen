@@ -1089,6 +1089,7 @@
     "year apart",
     "years apart"
   ],
+  "ff.distance": "about {n} km between the places",
   "ff.ruler.label": "Timeline: when the events took place",
   "ff.sheet.closed": "closed",
   "ff.sheet.half": "half open",

@@ -3797,7 +3797,7 @@ async function run(browser, vp) {
           ruler: ev.classList.contains('ff-ruler'), rows: rows.length, arcs: ff.dataset.arcs,
           spans: rows.map(r => box(r.querySelector('.ff-span'))), bars: rows.map(r => box(r.querySelector('.ff-row-bar'))), ruleBox: box(ev.querySelector('.ff-ruler-rows')),
           overlap: box(ev.querySelector('.ff-overlap')), now: box(ev.querySelector('.ff-now')), nowPct: parseFloat(ev.querySelector('.ff-now')?.style.left), nowLabel: ev.querySelector('.ff-now-label')?.textContent.trim(),
-          gap: ev.querySelector('.ff-gap')?.textContent.replace(/\s+/g, ' ').trim() ?? null, card: box(ff), scroll: document.documentElement.scrollWidth > innerWidth,
+          dist: ev.querySelector('.ff-distance')?.textContent.replace(/\s+/g, ' ').trim() ?? null, gap: ev.querySelector('.ff-gap')?.textContent.replace(/\s+/g, ' ').trim() ?? null, card: box(ff), scroll: document.documentElement.scrollWidth > innerWidth,
           titles: rows.map(r => r.querySelector('.ff-row-title').textContent.trim()), row0: box(rows[0]),
         };
       });
@@ -3807,6 +3807,7 @@ async function run(browser, vp) {
       let r = await read();
       if (!r.ruler || r.rows !== 2) throw new Error(`dubbelspåret saknas på mammut-pyramid: ${JSON.stringify({ ruler: r.ruler, rows: r.rows })}`);
       if (!r.overlap || r.overlap.w < 2) throw new Error('det gemensamma överlappet syns inte');
+      if (r.dist !== 'cirka 8 500 km mellan platserna') throw new Error(`avståndet mellan platserna (#4263) ska vara "cirka 8 500 km mellan platserna": ${JSON.stringify(r.dist)}`);
       if (r.gap) throw new Error(`"samtidigt" ska inte få en stor siffra: "${r.gap}"`);
       if (r.arcs !== '1') throw new Error(`bågen ska lysa när båda pågår (-2599) men lyser ${r.arcs}`);
       for (const [i, s] of r.spans.entries()) {
@@ -3834,6 +3835,43 @@ async function run(browser, vp) {
       errs.push(...fpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `${r.rows} rader, siffran "${r.gap}", bågen ${mobile ? 'i mobil' : 'på dator'} följer året`;
+    } finally { await fp.close(); }
+  });
+
+  // #4264: den första riktiga bilden i Visste du?-kortet får mer av bildraden än de övriga (tre delar mot två), samma radhöjd för alla bilder
+  // i raden, och i smal skärm blir raden inte högre än förut (74 px, 52 px i halvt läge, 120 px i helt läge). Inga nya bilder: samma filer som förut.
+  await check('Visste du?-kortet: den första bilden är större än de övriga och bilderna ligger inom kortet (#4264)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      await fpAw.goto(`${BASE}?ny=4264#y=-2599&l=events,funfacts`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+      if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
+      for (let i = 0; i < 12 && await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid'; i++) { if (await fp.isHidden('#ff-next')) break; await fp.click('#ff-next'); }
+      if (await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid') throw new Error('kortet mammut-pyramid visas inte');
+      await fp.waitForSelector('#funfact .ff-pic img', { timeout: T.load });
+      const r = await fp.evaluate(() => {
+        const pics = [...document.querySelectorAll('#funfact .ff-pics .ff-pic')].map(b => { const x = b.getBoundingClientRect(); return { w: x.width, h: x.height, img: !!b.querySelector('img:not(.ff-reserve-icon)') }; });
+        const card = document.getElementById('funfact').getBoundingClientRect();
+        return { pics, card: { w: card.width }, scroll: document.documentElement.scrollWidth > innerWidth };
+      });
+      if (r.pics.length !== 2 || !r.pics.every(p => p.img)) throw new Error(`två bilder väntades: ${JSON.stringify(r.pics)}`);
+      const [a, b] = r.pics;
+      if (!(a.w > b.w * 1.3)) throw new Error(`den första bilden är inte större: ${a.w} mot ${b.w}`);
+      if (Math.abs(a.h - b.h) > 1) throw new Error(`bilderna har olika höjd: ${a.h} och ${b.h}`);
+      if (mobile && a.h > 121) throw new Error(`bildraden är högre än förut i smal skärm: ${a.h} px`);
+      if (r.scroll) throw new Error('sidled-scroll med den större bilden');
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `första bilden ${Math.round(a.w)} px mot ${Math.round(b.w)} px, raden ${Math.round(a.h)} px hög ${mobile ? 'i mobil' : 'på dator'}`;
     } finally { await fp.close(); }
   });
 
