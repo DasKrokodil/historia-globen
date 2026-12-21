@@ -73,6 +73,11 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Historiska museet (Statens historiska museum) | Staatliches historisches Museum in Stockholm | Musée historique de Stockholm | de.wikipedia "Staatliches historisches Museum (Schweden)", fr.wikipedia "Musée historique de Stockholm" |
 | Norden (de nordiska länderna) | nordische Länder | – | de.wikipedia "Nordische Länder": "Nordische Länder bzw. der Norden". *Norden* betyder oftast "norr" på tyska, och *Nordeuropa* är inte samma sak (kan omfatta Baltikum och Storbritannien) |
 
+**Eswatini och Kolkata i svensk text (#4328, 2026-12-21).** Principen är densamma som för Kongo ovan: dagens namn på platskortet och i texter om nutiden, det historiska namnet där händelsen hör till den tiden, med dagens namn i parentes.
+
+- **Eswatini** (inte *Swaziland*) för dagens land: kungen Mswati III meddelade den 19 april 2018 att landet skulle heta Eswatini (sv.wikipedia.org/wiki/Eswatini). Utrikesdepartementet skriver *Eswatini (tidigare Swaziland)* på swedenabroad.se, och rikeskortet har sedan tidigare Eswatini. Händelser före 2018 får *Eswatini (då Swaziland)* i `place.sv`; platskortets historietext berättar namnbytet och behåller *Swaziland* för tiden före 2018. Kartans grannetiketter följer samma namn (`LAND_NAMN` i `tools/ortnamn.py`). Spanskan har kvar *Suazilandia* (RAE:s form); *Esuatini* på ett ställe är kvar att avgöra av en språkgranskare.
+- **Kolkata** är stadens officiella namn sedan 2001 (sv.wikipedia.org/wiki/Kolkata: "Stadens officiella namn ändrades dock först 2001"). För händelser före 2001 står *Calcutta (i dag Kolkata)* i `place.sv`; löpande text om den tiden får skriva *Calcutta* (*Calcuttauniversitetet*, *Ramaneffekten upptäcks i Calcutta*). Skriv inte *Calcutta (Kolkata)* utan "i dag". Händelser efter 2001 skriver bara *Kolkata*.
+
 ## 5. Gränssnittets begrepp (finns redan i `data/ui/`, ändras inte)
 
 | Svenska | Engelska | Spanska | Franska |
