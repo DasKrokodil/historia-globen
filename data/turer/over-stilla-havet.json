@@ -1,0 +1,353 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "over-stilla-havet",
+  "group": "tid",
+  "title": {
+    "sv": "Över Stilla havet: öarna befolkas",
+    "en": "Across the Pacific: settling the islands",
+    "de": "Über den Pazifik: Die Inseln werden besiedelt",
+    "es": "A través del Pacífico: el poblamiento de las islas",
+    "fr": "À travers le Pacifique : le peuplement des îles"
+  },
+  "summary": {
+    "sv": "Från lapitafolkets keramik till Tupaias karta: hur människor seglade ut och befolkade öarna i Stilla havet, omkring 1500 f.Kr.–1769.",
+    "en": "From the pottery of the Lapita people to Tupaia’s map: how people sailed out and settled the islands of the Pacific, about 1500 BC–1769.",
+    "de": "Von der Keramik der Lapita bis zu Tupaias Karte: wie Menschen hinaussegelten und die Inseln des Pazifiks besiedelten, etwa 1500 v. Chr.–1769.",
+    "es": "De la cerámica del pueblo lapita al mapa de Tupaia: cómo la gente se hizo a la mar y pobló las islas del Pacífico, hacia 1500 a. C.–1769.",
+    "fr": "De la céramique du peuple Lapita à la carte de Tupaia : comment des humains ont pris la mer et peuplé les îles du Pacifique, vers 1500 av. J.-C.–1769."
+  },
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "lapita",
+      "at": -1499,
+      "camera": {
+        "lat": -1.42,
+        "lon": 149.63,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Bismarckarkipelagen, omkring 1500 f.Kr.",
+        "en": "The Bismarck Archipelago, around 1500 BC",
+        "de": "Bismarck-Archipel, um 1500 v. Chr.",
+        "es": "El archipiélago Bismarck, hacia 1500 a. C.",
+        "fr": "L’archipel Bismarck, vers 1500 av. J.-C."
+      },
+      "text": {
+        "sv": "I Bismarckarkipelagen, i dagens Papua Nya Guinea, dyker lapitakulturen upp för omkring 3 500 år sedan, färdigutvecklad. Den är känd för keramik med stämplade geometriska mönster, och till kulturen hörde båtar med utriggare. Lapitafolket är förfäder till folken i Polynesien, östra Mikronesien och öarna i Melanesien.",
+        "en": "In the Bismarck Archipelago, in present-day Papua New Guinea, the Lapita culture appears about 3,500 years ago, fully developed. It is known for pottery with stamped geometric patterns, and outrigger boats were part of the culture. The Lapita people are ancestors of the peoples of Polynesia, eastern Micronesia and the islands of Melanesia.",
+        "de": "Im Bismarck-Archipel, im heutigen Papua-Neuguinea, taucht vor etwa 3.500 Jahren die Lapita-Kultur auf, voll ausgebildet. Sie ist bekannt für Keramik mit gestempelten geometrischen Mustern, und zu ihr gehörten Auslegerboote. Die Lapita sind Vorfahren der Völker Polynesiens, des östlichen Mikronesiens und der Inseln Melanesiens.",
+        "es": "En el archipiélago Bismarck, en la actual Papúa Nueva Guinea, aparece hace unos 3500 años la cultura lapita, ya plenamente desarrollada. Es conocida por su cerámica con motivos geométricos estampados, y las embarcaciones con batanga formaban parte de ella. El pueblo lapita es antepasado de los pueblos de Polinesia, de Micronesia oriental y de las islas de Melanesia.",
+        "fr": "Dans l’archipel Bismarck, dans l’actuelle Papouasie-Nouvelle-Guinée, la culture lapita apparaît il y a environ 3 500 ans, déjà pleinement développée. Elle est connue pour sa céramique à motifs géométriques estampés, et les bateaux à balancier faisaient partie de cette culture. Le peuple Lapita est l’ancêtre des peuples de Polynésie, de Micronésie orientale et des îles de Mélanésie."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "lapitakulturen-i-bismarckarkipelagen",
+      "sources": [
+        "wp-lapita-culture",
+        "wp-mussau-island"
+      ]
+    },
+    {
+      "id": "nukuleka",
+      "at": -887,
+      "camera": {
+        "lat": -21.15,
+        "lon": -175.13,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Nukuleka på Tongatapu, 888 f.Kr.",
+        "en": "Nukuleka on Tongatapu, 888 BC",
+        "de": "Nukuleka auf Tongatapu, 888 v. Chr.",
+        "es": "Nukuleka, en Tongatapu, 888 a. C.",
+        "fr": "Nukuleka sur Tongatapu, 888 av. J.-C."
+      },
+      "text": {
+        "sv": "Tonga var den första ögruppen i Polynesien där lapitafolket bosatte sig. Vid Nukuleka på Tongatapu har en fil av korall daterats till 888 f.Kr. Lapitakulturens område sträcker sig mer än 4 000 kilometer, från Melanesien till Fiji, Tonga och Samoa.",
+        "en": "Tonga was the first island group in Polynesia where the Lapita people settled. At Nukuleka on Tongatapu a coral file has been dated to 888 BC. The area of the Lapita culture stretches more than 4,000 kilometres, from Melanesia to Fiji, Tonga and Samoa.",
+        "de": "Tonga war die erste Inselgruppe Polynesiens, auf der sich die Lapita niederließen. Bei Nukuleka auf Tongatapu wurde eine Korallenfeile auf 888 v. Chr. datiert. Das Gebiet der Lapita-Kultur erstreckt sich über mehr als 4.000 Kilometer, von Melanesien bis Fidschi, Tonga und Samoa.",
+        "es": "Tonga fue el primer archipiélago de Polinesia donde se asentó el pueblo lapita. En Nukuleka, en Tongatapu, una lima de coral se ha datado en el 888 a. C. El área de la cultura lapita se extiende a lo largo de más de 4000 kilómetros, de Melanesia a Fiyi, Tonga y Samoa.",
+        "fr": "Tonga fut le premier archipel de Polynésie où le peuple Lapita s’installa. À Nukuleka, sur Tongatapu, une lime en corail a été datée de 888 av. J.-C. L’aire de la culture lapita s’étend sur plus de 4 000 kilomètres, de la Mélanésie aux Fidji, aux Tonga et aux Samoa."
+      },
+      "question": {
+        "sv": "De som kom skrev inte. Hur kan man då veta när en ö befolkades?",
+        "en": "The people who came did not write. How, then, can we know when an island was settled?",
+        "de": "Die Menschen, die kamen, schrieben nicht. Wie kann man dann wissen, wann eine Insel besiedelt wurde?",
+        "es": "Quienes llegaron no escribían. ¿Cómo se puede saber entonces cuándo se pobló una isla?",
+        "fr": "Ceux qui sont arrivés n’écrivaient pas. Comment peut-on alors savoir quand une île a été peuplée ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "lapitafolket-nar-tonga",
+      "sources": [
+        "wp-nukuleka",
+        "wp-lapita-culture"
+      ]
+    },
+    {
+      "id": "polynesier-i-tonga",
+      "at": -699,
+      "camera": {
+        "lat": -19.75,
+        "lon": -174.37,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Tonga, omkring 700 f.Kr.",
+        "en": "Tonga, around 700 BC",
+        "de": "Tonga, um 700 v. Chr.",
+        "es": "Tonga, hacia 700 a. C.",
+        "fr": "Tonga, vers 700 av. J.-C."
+      },
+      "text": {
+        "sv": "Omkring 700 f.Kr. byts lapitafolkets dekorerade keramik i Tonga mot enkla kärl, och från den här tiden kan invånarna kallas polynesier. De odlade bland annat taro, jams, brödfrukt och banan, och byarna spred sig in på Tongatapu. Till sist slutade man helt att göra keramik, och samma sak hände på Fiji och Samoa.",
+        "en": "Around 700 BC the decorated pottery of the Lapita people in Tonga gives way to plain vessels, and from this time the inhabitants can be called Polynesians. They grew taro, yams, breadfruit and bananas, among other crops, and villages spread inland on Tongatapu. In the end people stopped making pottery altogether, and the same happened on Fiji and Samoa.",
+        "de": "Um 700 v. Chr. wird die verzierte Keramik der Lapita in Tonga von schlichten Gefäßen abgelöst, und ab dieser Zeit kann man die Bewohner Polynesier nennen. Sie bauten unter anderem Taro, Yams, Brotfrucht und Bananen an, und die Dörfer breiteten sich ins Innere von Tongatapu aus. Schließlich hörte man ganz auf, Keramik herzustellen, und dasselbe geschah auf Fidschi und Samoa.",
+        "es": "Hacia el 700 a. C., la cerámica decorada del pueblo lapita en Tonga da paso a vasijas sencillas, y desde entonces se puede llamar polinesios a sus habitantes. Cultivaban, entre otras cosas, taro, ñame, árbol del pan y plátano, y las aldeas se extendieron hacia el interior de Tongatapu. Al final dejaron por completo de hacer cerámica, y lo mismo ocurrió en Fiyi y Samoa.",
+        "fr": "Vers 700 av. J.-C., la céramique décorée du peuple Lapita cède la place, aux Tonga, à des récipients simples, et à partir de cette époque on peut appeler les habitants des Polynésiens. Ils cultivaient notamment le taro, l’igname, l’arbre à pain et la banane, et les villages s’étendirent vers l’intérieur de Tongatapu. Finalement, on cessa complètement de fabriquer de la céramique, et il en fut de même aux Fidji et aux Samoa."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "polynesisk-kultur-i-tonga",
+      "sources": [
+        "wp-history-of-tonga",
+        "wp-early-history-of-tonga"
+      ]
+    },
+    {
+      "id": "tui-tonga",
+      "at": 950,
+      "camera": {
+        "lat": -21.18,
+        "lon": -175.12,
+        "zoom": 1.4
+      },
+      "title": {
+        "sv": "Muʻa, omkring 950",
+        "en": "Muʻa, around 950",
+        "de": "Muʻa, um 950",
+        "es": "Muʻa, hacia 950",
+        "fr": "Muʻa, vers 950"
+      },
+      "text": {
+        "sv": "Omkring år 950 börjar den förste Tuʻi Tonga, kungen ʻAhoʻeitu, utvidga sitt styre utanför Tonga. Varje år efter skörden fördes gåvor till huvudstaden Muʻa på Tongatapu. Rikets flotta gjorde långa resor med dubbelkanoter med trekantiga segel. Riket var som störst omkring 1200–1500, och forskningen bekräftar tonganskt inflytande bland annat på Samoa, Niue och Wallis och Futuna.",
+        "en": "Around the year 950 the first Tuʻi Tonga, King ʻAhoʻeitu, begins to extend his rule beyond Tonga. Every year after the harvest, gifts were brought to the capital Muʻa on Tongatapu. The empire’s fleet made long voyages in double canoes with triangular sails. The empire was at its largest around 1200–1500, and research confirms Tongan influence on Samoa, Niue and Wallis and Futuna, among other places.",
+        "de": "Um das Jahr 950 beginnt der erste Tuʻi Tonga, König ʻAhoʻeitu, seine Herrschaft über Tonga hinaus auszudehnen. Jedes Jahr nach der Ernte wurden Geschenke in die Hauptstadt Muʻa auf Tongatapu gebracht. Die Flotte des Reiches unternahm lange Fahrten mit Doppelkanus mit dreieckigen Segeln. Das Reich war um 1200–1500 am größten, und die Forschung bestätigt tonganischen Einfluss unter anderem auf Samoa, Niue sowie Wallis und Futuna.",
+        "es": "Hacia el año 950, el primer Tuʻi Tonga, el rey ʻAhoʻeitu, empieza a extender su dominio más allá de Tonga. Cada año, después de la cosecha, se llevaban regalos a la capital, Muʻa, en Tongatapu. La flota del imperio hacía largos viajes en canoas dobles con velas triangulares. El imperio alcanzó su mayor extensión hacia 1200–1500, y la investigación confirma la influencia tongana en Samoa, Niue y Wallis y Futuna, entre otros lugares.",
+        "fr": "Vers l’an 950, le premier Tuʻi Tonga, le roi ʻAhoʻeitu, commence à étendre son autorité au-delà de Tonga. Chaque année après la récolte, des présents étaient apportés à la capitale, Muʻa, sur Tongatapu. La flotte de l’empire faisait de longs voyages en pirogues doubles à voiles triangulaires. L’empire atteignit sa plus grande extension vers 1200–1500, et la recherche confirme l’influence tongienne notamment aux Samoa, à Niue et à Wallis-et-Futuna."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "tui-tonga-riket",
+      "sources": [
+        "wp-tui-tonga-empire",
+        "parton-2018-lapaha"
+      ]
+    },
+    {
+      "id": "sallskapsoarna",
+      "at": 1025,
+      "camera": {
+        "lat": -16.85,
+        "lon": -151.4,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Sällskapsöarna, omkring 1025–1120",
+        "en": "The Society Islands, around 1025–1120",
+        "de": "Gesellschaftsinseln, um 1025–1120",
+        "es": "Las islas de la Sociedad, hacia 1025–1120",
+        "fr": "Les îles de la Société, vers 1025–1120"
+      },
+      "text": {
+        "sv": "De första polynesierna kom till Sällskapsöarna, där Tahiti är den största ön, omkring år 1000. Enligt en studie från 2010 skedde det mellan ungefär 1025 och 1120, flera hundra år senare än man tidigare trott. Härifrån fortsatte bosättningen av östra Polynesien.",
+        "en": "The first Polynesians came to the Society Islands, where Tahiti is the largest island, around the year 1000. According to a study from 2010 this happened between about 1025 and 1120, several hundred years later than previously thought. From here the settlement of eastern Polynesia continued.",
+        "de": "Die ersten Polynesier kamen um das Jahr 1000 auf die Gesellschaftsinseln, deren größte Insel Tahiti ist. Laut einer Studie von 2010 geschah das zwischen etwa 1025 und 1120, mehrere Hundert Jahre später als früher angenommen. Von hier aus ging die Besiedlung Ostpolynesiens weiter.",
+        "es": "Los primeros polinesios llegaron a las islas de la Sociedad, cuya isla mayor es Tahití, hacia el año 1000. Según un estudio de 2010, ocurrió entre aproximadamente 1025 y 1120, varios siglos más tarde de lo que se creía. Desde aquí continuó el poblamiento de la Polinesia oriental.",
+        "fr": "Les premiers Polynésiens arrivèrent aux îles de la Société, dont Tahiti est la plus grande île, vers l’an 1000. Selon une étude de 2010, cela se produisit entre 1025 et 1120 environ, plusieurs siècles plus tard qu’on ne le pensait. C’est d’ici que se poursuivit le peuplement de la Polynésie orientale."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "polynesier-nar-sallskapsoarna",
+      "sources": [
+        "wp-society-islands"
+      ]
+    },
+    {
+      "id": "hawaii",
+      "at": 1100,
+      "camera": {
+        "lat": 20.9,
+        "lon": -156.6,
+        "zoom": 1.4
+      },
+      "title": {
+        "sv": "Hawaii, omkring 940–1130",
+        "en": "Hawaii, around 940–1130",
+        "de": "Hawaii, um 940–1130",
+        "es": "Hawái, hacia 940–1130",
+        "fr": "Hawaï, vers 940–1130"
+      },
+      "text": {
+        "sv": "När polynesier kom till Hawaiiöarna är omstritt. Den senaste genomgången av kol-14-dateringar ger omkring 940–1130, medan äldre bedömningar har gett allt från omkring år 300 till 700–800.",
+        "en": "When Polynesians reached the Hawaiian Islands is disputed. The most recent review of radiocarbon dates gives about 940–1130, while older estimates have ranged from about the year 300 to 700–800.",
+        "de": "Wann Polynesier die Hawaii-Inseln erreichten, ist umstritten. Die jüngste Auswertung von Radiokarbondatierungen ergibt etwa 940–1130, während ältere Schätzungen von etwa dem Jahr 300 bis 700–800 reichten.",
+        "es": "Cuándo llegaron los polinesios a las islas Hawái es objeto de debate. La revisión más reciente de las dataciones por radiocarbono da hacia 940–1130, mientras que estimaciones anteriores iban desde aproximadamente el año 300 hasta 700–800.",
+        "fr": "La date d’arrivée des Polynésiens dans les îles Hawaï est discutée. Le réexamen le plus récent des datations au radiocarbone donne environ 940–1130, tandis que des estimations plus anciennes allaient d’environ l’an 300 à 700–800."
+      },
+      "question": {
+        "sv": "Varför kan nya dateringar ändra bilden av när en ö befolkades med flera hundra år?",
+        "en": "Why can new dates change the picture of when an island was settled by several hundred years?",
+        "de": "Warum können neue Datierungen das Bild davon, wann eine Insel besiedelt wurde, um mehrere Hundert Jahre verändern?",
+        "es": "¿Por qué nuevas dataciones pueden cambiar en varios siglos la idea de cuándo se pobló una isla?",
+        "fr": "Pourquoi de nouvelles datations peuvent-elles décaler de plusieurs siècles la date à laquelle une île a été peuplée ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "polynesier-nar-hawaii",
+      "sources": [
+        "wp-history-of-hawaii"
+      ]
+    },
+    {
+      "id": "rapa-nui",
+      "at": 1150,
+      "camera": {
+        "lat": -27.12,
+        "lon": -109.35,
+        "zoom": 1.4
+      },
+      "title": {
+        "sv": "Rapa Nui, 1100-talet",
+        "en": "Rapa Nui, 12th century",
+        "de": "Rapa Nui, 12. Jahrhundert",
+        "es": "Rapa Nui, siglo XII",
+        "fr": "Rapa Nui, XIIe siècle"
+      },
+      "text": {
+        "sv": "Längst i sydost i den polynesiska triangeln ligger Rapa Nui, påskön. Polynesier kom hit troligen på 1100-talet, sannolikt från Mangareva, cirka 2 600 kilometer bort, eller från Marquesasöarna, cirka 3 200 kilometer bort. Mellan omkring 1250 och 1500 högg invånarna ut över 900 stora stenstatyer, moai.",
+        "en": "At the far south-eastern corner of the Polynesian Triangle lies Rapa Nui, Easter Island. Polynesians probably came here in the 12th century, most likely from Mangareva, about 2,600 kilometres away, or from the Marquesas Islands, about 3,200 kilometres away. Between about 1250 and 1500 the inhabitants carved more than 900 large stone statues, the moai.",
+        "de": "Ganz im Südosten des Polynesischen Dreiecks liegt Rapa Nui, die Osterinsel. Polynesier kamen wahrscheinlich im 12. Jahrhundert hierher, vermutlich von Mangareva, etwa 2.600 Kilometer entfernt, oder von den Marquesas-Inseln, etwa 3.200 Kilometer entfernt. Zwischen etwa 1250 und 1500 schlugen die Bewohner über 900 große Steinstatuen, die Moai, aus dem Fels.",
+        "es": "En el extremo sudeste del triángulo polinesio está Rapa Nui, la isla de Pascua. Los polinesios llegaron probablemente en el siglo XII, seguramente desde Mangareva, a unos 2600 kilómetros, o desde las islas Marquesas, a unos 3200 kilómetros. Entre aproximadamente 1250 y 1500, sus habitantes tallaron más de 900 grandes estatuas de piedra, los moái.",
+        "fr": "À l’extrémité sud-est du triangle polynésien se trouve Rapa Nui, l’île de Pâques. Des Polynésiens y arrivèrent probablement au XIIe siècle, sans doute depuis Mangareva, à environ 2 600 kilomètres, ou depuis les îles Marquises, à environ 3 200 kilomètres. Entre 1250 et 1500 environ, les habitants taillèrent plus de 900 grandes statues de pierre, les moaï."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "polynesier-nar-rapa-nui",
+      "sources": [
+        "wp-easter-island",
+        "wp-moai"
+      ]
+    },
+    {
+      "id": "aotearoa",
+      "at": 1280,
+      "camera": {
+        "lat": -41.29,
+        "lon": 174.78,
+        "zoom": 1.4
+      },
+      "title": {
+        "sv": "Aotearoa, omkring 1250–1350",
+        "en": "Aotearoa, around 1250–1350",
+        "de": "Aotearoa, um 1250–1350",
+        "es": "Aotearoa, hacia 1250–1350",
+        "fr": "Aotearoa, vers 1250–1350"
+      },
+      "text": {
+        "sv": "Polynesier från östra Polynesien blir de första människorna på Aotearoa (Nya Zeeland). När de kom är osäkert, men forskningen pekar på tiden mellan omkring 1250 och 1350. Med tiden utvecklar de en egen kultur, den som i dag kallas maorisk.",
+        "en": "Polynesians from eastern Polynesia become the first people in Aotearoa (New Zealand). When they arrived is uncertain, but research points to the period between about 1250 and 1350. Over time they develop a culture of their own, the one known today as Māori.",
+        "de": "Polynesier aus Ostpolynesien werden die ersten Menschen in Aotearoa (Neuseeland). Wann sie kamen, ist unsicher, doch die Forschung deutet auf die Zeit zwischen etwa 1250 und 1350. Mit der Zeit entwickeln sie eine eigene Kultur, die heute als Māori bezeichnet wird.",
+        "es": "Polinesios de la Polinesia oriental se convierten en las primeras personas en Aotearoa (Nueva Zelanda). Cuándo llegaron es incierto, pero la investigación apunta al período entre aproximadamente 1250 y 1350. Con el tiempo desarrollan una cultura propia, la que hoy se llama maorí.",
+        "fr": "Des Polynésiens de l’est de la Polynésie deviennent les premiers habitants d’Aotearoa (Nouvelle-Zélande). La date de leur arrivée est incertaine, mais la recherche indique la période entre 1250 et 1350 environ. Avec le temps, ils développent une culture propre, celle que l’on appelle aujourd’hui maorie."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "polynesier-nar-aotearoa",
+      "sources": [
+        "wp-history-of-new-zealand",
+        "snl-maori"
+      ]
+    },
+    {
+      "id": "anaweka",
+      "at": 1350,
+      "camera": {
+        "lat": -40.75,
+        "lon": 172.29,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Kanoten vid Anaweka",
+        "en": "The Anaweka canoe",
+        "de": "Das Kanu von Anaweka",
+        "es": "La canoa de Anaweka",
+        "fr": "La pirogue d’Anaweka"
+      },
+      "text": {
+        "sv": "Vid Anawekaflodens mynning på Sydön hittades 2012 en sex meter lång del av skrovet till en havsgående kanot, waka. Den är byggd av inhemskt trä med en östpolynesisk teknik och har en snidad havssköldpadda på utsidan. Tätningen dateras till 1313–1415.",
+        "en": "At the mouth of the Anaweka River on the South Island, a six-metre section of the hull of an ocean-going canoe, a waka, was found in 2012. It is built of native wood using an East Polynesian technique and has a carved sea turtle on the outside. The caulking is dated to 1313–1415.",
+        "de": "An der Mündung des Anaweka auf der Südinsel wurde 2012 ein sechs Meter langes Stück vom Rumpf eines hochseetauglichen Kanus, eines Waka, gefunden. Es ist aus einheimischem Holz in ostpolynesischer Technik gebaut und trägt außen eine geschnitzte Meeresschildkröte. Die Abdichtung wird auf 1313–1415 datiert.",
+        "es": "En la desembocadura del río Anaweka, en la isla Sur, se halló en 2012 un tramo de seis metros del casco de una canoa oceánica, una waka. Está construida con madera local según una técnica de Polinesia oriental y tiene una tortuga marina tallada en el exterior. El calafateado se data en 1313–1415.",
+        "fr": "À l’embouchure de la rivière Anaweka, sur l’île du Sud, on a trouvé en 2012 une section de six mètres de la coque d’une pirogue de haute mer, une waka. Elle est construite en bois local selon une technique de Polynésie orientale et porte une tortue de mer sculptée à l’extérieur. Le calfatage est daté de 1313–1415."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "anaweka-kanoten",
+      "sources": [
+        "johns-2014-anaweka-waka",
+        "wp-anaweka-waka"
+      ]
+    },
+    {
+      "id": "tupaia",
+      "at": 1769,
+      "camera": {
+        "lat": -22.48,
+        "lon": -151.34,
+        "zoom": 1.0
+      },
+      "title": {
+        "sv": "Tupaias karta, 1769",
+        "en": "Tupaia’s map, 1769",
+        "de": "Tupaias Karte, 1769",
+        "es": "El mapa de Tupaia, 1769",
+        "fr": "La carte de Tupaia, 1769"
+      },
+      "text": {
+        "sv": "Navigatören Tupaia från Raiatea följde med James Cooks skepp Endeavour 1769 och ritade tillsammans med besättningen en karta över Stilla havets öar. Källorna anger olika antal öar på kartan. Enligt nyare forskning sträckte sig hans kunskap om sjövägarna över hela den polynesiska triangeln.",
+        "en": "The navigator Tupaia from Raiatea sailed with James Cook’s ship Endeavour in 1769 and, together with the crew, drew a map of the islands of the Pacific. The sources give different numbers of islands on the map. According to more recent research, his knowledge of the sea routes extended across the whole Polynesian Triangle.",
+        "de": "Der Navigator Tupaia aus Raiatea fuhr 1769 auf James Cooks Schiff Endeavour mit und zeichnete gemeinsam mit der Besatzung eine Karte der Inseln des Pazifiks. Die Quellen nennen unterschiedliche Zahlen von Inseln auf der Karte. Nach neuerer Forschung reichte sein Wissen über die Seewege über das gesamte Polynesische Dreieck.",
+        "es": "El navegante Tupaia, de Raiatea, viajó en 1769 en el barco Endeavour de James Cook y, junto con la tripulación, dibujó un mapa de las islas del Pacífico. Las fuentes dan cifras distintas de islas en el mapa. Según investigaciones más recientes, su conocimiento de las rutas marítimas abarcaba todo el triángulo polinesio.",
+        "fr": "Le navigateur Tupaia, originaire de Raiatea, voyagea en 1769 à bord de l’Endeavour de James Cook et dessina avec l’équipage une carte des îles du Pacifique. Les sources donnent des nombres d’îles différents sur la carte. Selon des recherches plus récentes, sa connaissance des routes maritimes s’étendait à l’ensemble du triangle polynésien."
+      },
+      "question": {
+        "sv": "Kartan ritades av en polynesisk navigatör och europeiska sjöfarare tillsammans. Vems kunskap syns i den, och vad kan ha gått förlorat?",
+        "en": "The map was drawn by a Polynesian navigator and European seafarers together. Whose knowledge does it show, and what may have been lost?",
+        "de": "Die Karte wurde von einem polynesischen Navigator und europäischen Seefahrern gemeinsam gezeichnet. Wessen Wissen zeigt sie, und was könnte verloren gegangen sein?",
+        "es": "El mapa lo dibujaron juntos un navegante polinesio y marinos europeos. ¿De quién es el conocimiento que muestra, y qué pudo haberse perdido?",
+        "fr": "La carte a été dessinée ensemble par un navigateur polynésien et des marins européens. De qui montre-t-elle le savoir, et qu’est-ce qui a pu se perdre ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tupaias-karta-over-stilla-havet",
+      "sources": [
+        "wp-tupaia-navigator",
+        "eckstein-schwarz-2019-tupaias-karta"
+      ]
+    }
+  ]
+}
