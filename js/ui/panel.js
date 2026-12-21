@@ -1,7 +1,7 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { truncateCaption } from './bildtext.js';
+import { captionLine as captionLineFor } from './bildtext.js';
 import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
@@ -347,42 +347,14 @@ const uncertaintyMark = (e, what, copy = {}) => {
   return ` <button type="button" class="review-info unc-mark" data-unc-mark aria-controls="detail-uncertainty" aria-label="${esc(t(copy.markTitle))}" title="${esc(t(copy.markTitle))}">i</button>`;
 };
 
+// Bildraden (#4343): märkt rad som aldrig klipps mitt i en mening, se js/ui/bildtext.js
+const captionLine = (caption, kind) => captionLineFor(caption, kind, ui('sources.notHistorical'));
+
 /**
  * Bild överst i faktarutan (#129): en riktig historisk bild med källa och licens, eller
  * en illustration i tidens bildtradition som alltid märks med en synlig bildtext.
  * Bilden finns bara i kortet, så den laddas först när kortet öppnas.
  */
-const RECONSTRUCTION = /rekonstruktion\p{L}*|reconstruction\p{L}*|reconstrucci[oó]n\p{L}*|reconstitution\p{L}*/iu;
-const CAPTION_LINE_LENGTH = 80;
-const CAPTION_SENTENCE_SLACK = 10; // en hel mening på upp till 90 tecken ryms på två rader och kortas inte med "…" (#4343)
-
-function reconstructionMarker(caption) {
-  const match = RECONSTRUCTION.exec(caption);
-  if (!match) return '';
-  const before = caption.slice(0, match.index).trim().split(/\s+/).slice(-4);
-  const words = [...before, match[0]];
-  while (words.length > 1 && words.join(' ').length > 44) words.shift();
-  return words.join(' ');
-}
-
-function captionLine(caption, kind) {
-  const initial = truncateCaption(caption, CAPTION_LINE_LENGTH);
-  let marker = '';
-  if (kind === 'illustration') {
-    const notHistorical = ui('sources.notHistorical');
-    if (!initial.toLowerCase().includes(notHistorical.toLowerCase())) marker = notHistorical;
-  } else {
-    const reconstruction = RECONSTRUCTION.exec(caption);
-    if (reconstruction && !initial.toLowerCase().includes(reconstruction[0].toLowerCase())) {
-      marker = reconstructionMarker(caption);
-    }
-  }
-  const short = marker
-    ? truncateCaption(caption, CAPTION_LINE_LENGTH - Array.from(marker).length - 3)
-    : truncateCaption(caption, CAPTION_LINE_LENGTH, CAPTION_SENTENCE_SLACK);
-  return { short, marker };
-}
-
 /**
  * Liten symbol vid rubriken för en händelse utan bild (#4184, beslut 2026-12-20; ersätter den stora rutan från #3654):
  * händelsens egen ikon, annars kategorins, 22 px i kategorins färg. Märkningen (en symbol, inte en bild av händelsen)
