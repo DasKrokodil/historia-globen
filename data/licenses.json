@@ -95,7 +95,9 @@
         "agris-santini-2022-nixtamalisering",
         "agsa-honey-ant",
         "antiquity-2014-chinampa-xaltocan",
+        "attenbrow-2010-fiskkrokar",
         "australian-museum-aboriginal-flag",
+        "australian-museum-shellfish-hooks",
         "belmonte-comunidade-judaica",
         "bu-maya-toaletter-tamales",
         "bundesregierung-herero-nama",
@@ -178,6 +180,7 @@
         "skyrocket-mir",
         "skyrocket-sputnik-1",
         "snowyhydro-history",
+        "tacon-2010-djulirri-prau",
         "todaiji-history-nara-period",
         "uluru-gov-au-history",
         "ulurustatement-org",
@@ -191,7 +194,8 @@
         "visitgreenland-myths-legends",
         "wamuseum-hougoumont",
         "washu-feeding-cahokia",
-        "wikisource-constitution-empire-of-japan"
+        "wikisource-constitution-empire-of-japan",
+        "wright-dickinson-2009-mui-keramik"
       ]
     },
     {
@@ -852,6 +856,12 @@
       "license": "CC BY-NC-ND (enligt PMC): länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "pmc-shriner-2018-sickle"
+      ]
+    },
+    {
+      "license": "CC BY-NC-ND 3.0 AU (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mcniven-2015-goemu"
       ]
     },
     {
@@ -2923,6 +2933,7 @@
         "wp-djenne-djenno",
         "wp-djibouti",
         "wp-djinguereber-mosque",
+        "wp-djulirri",
         "wp-dmt",
         "wp-dodo",
         "wp-dodowa",
@@ -4628,6 +4639,7 @@
         "wp-kunyu-wanguo-quantu",
         "wp-kurikara",
         "wp-kurile-lake",
+        "wp-kurnell",
         "wp-kursk-campaign",
         "wp-kushan-empire",
         "wp-kushano-sasanian-kingdom",
@@ -4882,6 +4894,7 @@
         "wp-m-pesa",
         "wp-ma-chu",
         "wp-mabo-v-queensland",
+        "wp-mabuiag-island",
         "wp-macedonia-ancient",
         "wp-machala",
         "wp-machu-picchu",
