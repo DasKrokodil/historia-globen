@@ -1192,6 +1192,10 @@ body {
 /* Händelsernas bilder överst i Samtidigt-kortet (#190), högst tre sida vid sida. Hela rutan är en Läs mer-knapp
    som öppnar faktarutan. Ramens färger kommer från .frame-* längre ner (som linje och bakgrund när bild saknas). */
 .ff-pics { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 2px; margin: -14px -16px 10px; }
+/* Större bild först (#4264): den första bilden får tre delar av raden mot två för var och en av de andra, utan att raden blir högre i smal skärm. */
+.ff-pics.ff-hero-2 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ff-pics.ff-hero-3 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); }
+@media (min-width: 761px) { .ff-pics:is(.ff-hero-2, .ff-hero-3) .ff-pic.ff-pic { height: 150px; } }
 .ff-pic {
   --card-bg: color-mix(in srgb, var(--night-2) 96%, transparent);
   --card-ink: var(--parchment); --card-dim: var(--parchment-dim); --card-accent: var(--brass); --card-line: var(--line);
