@@ -4,17 +4,17 @@ Uppföljning av fynden K2 och H9 i [faktabalansrapporten](rapport.md). `major` o
 
 **Vad som har ändrats:** bara fälten `major` på 48 händelser i `data/handelser/` (27 får `major`, 21 förlorar det). Inga årtal, platser, texter, källor, `review` eller `top` har ändrats. Varje motivering bygger på det händelsens egen sammanfattning säger (den är kontrollerad mot källan som står på händelsen), eller på en jämförbar händelse i datan. Inget har lagts till om betydelsen ur minnet.
 
-Siffrorna räknas med `python3 tools/major_balans.py` (bara händelser som visas, världsdel enligt `region()` i `js/model.js`; `--fore 1492` räknar bara händelser före 1492).
+Siffrorna gäller main 4e1620fdf och räknas med `python3 tools/major_balans.py` (bara händelser som visas, världsdel enligt `region()` i `js/model.js`; `--fore 1492` räknar bara händelser före 1492).
 
 ## Före och efter
 
 | Världsdel | Händelser | Andel `major` före → efter | Krig bland `major`/`top` före → efter | Andel `top` (oförändrad) |
 |---|---:|---:|---:|---:|
-| Europa | 1 271 | 19 % (236) → 18 % (223) | 24 % (56 av 237) → 23 % (52 av 224) | 1 % (9) |
-| Asien | 868 | 14 % (119) → 14 % (119) | 51 % (63 av 124) → 49 % (61 av 124) | 3 % (25) |
-| Afrika | 566 | 10 % (56) → 12 % (66) | 43 % (24 av 56) → 35 % (23 av 66) | 1 % (8) |
-| Amerika | 543 | 9 % (51) → 10 % (53) | 52 % (27 av 52) → 44 % (24 av 54) | 1 % (8) |
-| Oceanien | 293 | 8 % (23) → 10 % (30) | 57 % (13 av 23) → 37 % (11 av 30) | 1 % (4) |
+| Europa | 1 274 | 19 % (236) → 18 % (223) | 24 % (56 av 237) → 23 % (52 av 224) | 1 % (9) |
+| Asien | 871 | 14 % (119) → 14 % (119) | 51 % (63 av 124) → 49 % (61 av 124) | 3 % (25) |
+| Afrika | 572 | 10 % (56) → 12 % (66) | 43 % (24 av 56) → 35 % (23 av 66) | 1 % (8) |
+| Amerika | 552 | 9 % (51) → 10 % (53) | 52 % (27 av 52) → 44 % (24 av 54) | 1 % (8) |
+| Oceanien | 299 | 8 % (23) → 10 % (30) | 57 % (13 av 23) → 37 % (11 av 30) | 1 % (4) |
 
 Före 1492: Amerika går från 9 till 14 `major`, Afrika från 20 till 30, Oceanien från 3 till 9 och Europa från 79 till 77.
 
