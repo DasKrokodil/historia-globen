@@ -2516,6 +2516,7 @@ async function run(browser, vp) {
       if (!/^Samtidigt\b/.test(hj.knappar.panel) || !/^Händelser/.test(hj.knappar.events) || hj.knappar.layers !== 'Lager' || hj.knappar.customize !== 'Fler val') throw new Error(`knapparna i gränssnittet heter inte som Hjälpen säger: ${JSON.stringify(hj.knappar)}`);
       // Texterna stämmer mot gränssnittet: Lager-menyn har förval, Fler val, Stäng av alla och Återställ
       await fresh.keyboard.press('Escape');
+      await oppnaMenyval(fresh, '#btn-layers');
       await fresh.click('#btn-layers');
       await fresh.click('#layer-customize');
       const meny = await fresh.evaluate(() => document.getElementById('layer-menu').innerText);
@@ -2648,7 +2649,7 @@ async function run(browser, vp) {
       await restart();
       if (await fresh.isVisible('#jump-back')) throw new Error('Tillbaka-raden visas fast året redan stod på startåret');
       // Platt karta är besökarens val och står kvar
-      if (await fresh.isHidden('#btn-flat') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+      await oppnaMenyval(fresh, '#btn-flat');
       await fresh.click('#btn-flat');
       await fresh.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
       await fresh.evaluate(() => { location.hash = '#y=1889&l=events,routes,discovery'; });
@@ -8332,6 +8333,7 @@ async function run(browser, vp) {
       if (label !== 'Teman') throw new Error(`knappen heter "${label}"`);
 
       // 2. Kortlistan: ett kort per tema med namn, antal händelser och tidsspann (samma tal som i Sök och följ), inom fönstret
+      await oppnaMenyval(lp, '#btn-themes');
       await lp.click('#btn-themes');
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       if (await lp.getAttribute('#btn-themes', 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true');
@@ -13627,6 +13629,7 @@ async function run(browser, vp) {
       await tp.setViewportSize({ width: 800, height: 360 });
       await tp.goto(`${BASE}?ny=sok1695#y=1325`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(tp, '#btn-focus');
       await tp.click('#btn-focus');
       await tp.waitForSelector('#focus-menu:not([hidden])', { state: 'visible', timeout: T.step });
       await tp.fill('#focus-menu .focus-search', 'a');
@@ -14360,7 +14363,7 @@ async function run(browser, vp) {
           return !notice.hidden && notice.textContent.startsWith('Platsen är inte tillgänglig.') && !location.hash.includes('f=place');
         }, null, { timeout: T.step });
         const v = await viewNow(tp);
-        if (!/Platsen är inte tillgänglig\. Välj en annan plats i Sök och följ\./.test(v.notice ?? '') || v.focus || v.card) throw new Error(`${what}: fel besked eller läge: ${JSON.stringify(v)}`);
+        if (!/Platsen är inte tillgänglig\. Välj en annan plats i Sök\./.test(v.notice ?? '') || v.focus || v.card) throw new Error(`${what}: fel besked eller läge: ${JSON.stringify(v)}`);
         if (/f=place/.test(v.hash)) throw new Error(`${what}: adressen behöll platsen som inte finns: ${v.hash}`);
         // Beskedet hör till länken: en vanlig länk efter den tar bort det
         await setHash(tp, '#y=1500');
@@ -14508,8 +14511,8 @@ async function run(browser, vp) {
         if (await tp.evaluate(() => document.getElementById('app').classList.contains('focusing'))) throw new Error(`${c.key}: fokusläget ligger kvar efter Avsluta`);
         if (c.selection) {
           if (!(await tp.isHidden('#detail'))) throw new Error(`${c.key}: urvalets kort ligger kvar efter Avsluta`);
-          // I mobilbredd ligger Fokus-knappen i en stängd meny, och fokus hamnar på menyns knapp (som före #1327)
-          if (vp.width > 760 && (await tp.evaluate(() => document.activeElement?.id)) !== 'btn-focus') throw new Error(`${c.key}: fokus gick inte tillbaka till Fokus-knappen`);
+          // Sök ligger i en stängd meny i alla bredder (#4261), och fokus hamnar på menyns knapp
+          if ((await tp.evaluate(() => document.activeElement?.id)) !== 'more-toggle') throw new Error(`${c.key}: fokus gick inte tillbaka till Meny-knappen`);
         } else if (await tp.isVisible('#detail')) await tp.click('#detail [data-close]');
       }
       // Ett okänt id börjar inget fokus, för varje typ, och ger inget fel i konsolen
@@ -16441,7 +16444,7 @@ async function run(browser, vp) {
       await emptyPage.goto(`${BASE}#y=1969`);
       await emptyPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const emptyView = async sel => {
-        if (await emptyPage.isHidden(sel) && await emptyPage.isVisible('#more-toggle')) await emptyPage.click('#more-toggle');
+        await oppnaMenyval(emptyPage, sel);
         await emptyPage.click(sel);
       };
       await emptyView('#btn-layers');
@@ -20966,6 +20969,7 @@ async function run(browser, vp) {
             }
             await lpAw.goto(`${BASE}?lang=${lang}`);
             await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+            await oppnaMenyval(lp, '#btn-layers');
             await lp.click('#btn-layers');
             await lp.waitForSelector('#layer-menu:not([hidden]) #layer-symbols', { state: 'visible', timeout: T.step });
             await lp.locator('#layer-symbols > summary').click();
@@ -24084,6 +24088,7 @@ async function run(browser, vp) {
       await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
       await tp.goto(`${BASE}?lang=sv#y=-39999`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(tp, '#btn-focus');
       await tp.click('#btn-focus');
       await tp.click('#focus-menu [data-tab="Alla"]');
       await tp.fill('#focus-menu .focus-search', 'Neandertalare');
@@ -26655,6 +26660,7 @@ async function run(browser, vp) {
         delar.push('arket fälls ner av sju ytor och upp bara med handtaget');
       } else {
         // dator: arket finns inte som ark; bakgrunden är täckande också här
+        await oppnaMenyval(tp, '#btn-layers');
         await tp.click('#btn-layers');
         await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
         await bakgrund('#layer-menu', 'Lager');
@@ -29120,8 +29126,10 @@ async function runPresentation(browser) {
         const detail = await page.locator('#detail').boundingBox();
         if (!detail || detail.width < 430) throw new Error('faktarutan är inte större i presentationsläge');
         await page.locator('#detail [data-close]').click();
+        await oppnaMenyval(page, '#btn-flat');
         await page.click('#btn-flat');
         await page.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+        await oppnaMenyval(page, '#btn-flat');
         await page.click('#btn-flat');
       }
       if (vp.name === 'presentation-1280' || vp.name === 'presentation-1920') await page.screenshot({ path: path.join(OUT, `${vp.name}.png`) });
