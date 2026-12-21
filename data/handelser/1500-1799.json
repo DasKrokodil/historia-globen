@@ -6469,6 +6469,7 @@
    "id": "forsta-flottan-sydney",
    "significance": 1,
    "category": "civilisationer",
+   "major": true,
    "icon": "ship",
    "start": 1788,
    "end": 1788,
