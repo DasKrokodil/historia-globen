@@ -178,7 +178,7 @@ js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till
 js/ui/poster.js       A4-affisch som PNG från Platt vy (knappen Affisch)
 js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
 js/poster-a.js       urval (godkänt blad eller spridning över världsdelar), korttexter, källnummer och kartpunkter för affisch A; ren logik som tests/affisch-a.test.mjs prövar (#2582)
-js/ui/feedback.js     formuläret Lämna förslag / Rapportera faktafel (avstängt som standard, docs/feedback.md)
+js/ui/feedback.js     formuläret Skicka förslag / Rapportera faktafel (avstängt som standard, docs/feedback.md)
 js/feedback-rules.js  förslagens kategorier, gränser och validering (delas med serverfunktionen)
 js/ui/layers.js       lagerväljaren: slå av och på lager
 js/ui/clusters.js     klustring av händelser som ligger nära varandra

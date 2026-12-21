@@ -16026,7 +16026,7 @@ async function run(browser, vp) {
     const forecast = await surprise.evaluate(async button => {
       const { formatYear } = await import('./js/model.js');
       const year = Number(button.dataset.year);
-      return { year, valid: button.dataset.year != null && Number.isFinite(year) && button.textContent.trim() === `Visste du? → ${formatYear(year)}` };
+      return { year, valid: button.dataset.year != null && Number.isFinite(year) && button.textContent.trim() === `Hoppa till ${formatYear(year)}` };
     });
     if (!forecast.valid) throw new Error('Visste du?-knappen saknar sitt datahämtade målår');
     const selection = await page.evaluate(async () => {
@@ -21442,7 +21442,7 @@ async function run(browser, vp) {
       });
       if (group.name !== 'Om' || group.first !== 'btn-about') throw new Error(`Om projektet ligger under "${group.name}" som ${group.first}, inte först under Om`);
       const body = await text('#about');
-      for (const part of ['Om projektet', 'hobbyprojekt', 'GPL-3.0', 'CC BY 4.0', 'Om urvalet', 'Licens och öppen källkod', 'Lämna förslag', 'Om källorna', 'Källkod']) {
+      for (const part of ['Om projektet', 'hobbyprojekt', 'GPL-3.0', 'CC BY 4.0', 'Om urvalet', 'Licens och öppen källkod', 'Skicka förslag', 'Om källorna', 'Källkod']) {
         if (!body.includes(part)) throw new Error(`Om projektet saknar "${part}": ${body.slice(0, 200)}`);
       }
       if (/\b(about|sources|help|legend|more)\.[a-zA-Z]+/.test(body)) throw new Error(`kortet visar en rå textnyckel: ${body}`);
@@ -25917,6 +25917,66 @@ async function run(browser, vp) {
     return `${seen.join(', ')}: ${smal ? '' : 'knappen Dölj, '}Källkontrollerad utan "Fun facten:", och beta-raden i språklistan med språkens egen stavning på märkena`;
   });
 
+  // Avslutsord (#4355) och betaraden (#4345): × heter Stäng på alla språk, Visste du?-kortet har Nästa kort och Hoppa till, Kom igång har bara en väg ut (×), och upplysningen om
+  // en ofärdig översättning (de, es, fr) täcker ingen knapp i toppraden och stängs av en ruta som öppnas. Namnet börjar som kontrollen ovan, så att den ligger i samma CI-jobb.
+  await check('ord och mikrotext (#3499): × heter Stäng, Nästa kort och Hoppa till, en väg ut ur Kom igång och betaraden stängs av en ruta, på fem språk (#4355, #4345)', async () => {
+    const smal = vp.width <= 760;
+    const sprak = JSON.parse(fs.readFileSync(new URL('../data/ui/sprak.json', import.meta.url), 'utf8')).languages;
+    const seen = [];
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+      try {
+        const betaSprak = lang !== 'sv' && !sprak.find(l => l.id === lang)?.complete ? lang : null;
+        if (['de', 'es', 'fr'].includes(lang)) await ofardigaSprak(tp, [lang]); // ofärdig enligt språkfilen oavsett hur långt översättningen har kommit (#1996)
+        await tp.addInitScript(l => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-ff-min', '0'); localStorage.setItem('hg-lang', l); if (l !== 'sv') sessionStorage.setItem('hg-lang-chosen', l); } catch { /* utan lagring */ } }, lang);
+        await tp.goto(`${BASE}#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#funfact:not([hidden]) #ff-review', { timeout: T.load });
+        // Betaraden: ligger under toppraden, täcker ingen knapp, och stängs när en ruta öppnas
+        if (betaSprak) {
+          const over = await tp.evaluate(() => {
+            const n = document.querySelector('.lang-notice'); if (!n) return null;
+            const b = n.getBoundingClientRect();
+            return [...document.querySelectorAll('.top-actions button, .top-actions a')].filter(e => e.offsetParent && !e.closest('.lang-notice') && !e.closest('[hidden]'))
+              .filter(e => { const c = e.getBoundingClientRect(); return c.width && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; }).map(e => e.id || e.textContent.trim().slice(0, 14));
+          });
+          if (over === null) throw new Error(`${lang}: upplysningen om beta saknas efter ett språkbyte`);
+          if (over.length) throw new Error(`${lang}: upplysningen ligger över ${over.join(', ')}`);
+          await tp.click('#btn-panel');
+          await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+          if (await tp.locator('.lang-notice').count()) throw new Error(`${lang}: upplysningen om beta ligger kvar när Samtidigt öppnas`);
+          await tp.click('#panel-close');
+          await tp.waitForSelector('#panel', { state: 'hidden', timeout: T.step });
+        }
+        const stang = uiNyckel(lang, 'common.close') ?? 'Stäng';
+        // Alla × heter Stäng: knappar vars synliga text är × (utom kryssen som tar bort ett märke i Just nu-raden: de heter Ta bort …, och turkortets dolda kryss)
+        const kryss = await tp.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.textContent.trim() === '×' && !b.matches('.just-nu-x, #tour-close'))
+          .map(b => ({ id: b.id || b.className, label: b.getAttribute('aria-label') })));
+        if (kryss.length < 10) throw new Error(`${lang}: bara ${kryss.length} kryss hittades`);
+        const fel = kryss.filter(k => k.label !== stang);
+        if (fel.length) throw new Error(`${lang}: kryss som inte heter "${stang}": ${fel.map(k => `${k.id}="${k.label}"`).join(', ')}`);
+        // Visste du?-kortet: Nästa kort och Hoppa till (inte "Nästa" och "Visste du? → år")
+        const kort = await tp.evaluate(() => ({ next: document.getElementById('ff-next').textContent.trim(), surprise: document.getElementById('ff-surprise').textContent.trim(), year: document.getElementById('ff-surprise').dataset.year }));
+        if (kort.next !== uiNyckel(lang, 'ff.next')) throw new Error(`${lang}: Nästa-knappen säger "${kort.next}", väntade "${uiNyckel(lang, 'ff.next')}"`);
+        if (kort.surprise.includes('→') || !uiNyckel(lang, 'ff.surpriseTarget').split('{year}').map(d => d.trim()).filter(Boolean).every(d => kort.surprise.includes(d))) throw new Error(`${lang}: hoppknappen säger "${kort.surprise}"`);
+        // Kom igång: × är utgången, Hoppa över finns inte
+        await oppnaMenyval(tp, '#btn-intro');
+        await tp.click('#btn-intro');
+        await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+        if (await tp.locator('#intro-skip').count()) throw new Error(`${lang}: Kom igång har kvar Hoppa över`);
+        if ((await tp.getAttribute('#intro-close', 'aria-label')) !== stang) throw new Error(`${lang}: Kom igång har ett kryss som inte heter "${stang}"`);
+        await tp.click('#intro-close');
+        await tp.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+        // Märket när Händelser är av är översatt (inte engelskans "off" i es och fr)
+        const av = await tp.evaluate(async () => { const v = await fetch('data/vyer.json').then(r => r.json()); return v.panel.badgeOff; });
+        if (lang !== 'en' && av[lang] === av.en) throw new Error(`${lang}: märket "${av[lang]}" är samma som engelskans`);
+        if (errs.length) throw new Error(`${lang}: ${errs.join(' | ')}`);
+        seen.push(lang);
+      } finally { await stangSida(tctx); }
+    }
+    return `${seen.join(', ')}: alla kryss heter Stäng, Visste du?-kortet har Nästa kort och Hoppa till, Kom igång har bara × ut, betaraden täcker ingen knapp och stängs av en ruta, märket för av är översatt`;
+  });
+
   // Ytorna: hur de öppnas, vilka knappar som ska ha träffyta och vilken text som ska vara minst 12 px. `minst` är hur många element varje väljare ska hitta.
   const ytor1713 = [
     // Årtalen under reglaget (.tick) är dolda medan engångstipset syns (första besöket), så tipset stängs först; de var 10,5 px i liggande telefon (#1713, omgång 3)
@@ -25938,7 +25998,7 @@ async function run(browser, vp) {
     { namn: 'Hjälp', hash: '#y=1325', gor: async (p, bred) => { await oppnaMenyval(p, '#btn-help'); await p.click('#btn-help'); await p.waitForSelector('#help', { state: 'visible', timeout: T.step }); },
       mal: ['#help-close', '#help details > summary', '#help-teacher', '#help-feedback'], text: [] },
     { namn: 'introduktionen', hash: '#y=1325', gor: async (p, bred) => { await oppnaMenyval(p, '#btn-intro'); await p.click('#btn-intro'); await p.waitForSelector('#intro', { state: 'visible', timeout: T.step }); },
-      mal: ['#intro-close', '#intro-next', '#intro-skip'], text: ['#intro-progress', '.intro-event-label'] },
+      mal: ['#intro-close', '#intro-next'], text: ['#intro-progress', '.intro-event-label'] },
     { namn: 'Inställningar', hash: '#y=1325', gor: async (p, bred) => { await oppnaMenyval(p, '#btn-settings'); await p.click('#btn-settings'); await p.waitForSelector('#settings', { state: 'visible', timeout: T.step }); },
       mal: ['#settings .layer-row input[type=checkbox]'], text: [] },
     { namn: 'Sök och följ', hash: '#y=1325', gor: async (p, bred) => { await oppnaMenyval(p, '#btn-focus'); await p.click('#btn-focus'); await p.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step }); },

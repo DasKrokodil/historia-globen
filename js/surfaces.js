@@ -78,7 +78,7 @@ export const CLOSES = {
 };
 
 // Escape stänger den senast öppnade av de centrala ytorna, över alla grupper (#4336, S-01): rutan man just öppnade stängs först, också när den
-// ligger i en "lägre" grupp än en som öppnades tidigare (Hoppa till år öppnat efter Lämna förslag). Förut gick Escape grupp för grupp i
+// ligger i en "lägre" grupp än en som öppnades tidigare (Hoppa till år öppnat efter Skicka förslag). Förut gick Escape grupp för grupp i
 // ordningen nedan och stängde alltså dialogen före årshoppet oavsett vilken som öppnades sist. Två undantag från "senast öppnad":
 //   - en bekräftelse (#4244, Glöm mina inställningar) har alltid företräde: den är en fråga inne i en dialog som måste besvaras eller
 //     avbrytas, och Escape avbryter den först och lämnar dialogen öppen;
