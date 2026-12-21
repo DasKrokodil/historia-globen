@@ -448,7 +448,7 @@ export class TourPlayer {
     this.card.dataset.line = step.line ? step.line.file : '';
     this.card.dataset.mark = step.mark ? t(step.mark.label) : ''; // för webbläsartestet
     // Lektionsläget (#4180): bara stegkortet syns; händelsens och platsens kort ligger bakom knappen i stegkortet (Visa händelsen), som i smal skärm
-    const inline = !app.narrow.matches && !app.lesson?.active;
+    const inline = !app.narrow.matches && !app.landscape?.on && !app.lesson?.active; // liggande telefon (#4204): panelen till höger rymmer ett kort i taget, så faktarutan öppnas med Läs om händelsen
     if (step.open && inline && !holdOpen) app.select(step.open, false);
     else if (step.open) app.mark(step.open);
     else app.select(null, false);

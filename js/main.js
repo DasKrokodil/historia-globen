@@ -14,6 +14,7 @@ import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { LevelSwitch } from './ui/level-switch.js';
+import { LandscapePanel } from './ui/landscape.js';
 import { LAYERS } from './layers/index.js';
 import { hasTag } from './layers/events.js';
 import { Panel } from './ui/panel.js';
@@ -150,6 +151,7 @@ async function start() {
   // Funktionerna fylls i när varje controller skapas längre ner; anropen sker först efter starten.
   const narrow = matchMedia('(max-width: 760px)');
   const app = { $, data, views, state, store, registry, globe, flatMap, narrow, surfaces: createSurfaces() }; // surfaces: stängregistret (#894)
+  app.landscape = new LandscapePanel({ root: $('app'), globe, getElement: $, foldBtn: $('time-fold') }); // liggande telefon: panel till höger, globen till vänster (#4204)
   app.bigText = new BigText({ input: $('settings').querySelector('input[data-big-text]'), root: $('app') }); // Stor text och förstoring från 1 600 px (#4205)
   // Listan över en klunga som inte kan delas (#3551): ett tryck på en rad öppnar händelsen, som ett tryck på en enskild markör. Samma ruta på globen och i Platt karta.
   app.clusterList = flatMap.clusterList = new ClusterList($('cluster-list'), {
@@ -1067,6 +1069,7 @@ async function start() {
     get lesson() { return app.lesson; }, // lektionsläget (#795) skapas efter spelaren
     get duk() { return app.duk; }, // duken (#4223) skapas efter lektionsläget; turen anropar onStep vid varje steg
     get places() { return app.places; }, // turens steg med en plats (#1163)
+    get landscape() { return app.landscape; }, // liggande telefon (#4204): faktarutan öppnas inte av sig själv i en tur
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)

@@ -31,6 +31,8 @@
   "time.trackLast": "{from}–i dag",
   "time.trackLabel": "År, {name}",
   "time.switchLabel": "Tidsreglage",
+  "time.fold": "Dölj tidsknapparna",
+  "time.unfold": "Visa tidsknapparna",
   "time.trackNow": "Tidslinjen visar nu tiden {name}",
   "time.metreFirst": "På en tidslinje på en meter är det här de första cirka {n} cm.",
   "time.metreLast": "På en tidslinje på en meter är det här de sista cirka {n} cm.",

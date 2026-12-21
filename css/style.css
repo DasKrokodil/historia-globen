@@ -114,6 +114,9 @@
   --gut: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));
   --panel-w: 400px;          /* listan "Samtidigt i världen" */
+  --lp-w: min(46vw, 380px);  /* #4204: panelen till höger i liggande telefon (turkortet, faktarutan) */
+  --lp-row: 44px;            /* #4204: tidsknapparnas rad i liggande telefon */
+  --lp-bar-h: 60px;          /* #4204: Nästa och Lämna i turkortets fot när faktarutan står ovanför */
   --ui-scale: 1;             /* #4205: förstoring av gränssnittet, 1,25 från 1 600 px och 1,5 med Stor text; klasserna ui-big och ui-huge på #app (js/ui-scale.js) */
   /* Duken (#4223): storlekar efter skärmens bredd, för en projektor. Mobil nedan i samma block (max-width 760 px) */
   --duk-year: clamp(72px, 8.5vw, 176px); --duk-title: clamp(28px, 2.9vw, 64px); --duk-text: clamp(20px, 1.85vw, 42px); --duk-q: clamp(30px, 3.4vw, 80px);
@@ -5440,3 +5443,102 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 .btn-secondary:hover:not(:disabled) { border-color: var(--brass-deep); }
 .btn-tertiary { font: 500 var(--btn-fs)/1 var(--f-body); color: var(--brass); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-tertiary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ---------- Liggande telefon: panel till höger, glob till vänster (#4204) ----------
+   Gäller bred layout som är låg och ligger (800 × 360, 844 × 390, 932 × 430). Före: turkortet och faktarutan låg över hela bredden och täckte globen
+   (bara 11-13 % av globen var fri, S-04 och S-23), och i en tur låg Nästa och Lämna utanför kortet (MD-01, MD-02, MD-03, MD-04). Nu:
+   1. Turkortet och faktarutan är en panel till höger (--lp-w) från topp till botten. Nästa och Lämna sitter fast i kortets fot.
+      Medan faktarutan är öppen i en tur krymper turkortet till bara foten, så att Nästa och Lämna går att nå (förut dolde regeln för smal skärm
+      hela foten), och faktarutan står ovanför.
+   2. Samtidigt och Sök och följ tar högst halva bredden.
+   3. js/ui/landscape.js flyttar globen åt vänster med setViewShift och sätter lp-panel och --lp-panel-w på roten medan en panel står till höger.
+      Tidsraden tar då bara den vänstra delen.
+   4. Tidsknapparna ligger på en rad (Före 3000 f.Kr., stegknapparna, 3000 f.Kr.-i dag) som går att fälla ihop med #time-fold.
+   5. Sidhuvudets platta tonas ut nedåt i stället för att sluta i en hård kant.
+   Reglerna börjar med #app.app… för att gå före :has-reglerna för tur och faktaruta ovan (som har ett id i :has). */
+.time-fold { display: none; }
+@media (min-width: 761px) and (max-width: 1100px) and (max-height: 480px) and (orientation: landscape) {
+  /* 1. Panelen */
+  #app.app.app.app.app.app :is(#tour-card, #detail) {
+    box-sizing: border-box; position: absolute; left: auto; right: var(--gut-r); width: var(--lp-w); height: auto;
+    top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    margin: 0; transform: none;
+  }
+  #app.app.app.app.app.app #detail { z-index: var(--z-detalj); }
+  /* Foten: Lämna och Tillbaka/Nästa på en rad, fastklistrad längst ned i kortet */
+  #app.app.app.app.app.app #tour-card .tour-bar {
+    position: sticky; bottom: 0; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px;
+    margin: 0 -16px; padding: 6px 16px 8px; border-top: 1px solid var(--control-line); background: var(--night-2);
+  }
+  #app.app.app.app.app.app #tour-card .tour-more { display: none; }
+  #app.app.app.app.app.app #tour-card .tour-foot { order: -1; margin: 0; padding: 0; border-top: 0; justify-content: flex-start; flex: 0 1 auto; min-width: 0; }
+  #app.app.app.app.app.app #tour-card .tour-actions { margin: 0 0 0 auto; padding: 0; flex-wrap: nowrap; flex: 0 0 auto; }
+  #app.app.app.app.app.app #tour-card .tour-end { white-space: normal; text-align: left; line-height: 1.15; }
+  /* Faktarutan öppen i en tur: turkortet blir bara foten, faktarutan ligger ovanför */
+  #app.app.app.app.app.app.touring:has(#detail:not([hidden])) #tour-card {
+    height: var(--lp-bar-h); max-height: var(--lp-bar-h); overflow: hidden; padding: 0 16px;
+  }
+  #app.app.app.app.app.app.touring:has(#detail:not([hidden])) #tour-card > :not(.tour-bar) { display: none; }
+  #app.app.app.app.app.app.touring:has(#detail:not([hidden])) #tour-card .tour-bar { position: static; border-top: 0; padding: 8px 16px; height: 100%; box-sizing: border-box; }
+  #app.app.app.app.app.app.touring:has(#detail:not([hidden])) #detail { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + var(--lp-bar-h) + 6px); max-height: calc(100dvh - 16px - var(--lp-bar-h) - 6px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  #app.app.app.app.app.app.touring:has(#detail:not([hidden])) #tour-card .tour-foot { display: flex; }
+  .app.lesson.touring .tour-card .tour-foot { display: none; } /* lektionen lämnas från sitt band (som förut) */
+
+  /* 2. Samtidigt, Sök och följ och Lager: högst halva bredden */
+  .app .panel { max-width: 50vw; }
+  .app .focus-menu { max-width: calc(50vw - 2px); } /* innerbredd: ramen på 1 px lägger 2 px till */
+  .app .layer-menu { max-width: calc(50vw - 14px); } /* ramen och fyllningen lägger 14 px till */
+  .app .panel { width: min(var(--panel-w), 50vw); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); max-height: none; }
+
+  /* 3. Tidsraden tar den vänstra delen när en panel står till höger; stegknapparna blir −1, Spela och +1, och försvinner helt i en tur och bakom faktarutan */
+  .app.lp-panel:not(.focusing) .timebar { right: var(--lp-panel-w, 0px); }
+  .app.lp-panel:not(.focusing) .controls .step:not([data-step="-1"]):not([data-step="1"]) { display: none; }
+  .app.lp-panel.touring .controls, .app.lp-panel:not(.focusing):has(#detail:not([hidden])) .controls { display: none; }
+  .app.lp-panel:not(.focusing) .scale-switch { display: none; }
+  .app.lp-panel:not(.focusing) :is(.timeline-legend, .year-tip) { display: none; }
+
+  /* Medan man följer något (Följer …, Spela, Fakta, Lämna Följ) ligger fokusraden kvar över hela bredden på en rad (#3564), och faktarutan står som panel ovanför den (som förut, --focus-top);
+     tidsraden behåller då sin bredd, eftersom panelen inte når ned till den */
+  #app.app.app.app.app.app.focusing.focus-var #detail {
+    bottom: calc(var(--focus-top, 140px) + 8px);
+    max-height: calc(100dvh - var(--focus-top, 140px) - 16px - env(safe-area-inset-top, 0px));
+  }
+
+  /* 4. Tidsknapparna på en rad: växlaren ligger över stegraden, med Före vid vänsterkanten och i dag vid högerkanten */
+  #app:not(.focusing) .timebar .controls { height: var(--lp-row); margin-bottom: 6px; align-items: center; } /* Fokus har egna stegknappar (höjd 0 utan stegen, #3563) */
+  #app .timebar .scale-switch { height: var(--lp-row); min-height: 0; margin: calc(-1 * (var(--lp-row) + 6px)) 0 6px; pointer-events: none; align-items: center; flex-wrap: nowrap; }
+  #app .timebar .scale-switch .level-btn { pointer-events: auto; max-width: calc((100vw - 500px) / 2); height: 44px; box-sizing: border-box; }
+  .timebar .scale-switch .level-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; }
+  #app.comparing .timebar .scale-switch { margin: 0 0 4px; height: auto; pointer-events: auto; }
+  /* Äldre fynd (#3726) är en tredje knapp i växlaren i det äldsta reglaget: den får inte plats vid sidan av stegknapparna, så där behåller växlaren sin egen rad */
+  #app .timebar .scale-switch:has(#older-finds:not([hidden])) { margin: 0 0 4px; height: auto; pointer-events: auto; }
+  #app .timebar .scale-switch:has(#older-finds:not([hidden])) .level-btn { max-width: none; }
+  .app.lp-time-folded .timebar :is(.controls, .scale-switch) { display: none; }
+  .time-fold {
+    display: grid; place-items: center; position: absolute; right: var(--gut-r); top: -30px; z-index: 2;
+    box-sizing: border-box; width: 44px; height: 22px; padding: 0; border: 1px solid var(--control-line); border-radius: 11px;
+    background: color-mix(in srgb, var(--night-2) 90%, transparent); color: var(--parchment); cursor: pointer;
+  }
+  .time-fold::after { content: ""; position: absolute; inset: -11px -2px; } /* 44 px träffyta, 22 px synlig */
+  .time-fold:hover { border-color: var(--brass-deep); }
+  .time-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+  .time-fold-chev { display: block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .app.lp-time-folded .time-fold-chev { transform: translateY(2px) rotate(-135deg); }
+  .app.lp-panel .time-fold { display: none; }
+  .app.comparing .time-fold { display: none; }
+
+  /* Visste du?-kortet ligger mellan menyraden och stegraden (#2272): stegraden är nu en rad, så kortet står 110 px från botten (stegraden börjar cirka 108 px upp) och rullar inuti */
+  #app.app.app.app:not(.lesson):not(.touring):not(.focusing) :is(.funfact, .ff-tab) { bottom: 110px; }
+  #app.app.app.app:not(.lesson):not(.touring):not(.focusing) .funfact { max-height: calc(100dvh - 110px - 122px); }
+
+  /* Knapparna överst får cirka 100 px mer bredd än förut (584 px vid 800, nu 684: Utforska och Mer ryms då på andra raden också på engelska, "Meny" föll förut ned på en tredje rad och tryckte ned Visste du?-kortet, #2272), men inte så mycket att Utforska flyttar upp i första raden */
+  .app .top-actions { max-width: min(calc(100% - var(--gut-r) - 100px), 690px); pointer-events: none; } /* rutan är bredare än knapparna: bara knapparna tar emot tryck, så att teckenförklaringens knapp till vänster inte täcks (#3606) */
+  .app .top-actions > * { pointer-events: auto; }
+
+  /* 5. Sidhuvudet tonar ut nedåt */
+  #app.app:not(.region-view) .masthead {
+    background: radial-gradient(ellipse 125% 150% at 0 0, color-mix(in srgb, var(--night) 82%, transparent) 0, color-mix(in srgb, var(--night) 82%, transparent) 50%, transparent 100%);
+    border-radius: 0; padding-bottom: 14px;
+  }
+}
