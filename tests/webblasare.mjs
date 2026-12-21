@@ -344,6 +344,9 @@ async function newTestContext(browser, opts) {
   // besökare som har öppnat det (hg-ff-min = 0, ett eget val som sparas). Ett eget val som redan finns rörs inte. Kontrollerna som prövar
   // startläget tar bort valet på sin egen sida (fp.addInitScript med removeItem), och körs då som en ny besökare.
   await c.addInitScript(() => { try { if (localStorage.getItem('hg-ff-min') == null) localStorage.setItem('hg-ff-min', '0'); } catch { /* utan lagring */ } });
+  // Lappen Börja här! (#4262) visas vid ett första besök. Kontrollerna prövar sidans övriga ytor och börjar därför som en besökare som redan har stängt lappen
+  // (hg-borja-har = 1). Kontrollerna som prövar lappen tar bort valet på sin egen sida (sessionStorage-flaggan släpper fram ett sparat val efter en omladdning).
+  await c.addInitScript(() => { try { if (localStorage.getItem('hg-borja-har') == null) localStorage.setItem('hg-borja-har', '1'); } catch { /* utan lagring */ } });
   // Ett tryck på en vy i Lager sparas som besökarens val (hg-vy, #2559). Kontrollerna väljer ofta Standard på en sida; en ny sida i
   // samma kontext ska ändå börja som ett nytt besök. Kontrollen för startvyn släpper fram ett sparat val med flaggan i sessionStorage.
   await c.addInitScript(() => { try { if (!sessionStorage.getItem('prov2559')) localStorage.removeItem('hg-vy'); } catch { /* utan lagring */ } });
@@ -2040,7 +2043,7 @@ async function run(browser, vp) {
       if (!/avstängda/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte att Händelser är av: "${start.label}"`);
       await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
       const tip = (await fresh.textContent('#year-tip')).replace(/×/, '').trim();
-      if (tip !== 'Dra, eller tryck på året för att hoppa') throw new Error(`engångstipset säger "${tip}"`);
+      if (tip !== 'Dra i tidslinjen eller tryck på årtalet för att hoppa') throw new Error(`engångstipset säger "${tip}"`);
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
       // Sedan #4177 slår trycket på Samtidigt på Händelser direkt, så panelen öppnas med en lista och märket blir en siffra
@@ -26212,6 +26215,8 @@ async function run(browser, vp) {
       'religion-pop': { oppna: p => p.evaluate(h => window[h].relLegend.showPop({ religion: { id: 'prov', name: { sv: 'Prov' }, color: '#888' }, snapshot: {}, polities: [], loading: true }, innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#religion-pop [data-close]', kryss: true },
       'route-pop': { oppna: p => p.evaluate(h => window[h].showLine('atlantkabeln-1858-linje'), '__stangregler'), stang: '#route-pop [data-close]', kryss: true },
       'link-notice': { oppna: p => klick(p, '#btn-share'), stang: '#link-notice-close' },
+      // Lappen Börja här! (#4262) är ett besked i stängregistret: den visas vid ett första besök, så provet tvingar fram den (force) över Visste du?-kortet
+      'borja-har': { oppna: p => p.evaluate(h => window[h].app.startHint.force(), '__stangregler'), stang: '#borja-har-close', kryss: true },
       // Listan över en klunga som inte kan delas (#3551): öppnas här från en låtsasknapp, eftersom året 1325 inte har någon sådan klunga; hur den öppnas på riktigt prövas i "klunga som inte kan delas"
       'cluster-list': { oppna: p => p.evaluate(h => {
         const app = window[h].app, el = document.createElement('button');
@@ -28829,6 +28834,178 @@ async function run(browser, vp) {
       await page.evaluate(() => { document.querySelector('#focus-exit')?.click(); location.hash = '#y=1325'; });
       await page.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step }).catch(() => {});
     }
+  });
+
+  // #4262: stora knappar med ord och ikon. Knapparna som syns framme (språk, Samtidigt, Händelser, Turer, Meny) och alla val i Meny har en ikon ur bladet i index.html
+  // (aria-hidden, linje 1,5, textfärg) och ordet kvar som namn; de är minst 44 px höga, raden ryms utan sidrullning, och pennan vid årtalet syns hela tiden (L-11).
+  // Händelser har ikonen först när ordet är dolt eller raden rymmer den (över 430 px); på de smalaste telefonerna har Samtidigt bara ordet (högst 370 px).
+  await check('stora knappar med ord och ikon: toppraden och Meny, minst 44 px, en ikonregel och pennan vid årtalet (#4262)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    try {
+      await tp.goto(`${BASE}?ny=ikoner4262#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#btn-tour:not([hidden])', { timeout: T.step });
+      const mat = sel => tp.evaluate(sel => {
+        const el = document.querySelector(sel);
+        if (!el || !el.getClientRects().length) return null;
+        const b = el.getBoundingClientRect(), ic = el.querySelector(':scope > .icon:not(.icon-end)'), cs = ic && getComputedStyle(ic);
+        const href = ic?.querySelector('use')?.getAttribute('href') ?? null;
+        return { h: b.height, text: el.innerText.replace(/\s+/g, ' ').trim(), label: el.getAttribute('aria-label'),
+          icon: !!ic && cs.display !== 'none', ariaHidden: ic?.getAttribute('aria-hidden'), href, finns: !!href && !!document.querySelector(href),
+          linje: cs?.strokeWidth, fyll: cs?.fill, andar: cs?.strokeLinecap, stroke: cs?.stroke, color: cs?.color, storlek: ic ? ic.getBoundingClientRect().width : 0 };
+      }, sel);
+      const fel = [];
+      const regel = (namn, m, { ikon = true, ord = true } = {}) => {
+        if (!m) { fel.push(`${namn}: syns inte`); return; }
+        if (m.h < 43.5) fel.push(`${namn}: ${Math.round(m.h)} px hög (minst 44)`);
+        if (ikon) {
+          if (!m.icon) fel.push(`${namn}: ingen ikon`);
+          else {
+            if (m.ariaHidden !== 'true') fel.push(`${namn}: ikonen är inte aria-hidden`);
+            if (!m.finns) fel.push(`${namn}: ikonen ${m.href} finns inte i bladet`);
+            if (m.linje !== '1.5px' && m.linje !== '1.5') fel.push(`${namn}: linjen är ${m.linje} (ikonregeln är 1,5)`);
+            if (m.fyll !== 'none') fel.push(`${namn}: ikonen är fylld (${m.fyll})`);
+            if (m.andar !== 'round') fel.push(`${namn}: ändarna är inte rundade`);
+            if (m.stroke !== m.color) fel.push(`${namn}: ikonen följer inte sin egen färg (currentColor) (${m.stroke} mot ${m.color})`);
+            if (m.storlek < 16 || m.storlek > 19) fel.push(`${namn}: ikonen är ${m.storlek} px (regeln är 18, 17 på telefonens översta rad)`);
+          }
+        }
+        if (ord && !m.text && !m.label) fel.push(`${namn}: inget ord`);
+      };
+      const smalast = vp.width <= 370, telefon = vp.width <= 430;
+      regel('språk', await mat('#btn-lang'));
+      regel('Samtidigt', await mat('#btn-panel'), { ikon: !smalast });
+      const ev = await mat('#btn-events');
+      regel('Händelser', ev, { ikon: !telefon, ord: false });
+      if (!ev?.text && !ev?.label) fel.push('Händelser: varken siffra eller namn');
+      regel('Turer', await mat('#btn-tour'));
+      regel('Meny', await mat('#more-toggle'));
+      // Varje val i Meny, som en besökare når det: menyn öppnas och gruppen fälls ut (mobil)
+      const MENY = ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-layers', 'btn-themes', 'btn-focus', 'btn-help', 'btn-intro', 'btn-teacher',
+        'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy', 'btn-quote', 'btn-share', 'btn-feedback', 'btn-support', 'btn-restart'];
+      for (const id of MENY) {
+        await oppnaMenyval(tp, `#${id}`);
+        regel(`Meny: ${id}`, await mat(`#${id}`));
+      }
+      if (!(await tp.evaluate(() => !!document.querySelector('#btn-support > .icon-end use[href="#i-extern"]')))) fel.push('Bjud på en kaffe: den externa länken saknar ikon (i-extern)');
+      if (await tp.evaluate(() => /[↗▶]/.test(document.getElementById('more-menu').textContent))) fel.push('Meny har kvar tecknet ↗ eller ▶ i texten');
+      const sida = await tp.evaluate(() => ({ rull: document.documentElement.scrollWidth > innerWidth, penna: Number(getComputedStyle(document.querySelector('#year-jump .year-pen')).opacity) }));
+      if (sida.rull) fel.push('sidan rullar i sidled');
+      if (sida.penna < 0.5) fel.push(`pennan vid årtalet syns inte i vila (opacity ${sida.penna})`);
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+      if (fel.length) throw new Error(fel.join(' | '));
+      return `${5 + MENY.length} knappar med ikon och ord, minst 44 px, linje 1,5 i textfärg, pennan syns i vila`;
+    } finally { await stangSida(tctx); }
+  });
+
+  // #4262: lappen Börja här!. Ett första besök (hg-borja-har och hg-ff-min borttagna på sidan) ger en lapp över Visste du?-kortet: ingen modal ruta, helt inom bild, under
+  // knapparna överst, och den täcker inte kortet. Den stängs med Esc, kryss, första trycket, en öppnad meny, eller länken till introduktionen, och kommer inte tillbaka
+  // efter en omladdning. Den visas inte med en delad adress, och med Lugn rörelse eller reducerad rörelse står den still. Lappen är ett besked i stängregistret.
+  await check('Börja här!: en lapp över Visste du?-kortet vid första besöket, stängs på fem sätt, kommer inte tillbaka och står still med Lugn rörelse (#4262)', async () => {
+    const forsta = async (extra = {}, url = `${BASE}?ny=borjahar4262`, init = () => {}) => {
+      const s = await touchPage({ width: vp.width, height: vp.height }, extra);
+      await s.tp.addInitScript(() => { try { if (!sessionStorage.getItem('prov4262')) { localStorage.removeItem('hg-borja-har'); localStorage.removeItem('hg-ff-min'); sessionStorage.setItem('prov4262', '1'); } } catch { /* utan lagring */ } });
+      await s.tp.addInitScript(init);
+      await s.tp.goto(url);
+      await s.tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      return s;
+    };
+    const lapp = tp => tp.waitForSelector('#borja-har:not([hidden])', { timeout: T.step });
+    const borta = async tp => { await tp.waitForSelector('#borja-har', { state: 'hidden', timeout: T.step }); };
+    const sparad = tp => tp.evaluate(() => localStorage.getItem('hg-borja-har'));
+    const fel = [], delar = [];
+    // 1. Läget, Esc och omladdning
+    let s = await forsta();
+    try {
+      await lapp(s.tp);
+      await s.tp.waitForTimeout(700); // ingången
+      const g = await s.tp.evaluate(() => {
+        const root = document.getElementById('borja-har'), l = root.getBoundingClientRect(), x = document.getElementById('borja-har-close').getBoundingClientRect();
+        const kort = [document.getElementById('funfact'), document.getElementById('ff-tab')].find(e => e && !e.hidden && e.getClientRects().length);
+        const c = kort.getBoundingClientRect(), bar = document.querySelector('.top-actions').getBoundingClientRect(), huvud = document.querySelector('.masthead').getBoundingClientRect();
+        const traff = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
+        const trapp = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2);
+        return { role: root.getAttribute('role'), modal: root.hasAttribute('aria-modal') || root.tagName === 'DIALOG', namn: document.getElementById('borja-har-title').textContent.trim(),
+          ovanfor: l.bottom <= c.top + 0.5, inne: l.left >= 0 && l.right <= innerWidth && l.top >= 0, underKnappar: l.top >= bar.bottom - 0.5, underAret: l.top >= huvud.bottom - 0.5,
+          tacker: !!traff && root.contains(traff), kryss: [x.width, x.height], krysset: !!trapp && root.contains(trapp), tip: !document.getElementById('year-tip').hidden };
+      });
+      if (g.role !== 'note' || g.modal) fel.push(`lappen är ingen lugn anmärkning (role ${g.role}, modal ${g.modal})`);
+      if (g.namn !== 'Börja här!') fel.push(`rubriken säger "${g.namn}"`);
+      if (!g.ovanfor) fel.push('lappen ligger inte ovanför kortet');
+      if (!g.inne) fel.push('lappen ligger utanför bilden');
+      if (!g.underKnappar || !g.underAret) fel.push('lappen täcker knapparna överst eller årtalet');
+      if (g.tacker) fel.push('lappen täcker kortet den pekar på');
+      if (!g.krysset) fel.push('krysset täcks av något annat');
+      if (g.kryss[0] < 43.5 || g.kryss[1] < 43.5) fel.push(`krysset är ${Math.round(g.kryss[0])}×${Math.round(g.kryss[1])} px`);
+      if (!g.tip) fel.push('engångstipset vid tidslinjen saknas: lappen ska samsas med det, inte ersätta det');
+      await s.tp.keyboard.press('Escape');
+      await borta(s.tp);
+      if (await sparad(s.tp) !== '1') fel.push('Esc sparade inte att lappen är stängd');
+      await s.tp.reload();
+      await s.tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await s.tp.waitForTimeout(900);
+      if (await s.tp.isVisible('#borja-har')) fel.push('lappen kom tillbaka efter omladdningen');
+      if (s.errs.length) fel.push(`sidfel ${s.errs[0]}`);
+      delar.push('läge, Esc, omladdning');
+    } finally { await stangSida(s.tctx); }
+    // 2. Krysset, och reducerad rörelse: lappen och pilen står still
+    s = await forsta({ reducedMotion: 'reduce' });
+    try {
+      await lapp(s.tp);
+      const rorelse = await s.tp.evaluate(() => { const r = document.getElementById('borja-har'); return [getComputedStyle(r).animationName, getComputedStyle(r, '::after').animationName]; });
+      if (rorelse.some(n => n !== 'none')) fel.push(`reducerad rörelse: lappen rör sig (${rorelse.join(', ')})`);
+      await s.tp.tap('#borja-har-close');
+      await borta(s.tp);
+      if (await sparad(s.tp) !== '1') fel.push('krysset sparade inte att lappen är stängd');
+      if (await s.tp.evaluate(() => document.activeElement === document.body)) fel.push('fokus hamnade på sidan när krysset tryckts');
+      if (s.errs.length) fel.push(`sidfel ${s.errs[0]}`);
+      delar.push('kryss, reducerad rörelse');
+    } finally { await stangSida(s.tctx); }
+    // 3. Lugn rörelse står still; första trycket på tidslinjen är ett första val
+    s = await forsta({}, `${BASE}?ny=borjahar4262c`, () => { try { localStorage.setItem('hg-calm', '1'); } catch { /* utan lagring */ } });
+    try {
+      await lapp(s.tp);
+      const lugn = await s.tp.evaluate(() => { const r = document.getElementById('borja-har'); return [document.documentElement.classList.contains('calm'), getComputedStyle(r).animationName, getComputedStyle(r, '::after').animationName]; });
+      if (!lugn[0]) fel.push('Lugn rörelse blev inte vald i provet');
+      if (lugn[1] !== 'none' || lugn[2] !== 'none') fel.push(`Lugn rörelse: lappen rör sig (${lugn[1]}, ${lugn[2]})`);
+      await s.tp.locator('#track').click({ timeout: T.step });
+      await borta(s.tp);
+      if (await sparad(s.tp) !== '1') fel.push('första trycket på tidslinjen sparade inte att lappen är stängd');
+      delar.push('Lugn rörelse, tryck på tidslinjen');
+    } finally { await stangSida(s.tctx); }
+    // 4. En öppnad meny stänger lappen (besked i stängregistret)
+    s = await forsta();
+    try {
+      await lapp(s.tp);
+      await s.tp.click('#more-toggle');
+      await borta(s.tp);
+      if (await sparad(s.tp) !== '1') fel.push('en öppnad meny sparade inte att lappen är stängd');
+      delar.push('öppnad meny');
+    } finally { await stangSida(s.tctx); }
+    // 5. Länken i lappen öppnar introduktionen (som Kom igång i Meny) och stänger lappen
+    s = await forsta();
+    try {
+      await lapp(s.tp);
+      const lank = await s.tp.evaluate(() => { const a = document.getElementById('borja-har-intro'), b = document.getElementById('btn-intro'); return { synlig: !a.hidden && a.getClientRects().length > 0, text: a.textContent.trim(), meny: b.querySelector('.btn-label').textContent.trim(), h: a.getBoundingClientRect().height }; });
+      if (!lank.synlig || !lank.text || lank.text !== lank.meny) fel.push(`länken till introduktionen: ${JSON.stringify(lank)}`);
+      if (lank.h < 43.5) fel.push(`länken är ${Math.round(lank.h)} px hög (minst 44)`);
+      await s.tp.click('#borja-har-intro');
+      await s.tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      await borta(s.tp);
+      if (await sparad(s.tp) !== '1') fel.push('introduktionen sparade inte att lappen är stängd');
+      await s.tp.keyboard.press('Escape');
+      delar.push('länken till introduktionen');
+    } finally { await stangSida(s.tctx); }
+    // 6. En delad adress ger ingen lapp, och inget sparas
+    s = await forsta({}, `${BASE}?ny=borjahar4262e#y=1889`);
+    try {
+      await s.tp.waitForTimeout(1800);
+      if (await s.tp.isVisible('#borja-har')) fel.push('lappen visas med en delad adress');
+      if (await sparad(s.tp) !== null) fel.push('en delad adress sparade ett val för lappen');
+      delar.push('delad adress');
+    } finally { await stangSida(s.tctx); }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return delar.join('; ');
   });
 
   // Språkbytet laddar om sidan även när adressen har en #-del (url-state.js, #501). Med location.assign() till
