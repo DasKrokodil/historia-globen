@@ -68,6 +68,7 @@ export class FlatMap {
     this._arcs = [];     // Samtidigt-kortets bågar, [[lat, lon], [lat, lon]]
     this._hits = [];     // medaljerna på skärmen senast det ritades, för klick och hovring
     this.hoverId = null;
+    this.pauseRingId = null; // Följ plats (#4181): händelsen där Spela stannat
     this._labelPool = new Map();
     this._clusterPool = [];
     this._waitGlyph = new Set();
@@ -198,6 +199,13 @@ export class FlatMap {
     this._marks = { list, labeled, keep, selectedId, quiet };
     // Renderingsstatus: samma urval som faktiskt ritas, även när en medalj blir en klunga eller saknar etikett vid låg zoom.
     this.root.dataset.visibleEvents = list.filter(u => u.activity > 0).map(u => u.event.id).join(' ');
+    this.draw();
+  }
+
+  /** Händelsen där Spela har stannat i Följ plats (#4181), eller null: ringas in på kartan. */
+  setPauseRing(id) {
+    this.pauseRingId = id ?? null;
+    if (this.pauseRingId) this.root.dataset.pauseRing = this.pauseRingId; else delete this.root.dataset.pauseRing; // märke för proven
     this.draw();
   }
 
@@ -793,6 +801,12 @@ export class FlatMap {
         glyph(e.icon).waiting.push(() => this.draw());
       }
       ctx.globalAlpha = u.opacity;
+      if (e.id === this.pauseRingId) { // Spela har stannat här (#4181): en tjockare, större ring, stilla också utan Lugn rörelse
+        ctx.lineWidth = 6; ctx.strokeStyle = rgba(cssVar('--night'), 0.9);
+        ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 11, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = cssVar('--brass');
+        ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 11, 0, Math.PI * 2); ctx.stroke();
+      }
       if (e.id === selectedId) { // vald händelse: en mässingsring runt medaljen (på klotet pulserar den)
         ctx.lineWidth = 2; ctx.strokeStyle = cssVar('--brass');
         ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 3, 0, Math.PI * 2); ctx.stroke();
