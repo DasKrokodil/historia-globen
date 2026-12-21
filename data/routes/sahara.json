@@ -1,0 +1,251 @@
+{
+ "routes": [
+  {
+   "id": "sahara-saltvagen-taghaza",
+   "kind": "trade",
+   "category": "ekonomi",
+   "title": {
+    "sv": "Karavanvägen över Sahara via Taghaza",
+    "en": "The caravan route across the Sahara via Taghaza",
+    "de": "Die Karawanenroute durch die Sahara über Taghaza",
+    "es": "La ruta de caravanas por el Sáhara a través de Taghaza",
+    "fr": "La route caravanière à travers le Sahara par Teghaza"
+   },
+   "summary": {
+    "sv": "Kamelkaravaner gick mellan Sijilmasa i Marocko och städerna söder om Sahara. Salt från gruvorna i Taghaza byttes mot guld från Västafrika. Handeln var störst från 700-talet till början av 1600-talet. Linjerna är raka och visar bara vilka platser vägen band ihop.",
+    "en": "Camel caravans travelled between Sijilmasa in Morocco and the towns south of the Sahara. Salt from the mines at Taghaza was traded for gold from West Africa. The trade peaked from the 8th century to the early 17th century. The lines are straight and only show which places the route linked.",
+    "de": "Kamelkarawanen zogen zwischen Sidschilmasa in Marokko und den Städten südlich der Sahara hin und her. Salz aus den Minen von Taghaza wurde gegen Gold aus Westafrika getauscht. Am größten war der Handel vom 8. bis zum Anfang des 17. Jahrhunderts. Die Linien sind gerade und zeigen nur, welche Orte der Weg verband.",
+    "es": "Caravanas de camellos viajaban entre Siyilmasa, en Marruecos, y las ciudades al sur del Sáhara. La sal de las minas de Taghaza se cambiaba por oro de África occidental. El comercio fue mayor desde el siglo VIII hasta comienzos del XVII. Las líneas son rectas y solo muestran qué lugares unía la ruta.",
+    "fr": "Des caravanes de chameaux circulaient entre Sijilmassa, au Maroc, et les villes au sud du Sahara. Le sel des mines de Teghaza s’échangeait contre l’or d’Afrique de l’Ouest. Le commerce fut le plus important du VIIIe au début du XVIIe siècle. Les lignes sont droites et montrent seulement quels lieux la route reliait."
+   },
+   "start": 947,
+   "end": 1591,
+   "edtf": "0947~/1591",
+   "precision": 7,
+   "event": "ibn-battuta-i-taghaza-1352",
+   "sources": [
+    "wp-trans-saharan-trade",
+    "wp-sijilmasa",
+    "wp-taghaza",
+    "wp-koordinater-vagar-4319"
+   ],
+   "review": "source-checked",
+   "note": {
+    "title": {
+     "sv": "Källorna skiljer sig",
+     "en": "The sources differ",
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren",
+     "fr": "Les sources divergent"
+    },
+    "text": {
+     "sv": "Etapperna visas bara under de år som källorna belägger. Ibn Hawqal, som besökte Maghreb 947–951, beskriver karavaner från Sijilmasa söderut och en köpman i Aoudaghost; omkring 1050 tog almoraviderna Aoudaghost och handeln gick andra vägar. Taghaza nämns säkert först omkring 1275; de saltgruvor som al-Bakri beskrev 1068, tjugo dagar från Sijilmasa, kan vara samma plats. Wikipedia anger att Sijilmasa övergavs 1393, men saltet fortsatte att gå söderut. Ibn Battuta reste 1352 via Taghaza till Oualata, Katalanska atlasen 1375 visar vägen Sijilmasa–Timbuktu, och omkring 1510 gick saltet till Timbuktu i stället för Oualata. Marockos fälttåg och slaget vid Tondibi 1591–1592 var det stora slaget mot handeln, som ändå fortsatte i mindre skala. Var karavanerna exakt gick är inte utritat.",
+     "en": "The legs are shown only in the years the sources attest. Ibn Hawqal, who visited the Maghreb in 947–951, describes caravans from Sijilmasa heading south and a merchant in Aoudaghost; around 1050 the Almoravids took Aoudaghost and trade moved to other routes. Taghaza is first securely named around 1275; the salt mines al-Bakri described in 1068, twenty days from Sijilmasa, may be the same place. Wikipedia gives 1393 as the year Sijilmasa was abandoned, but the salt kept going south. Ibn Battuta travelled via Taghaza to Oualata in 1352, the Catalan Atlas of 1375 shows the route Sijilmasa–Timbuktu, and around 1510 the salt went to Timbuktu instead of Oualata. Morocco’s campaign and the Battle of Tondibi in 1591–1592 were the major blow to the trade, which nevertheless continued on a smaller scale. The exact paths of the caravans are not mapped.",
+     "de": "Die Etappen werden nur in den Jahren gezeigt, die die Quellen belegen. Ibn Hawqal, der den Maghreb 947–951 besuchte, beschreibt Karawanen von Sidschilmasa nach Süden und einen Kaufmann in Aoudaghost; um 1050 nahmen die Almoraviden Aoudaghost ein, und der Handel nahm andere Wege. Taghaza wird sicher erst um 1275 erwähnt; die Salzminen, die al-Bakri 1068 zwanzig Tage von Sidschilmasa entfernt beschrieb, könnten derselbe Ort sein. Wikipedia nennt 1393 als das Jahr, in dem Sidschilmasa aufgegeben wurde, doch das Salz ging weiter nach Süden. Ibn Battuta reiste 1352 über Taghaza nach Oualata, der Katalanische Atlas von 1375 zeigt den Weg Sidschilmasa–Timbuktu, und um 1510 ging das Salz nach Timbuktu statt nach Oualata. Der marokkanische Feldzug und die Schlacht bei Tondibi 1591–1592 waren der große Schlag gegen den Handel, der dennoch in kleinerem Umfang weiterging. Wo die Karawanen genau zogen, ist nicht eingezeichnet.",
+     "es": "Las etapas solo se muestran en los años que las fuentes documentan. Ibn Hawqal, que visitó el Magreb en 947–951, describe caravanas que salían de Siyilmasa hacia el sur y a un comerciante en Aoudaghost; hacia 1050 los almorávides tomaron Aoudaghost y el comercio pasó a otras rutas. Taghaza se menciona con seguridad por primera vez hacia 1275; las minas de sal que al-Bakri describió en 1068, a veinte días de Siyilmasa, podrían ser el mismo lugar. Wikipedia da 1393 como el año en que Siyilmasa fue abandonada, pero la sal siguió yendo hacia el sur. Ibn Battuta viajó por Taghaza hasta Oualata en 1352, el Atlas catalán de 1375 muestra la ruta Siyilmasa–Tombuctú y hacia 1510 la sal iba a Tombuctú en lugar de a Oualata. La campaña marroquí y la batalla de Tondibi en 1591–1592 fueron el gran golpe para el comercio, que aun así continuó a menor escala. El recorrido exacto de las caravanas no está dibujado.",
+     "fr": "Les étapes ne sont montrées que pendant les années attestées par les sources. Ibn Hawqal, qui visita le Maghreb en 947–951, décrit des caravanes partant de Sijilmassa vers le sud et un marchand à Aoudaghost ; vers 1050, les Almoravides prirent Aoudaghost et le commerce passa par d’autres routes. Teghaza n’est nommée avec certitude que vers 1275 ; les mines de sel qu’al-Bakri décrivit en 1068, à vingt jours de Sijilmassa, pourraient être le même lieu. Wikipédia donne 1393 comme l’année où Sijilmassa fut abandonnée, mais le sel continua d’aller vers le sud. Ibn Battuta passa par Teghaza pour gagner Oualata en 1352, l’Atlas catalan de 1375 montre la route Sijilmassa–Tombouctou, et vers 1510 le sel allait à Tombouctou plutôt qu’à Oualata. La campagne marocaine et la bataille de Tondibi en 1591–1592 furent le grand coup porté à ce commerce, qui continua pourtant à plus petite échelle. Le trajet exact des caravanes n’est pas dessiné."
+    }
+   },
+   "legs": [
+    {
+     "from": 947,
+     "to": 1050,
+     "edtf": "0947~/1050~",
+     "uncertain": true,
+     "path": [
+      [
+       -4.28,
+       31.28
+      ],
+      [
+       -10.41667,
+       17.41667
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -4.28,
+        31.28
+       ],
+       "name": {
+        "sv": "Sijilmasa",
+        "en": "Sijilmasa",
+        "de": "Sidschilmasa",
+        "es": "Siyilmasa",
+        "fr": "Sijilmassa"
+       }
+      },
+      {
+       "at": [
+        -10.41667,
+        17.41667
+       ],
+       "name": {
+        "sv": "Aoudaghost",
+        "en": "Aoudaghost",
+        "de": "Aoudaghost",
+        "es": "Aoudaghost",
+        "fr": "Aoudaghost"
+       }
+      }
+     ],
+     "sources": [
+      "wp-sijilmasa",
+      "wp-trans-saharan-trade",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1275,
+     "to": 1393,
+     "edtf": "1275~/1393",
+     "uncertain": true,
+     "path": [
+      [
+       -4.28,
+       31.28
+      ],
+      [
+       -5.0,
+       23.6
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -4.28,
+        31.28
+       ],
+       "name": {
+        "sv": "Sijilmasa",
+        "en": "Sijilmasa",
+        "de": "Sidschilmasa",
+        "es": "Siyilmasa",
+        "fr": "Sijilmassa"
+       }
+      },
+      {
+       "at": [
+        -5.0,
+        23.6
+       ],
+       "name": {
+        "sv": "Taghaza, saltgruvorna",
+        "en": "Taghaza salt mines",
+        "de": "Salzminen von Taghaza",
+        "es": "Minas de sal de Taghaza",
+        "fr": "Mines de sel de Teghaza"
+       }
+      }
+     ],
+     "sources": [
+      "wp-taghaza",
+      "wp-sijilmasa",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1352,
+     "to": 1510,
+     "edtf": "1352/1510~",
+     "uncertain": true,
+     "path": [
+      [
+       -5.0,
+       23.6
+      ],
+      [
+       -7.025,
+       17.3
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -5.0,
+        23.6
+       ],
+       "name": {
+        "sv": "Taghaza, saltgruvorna",
+        "en": "Taghaza salt mines",
+        "de": "Salzminen von Taghaza",
+        "es": "Minas de sal de Taghaza",
+        "fr": "Mines de sel de Teghaza"
+       },
+       "date": "1352",
+       "edtf": "1352"
+      },
+      {
+       "at": [
+        -7.025,
+        17.3
+       ],
+       "name": {
+        "sv": "Oualata",
+        "en": "Oualata",
+        "de": "Oualata",
+        "es": "Oualata",
+        "fr": "Oualata"
+       }
+      }
+     ],
+     "sources": [
+      "wp-taghaza",
+      "wp-trans-saharan-trade",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1375,
+     "to": 1591,
+     "edtf": "1375/1591",
+     "uncertain": true,
+     "path": [
+      [
+       -5.0,
+       23.6
+      ],
+      [
+       -3.00944,
+       16.77583
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -5.0,
+        23.6
+       ],
+       "name": {
+        "sv": "Taghaza, saltgruvorna",
+        "en": "Taghaza salt mines",
+        "de": "Salzminen von Taghaza",
+        "es": "Minas de sal de Taghaza",
+        "fr": "Mines de sel de Teghaza"
+       }
+      },
+      {
+       "at": [
+        -3.00944,
+        16.77583
+       ],
+       "name": {
+        "sv": "Timbuktu",
+        "en": "Timbuktu",
+        "de": "Timbuktu",
+        "es": "Tombuctú",
+        "fr": "Tombouctou"
+       }
+      }
+     ],
+     "sources": [
+      "wp-taghaza",
+      "wp-trans-saharan-trade",
+      "wp-koordinater-vagar-4319"
+     ]
+    }
+   ]
+  }
+ ]
+}

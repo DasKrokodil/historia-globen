@@ -1,0 +1,504 @@
+{
+ "routes": [
+  {
+   "id": "stillahavet-austronesisk-expansion",
+   "kind": "voyage",
+   "category": "upptackter",
+   "title": {
+    "sv": "Från Taiwan ut i Stilla havet: Lapitafolket når Västpolynesien",
+    "en": "From Taiwan into the Pacific: the Lapita people reach West Polynesia",
+    "de": "Von Taiwan in den Pazifik: Die Lapita-Leute erreichen Westpolynesien",
+    "es": "De Taiwán al Pacífico: el pueblo lapita llega a la Polinesia occidental",
+    "fr": "De Taïwan au Pacifique : le peuple Lapita atteint la Polynésie occidentale"
+   },
+   "summary": {
+    "sv": "Austronesiska folk spred sig med segelkanoter från Taiwan via Filippinerna. Lapitakulturen växte fram kring Bismarckarkipelagen och nådde Fiji, Tonga och Samoa omkring 900–800 f.Kr. Linjerna visar ordningen, inte de verkliga färdvägarna, och dateringarna är omdebatterade.",
+    "en": "Austronesian peoples spread by sailing canoe from Taiwan via the Philippines. The Lapita culture arose around the Bismarck Archipelago and reached Fiji, Tonga and Samoa around 900–800 BC. The lines show the order, not the actual routes, and the dates are debated.",
+    "de": "Austronesische Völker verbreiteten sich mit Segelkanus von Taiwan über die Philippinen. Die Lapita-Kultur entstand um den Bismarck-Archipel und erreichte Fidschi, Tonga und Samoa um 900–800 v. Chr. Die Linien zeigen die Reihenfolge, nicht die wirklichen Wege, und die Datierungen sind umstritten.",
+    "es": "Los pueblos austronesios se extendieron en canoas de vela desde Taiwán por Filipinas. La cultura lapita surgió en torno al archipiélago Bismarck y llegó a Fiyi, Tonga y Samoa hacia 900–800 a. C. Las líneas muestran el orden, no las rutas reales, y las fechas son discutidas.",
+    "fr": "Les peuples austronésiens se sont répandus en pirogue à voile depuis Taïwan par les Philippines. La culture Lapita est née autour de l’archipel Bismarck et a atteint les Fidji, les Tonga et les Samoa vers 900–800 av. J.-C. Les lignes montrent l’ordre, pas les trajets réels, et les datations sont débattues."
+   },
+   "start": -2999,
+   "end": -799,
+   "edtf": "-2999~/-0799~",
+   "precision": 7,
+   "event": "lapitakulturen-i-bismarckarkipelagen",
+   "sources": [
+    "wp-austronesian-peoples",
+    "wp-lapita-culture",
+    "wilmshurst-2011-ostpolynesien",
+    "wp-koordinater-vagar-4319"
+   ],
+   "review": "source-checked",
+   "note": {
+    "title": {
+     "sv": "Källorna skiljer sig",
+     "en": "The sources differ",
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren",
+     "fr": "Les sources divergent"
+    },
+    "text": {
+     "sv": "Enligt Wikipedias artikel om austronesiska folk skedde utvandringen från Taiwan omkring 3000–1500 f.Kr., Batanesöarna nåddes omkring 2200 f.Kr., och den äldsta Lapitakeramiken är från omkring 1350–1300 f.Kr.; händelsen om Lapitakulturen i Bismarckarkipelagen anger 1600–1200 f.Kr. efter Wikipedias artikel om Lapita. Wilmshurst med kollegor (2011) daterar Samoas första bosättning till omkring 800 f.Kr. Linjerna är raka mellan platserna: vandringen gick i verkligheten genom övärlden i Sydostasien och längs Nya Guineas kust, och det fanns fler grenar (bland annat till Marianerna omkring 1500 f.Kr.). Var på öarna linjerna börjar och slutar är fyndplatser ur globens händelser, inte de första boplatserna.",
+     "en": "According to Wikipedia’s article on the Austronesian peoples, the migration from Taiwan took place around 3000–1500 BC, the Batanes Islands were reached around 2200 BC, and the oldest Lapita pottery dates from around 1350–1300 BC; the event on the Lapita culture in the Bismarck Archipelago gives 1600–1200 BC, following Wikipedia’s article on Lapita. Wilmshurst and colleagues (2011) date the first settlement of Samoa to around 800 BC. The lines are straight between the places: in reality the migration went through the islands of Southeast Asia and along the coast of New Guinea, and there were more branches (among them to the Marianas around 1500 BC). Where on the islands the lines start and end are find sites from the globe’s events, not the first settlements.",
+     "de": "Nach dem Wikipedia-Artikel über die austronesischen Völker fand die Auswanderung aus Taiwan um 3000–1500 v. Chr. statt, die Batanes-Inseln wurden um 2200 v. Chr. erreicht, und die älteste Lapita-Keramik stammt aus der Zeit um 1350–1300 v. Chr.; das Ereignis zur Lapita-Kultur im Bismarck-Archipel nennt nach dem Wikipedia-Artikel über Lapita 1600–1200 v. Chr. Wilmshurst und Kollegen (2011) datieren die erste Besiedlung Samoas auf etwa 800 v. Chr. Die Linien verlaufen gerade zwischen den Orten: In Wirklichkeit ging die Wanderung durch die Inselwelt Südostasiens und entlang der Küste Neuguineas, und es gab weitere Zweige (unter anderem zu den Marianen um 1500 v. Chr.). Wo auf den Inseln die Linien beginnen und enden, sind Fundorte aus den Ereignissen des Globus, nicht die ersten Siedlungen.",
+     "es": "Según el artículo de Wikipedia sobre los pueblos austronesios, la migración desde Taiwán tuvo lugar hacia 3000–1500 a. C., las islas Batanes se alcanzaron hacia 2200 a. C. y la cerámica lapita más antigua es de hacia 1350–1300 a. C.; el acontecimiento sobre la cultura lapita en el archipiélago Bismarck da 1600–1200 a. C., según el artículo de Wikipedia sobre Lapita. Wilmshurst y sus colegas (2011) fechan el primer asentamiento de Samoa hacia 800 a. C. Las líneas son rectas entre los lugares: en realidad la migración pasó por las islas del Sudeste Asiático y a lo largo de la costa de Nueva Guinea, y hubo más ramas (entre ellas a las Marianas hacia 1500 a. C.). Los puntos de las islas donde empiezan y terminan las líneas son yacimientos de los acontecimientos del globo, no los primeros asentamientos.",
+     "fr": "Selon l’article de Wikipédia sur les peuples austronésiens, la migration depuis Taïwan eut lieu vers 3000–1500 av. J.-C., les îles Batanes furent atteintes vers 2200 av. J.-C. et la plus ancienne poterie Lapita date d’environ 1350–1300 av. J.-C. ; l’événement sur la culture Lapita dans l’archipel Bismarck indique 1600–1200 av. J.-C., d’après l’article de Wikipédia sur Lapita. Wilmshurst et ses collègues (2011) datent le premier peuplement des Samoa vers 800 av. J.-C. Les lignes sont droites entre les lieux : en réalité, la migration passa par les îles d’Asie du Sud-Est et le long de la côte de la Nouvelle-Guinée, et il y eut d’autres branches (notamment vers les Mariannes vers 1500 av. J.-C.). Les points des îles où les lignes commencent et finissent sont des sites de fouilles tirés des événements du globe, pas les premiers établissements."
+    }
+   },
+   "legs": [
+    {
+     "from": -2999,
+     "to": -2199,
+     "edtf": "-2999~/-2199~",
+     "uncertain": true,
+     "path": [
+      [
+       121.0,
+       24.0
+      ],
+      [
+       121.9,
+       20.58
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        121.0,
+        24.0
+       ],
+       "name": {
+        "sv": "Taiwan",
+        "en": "Taiwan",
+        "de": "Taiwan",
+        "es": "Taiwán",
+        "fr": "Taïwan"
+       },
+       "date": "-2999~",
+       "edtf": "-2999~"
+      },
+      {
+       "at": [
+        121.9,
+        20.58
+       ],
+       "name": {
+        "sv": "Batanesöarna",
+        "en": "Batanes Islands",
+        "de": "Batanes-Inseln",
+        "es": "Islas Batanes",
+        "fr": "Îles Batanes"
+       },
+       "date": "-2199~",
+       "edtf": "-2199~"
+      }
+     ],
+     "sources": [
+      "wp-austronesian-peoples",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": -2199,
+     "to": -1349,
+     "edtf": "-2199~/-1349~",
+     "uncertain": true,
+     "path": [
+      [
+       121.9,
+       20.58
+      ],
+      [
+       149.633,
+       -1.417
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        149.633,
+        -1.417
+       ],
+       "name": {
+        "sv": "Bismarckarkipelagen (Mussau)",
+        "en": "Bismarck Archipelago (Mussau)",
+        "de": "Bismarck-Archipel (Mussau)",
+        "es": "Archipiélago Bismarck (Mussau)",
+        "fr": "Archipel Bismarck (Mussau)"
+       },
+       "date": "-1349~",
+       "edtf": "-1349~"
+      }
+     ],
+     "sources": [
+      "wp-austronesian-peoples",
+      "wp-lapita-culture",
+      "wp-mussau-island",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": -1349,
+     "to": -899,
+     "edtf": "-1349~/-0899~",
+     "uncertain": true,
+     "path": [
+      [
+       149.633,
+       -1.417
+      ],
+      [
+       178.75,
+       -17.75
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        178.75,
+        -17.75
+       ],
+       "name": {
+        "sv": "Fiji",
+        "en": "Fiji",
+        "de": "Fidschi",
+        "es": "Fiyi",
+        "fr": "Fidji"
+       },
+       "date": "-0899~",
+       "edtf": "-0899~"
+      }
+     ],
+     "sources": [
+      "wp-austronesian-peoples",
+      "wp-history-of-fiji",
+      "wp-moturiki"
+     ]
+    },
+    {
+     "from": -899,
+     "to": -799,
+     "edtf": "-0899~/-0799~",
+     "uncertain": true,
+     "path": [
+      [
+       178.75,
+       -17.75
+      ],
+      [
+       -175.12611,
+       -21.15139
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -175.12611,
+        -21.15139
+       ],
+       "name": {
+        "sv": "Tonga (Nukuleka)",
+        "en": "Tonga (Nukuleka)",
+        "de": "Tonga (Nukuleka)",
+        "es": "Tonga (Nukuleka)",
+        "fr": "Tonga (Nukuleka)"
+       },
+       "date": "-0799~",
+       "edtf": "-0799~"
+      }
+     ],
+     "sources": [
+      "wp-austronesian-peoples",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": -899,
+     "to": -799,
+     "edtf": "-0899~/-0799~",
+     "uncertain": true,
+     "path": [
+      [
+       178.75,
+       -17.75
+      ],
+      [
+       -171.98333,
+       -13.83333
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -171.98333,
+        -13.83333
+       ],
+       "name": {
+        "sv": "Samoa (Mulifanua)",
+        "en": "Samoa (Mulifanua)",
+        "de": "Samoa (Mulifanua)",
+        "es": "Samoa (Mulifanua)",
+        "fr": "Samoa (Mulifanua)"
+       },
+       "date": "-0799~",
+       "edtf": "-0799~"
+      }
+     ],
+     "sources": [
+      "wp-austronesian-peoples",
+      "wilmshurst-2011-ostpolynesien",
+      "wp-koordinater-vagar-4319"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stillahavet-ostpolynesien",
+   "kind": "voyage",
+   "category": "upptackter",
+   "title": {
+    "sv": "Bosättningen av Östpolynesien: Hawaii, Rapa Nui och Aotearoa",
+    "en": "The settlement of East Polynesia: Hawaii, Rapa Nui and Aotearoa",
+    "de": "Die Besiedlung Ostpolynesiens: Hawaii, Rapa Nui und Aotearoa",
+    "es": "El poblamiento de la Polinesia oriental: Hawái, Rapa Nui y Aotearoa",
+    "fr": "Le peuplement de la Polynésie orientale : Hawaï, Rapa Nui et Aotearoa"
+   },
+   "summary": {
+    "sv": "Efter ett långt uppehåll i Västpolynesien seglade polynesier österut till Sällskapsöarna och därifrån till Hawaii, Rapa Nui och Aotearoa. En stor genomgång av kol-14-dateringar ger en snabb spridning på 1200-talet; äldre källor ger flera hundra år tidigare.",
+    "en": "After a long pause in West Polynesia, Polynesians sailed east to the Society Islands and from there to Hawaii, Rapa Nui and Aotearoa. A large review of radiocarbon dates gives a rapid spread in the 13th century; older sources give dates several centuries earlier.",
+    "de": "Nach einer langen Pause in Westpolynesien segelten Polynesier nach Osten zu den Gesellschaftsinseln und von dort nach Hawaii, Rapa Nui und Aotearoa. Eine große Auswertung von Radiokarbondaten ergibt eine rasche Ausbreitung im 13. Jahrhundert; ältere Quellen nennen Daten mehrere Jahrhunderte früher.",
+    "es": "Tras una larga pausa en la Polinesia occidental, los polinesios navegaron hacia el este hasta las islas de la Sociedad y desde allí a Hawái, Rapa Nui y Aotearoa. Una gran revisión de dataciones por radiocarbono indica una expansión rápida en el siglo XIII; fuentes más antiguas dan fechas varios siglos anteriores.",
+    "fr": "Après une longue pause en Polynésie occidentale, les Polynésiens naviguèrent vers l’est jusqu’aux îles de la Société, puis de là vers Hawaï, Rapa Nui et Aotearoa. Une vaste revue de datations au carbone 14 indique une expansion rapide au XIIIe siècle ; des sources plus anciennes donnent des dates plusieurs siècles plus tôt."
+   },
+   "start": 1025,
+   "end": 1282,
+   "edtf": "1025~/1282~",
+   "precision": 7,
+   "event": "polynesier-nar-sallskapsoarna",
+   "sources": [
+    "wilmshurst-2011-ostpolynesien",
+    "wp-austronesian-peoples",
+    "wp-koordinater-vagar-4319"
+   ],
+   "review": "source-checked",
+   "note": {
+    "title": {
+     "sv": "Källorna skiljer sig",
+     "en": "The sources differ",
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren",
+     "fr": "Les sources divergent"
+    },
+    "text": {
+     "sv": "Linjen följer Wilmshurst med kollegor (2011), som gick igenom 1 434 kol-14-dateringar: Sällskapsöarna omkring 1025–1120, sedan efter 70–265 år en snabb spridning till resten av Östpolynesien omkring 1190–1290 (Marquesasöarna 1200–1277, Hawaii omkring 1219–1266, Rapa Nui omkring 1200–1253 och Aotearoa omkring 1230–1282). Wikipedias artikel om austronesiska folk ger en längre tidslinje: Tahiti och Marquesasöarna omkring 700, Hawaii omkring 900, Rapa Nui omkring 1000 och Nya Zeeland omkring 1200–1250. Globens händelser för Hawaii (940–1130) och Rapa Nui (1100-talet) följer andra Wikipediaartiklar. Källan säger inte varifrån varje ögrupp befolkades, bara att spridningen gick från de centralt belägna öarna i Östpolynesien; linjerna utgår därför från Sällskapsöarna för att visa ordningen, och de är raka, inte de verkliga färdvägarna.",
+     "en": "The line follows Wilmshurst and colleagues (2011), who reviewed 1,434 radiocarbon dates: the Society Islands around 1025–1120, then after 70–265 years a rapid spread to the rest of East Polynesia around 1190–1290 (the Marquesas 1200–1277, Hawaii around 1219–1266, Rapa Nui around 1200–1253 and Aotearoa around 1230–1282). Wikipedia’s article on the Austronesian peoples gives a longer chronology: Tahiti and the Marquesas around 700, Hawaii around 900, Rapa Nui around 1000 and New Zealand around 1200–1250. The globe’s events for Hawaii (940–1130) and Rapa Nui (12th century) follow other Wikipedia articles. The source does not say where each island group was settled from, only that the spread went from the centrally placed islands of East Polynesia; the lines therefore start from the Society Islands to show the order, and they are straight, not the actual sailing routes.",
+     "de": "Die Linie folgt Wilmshurst und Kollegen (2011), die 1434 Radiokarbondaten ausgewertet haben: die Gesellschaftsinseln um 1025–1120, dann nach 70–265 Jahren eine rasche Ausbreitung über das übrige Ostpolynesien um 1190–1290 (die Marquesas 1200–1277, Hawaii um 1219–1266, Rapa Nui um 1200–1253 und Aotearoa um 1230–1282). Der Wikipedia-Artikel über die austronesischen Völker nennt eine längere Zeitfolge: Tahiti und die Marquesas um 700, Hawaii um 900, Rapa Nui um 1000 und Neuseeland um 1200–1250. Die Ereignisse des Globus für Hawaii (940–1130) und Rapa Nui (12. Jahrhundert) folgen anderen Wikipedia-Artikeln. Die Quelle sagt nicht, von wo jede Inselgruppe besiedelt wurde, nur dass die Ausbreitung von den zentral gelegenen Inseln Ostpolynesiens ausging; die Linien beginnen deshalb bei den Gesellschaftsinseln, um die Reihenfolge zu zeigen, und sie sind gerade, nicht die wirklichen Seewege.",
+     "es": "La línea sigue a Wilmshurst y sus colegas (2011), que revisaron 1434 dataciones por radiocarbono: las islas de la Sociedad hacia 1025–1120 y, tras 70–265 años, una rápida expansión al resto de la Polinesia oriental hacia 1190–1290 (las Marquesas 1200–1277, Hawái hacia 1219–1266, Rapa Nui hacia 1200–1253 y Aotearoa hacia 1230–1282). El artículo de Wikipedia sobre los pueblos austronesios da una cronología más larga: Tahití y las Marquesas hacia 700, Hawái hacia 900, Rapa Nui hacia 1000 y Nueva Zelanda hacia 1200–1250. Los acontecimientos del globo para Hawái (940–1130) y Rapa Nui (siglo XII) siguen otros artículos de Wikipedia. La fuente no dice desde dónde se pobló cada archipiélago, solo que la expansión partió de las islas de posición central de la Polinesia oriental; por eso las líneas salen de las islas de la Sociedad para mostrar el orden, y son rectas, no las rutas reales de navegación.",
+     "fr": "La ligne suit Wilmshurst et ses collègues (2011), qui ont examiné 1 434 datations au carbone 14 : les îles de la Société vers 1025–1120, puis, après 70 à 265 ans, une expansion rapide vers le reste de la Polynésie orientale vers 1190–1290 (les Marquises 1200–1277, Hawaï vers 1219–1266, Rapa Nui vers 1200–1253 et Aotearoa vers 1230–1282). L’article de Wikipédia sur les peuples austronésiens donne une chronologie plus longue : Tahiti et les Marquises vers 700, Hawaï vers 900, Rapa Nui vers 1000 et la Nouvelle-Zélande vers 1200–1250. Les événements du globe pour Hawaï (940–1130) et Rapa Nui (XIIe siècle) suivent d’autres articles de Wikipédia. La source ne dit pas d’où chaque archipel fut peuplé, seulement que l’expansion partit des îles situées au centre de la Polynésie orientale ; les lignes partent donc des îles de la Société pour montrer l’ordre, et elles sont droites, pas les vraies routes de navigation."
+    }
+   },
+   "legs": [
+    {
+     "from": 1025,
+     "to": 1120,
+     "edtf": "1025~/1120~",
+     "uncertain": true,
+     "path": [
+      [
+       -171.98333,
+       -13.83333
+      ],
+      [
+       -151.4,
+       -16.85
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -171.98333,
+        -13.83333
+       ],
+       "name": {
+        "sv": "Samoa (Mulifanua)",
+        "en": "Samoa (Mulifanua)",
+        "de": "Samoa (Mulifanua)",
+        "es": "Samoa (Mulifanua)",
+        "fr": "Samoa (Mulifanua)"
+       }
+      },
+      {
+       "at": [
+        -151.4,
+        -16.85
+       ],
+       "name": {
+        "sv": "Sällskapsöarna",
+        "en": "Society Islands",
+        "de": "Gesellschaftsinseln",
+        "es": "Islas de la Sociedad",
+        "fr": "Îles de la Société"
+       },
+       "date": "1025~/1120~",
+       "edtf": "1025~/1120~"
+      }
+     ],
+     "sources": [
+      "wilmshurst-2011-ostpolynesien",
+      "wp-society-islands",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1200,
+     "to": 1277,
+     "edtf": "1200~/1277~",
+     "uncertain": true,
+     "path": [
+      [
+       -151.4,
+       -16.85
+      ],
+      [
+       -139.6,
+       -8.9
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -139.6,
+        -8.9
+       ],
+       "name": {
+        "sv": "Marquesasöarna",
+        "en": "Marquesas Islands",
+        "de": "Marquesas",
+        "es": "Islas Marquesas",
+        "fr": "Îles Marquises"
+       },
+       "date": "1200~/1277~",
+       "edtf": "1200~/1277~"
+      }
+     ],
+     "sources": [
+      "wilmshurst-2011-ostpolynesien",
+      "wp-marquesas-islands"
+     ]
+    },
+    {
+     "from": 1200,
+     "to": 1253,
+     "edtf": "1200~/1253~",
+     "uncertain": true,
+     "path": [
+      [
+       -151.4,
+       -16.85
+      ],
+      [
+       -109.35,
+       -27.12
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -109.35,
+        -27.12
+       ],
+       "name": {
+        "sv": "Rapa Nui (Påskön)",
+        "en": "Rapa Nui (Easter Island)",
+        "de": "Rapa Nui (Osterinsel)",
+        "es": "Rapa Nui (isla de Pascua)",
+        "fr": "Rapa Nui (île de Pâques)"
+       },
+       "date": "1200~/1253~",
+       "edtf": "1200~/1253~"
+      }
+     ],
+     "sources": [
+      "wilmshurst-2011-ostpolynesien",
+      "wp-easter-island"
+     ]
+    },
+    {
+     "from": 1219,
+     "to": 1266,
+     "edtf": "1219~/1266~",
+     "uncertain": true,
+     "path": [
+      [
+       -151.4,
+       -16.85
+      ],
+      [
+       -156.6,
+       20.9
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -156.6,
+        20.9
+       ],
+       "name": {
+        "sv": "Hawaii",
+        "en": "Hawaii",
+        "de": "Hawaii",
+        "es": "Hawái",
+        "fr": "Hawaï"
+       },
+       "date": "1219~/1266~",
+       "edtf": "1219~/1266~"
+      }
+     ],
+     "sources": [
+      "wilmshurst-2011-ostpolynesien",
+      "wp-hawaiian-islands"
+     ]
+    },
+    {
+     "from": 1230,
+     "to": 1282,
+     "edtf": "1230~/1282~",
+     "uncertain": true,
+     "path": [
+      [
+       -151.4,
+       -16.85
+      ],
+      [
+       174.77722,
+       -41.28889
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        174.77722,
+        -41.28889
+       ],
+       "name": {
+        "sv": "Aotearoa (Nya Zeeland)",
+        "en": "Aotearoa (New Zealand)",
+        "de": "Aotearoa (Neuseeland)",
+        "es": "Aotearoa (Nueva Zelanda)",
+        "fr": "Aotearoa (Nouvelle-Zélande)"
+       },
+       "date": "1230~/1282~",
+       "edtf": "1230~/1282~"
+      }
+     ],
+     "sources": [
+      "wilmshurst-2011-ostpolynesien",
+      "wp-wellington"
+     ]
+    }
+   ]
+  }
+ ]
+}
