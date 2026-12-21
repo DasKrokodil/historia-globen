@@ -25,7 +25,7 @@
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
 import { toJSON, geologicAllowed } from '../state.js';
-import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
+import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, decodeDuk, isNewStep, LESSON_MODE, DUK_VIEW } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
@@ -51,7 +51,8 @@ export function createAddress(app) {
   const mission = () => app.hunt?.missionId ?? null; // elevuppdraget som pågår (#741)
   const mode = () => (app.lesson?.active ? LESSON_MODE : null); // lektionsläget (#795)
   const compareNow = () => (app.compare?.active ? { year: app.compare.year, split: app.compare.split } : null); // jämförelsen (#3550)
-  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow());
+  const view = () => (app.duk?.active ? DUK_VIEW : null); // duken (#4223) hör till lektionen
+  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow(), view());
   /** Sidans adress utan den äldre ?tur= (turen står i hashen när den väl har startat). */
   const search = () => {
     const q = new URLSearchParams(location.search);
@@ -177,18 +178,19 @@ export function createAddress(app) {
    * lektionstur (#795). Läget börjar före turen, så att första steget redan ligger inom låset. Ger false när turen
    * inte finns. Utan m, eller för en tur som inte är en lektion, blir det en vanlig tur.
    */
-  async function applyTour(tl, lessonWanted = false, teacher = false) {
+  async function applyTour(tl, lessonWanted = false, teacher = false, duk = false) {
     const tour = app.tour, lesson = app.lesson;
     if (!tl || !tour) return false;
     await tour.load(); // turfilerna hämtas först nu, när en länk behöver dem (#4247)
     const asLesson = lessonWanted && !!lesson?.canStart(tl.id);
     if (lessonWanted && !asLesson) lesson?.explain(tl.id); // länken ville ha en lektion men blev en vanlig tur eller ingen alls (#877)
     if (tour.active && tour.position?.id === tl.id) {
-      if (asLesson !== !!lesson?.active) { if (asLesson) lesson.enter(tl.id, { teacher }); else lesson.leave(); }
+      if (asLesson !== !!lesson?.active) { if (asLesson) lesson.enter(tl.id, { teacher, duk }); else lesson.leave(); }
+      else if (asLesson) lesson.setDuk(duk); // Bakåt och Framåt mellan duken och bandet (#4223)
       tour.go(tour.stepIndex(tl.step));
       return true;
     }
-    if (asLesson) lesson.enter(tl.id, { teacher }); else if (lesson?.active) lesson.leave();
+    if (asLesson) lesson.enter(tl.id, { teacher, duk }); else if (lesson?.active) lesson.leave();
     const ok = tour.start(tl.id, null, tl.step);
     if (!ok && asLesson) lesson.leave();
     return ok;
@@ -232,7 +234,7 @@ export function createAddress(app) {
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
-        if (await applyTour(tl, lessonWanted)) { followMission(); done = mine; settle(); return; }
+        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { followMission(); done = mine; settle(); return; }
         done = mine;
         if (!lessonWanted) found.push(tourProblem(tl.id)); // en lektionslänk förklaras av bandet (#877)
       }
@@ -248,7 +250,7 @@ export function createAddress(app) {
     // En länk med d=geologic (#3779) har varken tur, lektion, uppdrag eller jämförelse: de hör till människans år
     const geoLink = isGeoLink(hash);
     const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
-    const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash));
+    const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash), !geoLink && decodeDuk(hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
     const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;

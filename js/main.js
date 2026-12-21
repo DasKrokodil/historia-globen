@@ -35,6 +35,8 @@ import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
 import { TourPlayer, loadTours } from './ui/tour.js';
 import { LessonMode } from './ui/lesson.js';
+import { Duk } from './ui/duk.js';
+import { BigText } from './ui-scale.js';
 import { FlatMap } from './ui/flatmap.js';
 import { downloadPoster, baseMapNoteText } from './ui/poster.js';
 import { Feedback } from './ui/feedback.js';
@@ -148,6 +150,7 @@ async function start() {
   // Funktionerna fylls i när varje controller skapas längre ner; anropen sker först efter starten.
   const narrow = matchMedia('(max-width: 760px)');
   const app = { $, data, views, state, store, registry, globe, flatMap, narrow, surfaces: createSurfaces() }; // surfaces: stängregistret (#894)
+  app.bigText = new BigText({ input: $('settings').querySelector('input[data-big-text]'), root: $('app') }); // Stor text och förstoring från 1 600 px (#4205)
   // Listan över en klunga som inte kan delas (#3551): ett tryck på en rad öppnar händelsen, som ett tryck på en enskild markör. Samma ruta på globen och i Platt karta.
   app.clusterList = flatMap.clusterList = new ClusterList($('cluster-list'), {
     onSelect: id => app.select(id),
@@ -1054,6 +1057,7 @@ async function start() {
   }, toursData, {
     printRoot: $('print-sheet'),
     get lesson() { return app.lesson; }, // lektionsläget (#795) skapas efter spelaren
+    get duk() { return app.duk; }, // duken (#4223) skapas efter lektionsläget; turen anropar onStep vid varje steg
     get places() { return app.places; }, // turens steg med en plats (#1163)
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
@@ -1081,8 +1085,13 @@ async function start() {
   // Lektionsläget (#795): en lektionslänk (m=lektion) startar turen med menyerna dolda och bandet överst
   app.lesson = new LessonMode({
     band: $('lesson-band'), title: $('lesson-band-title'), exit: $('lesson-exit'), printBtn: $('lesson-print'), printStatus: $('lesson-print-status'),
-    confirm: $('lesson-confirm'), confirmNo: $('lesson-confirm-no'), confirmYes: $('lesson-confirm-yes'), notice: $('lesson-notice'), noticeText: $('lesson-notice-text'), retry: $('lesson-retry'), noticeClose: $('lesson-notice-close'), endLinks: $('tour-lesson-end'), endList: $('tour-lesson-end-list'), qrBtn: $('lesson-qr'),
-  }, { showQr: opener => app.showQr?.(opener), root: $('app'), printRoot: $('print-sheet'), timeline, tour, hunt, toursData, store, layers, snapshot: () => app.modeSnapshot(), closeMenus: () => { surfaces.closeAll(); help.close(false); teacher?.close(false); } });
+    dukBtn: $('lesson-duk'), confirm: $('lesson-confirm'), confirmNo: $('lesson-confirm-no'), confirmYes: $('lesson-confirm-yes'), notice: $('lesson-notice'), noticeText: $('lesson-notice-text'), retry: $('lesson-retry'), noticeClose: $('lesson-notice-close'), endLinks: $('tour-lesson-end'), endList: $('tour-lesson-end-list'), qrBtn: $('lesson-qr'),
+  }, { showQr: opener => app.showQr?.(opener), root: $('app'), printRoot: $('print-sheet'), timeline, tour, hunt, toursData, store, layers, snapshot: () => app.modeSnapshot(), closeMenus: () => { surfaces.closeAll(); help.close(false); teacher?.close(false); }, get duk() { return app.duk; } });
+  // Duken (#4223): lektionsläget som klassrummets projektorläge; tangenterna bindas längre ner, efter det centrala Escape
+  app.duk = new Duk({
+    bar: $('duk-bar'), ribbon: $('duk-ribbon'), count: $('duk-count'), prev: $('duk-prev'), next: $('duk-next'), exit: $('duk-exit'), plain: $('duk-plain'), qr: $('duk-qr'),
+    talk: $('duk-talk'), talkLabel: $('duk-talk-label'), talkText: $('duk-talk-text'), answerBtn: $('duk-answer-btn'), answer: $('duk-answer'), answerText: $('duk-answer-text'),
+  }, { root: $('app'), tour, globe, surfaces, get lesson() { return app.lesson; }, showQr: opener => app.showQr?.(opener) });
   // För lärare (#1315): lektionerna, utskriften, quizet, jakten och presentationsläget under Mer
   teacher = new TeacherGuide({
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
@@ -1200,6 +1209,7 @@ async function start() {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     if (surfaces.escape()) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  app.duk.bindKeys(); // efter det centrala Escape: en öppen dialog stängs före duken
   // Tillståndet i adressen (#501) och knappen Dela (#64). En tur i adressen (t och s, eller ?tur=<id>) startar
   // direkt vid rätt steg och går före en delad vy (#736), till exempel från en lektion eller ett test.
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den

@@ -6449,10 +6449,240 @@ async function run(browser, vp) {
       };
       const normal = await measure(1400, 900), wide = await measure(1700, 950), huge = await measure(2400, 1200);
       if (normal.text !== 15 || normal.card > 400) throw new Error(`vid 1 400 px ändras kortet: ${JSON.stringify(normal)}`);
-      if (wide.card !== 480 || wide.text < 18) throw new Error(`vid 1 700 px är kortet ${wide.card} px och texten ${wide.text} px`);
-      if (huge.text < 22 || huge.card < 600) throw new Error(`vid 2 400 px är kortet ${huge.card} px och texten ${huge.text} px`);
+      // Från 1 600 px förstoras hela gränssnittet till 125 % (#4205, js/ui-scale.js): lektionskortets egna storlekar från #1572 räknas med den
+      if (wide.card !== 600 || wide.text < 22) throw new Error(`vid 1 700 px är kortet ${wide.card} px och texten ${wide.text} px`);
+      if (huge.text < 27 || huge.card < 750) throw new Error(`vid 2 400 px är kortet ${huge.card} px och texten ${huge.text} px`);
       if (wide.scroll || huge.scroll) throw new Error('projektorskalningen ger horisontell scroll');
       return `kort ${normal.card}/${wide.card}/${huge.card} px och text ${normal.text}/${wide.text}/${huge.text} px vid 1 400, 1 700 och 2 400 px`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #4205: Stor text (projektor) och förstoring från 1 600 px. --ui-scale är en variabel som klasserna ui-big och ui-huge på #app sätter
+  // (js/ui-scale.js); under 900 px förstoras aldrig något, och sidan går aldrig att rulla i sidled.
+  await check('Stor text: förstoring från 1 600 px och valet i Inställningar (#4205)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      const read = () => lp.evaluate(() => {
+        const app = document.getElementById('app');
+        return {
+          cls: ['ui-big', 'ui-huge'].filter(c => app.classList.contains(c)).join(''),
+          scale: getComputedStyle(app).getPropertyValue('--ui-scale').trim(),
+          year: parseFloat(getComputedStyle(document.getElementById('year-big')).fontSize),
+          chip: parseFloat(getComputedStyle(document.querySelector('.chip-btn')).fontSize),
+          stored: localStorage.getItem('hg-stor-text'),
+          hscroll: document.scrollingElement.scrollWidth > innerWidth + 1,
+        };
+      });
+      const open = async (width, height, ny) => {
+        await lp.setViewportSize({ width, height });
+        await lp.goto(`${BASE}?ny=${ny}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await lp.waitForTimeout(400);
+        return read();
+      };
+      await lp.goto(`${BASE}?ny=4205a`); await lp.evaluate(() => localStorage.removeItem('hg-stor-text'));
+      const d1280 = await open(1280, 800, '4205b'), d1920 = await open(1920, 1080, '4205c'), m400 = await open(400, 800, '4205d');
+      if (d1280.cls || d1280.scale !== '1') throw new Error(`1 280 px utan valet är förstorad: ${JSON.stringify(d1280)}`);
+      if (d1920.cls !== 'ui-big' || d1920.scale !== '1.25') throw new Error(`1 920 px ska vara 125 % av sig självt: ${JSON.stringify(d1920)}`);
+      if (d1920.year <= d1280.year * 1.1 || d1920.chip < 16) throw new Error(`årtalet och knapparna växer inte vid 1 920 px: ${d1280.year} → ${d1920.year} px, knapp ${d1920.chip} px`);
+      if (m400.cls) throw new Error(`400 px är förstorad: ${JSON.stringify(m400)}`);
+      // Valet: kryssrutan i Inställningar, sparad i webbläsaren, och 150 % på stora skärmar
+      await lp.setViewportSize({ width: 1280, height: 800 });
+      await lp.goto(`${BASE}?ny=4205e`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const openSettings = async () => {
+        if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
+        await lp.click('#btn-settings');
+        await lp.waitForSelector('#settings:not([hidden])', { timeout: T.step });
+      };
+      await openSettings();
+      const box = lp.locator('#settings input[data-big-text]');
+      if ((await lp.textContent('#settings label:has(input[data-big-text])')).indexOf('Stor text (projektor)') < 0) throw new Error('kryssrutan heter inte Stor text (projektor)');
+      await box.check();
+      await lp.waitForFunction(() => document.getElementById('app').classList.contains('ui-big'), null, { timeout: T.step });
+      const on1280 = await read();
+      if (on1280.scale !== '1.25' || on1280.stored !== '1' || on1280.year <= d1280.year * 1.1) throw new Error(`Stor text vid 1 280 px: ${JSON.stringify(on1280)}`);
+      const on1920 = await open(1920, 1080, '4205f'), on400 = await open(400, 800, '4205g');
+      if (on1920.cls !== 'ui-huge' || on1920.scale !== '1.5' || on1920.year <= d1920.year * 1.1) throw new Error(`Stor text vid 1 920 px: ${JSON.stringify(on1920)}`);
+      if (on400.cls || on400.scale !== '1') throw new Error(`Stor text förstorar 400 px: ${JSON.stringify(on400)}`);
+      for (const [at, r] of [['1280', d1280], ['1920', d1920], ['400', m400], ['1280 med valet', on1280], ['1920 med valet', on1920], ['400 med valet', on400]]) if (r.hscroll) throw new Error(`${at}: horisontell scroll`);
+      // Valet kan slås av igen
+      await lp.setViewportSize({ width: 1280, height: 800 });
+      await lp.goto(`${BASE}?ny=4205h`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await openSettings();
+      if (!(await box.isChecked())) throw new Error('valet har inte sparats till nästa besök');
+      await box.uncheck();
+      await lp.waitForFunction(() => !document.getElementById('app').classList.contains('ui-big'), null, { timeout: T.step });
+      await lp.evaluate(() => localStorage.removeItem('hg-stor-text'));
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `1 280 px ${d1280.year} px årtal, 1 920 px ${d1920.year} px (125 %), med Stor text ${on1280.year}/${on1920.year} px (125/150 %) och ingen förstoring vid 400 px`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #4223: duken, klassrummets projektorläge för lektionslänkarna (v=duk, js/ui/duk.js). Samma lektion som bandet, med stort årtal (IBM Plex Mono som
+  // överallt), en sak i taget, en tidsremsa och Föregående/Nästa. Frågorna och de möjliga svaren kommer ur turens data. Esc frågar först (#4209).
+  await check('lektionen på duken: en sak i taget, stort årtal, Samtal med svar ur data, klickerns tangenter och utgångar (#4223)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    lp.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|fonts/.test(m.text())) errs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      const vis = sel => lp.evaluate(s => { const el = document.querySelector(s); return !!el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }, sel);
+      const hash = () => lp.evaluate(() => location.hash);
+      const count = () => lp.textContent('#duk-count').then(x => x.trim());
+      const lesson = (await lp.goto(`${BASE}?ny=4223d`).then(() => lp.evaluate(() => fetch('data/turer/vikingatiden-och-varlden.json').then(r => r.json()))));
+      const talkStep = lesson.steps.findIndex(x => x.question && x.answer), talkMoment = lesson.steps.slice(0, talkStep + 1).reduce((n, x) => n + 1 + (x.question ? 1 : 0), 0) - 1;
+      const sv = x => (x && x.sv) || '';
+      const open = async (width, height, link) => {
+        await lp.setViewportSize({ width, height });
+        await lp.goto(`${BASE}?ny=4223${width}${Math.random().toString(36).slice(2, 5)}#t=vikingatiden-och-varlden&m=lektion${link}&v=duk&s=${lesson.steps[0].id}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await lp.waitForSelector('#duk-bar', { state: 'visible', timeout: T.step });
+        await lp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+        await lp.waitForTimeout(500);
+      };
+      const notes = [];
+      // 1. Läraren på projektor (1 920 × 1 080): stort årtal, inga menyer, ett kort
+      await open(1920, 1080, '&r=lararen');
+      const m = await lp.evaluate(() => {
+        const rect = id => { const r = document.getElementById(id).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; };
+        const year = document.getElementById('year-big');
+        return {
+          duk: document.getElementById('app').classList.contains('duk'), lesson: document.getElementById('app').classList.contains('lesson'),
+          yearPx: parseFloat(getComputedStyle(year).fontSize), yearFont: getComputedStyle(year).fontFamily, yearText: year.textContent.trim(),
+          actions: getComputedStyle(document.querySelector('.top-actions')).display, timebar: getComputedStyle(document.querySelector('footer.timebar')).display,
+          band: document.getElementById('lesson-band').hidden, card: rect('tour-card'), bar: rect('duk-bar'), vh: innerHeight, vw: innerWidth,
+          hscroll: document.scrollingElement.scrollWidth > innerWidth + 1, textPx: parseFloat(getComputedStyle(document.getElementById('tour-text')).fontSize),
+          nav: document.getElementById('duk-next').getBoundingClientRect().height, prevDisabled: document.getElementById('duk-prev').disabled, qr: !document.getElementById('duk-qr').hidden,
+        };
+      });
+      if (!m.duk || !m.lesson) throw new Error(`duken är inte lektionsläget: ${JSON.stringify({ duk: m.duk, lesson: m.lesson })}`);
+      if (m.yearPx < 100 || !/IBM Plex Mono/.test(m.yearFont.split(',')[0])) throw new Error(`årtalet är ${m.yearPx} px i ${m.yearFont}`);
+      if (m.yearText !== String(lesson.steps[0].at)) throw new Error(`årtalet är ${m.yearText}, steg 1 är ${lesson.steps[0].at}`);
+      if (m.actions !== 'none' || m.timebar !== 'none' || !m.band) throw new Error(`menyerna, tidsreglaget eller bandet syns i duken: ${m.actions} ${m.timebar} band dolt ${m.band}`);
+      if (m.textPx < 30) throw new Error(`stegets text är ${m.textPx} px`);
+      if (m.nav < 60 || !m.prevDisabled || !m.qr) throw new Error(`Nästa är ${m.nav} px hög, Föregående ${m.prevDisabled ? 'av' : 'på'}, QR ${m.qr}`);
+      if (m.card.bottom > m.bar.top + 1 || m.bar.bottom > m.vh + 1 || m.card.top < 150) throw new Error(`kortet och raden längst ned överlappar eller ligger utanför: ${JSON.stringify({ card: m.card, bar: m.bar })}`);
+      if (m.hscroll) throw new Error('horisontell scroll på 1 920 px');
+      if (!/v=duk/.test(await hash())) throw new Error(`duken står inte i adressen: ${await hash()}`);
+      if (!/^Steg 1 av \d+$/.test(await count())) throw new Error(`räknaren säger "${await count()}"`);
+      notes.push(`1 920 px: årtal ${m.yearPx} px, text ${m.textPx} px`);
+      // 2. Klickerns tangenter: PageDown går framåt (Berätta, sedan Samtal när steget har en fråga), PageUp tillbaka
+      for (let i = 0; i < talkMoment; i++) await lp.keyboard.press('PageDown');
+      await lp.waitForSelector('#duk-talk', { state: 'visible', timeout: T.step });
+      const q = await lp.evaluate(() => ({ text: document.getElementById('duk-talk-text').textContent, label: document.getElementById('duk-talk-label').textContent, answer: !document.getElementById('duk-answer').hidden, card: !document.getElementById('tour-card').getClientRects().length, count: document.getElementById('duk-count').textContent }));
+      if (q.text !== sv(lesson.steps[talkStep].question)) throw new Error(`frågan på duken är inte stegets fråga: "${q.text}"`);
+      if (q.answer) throw new Error('svaret visas innan läraren ber om det');
+      if (!q.card) throw new Error('stegets kort står kvar bakom frågan');
+      if (!/Samtal/.test(q.count)) throw new Error(`räknaren säger "${q.count}" i Samtal`);
+      await lp.keyboard.press('s');
+      await lp.waitForSelector('#duk-answer', { state: 'visible', timeout: T.step });
+      const a = (await lp.textContent('#duk-answer-text')).trim();
+      if (a !== sv(lesson.steps[talkStep].answer.text)) throw new Error(`svaret på duken är inte stegets svar: "${a.slice(0, 60)}"`);
+      await lp.keyboard.press('s');
+      if (await vis('#duk-answer')) throw new Error('S döljer inte svaret igen');
+      await lp.keyboard.press('PageUp');
+      await lp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (await vis('#duk-talk')) throw new Error('PageUp gav inte Berätta igen');
+      if (!(await hash()).includes(`s=${lesson.steps[talkStep].id}`)) throw new Error(`steget i adressen är fel: ${await hash()}`);
+      await lp.keyboard.press('PageDown'); await lp.waitForSelector('#duk-talk', { state: 'visible', timeout: T.step });
+      await lp.keyboard.press('ArrowRight'); // nästa steg
+      await lp.waitForFunction(() => document.getElementById('app').dataset.dukPhase === 'beratta', null, { timeout: T.step });
+      notes.push('Samtal med fråga och svar ur data');
+      // 3. Esc frågar först (#4209) och Stanna kvar behåller duken; Vanlig lektionsvy ger bandet och Visa på duken ger duken
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#lesson-confirm', { state: 'visible', timeout: T.step });
+      if (!(await lp.evaluate(() => document.getElementById('app').classList.contains('lesson')))) throw new Error('Esc lämnade lektionen utan att fråga');
+      await lp.click('#lesson-confirm-no');
+      await lp.waitForSelector('#lesson-confirm', { state: 'hidden', timeout: T.step });
+      if (!(await vis('#duk-bar')) || await vis('#lesson-band')) throw new Error('duken eller bandet är fel efter Stanna kvar');
+      await lp.click('#duk-plain');
+      await lp.waitForSelector('#lesson-band', { state: 'visible', timeout: T.step });
+      await lp.waitForFunction(() => !/v=duk/.test(location.hash), null, { timeout: T.step }).catch(() => {}); // adressen skrivs i takt med sidan (js/controllers/address.js)
+      if (await vis('#duk-bar') || /v=duk/.test(await hash())) throw new Error(`Vanlig lektionsvy lämnade duken kvar: ${await hash()}`);
+      await lp.click('#lesson-duk');
+      await lp.waitForFunction(() => /v=duk/.test(location.hash), null, { timeout: T.step });
+      await lp.waitForSelector('#duk-bar', { state: 'visible', timeout: T.step });
+      if (await vis('#lesson-band')) throw new Error('bandet står kvar i duken');
+      // 4. Lämna lektionen: läraren direkt, och i sista ögonblicket är Nästa Klar
+      await lp.click('#duk-exit');
+      await lp.waitForFunction(() => !document.getElementById('app').classList.contains('lesson') && !document.getElementById('app').classList.contains('duk'), null, { timeout: T.step });
+      if (/m=lektion|v=duk/.test(await hash())) throw new Error(`lektionen står kvar i adressen: ${await hash()}`);
+      await open(1920, 1080, '&r=lararen');
+      for (let i = 0; i < 40 && (await lp.textContent('#duk-next')).trim() !== 'Klar'; i++) await lp.keyboard.press('PageDown');
+      if ((await lp.textContent('#duk-next')).trim() !== 'Klar') throw new Error('Nästa blir inte Klar i sista ögonblicket');
+      if (!/Avslutande fråga/.test(await count())) throw new Error(`sista ögonblicket är inte den avslutande frågan: "${await count()}"`);
+      if ((await lp.textContent('#duk-talk-text')).trim() !== sv(lesson.lesson.exitTicket)) throw new Error('den avslutande frågan är inte lektionens exitTicket');
+      await lp.click('#duk-next');
+      await lp.waitForFunction(() => !document.getElementById('app').classList.contains('duk'), null, { timeout: T.step });
+      notes.push('Esc frågar, Vanlig lektionsvy och Klar');
+      // 5. Eleven (utan r=lararen): ingen QR-knapp, och Lämna lektionen frågar
+      await open(1280, 720, '');
+      if (await vis('#duk-qr')) throw new Error('eleven har QR-knappen');
+      await lp.click('#duk-exit');
+      await lp.waitForSelector('#lesson-confirm', { state: 'visible', timeout: T.step });
+      if (!(await lp.evaluate(() => document.getElementById('app').classList.contains('duk')))) throw new Error('eleven lämnade utan fråga');
+      await lp.click('#lesson-confirm-no');
+      // 6. Dator 1 280 och mobil 400: raden längst ned ryms, kortet ligger över den, ingen sidled
+      for (const [w, h] of [[1280, 720], [400, 800]]) {
+        await open(w, h, '&r=lararen');
+        const r = await lp.evaluate(() => {
+          const b = document.getElementById('duk-bar').getBoundingClientRect(), c = document.getElementById('tour-card').getBoundingClientRect(), y = document.getElementById('year-jump').getBoundingClientRect();
+          return { barBottom: b.bottom, barTop: b.top, cardBottom: c.bottom, cardTop: c.top, yearBottom: y.bottom, vh: innerHeight, hscroll: document.scrollingElement.scrollWidth > innerWidth + 1, cardRight: c.right, vw: innerWidth };
+        });
+        if (r.hscroll || r.cardRight > r.vw + 1) throw new Error(`${w} px: horisontell scroll eller kortet utanför`);
+        if (r.barBottom > r.vh + 1 || r.cardBottom > r.barTop + 1) throw new Error(`${w} px: raden längst ned eller kortet ryms inte ${JSON.stringify(r)}`);
+        if (r.cardTop < r.yearBottom - 2) throw new Error(`${w} px: kortet täcker årtalet ${JSON.stringify(r)}`);
+        notes.push(`${w} px ryms`);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs[0]}`);
+      return notes.join('; ');
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #4205 (TG-03): årsskalan dimmas inte i lektionen. Knapparna ovanför är kvar tonade (de är låsta).
+  await check('lektionen: årsskalan dimmas inte och knapparna ovanför är låsta (#4205)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.setViewportSize({ width: 1280, height: 800 });
+      await lp.goto(`${BASE}?ny=4205s#t=vikingatiden-och-varlden&m=lektion&s=1`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      await lp.waitForTimeout(500);
+      const r = await lp.evaluate(() => {
+        const track = document.getElementById('track'), tick = document.querySelector('#ticks .tick');
+        const op = el => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+        return { locked: track.classList.contains('time-locked'), track: op(track), tick: op(tick), ticks: document.querySelectorAll('#ticks .tick').length, play: op(document.getElementById('btn-play')), step: op(document.querySelector('.timebar .step')) };
+      });
+      if (!r.locked) throw new Error('tidslåset gäller inte i lektionen, så provet säger inget');
+      if (!r.ticks) throw new Error('inga årtal under reglaget');
+      if (r.track !== 1 || r.tick !== 1) throw new Error(`årsskalan är dimmad: reglaget ${r.track}, årtalet ${r.tick}`);
+      if (r.play > .5 || r.step > .5) throw new Error(`knapparna är inte tonade: spela ${r.play}, steg ${r.step}`);
+      return `reglaget och årtalen har full opacitet (${r.ticks} årtal), knapparna ${r.step}`;
     } finally {
       await lp.close();
     }

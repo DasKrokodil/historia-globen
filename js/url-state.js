@@ -20,6 +20,7 @@
 //   js    skiljelinjens läge i jämförelsen, i hela procent av bredden (3–97); saknas js står linjen mitt (50). Utan j gör js ingenting
 //   m     läget: bara m=lektion finns (#795). Tillsammans med t startar länken turen som lektion med låst
 //         lagerval (lesson.lock i turen); utan en tur som är en lektionstur gör m ingenting
+//   v     vyn i lektionsläget: bara v=duk finns (#4223), klassrummets projektorläge (js/ui/duk.js). Gäller bara tillsammans med m=lektion
 //
 // En länk till en tur behöver bara t, till exempel #t=vikingatiden-och-varlden. Den äldre formen ?tur=<id>
 // fungerar också. Medan turen pågår skriver sidan y, c, l, k, t och s för det steg som visas.
@@ -56,6 +57,8 @@ export const RESERVED_HASH_FIELDS = { b: 'body' };
 /** Adressfälten för jordens läge (#3777): fältets namn och tillståndets fält det bär. Skrivs bara när domänen inte är människans. */
 export const DOMAIN_HASH_FIELDS = { d: 'domain', ma: 'ma' };
 export const LESSON_MODE = 'lektion';
+/** Duken (#4223): `v=duk` i en lektionslänk visar lektionen som klassrummets projektorläge. Skrivs tillbaka, så att en omladdning behåller duken. */
+export const DUK_VIEW = 'duk';
 /** Lärarens väg i lektionsläget (#885): `r=lararen` i en lektionslänk ger knappen för elev- och lärarblad. Skrivs aldrig tillbaka till adressen. */
 export const TEACHER_ROLE = 'lararen';
 const num = x => String(Math.round(x * 10000) / 10000);
@@ -79,7 +82,7 @@ const humanBounds = { from: MIN_YEAR, to: MAX_YEAR };
  * Hashen för ett tillstånd från toJSON(). allCategories är alla kategorier som finns i datan: syns alla,
  * skrivs k inte ut, så att länken blir kort och fortsätter att visa alla när en ny kategori kommer till.
  */
-export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null, compare = null) {
+export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null, compare = null, view = null) {
   if (timeDomain(json.domain) !== DEFAULT_DOMAIN) return encodeDomainHash(json, allCategories); // jordens läge (#3777): ett eget tidsfält i stället för y
   const parts = [`y=${num(json.year)}`];
   if (json.yearEnd != null) parts.push(`y2=${num(json.yearEnd)}`);
@@ -100,6 +103,7 @@ export function encodeHash(json, allCategories = [], tour = null, mission = null
   }
   if (mission && ID.test(mission)) parts.push(`u=${mission}`);
   if (mode === LESSON_MODE && tour?.id) parts.push(`m=${mode}`); // läget hör till en tur
+  if (mode === LESSON_MODE && tour?.id && view === DUK_VIEW) parts.push(`v=${DUK_VIEW}`); // duken hör till lektionen (#4223)
   return `#${parts.join('&')}`;
 }
 
@@ -129,6 +133,11 @@ export function decodeMission(hash) {
 /** Läraren i en lektionslänk (`r=lararen`, #885), annars null. Eleven i den vanliga länken får ingen utskriftsknapp. */
 export function decodeRole(hash) {
   return new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('r') === TEACHER_ROLE ? TEACHER_ROLE : null;
+}
+
+/** Duken i en lektionslänk (`v=duk`, #4223), annars false. */
+export function decodeDuk(hash) {
+  return new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('v') === DUK_VIEW;
 }
 
 export function decodeMode(hash) {

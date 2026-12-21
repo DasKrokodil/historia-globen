@@ -32,6 +32,7 @@ export class LessonMode {
     this.confirm?.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancelExit(); } });
     this.printBtn?.addEventListener('click', () => this.print());
     this.qrBtn?.addEventListener('click', () => this.app.showQr?.(this.qrBtn)); // QR-kod och länk till steget (#4185)
+    this.dukBtn?.addEventListener('click', () => this.setDuk(true)); // klassrummets duk (#4223): samma lektion, lugnare och större
     // Adressen skrivs om till den vanliga vyn när länken inte blev en lektion, så länken sparas här (explain)
     this.retry?.addEventListener('click', () => { if (this.noticeUrl) history.replaceState(null, '', this.noticeUrl); location.reload(); });
     this.noticeClose?.addEventListener('click', () => this.hideNotice());
@@ -103,7 +104,7 @@ export class LessonMode {
   hideConfirm() {
     if (!this.confirm || this.confirm.hidden) return;
     this.confirm.hidden = true;
-    this.band.hidden = !this.tour;
+    this.band.hidden = !this.tour || !!this.app.duk?.active; // i duken (#4223) har bandet inget att komma tillbaka till
     this.app.root.classList.remove('lesson-notice', 'lesson-confirming');
     this.confirmWatch?.disconnect();
     this.app.root.style.removeProperty('--lesson-confirm-h');
@@ -125,10 +126,29 @@ export class LessonMode {
   /** Kan turen id köras som lektion? Bara turer med lärarfält (lesson) kan det. */
   canStart(id) { return !!this.app.tour?.entries.find(x => x.id === id)?.lesson; }
 
+  /**
+   * Duken (#4223) eller lektionsbandet: samma lektion i två skick. Duken är grunden för klassläget och bandet reserven; adressen bär valet
+   * (v=duk, js/url-state.js). Duken kan inte slås på medan frågan "Lämna lektionen?" står uppe.
+   */
+  setDuk(on) {
+    const duk = this.app.duk;
+    if (!duk || !this.tour || !!on === duk.active) return;
+    if (on) {
+      if (this.confirm && !this.confirm.hidden) this.hideConfirm();
+      duk.start(this.tour);
+      this.band.hidden = true;
+    } else {
+      duk.stop();
+      this.band.hidden = !!this.confirm && !this.confirm.hidden;
+      this.dukBtn?.focus({ preventScroll: true });
+    }
+  }
+
   /** Knappen för elev- och lärarblad syns bara för läraren (#885). */
   showTeacherTools() {
     if (this.printBtn) { this.printBtn.hidden = !this.teacher; this.printBtn.textContent = ui('print.button'); }
     if (this.qrBtn) this.qrBtn.hidden = !this.teacher;
+    this.app.duk?.showTeacherTools();
     if (this.printStatus) this.printStatus.hidden = true;
     this.app.root.classList.toggle('lesson-teacher', this.teacher); // bandet blir högre i smal skärm (css)
   }
@@ -148,7 +168,7 @@ export class LessonMode {
   }
 
   /** Börjar läget för turen id (före tour.start). Ger false när turen inte är en lektionstur. */
-  enter(id, { teacher = false } = {}) {
+  enter(id, { teacher = false, duk = false } = {}) {
     const tour = this.app.tour?.tours.find(x => x.id === id);
     if (!tour?.lesson) return false;
     if (this.app.store?.state?.domain === 'geologic') return false; // lektionerna hör till människans år (#3779)
@@ -168,6 +188,7 @@ export class LessonMode {
     this.exit.hidden = this.lock?.escape === false;
     this.showTeacherTools();
     this.applyLock();
+    this.setDuk(duk);
     // En jakt som redan pågår och inte hör till lektionen (ett annat uppdrags lektion eller ett år utanför låset) avslutas, annars står rutan kvar för ett annat år
     const hunt = this.app.hunt;
     if (hunt?.active && !fitsLesson(hunt.mission, tour.id, this.lock?.years)) hunt.end(false);
@@ -194,6 +215,7 @@ export class LessonMode {
     if (!this.tour) return;
     const { root, timeline } = this.app;
     const hadYears = !!this.lock?.years;
+    this.app.duk?.stop();
     this.app.store?.leave(['lektion']); // turen fortsätter; har den slutat har den redan lämnat lektionen (js/ui/tour.js)
     this.tour = null;
     this.teacher = false;
