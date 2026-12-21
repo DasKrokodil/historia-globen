@@ -5428,7 +5428,7 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 /* Telefonbredd (#4261): knappnamnen på spanska, franska och tyska ryms inte i en rad bredvid årtalet. Raden får därför samma två rader på alla språk:
    språk och Samtidigt överst, Turer och Meny under, åt höger, så att inget växer över årtalet. */
 @media (max-width: 430px) {
-  .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 104px); }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 112px); }
   .top-actions #btn-lang { min-width: 44px; }
   .app.focusing .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar */
 }

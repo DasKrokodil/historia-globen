@@ -14947,7 +14947,8 @@ async function run(browser, vp) {
           const r = document.getElementById('just-nu');
           const style = getComputedStyle(r);
           // Mät platsen i layouten inklusive marginalerna. Den osynliga träffytan går utanför märket (#3607).
-          const height = r.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+          // I telefonbredd (högst 430 px) ligger knapparna överst på två rader (#4261) och raden har 46 px extra marginal över sig för den andra raden; den räknas inte som radens höjd.
+          const height = r.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom) - (innerWidth <= 430 ? 46 : 0);
           const missed = [];
           for (const button of r.querySelectorAll('button')) {
             button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
