@@ -58,6 +58,8 @@ CONTENT-LICENSE.md   sammanfattning av licenserna för kod, data och bilder
 THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
+manifest.webmanifest manifestet för hemskärmen (name, short_name, start_url, display standalone, nattfärgen som background_color och theme_color, ikoner 192, 512 och maskbar 512; ingen service worker, #4359)
+favicon.ico          sidans ikon i 16, 32 och 48 px, där webbläsare letar utan länk (#4359); görs av tools/ikoner.mjs
 css/style.css
 fonts/               typsnitten som woff2 (IM Fell English, Instrument Sans, IBM Plex Mono, latin och latin-ext), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
 vendor/three/0.160.0/ three.module.min.js (three.js 0.160.0, samma fil som npm-paketet) och MIT-licensen, från egen domän (#4239)
@@ -122,6 +124,8 @@ js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsd
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
+js/ui/landscape.js liggande telefon: panelen till höger och globen till vänster (setViewShift, klassen lp-panel och --lp-panel-w på roten) och knappen som fäller ihop tidsknapparna, bred layout under 480 px höjd (#4204)
+js/ui/icons.js        delade spelikoner som SVG (spela, pausa, spela igen) för alla spelknappar, inget textmärke U+25B6 (#4346)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
 js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
@@ -146,6 +150,7 @@ js/global-events.js   händelser som gäller hela jorden (scope "global"): isGlo
 js/date-events.js     återanvändbart urval av händelser för år eller exakt datum (#483, #489, #485)
 js/route-steps.js     stegningen mellan en resas stopp: Föregående och Nästa stopp i pausraden (#1380)
 js/theme-stops.js     stoppen när man följer en plats eller ett tema: urval och ordning, flera samma år köas (#1255, #1620)
+js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg, från Utforska (#363, #516)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)
@@ -186,7 +191,9 @@ js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)
 img/icons/            ikoner för händelser och religionernas symboler (egna SVG-teckningar, till exempel treaty.svg för fredsavtal, cross.svg och dharma-wheel.svg, #271)
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
-img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm)
+img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm); samma fil är märket med vindrosen i sidhuvudet, i Om projektet och på affisch A (#4357), ingen kopia per ställe
+img/delningsbild.png  delningsbilden, 1200×630 (og:image och twitter:image i index.html, #4358); tas ur appen med tools/delningsbild.mjs
+img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png  manifestets ikoner (den maskbara har rosen skalad till 62 % på fylld bakgrund) och img/apple-touch-icon.png (180×180, heltäckande bakgrund utan rundade hörn); alla görs ur favicon.svg med `node tools/ikoner.mjs` (#4359)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
@@ -265,6 +272,7 @@ tools/dela_data.py    bygger events.json ur data/handelser/ och delar upp hände
 tools/dela_platser.py delar data/platser.json i listan data/genererat/platser.json (med bbox, bounds och platsens händelser uträknade) och en gränsfil per plats i data/platser/gransen/ (#4255)
 tools/oversattning.py spärren mot oöversatta texter och kontrollen av inaktuella översättningar (#675)
 tools/markortak.mjs   räknar hur många markörer som syns samtidigt i vanligt läge, år för år, och varnar över taket 60 (#1192)
+tools/delningsbild.mjs tar delningsbilden img/delningsbild.png ur appen med Playwright (#4358)
 tools/tackning.py     skriver täckningsrapporten med luckor per period, världsdel och kategori i docs/granskningar/ (#563); --per-invanare skriver docs/tackning-per-invanare.md (händelser per invånare och land, #4309)
 tools/befolkning-wdi.json  Världsbankens befolkning per land (CC BY 4.0), underlag för tackning.py --per-invanare; läses inte av appen (#4309)
 tools/tackningsrapport.py  skriver docs/tackningsrapport.md med täckningen per världsdel, århundrade och kategori
@@ -382,6 +390,8 @@ För temat Miljöhistoria (#2658) är de nya händelserna kontrollerade mot enge
 
 Temats första globala händelse (#3386), att 2024 blev det första kalenderåret över 1,5 °C, är kontrollerad mot [Copernicus Climate Change Service: Global Climate Highlights 2024](https://climate.copernicus.eu/global-climate-highlights-2024) (C3S/ECMWF; villkoren tillåter återgivning med källangivelse) och WMO:s [pressmeddelande 10 januari 2025](https://wmo.int/media/press-release/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level) och [State of the Global Climate 2024](https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024) (© WMO). Alla tre är länkade faktakällor; ingen text eller data är kopierad, och händelsetexten är projektets egen.
 
+För zulufolkets, romernas, khoikhoi- och San-folkens egen historia utanför krig och förföljelse (#4304) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per post). Mail & Guardian och Nature (återgiven i Scientific American) om San-folkets etiska kod 2017, och Archaeology Magazine och University of the Witwatersrands pressmeddelande på EurekAlert om dateringen av hällmålningar i Botswana, används bara som länkade källor för årtal, plats och påståenden; ingen text är kopierad, och händelsetexterna är projektets egna.
+
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
 - **Koden** är licensierad under [GNU GPL v3.0](LICENSE). Du får använda, ändra och sprida den, men det du sprider vidare måste också vara öppet under GPL.
@@ -420,6 +430,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Cooks resor** (`data/routes/cook.json`) bygger på Wikipedia (CC BY-SA), Dictionary of National Biography (1887) och Encyclopædia Britannica 1911 (båda public domain). Stoppens datum (#1377) är dessutom jämförda med Cooks egna berättelser: Whartons utgåva av journalen från första resan (1893), A Voyage Towards the South Pole (1777) och The Three Voyages (1821), alla public domain på Project Gutenberg.
 - **Columbus resor** (`data/routes/columbus.json`) bygger på Wikipedia (CC BY-SA) och Encyclopædia Britannica 1911 (public domain). Stoppens datum på resa 2–4 (#1377) är dessutom jämförda med Majors Select Letters of Christopher Columbus (1870) och Olson och Bournes The Northmen, Columbus and Cabot (1906), båda public domain på Project Gutenberg.
 - **Zheng Hes resor** (`data/routes/zheng-he.json`) bygger på Wikipedia (CC BY-SA). Stoppens månader och år på resa 3–6 (#1377) är dessutom jämförda med Groeneveldts översättning ur Mingshi (1876) och Rockhills artikel i T'oung Pao (1915), båda public domain på Internet Archive.
+- **Handeln över Sahara, Qhapaq Ñan och bosättningen av Stilla havet** (`data/routes/sahara.json`, `qhapaq-nan.json` och `stillahavet.json`, #4319) bygger på engelska Wikipedia (CC BY-SA, en källpost `wp-*` per artikel) och, för Östpolynesien, [Wilmshurst med kollegor om kol-14-dateringarna](https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267/) (PNAS 2011, fritt tillgänglig utan CC-licens), som bara är länkad för årtal och plats. Platsernas koordinater kommer ur Wikipedias artiklar (källposten `wp-koordinater-vagar-4319`) och globens befintliga händelser. Linjerna är raka och streckade mellan platserna och visar inte de verkliga vägarna. Texterna är projektets egna och ingen text är kopierad.
 - **Turen om Aztekrikets fall** (`data/turer/aztekriket-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Spanish conquest of the Aztec Empire](https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire), [Fall of Tenochtitlan](https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan), [Moctezuma II](https://en.wikipedia.org/wiki/Moctezuma_II), [Cuauhtémoc](https://en.wikipedia.org/wiki/Cuauht%C3%A9moc), [Tlaxcala (Nahua state)](https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)), [History of smallpox in Mexico](https://en.wikipedia.org/wiki/History_of_smallpox_in_Mexico), [Florentine Codex](https://en.wikipedia.org/wiki/Florentine_Codex) och [Mexico City](https://en.wikipedia.org/wiki/Mexico_City) (CC BY-SA 4.0, länkade faktakällor); ingen text är kopierad.
 - **Turen om Inkarikets fall** (`data/turer/inkariket-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Spanish conquest of the Inca Empire](https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire), [Inca Civil War](https://en.wikipedia.org/wiki/Inca_Civil_War), [Huayna Capac](https://en.wikipedia.org/wiki/Huayna_Capac), [Titu Cusi](https://en.wikipedia.org/wiki/Titu_Cusi), [Inca Garcilaso de la Vega](https://en.wikipedia.org/wiki/Inca_Garcilaso_de_la_Vega) och [Felipe Guaman Poma de Ayala](https://en.wikipedia.org/wiki/Felipe_Guaman_Poma_de_Ayala) (CC BY-SA 4.0, länkade faktakällor), och av projektets redan kontrollerade händelser om erövringen; ingen text är kopierad.
 - **Turen om Osmanska rikets fall** (`data/turer/osmanska-riket-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Treaty of Karlowitz](https://en.wikipedia.org/wiki/Treaty_of_Karlowitz), [Ottoman decline thesis](https://en.wikipedia.org/wiki/Ottoman_decline_thesis), [Decline of the Ottoman Empire](https://en.wikipedia.org/wiki/Decline_of_the_Ottoman_Empire), [Treaty of Küçük Kaynarca](https://en.wikipedia.org/wiki/Treaty_of_K%C3%BC%C3%A7%C3%BCk_Kaynarca), [Greek War of Independence](https://en.wikipedia.org/wiki/Greek_War_of_Independence), [Armistice of Mudros](https://en.wikipedia.org/wiki/Armistice_of_Mudros), [Treaty of Sèvres](https://en.wikipedia.org/wiki/Treaty_of_S%C3%A8vres), [Abolition of the Ottoman sultanate](https://en.wikipedia.org/wiki/Abolition_of_the_Ottoman_sultanate), [Treaty of Lausanne](https://en.wikipedia.org/wiki/Treaty_of_Lausanne) och [Abolition of the Caliphate](https://en.wikipedia.org/wiki/Abolition_of_the_Caliphate) (CC BY-SA, öppnade 2026-12-19) samt de redan kontrollerade händelserna om Wien 1683, Gallipoli och armeniska folkmordet. Ingen text är kopierad.
