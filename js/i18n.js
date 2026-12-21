@@ -159,12 +159,14 @@ export function takeReturnView() {
  */
 /**
  * Efter ett språkbyte till en ofärdig översättning: en kort upplysning under språkknappen om att en del text visas
- * på reservspråket (#1308). Visas en gång per byte och försvinner när man stänger den eller efter en stund.
+ * på reservspråket (#1308). Visas en gång per byte och försvinner när man stänger den eller efter en stund. Den ligger under
+ * toppraden, inte över den (i smal skärm får den `--lang-notice-top` ur radens underkant, #4345), och main.js anmäler den i
+ * stängregistret (gruppen besked), så att den stängs av varje ruta som öppnas. Ger upplysningen, eller null när ingen ska visas.
  */
 function showBetaNotice(wrap) {
   let chosen = null;
   try { chosen = sessionStorage.getItem(CHOSEN_KEY); sessionStorage.removeItem(CHOSEN_KEY); } catch { /* utan lagring */ }
-  if (chosen !== LANG || LANG_INFO.complete || !hasUi('lang.beta')) return;
+  if (chosen !== LANG || LANG_INFO.complete || !hasUi('lang.beta')) return null;
   const note = document.createElement('div');
   note.className = 'lang-notice';
   note.setAttribute('role', 'status');
@@ -175,11 +177,19 @@ function showBetaNotice(wrap) {
   close.className = 'lang-notice-close';
   close.setAttribute('aria-label', ui('common.close'));
   close.textContent = '×';
-  const hide = () => note.remove();
+  const bar = wrap.closest('.top-actions') ?? wrap;
+  const place = () => note.style.setProperty('--lang-notice-top', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
+  // Toppraden växer när knapparna får tyska, spanska eller franska ord och bryts till två rader: följ dess storlek, inte bara fönstrets
+  const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
+  const hide = () => { removeEventListener('resize', place); watch?.disconnect(); note.remove(); };
   close.addEventListener('click', hide);
   note.append(text, close);
   wrap.append(note);
+  place();
+  watch?.observe(bar);
+  addEventListener('resize', place);
   setTimeout(hide, 15000);
+  return note;
 }
 
 export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, onOpen }) {
@@ -224,7 +234,7 @@ export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, 
   }
   menu.replaceChildren(...items);
   const buttons = () => [...menu.querySelectorAll('button')];
-  showBetaNotice(wrap);
+  const notice = showBetaNotice(wrap);
 
   const isOpen = () => !menu.hidden;
   function set(open, refocus = false) {
@@ -271,5 +281,5 @@ export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, 
     history.replaceState(history.state, '', url.href);
     location.reload();
   }
-  return { close: () => set(false) };
+  return { close: () => set(false), notice };
 }
