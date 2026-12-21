@@ -10,6 +10,15 @@ Källpolicy).
   python3 tools/tackning.py                     skriver docs/granskningar/tackning-<dagens datum>.md
   python3 tools/tackning.py --datum 2026-11-05  skriver rapporten med det datumet
   python3 tools/tackning.py --root <mapp> --ut -  läser data under <mapp> och skriver till skärmen
+  python3 tools/tackning.py --per-invanare      skriver docs/tackning-per-invanare.md: händelser per invånare och land (#4309)
+  python3 tools/tackning.py --hamta-befolkning  hämtar befolkningen på nytt till tools/befolkning-wdi.json (nätet, #4309)
+
+Händelser per invånare (#4309): länderna är platserna med type "country" i data/platser.json. Händelserna per land är
+de synliga (review source-checked eller two-sources) bland platsens eventIds i data/genererat/platser.json, alltså
+samma urval som platskortet visar (placeEvents i js/place-geo.js, tools/dela_platser.py). Befolkningen läses ur
+tools/befolkning-wdi.json, en ögonblicksbild av Världsbankens WDI SP.POP.TOTL (CC BY 4.0) som bara är underlag här och
+inte läses av appen. Landets id i Natural Earth (boundary.ne, ISO 3166 numeriskt) översätts till ISO alfa-3 med
+Natural Earth 5.1.2 admin 0 (public domain) när ögonblicksbilden hämtas.
 
 Läser data/events.json, data/funfacts.json, data/sources.json, images/incoming/bildlogg.json
 (bilder som väntar på att läggas in), data/land.json (världsdelarnas landyta) och data/empires/ (riken, #1341).
@@ -623,15 +632,171 @@ def sea_table(root):
     return out
 
 
+# ---- händelser per invånare (#4309) ------------------------------------------------------------------------------------
+
+POP_FILE = 'tools/befolkning-wdi.json'
+WB_URL = 'https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=400'
+WB_META_URL = 'https://api.worldbank.org/v2/sources/2/country/SWE/series/SP.POP.TOTL/metadata?format=json'
+NE_URL = ('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/'
+          'ne_50m_admin_0_countries.geojson')
+NO_ISO = {'kosovo': 'XKX'}  # Natural Earth har ISO_N3 -99 för Kosovo; Världsbanken använder XKX
+BIG_POP = 25_000_000  # folkrika länder, samma gräns som fynd G8 i faktabalansgranskningen 2026-12-21
+VISIBLE_REVIEW = ('source-checked', 'two-sources')  # som isVisibleReview i js/model.js utan "visa utkast"
+
+
+def _get_json(url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={'User-Agent': 'historia-globen-tackning'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def fetch_population(root, today):
+    """Hämtar Världsbankens befolkning och skriver ögonblicksbilden POP_FILE (bara länderna i data/platser.json)."""
+    root = Path(root)
+    meta = _get_json(WB_META_URL)
+    lic = {m['id']: m['value'] for c in meta['source'][0]['concept'] for v in c['variable'] for m in v['metatype']
+           if m['id'] in ('License_Type', 'License_URL')}
+    wb_doc = _get_json(WB_URL)
+    wb = {x['countryiso3code']: (x['value'], int(x['date'])) for x in wb_doc[1] if x.get('value') is not None}
+    iso = {}
+    for f in _get_json(NE_URL)['features']:
+        pr = f['properties']
+        for nk, ak in (('ISO_N3', 'ISO_A3'), ('ISO_N3_EH', 'ISO_A3_EH')):
+            n, a = str(pr.get(nk) or ''), str(pr.get(ak) or '')
+            if n and n != '-99' and a and a != '-99':
+                iso.setdefault(n.zfill(3), a)
+    places = json.loads((root / 'data/platser.json').read_text(encoding='utf-8'))['places']
+    countries = {}
+    for p in sorted((p for p in places if p['type'] == 'country'), key=lambda p: p['id']):
+        a = NO_ISO.get(p['id']) or iso.get(str(p['boundary'].get('ne', '')))
+        value, year = wb.get(a, (None, None))
+        countries[p['id']] = {'iso3': a, 'population': value, 'year': year}
+    doc = {
+        'note': ('Underlag för tools/tackning.py --per-invanare (#4309). Läses inte av appen. Skrivs av '
+                 'python3 tools/tackning.py --hamta-befolkning; redigera inte för hand.'),
+        'source': {
+            'title': 'World Bank, World Development Indicators: Population, total (SP.POP.TOTL)',
+            'url': WB_URL, 'license': lic.get('License_Type', ''), 'licenseUrl': lic.get('License_URL', ''),
+            'lastUpdated': wb_doc[0].get('lastupdated'), 'fetched': today.isoformat(),
+        },
+        'mapping': {'title': 'Natural Earth 5.1.2, Admin 0 Countries 1:50m (ISO_N3 → ISO_A3)', 'url': NE_URL,
+                    'license': 'public domain'},
+        'countries': countries,
+    }
+    out = root / POP_FILE
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    missing = [k for k, v in countries.items() if v['population'] is None]
+    print(f'{out}: {len(countries)} länder, utan befolkning: {", ".join(missing) or "inga"}')
+
+
+def _fmt_int(n):
+    return f'{n:,}'.replace(',', '\u202f')
+
+
+def _fmt_dec(x, d=1):
+    return f'{x:.{d}f}'.replace('.', ',')
+
+
+def per_capita_rows(root):
+    root = Path(root)
+    read = lambda p: json.loads((root / p).read_text(encoding='utf-8'))
+    events = {e['id']: e for e in read('data/events.json')['events']}
+    gen = {p['id']: p for p in read('data/genererat/platser.json')['places']}
+    pop = read(POP_FILE)
+    rows = []
+    for p in read('data/platser.json')['places']:
+        if p['type'] != 'country':
+            continue
+        ids = [i for i in gen.get(p['id'], {}).get('eventIds', [])
+               if i in events and events[i].get('review') in VISIBLE_REVIEW]
+        war = sum(1 for i in ids if events[i].get('kind') == 'war' or events[i]['category'] == 'krig')
+        c = pop['countries'].get(p['id'], {})
+        n = c.get('population')
+        rows.append({'id': p['id'], 'name': p['name']['sv'], 'pop': n, 'year': c.get('year'), 'events': len(ids),
+                     'war': war, 'perM': (len(ids) / (n / 1e6)) if n else None, 'thin': 'thin' in p})
+    # Lägst täthet först; lika täthet: folkrikast först. Länder utan befolkning i källan sist.
+    rows.sort(key=lambda r: (r['perM'] is None, r['perM'] if r['perM'] is not None else 0, -(r['pop'] or 0), r['id']))
+    return rows, pop
+
+
+def per_capita_report(root, today=None):
+    rows, pop = per_capita_rows(root)
+    src = pop['source']
+    years = sorted({r['year'] for r in rows if r['year']})
+    total = sum(r['events'] for r in rows if r['pop'])
+    people = sum(r['pop'] for r in rows if r['pop'])
+    out = [
+        '# Händelser per invånare och land',
+        '',
+        'Genereras av `python3 tools/tackning.py --per-invanare` (#4309). Redigera inte för hand. Den föreslagna '
+        'ordningen för täckningsrundorna står i [tackning-ordning.md](tackning-ordning.md).'
+        + (f' Läget {today.isoformat()}; listan uppdateras inte av sig själv, kör skriptet igen före varje runda.'
+           if today else ''),
+        '',
+        '**Så räknas det.** Ett land är en plats med `type` `country` i `data/platser.json`. Händelserna är de '
+        'synliga (`source-checked`, `two-sources`) som platskortet visar, alltså `eventIds` i '
+        '`data/genererat/platser.json` (dagens gräns, 20 km kustmarginal och `includeEvents`, som `placeEvents()` i '
+        '`js/place-geo.js`). Samma händelse kan räknas i två länder när den ligger vid en gräns. Globala händelser '
+        'utan punkt räknas inte. Krig = `kind` `war` eller kategorin krig. Tunt = kortet är märkt `thin` '
+        '(hållbarhetsriktlinjen, #3424).',
+        '',
+        f'**Befolkning:** [{src["title"]}](https://data.worldbank.org/indicator/SP.POP.TOTL), licens '
+        f'{src["license"]} ({src["licenseUrl"]}), år {", ".join(map(str, years))}, Världsbankens uppdatering '
+        f'{src["lastUpdated"]}, hämtad {src["fetched"]} via api.worldbank.org. Landets nummer i Natural Earth '
+        '(`boundary.ne`) är översatt till ISO alfa-3 med Natural Earth 5.1.2 (public domain). Ögonblicksbilden ligger '
+        f'i `{POP_FILE}`, är bara underlag och läses inte av appen; den är därför inte en källa i `data/sources.json`.',
+        '',
+        f'Alla länder med befolkning i källan: {_fmt_int(total)} händelser på {_fmt_dec(people / 1e9, 2)} miljarder '
+        f'invånare, i snitt {_fmt_dec(total / (people / 1e6), 2)} händelser per miljon.',
+        '',
+        f'Sorterat på händelser per miljon invånare, lägst först; lika täthet: folkrikast först. Först länderna med '
+        f'minst {BIG_POP // 10**6} miljoner invånare (samma gräns som geografens fynd G8 i faktabalansgranskningen '
+        '2026-12-21), sedan övriga. För små länder säger talet per miljon lite: en händelse till ger ett stort hopp.',
+        '',
+    ]
+
+    def table(sel):
+        t = ['| # | Land | Befolkning (miljoner) | Händelser | Per miljon | Krig | Tunt |',
+             '|---:|---|---:|---:|---:|---:|---|']
+        for i, r in enumerate(sel, 1):
+            if r['pop']:
+                popm = _fmt_dec(r['pop'] / 1e6, 1 if r['pop'] >= 1e6 else 2)
+            else:
+                popm = 'saknas i källan'
+            per = _fmt_dec(r['perM'], 2) if r['perM'] is not None else '–'
+            war = f'{r["war"]} ({round(100 * r["war"] / r["events"])} %)' if r['events'] else '0'
+            t.append(f'| {i} | {r["name"]} | {popm} | {r["events"]} | {per} | {war} | {"thin" if r["thin"] else ""} |')
+        return t + ['']
+
+    big = [r for r in rows if r['pop'] and r['pop'] >= BIG_POP]
+    rest = [r for r in rows if r not in big]
+    out += [f'## Länder med minst {BIG_POP // 10**6} miljoner invånare ({len(big)})', ''] + table(big)
+    out += [f'## Övriga länder ({len(rest)})', ''] + table(rest)
+    return '\n'.join(out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Täckningsrapport (#563)')
     ap.add_argument('--root', default=str(TOOLS.parent), help='mappen med data/ (standard: repot)')
     ap.add_argument('--datum', help='rapportens datum, ÅÅÅÅ-MM-DD (standard: i dag)')
     ap.add_argument('--cliopatria', help='Cliopatria-filen (geojson) för jämförelsen av rikenas landyta; hämtas aldrig')
     ap.add_argument('--ut', help='fil att skriva, eller - för skärmen (standard: docs/granskningar/tackning-<datum>.md)')
+    ap.add_argument('--per-invanare', action='store_true',
+                    help='skriv händelser per invånare och land (standard: docs/tackning-per-invanare.md, #4309)')
+    ap.add_argument('--hamta-befolkning', action='store_true',
+                    help=f'hämta Världsbankens befolkning till {POP_FILE} (nätet, #4309)')
     args = ap.parse_args(argv)
     today = date.fromisoformat(args.datum) if args.datum else date.today()
-    text = build(args.root, today, args.cliopatria)
+    if args.hamta_befolkning:
+        fetch_population(args.root, today)
+        return
+    if args.per_invanare:
+        text = per_capita_report(args.root, today)
+        if args.ut is None:
+            args.ut = str(Path(args.root) / 'docs' / 'tackning-per-invanare.md')
+    else:
+        text = build(args.root, today, args.cliopatria)
     if args.ut == '-':
         sys.stdout.write(text)
         return

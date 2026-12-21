@@ -1,5 +1,7 @@
 # Samtidigt delas i en växel och en lista (#4202)
 
+> **Kan ändras 2026-12-21:** växeln kan byta namn till "Markörer" om nästa användartest bekräftar det; modellen ändras inte. Se [2026-12-21-rutor-menyer-ikoner.md](2026-12-21-rutor-menyer-ikoner.md), fråga 3 (#4356).
+
 **Datum:** 2026-12-20
 
 Ur designgranskningen 2026-12-20 (PR #4201, del av #4103), rekommendation 1 och **beslut 1: DasKrokodil sa ja** ("Ja till alla 10"). Fynd: ID-01, ID-02, ID-09, MD-05, MD-11, MD-16 och TG-13; användarnas S-01 (12 personer) och S-05. Bygger på [#4177](2026-12-20-samtidigt-slar-pa-handelser-4177.md), som bara slog på Händelser vid första trycket och aldrig stängde dem.
