@@ -121,7 +121,10 @@ export class FunFacts {
     try { this.hintDone = localStorage.getItem(HINT_KEY) === '1'; } catch { /* utan lagring */ }
     this._initSheet();
     narrow.addEventListener('change', () => this._show());
-    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this._show(); });
+    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this.root.scrollTop = 0; this._show(); });
+    // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
+    this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
@@ -177,14 +180,15 @@ export class FunFacts {
       f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))
       // Kort som jämför flera händelser (samtidighet) först, sedan det som började senast, så att det nya syns
       .sort((a, b) => (b.events.length > 1) - (a.events.length > 1) || b.show[0] - a.show[0]))];
-    const key = active.map(f => f.id).join('|');
+    this.year = year;
+    const key = active.map(f => f.id + (f.textLater && year > f.show[0] ? '+' : '')).join('|');
     const requestedIndex = this.requestedId ? active.findIndex(f => f.id === this.requestedId) : -1;
     if (key === this.shownKey && requestedIndex < 0) { this._syncYear(); return; } // samma kort: bara årslinjen och bågarna följer året (#4222)
     // Rikets berättelse pausar uppspelningen själv (main.js), med egen orsak och eget val i Lager
     const fresh = active.some(f => f.kind !== 'empire' && !this.active.includes(f));
     this.shownKey = key; this.active = active; this.index = requestedIndex >= 0 ? requestedIndex : 0;
     this.requestedId = null;
-    if (fresh && this.autoClosed) { this.autoClosed = false; this.sheet = 'half'; }
+    if (fresh && this.autoClosed === true) { this.autoClosed = false; this.sheet = 'half'; } // 'yield' (#4203) står kvar: en meny eller dialog har fällt ner arket, och det fälls inte upp av sig självt
     this._show();
     if (fresh) this.onNew();
   }
@@ -244,6 +248,17 @@ export class FunFacts {
   autoClose() {
     if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
     this.autoClosed = true;
+    this._show();
+  }
+
+  /**
+   * En meny, panel eller dialog öppnades (#4203, ID-04): i smal skärm fälls arket ner till handtaget, så att det inte ligger över eller
+   * bakom ytan. Valet sparas inte (som autoClose), men till skillnad från det öppnar inte ett nytt kort arket igen (`autoClosed` är
+   * 'yield', inte true); bara ett tryck på handtaget eller kortet öppnar det. Fokus flyttas inte: ytan som öppnades har fokus.
+   */
+  yieldToSurface() {
+    if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
+    this.autoClosed = 'yield';
     this._show();
   }
 
@@ -495,6 +510,11 @@ export class FunFacts {
     this._syncArcs();
   }
 
+  _syncScrollCue() {
+    const r = this.root;
+    r.classList.toggle('ff-scrolls', !r.hidden && r.scrollHeight - r.clientHeight - r.scrollTop > 2);
+  }
+
   _show() {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
@@ -526,7 +546,7 @@ export class FunFacts {
       this.text.innerHTML = this.perspectiveHtml(f.perspective);
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
-    } else this.text.textContent = t(f.text);
+    } else this.text.textContent = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
     // Två till fyra händelser på en vanlig fun fact får dubbelspåret (#4222); krigskort, perspektiv och rikets berättelse behåller knapparna
     const ruler = !story && !f.kind && evs.length >= 2 && evs.length <= 4;
     this.events.classList.toggle('ff-ruler', ruler);
@@ -548,5 +568,6 @@ export class FunFacts {
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
     this._syncArcs(true);
+    this._syncScrollCue();
   }
 }

@@ -3,13 +3,15 @@
 //
 // Avstängt tills index.html har en site key för Cloudflare Turnstile (data-sitekey) OCH integritetstexten är
 // godkänd (data-privacy="approved"). Avstängt visas länkar till repots issue-mallar, skicka-knappen är avstängd och
-// inget externt skript laddas. Påslaget laddas Turnstiles skript först när formuläret öppnas.
+// inget externt skript laddas. Påslaget laddas Turnstiles skript och kontrollen körs först när besökaren trycker Skicka
+// (#4242), så att den som bara tittar på formuläret inte skickar något till Cloudflare.
 // Händelser skickar bara id:t för titel och tid. Övriga faktarutor skickar en validerad
 // objektmarkör; adressen rensas alltid från sökparametrar och fragment.
 import { FEEDBACK_CATEGORIES, LIMITS, validateFeedback } from '../feedback-rules.js';
 import { ui } from '../i18n.js';
 import { t, formatEventTime } from '../model.js';
 
+const TURNSTILE_WAIT_MS = 90000; // en kontroll som kräver ett klick kan ta en stund
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 const message = (field, error) => ui(`feedback.error.${field}.${error}`, {
@@ -101,7 +103,6 @@ export class Feedback {
     this.root.hidden = false;
     this.root.scrollTop = 0;
     (event ? this.description : this.category).focus({ preventScroll: true });
-    if (this.enabled) this.mountTurnstile();
   }
 
   /** Stäng utan att röra det besökaren har skrivit. Fokus tillbaka till knappen som öppnade formuläret. */
@@ -145,25 +146,28 @@ export class Feedback {
     this.count.textContent = n ? ui('feedback.count', { n, max: LIMITS.descriptionMax }) : '';
   }
 
-  mountTurnstile() {
-    if (this.widgetId !== null) return;
-    loadTurnstile().then(ts => {
-      if (this.widgetId !== null) return;
+  /** Ladda Turnstile och kör kontrollen först nu, när besökaren har tryckt Skicka (#4242). Ger token, eller kastar fel. */
+  getToken() {
+    if (this.token) return Promise.resolve(this.token);
+    return loadTurnstile().then(ts => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { this.removeTurnstile(); reject(new Error('turnstile')); }, TURNSTILE_WAIT_MS);
+      const done = (token, fail) => { clearTimeout(timer); this.token = token; if (fail) reject(new Error('turnstile')); else resolve(token); };
       this.widgetId = ts.render(this.widget, {
         sitekey: this.root.dataset.sitekey,
         theme: 'dark', language: 'sv', action: 'feedback',
-        callback: token => { this.token = token; },
+        callback: token => done(token, false),
         'expired-callback': () => { this.token = ''; },
-        'error-callback': () => { this.token = ''; },
+        'error-callback': () => done('', true),
       });
-    }).catch(() => {
-      this.setStatus(ui('feedback.turnstileLoadFailed'), true);
-    });
+    }));
   }
 
-  resetTurnstile() {
+  /** Ta bort widgeten, så att den inte kör en ny kontroll mot Cloudflare av sig själv. En token gäller bara en gång. */
+  removeTurnstile() {
     this.token = '';
-    if (this.widgetId !== null) { try { window.turnstile?.reset(this.widgetId); } catch { /* ingen widget */ } }
+    if (this.widgetId !== null) { try { window.turnstile?.remove(this.widgetId); } catch { /* ingen widget */ } }
+    this.widgetId = null;
+    this.widget.replaceChildren();
   }
 
   // ---------- Fel ----------
@@ -216,9 +220,22 @@ export class Feedback {
     this.showErrors(errors);
     if (Object.keys(errors).length) return;
     if (!this.enabled) { this.setStatus(ui('feedback.server.disabled'), true); return; }
-    if (!this.token) { this.setStatus(ui('feedback.waitForTurnstile'), true); return; }
 
-    const body = { category: value.category, description: value.description, turnstileToken: this.token, website: this.website.value };
+    // Turnstile laddas först nu (#4242). Knappen är låst medan kontrollen körs, och en kontroll som kräver ett klick syns ovanför knappen.
+    this.sending = true; this.applyMode();
+    this.form.setAttribute('aria-busy', 'true');
+    this.setStatus(ui('feedback.waitForTurnstile'));
+    let token = '';
+    try { token = await this.getToken(); } catch { /* visas nedan */ }
+    if (!token) {
+      this.removeTurnstile();
+      this.sending = false; this.applyMode();
+      this.form.removeAttribute('aria-busy');
+      this.setStatus(ui('feedback.turnstileLoadFailed'), true);
+      return;
+    }
+
+    const body = { category: value.category, description: value.description, turnstileToken: token, website: this.website.value };
     if (value.source) body.source = value.source;
     if (value.email) body.email = value.email;
     if (value.eventId) body.eventId = value.eventId;
@@ -229,8 +246,6 @@ export class Feedback {
       body.pageUrl = currentPageUrl();
     }
 
-    this.sending = true; this.applyMode();
-    this.form.setAttribute('aria-busy', 'true');
     this.setStatus(ui('feedback.sending'));
     let res = null, out = null;
     try {
@@ -239,7 +254,7 @@ export class Feedback {
     } catch { /* nätverksfel */ }
     this.sending = false; this.applyMode();
     this.form.removeAttribute('aria-busy');
-    this.resetTurnstile(); // en token gäller bara en gång
+    this.removeTurnstile(); // en token gäller bara en gång; nästa Skicka kör en ny kontroll
     if (out?.error === 'disabled') { this.serverClosed = true; this.applyMode(); } // servern är avstängd trots att klienten är påslagen (#1581)
 
     if (res?.status === 201 && out?.ok === true) {
