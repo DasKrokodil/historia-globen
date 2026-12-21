@@ -124,6 +124,7 @@ js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsd
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
+js/ui/landscape.js liggande telefon: panelen till höger och globen till vänster (setViewShift, klassen lp-panel och --lp-panel-w på roten) och knappen som fäller ihop tidsknapparna, bred layout under 480 px höjd (#4204)
 js/ui/icons.js        delade spelikoner som SVG (spela, pausa, spela igen) för alla spelknappar, inget textmärke U+25B6 (#4346)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy

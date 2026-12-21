@@ -114,6 +114,8 @@
   "time.trackLast": "{from} to today",
   "time.trackLabel": "Year, {name}",
   "time.switchLabel": "Timeline sliders",
+  "time.fold": "Hide the time buttons",
+  "time.unfold": "Show the time buttons",
   "time.trackNow": "The timeline now shows the period {name}",
   "time.metreFirst": "On a one-metre timeline, this is the first {n} cm or so.",
   "time.metreLast": "On a one-metre timeline, this is the last {n} cm or so.",

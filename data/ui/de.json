@@ -114,6 +114,8 @@
   "time.trackLast": "{from} bis heute",
   "time.trackLabel": "Jahr, {name}",
   "time.switchLabel": "Zeitleisten-Regler",
+  "time.fold": "Zeitsteuerung ausblenden",
+  "time.unfold": "Zeitsteuerung einblenden",
   "time.trackNow": "Die Zeitleiste zeigt jetzt den Zeitraum {name}",
   "time.metreFirst": "Auf einer Zeitleiste von einem Meter sind das die ersten etwa {n} cm.",
   "time.metreLast": "Auf einer Zeitleiste von einem Meter sind das die letzten etwa {n} cm.",

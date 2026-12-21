@@ -1039,6 +1039,8 @@
   </div>
 
   <footer class="timebar">
+    <!-- Fäller ihop tidsknapparna i liggande telefon (#4204, js/ui/landscape.js); dold i alla andra lägen (css) -->
+    <button id="time-fold" class="time-fold" type="button" aria-expanded="true" aria-controls="scale-switch"><span class="time-fold-chev" aria-hidden="true"></span></button>
     <!-- Pausrutan flyttas in i Följ-raden (följarket, #3564) medan en plats följs på telefon, och tillbaka hit annars (js/main.js, placePauseNote) -->
     <div id="pause-note" class="pause-note" role="status" hidden>
       <span id="pause-text"></span>

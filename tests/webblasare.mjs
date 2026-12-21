@@ -15557,7 +15557,10 @@ async function run(browser, vp) {
           });
           // Även det avsiktligt röda provet lämnar bevis från samtliga begärda låga storlekar.
           if ([800, 640, 1024, 400, 1280].includes(size.width)) await tp.screenshot({ path: path.join(OUT, `2147-${size.width}x${size.height}-${mode}.webp`), type: 'webp', quality: 70 });
-          if (low && (!seen.title || seen.lines < 2 || seen.more || seen.bar === 'sticky')) {
+          // #4204 (DasKrokodils beslut 2026-12-20): i liggande telefon (bred layout under 480 px höjd) är kortet en panel till höger med Nästa och Lämna fast i foten.
+          // Där ska foten alltså vara fastklistrad (sticky) i stället för att följa texten; rubriken och två textrader ska fortfarande vara fria och ingen läsknapp ska ta plats.
+          const sidoPanel = size.width > 760 && size.height <= 480;
+          if (low && (!seen.title || seen.lines < 2 || seen.more || (sidoPanel ? seen.bar !== 'sticky' : seen.bar === 'sticky'))) {
             faults.push(`${label}: rubrik fri ${seen.title}, textrader fria ${seen.lines}/2, läsknapp ${seen.more}, fot ${seen.bar}`);
             continue;
           }
@@ -15631,6 +15634,16 @@ async function run(browser, vp) {
             wide: document.documentElement.scrollWidth > innerWidth };
         });
         const a = await state();
+        // #4204: i liggande telefon (bred layout under 480 px höjd) är kortet en panel till höger med Nästa och Lämna fast i foten (sticky), och kortet ryms ofta utan att rulla.
+        // Då gäller i stället: foten är fastklistrad, ingen läsknapp tar plats och Nästa ligger helt inom kortet.
+        if (size.width > 760 && size.height <= 480) {
+          const nb = await tp.locator('#tour-next').boundingBox();
+          if (a.barPos !== 'sticky' || a.more) faults.push(`${label}: foten ska vara fastklistrad och Fortsätt läsa dold (fot ${a.barPos}, knapp ${a.more})`);
+          if (!nb || nb.y < a.top - 0.5 || nb.y + nb.height > a.top + a.height + 0.5) faults.push(`${label}: Nästa ligger inte helt inom kortet`);
+          if (a.wide || errs.length) faults.push(`${label}: sidled ${a.wide} ${errs.join('; ')}`);
+          results.push(label);
+          continue;
+        }
         if (size.low && !a.scrollable) { faults.push(`${label}: kortet har inget att rulla, provet kan inte mäta`); continue; }
         if (size.low) {
           if (a.barPos !== 'static' || a.more) faults.push(`${label}: foten ska rulla och Fortsätt läsa vara dold (fot ${a.barPos}, knapp ${a.more})`);
@@ -15704,7 +15717,12 @@ async function run(browser, vp) {
           // #2147: Nästa och turens utgång rullar med texten och provas efter rullning nedan.
           if (!a.year.ok || (lesson && !a.exit.ok)) throw new Error(`${label}: utgången eller årtalet täcks: ${JSON.stringify(a)}`);
           if (a.next.height < 44) throw new Error(`${label}: Nästa har för liten tryckyta`);
-          if (a.card.top < 0 || a.card.bottom > a.note.top || a.scroll) throw new Error(`${label}: kortet täcker turraden eller sidan rullar i sidled`);
+          // #4204: i liggande telefon (bred layout under 480 px höjd) står kortet som en panel till höger och turraden i den vänstra delen. Då är kravet att kortet inte täcker
+          // turraden alls (rutorna skär inte varandra); i de andra storlekarna gäller som förut att kortet slutar ovanför turraden.
+          const sidoPanel = width > 760 && height <= 480;
+          const skar = a.card.left < a.note.right && a.card.right > a.note.left && a.card.top < a.note.bottom && a.card.bottom > a.note.top;
+          if (a.card.top < 0 || (sidoPanel ? skar : a.card.bottom > a.note.top) || a.scroll) throw new Error(`${label}: kortet täcker turraden eller sidan rullar i sidled`);
+          if (sidoPanel && (a.card.left < width * 0.5 - 1 || a.next.bottom > a.card.bottom + 0.5 || a.exit.bottom > a.card.bottom + 0.5)) throw new Error(`${label}: panelen ligger inte i högra halvan eller Nästa och utgången ligger utanför kortet: ${JSON.stringify({ card: a.card, next: a.next, exit: a.exit })}`);
           await tp.evaluate(() => { const c = document.getElementById('tour-card'); c.scrollTop = c.scrollHeight; });
           const b = await measure();
           if (!b.next.ok || !b.exit.ok || b.text.bottom > b.actions.top + 1) throw new Error(`${label}: textens slut eller knapparna nås inte efter rullning`);
@@ -15720,6 +15738,93 @@ async function run(browser, vp) {
           out.push(`${label}: kortet ${Math.round(a.card.height)} px, knappar och text nås`);
         } finally { await tctx.close(); }
       }
+    }
+    return out.join('; ');
+  });
+
+  // #4204: i liggande telefon (bred layout under 480 px höjd) står turkortet och faktarutan som en panel till höger, globen ligger i den vänstra delen, Nästa och Lämna
+  // sitter fast i kortets fot, Samtidigt och Sök och följ tar högst halva bredden, tidsknapparna ligger på en rad som går att fälla ihop och sidhuvudet tonar ut.
+  await check('liggande telefon: panel till höger med Nästa fast i foten, globen till vänster och tidsknapparna på en rad som går att fälla ihop (#4204)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv två liggande storlekar)';
+    const out = [];
+    for (const [width, height] of [[800, 360], [844, 390]]) {
+      const label = `${width} × ${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        const rect = sel => tp.evaluate(sel => { const e = sel === 'LEVEL-FIRST' ? document.querySelector('#scale-switch .level-btn') : sel === 'LEVEL-LAST' ? [...document.querySelectorAll('#scale-switch .level-btn')].at(-1) : document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width, height: b.height }; }, sel);
+        const fri = sel => tp.evaluate(sel => { const el = sel === 'LEVEL-FIRST' ? document.querySelector('#scale-switch .level-btn') : sel === 'LEVEL-LAST' ? [...document.querySelectorAll('#scale-switch .level-btn')].at(-1) : document.querySelector(sel), b = el.getBoundingClientRect(); return [[.5, .5], [.1, .15], [.9, .85]].every(([fx, fy]) => { const t = document.elementFromPoint(b.left + b.width * fx, b.top + b.height * fy); return !!t && (t === el || el.contains(t)); }); }, sel);
+        // 1. Startläget: tidsknapparna på en rad, sidhuvudets platta tonar ut, ingen panel
+        await tp.goto(`${BASE}?ny=lp4204${width}#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (!(await tp.evaluate(() => matchMedia('(pointer: coarse)').matches))) throw new Error(`${label}: sidan har inte pointer: coarse`);
+        const steg = await rect('.controls .step'), vanster = await rect('LEVEL-FIRST'), hoger = await rect('LEVEL-LAST');
+        if (!steg || !vanster || !hoger) throw new Error(`${label}: stegknapparna eller växlaren mellan tidsreglagen saknas`);
+        if (Math.abs(steg.top - vanster.top) > 6 || Math.abs(steg.top - hoger.top) > 6) throw new Error(`${label}: växlaren ligger inte på stegknapparnas rad (steg y ${Math.round(steg.top)}, Före y ${Math.round(vanster.top)}, i dag y ${Math.round(hoger.top)})`);
+        const ctl = await rect('.controls'), lastStep = await tp.evaluate(() => { const b = [...document.querySelectorAll('.controls .step')].at(-1).getBoundingClientRect(); return b.right; });
+        if (vanster.right > steg.left || hoger.left < lastStep) throw new Error(`${label}: växlaren överlappar stegknapparna`);
+        if (!await fri('LEVEL-FIRST') || !await fri('LEVEL-LAST') || !await fri('.controls .play')) throw new Error(`${label}: en knapp på tidsknapparnas rad tar inte själv emot trycket`);
+        const bg = await tp.evaluate(() => getComputedStyle(document.querySelector('.masthead')).backgroundImage);
+        if (!/gradient/.test(bg)) throw new Error(`${label}: sidhuvudets platta tonar inte ut (bakgrund: ${bg})`);
+        if (await tp.evaluate(() => document.getElementById('app').classList.contains('lp-panel'))) throw new Error(`${label}: lp-panel är satt utan att någon panel är öppen`);
+        // 2. Fäll ihop och visa tidsknapparna igen
+        const fold = await rect('#time-fold');
+        if (!fold || fold.height < 20) throw new Error(`${label}: knappen som fäller ihop tidsknapparna saknas`);
+        const tb0 = (await rect('.timebar')).height, label0 = await tp.getAttribute('#time-fold', 'aria-label');
+        await tp.tap('#time-fold');
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('lp-time-folded'), null, { timeout: T.step });
+        const tb1 = (await rect('.timebar')).height, label1 = await tp.getAttribute('#time-fold', 'aria-label');
+        if (tb0 - tb1 < 40 || await tp.isVisible('.controls .step')) throw new Error(`${label}: tidsknapparna fälldes inte ihop (tidsraden ${Math.round(tb0)} → ${Math.round(tb1)} px)`);
+        if (label0 === label1 || await tp.getAttribute('#time-fold', 'aria-expanded') !== 'false') throw new Error(`${label}: knappens namn eller aria-expanded följer inte läget ("${label0}" → "${label1}")`);
+        await tp.tap('#time-fold');
+        await tp.waitForSelector('.controls .step', { state: 'visible', timeout: T.step });
+        // 3. Samtidigt och Sök och följ: högst halva bredden, globen flyttas åt vänster och tidsraden tar den vänstra delen
+        await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('lp-panel'), null, { timeout: T.step });
+        const pn = await rect('#panel');
+        if (pn.width > width / 2 + 1) throw new Error(`${label}: Samtidigt är ${Math.round(pn.width)} px bred, högst ${width / 2}`);
+        const tbP = await rect('.timebar');
+        if (tbP.right > pn.left + 1) throw new Error(`${label}: tidsraden går in under Samtidigt (slutar vid x ${Math.round(tbP.right)}, panelen börjar vid x ${Math.round(pn.left)})`);
+        await tp.click('#panel-close');
+        await tp.click('#btn-focus');
+        await tp.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step });
+        const fm = await rect('#focus-menu');
+        if (fm.width > width / 2 + 1) throw new Error(`${label}: Sök och följ är ${Math.round(fm.width)} px bred, högst ${width / 2}`);
+        await tp.keyboard.press('Escape');
+        // 4. Turen: kortet i högra halvan, Nästa och Lämna i foten, globen i vänstra halvan, faktarutan i samma panel med foten kvar under
+        await tp.goto(`${BASE}?ny=lp4204t${width}#t=andra-varldskriget`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('lp-panel'), null, { timeout: T.step });
+        const kort = await rect('#tour-card');
+        if (kort.left < width * 0.5 - 1 || kort.top < 0 || kort.bottom > height) throw new Error(`${label}: turkortet ligger inte i högra halvan inom skärmen (${JSON.stringify(kort)})`);
+        for (const id of ['tour-next', 'tour-end']) {
+          const b = await rect(`#${id}`);
+          if (!b || b.height < 44 || b.left < kort.left || b.right > kort.right + 1 || b.bottom > kort.bottom + 0.5 || b.top < kort.top || !await fri(`#${id}`)) throw new Error(`${label}: ${id} ligger inte fast och fritt i kortets fot (${JSON.stringify(b)}, kortet ${JSON.stringify(kort)})`);
+        }
+        if (await tp.isVisible('#detail')) throw new Error(`${label}: faktarutan öppnades av sig själv i turen och täcker turtexten`);
+        const kameraX = await tp.evaluate(() => Number(document.getElementById('globe-canvas').dataset.camera?.split(',')[3] ?? 0));
+        if (!(kameraX > 0)) throw new Error(`${label}: globen är inte flyttad åt vänster (kamerans sidoförskjutning ${kameraX})`);
+        const tid = await rect('.timebar');
+        if (tid.right > kort.left + 1) throw new Error(`${label}: tidsraden går in under turkortet`);
+        await tp.tap('#tour-read');
+        await tp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+        const fa = await rect('#detail'), kort2 = await rect('#tour-card');
+        if (fa.left < width * 0.5 - 1 || fa.top < 0 || fa.bottom > kort2.top + 1 || fa.height < 100) throw new Error(`${label}: faktarutan ligger inte som panel ovanför turens fot (${JSON.stringify(fa)}, foten ${JSON.stringify(kort2)})`);
+        for (const id of ['tour-next', 'tour-end']) if (!await fri(`#${id}`)) throw new Error(`${label}: ${id} täcks av faktarutan`);
+        const stegFore = await tp.textContent('#tour-progress');
+        await tp.tap('#tour-next');
+        await tp.waitForFunction(before => document.getElementById('tour-progress').textContent !== before, stegFore, { timeout: T.step });
+        await tp.tap('#tour-end');
+        await tp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
+        await tp.waitForFunction(() => !document.getElementById('app').classList.contains('lp-panel'), null, { timeout: T.step });
+        const tillbaka = await tp.evaluate(() => Number(document.getElementById('globe-canvas').dataset.camera?.split(',')[3] ?? 0));
+        if (tillbaka !== 0) throw new Error(`${label}: globen är kvar åt vänster efter turen (${tillbaka})`);
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${label}: sidan rullar i sidled`);
+        if (errs.length) throw new Error(`${label}: sidfel ${errs.join('; ')}`);
+        out.push(`${label}: knapparna på en rad, hopfällbar, panelen till höger med Nästa fast, globen till vänster`);
+      } finally { await tctx.close(); }
     }
     return out.join('; ');
   });

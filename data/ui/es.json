@@ -114,6 +114,8 @@
   "time.trackLast": "de {from} a hoy",
   "time.trackLabel": "Año, {name}",
   "time.switchLabel": "Controles de la línea de tiempo",
+  "time.fold": "Ocultar los controles de tiempo",
+  "time.unfold": "Mostrar los controles de tiempo",
   "time.trackNow": "La línea de tiempo muestra ahora el período {name}",
   "time.metreFirst": "En una línea del tiempo de un metro, estos son los primeros {n} cm aproximadamente.",
   "time.metreLast": "En una línea del tiempo de un metro, estos son los últimos {n} cm aproximadamente.",

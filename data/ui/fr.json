@@ -114,6 +114,8 @@
   "time.trackLast": "de {from} à aujourd’hui",
   "time.trackLabel": "Année, {name}",
   "time.switchLabel": "Curseurs de la frise",
+  "time.fold": "Masquer les commandes du temps",
+  "time.unfold": "Afficher les commandes du temps",
   "time.trackNow": "La frise affiche maintenant la période {name}",
   "time.metreFirst": "Sur une frise d’un mètre, ce sont les {n} premiers cm environ.",
   "time.metreLast": "Sur une frise d’un mètre, ce sont les {n} derniers cm environ.",
