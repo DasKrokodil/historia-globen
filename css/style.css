@@ -1722,6 +1722,8 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-question, .app:is(.ui-big, .ui-huge):not(.duk) .tour-status { font-size: calc(14px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-progress, .app:is(.ui-big, .ui-huge):not(.duk) .tour-chapter { font-size: calc(11px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-name { font-size: calc(11.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-next { min-height: calc(44px * var(--ui-scale)); padding: calc(8px * var(--ui-scale)) calc(16px * var(--ui-scale)); font-size: calc(13px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .link-btn { font-size: calc(12.5px * var(--ui-scale)); min-height: calc(24px * var(--ui-scale)); }
 /* Lektionsbandet och kortet i lektionen: de egna storlekarna från 1 600 och 2 200 px (#1572, ovan) räknas med förstoringen */
 .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-band { min-height: calc(38px * var(--ui-scale)); }
 .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-band-title, .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-exit { font-size: calc(12.5px * var(--ui-scale)); }
