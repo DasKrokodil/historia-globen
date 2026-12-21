@@ -21147,6 +21147,8 @@ async function run(browser, vp) {
   await check('Om dina uppgifter: öppnas från Om projektet och förslagsformuläret, med länkar till IMY och GitHub (#4240)', async () => {
     const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim());
     const focusOk = () => page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden'; });
+    // Den fullständiga texten ligger bakom Läs mer (#4361); knapparna i den går att klicka först när den är utfälld
+    const fallUt = async () => { if (!(await page.locator('#privacy-full').evaluate(d => d.open))) await page.click('#privacy-full > summary'); };
     try {
       await clickView('#btn-about');
       await visible('#about');
@@ -21154,6 +21156,7 @@ async function run(browser, vp) {
       await visible('#privacy');
       if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar bakom Om dina uppgifter');
       if (await page.evaluate(() => document.activeElement?.id) !== 'privacy-close') throw new Error('fokus hamnade inte på Stäng när kortet öppnades');
+      await fallUt();
       const body = await text('#privacy');
       for (const part of ['Om dina uppgifter', 'Inga cookies', 'hg-', 'historia-globen.', 'Glöm mina inställningar', 'Cloudflare', 'Turnstile', 'GitHub', 'Integritetsskyddsmyndigheten (IMY)']) {
         if (!body.includes(part)) throw new Error(`kortet saknar "${part}"`);
@@ -21175,6 +21178,7 @@ async function run(browser, vp) {
       await page.click('#fb-privacy-open');
       await visible('#privacy');
       if (!(await page.locator('#feedback').isHidden())) throw new Error('förslagsformuläret ligger kvar bakom Om dina uppgifter');
+      await fallUt();
       await page.locator('#privacy-feedback').scrollIntoViewIfNeeded();
       await page.click('#privacy-feedback');
       await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
@@ -21188,6 +21192,7 @@ async function run(browser, vp) {
       await visible('#about');
       await page.click('#about-privacy');
       await visible('#privacy');
+      await fallUt();
       await page.locator('#privacy-settings').scrollIntoViewIfNeeded();
       await page.click('#privacy-settings');
       await visible('#settings');
@@ -21196,6 +21201,82 @@ async function run(browser, vp) {
       return 'från Om projektet och formuläret, prefixen, IMY och GitHub, det skrivna står kvar, Öppna Inställningar';
     } finally {
       for (const id of ['privacy', 'about', 'settings', 'feedback']) {
+        if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
+      }
+    }
+  });
+
+  // #4361 (T-24, T-23, T-09): lättläst del överst i Om dina uppgifter, ett stycke före första fältet i förslagsformuläret och länken under Skicka
+  await check('Om dina uppgifter: lättläst del överst, Läs mer, ett stycke i formuläret och länken under Skicka (#4361)', async () => {
+    const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim());
+    const noOverflow = async what => {
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error(`${what} ger horisontell scroll`);
+    };
+    try {
+      // T-09: Om dina uppgifter finns som val i menyn (gruppen Om)
+      await page.evaluate(() => { document.getElementById('privacy-full').open = false; }); // en tidigare kontroll kan ha fällt ut den
+      await clickView('#btn-privacy');
+      await visible('#privacy');
+      const lage = await page.evaluate(() => {
+        const easy = document.getElementById('privacy-easy'), full = document.getElementById('privacy-full');
+        const rows = [...easy.querySelectorAll('li')];
+        const sum = full.querySelector('summary');
+        return {
+          rows: rows.length, texts: rows.map(li => li.textContent.trim()),
+          easyVisible: easy.getClientRects().length > 0, rowsVisible: rows.every(li => li.getClientRects().length > 0),
+          fullOpen: full.open, sumY: sum.getBoundingClientRect().top, easyBottom: easy.getBoundingClientRect().bottom,
+          introVisible: document.querySelector('#privacy .teacher-intro').checkVisibility(), // en hopfälld details döljer med content-visibility, och då har barnen ändå rutor
+          settingsVisible: document.getElementById('privacy-settings').checkVisibility(),
+          summaryText: sum.textContent.trim(),
+        };
+      });
+      if (!lage.easyVisible || !lage.rowsVisible) throw new Error('den lättlästa delen syns inte');
+      if (lage.rows < 1 || lage.rows > 4) throw new Error(`den lättlästa delen har ${lage.rows} rader, högst 4`);
+      if (lage.texts.some(x => x.length > 140 || /localStorage|sessionStorage|repo|issue/i.test(x))) throw new Error(`en rad är för lång eller har utvecklarord: ${lage.texts.join(' | ')}`);
+      if (lage.fullOpen || lage.introVisible || lage.settingsVisible) throw new Error('den fullständiga texten ska vara hopfälld från början');
+      if (lage.sumY < lage.easyBottom - 1) throw new Error('Läs mer ligger före den lättlästa delen');
+      if (/\b(?:privacy|feedback)\.[a-zA-Z.]+/.test(await text('#privacy'))) throw new Error('kortet visar en rå textnyckel');
+      await noOverflow('Om dina uppgifter');
+      await shot('4361-om-dina-uppgifter-kort');
+      // Läs mer går att fälla ut med tangentbordet och visar då hela texten
+      await page.focus('#privacy-full > summary');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.getElementById('privacy-full').open);
+      for (const id of ['privacy-settings', 'privacy-imy', 'privacy-issue']) await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+      for (const part of ['localStorage', 'sessionStorage', 'Turnstile', 'Integritetsskyddsmyndigheten (IMY)']) {
+        if (!(await text('#privacy-full')).includes(part)) throw new Error(`den fullständiga texten saknar "${part}"`);
+      }
+      await noOverflow('Om dina uppgifter utfälld');
+      await page.locator('#privacy').evaluate(el => { el.scrollTop = 0; });
+      await shot('4361-om-dina-uppgifter-utfalld');
+      await page.keyboard.press('Escape');
+      await hidden('#privacy');
+      // T-23: formuläret
+      await clickView('#btn-feedback');
+      await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      const form = await page.evaluate(() => {
+        const f = document.getElementById('fb-form'), firstField = f.querySelector('.fb-field');
+        const before = [...f.children].slice(0, [...f.children].indexOf(firstField))
+          .filter(el => el.tagName === 'P' && el.getClientRects().length > 0);
+        const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const submit = document.getElementById('fb-submit'), link = document.getElementById('fb-privacy-open'), about = f.querySelector('.fb-about');
+        return {
+          before: before.map(p => p.textContent.trim()),
+          linkAfterSubmit: after(submit, link), aboutAfterSubmit: after(submit, about),
+          expectAfterSubmit: after(submit, document.getElementById('fb-expect')), moreAfterSubmit: after(submit, document.getElementById('fb-privacy-more')),
+        };
+      });
+      if (form.before.length !== 1) throw new Error(`formuläret har ${form.before.length} stycken före första fältet: ${form.before.join(' | ')}`);
+      if (form.before[0].length > 90) throw new Error('stycket före första fältet är inte kort');
+      if (!form.linkAfterSubmit || !form.aboutAfterSubmit || !form.expectAfterSubmit || !form.moreAfterSubmit) throw new Error('Om dina uppgifter och de övriga upplysningarna ligger inte under Skicka');
+      await noOverflow('förslagsformuläret');
+      await shot('4361-forslagsformular');
+      await page.locator('#fb-privacy-open').scrollIntoViewIfNeeded();
+      await noOverflow('förslagsformuläret nedrullat');
+      await shot('4361-forslagsformular-nederst');
+      return `${lage.rows} rader, ett stycke före första fältet, länken efter Skicka, val i menyn`;
+    } finally {
+      for (const id of ['privacy', 'feedback']) {
         if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
       }
     }

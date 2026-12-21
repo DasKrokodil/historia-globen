@@ -1403,6 +1403,9 @@ body {
 .teacher-item-title { font: 400 17px/1.2 var(--f-display); }
 .teacher-item-text { font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
 /* Markörer och klungor (#242, #243): små exempel på medaljen och klungan */
+.privacy-easy-list { margin: 4px 0 0; padding-left: 18px; font: 400 14px/1.5 var(--f-body); color: var(--parchment); } /* Om dina uppgifter, lättläst del (#4361) */
+.privacy-easy-list li { margin: 4px 0; overflow-wrap: anywhere; }
+.help-marks.privacy-full { margin-top: 10px; }
 .help-marks { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
 .help-marks summary { cursor: pointer; font: 600 13px/1.4 var(--f-body); color: var(--brass); padding: 4px 0; }
 .help-marks ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: min(48vh, 360px); overflow-y: auto; }
@@ -3605,7 +3608,8 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) { .feedback-card { left: var(--gut); right: var(--gut-r); width: auto; } }
 .fb-form, .fb-done { margin-top: 8px; }
 .fb-privacy { margin: 0 0 10px; font-size: var(--fs-2); color: var(--parchment-dim); }
-.fb-expect { margin: -4px 0 10px; font-size: var(--fs-2); color: var(--parchment-dim); } /* förväntan på svar (#310) */
+.fb-expect { margin: 6px 0 0; font-size: var(--fs-2); color: var(--parchment-dim); } /* förväntan på svar (#310), nu under knappen (#4361) */
+.fb-after { padding: 4px 0 14px; } /* integritetsinformationen under Skicka (#4361) */
 .fb-closed { margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--brass-deep); border-radius: 8px; background: var(--night); }
 .fb-closed p { margin: 0; }
 .fb-closed ul { margin: 6px 0; padding-left: 18px; }
@@ -3637,7 +3641,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .fb-event-time { font: 400 11.5px/1.4 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .fb-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .fb-turnstile:not(:empty) { margin: 4px 0 10px; min-height: 65px; }
-.fb-about { margin-top: 4px; }
+.fb-about { margin-top: 8px; }
 .fb-about-body p { margin: 4px 0; font-size: var(--fs-2); color: var(--parchment-dim); }
 .fb-about-body b { color: var(--parchment); font-weight: 600; }
 .fb-status { min-height: 0; margin: 6px 0 0; font-size: var(--fs-2); color: var(--parchment-dim); }

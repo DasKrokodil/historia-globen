@@ -494,6 +494,18 @@
       <h2 id="privacy-title" class="help-title" data-i18n="privacy.title">Om dina uppgifter</h2>
       <button id="privacy-close" class="panel-x" type="button" aria-label="Stäng Om dina uppgifter" data-i18n-aria-label="privacy.close">×</button>
     </div>
+    <!-- Lättläst del (#4361, T-24): högst fyra korta rader som bara säger det den fullständiga texten under "Läs mer" också säger -->
+    <section id="privacy-easy" class="teacher-section privacy-easy" aria-labelledby="privacy-easy-h">
+      <h3 id="privacy-easy-h" class="teacher-h" data-i18n="privacy.easy.title">Kort version</h3>
+      <ul class="privacy-easy-list">
+        <li data-i18n="privacy.easy.1">Inga cookies.</li>
+        <li data-i18n="privacy.easy.2">Dina val, till exempel språk, sparas bara i din egen webbläsare. Inget av det skickas till oss.</li>
+        <li data-i18n="privacy.easy.3">Cloudflare, som driver sidan, får din IP-adress (datorns adress på nätet). Så är det på alla webbplatser.</li>
+        <li data-i18n="privacy.easy.4">Förslag du skickar sparas privat hos GitHub. Skriv inte mer om dig själv än du behöver.</li>
+      </ul>
+    </section>
+    <details id="privacy-full" class="help-marks privacy-full">
+      <summary data-i18n="privacy.full">Läs mer</summary>
     <p class="teacher-intro" data-i18n="privacy.intro">Historia-globen har inga konton, ingen inloggning och inget statistikskript. Här står vad som sparas och vart det skickas.</p>
     <section class="teacher-section" aria-labelledby="privacy-cookies-h">
       <h3 id="privacy-cookies-h" class="teacher-h" data-i18n="privacy.cookies.title">Inga cookies</h3>
@@ -526,6 +538,7 @@
       <p class="teacher-text" data-i18n="privacy.complain.text">Du har rätt att klaga hos Integritetsskyddsmyndigheten (IMY).</p>
       <p class="teacher-text about-links"><a id="privacy-imy" href="https://www.imy.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="privacy.complain.link">Integritetsskyddsmyndighetens webbplats</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a></p>
     </section>
+    </details>
     <!-- Fast "Stäng" längst ned på mobil (#3518), som i Om projektet -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
@@ -727,8 +740,7 @@
       <button id="fb-close" class="panel-x" type="button" aria-label="Stäng formuläret" data-i18n-aria-label="feedback.closeLabel">×</button>
     </div>
     <form id="fb-form" class="fb-form" novalidate autocomplete="on">
-      <p id="fb-privacy" class="fb-privacy" data-i18n="feedback.privacy">Vi sparar bara det du skriver här, för att kunna granska förslaget. Förslaget lagras privat och publiceras aldrig automatiskt. E-post är frivillig och används bara om vi behöver fråga något.</p>
-      <p id="fb-expect" class="fb-expect" data-i18n="feedback.expect">Historia-globen är ett ideellt projekt. Alla förslag läses, men vi kan inte lova att svara.</p>
+      <p id="fb-privacy" class="fb-privacy" data-i18n="feedback.privacy">Det du skriver sparas privat. E-post är frivilligt.</p>
       <div id="fb-closed" class="fb-closed" hidden>
         <p data-i18n="feedback.closedIntro">Formuläret öppnas snart. Tills dess kan du lämna förslag via GitHub:</p>
         <ul>
@@ -773,22 +785,26 @@
         <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <div id="fb-turnstile" class="fb-turnstile"></div>
-      <details class="help-marks fb-about">
-        <summary data-i18n="feedback.about.title">Om dina uppgifter</summary>
-        <div class="fb-about-body">
-          <p><b data-i18n="feedback.about.why.label">Varför:</b> <span data-i18n="feedback.about.why">för att kunna granska ditt förslag och rätta eller förbättra globen.</span></p>
-          <p><b data-i18n="feedback.about.use.label">Hur de används:</b> <span data-i18n="feedback.about.use">förslaget läses av den som sköter Historia-globen. Historiska uppgifter kontrolleras mot tillförlitliga källor innan något ändras. Inget publiceras automatiskt.</span></p>
-          <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar då att det är en människa som skickar. Cloudflare behandlar då din IP-adress för att stoppa spam. Medan du bara tittar på formuläret skickas inget till Turnstile.</span></p>
-          <p><b data-i18n="feedback.about.email.label">E-post:</b> <span data-i18n="feedback.about.email">frivillig och används bara för att svara dig. Den sparas bara i det privata ärendet.</span></p>
-          <p><b data-i18n="feedback.about.retention.label">Hur länge:</b> <span data-i18n="feedback.about.retention">ärendet och din e-post raderas när förslaget är färdigbehandlat, senast efter 12 månader.</span></p>
-          <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
-        </div>
-      </details>
-      <p class="fb-hint fb-privacy-more"><button id="fb-privacy-open" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="feedback.privacyLink">Läs hela texten Om dina uppgifter</button></p>
       <p id="fb-status" class="fb-status" role="status" aria-live="polite"></p>
       <div class="fb-actions">
         <button id="fb-cancel" class="link-btn" type="button" data-i18n="feedback.cancel">Avbryt</button>
         <button id="fb-submit" class="chip-btn fb-submit" type="submit" data-i18n="feedback.submit">Skicka förslag</button>
+      </div>
+      <div class="fb-after">
+        <p id="fb-privacy-more" class="fb-hint" data-i18n="feedback.privacyMore">Vi sparar bara det du skriver här, för att kunna granska förslaget. Förslaget lagras privat och publiceras aldrig automatiskt. E-post är frivillig och används bara om vi behöver fråga något.</p>
+        <p id="fb-expect" class="fb-hint fb-expect" data-i18n="feedback.expect">Historia-globen är ett ideellt projekt. Alla förslag läses, men vi kan inte lova att svara.</p>
+        <details class="help-marks fb-about">
+          <summary data-i18n="feedback.about.title">Om dina uppgifter</summary>
+          <div class="fb-about-body">
+            <p><b data-i18n="feedback.about.why.label">Varför:</b> <span data-i18n="feedback.about.why">för att kunna granska ditt förslag och rätta eller förbättra globen.</span></p>
+            <p><b data-i18n="feedback.about.use.label">Hur de används:</b> <span data-i18n="feedback.about.use">förslaget läses av den som sköter Historia-globen. Historiska uppgifter kontrolleras mot tillförlitliga källor innan något ändras. Inget publiceras automatiskt.</span></p>
+            <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar då att det är en människa som skickar. Cloudflare behandlar då din IP-adress för att stoppa spam. Medan du bara tittar på formuläret skickas inget till Turnstile.</span></p>
+            <p><b data-i18n="feedback.about.email.label">E-post:</b> <span data-i18n="feedback.about.email">frivillig och används bara för att svara dig. Den sparas bara i det privata ärendet.</span></p>
+            <p><b data-i18n="feedback.about.retention.label">Hur länge:</b> <span data-i18n="feedback.about.retention">ärendet och din e-post raderas när förslaget är färdigbehandlat, senast efter 12 månader.</span></p>
+            <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
+          </div>
+        </details>
+        <p class="fb-hint fb-privacy-more"><button id="fb-privacy-open" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="feedback.privacyLink">Läs hela texten Om dina uppgifter</button></p>
       </div>
     </form>
     <div id="fb-done" class="fb-done" hidden tabindex="-1">
