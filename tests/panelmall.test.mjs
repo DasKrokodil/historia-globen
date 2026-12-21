@@ -64,7 +64,7 @@ test('tre knapptyper: primär, sekundär och tertiär finns som klasser, och de 
 test('kaffeknappen ligger bara i Mer: ingen länk efter Mer i toppraden, och den döljs inte i någon bredd utom presentation och lektion', () => {
   assert.doesNotMatch(html, /support-chip/);
   assert.doesNotMatch(css, /support-chip/);
-  const menu = html.slice(html.indexOf('id="extra-menu"'));
+  const menu = html.slice(html.indexOf('id="more-menu"'));
   assert.match(menu, /<a id="btn-support" class="chip-btn" href="https:\/\/ko-fi\.com\/historiagloben"/);
   assert.match(css, /\.app\.presentation-mode #btn-support/);
   assert.doesNotMatch(css, /#btn-support \{ display: none; \}/);
