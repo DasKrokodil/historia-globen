@@ -73,6 +73,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Historiska museet (Statens historiska museum) | Staatliches historisches Museum in Stockholm | Musée historique de Stockholm | de.wikipedia "Staatliches historisches Museum (Schweden)", fr.wikipedia "Musée historique de Stockholm" |
 | Norden (de nordiska länderna) | nordische Länder | – | de.wikipedia "Nordische Länder": "Nordische Länder bzw. der Norden". *Norden* betyder oftast "norr" på tyska, och *Nordeuropa* är inte samma sak (kan omfatta Baltikum och Storbritannien) |
 
+**Landnamn i svensk text (#4327, 2026-12-21).** Två Kongo-länder: skriv **Kongo-Kinshasa** och **Kongo-Brazzaville** i `place.sv` när dagens land avses. Det är namnen på platskorten, rikeskortet och kartans etiketter, och de skiljer länderna åt. Det formella namnet *Demokratiska republiken Kongo* står kvar där själva namnbytet eller det officiella namnet berättas (till exempel platskortets historietext: Zaire 1971–1997, därefter Demokratiska republiken Kongo). Historiska namn står kvar när händelsen hör till den tiden: *Zaire*, *Belgiska Kongo*, *Kongofristaten*, *kungadömet Kongo*, med dagens namn i parentes (*i dag Kongo-Kinshasa*). Förkortningen *DR Kongo* används inte i `place.sv`. Utrikesdepartementet (swedenabroad.se) och Sida skriver *Demokratiska republiken Kongo* (UD även *DR Kongo*, *DRK*) och *Kongo Brazzaville* respektive *Republiken Kongo*; vi har valt de kortare, entydiga namnen som redan används på kartan.
+
 ## 5. Gränssnittets begrepp (finns redan i `data/ui/`, ändras inte)
 
 | Svenska | Engelska | Spanska | Franska |
