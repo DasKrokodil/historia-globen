@@ -120,3 +120,14 @@ test('stängaren får id för ytan som öppnades (by), så att ett platskort kan
   s.opened('help');
   assert.ok(by.every(x => x === 'help') && by.length >= 1);
 });
+
+test('Visste du? (gruppen lasning) räknas i RUTREGEL men syns inte i list() eller anyOpen() utan grupp: Escape och lägena rörs inte', () => {
+  const { s, on } = setup('dator');
+  on.funfact = true;
+  assert.equal(s.anyOpen(), false);
+  assert.equal(s.anyOpen('lasning'), true);
+  assert.ok(!s.list().some(y => y.id === 'funfact'));
+  assert.deepEqual(s.openCounts(), { max: 1, las: 1 });
+  on.panel = true;
+  assert.equal(s.anyOpen(), true);
+});

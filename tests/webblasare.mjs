@@ -538,6 +538,8 @@ async function run(browser, vp) {
     await page.waitForFunction(() => !location.hash.includes('u='), null, { timeout: T.step });
     // På mobil fäller en öppnad meny, panel eller dialog ner Visste du?-arket (#4203) och det fälls inte upp av sig självt: hjälpen öppnar det igen, som en besökare med handtaget
     await page.evaluate(() => { const ff = document.getElementById('funfact'); if (matchMedia('(max-width: 760px)').matches && ff.classList.contains('ff-s-closed')) document.getElementById('ff-handle').click(); });
+    // På dator fäller en tredje ruta (Samtidigt och Hoppa till år) eller en annan läsruta Visste du? till fliken (#4354, RUTREGEL) och det fälls inte upp av sig självt: samma som med handtaget
+    await page.evaluate(() => { const tab = document.getElementById('ff-tab'); if (!matchMedia('(max-width: 760px)').matches && !tab.hidden && tab.getClientRects().length) tab.click(); });
   };
   // Väntar tills den platta kartan står still (två bilder i rad nästan lika) och sparar den som jämförelsebild.
   const settleFlat = async () => {
