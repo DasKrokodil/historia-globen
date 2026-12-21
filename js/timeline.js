@@ -144,6 +144,18 @@ export function nearestGaps(positions) {
   const xs = [...new Set(positions)].sort((p, q) => p - q);
   return new Map(xs.map((x, i) => [x, Math.min(i ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity)]));
 }
+/**
+ * Närmast pekpunkten (#4348): av punkter `{ x, y, ... }` den som ligger närmast (px, py), eller null när listan är tom. Vid lika avstånd vinner den första.
+ * Används när träffytor under märkena överlappar, så att trycket går till märket närmast fingret och inte till det som råkar ligga överst.
+ */
+export function nearestPoint(px, py, points) {
+  let best = null, bestD = Infinity;
+  for (const p of points) {
+    const d = Math.hypot(px - p.x, py - p.y);
+    if (d < bestD) { best = p; bestD = d; }
+  }
+  return best;
+}
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
 /**
@@ -730,21 +742,35 @@ export class Timeline extends EventTarget {
       d.addEventListener('focus', () => show(mark));
       d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
-      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark });
-      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark });
+      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark, btn: d });
+      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark, btn: d });
     }
     this._drawZones(zones, show);
   }
 
   /**
-   * Osynliga träffytor under märkena (#3464): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
-   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort. Ytorna ligger i ett eget
-   * skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett grannmärke, och märkena, spannen, kapitelbanden och reglaget
-   * behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten) och går vidare till reglaget, som hoppar till året vid
-   * fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag), så den följer med när fönstret ändrar storlek.
+   * Osynliga träffytor under märkena (#3464, #4348): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
+   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort; på pekskärm och i smal skärm
+   * är Visste du?-ytan 44 × 44 px (css, `.tz-ff`). Ytorna ligger i ett eget skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett
+   * grannmärke, och märkena, spannen, kapitelbanden och reglaget behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten)
+   * och går vidare till reglaget, som hoppar till året vid fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag),
+   * så den följer med när fönstret ändrar storlek.
+   * Där ytor överlappar (märkena ligger tätt) vinner det märke som ligger närmast pekpunkten, inte det som ritades sist (#4348): ett tryck rakt över
+   * ett märke ger alltså alltid just det märket, hur många grannar ytan än täcker.
    */
   _drawZones(zones, show) {
     if (!this.zonesEl) return;
+    const made = []; // { el, z } för alla ytor, så att trycket kan avgöras mellan dem
+    const nearest = (e, own) => {
+      const hit = [];
+      for (const c of made) {
+        const r = c.el.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue; // bara ytor som träffas av trycket
+        const b = c.z.btn.getBoundingClientRect();
+        hit.push({ x: b.left + b.width / 2, y: b.top + b.height / 2, z: c.z });
+      }
+      return nearestPoint(e.clientX, e.clientY, hit)?.z ?? own;
+    };
     for (const kind of ['dot', 'ff']) {
       const mine = zones.filter(z => z.kind === kind);
       const gap = nearestGaps(mine.map(z => z.at));
@@ -754,7 +780,8 @@ export class Timeline extends EventTarget {
         el.style.left = `${z.at * 100}%`;
         const g = gap.get(z.at);
         if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
-        el.addEventListener('pointerdown', () => show(z.mark));
+        el.addEventListener('pointerdown', e => show(nearest(e, z).mark));
+        made.push({ el, z });
         this.zonesEl.append(el);
       }
     }
