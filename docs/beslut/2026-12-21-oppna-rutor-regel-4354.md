@@ -18,7 +18,7 @@ DasKrokodil 2026-12-21 (fråga 1 i [beslutet om rutor, menyer och ikoner](2026-1
 
 ## Lämnat utanför
 
-- Esc, modalitet och fokus (#4336), årshoppets stängning av läsrutor på smal skärm och täckande bakgrund (#4337), en läsyta åt gången för Samtidigt och Visste du? på mobil och iPad (#4338, pull request #4366) och turkortet i liggande läge (#4204) är egna issues. Registret gör den generella regeln, så att den håller även innan de är ihopslagna; dubbla stängningar skadar inte.
+- Esc, modalitet och fokus (#4336, ihopslagen före den här), årshoppets stängning av läsrutor på smal skärm och täckande bakgrund (#4337), en läsyta åt gången för Samtidigt och Visste du? på mobil och iPad (#4338, pull request #4366) och turkortet i liggande läge (#4204) är egna issues. Registret gör den generella regeln, så att den håller även innan de är ihopslagna; dubbla stängningar skadar inte.
 - Mobilens låga ark (S-04) och menyträdet ligger i #4261.
 
 ## Berör
