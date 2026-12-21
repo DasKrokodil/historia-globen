@@ -235,6 +235,7 @@
       "sourceIds": [
         "arenas-2020-philippines-mtdna",
         "beyer-2021-climatic-windows",
+        "borrell-2019-gava",
         "bradshaw-2021-sahul",
         "clarkson-2020-dhaba",
         "curnoe-2025-gua-dagang",
@@ -243,13 +244,17 @@
         "florin-2020-madjedbebe",
         "freidline-2023-tam-pa-ling",
         "fu-2025-harbin-mtdna",
+        "fuentes-2025-naledi-elife",
         "gandini-2025-sahul",
+        "gandini-2025-sahul-genomik",
         "hallett-2025-human-niche",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
         "jacobs-2025-denisova-chronology",
         "kaifu-2024-mata-menge",
+        "kennedy-2026-mustatil-khaybar",
         "louys-2022-lida-ajer",
+        "petrovic-2025-zvejnieki",
         "pmc-oleni-ostrov-paleodiet-2026",
         "politis-2016-arroyo-seco",
         "posth-2023-hunter-gatherers",
@@ -771,6 +776,7 @@
         "vallebueno-2023-majs-paredones",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
+        "weber-2022-willendorf",
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
@@ -8076,6 +8082,7 @@
         "wd-q1337854",
         "wd-q133940540",
         "wd-q13469680",
+        "wd-q1347616",
         "wd-q1358798",
         "wd-q13605720",
         "wd-q1370087",
@@ -8188,6 +8195,7 @@
         "wd-q213638",
         "wd-q215",
         "wd-q215871",
+        "wd-q216862",
         "wd-q217",
         "wd-q218",
         "wd-q2184",
@@ -8338,6 +8346,7 @@
         "wd-q398",
         "wd-q399",
         "wd-q40",
+        "wd-q401",
         "wd-q403",
         "wd-q41",
         "wd-q4120399",
@@ -8378,6 +8387,7 @@
         "wd-q5288789",
         "wd-q5296214",
         "wd-q5324",
+        "wd-q53443604",
         "wd-q5465",
         "wd-q55",
         "wd-q55264655",
@@ -8969,6 +8979,12 @@
       ]
     },
     {
+      "license": "Författarmanus i PMC under Natures användarvillkor, ingen CC-licens: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "groucutt-2018-al-wusta"
+      ]
+    },
+    {
       "license": "Historiska museet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historiska-akermyra-paddeln",
@@ -8984,6 +9000,12 @@
         "historiska-rodockragravar",
         "historiska-stenalder",
         "historiska-timra"
+      ]
+    },
+    {
+      "license": "Ingen CC-licens angiven i Europe PMC: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "lazaridis-2014-europeiska-genom"
       ]
     },
     {
@@ -11772,6 +11794,13 @@
       ]
     },
     {
+      "license": "Stängd artikel, länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "henshilwood-2018-blombos",
+        "richter-2017-jebel-irhoud"
+      ]
+    },
+    {
       "license": "Stängd artikel, länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
         "bennett-2021-white-sands",
@@ -12158,6 +12187,12 @@
       "license": "© Riksantikvarieämbetet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-bjorketorp"
+      ]
+    },
+    {
+      "license": "© Royal Society, ingen CC-licens angiven: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "dee-2013-egypten-kronologi"
       ]
     },
     {
