@@ -1593,6 +1593,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   /* Lärarens knapp (#885): titeln får en egen rad och knapparna en rad under, som förklaringen ovan */
   .app.lesson-teacher .lesson-band { flex-wrap: wrap; justify-content: flex-end; }
   .app.lesson-teacher .lesson-band-title { flex: 1 1 100%; }
+  #lesson-duk { display: none; } /* Visa på duken (#4223) är för projektorn och ryms inte i bandets två rader; en smal skärm når duken med v=duk i länken */
   #lesson-qr { display: none; } /* QR-knappen (#4185) ryms inte i bandets två rader i smal skärm; koden nås där via Dela, som visar knappen Visa QR-kod i rutan */
   .app.lesson-teacher .masthead { top: calc(env(safe-area-inset-top, 0px) + 92px); }
   .app.lesson-teacher .top-actions { top: calc(env(safe-area-inset-top, 0px) + 96px); }
