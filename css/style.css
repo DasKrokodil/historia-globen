@@ -65,9 +65,9 @@
   --z-kort-over-tur: 15;   /* faktarutan öppnas ovanpå turkortet under en tur och i lektionsläget (#862, F7) */
   --z-detalj: 16;          /* faktarutan över den öppna Samtidigt-panelen i bred skärm: de delar läsyta (#998, #1051) */
   --z-band: 16;            /* lektionsbandet och helt utfällda ark på mobil: över panelerna, under menyerna */
-  --z-meny: 17;            /* knapparna överst och deras öppna menyer ligger över sidopanelerna, annars tar panelen emot klicken (#887) */
-  /* Menyer och dialoger (#894, steg 2). Egna namn med samma siffror som förut, så ingen visuell ändring. */
-  --z-hjalp: 14;           /* hjälpkortet under knapparna */
+  --z-meny: 18;            /* knapparna överst och deras öppna menyer ligger över sidopanelerna, annars tar panelen emot klicken (#887); 18 sedan #4336, så att Hjälp (17) ligger under dem */
+  /* Menyer och dialoger (#894, steg 2). */
+  --z-hjalp: 17;           /* hjälpkortet under knapparna; över Följ-fältet (14), tur- och lektionsbanden (16) och Just nu, under knapparna och deras menyer (#4336, S-08) */
   --z-lagermeny: 16;       /* Lager-menyn (ligger under de övriga menyerna, --z-meny) */
   --z-formular: 18;        /* formuläret för förslag */
   --z-poppa: 20;           /* årtalshoppets ruta under tidsreglaget */
@@ -2650,6 +2650,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .pause-note:has(.pause-wait:not([hidden])) { border-radius: var(--r); }
   .pause-wait:not([hidden]) { flex-basis: 100%; }
 }
+/* En öppen dialog (#4336, S-08): i smal skärm döljs Följ-fältet, så att det inte ritas ovanpå dialogen. visibility, inte display: fältet behåller sin höjd, så att
+   korten som räknar med den (--focus-top, trackFocusBar i js/main.js) inte hoppar medan dialogen är öppen. I bred skärm ligger dialogerna över fältet (--z-hjalp). */
+@media (max-width: 760px) { .app.dialog-open .focus-bar { visibility: hidden; } }
 .focus-bar {
   position: absolute; z-index: var(--z-fokus);
   left: 50%; transform: translateX(-50%);

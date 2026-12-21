@@ -26579,6 +26579,190 @@ async function run(browser, vp) {
     if (fel.length) throw new Error(fel.join(' | '));
     return delar.join('; ');
   });
+  // #4336 (granskningen #4334, S-01, S-02, S-08, S-10): fyra beteenden i stängregistret (js/surfaces.js). Körs i dator- och mobiljobbet
+  // (1280 och 400 px). (1) Escape stänger rutan som öppnades sist över alla grupper: Lämna förslag, sedan Hoppa till år (eller Lager) öppnat med
+  // skript, eftersom toppraden är blockerad för besökaren, ska ge att årshoppet stängs först och formuläret sedan. (2) Formuläret är modalt:
+  // toppraden är inert, ett riktigt tryck på Samtidigt, Meny eller årtalet öppnar inget, Tab stannar i formuläret och Samtidigt-panelen
+  // öppnas inte bakom det, och allt släpps när formuläret stängs, före fokus går tillbaka till en knapp i toppraden. (3) Hjälp ligger över
+  // Följ-fältet och banden (lagernamnen i css/style.css) men under knapparna och deras menyer, och i smal skärm döljs Följ-fältet medan en dialog är
+  // öppen. (4) Fokus går in i den nyöppnade dialogen och ligger kvar där när formuläret stängs av den, och tillbaka till toppraden vid Escape.
+  await check('stängregistret: dialoger och fokus: Escape stänger senast öppnade, formuläret är modalt, Hjälp över Följ-fältet, fokus in och tillbaka (#4336)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
+    const fel = [], delar = [];
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.goto(`${BASE}?lang=sv#y=1600&f=place:sverige`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+      const meny = smal ? '#more-toggle' : '#btn-more';
+      const oppen = ids => tp.evaluate(ids => ids.map(id => { const e = document.getElementById(id); return !!e && !e.hidden; }), ids);
+      // Var fokus ligger: id, om den ligger i en given ruta och om den ligger i toppraden
+      const fokus = () => tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName || '', iToppen: !!a?.closest('.top-actions, .year-readout'), ruta: a?.closest('#help, #feedback, #settings')?.id ?? null }; });
+      // Öppna en dialog som en besökare: knappen ligger i Mer (dator) eller Meny (mobil)
+      const oppna = async knapp => {
+        if (!(await tp.isVisible(knapp))) await tp.click(meny);
+        await tp.click(knapp, { timeout: T.step });
+      };
+      const stangAlla = async () => { // tillbaka till ett rent läge mellan stegen
+        for (let i = 0; i < 4; i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(60); }
+        await tp.evaluate(() => { document.activeElement?.blur?.(); });
+      };
+
+      // (1) S-01 Escape: formuläret först, sedan årshoppet med skript (toppraden är blockerad för besökaren), och Escape stänger årshoppet först
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('year-jump').click());
+      await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+      let [fb, hopp] = await oppen(['feedback', 'jump-pop']);
+      if (!fb) fel.push('S-01: formuläret stängdes när årshoppet öppnades (väntat: en popover stänger inte en dialog)');
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      [fb, hopp] = await oppen(['feedback', 'jump-pop']);
+      if (hopp) fel.push('S-01: Escape stängde inte årshoppet som öppnades sist');
+      if (!fb) fel.push('S-01: Escape stängde formuläret före årshoppet som öppnades efter det');
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      if ((await oppen(['feedback']))[0]) fel.push('S-01: det andra Escape stängde inte formuläret');
+      // Lager (en meny) öppnat med skript medan formuläret är öppet: Escape stänger Lager först
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-layers').click());
+      await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      let [lager] = await oppen(['layer-menu']);
+      [fb] = await oppen(['feedback']);
+      if (lager) fel.push('S-01: Escape stängde inte Lager som öppnades sist');
+      if (!fb) fel.push('S-01: Escape stängde formuläret före Lager som öppnades efter det');
+      await stangAlla();
+      delar.push('Escape stänger senast öppnade (årshopp, Lager) före formuläret');
+
+      // (2) S-02 modalt formulär
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(100);
+      const blockerad = await tp.evaluate(() => ({ topp: document.querySelector('.top-actions').inert, ar: document.querySelector('.year-readout').inert, klass: document.getElementById('app').classList.contains('dialog-modal'), modal: document.getElementById('feedback').getAttribute('aria-modal') }));
+      if (!blockerad.topp || !blockerad.ar) fel.push(`S-02: toppraden är inte inert medan formuläret är öppet (${JSON.stringify(blockerad)})`);
+      if (!blockerad.klass) fel.push('S-02: #app saknar klassen dialog-modal medan formuläret är öppet');
+      if (blockerad.modal !== 'true') fel.push(`S-02: formuläret har aria-modal="${blockerad.modal}" (ska vara true)`);
+      // Riktiga tryck mitt på Samtidigt, årtalet och Meny/Mer: inget öppnas, panelen öppnas inte bakom formuläret
+      for (const sel of ['#btn-panel', '#year-jump', meny]) {
+        const r = await tp.evaluate(s => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, visas: b.width > 0 }; }, sel);
+        if (!r.visas) continue;
+        await tp.mouse.click(r.x, r.y);
+      }
+      await tp.waitForTimeout(250);
+      const efterTryck = await tp.evaluate(meny => ({ panel: document.getElementById('app').classList.contains('panel-open'), hopp: !document.getElementById('jump-pop').hidden,
+        menyn: document.querySelector(meny).getAttribute('aria-expanded'), formular: !document.getElementById('feedback').hidden }), meny);
+      if (efterTryck.panel) fel.push('S-02: Samtidigt-panelen öppnades bakom formuläret');
+      if (efterTryck.hopp) fel.push('S-02: Hoppa till år öppnades bakom formuläret');
+      if (efterTryck.menyn !== 'false') fel.push(`S-02: ${smal ? 'Meny' : 'Mer'} öppnades bakom formuläret (aria-expanded="${efterTryck.menyn}")`);
+      if (!efterTryck.formular) fel.push('S-02: formuläret stängdes av trycken på toppraden');
+      // Samtidigt öppnat med skript (som en genväg eller en annan del av koden kan göra) väntar också
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForTimeout(250);
+      if (await tp.evaluate(() => document.getElementById('app').classList.contains('panel-open'))) fel.push('S-02: Samtidigt-panelen öppnades med skript bakom formuläret');
+      // Tab stannar i formuläret: 60 tryck, ingen gång i toppraden eller utanför formuläret
+      let utanfor = null;
+      for (let i = 0; i < 60 && !utanfor; i++) {
+        await tp.keyboard.press('Tab');
+        const f = await tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName, i: !!a?.closest('#feedback') }; });
+        if (!f.i) utanfor = f.id;
+      }
+      if (utanfor) fel.push(`S-02: Tab lämnade formuläret och hamnade på ${utanfor}`);
+      // Stäng med Escape: toppraden släpps och fokus går tillbaka till en knapp i den (inert tar inte emot fokus, så ordningen räknas)
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      const slappt = await tp.evaluate(() => ({ topp: document.querySelector('.top-actions').inert, ar: document.querySelector('.year-readout').inert, klass: document.getElementById('app').classList.contains('dialog-modal') }));
+      if (slappt.topp || slappt.ar || slappt.klass) fel.push(`S-02: toppraden är kvar blockerad efter Escape (${JSON.stringify(slappt)})`);
+      const tillbaka = await fokus();
+      if (!tillbaka.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden när formuläret stängdes med Escape (${tillbaka.id})`);
+      // och Samtidigt fungerar igen
+      await tp.click('#btn-panel');
+      await tp.waitForTimeout(250);
+      if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('panel-open')))) fel.push('S-02: Samtidigt öppnades inte efter att formuläret stängts');
+      await stangAlla();
+      // Stäng och Avbryt släpper också toppraden, och fokus går dit
+      for (const sel of ['#fb-close', '#fb-cancel']) {
+        await oppna('#btn-feedback');
+        await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+        await tp.evaluate(s => document.querySelector(s).click(), sel);
+        await tp.waitForTimeout(150);
+        const f = await fokus();
+        if (await tp.evaluate(() => document.querySelector('.top-actions').inert)) fel.push(`S-02: toppraden är kvar blockerad efter ${sel}`);
+        if (!f.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden efter ${sel} (${f.id})`);
+      }
+      delar.push('formuläret blockerar toppraden, Tab stannar, släpps vid stängning');
+
+      // (3) S-08 lagerordning: Hjälp över Följ-fältet och banden (stapelordningen), under knapparna; Följ-fältet döljs i smal skärm
+      const lager3 = await tp.evaluate(() => {
+        const z = sel => { const e = document.querySelector(sel); return e ? Number(getComputedStyle(e).zIndex) : null; };
+        const dialoger = Object.fromEntries(['#help', '#settings', '#about', '#teacher', '#quote', '#feedback'].map(s => [s, z(s)]));
+        const under = Object.fromEntries(['#focus-bar', '#tour-card', '#lesson-band', '.lesson-band', '#link-notice', '#detail', '#panel', '#focus-notice'].map(s => [s, z(s)]));
+        return { dialoger, under, topp: z('.top-actions') };
+      });
+      for (const [d, zd] of Object.entries(lager3.dialoger)) {
+        for (const [u, zu] of Object.entries(lager3.under)) if (zu != null && !(zd > zu)) fel.push(`S-08: ${d} (z-index ${zd}) ligger inte över ${u} (z-index ${zu})`);
+        if (!(lager3.topp >= zd)) fel.push(`S-08: ${d} (z-index ${zd}) ligger över knapparna överst (z-index ${lager3.topp}), så att Mer och Meny öppnas bakom den`);
+      }
+      await oppna('#btn-help');
+      await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(500); // kortet glider in
+      const tackt = await tp.evaluate(() => {
+        const h = document.getElementById('help').getBoundingClientRect(), bar = document.getElementById('focus-bar');
+        const b = bar.getBoundingClientRect();
+        const ox = Math.max(h.left, b.left), oy = Math.max(h.top, b.top), ox2 = Math.min(h.right, b.right), oy2 = Math.min(h.bottom, b.bottom);
+        const overlapp = ox2 > ox + 4 && oy2 > oy + 4;
+        const punkter = [];
+        if (overlapp) for (let i = 1; i <= 3; i++) for (let j = 1; j <= 3; j++) punkter.push([ox + (ox2 - ox) * i / 4, oy + (oy2 - oy) * j / 4]);
+        const fel = punkter.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !t || (!document.getElementById('help').contains(t) && t.closest('#focus-bar')); }).length;
+        return { overlapp, punkter: punkter.length, foljFaltRitasOver: fel, vis: getComputedStyle(bar).visibility, klass: document.getElementById('app').classList.contains('dialog-open') };
+      });
+      if (!tackt.klass) fel.push('S-08: #app saknar klassen dialog-open medan Hjälp är öppen');
+      if (tackt.foljFaltRitasOver) fel.push(`S-08: Följ-fältet ritas ovanpå Hjälp i ${tackt.foljFaltRitasOver} av ${tackt.punkter} punkter`);
+      if (smal && tackt.vis !== 'hidden') fel.push(`S-08: Följ-fältet är inte dolt i smal skärm medan Hjälp är öppen (visibility ${tackt.vis})`);
+      if (!smal && tackt.vis === 'hidden') fel.push('S-08: Följ-fältet döljs i bred skärm, där det bara ska ligga under dialogen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+      await tp.waitForTimeout(150);
+      const efter = await tp.evaluate(() => ({ vis: getComputedStyle(document.getElementById('focus-bar')).visibility, klass: document.getElementById('app').classList.contains('dialog-open') }));
+      if (efter.vis === 'hidden' || efter.klass) fel.push(`S-08: Följ-fältet eller klassen dialog-open ligger kvar efter att Hjälp stängts (${JSON.stringify(efter)})`);
+      delar.push(`Hjälp över Följ-fältet${smal ? ', fältet dolt medan en dialog är öppen' : ''}`);
+
+      // (4) S-10 fokus: in i den nyöppnade dialogen, kvar där när formuläret stängs av den, tillbaka till toppraden vid Escape
+      await stangAlla();
+      for (const [knapp, id] of [['#btn-help', 'help'], ['#btn-settings', 'settings'], ['#btn-feedback', 'feedback']]) {
+        await oppna(knapp);
+        await tp.waitForSelector(`#${id}`, { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(150);
+        const f = await fokus();
+        if (f.ruta !== id) fel.push(`S-10: fokus gick inte in i ${id} när den öppnades (${f.id})`);
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector(`#${id}`, { state: 'hidden', timeout: T.step });
+        await tp.waitForTimeout(100);
+        const t = await fokus();
+        if (!t.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden när ${id} stängdes med Escape (${t.id})`);
+      }
+      // Formuläret öppet, sedan Hjälp: fokus ska hamna i Hjälp, inte stå kvar på Mer eller Meny
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-help').click());
+      await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(300);
+      const [hjalp, forslag] = await oppen(['help', 'feedback']);
+      const hf = await fokus();
+      if (!hjalp || forslag) fel.push(`S-10: Hjälp ${hjalp ? 'öppen' : 'stängd'} och formuläret ${forslag ? 'öppet' : 'stängt'} efter att Hjälp öppnats (väntat: Hjälp öppen, formuläret stängt)`);
+      if (hf.ruta !== 'help') fel.push(`S-10: fokus gick inte till Hjälp när den öppnades med formuläret öppet (${hf.id}${hf.iToppen ? ', i toppraden' : ''})`);
+      if (await tp.evaluate(() => document.querySelector('.top-actions').inert)) fel.push('S-02: toppraden är kvar blockerad när formuläret ersatts av Hjälp');
+      delar.push('fokus in i dialogen och tillbaka, Hjälp efter formuläret får fokus');
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+    } catch (e) {
+      fel.push(e.message.split('\n').slice(0, 2).join(' '));
+    } finally { await stangSida(tctx); }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return delar.join('; ');
+  });
   // #3497 (stängregeln del 2, beslut D1): varje rullgardinsknapp (Lager, Sök och följ, Teman, Turer, Mer eller Meny, Språk, Samtidigt och Hoppa till år)
   // sätter aria-expanded="true" när den är öppen och får då den gemensamma öppen-stilen: en fyllning (bakgrund) som skiljer sig från den stängda knappens
   // med minst 3:1, text som är läsbar mot fyllningen (4,5:1), och ingen ändrad storlek. Ett valt läge (Glob, Platt karta: aria-pressed) får inte se ut som
