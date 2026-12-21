@@ -1686,14 +1686,15 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
    Från 1 600 px bredd förstoras hela gränssnittet till 125 %, och valet Stor text (projektor) i Inställningar ger 150 % (125 % på skärmar från 900 px).
    js/ui-scale.js sätter klassen ui-big eller ui-huge på #app, och klassen sätter --ui-scale. Allt är ett tillägg: utan klassen gäller reglerna
    ovan oförändrade. Texten som ärver sidans storlek (faktarutans brödtext, hjälpen) följer font-size på #app; de ytor som har egna storlekar
-   multipliceras här med samma variabel, så att bredder, tryckytor och text växer tillsammans. Typskalan (--fs-1 till --fs-5, #4206) ska multipliceras
-   med --ui-scale på samma sätt: --fs-3: calc(16px * var(--ui-scale)). Duken (#4223) har egna storlekar efter skärmens bredd och rörs inte här (:not(.duk)). */
+   multipliceras här med samma variabel, så att bredder, tryckytor och text växer tillsammans. Typskalan (--fs-1 till --fs-5, #4285) multipliceras
+   med --ui-scale på samma sätt i regeln nedan, så att allt som använder skalan växer med; de explicita storlekarna nedan gäller de regler som än så länge har egna px. Duken (#4223) har egna storlekar efter skärmens bredd och rörs inte här (:not(.duk)). */
 .app.ui-big { --ui-scale: 1.25; }
 .app.ui-huge { --ui-scale: 1.5; }
 .app:is(.ui-big, .ui-huge):not(.duk) {
   font-size: calc(14px * var(--ui-scale));
   --brand-size: calc(22px * var(--ui-scale)); --brand-tag-size: calc(14px * var(--ui-scale));
   --panel-w: calc(400px * var(--ui-scale));
+  --fs-1: calc(12px * var(--ui-scale)); --fs-2: calc(14px * var(--ui-scale)); --fs-3: calc(16px * var(--ui-scale)); --fs-4: calc(20px * var(--ui-scale)); --fs-5: calc(28px * var(--ui-scale));
 }
 .app:is(.ui-big, .ui-huge):not(.duk) .masthead { max-width: min(calc(520px * var(--ui-scale)), 60vw); }
 .app:is(.ui-big, .ui-huge):not(.duk) .year-big { font-size: clamp(calc(44px * var(--ui-scale)), 7vw, calc(76px * var(--ui-scale))); }
