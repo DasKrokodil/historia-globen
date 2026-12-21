@@ -26595,13 +26595,13 @@ async function run(browser, vp) {
       await tp.goto(`${BASE}?lang=sv#y=1600&f=place:sverige`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
-      const meny = smal ? '#more-toggle' : '#btn-more';
+      const meny = '#more-toggle'; // Meny i alla bredder sedan #4261
       const oppen = ids => tp.evaluate(ids => ids.map(id => { const e = document.getElementById(id); return !!e && !e.hidden; }), ids);
       // Var fokus ligger: id, om den ligger i en given ruta och om den ligger i toppraden
       const fokus = () => tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName || '', iToppen: !!a?.closest('.top-actions, .year-readout'), ruta: a?.closest('#help, #feedback, #settings')?.id ?? null }; });
-      // Öppna en dialog som en besökare: knappen ligger i Mer (dator) eller Meny (mobil)
+      // Öppna en dialog som en besökare: knappen ligger i Meny, i en grupp som kan vara hopfälld
       const oppna = async knapp => {
-        if (!(await tp.isVisible(knapp))) await tp.click(meny);
+        await oppnaMenyval(tp, knapp);
         await tp.click(knapp, { timeout: T.step });
       };
       const stangAlla = async () => { // tillbaka till ett rent läge mellan stegen
@@ -26646,7 +26646,7 @@ async function run(browser, vp) {
       if (!blockerad.topp || !blockerad.ar) fel.push(`S-02: toppraden är inte inert medan formuläret är öppet (${JSON.stringify(blockerad)})`);
       if (!blockerad.klass) fel.push('S-02: #app saknar klassen dialog-modal medan formuläret är öppet');
       if (blockerad.modal !== 'true') fel.push(`S-02: formuläret har aria-modal="${blockerad.modal}" (ska vara true)`);
-      // Riktiga tryck mitt på Samtidigt, årtalet och Meny/Mer: inget öppnas, panelen öppnas inte bakom formuläret
+      // Riktiga tryck mitt på Samtidigt, årtalet och Meny: inget öppnas, panelen öppnas inte bakom formuläret
       for (const sel of ['#btn-panel', '#year-jump', meny]) {
         const r = await tp.evaluate(s => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, visas: b.width > 0 }; }, sel);
         if (!r.visas) continue;
@@ -26657,7 +26657,7 @@ async function run(browser, vp) {
         menyn: document.querySelector(meny).getAttribute('aria-expanded'), formular: !document.getElementById('feedback').hidden }), meny);
       if (efterTryck.panel) fel.push('S-02: Samtidigt-panelen öppnades bakom formuläret');
       if (efterTryck.hopp) fel.push('S-02: Hoppa till år öppnades bakom formuläret');
-      if (efterTryck.menyn !== 'false') fel.push(`S-02: ${smal ? 'Meny' : 'Mer'} öppnades bakom formuläret (aria-expanded="${efterTryck.menyn}")`);
+      if (efterTryck.menyn !== 'false') fel.push(`S-02: Meny öppnades bakom formuläret (aria-expanded="${efterTryck.menyn}")`);
       if (!efterTryck.formular) fel.push('S-02: formuläret stängdes av trycken på toppraden');
       // Samtidigt öppnat med skript (som en genväg eller en annan del av koden kan göra) väntar också
       await tp.evaluate(() => document.getElementById('btn-panel').click());
@@ -26704,7 +26704,7 @@ async function run(browser, vp) {
       });
       for (const [d, zd] of Object.entries(lager3.dialoger)) {
         for (const [u, zu] of Object.entries(lager3.under)) if (zu != null && !(zd > zu)) fel.push(`S-08: ${d} (z-index ${zd}) ligger inte över ${u} (z-index ${zu})`);
-        if (!(lager3.topp >= zd)) fel.push(`S-08: ${d} (z-index ${zd}) ligger över knapparna överst (z-index ${lager3.topp}), så att Mer och Meny öppnas bakom den`);
+        if (!(lager3.topp >= zd)) fel.push(`S-08: ${d} (z-index ${zd}) ligger över knapparna överst (z-index ${lager3.topp}), så att Meny öppnas bakom den`);
       }
       await oppna('#btn-help');
       await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
@@ -26744,7 +26744,7 @@ async function run(browser, vp) {
         const t = await fokus();
         if (!t.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden när ${id} stängdes med Escape (${t.id})`);
       }
-      // Formuläret öppet, sedan Hjälp: fokus ska hamna i Hjälp, inte stå kvar på Mer eller Meny
+      // Formuläret öppet, sedan Hjälp: fokus ska hamna i Hjälp, inte stå kvar på Meny
       await oppna('#btn-feedback');
       await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
       await tp.evaluate(() => document.getElementById('btn-help').click());
