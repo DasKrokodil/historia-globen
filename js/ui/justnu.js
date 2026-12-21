@@ -129,8 +129,8 @@ export function createJustNu(app) {
   // kan döljas av css (liggande telefon, platsens karta), så synligheten mäts när Mer öppnas, inte när raden byggs.
   const restart = $('btn-restart');
   const syncRestart = () => { restart.hidden = !root.hidden && root.getClientRects().length > 0; };
-  // På mobil öppnas Mer via menyknappen (#more-toggle), på dator via #btn-more
-  if (restart) for (const id of ['btn-more', 'more-toggle']) $(id)?.addEventListener('click', syncRestart, true);
+  // Meny (#more-toggle) öppnas på alla skärmar sedan #4261; Börja om ligger sist i den
+  if (restart) $('more-toggle')?.addEventListener('click', syncRestart, true);
 
   return { update };
 }

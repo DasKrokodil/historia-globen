@@ -79,7 +79,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 |---|---|---|---|
 | Samtidigt (knappen och listan "Samtidigt i världen": pågående händelser; ändrat från "kortet" 2026-11-16, #1867) | Meanwhile | Al mismo tiempo | Au même moment |
 | Visste du? (kortet med fun facts, #1867; samma ord som knappen i kortet och teckenförklaringen) | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
-| Sök och följ (menyn) / följer (läget) | Search and follow / following | Buscar y seguir / siguiendo | Chercher et suivre / vous suivez |
+| Sök (menyn; hette Sök och följ före 2026-12-21, #4261) / följer (läget) | Search (de: *Suchen*) / following | Buscar / siguiendo | Chercher / vous suivez |
 | Fakta | Facts | Datos | Faits |
 | Spola tiden (växeln i fokusraden i ett tema, #3650; Spela hoppar annars mellan händelserna) | Fast-forward time | Avanzar el tiempo | Avance rapide du temps |
 | Om temat (knappen i fokusraden när ett tema följs, #3648; som Om platsen) | About the theme | Sobre el tema | À propos du thème |
@@ -92,12 +92,13 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Visste du att …? | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
 | Översikt (förval) | Overview | Resumen | Aperçu |
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
-| Upptäcktsresor (vy och lager; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
+| Upptäcktsresor (lagret; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
+| Gammal karta (kartstilen som hette Upptäcktsresor, #4261) | Old map (de: *Alte Karte*) | Mapa antiguo | Carte ancienne |
 | Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
 | Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
-| Jämför (knappen och läget, #3485; jämförelsen av två tider) | Compare (de: *Vergleichen*) | Comparar | Comparer |
+| Jämför två tider (knappen i Meny, #4261; läget och jämförelsen heter Jämför, #3485) | Compare two points in time (de: *Zwei Zeitpunkte vergleichen*) | Comparar dos momentos | Comparer deux moments |
 | Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
 | Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
 | Dagens fråga (#2666, en fråga per kalenderdag utan poäng) | Question of the day (de: *Frage des Tages*) | Pregunta del día | Question du jour |
@@ -109,7 +110,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Föregående stopp / Nästa stopp (resa, #1380) | Previous stop / Next stop (de: *Vorherige Station* / *Nächste Station*) | Parada anterior / Parada siguiente | Étape précédente / Étape suivante |
 | Historia-globen (produktnamnet) | Historia-globen | Historia-globen | Historia-globen |
 
-**Rikenas kartkort (#2574):** använd *kartdata* för årsspannet i Cliopatrias gränsdata (*map data*, *Kartendaten*, *datos cartográficos*, *données cartographiques*). Hjälptexten använder artigt tilltal: *Tryck på en stat eller ett område för att läsa mer* / *Select a state or an area to learn more* / *Tippen Sie auf einen Staat oder ein Gebiet, um mehr zu erfahren* / *Pulse un Estado o un área para obtener más información* / *Sélectionnez un État ou une aire pour en savoir plus* (ändrat 2026-12-07, #2988; knappen i Lager: *Vilket område?* / *Which state or area?* / *Welches Gebiet?* / *¿Qué área?* / *Quelle aire ?*, listan *Fler stater och områden* / *More states and areas* / *Weitere Staaten und Gebiete* / *Más Estados y áreas* / *Autres États et aires*).
+**Rikenas kartkort (#2574):** använd *kartdata* för årsspannet i Cliopatrias gränsdata (*map data*, *Kartendaten*, *datos cartográficos*, *données cartographiques*). Hjälptexten använder artigt tilltal: *Tryck på en stat eller ett område för att läsa mer* / *Select a state or an area to learn more* / *Tippen Sie auf einen Staat oder ein Gebiet, um mehr zu erfahren* / *Pulse un Estado o un área para obtener más información* / *Sélectionnez un État ou une aire pour en savoir plus* (ändrat 2026-12-07, #2988; knappen i Lager: *Vilket område?* / *Which state or area?* / *Welches Gebiet?* / *¿Qué área?* / *Quelle aire ?*, listan *Fler stater och områden* / *More states and areas* / *Weitere Staaten und Gebiete* / *Más Estados y áreas* / *Autres États et aires*). Noten om tomma ytor i samma lista (#4318, `legend.noBorders`): *tomma ytor* / *empty areas* / *leere Flächen* / *zonas vacías* / *zones vides*, *stater eller samhällen* / *states or societies* / *Staaten oder Gesellschaften* / *Estados ni sociedades* / *États ni sociétés*, *kolonialtiden* / *the colonial era* / *Kolonialzeit* / *época colonial* / *époque coloniale*.
 
 **Ordval enligt #1140 (beslut 2026-11-11, [2026-11-11-ordval-1140](beslut/2026-11-11-ordval-1140.md)).** Tyska kolumnen står här eftersom tabellen saknar den: menyn *Suchen und folgen*, läget *folgen* (etikett *Sie folgen*), *Überblick* (vy), *Entdeckungsreisen* (vy och lager), *Wussten Sie?* (kortet och teckenförklaringen). Reglerna:
 
