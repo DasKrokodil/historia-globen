@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nearestGaps } from '../js/timeline.js';
+import { nearestGaps, nearestPoint } from '../js/timeline.js';
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
@@ -66,6 +66,37 @@ test('osynliga träffytor för temamärkena och Visste du?-märkena är minst 24
   assert.doesNotMatch(rule('.tdot'), /::after/);
   assert.match(rule('.tdot'), /width:\s*6px;\s*height:\s*6px/);
   assert.match(rule('.tff'), /width:\s*9px;\s*height:\s*9px/);
+});
+
+test('Visste du?-ytan är 44 × 44 px på pekskärm och i smal skärm, märket oförändrat (#4348, L-17)', () => {
+  // Utan kommentarer: det är den kompilerade regeln som prövas, inte ett ord i en kommentar
+  const m = /@media\s*\(max-width:\s*760px\),\s*\(pointer:\s*coarse\)\s*\{([^@]*?\.tz-ff\s*\{[^}]*\}[^@]*?)\}\s*(?=\n)/.exec(css);
+  assert.ok(m, 'ingen @media (max-width: 760px), (pointer: coarse) med .tz-ff');
+  assert.match(m[1], /\.tz-ff\s*\{\s*width:\s*44px;\s*height:\s*44px;\s*\}/, 'ytan ska vara 44 × 44 px');
+  // Krigets lägre märke får ytan inom reglagets 48 px (4 + 44) i stället för att sticka ut under raden
+  assert.match(m[1], /\.track\.storied \.tz-ff\s*\{\s*top:\s*4px;/);
+  // Fin pekare i bred skärm behåller 24 px, och märket är fortfarande 9 px (rutan 13 px roterad) med osynligt skikt under
+  assert.match(rule('.tz'), /height:\s*24px/);
+  assert.match(rule('.tff'), /width:\s*9px;\s*height:\s*9px/);
+  assert.match(rule('.tff'), /rotate\(45deg\)/);
+  // Fokusringen är den vanliga (2 px, 3 px ut) och ligger på märket, inte på ytan
+  assert.match(rule('.tff:focus-visible'), /outline:\s*2px solid var\(--parchment\);\s*outline-offset:\s*3px/);
+  assert.doesNotMatch(css, /\.tz[^{]*:focus-visible/);
+});
+
+test('nearestPoint väljer märket närmast pekpunkten, också när ytorna överlappar (#4348)', () => {
+  // Märken 5 px isär, ytor 44 px breda: ett tryck rakt över ett märke ger alltid just det märket
+  const marks = [0, 5, 10, 15, 20].map(x => ({ x, y: 6, id: `m${x}` }));
+  for (const m of marks) assert.equal(nearestPoint(m.x, m.y + 12, marks).id, m.id);
+  // Mellan två märken vinner det närmaste, i sidled och i höjdled
+  assert.equal(nearestPoint(6.5, 6, marks).id, 'm5');
+  assert.equal(nearestPoint(8.5, 6, marks).id, 'm10');
+  const rows = [{ x: 0, y: 6, id: 'rhomb' }, { x: 0, y: 18, id: 'dot' }];
+  assert.equal(nearestPoint(0, 10, rows).id, 'rhomb');
+  assert.equal(nearestPoint(0, 15, rows).id, 'dot');
+  // Lika avstånd: den första vinner; tom lista ger null
+  assert.equal(nearestPoint(2.5, 6, marks).id, 'm0');
+  assert.equal(nearestPoint(0, 0, []), null);
 });
 
 test('Följer och Står still i fokusraden är minst 12 px', () => {

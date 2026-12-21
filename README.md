@@ -58,6 +58,8 @@ CONTENT-LICENSE.md   sammanfattning av licenserna för kod, data och bilder
 THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
+manifest.webmanifest manifestet för hemskärmen (name, short_name, start_url, display standalone, nattfärgen som background_color och theme_color, ikoner 192, 512 och maskbar 512; ingen service worker, #4359)
+favicon.ico          sidans ikon i 16, 32 och 48 px, där webbläsare letar utan länk (#4359); görs av tools/ikoner.mjs
 css/style.css
 fonts/               typsnitten som woff2 (IM Fell English, Instrument Sans, IBM Plex Mono, latin och latin-ext), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
 vendor/three/0.160.0/ three.module.min.js (three.js 0.160.0, samma fil som npm-paketet) och MIT-licensen, från egen domän (#4239)
@@ -122,6 +124,7 @@ js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsd
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
+js/ui/landscape.js liggande telefon: panelen till höger och globen till vänster (setViewShift, klassen lp-panel och --lp-panel-w på roten) och knappen som fäller ihop tidsknapparna, bred layout under 480 px höjd (#4204)
 js/ui/icons.js        delade spelikoner som SVG (spela, pausa, spela igen) för alla spelknappar, inget textmärke U+25B6 (#4346)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
@@ -190,6 +193,7 @@ img/icons/            ikoner för händelser och religionernas symboler (egna SV
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
 img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm); samma fil är märket med vindrosen i sidhuvudet, i Om projektet och på affisch A (#4357), ingen kopia per ställe
 img/delningsbild.png  delningsbilden, 1200×630 (og:image och twitter:image i index.html, #4358); tas ur appen med tools/delningsbild.mjs
+img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png  manifestets ikoner (den maskbara har rosen skalad till 62 % på fylld bakgrund) och img/apple-touch-icon.png (180×180, heltäckande bakgrund utan rundade hörn); alla görs ur favicon.svg med `node tools/ikoner.mjs` (#4359)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
@@ -387,6 +391,8 @@ För temat Miljöhistoria (#2658) är de nya händelserna kontrollerade mot enge
 För urfolk i Asien, Sydamerika och Östafrika (#4305: adivasi, mapuche, Amazonas urfolk, maasai, ainu och Sibiriens folk) är de nya händelserna kontrollerade mot engelska, spanska, japanska och ryska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost per artikel) och Wikidata (CC0) för datum och koordinater. [UNESCO:s sida om olonkho](https://ich.unesco.org/en/RL/olonkho-yakut-heroic-epos-00145) (© UNESCO), [Hansard 31 juli 1913](https://api.parliament.uk/historic-hansard/commons/1913/jul/31/east-africa-protectorate) (UK Parliament), Lotte Hughes artikel om [Maasaimålet 1913](https://www.theelephant.info/analysis/2023/09/07/2023-marks-110-years-since-the-maasai-case-1913-does-it-still-matter/) i The Elephant och Big Life Foundations sidor om [maasaiolympiaden](https://biglife.org/program-updates/big-life-news/maasai-olympics-history-is-made) används bara som länkade källor; ingen text är kopierad. Händelsetexterna är projektets egna.
 
 Temats första globala händelse (#3386), att 2024 blev det första kalenderåret över 1,5 °C, är kontrollerad mot [Copernicus Climate Change Service: Global Climate Highlights 2024](https://climate.copernicus.eu/global-climate-highlights-2024) (C3S/ECMWF; villkoren tillåter återgivning med källangivelse) och WMO:s [pressmeddelande 10 januari 2025](https://wmo.int/media/press-release/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level) och [State of the Global Climate 2024](https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024) (© WMO). Alla tre är länkade faktakällor; ingen text eller data är kopierad, och händelsetexten är projektets egen.
+
+För zulufolkets, romernas, khoikhoi- och San-folkens egen historia utanför krig och förföljelse (#4304) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per post). Mail & Guardian och Nature (återgiven i Scientific American) om San-folkets etiska kod 2017, och Archaeology Magazine och University of the Witwatersrands pressmeddelande på EurekAlert om dateringen av hällmålningar i Botswana, används bara som länkade källor för årtal, plats och påståenden; ingen text är kopierad, och händelsetexterna är projektets egna.
 
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
