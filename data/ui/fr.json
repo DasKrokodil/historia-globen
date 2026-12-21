@@ -998,7 +998,7 @@
   "legend.inherited": "(hérité)",
   "legend.unsureNote": "Clair avec un contour en tirets : information incertaine",
   "legend.inheritedNote": "Le plus clair avec un contour en pointillés : hérité, la fiche de l’empire n’indique pas de religion",
-  "legend.missingNote": "Sans couleur : aucune donnée. La source n’indique aucune religion pour la zone, ou la zone était une colonie, où la religion de la puissance coloniale ne dit rien des croyances de la population.",
+  "legend.missingNote": "Sans couleur : aucune donnée. La source n’indique aucune religion pour la zone, ou la zone était une colonie, où la religion de la puissance coloniale ne dit rien des croyances de la population.",
   "legend.warNote": "Théâtre de guerre : zone autour de la guerre et des batailles jusqu’à ce moment",
   "legend.continentNote": "Le nom indique sur quel continent se trouve la zone.",
   "legend.symbolsNote": "Le symbole indique la religion. Un médaillon en laiton portant le symbole marque le lieu où la religion est née : il apparaît cette année-là et reste tant que le calque est activé. Pointez ici sur une religion pour la mettre en évidence.",
