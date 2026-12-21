@@ -103,7 +103,7 @@ test('Menyn: fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om, avs
     'end', 'btn-restart',
   ]);
   // Börja om från början (#4182, hette Återställ vyn #3501): samma id och samma nycklar för namn och förklaring; sist i menyn med en fråga (L-05)
-  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Börja om från början<\/button>/);
+  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button"><svg class="icon"[^>]*><use href="#i-borja-om"\/><\/svg>Börja om från början<\/button>/); // med ikon (#4262): ordet står kvar direkt efter ikonen
   assert.match(menuHtml, /<button id="restart-yes"[^>]*data-i18n="restart\.yes"/);
   assert.match(css, /\.menu-end \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen över Börja om från början syns');
   assert.ok(!/id="btn-more"|id="extra-menu"/.test(html), 'Mer är borta: en meny på alla skärmar');
