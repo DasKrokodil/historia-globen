@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import { truncateCaption, captionLine, CAPTION_MARKED_MAX } from '../js/ui/bildtext.js';
+import { truncateCaption, captionLine, CAPTION_MARKED_MAX, CAPTION_MARKED_TOTAL, CAPTION_PLAIN_MAX } from '../js/ui/bildtext.js';
 
 const model = new URL('../js/model.js', import.meta.url).href;
 const credit = 'AI-genererad med ChatGPT, 2026-10-29';
@@ -121,3 +121,73 @@ for (const lang of LANGS) {
     assert.ok(checked >= 40, `bara ${checked} bildtexter kontrollerades`);
   });
 }
+
+// Vanliga historiska bilder (foton, målningar): samma regel, ingen rad klipps med "…" (#4343, Thermopyle och Plataiai)
+const thermopylae = Object.fromEntries(LANGS.map(l => [l, events.find(e => e.id === 'slaget-vid-thermopyle').image.caption[l]]));
+const plataea = Object.fromEntries(LANGS.map(l => [l, events.find(e => e.id === 'slaget-vid-plataiai').image.caption[l]]));
+
+test('Thermopyle: första meningen på 97 tecken behålls hel utan "…" (sv)', () => {
+  const line = captionLine(thermopylae.sv, 'historisk', notHistorical.sv);
+  assert.equal(line.short, 'Leonidas vid Thermopyle, målning av Jacques-Louis David från 1814, omkring 2 300 år efter slaget.');
+  assert.equal(line.marker, '');
+});
+
+test('Plataiai: ett snitt före parentesen i stället för "…", och aldrig mitt i parentesen (alla språk)', () => {
+  assert.equal(captionLine(plataea.sv, 'historisk', notHistorical.sv).short, 'Scen från slaget vid Plataiai, illustration av John Steeple Davis');
+  for (const lang of LANGS) {
+    const { short } = captionLine(plataea[lang], 'historisk', notHistorical[lang]);
+    assert.ok(!short.includes('…') && !short.includes('(') && plataea[lang].startsWith(short), `${lang}: ${short}`);
+  }
+});
+
+test('en lång mening utan skiljetecken kortas före en konjunktion, annars en preposition, och sist med "…"', () => {
+  const none = 'Soldater i en lång rad som går över en slätt mot en stad vid foten av ett berg i ett land långt bort från all annan bebyggelse och varje väg som någon gång funnits där';
+  const cut = captionLine(none, 'historisk', '').short;
+  assert.equal(cut, 'Soldater i en lång rad som går över en slätt mot en stad vid foten av ett berg i ett land långt bort'); // före en preposition ("från"), inte mitt i en fras och inom CAPTION_PLAIN_MAX
+  assert.ok(!cut.endsWith('…') && none.startsWith(cut) && Array.from(cut).length <= CAPTION_PLAIN_MAX);
+  const verb = 'Soldater som söker efter vapengömmor i husen runt torget i en stad som ligger långt bort från allt annat som finns att se i världen idag';
+  const line = captionLine(verb, 'historisk', '').short;
+  assert.ok(!line.includes('…') && verb.startsWith(line) && line.length >= 30);
+  const word = 'Ettenormtlångtordutanbådeskiljetecknenochmellanrumsomfortsätterochfortsätterlängreänvadsomryms'.repeat(3);
+  assert.ok(captionLine(word, 'historisk', '').short.endsWith('…'));
+});
+
+test('ett snitt hamnar aldrig mitt i ett citat eller en parentes', () => {
+  const quote = 'Titelsidan i första utgåvan av en bok ("I. Cuentos en prosa, II. El año lírico") som kom ut i Valparaíso i Chile långt före sekelskiftet och allt det som hände sedan.';
+  const { short } = captionLine(quote, 'historisk', '');
+  assert.equal((short.match(/"/g) ?? []).length % 2, 0, short);
+  assert.equal(short.split('(').length, short.split(')').length, short);
+});
+
+for (const lang of LANGS) {
+  test(`ingen bildtextrad i händelsekortet klipps med "…" på ${lang}: raden är en oförändrad början av texten (#4343)`, () => {
+    let checked = 0, historical = 0;
+    for (const e of events) {
+      const img = e.image;
+      const caption = img?.caption?.[lang]?.trim();
+      if (!caption) continue;
+      checked++;
+      const { short, marker } = captionLine(caption, img.kind, notHistorical[lang]);
+      if (img.kind !== 'illustration' && !RECONSTRUCTION.test(caption)) historical++;
+      assert.ok(!short.endsWith('…'), `${e.id}: raden är klippt: ${short}`);
+      assert.ok(caption.startsWith(short), `${e.id}: raden är omskriven: ${short}`);
+      assert.ok(Array.from(short).length >= Math.min(12, Array.from(caption).length), `${e.id}: raden är bara ett fragment: ${short}`);
+      assert.ok(Array.from(`${short} ${marker}`).length <= CAPTION_MARKED_MAX + 3, `${e.id}: raden är för lång: ${short}`);
+      // Hela texten står kvar för "Om bilden och källan": raden är aldrig den enda kopian
+      assert.ok(caption.length >= short.length);
+    }
+    assert.ok(checked >= 1400, `bara ${checked} bildtexter kontrollerades`);
+    assert.ok(historical >= 1300, `bara ${historical} vanliga historiska bilder kontrollerades`);
+  });
+}
+
+test('de allra flesta vanliga bildtexter ryms på tre rader (högst CAPTION_MARKED_TOTAL tecken)', () => {
+  let n = 0, over = 0;
+  for (const lang of LANGS) for (const e of events) {
+    const caption = e.image?.caption?.[lang]?.trim();
+    if (!caption) continue;
+    n++;
+    if (Array.from(captionLine(caption, e.image.kind, notHistorical[lang]).short).length > CAPTION_MARKED_TOTAL + 3) over++;
+  }
+  assert.ok(over / n < 0.15, `${over} av ${n} rader är längre än tre rader`);
+});
