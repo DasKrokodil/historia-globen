@@ -2417,6 +2417,72 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #4357 (I-01, fråga 6 i granskningen 2026-12-21): vindrosen ur img/favicon.svg är märke i sidhuvudet (dator, cirka 28 px, aria-hidden, utan att höja sidhuvudet)
+  // och i Om projektet. Det är samma fil som flikens ikon (ingen kopia), märket skrivs ut utan bakgrundsgrafik (print-color-adjust), och på mobil 400 px är det
+  // utelämnat eftersom rubriken som bär det är dold där. Toppraden rörs inte.
+  await check('Märket med vindrosen: i sidhuvudet på dator, i Om projektet, samma fil som faviconen, dolt på mobil (#4357)', async () => {
+    const fresh = await context.newPage();
+    const errs = [];
+    fresh.on('pageerror', e => errs.push(e.message));
+    try {
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await fresh.setViewportSize({ width: 1280, height: 800 });
+      await fresh.goto(`${BASE}?ny=4357&lang=sv`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const läs = () => fresh.evaluate(() => {
+        const m = document.querySelector('.masthead .brand .brand-mark');
+        const r = m.getBoundingClientRect();
+        const brand = document.querySelector('.masthead .brand').getBoundingClientRect();
+        const link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+        return {
+          src: m.getAttribute('src'), faviconHref: link?.getAttribute('href'), aria: m.getAttribute('aria-hidden'), alt: m.getAttribute('alt'),
+          w: Math.round(r.width), h: Math.round(r.height), laddad: m.complete && m.naturalWidth > 0, syns: m.getClientRects().length > 0 && brand.width > 50,
+          headH: Math.round(document.querySelector('.masthead').getBoundingClientRect().height),
+          printAdjust: getComputedStyle(m).printColorAdjust || getComputedStyle(m).webkitPrintColorAdjust,
+          namn: document.querySelector('.masthead .brand').textContent.trim(), sida: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      const d = await läs();
+      if (d.src !== 'img/favicon.svg' || d.src !== d.faviconHref) throw new Error(`märket ska komma ur samma fil som faviconen: ${JSON.stringify({ src: d.src, favicon: d.faviconHref })}`);
+      if (d.aria !== 'true' || d.alt !== '') throw new Error(`märket ska vara aria-hidden med tomt alt: ${JSON.stringify(d)}`);
+      if (!d.syns || !d.laddad || d.w < 26 || d.w > 30 || d.h < 26 || d.h > 30) throw new Error(`märket ska synas och vara cirka 28 px: ${JSON.stringify(d)}`);
+      if (d.printAdjust !== 'exact') throw new Error(`märket saknar print-color-adjust: exact (${d.printAdjust})`);
+      if (d.namn !== 'Historia-globen') throw new Error(`rubrikens text ska vara oförändrad: "${d.namn}"`);
+      if (d.sida > 0) throw new Error('sidscroll på dator');
+      // Sidhuvudets höjd får inte öka: samma höjd som med märket dolt
+      const utan = await fresh.evaluate(() => {
+        const m = document.querySelector('.masthead .brand .brand-mark');
+        m.style.display = 'none';
+        const h = Math.round(document.querySelector('.masthead').getBoundingClientRect().height);
+        m.style.display = '';
+        return h;
+      });
+      if (d.headH > utan + 1) throw new Error(`märket höjer sidhuvudet från ${utan} till ${d.headH} px`);
+      // Om projektet: märket i rubriken, samma fil, och rubrikens namn är oförändrat
+      await fresh.click('#btn-more');
+      await fresh.click('#btn-about');
+      await fresh.waitForSelector('#about:not([hidden])', { timeout: T.step });
+      const om = await fresh.evaluate(() => {
+        const m = document.querySelector('#about .brand-mark');
+        return { src: m.getAttribute('src'), aria: m.getAttribute('aria-hidden'), alt: m.getAttribute('alt'), laddad: m.complete && m.naturalWidth > 0, w: Math.round(m.getBoundingClientRect().width),
+          rubrik: document.getElementById('about-title').textContent.trim(), namn: document.getElementById('about').getAttribute('aria-labelledby') };
+      });
+      if (om.src !== 'img/favicon.svg' || om.aria !== 'true' || om.alt !== '' || !om.laddad || om.w < 24) throw new Error(`märket i Om projektet: ${JSON.stringify(om)}`);
+      if (om.rubrik !== 'Om projektet') throw new Error(`rubriken i Om projektet ska vara oförändrad: "${om.rubrik}"`);
+      // Mobil 400 px: märket utelämnas (rubriken är dold), ingen sidscroll
+      await fresh.setViewportSize({ width: 400, height: 800 });
+      await fresh.waitForTimeout(250);
+      const mob = await fresh.evaluate(() => {
+        const brand = document.querySelector('.masthead .brand').getBoundingClientRect();
+        return { brandW: Math.round(brand.width), sida: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (mob.brandW > 2) throw new Error(`på mobil ska märket (och rubriken) vara dolt: ${JSON.stringify(mob)}`);
+      if (mob.sida > 0) throw new Error('sidscroll på mobil 400 px');
+      if (errs.length) throw new Error(`sidfel: ${errs.join(' | ')}`);
+      return `${d.w} × ${d.h} px, sidhuvudet ${d.headH} px (utan märket ${utan}), i Om projektet, dolt på mobil`;
+    } finally { await fresh.close(); }
+  });
+
   // #4182 (S-22): en rad under titeln säger vad sidan är. Den syns på dator (stor och hög skärm), är dold på mobil 400 px, iPad och låg skärm så att
   // globen inte tappar plats, och finns på alla fem språk. Mobilens sidhuvud (årtalet) får inte bli högre av raden.
   await check('Raden under titeln säger vad sidan är: syns på dator, dold på mobil, iPad och låg skärm, på fem språk (#4182)', async () => {
