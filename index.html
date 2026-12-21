@@ -424,10 +424,54 @@
     <p class="teacher-text about-links">
       <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
       <button id="about-sources" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" data-i18n="sources.title">Om källorna</button> ·
+      <button id="about-privacy" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="privacy.link">Om dina uppgifter</button> ·
       <span class="about-support"><a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a> · </span>
       <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer"><span data-i18n="sources.sourceCode">Källkod</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
     </p>
     <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
+  </aside>
+
+  <!-- Om dina uppgifter (#4240): integritetssidan, samma kort som Om projektet (js/ui/help.js). Öppnas från Om projektet och förslagsformuläret.
+       Texten beskriver bara det som gäller i koden: _headers, js/ui/forget.js (prefixen), js/ui/feedback.js och functions/api/feedback.js. -->
+  <aside id="privacy" class="help-card about-card privacy-card" role="dialog" aria-modal="false" aria-labelledby="privacy-title" hidden>
+    <div class="help-head">
+      <h2 id="privacy-title" class="help-title" data-i18n="privacy.title">Om dina uppgifter</h2>
+      <button id="privacy-close" class="panel-x" type="button" aria-label="Stäng Om dina uppgifter" data-i18n-aria-label="privacy.close">×</button>
+    </div>
+    <p class="teacher-intro" data-i18n="privacy.intro">Historia-globen har inga konton, ingen inloggning och inget statistikskript. Här står vad som sparas och vart det skickas.</p>
+    <section class="teacher-section" aria-labelledby="privacy-cookies-h">
+      <h3 id="privacy-cookies-h" class="teacher-h" data-i18n="privacy.cookies.title">Inga cookies</h3>
+      <p class="teacher-text" data-i18n="privacy.cookies.text">Sidan sätter inga cookies.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="privacy-stored-h">
+      <h3 id="privacy-stored-h" class="teacher-h" data-i18n="privacy.stored.title">Det som sparas i din webbläsare</h3>
+      <p class="teacher-text" data-i18n="privacy.stored.text">Sidan sparar dina val i din egen webbläsare (localStorage och sessionStorage), till exempel språk, lugn rörelse, textstorlek och hur långt du har kommit i en resa. Namnen börjar med hg- eller historia-globen. Inget av det skickas till oss. Det som ligger i sessionStorage försvinner när du stänger fliken.</p>
+      <p class="teacher-text" data-i18n="privacy.stored.clear">Knappen Glöm mina inställningar under Inställningar tar bort allt detta. Du kan också rensa webbplatsdata i webbläsarens inställningar.</p>
+      <p class="teacher-text"><button id="privacy-settings" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="settings" data-i18n="privacy.openSettings">Öppna Inställningar</button></p>
+    </section>
+    <section class="teacher-section" aria-labelledby="privacy-calls-h">
+      <h3 id="privacy-calls-h" class="teacher-h" data-i18n="privacy.calls.title">Anrop till andra tjänster</h3>
+      <p class="teacher-text" data-i18n="privacy.calls.text">Sidan, bilderna, typsnitten och three.js hämtas från historiagloben.se. Cloudflare driftar sidan och tar emot varje anrop, med din IP-adress och uppgift om webbläsaren, som alla webbservrar gör. Utöver det kontaktar sidan bara Cloudflare Turnstile, och bara när du skickar ett förslag. Länkar till andra webbplatser hämtar inget förrän du klickar, och sidan skickar inte med sin adress till dem. Anslutningen är krypterad (HTTPS).</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="privacy-form-h">
+      <h3 id="privacy-form-h" class="teacher-h" data-i18n="privacy.form.title">Förslagsformuläret</h3>
+      <p class="teacher-text" data-i18n="privacy.form.text">Det du skriver i formuläret (kategori, beskrivning, källa och e-post om du anger den) och vilken händelse det gäller sparas som ett ärende i ett privat repo hos GitHub. Din IP-adress skickas inte till GitHub. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar att det är en människa som skickar. Då behandlar Cloudflare din IP-adress. Skriv inte mer om dig själv än du behöver.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="privacy-contact-h">
+      <h3 id="privacy-contact-h" class="teacher-h" data-i18n="privacy.contact.title">Frågor</h3>
+      <p class="teacher-text" data-i18n="privacy.contact.text">Frågor om dina uppgifter kan du ställa i förslagsformuläret med kategorin Övrig feedback eller i ett eget issue i projektets repo på GitHub. Ett issue på GitHub är offentligt och kräver ett konto.</p>
+      <p class="teacher-text about-links">
+        <button id="privacy-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
+        <a id="privacy-issue" href="https://github.com/DasKrokodil/historia-globen/issues/new/choose" target="_blank" rel="noopener noreferrer"><span data-i18n="privacy.contact.issue">Skriv ett issue på GitHub</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
+      </p>
+    </section>
+    <section class="teacher-section" aria-labelledby="privacy-complain-h">
+      <h3 id="privacy-complain-h" class="teacher-h" data-i18n="privacy.complain.title">Rätt att klaga</h3>
+      <p class="teacher-text" data-i18n="privacy.complain.text">Du har rätt att klaga hos Integritetsskyddsmyndigheten (IMY).</p>
+      <p class="teacher-text about-links"><a id="privacy-imy" href="https://www.imy.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="privacy.complain.link">Integritetsskyddsmyndighetens webbplats</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a></p>
+    </section>
+    <!-- Fast "Stäng" längst ned på mobil (#3518), som i Om projektet -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
@@ -685,6 +729,7 @@
           <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
         </div>
       </details>
+      <p class="fb-hint fb-privacy-more"><button id="fb-privacy-open" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="feedback.privacyLink">Läs hela texten Om dina uppgifter</button></p>
       <p id="fb-status" class="fb-status" role="status" aria-live="polite"></p>
       <div class="fb-actions">
         <button id="fb-cancel" class="link-btn" type="button" data-i18n="feedback.cancel">Avbryt</button>
