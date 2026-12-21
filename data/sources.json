@@ -10299,6 +10299,23 @@
     {"id": "commons-bild-slaget-vid-maling-342-fkr", "title": "孫臏（新鐫繡像旁批詳註總斷廣百將傳） (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E8%87%8F%EF%BC%88%E6%96%B0%E9%90%AB%E7%B9%A1%E5%83%8F%E6%97%81%E6%89%B9%E8%A9%B3%E8%A8%BB%E7%B8%BD%E6%96%B7%E5%BB%A3%E7%99%BE%E5%B0%87%E5%82%B3%EF%BC%89.jpg", "license": "Public domain", "checked": "2026-12-21"},
     {"id": "commons-bild-tionde-kavalleriet-bildas-1866", "title": "Painting of the Battle of Las Guasimas – Kurz & Allison (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Painting_of_the_Battle_of_Las_Guasimas.JPG", "license": "Public domain", "checked": "2026-12-21"},
     {"id": "wp-paleo-eskimo", "title": "Paleo-Eskimo – Wikipedia (sekundärkälla; termerna Paleo-Inuit och Paleo-Eskimo, Inuit Circumpolar Councils förslag)", "url": "https://en.wikipedia.org/wiki/Paleo-Eskimo", "license": "CC BY-SA 4.0", "checked": "2026-12-21"},
-    {"id": "wp-ru-lednik-fedchenko", "title": "Ледник Федченко – Wikipedia på ryska (sekundärkälla; nedre delen upptäckt 1878 av V. F. Osjanin)", "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_%D0%A4%D0%B5%D0%B4%D1%87%D0%B5%D0%BD%D0%BA%D0%BE", "license": "CC BY-SA 4.0", "checked": "2026-12-21"}
+    {"id": "wp-ru-lednik-fedchenko", "title": "Ледник Федченко – Wikipedia på ryska (sekundärkälla; nedre delen upptäckt 1878 av V. F. Osjanin)", "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_%D0%A4%D0%B5%D0%B4%D1%87%D0%B5%D0%BD%D0%BA%D0%BE", "license": "CC BY-SA 4.0", "checked": "2026-12-21"},
+    {"id": "wd-q1081229", "title": "Yeha (Q1081229) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1081229", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q15217910", "title": "Florisbad (Q15217910) – Wikidata", "url": "https://www.wikidata.org/wiki/Q15217910", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q2422252", "title": "Cemetery 117 (Jebel Sahaba) (Q2422252) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2422252", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q109284535", "title": "Kadero (Q109284535) – Wikidata", "url": "https://www.wikidata.org/wiki/Q109284535", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q115867119", "title": "Bosumpra Cave (Q115867119) – Wikidata", "url": "https://www.wikidata.org/wiki/Q115867119", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q937130", "title": "Trou au Natron (Q937130) – Wikidata", "url": "https://www.wikidata.org/wiki/Q937130", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q19568946", "title": "Lejja (Q19568946) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19568946", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q466006", "title": "Gafsa (Q466006) – Wikidata", "url": "https://www.wikidata.org/wiki/Q466006", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q12730377", "title": "Inanda (Q12730377) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12730377", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q81788", "title": "Giza (Q81788) – Wikidata", "url": "https://www.wikidata.org/wiki/Q81788", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q330136", "title": "Melbourne Cricket Ground (Q330136) – Wikidata", "url": "https://www.wikidata.org/wiki/Q330136", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q3718", "title": "Dakar (Q3718) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3718", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q1358798", "title": "High Court of Australia (Q1358798) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1358798", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q16899337", "title": "Rising Star Cave (Q16899337) – Wikidata", "url": "https://www.wikidata.org/wiki/Q16899337", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q3183", "title": "Perth (Q3183) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3183", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q21971896", "title": "Bennetts Point (Q21971896) – Wikidata", "url": "https://www.wikidata.org/wiki/Q21971896", "license": "CC0", "checked": "2026-12-21"},
+    {"id": "wd-q47525672", "title": "Pickersgill Harbour (Q47525672) – Wikidata", "url": "https://www.wikidata.org/wiki/Q47525672", "license": "CC0", "checked": "2026-12-21"}
   ]
 }
