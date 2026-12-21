@@ -14,7 +14,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 |---|---|---|
 | Engelska | ingen särskild artighetsform | "Did you know?", "Drag the globe" |
 | Tyska | `Sie` (stor bokstav) | "Wussten Sie?", "Ziehen Sie …" |
-| Spanska | `usted` (verben i tredje person singular, `su`/`sus` för "din") | "¿Sabía que…?", "Arrastre el globo", "Pulse «Reproducir»" |
+| Spanska | `usted` (verben i tredje person singular, `su`/`sus` för "din") | "¿Sabía que…?", "Arrastre el globo", "Pulse ▶" |
 | Franska | `vous` | "Le saviez-vous ?", "Glissez vers le haut" |
 
 - Gäller gränssnittet och alla texter som riktar sig till läsaren (turer, frågor, quiz, uppdrag, lärarfält, hjälptexter).

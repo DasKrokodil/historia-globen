@@ -27,11 +27,15 @@
 // en popover stänger de andra popoverna och menyerna (Lager och Hoppa till år är aldrig öppna samtidigt, #3518, också med tangentbord),
 // en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
 // stänger de andra dialogerna, menyerna, popoverna, sidopanelen och korten (#3495, #3518, #3522).
+// Popovern stänger också sidopanelen och korten (#4337), men i praktiken bara årshoppet och intervallformuläret och bara på smal skärm och
+// liggande telefon: rutan ligger där ovanpå dem och texten lyste igenom (i bred skärm får de ligga bredvid). Registret säger bara att det är
+// tillåtet; villkoret ligger i stängarna i js/main.js (surfaces.popoverLeavesReaders), eftersom rutorna på kartan (rikets, religionens, vägens,
+// klungans) aldrig ska stänga dem.
 export const CLOSES = {
   meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked', 'bekraftelse'],
   sidopanel: ['meny', 'kort', 'besked'],
   kort: ['sidopanel', 'besked'],
-  popover: ['popover', 'meny', 'besked'],
+  popover: ['popover', 'meny', 'sidopanel', 'kort', 'besked'],
   dialog: ['dialog', 'meny', 'popover', 'sidopanel', 'kort', 'besked', 'bekraftelse'],
   uppdrag: ['besked'],
   besked: [],
@@ -130,6 +134,22 @@ export function createSurfaces(closes = CLOSES) {
       this.closeGroup('meny');
       if (narrow) this.closeGroup('sidopanel');
     },
+    /** Gruppen som ytan `id` är anmäld i, eller null (#4337: en stängare får veta om det var en popover som öppnades). */
+    groupOf(id) {
+      return members.get(id)?.group ?? null;
+    },
+    /**
+     * Stängare för sidopanelen och korten (#4337): sant när ytan `by` som just öppnades är en popover som INTE ska stänga dem. Årshoppet
+     * och intervallformuläret stänger dem bara på smal skärm och liggande telefon (`smal`), där rutan ligger ovanpå; i bred skärm får de
+     * ligga bredvid. Rutorna på kartan (rikets, religionens, vägens, klungans) stänger dem aldrig. Andra ytor (meny, dialog) och
+     * anrop utan `by` ger falskt, alltså stängs de som förut.
+     */
+    popoverLeavesReaders(by, smal) {
+      return this.groupOf(by) === 'popover' && !(POPOVERS_THAT_CLOSE_READERS.includes(by) && smal);
+    },
   };
   return surfaces;
 }
+
+/** Popovers som stänger sidopanelen och korten på smal skärm (#4337). Id:n är de som js/main.js och js/controllers/range.js anmäler. */
+export const POPOVERS_THAT_CLOSE_READERS = ['jump', 'range'];

@@ -8,7 +8,6 @@ import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
-import { applyIcons } from './ui/icons.js';
 import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
@@ -104,7 +103,6 @@ function warCards(events) {
 async function start() {
   // Språket (#63): sidans fasta texter på valt språk innan något annat skriver i dem
   applyStatic();
-  applyIcons(); // spela-ikonen i knapparna (#4346); texten ovan står kvar bredvid
   $('lang-note').hidden = !!LANG_INFO.complete;
   // Presentationsläget (#488): ?presentation=1 i adressen, eller knappen i För lärare (#1315). Det sparar inget val.
   const presentation = createPresentation({ $, flush: () => app.address?.flush() });
@@ -800,7 +798,12 @@ async function start() {
 
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;
-  surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open') });
+  // Årshoppet och intervallformuläret (#4337): på smal skärm och liggande telefon ligger de ovanpå Samtidigt-panelen och korten och
+  // stänger dem (texten lyste igenom); i bred skärm får de ligga bredvid. CLOSES.popover tillåter det, men rutorna på kartan (rikets,
+  // religionens, vägens, klungans) ska inte stänga dem: villkoret ligger här, i stängarna, med den som öppnades som `by`.
+  const smalSkarm = matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)');
+  const popoverLeavesReaders = by => surfaces.popoverLeavesReaders(by, smalSkarm.matches);
+  surfaces.register('panel', 'sidopanel', (refocus, by) => { if (!popoverLeavesReaders(by)) panel.setOpen(false); }, { isOpen: () => panel.root.classList.contains('open') });
   const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
   empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
   surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });
@@ -813,7 +816,7 @@ async function start() {
   // En dialog stänger kortet (#3495), utom när den öppnades inifrån kortet (Hjälpens ordförklaringar #2471, Förslag om platsen)
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
   surfaces.register('place-card', 'kort', (refocus, by) => {
-    if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by))) || popoverLeavesReaders(by)) return;
     app.select(null, false);
   }, { isOpen: placeCardOpen, central: false });
   // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
@@ -822,7 +825,7 @@ async function start() {
   // panelen stänger det bara i smal skärm: i bred skärm delar de läsyta (#998). Kortet anropar inte opened(), så det stänger inget själv.
   const eventCardOpen = () => !$('detail').hidden && !$('detail').classList.contains('detail-place');
   surfaces.register('event-card', 'kort', (refocus, by) => {
-    if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by))) || popoverLeavesReaders(by)) return;
     if (by === 'panel' && !narrow.matches) return;
     app.select(null, false);
   }, { isOpen: eventCardOpen, central: false });

@@ -117,7 +117,7 @@
   --ui-scale: 1;             /* #4205: förstoring av gränssnittet, 1,25 från 1 600 px och 1,5 med Stor text; klasserna ui-big och ui-huge på #app (js/ui-scale.js) */
   /* Duken (#4223): storlekar efter skärmens bredd, för en projektor. Mobil nedan i samma block (max-width 760 px) */
   --duk-year: clamp(72px, 8.5vw, 176px); --duk-title: clamp(28px, 2.9vw, 64px); --duk-text: clamp(20px, 1.85vw, 42px); --duk-q: clamp(30px, 3.4vw, 80px);
-  --duk-meta: clamp(13px, 1vw, 22px); --duk-meta-body: clamp(15px, 1.2vw, 26px); --duk-keys-size: clamp(16px, 1.15vw, 28px);
+  --duk-meta: clamp(13px, 1vw, 22px); --duk-meta-body: clamp(15px, 1.2vw, 26px); --duk-keys-size: clamp(12px, .9vw, 18px);
   --duk-btn: clamp(16px, 1.3vw, 28px); --duk-btn-small: clamp(14px, 1.05vw, 22px); --duk-btn-big: clamp(20px, 1.7vw, 36px);
   --duk-nav-h: clamp(52px, 4.6vw, 96px); --duk-nav-w: clamp(130px, 11vw, 240px); --duk-bar-h: clamp(122px, 13vw, 250px);
   --duk-card-w: clamp(420px, 44vw, 1000px); --duk-talk-w: clamp(420px, 62vw, 1500px);
@@ -264,12 +264,6 @@ body {
   letter-spacing: .01em;
   color: var(--parchment); /* #4207 (GD-05): namnet är det som ska fastna, inte dämpat */
 }
-/* Märket (#4357, I-01): vindrosen ur img/favicon.svg (samma fil som flikens ikon), cirka 28 px (1,27 em av 22 px, så att det följer --ui-scale). Negativ marginal så att sidhuvudet inte blir högre än med bara texten.
-   Mobil: märket ligger i .brand, som döljs där (rad ~3717), så det utelämnas på mobil utan att toppraden rörs. Färgerna är bildens egna, inte bakgrund, och print-color-adjust gör att de skrivs ut. */
-.brand { display: flex; align-items: center; gap: .4em; }
-.brand-mark { flex: none; width: 1.27em; height: 1.27em; margin: -.1em 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.about-card .help-title { display: flex; align-items: center; gap: 10px; }
-.about-mark { width: 32px; height: 32px; margin: 0; }
 .brand-tag { display: none; margin: 1px 0 0; font-family: var(--f-body, inherit); font-size: var(--brand-tag-size); line-height: 1.3; color: var(--parchment); } /* #4182 (S-22): bara på stor och hög skärm, aldrig på mobil, iPad eller låg skärm */
 @media (min-width: 1101px) and (min-height: 700px) {
   .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .masthead .brand-tag { display: block; }
@@ -317,8 +311,8 @@ body {
   position: absolute; top: 100%; left: 0; z-index: var(--z-poppa); margin-top: 10px; pointer-events: auto;
   width: min(360px, calc(100vw - 2 * var(--gut)));
   padding: 12px; border-radius: var(--r);
-  background: var(--panel-bg);
-  border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
+  background: var(--night-2); /* täckande på alla skärmar (#4337): --panel-bg är 97 % och Visste du?-kortets text skymtade igenom */
+  border: var(--panel-border); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
 .jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
@@ -1659,9 +1653,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .duk-nav { min-height: var(--duk-nav-h); min-width: var(--duk-nav-w); font-size: var(--duk-btn-big); }
 .duk-primary { background: var(--brass); color: var(--night); border-color: var(--brass); }
 .duk-primary:hover:not(:disabled) { background: var(--brass-light); }
-.duk-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 2.2em; margin: 8px 0 0; font: 400 var(--duk-keys-size)/1.3 var(--f-body); color: var(--parchment); } /* #4364: minst 16 px och full pergamentfärg (kontrast över 4,5:1) */
-.duk-tip { display: inline-flex; align-items: baseline; gap: .6em; }
-.duk-keys kbd { padding: .1em .5em; border: 1px solid var(--brass); border-radius: 5px; background: var(--night-2); color: var(--parchment); font: 500 1em/1.3 var(--f-mono); white-space: nowrap; }
+.duk-keys { margin: 6px 0 0; text-align: center; font: 400 var(--duk-keys-size)/1.3 var(--f-body); color: var(--parchment-dim); }
 @media (max-width: 760px) {
   .app.duk .tour-card, .duk-talk { padding: 12px 14px 12px; }
   .duk-keys { display: none; }
@@ -2543,7 +2535,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .war-list h4 { margin: 10px 0 4px; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .war-list ol { margin: 0; padding-left: 18px; font-size: var(--fs-2); line-height: 1.6; }
 .war-list .meta { font: 400 11px/1 var(--f-mono); color: var(--parchment-dim); }
-/* Dagens länder i rikeskortet (#1955): knappen har en spela-ikon (#4346), så listan har inga punkter; förklaringen kan vara flera rader */
+/* Dagens länder i rikeskortet (#1955): knappen har ▶ som tecken, så listan har inga punkter; förklaringen kan vara flera rader */
 .places-jump { margin: 6px 0 10px; font-size: var(--fs-2); }
 .empire-places h4:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; }
 .empire-places ul { margin: 0; padding: 0; list-style: none; font-size: var(--fs-2); line-height: 1.6; }
@@ -2664,9 +2656,6 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
 }
 .focus-action:hover { background: var(--brass-light); }
-/* Spela-ikonen i knapptexter (#4346, js/ui/icons.js): SVG i textfärg och textstorlek i stället för ett spelatecken, som kan bli en emoji på iOS */
-.btn-ico { width: .85em; height: .85em; vertical-align: -.1em; margin-inline-end: .4em; flex: none; }
-.btn-ico-end { margin-inline-end: 0; margin-inline-start: .4em; }
 .focus-event-step[aria-disabled="true"] { opacity: .58; }
 /* Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"); namnet för skärmläsare är alltid det långa (aria-label) */
 .focus-event-step .step-short { display: none; }

@@ -158,39 +158,9 @@ function sourceList(list) {
   return sec;
 }
 
-/** Märket före raden "HISTORIA-GLOBEN" (#4357, I-12): vindrosen ur img/favicon.svg, samma fil som flikens ikon. Dekoration: tomt alt och aria-hidden. */
-function brandLine() {
-  const line = el('p', 'kicker');
-  const mark = el('img', 'brand-mark');
-  mark.src = new URL('../img/favicon.svg', import.meta.url).href;
-  mark.alt = ''; mark.width = 28; mark.height = 28;
-  mark.setAttribute('aria-hidden', 'true');
-  line.append(mark, el('span', null, ui('poster.title')));
-  return line;
-}
-
-/** Sidans egen adress (utan hash), med år, språk och pappersstorlek, så att en utskrift går att hitta tillbaka till (#4357).
-    Tas ur sidans adress, inte skriven i koden: samma rad blir rätt på produktionsdomänen, förhandsvisningar och hos den som kör egen kopia. */
-export function sheetAddress({ year, size }, loc = location) {
-  if (!/^https?:$/.test(loc.protocol)) return null; // från en fil på disk finns ingen adress att hitta tillbaka till
-  const q = new URLSearchParams({ year: String(year), lang: LANG, size });
-  return `${loc.origin}${loc.pathname}?${q}`;
-}
-
-/** Sista raden i foten: sidans adress (som länk och synlig text, utan https://), licensen och källornas licenser. Utan adress (prov) står webbplatsens namn ur texterna. */
-function licenseLine(address) {
-  const p = el('p', 'foot-address');
-  if (address) {
-    const a = el('a', 'src-url', address.replace(/^https?:\/\//, '')); a.href = address;
-    p.append(a);
-  } else p.append(document.createTextNode(ui('poster.website')));
-  p.append(document.createTextNode(` · ${ui('poster.license')} · ${ui('posterA.sourceLicenses')}`));
-  return p;
-}
-
 const dateText = date => new Intl.DateTimeFormat(LANG, { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
 
-export function buildSheet({ year, sheet, srcById, landPath, version, now = new Date(), address = null }) {
+export function buildSheet({ year, sheet, srcById, landPath, version, now = new Date() }) {
   const { cards, total, rule } = sheet;
   const { list, byCard } = numberSources(cards, srcById);
   const page = el('main', 'sheet');
@@ -198,7 +168,7 @@ export function buildSheet({ year, sheet, srcById, landPath, version, now = new 
 
   const header = el('header', 'head');
   const titleBox = el('div', 'head-text');
-  titleBox.append(brandLine(), el('h1', null, ui('posterA.title', { year: formatYear(year) })));
+  titleBox.append(el('p', 'kicker', ui('poster.title')), el('h1', null, ui('posterA.title', { year: formatYear(year) })));
   const sub = cards.length === 0 ? ui('posterA.subtitleNone') : cards.length === 1 ? ui('posterA.subtitleOne')
     : ui('posterA.subtitle', { count: cards.length });
   titleBox.append(el('p', 'sub', sub));
@@ -230,7 +200,7 @@ export function buildSheet({ year, sheet, srcById, landPath, version, now = new 
   const langName = LANGUAGES.find(l => l.id === LANG)?.name ?? LANG;
   foot.append(
     el('p', null, ui('posterA.footer', { language: langName, year: formatYear(year), date: dateText(now), version })),
-    licenseLine(address));
+    el('p', null, `${ui('poster.website')} · ${ui('poster.license')} · ${ui('posterA.sourceLicenses')}`));
   page.append(foot);
   return page;
 }
@@ -255,7 +225,7 @@ export async function start() {
     await Promise.all([loadEventDetails(sheet.cards.map(c => c.event)), loadSources()]);
     const page = buildSheet({
       year: params.year, sheet, srcById: data.srcById, landPath: data.land?.path ?? null,
-      version: versionDoc?.version ?? '?', address: sheetAddress(params),
+      version: versionDoc?.version ?? '?',
     });
     root.append(page);
     document.body.dataset.ready = String(sheet.cards.length);

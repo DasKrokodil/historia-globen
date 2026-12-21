@@ -42,13 +42,13 @@ test('closeAll stänger menyerna, och sidopanelen bara när narrow är sann (#11
   assert.deepEqual(log.sort(), ['focus', 'layers', 'panel']);
 });
 
-test('en öppnad popover stänger den andra popovern och menyerna men inte sidopanelen (#1141, #3518)', () => {
+test('en öppnad popover stänger den andra popovern, menyerna, sidopanelen och korten; closeAll rör inte popoverna (#1141, #3518, #4337)', () => {
   const { s, log } = setup();
   s.opened('range');
-  assert.deepEqual(log.sort(), ['focus', 'jump', 'layers']);
+  assert.deepEqual(log.sort(), ['focus', 'jump', 'layers', 'panel'], 'registret tillåter att popovern stänger sidopanelen; villkoret för smal skärm ligger i stängaren (main.js)');
   log.length = 0;
   s.opened('jump');
-  assert.deepEqual(log.sort(), ['focus', 'layers', 'range']);
+  assert.deepEqual(log.sort(), ['focus', 'layers', 'panel', 'range']);
   log.length = 0;
   s.closeAll();
   assert.ok(!log.includes('jump') && !log.includes('range'), 'closeAll rör inte popoverna');
@@ -314,6 +314,38 @@ test('Meny och Mer anmäler sig som öppnade: de stänger Hoppa till år och and
   show('viewmenu');
   assert.deepEqual([...open], ['viewmenu']);
   assert.deepEqual(log, ['viewmenu', 'layers']);
+});
+
+test('CLOSES.popover tar med sidopanelen och korten (#4337); groupOf säger vilken grupp som öppnades, så att stängaren kan välja', async () => {
+  const { CLOSES, createSurfaces } = await import('../js/surfaces.js');
+  assert.ok(CLOSES.popover.includes('sidopanel') && CLOSES.popover.includes('kort'));
+  assert.ok(!CLOSES.sidopanel.includes('popover') && !CLOSES.kort.includes('popover'), 'oförändrat: panelen och korten stänger inte popoverna');
+  const s = createSurfaces();
+  s.register('jump', 'popover', () => {});
+  s.register('panel', 'sidopanel', () => {});
+  assert.equal(s.groupOf('jump'), 'popover');
+  assert.equal(s.groupOf('panel'), 'sidopanel');
+  assert.equal(s.groupOf('finns-inte'), null);
+  assert.equal(s.groupOf(undefined), null);
+});
+
+test('popoverLeavesReaders: årshoppet och intervallet stänger panel och kort bara på smal skärm, kartans rutor aldrig (#4337)', async () => {
+  const fs = await import('node:fs');
+  const main = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  const { createSurfaces } = await import('../js/surfaces.js');
+  assert.match(main, /\(max-width: 760px\), \(max-height: 480px\) and \(orientation: landscape\)/, 'liggande telefon är med i villkoret');
+  assert.match(main, /surfaces\.popoverLeavesReaders\(by, smalSkarm\.matches\)/, 'stängarna i main.js använder villkoret');
+  for (const [smal, by, stangs] of [[true, 'jump', true], [true, 'range', true], [false, 'jump', false], [false, 'range', false], [true, 'cluster-list', false], [true, 'empire-pop', false], [false, 'route-pop', false], [true, 'layers', true], [false, 'dialog', true], [true, undefined, true], [false, undefined, true]]) {
+    const s = createSurfaces();
+    for (const id of ['jump', 'range', 'cluster-list', 'empire-pop', 'route-pop']) s.register(id, 'popover', () => {});
+    s.register('layers', 'meny', () => {});
+    s.register('dialog', 'dialog', () => {});
+    let panelStangd = false, kortStangt = false;
+    s.register('panel', 'sidopanel', (refocus, from) => { if (!s.popoverLeavesReaders(from, smal)) panelStangd = true; });
+    s.register('place-card', 'kort', (refocus, from) => { if (!s.popoverLeavesReaders(from, smal)) kortStangt = true; });
+    assert.equal(!s.popoverLeavesReaders(by, smal), stangs, `smal=${smal} by=${by}`);
+    if (by) { s.opened(by); assert.equal(panelStangd, stangs, `panel: smal=${smal} by=${by}`); assert.equal(kortStangt, stangs, `kort: smal=${smal} by=${by}`); }
+  }
 });
 
 test('CLOSES: meny och popover stänger varandra och dialog stänger meny och popover; sidopanelen stänger inte popovers (#3518)', async () => {
