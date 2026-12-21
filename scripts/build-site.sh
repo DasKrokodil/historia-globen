@@ -28,6 +28,7 @@
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
+#   manifest.webmanifest, favicon.ico, img/icon-*.png  manifestet för hemskärmen och ikonerna (#4359)
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
 #   robots.txt, sitemap.xml indexeringsfiler för startsidan (#467)
@@ -83,6 +84,12 @@ copy _headers
 copy img/favicon.svg
 copy img/favicon-32.png
 copy img/apple-touch-icon.png
+# Manifestet för hemskärmen och ikonerna det pekar på (#4359); tools/ikoner.mjs gör PNG-filerna och favicon.ico ur img/favicon.svg
+copy favicon.ico
+copy manifest.webmanifest
+copy img/icon-192.png
+copy img/icon-512.png
+copy img/icon-maskable-512.png
 
 # Delningsbilden (og:image och twitter:image i index.html, #4358)
 copy img/delningsbild.png
