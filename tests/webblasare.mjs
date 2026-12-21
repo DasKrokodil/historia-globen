@@ -512,6 +512,8 @@ async function run(browser, vp) {
     // På mobil fäller Hoppa till år ner Visste du?-arket (#4203) och det fälls inte upp av sig självt. Kontrollerna som hoppar mellan år förutsätter
     // att arket står som förut, så hjälpen öppnar det med handtaget igen om det var uppe före hoppet, som en besökare som vill se året.
     const uppe = await page.evaluate(() => { const ff = document.getElementById('funfact'); return !!ff && !ff.hidden && !ff.classList.contains('ff-s-closed'); });
+    // Samma för Samtidigt-panelen (#4337): på smal skärm och liggande telefon stänger Hoppa till år panelen och korten, så att rutan inte ligger ovanpå dem.
+    const panelUppe = await page.evaluate(() => matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)').matches && document.getElementById('panel').classList.contains('open'));
     await page.click('#year-jump');
     await visible('#jump-input');
     const text = y < 1 ? `${1 - y} f.Kr.` : String(y);
@@ -519,7 +521,10 @@ async function run(browser, vp) {
     await page.press('#jump-input', 'Enter');
     // Stora år visas med språkets tusentalsavgränsare (#1085), så mellanrum räknas inte
     await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y < 1 ? 1 - y : y), { timeout: T.step });
+    // På dator fäller Hoppa till år Visste du? till fliken när Samtidigt-panelen också är öppen (tre rutor, RUTREGEL #4354): samma hjälp med fliken
+    if (uppe && vp.width > 760 && await page.evaluate(() => { const t = document.getElementById('ff-tab'); return !t.hidden && t.getClientRects().length > 0; })) await page.evaluate(() => document.getElementById('ff-tab').click());
     if (uppe && vp.width <= 760 && await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
+    if (panelUppe && !await page.evaluate(() => document.getElementById('panel').classList.contains('open'))) await page.click('#btn-panel');
   };
   // Återställer sidan till det tillstånd Samtidigt-kontrollerna utgår från (#2959): inga öppna ytor och ett år där Samtidigt-kortet har kort att visa.
   // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
@@ -538,6 +543,8 @@ async function run(browser, vp) {
     await page.waitForFunction(() => !location.hash.includes('u='), null, { timeout: T.step });
     // På mobil fäller en öppnad meny, panel eller dialog ner Visste du?-arket (#4203) och det fälls inte upp av sig självt: hjälpen öppnar det igen, som en besökare med handtaget
     await page.evaluate(() => { const ff = document.getElementById('funfact'); if (matchMedia('(max-width: 760px)').matches && ff.classList.contains('ff-s-closed')) document.getElementById('ff-handle').click(); });
+    // På dator fäller en tredje ruta (Samtidigt och Hoppa till år) eller en annan läsruta Visste du? till fliken (#4354, RUTREGEL) och det fälls inte upp av sig självt: samma som med handtaget
+    await page.evaluate(() => { const tab = document.getElementById('ff-tab'); if (!matchMedia('(max-width: 760px)').matches && !tab.hidden && tab.getClientRects().length) tab.click(); });
   };
   // Väntar tills den platta kartan står still (två bilder i rad nästan lika) och sparar den som jämförelsebild.
   const settleFlat = async () => {
@@ -10629,6 +10636,9 @@ async function run(browser, vp) {
         await tp.waitForSelector('#jump-input', { state: 'visible', timeout: T.step });
         await tp.fill('#jump-input', String(year));
         await tp.locator('#jump-pop').evaluate(form => form.requestSubmit());
+        // På smal skärm stänger Hoppa till år platskortet (en ruta åt gången, RUTREGEL #4354); platsen följs kvar och Om platsen öppnar kortet igen
+        if (narrow && await tp.isHidden('#detail')) await tp.click('#focus-facts');
+        await tp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
       };
       await jump(want.first - 300);
       await tp.waitForFunction(() => !document.querySelector('#detail [data-place-state]').hidden, null, { timeout: T.step });
@@ -26660,6 +26670,108 @@ async function run(browser, vp) {
   // Platt karta med Språk, Mer (Meny på mobil) eller Turer öppna stänger menyn och lämnar kartan kvar (förut saknades de i OVERLAY_IDS).
   // Listan med ytor läses ur registret (surfaces.list()), så en ny yta utan recept här fäller kontrollen: lägg då till hur den öppnas.
   // Visste du?-kortet, Följ-bandet och rutan Hela jorden ligger utanför registret med flit och prövas inte här.
+  // Rutor som är öppna samtidigt (#4354, beslut 2026-12-21): RUTREGEL i js/surfaces.js. Ett prov per skärmstorlek: dator 1400 px (högst 2), dator 1280 px (2, men
+  // bara en läsruta), iPad 1024 px, mobil 400 px och liggande telefon 844 × 390 (1). Provet trycker med riktiga tryck och räknar rutorna som syns: Samtidigt-
+  // panelen, Visste du?-kortet, faktarutan, menyerna, dialogerna och årshoppet. Dator och iPad körs i datorjobbet, mobil och liggande telefon i mobiljobbet.
+  const OPPNA_RUTOR = [
+    { namn: 'dator 1400 px, högst 2', bredd: 1400, hojd: 900, touch: false, max: 2, las: 2, jobb: 'dator' },
+    { namn: 'dator 1280 px, högst 2 och en läsruta', bredd: 1280, hojd: 800, touch: false, max: 2, las: 1, jobb: 'dator' },
+    { namn: 'iPad 1024 px, en ruta åt gången', bredd: 1024, hojd: 768, touch: true, max: 1, las: 1, jobb: 'dator' },
+    { namn: 'mobil 400 px, en ruta åt gången', bredd: 400, hojd: 800, touch: true, max: 1, las: 1, jobb: 'mobil' },
+    { namn: 'liggande telefon 844 × 390 px, en ruta åt gången', bredd: 844, hojd: 390, touch: true, max: 1, las: 1, jobb: 'mobil' },
+  ];
+  for (const sk of OPPNA_RUTOR) {
+    await check(`Rutor som är öppna samtidigt: ${sk.namn} (#4354, #4339)`, async () => {
+      if ((vp.width <= 760 ? 'mobil' : 'dator') !== sk.jobb) return `körs i ${sk.jobb}jobbet`;
+      const { tp, tctx, errs } = await touchPage({ width: sk.bredd, height: sk.hojd }, { hasTouch: sk.touch, isMobile: sk.touch && sk.bredd < 800 });
+      try {
+        tp.setDefaultTimeout(T.step);
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        await tp.goto(`${BASE}?lang=sv#y=1325&l=areas,events,funfacts`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+        const press = async sel => sk.touch ? tp.locator(sel).tap() : tp.locator(sel).click();
+        // Vilka av rutorna som syns just nu, med namn. Visste du? räknas bara som öppet när kortet (inte fliken eller handtaget) syns.
+        const open = () => tp.evaluate(() => {
+          const vis = el => el && !el.hidden && getComputedStyle(el).visibility !== 'hidden' && el.getClientRects().length > 0;
+          const r = [];
+          const panel = document.getElementById('panel');
+          if (panel.classList.contains('open') && vis(panel)) r.push('panel');
+          const ff = document.getElementById('funfact');
+          if (vis(ff) && !ff.classList.contains('ff-s-closed')) r.push('vd');
+          if (!document.getElementById('detail').hidden) r.push('kort');
+          for (const id of ['layer-menu', 'theme-menu', 'tour-menu', 'focus-menu', 'search-pop']) if (vis(document.getElementById(id))) r.push('meny');
+          if (document.querySelector('.top-actions.more-open')) r.push('meny');
+          for (const id of ['help', 'settings', 'about', 'feedback', 'sources-dialog']) if (vis(document.getElementById(id))) r.push('dialog');
+          if (vis(document.getElementById('jump-pop'))) r.push('jump');
+          return r;
+        });
+        let steg = '';
+        const forvanta = async (vad, exakt = null) => {
+          steg = vad;
+          await tp.waitForTimeout(250);
+          const r = await open();
+          const las = r.filter(x => ['panel', 'vd', 'kort'].includes(x)).length;
+          if (r.length > sk.max) throw new Error(`${vad}: ${r.length} rutor öppna (${r.join(', ')}), högst ${sk.max}`);
+          if (las > sk.las) throw new Error(`${vad}: ${las} läsrutor öppna (${r.join(', ')}), högst ${sk.las}`);
+          if (exakt && r.slice().sort().join() !== exakt.slice().sort().join()) throw new Error(`${vad}: öppet ${r.join(', ') || 'inget'}, väntade ${exakt.join(', ')}`);
+          return r;
+        };
+        const vdOppen = () => tp.evaluate(() => { const f = document.getElementById('funfact'); return !f.hidden && getComputedStyle(f).visibility !== 'hidden' && !f.classList.contains('ff-s-closed'); });
+        // Fliken (dator, iPad) eller handtaget (mobil) öppnar kortet; står det redan öppet (dator 1400 px vid start) görs inget
+        const tabOrHandle = async () => {
+          await tp.waitForFunction(() => ['ff-tab', 'ff-handle', 'funfact'].some(id => { const e = document.getElementById(id); return e && !e.hidden && e.getClientRects().length > 0; }));
+          if (await vdOppen()) return;
+          await press(await tp.isVisible('#ff-tab') ? '#ff-tab' : '#ff-handle');
+        };
+        const bredLas = sk.max === 2 && sk.las === 2; // dator 1400: panel och Visste du? får ligga bredvid varandra
+        // (1) Visste du? först, sedan Samtidigt
+        await tabOrHandle();
+        await forvanta('Visste du? öppnas', ['vd']);
+        await press('#btn-panel');
+        await tp.waitForSelector('#panel.open', { state: 'visible' });
+        await forvanta('Samtidigt öppnas efter Visste du?', bredLas ? ['panel', 'vd'] : ['panel']);
+        // (2) fliken eller handtaget öppnar Visste du? igen: den som öppnas sist vinner (stänger Samtidigt där skärmen inte rymmer båda)
+        if (!bredLas) {
+          await tabOrHandle();
+          await forvanta('Visste du? efter Samtidigt', ['vd']);
+          await press('#btn-panel');
+          await tp.waitForSelector('#panel.open', { state: 'visible' });
+          await forvanta('Samtidigt igen', ['panel']);
+        }
+        // (3) Hoppa till år räknas som en ruta: Visste du? viker sig på bred skärm, på smal stänger den Samtidigt
+        await press('#year-jump');
+        await tp.waitForSelector('#jump-pop:not([hidden])');
+        await forvanta('Hoppa till år', bredLas ? ['panel', 'jump'] : sk.max === 2 ? ['panel', 'jump'] : ['jump']);
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector('#jump-pop', { state: 'hidden' });
+        // (4) en meny och en dialog stänger läsrutorna till höger
+        await oppnaMenyval(tp, '#btn-help');
+        await forvanta('Meny öppnas');
+        await tp.locator('#btn-help').evaluate(el => el.click());
+        await tp.waitForSelector('#help:not([hidden])');
+        await forvanta('Hjälp öppnas');
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector('#help', { state: 'hidden' });
+        await forvanta('Hjälp stängs');
+        // (5) #4339, S-07: ett öppet kort och sedan Samtidigt: panelen syns direkt och kortet stängs (också på bred skärm)
+        if (!(await open()).includes('panel')) { await press('#btn-panel'); await tp.waitForSelector('#panel.open', { state: 'visible' }); }
+        await tp.locator('#event-list .event-btn').first().evaluate(el => el.click());
+        await tp.waitForSelector('#detail:not([hidden])');
+        await forvanta('Händelsekortet öppnas ur listan');
+        if (await tp.evaluate(() => document.getElementById('panel').classList.contains('open'))) await tp.evaluate(() => document.getElementById('btn-panel').click()); // bred skärm: listan låg kvar dold under kortet, knappen stänger den
+        await tp.waitForFunction(() => !document.getElementById('panel').classList.contains('open'));
+        await tp.evaluate(() => document.getElementById('btn-panel').click());
+        await tp.waitForSelector('#panel.open', { state: 'visible' });
+        await forvanta('Samtidigt med kort öppet', ['panel', ...(bredLas && (await open()).includes('vd') ? ['vd'] : [])]);
+        if (await tp.evaluate(() => !document.getElementById('detail').hidden)) throw new Error('Samtidigt med kort öppet: kortet stängdes inte');
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${steg}: horisontell scroll`);
+        if (errs.length) throw new Error(errs[0]);
+        await vantaAnimationer(tp);
+      } finally { await stangSida(tctx); }
+    });
+  }
+
   await check('stängregler: varje anmäld yta har synligt kryss eller stängknapp, Escape stänger och inget täcker ett kryss, på dator, iPad och mobil (#3495)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280, 810 och 400 px)';
     const marker = '  // Tillståndet i adressen (#501) och knappen Dela (#64).';
