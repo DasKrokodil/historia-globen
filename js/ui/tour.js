@@ -1010,9 +1010,8 @@ export class TourPlayer {
     this.text.replaceChildren(...nodes);
   }
 
-  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). */
+  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). Samma text i tur och lektion (#4364); i en lektion ligger kortet bakom knappen (#4180). */
   readLabel(step) {
-    if (this.app.lesson?.active) return ui(step.place ? 'lesson.showPlace' : 'lesson.showEvent'); // i en lektion är kortet bakom knappen (#4180)
     return t(this.labels[step.place ? 'readPlace' : 'read']);
   }
 

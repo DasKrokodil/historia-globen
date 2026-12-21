@@ -3061,7 +3061,7 @@ async function run(browser, vp) {
       await tp.goto(`${BASE}?ny=mf2#t=andra-varldskriget&m=lektion&s=stalingrad`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
-      await tp.getByRole('button', { name: /Visa händelsen/ }).first().tap({ timeout: T.step });
+      await tp.getByRole('button', { name: /Läs om händelsen/ }).first().tap({ timeout: T.step });
       await tp.waitForSelector('#detail:not([hidden])', { state: 'visible', timeout: T.step });
       if (await tp.evaluate(() => document.getElementById('detail').dataset.sheet === 'half')) {
         await tp.focus('#detail-handle');
@@ -3076,7 +3076,7 @@ async function run(browser, vp) {
       await tp.goto(`${BASE}?ny=mf4#t=andra-varldskriget&m=lektion&r=lararen&s=stalingrad`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
-      await tp.getByRole('button', { name: /Visa händelsen/ }).first().tap({ timeout: T.step });
+      await tp.getByRole('button', { name: /Läs om händelsen/ }).first().tap({ timeout: T.step });
       await tp.waitForSelector('#detail:not([hidden])', { state: 'visible', timeout: T.step });
       if (await tp.evaluate(() => document.getElementById('detail').dataset.sheet === 'half')) {
         await tp.focus('#detail-handle');
@@ -3103,7 +3103,7 @@ async function run(browser, vp) {
       // Fråga: stegets "Att fundera på" syns på kortet
       if (!(await tp.isVisible('#tour-question'))) throw new Error('stegets fråga saknas på kortet');
       // Underlag: Läs om händelsen öppnar faktarutan ovanpå kortet, med Stäng nåbar
-      await tp.getByRole('button', { name: /Visa händelsen/ }).first().tap({ timeout: T.step });
+      await tp.getByRole('button', { name: /Läs om händelsen/ }).first().tap({ timeout: T.step });
       await tp.waitForSelector('#detail:not([hidden])', { state: 'visible', timeout: T.step });
       const note = await tp.evaluate(() => document.querySelector('#detail')?.textContent ?? '');
       if (note.trim().length < 80) throw new Error('underlaget i faktarutan är tomt');
@@ -6393,7 +6393,7 @@ async function run(browser, vp) {
     return `${notes.join(' och ')}: Kom igång, Hjälp, Källor, Dagens citat, För lärare, Inställningar, Dela, Lämna förslag och Stöd rullas fram och trycks med touch`;
   });
 
-  // #4180 (S-17): i lektionsläget syns bara stegkortet. Händelsekortet öppnas inte av sig självt utan ligger bakom knappen Visa händelsen
+  // #4180 (S-17): i lektionsläget syns bara stegkortet. Händelsekortet öppnas inte av sig självt utan ligger bakom knappen Läs om händelsen
   // i stegkortet, nästa steg stänger det igen, och etiketterna på det som bara ligger nära i tid visas inte. Som förut utanför lektionen.
   await check('lektionsläget visar bara stegkortet och händelsekortet ligger bakom en knapp (#4180)', async () => {
     const lp = await context.newPage();
@@ -6417,9 +6417,9 @@ async function run(browser, vp) {
         await lp.waitForTimeout(600);
         const at = `${width} px`;
         if (await visible('#detail')) throw new Error(`${at}: händelsekortet öppnades av sig självt i lektionen`);
-        if (!(await visible('#tour-read'))) throw new Error(`${at}: knappen Visa händelsen saknas i stegkortet`);
+        if (!(await visible('#tour-read'))) throw new Error(`${at}: knappen Läs om händelsen saknas i stegkortet`);
         const label = (await lp.textContent('#tour-read')).trim();
-        if (label !== 'Visa händelsen') throw new Error(`${at}: knappen heter "${label}"`);
+        if (label !== 'Läs om händelsen') throw new Error(`${at}: knappen heter "${label}"`);
         // Inga etiketter på händelser som bara ligger nära i tid
         const near = await nearLabels();
         if (near.length) throw new Error(`${at}: etiketter som är nära i tid visas i lektionen: ${near.join(' | ')}`);
@@ -6438,7 +6438,7 @@ async function run(browser, vp) {
       await lp.goto(`${BASE}?ny=4180t#t=forsta-varldskriget&s=sarajevo`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
-      if ((await lp.textContent('#tour-read')).trim() === 'Visa händelsen') throw new Error('en vanlig tur har lektionens knapptext');
+      if ((await lp.textContent('#tour-read')).trim() !== 'Läs om händelsen') throw new Error('en vanlig tur har inte samma knapptext som lektionen (#4364)');
       await lp.waitForFunction(() => document.querySelectorAll('.glabel-near').length > 0, null, { timeout: T.step }).catch(() => {});
       if (!(await nearLabels()).length) throw new Error('en vanlig tur visar inga nära-etiketter 1914, så lektionsprovet ovan skiljer inget');
       // Lämnar man lektionen går allt tillbaka
@@ -6609,6 +6609,46 @@ async function run(browser, vp) {
       if (!/v=duk/.test(await hash())) throw new Error(`duken står inte i adressen: ${await hash()}`);
       if (!/^Steg 1 av \d+$/.test(await count())) throw new Error(`räknaren säger "${await count()}"`);
       notes.push(`1 920 px: årtal ${m.yearPx} px, text ${m.textPx} px`);
+      // 1b. Paret och tangenttipsen (#4364, T-30): Visa på duken och Tillbaka till lektionen bildar ett par, och de två tangenttipsen går att läsa på en
+      // projektor: minst 16 px beräknat och kontrast minst 4,5:1 (textfärgen mot botten av raden, tangentens text mot tangentens bakgrund)
+      const measureTips = () => lp.evaluate(() => {
+        const rgb = c => { const x = c.match(/[\d.]+/g).map(Number); return x.slice(0, 3); };
+        const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+        const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + .05) / (lo + .05); };
+        const night = rgb(getComputedStyle(document.documentElement).getPropertyValue('--night').trim().replace(/^#(..)(..)(..)$/, (_, r, g, b) => `rgb(${parseInt(r, 16)},${parseInt(g, 16)},${parseInt(b, 16)})`));
+        const tips = [...document.querySelectorAll('.duk-keys .duk-tip')];
+        return {
+          plain: document.getElementById('duk-plain').textContent.trim(), start: document.getElementById('lesson-duk').textContent.trim(),
+          oldKeys: !!document.querySelector('[data-i18n="duk.keys"]'),
+          tips: tips.map(tip => {
+            const kbd = tip.querySelector('kbd'), txt = [...tip.children].find(c => c !== kbd), cs = getComputedStyle(txt), ks = getComputedStyle(kbd);
+            return {
+              keys: kbd.textContent.trim(), text: txt.textContent.trim(), shown: tip.getClientRects().length > 0,
+              textPx: parseFloat(cs.fontSize), kbdPx: parseFloat(ks.fontSize),
+              textContrast: ratio(rgb(cs.color), night), kbdContrast: ratio(rgb(ks.color), rgb(ks.backgroundColor)),
+              bottom: tip.getBoundingClientRect().bottom,
+            };
+          }),
+          vh: innerHeight, hscroll: document.scrollingElement.scrollWidth > innerWidth + 1,
+        };
+      });
+      const checkTips = async at => {
+        const k = await measureTips();
+        if (k.plain !== 'Tillbaka till lektionen' || k.start !== 'Visa på duken') throw new Error(`${at}: paret heter "${k.start}" och "${k.plain}" i stället för Visa på duken och Tillbaka till lektionen`);
+        if (k.oldKeys) throw new Error(`${at}: den gamla fotraden duk.keys finns kvar`);
+        if (k.tips.length !== 2) throw new Error(`${at}: ${k.tips.length} tangenttips i stället för två`);
+        for (const x of k.tips) {
+          if (!x.shown) throw new Error(`${at}: tangenttipset "${x.keys}" syns inte`);
+          if (x.textPx < 16 || x.kbdPx < 16) throw new Error(`${at}: tangenttipset "${x.keys}" är ${x.textPx}/${x.kbdPx} px (minst 16)`);
+          if (x.textContrast < 4.5 || x.kbdContrast < 4.5) throw new Error(`${at}: tangenttipset "${x.keys}" har kontrast ${x.textContrast.toFixed(2)}/${x.kbdContrast.toFixed(2)} (minst 4,5)`);
+          if (x.bottom > k.vh + 1) throw new Error(`${at}: tangenttipset "${x.keys}" ligger utanför skärmen`);
+        }
+        if (!/PageDown/.test(k.tips[0].keys) || k.tips[1].keys !== 'Esc') throw new Error(`${at}: tipsen är "${k.tips[0].keys}" och "${k.tips[1].keys}"`);
+        if (k.hscroll) throw new Error(`${at}: horisontell scroll`);
+        return k;
+      };
+      const k1920 = await checkTips('1 920 px');
+      notes.push(`tangenttips ${k1920.tips[0].textPx} px, kontrast ${Math.min(...k1920.tips.map(x => Math.min(x.textContrast, x.kbdContrast))).toFixed(1)}:1`);
       // 2. Klickerns tangenter: PageDown går framåt (Berätta, sedan Samtal när steget har en fråga), PageUp tillbaka
       for (let i = 0; i < talkMoment; i++) await lp.keyboard.press('PageDown');
       await lp.waitForSelector('#duk-talk', { state: 'visible', timeout: T.step });
@@ -6631,7 +6671,7 @@ async function run(browser, vp) {
       await lp.keyboard.press('ArrowRight'); // nästa steg
       await lp.waitForFunction(() => document.getElementById('app').dataset.dukPhase === 'beratta', null, { timeout: T.step });
       notes.push('Samtal med fråga och svar ur data');
-      // 3. Esc frågar först (#4209) och Stanna kvar behåller duken; Vanlig lektionsvy ger bandet och Visa på duken ger duken
+      // 3. Esc frågar först (#4209) och Stanna kvar behåller duken; Tillbaka till lektionen ger bandet och Visa på duken ger duken
       await lp.keyboard.press('Escape');
       await lp.waitForSelector('#lesson-confirm', { state: 'visible', timeout: T.step });
       if (!(await lp.evaluate(() => document.getElementById('app').classList.contains('lesson')))) throw new Error('Esc lämnade lektionen utan att fråga');
@@ -6641,7 +6681,7 @@ async function run(browser, vp) {
       await lp.click('#duk-plain');
       await lp.waitForSelector('#lesson-band', { state: 'visible', timeout: T.step });
       await lp.waitForFunction(() => !/v=duk/.test(location.hash), null, { timeout: T.step }).catch(() => {}); // adressen skrivs i takt med sidan (js/controllers/address.js)
-      if (await vis('#duk-bar') || /v=duk/.test(await hash())) throw new Error(`Vanlig lektionsvy lämnade duken kvar: ${await hash()}`);
+      if (await vis('#duk-bar') || /v=duk/.test(await hash())) throw new Error(`Tillbaka till lektionen lämnade duken kvar: ${await hash()}`);
       await lp.click('#lesson-duk');
       await lp.waitForFunction(() => /v=duk/.test(location.hash), null, { timeout: T.step });
       await lp.waitForSelector('#duk-bar', { state: 'visible', timeout: T.step });
@@ -6657,7 +6697,7 @@ async function run(browser, vp) {
       if ((await lp.textContent('#duk-talk-text')).trim() !== sv(lesson.lesson.exitTicket)) throw new Error('den avslutande frågan är inte lektionens exitTicket');
       await lp.click('#duk-next');
       await lp.waitForFunction(() => !document.getElementById('app').classList.contains('duk'), null, { timeout: T.step });
-      notes.push('Esc frågar, Vanlig lektionsvy och Klar');
+      notes.push('Esc frågar, Tillbaka till lektionen och Klar');
       // 5. Eleven (utan r=lararen): ingen QR-knapp, och Lämna lektionen frågar
       await open(1280, 720, '');
       if (await vis('#duk-qr')) throw new Error('eleven har QR-knappen');
@@ -6676,6 +6716,9 @@ async function run(browser, vp) {
         if (r.barBottom > r.vh + 1 || r.cardBottom > r.barTop + 1) throw new Error(`${w} px: raden längst ned eller kortet ryms inte ${JSON.stringify(r)}`);
         if (r.cardTop < r.yearBottom - 2) throw new Error(`${w} px: kortet täcker årtalet ${JSON.stringify(r)}`);
         notes.push(`${w} px ryms`);
+        // Tangenttipsen (#4364): på 1 280 px minst 16 px och kontrast 4,5:1; på mobil (ingen tangentbord) är raden dold
+        if (w >= 760) { const k = await checkTips(`${w} px`); notes.push(`tips ${k.tips[0].textPx} px`); }
+        else if (await vis('.duk-keys')) throw new Error('tangenttipsen visas på mobil, där det inte finns något tangentbord');
       }
       if (errs.length) throw new Error(`fel i konsolen: ${errs[0]}`);
       return notes.join('; ');
@@ -13727,7 +13770,7 @@ async function run(browser, vp) {
   const stepIs = (pg, n) => pg.waitForFunction(x => new RegExp(`^Steg ${x} av 3$`).test(document.getElementById('tour-progress').textContent.trim()), n, { timeout: T.step });
   /** Platsens kort i ett steg: öppet (i smal skärm efter Läs om platsen), med rätt etikett, utan Avsluta platsen och utan Visa i Platt karta. */
   const placeCardInStep = async (pg, what, firstTime = false, lesson = false) => {
-    if (narrowVp || lesson) { // i lektionsläget ligger kortet bakom knappen Visa platsen i alla bredder (#4180)
+    if (narrowVp || lesson) { // i lektionsläget ligger kortet bakom knappen Läs om platsen i alla bredder (#4180)
       // Arket skulle täcka turkortet (och i en lektion visas bara stegkortet): som för en händelse öppnas kortet med knappen
       if (!(await pg.isHidden('#detail'))) throw new Error(`${what}: kortet öppnades av sig självt i ${lesson ? 'lektionen' : 'smal skärm'}`);
       await pg.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
@@ -13739,7 +13782,7 @@ async function run(browser, vp) {
     // Kortet tar inte tangentbordsfokus (Nästa ska behålla det), och skärmläsaren hör "Plats: Grönland", inte "Om händelsen"
     if (narrowVp || lesson ? false : await pg.evaluate(() => document.getElementById('detail').contains(document.activeElement))) throw new Error(`${what}: kortet tog tangentbordsfokus`);
     if (firstTime) await pg.waitForFunction(() => /Plats: Grönland/.test(document.getElementById('screen-reader-status').textContent), null, { timeout: T.step });
-    if (!(lesson ? /Visa platsen/ : /Läs om platsen/).test(await pg.textContent('#tour-read'))) throw new Error(`${what}: knappen heter inte ${lesson ? 'Visa platsen' : 'Läs om platsen'}: ${await pg.textContent('#tour-read')}`);
+    if (!/Läs om platsen/.test(await pg.textContent('#tour-read'))) throw new Error(`${what}: knappen heter inte Läs om platsen (samma i tur och lektion, #4364): ${await pg.textContent('#tour-read')}`);
     if (!/^Plats$/.test((await pg.textContent('#detail .story-label')).trim())) throw new Error(`${what}: kortets etikett är inte Plats`);
     if (await pg.locator('#detail [data-end-theme]').count()) throw new Error(`${what}: kortet har Avsluta platsen utan att något Fokus pågår`);
     if (await pg.locator('#detail .place-flat').count()) throw new Error(`${what}: kortet har Visa i Platt karta, men turen styr kameran`);
@@ -22753,7 +22796,7 @@ async function run(browser, vp) {
       await dp.goto(`${BASE}?ny=8#t=andra-varldskriget&m=lektion&s=storbritannien`);
       await dp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await dp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
-      await dp.getByRole('button', { name: /Visa händelsen/ }).first().click({ timeout: T.step }); // i en lektion ligger kortet bakom Visa händelsen (#4180)
+      await dp.getByRole('button', { name: /Läs om händelsen/ }).first().click({ timeout: T.step }); // i en lektion ligger kortet bakom Läs om händelsen (#4180)
       await dp.waitForSelector('#detail:not([hidden])', { state: 'visible', timeout: T.step });
       const hit = await dp.evaluate(() => {
         const close = document.querySelector('#detail .detail-close');
@@ -22775,7 +22818,7 @@ async function run(browser, vp) {
     } finally {
       await dp.close();
     }
-    return 'Visa händelsen: Stäng och handtag nås, och Stäng ger tillbaka turkortet';
+    return 'Läs om händelsen: Stäng och handtag nås, och Stäng ger tillbaka turkortet';
   });
   // #889: lektionerna märks i Turer-menyn och startas som lektion med en knapp; vanliga turer får ingen sådan knapp
   await check('Turer-menyn märker lektionerna och startar dem som lektion (#889)', async () => {
@@ -27211,7 +27254,7 @@ async function run(browser, vp) {
         }
         await yAw.goto(`${BASE}?ny=1316#t=vikingatiden-och-varlden&m=lektion&r=lararen`);
         await yp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await yp.getByRole('button', { name: /Visa händelsen/ }).first().click({ timeout: T.step }); // kortet ligger bakom knappen i lektionen (#4180)
+        await yp.getByRole('button', { name: /Läs om händelsen/ }).first().click({ timeout: T.step }); // kortet ligger bakom knappen i lektionen (#4180)
         await yp.waitForSelector('#detail .detail-myth', { timeout: T.load });
         const truth = (await yp.textContent('#detail .detail-myth .myth-truth')).replace(/\s+/g, ' ');
         if (!/Gjermundbu/.test(truth) || /rituella/.test(truth)) throw new Error(`missuppfattningen i lektionen visar inte den enklare texten: ${truth.slice(0, 120)}`);
