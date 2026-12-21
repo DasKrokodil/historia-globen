@@ -26612,7 +26612,7 @@ async function run(browser, vp) {
     { namn: 'liggande telefon 844 × 390 px, en ruta åt gången', bredd: 844, hojd: 390, touch: true, max: 1, las: 1, jobb: 'mobil' },
   ];
   for (const sk of OPPNA_RUTOR) {
-    await check(`Rutor som är öppna samtidigt: ${sk.namn} (#4354)`, async () => {
+    await check(`Rutor som är öppna samtidigt: ${sk.namn} (#4354, #4339)`, async () => {
       if ((vp.width <= 760 ? 'mobil' : 'dator') !== sk.jobb) return `körs i ${sk.jobb}jobbet`;
       const { tp, tctx, errs } = await touchPage({ width: sk.bredd, height: sk.hojd }, { hasTouch: sk.touch, isMobile: sk.touch && sk.bredd < 800 });
       try {
@@ -26685,7 +26685,7 @@ async function run(browser, vp) {
         await tp.keyboard.press('Escape');
         await tp.waitForSelector('#help', { state: 'hidden' });
         await forvanta('Hjälp stängs');
-        // (5) S-07: ett öppet kort och sedan Samtidigt: panelen syns direkt och kortet stängs (också på bred skärm)
+        // (5) #4339, S-07: ett öppet kort och sedan Samtidigt: panelen syns direkt och kortet stängs (också på bred skärm)
         if (!(await open()).includes('panel')) { await press('#btn-panel'); await tp.waitForSelector('#panel.open', { state: 'visible' }); }
         await tp.locator('#event-list .event-btn').first().evaluate(el => el.click());
         await tp.waitForSelector('#detail:not([hidden])');
