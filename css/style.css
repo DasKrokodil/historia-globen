@@ -264,6 +264,12 @@ body {
   letter-spacing: .01em;
   color: var(--parchment); /* #4207 (GD-05): namnet är det som ska fastna, inte dämpat */
 }
+/* Märket (#4357, I-01): vindrosen ur img/favicon.svg (samma fil som flikens ikon), cirka 28 px (1,27 em av 22 px, så att det följer --ui-scale). Negativ marginal så att sidhuvudet inte blir högre än med bara texten.
+   Mobil: märket ligger i .brand, som döljs där (rad ~3717), så det utelämnas på mobil utan att toppraden rörs. Färgerna är bildens egna, inte bakgrund, och print-color-adjust gör att de skrivs ut. */
+.brand { display: flex; align-items: center; gap: .4em; }
+.brand-mark { flex: none; width: 1.27em; height: 1.27em; margin: -.1em 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.about-card .help-title { display: flex; align-items: center; gap: 10px; }
+.about-mark { width: 32px; height: 32px; margin: 0; }
 .brand-tag { display: none; margin: 1px 0 0; font-family: var(--f-body, inherit); font-size: var(--brand-tag-size); line-height: 1.3; color: var(--parchment); } /* #4182 (S-22): bara på stor och hög skärm, aldrig på mobil, iPad eller låg skärm */
 @media (min-width: 1101px) and (min-height: 700px) {
   .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .masthead .brand-tag { display: block; }

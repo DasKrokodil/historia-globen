@@ -156,7 +156,8 @@
   </section>
 
   <header class="masthead">
-    <h1 class="brand">Historia-globen</h1>
+    <!-- Märket (#4357, I-01): vindrosen ur img/favicon.svg, samma fil som flikens ikon; dekoration, så alt är tomt och aria-hidden. Döljs med .brand på mobil. -->
+    <h1 class="brand"><img class="brand-mark" src="img/favicon.svg" alt="" aria-hidden="true" width="28" height="28" decoding="async">Historia-globen</h1>
     <!-- Vad sidan är (#4182, S-22): en rad under titeln, bara på stor, hög skärm; döljs på mobil och iPad så att globen inte tappar plats -->
     <p class="brand-tag" data-i18n="brand.tagline">Dra i tiden och se vad som hände samtidigt i världen.</p>
     <div class="year-readout">
@@ -401,7 +402,7 @@
   <!-- Om projektet (#3414): samma kort som Hjälp (js/ui/help.js). Texterna är de som redan finns i Om källorna (sources.about, sources.urval.*); inga personuppgifter. -->
   <aside id="about" class="help-card about-card" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
     <div class="help-head">
-      <h2 id="about-title" class="help-title" data-i18n="about.title">Om projektet</h2>
+      <h2 id="about-title" class="help-title"><img class="brand-mark about-mark" src="img/favicon.svg" alt="" aria-hidden="true" width="28" height="28" decoding="async"><span data-i18n="about.title">Om projektet</span></h2>
       <button id="about-close" class="panel-x" type="button" aria-label="Stäng Om projektet" data-i18n-aria-label="about.close">×</button>
     </div>
     <p class="teacher-intro" data-i18n="sources.urval.p1">Globen visar ett urval, inte allt som har hänt. Urvalet görs av en person som har skapat sidan som ett hobbyprojekt, utan redaktion.</p>
