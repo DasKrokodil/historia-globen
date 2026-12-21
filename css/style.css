@@ -1532,6 +1532,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 /* Turkortets Nästa är den enda framåtknappen och Avsluta finns där (#999): pausraden visar bara var i turen man är */
 .app.touring #pause-go { display: none !important; }
 .timebar .time-locked, .timebar .time-locked:hover { opacity: .35; cursor: default; }
+.timebar .track.time-locked, .timebar .track.time-locked:hover { opacity: 1; } /* #4205 (TG-03): årsskalan dimmas inte i tur och lektion; årtalen under den får full kontrast (1,9:1 blev cirka 6,6:1). Bara knapparna ovanför är tonade */
 #year-jump.time-locked, #year-jump.time-locked:hover { cursor: default; } /* tidslåset (#1322): i tur och, för stegknapparna, i lektion */
 /* ---------- lektionsläget (#795) ----------
    Bandet överst och menyerna som läraren inte vill att eleverna ska nå. Turens egna knappar står kvar;
