@@ -249,7 +249,8 @@ body {
 }
 .year-readout { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; }
 .year-big {
-  font-family: var(--f-display);
+  font-family: var(--f-mono); /* #4211: 1 kan läsas som I i IM Fell English; bara siffrorna i det stora årtalet */
+  font-weight: 400;
   font-size: clamp(44px, 7vw, 76px);
   line-height: 1;
   color: var(--parchment);
