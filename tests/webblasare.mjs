@@ -512,6 +512,8 @@ async function run(browser, vp) {
     // På mobil fäller Hoppa till år ner Visste du?-arket (#4203) och det fälls inte upp av sig självt. Kontrollerna som hoppar mellan år förutsätter
     // att arket står som förut, så hjälpen öppnar det med handtaget igen om det var uppe före hoppet, som en besökare som vill se året.
     const uppe = await page.evaluate(() => { const ff = document.getElementById('funfact'); return !!ff && !ff.hidden && !ff.classList.contains('ff-s-closed'); });
+    // Samma för Samtidigt-panelen (#4337): på smal skärm och liggande telefon stänger Hoppa till år panelen och korten, så att rutan inte ligger ovanpå dem.
+    const panelUppe = await page.evaluate(() => matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)').matches && document.getElementById('panel').classList.contains('open'));
     await page.click('#year-jump');
     await visible('#jump-input');
     const text = y < 1 ? `${1 - y} f.Kr.` : String(y);
@@ -519,7 +521,10 @@ async function run(browser, vp) {
     await page.press('#jump-input', 'Enter');
     // Stora år visas med språkets tusentalsavgränsare (#1085), så mellanrum räknas inte
     await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y < 1 ? 1 - y : y), { timeout: T.step });
+    // På dator fäller Hoppa till år Visste du? till fliken när Samtidigt-panelen också är öppen (tre rutor, RUTREGEL #4354): samma hjälp med fliken
+    if (uppe && vp.width > 760 && await page.evaluate(() => { const t = document.getElementById('ff-tab'); return !t.hidden && t.getClientRects().length > 0; })) await page.evaluate(() => document.getElementById('ff-tab').click());
     if (uppe && vp.width <= 760 && await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
+    if (panelUppe && !await page.evaluate(() => document.getElementById('panel').classList.contains('open'))) await page.click('#btn-panel');
   };
   // Återställer sidan till det tillstånd Samtidigt-kontrollerna utgår från (#2959): inga öppna ytor och ett år där Samtidigt-kortet har kort att visa.
   // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
