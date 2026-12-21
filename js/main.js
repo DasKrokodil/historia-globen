@@ -27,6 +27,7 @@ import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
 import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
+import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
 import { ContentWarning } from './ui/content-warning.js';
@@ -91,6 +92,8 @@ function warCards(events) {
       review: RANK[Math.min(...evs.map(e => Math.max(0, RANK.indexOf(e.review))))],
       // Texten på valt språk (#1240); språkbyte laddar om sidan, så den byggs en gång
       text: { sv: ui('ff.warStarts', { war: t(war.title), year: formatYear(war.start) }) },
+      // Ett senare år än starten (#4266): "bröt ut 1967" på 1969 ska inte låta som om det hände nu
+      textLater: { sv: ui('ff.warStartedEarlier', { war: t(war.title), year: formatYear(war.start) }) },
     }];
   });
 }
@@ -243,7 +246,7 @@ async function start() {
   ff.setSurpriseRange(() => timeline.focus);
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
+    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755) och Samtidigt följer året (#4267); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
@@ -1065,6 +1068,8 @@ async function start() {
     store, snapshot: () => app.modeSnapshot(),
     openSources: ids => sources.open(() => ids, 'tour'), // "det här steget i turen" (#1860)
     fallbackFocus: () => $('track'),
+    refresh: () => app.refresh(), // Tillbaka till året före turen (#4208)
+    get address() { return app.address; },
   });
   app.tour = tour;
   // Lägeskontraktet (#893): så avslutas varje läge när ett annat läge som avslutar det börjar (MODE_RULES i js/state.js)
@@ -1104,6 +1109,8 @@ async function start() {
   surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
+  // Glöm mina inställningar (#4244): bekräftelsen är en egen yta, så att Escape avbryter den före Inställningar
+  new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att

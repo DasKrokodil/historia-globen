@@ -1,4 +1,4 @@
-// Förvarning före känsligt innehåll (#4183, beslut 7 i granskningen 2026-12-20): en liten dialog med Fortsätt och Tillbaka som visas
+// Förvarning före känsligt innehåll (#4183, beslut 7 i granskningen 2026-12-20): en liten dialog med Fortsätt och Välj en annan tur (Välj ett annat tema för ett tema) som visas
 // innan en tur eller ett tema som har fältet contentWarning börjar. Fältet är en nyckel (till exempel "forintelsen") och texten står i
 // data/ui/<språk>.json som warning.<nyckel>; ingen kod känner till ett enskilt tur- eller tema-id, så samma mekanism kan återanvändas.
 //
@@ -45,12 +45,13 @@ export class ContentWarning {
 
   /**
    * Visar förvarningen. onContinue körs när besökaren väljer Fortsätt (och förvarningen räknas som sedd), onBack när besökaren väljer
-   * Tillbaka, trycker Escape eller utanför, eller en annan dialog tar över. opener är knappen som fokus går tillbaka till.
+   * Tillbaka, trycker Escape eller utanför, eller en annan dialog tar över. opener är knappen som fokus går tillbaka till. kind: 'tour' (standard) eller 'theme', som väljer knappens text.
    */
-  ask(key, { opener = null, onContinue = () => {}, onBack = () => {} } = {}) {
+  ask(key, { kind = 'tour', opener = null, onContinue = () => {}, onBack = () => {} } = {}) {
     if (this.pending) this.dismiss(false);
     this.pending = { key, opener, onContinue, onBack };
     this.text.textContent = ui(`warning.${key}`);
+    this.back.textContent = ui(kind === 'theme' ? 'warning.backTheme' : 'warning.back'); // Välj en annan tur / Välj ett annat tema (#4208, ID-11)
     this.root.hidden = false;
     this.back.focus({ preventScroll: true }); // Tillbaka är det trygga valet och får fokus först
   }

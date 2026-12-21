@@ -75,3 +75,51 @@ export function funfactTiming(funfact, byId) {
   const rel = funfact.relation ?? null;
   return { relation: rel, years: rel === 'near' ? roundGap(spread(events), approx) : null, approx };
 }
+
+// ---------- Dubbelspåret i Visste du?-kortet (#4222) ----------
+// Allt nedan räknas ur händelsernas start och slut med reglerna ovan. Inga årtal står i koden, och inga texter: kortet skriver orden.
+
+/** Händelsens spann i astronomiska år; en händelse utan slut är ett enda år. */
+export const spanOf = e => ({ start: e.start, end: Number.isFinite(e.end) ? e.end : e.start });
+
+/** Åren där alla händelserna pågår samtidigt ({ start, end }), eller null när de inte har något gemensamt år. */
+export function overlapOf(events) {
+  if (!events?.length) return null;
+  const spans = events.map(spanOf);
+  const start = Math.max(...spans.map(s => s.start)), end = Math.min(...spans.map(s => s.end));
+  return start <= end ? { start, end } : null;
+}
+
+/** Ska bågen mellan två platser lysa vid det valda året? Bara när båda händelserna pågår då (samma regel som "samtidigt"). */
+export function arcLit(a, b, year) {
+  const ov = overlapOf([a, b]);
+  return Number.isFinite(year) && !!ov && ov.start <= year && year <= ov.end;
+}
+
+/**
+ * Den stora siffran: { years, approx } för fun facts som är "nära i tid" eller "tidsavstånd" (avståndet i år, rundat och med
+ * approx när något årtal är ungefärligt, så att kortet skriver "cirka"), annars null. För "samtidigt" finns ingen siffra:
+ * ett gemensamt år säger ingenting om hur mycket, och spåret visar överlappet.
+ */
+export function gapFigure(funfact, byId) {
+  const events = (funfact.events ?? []).map(id => byId[id]).filter(Boolean);
+  if (events.length < 2 || (funfact.relation !== 'near' && funfact.relation !== 'apart')) return null;
+  const approx = events.some(isApprox);
+  return { years: roundGap(spread(events), approx), approx };
+}
+
+/**
+ * Spårets mått i procent av bredden: skalan går från första start till sista slut, med lite luft, och beror inte på det visade
+ * året (spåret ska stå still medan året ändras). Ger { lo, hi, bars: [{ left, width }], overlap: { left, width } | null, now }
+ * där now är året på skalan (0-100, hålls inom kanten).
+ */
+export function rulerLayout(events, year) {
+  const spans = events.map(spanOf);
+  let lo = Math.min(...spans.map(s => s.start)), hi = Math.max(...spans.map(s => s.end));
+  const pad = Math.max(1, Math.round((hi - lo) * 0.06));
+  lo -= pad; hi += pad;
+  const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+  const bar = s => ({ left: pct(s.start), width: Math.max(0, pct(s.end) - pct(s.start)) });
+  const ov = overlapOf(events);
+  return { lo, hi, bars: spans.map(bar), overlap: ov ? bar(ov) : null, now: Number.isFinite(year) ? pct(year) : null };
+}
