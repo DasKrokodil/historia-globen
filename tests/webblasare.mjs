@@ -4117,7 +4117,9 @@ async function run(browser, vp) {
         const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
         return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
       });
-      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
+      // Kortets bakgrund är en color-mix (#4213), och Chrome ger då "color(srgb 0.93 0.87 0.76 / 0.99)" med färgerna 0–1, inte rgb() med 0–255 (#4274):
+      // lästes de som 0–255 blev kortet nästan svart och kontrasten 1,36:1 trots att knappen ser likadan ut för besökaren. Därför skalas color() upp.
+      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map((v, i) => Number(v) * (/^color\(/.test(str) && i < 3 ? 255 : 1));
       const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
       const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
       const c = kontrast(skrift, botten);
@@ -19561,6 +19563,57 @@ async function run(browser, vp) {
     } finally { await pp.close(); }
   });
 
+  // Visste du?-kortet på en projektor (1280 × 720, #4268): texten får inte klippas utan ledtråd. Rymmer inte kortet allt rullar det, en skugga
+  // längst ned (klassen ff-scrolls) visar att mer finns, och när man har rullat till slutet syns sista raden hel inom kortet.
+  await check('Visste du?-kortet på 1280 × 720: rullar med synlig ledtråd och hela texten går att nå (#4268)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      await pp.setViewportSize({ width: 1280, height: 720 });
+      await pp.goto(`${BASE}?lang=sv#y=1492`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('#ff-text', { state: 'attached', timeout: T.load });
+      if (await pp.locator('#ff-tab').isVisible()) { await pp.click('#ff-tab'); await pp.waitForTimeout(300); }
+      let provade = 0, rullande = 0;
+      const state = () => pp.evaluate(() => {
+        const f = document.getElementById('funfact'); const box = f.getBoundingClientRect();
+        const last = [...f.querySelectorAll('.ff-text, .ff-events, .ff-foot')].filter(e => e.offsetParent).pop();
+        const lb = last.getBoundingClientRect();
+        return { over: f.scrollHeight - f.clientHeight, cue: f.classList.contains('ff-scrolls'), top: box.top, bottom: box.bottom, lastBottom: lb.bottom, scrollTop: f.scrollTop, scrollMax: f.scrollHeight - f.clientHeight };
+      });
+      for (let i = 0; i < 6; i++) {
+        const a = await state();
+        provade++;
+        if (a.top < 0 || a.bottom > 720) throw new Error(`kortet går utanför skärmen: ${a.top}–${a.bottom}`);
+        if (a.over > 2) {
+          rullande++;
+          if (!a.cue) throw new Error(`kortet rullar (${a.over} px) men saknar ledtråden ff-scrolls`);
+          // Bilder och miniatyrer kan ändra kortets höjd medan det rullas: rulla till slutet tills det står still
+          await pp.evaluate(async () => {
+            const f = document.getElementById('funfact');
+            for (let n = 0; n < 15; n++) { f.scrollTo({ top: f.scrollHeight, behavior: 'instant' }); await new Promise(r => setTimeout(r, 120)); if (f.scrollHeight - f.clientHeight - f.scrollTop <= 2) break; }
+          });
+          await pp.waitForTimeout(200);
+          const b = await state();
+          if (b.cue) throw new Error(`ledtråden ligger kvar när kortet är rullat till slutet: ${JSON.stringify(b)}`);
+          if (b.lastBottom > b.bottom + 1) throw new Error(`sista raden når inte in i kortet efter rullning: ${b.lastBottom} > ${b.bottom}`);
+          await pp.evaluate(() => document.getElementById('funfact').scrollTo({ top: 0, behavior: 'instant' }));
+        } else if (a.cue) throw new Error('ledtråd utan att kortet rullar');
+        if (await pp.locator('#ff-next').isVisible()) { await pp.evaluate(() => document.getElementById('ff-next').click()); await pp.waitForTimeout(200); } else break;
+      }
+      if (!rullande) throw new Error(`inget av de ${provade} korten år 1492 rullar vid 1280 × 720; kontrollen provar inget`);
+      if (errors.length) throw new Error(errors[0]);
+      return `${rullande} av ${provade} kort rullar och har ledtråd`;
+    } finally { await pp.close(); }
+  });
+
   // Stoppets datum med årstid (edtf 1405-23) kommer ur språkfilen, inte ur koden (#1473): Zheng Hes första stopp
   await check('resans stopp på valt språk: årstiden i stoppets datum (#1473)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
@@ -20132,6 +20185,44 @@ async function run(browser, vp) {
       errs.push(...dpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `"${name}" syns med Källor hopfälld och källistan ligger i bild efter utfällning`;
+    } finally { await dp.close(); }
+  });
+
+  // #4211: faktarutans fot är en rad "Källor · Rapportera faktafel" längst ned i kortet, utanför de hopfällda avsnitten; Källor öppnar källregistret.
+  await check('Faktarutans fot: Källor och Rapportera faktafel står på en rad längst ned, och Källor öppnar källregistret (#4211)', async () => {
+    const dp = await context.newPage();
+    const dpAw = abortWatch(dp);
+    const errs = [];
+    dp.on('pageerror', e => { if (!dpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await dp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await dp.route(u => isFont(u.href), r => r.abort());
+      }
+      await dpAw.goto(`${BASE}?ny=4211#y=-2599`);
+      await dp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await dp.isHidden('#panel')) await dp.click('#btn-panel');
+      await dp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      const event = await panelEvent(dp, { text: 'Cheopspyramiden' });
+      await event.waitFor({ state: 'visible', timeout: T.step });
+      await event.click();
+      await dp.waitForSelector('#detail .detail-report-row', { state: 'visible', timeout: T.step });
+      const rad = await dp.evaluate(() => {
+        const r = document.querySelector('#detail .detail-report-row'), src = r.querySelector('[data-foot-sources]'), rep = r.querySelector('.report-btn');
+        const a = src?.getBoundingClientRect(), b = rep?.getBoundingClientRect();
+        return { src: src?.textContent.trim(), rep: rep?.textContent.trim(), isDetails: !!r.closest('details'), sammaRad: !!a && !!b && Math.abs(a.top - b.top) < 6, ordning: !!a && !!b && a.left < b.left };
+      });
+      if (!rad.src || /top\.sources/.test(rad.src)) throw new Error(`Källor saknas eller visar en rå nyckel i faktarutans fot: "${rad.src}"`);
+      if (!rad.rep) throw new Error('Rapportera faktafel saknas i faktarutans fot');
+      if (rad.isDetails) throw new Error('foten ligger inne i ett hopfällt avsnitt');
+      if (!rad.sammaRad || !rad.ordning) throw new Error(`Källor och Rapportera faktafel står inte på en rad med Källor först: ${JSON.stringify(rad)}`);
+      await dp.locator('#detail [data-foot-sources]').click();
+      await dp.waitForSelector('#sources-dialog', { state: 'visible', timeout: T.step });
+      await dp.keyboard.press('Escape');
+      await dp.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
+      errs.push(...dpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `"${rad.src} · ${rad.rep}" på en rad; Källor öppnar källregistret`;
     } finally { await dp.close(); }
   });
 

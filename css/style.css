@@ -14,6 +14,8 @@
   --qr-dark: #000;         /* QR-kodens mörka moduler (#4185): svart på vitt oavsett tema, annars går koden inte att skanna */
   --qr-light: #fff;        /* QR-kodens botten och tysta zon */
   --brass-deep: #9c7a3c;
+  --ff-scroll: #7a5a1f;    /* rullningslisten på Visste du?-kortet (#4268): mässing mot pergament är för ljus, den här är minst 3:1 */
+  --ff-fade: rgba(34,25,12,.26); /* skuggan längst ned på kortet när mer text finns att rulla till (#4268) */
   --focus-ring: #4a2f10;   /* fokusring på ljusa ytor (pergamentkortet Visste du?, faktarutans ljusa ramar), #4212: mörkbrun, 9,3:1 mot --parchment och minst 7,7:1 mot de ljusa kortens bakgrunder; mörka ytor behåller mässingen (--brass, --brass-light) */
   --brass-light: color-mix(in srgb, var(--brass) 70%, #fff); /* ljusare mässing (#e2c897): fokusring, rubrik på epokgrupperna och hovring på fokusknappen (#1471). 11,6:1 mot --night, 10,6:1 mot --night-2 */
   --ocean: #13324a;
@@ -1028,9 +1030,13 @@ body {
 .review-explain { flex: 1 0 100%; order: 1; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
 .detail-actions .report-btn { order: 2; }
 /* Rapportera faktafel under raden Källor, utanför det hopfällda avsnittet (#3405, U-15) */
-.detail-report-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.detail-report-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 8px; }
+.detail-foot-sources { font-size: 12px; color: var(--card-dim, var(--parchment-dim)); }
+.detail-foot-sources:hover { color: var(--card-accent, var(--brass)); }
+.detail-foot-sep { color: var(--card-dim, var(--parchment-dim)); opacity: .6; }
+.detail-report-row .report-btn { margin-left: 0; }
 /* Mobil: tryckytan (::after) får inte flyttas upp över raden Källor ovanför; regeln för alla knappar i faktarutan (#1309) sätter också en transform */
-@media (max-width: 760px) { #detail .detail-report-row .report-btn::after { transform: none; } }
+@media (max-width: 760px) { #detail .detail-report-row :is(.report-btn, .detail-foot-sources)::after { transform: none; } }
 .review-help {
   flex: 1 0 100%; order: 9; box-sizing: border-box; margin: 2px 0 0; padding: 6px 10px 4px;
   border-left: 2px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0;
@@ -1173,6 +1179,14 @@ body {
 /* Kortet växer uppåt men aldrig utanför skärmen: det rullar inuti (#169) */
 .funfact { max-height: calc(100dvh - 292px - 150px); overflow-y: auto; } /* ovanför årtalet uppe till vänster; 292 px: kortet börjar under citatraden och raden Tillbaka (#3558), som gör rubrikplattan cirka 110 px högre */
 @media (min-width: 1101px) and (min-height: 700px) { .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .funfact { max-height: calc(100dvh - 314px - 150px); } } /* raden under titeln (#4182) gör rubrikplattan cirka 22 px högre: kortet slutar före den, så att raden Tillbaka inte hamnar under bilderna */
+
+/* Kortet rullar när texten inte ryms (#4268, till exempel på projektor 1280 × 720): en tunn synlig rullningslist och en skugga längst ned
+   som visas så länge mer finns att läsa. Klassen ff-scrolls sätts av funfact.js. */
+.funfact { scrollbar-width: thin; scrollbar-color: var(--ff-scroll) transparent; }
+@media (min-width: 761px) {
+  .funfact::after { content: ""; display: none; position: sticky; bottom: 0; height: 34px; margin: -34px -16px 0; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none; }
+  .funfact.ff-scrolls::after { display: block; }
+}
 
 /* Händelsernas bilder överst i Samtidigt-kortet (#190), högst tre sida vid sida. Hela rutan är en Läs mer-knapp
    som öppnar faktarutan. Ramens färger kommer från .frame-* längre ner (som linje och bakgrund när bild saknas). */
@@ -3701,8 +3715,8 @@ details.used-by summary:hover { color: var(--parchment); }
   /* (i) och Rapportera faktafel: 44 px tryckyta utan att ytorna går in i varandra när raden bryts */
   #detail .detail-actions { min-height: 44px; gap: 22px 10px; }
   #detail .review-explain { margin-top: -12px; }
-  #detail .report-btn { position: relative; padding: 10px 0; }
-  #detail .report-btn::after { content: ""; position: absolute; inset: -6px -4px; }
+  #detail :is(.report-btn, .detail-foot-sources) { position: relative; padding: 10px 0; }
+  #detail :is(.report-btn, .detail-foot-sources)::after { content: ""; position: absolute; inset: -6px -4px; }
   #detail[data-sheet="full"], #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 72px - env(safe-area-inset-top, 0px)); z-index: var(--z-band); }
   /* Under en tur (och i lektionsläget) öppnas faktarutan ovanpå turkortet (--z-turkort), annars täcker kortet rubrik, handtag och Stäng (#862, F7). Lektionsbandet (--z-band) ligger kvar överst. */
   .app.touring #detail { z-index: var(--z-kort-over-tur); }

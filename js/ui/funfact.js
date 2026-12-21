@@ -121,7 +121,10 @@ export class FunFacts {
     try { this.hintDone = localStorage.getItem(HINT_KEY) === '1'; } catch { /* utan lagring */ }
     this._initSheet();
     narrow.addEventListener('change', () => this._show());
-    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this._show(); });
+    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this.root.scrollTop = 0; this._show(); });
+    // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
+    this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
@@ -503,6 +506,11 @@ export class FunFacts {
     this._syncArcs();
   }
 
+  _syncScrollCue() {
+    const r = this.root;
+    r.classList.toggle('ff-scrolls', !r.hidden && r.scrollHeight - r.clientHeight - r.scrollTop > 2);
+  }
+
   _show() {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
@@ -556,5 +564,6 @@ export class FunFacts {
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
     this._syncArcs(true);
+    this._syncScrollCue();
   }
 }
