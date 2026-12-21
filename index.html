@@ -941,7 +941,7 @@
     <span id="focus-state" class="focus-state"></span>
     <!-- Före start i Följ plats (#4181): hur Spela fungerar; js/controllers/playback.js (updatePlaceEventButtons) visar och döljer raden -->
     <span id="focus-play-hint" class="focus-play-hint" hidden data-i18n="focus.playHint">Spela rullar fram till varje händelse och stannar där.</span>
-    <button id="focus-action" class="focus-action" type="button" data-i18n="focus.play">&#9654; Spela</button>
+    <button id="focus-action" class="focus-action" type="button" data-icon="play" data-i18n="focus.play">Spela</button>
     <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
     <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
     <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>
@@ -979,17 +979,17 @@
       <span id="pause-countdown" class="pause-countdown" aria-hidden="true" hidden></span>
       <!-- Platsens och temats stopp väntar alltid på Fortsätt (#3563). Texten står still (ingen nedräkning) och läses därför som en del av pausrutan (role="status") -->
       <span id="pause-wait" class="pause-wait" hidden data-i18n="play.waitsForContinue">Står still tills du trycker Fortsätt.</span>
-      <button id="pause-finish" class="pause-finish" type="button" hidden data-i18n="play.finish">Spela klart &#9654;</button>
+      <button id="pause-finish" class="pause-finish" type="button" hidden data-icon-end="play" data-i18n="play.finish">Spela klart</button>
       <button id="pause-prev-stop" class="pause-step" type="button" hidden data-i18n="route.prevStop">Föregående stopp</button>
       <button id="pause-next-stop" class="pause-step" type="button" hidden data-i18n="route.nextStop">Nästa stopp</button>
-      <button id="pause-go" class="pause-go" type="button" aria-describedby="pause-text" data-i18n="play.continue">&#9654; Fortsätt</button>
+      <button id="pause-go" class="pause-go" type="button" aria-describedby="pause-text" data-icon="play" data-i18n="play.continue">Fortsätt</button>
     </div>
     <div class="controls">
       <div id="war-play" class="war-play" hidden>
         <span class="wp-label" data-i18n="play.pauses">Pauser:</span>
         <span id="wp-major" class="wp-item"></span>
         <span id="wp-ff" class="wp-item"></span>
-        <button id="wp-finish" class="wp-finish" type="button" data-i18n="play.finish">Spela klart &#9654;</button>
+        <button id="wp-finish" class="wp-finish" type="button" data-icon-end="play" data-i18n="play.finish">Spela klart</button>
       </div>
       <button class="step" type="button" data-step="-100" aria-label="100 år bakåt" data-i18n-aria-label="play.back100">−100</button>
       <button class="step" type="button" data-step="-10" aria-label="10 år bakåt" data-i18n-aria-label="play.back10">−10</button>
