@@ -11,11 +11,11 @@
   "fr": "Les colonies : conquête, résistance et indépendance"
  },
  "summary": {
-  "sv": "Arton händelser 1510–1962 i fem världsdelar: hur kolonier grundades, vad det innebar för dem som redan bodde där, hur de koloniserade gjorde motstånd och hur kolonierna blev självständiga.",
-  "en": "Eighteen events 1510–1962 on five continents: how colonies were founded, what it meant for the people already living there, how the colonised resisted and how the colonies became independent.",
-  "de": "Achtzehn Ereignisse 1510–1962 auf fünf Kontinenten: wie Kolonien gegründet wurden, was das für die Menschen bedeutete, die schon dort lebten, wie die Kolonisierten Widerstand leisteten und wie die Kolonien unabhängig wurden.",
-  "es": "Dieciocho acontecimientos de 1510 a 1962 en cinco continentes: cómo se fundaron las colonias, qué supuso para quienes ya vivían allí, cómo resistieron los pueblos colonizados y cómo las colonias se independizaron.",
-  "fr": "Dix-huit événements de 1510 à 1962 sur cinq continents : comment les colonies furent fondées, ce que cela signifia pour ceux qui y vivaient déjà, comment les colonisés résistèrent et comment les colonies devinrent indépendantes."
+  "sv": "Nitton händelser 1510–1962 i sex världsdelar: hur kolonier grundades, vad det innebar för dem som redan bodde där, hur de koloniserade gjorde motstånd och hur kolonierna blev självständiga.",
+  "en": "Nineteen events 1510–1962 on six continents: how colonies were founded, what it meant for the people already living there, how the colonised resisted and how the colonies became independent.",
+  "de": "Neunzehn Ereignisse 1510–1962 auf sechs Kontinenten: wie Kolonien gegründet wurden, was das für die Menschen bedeutete, die schon dort lebten, wie die Kolonisierten Widerstand leisteten und wie die Kolonien unabhängig wurden.",
+  "es": "Diecinueve acontecimientos de 1510 a 1962 en seis continentes: cómo se fundaron las colonias, qué supuso para quienes ya vivían allí, cómo resistieron los pueblos colonizados y cómo las colonias se independizaron.",
+  "fr": "Dix-neuf événements de 1510 à 1962 sur six continents : comment les colonies furent fondées, ce que cela signifia pour ceux qui y vivaient déjà, comment les colonisés résistèrent et comment les colonies devinrent indépendantes."
  },
  "review": "source-checked",
  "lesson": {
@@ -392,6 +392,57 @@
      "wp-atlantic-slave-trade"
     ]
    }
+  },
+  {
+   "id": "waitangifordraget-1840",
+   "at": 1840,
+   "camera": {
+    "lat": -35.26625,
+    "lon": 174.08194,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Waitangifördraget i Nya Zeeland, 1840",
+    "en": "The Treaty of Waitangi in New Zealand, 1840",
+    "de": "Der Vertrag von Waitangi in Neuseeland, 1840",
+    "es": "El Tratado de Waitangi en Nueva Zelanda, 1840",
+    "fr": "Le traité de Waitangi en Nouvelle-Zélande, 1840"
+   },
+   "text": {
+    "sv": "Den 6 februari 1840 skriver kapten William Hobson för den brittiska kronan och maoriska hövdingar under Waitangifördraget. Under de följande månaderna skriver omkring 530–540 maorier under den maoriska texten, men bara 39 den engelska. I den engelska avstår hövdingarna suveräniteten. I den maoriska ger de kronan kawanatanga, styre, och kronan lovar att skydda deras tino rangatiratanga, fulla hövdingamakt, över mark, byar och skatter. Hövdingarna kan ha sett fördraget som ett sätt att dela makten, kronan som att de lämnade över suveräniteten. Oenigheten bidrog till Nya Zeelandkrigen 1845–1872.",
+    "en": "On 6 February 1840 Captain William Hobson, for the British Crown, and Māori chiefs sign the Treaty of Waitangi. Over the following months about 530–540 Māori sign the Māori text, but only 39 the English one. In the English text the chiefs cede sovereignty. In the Māori text they give the Crown kawanatanga, governance, and the Crown promises to protect their tino rangatiratanga, full chieftainship, over their land, villages and treasures. The chiefs may have seen the treaty as a way of sharing power, the Crown as their handing over sovereignty. The disagreement contributed to the New Zealand Wars of 1845–1872.",
+    "de": "Am 6. Februar 1840 unterzeichnen Kapitän William Hobson für die britische Krone und māorische Häuptlinge den Vertrag von Waitangi. In den folgenden Monaten unterzeichnen etwa 530–540 Māori den māorischen Text, aber nur 39 den englischen. Im englischen Text treten die Häuptlinge die Souveränität ab. Im māorischen geben sie der Krone kawanatanga, Regierungsgewalt, und die Krone verspricht, ihre tino rangatiratanga, die volle Häuptlingsgewalt, über Land, Dörfer und Schätze zu schützen. Die Häuptlinge sahen den Vertrag womöglich als Teilung der Macht, die Krone als Übergabe der Souveränität. Der Streit trug zu den Neuseelandkriegen 1845–1872 bei.",
+    "es": "El 6 de febrero de 1840, el capitán William Hobson, en nombre de la Corona británica, y jefes maoríes firman el Tratado de Waitangi. En los meses siguientes, unos 530–540 maoríes firman el texto maorí, pero solo 39 el inglés. En el texto inglés, los jefes ceden la soberanía. En el maorí, otorgan a la Corona el kawanatanga, el gobierno, y la Corona promete proteger su tino rangatiratanga, la plena autoridad de los jefes, sobre sus tierras, aldeas y tesoros. Es posible que los jefes vieran el tratado como una forma de compartir el poder, y la Corona, como la entrega de la soberanía. El desacuerdo contribuyó a las guerras de Nueva Zelanda de 1845–1872.",
+    "fr": "Le 6 février 1840, le capitaine William Hobson, au nom de la Couronne britannique, et des chefs māoris signent le traité de Waitangi. Au cours des mois suivants, environ 530 à 540 Māoris signent le texte en langue māorie, et seulement 39 le texte anglais. Dans le texte anglais, les chefs cèdent la souveraineté. Dans le texte māori, ils accordent à la Couronne le kawanatanga, le pouvoir de gouverner, et la Couronne promet de protéger leur tino rangatiratanga, la pleine autorité des chefs, sur leurs terres, leurs villages et leurs trésors. Les chefs ont pu y voir un partage du pouvoir, la Couronne une cession de la souveraineté. Ce désaccord contribua aux guerres de Nouvelle-Zélande de 1845 à 1872."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "waitangifordraget",
+   "question": {
+    "sv": "Fördraget finns i två texter som säger olika saker. Vilken text skrev de flesta hövdingarna under, och varför spelar det roll när man i dag tolkar fördraget?",
+    "en": "The treaty exists in two texts that say different things. Which text did most of the chiefs sign, and why does that matter when the treaty is interpreted today?",
+    "de": "Den Vertrag gibt es in zwei Texten, die Unterschiedliches sagen. Welchen Text haben die meisten Häuptlinge unterzeichnet, und warum ist das wichtig, wenn der Vertrag heute ausgelegt wird?",
+    "es": "El tratado existe en dos textos que dicen cosas distintas. ¿Qué texto firmaron la mayoría de los jefes y por qué importa eso cuando hoy se interpreta el tratado?",
+    "fr": "Le traité existe en deux textes qui disent des choses différentes. Quel texte la plupart des chefs ont-ils signé, et pourquoi cela compte-t-il quand on interprète le traité aujourd’hui ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "De flesta, omkring 530–540, skrev under den maoriska texten och bara 39 den engelska. Många forskare menar därför att den maoriska texten ska väga tyngst, och Waitangitribunalen, som inrättades 1975 för att pröva frågor om fördraget, ger den extra vikt.",
+     "en": "Most of them, about 530–540, signed the Māori text and only 39 the English one. Many scholars therefore argue that the Māori text should carry the most weight, and the Waitangi Tribunal, set up in 1975 to examine questions about the treaty, gives it additional weight.",
+     "de": "Die meisten, etwa 530–540, unterzeichneten den māorischen Text und nur 39 den englischen. Viele Fachleute meinen deshalb, dass der māorische Text am schwersten wiegen soll, und das 1975 eingerichtete Waitangi-Tribunal, das Fragen zum Vertrag prüft, gibt ihm zusätzliches Gewicht.",
+     "es": "La mayoría, unos 530–540, firmó el texto maorí y solo 39 el inglés. Por eso muchos especialistas sostienen que el texto maorí debe tener más peso, y el Tribunal de Waitangi, creado en 1975 para examinar cuestiones sobre el tratado, le da un peso adicional.",
+     "fr": "La plupart, environ 530 à 540, ont signé le texte māori et seulement 39 le texte anglais. Beaucoup de chercheurs estiment donc que le texte māori doit primer, et le tribunal de Waitangi, créé en 1975 pour examiner les questions liées au traité, lui accorde un poids supplémentaire."
+    },
+    "sources": [
+     "wp-treaty-of-waitangi"
+    ]
+   },
+   "sources": [
+    "wp-treaty-of-waitangi",
+    "waitangitribunalen-fordragets-texter",
+    "wikidata"
+   ]
   },
   {
    "id": "kongofristaten",

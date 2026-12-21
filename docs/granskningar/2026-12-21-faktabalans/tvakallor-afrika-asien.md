@@ -4,15 +4,15 @@ Del av faktabalansgranskningen 2026-12-21 ([rapport.md](rapport.md), H3). Här s
 
 ## Andel `two-sources` per världsdel
 
-Räknat som `tools/tackningsrapport.py` (världsdel efter händelsens punkt, `region()`).
+Räknat som `tools/tackningsrapport.py` (världsdel efter händelsens punkt, `region()`), efter sammanslagningen med main 2026-12-21 ("Före" är main vid samma tillfälle).
 
 | Världsdel | Före | Efter |
 | --- | ---: | ---: |
-| Afrika | 79 av 557 (14,2 %) | 173 av 557 (31,1 %) |
-| Asien | 190 av 865 (22,0 %) | 256 av 865 (29,6 %) |
-| Europa | 392 av 1 268 (30,9 %) | oförändrat |
-| Amerika | 132 av 537 (24,6 %) | oförändrat |
-| Oceanien | 59 av 293 (20,1 %) | oförändrat |
+| Afrika | 80 av 563 (14,2 %) | 173 av 563 (30,7 %) |
+| Asien | 192 av 865 (22,2 %) | 258 av 865 (29,8 %) |
+| Europa | 393 av 1 271 (30,9 %) | oförändrat |
+| Amerika | 134 av 537 (25,0 %) | oförändrat |
+| Oceanien | 60 av 293 (20,5 %) | oförändrat |
 
 ## Hur jämförelsen gjordes
 
@@ -23,7 +23,7 @@ Bara `review`, `sources`, `wikidata` och `note` ändrades. Inga årtal eller pla
 
 **Tolerans.** Årtal: samma år. Har händelsen grövre precision än år (`precision` 8, 7, 6) får det skilja 5, 50 respektive 500 år. Har Wikidatas värde grövre precision (decennium, sekel) räcker det att vårt år ligger inom det decenniet eller seklet. Slutår jämförs när källan har ett; saknar källan slutår och händelsen varar mer än ett år höjs den inte. Plats: inom 0,5 grader i både longitud och latitud från källans koordinat (eller, om posten saknar egen koordinat, koordinaten för dess plats, P276, säte, P159, eller förvaltningsområde, P131). Är händelsens plats bara ungefärlig (`locationPrecision` `region` eller `country`) räcker det att vår punkt och källans plats ligger i samma nutida land (landgränserna i `data/platser/gransen/`), eller att källan anger det landet (P17, P495). För personer jämförs inte platsen, så inga personer höjdes. Vid mästerskap och liknande räcker det att Wikipedias faktaruta anger samma stad som händelsen.
 
-## Omgång 1: Wikidata som andra källa (100 händelser)
+## Omgång 1: Wikidata som andra källa (99 händelser)
 
 | Händelse | Världsdel | Wikidata |
 | --- | --- | --- |
@@ -63,7 +63,6 @@ Bara `review`, `sources`, `wikidata` och `note` ändrades. Inga årtal eller pla
 | `slaget-vid-tel-el-kebir-1882` | Afrika | [Q1420382](https://www.wikidata.org/wiki/Q1420382) (Battle of Tel el-Kebir) |
 | `south-african-college-1829` | Afrika | [Q951305](https://www.wikidata.org/wiki/Q951305) (University of Cape Town) |
 | `stora-mosken-i-touba-invigs-1963` | Afrika | [Q3114987](https://www.wikidata.org/wiki/Q3114987) (Great Mosque of Touba) |
-| `studio-misr-invigs-1935` | Afrika | [Q3501076](https://www.wikidata.org/wiki/Q3501076) (Studio Misr) |
 | `svalten-i-etiopien-1983-1985` | Afrika | [Q1637896](https://www.wikidata.org/wiki/Q1637896) (1983–1985 famine in Ethiopia) |
 | `sydsudan-blir-sjalvstandigt` | Afrika | [Q958](https://www.wikidata.org/wiki/Q958) (South Sudan) |
 | `varldsfestivalen-for-svart-konst-dakar-1966` | Afrika | [Q1069508](https://www.wikidata.org/wiki/Q1069508) (World Festival of Black Arts) |
@@ -201,6 +200,7 @@ Bara `review`, `sources`, `wikidata` och `note` ändrades. Inga årtal eller pla
 | --- | --- | --- |
 | `basra-grundas-636` | 636 (Wikipedia) | Wikidata [Q48195](https://www.wikidata.org/wiki/Q48195): 638 |
 | `lan-xang-grundas-1353` | 1353 (Wikipedia) | Wikidata [Q853477](https://www.wikidata.org/wiki/Q853477): 1354 (befintlig anteckning utökad och märkt som oenighet) |
+| `studio-misr-invigs-1935` | Giza (Wikipedia) | Wikidata [Q3501076](https://www.wikidata.org/wiki/Q3501076): säte och grundplats Kairo (rättat vid sammanslagningen med main; först höjd) |
 | `lagoas-de-cufada-naturpark` | 1 augusti 2000 (Wikidata) | Wikipedia [Lagoas Cufada Natural Park](https://en.wikipedia.org/wiki/Lagoas_Cufada_Natural_Park): 1 december 2000 |
 
 ### Avvikelser som inte fick någon ny anteckning (händelsen har redan en anteckning om dateringen eller platsen)

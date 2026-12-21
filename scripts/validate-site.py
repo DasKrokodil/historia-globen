@@ -645,6 +645,21 @@ for page in PAGES:
                 continue  # extern adress, e-post eller ankare
             exists(ref.split('#')[0].split('?')[0], page)
 
+# 4b. Manifestet (#4359): giltig JSON, och varje ikon finns med den storlek som manifestet anger
+if (DIST / 'manifest.webmanifest').is_file():
+    _man = load('manifest.webmanifest')
+    for _ik in (_man or {}).get('icons', []):
+        _fil = DIST / _ik['src']
+        if not _fil.is_file():
+            err(f"manifest.webmanifest: ikonen {_ik['src']} saknas")
+        else:
+            _b = _fil.read_bytes()
+            _w, _h = int.from_bytes(_b[16:20], 'big'), int.from_bytes(_b[20:24], 'big')
+            if f'{_w}x{_h}' != _ik['sizes']:
+                err(f"manifest.webmanifest: ikonen {_ik['src']} är {_w}x{_h}, manifestet säger {_ik['sizes']}")
+else:
+    err('manifest.webmanifest saknas')
+
 # 5. JS-importer, och att varje modul nås från js/main.js
 IMPORT = re.compile(r'''(?:^|\s)(?:import|export)\s[^'"]*?from\s*['"](\.{1,2}/[^'"]+)['"]|import\(\s*['"](\.{1,2}/[^'"]+)['"]\s*\)''', re.M)
 graph = {}

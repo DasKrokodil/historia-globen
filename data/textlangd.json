@@ -15,8 +15,11 @@
   "data/routes/kryddvagarna.json": 3,
   "data/routes/magellan.json": 1,
   "data/routes/mat.json": 0,
+  "data/routes/qhapaq-nan.json": 0,
+  "data/routes/sahara.json": 0,
   "data/routes/sidenvagen.json": 1,
   "data/routes/slavhandeln.json": 3,
+  "data/routes/stillahavet.json": 0,
   "data/routes/transport.json": 0,
   "data/routes/vikingar.json": 3,
   "data/routes/zheng-he.json": 6

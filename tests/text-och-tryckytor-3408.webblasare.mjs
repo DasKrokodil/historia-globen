@@ -1,5 +1,5 @@
 // Text under 12 px och träffytor under 44 px utanför mobil (#3408, del av #3394), i en riktig webbläsare:
-//   U-08  ingen synlig text under 12 px i de lägen mätningen pekade ut (Lager, Sök och följ, Turer, För lärare, Källor, årshopp, språk, tidsskalan, Upptäcktsresor)
+//   U-08  ingen synlig text under 12 px i de lägen mätningen pekade ut (Lager, Sök, Turer, För lärare, Källor, årshopp, språk, tidsskalan, Upptäcktsresor)
 //         på dator och iPad, och tidsskalans årtal överlappar inte varandra med 12 px
 //   U-12  på en pekskärm träffar en tryckning 20 px från mitten av språkraderna, årshoppets Gå-knapp och Visste du?-kortets Fäll ihop-knapp (iPad) knappen själv, dvs. den osynliga ytan
 //         är minst 44 px (utseendet är oförändrat: knappens egen ruta mäts i kollisionskartan, tools/anvandartest)
@@ -8,6 +8,7 @@
 //   NODE_PATH=<Playwrights node_modules> [THREE_LOCAL=<three.module.js>] node tests/text-och-tryckytor-3408.webblasare.mjs 8001
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import { oppnaMenyval } from './meny-hjalp.mjs';
 const require = createRequire(import.meta.url);
 const playwright = require('playwright');
 const { chromium } = playwright;
@@ -63,15 +64,13 @@ const litenText = (page, rot) => page.evaluate(sel => {
 }, rot);
 
 async function oppna(page, knapp, ruta) {
-  if (!(await page.locator(knapp).first().isVisible())) { // Mer-menyn (dator) eller Meny (mobil)
-    for (const via of ['#btn-more', '#more-toggle']) if (await page.locator(via).first().isVisible()) { await page.click(via); break; }
-  }
+  await oppnaMenyval(page, knapp);
   await page.click(knapp);
   await page.waitForSelector(ruta, { state: 'visible', timeout: 15000 });
 }
 
 for (const profil of ['dator', 'ipad']) {
-  await check(`${profil}: ingen synlig text under 12 px i Lager, Sök och följ, Turer, För lärare, Källor och årshopp (#3408, U-08)`, async () => {
+  await check(`${profil}: ingen synlig text under 12 px i Lager, Sök, Turer, För lärare, Källor och årshopp (#3408, U-08)`, async () => {
     const { page, context, errors } = await open(profil);
     try {
       const fel = [];
@@ -84,9 +83,9 @@ for (const profil of ['dator', 'ipad']) {
       };
       for (const x of await litenText(page, '.timebar')) fel.push(`tidsraden: ${x}`);
       await prova('Lager', '#btn-layers', '#layer-menu');
-      await prova('Sök och följ', '#btn-focus', '#focus-menu');
+      await prova('Sök', '#btn-focus', '#focus-menu');
       await prova('Turer', '#btn-tour', '#tour-menu');
-      await prova('Mer', '#btn-more', '#extra-menu');
+      await prova('Meny', '#more-toggle', '#more-menu');
       await prova('För lärare', '#btn-teacher', '#teacher', '#teacher .panel-x');
       await prova('Källor', '#btn-sources', '#sources-dialog', '#sources-close');
       await prova('årshopp', '#year-jump', '.jump-pop');

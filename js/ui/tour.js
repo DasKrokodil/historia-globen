@@ -83,6 +83,12 @@ export function tripProgress(tour, trips) {
 
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
 
+/** Byter knappens text men lämnar ikonen framför den (#4262): den sista textnoden i knappen, eller en ny efter ikonen. */
+function setButtonText(button, text) {
+  const node = [...button.childNodes].reverse().find(n => n.nodeType === Node.TEXT_NODE);
+  if (node) node.textContent = text; else button.append(text);
+}
+
 export class TourPlayer {
   /**
    * els: knappen, menyn, listan och kortets delar (index.html).
@@ -107,7 +113,7 @@ export class TourPlayer {
     if (!this.entries.length) return;
 
     const label = key => t(this.labels[key]) || '';
-    this.button.textContent = label('button') || ui('tour.button');
+    setButtonText(this.button, label('button') || ui('tour.button'));
     this.menuTitle.textContent = label('menuTitle');
     this.back.textContent = `← ${label('back')}`;
     this.closeBtn.setAttribute('aria-label', label('end'));
@@ -448,7 +454,7 @@ export class TourPlayer {
     this.card.dataset.line = step.line ? step.line.file : '';
     this.card.dataset.mark = step.mark ? t(step.mark.label) : ''; // för webbläsartestet
     // Lektionsläget (#4180): bara stegkortet syns; händelsens och platsens kort ligger bakom knappen i stegkortet (Visa händelsen), som i smal skärm
-    const inline = !app.narrow.matches && !app.lesson?.active;
+    const inline = !app.narrow.matches && !app.landscape?.on && !app.lesson?.active; // liggande telefon (#4204): panelen till höger rymmer ett kort i taget, så faktarutan öppnas med Läs om händelsen
     if (step.open && inline && !holdOpen) app.select(step.open, false);
     else if (step.open) app.mark(step.open);
     else app.select(null, false);
@@ -1010,9 +1016,8 @@ export class TourPlayer {
     this.text.replaceChildren(...nodes);
   }
 
-  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). */
+  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). Samma text i tur och lektion (#4364); i en lektion ligger kortet bakom knappen (#4180). */
   readLabel(step) {
-    if (this.app.lesson?.active) return ui(step.place ? 'lesson.showPlace' : 'lesson.showEvent'); // i en lektion är kortet bakom knappen (#4180)
     return t(this.labels[step.place ? 'readPlace' : 'read']);
   }
 
@@ -1152,7 +1157,7 @@ export class TourPlayer {
     const opener = this.opener;
     const visible = el => el?.isConnected && el.offsetParent !== null;
     // Är knappen dold (Turer står i Mer i smal skärm och Mer är stängd) tas Mer-knappen, som förvarningen (js/ui/content-warning.js)
-    const back = [opener, this.button, document.getElementById('more-toggle'), document.getElementById('btn-more')].find(visible) ?? null;
+    const back = [opener, this.button, document.getElementById('more-toggle')].find(visible) ?? null;
     (back ?? app.fallbackFocus?.())?.focus({ preventScroll: true });
     // Besked efter utgången (#1572): turen är slut, vilket år man står på, och ett sätt att börja om. Inte när ett annat läge tog över.
     // Efter en lektion och när slutkortet (#1866) redan har sagt det och stängdes med Stäng visas bara vägen tillbaka, om året har flyttats.

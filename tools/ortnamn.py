@@ -266,7 +266,8 @@ KOMPLETTERING_SOURCE = ['wikidata']
 NE_UTAN_ISO_A3 = {'KOS'}
 # Landsnamn där Natural Earths officiella namn skiljer sig från namnet på landets eget kort (#2782): Kina heter China på en, de och fr
 # (Natural Earth har People's Republic of China, Volksrepublik China och République populaire de Chine), som på kortet för kina.
-LAND_NAMN = {'156': {'en': 'China', 'de': 'China', 'fr': 'Chine'}}
+# Swaziland (748) heter Eswatini på svenska sedan 2018, som på landets kort och rikeskort (#4328).
+LAND_NAMN = {'156': {'en': 'China', 'de': 'China', 'fr': 'Chine'}, '748': {'sv': 'Eswatini'}}
 
 
 def komplettering():
