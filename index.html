@@ -170,7 +170,7 @@
     <form id="jump-pop" class="jump-pop" hidden autocomplete="off" aria-label="Hoppa till år eller datum" data-i18n-aria-label="jump.form">
       <label class="jump-label" for="jump-input" data-i18n="jump.label">År eller datum</label>
       <div class="jump-row">
-        <input id="jump-input" class="jump-input" type="text" inputmode="text" enterkeyhint="go" placeholder="till exempel 1986 eller 1986-04-26" data-i18n-placeholder="jump.placeholder" aria-describedby="jump-msg">
+        <input id="jump-input" class="jump-input" type="text" inputmode="text" enterkeyhint="go" placeholder="till exempel 1986 eller 1986-04-26" data-i18n-placeholder="jump.placeholder" aria-describedby="jump-msg jump-note">
         <button type="submit" class="jump-go" data-i18n="jump.go">Gå</button>
       </div>
       <div class="jump-era" role="group" aria-labelledby="jump-era-label">
@@ -178,6 +178,7 @@
         <button type="button" class="jump-era-btn" data-era="bce" aria-pressed="false" title="Året är före vår tideräkning" data-i18n-title="jump.bceTitle" data-i18n="time.bce">f.Kr.</button>
         <button type="button" class="jump-era-btn" data-era="ce" aria-pressed="true" data-i18n="time.ce">e.Kr.</button>
       </div>
+      <p id="jump-note" class="jump-note" role="status"></p>
       <p id="jump-msg" class="jump-msg" role="alert"></p>
       <div id="jump-date-result" class="jump-date-result" hidden aria-live="polite">
         <p id="jump-date-summary"></p>
@@ -279,6 +280,17 @@
       <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
     </ol>
     <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
+    <!-- Samtidigt och Lager i Hjälpen (#4207, ID-03): två hopfällda rader som beskriver knapparna som de är. Texterna följer panel.js (listans grupper, flikar, Kategorier, Händelser av/på) och js/ui/layers.js (förval, Fler val, Stäng av alla, Återställ, symbolerna). -->
+    <details id="help-samtidigt" class="help-marks">
+      <summary data-i18n="help.samtidigt">Samtidigt och Händelser</summary>
+      <p class="help-more"><span data-i18n="help.samtidigtT">Samtidigt öppnar en lista med det som hände eller pågick det år som tidslinjen står på: först det som hände just då, sedan det som pågick då och det som ligger strax före eller efter. De som ligger nära i tid säger hur många år före eller efter de ligger. Flikarna är världsdelar, och Kategorier väljer vilka slags händelser som visas. Tryck på en rad för att läsa om händelsen.</span></p>
+      <p class="help-more"><span data-i18n="help.samtidigtE">Knappen Händelser bredvid tänder och släcker markörerna på globen. Siffran är hur många händelser som pågår det året, och ”av” betyder att markörerna är släckta, så att listan också är tom.</span></p>
+    </details>
+    <details id="help-lager" class="help-marks">
+      <summary data-i18n="help.lager">Lager: vad kartan visar</summary>
+      <p class="help-more"><span data-i18n="help.lagerT">Lager öppnar en meny. Överst väljer du ett förval, till exempel Översikt eller Makt och gränser, som slår på rätt lager med ett tryck. Under Fler val slår du på och av lagren ett och ett, till exempel Religioner, Krigsområden och Linjer, och väljer vilka kategorier som visas. Stäng av alla släcker alla lager, och Återställ går tillbaka till startförvalet.</span></p>
+      <p class="help-more"><span data-i18n="help.lagerS">Längst ned förklarar Vad betyder symbolerna? medaljerna, punkterna och klungorna på kartan.</span></p>
+    </details>
     <details id="help-place" class="help-marks">
       <summary data-i18n="help.s4">Läs om en plats</summary>
       <p class="help-more"><span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span> <span class="help-kbd" data-i18n="help.s4k">Med tangentbordet: flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter.</span></p>
@@ -346,6 +358,16 @@
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
       <div class="layer-subheading" data-i18n="humor.heading">Visning</div>
       <label class="layer-row"><input type="checkbox" data-humor> <span data-i18n="humor.label">Humorläge</span> <span class="layer-note" data-humor-note data-i18n="humor.note">Visa tydligt märkt satir bredvid faktatexten.</span></label>
+      <div class="layer-subheading" data-i18n="forget.heading">Sparat i webbläsaren</div>
+      <p class="layer-note forget-note" data-i18n="forget.note">Dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, sparas bara i den här webbläsaren. Inget skickas till någon server.</p>
+      <div class="forget-row"><button id="settings-forget" class="chip-btn" type="button" aria-expanded="false" aria-controls="settings-forget-confirm" data-i18n="forget.button">Glöm mina inställningar</button></div>
+      <div id="settings-forget-confirm" class="forget-confirm" role="group" aria-labelledby="settings-forget-text" hidden>
+        <p id="settings-forget-text" class="forget-text" data-i18n="forget.confirm">Glömma allt som sidan har sparat i den här webbläsaren? Sidan laddas om och börjar om med grundinställningarna.</p>
+        <div class="forget-actions">
+          <button id="settings-forget-no" class="chip-btn" type="button" data-i18n="forget.no">Avbryt</button>
+          <button id="settings-forget-yes" class="chip-btn" type="button" data-i18n="forget.yes">Ja, glöm allt</button>
+        </div>
+      </div>
     </div>
     <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
@@ -368,6 +390,10 @@
       <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
       <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
       <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i Hjälp. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="about-saved-h">
+      <h3 id="about-saved-h" class="teacher-h" data-i18n="about.saved.title">Sparade val</h3>
+      <p class="teacher-text" data-i18n="about.saved.text">Sidan sparar dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, bara i din egen webbläsare. Inget skickas till oss. Under Inställningar finns knappen Glöm mina inställningar som tar bort allt som sparats. Den är bra på en dator som flera delar.</p>
     </section>
     <p class="teacher-text about-links">
       <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
@@ -533,7 +559,7 @@
       <p id="content-warning-text" class="intro-text"></p>
       <div class="intro-actions">
         <button id="content-warning-continue" class="focus-action" type="button" data-i18n="warning.continue">Fortsätt</button>
-        <button id="content-warning-back" class="focus-action content-warning-back" type="button" data-i18n="warning.back">Tillbaka</button>
+        <button id="content-warning-back" class="focus-action content-warning-back" type="button" data-i18n="warning.back">Välj en annan tur</button>
       </div>
     </div>
   </aside>
@@ -627,7 +653,7 @@
         <div class="fb-about-body">
           <p><b data-i18n="feedback.about.why.label">Varför:</b> <span data-i18n="feedback.about.why">för att kunna granska ditt förslag och rätta eller förbättra globen.</span></p>
           <p><b data-i18n="feedback.about.use.label">Hur de används:</b> <span data-i18n="feedback.about.use">förslaget läses av den som sköter Historia-globen. Historiska uppgifter kontrolleras mot tillförlitliga källor innan något ändras. Inget publiceras automatiskt.</span></p>
-          <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile kontrollerar att det är en människa som skickar, och Cloudflare behandlar då din IP-adress för att stoppa spam.</span></p>
+          <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar då att det är en människa som skickar. Cloudflare behandlar då din IP-adress för att stoppa spam. Medan du bara tittar på formuläret skickas inget till Turnstile.</span></p>
           <p><b data-i18n="feedback.about.email.label">E-post:</b> <span data-i18n="feedback.about.email">frivillig och används bara för att svara dig. Den sparas bara i det privata ärendet.</span></p>
           <p><b data-i18n="feedback.about.retention.label">Hur länge:</b> <span data-i18n="feedback.about.retention">ärendet och din e-post raderas när förslaget är färdigbehandlat, senast efter 12 månader.</span></p>
           <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
@@ -743,7 +769,7 @@
   <button id="ff-tab" class="ff-tab" type="button" hidden aria-label="Visste du? 1: visa kortet"><span data-i18n="ff.title">Visste du?</span> <span id="ff-tab-count" class="count">1</span></button>
 
   <!-- Kortet för en guidad tur (#47): ett steg i taget; Fortsätt i pausraden går också till nästa steg -->
-  <section id="tour-card" class="tour-card" aria-labelledby="tour-name" hidden>
+  <section id="tour-card" class="tour-card" role="region" aria-labelledby="tour-name" hidden>
     <div class="tour-head">
       <p id="tour-progress" class="tour-progress"></p>
       <!-- Lyssna (#2625): läser upp kortet med webbläsarens talsyntes (speechSynthesis); visas bara i en resa och bara när webbläsaren har en röst på språket -->
@@ -758,6 +784,8 @@
       <h3 id="tour-title" class="tour-title" tabindex="-1"></h3>
     </div>
     <p id="tour-status" class="tour-status" hidden></p>
+    <!-- Esc i en tur (#4209): första trycket visar den här raden (och läser upp den), ett andra tryck inom fem sekunder avslutar turen -->
+    <p id="tour-esc-hint" class="tour-status" role="status" hidden></p>
     <!-- Bild i steget (#1794): en riktig, licenskontrollerad bild; saknas fältet image i steget är figuren dold.
          Är texten lång (#1866) dras bilden ihop: i smal skärm flyttas länken till en tumnagel bredvid rubriken, och bildtexten
          flyttas under texten (js/ui/tour.js, renderFigure). -->
@@ -840,7 +868,7 @@
     <button id="focus-region" class="chip-btn" type="button" hidden></button>
     <!-- Väg tillbaka till platsen när riket följdes från platskortet (#1713); texten skrivs av js/controllers/focus.js (språkbyte laddar om sidan) -->
     <button id="focus-origin" class="chip-btn" type="button" hidden></button>
-    <button id="focus-exit" class="chip-btn" type="button" data-i18n="focus.exit">Tillbaka till hela tiden</button>
+    <button id="focus-exit" class="chip-btn" type="button" data-i18n="focus.exit">Lämna Följ</button>
     <div id="focus-moved" class="focus-moved" hidden role="status">
       <span id="focus-moved-text"></span>
       <button id="focus-moved-back" class="link-btn" type="button"></button>
@@ -851,6 +879,7 @@
   <div id="link-notice" class="link-notice" role="status" aria-live="polite">
     <div id="link-notice-card" class="link-notice-card" hidden>
       <p id="link-notice-text" class="link-notice-text"></p>
+      <button id="link-notice-back" class="link-btn" type="button" hidden></button>
       <button id="link-notice-action" class="link-btn" type="button" hidden></button>
       <button id="link-notice-close" class="link-btn" type="button" data-i18n="common.close">Stäng</button>
     </div>

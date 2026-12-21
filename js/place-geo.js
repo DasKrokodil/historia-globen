@@ -2,6 +2,7 @@
 // så att testerna kan dela den. Gränsen är en GeoJSON-MultiPolygon i WGS 84, [longitud, latitud] (data/platser.json).
 
 const ringCache = new WeakMap();
+const SHIFTS = [0, 360, -360];
 /**
  * Ringen uppvikt som traceRing i layers/area-style.js (#1268): varje punkt ligger på den längdgrad som är närmast den förra, så
  * att en ring som korsar datumlinjen (180°) går den korta vägen över den och inte tvärs över kartan. Datan delas redan vid
@@ -25,8 +26,9 @@ function unwrapped(ring) {
 
 /** Ligger punkten i ringen? Jämn-udda-regeln, med punkten som längdgrad lon och lon ± 360 (en ring över datumlinjen). */
 function inRing(ring, lon, lat) {
-  const { pts, min, max } = unwrapped(ring);
-  for (const shift of [0, 360, -360]) {
+  const { pts, min, max, south, north } = unwrapped(ring);
+  if (lat < south || lat > north) return false; // utanför ringens ruta i nord–syd: ingen stråle kan skära (#4245, avgränsningsrutan före jämn-udda-slingan)
+  for (const shift of SHIFTS) {
     const x = lon + shift;
     if (x < min || x > max) continue;
     let inside = false;
@@ -147,12 +149,25 @@ export function inNeighbour(place, lon, lat) {
 }
 
 /**
+ * Kan punkten alls höra till en plats med rutan box (#4245)? Nej om den ligger utanför rutan med mer än kustmarginalen + 1 km,
+ * mätt som edgeKm mäter (samma avstånd och samma gräns), så svaret är exakt detsamma som utan förfiltret: bara arbete som ändå
+ * hade gett "utanför" hoppas över. Dyra jämförelser mot ringarna körs alltså bara för platser som punkten ligger nära.
+ */
+function nearBox(box, lon, lat) {
+  const limit = COAST_MARGIN_KM + 1;
+  if (Math.max(box.south - lat, lat - box.north, 0) * 111.2 >= limit) return false;
+  const k = Math.cos(lat * Math.PI / 180);
+  return SHIFTS.some(shift => { const px = lon + shift; return Math.max(box.west - px, px - box.east, 0) * k * 111.2 < limit; });
+}
+
+/**
  * Hör punkten till platsen (#1449)? Ja om den ligger inom gränsen. Annars bara om den ligger inom kustmarginalen och inte inne i
  * ett annat lands polygon: en punkt på land räknas till landet den ligger i, och marginalen hjälper bara punkter som hamnat i havet
  * på grund av den grova kusten. Grannlistan prövas sist, eftersom bara de få punkterna inom marginalen når dit.
  */
 export function inPlace(place, lon, lat) {
   const g = place.boundary.geometry;
+  if (!nearBox(rawBox(g), lon, lat)) return false; // långt utanför platsens ruta (mer än marginalen): varken inom gränsen eller kustmarginalen (#4245)
   // within = marginalen + 1 km: bara avstånd inom marginalen behövs, så att ringar långt bort hoppas över (platsernas gränser prövas mot alla händelser vid laddning, #3857)
   return inGeometry(g, lon, lat) || (edgeKm(g, lon, lat, COAST_MARGIN_KM + 1) <= COAST_MARGIN_KM && !inNeighbour(place, lon, lat) && !inSibling(place, lon, lat));
 }

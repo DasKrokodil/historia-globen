@@ -9,11 +9,11 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GlobeDetail } from './globe-detail.js';
 import { cameraDistance } from './region-frame.js';
+import { SMALL_GLOBE_TEXTURE, isWeakDevice, forcedTextureWidth, textureWidth } from './texture-size.js';
 
 export { THREE };
 export const R = 1;
 const DEG = Math.PI / 180;
-const GLOBE_TEXTURE = 4096;
 /** Den vanliga globens synfält i grader. Avståndet (baseDist) räknas alltid ur det, också när regionvyn har ett smalare (#1644). */
 const BASE_FOV = 35;
 /** Kameran ligger så här mycket under klotets mitt (lämnar plats för tidslinjen), utom i regionvyn som lägger platsen exakt. */
@@ -26,7 +26,6 @@ const MAX_TILT_REGION = 85 * Math.PI / 180;
 const REGION_ZOOM = [0.4, 3];
 /** Största zoom på den vanliga globen (setZoom). */
 const MAX_ZOOM = 3.2;
-const MOBILE_GLOBE_TEXTURE = 2048;
 /** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
 export const FLOW_TEXTURE = 1024;
 export const FLOW_TEXTURE_MAX = 2048;
@@ -322,8 +321,8 @@ export class Globe {
   /** Är jämförelsen på? Då är den andra bilden skapad. */
   get comparing() { return !!this.compareCanvas; }
 
-  /** Ritas klotet med mobilens halva upplösning? (Jämförelsen har samma bildstorlek som lagerbilden, också på mobil, #3550.) */
-  get mobileTexture() { return this._textureWidth === MOBILE_GLOBE_TEXTURE; }
+  /** Ritas klotet med halva upplösningen (2048)? Gäller telefoner och svaga enheter (#4248, js/texture-size.js). (Jämförelsen har samma bildstorlek som lagerbilden, också på mobil, #3550.) */
+  get mobileTexture() { return this._textureWidth === SMALL_GLOBE_TEXTURE; }
 
   /** Stänger jämförelsen: sfären, texturen och bilden frigörs (GPU-minnet ges tillbaka) och klotet visas som förut. */
   disableCompare() {
@@ -819,14 +818,18 @@ export class Globe {
 
   _setTextureSize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight;
-    const mobile = !this._flatView && w <= 760 && h > w;
-    const width = mobile ? MOBILE_GLOBE_TEXTURE : GLOBE_TEXTURE;
+    const mobile = w <= 760 && h > w;
+    // Telefoner och svaga enheter (högst 4 kärnor eller 4 GB) får 2048, övriga 4096; Platt vy alltid 4096 (#390, #4248). ?textur=2048|4096 tvingar fram en storlek (prov)
+    this._weak ??= isWeakDevice();
+    this._forced ??= forcedTextureWidth();
+    const width = textureWidth({ flat: !!this._flatView, mobile, weak: this._weak, forced: this._forced });
     if (width === this._textureWidth) return false;
     // CanvasTexture behåller annars den tidigare GPU-storleken när canvasen växlar mellan
     // mobilglob och Platt vy. Frigör den gamla GPU-texturen före storleksbytet (#470).
     this.baseTex?.dispose();
     this.overlayTex?.dispose();
     this._textureWidth = width;
+    this.canvas.dataset.texture = String(width); // storleken syns i sidan, för prov och jämförelse (#4248)
     this.compareTex?.dispose();
     for (const canvas of [this.baseCanvas, this.overlayCanvas, this.compareCanvas].filter(Boolean)) { canvas.width = width; canvas.height = width / 2; }
     this.fadeCanvas = null;
