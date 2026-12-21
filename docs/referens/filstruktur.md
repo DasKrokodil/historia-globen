@@ -205,7 +205,7 @@ images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kar
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan i månvyn: LROC WAC Global Morphology Mosaic, 2048 × 1024 WebP (#1527)
 images/incoming/      Rikards nya bilder, innan de konverteras
-img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/
+img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/; delningsbilden img/delningsbild.png (og:image, #4358) tas med tools/delningsbild.mjs
 schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden, Dagens citat (#2616) och religionerna med tro utan stat (#2615)
 tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/, empires/index.json eller data/platser.json (den kör också tools/dela_platser.py, #4255)
 docs/                 dokumentation: produkt (vision, användare, användningsfall, UX, granskningslinser i docs/produkt/), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, publicering (DEPLOYMENT.md), besökarnas förslag (feedback.md), externa granskningar (granskningar/)
