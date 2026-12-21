@@ -20806,6 +20806,64 @@ async function run(browser, vp) {
     }
   });
 
+  // #4240: Om dina uppgifter, integritetssidan. Öppnas från Om projektet och förslagsformuläret, nämner prefixen och IMY, och ger ingen horisontell scroll
+  await check('Om dina uppgifter: öppnas från Om projektet och förslagsformuläret, med länkar till IMY och GitHub (#4240)', async () => {
+    const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim());
+    const focusOk = () => page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden'; });
+    try {
+      await clickView('#btn-about');
+      await visible('#about');
+      await page.click('#about-privacy');
+      await visible('#privacy');
+      if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar bakom Om dina uppgifter');
+      if (await page.evaluate(() => document.activeElement?.id) !== 'privacy-close') throw new Error('fokus hamnade inte på Stäng när kortet öppnades');
+      const body = await text('#privacy');
+      for (const part of ['Om dina uppgifter', 'Inga cookies', 'hg-', 'historia-globen.', 'Glöm mina inställningar', 'Cloudflare', 'Turnstile', 'GitHub', 'Integritetsskyddsmyndigheten (IMY)']) {
+        if (!body.includes(part)) throw new Error(`kortet saknar "${part}"`);
+      }
+      if (/\bprivacy\.[a-zA-Z]+/.test(body)) throw new Error(`kortet visar en rå textnyckel: ${body.slice(0, 200)}`);
+      const imy = await page.locator('#privacy-imy').evaluate(a => ({ href: a.href, target: a.target, rel: a.rel }));
+      if (imy.href !== 'https://www.imy.se/' || imy.target !== '_blank' || !/noopener/.test(imy.rel)) throw new Error(`länken till IMY: ${JSON.stringify(imy)}`);
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('Om dina uppgifter ger horisontell scroll');
+      if (await page.evaluate(() => { const r = document.getElementById('privacy').getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 0.5; })) throw new Error('kortet går utanför skärmen');
+      await shot('4240-om-dina-uppgifter');
+      await page.keyboard.press('Escape');
+      await hidden('#privacy');
+      if (!(await focusOk())) throw new Error('fokus hamnade inte på en synlig knapp när kortet stängdes med Escape');
+      // Från förslagsformuläret: formuläret stängs utan att det skrivna försvinner, och Lämna förslag i kortet öppnar det igen
+      await clickView('#btn-feedback');
+      await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      await page.fill('#fb-description', 'Prov för #4240, skickas inte');
+      await page.locator('#fb-privacy-open').scrollIntoViewIfNeeded();
+      await page.click('#fb-privacy-open');
+      await visible('#privacy');
+      if (!(await page.locator('#feedback').isHidden())) throw new Error('förslagsformuläret ligger kvar bakom Om dina uppgifter');
+      await page.locator('#privacy-feedback').scrollIntoViewIfNeeded();
+      await page.click('#privacy-feedback');
+      await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      if (!(await page.locator('#privacy').isHidden())) throw new Error('Om dina uppgifter ligger kvar bakom förslagsformuläret');
+      if (await page.inputValue('#fb-description') !== 'Prov för #4240, skickas inte') throw new Error('det skrivna försvann när Om dina uppgifter öppnades');
+      await page.fill('#fb-description', '');
+      await page.keyboard.press('Escape');
+      await hidden('#feedback');
+      // Öppna Inställningar: kortet stängs och Inställningar med Glöm mina inställningar öppnas
+      await clickView('#btn-about');
+      await visible('#about');
+      await page.click('#about-privacy');
+      await visible('#privacy');
+      await page.locator('#privacy-settings').scrollIntoViewIfNeeded();
+      await page.click('#privacy-settings');
+      await visible('#settings');
+      if (!(await page.locator('#privacy').isHidden())) throw new Error('Om dina uppgifter ligger kvar bakom Inställningar');
+      if (!(await page.locator('#settings-forget').count())) throw new Error('Inställningar saknar Glöm mina inställningar');
+      return 'från Om projektet och formuläret, prefixen, IMY och GitHub, det skrivna står kvar, Öppna Inställningar';
+    } finally {
+      for (const id of ['privacy', 'about', 'settings', 'feedback']) {
+        if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
+      }
+    }
+  });
+
   // #3416 (beslut 8 i #3394): Vad betyder symbolerna? sist i Lager. Texterna ska vara samma som i språkfilerna, och bara det koden och dokumenten styrker
   await check('Lager: Vad betyder symbolerna? förklarar medaljen, klungan, religionens kors och statens symbol (#3416)', async () => {
     const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.faded', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
@@ -25879,6 +25937,8 @@ async function run(browser, vp) {
       // Bekräftelsen Glöm mina inställningar (#4244): en egen yta inne i Inställningar; Escape stänger den först
       'settings-forget': { oppna: async p => { await klick(p, '#btn-settings'); await p.locator('#settings-forget').scrollIntoViewIfNeeded(); await p.click('#settings-forget'); }, stang: '#settings-forget-no', kryss: true },
       about: { dialog: true, oppna: p => klick(p, '#btn-about'), stang: '#about-close', kryss: true },
+      // Om dina uppgifter (#4240): inget eget menyval, öppnas från Om projektet
+      privacy: { dialog: true, oppna: async p => { await klick(p, '#btn-about'); await p.click('#about-privacy'); }, stang: '#privacy-close', kryss: true },
       teacher: { dialog: true, oppna: lärare, stang: '#teacher-close', kryss: true },
       sources: { dialog: true, oppna: p => klick(p, '#btn-sources'), stang: '#sources-close' },
       intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },

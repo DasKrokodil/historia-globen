@@ -959,6 +959,14 @@ async function start() {
   // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
   $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
   $('about-sources').addEventListener('click', () => { aboutCard.close(true); sources.open(); });
+  // Om dina uppgifter (#4240): integritetssidan har inget eget menyval. Den öppnas från Om projektet och från förslagsformuläret (som stängs
+  // utan att det skrivna försvinner) och läggs under menyknapparna som Om projektet. Länken till IMY går till myndighetens sida på valt språk.
+  const privacyCard = new Help({ root: $('privacy'), anchor: $('btn-about'), close: $('privacy-close') });
+  $('privacy-imy').href = ui('privacy.complain.url');
+  $('about-privacy').addEventListener('click', () => { aboutCard.close(false); privacyCard.open(true, $('btn-about')); });
+  $('fb-privacy-open').addEventListener('click', () => { const back = feedback.opener; feedback.close(); privacyCard.open(true, back?.isConnected ? back : $('btn-about')); });
+  $('privacy-feedback').addEventListener('click', () => { privacyCard.close(false); feedback.open({ opener: privacyCard.opener ?? $('btn-about') }); });
+  $('privacy-settings').addEventListener('click', () => { privacyCard.close(false); settingsCard.open(true); });
   const report = (object, btn) => {
     object.year = Math.round(timeline.year);
     feedback.open({ opener: btn, event: object.type === 'event' ? data.byId[object.id] : null, object });
@@ -1121,6 +1129,7 @@ async function start() {
   // Glöm mina inställningar (#4244): bekräftelsen är en egen yta, så att Escape avbryter den före Inställningar
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
+  surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
