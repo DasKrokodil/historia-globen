@@ -8,7 +8,7 @@
 #   fonts/                typsnitten (woff2), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
 #   vendor/three/0.160.0/ three.module.min.js och MIT-licensen, three.js från egen domän (#4239)
 #   affisch-a.html, css/affisch-a.css, data/affisch-a.json  prototypen av affisch A, utskriftsvyn (#2582)
-#   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
+#   img/                  sidans ikoner, delningsbilden (img/delningsbild.png, #4358), markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
@@ -83,6 +83,9 @@ copy _headers
 copy img/favicon.svg
 copy img/favicon-32.png
 copy img/apple-touch-icon.png
+
+# Delningsbilden (og:image och twitter:image i index.html, #4358)
+copy img/delningsbild.png
 
 # JavaScript: alla moduler under js/ (validate-site.py kontrollerar att varje import finns)
 [ -f js/main.js ] || fail "obligatorisk fil saknas: js/main.js"
