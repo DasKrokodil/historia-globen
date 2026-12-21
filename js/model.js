@@ -424,10 +424,18 @@ function isValidDate(y, m, d) {
 export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
   const value = String(text ?? '').trim();
   if (!value) return { type: 'invalid', year: null, date: null, error: ui('time.error.input') };
-  // Årshoppets era väljs uttryckligen, aldrig med ett inledande minustecken (#1075).
-  if (/[-−–]/.test(value) && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return { type: 'invalid', year: null, date: null, error: ui('jump.error.negative') };
-  // Besökarens 0 är modellens astronomiska år 0, alltså 1 f.Kr. i visningen.
-  if (/^0{1,4}$/.test(value)) return { type: 'year', year: 0, date: null };
+  // Ett inledande minustecken (#4265, ändrar #1075) betyder f.Kr., som besökaren menar: −2500 är 2500 f.Kr. (astronomiskt 1 − 2500 = −2499),
+  // inte astronomiska −2500 (2501 f.Kr.). Minus gäller före eraknapparna. `read` säger att året tolkades, så att rutan kan visa tolkningen.
+  // Minus tillsammans med f.Kr./e.Kr. i texten ("-500 f.Kr.", "AD -500") är tvetydigt och avvisas.
+  if (/[-−–]/.test(value) && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const minus = /^[-−–]\s*(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{1,9})$/.exec(value);
+    if (!minus) return { type: 'invalid', year: null, date: null, error: ui(parseYear(value) != null ? 'jump.error.minusEra' : 'time.error.input') };
+    const n = Number(minus[1].replace(/[ \u00a0\u202f]/g, ''));
+    // −0 finns inte som år: samma som 0, alltså 1 f.Kr.
+    return n === 0 ? { type: 'year', year: 0, date: null, read: 'zero' } : { type: 'year', year: 1 - n, date: null, read: 'minus' };
+  }
+  // Besökarens 0 är modellens astronomiska år 0, alltså 1 f.Kr. i visningen (#1075); det finns inget år 0, och rutan säger det.
+  if (/^0{1,4}$/.test(value)) return { type: 'year', year: 0, date: null, read: 'zero' };
   // Stora år (#1085): sex och åtta siffror utan något annat är datum (860426, 19860426). Ett stort år skrivs med
   // mellanrum ("300 000") eller med tideräkning ("300000 f.Kr."); fem, sju och nio siffror läses som år av parseYear.
 

@@ -79,6 +79,7 @@ js/ui/cluster-list.js lista över en klunga som inte kan delas av zoom: ett tryc
 js/ui/focusmenu.js    fokusmenyn: välj ett krig, rike eller en religion att följa
 js/ui/thememenu.js   knappen Teman: kortlista över temana med namn, antal händelser och tidsspann; ett val startar temafokus (#3465)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
+js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
 js/ui/layers.js       lagerväljaren: slå av och på lager
 js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt)
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)
@@ -89,6 +90,8 @@ js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade kä
 js/ui/citat.js        kortet Dagens citat under Mer (#2617)
 js/ui/humor.js        humorläget: satirrutan i faktarutan och kryssrutan i Inställningar (#924, #2623)
 js/humor-policy.js    när humor visas: språk, skolspärr och godkänd variant (#924, #2623)
+js/duk-rules.js       duken: lektionens ögonblick (Berätta, Samtal), tidsremsan och tangenterna, ren modul (#4223)
+js/ui-scale.js       Stor text och förstoring av gränssnittet från 1 600 px: reglerna och kopplingen till Inställningar (#4205)
 js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
@@ -129,6 +132,7 @@ js/ui/viewmode.js     vyväljaren: Glob, Platt karta och Upptäcktsresor (#651)
 js/ui/tour.js         guidade turer: spelar upp en tur ur data/turer/ steg för steg (#47)
 js/ui/timebar-room.js gemensam hjälpfunktion: kortar menyer och kort så att de slutar ovanför tidsraden (#3418)
 js/ui/lesson.js       lektionsläget: länken m=lektion döljer menyerna, låser år och lager och visar bandet med "Visa hela globen" (#795)
+js/ui/duk.js          duken, klassrummets projektorläge för lektionslänkarna (v=duk): stort årtal, en sak i taget, tidsremsa och Föregående/Nästa (#4223)
 js/tour-format.js     turformatets kontroll, delas med testerna (#47)
 js/ui/feedback.js     formuläret för besökarnas förslag (avstängt som standard, docs/feedback.md)
 js/feedback-rules.js  förslagens kategorier, gränser och validering (delas med functions/)
@@ -158,7 +162,7 @@ data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, by
 data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
-data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)
+data/turer/           guidade turer: index.json (id, etiketter och en kort post per tur i meta, skriven av tools/tur_index.mjs; det enda som hämtas vid start) och en fil per tur, som hämtas när Turer-menyn öppnas eller en tur startar via länk (#47, #4247)
 data/sources.json     källregister
 data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
 data/humor/           humor.json: satirvarianter per händelse, bara sv och en, approved: true sätts av en människa (#924, #2623)

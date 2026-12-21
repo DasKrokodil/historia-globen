@@ -6,7 +6,7 @@
 //                   (högst 2048 × 1024), som ensam ritas om och laddas upp medan flödet rör sig. Skapas bara när ett flöde
 //                   slås på (enableFlow); annars finns varken bilden eller sfären
 // Klickbara markörer och bågar ligger som 3D-objekt ovanpå.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 import { GlobeDetail } from './globe-detail.js';
 import { cameraDistance } from './region-frame.js';
 import { SMALL_GLOBE_TEXTURE, isWeakDevice, forcedTextureWidth, textureWidth } from './texture-size.js';

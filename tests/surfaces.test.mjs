@@ -324,3 +324,20 @@ test('CLOSES: meny och popover stänger varandra och dialog stänger meny och po
   assert.ok(!CLOSES.sidopanel.includes('popover'), 'oförändrat: Samtidigt stänger inte rutorna på kartan');
   assert.ok(!CLOSES.dialog.includes('uppdrag'), 'oförändrat: jakten står kvar');
 });
+
+test('bekräftelsen i en dialog: Escape avbryter den först och lämnar dialogen öppen, och en öppnad dialog stänger den (#4244)', async () => {
+  const { CLOSES, createSurfaces } = await import('../js/surfaces.js');
+  assert.deepEqual(CLOSES.bekraftelse, [], 'en bekräftelse stänger inget annat');
+  assert.ok(CLOSES.dialog.includes('bekraftelse') && CLOSES.meny.includes('bekraftelse'));
+  const s = createSurfaces(), open = { dialog: true, fraga: true }, log = [];
+  s.register('installningar', 'dialog', () => { open.dialog = false; log.push('dialog'); }, { isOpen: () => open.dialog });
+  s.register('glom', 'bekraftelse', () => { open.fraga = false; log.push('fraga'); }, { isOpen: () => open.fraga });
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['fraga'], 'första Escape stänger bara frågan');
+  assert.equal(open.dialog, true);
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['fraga', 'dialog']);
+  open.fraga = true; log.length = 0;
+  s.opened('installningar'); // en dialog som öppnas stänger frågan
+  assert.deepEqual(log, ['fraga']);
+});

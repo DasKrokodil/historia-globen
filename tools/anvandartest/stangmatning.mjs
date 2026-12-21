@@ -38,7 +38,7 @@ const ut = path.resolve(arg('ut'));
 const enheter = arg('enheter', 'dator1280,mobil400').split(',');
 const urval = arg('ytor') ? arg('ytor').split(',') : null;
 const THREE_LOCAL = arg('three', process.env.THREE_LOCAL || '');
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const START = '?lang=sv#y=1325';
 fs.mkdirSync(path.join(ut, 'bild'), { recursive: true });
 

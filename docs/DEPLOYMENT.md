@@ -27,7 +27,7 @@ Listan bygger på referenserna i koden:
 | `index.html` | startsidan | – |
 | `robots.txt`, `sitemap.xml` | indexeringsregler och sitemap för startsidan | sökmotorer; `index.html` hänvisar inte till dem |
 | `css/style.css` | stilmallen (inga `url()` till lokala filer) | `index.html` |
-| `_headers` | Cloudflare Pages cache-regler: `Cache-Control: no-cache` för sidan, `js/`, `css/` och `data/`, så att webbläsaren alltid kontrollerar om en fil har ändrats. Utan den kunde en ny `index.html` blandas med gamla JS-moduler efter release v4.1.0 ("Globen kunde inte starta"). Har zonen i Cloudflare en egen Browser Cache TTL ska den stå på "Respect Existing Headers". | Cloudflare Pages läser den ur `dist/` |
+| `_headers` | Cloudflare Pages cache-regler: `Cache-Control: no-cache` för sidan, `js/`, `css/` och `data/`, så att webbläsaren alltid kontrollerar om en fil har ändrats. `images/`, `img/` och `audio/` får `Cache-Control: public, max-age=604800` (en vecka, #4247): de är stora och byter sällan innehåll, så de hämtas inte om vid varje besök. Byts en bild ut under samma filnamn kan den gamla visas i upp till en vecka; ge hellre den nya bilden ett nytt filnamn. Utan den kunde en ny `index.html` blandas med gamla JS-moduler efter release v4.1.0 ("Globen kunde inte starta"). Har zonen i Cloudflare en egen Browser Cache TTL ska den stå på "Respect Existing Headers". | Cloudflare Pages läser den ur `dist/` |
 | `js/**/*.js` (20 moduler) | ES-modulerna | `index.html` → `js/main.js` → `import` |
 | `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png` | sidans ikoner | `index.html` |
 | `img/icons/*.svg` | markörernas och korten symboler, hämtas med `fetch` efter namn | `icon` i `data/events.json`, `symbol` i `data/religions.json` (#271), `CAT_ICON` och standardikonen `star` i `js/ui/funfact.js`, `index.html` |
@@ -46,14 +46,24 @@ Alla ikoner i `img/icons/` publiceras, eftersom namnen kommer ur data och JS. I 
 **Publiceras aldrig via `dist/`:** `.claude/`, `.orchestra/`, `.github/`, `docs/`, `tools/`, `scripts/`, `functions/`, `tests/`, `data/utkast/`, `images/incoming/`, `CLAUDE.md`, `README.md`, Python- och skalskript, Markdown-filer och cachefiler. (`functions/` publiceras i stället av Cloudflare Pages direkt från repots rot, se [Besökarnas förslag](#besökarnas-förslag-pages-function).)
 
 **Externa resurser** som sidan hämtar vid körning och som inte finns i `dist/`:
-- three.js 0.160.0 från `cdn.jsdelivr.net` (`js/globe.js`)
+- three.js 0.160.0 från `cdn.jsdelivr.net`, filen `three.module.min.js` (minifierad, 135 kB Brotli i stället för 200 kB; `js/globe.js` och `js/globe-detail.js`, #4247)
 - typsnitten från Google Fonts, `fonts.googleapis.com` och `fonts.gstatic.com` (`index.html`)
 
 De måste vara nåbara från båda miljöerna. De står därför i Content-Security-Policy i `_headers`, och de måste också tillåtas om en Cloudflare-regel läggs till.
 
 ### Säkerhetsheaders
 
-`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen, jsDelivr (three.js), Google Fonts och Cloudflare Turnstile när förslagsformuläret används. `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder.
+`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen, jsDelivr (three.js), Google Fonts och Cloudflare Turnstile när förslagsformuläret används. `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder. `Strict-Transport-Security: max-age=604800` (en vecka, utan `includeSubDomains` och utan `preload`, #4243) gör att webbläsaren bara använder HTTPS mot domänen. HSTS är svårt att ångra, så tiden är kort till en början; höj `max-age` till ett år (`31536000`) när allt fungerat en tid. `Referrer-Policy: same-origin` skickar ingen hänvisare till andra webbplatser.
+
+**Network Error Logging (NEL), görs av DasKrokodil i Cloudflare (#4243):** stäng av funktionen i domänens inställningar. Gör så här:
+
+```
+1. Logga in på Cloudflare och välj zonen historiagloben.se
+2. Gå till Speed > Optimization (kan heta Network > Network Error Logging)
+3. Sätt Network Error Logging till Off
+4. Kontrollera efteråt att svaret saknar rubrikerna NEL och Report-To
+```
+
 
 Regeln är skarp: webbläsaren blockerar allt som inte står i den och skriver felet i konsolen. Det gäller också skript som Cloudflare lägger in i sidan, till exempel Cloudflare Web Analytics (`static.cloudflareinsights.com`). Den ska vara avstängd i Cloudflares inställningar, eftersom sidan inte har något statistikskript (beslutet ovan, #466). Inställningen finns på domännivå, inte i Pages-projektets Settings: välj domänen `historiagloben.se` → Analytics & Logs → Web Analytics och stäng av eller ta bort sajten. Står den på igen (2026-11-09 föll rökprovet efter release på `static.cloudflareinsights.com/beacon.min.js` i kontrollen "inga fel i konsolen") är det samma ställe. Kontrollera konsolen på development efter varje ändring som lägger till en resurs eller ändrar formuläret, och på produktionen efter varje release. Ett CSP-fel betyder att något blockeras för besökaren. En ny extern källa kräver ett beslut (CLAUDE.md, arkitektur punkt 6) och läggs till i regeln i samma pull request. Turnstile (`challenges.cloudflare.com`) är tillåtet för förslagsformuläret.
 
@@ -170,7 +180,7 @@ Besökarnas ändringslogg under Om källorna skrivs i release-PR:en: lägg 3–6
 `.github/workflows/production-check.yml`, **Kontrollera produktionen**, anropas automatiskt när **Skapa release** är klar och kan även köras för hand under Actions. Jobbet läser bara `https://historiagloben.se` och ändrar ingenting. Det
 
 1. väntar i högst fem minuter på att `js/main.js` på webbplatsen är exakt samma fil som på grenen `production`
-2. kontrollerar att HTML, CSS, JavaScript och JSON svarar med `Cache-Control: no-cache`
+2. kontrollerar att HTML, CSS, JavaScript och JSON svarar med `Cache-Control: no-cache` (bilder och ljud har `max-age=604800` enligt `_headers`, och kontrolleras inte här; `tests/headers.test.mjs` läser reglerna i `_headers`)
 3. kör ett rökprov ur `tests/webblasare.mjs` mot den skarpa adressen, i datorbredd (`BREDD=dator` och `ENDAST` med listan `ROKPROV` i arbetsflödet: sidan och globen, tidslinje, Samtidigt, Lager, Fokus på rike och krig, Platt vy, Källor och delad länk). Hela sviten tog över 20 minuter och stoppades av tidsgränsen vid v5.0.0, v6.0.0 och v6.1.0; den körs i stället för varje PR. Gränsen är 10 minuter
 4. sparar skärmbilderna som artefakten `skarmbilder-produktion` i 14 dagar.
 

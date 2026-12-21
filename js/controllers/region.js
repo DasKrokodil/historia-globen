@@ -608,26 +608,9 @@ export function createRegion(app) {
   const shortcut = $('focus-region');
   /** Platsen man följer, om den får platsens karta; annars null. */
   const followedEligible = () => { const p = state.focus?.type === 'place' ? state.focus.place : null; return p && eligible(p) ? p : null; };
-  /**
-   * De två utgångarna ska inte se likadana ut (#3345): medan platsens karta är öppen stänger "Stäng platsens karta" kartan (platsen följs kvar) och
-   * utgången i fokusraden säger att man slutar följa platsen. Annars heter den som förut (Tillbaka till hela tiden). data-i18n tas bort medan
-   * texten är egen, så att språkfunktionen inte skriver över den; språkbyte laddar om sidan.
-   */
-  function syncExitLabel() {
-    const exit = $('focus-exit');
-    if (!exit) return;
-    const name = isOpen() && state.focus?.type === 'place' && place ? t(place.name) : null;
-    if (name) {
-      exit.removeAttribute('data-i18n');
-      exit.textContent = ui('focus.exitPlace', { place: name });
-    } else if (!exit.hasAttribute('data-i18n')) {
-      exit.setAttribute('data-i18n', 'focus.exit');
-      exit.textContent = ui('focus.exit');
-    }
-  }
+  // Utgången i fokusraden heter Lämna Följ i alla lägen (#4208) och skiljer sig från Stäng platsens karta (#3345), så den behöver ingen egen text medan kartan är öppen.
   /** Knappen i fokusraden: text och namn för skärmläsare efter om vyn är öppen, och dold när platsen inte får vyn. */
   function syncShortcut() {
-    syncExitLabel();
     if (!shortcut) return;
     const p = followedEligible();
     shortcut.hidden = !p;

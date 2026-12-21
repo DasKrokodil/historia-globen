@@ -118,6 +118,8 @@ jobs:
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)
         run: python3 -I tools/oversattning.py --check
+      - name: Täckningsrapporten ska stämma med data/events.json - kör python3 tools/tackningsrapport.py och checka in docs/tackningsrapport.md (#4228)
+        run: python3 -I tools/tackningsrapport.py --check
       - name: Kontrollera att texterna per språk och spärren stoppar medvetna fel (#675)
         run: python3 -I tests/oversattning-test.py
       - name: Kortare faktatexter - inga fler sammanfattningar över 300 tecken (#1599)
