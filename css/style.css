@@ -423,6 +423,7 @@ body {
   text-transform: uppercase;
   color: var(--parchment-dim);
 }
+#year-segment:empty { display: none; } /* förhistorien: året står redan i huvudet, så raden är tom och tar ingen plats (#4347, L-15) */
 /* Behåll det lilla e:et i franska århundraden, till exempel XIVe siècle (#3411). */
 #year-segment:lang(fr) { text-transform: none; }
 
@@ -2006,6 +2007,15 @@ html.calm .year-tip { animation: none; }
 .timeline-scale-note:not([hidden]) + .timeline-legend:not(:focus-within) summary { visibility: visible; opacity: 0; pointer-events: none; }
 .timebar:has(.timeline-legend:focus-within) .timeline-scale-note { visibility: hidden; }
 .app.lesson .timeline-scale-note, .app.touring .timeline-scale-note, .app.focusing .timeline-scale-note { display: none; }
+/* Hjälptexten längst ner (skalraden, teckenförklaringen och engångstipset) låg mot skärmens nederkant (#4347, L-20): en normal marginal under texten, både på
+   dator och på mobil (telefonens egen kant, env(safe-area-inset-bottom), ligger redan i tidsradens fyllnad och i tipsets läge). Raderna lyfts i stället för att
+   tidsraden görs högre, eftersom korten ovanför ligger på fasta avstånd från den. Marginalerna ger samma nettohöjd som förut: teckenförklaringen −6 + 14 − 6 = 2,
+   skalraden −6 + 14 − 14 = −6 och ligger på teckenförklaringen (−14 mot −6 ger −14), så tidsradens höjd är oförändrad. Liggande telefon (högst 480 px hög) rörs inte. */
+@media (min-height: 481px) {
+  .timeline-legend { margin: -6px 0 -6px; }
+  .timeline-scale-note { margin: -6px 0 -14px; }
+  .year-tip { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+}
 /* Växlaren mellan tidsreglagen (#1959) och nivåväxlarens form (js/ui/level-switch.js, delas med lägesväxlaren i #1517): nivåerna står från kant till kant
    ovanför reglaget. Nivån man är på är nedtryckt; de andra är dörrar med en pil åt det håll nivån ligger, vid den kant man går ut genom. Namnen är alltid de två
    reglagens, med eller utan pil. **Träffytan är knappens egen yta, utan osynlig utvidgning:** den är 44 px hög i stående mobil (som resten av ytorna där, #1309), 32 px i övrigt och 28 px i liggande telefon, där höjden inte räcker,
@@ -3895,6 +3905,16 @@ details.used-by summary:hover { color: var(--parchment); }
   #detail .place-row:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; border-radius: 4px; }
   .place-pin { flex: none; width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 0 2px 2px; }
   .place-go { flex: none; text-decoration: underline; text-underline-offset: 3px; }
+}
+/* Hjälptexten längst ner i stående mobil (#4347, L-20): här är tidsradens nedre fyllnad bara 6 px, så texten lyfts 4 px. Årtalen på skalan ligger direkt över den
+   (kontrollen i #1713 kräver att teckenförklaringen ligger under årtalens rutor), så deras ruta kortas lika mycket: strecket 2 px högre och 2 px mindre luft
+   mellan strecket och siffrorna (6 → 4 px), så att siffrorna står 4 px högre och strecket inte nuddar linjen. Nettohöjden är oförändrad: teckenförklaringen
+   −7 + 14 − 2 = 5 som förut, skalraden ligger på den (−14 mot −7 ger −14). */
+@media (max-width: 760px) and (min-height: 481px) {
+  .timeline-legend { margin: -7px 0 -2px; }
+  .timeline-scale-note { margin: -7px 0 -14px; }
+  .app:not(.lesson):not(.touring):not(.focusing) .ticks { top: 25px; }
+  .app:not(.lesson):not(.touring):not(.focusing) .tick { padding-top: 4px; }
 }
 /* Mycket smala skärmar (360 px): knapparna och årtalet lite mindre, så att raden överst ryms */
 @media (max-width: 370px) {

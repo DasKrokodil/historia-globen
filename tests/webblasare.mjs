@@ -10757,6 +10757,89 @@ async function run(browser, vp) {
   // #2514: ett landskap som får platsens karta öppnar den av sig själv när man börjar följa det, och fokusraden har en genväg dit och tillbaka.
   // Sverige (ett land) öppnar ingen vy. En adress (f=place:<id>) öppnar ingen vy heller: länken sätter kameran själv efteråt och kan inte
   // säga att vyn ska vara öppen. På en yta som är för liten (640 × 360, liggande telefon) faller det tillbaka till Platt vy, med besked.
+  // #4347 (L-15, L-20): i förhistorien stod året två gånger ("3002 f.Kr." stort och "3002 F.KR." under), och hjälptexten längst ner låg mot skärmens nederkant
+  await check('åldersraden upprepar inte året och hjälptexten längst ner har marginal under sig (#4347)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280 × 800 och 400 × 800 px)';
+    const sizes = [{ width: 1280, height: 800, min: 6 }, { width: 400, height: 800, min: 4 }];
+    const out = [];
+    for (const size of sizes) {
+      const isolated = await newTestContext(browser, { viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1 });
+      try {
+        // Engångstipset sparas som sett (annars döljer det årtalen och skalraden); ett eget prov nedan visar det
+        const open = async (hash, tipSeen) => {
+          const pp = await isolated.newPage();
+          const ppAw = abortWatch(pp);
+          const errors = [];
+          pp.on('pageerror', e => { if (!ppAw.defer(e.message)) errors.push(e.message); });
+          if (THREE_LOCAL) {
+            await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+            await pp.route(u => isFont(u.href), r => r.abort());
+          }
+          await pp.addInitScript(seen => { try { if (seen) localStorage.setItem('hg-year-tip', '1'); else localStorage.removeItem('hg-year-tip'); } catch { /* utan lagring */ } }, tipSeen);
+          await ppAw.goto(`${BASE}?lang=sv&ny=h${Math.random().toString(36).slice(2)}${hash}`);
+          await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          return { pp, errors, ppAw };
+        };
+        // Avståndet från textens underkant (inte rutans) till fönstrets nederkant
+        const marginUnder = (pp, selector) => pp.evaluate(sel => {
+          const e = [...document.querySelectorAll(sel)].find(n => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+          if (!e) return null;
+          const g = document.createRange(); g.selectNodeContents(e);
+          return { text: e.textContent.trim().slice(0, 40), margin: innerHeight - g.getBoundingClientRect().bottom };
+        }, selector);
+        // Förhistorien: året står en gång (i huvudet), skalraden ("På en tidslinje på en meter …") har marginal
+        for (const year of [-3001, -2999, -4999, -49999]) {
+          const { pp, errors, ppAw } = await open(`#y=${year}`, true);
+          try {
+            await pp.waitForFunction(() => document.getElementById('year-window-note').textContent.trim() !== '', null, { timeout: T.step });
+            const r = await pp.evaluate(() => ({
+              big: document.getElementById('year-big').textContent.trim(), era: document.getElementById('year-era').textContent.trim(),
+              row: document.getElementById('year-segment').textContent.trim(), rowShown: document.getElementById('year-segment').getClientRects().length > 0,
+              note: document.getElementById('year-window-note').textContent.trim(),
+            }));
+            const where = `${size.width} px, år ${year}`;
+            if (!r.big || r.row.includes(r.big) || r.row.toLocaleLowerCase().includes(`${r.big} ${r.era}`.toLocaleLowerCase())) throw new Error(`${where}: raden under årtalet upprepar året: "${r.big} ${r.era}" och "${r.row}"`);
+            if (!r.row && r.rowShown) throw new Error(`${where}: den tomma raden under årtalet tar plats`);
+            if (!r.note) throw new Error(`${where}: förklaringen av tidsfönstret saknas`);
+            // Skalraden syns vid reglagets ytterkanter (3002 f.Kr. är i förhistoriens reglage, där den visar de första centimetrarna)
+            if (year === -3001) {
+              const scale = await marginUnder(pp, '#timeline-scale-note');
+              if (!scale || scale.margin < size.min) throw new Error(`${where}: skalraden "${scale?.text}" har ${scale?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+              out.push(`${size.width} px: ${scale.margin.toFixed(0)} px under skalraden`);
+            }
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${where}: ${errors.join(' | ')}`);
+          } finally { await pp.close(); }
+        }
+        // Ett år i historien: raden under årtalet är kvar som förut (århundradet), och "Tecken" har marginal
+        {
+          const { pp, errors, ppAw } = await open('#y=1325', true);
+          try {
+            await pp.waitForFunction(() => /\d/.test(document.getElementById('year-segment').textContent), null, { timeout: T.step });
+            const where = `${size.width} px, år 1325`;
+            const legend = await marginUnder(pp, '#timeline-legend summary');
+            if (!legend || legend.margin < size.min) throw new Error(`${where}: "${legend?.text}" har ${legend?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${where}: ${errors.join(' | ')}`);
+            out.push(`${size.width} px: ${legend.margin.toFixed(0)} px under Tecken`);
+          } finally { await pp.close(); }
+        }
+        // Engångstipset ("Dra, eller tryck på året för att hoppa") har samma marginal
+        {
+          const { pp, errors, ppAw } = await open('#y=1325', false);
+          try {
+            await pp.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
+            const tip = await marginUnder(pp, '#year-tip > span');
+            if (!tip || tip.margin < size.min) throw new Error(`${size.width} px: engångstipset "${tip?.text}" har ${tip?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${size.width} px: ${errors.join(' | ')}`);
+            out.push(`${size.width} px: ${tip.margin.toFixed(0)} px under tipset`);
+          } finally { await pp.close(); }
+        }
+      } finally { await isolated.close(); }
+    }
+    return `förhistorien visar året en gång; skalraden, Tecken och engångstipset har marginal under texten (${out.join(', ')})`;
+  });
   await check('platsens karta: tidsraden följer kartans år och återgår till fokusfönstret (#2695)', async () => {
     for (const lang of ['sv', 'en']) for (const id of ['blekinge', 'aotearoa']) {
       const dict = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
@@ -15646,12 +15729,13 @@ async function run(browser, vp) {
         const big = `${await page.textContent('#year-big')} ${await page.textContent('#year-era')}`;
         const window = await page.textContent('#year-segment'), panel = await page.textContent('#panel-sub');
         const spoken = await page.getAttribute('#track', 'aria-valuetext');
-        if (big !== expected || spoken !== expected || !window.includes(expected) || !panel.includes(expected)) {
+        // Sedan #4347 står året bara i huvudet: raden under det upprepar det inte (förut "3002 F.KR." under "3002 f.Kr.")
+        if (big !== expected || spoken !== expected || window.includes(String(1 - y)) || !panel.includes(expected)) {
           throw new Error(`${y}: "${big}", "${spoken}", "${window}", "${panel}"`);
         }
       }
     } finally { await jumpTo(1889); }
-    return '3002, 3001, 3000 och 2999 f.Kr. stämmer i alla fyra texterna';
+    return '3002, 3001, 3000 och 2999 f.Kr. stämmer i huvud, uppläsning och Samtidigt, och raden under årtalet upprepar inte året';
   });
 
   await check('skärmläsarstatusen säger paus och Samtidigt-text', async () => {
@@ -20362,7 +20446,8 @@ async function run(browser, vp) {
             if (r.problems.length) throw new Error(`${where}: ${r.problems.join('; ')}`);
             if (!r.hasFirst) throw new Error(`${where}: skalan saknar sitt första årtal "${r.first}": ${r.ticks.join(', ')}`);
             if (!r.hasModern) throw new Error(`${where}: skalan (${r.reglage}) saknar sitt sista årtal "${r.last}": ${r.ticks.join(', ')}`);
-            if ((year === -4999 || year === -2999) && !r.note.startsWith(r.windowYear)) throw new Error(`${where}: raden under årtalet börjar inte med året "${r.windowYear}": ${r.note}`);
+            // Sedan #4347 står året bara i huvudet (raden under det är tom i förhistorien), så den får inte börja med året igen
+            if ((year === -4999 || year === -2999) && r.note.includes(r.windowYear)) throw new Error(`${where}: raden under årtalet upprepar året "${r.windowYear}": ${r.note}`);
           }
           // Snabbhoppen i årshoppet: åtta delar i två reglage (#1958) och i dag; deras namn ryms i sina rutor
           await pp.click('#year-jump');
@@ -23039,7 +23124,8 @@ async function run(browser, vp) {
         await wpAw.goto(`${BASE}?lang=sv&ny=f${loads++}${hash}`);
         await wp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await wp.waitForSelector('#event-list .event-item', { state: 'attached', timeout: T.step });
-        await wp.waitForFunction(() => document.getElementById('year-segment').textContent.trim() !== '', null, { timeout: 8000 });
+        // Förklaringen sätts i samma ritning som raden; raden kan vara tom i förhistorien (året står redan i huvudet, #4347)
+        await wp.waitForFunction(() => document.getElementById('year-window-note').textContent.trim() !== '', null, { timeout: 8000 });
         return wp.evaluate(() => ({ row: document.getElementById('year-segment').textContent.trim(), title: document.getElementById('year-segment').title, sr: document.getElementById('year-window-note').textContent }));
       };
       // 10 000 f.Kr. (#1958): där minsta fönstret på 10 000 år upphör vid första delens slut: före är kanten i det glesa segmentet (cirka 2000 år),
