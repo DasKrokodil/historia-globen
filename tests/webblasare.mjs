@@ -2319,6 +2319,7 @@ async function run(browser, vp) {
         await fresh.click('#btn-share');
       };
       if (await fresh.isVisible('#link-notice-card')) throw new Error('besked-raden syns innan något delats');
+      const clicked = Date.now();
       await share();
       await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
       const said = (await fresh.textContent('#link-notice-text')).trim();
@@ -2335,10 +2336,16 @@ async function run(browser, vp) {
       const vw = await fresh.evaluate(() => innerWidth);
       if (!box || box.x < 0 || box.x + box.width > vw + 0.5) throw new Error(`raden ligger utanför skärmen: ${JSON.stringify(box)} i ${vw} px`);
       if (await fresh.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      // #4365 (T-34): bekräftelsen ska synas minst 3 s (granskaren såg ingen 1,8 s efter klicket) och skärmläsaren får den i statusraden (aria-live)
+      const stillShown = () => fresh.evaluate(() => { const c = document.getElementById('link-notice-card'), r = c.getBoundingClientRect(); return !c.hidden && r.width > 0 && r.height > 0; });
+      await fresh.waitForTimeout(Math.max(0, 1800 - (Date.now() - clicked)));
+      if (!(await stillShown())) throw new Error('bekräftelsen syns inte 1,8 s efter klicket');
+      await fresh.waitForTimeout(Math.max(0, 3200 - (Date.now() - clicked)));
+      if (!(await stillShown())) throw new Error('bekräftelsen försvann före 3 s');
+      if ((await fresh.getAttribute('#screen-reader-status', 'aria-live')) !== 'polite' || !/^Länken är kopierad\./.test((await fresh.textContent('#screen-reader-status')).trim())) throw new Error('statusraden (aria-live) har inte bekräftelsen');
       // Raden försvinner av sig själv efter några sekunder (högst 10 s: den ska inte ligga kvar som ett fel)
-      const t0 = Date.now();
       await fresh.waitForSelector('#link-notice-card', { state: 'hidden', timeout: 10000 });
-      const shownMs = Date.now() - t0;
+      const shownMs = Date.now() - clicked;
       // Stäng tar bort raden direkt vid ett andra klick på Dela
       await share();
       await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
