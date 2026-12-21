@@ -1172,7 +1172,10 @@ body {
   .ff-gap { margin-top: 2px; }
   .ff-gap-n { font-size: 22px; }
 }
-.ff-foot { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.ff-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; }
+/* Nästa kort och Hoppa till {år} (#4355) är längre än Nästa och Visste du? →: länkarna bryts aldrig mitt i, raden bryts mellan dem (som i smal skärm nedan) */
+.funfact .ff-foot .link-btn { white-space: nowrap; flex: none; }
+.ff-foot .review-badge { flex: 1 1 90px; min-width: auto; }
 /* Startvyn (#2559): en kort rad med vägen vidare, bara medan vyn Visste du? är vald */
 .ff-start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgba(34,25,12,.14); font: 400 13px/1.4 var(--f-body); color: #6b5a3a; }
 .ff-start[hidden], .ff-story .ff-start { display: none; }
@@ -3587,7 +3590,8 @@ details.used-by summary:hover { color: var(--parchment); }
 }
 @media (max-width: 760px) {
   /* Språkknappen sitter till vänster i mobil: upplysningen läggs över hela bredden i stället (#1308) */
-  .lang-notice { position: fixed; top: 56px; left: 16px; right: 16px; width: auto; }
+  /* Under toppraden i stället för över knapparna (#4345): på tyska, spanska och franska är raden två rader hög i 400 px, och 56 px lade rutan över Meny. js/i18n.js sätter --lang-notice-top ur radens underkant. */
+  .lang-notice { position: fixed; top: var(--lang-notice-top, 56px); left: 16px; right: 16px; width: auto; }
   /* Listan hänger inte vid knappens högerkant: knappen ligger olika långt åt vänster på olika språk, och på spanska och franska hamnade listan 26–35 px utanför
      skärmen i 400 px (#3504). Den läggs vid vänsterkanten som upplysningen ovan. */
   .lang-menu { position: fixed; top: 56px; left: 16px; right: auto; }
