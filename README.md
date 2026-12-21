@@ -392,6 +392,8 @@ Temats första globala händelse (#3386), att 2024 blev det första kalenderåre
 
 För zulufolkets, romernas, khoikhoi- och San-folkens egen historia utanför krig och förföljelse (#4304) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per post). Mail & Guardian och Nature (återgiven i Scientific American) om San-folkets etiska kod 2017, och Archaeology Magazine och University of the Witwatersrands pressmeddelande på EurekAlert om dateringen av hällmålningar i Botswana, används bara som länkade källor för årtal, plats och påståenden; ingen text är kopierad, och händelsetexterna är projektets egna.
 
+För kvinnor som handlar, skapar, leder och upptäcker utanför Europa efter 1800 (#4307) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och, för platsen för Florence Li Tim-Ois prästvigning, kinesiska Wikipedia (CC BY-SA 4.0, källposten `wpzh-li-tim-oi`). Platsen och tiden för Chien-Shiung Wus försök 1956 är jämförda med två sidor från NIST (amerikansk federal myndighet, public domain i USA). Ingen text är kopierad, och händelsetexterna är projektets egna.
+
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
 - **Koden** är licensierad under [GNU GPL v3.0](LICENSE). Du får använda, ändra och sprida den, men det du sprider vidare måste också vara öppet under GPL.
