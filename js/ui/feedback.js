@@ -1,5 +1,5 @@
 // Besökarnas förslag (docs/feedback.md): ett formulär i samma stil som Hjälp-kortet. Öppnas från Hjälp
-// ("Lämna förslag") och från en händelses faktaruta ("Rapportera faktafel"). Året, fokus och globens vy rörs inte.
+// ("Skicka förslag") och från en händelses faktaruta ("Rapportera faktafel"). Året, fokus och globens vy rörs inte.
 //
 // Avstängt tills index.html har en site key för Cloudflare Turnstile (data-sitekey) OCH integritetstexten är
 // godkänd (data-privacy="approved"). Avstängt visas länkar till repots issue-mallar, skicka-knappen är avstängd och
