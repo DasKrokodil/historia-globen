@@ -138,11 +138,14 @@ export function audioHtml(e, srcById, pending = false) {
       ? `${esc(ui('detail.audio.reconstructed', { basis: t(rec.text) }))}${recSrc ? ` (${link(recSrc, recSrc.title)})` : ''}`
       : esc(ui('detail.audio.recording'));
     const id = `audio-${esc(e.id)}-${i}`;
+    const aboutSrcs = (c.about?.sources ?? []).map(sid => srcById?.[sid]).filter(Boolean);
+    const about = c.about?.text && aboutSrcs.length
+      ? `\n      <p class="audio-about"${langAttr(c.about.text)}><b>${esc(ui('detail.audio.about'))}</b> ${esc(t(c.about.text))} <span class="audio-about-src meta">${esc(ui('detail.source'))} ${aboutSrcs.map(s => link(s, s.title)).join(', ')}</span></p>` : '';
     return `<li class="audio-clip${rec ? ' is-reconstructed' : ''}" data-audio-clip>
       <p class="audio-marker" id="${id}-m">${marker}</p>
       <p class="audio-text"><span lang="${esc(c.lang)}">${esc(c.text)}</span>${c.translation ? ` <span class="audio-translation"${langAttr(c.translation)}>${esc(ui('detail.audio.means', { text: t(c.translation) }))}</span>` : ''}</p>
       <audio controls preload="none" src="${esc(c.file)}" aria-label="${esc(ui('detail.audio.play', { text: c.text }))}" aria-describedby="${id}-m"></audio>
-      <p class="audio-credit meta">${esc(ui('detail.audio.speaker', { speaker: c.speaker }))} · ${link(src, src.license || ui('detail.audio.file'))}</p>
+      <p class="audio-credit meta">${esc(ui('detail.audio.speaker', { speaker: c.speaker }))} · ${link(src, src.license || ui('detail.audio.file'))}</p>${about}
     </li>`;
   }).join('');
   return items ? `<section class="detail-note detail-audio" aria-label="${esc(ui('detail.audio.label'))}"><h4>${esc(ui('detail.audio.label'))}</h4><ul class="audio-list">${items}</ul></section>` : '';
@@ -454,7 +457,11 @@ const reportBtn = ({ type, id, label }) => `<button type="button" class="link-bt
  * Rapportera faktafel direkt under raden Källor (#3405, U-15): knappen låg längst ned inne i det hopfällda avsnittet och hittades
  * först efter flera handlingar. Raden står utanför avsnittet och syns därför också när det är hopfällt.
  */
-const reportRow = html => `<div class="detail-report-row">${html}</div>`;
+/**
+ * Faktarutans fot (#4211): raden "Källor · Rapportera faktafel" längst ned, där påståendet står. Källor öppnar källregistret (som Om källorna i
+ * Mer), Rapportera faktafel öppnar förslagsformuläret. Raden är ett par knappar i kortet, inte en fast rad i ett hörn av globen.
+ */
+const reportRow = html => `<div class="detail-report-row"><button type="button" class="link-btn detail-foot-sources" data-foot-sources aria-haspopup="dialog" aria-controls="sources-dialog">${esc(ui('top.sources'))}</button><span class="detail-foot-sep" aria-hidden="true">·</span>${html}</div>`;
 
 /**
  * Ett avsnitt i faktarutan som fälls ut (Källor, Hur vet vi det, Källor och karta) rullas in i bild (#3405, U-15): annars fälls listan ut
@@ -770,6 +777,8 @@ export class Panel {
     this.tabs = root.querySelector?.('#panel-tabs') ?? null;
     this.region = null; // världsdelen som flikarna visar; behålls mellan omritningar tills den blir tom
     this.regionChosen = false; // sant när besökaren själv har valt flik; annars är den valda fliken förvalet "I bild" (en tunn ram, inte en fylld knapp, #4202)
+    this.followLead = false; // sant efter ett årshopp (#4267): nästa ritning väljer fliken där årets mest framträdande händelse finns
+    this.lead = null; // den valda flikens mest framträdande händelse; globen vänder sig mot den (orientToPanelHighlight, #515, #4267)
     this.filterToggle?.addEventListener('click', () => this.setFiltersOpen(!!this.chips?.hidden));
 
     // Visa bara kategorier som har händelser, i den fasta ordningen. Samma chips finns på två ställen:
@@ -998,7 +1007,12 @@ export class Panel {
    * intervallet", och osäkra datum (samma regler som uncertaintyRow) märks "osäkert datum", så att mängden inte ser
    * mer exakt ut än den är (förstudien till #569).
    */
+  /** Efter ett årshopp (#4267): fliken följer året, inte den världsdel som valdes för ett annat år. Gäller nästa ritning. */
+  followYear() { this.followLead = true; this.regionChosen = false; }
+
   render(visible, year, window, eventsOn = true, labels = null) {
+    const follow = this.followLead; this.followLead = false;
+    this.lead = null;
     this.eventsOn = eventsOn; // toggle-klicket slår på Händelser om lagret är av (#4177)
     this.updateTagNote(eventsOn);
     this.syncFilterToggle(); // texten följer språket
@@ -1128,6 +1142,12 @@ export class Panel {
           </li>`; };
     const present = [...groups].filter(([, vs]) => vs.length);
     const isInside = v => range || v.inside;
+    // Årets mest framträdande händelse (#4267): det som pågår före det som bara ligger nära, sedan listans egen ordning (top, major, närmast i tid)
+    const prominent = (a, b) => (isInside(b) - isInside(a)) || rank(a, b);
+    const leadOf = vs => vs.reduce((best, v) => (!best || prominent(v, best) < 0 ? v : best), null);
+    // Efter ett årshopp väljs fliken där årets mest framträdande händelse finns, inte den som valdes för förra året. Förvalet visas
+    // fortfarande som "I bild": globen vänder sig dit (orientToPanelHighlight läser this.lead).
+    if (follow) this.region = leadOf(visible).e._region;
     // Världsdelen behålls när året ändras, tills den blir tom; då väljs den med flest som pågår. Väljs en händelse i en annan världsdel
     // (på globen) följer fliken med, en gång per val.
     if (!present.some(([name]) => name === this.region)) {
@@ -1137,6 +1157,7 @@ export class Panel {
     const picked = this.selectedId && present.find(([, vs]) => vs.some(v => v.e.id === this.selectedId));
     if (picked && this.pickedId !== this.selectedId) this.region = picked[0];
     this.pickedId = this.selectedId;
+    this.lead = leadOf(groups.get(this.region) ?? [])?.e ?? null;
     const focusedTab = this.tabs?.contains(document.activeElement) ? document.activeElement.dataset.tab : null;
     const CAP = 6; // fler än så ligger bakom "Visa N till"
     // Före 10 000 f.Kr. är fönstret tusentals år, och "Strax" kan få en elev att tro att det hände samtidigt: över 1 000 år står talet i rubriken (#2158, beslut 2026-12-03)
@@ -1578,6 +1599,7 @@ export class Panel {
 
   /** Knappen "Rapportera faktafel" skickar bara objektets typ och id till formuläret. */
   bindReport(year) {
+    this.detail.querySelector('[data-foot-sources]')?.addEventListener('click', ev => this.onAboutSources(ev.currentTarget));
     this.detail.querySelector('[data-report-type]')?.addEventListener('click', ev => {
       const b = ev.currentTarget;
       this.onReport?.({ type: b.dataset.reportType, id: b.dataset.reportId, label: b.dataset.reportLabel, year }, b);

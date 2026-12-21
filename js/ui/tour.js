@@ -140,7 +140,14 @@ export class TourPlayer {
     });
     this.srcBtn.addEventListener('click', () => { const ids = this.step?.sources ?? []; app.openSources(ids); });
     // Escape i en lektion avslutar inte turen: utgången är "Visa hela globen" i bandet (#795)
-    this.card.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); if (!app.lesson?.active) this.end(); } });
+    // Escape i en tur (#4209): det som ligger överst stängs först (stängregistret i js/surfaces.js tar tangenten före kortet). Ligger inget
+    // ovanpå frågar kortet först ("Tryck Esc igen …", läses upp som status); ett andra Esc inom fem sekunder avslutar turen. Slutkortet avslutas direkt.
+    this.card.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      if (app.lesson?.active) return;
+      this.escapeTour();
+    });
 
     const { timeline } = app;
     // Fortsätt i pausraden och spelknappen: nästa steg. Är det nära i tiden spelas tiden fram dit (change nedan).
@@ -1095,10 +1102,29 @@ export class TourPlayer {
    * lagren och kameran men inte fokus, eftersom fokuset flyttar året och utgången ska behålla lektionens år (#881).
    * takenBy: läget som avslutade turen (till exempel 'fokus'); det tar då över sina egna delar.
    */
+  /** Esc i turens kort (#4209): första trycket frågar, ett andra inom ESC_WINDOW_MS avslutar. */
+  escapeTour() {
+    const hint = document.getElementById('tour-esc-hint');
+    if (this.ending || !hint || this._escArmed) { this.disarmEscape(); this.end(); return; }
+    this._escArmed = true;
+    hint.textContent = ui('tour.escAgain');
+    hint.hidden = false;
+    this._escTimer = setTimeout(() => this.disarmEscape(), 5000);
+  }
+
+  disarmEscape() {
+    clearTimeout(this._escTimer);
+    this._escArmed = false;
+    const hint = document.getElementById('tour-esc-hint');
+    if (hint) { hint.hidden = true; hint.textContent = ''; }
+  }
+
   end({ takenBy = null, done = false } = {}) {
     if (!this.tour) return;
+    this.disarmEscape();
     const { app } = this;
     const wasLesson = !!app.lesson?.active, tourId = this.tour.id;
+    const before = app.store?.state?.modes?.find(x => (x.mode === 'tur' || x.mode === 'lektion') && x.snapshot)?.snapshot ?? null; // vyn före turen eller lektionen (#4208)
     const restore = app.store?.leave(['tur', 'lektion'], takenBy) ?? {};
     app.lesson?.leave(); // en tur som slutar tar lektionsläget med sig (#795)
     this.next.hidden = false;
@@ -1121,14 +1147,24 @@ export class TourPlayer {
     if ('tag' in restore) app.layers.setTag(restore.tag);
     if (restore.focus) app.startFocus(restore.focus);
     if (restore.camera) { app.globe.flyTo(restore.camera.lat, restore.camera.lon); app.globe.setZoom(restore.camera.zoom); }
-    const back = this.opener?.isConnected && this.opener.offsetParent !== null ? this.opener : null;
+    // Fokus tillbaka till raden eller knappen man kom från (#4208, TG-16). Raden i Turer-menyn är borta när menyn har stängts: då knappen som öppnade menyn
+    const opener = this.opener;
+    const visible = el => el?.isConnected && el.offsetParent !== null;
+    // Är knappen dold (Turer står i Mer i smal skärm och Mer är stängd) tas Mer-knappen, som förvarningen (js/ui/content-warning.js)
+    const back = [opener, this.button, document.getElementById('more-toggle'), document.getElementById('btn-more')].find(visible) ?? null;
     (back ?? app.fallbackFocus?.())?.focus({ preventScroll: true });
-    // Besked efter utgången (#1572): turen är slut, vilket år man står på, och ett sätt att börja om. Inte när ett annat läge tog över, efter en lektion
-    // eller när slutkortet (#1866) redan har sagt det och stängdes med Stäng.
-    if (!takenBy && !wasLesson && !done && app.linkNotice) {
-      const year = formatYear(Math.round(app.timeline.year));
-      const opener = back;
-      app.linkNotice.showText(ui('tour.left', { year }), { ms: 20000, action: { label: ui('tour.restart'), run: () => this.start(tourId, opener) } });
+    // Besked efter utgången (#1572): turen är slut, vilket år man står på, och ett sätt att börja om. Inte när ett annat läge tog över.
+    // Efter en lektion och när slutkortet (#1866) redan har sagt det och stängdes med Stäng visas bara vägen tillbaka, om året har flyttats.
+    // Tillbaka till {året du stod på} (#4208, ID-06): turen och lektionen lämnar året där de slutade, och länken sätter tillbaka det
+    const year = formatYear(Math.round(app.timeline.year));
+    const was = before && Math.round(before.year) !== Math.round(app.timeline.year) ? Math.round(before.year) : null;
+    if (!takenBy && app.linkNotice && (was != null || (!wasLesson && !done))) {
+      const returnTo = was == null ? null : {
+        label: ui('tour.backToYear', { year: formatYear(was) }),
+        run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
+      };
+      const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
+      app.linkNotice.showText(ui(wasLesson ? 'lesson.left' : 'tour.left', { year }), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
     }
     this.opener = null;
   }

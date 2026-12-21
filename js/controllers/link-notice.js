@@ -39,8 +39,9 @@ export function noticeText(problems, say = ui) {
 
 export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTimeout } = {}) {
   const { $, timeline, surfaces } = app;
-  const region = $('link-notice'), card = $('link-notice-card'), text = $('link-notice-text'), close = $('link-notice-close'), act = $('link-notice-action');
+  const region = $('link-notice'), card = $('link-notice-card'), text = $('link-notice-text'), close = $('link-notice-close'), act = $('link-notice-action'), backBtn = $('link-notice-back');
   let action = null; // en valfri knapp i raden (#1572), till exempel Starta om turen
+  let backAction = null; // en andra valfri knapp (#4208): Tillbaka till året man stod på före en tur eller lektion
   let timer = null;
 
   function hide() {
@@ -52,16 +53,18 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
     card.hidden = true;
     text.textContent = '';
     action = null; act.hidden = true; act.textContent = '';
+    backAction = null; backBtn.hidden = true; backBtn.textContent = '';
   }
 
   /**
    * Visar en text i raden (#1454: också besked från andra delar, till exempel varför Enter inte öppnar en plats). ms: hur länge den ligger
-   * kvar. action: { label, run } lägger en knapp i raden. announce: false när texten redan sägs på statusraden (#screen-reader-status), så att skärmläsaren inte läser den två gånger;
+   * kvar. action: { label, run } lägger en knapp i raden; back: { label, run } en andra, före den (Tillbaka till {året}, #4208). announce: false när texten redan sägs på statusraden (#screen-reader-status), så att skärmläsaren inte läser den två gånger;
    * raden är då en live-region som är avstängd tills nästa visning (som alltid sätter om den).
    */
-  function showText(line, { ms = LINK_NOTICE_MS, announce = true, action: extra = null } = {}) {
+  function showText(line, { ms = LINK_NOTICE_MS, announce = true, action: extra = null, back = null } = {}) {
     hide();
     if (!line) return;
+    if (back) { backAction = back.run; backBtn.textContent = back.label; backBtn.hidden = false; } // Tillbaka först, så att den kommer före Starta om i läsordningen
     if (extra) { action = extra.run; act.textContent = extra.label; act.hidden = false; }
     region.setAttribute('aria-live', announce ? 'polite' : 'off');
     text.textContent = line;
@@ -78,6 +81,7 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
 
   close.addEventListener('click', hide);
   act.addEventListener('click', () => { const run = action; hide(); run?.(); });
+  backBtn.addEventListener('click', () => { const run = backAction; hide(); run?.(); });
   surfaces.watch('link-notice', card, 'besked', () => hide());
 
   const dismiss = event => { if (!card.hidden && !card.contains(event.target)) hide(); };
