@@ -238,6 +238,23 @@ export class FunFacts {
     this._show();
   }
 
+  /** Syns kortet som en öppen läsruta just nu (#4354)? Inte som flik, stängd panel eller dolt under faktarutan. */
+  get shown() { return !this.root.hidden && this.sheetState !== 'closed'; }
+
+  /**
+   * Regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js) ber kortet vika sig för en annan ruta. Mobil: arket fälls ner till
+   * handtaget (yieldToSurface). Dator, surfplatta och liggande telefon: kortet fälls ihop till fliken, men valet sparas inte (`hg-ff-min` rörs inte)
+   * och fokus flyttas inte. `chosen` blir sant, så att Spela inte öppnar kortet igen bakom den nya rutan; ett tryck på fliken öppnar det.
+   */
+  foldForSurface() {
+    if (!this.shown) return;
+    if (narrow.matches) return this.yieldToSurface();
+    const hadFocus = this.root.contains(document.activeElement);
+    this.minimized = true; this.chosen = true; this.autoClosed = false;
+    this._show();
+    if (hadFocus) this.tab.focus?.({ preventScroll: true }); // fokus ligger inte kvar i ett dolt kort
+  }
+
   /** Panelens läge i smal skärm: stängd, halv eller hel (#239). */
   get sheetState() { return this.minimized || this.autoClosed ? 'closed' : this.sheet; }
 
