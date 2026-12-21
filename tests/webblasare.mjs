@@ -3989,6 +3989,89 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4342 (UX-granskningen 2026-12-21, L-13 och T-26): Visste du?-kortet vid första visning. (1) Ingen pin med året som pekar fel: årtråden i
+  // dubbelspåret har ingen årsetikett (den såg ut som en pin mot tidslinjen) och tråden ligger kvar på rätt år i kortets egen skala. (2) Ingen halv rad:
+  // kortets klippkant (kortets nederkant, eller den fasta knappraden i halvt läge på mobil) går aldrig genom en rad i dubbelspåret, och kortet går
+  // fortfarande att rulla till sista raden. (3) Relationen ("Nära i tid: cirka 1 år isär") står på en egen rad under "Visste du?", i gemener.
+  await check('Visste du?-kortet: ingen pin med fel läge, ingen halv rad och relationen på egen rad i gemener (#4342)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      const open = async y => {
+        await fpAw.goto(`${BASE}?ny=4342&lang=sv#y=${y}&l=events,funfacts`);
+        await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+        if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
+        await fp.waitForTimeout(400);
+      };
+      const read = () => fp.evaluate(() => {
+        const ff = document.getElementById('funfact');
+        ff.scrollTop = 0;
+        const box = ff.getBoundingClientRect(), foot = ff.querySelector('.ff-foot');
+        // Klippkanten: kortets nederkant, eller i halvt läge på mobil den fasta knappraden som täcker det som rullar under
+        const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + ff.clientTop + ff.clientHeight;
+        const rows = [...ff.querySelectorAll('.ff-row')].map(e => e.getBoundingClientRect());
+        const kind = document.getElementById('ff-kind'), rel = document.getElementById('ff-relation');
+        const kb = kind.getBoundingClientRect(), rb = rel.getBoundingClientRect();
+        return {
+          id: ff.dataset.funfactId, rows: rows.length, straddle: rows.filter(b => b.top < edge - 0.5 && b.bottom > edge + 0.5).length,
+          pinLabel: !!ff.querySelector('.ff-now-label'), thread: !!ff.querySelector('.ff-now'), over: ff.scrollHeight - ff.clientHeight,
+          kind: kind.textContent.trim(), rel: rel.textContent.trim(), relHidden: rel.hidden || rb.height === 0, relTransform: getComputedStyle(rel).textTransform,
+          kindTransform: getComputedStyle(kind).textTransform, relBelowKind: rb.top >= kb.bottom - 1, relLines: rel.getClientRects().length,
+        };
+      });
+      await open(1325);
+      let r = null;
+      for (let i = 0; i < 12; i++) { r = await read(); if (r.id === 'musa-battuta-tenochtitlan') break; if (await fp.isHidden('#ff-next')) break; await fp.click('#ff-next'); await fp.waitForTimeout(150); }
+      if (r.id !== 'musa-battuta-tenochtitlan') throw new Error(`kortet musa-battuta-tenochtitlan visas inte: ${r.id}`);
+      // 1. Ingen pin
+      if (r.pinLabel) throw new Error('årtråden har kvar en etikett med året (pinnen som pekade fel, #4342)');
+      if (!r.thread) throw new Error('årtråden saknas i dubbelspåret');
+      // 2. Relationen på egen rad i gemener
+      if (r.kind !== 'Visste du?') throw new Error(`rubriken ska vara "Visste du?" utan relationen: ${JSON.stringify(r.kind)}`);
+      if (r.relHidden || !/^Nära i tid: cirka 1 år isär$/.test(r.rel)) throw new Error(`relationen saknas eller har fel text: ${JSON.stringify(r.rel)}`);
+      if (r.relTransform !== 'none') throw new Error(`relationen ska stå i gemener (text-transform none) men har ${r.relTransform}`);
+      if (!r.relBelowKind) throw new Error('relationen ligger inte på en egen rad under "Visste du?"');
+      if (r.relLines > 1 && !mobile) throw new Error(`relationen bryts över ${r.relLines} rader på dator`);
+      // 3. Ingen halv rad, för alla kort med dubbelspår vid några år, och kortet går att rulla till sista raden
+      let prov = 0, rullande = 0;
+      for (const y of [1325, -2599, 1492, 1969]) {
+        await open(y);
+        for (let i = 0; i < 8; i++) {
+          const k = await read();
+          if (k.rows) {
+            prov++;
+            if (k.straddle) throw new Error(`en rad är halv vid klippkanten på kortet ${k.id} (år ${y}): ${JSON.stringify(k)}`);
+            if (k.over > 2) {
+              rullande++;
+              const nar = await fp.evaluate(async () => {
+                const ff = document.getElementById('funfact');
+                for (let n = 0; n < 15; n++) { ff.scrollTo({ top: ff.scrollHeight, behavior: 'instant' }); await new Promise(r => setTimeout(r, 100)); if (ff.scrollHeight - ff.clientHeight - ff.scrollTop <= 2) break; }
+                const last = [...ff.querySelectorAll('.ff-row')].pop().getBoundingClientRect(), foot = ff.querySelector('.ff-foot');
+                const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : ff.getBoundingClientRect().bottom;
+                return { lastBottom: last.bottom, edge };
+              });
+              if (nar.lastBottom > nar.edge + 1) throw new Error(`kortet ${k.id} går inte att rulla till sista raden: ${JSON.stringify(nar)}`);
+            }
+          }
+          if (await fp.isHidden('#ff-next')) break;
+          await fp.click('#ff-next'); await fp.waitForTimeout(150);
+        }
+      }
+      if (!prov) throw new Error('inget kort med dubbelspår provades');
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${prov} kort med dubbelspår utan halv rad (${rullande} rullar), ingen årspin, relationen "${r.rel}" på egen rad i gemener ${mobile ? 'i mobil' : 'på dator'}`;
+    } finally { await fp.close(); }
+  });
+
   // #4264: den första riktiga bilden i Visste du?-kortet får mer av bildraden än de övriga (tre delar mot två), samma radhöjd för alla bilder
   // i raden, och i smal skärm blir raden inte högre än förut (74 px, 52 px i halvt läge, 120 px i helt läge). Inga nya bilder: samma filer som förut.
   await check('Visste du?-kortet: den första bilden är större än de övriga och bilderna ligger inom kortet (#4264)', async () => {
@@ -15796,7 +15879,7 @@ async function run(browser, vp) {
             const { ui } = await import('./js/i18n.js');
             const { pluralUi } = await import('./js/model.js');
             const relation = near ? pluralUi('ff.relation.near', 33) : ui('ff.relation.together');
-            return `${ui('ff.title')} · ${relation}`;
+            return `${ui('ff.title')} ${relation}`; // relationen står på en egen rad under "Visste du?" (#4342), inte efter ett "·" på samma rad
           }, near);
           const normalize = t => t.replace(/\s+/g, ' ').trim().toLowerCase();
           const shown = await heading.innerText();

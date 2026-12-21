@@ -109,6 +109,7 @@ export class FunFacts {
     this.minimized = true; this.chosen = false;
     try { const saved = localStorage.getItem('hg-ff-min'); this.minimized = saved !== '0'; this.chosen = saved === '0' || saved === '1'; } catch { /* utan lagring */ }
     this.peekCount = this.root.querySelector('#ff-peek-count');
+    this.relation = this.root.querySelector('#ff-relation'); // relationen i tid på en egen rad under "Visste du?" (#4342)
     // Panelen i smal skärm (#239): ihopfällt kort (minimized) visas som stängd panel i stället för en flik.
     // autoClosed: stängd av att man drar i globen. Det sparas inte, och nästa nya kort öppnar panelen igen.
     this.sheet = 'half'; this.autoClosed = false;
@@ -125,6 +126,10 @@ export class FunFacts {
     // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
     this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
+    // Klippet vid hel rad (#4342) räknas om när fönstret ändras och när typsnitten har kommit (raderna flyttas då)
+    let fitFrame = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); });
+    document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
@@ -294,7 +299,7 @@ export class FunFacts {
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null;
-      if (!d.moved) return; // ett tryck hanteras av click
+      if (!d.moved) { this._fitRows(); return; } // ett tryck hanteras av click
       const now = this.root.getBoundingClientRect().height;
       this.root.classList.remove('ff-dragging');
       this.root.style.height = '';
@@ -317,6 +322,7 @@ export class FunFacts {
   /** Kortets höjd i de tre lägena, mätt utan att något ritas (klassen byts och återställs i samma steg). */
   _measureSheet() {
     const cls = this.root.classList, cur = `ff-s-${this.sheetState}`, out = {};
+    this.root.style.maxHeight = ''; // klippet vid hel rad (#4342) räknas om efter draget
     cls.remove(cur);
     for (const s of SHEET) { cls.add(`ff-s-${s}`); out[s] = this.root.getBoundingClientRect().height; cls.remove(`ff-s-${s}`); }
     cls.add(cur);
@@ -416,7 +422,7 @@ export class FunFacts {
   /** Texten som skärmläsaren får när ett nytt Samtidigt-kort visas. */
   announcement() {
     // Hårda mellanrum och radbrytningar blir vanliga mellanrum, så att uppläsningen och kortets text är samma text (jämförelsekortet, #128)
-    return `${this.kind.textContent.trim()}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
+    return `${[this.kind.textContent.trim(), (this.relation?.textContent ?? '').trim()].filter(Boolean).join(' · ')}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
   }
 
   /** Intervallets egen live-rad får tala utan ett konkurrerande Samtidigt-kort (#977). */
@@ -459,7 +465,8 @@ export class FunFacts {
 
   /**
    * Dubbelspåret (#4222, samtidighetslinjalen): en rad per händelse med namn och tid och ett band som visar när den pågick, på en
-   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas. Den stora siffran
+   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas (utan årsetikett: den såg ut som en pin
+   * som pekade på tidslinjen, men skalan här är kortets egen, #4342; året står i sidhuvudet och i raderna). Den stora siffran
    * ("cirka 1 år isär") räknas med regeln i js/samtidighet.js och skrivs med "cirka" när något årtal är ungefärligt. Raderna är
    * knapparna som öppnar händelsen (samma klass som förut, ff-chip). Allt kommer ur händelsernas start och slut.
    */
@@ -479,7 +486,7 @@ export class FunFacts {
     // Avståndet mellan platserna (#4263): bara när regeln i js/samtidighet.js tillåter det. Platstexten visas inte här.
     const dist = distanceFigure(f, this.byId);
     const distance = dist ? `<p class="ff-distance">${esc(ui('ff.distance', { n: dist.km.toLocaleString(LANG) }))}</p>` : '';
-    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>${figure}`;
+    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"></span></div>${figure}`;
   }
 
   /** Flyttar årstråden i dubbelspåret när året ändras utan att kortet byts. */
@@ -489,7 +496,6 @@ export class FunFacts {
     if (!now || !f || !Number.isFinite(this.year)) return;
     const { now: p } = rulerLayout(f.events.map(id => this.byId[id]), this.year);
     now.style.left = `${p}%`;
-    now.querySelector('.ff-now-label').textContent = formatYear(this.year);
   }
 
   /**
@@ -511,6 +517,33 @@ export class FunFacts {
   _syncYear() {
     this._moveRuler();
     this._syncArcs();
+  }
+
+  /**
+   * Kortet klipps vid hel rad (#4342). Rullar kortet och kanten (kortets nederkant, eller den fasta knappraden i halvt läge på mobil)
+   * går genom en rad i dubbelspåret, sänks kortets högsta höjd så att kanten hamnar ovanför raden: ingen rad syns halv i första
+   * visningen. Kortet rullar som förut. Måttet räknas om när kortet ritas om, när fönstret ändras och när typsnitten har laddats.
+   */
+  _fitRows() {
+    const r = this.root;
+    r.style.maxHeight = '';
+    if (r.hidden || r.classList.contains('ff-dragging')) return;
+    const rows = [...r.querySelectorAll('.ff-ruler .ff-row')];
+    if (!rows.length || r.scrollHeight <= r.clientHeight + 1) return;
+    const saved = r.scrollTop;
+    r.scrollTop = 0;
+    const box = r.getBoundingClientRect();
+    const foot = r.querySelector('.ff-foot');
+    const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + r.clientTop + r.clientHeight;
+    const cut = rows.findIndex(e => { const b = e.getBoundingClientRect(); return b.top < edge - 0.5 && b.bottom > edge + 0.5; });
+    if (cut >= 0) {
+      // Är det första raden som klipps hamnar kanten ovanför hela dubbelspåret (inte en rad eller en tråd som sticker upp)
+      const top = (cut ? rows[cut] : r.querySelector('.ff-ruler-rows')).getBoundingClientRect().top;
+      const cs = getComputedStyle(r);
+      const extra = cs.boxSizing === 'border-box' ? 0 : r.offsetHeight - parseFloat(cs.height);
+      r.style.maxHeight = `${(box.height - (edge - top) - extra).toFixed(2)}px`;
+    }
+    r.scrollTop = saved;
   }
 
   _syncScrollCue() {
@@ -536,7 +569,11 @@ export class FunFacts {
     this.root.classList.remove('ff-open');
     // I stängd mobilpanel döljs typen och prefixet bär kortnamnet. På ett öppet vanligt kort finns namnet redan i typen.
     if (this.pre) this.pre.hidden = story || (!f.kind && !(asSheet && this.sheetState === 'closed'));
-    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : [kindLabel('funfact'), relationLabel(f, this.byId)].filter(Boolean).join(' · ');
+    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : kindLabel('funfact');
+    // "Nära i tid: cirka 1 år isär" står på en egen rad i gemener under "Visste du?" (#4342), inte i versaler på samma rad; skärmläsaren får båda (announcement)
+    const relation = story || f.kind ? '' : relationLabel(f, this.byId);
+    this.relation.textContent = relation;
+    this.relation.hidden = !relation;
     const evs = f.events.map(id => this.byId[id]);
     // Bilderna står i händelsernas långa fält, som laddas per period (#337): kortet ritas om när de har kommit
     needDetails(evs, { sources: false })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
@@ -571,6 +608,7 @@ export class FunFacts {
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
     this._syncArcs(true);
+    this._fitRows();
     this._syncScrollCue();
   }
 }
