@@ -122,6 +122,7 @@ js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsd
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
+js/ui/icons.js        delade spelikoner som SVG (spela, pausa, spela igen) för alla spelknappar, inget textmärke U+25B6 (#4346)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
 js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
@@ -186,7 +187,7 @@ js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)
 img/icons/            ikoner för händelser och religionernas symboler (egna SVG-teckningar, till exempel treaty.svg för fredsavtal, cross.svg och dharma-wheel.svg, #271)
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
-img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm)
+img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm); samma fil är märket med vindrosen i sidhuvudet, i Om projektet och på affisch A (#4357), ingen kopia per ställe
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
