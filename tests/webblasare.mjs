@@ -7370,7 +7370,8 @@ async function run(browser, vp) {
       // Foto med lång rekonstruktionsmärkning: den korta raden behåller märkningen och CC BY-SA-krediten.
       await open(1938, 'karnklyvningen-upptacks');
       const photoLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
-      if (Array.from(photoLine).length > 80) throw new Error(`bildraden är ${Array.from(photoLine).length} tecken, högst cirka 80 ska visas`);
+      // Märkta rader får ta tre rader (högst cirka 100 tecken) i stället för att klippas med "…" (#4343)
+      if (Array.from(photoLine).length > 100 || photoLine.includes('…')) throw new Error(`bildraden är ${Array.from(photoLine).length} tecken, högst cirka 100 utan "…" ska visas`);
       if (!/rekonstruktion/i.test(photoLine)) throw new Error(`rekonstruktionsmärkningen saknas på den korta raden: ${photoLine}`);
       const photoCredit = lp.locator('#detail .detail-fig > figcaption > .fig-credit');
       if (!(await photoCredit.isVisible()) || !/CC BY-SA 2\.0/.test(await photoCredit.textContent())) throw new Error('fotots CC BY-SA-kredit syns inte direkt under bilden');
@@ -7386,7 +7387,7 @@ async function run(browser, vp) {
       // Rekonstruktionsteckning: ordet rekonstruktion måste finnas kvar i förhandsraden.
       await open(-260, 'fyren-pa-faros');
       const reconstructionLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
-      if (Array.from(reconstructionLine).length > 80 || !/rekonstruktion/i.test(reconstructionLine)) throw new Error(`rekonstruktionen är inte tydligt märkt på en kort rad: ${reconstructionLine}`);
+      if (Array.from(reconstructionLine).length > 100 || reconstructionLine.includes('…') || !/rekonstruktion/i.test(reconstructionLine)) throw new Error(`rekonstruktionen är inte tydligt märkt på en kort rad: ${reconstructionLine}`);
       const reconstructionDetails = lp.locator('#detail details.detail-image-about');
       if (await reconstructionDetails.evaluate(d => d.open)) throw new Error('rekonstruktionens källruta är öppen från början');
       if (await lp.locator('#detail .fig-credit').isVisible()) throw new Error('public-domain-krediten visas utanför den hopfällda källrutan');
@@ -7465,6 +7466,71 @@ async function run(browser, vp) {
       }
     }
     return `bildtextraden ej klippt (${seen.join(', ')}), ingen anfang, datum på alla fem språk`;
+  });
+
+  // #4343: ingen illustration eller rekonstruktion i data har en bildtextrad som klipps med "…", och märkningen syns. Kortet öppnas en gång per språk;
+  // därefter byts bildrutan mot den som `figure()` ritar för varje händelse med illustration eller rekonstruktion och raden mäts.
+  await check('faktarutan: ingen illustration eller rekonstruktion har en klippt bildtextrad med märkningen synlig, alla språk (#4343)', async () => {
+    const narrow = (vp.width ?? 1400) <= 760;
+    const tails = { sv: 'historisk bild', en: 'historical image', de: 'historisches bild', es: 'imagen histórica', fr: 'image historique' };
+    const seen = [];
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const lp = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        await lp.goto(`${BASE}?ny=1571&lang=${lang}#y=622`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
+        await lp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        const ev = await panelEvent(lp, { id: 'hijra' });
+        await ev.waitFor({ state: 'visible', timeout: T.step });
+        await ev.click();
+        await lp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
+        if (narrow && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+          await lp.click('#detail .sheet-handle');
+          await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+        }
+        await lp.waitForSelector('#detail .detail-fig figcaption', { state: 'visible', timeout: T.step });
+        const rows = await lp.evaluate(async () => {
+          const { figure } = await import('/js/ui/panel.js');
+          const [events, sources] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/sources.json').then(r => r.json())]);
+          const srcById = Object.fromEntries((sources.sources ?? sources).map(s => [s.id, s]));
+          const lang = document.documentElement.lang;
+          const reconstruction = /rekonstruktion|reconstruction|reconstrucci[oó]n|reconstitution/i;
+          const out = [];
+          for (const e of events.events) {
+            const img = e.image;
+            if (!img?.caption?.[lang] || !(img.kind === 'illustration' || reconstruction.test(img.caption[lang]))) continue;
+            const holder = document.createElement('template');
+            holder.innerHTML = figure(e, srcById);
+            document.querySelector('#detail .detail-fig').replaceWith(holder.content.firstElementChild);
+            const el = document.querySelector('#detail .detail-fig > figcaption > .fig-caption');
+            const text = el.textContent.replace(/\s+/g, ' ').trim();
+            const lh = parseFloat(getComputedStyle(el).lineHeight);
+            out.push({ id: e.id, kind: img.kind, text, lines: Math.round(el.getBoundingClientRect().height / lh), clipped: el.scrollWidth > el.clientWidth + 1 });
+          }
+          return out;
+        });
+        if (rows.length < 40) throw new Error(`${lang}: bara ${rows.length} illustrationer och rekonstruktioner hittades`);
+        for (const row of rows) {
+          if (row.text.includes('…')) throw new Error(`${lang}: bildtextraden för ${row.id} är klippt med "…": ${row.text}`);
+          if (row.clipped) throw new Error(`${lang}: bildtextraden för ${row.id} är klippt i sidled: ${row.text}`);
+          if (row.lines > 4) throw new Error(`${lang}: bildtextraden för ${row.id} tar ${row.lines} rader: ${row.text}`);
+          if (row.kind === 'illustration' && !row.text.toLowerCase().includes(tails[lang])) throw new Error(`${lang}: märkningen "inte en historisk bild" saknas på raden för ${row.id}: ${row.text}`);
+          if (row.kind !== 'illustration' && !/rekonstruktion|reconstruction|reconstrucci[oó]n|reconstitution/i.test(row.text)) throw new Error(`${lang}: rekonstruktionsmärkningen saknas på raden för ${row.id}: ${row.text}`);
+          if (/(.{12,})\1/i.test(row.text.replace(/[·.,]/g, ' ').replace(/\s+/g, ' '))) throw new Error(`${lang}: märkningen står två gånger på raden för ${row.id}: ${row.text}`);
+        }
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}: faktarutan ger horisontell scroll`);
+        seen.push(`${lang} ${rows.length}`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return `ingen klippt bildtextrad med "…" och märkningen synlig (${seen.join(', ')} rader)`;
   });
 
   // #2661: uppläsningen startar bara på knapptryck, använder en röst för sidans språk och saknar knapp utan röst.
