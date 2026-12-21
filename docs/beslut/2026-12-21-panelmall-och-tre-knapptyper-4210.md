@@ -20,3 +20,6 @@
 
 - Menygruppernas namn (ID-08, ID-16): görs i #4261.
 - Låga fönster (liggande telefon, höjd 480 px eller lägre): där gäller #4204 och de äldre reglerna; mallens yta, rubrik och kryss gäller inte där.
+
+## Samtidigt i mörk yta
+DasKrokodil 2026-12-21: "Behåll mörk bakgrund i Samtidigt". Samtidigt-panelen har alltså mörk yta, som de andra panelerna, i stället för pergament (#1317). Faktarutan och kortet Visste du? har kvar sitt pergament.
