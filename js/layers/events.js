@@ -355,8 +355,8 @@ export function entry({ globe, data }) {
     update: s => (layer.heat = heatStyle(s.labels?.flatPx, !!s.on?.areas), layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
       selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) })),
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
-    frame: (now, s) => layer.frame(now, s.selectedId),
-    frameAnimating: s => !s.calm && layer.hasSelected(s.selectedId),
+    frame: (now, s) => { layer.frame(now, s.selectedId); layer.frameRing(now, s.pauseRing, s.calm); },
+    frameAnimating: s => !s.calm && (layer.hasSelected(s.selectedId) || layer.hasSelected(s.pauseRing)),
     // Två ritningar (#3461): händelsernas ytor (footprint) under vägarna, resorna och krigsområdena, och skenet på sin vanliga plats
     passes: [
       { z: Z.footprints, draw: (ctx, W, H, view) => layer.drawFootprints(ctx, W, H, view) },
@@ -379,10 +379,28 @@ export function heatStyle(flatPx, areasOn) {
   return { alpha: (areasOn ? 0.6 : 1) * (1 - 0.45 * close), maxPx: HEAT_FLAT_PX, pxPerImg: flatPx };
 }
 
+/** Ringen runt platsen där Spela har stannat i Följ plats (#4181): en tjock mässingsring med mörk kant, större än medaljen. */
+let pauseRingTex = null;
+function pauseRingTexture() {
+  if (pauseRingTex) return pauseRingTex;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.beginPath(); g.arc(64, 64, 52, 0, Math.PI * 2);
+  g.lineWidth = 15; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 8; g.strokeStyle = GOLD; g.stroke();
+  pauseRingTex = new THREE.CanvasTexture(c);
+  pauseRingTex.colorSpace = THREE.SRGBColorSpace;
+  return pauseRingTex;
+}
+
 export class EventsLayer {
   constructor(globe, events) {
     this.globe = globe;
     this.events = events;
+    this.pauseRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: pauseRingTexture(), transparent: true, depthWrite: false }));
+    this.pauseRing.visible = false;
+    this.pauseRing.renderOrder = 1;
+    globe.markerGroup.add(this.pauseRing);
     this.state = new Map(); // id -> { activity, inside, dist, when, fought, opacity }
     this.sprites = [];
     this.byId = new Map(); // händelse-id -> sprite
@@ -582,6 +600,18 @@ export class EventsLayer {
       u.px = px; // storleken på skärmen, för etiketterna i main.js
       s.scale.setScalar(px * perPx * pulse);
     }
+  }
+
+  /** Ringen där Spela har stannat (#4181): ligger runt platsens medalj och pulserar bara utan Lugn rörelse (calm). */
+  frameRing(t, id, calm) {
+    const ring = this.pauseRing, s = id ? this.byId.get(id) : null;
+    ring.visible = !!s?.visible;
+    // Märken för proven (ritas om bara vid ändring): vilken händelse som ringas in och om ringen pulserar
+    const cv = this.globe.canvas, mark = ring.visible ? `${id}:${calm ? 'stilla' : 'pulserar'}` : '';
+    if (cv.dataset.pauseRing !== mark) { if (mark) cv.dataset.pauseRing = mark; else delete cv.dataset.pauseRing; }
+    if (!ring.visible) return;
+    ring.position.copy(s.position);
+    ring.scale.setScalar(s.scale.x * (calm ? 2.1 : 2.1 + 0.14 * Math.sin(t / 300)));
   }
 }
 

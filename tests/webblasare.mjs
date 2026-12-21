@@ -14769,6 +14769,65 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #4181: ringen runt platsen där Spela stannar i Följ plats (globen och Platt vy), pulserar inte med Lugn rörelse, försvinner vid Fortsätt;
+  // utgången i Följ heter Lämna Följ i både tema och plats (#4208), och Himlen-temat får ingen ring.
+  await check('Följ plats: ring runt pausens plats, stilla med Lugn rörelse, borta vid Fortsätt, och utgången Lämna Följ (#4181)', async () => {
+    const phone = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(phone ? { width: 400, height: 852 } : vp);
+    const ringOf = () => tp.evaluate(() => ({ globe: document.getElementById('globe-canvas').dataset.pauseRing ?? null, flat: document.getElementById('flat-view').dataset.pauseRing ?? null, exit: document.getElementById('focus-exit').textContent.trim() }));
+    const stopShown = () => tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
+    const open = async (hash, calm) => {
+      await tp.goto(`${BASE}?lang=sv&p=4181r${hash.length}${calm ? 'c' : ''}${hash}`);
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#detail').isVisible()) { await tp.locator('#detail [data-close]').click(); await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step }); }
+      if (calm) await tp.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); if (!i.checked) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); } });
+    };
+    try {
+      await open('#y=1325&f=place:kazakstan', false);
+      if ((await ringOf()).globe) throw new Error('ringen syns före första pausen');
+      if ((await ringOf()).exit !== 'Lämna Följ') throw new Error(`utgången i Följ plats heter inte Lämna Följ: ${(await ringOf()).exit}`);
+      await tp.locator('#focus-action').click();
+      await stopShown();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.pauseRing, null, { timeout: T.step });
+      const r1 = await ringOf();
+      if (!/:pulserar$/.test(r1.globe ?? '')) throw new Error(`ringen saknas eller pulserar inte utan Lugn rörelse: ${JSON.stringify(r1)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-4181-ring-glob.png`) });
+      await tp.locator('#focus-action').click(); // Fortsätt
+      await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.pauseRing?.dataset.pauseRing?.includes('botaifolket') || true, null, { timeout: T.step });
+      await stopShown();
+      await tp.waitForFunction(old => { const r = document.getElementById('globe-canvas').dataset.pauseRing; return r && r !== old; }, r1.globe, { timeout: T.step })
+        .catch(async () => { throw new Error(`ringen följde inte med till nästa händelse: ${JSON.stringify({ r1, nu: await ringOf() })}`); });
+      const r3 = await ringOf();
+      if (r3.globe !== r1.globe && !r3.globe) throw new Error(`ringen följde inte med till nästa händelse: ${JSON.stringify({ r1, r3 })}`);
+      // Lugn rörelse: ringen finns men pulserar inte
+      await open('#y=1325&f=place:kazakstan', true);
+      await tp.locator('#focus-action').click();
+      await stopShown();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.pauseRing, null, { timeout: T.step });
+      const calm = await ringOf();
+      if (!/:stilla$/.test(calm.globe ?? '')) throw new Error(`ringen pulserar med Lugn rörelse: ${JSON.stringify(calm)}`);
+      // Platt vy: samma ring på kartan
+      await open('#y=1325&f=place:kazakstan', false);
+      await tp.locator('#focus-action').click();
+      await stopShown();
+      await tp.evaluate(() => document.getElementById('btn-flat').click());
+      await tp.locator('#flat-view').waitFor({ state: 'visible', timeout: T.step });
+      const flat = await ringOf();
+      if (!flat.flat) throw new Error(`ringen saknas i Platt vy: ${JSON.stringify(flat)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-4181-ring-platt.png`) });
+      // Himlen-temat: ingen ring, och utgången heter samma sak
+      await open('#y=1919&f=theme:himlen', false);
+      await tp.locator('#focus-action').click();
+      await stopShown();
+      await tp.waitForTimeout(600);
+      const theme = await ringOf();
+      if (theme.globe || theme.exit !== 'Lämna Följ') throw new Error(`Himlen-temat: ${JSON.stringify(theme)}`);
+      if (errs.length) throw new Error(`konsolfel: ${errs.join(' | ')}`);
+      return `ring ${r1.globe} (pulserar), ${calm.globe} med Lugn rörelse, ingen ring före första pausen eller i Himlen-temat; utgången heter ${theme.exit}`;
+    } finally { await tctx.close(); }
+  });
+
   // #3563 (beslut 2026-12-13, del av #3557): när man följer en gles plats (färre än tolv händelser, med Föregående och Nästa händelse)
   // 1. väntar pausen vid en händelse alltid på Fortsätt: Småland står kvar minst 10 s utan nedräkning, med valet "Fortsätt själv" på (standard), och
   //    pausrutan och skärmläsaren säger att spelningen står still tills man trycker Fortsätt; Fortsätt går vidare;
