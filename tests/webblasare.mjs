@@ -27533,10 +27533,8 @@ async function run(browser, vp) {
     if (await page.locator('#focus-bar').isVisible()) { await page.click('#focus-exit'); await hidden('#focus-bar'); }
     if (await page.isVisible('#detail')) await page.keyboard.press('Escape');
     const narrow = vp.width <= 760;
-    if (narrow) {
-      await page.click('#more-toggle');
-      await visible('#btn-focus');
-    }
+    await oppnaMenyval(page, '#btn-focus');
+    await visible('#btn-focus');
     await page.locator('#btn-focus').focus();
     await page.keyboard.press('Enter');
     await visible('#focus-menu');
@@ -27560,8 +27558,8 @@ async function run(browser, vp) {
     await hidden('#focus-menu');
     if (await page.getAttribute('#btn-focus', 'aria-expanded') !== 'false') throw new Error('aria-expanded blir inte false på Sök och följ');
     const back = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
-    if (!(narrow ? ['btn-focus', 'more-toggle'] : ['btn-focus']).includes(back)) throw new Error(`Escape lämnar fokus på ${back}, inte på knappen som öppnade panelen`);
-    if (narrow && await page.isVisible('#more-menu')) await page.click('#more-toggle').catch(() => {});
+    if (!['btn-focus', 'more-toggle'].includes(back)) throw new Error(`Escape lämnar fokus på ${back}, inte på knappen som öppnade panelen`);
+    if (await page.isVisible('#more-menu')) await page.click('#more-toggle').catch(() => {});
     return `Enter öppnar, ${fine ? 'sökrutan har fokus, ' : ''}pil ner når listan, Escape stänger och fokus går till ${back}`;
   });
 
