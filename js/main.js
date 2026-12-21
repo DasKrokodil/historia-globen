@@ -8,6 +8,7 @@ import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
+import { applyIcons } from './ui/icons.js';
 import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
@@ -103,6 +104,7 @@ function warCards(events) {
 async function start() {
   // Språket (#63): sidans fasta texter på valt språk innan något annat skriver i dem
   applyStatic();
+  applyIcons(); // spela-ikonen i knapparna (#4346); texten ovan står kvar bredvid
   $('lang-note').hidden = !!LANG_INFO.complete;
   // Presentationsläget (#488): ?presentation=1 i adressen, eller knappen i För lärare (#1315). Det sparar inget val.
   const presentation = createPresentation({ $, flush: () => app.address?.flush() });
