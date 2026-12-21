@@ -958,7 +958,7 @@ export class Panel {
 
   /** Öppna eller stäng listan "Samtidigt i världen". */
   setOpen(open) {
-    if (open && this.waiting) return;
+    if (open && (this.waiting || this.blocked?.())) return; // väntar under en tur; blocked: en modal dialog är öppen (förslagsformuläret, #4336)
     if (open && !this.root.classList.contains('open') && this.handle) { this.root.dataset.size = 'compact'; this.syncSheet(); } // kompakt först (#4202)
     if (!open && this.root.contains(document.activeElement)) this.toggle.focus({ preventScroll: true }); // tillbaka till knappen (#246)
     this.root.classList.toggle('open', open);
