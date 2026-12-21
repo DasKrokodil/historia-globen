@@ -1090,6 +1090,9 @@ body {
 .ff-right { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
+/* Relationen i tid ("Nära i tid: cirka 1 år isär", #4342) på en egen rad under "Visste du?", i gemener: sidhuvudets versaler gäller inte den */
+.ff-relation { display: block; margin-top: 3px; font: inherit; font-weight: 500; line-height: 1.3; letter-spacing: .02em; text-transform: none; color: var(--ff-ink-soft); }
+.ff-relation[hidden] { display: none; }
 .ff-sep { opacity: .6; }
 .ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
   min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
@@ -1138,7 +1141,7 @@ body {
 /* Dubbelspåret i Visste du?-kortet (#4222): en rad per händelse, ett band per rad på en gemensam skala, överlappet tonat och en årstråd i mässing.
    Raderna är knapparna som förut var piller (samma klass ff-chip, så att tryckytorna och fokusringen är desamma). */
 #funfact .ff-events.ff-ruler { display: block; position: relative; padding: 0; }
-.ff-ruler .ff-ruler-rows { position: relative; display: flex; flex-direction: column; padding-top: 16px; }
+.ff-ruler .ff-ruler-rows { position: relative; display: flex; flex-direction: column; padding-top: 4px; }
 .ff-ruler .ff-row {
   display: block; width: 100%; box-sizing: border-box; text-align: left; white-space: normal; line-height: 1.2;
   background: none; border: 0; border-radius: 0;
@@ -1152,12 +1155,9 @@ body {
 .ff-row-when { flex: none; font: 500 11.5px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
 .ff-row-bar { position: relative; display: block; height: 5px; margin-top: 2px; border-radius: 3px; background: var(--ff-track); }
 .ff-span { position: absolute; top: 0; bottom: 0; min-width: 5px; border-radius: 3px; background: var(--ff-brass); box-shadow: inset 0 0 0 1px rgba(34,25,12,.25); }
-.ff-overlap { position: absolute; top: 16px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
-.ff-now { position: absolute; top: 12px; bottom: 2px; width: 0; border-left: 1.5px solid var(--ff-brass-deep); pointer-events: none; transition: left .25s ease-out; }
-.ff-now-label {
-  position: absolute; top: -15px; left: 0; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; white-space: nowrap;
-  font: 600 11px/1.3 var(--f-mono); color: var(--parchment); background: var(--ff-brass-deep);
-}
+.ff-overlap { position: absolute; top: 4px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
+/* Årtråden har ingen årsetikett (#4342): etiketten såg ut som en pin som pekade på tidslinjen, men skalan är kortets egen. Året står i sidhuvudet. */
+.ff-now { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 1.5px solid var(--ff-brass-deep); pointer-events: none; transition: left .25s ease-out; }
 /* Den stora siffran: avståndet i år, räknat ur årtalen (js/samtidighet.js); "cirka" när något årtal är ungefärligt */
 .ff-gap { margin: 4px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; color: #22190c; }
 .ff-gap-n { font: 400 26px/1 var(--f-display); color: var(--ff-brass-deep); }
@@ -1184,7 +1184,7 @@ body {
    som visas så länge mer finns att läsa. Klassen ff-scrolls sätts av funfact.js. */
 .funfact { scrollbar-width: thin; scrollbar-color: var(--ff-scroll) transparent; }
 @media (min-width: 761px) {
-  .funfact::after { content: ""; display: none; position: sticky; bottom: 0; height: 34px; margin: -34px -16px 0; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none; }
+  .funfact::after { content: ""; display: none; position: sticky; bottom: 0; height: 12px; margin: -12px -16px 0; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none; }
   .funfact.ff-scrolls::after { display: block; }
 }
 
@@ -3446,7 +3446,7 @@ details.used-by summary:hover { color: var(--parchment); }
   #funfact.ff-s-closed :is(.ff-pics, .ff-text, .ff-events, .ff-foot, .ff-start) { display: none; }
   #funfact.ff-s-closed .ff-eyebrow { cursor: pointer; min-height: 22px; }
   /* Den stängda panelen är en rad: "Visste du? 4" (#1867). Rikets berättelse har ingen sådan rad och behåller sin rubrik och sin räknare. */
-  #funfact.ff-s-closed:not(.ff-story) :is(.ff-sep, .ff-kind, .ff-pager) { display: none; }
+  #funfact.ff-s-closed:not(.ff-story) :is(.ff-sep, .ff-kind, .ff-relation, .ff-pager) { display: none; }
   #funfact.ff-s-closed:not(.ff-story) .ff-peek-count {
     display: inline-block; min-width: 18px; margin-left: 2px; padding: 2px 6px; border-radius: 999px; box-sizing: border-box;
     background: var(--ff-ink-soft); color: var(--parchment); font: 600 12px/1 var(--f-mono); letter-spacing: 0; text-align: center;
