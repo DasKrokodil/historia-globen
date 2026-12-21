@@ -163,4 +163,40 @@ assert got[(911, 1201)] == 44 and got[(1202, 1343)] == 33, got
 now = json.loads((ROOT / 'data/empires/chimor.json').read_text(encoding='utf-8'))['polities'][0]['periods']
 got_now = {(p['start'], p['end']): round(100 * tackning.sea_share(p['geometry'], bands)) for p in now}
 assert all(got_now[k] * 2 < v for k, v in got.items()), (got, got_now)
-print('tackning-test: ok (räkning, markeringar, andelar, världsdelar, luckor, krig utan Fokus-slag, riken, rikesytor i havet och samma rapport vid samma indata)')
+
+# Händelser per invånare (#4309): synliga händelser bland platsens eventIds, delat med befolkningen; lägst täthet först,
+# folkrika länder i egen tabell, land utan befolkning sist, utkast räknas inte och thin syns
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    write(root, 'data/events.json', {'events': [
+        event('p1', 1850, 0, 0, 'krig', kind='war', review='source-checked'),
+        event('p2', 1860, 0, 0, 'kultur', review='two-sources'),
+        event('p3', 1870, 0, 0, 'kultur', review='draft'),  # utkast räknas inte
+        event('p4', 1880, 0, 0, 'kultur', review='source-checked'),
+    ]})
+    country = lambda pid, ne, **x: {'id': pid, 'type': 'country', 'name': {'sv': pid.title()}, 'boundary': {'ne': ne}, **x}
+    write(root, 'data/platser.json', {'places': [
+        country('stort', '001', thin={'reason': 'test'}), country('litet', '002'), country('okant', '003'),
+        {'id': 'landskapet', 'type': 'landskap', 'name': {'sv': 'L'}, 'boundary': {}},
+    ]})
+    write(root, 'data/genererat/platser.json', {'places': [
+        {'id': 'stort', 'eventIds': ['p1', 'p2', 'p3']}, {'id': 'litet', 'eventIds': ['p4']},
+        {'id': 'okant', 'eventIds': ['p4']}, {'id': 'landskapet', 'eventIds': ['p1']}]})
+    write(root, 'tools/befolkning-wdi.json', {
+        'source': {'title': 'T', 'url': 'u', 'license': 'CC BY-4.0', 'licenseUrl': 'l', 'lastUpdated': 'x',
+                   'fetched': '2026-12-21'},
+        'countries': {'stort': {'iso3': 'AAA', 'population': 40_000_000, 'year': 2025},
+                      'litet': {'iso3': 'BBB', 'population': 2_000_000, 'year': 2025},
+                      'okant': {'iso3': 'CCC', 'population': None, 'year': None}}})
+    pc_rows, _ = tackning.per_capita_rows(root)
+    pc = tackning.per_capita_report(root)
+    assert pc == tackning.per_capita_report(root), 'samma indata ska ge samma lista'
+assert [r['id'] for r in pc_rows] == ['stort', 'litet', 'okant'], pc_rows
+assert pc_rows[0]['events'] == 2 and pc_rows[0]['war'] == 1 and pc_rows[0]['thin'], pc_rows[0]
+assert abs(pc_rows[0]['perM'] - 0.05) < 1e-9 and abs(pc_rows[1]['perM'] - 0.5) < 1e-9
+big_part = pc.split('## Länder med minst 25 miljoner invånare (1)\n', 1)[1].split('\n## ', 1)[0]
+assert '| 1 | Stort | 40,0 | 2 | 0,05 | 1 (50 %) | thin |' in big_part, pc
+rest_part = pc.split('## Övriga länder (2)\n', 1)[1]
+assert '| 1 | Litet | 2,0 | 1 | 0,50 | 0 (0 %) |  |' in rest_part and '| 2 | Okant | saknas i källan | 1 | – |' in rest_part, pc
+assert 'Landskapet' not in pc, 'bara länder räknas'
+print('tackning-test: ok (händelser per invånare, räkning, markeringar, andelar, världsdelar, luckor, krig utan Fokus-slag, riken, rikesytor i havet och samma rapport vid samma indata)')
