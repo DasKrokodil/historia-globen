@@ -121,6 +121,7 @@ js/ui/poster.js       A4-affisch som PNG från Platt vy
 js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
 js/poster-a.js       urval (godkänt blad eller spridning över världsdelar), korttexter, källnummer och kartpunkter för affisch A; ren logik som tests/affisch-a.test.mjs prövar (#2582)
 js/ui/routepop.js     klickrutan för vägar och resor
+js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg (#363)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, frågor ur befintliga fun facts (#65)
@@ -207,7 +208,7 @@ images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kar
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan i månvyn: LROC WAC Global Morphology Mosaic, 2048 × 1024 WebP (#1527)
 images/incoming/      Rikards nya bilder, innan de konverteras
-img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/
+img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/; delningsbilden img/delningsbild.png (og:image, #4358) tas med tools/delningsbild.mjs
 schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden, Dagens citat (#2616) och religionerna med tro utan stat (#2615)
 tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/, empires/index.json eller data/platser.json (den kör också tools/dela_platser.py, #4255)
 docs/                 dokumentation: produkt (vision, användare, användningsfall, UX, granskningslinser i docs/produkt/), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, publicering (DEPLOYMENT.md), besökarnas förslag (feedback.md), externa granskningar (granskningar/)
