@@ -2884,9 +2884,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-fig.is-missing { margin-top: 6px; margin-bottom: 6px; }
 .fig-missing { margin: 0; padding: 8px 12px; background: var(--night-3); font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
 .detail-fig figcaption { padding: 5px 12px 0; font: 400 11px/1.35 var(--f-mono); color: var(--card-dim); }
-.fig-caption { display: flex; align-items: baseline; gap: 4px; max-width: 100%; overflow: hidden; color: var(--card-ink); font-style: italic; white-space: nowrap; }
-.fig-caption-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.fig-caption-marker { flex: 0 0 auto; color: var(--card-accent); font-style: normal; }
+/* Bildtexten bryter över två rader i stället för att klippas med "…" (#4343, T-17); JS kortar vid en meningsgräns */
+.fig-caption { max-width: 100%; color: var(--card-ink); font-style: italic; overflow-wrap: anywhere; }
+.fig-caption-marker { color: var(--card-accent); font-style: normal; }
 .fig-credit { display: block; padding-top: 3px; }
 .fig-credit a { color: var(--card-accent); }
 .detail-image-about { margin-top: 4px; border-top: 1px solid var(--card-line); }
@@ -2961,7 +2961,8 @@ details.used-by summary:hover { color: var(--parchment); }
   --card-bg: var(--vellum); --card-ink: var(--vellum-ink); --card-dim: #6a5838; --card-accent: var(--rubric); --card-line: var(--gold);
   border-width: 2px; box-shadow: inset 0 0 0 4px var(--vellum), inset 0 0 0 5px var(--rubric), 0 10px 30px rgba(0,0,0,.35);
 }
-.frame-medeltid h3::first-letter { float: left; margin: 2px 6px 0 0; font-size: 2.3em; line-height: .8; color: var(--rubric); }
+/* Rubricerad första bokstav, men ingen flytande anfang: den skilde "I" från "bn" i "Ibn Battuta" (#4343, T-17) */
+.frame-medeltid h3::first-letter { color: var(--rubric); }
 .frame-renassans {
   --card-bg: var(--engraving-paper); --card-ink: var(--engraving-ink); --card-dim: #55493a; --card-accent: #5a3d1a; --card-line: var(--engraving-ink);
   border: 1px solid var(--engraving-ink); border-radius: 0;

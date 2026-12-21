@@ -7184,6 +7184,70 @@ async function run(browser, vp) {
     }
   });
 
+  // #4343 (T-17): bildtexten klipps inte med "…", rubrikens första bokstav skiljs inte från resten och kreditradens datum står på språkets form.
+  await check('faktarutan: hel bildtextrad, ingen anfang som skiljer "I bn" och datum på språkets form (#4343)', async () => {
+    const narrow = (vp.width ?? 1400) <= 760;
+    const dates = { sv: '29 oktober 2026', en: '29 October 2026', de: '29. Oktober 2026', es: '29 de octubre de 2026', fr: '29 octobre 2026' };
+    const seen = [];
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const lp = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        const open = async (year, id) => {
+          if (await lp.isVisible('#detail [data-close]')) {
+            await lp.click('#detail [data-close]');
+            await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+          }
+          await lp.goto(`${BASE}?ny=1571&lang=${lang}#y=${year}`);
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
+          await lp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+          const ev = await panelEvent(lp, { id });
+          await ev.waitFor({ state: 'visible', timeout: T.step });
+          await ev.click();
+          await lp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
+          if (narrow && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+            await lp.click('#detail .sheet-handle');
+            await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+          }
+          await lp.waitForSelector('#detail .detail-fig figcaption', { state: 'visible', timeout: T.step });
+        };
+        // Ibn Battuta: bildtext med flera meningar och en rubrik som börjar på "I"
+        await open(1325, 'ibn-battuta-resa');
+        const line = await lp.locator('#detail .detail-fig > figcaption > .fig-caption').evaluate(el => {
+          const text = el.querySelector('.fig-caption-text');
+          const lh = parseFloat(getComputedStyle(el).lineHeight);
+          return { text: el.textContent.replace(/\s+/g, ' ').trim(), lines: Math.round(el.getBoundingClientRect().height / lh), clipped: el.scrollWidth > el.clientWidth + 1 || text.scrollWidth > text.clientWidth + 1 };
+        });
+        if (line.text.includes('…')) throw new Error(`${lang}: bildtextraden är klippt med "…": ${line.text}`);
+        if (line.clipped) throw new Error(`${lang}: bildtextraden är klippt i sidled: ${line.text}`);
+        // Två rader på dator; på mobil (14 px, cirka 38 tecken per rad) kan den tyska meningen på 83 tecken ta en tredje rad, men aldrig klippas
+        if (line.lines > (narrow && lang !== 'sv' ? 3 : 2)) throw new Error(`${lang}: bildtextraden tar ${line.lines} rader: ${line.text}`);
+        const initial = await lp.locator('#detail h3').first().evaluate(h => {
+          const s = getComputedStyle(h, '::first-letter');
+          return { float: s.float, marginRight: s.marginRight, paddingRight: s.paddingRight, fontSize: s.fontSize, base: getComputedStyle(h).fontSize, text: h.textContent.trim() };
+        });
+        if (initial.float !== 'none' || parseFloat(initial.marginRight) !== 0 || parseFloat(initial.paddingRight) !== 0 || initial.fontSize !== initial.base) {
+          throw new Error(`${lang}: rubrikens första bokstav är en anfang som skiljs från resten (${JSON.stringify(initial)})`);
+        }
+        // En illustration med AI-kredit: datumet står på språkets form, inte som ÅÅÅÅ-MM-DD
+        await open(622, 'hijra');
+        const credit = (await lp.locator('#detail .detail-fig > figcaption > .fig-credit').first().textContent()).replace(/\s+/g, ' ').trim();
+        if (/\d{4}-\d{2}-\d{2}/.test(credit)) throw new Error(`${lang}: kreditraden har ISO-datum: ${credit}`);
+        if (!credit.includes(dates[lang])) throw new Error(`${lang}: kreditraden saknar "${dates[lang]}": ${credit}`);
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}: faktarutan ger horisontell scroll`);
+        seen.push(`${lang} ${line.lines} rad(er)`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return `bildtextraden ej klippt (${seen.join(', ')}), ingen anfang, datum på alla fem språk`;
+  });
+
   // #2661: uppläsningen startar bara på knapptryck, använder en röst för sidans språk och saknar knapp utan röst.
   await check('faktarutan: röstuppläsning följer valt språk och går att stoppa (#2661)', async () => {
     const lp = await context.newPage();
