@@ -114,9 +114,36 @@
     <p id="lesson-band-title" class="lesson-band-title"></p>
     <button id="lesson-print" class="lesson-exit" type="button" hidden></button>
     <button id="lesson-qr" class="lesson-exit" type="button" hidden data-i18n="qr.show">Visa QR-kod</button>
+    <button id="lesson-duk" class="lesson-exit" type="button" data-i18n="duk.start">Visa på duken</button>
     <button id="lesson-exit" class="lesson-exit" type="button" data-i18n="lesson.exit">Lämna lektionen</button>
     <p id="lesson-print-status" class="lesson-print-status" role="status" hidden></p>
   </section>
+  <!-- Duken (#4223): klassrummets projektorläge för lektionslänkarna (js/ui/duk.js). Stegets kort (Berätta) är turkortet; Samtal och den avslutande frågan visas här, stort. -->
+  <section id="duk-talk" class="duk-talk" aria-labelledby="duk-talk-label" hidden>
+    <p id="duk-talk-label" class="duk-label"></p>
+    <p id="duk-talk-text" class="duk-q"></p>
+    <button id="duk-answer-btn" class="duk-btn" type="button" aria-expanded="false" aria-controls="duk-answer" data-i18n="duk.showAnswer">Visa ett möjligt svar</button>
+    <div id="duk-answer" class="duk-answer" hidden>
+      <p class="duk-label" data-i18n="duk.answerLabel">Ett möjligt svar</p>
+      <p id="duk-answer-text" class="duk-a"></p>
+    </div>
+  </section>
+  <nav id="duk-bar" class="duk-bar" aria-label="Lektionen på duken" data-i18n-aria-label="duk.nav" hidden>
+    <ol id="duk-ribbon" class="duk-ribbon" aria-hidden="true"></ol>
+    <div class="duk-controls">
+      <div class="duk-side">
+        <button id="duk-exit" class="duk-btn duk-quiet" type="button" data-i18n="lesson.exit">Lämna lektionen</button>
+        <button id="duk-plain" class="duk-btn duk-quiet" type="button" data-i18n="duk.plain">Vanlig lektionsvy</button>
+        <button id="duk-qr" class="duk-btn duk-quiet" type="button" hidden data-i18n="qr.show">Visa QR-kod</button>
+      </div>
+      <p id="duk-count" class="duk-count" role="status" aria-live="polite"></p>
+      <div class="duk-steps">
+        <button id="duk-prev" class="duk-btn duk-nav" type="button"></button>
+        <button id="duk-next" class="duk-btn duk-nav duk-primary" type="button"></button>
+      </div>
+    </div>
+    <p class="duk-keys" data-i18n="duk.keys">Byt steg med PageDown och PageUp, eller med pilarna. S visar ett möjligt svar. Esc frågar om du vill lämna lektionen.</p>
+  </nav>
   <!-- Eleven bekräftar innan lektionen lämnas (#1572); läraren lämnar direkt. Samma plats och utseende som förklaringen nedan (js/ui/lesson.js) -->
   <section id="lesson-confirm" class="lesson-band lesson-notice" role="group" aria-labelledby="lesson-confirm-text" hidden>
     <p id="lesson-confirm-text" class="lesson-band-title"><span data-i18n="lesson.confirm">Lämna lektionen? Då visas hela globen.</span> <span data-i18n="lesson.confirmView">Året står kvar, men globens vy och lagren går tillbaka till hur de stod innan lektionen.</span></p>
@@ -357,6 +384,7 @@
       <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">Stopp när man följer en resa</span> <span class="layer-note" data-i18n="layers.pRouteNote">platser med datum i resans data</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
       <div class="layer-subheading" data-i18n="humor.heading">Visning</div>
+      <label class="layer-row"><input type="checkbox" data-big-text> <span data-i18n="settings.bigText">Stor text (projektor)</span> <span class="layer-note" data-i18n="settings.bigTextNote">Förstorar gränssnittet till 125–150 %, till exempel för en projektor. Gäller skärmar från 900 px bredd.</span></label>
       <label class="layer-row"><input type="checkbox" data-humor> <span data-i18n="humor.label">Humorläge</span> <span class="layer-note" data-humor-note data-i18n="humor.note">Visa tydligt märkt satir bredvid faktatexten.</span></label>
       <div class="layer-subheading" data-i18n="forget.heading">Sparat i webbläsaren</div>
       <p class="layer-note forget-note" data-i18n="forget.note">Dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, sparas bara i den här webbläsaren. Inget skickas till någon server.</p>

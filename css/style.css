@@ -114,6 +114,13 @@
   --gut: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));
   --panel-w: 400px;          /* listan "Samtidigt i världen" */
+  --ui-scale: 1;             /* #4205: förstoring av gränssnittet, 1,25 från 1 600 px och 1,5 med Stor text; klasserna ui-big och ui-huge på #app (js/ui-scale.js) */
+  /* Duken (#4223): storlekar efter skärmens bredd, för en projektor. Mobil nedan i samma block (max-width 760 px) */
+  --duk-year: clamp(72px, 8.5vw, 176px); --duk-title: clamp(28px, 2.9vw, 64px); --duk-text: clamp(20px, 1.85vw, 42px); --duk-q: clamp(30px, 3.4vw, 80px);
+  --duk-meta: clamp(13px, 1vw, 22px); --duk-meta-body: clamp(15px, 1.2vw, 26px); --duk-keys-size: clamp(12px, .9vw, 18px);
+  --duk-btn: clamp(16px, 1.3vw, 28px); --duk-btn-small: clamp(14px, 1.05vw, 22px); --duk-btn-big: clamp(20px, 1.7vw, 36px);
+  --duk-nav-h: clamp(52px, 4.6vw, 96px); --duk-nav-w: clamp(130px, 11vw, 240px); --duk-bar-h: clamp(122px, 13vw, 250px);
+  --duk-card-w: clamp(420px, 44vw, 1000px); --duk-talk-w: clamp(420px, 62vw, 1500px);
 
   /* Ramar efter tidsålder i faktarutan (#129) */
   --stone: #2b2620; --stone-edge: #6e5c48; --ochre: #b5651d;
@@ -1589,6 +1596,151 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   #lesson-qr { display: none; } /* QR-knappen (#4185) ryms inte i bandets två rader i smal skärm; koden nås där via Dela, som visar knappen Visa QR-kod i rutan */
   .app.lesson-teacher .masthead { top: calc(env(safe-area-inset-top, 0px) + 92px); }
   .app.lesson-teacher .top-actions { top: calc(env(safe-area-inset-top, 0px) + 96px); }
+}
+/* ---------- Duken (#4223): klassrummets projektorläge ----------
+   Lektionsläget i ett lugnare skick (js/ui/duk.js): inga menyer, stort årtal och stor text, en sak i taget, en tidsremsa och Föregående och
+   Nästa längst ned. Det stora årtalet är det vanliga årtalet i sidhuvudet (#year-big), större; det har samma siffror som överallt (IBM Plex
+   Mono, #4211) genom samma variabel, --f-mono, och ingen egen typsnittsregel. Storlekarna följer skärmens bredd (clamp) och inte --ui-scale:
+   duken är gjord för en projektor. Lektionsbandet (#lesson-band) finns kvar som reserv och visas inte i duken. */
+.app.duk :is(.top-actions, .timebar, .quote-strip, .funfact, .ff-tab, .just-nu, .focus-bar, .brand, .brand-tag, .year-pen, .tour-listen, .tour-name, .tour-progress, .tour-meter, .tour-links, .tour-actions, .tour-foot, #tour-more, .tour-close, #tour-close) { display: none !important; }
+.app.duk .masthead { top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: none; background: none; padding: 0 10px 4px; }
+.app.duk .year-big { font-family: var(--f-mono); font-weight: 400; font-size: var(--duk-year); letter-spacing: -.02em; text-shadow: 0 2px 14px var(--night), 0 0 3px var(--night); }
+.app.duk .year-era { font-size: calc(var(--duk-year) * .3); text-shadow: 0 2px 10px var(--night); }
+.app.duk .segment-note { font-size: var(--duk-meta-body); text-shadow: 0 1px 8px var(--night); }
+.app.duk .year-jump, .app.duk .year-jump:hover { cursor: default; border-bottom-color: transparent; pointer-events: none; }
+.app.app.app.duk .tour-card { /* tre app: går före pausradens regel (.app:has(.pause-note) .tour-card, bottom och max-height) som står längre ned */
+  left: var(--gut); bottom: calc(var(--duk-bar-h) + 14px); width: min(var(--duk-card-w), calc(100vw - 2 * var(--gut)));
+  max-height: calc(100dvh - var(--duk-bar-h) - var(--duk-year) - 84px); padding: 20px 26px 18px; border-width: 2px;
+}
+.app.duk .tour-chapter { margin: 0; font-size: var(--duk-meta); }
+.app.duk .tour-title { margin: 6px 0 0; font-size: var(--duk-title); line-height: 1.12; }
+.app.duk .tour-text { margin-top: 14px; font-size: var(--duk-text); line-height: 1.38; }
+.app.duk .tour-text p { margin-bottom: .5em; }
+.app.duk .tour-status { margin-top: 12px; font-size: var(--duk-meta-body); }
+.app.duk .tour-status::before { width: .75em; height: .75em; }
+.app.duk:is([data-duk-phase="samtal"], [data-duk-phase="exit"]) .tour-card { display: none; } /* Samtal och den avslutande frågan har egen yta (#duk-talk) */
+.app.duk .tour-question { display: none !important; } /* frågan har sin egen fas, Samtal */
+.app.duk .tour-figure img { max-height: 22vh; }
+.app.duk .tour-figure-cap { font-size: var(--duk-meta-body); }
+.app.duk .tour-bar { position: static; padding: 0; background: none; border: 0; }
+.app.duk .tour-lesson-end { margin-top: 14px; }
+.app.duk .lesson-band { min-height: calc(var(--duk-btn-small) * 3); }
+.app.duk .lesson-band-title { font-size: var(--duk-btn-small); }
+.app.duk .lesson-exit { font-size: var(--duk-btn-small); min-height: calc(var(--duk-btn-small) * 2.3); }
+.app.duk.lesson-notice .masthead { top: calc(env(safe-area-inset-top, 0px) + var(--duk-btn-small) * 3.4); }
+.app.duk .tour-lesson-end-label { font-size: var(--duk-meta); }
+.app.duk .tour-lesson-end .link-btn { font-size: var(--duk-meta-body); }
+.app.duk #tour-esc-hint { font-size: var(--duk-meta-body); }
+/* Samtal och den avslutande frågan: frågan stort, svaret bakom ett tryck */
+.duk-talk {
+  box-sizing: border-box; position: absolute; z-index: var(--z-turkort);
+  left: var(--gut); bottom: calc(var(--duk-bar-h) + 14px); width: min(var(--duk-talk-w), calc(100vw - 2 * var(--gut)));
+  max-height: calc(100dvh - var(--duk-bar-h) - var(--duk-year) - 84px); overflow-y: auto;
+  padding: 24px 30px 24px; background: color-mix(in srgb, var(--night-2) 97%, transparent); color: var(--parchment);
+  border: 2px solid var(--brass-deep); border-radius: var(--r); box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+.duk-talk[hidden] { display: none; }
+.duk-label { margin: 0 0 10px; font: 500 var(--duk-meta)/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.duk-q { margin: 0 0 22px; font: 400 var(--duk-q)/1.18 var(--f-display); color: var(--parchment); text-wrap: balance; }
+.duk-answer { margin-top: 20px; padding: 14px 18px; border-left: 4px solid var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.duk-answer[hidden] { display: none; }
+.duk-a { margin: 0; font: 400 calc(var(--duk-text) * .92)/1.38 var(--f-body); color: var(--parchment); }
+/* Tidsremsan, Föregående och Nästa längst ned */
+.duk-bar {
+  box-sizing: border-box; position: absolute; z-index: var(--z-tidslinje); left: 0; right: 0; bottom: 0;
+  padding: 8px var(--gut-r) calc(env(safe-area-inset-bottom, 0px) + 10px) var(--gut);
+  background: linear-gradient(to top, var(--night) 72%, transparent);
+}
+.duk-bar[hidden] { display: none; }
+.duk-ribbon { position: relative; height: 26px; margin: 0 14px 6px; padding: 0; list-style: none; }
+.duk-ribbon::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 3px; border-radius: 2px; background: var(--control-line); }
+.duk-dot { position: absolute; top: 4px; box-sizing: border-box; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 2px solid var(--parchment-dim); background: var(--night); }
+.duk-dot.is-done { background: var(--brass-deep); border-color: var(--brass); }
+.duk-dot.is-now { background: var(--brass); border-color: var(--parchment); transform: scale(1.45); }
+.duk-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.duk-side, .duk-steps { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.duk-count { margin: 0; flex: 1 1 auto; text-align: center; font: 500 var(--duk-meta-body)/1.2 var(--f-mono); letter-spacing: .06em; color: var(--brass); }
+.duk-btn {
+  min-height: 44px; padding: .55em 1.1em; border: 1px solid var(--brass); border-radius: 999px; background: var(--night-2); color: var(--parchment);
+  font: 500 var(--duk-btn)/1.1 var(--f-body); cursor: pointer;
+}
+.duk-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--brass) 22%, var(--night-2)); }
+.duk-btn:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+.duk-btn:disabled { opacity: .45; cursor: default; }
+.duk-btn[hidden] { display: none; }
+.duk-quiet { border-color: var(--control-line); font-size: var(--duk-btn-small); }
+.duk-nav { min-height: var(--duk-nav-h); min-width: var(--duk-nav-w); font-size: var(--duk-btn-big); }
+.duk-primary { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.duk-primary:hover:not(:disabled) { background: var(--brass-light); }
+.duk-keys { margin: 6px 0 0; text-align: center; font: 400 var(--duk-keys-size)/1.3 var(--f-body); color: var(--parchment-dim); }
+@media (max-width: 760px) {
+  .app.duk .tour-card, .duk-talk { padding: 12px 14px 12px; }
+  .duk-keys { display: none; }
+  .duk-side { order: 3; flex: 1 1 100%; }
+  .duk-count { order: 1; flex: 1 1 100%; text-align: left; }
+  .duk-steps { order: 2; flex: 1 1 100%; justify-content: stretch; }
+  .duk-steps .duk-btn { flex: 1 1 0; min-width: 0; min-height: 52px; font-size: 16px; white-space: nowrap; padding-left: .6em; padding-right: .6em; }
+}
+/* ---------- Stor text och projektor (#4205) ----------
+   Från 1 600 px bredd förstoras hela gränssnittet till 125 %, och valet Stor text (projektor) i Inställningar ger 150 % (125 % på skärmar från 900 px).
+   js/ui-scale.js sätter klassen ui-big eller ui-huge på #app, och klassen sätter --ui-scale. Allt är ett tillägg: utan klassen gäller reglerna
+   ovan oförändrade. Texten som ärver sidans storlek (faktarutans brödtext, hjälpen) följer font-size på #app; de ytor som har egna storlekar
+   multipliceras här med samma variabel, så att bredder, tryckytor och text växer tillsammans. Typskalan (--fs-1 till --fs-5, #4206) ska multipliceras
+   med --ui-scale på samma sätt: --fs-3: calc(16px * var(--ui-scale)). Duken (#4223) har egna storlekar efter skärmens bredd och rörs inte här (:not(.duk)). */
+.app.ui-big { --ui-scale: 1.25; }
+.app.ui-huge { --ui-scale: 1.5; }
+.app:is(.ui-big, .ui-huge):not(.duk) {
+  font-size: calc(14px * var(--ui-scale));
+  --brand-size: calc(22px * var(--ui-scale)); --brand-tag-size: calc(14px * var(--ui-scale));
+  --panel-w: calc(400px * var(--ui-scale));
+}
+.app:is(.ui-big, .ui-huge):not(.duk) .masthead { max-width: min(calc(520px * var(--ui-scale)), 60vw); }
+.app:is(.ui-big, .ui-huge):not(.duk) .year-big { font-size: clamp(calc(44px * var(--ui-scale)), 7vw, calc(76px * var(--ui-scale))); }
+.app:is(.ui-big, .ui-huge):not(.duk) .year-era { font-size: clamp(calc(18px * var(--ui-scale)), 2.4vw, calc(26px * var(--ui-scale))); }
+.app:is(.ui-big, .ui-huge):not(.duk) .segment-note, .app:is(.ui-big, .ui-huge):not(.duk) .action-label, .app:is(.ui-big, .ui-huge):not(.duk) .tick, .app:is(.ui-big, .ui-huge):not(.duk) .pause-note,
+.app:is(.ui-big, .ui-huge):not(.duk) .year-tip, .app:is(.ui-big, .ui-huge):not(.duk) .timeline-legend, .app:is(.ui-big, .ui-huge):not(.duk) .layer-heading, .app:is(.ui-big, .ui-huge):not(.duk) .ff-eyebrow { font-size: calc(12px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .action-label { line-height: 1; }
+.app:is(.ui-big, .ui-huge):not(.duk) .chip-btn { font-size: calc(13px * var(--ui-scale)); padding: calc(8px * var(--ui-scale)) calc(12px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .step, .app:is(.ui-big, .ui-huge):not(.duk) .play { font-size: calc(12px * var(--ui-scale)); min-width: calc(44px * var(--ui-scale)); height: calc(32px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .panel-head h2 { font-size: calc(21px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .panel-sub, .app:is(.ui-big, .ui-huge):not(.duk) .layer-row { font-size: calc(13.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .event-btn .ttl { font-size: calc(15.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .event-btn .meta { font-size: calc(12.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .detail h3, .app:is(.ui-big, .ui-huge):not(.duk) .help-title { font-size: calc(19px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .detail .meta, .app:is(.ui-big, .ui-huge):not(.duk) .detail .detail-year-note { font-size: calc(11.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .detail .src { font-size: calc(12.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .help-steps li { font-size: calc(13px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .ff-text { font-size: calc(19px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .detail-card { width: min(calc(360px * var(--ui-scale)), calc(100vw - 32px)); bottom: calc(132px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .funfact { width: min(calc(380px * var(--ui-scale)), calc(100vw - 32px)); bottom: calc(140px * var(--ui-scale)); max-height: calc(100dvh - (292px + 150px) * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .help-card { width: min(calc(340px * var(--ui-scale)), calc(100vw - 32px)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-card { width: min(calc(380px * var(--ui-scale)), calc(100vw - 32px)); bottom: calc(140px * var(--ui-scale)); max-height: calc(100dvh - (140px + 150px) * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk):has(.pause-note:not([hidden])) .tour-card { bottom: calc(186px * var(--ui-scale)); max-height: calc(100dvh - (186px + 150px) * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-title { font-size: calc(22px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-text { font-size: calc(15px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-question, .app:is(.ui-big, .ui-huge):not(.duk) .tour-status { font-size: calc(14px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-progress, .app:is(.ui-big, .ui-huge):not(.duk) .tour-chapter { font-size: calc(11px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-name { font-size: calc(11.5px * var(--ui-scale)); }
+/* Lektionsbandet och kortet i lektionen: de egna storlekarna från 1 600 och 2 200 px (#1572, ovan) räknas med förstoringen */
+.app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-band { min-height: calc(38px * var(--ui-scale)); }
+.app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-band-title, .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-exit { font-size: calc(12.5px * var(--ui-scale)); }
+.app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-exit { min-height: calc(30px * var(--ui-scale)); }
+.app.lesson:is(.ui-big, .ui-huge):not(.duk) .masthead, .app.lesson-notice:is(.ui-big, .ui-huge):not(.duk) .masthead { top: calc(env(safe-area-inset-top, 0px) + 52px * var(--ui-scale)); }
+.app.lesson:is(.ui-big, .ui-huge):not(.duk) .top-actions, .app.lesson-notice:is(.ui-big, .ui-huge):not(.duk) .top-actions { top: calc(env(safe-area-inset-top, 0px) + 56px * var(--ui-scale)); }
+@media (min-width: 1600px) {
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-card { width: calc(480px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-title { font-size: calc(28px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-text { font-size: calc(18px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-question { font-size: calc(17px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-progress, .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-name { font-size: calc(13px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-band-title, .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-exit { font-size: calc(15px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .lesson-exit { min-height: calc(38px * var(--ui-scale)); }
+}
+@media (min-width: 2200px) {
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-card { width: calc(600px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-title { font-size: calc(34px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-text { font-size: calc(22px * var(--ui-scale)); }
+  .app.lesson:is(.ui-big, .ui-huge):not(.duk) .tour-question { font-size: calc(21px * var(--ui-scale)); }
 }
 .app:has(.pause-note:not([hidden])) .tour-card { bottom: 186px; max-height: calc(100dvh - 186px - 150px); }
 .tour-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

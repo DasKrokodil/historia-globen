@@ -484,6 +484,7 @@ export class TourPlayer {
     this.next.hidden = false;
     this.renderTask(step);
     app.lesson?.renderEnd(this.last);
+    app.duk?.onStep(this.index); // duken (#4223) följer varje steg, också när adressen eller Bakåt flyttar det
     // Pausraden visar turen och läses upp; Fortsätt där går till nästa steg (beforeplay ovan)
     // Pausraden säger också varför tidsknapparna är låsta (#1280)
     const locked = t(this.labels.locked);
