@@ -322,10 +322,13 @@ async function newTestContext(browser, opts) {
   // #4239: räkna förfrågningar till andra domäner. En besökare som själv följer en länk till en annan sida (till exempel Ko-fi) räknas inte,
   // bara det som sidan hämtar: skript, stilmallar, typsnitt, bilder, fetch och inbäddade ramar.
   c.on('request', r => {
-    try { if (r.isNavigationRequest() && !r.frame().parentFrame()) return; } catch { /* service worker: ingen ram */ }
+    try { if (r.isNavigationRequest() && !r.frame().parentFrame()) return; } catch { if (r.isNavigationRequest()) return; /* en ny flik har ännu ingen ram; service worker: ingen ram */ }
     let u;
     try { u = new URL(r.url()); } catch { return; }
     if (!/^(https?|wss?):$/.test(u.protocol) || u.host === SIDANS_VARD || TILLATNA_EXTERNA.includes(u.hostname)) return;
+    // En flik som besökaren öppnat mot en annan sida (Ko-fi-länken har target="_blank") hämtar sina egna skript och typsnitt: de hör inte till
+    // vår sida (#4368). Bara förfrågningar från sidor vars huvudram ligger på vår värd (eller ännu är tom) räknas.
+    try { const topp = new URL(r.frame().page().mainFrame().url()); if (/^(https?):$/.test(topp.protocol) && topp.host !== SIDANS_VARD) return; } catch { /* ingen ram eller tom adress: räkna som förut */ }
     EXTERNA_ANROP.push(`${u.hostname} (${r.resourceType()}: ${u.pathname.slice(0, 60)})`);
   });
   // WebKits ofarliga "ResizeObserver loop completed …" når aldrig en kontrolls sidfelslyssnare, vilken sida kontrollen än öppnar (#3600)
@@ -3989,6 +3992,89 @@ async function run(browser, vp) {
       errs.push(...fpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `${r.rows} rader, siffran "${r.gap}", bågen ${mobile ? 'i mobil' : 'på dator'} följer året`;
+    } finally { await fp.close(); }
+  });
+
+  // #4342 (UX-granskningen 2026-12-21, L-13 och T-26): Visste du?-kortet vid första visning. (1) Ingen pin med året som pekar fel: årtråden i
+  // dubbelspåret har ingen årsetikett (den såg ut som en pin mot tidslinjen) och tråden ligger kvar på rätt år i kortets egen skala. (2) Ingen halv rad:
+  // kortets klippkant (kortets nederkant, eller den fasta knappraden i halvt läge på mobil) går aldrig genom en rad i dubbelspåret, och kortet går
+  // fortfarande att rulla till sista raden. (3) Relationen ("Nära i tid: cirka 1 år isär") står på en egen rad under "Visste du?", i gemener.
+  await check('Visste du?-kortet: ingen pin med fel läge, ingen halv rad och relationen på egen rad i gemener (#4342)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      const open = async y => {
+        await fpAw.goto(`${BASE}?ny=4342&lang=sv#y=${y}&l=events,funfacts`);
+        await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+        if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
+        await fp.waitForTimeout(400);
+      };
+      const read = () => fp.evaluate(() => {
+        const ff = document.getElementById('funfact');
+        ff.scrollTop = 0;
+        const box = ff.getBoundingClientRect(), foot = ff.querySelector('.ff-foot');
+        // Klippkanten: kortets nederkant, eller i halvt läge på mobil den fasta knappraden som täcker det som rullar under
+        const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + ff.clientTop + ff.clientHeight;
+        const rows = [...ff.querySelectorAll('.ff-row')].map(e => e.getBoundingClientRect());
+        const kind = document.getElementById('ff-kind'), rel = document.getElementById('ff-relation');
+        const kb = kind.getBoundingClientRect(), rb = rel.getBoundingClientRect();
+        return {
+          id: ff.dataset.funfactId, rows: rows.length, straddle: rows.filter(b => b.top < edge - 0.5 && b.bottom > edge + 0.5).length,
+          pinLabel: !!ff.querySelector('.ff-now-label'), thread: !!ff.querySelector('.ff-now'), over: ff.scrollHeight - ff.clientHeight,
+          kind: kind.textContent.trim(), rel: rel.textContent.trim(), relHidden: rel.hidden || rb.height === 0, relTransform: getComputedStyle(rel).textTransform,
+          kindTransform: getComputedStyle(kind).textTransform, relBelowKind: rb.top >= kb.bottom - 1, relLines: rel.getClientRects().length,
+        };
+      });
+      await open(1325);
+      let r = null;
+      for (let i = 0; i < 12; i++) { r = await read(); if (r.id === 'musa-battuta-tenochtitlan') break; if (await fp.isHidden('#ff-next')) break; await fp.click('#ff-next'); await fp.waitForTimeout(150); }
+      if (r.id !== 'musa-battuta-tenochtitlan') throw new Error(`kortet musa-battuta-tenochtitlan visas inte: ${r.id}`);
+      // 1. Ingen pin
+      if (r.pinLabel) throw new Error('årtråden har kvar en etikett med året (pinnen som pekade fel, #4342)');
+      if (!r.thread) throw new Error('årtråden saknas i dubbelspåret');
+      // 2. Relationen på egen rad i gemener
+      if (r.kind !== 'Visste du?') throw new Error(`rubriken ska vara "Visste du?" utan relationen: ${JSON.stringify(r.kind)}`);
+      if (r.relHidden || !/^Nära i tid: cirka 1 år isär$/.test(r.rel)) throw new Error(`relationen saknas eller har fel text: ${JSON.stringify(r.rel)}`);
+      if (r.relTransform !== 'none') throw new Error(`relationen ska stå i gemener (text-transform none) men har ${r.relTransform}`);
+      if (!r.relBelowKind) throw new Error('relationen ligger inte på en egen rad under "Visste du?"');
+      if (r.relLines > 1 && !mobile) throw new Error(`relationen bryts över ${r.relLines} rader på dator`);
+      // 3. Ingen halv rad, för alla kort med dubbelspår vid några år, och kortet går att rulla till sista raden
+      let prov = 0, rullande = 0;
+      for (const y of [1325, -2599, 1492, 1969]) {
+        await open(y);
+        for (let i = 0; i < 8; i++) {
+          const k = await read();
+          if (k.rows) {
+            prov++;
+            if (k.straddle) throw new Error(`en rad är halv vid klippkanten på kortet ${k.id} (år ${y}): ${JSON.stringify(k)}`);
+            if (k.over > 2) {
+              rullande++;
+              const nar = await fp.evaluate(async () => {
+                const ff = document.getElementById('funfact');
+                for (let n = 0; n < 15; n++) { ff.scrollTo({ top: ff.scrollHeight, behavior: 'instant' }); await new Promise(r => setTimeout(r, 100)); if (ff.scrollHeight - ff.clientHeight - ff.scrollTop <= 2) break; }
+                const last = [...ff.querySelectorAll('.ff-row')].pop().getBoundingClientRect(), foot = ff.querySelector('.ff-foot');
+                const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : ff.getBoundingClientRect().bottom;
+                return { lastBottom: last.bottom, edge };
+              });
+              if (nar.lastBottom > nar.edge + 1) throw new Error(`kortet ${k.id} går inte att rulla till sista raden: ${JSON.stringify(nar)}`);
+            }
+          }
+          if (await fp.isHidden('#ff-next')) break;
+          await fp.click('#ff-next'); await fp.waitForTimeout(150);
+        }
+      }
+      if (!prov) throw new Error('inget kort med dubbelspår provades');
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${prov} kort med dubbelspår utan halv rad (${rullande} rullar), ingen årspin, relationen "${r.rel}" på egen rad i gemener ${mobile ? 'i mobil' : 'på dator'}`;
     } finally { await fp.close(); }
   });
 
@@ -10942,6 +11028,89 @@ async function run(browser, vp) {
   // #2514: ett landskap som får platsens karta öppnar den av sig själv när man börjar följa det, och fokusraden har en genväg dit och tillbaka.
   // Sverige (ett land) öppnar ingen vy. En adress (f=place:<id>) öppnar ingen vy heller: länken sätter kameran själv efteråt och kan inte
   // säga att vyn ska vara öppen. På en yta som är för liten (640 × 360, liggande telefon) faller det tillbaka till Platt vy, med besked.
+  // #4347 (L-15, L-20): i förhistorien stod året två gånger ("3002 f.Kr." stort och "3002 F.KR." under), och hjälptexten längst ner låg mot skärmens nederkant
+  await check('åldersraden upprepar inte året och hjälptexten längst ner har marginal under sig (#4347)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280 × 800 och 400 × 800 px)';
+    const sizes = [{ width: 1280, height: 800, min: 6 }, { width: 400, height: 800, min: 4 }];
+    const out = [];
+    for (const size of sizes) {
+      const isolated = await newTestContext(browser, { viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1 });
+      try {
+        // Engångstipset sparas som sett (annars döljer det årtalen och skalraden); ett eget prov nedan visar det
+        const open = async (hash, tipSeen) => {
+          const pp = await isolated.newPage();
+          const ppAw = abortWatch(pp);
+          const errors = [];
+          pp.on('pageerror', e => { if (!ppAw.defer(e.message)) errors.push(e.message); });
+          if (THREE_LOCAL) {
+            await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+            await pp.route(u => isFont(u.href), r => r.abort());
+          }
+          await pp.addInitScript(seen => { try { if (seen) localStorage.setItem('hg-year-tip', '1'); else localStorage.removeItem('hg-year-tip'); } catch { /* utan lagring */ } }, tipSeen);
+          await ppAw.goto(`${BASE}?lang=sv&ny=h${Math.random().toString(36).slice(2)}${hash}`);
+          await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          return { pp, errors, ppAw };
+        };
+        // Avståndet från textens underkant (inte rutans) till fönstrets nederkant
+        const marginUnder = (pp, selector) => pp.evaluate(sel => {
+          const e = [...document.querySelectorAll(sel)].find(n => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+          if (!e) return null;
+          const g = document.createRange(); g.selectNodeContents(e);
+          return { text: e.textContent.trim().slice(0, 40), margin: innerHeight - g.getBoundingClientRect().bottom };
+        }, selector);
+        // Förhistorien: året står en gång (i huvudet), skalraden ("På en tidslinje på en meter …") har marginal
+        for (const year of [-3001, -2999, -4999, -49999]) {
+          const { pp, errors, ppAw } = await open(`#y=${year}`, true);
+          try {
+            await pp.waitForFunction(() => document.getElementById('year-window-note').textContent.trim() !== '', null, { timeout: T.step });
+            const r = await pp.evaluate(() => ({
+              big: document.getElementById('year-big').textContent.trim(), era: document.getElementById('year-era').textContent.trim(),
+              row: document.getElementById('year-segment').textContent.trim(), rowShown: document.getElementById('year-segment').getClientRects().length > 0,
+              note: document.getElementById('year-window-note').textContent.trim(),
+            }));
+            const where = `${size.width} px, år ${year}`;
+            if (!r.big || r.row.includes(r.big) || r.row.toLocaleLowerCase().includes(`${r.big} ${r.era}`.toLocaleLowerCase())) throw new Error(`${where}: raden under årtalet upprepar året: "${r.big} ${r.era}" och "${r.row}"`);
+            if (!r.row && r.rowShown) throw new Error(`${where}: den tomma raden under årtalet tar plats`);
+            if (!r.note) throw new Error(`${where}: förklaringen av tidsfönstret saknas`);
+            // Skalraden syns vid reglagets ytterkanter (3002 f.Kr. är i förhistoriens reglage, där den visar de första centimetrarna)
+            if (year === -3001) {
+              const scale = await marginUnder(pp, '#timeline-scale-note');
+              if (!scale || scale.margin < size.min) throw new Error(`${where}: skalraden "${scale?.text}" har ${scale?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+              out.push(`${size.width} px: ${scale.margin.toFixed(0)} px under skalraden`);
+            }
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${where}: ${errors.join(' | ')}`);
+          } finally { await pp.close(); }
+        }
+        // Ett år i historien: raden under årtalet är kvar som förut (århundradet), och "Tecken" har marginal
+        {
+          const { pp, errors, ppAw } = await open('#y=1325', true);
+          try {
+            await pp.waitForFunction(() => /\d/.test(document.getElementById('year-segment').textContent), null, { timeout: T.step });
+            const where = `${size.width} px, år 1325`;
+            const legend = await marginUnder(pp, '#timeline-legend summary');
+            if (!legend || legend.margin < size.min) throw new Error(`${where}: "${legend?.text}" har ${legend?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${where}: ${errors.join(' | ')}`);
+            out.push(`${size.width} px: ${legend.margin.toFixed(0)} px under Tecken`);
+          } finally { await pp.close(); }
+        }
+        // Engångstipset ("Dra, eller tryck på året för att hoppa") har samma marginal
+        {
+          const { pp, errors, ppAw } = await open('#y=1325', false);
+          try {
+            await pp.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
+            const tip = await marginUnder(pp, '#year-tip > span');
+            if (!tip || tip.margin < size.min) throw new Error(`${size.width} px: engångstipset "${tip?.text}" har ${tip?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
+            errors.push(...ppAw.settle());
+            if (errors.length) throw new Error(`${size.width} px: ${errors.join(' | ')}`);
+            out.push(`${size.width} px: ${tip.margin.toFixed(0)} px under tipset`);
+          } finally { await pp.close(); }
+        }
+      } finally { await isolated.close(); }
+    }
+    return `förhistorien visar året en gång; skalraden, Tecken och engångstipset har marginal under texten (${out.join(', ')})`;
+  });
   await check('platsens karta: tidsraden följer kartans år och återgår till fokusfönstret (#2695)', async () => {
     for (const lang of ['sv', 'en']) for (const id of ['blekinge', 'aotearoa']) {
       const dict = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
@@ -15799,7 +15968,7 @@ async function run(browser, vp) {
             const { ui } = await import('./js/i18n.js');
             const { pluralUi } = await import('./js/model.js');
             const relation = near ? pluralUi('ff.relation.near', 33) : ui('ff.relation.together');
-            return `${ui('ff.title')} · ${relation}`;
+            return `${ui('ff.title')} ${relation}`; // relationen står på en egen rad under "Visste du?" (#4342), inte efter ett "·" på samma rad
           }, near);
           const normalize = t => t.replace(/\s+/g, ' ').trim().toLowerCase();
           const shown = await heading.innerText();
@@ -15819,12 +15988,13 @@ async function run(browser, vp) {
         const big = `${await page.textContent('#year-big')} ${await page.textContent('#year-era')}`;
         const window = await page.textContent('#year-segment'), panel = await page.textContent('#panel-sub');
         const spoken = await page.getAttribute('#track', 'aria-valuetext');
-        if (big !== expected || spoken !== expected || !window.includes(expected) || !panel.includes(expected)) {
+        // Sedan #4347 står året bara i huvudet: raden under det upprepar det inte (förut "3002 F.KR." under "3002 f.Kr.")
+        if (big !== expected || spoken !== expected || window.includes(String(1 - y)) || !panel.includes(expected)) {
           throw new Error(`${y}: "${big}", "${spoken}", "${window}", "${panel}"`);
         }
       }
     } finally { await jumpTo(1889); }
-    return '3002, 3001, 3000 och 2999 f.Kr. stämmer i alla fyra texterna';
+    return '3002, 3001, 3000 och 2999 f.Kr. stämmer i huvud, uppläsning och Samtidigt, och raden under årtalet upprepar inte året';
   });
 
   await check('skärmläsarstatusen säger paus och Samtidigt-text', async () => {
@@ -20548,7 +20718,8 @@ async function run(browser, vp) {
             if (r.problems.length) throw new Error(`${where}: ${r.problems.join('; ')}`);
             if (!r.hasFirst) throw new Error(`${where}: skalan saknar sitt första årtal "${r.first}": ${r.ticks.join(', ')}`);
             if (!r.hasModern) throw new Error(`${where}: skalan (${r.reglage}) saknar sitt sista årtal "${r.last}": ${r.ticks.join(', ')}`);
-            if ((year === -4999 || year === -2999) && !r.note.startsWith(r.windowYear)) throw new Error(`${where}: raden under årtalet börjar inte med året "${r.windowYear}": ${r.note}`);
+            // Sedan #4347 står året bara i huvudet (raden under det är tom i förhistorien), så den får inte börja med året igen
+            if ((year === -4999 || year === -2999) && r.note.includes(r.windowYear)) throw new Error(`${where}: raden under årtalet upprepar året "${r.windowYear}": ${r.note}`);
           }
           // Snabbhoppen i årshoppet: åtta delar i två reglage (#1958) och i dag; deras namn ryms i sina rutor
           await pp.click('#year-jump');
@@ -21059,6 +21230,8 @@ async function run(browser, vp) {
   await check('Om dina uppgifter: öppnas från Om projektet och förslagsformuläret, med länkar till IMY och GitHub (#4240)', async () => {
     const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim());
     const focusOk = () => page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden'; });
+    // Den fullständiga texten ligger bakom Läs mer (#4361); knapparna i den går att klicka först när den är utfälld
+    const fallUt = async () => { if (!(await page.locator('#privacy-full').evaluate(d => d.open))) await page.click('#privacy-full > summary'); };
     try {
       await clickView('#btn-about');
       await visible('#about');
@@ -21066,6 +21239,7 @@ async function run(browser, vp) {
       await visible('#privacy');
       if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar bakom Om dina uppgifter');
       if (await page.evaluate(() => document.activeElement?.id) !== 'privacy-close') throw new Error('fokus hamnade inte på Stäng när kortet öppnades');
+      await fallUt();
       const body = await text('#privacy');
       for (const part of ['Om dina uppgifter', 'Inga cookies', 'hg-', 'historia-globen.', 'Glöm mina inställningar', 'Cloudflare', 'Turnstile', 'GitHub', 'Integritetsskyddsmyndigheten (IMY)']) {
         if (!body.includes(part)) throw new Error(`kortet saknar "${part}"`);
@@ -21087,6 +21261,7 @@ async function run(browser, vp) {
       await page.click('#fb-privacy-open');
       await visible('#privacy');
       if (!(await page.locator('#feedback').isHidden())) throw new Error('förslagsformuläret ligger kvar bakom Om dina uppgifter');
+      await fallUt();
       await page.locator('#privacy-feedback').scrollIntoViewIfNeeded();
       await page.click('#privacy-feedback');
       await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
@@ -21100,6 +21275,7 @@ async function run(browser, vp) {
       await visible('#about');
       await page.click('#about-privacy');
       await visible('#privacy');
+      await fallUt();
       await page.locator('#privacy-settings').scrollIntoViewIfNeeded();
       await page.click('#privacy-settings');
       await visible('#settings');
@@ -21108,6 +21284,82 @@ async function run(browser, vp) {
       return 'från Om projektet och formuläret, prefixen, IMY och GitHub, det skrivna står kvar, Öppna Inställningar';
     } finally {
       for (const id of ['privacy', 'about', 'settings', 'feedback']) {
+        if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
+      }
+    }
+  });
+
+  // #4361 (T-24, T-23, T-09): lättläst del överst i Om dina uppgifter, ett stycke före första fältet i förslagsformuläret och länken under Skicka
+  await check('Om dina uppgifter: lättläst del överst, Läs mer, ett stycke i formuläret och länken under Skicka (#4361)', async () => {
+    const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim());
+    const noOverflow = async what => {
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error(`${what} ger horisontell scroll`);
+    };
+    try {
+      // T-09: Om dina uppgifter finns som val i menyn (gruppen Om)
+      await page.evaluate(() => { document.getElementById('privacy-full').open = false; }); // en tidigare kontroll kan ha fällt ut den
+      await clickView('#btn-privacy');
+      await visible('#privacy');
+      const lage = await page.evaluate(() => {
+        const easy = document.getElementById('privacy-easy'), full = document.getElementById('privacy-full');
+        const rows = [...easy.querySelectorAll('li')];
+        const sum = full.querySelector('summary');
+        return {
+          rows: rows.length, texts: rows.map(li => li.textContent.trim()),
+          easyVisible: easy.getClientRects().length > 0, rowsVisible: rows.every(li => li.getClientRects().length > 0),
+          fullOpen: full.open, sumY: sum.getBoundingClientRect().top, easyBottom: easy.getBoundingClientRect().bottom,
+          introVisible: document.querySelector('#privacy .teacher-intro').checkVisibility(), // en hopfälld details döljer med content-visibility, och då har barnen ändå rutor
+          settingsVisible: document.getElementById('privacy-settings').checkVisibility(),
+          summaryText: sum.textContent.trim(),
+        };
+      });
+      if (!lage.easyVisible || !lage.rowsVisible) throw new Error('den lättlästa delen syns inte');
+      if (lage.rows < 1 || lage.rows > 4) throw new Error(`den lättlästa delen har ${lage.rows} rader, högst 4`);
+      if (lage.texts.some(x => x.length > 140 || /localStorage|sessionStorage|repo|issue/i.test(x))) throw new Error(`en rad är för lång eller har utvecklarord: ${lage.texts.join(' | ')}`);
+      if (lage.fullOpen || lage.introVisible || lage.settingsVisible) throw new Error('den fullständiga texten ska vara hopfälld från början');
+      if (lage.sumY < lage.easyBottom - 1) throw new Error('Läs mer ligger före den lättlästa delen');
+      if (/\b(?:privacy|feedback)\.[a-zA-Z.]+/.test(await text('#privacy'))) throw new Error('kortet visar en rå textnyckel');
+      await noOverflow('Om dina uppgifter');
+      await shot('4361-om-dina-uppgifter-kort');
+      // Läs mer går att fälla ut med tangentbordet och visar då hela texten
+      await page.focus('#privacy-full > summary');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.getElementById('privacy-full').open);
+      for (const id of ['privacy-settings', 'privacy-imy', 'privacy-issue']) await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+      for (const part of ['localStorage', 'sessionStorage', 'Turnstile', 'Integritetsskyddsmyndigheten (IMY)']) {
+        if (!(await text('#privacy-full')).includes(part)) throw new Error(`den fullständiga texten saknar "${part}"`);
+      }
+      await noOverflow('Om dina uppgifter utfälld');
+      await page.locator('#privacy').evaluate(el => { el.scrollTop = 0; });
+      await shot('4361-om-dina-uppgifter-utfalld');
+      await page.keyboard.press('Escape');
+      await hidden('#privacy');
+      // T-23: formuläret
+      await clickView('#btn-feedback');
+      await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      const form = await page.evaluate(() => {
+        const f = document.getElementById('fb-form'), firstField = f.querySelector('.fb-field');
+        const before = [...f.children].slice(0, [...f.children].indexOf(firstField))
+          .filter(el => el.tagName === 'P' && el.getClientRects().length > 0);
+        const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const submit = document.getElementById('fb-submit'), link = document.getElementById('fb-privacy-open'), about = f.querySelector('.fb-about');
+        return {
+          before: before.map(p => p.textContent.trim()),
+          linkAfterSubmit: after(submit, link), aboutAfterSubmit: after(submit, about),
+          expectAfterSubmit: after(submit, document.getElementById('fb-expect')), moreAfterSubmit: after(submit, document.getElementById('fb-privacy-more')),
+        };
+      });
+      if (form.before.length !== 1) throw new Error(`formuläret har ${form.before.length} stycken före första fältet: ${form.before.join(' | ')}`);
+      if (form.before[0].length > 90) throw new Error('stycket före första fältet är inte kort');
+      if (!form.linkAfterSubmit || !form.aboutAfterSubmit || !form.expectAfterSubmit || !form.moreAfterSubmit) throw new Error('Om dina uppgifter och de övriga upplysningarna ligger inte under Skicka');
+      await noOverflow('förslagsformuläret');
+      await shot('4361-forslagsformular');
+      await page.locator('#fb-privacy-open').scrollIntoViewIfNeeded();
+      await noOverflow('förslagsformuläret nedrullat');
+      await shot('4361-forslagsformular-nederst');
+      return `${lage.rows} rader, ett stycke före första fältet, länken efter Skicka, val i menyn`;
+    } finally {
+      for (const id of ['privacy', 'feedback']) {
         if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
       }
     }
@@ -23220,7 +23472,8 @@ async function run(browser, vp) {
         await wpAw.goto(`${BASE}?lang=sv&ny=f${loads++}${hash}`);
         await wp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await wp.waitForSelector('#event-list .event-item', { state: 'attached', timeout: T.step });
-        await wp.waitForFunction(() => document.getElementById('year-segment').textContent.trim() !== '', null, { timeout: 8000 });
+        // Förklaringen sätts i samma ritning som raden; raden kan vara tom i förhistorien (året står redan i huvudet, #4347)
+        await wp.waitForFunction(() => document.getElementById('year-window-note').textContent.trim() !== '', null, { timeout: 8000 });
         return wp.evaluate(() => ({ row: document.getElementById('year-segment').textContent.trim(), title: document.getElementById('year-segment').title, sr: document.getElementById('year-window-note').textContent }));
       };
       // 10 000 f.Kr. (#1958): där minsta fönstret på 10 000 år upphör vid första delens slut: före är kanten i det glesa segmentet (cirka 2000 år),
@@ -26487,6 +26740,190 @@ async function run(browser, vp) {
         fel.push(`${tag}: ${e.message.split('\n').slice(0, 2).join(' ')}`);
       } finally { await stangSida(tctx); }
     }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return delar.join('; ');
+  });
+  // #4336 (granskningen #4334, S-01, S-02, S-08, S-10): fyra beteenden i stängregistret (js/surfaces.js). Körs i dator- och mobiljobbet
+  // (1280 och 400 px). (1) Escape stänger rutan som öppnades sist över alla grupper: Lämna förslag, sedan Hoppa till år (eller Lager) öppnat med
+  // skript, eftersom toppraden är blockerad för besökaren, ska ge att årshoppet stängs först och formuläret sedan. (2) Formuläret är modalt:
+  // toppraden är inert, ett riktigt tryck på Samtidigt, Meny eller årtalet öppnar inget, Tab stannar i formuläret och Samtidigt-panelen
+  // öppnas inte bakom det, och allt släpps när formuläret stängs, före fokus går tillbaka till en knapp i toppraden. (3) Hjälp ligger över
+  // Följ-fältet och banden (lagernamnen i css/style.css) men under knapparna och deras menyer, och i smal skärm döljs Följ-fältet medan en dialog är
+  // öppen. (4) Fokus går in i den nyöppnade dialogen och ligger kvar där när formuläret stängs av den, och tillbaka till toppraden vid Escape.
+  await check('stängregistret: dialoger och fokus: Escape stänger senast öppnade, formuläret är modalt, Hjälp över Följ-fältet, fokus in och tillbaka (#4336)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
+    const fel = [], delar = [];
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.goto(`${BASE}?lang=sv#y=1600&f=place:sverige`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+      const meny = '#more-toggle'; // Meny i alla bredder sedan #4261
+      const oppen = ids => tp.evaluate(ids => ids.map(id => { const e = document.getElementById(id); return !!e && !e.hidden; }), ids);
+      // Var fokus ligger: id, om den ligger i en given ruta och om den ligger i toppraden
+      const fokus = () => tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName || '', iToppen: !!a?.closest('.top-actions, .year-readout'), ruta: a?.closest('#help, #feedback, #settings')?.id ?? null }; });
+      // Öppna en dialog som en besökare: knappen ligger i Meny, i en grupp som kan vara hopfälld
+      const oppna = async knapp => {
+        await oppnaMenyval(tp, knapp);
+        await tp.click(knapp, { timeout: T.step });
+      };
+      const stangAlla = async () => { // tillbaka till ett rent läge mellan stegen
+        for (let i = 0; i < 4; i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(60); }
+        await tp.evaluate(() => { document.activeElement?.blur?.(); });
+      };
+
+      // (1) S-01 Escape: formuläret först, sedan årshoppet med skript (toppraden är blockerad för besökaren), och Escape stänger årshoppet först
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('year-jump').click());
+      await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+      let [fb, hopp] = await oppen(['feedback', 'jump-pop']);
+      if (!fb) fel.push('S-01: formuläret stängdes när årshoppet öppnades (väntat: en popover stänger inte en dialog)');
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      [fb, hopp] = await oppen(['feedback', 'jump-pop']);
+      if (hopp) fel.push('S-01: Escape stängde inte årshoppet som öppnades sist');
+      if (!fb) fel.push('S-01: Escape stängde formuläret före årshoppet som öppnades efter det');
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      if ((await oppen(['feedback']))[0]) fel.push('S-01: det andra Escape stängde inte formuläret');
+      // Lager (en meny) öppnat med skript medan formuläret är öppet: Escape stänger Lager först
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-layers').click());
+      await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      let [lager] = await oppen(['layer-menu']);
+      [fb] = await oppen(['feedback']);
+      if (lager) fel.push('S-01: Escape stängde inte Lager som öppnades sist');
+      if (!fb) fel.push('S-01: Escape stängde formuläret före Lager som öppnades efter det');
+      await stangAlla();
+      delar.push('Escape stänger senast öppnade (årshopp, Lager) före formuläret');
+
+      // (2) S-02 modalt formulär
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(100);
+      const blockerad = await tp.evaluate(() => ({ topp: document.querySelector('.top-actions').inert, ar: document.querySelector('.year-readout').inert, klass: document.getElementById('app').classList.contains('dialog-modal'), modal: document.getElementById('feedback').getAttribute('aria-modal') }));
+      if (!blockerad.topp || !blockerad.ar) fel.push(`S-02: toppraden är inte inert medan formuläret är öppet (${JSON.stringify(blockerad)})`);
+      if (!blockerad.klass) fel.push('S-02: #app saknar klassen dialog-modal medan formuläret är öppet');
+      if (blockerad.modal !== 'true') fel.push(`S-02: formuläret har aria-modal="${blockerad.modal}" (ska vara true)`);
+      // Riktiga tryck mitt på Samtidigt, årtalet och Meny: inget öppnas, panelen öppnas inte bakom formuläret
+      for (const sel of ['#btn-panel', '#year-jump', meny]) {
+        const r = await tp.evaluate(s => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, visas: b.width > 0 }; }, sel);
+        if (!r.visas) continue;
+        await tp.mouse.click(r.x, r.y);
+      }
+      await tp.waitForTimeout(250);
+      const efterTryck = await tp.evaluate(meny => ({ panel: document.getElementById('app').classList.contains('panel-open'), hopp: !document.getElementById('jump-pop').hidden,
+        menyn: document.querySelector(meny).getAttribute('aria-expanded'), formular: !document.getElementById('feedback').hidden }), meny);
+      if (efterTryck.panel) fel.push('S-02: Samtidigt-panelen öppnades bakom formuläret');
+      if (efterTryck.hopp) fel.push('S-02: Hoppa till år öppnades bakom formuläret');
+      if (efterTryck.menyn !== 'false') fel.push(`S-02: Meny öppnades bakom formuläret (aria-expanded="${efterTryck.menyn}")`);
+      if (!efterTryck.formular) fel.push('S-02: formuläret stängdes av trycken på toppraden');
+      // Samtidigt öppnat med skript (som en genväg eller en annan del av koden kan göra) väntar också
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForTimeout(250);
+      if (await tp.evaluate(() => document.getElementById('app').classList.contains('panel-open'))) fel.push('S-02: Samtidigt-panelen öppnades med skript bakom formuläret');
+      // Tab stannar i formuläret: 60 tryck, ingen gång i toppraden eller utanför formuläret
+      let utanfor = null;
+      for (let i = 0; i < 60 && !utanfor; i++) {
+        await tp.keyboard.press('Tab');
+        const f = await tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName, i: !!a?.closest('#feedback') }; });
+        if (!f.i) utanfor = f.id;
+      }
+      if (utanfor) fel.push(`S-02: Tab lämnade formuläret och hamnade på ${utanfor}`);
+      // Stäng med Escape: toppraden släpps och fokus går tillbaka till en knapp i den (inert tar inte emot fokus, så ordningen räknas)
+      await tp.keyboard.press('Escape');
+      await tp.waitForTimeout(150);
+      const slappt = await tp.evaluate(() => ({ topp: document.querySelector('.top-actions').inert, ar: document.querySelector('.year-readout').inert, klass: document.getElementById('app').classList.contains('dialog-modal') }));
+      if (slappt.topp || slappt.ar || slappt.klass) fel.push(`S-02: toppraden är kvar blockerad efter Escape (${JSON.stringify(slappt)})`);
+      const tillbaka = await fokus();
+      if (!tillbaka.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden när formuläret stängdes med Escape (${tillbaka.id})`);
+      // och Samtidigt fungerar igen
+      await tp.click('#btn-panel');
+      await tp.waitForTimeout(250);
+      if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('panel-open')))) fel.push('S-02: Samtidigt öppnades inte efter att formuläret stängts');
+      await stangAlla();
+      // Stäng och Avbryt släpper också toppraden, och fokus går dit
+      for (const sel of ['#fb-close', '#fb-cancel']) {
+        await oppna('#btn-feedback');
+        await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+        await tp.evaluate(s => document.querySelector(s).click(), sel);
+        await tp.waitForTimeout(150);
+        const f = await fokus();
+        if (await tp.evaluate(() => document.querySelector('.top-actions').inert)) fel.push(`S-02: toppraden är kvar blockerad efter ${sel}`);
+        if (!f.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden efter ${sel} (${f.id})`);
+      }
+      delar.push('formuläret blockerar toppraden, Tab stannar, släpps vid stängning');
+
+      // (3) S-08 lagerordning: Hjälp över Följ-fältet och banden (stapelordningen), under knapparna; Följ-fältet döljs i smal skärm
+      const lager3 = await tp.evaluate(() => {
+        const z = sel => { const e = document.querySelector(sel); return e ? Number(getComputedStyle(e).zIndex) : null; };
+        const dialoger = Object.fromEntries(['#help', '#settings', '#about', '#teacher', '#quote', '#feedback'].map(s => [s, z(s)]));
+        const under = Object.fromEntries(['#focus-bar', '#tour-card', '#lesson-band', '.lesson-band', '#link-notice', '#detail', '#panel', '#focus-notice'].map(s => [s, z(s)]));
+        return { dialoger, under, topp: z('.top-actions') };
+      });
+      for (const [d, zd] of Object.entries(lager3.dialoger)) {
+        for (const [u, zu] of Object.entries(lager3.under)) if (zu != null && !(zd > zu)) fel.push(`S-08: ${d} (z-index ${zd}) ligger inte över ${u} (z-index ${zu})`);
+        if (!(lager3.topp >= zd)) fel.push(`S-08: ${d} (z-index ${zd}) ligger över knapparna överst (z-index ${lager3.topp}), så att Meny öppnas bakom den`);
+      }
+      await oppna('#btn-help');
+      await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(500); // kortet glider in
+      const tackt = await tp.evaluate(() => {
+        const h = document.getElementById('help').getBoundingClientRect(), bar = document.getElementById('focus-bar');
+        const b = bar.getBoundingClientRect();
+        const ox = Math.max(h.left, b.left), oy = Math.max(h.top, b.top), ox2 = Math.min(h.right, b.right), oy2 = Math.min(h.bottom, b.bottom);
+        const overlapp = ox2 > ox + 4 && oy2 > oy + 4;
+        const punkter = [];
+        if (overlapp) for (let i = 1; i <= 3; i++) for (let j = 1; j <= 3; j++) punkter.push([ox + (ox2 - ox) * i / 4, oy + (oy2 - oy) * j / 4]);
+        const fel = punkter.filter(([x, y]) => { const t = document.elementFromPoint(x, y); return !t || (!document.getElementById('help').contains(t) && t.closest('#focus-bar')); }).length;
+        return { overlapp, punkter: punkter.length, foljFaltRitasOver: fel, vis: getComputedStyle(bar).visibility, klass: document.getElementById('app').classList.contains('dialog-open') };
+      });
+      if (!tackt.klass) fel.push('S-08: #app saknar klassen dialog-open medan Hjälp är öppen');
+      if (tackt.foljFaltRitasOver) fel.push(`S-08: Följ-fältet ritas ovanpå Hjälp i ${tackt.foljFaltRitasOver} av ${tackt.punkter} punkter`);
+      if (smal && tackt.vis !== 'hidden') fel.push(`S-08: Följ-fältet är inte dolt i smal skärm medan Hjälp är öppen (visibility ${tackt.vis})`);
+      if (!smal && tackt.vis === 'hidden') fel.push('S-08: Följ-fältet döljs i bred skärm, där det bara ska ligga under dialogen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+      await tp.waitForTimeout(150);
+      const efter = await tp.evaluate(() => ({ vis: getComputedStyle(document.getElementById('focus-bar')).visibility, klass: document.getElementById('app').classList.contains('dialog-open') }));
+      if (efter.vis === 'hidden' || efter.klass) fel.push(`S-08: Följ-fältet eller klassen dialog-open ligger kvar efter att Hjälp stängts (${JSON.stringify(efter)})`);
+      delar.push(`Hjälp över Följ-fältet${smal ? ', fältet dolt medan en dialog är öppen' : ''}`);
+
+      // (4) S-10 fokus: in i den nyöppnade dialogen, kvar där när formuläret stängs av den, tillbaka till toppraden vid Escape
+      await stangAlla();
+      for (const [knapp, id] of [['#btn-help', 'help'], ['#btn-settings', 'settings'], ['#btn-feedback', 'feedback']]) {
+        await oppna(knapp);
+        await tp.waitForSelector(`#${id}`, { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(150);
+        const f = await fokus();
+        if (f.ruta !== id) fel.push(`S-10: fokus gick inte in i ${id} när den öppnades (${f.id})`);
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector(`#${id}`, { state: 'hidden', timeout: T.step });
+        await tp.waitForTimeout(100);
+        const t = await fokus();
+        if (!t.iToppen) fel.push(`S-10: fokus gick inte tillbaka till toppraden när ${id} stängdes med Escape (${t.id})`);
+      }
+      // Formuläret öppet, sedan Hjälp: fokus ska hamna i Hjälp, inte stå kvar på Meny
+      await oppna('#btn-feedback');
+      await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-help').click());
+      await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(300);
+      const [hjalp, forslag] = await oppen(['help', 'feedback']);
+      const hf = await fokus();
+      if (!hjalp || forslag) fel.push(`S-10: Hjälp ${hjalp ? 'öppen' : 'stängd'} och formuläret ${forslag ? 'öppet' : 'stängt'} efter att Hjälp öppnats (väntat: Hjälp öppen, formuläret stängt)`);
+      if (hf.ruta !== 'help') fel.push(`S-10: fokus gick inte till Hjälp när den öppnades med formuläret öppet (${hf.id}${hf.iToppen ? ', i toppraden' : ''})`);
+      if (await tp.evaluate(() => document.querySelector('.top-actions').inert)) fel.push('S-02: toppraden är kvar blockerad när formuläret ersatts av Hjälp');
+      delar.push('fokus in i dialogen och tillbaka, Hjälp efter formuläret får fokus');
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+    } catch (e) {
+      fel.push(e.message.split('\n').slice(0, 2).join(' '));
+    } finally { await stangSida(tctx); }
     if (fel.length) throw new Error(fel.join(' | '));
     return delar.join('; ');
   });

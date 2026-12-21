@@ -500,8 +500,9 @@ export class SourcesDialog {
     target.focus();
   }
 
-  hide() {
+  hide(refocus = true) {
     this.root.hidden = true;
+    if (!refocus) { this.returnTo = null; this.returnHost = null; return; } // en annan dialog har öppnats och behåller fokus (#4336)
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
     const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
     const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;

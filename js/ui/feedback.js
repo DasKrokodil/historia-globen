@@ -49,6 +49,7 @@ export class Feedback {
     this.event = null;
     this.object = null;
     this.opener = null;
+    this.onToggle = () => {}; // fylls i av main.js: stängregistret räknar om modalt läge direkt när formuläret öppnas eller stängs (#4336)
     this.token = '';
     this.widgetId = null;
     this.sending = false;
@@ -69,6 +70,8 @@ export class Feedback {
     root.addEventListener('keydown', ev => {
       if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); this.close(); }
     });
+    // Tab stannar i formuläret medan det är öppet (modalt, #4336), också när fokus har hamnat utanför det (ett tryck på globen)
+    document.addEventListener('keydown', ev => { if (ev.key === 'Tab' && !this.root.hidden) this.trapTab(ev); });
     // Länkarna i felsammanfattningen flyttar fokus till fältet
     this.errorsEl.addEventListener('click', ev => {
       const a = ev.target.closest('a[data-field]');
@@ -101,16 +104,33 @@ export class Feedback {
     this.applyMode();
     this.place();
     this.root.hidden = false;
+    this.onToggle(); // toppraden blockeras (modalt, #4336) innan fokus flyttas in i formuläret
     this.root.scrollTop = 0;
     (event ? this.description : this.category).focus({ preventScroll: true });
   }
 
-  /** Stäng utan att röra det besökaren har skrivit. Fokus tillbaka till knappen som öppnade formuläret. */
-  close() {
+  /**
+   * Stäng utan att röra det besökaren har skrivit. Fokus tillbaka till knappen som öppnade formuläret, utom när `refocus` är false (#4336,
+   * S-10): en annan dialog har öppnats och har tagit fokus, och den ska behålla det.
+   */
+  close(refocus = true) {
     if (this.root.hidden) return;
     this.root.hidden = true;
+    this.onToggle(); // släpp toppraden före fokus går tillbaka till en knapp där (inert tar emot inget fokus)
+    if (!refocus) return;
     const back = this.opener?.isConnected && this.opener.offsetParent !== null ? this.opener : document.getElementById('btn-help');
     back?.focus({ preventScroll: true });
+  }
+
+  /** Tab stannar i formuläret medan det är modalt (#4336): från sista kontrollen till första och tvärtom, som i Hjälp-korten (#1713); utifrån in till första eller sista. */
+  trapTab(ev) {
+    const items = [...this.root.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+    const first = items[0], last = items.at(-1);
+    if (!first) return;
+    const ute = !this.root.contains(document.activeElement);
+    if (ev.shiftKey && (ute || document.activeElement === first)) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
   }
 
   /** I dator till vänster under rubriken, så att globen och faktarutan syns; i mobil under knapparna. */
