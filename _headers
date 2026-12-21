@@ -3,7 +3,7 @@
 # fråga servern om filen har ändrats (no-cache betyder "kontrollera först", inte "spara inte").
 # Annars kan en ny index.html blandas med gamla JS-moduler och sidan går sönder efter en release.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=604800
   Referrer-Policy: same-origin
@@ -17,6 +17,9 @@
   Cache-Control: no-cache
 /data/*
   Cache-Control: no-cache
+# three.js från egen domän (#4239): mappen har versionsnumret i namnet och filen ändras aldrig
+/vendor/three/0.160.0/*
+  Cache-Control: public, max-age=31536000, immutable
 # Bilder, ljud och bildmappen img/ byter inte innehåll under samma filnamn (#4247): de sparas en vecka i webbläsaren i stället för
 # att kontrolleras vid varje besök. Byts en bild ut under samma namn kan den gamla visas i upp till en vecka.
 /images/*

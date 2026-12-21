@@ -22,13 +22,14 @@ test('sidan, js, css och data kontrolleras alltid, medan bilder och ljud sparas 
   for (const path of ['/images/*', '/img/*', '/audio/*']) assert.match(r[path]?.['Cache-Control'] ?? '', /(^|, )max-age=604800$/, `${path} ska ha max-age=604800`);
 });
 
-test('CSP:n tillåter three.js från jsDelivr (min-filen ligger på samma värd)', () => {
+test('CSP:n tillåter inte jsDelivr eller Google Fonts: three.js och typsnitten ligger på egen domän (#4239)', () => {
   const csp = rules()['/*']['Content-Security-Policy'];
-  assert.match(csp, /script-src [^;]*https:\/\/cdn\.jsdelivr\.net/);
+  assert.doesNotMatch(csp, /jsdelivr|googleapis|gstatic/);
+  assert.match(csp, /script-src 'self'/);
 });
 
-test('globen och detaljkartan läser three.module.min.js i exakt version 0.160.0', () => {
+test('globen och detaljkartan läser three.module.min.js 0.160.0 från egen domän (#4239, #4247)', () => {
   for (const file of ['../js/globe.js', '../js/globe-detail.js']) {
-    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /from 'https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/build\/three\.module\.min\.js'/, file);
+    assert.match(readFileSync(new URL(file, import.meta.url), 'utf8'), /from '\.\.\/vendor\/three\/0\.160\.0\/three\.module\.min\.js'/, file);
   }
 });

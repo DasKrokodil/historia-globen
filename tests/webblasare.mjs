@@ -13,8 +13,9 @@
 //   HEADLESS=0           öppna webbläsaren med fönster (i Actions kör Firefox så i Xvfb, eftersom det huvudlösa
 //                        läget saknar GL-drivrutin, #702)
 //   SKARMBILDER=<mapp>   var skärmbilderna sparas (standard: <tmp>/historia-globen-webblasartest)
-//   THREE_LOCAL=<fil>    lokal kopia av three.module.js (three@0.160.0) som ersätter jsdelivr. För miljöer utan
-//                        nät till jsdelivr, till exempel molnmiljön. Google Fonts avbryts då också.
+//   THREE_LOCAL=<fil>    (behövs inte längre, #4239) ersätter sidans egen vendor/three/0.160.0/three.module.min.js med en
+//                        annan kopia av three@0.160.0. three.js och typsnitten ligger på sidans egen domän sedan #4239, så
+//                        testet når dem också i molnmiljön.
 //   ENDAST=<text>        kör bara kontroller vars namn innehåller texten (gemener/versaler spelar ingen roll; flera
 //                        alternativ skiljs med |, till exempel ENDAST="årshoppet|versionsraden"). Hela avsnitten
 //                        "zoom och omflödning", "reducerad rörelse" och "presentationsläge" körs bara om texten matchar
@@ -35,7 +36,8 @@
 // Playwright hämtas med require, så NODE_PATH fungerar (till exempel NODE_PATH=/opt/node22/lib/node_modules).
 //
 // Kontrollerna (samma i båda bredderna):
-//   inga fel i konsolen (bara avbrutna typsnitt från Google Fonts är tillåtna), three.js laddas, globen laddas
+//   inga fel i konsolen (bara avbrutna typsnitt från Google Fonts är tillåtna), inga anrop till andra domäner (#4239,
+//   bara Cloudflare Turnstile i formuläret är tillåtet), three.js laddas från egen domän, globen laddas
 //   (laddningsrutan försvinner), tidslinjen går att flytta, Lager, Fokus, Platt vy och Källor öppnas, ett rike
 //   och en väg syns på kartan, och sidan har ingen horisontell scroll.
 // Testet väntar på tillstånd (waitForFunction, väntan på element), inte på fasta tider.
@@ -75,8 +77,15 @@ if (!browserType) throw new Error(`Okänd webbläsarmotor: ${BROWSER}`);
 const target = process.env.BASE_URL || `http://localhost:${PORT}/`;
 const BASE = target.endsWith('/') ? target : `${target}/`;
 const OUT = path.resolve(process.env.SKARMBILDER || path.join(os.tmpdir(), 'historia-globen-webblasartest'));
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+// three.js 0.160.0 från sidans egen domän (#4239, docs/beslut/2026-12-20-egen-doman-typsnitt-three-4239.md)
+const THREE_URL = new URL('vendor/three/0.160.0/three.module.min.js', BASE).href;
 const THREE_LOCAL = process.env.THREE_LOCAL || '';
+// Inga anrop till andra domäner (#4239): sidan hämtar allt från sin egen domän. Bara Cloudflare Turnstile i förslagsformuläret är
+// tillåtet. Varje kontext som newTestContext skapar räknar sina förfrågningar hit; run() och slutet av testet redovisar dem.
+const SIDANS_VARD = new URL(BASE).host;
+const TILLATNA_EXTERNA = ['challenges.cloudflare.com'];
+const EXTERNA_ANROP = [];
+const externaSedan = start => [...new Set(EXTERNA_ANROP.slice(start))];
 // #1100: läs samma tidsgränser som sidan använder, även på testernas egna sidor.
 const timelineBounds = page => page.evaluate(async () => {
   const { MIN_YEAR, MAX_YEAR } = await import('./js/timeline.js');
@@ -305,6 +314,15 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 // m.text() på "JSHandle@object" och ABORTED_FETCH och tidslinjen aktiveras aldrig. Strängar och andra argument passerar oförändrade.
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
+  // #4239: räkna förfrågningar till andra domäner. En besökare som själv följer en länk till en annan sida (till exempel Ko-fi) räknas inte,
+  // bara det som sidan hämtar: skript, stilmallar, typsnitt, bilder, fetch och inbäddade ramar.
+  c.on('request', r => {
+    try { if (r.isNavigationRequest() && !r.frame().parentFrame()) return; } catch { /* service worker: ingen ram */ }
+    let u;
+    try { u = new URL(r.url()); } catch { return; }
+    if (!/^(https?|wss?):$/.test(u.protocol) || u.host === SIDANS_VARD || TILLATNA_EXTERNA.includes(u.hostname)) return;
+    EXTERNA_ANROP.push(`${u.hostname} (${r.resourceType()}: ${u.pathname.slice(0, 60)})`);
+  });
   // WebKits ofarliga "ResizeObserver loop completed …" når aldrig en kontrolls sidfelslyssnare, vilken sida kontrollen än öppnar (#3600)
   const nySida = c.newPage.bind(c);
   c.newPage = async (...a) => tystaOfarligaSidfel(await nySida(...a));
@@ -335,6 +353,7 @@ async function run(browser, vp) {
   const results = [];
   const errors = [];
   const webglWarnings = [];
+  const externaStart = EXTERNA_ANROP.length; // #4239
   const context = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
   // Den falska klockan (clock.install) gäller hela kontexten och ersätter performance för alla senare sidor i den (#3836): getEntriesByType('resource')
   // blev tomt och bildlagrens kontroller föll. Den delade kontexten får därför inte få en falsk klocka; en kontroll som behöver en använder en egen
@@ -571,7 +590,7 @@ async function run(browser, vp) {
     if (helpStartsHidden.legacySeen !== null) throw new Error('hjälpen använder fortfarande hg-help-seen');
     const msg = await page.textContent('#loading');
     if (/kunde inte starta/i.test(msg)) throw new Error(msg.trim());
-    if (!THREE_LOCAL && !threeOk) throw new Error('three.js laddades inte från jsdelivr');
+    if (!THREE_LOCAL && !threeOk) throw new Error('three.js laddades inte från vendor/three/0.160.0/ på sidans egen domän (#4239)');
     await shot('1-start');
     await shot('538-grundvy');
     // Startvyn är Översikt (#868). Den delade sidan går över till Standard, så att kontrollerna efter ser alla händelser;
@@ -26918,7 +26937,8 @@ async function run(browser, vp) {
             const body = fs.readFileSync(THREE_LOCAL, 'utf8');
             await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
           }
-          if (fallback) await pg.route(u => isFont(u.href), r => r.abort());
+          // Utan webbtypsnitt: typsnitten ligger på egen domän sedan #4239 (fonts/), så de stoppas där (och hos Google, för äldre sidor)
+          if (fallback) await pg.route(u => isFont(u.href) || /\/fonts\/[^/]+\.(woff2|css)$/.test(u.pathname), r => r.abort());
           await pg.goto(`${BASE}?ny=1&lang=${lang}#t=${tour}&m=lektion&r=lararen`);
           await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           await pg.waitForSelector('#lesson-print', { state: 'visible', timeout: T.load });
@@ -28496,6 +28516,10 @@ async function run(browser, vp) {
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
+  // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
+  const externa = externaSedan(externaStart);
+  results.push({ name: 'inga anrop till andra domäner (#4239)', ok: externa.length === 0, ms: 0,
+    note: externa.length ? `${externa.length} st: ${externa.slice(0, 10).join(' | ')}` : undefined });
   await context.close();
   return results;
 }
@@ -29017,6 +29041,11 @@ try {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
+  // #4239: anrop till andra domäner i avsnitten och kontrollerna efter de två bredderna
+  console.log('\ninga anrop till andra domäner');
+  const externaTotalt = externaSedan(0);
+  if (externaTotalt.length) failed++;
+  console.log(`  ${externaTotalt.length ? 'FEL ' : 'OK  '} inga anrop till andra domäner under hela testet (#4239)${externaTotalt.length ? `: ${externaTotalt.slice(0, 10).join(' | ')}` : ''}`);
 } finally {
   await browser.close();
 }

@@ -176,15 +176,15 @@ await check('gråskala: all text har minst 4,5:1 i luminans mot sin bakgrund i u
   await context.close();
 });
 
-// Utan nät: allt som behövs för papperet finns på sidan; bara typsnitten hämtas utifrån (och faller då tillbaka)
-await check('utan nät: inga anrop utanför sidan utom typsnitten, och varje källa står med hel adress som text', async () => {
+// Utan nät: allt som behövs för papperet finns på sidan, också typsnitten (egen domän sedan #4239)
+await check('utan nät: inga anrop utanför sidan, inte heller typsnitten (#4239), och varje källa står med hel adress som text', async () => {
   const context = await browser.newContext({ viewport: { width: 1000, height: 1200 } });
   const external = [];
   await context.route(u => !u.href.startsWith(new URL(base).origin), route => { external.push(route.request().url()); return route.abort(); });
   const page = await context.newPage();
   await page.goto(`${base}?year=1000&lang=en`);
   await page.waitForFunction(() => document.body.dataset.ready !== undefined, null, { timeout: 60000 });
-  assert.deepEqual(external.filter(x => !/fonts\.(googleapis|gstatic)\.com/.test(x)), [], 'oväntade externa anrop');
+  assert.deepEqual(external, [], 'oväntade externa anrop (typsnitten ligger på egen domän sedan #4239)');
   const rows = await page.evaluate(() => [...document.querySelectorAll('.sources li')].map(li => {
     const a = li.querySelector('a.src-url');
     return { text: a?.textContent.trim(), href: a?.getAttribute('href') };
