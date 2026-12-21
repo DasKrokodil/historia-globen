@@ -20,3 +20,11 @@
 # three.js från egen domän (#4239): mappen har versionsnumret i namnet och filen ändras aldrig
 /vendor/three/0.160.0/*
   Cache-Control: public, max-age=31536000, immutable
+# Bilder, ljud och bildmappen img/ byter inte innehåll under samma filnamn (#4247): de sparas en vecka i webbläsaren i stället för
+# att kontrolleras vid varje besök. Byts en bild ut under samma namn kan den gamla visas i upp till en vecka.
+/images/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800

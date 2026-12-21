@@ -632,6 +632,23 @@
     "mission": null,
     "role": null
    }
+  },
+  {
+   "what": "lektion på duken (#4223, ännu inte släppt): v=duk läses av decodeDuk, inte av readLink",
+   "versions": [
+    "dev"
+   ],
+   "hash": "#t=vikingatiden-och-varlden&m=lektion&v=duk&s=lindisfarne",
+   "expected": {
+    "state": null,
+    "tour": {
+     "id": "vikingatiden-och-varlden",
+     "step": "lindisfarne"
+    },
+    "mode": "lektion",
+    "mission": null,
+    "role": null
+   }
   }
  ]
 }

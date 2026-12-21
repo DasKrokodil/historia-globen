@@ -27,7 +27,7 @@ Listan bygger på referenserna i koden:
 | `index.html` | startsidan | – |
 | `robots.txt`, `sitemap.xml` | indexeringsregler och sitemap för startsidan | sökmotorer; `index.html` hänvisar inte till dem |
 | `css/style.css` | stilmallen (inga `url()` till lokala filer) | `index.html` |
-| `_headers` | Cloudflare Pages cache-regler: `Cache-Control: no-cache` för sidan, `js/`, `css/` och `data/`, så att webbläsaren alltid kontrollerar om en fil har ändrats. Utan den kunde en ny `index.html` blandas med gamla JS-moduler efter release v4.1.0 ("Globen kunde inte starta"). Har zonen i Cloudflare en egen Browser Cache TTL ska den stå på "Respect Existing Headers". | Cloudflare Pages läser den ur `dist/` |
+| `_headers` | Cloudflare Pages cache-regler: `Cache-Control: no-cache` för sidan, `js/`, `css/` och `data/`, så att webbläsaren alltid kontrollerar om en fil har ändrats. `images/`, `img/` och `audio/` får `Cache-Control: public, max-age=604800` (en vecka, #4247): de är stora och byter sällan innehåll, så de hämtas inte om vid varje besök. Byts en bild ut under samma filnamn kan den gamla visas i upp till en vecka; ge hellre den nya bilden ett nytt filnamn. Utan den kunde en ny `index.html` blandas med gamla JS-moduler efter release v4.1.0 ("Globen kunde inte starta"). Har zonen i Cloudflare en egen Browser Cache TTL ska den stå på "Respect Existing Headers". | Cloudflare Pages läser den ur `dist/` |
 | `js/**/*.js` (20 moduler) | ES-modulerna | `index.html` → `js/main.js` → `import` |
 | `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png` | sidans ikoner | `index.html` |
 | `img/icons/*.svg` | markörernas och korten symboler, hämtas med `fetch` efter namn | `icon` i `data/events.json`, `symbol` i `data/religions.json` (#271), `CAT_ICON` och standardikonen `star` i `js/ui/funfact.js`, `index.html` |
@@ -176,7 +176,7 @@ Besökarnas ändringslogg under Om källorna skrivs i release-PR:en: lägg 3–6
 `.github/workflows/production-check.yml`, **Kontrollera produktionen**, anropas automatiskt när **Skapa release** är klar och kan även köras för hand under Actions. Jobbet läser bara `https://historiagloben.se` och ändrar ingenting. Det
 
 1. väntar i högst fem minuter på att `js/main.js` på webbplatsen är exakt samma fil som på grenen `production`
-2. kontrollerar att HTML, CSS, JavaScript och JSON svarar med `Cache-Control: no-cache`
+2. kontrollerar att HTML, CSS, JavaScript och JSON svarar med `Cache-Control: no-cache` (bilder och ljud har `max-age=604800` enligt `_headers`, och kontrolleras inte här; `tests/headers.test.mjs` läser reglerna i `_headers`)
 3. kör ett rökprov ur `tests/webblasare.mjs` mot den skarpa adressen, i datorbredd (`BREDD=dator` och `ENDAST` med listan `ROKPROV` i arbetsflödet: sidan och globen, tidslinje, Samtidigt, Lager, Fokus på rike och krig, Platt vy, Källor och delad länk). Hela sviten tog över 20 minuter och stoppades av tidsgränsen vid v5.0.0, v6.0.0 och v6.1.0; den körs i stället för varje PR. Gränsen är 10 minuter
 4. sparar skärmbilderna som artefakten `skarmbilder-produktion` i 14 dagar.
 

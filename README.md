@@ -116,6 +116,8 @@ js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade kä
 js/ui/citat.js        kortet Dagens citat under Mer (#2617)
 js/ui/humor.js        humorläget: satirrutan i faktarutan och kryssrutan i Inställningar (#924, #2623)
 js/humor-policy.js    när humor visas: språk, skolspärr och godkänd variant (#924, #2623)
+js/duk-rules.js       duken: lektionens ögonblick (Berätta, Samtal), tidsremsan och tangenterna, ren modul (#4223)
+js/ui-scale.js       Stor text och förstoring av gränssnittet från 1 600 px: reglerna och kopplingen till Inställningar (#4205)
 js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
@@ -158,6 +160,7 @@ js/ui/viewmode.js     vyväljaren: Glob, Platt karta och Upptäcktsresor (#651)
 js/ui/tour.js         guidade turer: spelar upp en tur ur data/turer/ steg för steg (knappen Turer, #47)
 js/ui/timebar-room.js gemensam hjälpfunktion: kortar menyer och kort så att de slutar ovanför tidsraden (#3418)
 js/ui/lesson.js       lektionsläget: länken m=lektion döljer menyerna, låser år och lager och visar bandet med "Visa hela globen" (#795)
+js/ui/duk.js          duken, klassrummets projektorläge för lektionslänkarna (v=duk): stort årtal, en sak i taget, tidsremsa och Föregående/Nästa (#4223)
 js/tour-format.js     turformatets kontroll, delas med testerna (#47)
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering (knappen Platt vy)
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
@@ -255,6 +258,7 @@ tools/riken_bevara.py det riken.py behåller vid ombyggnad: handskrivna fält so
 tools/riken_namn.py   hämtar rikenas namn på tyska, spanska och franska ur Wikidata; riken.py bevarar dem (#676, #644)
 tools/forenkling_matning.py mäter överlapp mellan grannriken när de förenklas var för sig eller tillsammans (shapely.coverage_simplify), ändrar inga filer (#1765)
 tools/ne_omstridda.py tar ut omstridda områden ur Natural Earth till tools/ne-omstridda-omraden.geojson, som riken.py läser (#644)
+tools/tur_index.mjs    skriver registerposterna (meta) i data/turer/index.json ur turfilerna, så att menyn kan ritas utan att alla turer hämtas (körs efter ändrad rubrik, grupp, sammanfattning, lärarfält eller antal steg i en tur, #4247)
 tools/dela_data.py    bygger events.json ur data/handelser/ och delar upp händelser och riken i data/genererat/, med en fil per språk (körs efter varje ändring)
 tools/oversattning.py spärren mot oöversatta texter och kontrollen av inaktuella översättningar (#675)
 tools/markortak.mjs   räknar hur många markörer som syns samtidigt i vanligt läge, år för år, och varnar över taket 60 (#1192)
@@ -474,7 +478,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
   - **Historiska bilder** kommer från [Wikimedia Commons](https://commons.wikimedia.org/) (public domain, CC0, CC BY eller CC BY-SA) och från [Library of Congress](https://www.loc.gov/pictures/) (poster märkta "No known restrictions on publication"). Varje bild behåller sin egen licens, som står i bildtexten tillsammans med upphov och länk till filsidan eller arkivposten. Filsidan eller arkivposten finns i källregistret.
   - **Illustrationer** i en tidsålders bildtradition är tydligt märkta "inte en historisk bild" i bildtexten. Verktyg, datum och prompt sparas i händelsens fält `image` (`data/handelser/`). De licensieras under CC BY 4.0 som övrig data, i den mån de alls omfattas av upphovsrätt.
   - **Platshållare** märks "Platshållare" tills den riktiga bilden finns.
-- **Ljudklipp i faktarutan** (`audio/`, #2407, #2628, [beslut 2026-12-19](docs/beslut/2026-12-19-ljudklipp-falt-och-spelare-2627.md)): enskilda ljudfiler får vara CC BY-SA och behåller sin egen licens (beslut 2026-12-01); `data/LICENSE` gäller inte filerna. Filsidan på Wikimedia Commons är källa i `data/sources.json` och licens och talare visas i faktarutan. Filerna är omkodade från Ogg Vorbis till mono-mp3 (en bearbetning som licenserna tillåter). `audio/luxemburgska-blir-nationalsprak-1.mp3`: [Lb-lëtzebuergesch.ogg](https://commons.wikimedia.org/wiki/File:Lb-l%C3%ABtzebuergesch.ogg), CC0 1.0, Lëtzebuerger Online Dictionnaire. `audio/retoromanska-blir-nationalsprak-1.mp3`: [Roh-Sursilvan-Romontsch.ogg](https://commons.wikimedia.org/wiki/File:Roh-Sursilvan-Romontsch.ogg), CC BY-SA 3.0, Terfili (inspelning), talare från Brigels.
+- **Ljudklipp i faktarutan** (`audio/`, #2407, #2628, [beslut 2026-12-19](docs/beslut/2026-12-19-ljudklipp-falt-och-spelare-2627.md)): enskilda ljudfiler får vara CC BY-SA och behåller sin egen licens (beslut 2026-12-01); `data/LICENSE` gäller inte filerna. Filsidan på Wikimedia Commons är källa i `data/sources.json` och licens och talare visas i faktarutan. Filerna är omkodade från Ogg Vorbis till mono-mp3 (en bearbetning som licenserna tillåter). `audio/luxemburgska-blir-nationalsprak-1.mp3`: [Lb-lëtzebuergesch.ogg](https://commons.wikimedia.org/wiki/File:Lb-l%C3%ABtzebuergesch.ogg), CC0 1.0, Lëtzebuerger Online Dictionnaire. `audio/retoromanska-blir-nationalsprak-1.mp3`: [Roh-Sursilvan-Romontsch.ogg](https://commons.wikimedia.org/wiki/File:Roh-Sursilvan-Romontsch.ogg), CC BY-SA 3.0, Terfili (inspelning), talare från Brigels. `audio/luxemburgska-blir-nationalsprak-2.mp3`: [Hues de gutt geschlof....ogg](https://commons.wikimedia.org/wiki/File:Hues_de_gutt_geschlof....ogg), CC BY-SA 4.0, MoreCapablePir (inspelning), översättningen ur [Wikiversity](https://en.wikiversity.org/wiki/Luxembourgish_language).
 - **Upptäcktsvyns kartbilder** (`images/karta/`) är beskurna detaljer ur Olaus Magnus *Carta marina* (1539) och Guillaume Brouscons världskarta (1543, Huntington Library), via [Wikimedia Commons](https://commons.wikimedia.org/), public domain. Ändringar: beskurna med mjuk oval kant och förminskade. Filsidorna finns i källregistret, och krediten står i teckenförklaringen när upptäcktsvyn är på.
 - **Dirigenten och orkestern** i `.orchestra/shared/` kommer från [solwation/dirigenten-och-orkestern](https://github.com/solwation/dirigenten-och-orkestern) och har MIT-licens. Det är instruktioner för AI-agenter, inte en del av sidan.
 - **three.js** 0.160.0 ligger i `vendor/three/0.160.0/` och har MIT-licens. Typsnitten IM Fell English, Instrument Sans och IBM Plex Mono ligger i `fonts/` och har SIL Open Font License 1.1. Båda serveras från egen domän (#4239); licenstexterna följer med filerna och står i [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md).

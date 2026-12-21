@@ -86,7 +86,7 @@ Full text: [docs/referens/bilder.md](docs/referens/bilder.md). Riktig bild från
 Rikard gillar stilen. Behåll den:
 
 - Mörkt observatorietema (avsiktligt bara mörkt), pergamentfärgat land på djupblått hav, mässing som accent.
-- Typsnitt: IM Fell English (rubriker och årtal), Instrument Sans (brödtext), IBM Plex Mono (årtal och metadata). De serveras från egen domän (`fonts/`, #4239), inte från Google Fonts.
+- Typsnitt: IM Fell English (rubriker och namn), Instrument Sans (brödtext), IBM Plex Mono (årtal och metadata; det stora årtalet i sidhuvudet använder IBM Plex Mono, #4211, beslut 2026-12-21). De serveras från egen domän (`fonts/`, #4239), inte från Google Fonts.
 - Alla färger som CSS-variabler i `:root`. Kategorifärgerna finns i `model.js`.
 - Sidan ska fungera i mobilbredd (cirka 400 px) utan horisontell scroll.
 

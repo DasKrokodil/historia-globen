@@ -1,7 +1,7 @@
 // Adressformatet (#501, #64): js/url-state.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, isNewStep, RESERVED_HASH_FIELDS, DOMAIN_HASH_FIELDS } from '../js/url-state.js';
+import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, decodeDuk, isNewStep, RESERVED_HASH_FIELDS, DOMAIN_HASH_FIELDS } from '../js/url-state.js';
 import { noticeText, noticeKey, cleanName, NAME_MAX } from '../js/controllers/link-notice.js';
 import { MIN_YEAR, MAX_YEAR, RESERVED_STATE_KEYS, CELESTIAL_BODIES, celestialBody, toJSON, fromJSON, GEOLOGIC_ENABLED, GEOLOGIC_MAX_MA } from '../js/state.js';
 import { readFileSync } from 'node:fs';
@@ -441,4 +441,18 @@ test('skiljelinjens läge hålls inom 3–97 procent och trasiga värden ger mit
 test('raden i länken säger varför jämförelsen inte öppnades (#3550)', () => {
   for (const why of ['narrow', 'flat', 'mode']) assert.equal(noticeKey({ kind: 'compare', why }), `compare.blocked.${why}`);
   assert.equal(noticeText([{ kind: 'compare', why: 'narrow', value: '' }], k => k), 'compare.blocked.narrow');
+});
+
+// Duken i lektionsläget (#4223): v=duk bärs av adressen tillsammans med m=lektion och en tur, och skrivs inte i andra lägen
+test('duken: v=duk skrivs bara i en lektion och läses tillbaka (#4223)', () => {
+  const base = { year: 793, camera: null, focus: null, layers: ['events'], filters: [], tag: null };
+  const tour = { id: 'vikingatiden-och-varlden', step: 'lindisfarne' };
+  const duk = encodeHash(base, [], tour, null, 'lektion', null, 'duk');
+  assert.match(duk, /&m=lektion&v=duk$/);
+  assert.equal(decodeDuk(duk), true);
+  assert.equal(decodeDuk(encodeHash(base, [], tour, null, 'lektion')), false, 'bandet skriver inget v');
+  assert.equal(decodeDuk(encodeHash(base, [], tour, null, null, null, 'duk')), false, 'utan lektion skrivs inget v');
+  assert.equal(decodeDuk(encodeHash(base, [], null, null, 'lektion', null, 'duk')), false, 'utan tur skrivs inget v');
+  assert.equal(decodeDuk('#t=x&m=lektion&v=annat'), false);
+  assert.equal(decodeDuk(undefined), false);
 });
