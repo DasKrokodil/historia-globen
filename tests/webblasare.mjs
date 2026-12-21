@@ -5810,9 +5810,11 @@ async function run(browser, vp) {
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const labels = await lp.locator('#extra-menu .extra-label').allTextContents();
       if (labels.map(x => x.trim()).join('|') !== 'Hjälp och guide|För skolan|Läs mer|Anpassa|Dela och bidra') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
-      const support = lp.locator(vp.width <= 760 ? '#btn-support' : '.support-chip');
-      if (!(await support.isVisible())) throw new Error('Kaffelänken syns inte på rätt plats');
-      if (vp.width > 760 && await lp.locator('#btn-support').isVisible()) throw new Error('Stöd är dubblerat i Mer på dator');
+      // Kaffeknappen ligger bara i Mer, på dator och mobil (#4210, GD-11): ingen länk efter Mer i toppraden
+      const support = lp.locator('#btn-support');
+      if (!(await support.isVisible())) throw new Error('Kaffelänken syns inte i Mer');
+      if (await lp.locator('.support-chip').count() !== 0) throw new Error('Kaffelänken finns kvar efter Mer i toppraden');
+      if (await lp.locator('#extra-menu #btn-support').count() !== 1 && await lp.locator('#more-menu #btn-support').count() !== 1) throw new Error('Kaffelänken ligger inte i Mer');
       if ((await support.getAttribute('target')) !== '_blank' || !/noopener/.test(await support.getAttribute('rel')) || !/^https:\/\//.test(await support.getAttribute('href'))) throw new Error('Stöd är ingen säker länk som öppnas i en ny flik');
       if (await support.getAttribute('aria-label') || !/ny flik/.test(await support.textContent())) throw new Error('Kaffelänken saknar ny-flik-text eller har dubbelt namn');
       if (await lp.isVisible('.help-support')) throw new Error('Stöd ligger kvar i Hjälp');
@@ -5872,8 +5874,8 @@ async function run(browser, vp) {
           for (const width of [1280, 1100, 1024, 800, 400]) {
             await lp.setViewportSize({ width, height: 900 });
             const mobile = width <= 760;
-            if (mobile) await lp.click('#more-toggle');
-            const selector = mobile ? '#btn-support' : '.support-chip';
+            await lp.click(mobile ? '#more-toggle' : '#btn-more');
+            const selector = '#btn-support';
             const link = lp.locator(selector);
             await link.scrollIntoViewIfNeeded();
             const text = ui['more.supportCoffee'];
@@ -5882,21 +5884,20 @@ async function run(browser, vp) {
             if ((await link.locator('[data-i18n="more.supportCoffee"]').innerText()).trim() !== text) throw new Error(`${lang}/${width}: synlig text är fel`);
             const state = await lp.evaluate(sel => {
               const a = document.querySelector(sel), cup = a.querySelector('svg'), r = a.getBoundingClientRect();
-              const more = document.getElementById('btn-more').getBoundingClientRect();
-              return { x: r.x, right: r.right, y: r.y, height: r.height, moreRight: more.right, moreY: more.y, moreHeight: more.height,
+              return { x: r.x, right: r.right, y: r.y, height: r.height,
                 scroll: document.scrollingElement.scrollWidth, width: innerWidth,
-                topHidden: getComputedStyle(document.querySelector('.support-chip')).display === 'none',
-                menuHidden: getComputedStyle(document.getElementById('btn-support')).display === 'none',
+                topChips: document.querySelectorAll('.support-chip').length,
+                inMore: !!a.closest('#extra-menu'),
                 cup: cup?.getAttribute('aria-hidden') === 'true' && cup?.getAttribute('focusable') === 'false' && getComputedStyle(cup).stroke !== 'none',
                 nameOverride: a.hasAttribute('aria-label'), href: a.getAttribute('href'), target: a.target, rel: a.rel };
             }, selector);
             if (state.scroll > width + 1 || state.right > width || state.x < 0 || state.height < 44 || !state.cup || state.nameOverride) throw new Error(`${lang}/${width}: yta, kopp eller omflödning: ${JSON.stringify(state)}`);
             if (state.href !== 'https://ko-fi.com/historiagloben' || state.target !== '_blank' || !state.rel.includes('noopener') || !state.rel.includes('noreferrer')) throw new Error('Ko-fi-adress eller länkskydd ändrat');
-            if (mobile ? !state.topHidden : !state.menuHidden || state.x < state.moreRight || Math.abs(state.y + state.height / 2 - state.moreY - state.moreHeight / 2) > 1) throw new Error(`${lang}/${width}: länken ligger inte bredvid Mer eller är dubblerad`);
+            if (state.topChips !== 0 || !state.inMore) throw new Error(`${lang}/${width}: kaffelänken ligger inte bara i Mer (#4210): ${JSON.stringify({ topChips: state.topChips, inMore: state.inMore })}`);
             if (!mobile && width === 1280 && lang === 'sv') {
-              await lp.focus('#btn-more');
+              await lp.focus('#btn-feedback');
               await lp.keyboard.press('Tab');
-              if (!(await link.evaluate(el => el === document.activeElement))) throw new Error('Tab efter Mer når inte kaffelänken');
+              if (!(await link.evaluate(el => el === document.activeElement))) throw new Error('Tab efter Lämna förslag i Mer når inte kaffelänken');
               const outline = await link.evaluate(el => getComputedStyle(el).outlineStyle + ' ' + getComputedStyle(el).outlineWidth);
               if (outline !== 'solid 2px') throw new Error(`kaffelänkens fokusring: ${outline}`);
               const popupPromise = lp.waitForEvent('popup', { timeout: T.step });
@@ -5905,14 +5906,15 @@ async function run(browser, vp) {
               try { await popup.waitForURL('https://ko-fi.com/historiagloben'); } finally { await popup.close(); }
             }
             if ((lang === 'sv' && width === 1280) || (['sv', 'de', 'fr'].includes(lang) && mobile)) await lp.screenshot({ path: `${OUT}/${vp.name}-3794-${lang}-${width}.png` });
-            if (mobile) await lp.keyboard.press('Escape');
+            await lp.keyboard.press('Escape');
           }
         }
         // Presentation finns bara över 760 px; reglerna ska gömma samtliga tre stödytor direkt.
         await lp.setViewportSize({ width: 1280, height: 900 });
         await lp.goto(`${BASE}?presentation=1&ny=3794`);
         await lp.waitForSelector('.app.presentation-mode', { timeout: T.load });
-        for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+        if (await lp.locator('.support-chip').count() !== 0) throw new Error('.support-chip finns (borttagen i #4210)');
+        for (const sel of ['#btn-support', '.about-support']) {
           if (await lp.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns i presentationsläge`);
         }
         await lp.screenshot({ path: `${OUT}/${vp.name}-3794-kaffekopp.png` });
@@ -7559,10 +7561,10 @@ async function run(browser, vp) {
     }
   });
 
-  // #1317 del 3: Samtidigt-panelen är en läsyta i faktarutans stil (pergament med guldram), och Visste du?-kortet behåller sitt ljusa pergament.
+  // #1317 del 3, ändrad i #4210: Samtidigt-panelen har panelmallens mörka yta (--panel-bg, ram i --line) som de andra panelerna, och Visste du?-kortet behåller sitt ljusa pergament.
   // Mäter de riktiga färgerna i den öppna panelen: text minst 4,5:1 mot sin bakgrund, kontrollramar minst 3:1, kategoriprickarna mot sin mörka
   // botten, kategorichips minst 12 px text och 24 px höga och, på pekskärm, en tryckyta på 44 px. Samma i dator- och mobilbredd.
-  await check('Samtidigt-panelen har faktarutans pergament och guldram med läsbara färger, kortet behåller pergamentet (#1317)', async () => {
+  await check('Samtidigt-panelen har panelmallens mörka yta med läsbara färger, kortet behåller pergamentet (#1317, #4210)', async () => {
     const lp = await context.newPage();
     const errs = [];
     lp.on('pageerror', e => errs.push(e.message));
@@ -7653,11 +7655,11 @@ async function run(browser, vp) {
       const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       const kontrastPar = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
       const bottna = lager => lager.reduce((under, l) => { const c = farg(l); return blanda(c.rgb, under, c.a); }, [0, 0, 0]);
-      // Panelens ram och bakgrund: guldramen och pergamentet (--gold och --vellum), kortet ljust som förut
+      // Panelens ram och bakgrund: panelmallens yta (--panel-bg, 97 % av --night-2 #121c26) och ram i --line (#2b3a46), 1 px, utan guldram och innerlinje; kortet ljust som förut
       const pb = farg(m.panel.bg), pr = farg(m.panel.border);
-      if (pb.a < 0.95 || Math.abs(pb.rgb[0] - 0xef) > 2 || Math.abs(pb.rgb[1] - 0xe3) > 2 || Math.abs(pb.rgb[2] - 0xc6) > 2) throw new Error(`panelens bakgrund är inte pergament (--vellum): ${m.panel.bg}`);
-      if (Math.abs(pr.rgb[0] - 0xc9) > 2 || Math.abs(pr.rgb[1] - 0xa2) > 2 || Math.abs(pr.rgb[2] - 0x4a) > 2 || parseFloat(m.panel.width) < 2) throw new Error(`panelens ram är inte guld, minst 2 px: ${m.panel.border} ${m.panel.width}`);
-      if (!/rgb\(156, 42, 30\)/.test(m.panel.shadow) && !/color\(srgb 0\.6/.test(m.panel.shadow)) throw new Error(`innerlinjen (--rubric) saknas i panelens ram: ${m.panel.shadow}`);
+      if (pb.a < 0.95 || Math.abs(pb.rgb[0] - 0x12) > 3 || Math.abs(pb.rgb[1] - 0x1c) > 3 || Math.abs(pb.rgb[2] - 0x26) > 3) throw new Error(`panelens bakgrund är inte panelmallens yta (--night-2): ${m.panel.bg}`);
+      if (Math.abs(pr.rgb[0] - 0x2b) > 3 || Math.abs(pr.rgb[1] - 0x3a) > 3 || Math.abs(pr.rgb[2] - 0x46) > 3 || parseFloat(m.panel.width) !== 1) throw new Error(`panelens ram är inte --line, 1 px: ${m.panel.border} ${m.panel.width}`);
+      if (/rgb\(156, 42, 30\)/.test(m.panel.shadow) || /color\(srgb 0\.6/.test(m.panel.shadow)) throw new Error(`panelen har kvar pergamentets innerlinje (--rubric): ${m.panel.shadow}`);
       if (m.funfact) { const f = farg(m.funfact.bg); if (f.rgb[0] < 200 || f.rgb[1] < 190) throw new Error(`Visste du?-kortet har tappat sitt pergament: ${m.funfact.bg}`); }
       const fel = [];
       for (const r of m.rader) {
@@ -7687,7 +7689,66 @@ async function run(browser, vp) {
       for (const tb of m.tabs) { if (Math.max(tb.h, tb.after) < (smal ? 44 : 24)) throw new Error(`en flik har ${tb.h.toFixed(1)} px yta`); }
       for (const h of m.rows) if (h < 44) throw new Error(`en händelserad är ${h.toFixed(1)} px hög (minst 44)`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `ram guld ${m.panel.width}, bakgrund pergament, ${m.rader.filter(r => !r.saknas).length} textrader ≥ 4,5:1 (chip av ${chipAv.kontrast.toFixed(2)}:1), ${m.chips.length} chips ≥ 12 px och 24 px höga, pricken har mörk botten`;
+      return `ram ${m.panel.width} i --line, panelmallens mörka yta, ${m.rader.filter(r => !r.saknas).length} textrader ≥ 4,5:1 (chip av ${chipAv.kontrast.toFixed(2)}:1), ${m.chips.length} chips ≥ 12 px och 24 px höga, pricken har mörk botten`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #4210 (GD-02): panelmallen. Samtidigt, Teman, Sök och följ, Turer, Lager, Hjälp och Inställningar har samma yta, rubrikstil och kryss, och i datorbredd samma bredd
+  // (--panel-w) och vänsterkant (förut sju olika vänsterkanter, x 790-924 vid 1280 px). Turer finns bara när det finns turer och hoppas annars över.
+  await check('panelmallen: samma bredd, vänsterkant, yta, rubrik och kryss i sju paneler (#4210)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      const smal = page.viewportSize().width <= 760;
+      await lp.setViewportSize(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 });
+      await lp.goto(`${BASE}?lang=sv&ny=4210#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const paneler = [['Samtidigt', '#btn-panel', '#panel', false], ['Teman', '#btn-themes', '#theme-menu', false], ['Sök och följ', '#btn-focus', '#focus-menu', false],
+        ['Turer', '#btn-tour', '#tour-menu', false], ['Lager', '#btn-layers', '#layer-menu', false], ['Hjälp', '#btn-help', '#help', true], ['Inställningar', '#btn-settings', '#settings', true]];
+      const mått = [];
+      for (const [namn, knapp, yta, iMer] of paneler) {
+        if (smal) await lp.click('#more-toggle'); else if (iMer) await lp.click('#btn-more');
+        if (!(await lp.locator(knapp).isVisible())) { if (smal) await lp.keyboard.press('Escape'); continue; }
+        await lp.click(knapp);
+        await lp.waitForFunction(sel => { const e = document.querySelector(sel); return e && !e.hidden && e.getBoundingClientRect().width > 0; }, yta, { timeout: T.step });
+        await lp.waitForTimeout(400);
+        mått.push({ namn, ...(await lp.evaluate(sel => {
+          const e = document.querySelector(sel), cs = getComputedStyle(e), r = e.getBoundingClientRect();
+          const x = e.querySelector('.panel-x, .menu-x'), xr = x?.getBoundingClientRect();
+          const t = e.querySelector('.panel-head h2, .help-title, .panel-title, #theme-menu-title, #tour-menu-title, .focus-head > .layer-heading.first');
+          const ts = t && getComputedStyle(t);
+          const m = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(v => Math.round(parseFloat(v) * (c.startsWith('color(') ? 255 : 1)));
+          return { left: Math.round(r.left), width: Math.round(r.width), bg: m(cs.backgroundColor), border: cs.borderTopWidth + ' ' + m(cs.borderTopColor).join(','),
+            xw: xr ? Math.round(xr.width) : null, xtop: xr ? Math.round(xr.top - r.top) : null, xright: xr ? Math.round(r.right - xr.right) : null,
+            font: ts ? ts.fontFamily.split(',')[0] + ' ' + ts.fontSize : null };
+        }, yta)) });
+        await lp.keyboard.press('Escape');
+        await lp.waitForTimeout(150);
+        if (await lp.locator(yta).isVisible()) await lp.click(`${yta} .panel-x, ${yta} .menu-x`);
+      }
+      const namn = mått.map(m => m.namn);
+      for (const n of ['Samtidigt', 'Teman', 'Sök och följ', 'Lager', 'Hjälp', 'Inställningar']) if (!namn.includes(n)) throw new Error(`${n} öppnades inte: ${namn.join(', ')}`);
+      const fel = [];
+      const ref = mått[0];
+      for (const m of mått) {
+        if (!/^"?IM Fell English"? 20px$/.test(m.font)) fel.push(`${m.namn}: rubrik ${m.font}`);
+        if (JSON.stringify(m.bg) !== JSON.stringify(ref.bg) || m.border !== ref.border) fel.push(`${m.namn}: yta ${m.bg} ram ${m.border} (Samtidigt ${ref.bg}, ${ref.border})`);
+        if (!smal) {
+          if (m.width !== 400 || m.left !== ref.left) fel.push(`${m.namn}: bredd ${m.width}, vänsterkant ${m.left} (Samtidigt 400, ${ref.left})`);
+          if (m.xw !== 32 || Math.abs(m.xtop - 12) > 2 || Math.abs(m.xright - 13) > 2) fel.push(`${m.namn}: krysset ${m.xw} px, ${m.xtop} från toppen, ${m.xright} från högerkanten`);
+        } else if (m.xw === null || m.xw < 30) fel.push(`${m.namn}: krysset saknas eller är för litet (${m.xw})`);
+      }
+      if (fel.length) throw new Error(fel.join('; '));
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${mått.length} paneler (${namn.join(', ')}): samma yta och rubrik, ${smal ? 'kryss minst 30 px' : `bredd 400 px, vänsterkant ${ref.left} px och kryss 32 px på samma plats`}`;
     } finally {
       await lp.close();
     }
@@ -21274,7 +21335,8 @@ async function run(browser, vp) {
       // För lärare är ingången till Quiz och Samtidighetsjakten (#1575) och är dold för eleverna.
       if (await lessonPage.evaluate(() => getComputedStyle(document.getElementById('btn-teacher')).display) !== 'none') throw new Error('#btn-teacher är inte dold i lektionsläget');
       // Eleverna ska inte uppmanas att ge stöd: Stöd i Mer är dold i lektionsläget (2026-11-14, flyttad från Hjälp i #1575)
-      for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+      if (await lessonPage.locator('.support-chip').count() !== 0) throw new Error('.support-chip finns (borttagen i #4210)');
+      for (const sel of ['#btn-support', '.about-support']) {
         if (await lessonPage.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns för elever i lektionsläget`);
       }
       if (await lessonPage.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('lektionsläget ger horisontell scroll');
@@ -24903,7 +24965,7 @@ async function run(browser, vp) {
             doc: document.documentElement.scrollWidth > innerWidth + 1,
           };
         });
-        const vantat = ['btn-restart', '---', '## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', ...(width <= 760 ? ['btn-support'] : [])];
+        const vantat = ['btn-restart', '---', '## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', 'btn-support']; // Stöd ligger i Mer i alla bredder (#4210)
         if (mer.ordning.join(' ') !== vantat.join(' ')) throw new Error(`${label}: Mer har ordningen ${mer.ordning.join(' ')}`);
         if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
         if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);

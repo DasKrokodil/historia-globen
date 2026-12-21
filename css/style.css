@@ -917,23 +917,20 @@ body {
 @media (max-width: 760px) { .event-btn .meta .cat { display: none; } }
 .empty-note { padding: 12px 10px; color: var(--parchment-dim); font-size: var(--fs-2); line-height: 1.45; }
 
-/* ---------- Samtidigt-panelen i faktarutans stil (#1317, del 3) ----------
-   Panelen är en läsyta som faktarutan: pergament (--vellum) med guldram och en tunn rubrikröd innerlinje, som ramen "medeltid" i
-   faktarutan (.frame-medeltid). Besökaren ska känna igen en läsruta; Visste du?-kortet behåller sitt ljusa pergament. Färgerna är
-   egna variabler (--pn-*) här, så att resten av panelens regler ovan kan stå kvar och bara får nya värden.
-   Kontrast mot --vellum: text 11,9:1, dämpad text 5,4:1, rubrikrött 6,0:1, kontrollramar 4,1:1 (minst 3:1). Kategorifärgerna är
-   avstämda mot natthimlen (#1318) och når bara 1,1–2,8:1 mot pergament, så varje prick får samma mörka botten som markörerna på
-   globen (--medal) och syns lika bra som där. Chipsens av-läge visas med streckad ram och dämpad text, inte med genomskinlighet. */
+/* ---------- Samtidigt-panelen på panelmallens yta (#1317 del 3, ändrad i #4210, GD-02) ----------
+   Panelen var en läsyta av pergament med guldram (som faktarutan). Sedan #4210 har alla sju paneler samma mörka yta (--panel-bg, ram i --line, se panelmallen
+   sist i filen); faktarutan och Visste du?-kortet behåller sitt pergament. Färgerna är fortfarande egna variabler (--pn-*), så att resten av panelens regler
+   står kvar och bara får nya värden. Kontrast mot --night-2: text 13,0:1, dämpad text 6,6:1, mässing 8,4:1, kontrollramar 3,5:1 (minst 3:1).
+   Kategorifärgerna är avstämda mot natthimlen (#1318), så pricken har samma mörka botten som markörerna på globen (--medal). Chipsens av-läge visas med
+   streckad ram och dämpad text, inte med genomskinlighet. */
 .panel {
-  --pn-bg: var(--vellum); --pn-ink: var(--vellum-ink); --pn-dim: #6a5838; --pn-accent: var(--rubric);
-  --pn-control: #7d6a43; --pn-rule: color-mix(in srgb, var(--gold) 55%, var(--vellum));
-  --pn-tint: color-mix(in srgb, var(--gold) 18%, var(--vellum));
-  box-sizing: border-box; padding: 6px; /* innerlinjen ligger 4–5 px in: avdelarna stannar innanför den */
-  color-scheme: light; /* rullningslisten och kontrollerna hör till pergamentet */
-  background: var(--pn-bg); color: var(--pn-ink);
-  border: 2px solid var(--gold);
-  box-shadow: inset 0 0 0 4px var(--vellum), inset 0 0 0 5px var(--rubric), 0 10px 30px rgba(0, 0, 0, .35);
-  backdrop-filter: none;
+  --pn-bg: var(--night-2); --pn-ink: var(--parchment); --pn-dim: var(--parchment-dim); --pn-accent: var(--brass);
+  --pn-control: var(--control-line); --pn-rule: var(--line); --pn-tint: var(--night-3);
+  box-sizing: border-box; padding: 0;
+  color-scheme: dark; /* rullningslisten och kontrollerna hör till den mörka ytan */
+  background: var(--panel-bg); color: var(--pn-ink);
+  border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
 }
 #panel { scrollbar-color: var(--pn-control) var(--pn-tint); } /* också när låg yta (#1932) sätter egna färger på .panel: id:t går före */
 .panel :focus-visible { outline: 2px solid var(--pn-accent); outline-offset: 2px; }
@@ -952,7 +949,7 @@ body {
 .panel .filter[aria-pressed="false"] { opacity: 1; color: var(--pn-dim); background: transparent; border-style: dashed; }
 .panel .filter[aria-pressed="false"] .dot { outline: 1.5px solid var(--pn-dim); }
 .panel .panel-tab { color: var(--pn-ink); border-color: var(--pn-control); }
-.panel .panel-tab[aria-selected="true"] { background: var(--gold); border-color: var(--pn-ink); color: var(--pn-ink); }
+.panel .panel-tab[aria-selected="true"] { background: var(--brass); border-color: var(--brass); color: var(--night); } /* mässing med mörk text (#4210): 9,2:1 */
 .panel .panel-sec, .panel .region-head { color: var(--pn-accent); }
 .panel .panel-sec { font-size: var(--fs-1); }
 .panel .panel-sec-near, .panel .event-item.is-near .ttl { color: var(--pn-dim); }
@@ -1564,7 +1561,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .lesson-notice .lesson-band-title { flex: 1; }
 .app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-themes, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
-.app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .support-chip, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
+.app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
 /* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
    ligger i översta raden och gruppen bara har rubriken kvar). Bara rubriker utan synligt innehåll döljs; "Lär dig", "Anpassa" och "Hjälp projektet" har kvar sina rader. */
 .app.lesson .extra-label:has(+ #btn-teacher) { display: none; }
@@ -3706,26 +3703,11 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Börja om (#3500): sist i Mer, avskild från Kom igång överst med en linje */
 .extra-sep { flex: none; width: 100%; height: 0; margin: 8px 0 2px; border-top: 1px solid var(--line); }
 .extra-menu a.chip-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
-/* Kaffekopp (#3794): efter Mer på dator, samma rad i Meny på mobil. */
-.support-chip { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; box-sizing: border-box; white-space: nowrap; text-decoration: none; }
+/* Kaffekopp (#3794, flyttad till Mer i #4210, GD-11, MD-17): bara raden i Mer, på dator och mobil; knappen efter Mer är borttagen. Den ser ut som de andra raderna i Mer. */
 .support-cup { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; color: var(--brass); }
-.support-chip:focus-visible, #btn-support:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-#btn-support { min-height: 44px; }
-.app.presentation-mode .support-chip, .app.presentation-mode #btn-support, .app.presentation-mode .about-support { display: none !important; }
-@media (min-width: 761px) {
-  .extra-wrap { gap: 8px; }
-  #btn-support { display: none; }
-}
-@media (max-width: 760px) {
-  .support-chip { display: none !important; }
-}
-/* Bred och låg (liggande telefon, 800 × 360; #3885, #3853): kaffelänken ligger i Mer i stället för efter Mer i toppraden. Med länken i raden fick Mer
-   inte plats bredvid Lager och hamnade på en tredje rad, 52 px lägre (överkant 68 px före, 120 px efter), så Visste du?-kortet och datumknappen,
-   som ligger under menyraden, hamnade för högt. Raden är nu två rader som förut, och länken i menyn är minst 44 px hög som övriga val. */
-@media (min-width: 761px) and (max-height: 480px) {
-  .support-chip { display: none !important; }
-  #btn-support { display: inline-flex; }
-}
+#btn-support:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+#btn-support { box-sizing: border-box; min-height: 44px; }
+.app.presentation-mode #btn-support, .app.presentation-mode .about-support { display: none !important; }
 
 .place-row { display: none; }
 #detail > .sheet-handle { display: none; }
@@ -5373,3 +5355,88 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
   .panel[data-size="compact"] .panel-head h2 { font-size: var(--fs-4); }
   .panel[data-size="compact"] .panel-head .panel-x { top: -2px; }
 }
+
+/* ---------- Ett formspråk: panelmall och tre knapptyper (#4210, beslut 9 i designgranskningen 2026-12-20, GD-02, GD-11, T-12) ----------
+   Samtidigt, Teman, Sök och följ, Turer, Lager, Hjälp och Inställningar (och de andra korten som är Hjälp-kort: För lärare, Om projektet, Om dina uppgifter, Dagens citat)
+   har samma mall. Före hade de sju olika vänsterkanter (x 790-924 vid 1280 px), två ytfärger och tre rubrikstilar.
+   Mallen: bredden --panel-w; ytan --panel-bg med en ram i --line och samma skugga; rubriken i IM Fell English, --fs-4, med en avdelare under;
+   krysset som en ring på 32 px (44 px tryckyta; i mobil är ringen själv 44 px) på samma ställe, 11 px från överkanten och 12 px från högerkanten, så att dess mitt ligger 27 px under kanten.
+   Förklarande brödtext står i Instrument Sans; IBM Plex Mono är kvar för årtal och metadata (T-12).
+   Gäller inte låga fönster (liggande telefon): där har #4204 egna regler. */
+:root {
+  --panel-border: 1px solid var(--line);
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  --panel-title: 400 var(--fs-4)/24px var(--f-display);
+  --panel-x-top: 11px;     /* krysset: avstånd från panelens överkant */
+  --panel-x-right: 12px;   /* krysset: avstånd från panelens högerkant */
+  --panel-x-size: 32px;    /* krysset: ringens storlek; tryckytan är 44 px (::after räknas från innerkanten, 1 px in: 30 + 2 × 7) */
+  --panel-x-hit: -7px;
+  --btn-fs: 13px;          /* knapptexten i de tre knapptyperna */
+}
+@media (min-height: 481px) {
+  /* Ytan. Samtidigt byter pergamentet mot panelytan; faktarutan är kvar som läsyta av pergament. */
+  .panel, .focus-menu, #layer-menu, .theme-menu, .tour-menu, .help-card {
+    background: var(--panel-bg); border: var(--panel-border); border-radius: var(--r); box-shadow: var(--panel-shadow);
+  }
+
+  /* Rubriken */
+  .panel-head { padding: 0 0 10px; }
+  .panel-head h2 { padding: 15px 56px 9px 18px; font: var(--panel-title); text-wrap: balance; }
+  .panel-sub { margin: -4px 56px 0 18px; }
+  .help-title, #theme-menu-title, #tour-menu-title, .focus-head > .layer-heading.first, .panel-title {
+    margin: 0; padding: 15px 56px 9px 18px; border: 0;
+    font: var(--panel-title); letter-spacing: 0; text-transform: none; color: var(--parchment);
+  }
+  #theme-menu-title, #tour-menu-title, .focus-head > .layer-heading.first, .panel-title { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .layer-menu { padding: 0 6px 6px; }
+  .focus-menu { padding: 0; }
+  .focus-head { padding: 0 6px 6px; }
+  .focus-head > .layer-heading.first, .layer-menu .panel-title, #theme-menu-title, #tour-menu-title { margin: 0 -6px 6px; }
+  .focus-head > .layer-heading.first { margin: 0 -6px 6px; }
+  .help-card { padding: 12px 14px 12px 16px; }
+  .help-head { margin: -12px -14px 8px -16px; padding: 0; min-height: 54px; box-sizing: border-box; border-bottom: 1px solid var(--line); align-items: center; }
+  .help-head .help-title { flex: 1 1 auto; padding: 0 0 0 18px; }
+
+  /* Krysset: samma ring på samma ställe i alla sju */
+  .panel-head .panel-x { top: var(--panel-x-top); right: var(--panel-x-right); }
+  .menu-x, .help-card .help-head .panel-x, .panel-head .panel-x {
+    box-sizing: border-box; width: var(--panel-x-size); height: var(--panel-x-size); min-width: 0; min-height: 0; padding: 0; position: relative;
+    display: grid; place-items: center; font: 500 20px/1 var(--f-body); color: var(--parchment);
+    background: transparent; border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer;
+  }
+  .panel-head .panel-x { position: absolute; margin: 0; }
+  .menu-x { position: sticky; top: var(--panel-x-top); float: right; z-index: 2; margin: var(--panel-x-top) calc(var(--panel-x-right) - 6px) 0 0; }
+  .help-card .help-head .panel-x { flex: none; margin: 0 var(--panel-x-right) 0 0; box-shadow: none; }
+  .menu-x::after, .help-card .help-head .panel-x::after, .panel-head .panel-x::after { content: ""; position: absolute; inset: var(--panel-x-hit); }
+  .menu-x:hover, .menu-x:focus-visible, .help-card .help-head .panel-x:hover, .panel-head .panel-x:hover { color: var(--brass); background: var(--night-3); border-color: var(--brass-deep); }
+  .menu-x:focus-visible, .panel-head .panel-x:focus-visible, .help-card .help-head .panel-x:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .panel .panel-x { color: var(--parchment); border-color: var(--control-line); }
+}
+
+/* I mobil är ringen själv 44 px (pekskärm), 5 px från överkanten så att mitten ligger på samma 27 px */
+@media (max-width: 760px) and (min-height: 481px) {
+  :root { --panel-x-size: 44px; --panel-x-hit: -1px; --panel-x-top: 5px; --panel-x-right: 6px; }
+}
+
+/* Bredden: en gemensam bredd i datorbredd (mobil har sina egna regler, #4203, #4260) */
+@media (min-width: 761px) and (min-height: 481px) {
+  .panel, .focus-menu, #layer-menu, .theme-menu, .tour-menu, .help-card, .help-card.settings-card, .help-card.teacher-card, .help-card.about-card, .help-card.quote-card {
+    box-sizing: border-box; width: var(--panel-w); min-width: 0; max-width: calc(100vw - var(--gut) - var(--gut-r));
+  }
+}
+
+/* Brödtext i panelerna i Instrument Sans (T-12). Årtal, siffror och metadata (.meta, .theme-pick-sub, Lektion · årskurs) står kvar i IBM Plex Mono. */
+.layer-note, .focus-note, .focus-moved, .src-hits, .src-more-status, .help-teacher { font-family: var(--f-body); font-size: var(--fs-2); line-height: 1.45; }
+.layer-note.pad, .layer-note[class~="pad"] { padding-left: 10px; padding-right: 10px; }
+
+/* Tre knapptyper (GD-11). Primär: den enda åtgärden som för framåt, fylld i mässing (nu en stil i stället för fem). Sekundär: ett val bredvid andra, ramad med
+   pergamentstext (.chip-btn). Tertiär: en länk i texten, mässing med understrykning (.link-btn). Klasserna .btn-primary, .btn-secondary och .btn-tertiary går att
+   sätta på nya knappar. Storlekar och tryckytor ändras inte här. */
+.btn-primary, .focus-action, .jump-go, .fb-submit, .intro-choice.primary, .duk-primary {
+  font: 600 var(--btn-fs)/1.2 var(--f-body); color: var(--night); background: var(--brass); border: 1px solid var(--brass); border-radius: 999px; cursor: pointer;
+}
+.btn-primary:hover:not(:disabled), .focus-action:hover:not(:disabled), .jump-go:hover:not(:disabled), .fb-submit:hover:not(:disabled), .intro-choice.primary:hover:not(:disabled), .duk-primary:hover:not(:disabled) { background: var(--brass-light); border-color: var(--brass-light); }
+.btn-secondary { font: 500 var(--btn-fs)/1 var(--f-body); color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.btn-secondary:hover:not(:disabled) { border-color: var(--brass-deep); }
+.btn-tertiary { font: 500 var(--btn-fs)/1 var(--f-body); color: var(--brass); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-tertiary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
