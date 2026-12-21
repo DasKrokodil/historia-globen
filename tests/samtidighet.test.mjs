@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RELATIONS, gapBetween, spread, together, nearLimit, relation, relationToYear, roundGap, funfactTiming } from '../js/samtidighet.js';
+import { RELATIONS, gapBetween, spread, together, nearLimit, relation, relationToYear, roundGap, funfactTiming, spanOf, overlapOf, arcLit, gapFigure, rulerLayout } from '../js/samtidighet.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const ev = (id, start, end = start, over = {}) => ({ id, start, end, precision: 9, edtf: String(start), ...over });
@@ -66,4 +66,47 @@ test('riktig data: en fun fact som inte är samtidig säger inte "samtidigt" ell
     const somePair = es.some((a, i) => es.some((b, j) => i < j && gapBetween(a, b) === 0));
     assert.ok(somePair, `${f.id}: texten säger "samtidigt" men inga av händelserna pågår samma år`);
   }
+});
+
+// Dubbelspåret i Visste du?-kortet (#4222)
+test('överlappet är åren där alla händelserna pågår, annars inget', () => {
+  assert.deepEqual(overlapOf([ev('a', -2999, -1999), ev('b', -2599)]), { start: -2599, end: -2599 });
+  assert.deepEqual(overlapOf([ev('a', 1900, 1920), ev('b', 1910, 1930), ev('c', 1915, 1950)]), { start: 1915, end: 1920 });
+  assert.equal(overlapOf([ev('a', 1903), ev('b', 1904)]), null, 'nästa år är inte samtidigt');
+  assert.equal(overlapOf([]), null);
+  assert.deepEqual(spanOf({ start: 5 }), { start: 5, end: 5 }, 'utan slut är det ett enda år');
+});
+
+test('bågen lyser bara när det valda året ligger där båda händelserna pågår', () => {
+  const a = ev('a', -2999, -1999), b = ev('b', -2599);
+  assert.ok(arcLit(a, b, -2599));
+  assert.ok(!arcLit(a, b, -2600), 'året före: bara den ena pågår');
+  assert.ok(!arcLit(a, b, -2598), 'året efter: bara den ena pågår');
+  assert.ok(arcLit(ev('c', 1900, 1910), ev('d', 1910, 1920), 1910), 'gemensamt slutår och startår räknas');
+  assert.ok(!arcLit(ev('c', 1900, 1909), ev('d', 1910, 1920), 1909), 'ingen överlapp: bågen lyser aldrig');
+  assert.ok(!arcLit(a, b, NaN));
+});
+
+test('den stora siffran: avstånd i år, avrundat med cirka när ett årtal är ungefärligt, ingen siffra för samtidigt', () => {
+  const byId = { a: ev('a', 1903), b: ev('b', 1904), c: ev('c', 1700, 1700, { edtf: '1700~', precision: 7 }), d: ev('d', 1963, 1963, { edtf: '1963~', precision: 7 }) };
+  assert.deepEqual(gapFigure({ events: ['a', 'b'], relation: 'near' }, byId), { years: 1, approx: false }, 'exakt: "1 år isär", inte cirka');
+  assert.deepEqual(gapFigure({ events: ['a', 'c'], relation: 'apart' }, byId), { years: 200, approx: true }, 'ungefärligt: avrundat till tiotal och cirka');
+  assert.deepEqual(gapFigure({ events: ['c', 'd'], relation: 'near' }, byId), { years: 260, approx: true });
+  assert.deepEqual(gapFigure({ events: ['a', 'b'], relation: 'near' }, { a: ev('a', 1900, 1900, { edtf: '1900~', precision: 8 }), b: byId.b }), { years: 4, approx: true }, 'under 10 år avrundas inte: aldrig "cirka 0 år"');
+  assert.equal(gapFigure({ events: ['a', 'b'], relation: 'together' }, byId), null);
+  assert.equal(gapFigure({ events: ['a'], relation: 'near' }, byId), null);
+  assert.equal(gapFigure({ events: ['a', 'b'] }, byId), null);
+});
+
+test('spårets skala går från första start till sista slut och står still när året ändras', () => {
+  const evs = [ev('a', 0, 100), ev('b', 50, 60)];
+  const L = rulerLayout(evs, 55), L2 = rulerLayout(evs, 90);
+  assert.deepEqual(L.bars, L2.bars);
+  assert.ok(L.bars[0].left > 0 && L.bars[0].left + L.bars[0].width < 100, 'luft på båda sidor');
+  assert.ok(L.bars[1].left > L.bars[0].left && L.bars[1].left + L.bars[1].width < L.bars[0].left + L.bars[0].width);
+  assert.ok(Math.abs(L.overlap.left - L.bars[1].left) < 1e-9 && Math.abs(L.overlap.width - L.bars[1].width) < 1e-9, 'överlappet är det kortare bandet');
+  assert.ok(L.now > L2.now - 100 && L2.now > L.now, 'tråden följer året');
+  assert.equal(rulerLayout(evs, -500).now, 0, 'året utanför skalan hålls vid kanten');
+  assert.equal(rulerLayout([ev('a', 1900), ev('b', 1950)], 1925).overlap, null, 'inget överlapp ritas när händelserna inte pågår samtidigt');
+  assert.equal(rulerLayout([ev('a', 1900), ev('b', 1900)], 1900).now, 50, 'ett enda år ger inte division med noll');
 });

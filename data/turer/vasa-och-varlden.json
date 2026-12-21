@@ -1,0 +1,573 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "vasa-och-varlden",
+  "group": "tid",
+  "title": {
+    "sv": "Vasa och världen samtidigt, 1600–1660",
+    "en": "The Vasa and the world at the same time, 1600–1660",
+    "de": "Die Vasa und die Welt zur gleichen Zeit, 1600–1660",
+    "es": "El Vasa y el mundo al mismo tiempo, 1600–1660",
+    "fr": "Le Vasa et le monde au même moment, 1600–1660"
+  },
+  "summary": {
+    "sv": "Från kabuki i Kyoto 1603 till en glob man kunde sitta i 1650: vad hände i världen medan Sverige byggde regalskeppet Vasa för kriget i Östersjön?",
+    "en": "From kabuki in Kyoto in 1603 to a globe you could sit inside in 1650: what happened in the world while Sweden built the warship Vasa for the war in the Baltic?",
+    "de": "Vom Kabuki in Kyōto 1603 bis zu einem Globus, in dem man sitzen konnte, 1650: Was geschah in der Welt, während Schweden das Kriegsschiff Vasa für den Krieg in der Ostsee baute?",
+    "es": "Del kabuki en Kioto en 1603 a un globo en el que uno podía sentarse en 1650: ¿qué pasaba en el mundo mientras Suecia construía el buque de guerra Vasa para la guerra en el Báltico?",
+    "fr": "Du kabuki à Kyoto en 1603 à un globe dans lequel on pouvait s’asseoir en 1650 : que se passait-il dans le monde pendant que la Suède construisait le navire de guerre Vasa pour la guerre en Baltique ?"
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Maktförhållanden och levnadsvillkor i Norden, cirka 1500–1800: framväxten av en stark kungamakt i Sverige och det svenska Östersjöväldet med konsekvenser för människor runt Östersjön.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, Power relations and living conditions in the Nordic region, c. 1500–1800: the rise of a strong monarchy in Sweden and the Swedish Baltic empire, with its consequences for people around the Baltic Sea.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Machtverhältnisse und Lebensbedingungen im Norden, ca. 1500–1800: der Aufstieg einer starken Königsmacht in Schweden und die schwedische Ostseeherrschaft mit ihren Folgen für die Menschen rund um die Ostsee.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Relaciones de poder y condiciones de vida en los países nórdicos, c. 1500–1800: el surgimiento de un poder real fuerte en Suecia y el dominio sueco del Báltico, con sus consecuencias para la gente alrededor del mar Báltico.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 4 à 6 (numérotation suédoise), Rapports de pouvoir et conditions de vie dans le Nord, v. 1500–1800 : l’essor d’un pouvoir royal fort en Suède et la domination suédoise sur la Baltique, avec ses conséquences pour les populations autour de la mer Baltique."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6: vad historiska källor från tidsperioden, till exempel brev, dagböcker och kartor, kan berätta om det förflutna.",
+          "en": "Linked to Lgr22, history in Swedish school years 4–6: what historical sources from the period, for example letters, diaries and maps, can tell us about the past.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 4–6: was historische Quellen aus der Zeit, zum Beispiel Briefe, Tagebücher und Karten, über die Vergangenheit erzählen können.",
+          "es": "Vinculado a Lgr22, historia en los cursos 4–6: qué pueden contar sobre el pasado las fuentes históricas de la época, por ejemplo cartas, diarios y mapas.",
+          "fr": "En lien avec Lgr22, histoire en classes 4 à 6 : ce que les sources historiques de la période, par exemple les lettres, les journaux intimes et les cartes, peuvent nous apprendre sur le passé."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna vet ungefär var Sverige och Östersjön ligger på en karta. Det hjälper om de har hört talas om Vasaskeppet, men det behövs inte.",
+      "en": "The students know roughly where Sweden and the Baltic Sea are on a map. It helps if they have heard of the Vasa ship, but it is not needed.",
+      "de": "Die Schülerinnen und Schüler wissen ungefähr, wo Schweden und die Ostsee auf einer Karte liegen. Es hilft, wenn sie schon von der Vasa gehört haben, ist aber nicht nötig.",
+      "es": "El alumnado sabe más o menos dónde están Suecia y el mar Báltico en un mapa. Ayuda que haya oído hablar del barco Vasa, pero no es necesario.",
+      "fr": "Les élèves savent à peu près où se trouvent la Suède et la mer Baltique sur une carte. Il est utile qu’ils aient entendu parler du navire Vasa, mais ce n’est pas nécessaire."
+    },
+    "teacher": {
+      "sv": "Öppna För lärare, välj Starta som lektion och välj Vasa och världen samtidigt, 1600–1660. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 9 steg i tre kapitel och går mellan Europa, Asien, Afrika och Nordamerika. Låt eleverna peka ut var på globen varje steg utspelar sig och säga vilken världsdel det är. Fem steg har en fråga att fundera på (Jokkmokk, Venedig, Stockholm, Halland och Gottorp). Frågorna handlar om kungamakt, om vad nya verktyg kan visa och om vad källor kan och inte kan berätta. Steget om Vasa nämner att omkring 30–50 människor drunknade (källorna skiljer sig); ta det lugnt och sakligt. Lgr22 tar upp Östersjöväldet och dess konsekvenser för människor runt Östersjön. Turen visar det genom Vasa, som byggdes för kriget mot Polen, och Halland, där freder flyttade gränsen, utan att gå in på striderna. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket). Förväntade svar och ordförklaringar står på bladen.",
+      "en": "Open “For teachers” and choose “Start as a lesson” next to “The Vasa and the world at the same time, 1600–1660”. Use the “Presentation mode” button or let the students go through it in pairs. The tour has 9 steps in three chapters and moves between Europe, Asia, Africa and North America. Ask the students to point out where on the globe each step takes place and say which continent it is. Five steps have a question to think about (Jokkmokk, Venice, Stockholm, Halland and Gottorf). The questions are about royal power, about what new tools can show and about what sources can and cannot tell us. The Vasa step mentions that about 30–50 people drowned (the sources differ); take it calmly and factually. Lgr22 covers the Swedish Baltic empire and its consequences for people around the Baltic Sea. The tour shows this through the Vasa, built for the war against Poland, and Halland, where peace treaties moved the border, without going into the fighting. Suggested timing: 5 minutes to start, 20 minutes for the tour and questions, and 5 minutes for the last question (exit ticket). Expected answers and word explanations are on the sheets.",
+      "de": "Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Die Vasa und die Welt zur gleichen Zeit, 1600–1660“. Verwenden Sie die Schaltfläche „Präsentationsmodus“ oder lassen Sie die Schülerinnen und Schüler sie zu zweit durchgehen. Die Tour hat 9 Schritte in drei Kapiteln und wechselt zwischen Europa, Asien, Afrika und Nordamerika. Lassen Sie die Klasse zeigen, wo auf dem Globus jeder Schritt spielt, und sagen, welcher Kontinent es ist. Fünf Schritte haben eine Frage zum Nachdenken (Jokkmokk, Venedig, Stockholm, Halland und Gottorf). Die Fragen handeln von Königsmacht, davon, was neue Werkzeuge zeigen können, und davon, was Quellen erzählen können und was nicht. Der Schritt über die Vasa erwähnt, dass etwa 30–50 Menschen ertranken (die Quellen weichen voneinander ab); gehen Sie ruhig und sachlich damit um. Lgr22 behandelt die schwedische Ostseeherrschaft und ihre Folgen für die Menschen rund um die Ostsee. Die Tour zeigt das an der Vasa, die für den Krieg gegen Polen gebaut wurde, und an Halland, wo Friedensschlüsse die Grenze verschoben, ohne auf die Kämpfe einzugehen. Vorschlag für die Zeit: 5 Minuten Einstieg, 20 Minuten Tour mit Fragen und 5 Minuten für die letzte Frage (Exit Ticket). Erwartete Antworten und Worterklärungen stehen auf den Blättern.",
+      "es": "Abra Para docentes, elija Empezar como lección y elija El Vasa y el mundo al mismo tiempo, 1600–1660. Use el botón Modo presentación o deje que el alumnado lo recorra en parejas. El recorrido tiene 9 pasos en tres capítulos y alterna entre Europa, Asia, África y América del Norte. Pida al alumnado que señale en el globo dónde ocurre cada paso y diga de qué continente se trata. Cinco pasos tienen una pregunta para pensar (Jokkmokk, Venecia, Estocolmo, Halland y Gottorf). Las preguntas tratan del poder real, de lo que pueden mostrar las herramientas nuevas y de lo que las fuentes pueden y no pueden contar. El paso del Vasa menciona que se ahogaron entre unas 30 y 50 personas (las fuentes difieren); trátelo con calma y de forma objetiva. Lgr22 trata el dominio sueco del Báltico y sus consecuencias para la gente alrededor del mar Báltico. El recorrido lo muestra a través del Vasa, construido para la guerra contra Polonia, y de Halland, donde los tratados de paz movieron la frontera, sin entrar en los combates. Tiempo sugerido: 5 minutos de inicio, 20 minutos de recorrido con preguntas y 5 minutos para la última pregunta (exit ticket). Las respuestas esperadas y las explicaciones de palabras están en las hojas.",
+      "fr": "Ouvrez Pour les enseignants, choisissez Commencer comme leçon puis Le Vasa et le monde au même moment, 1600–1660. Utilisez le bouton Mode présentation ou laissez les élèves la parcourir en binômes. La visite compte 9 étapes en trois chapitres et passe de l’Europe à l’Asie, l’Afrique et l’Amérique du Nord. Demandez aux élèves de montrer sur le globe où se déroule chaque étape et de dire de quel continent il s’agit. Cinq étapes ont une question à méditer (Jokkmokk, Venise, Stockholm, le Halland et Gottorf). Les questions portent sur le pouvoir royal, sur ce que de nouveaux outils peuvent montrer et sur ce que les sources peuvent ou non nous apprendre. L’étape du Vasa mentionne qu’environ 30 à 50 personnes se sont noyées (les sources divergent) ; abordez-le calmement et sobrement. Lgr22 aborde la domination suédoise sur la Baltique et ses conséquences pour les populations autour de la mer Baltique. La visite le montre à travers le Vasa, construit pour la guerre contre la Pologne, et le Halland, où des traités de paix ont déplacé la frontière, sans entrer dans les combats. Durée suggérée : 5 minutes de démarrage, 20 minutes de visite avec les questions et 5 minutes pour la dernière question (ticket de sortie). Les réponses attendues et les explications de mots figurent sur les fiches."
+    },
+    "exitTicket": {
+      "sv": "Välj två saker i turen som hände nästan samtidigt i olika världsdelar. Vad byggdes eller började, och vem bestämde det?",
+      "en": "Choose two things in the tour that happened at almost the same time on different continents. What was built or started, and who decided it?",
+      "de": "Wähle zwei Dinge aus der Tour, die fast gleichzeitig auf verschiedenen Kontinenten geschahen. Was wurde gebaut oder begonnen, und wer hat das entschieden?",
+      "es": "Elige dos cosas del recorrido que ocurrieron casi al mismo tiempo en continentes distintos. ¿Qué se construyó o empezó, y quién lo decidió?",
+      "fr": "Choisis deux choses de la visite qui se sont produites presque au même moment sur des continents différents. Qu’est-ce qui a été construit ou commencé, et qui l’a décidé ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: kung Gustav II Adolf beställde regalskeppet Vasa, som sjönk i Stockholm 1628 (Europa), och 1632 började bygget av Taj Mahal i Agra, som stormogulen Shah Jahan lät bygga som grav åt sin fru Mumtaz Mahal (Asien). Eller: 1636 gjorde kejsar Fasilides Gondar till Etiopiens huvudstad (Afrika), och samma år röstade kolonin Massachusetts Bays lagstiftande församling för att starta den skola som blev Harvard (Nordamerika).",
+        "en": "For example: King Gustavus Adolphus ordered the warship Vasa, which sank in Stockholm in 1628 (Europe), and in 1632 building began on the Taj Mahal in Agra, which the Mughal emperor Shah Jahan had built as a tomb for his wife Mumtaz Mahal (Asia). Or: in 1636 Emperor Fasilides made Gondar the capital of Ethiopia (Africa), and the same year the legislature of the Massachusetts Bay Colony voted to start the school that became Harvard (North America).",
+        "de": "Zum Beispiel: König Gustav II. Adolf bestellte das Kriegsschiff Vasa, das 1628 in Stockholm sank (Europa), und 1632 begann in Agra der Bau des Taj Mahal, den der Großmogul Shah Jahan als Grabmal für seine Frau Mumtaz Mahal bauen ließ (Asien). Oder: 1636 machte Kaiser Fasilides Gondar zur Hauptstadt Äthiopiens (Afrika), und im selben Jahr stimmte die gesetzgebende Versammlung der Massachusetts-Bay-Kolonie dafür, die Schule zu gründen, aus der Harvard wurde (Nordamerika).",
+        "es": "Por ejemplo: el rey Gustavo II Adolfo encargó el buque de guerra Vasa, que se hundió en Estocolmo en 1628 (Europa), y en 1632 empezó en Agra la construcción del Taj Mahal, que el emperador mogol Shah Jahan mandó levantar como tumba para su esposa Mumtaz Mahal (Asia). O bien: en 1636 el emperador Fasilides convirtió Gondar en la capital de Etiopía (África), y ese mismo año la asamblea legislativa de la colonia de la bahía de Massachusetts votó para crear la escuela que se convirtió en Harvard (América del Norte).",
+        "fr": "Par exemple : le roi Gustave II Adolphe commanda le navire de guerre Vasa, qui coula à Stockholm en 1628 (Europe), et en 1632 commença à Agra la construction du Taj Mahal, que l’empereur moghol Shah Jahan fit bâtir comme tombeau pour son épouse Mumtaz Mahal (Asie). Ou bien : en 1636, l’empereur Fasilides fit de Gondar la capitale de l’Éthiopie (Afrique), et la même année l’assemblée législative de la colonie de la baie du Massachusetts vota la création de l’école qui devint Harvard (Amérique du Nord)."
+      },
+      "sources": [
+        "wp-sv-regalskeppet-vasa",
+        "wp-taj-mahal",
+        "wp-fasilides",
+        "wp-harvard"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "regalskepp",
+          "en": "royal warship",
+          "de": "Königsschiff",
+          "es": "buque real",
+          "fr": "vaisseau royal"
+        },
+        "text": {
+          "sv": "Ett stort krigsfartyg som byggdes åt kungen och skulle visa kungens makt. Vasa var ett sådant.",
+          "en": "A large warship built for the king to show the king’s power. The Vasa was one.",
+          "de": "Ein großes Kriegsschiff, das für den König gebaut wurde und seine Macht zeigen sollte. Die Vasa war eines.",
+          "es": "Un gran barco de guerra construido para el rey y que debía mostrar su poder. El Vasa era uno de ellos.",
+          "fr": "Un grand navire de guerre construit pour le roi afin de montrer sa puissance. Le Vasa en était un."
+        },
+        "sources": [
+          "wp-sv-regalskeppet-vasa",
+          "wp-en-vasa-ship"
+        ]
+      },
+      {
+        "term": {
+          "sv": "marknad",
+          "en": "market",
+          "de": "Markt",
+          "es": "mercado",
+          "fr": "marché"
+        },
+        "text": {
+          "sv": "En plats och en tid där människor möts för att byta och sälja varor. På Jokkmokks marknad sålde samer till exempel skinn, renar och fisk.",
+          "en": "A place and time where people meet to trade and sell goods. At the Jokkmokk market, Sami people sold skins, reindeer and fish, for example.",
+          "de": "Ein Ort und eine Zeit, an denen sich Menschen treffen, um Waren zu tauschen und zu verkaufen. Auf dem Markt in Jokkmokk verkauften Samen zum Beispiel Felle, Rentiere und Fisch.",
+          "es": "Un lugar y un momento en que la gente se reúne para cambiar y vender productos. En el mercado de Jokkmokk los samis vendían, por ejemplo, pieles, renos y pescado.",
+          "fr": "Un lieu et un moment où les gens se retrouvent pour échanger et vendre des marchandises. Au marché de Jokkmokk, les Samis vendaient par exemple des peaux, des rennes et du poisson."
+        },
+        "sources": [
+          "wp-sv-jokkmokks-marknad"
+        ]
+      },
+      {
+        "term": {
+          "sv": "teleskop",
+          "en": "telescope",
+          "de": "Teleskop",
+          "es": "telescopio",
+          "fr": "lunette astronomique"
+        },
+        "text": {
+          "sv": "Ett instrument som Galileo använde för att se sådant på himlen som inte syns med bara ögonen, till exempel fyra månar runt Jupiter.",
+          "en": "An instrument Galileo used to see things in the sky that cannot be seen with the naked eye, for example four moons around Jupiter.",
+          "de": "Ein Instrument, mit dem Galileo am Himmel Dinge sah, die man mit bloßem Auge nicht sieht, zum Beispiel vier Monde um den Jupiter.",
+          "es": "Un instrumento que Galileo usó para ver cosas en el cielo que no se ven a simple vista, por ejemplo cuatro lunas alrededor de Júpiter.",
+          "fr": "Un instrument que Galilée a utilisé pour voir dans le ciel des choses invisibles à l’œil nu, par exemple quatre lunes autour de Jupiter."
+        },
+        "sources": [
+          "wp-sidereus-nuncius"
+        ]
+      },
+      {
+        "term": {
+          "sv": "gravmonument",
+          "en": "tomb monument",
+          "de": "Grabmal",
+          "es": "monumento funerario",
+          "fr": "monument funéraire"
+        },
+        "text": {
+          "sv": "En byggnad till minne av en död människa, där hon ligger begravd. Taj Mahal byggdes som grav åt Mumtaz Mahal.",
+          "en": "A building in memory of a dead person, where that person is buried. The Taj Mahal was built as a tomb for Mumtaz Mahal.",
+          "de": "Ein Gebäude zur Erinnerung an einen verstorbenen Menschen, in dem er begraben liegt. Der Taj Mahal wurde als Grab für Mumtaz Mahal gebaut.",
+          "es": "Un edificio en memoria de una persona muerta, donde está enterrada. El Taj Mahal se construyó como tumba para Mumtaz Mahal.",
+          "fr": "Un bâtiment à la mémoire d’une personne morte, où elle est enterrée. Le Taj Mahal a été construit comme tombeau pour Mumtaz Mahal."
+        },
+        "sources": [
+          "wp-taj-mahal"
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1603,
+        1650
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "kyoto",
+      "at": 1603,
+      "camera": {
+        "lat": 35.01,
+        "lon": 135.77,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1603–1610: teater, handel och stjärnor",
+        "en": "1603–1610: theatre, trade and stars",
+        "de": "1603–1610: Theater, Handel und Sterne",
+        "es": "1603–1610: teatro, comercio y estrellas",
+        "fr": "1603–1610 : théâtre, commerce et étoiles"
+      },
+      "title": {
+        "sv": "Kyoto, 1603",
+        "en": "Kyoto, 1603",
+        "de": "Kyōto, 1603",
+        "es": "Kioto, 1603",
+        "fr": "Kyoto, 1603"
+      },
+      "text": {
+        "sv": "I Japan börjar Izumo no Okuni spela en ny sorts teater med en grupp unga kvinnor, på en enkel scen i den torra flodbädden vid Kamofloden i Kyoto. Det räknas som början på kabuki. År 1629 förbjöds kvinnor att spela kabuki, och sedan dess spelar män alla roller.",
+        "en": "In Japan, Izumo no Okuni begins performing a new kind of theatre with a group of young women, on a simple stage in the dry bed of the Kamo River in Kyoto. This is counted as the beginning of kabuki. In 1629 women were banned from performing kabuki, and since then men have played all the roles.",
+        "de": "In Japan beginnt Izumo no Okuni mit einer Gruppe junger Frauen eine neue Art von Theater zu spielen, auf einer einfachen Bühne im trockenen Flussbett des Kamo in Kyōto. Das gilt als Anfang des Kabuki. 1629 wurde Frauen verboten, Kabuki zu spielen, und seitdem spielen Männer alle Rollen.",
+        "es": "En Japón, Izumo no Okuni empieza a representar un nuevo tipo de teatro con un grupo de mujeres jóvenes, en un escenario sencillo en el lecho seco del río Kamo, en Kioto. Se considera el comienzo del kabuki. En 1629 se prohibió a las mujeres actuar en el kabuki, y desde entonces los hombres hacen todos los papeles.",
+        "fr": "Au Japon, Izumo no Okuni commence à jouer un nouveau genre de théâtre avec un groupe de jeunes femmes, sur une scène simple dans le lit asséché de la rivière Kamo, à Kyoto. On considère que c’est le début du kabuki. En 1629, il fut interdit aux femmes de jouer le kabuki, et depuis, ce sont des hommes qui tiennent tous les rôles."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "kabuki-borjar-1603",
+      "sources": [
+        "wp-kabuki"
+      ]
+    },
+    {
+      "id": "jokkmokk",
+      "at": 1605,
+      "camera": {
+        "lat": 66.62,
+        "lon": 19.83,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Jokkmokk, 1605",
+        "en": "Jokkmokk, 1605",
+        "de": "Jokkmokk, 1605",
+        "es": "Jokkmokk, 1605",
+        "fr": "Jokkmokk, 1605"
+      },
+      "text": {
+        "sv": "Långt norrut i Sverige hålls den första marknaden i Jokkmokk. Hit kommer samer och möter köpmän från kusten. Samerna säljer skinn, renar, fisk och vilt. Marknaden hålls fortfarande varje år i februari.",
+        "en": "Far north in Sweden, the first market is held in Jokkmokk. Sami people come here and meet merchants from the coast. The Sami sell skins, reindeer, fish and game. The market is still held every year in February.",
+        "de": "Weit im Norden Schwedens findet der erste Markt in Jokkmokk statt. Hierher kommen Samen und treffen Kaufleute von der Küste. Die Samen verkaufen Felle, Rentiere, Fisch und Wild. Der Markt findet noch heute jedes Jahr im Februar statt.",
+        "es": "En el lejano norte de Suecia se celebra el primer mercado de Jokkmokk. Aquí llegan los samis y se encuentran con comerciantes de la costa. Los samis venden pieles, renos, pescado y caza. El mercado se sigue celebrando cada año en febrero.",
+        "fr": "Loin au nord de la Suède se tient le premier marché de Jokkmokk. Des Samis y viennent et rencontrent des marchands de la côte. Les Samis vendent des peaux, des rennes, du poisson et du gibier. Le marché a toujours lieu chaque année en février."
+      },
+      "question": {
+        "sv": "Kungamakten bestämde att samerna skulle handla just här. Varför kan kungen ha velat det?",
+        "en": "The crown decided that the Sami should trade right here. Why might the king have wanted that?",
+        "de": "Die Königsmacht bestimmte, dass die Samen genau hier handeln sollten. Warum wollte der König das vielleicht?",
+        "es": "El poder real decidió que los samis comerciaran justo aquí. ¿Por qué pudo quererlo el rey?",
+        "fr": "Le pouvoir royal décida que les Samis devaient commercer précisément ici. Pourquoi le roi pouvait-il le vouloir ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Enligt källan ville staten få bättre grepp om norra Sverige, ta in skatt, sprida kristendomen och hålla domstol. Den ville också kontrollera samerna och köpmännen från kusten, och det blev förbjudet att handla på andra ställen i Lule lappmark.",
+          "en": "According to the source, the state wanted a firmer hold on northern Sweden, to collect taxes, to spread Christianity and to hold courts. It also wanted to control the Sami and the merchants from the coast, and trading elsewhere in Lule lappmark was banned.",
+          "de": "Laut der Quelle wollte der Staat Nordschweden besser im Griff haben, Steuern einnehmen, das Christentum verbreiten und Gericht halten. Er wollte auch die Samen und die Kaufleute von der Küste kontrollieren, und Handel an anderen Orten in Lule lappmark wurde verboten.",
+          "es": "Según la fuente, el Estado quería controlar mejor el norte de Suecia, cobrar impuestos, extender el cristianismo y celebrar juicios. También quería controlar a los samis y a los comerciantes de la costa, y se prohibió comerciar en otros lugares de Lule lappmark.",
+          "fr": "Selon la source, l’État voulait mieux tenir le nord de la Suède, lever des impôts, répandre le christianisme et rendre la justice. Il voulait aussi contrôler les Samis et les marchands de la côte, et le commerce fut interdit ailleurs dans la Lule lappmark."
+        },
+        "sources": [
+          "wp-sv-jokkmokks-marknad"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "jokkmokks-marknad-1605",
+      "sources": [
+        "wp-sv-jokkmokks-marknad"
+      ]
+    },
+    {
+      "id": "venedig",
+      "at": 1610,
+      "camera": {
+        "lat": 45.44,
+        "lon": 12.34,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Venedig, 13 mars 1610",
+        "en": "Venice, 13 March 1610",
+        "de": "Venedig, 13. März 1610",
+        "es": "Venecia, 13 de marzo de 1610",
+        "fr": "Venise, 13 mars 1610"
+      },
+      "text": {
+        "sv": "Galileo Galilei ger ut en liten bok om det han har sett genom sitt teleskop. Det är den första vetenskapliga bok som bygger på det man ser genom ett teleskop.",
+        "en": "Galileo Galilei publishes a small book about what he has seen through his telescope. It is the first scientific book based on what can be seen through a telescope.",
+        "de": "Galileo Galilei veröffentlicht ein kleines Buch über das, was er durch sein Teleskop gesehen hat. Es ist das erste wissenschaftliche Buch, das auf Beobachtungen durch ein Teleskop beruht.",
+        "es": "Galileo Galilei publica un pequeño libro sobre lo que ha visto con su telescopio. Es el primer libro científico basado en lo que se ve a través de un telescopio.",
+        "fr": "Galilée publie un petit livre sur ce qu’il a vu dans sa lunette. C’est le premier livre scientifique fondé sur des observations faites à la lunette."
+      },
+      "question": {
+        "sv": "Vad kunde Galileo se i teleskopet som inte syns med bara ögonen?",
+        "en": "What could Galileo see through the telescope that cannot be seen with the naked eye?",
+        "de": "Was konnte Galileo durch das Teleskop sehen, das man mit bloßem Auge nicht sieht?",
+        "es": "¿Qué pudo ver Galileo con el telescopio que no se ve a simple vista?",
+        "fr": "Qu’est-ce que Galilée a pu voir dans sa lunette qu’on ne voit pas à l’œil nu ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Han såg att månen har berg och inte är slät, att Vintergatan består av många små stjärnor långt bort, hundratals som inte syns med bara ögonen, och att fyra himlakroppar kretsar runt Jupiter. I dag kallas de Galileos månar.",
+          "en": "He saw that the Moon has mountains and is not smooth, that the Milky Way is made of many small, distant stars, hundreds of which cannot be seen with the naked eye, and that four bodies orbit Jupiter. Today they are called the Galilean moons.",
+          "de": "Er sah, dass der Mond Berge hat und nicht glatt ist, dass die Milchstraße aus vielen kleinen, fernen Sternen besteht, Hunderte davon mit bloßem Auge unsichtbar, und dass vier Himmelskörper den Jupiter umkreisen. Heute heißen sie die Galileischen Monde.",
+          "es": "Vio que la Luna tiene montañas y no es lisa, que la Vía Láctea está formada por muchas estrellas pequeñas y lejanas, cientos de ellas invisibles a simple vista, y que cuatro cuerpos giran alrededor de Júpiter. Hoy se llaman satélites galileanos.",
+          "fr": "Il vit que la Lune a des montagnes et n’est pas lisse, que la Voie lactée est faite de nombreuses petites étoiles lointaines, dont des centaines invisibles à l’œil nu, et que quatre astres tournent autour de Jupiter. On les appelle aujourd’hui les satellites galiléens."
+        },
+        "sources": [
+          "wp-sidereus-nuncius"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "galileo-sidereus-nuncius",
+      "sources": [
+        "wp-sidereus-nuncius"
+      ]
+    },
+    {
+      "id": "vasa",
+      "at": 1628,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.09,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "1628–1636: stora byggen",
+        "en": "1628–1636: great building projects",
+        "de": "1628–1636: große Bauwerke",
+        "es": "1628–1636: grandes construcciones",
+        "fr": "1628–1636 : de grands chantiers"
+      },
+      "title": {
+        "sv": "Stockholm, 10 augusti 1628",
+        "en": "Stockholm, 10 August 1628",
+        "de": "Stockholm, 10. August 1628",
+        "es": "Estocolmo, 10 de agosto de 1628",
+        "fr": "Stockholm, 10 août 1628"
+      },
+      "text": {
+        "sv": "Kung Gustav II Adolf har låtit bygga regalskeppet Vasa. Det ska visa kungens makt och behövs i kriget mot Polen, där kungen vill ha en starkare flotta i Östersjön. På sin första resa sjunker Vasa i Stockholms hamn efter drygt en kilometer. Källorna skiljer sig: en säger omkring 1 000 meter, en annan 1 300. Omkring 30–50 människor drunknade; källorna skiljer sig. År 1961 togs skeppet upp, och i dag kan man se det på Vasamuseet.",
+        "en": "King Gustavus Adolphus has had the warship Vasa built. It is meant to show the king’s power and is needed in the war against Poland, where the king wants a stronger fleet in the Baltic. On her first voyage the Vasa sinks in Stockholm harbour after just over a kilometre. The sources differ: one says about 1,000 metres, another 1,300. About 30–50 people drowned; the sources differ. In 1961 the ship was raised, and today you can see it at the Vasa Museum.",
+        "de": "König Gustav II. Adolf hat das Kriegsschiff Vasa bauen lassen. Es soll die Macht des Königs zeigen und wird im Krieg gegen Polen gebraucht, wo der König eine stärkere Flotte in der Ostsee haben will. Auf ihrer ersten Fahrt sinkt die Vasa im Stockholmer Hafen nach gut einem Kilometer. Die Quellen weichen voneinander ab: Eine sagt etwa 1000 Meter, eine andere 1300. Etwa 30–50 Menschen ertranken; die Quellen weichen voneinander ab. 1961 wurde das Schiff gehoben, und heute kann man es im Vasa-Museum sehen.",
+        "es": "El rey Gustavo II Adolfo ha mandado construir el buque de guerra Vasa. Debe mostrar el poder del rey y hace falta en la guerra contra Polonia, donde el rey quiere una flota más fuerte en el Báltico. En su primer viaje, el Vasa se hunde en el puerto de Estocolmo tras poco más de un kilómetro. Las fuentes difieren: una dice unos 1000 metros, otra 1300. Se ahogaron entre unas 30 y 50 personas; las fuentes difieren. En 1961 se sacó el barco del agua, y hoy se puede ver en el Museo Vasa.",
+        "fr": "Le roi Gustave II Adolphe a fait construire le navire de guerre Vasa. Il doit montrer la puissance du roi et il est nécessaire dans la guerre contre la Pologne, où le roi veut une flotte plus forte en Baltique. Lors de son premier voyage, le Vasa coule dans le port de Stockholm après un peu plus d’un kilomètre. Les sources divergent : l’une dit environ 1 000 mètres, l’autre 1 300. Environ 30 à 50 personnes se sont noyées ; les sources divergent. En 1961, le navire a été renfloué, et on peut aujourd’hui le voir au musée Vasa."
+      },
+      "question": {
+        "sv": "Varför sjönk Vasa, och varför blev ingen dömd för det?",
+        "en": "Why did the Vasa sink, and why was no one convicted for it?",
+        "de": "Warum sank die Vasa, und warum wurde niemand dafür verurteilt?",
+        "es": "¿Por qué se hundió el Vasa y por qué no se condenó a nadie?",
+        "fr": "Pourquoi le Vasa a-t-il coulé, et pourquoi personne n’a-t-il été condamné ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Skeppet var för ostadigt. Det var tungt högt upp, med många kanoner och mycket utsmyckning. En vindby fick det att luta, och vatten forsade in genom de öppna kanonportarna. Redan före resan hade ett prov visat att skeppet krängde farligt, men kungen ville att det skulle segla. Ingen kunde dömas, eftersom kungen själv hade godkänt alla mått. Källorna säger att det fortfarande diskuteras vem som bar skulden.",
+          "en": "The ship was too unstable. It was heavy high up, with many cannons and a lot of decoration. A gust of wind made it heel over, and water poured in through the open gunports. Before the voyage a test had already shown that the ship leaned dangerously, but the king wanted it to sail. No one could be convicted, because the king himself had approved all the measurements. The sources say it is still debated who was to blame.",
+          "de": "Das Schiff war zu instabil. Es war oben schwer, mit vielen Kanonen und viel Verzierung. Eine Windböe brachte es zum Kippen, und Wasser strömte durch die offenen Stückpforten. Schon vor der Fahrt hatte ein Test gezeigt, dass das Schiff gefährlich krängte, aber der König wollte, dass es segelte. Niemand konnte verurteilt werden, weil der König selbst alle Maße genehmigt hatte. Die Quellen sagen, dass bis heute diskutiert wird, wer schuld war.",
+          "es": "El barco era demasiado inestable. Pesaba mucho en la parte alta, con muchos cañones y mucha decoración. Una ráfaga de viento lo hizo escorar, y el agua entró por las portas de los cañones, que estaban abiertas. Ya antes del viaje una prueba había mostrado que el barco se inclinaba peligrosamente, pero el rey quería que zarpara. No se pudo condenar a nadie, porque el propio rey había aprobado todas las medidas. Las fuentes dicen que todavía se discute quién tuvo la culpa.",
+          "fr": "Le navire était trop instable. Il était lourd dans ses parties hautes, avec beaucoup de canons et de décorations. Une rafale de vent le fit gîter, et l’eau s’engouffra par les sabords ouverts. Avant le voyage, un essai avait déjà montré que le navire penchait dangereusement, mais le roi voulait qu’il prenne la mer. Personne ne put être condamné, car le roi lui-même avait approuvé toutes les mesures. Les sources disent qu’on débat encore de savoir qui était responsable."
+        },
+        "sources": [
+          "wp-sv-regalskeppet-vasa",
+          "wp-en-vasa-ship"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "vasa-sjunker",
+      "sources": [
+        "wp-sv-regalskeppet-vasa",
+        "wp-en-vasa-ship"
+      ]
+    },
+    {
+      "id": "agra",
+      "at": 1632,
+      "camera": {
+        "lat": 27.175,
+        "lon": 78.04,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Agra, 1632",
+        "en": "Agra, 1632",
+        "de": "Agra, 1632",
+        "es": "Agra, 1632",
+        "fr": "Agra, 1632"
+      },
+      "text": {
+        "sv": "I Indien börjar bygget av Taj Mahal vid floden Yamuna. Stormogulen Shah Jahan låter bygga det som grav åt sin fru Mumtaz Mahal. Mer än 20 000 arbetare och hantverkare var med. Själva gravbyggnaden i vit marmor blev klar 1648, och hela anläggningen tros ha blivit klar 1653.",
+        "en": "In India, building begins on the Taj Mahal by the Yamuna River. The Mughal emperor Shah Jahan has it built as a tomb for his wife Mumtaz Mahal. More than 20,000 workers and craftspeople took part. The white marble tomb itself was finished in 1648, and the whole complex is believed to have been finished in 1653.",
+        "de": "In Indien beginnt am Fluss Yamuna der Bau des Taj Mahal. Der Großmogul Shah Jahan lässt ihn als Grabmal für seine Frau Mumtaz Mahal bauen. Mehr als 20 000 Arbeiter und Handwerker waren beteiligt. Das Grabmal aus weißem Marmor selbst war 1648 fertig, und die ganze Anlage war vermutlich 1653 fertig.",
+        "es": "En la India empieza la construcción del Taj Mahal, junto al río Yamuna. El emperador mogol Shah Jahan lo manda construir como tumba para su esposa Mumtaz Mahal. Participaron más de 20 000 obreros y artesanos. El mausoleo de mármol blanco se terminó en 1648, y se cree que todo el conjunto se terminó en 1653.",
+        "fr": "En Inde commence la construction du Taj Mahal, au bord de la Yamuna. L’empereur moghol Shah Jahan le fait bâtir comme tombeau pour son épouse Mumtaz Mahal. Plus de 20 000 ouvriers et artisans y ont participé. Le mausolée de marbre blanc lui-même fut achevé en 1648, et l’ensemble aurait été terminé en 1653."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "taj-mahal",
+      "sources": [
+        "wp-taj-mahal"
+      ]
+    },
+    {
+      "id": "gondar",
+      "at": 1636,
+      "camera": {
+        "lat": 12.61,
+        "lon": 37.46,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Gondar, 1636",
+        "en": "Gondar, 1636",
+        "de": "Gondar, 1636",
+        "es": "Gondar, 1636",
+        "fr": "Gondar, 1636"
+      },
+      "text": {
+        "sv": "I Etiopien väljer kejsar Fasilides Gondar som plats för sitt hov, och staden blir rikets huvudstad. Där börjar man bygga de kungliga borgar som i dag kallas Fasil Ghebbi och är ett världsarv. Källorna skiljer sig lite om året: Wikipedia säger 1636 och Wikidata 1635.",
+        "en": "In Ethiopia, Emperor Fasilides chooses Gondar as the place for his court, and the city becomes the capital of the realm. Building begins there on the royal castles that are today called Fasil Ghebbi and are a World Heritage Site. The sources differ slightly about the year: Wikipedia says 1636 and Wikidata 1635.",
+        "de": "In Äthiopien wählt Kaiser Fasilides Gondar als Ort für seinen Hof, und die Stadt wird Hauptstadt des Reiches. Dort beginnt der Bau der königlichen Burgen, die heute Fasil Ghebbi heißen und ein Welterbe sind. Die Quellen weichen beim Jahr etwas ab: Wikipedia sagt 1636 und Wikidata 1635.",
+        "es": "En Etiopía, el emperador Fasilides elige Gondar como lugar para su corte, y la ciudad se convierte en la capital del reino. Allí empiezan a construirse los castillos reales que hoy se llaman Fasil Ghebbi y son Patrimonio de la Humanidad. Las fuentes difieren un poco en el año: Wikipedia dice 1636 y Wikidata 1635.",
+        "fr": "En Éthiopie, l’empereur Fasilides choisit Gondar pour y installer sa cour, et la ville devient la capitale du royaume. On y commence la construction des châteaux royaux appelés aujourd’hui Fasil Ghebbi, inscrits au patrimoine mondial. Les sources divergent un peu sur l’année : Wikipédia dit 1636 et Wikidata 1635."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "gondar-blir-etiopiens-huvudstad",
+      "sources": [
+        "wp-gondar",
+        "wp-fasilides",
+        "wikidata"
+      ]
+    },
+    {
+      "id": "harvard",
+      "at": 1636,
+      "camera": {
+        "lat": 42.37,
+        "lon": -71.12,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Massachusetts, 1636",
+        "en": "Massachusetts, 1636",
+        "de": "Massachusetts, 1636",
+        "es": "Massachusetts, 1636",
+        "fr": "Massachusetts, 1636"
+      },
+      "text": {
+        "sv": "Samma år röstar kolonin Massachusetts Bay i Nordamerika för att starta en skola. Den får namnet Harvard 1639, efter en präst som skänkte pengar och sina böcker. I början utbildade skolan många präster. I dag är det den äldsta högskolan i USA.",
+        "en": "The same year, the colony of Massachusetts Bay in North America votes to start a school. It gets the name Harvard in 1639, after a clergyman who left it money and his books. In the beginning the school trained many ministers. Today it is the oldest institution of higher learning in the United States.",
+        "de": "Im selben Jahr stimmt die Kolonie Massachusetts Bay in Nordamerika dafür, eine Schule zu gründen. Sie bekommt 1639 den Namen Harvard, nach einem Geistlichen, der ihr Geld und seine Bücher vermachte. Am Anfang bildete die Schule viele Pfarrer aus. Heute ist sie die älteste Hochschule der USA.",
+        "es": "Ese mismo año, la colonia de la bahía de Massachusetts, en América del Norte, vota para crear una escuela. En 1639 recibe el nombre de Harvard, por un clérigo que le dejó dinero y sus libros. Al principio la escuela formó a muchos pastores. Hoy es la institución de enseñanza superior más antigua de Estados Unidos.",
+        "fr": "La même année, la colonie de la baie du Massachusetts, en Amérique du Nord, vote la création d’une école. Elle prend le nom de Harvard en 1639, d’après un pasteur qui lui a légué de l’argent et ses livres. Au début, l’école formait beaucoup de pasteurs. C’est aujourd’hui le plus ancien établissement d’enseignement supérieur des États-Unis."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "harvard",
+      "sources": [
+        "wp-harvard"
+      ]
+    },
+    {
+      "id": "halland",
+      "at": 1645,
+      "camera": {
+        "lat": 56.8,
+        "lon": 12.7,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1645–1650: gränser och en glob",
+        "en": "1645–1650: borders and a globe",
+        "de": "1645–1650: Grenzen und ein Globus",
+        "es": "1645–1650: fronteras y un globo",
+        "fr": "1645–1650 : des frontières et un globe"
+      },
+      "title": {
+        "sv": "Halland, 1645",
+        "en": "Halland, 1645",
+        "de": "Halland, 1645",
+        "es": "Halland, 1645",
+        "fr": "Le Halland, 1645"
+      },
+      "text": {
+        "sv": "Under större delen av medeltiden hörde Halland till Danmark. Vid freden i Brömsebro 1645 blir Halland svenskt i 30 år, och vid freden i Roskilde 1658 blir det svenskt för alltid. Så flyttar gränsen mellan Danmark och Sverige.",
+        "en": "For most of the Middle Ages, Halland belonged to Denmark. At the Peace of Brömsebro in 1645 Halland becomes Swedish for 30 years, and at the Peace of Roskilde in 1658 it becomes Swedish for good. This is how the border between Denmark and Sweden moves.",
+        "de": "Den größten Teil des Mittelalters gehörte Halland zu Dänemark. Beim Frieden von Brömsebro 1645 wird Halland für 30 Jahre schwedisch, und beim Frieden von Roskilde 1658 wird es für immer schwedisch. So verschiebt sich die Grenze zwischen Dänemark und Schweden.",
+        "es": "Durante la mayor parte de la Edad Media, Halland perteneció a Dinamarca. Con la paz de Brömsebro de 1645, Halland pasa a ser sueca durante 30 años, y con la paz de Roskilde de 1658 pasa a ser sueca para siempre. Así se mueve la frontera entre Dinamarca y Suecia.",
+        "fr": "Pendant la plus grande partie du Moyen Âge, le Halland appartenait au Danemark. À la paix de Brömsebro en 1645, le Halland devient suédois pour 30 ans, et à la paix de Roskilde en 1658, il devient suédois pour toujours. C’est ainsi que la frontière se déplace entre le Danemark et la Suède."
+      },
+      "question": {
+        "sv": "Halland bytte land. Vad ändrades för människorna där, och vad säger inte källan?",
+        "en": "Halland changed country. What changed for the people there, and what does the source not tell us?",
+        "de": "Halland wechselte das Land. Was änderte sich für die Menschen dort, und was sagt die Quelle nicht?",
+        "es": "Halland cambió de país. ¿Qué cambió para la gente de allí y qué no dice la fuente?",
+        "fr": "Le Halland a changé de pays. Qu’est-ce qui a changé pour les gens qui y vivaient, et que ne dit pas la source ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Källan säger att de lägre domstolarna fanns kvar, men att en svensk domstol blev den högre. Den gamla skånska lagen gällde till 1683, då svensk lag tog över. Kyrkan i Halland flyttades från Lunds stift till Skara stift och sedan till Göteborgs stift. Källan säger inget om hur människorna själva upplevde bytet. För det skulle man behöva andra källor, till exempel brev eller dagböcker från den tiden.",
+          "en": "The source says that the lower courts stayed, but that a Swedish court became the higher one. The old Scanian law applied until 1683, when Swedish law took over. The church in Halland was moved from the diocese of Lund to the diocese of Skara and later to the diocese of Gothenburg. The source says nothing about how the people themselves experienced the change. For that you would need other sources, for example letters or diaries from the time.",
+          "de": "Die Quelle sagt, dass die unteren Gerichte blieben, aber ein schwedisches Gericht das höhere wurde. Das alte Schonische Recht galt bis 1683, dann übernahm schwedisches Recht. Die Kirche in Halland wechselte vom Bistum Lund zum Bistum Skara und später zum Bistum Göteborg. Die Quelle sagt nichts darüber, wie die Menschen selbst den Wechsel erlebten. Dafür bräuchte man andere Quellen, zum Beispiel Briefe oder Tagebücher aus der Zeit.",
+          "es": "La fuente dice que los tribunales inferiores se mantuvieron, pero que un tribunal sueco pasó a ser el superior. La antigua ley de Escania rigió hasta 1683, cuando la sustituyó la ley sueca. La iglesia de Halland pasó de la diócesis de Lund a la de Skara y después a la de Gotemburgo. La fuente no dice nada de cómo vivió la gente el cambio. Para eso harían falta otras fuentes, por ejemplo cartas o diarios de la época.",
+          "fr": "La source dit que les tribunaux inférieurs ont été conservés, mais qu’un tribunal suédois est devenu l’instance supérieure. L’ancienne loi de Scanie s’est appliquée jusqu’en 1683, quand la loi suédoise a pris le relais. L’Église du Halland est passée du diocèse de Lund à celui de Skara, puis à celui de Göteborg. La source ne dit rien de la façon dont les habitants ont vécu ce changement. Pour cela, il faudrait d’autres sources, par exemple des lettres ou des journaux intimes de l’époque."
+        },
+        "sources": [
+          "wp-sv-halland"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "halland-blir-svenskt",
+      "sources": [
+        "wp-sv-halland"
+      ]
+    },
+    {
+      "id": "gottorp",
+      "at": 1650,
+      "camera": {
+        "lat": 54.517,
+        "lon": 9.54,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Gottorp, 1650",
+        "en": "Gottorf, 1650",
+        "de": "Gottorf, 1650",
+        "es": "Gottorf, 1650",
+        "fr": "Gottorf, 1650"
+      },
+      "text": {
+        "sv": "Vid slottet Gottorp, i dagens norra Tyskland, börjar man bygga en jordglob åt hertig Fredrik III. Den är 3,1 meter bred och blir klar 1664. På utsidan finns en karta över jorden, och inuti kan 10–12 personer sitta runt ett bord. Globen gavs senare bort till Ryssland och finns i dag i Sankt Petersburg.",
+        "en": "At Gottorf Castle, in what is now northern Germany, work begins on a globe for Duke Frederick III. It is 3.1 metres across and is finished in 1664. On the outside there is a map of the Earth, and inside 10–12 people can sit around a table. The globe was later given to Russia and is today in Saint Petersburg.",
+        "de": "Am Schloss Gottorf im heutigen Norddeutschland beginnt der Bau eines Globus für Herzog Friedrich III. Er hat einen Durchmesser von 3,1 Metern und ist 1664 fertig. Außen ist eine Karte der Erde, und innen können 10–12 Personen um einen Tisch sitzen. Der Globus wurde später an Russland verschenkt und steht heute in Sankt Petersburg.",
+        "es": "En el castillo de Gottorf, en el actual norte de Alemania, empieza la construcción de un globo terráqueo para el duque Federico III. Mide 3,1 metros de diámetro y se termina en 1664. Por fuera tiene un mapa de la Tierra, y dentro pueden sentarse entre 10 y 12 personas alrededor de una mesa. Más tarde el globo se regaló a Rusia y hoy está en San Petersburgo.",
+        "fr": "Au château de Gottorf, dans l’actuel nord de l’Allemagne, on commence à construire un globe terrestre pour le duc Frédéric III. Il mesure 3,1 mètres de diamètre et sera achevé en 1664. À l’extérieur se trouve une carte de la Terre, et à l’intérieur 10 à 12 personnes peuvent s’asseoir autour d’une table. Le globe fut plus tard offert à la Russie et se trouve aujourd’hui à Saint-Pétersbourg."
+      },
+      "question": {
+        "sv": "Vad kunde man se när man satt inne i globen?",
+        "en": "What could you see when you sat inside the globe?",
+        "de": "Was konnte man sehen, wenn man im Globus saß?",
+        "es": "¿Qué se podía ver sentado dentro del globo?",
+        "fr": "Que pouvait-on voir quand on était assis à l’intérieur du globe ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Insidan var målad som stjärnhimlen, med över 1 000 förgyllda stjärnor av mässing och färgglada stjärnbilder. Vattenkraft vred globen ett varv på 24 timmar, så att stjärnorna gick runt jorden, och man kunde också snurra den för hand. Den ses som en föregångare till dagens planetarium.",
+          "en": "The inside was painted as the starry sky, with over 1,000 gilded brass stars and colourful constellations. Water power turned the globe once every 24 hours, so that the stars circled around the Earth, and you could also turn it by hand. It is seen as a forerunner of today’s planetarium.",
+          "de": "Innen war er als Sternenhimmel bemalt, mit über 1000 vergoldeten Messingsternen und bunten Sternbildern. Wasserkraft drehte den Globus einmal in 24 Stunden, sodass die Sterne um die Erde kreisten, und man konnte ihn auch von Hand drehen. Er gilt als Vorläufer des heutigen Planetariums.",
+          "es": "El interior estaba pintado como el cielo estrellado, con más de 1000 estrellas de latón dorado y constelaciones de colores. La fuerza del agua hacía girar el globo una vez cada 24 horas, de modo que las estrellas daban la vuelta a la Tierra, y también se podía girar a mano. Se considera un precursor del planetario actual.",
+          "fr": "L’intérieur était peint comme un ciel étoilé, avec plus de 1 000 étoiles en laiton doré et des constellations colorées. La force de l’eau faisait tourner le globe d’un tour en 24 heures, si bien que les étoiles tournaient autour de la Terre, et on pouvait aussi le faire tourner à la main. On le considère comme un ancêtre du planétarium actuel."
+        },
+        "sources": [
+          "wp-globe-of-gottorf"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "gottorpglobens-bygge-1650",
+      "sources": [
+        "wp-globe-of-gottorf"
+      ]
+    }
+  ]
+}

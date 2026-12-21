@@ -49,7 +49,17 @@ Alla ikoner i `img/icons/` publiceras, eftersom namnen kommer ur data och JS. I 
 
 ### Säkerhetsheaders
 
-`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen och Cloudflare Turnstile när förslagsformuläret används (three.js och typsnitten ligger på egen domän sedan #4239; jsDelivr och Google Fonts togs bort ur CSP:n då). `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder.
+`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen och Cloudflare Turnstile när förslagsformuläret används (three.js och typsnitten ligger på egen domän sedan #4239; jsDelivr och Google Fonts togs bort ur CSP:n då). `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder. `Strict-Transport-Security: max-age=604800` (en vecka, utan `includeSubDomains` och utan `preload`, #4243) gör att webbläsaren bara använder HTTPS mot domänen. HSTS är svårt att ångra, så tiden är kort till en början; höj `max-age` till ett år (`31536000`) när allt fungerat en tid. `Referrer-Policy: same-origin` skickar ingen hänvisare till andra webbplatser.
+
+**Network Error Logging (NEL), görs av DasKrokodil i Cloudflare (#4243):** stäng av funktionen i domänens inställningar. Gör så här:
+
+```
+1. Logga in på Cloudflare och välj zonen historiagloben.se
+2. Gå till Speed > Optimization (kan heta Network > Network Error Logging)
+3. Sätt Network Error Logging till Off
+4. Kontrollera efteråt att svaret saknar rubrikerna NEL och Report-To
+```
+
 
 Regeln är skarp: webbläsaren blockerar allt som inte står i den och skriver felet i konsolen. Det gäller också skript som Cloudflare lägger in i sidan, till exempel Cloudflare Web Analytics (`static.cloudflareinsights.com`). Den ska vara avstängd i Cloudflares inställningar, eftersom sidan inte har något statistikskript (beslutet ovan, #466). Inställningen finns på domännivå, inte i Pages-projektets Settings: välj domänen `historiagloben.se` → Analytics & Logs → Web Analytics och stäng av eller ta bort sajten. Står den på igen (2026-11-09 föll rökprovet efter release på `static.cloudflareinsights.com/beacon.min.js` i kontrollen "inga fel i konsolen") är det samma ställe. Kontrollera konsolen på development efter varje ändring som lägger till en resurs eller ändrar formuläret, och på produktionen efter varje release. Ett CSP-fel betyder att något blockeras för besökaren. En ny extern källa kräver ett beslut (CLAUDE.md, arkitektur punkt 6) och läggs till i regeln i samma pull request. Turnstile (`challenges.cloudflare.com`) är tillåtet för förslagsformuläret.
 

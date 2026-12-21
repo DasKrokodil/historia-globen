@@ -19,6 +19,8 @@
 //             överst och ensam, så den stänger också sidopanelen och platskortet (Hjälp hamnade förut under Samtidigt-panelen). Ett
 //             platskort står kvar när dialogen öppnades inifrån kortet (Hjälpens ordförklaringar, #2471): close får då dialogens id
 //   uppdrag   Samtidighetsjakten (#1323): ett kort som inte stänger något annat, men som Escape stänger centralt
+//   bekraftelse  en fråga inne i en dialog som måste besvaras eller avbrytas (#4244, Glöm mina inställningar): Escape avbryter den först och lämnar
+//             dialogen öppen. Den stänger inget annat, men stängs av varje dialog och meny som öppnas
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
 // CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna, sidopanelen och korten (#3522),
@@ -26,19 +28,20 @@
 // en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
 // stänger de andra dialogerna, menyerna, popoverna, sidopanelen och korten (#3495, #3518, #3522).
 export const CLOSES = {
-  meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked'],
+  meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked', 'bekraftelse'],
   sidopanel: ['meny', 'kort', 'besked'],
   kort: ['sidopanel', 'besked'],
   popover: ['popover', 'meny', 'besked'],
-  dialog: ['dialog', 'meny', 'popover', 'sidopanel', 'kort', 'besked'],
+  dialog: ['dialog', 'meny', 'popover', 'sidopanel', 'kort', 'besked', 'bekraftelse'],
   uppdrag: ['besked'],
   besked: [],
+  bekraftelse: [],
 };
 
 // Escape stänger det översta öppna i den första gruppen som har något öppet (#1323). Menyerna är anmälda med `central: true` och
 // stängs här (#3495: förut hade Lager, Sök och följ, Meny, Mer och Språk egna lyssnare). Sidopanelen och platskortet har kvar sin
 // lyssnare i panel.js och är inte med.
-const ESCAPE_ORDER = ['dialog', 'popover', 'uppdrag', 'besked', 'meny'];
+const ESCAPE_ORDER = ['bekraftelse', 'dialog', 'popover', 'uppdrag', 'besked', 'meny'];
 
 export function createSurfaces(closes = CLOSES) {
   const members = new Map(); // id -> { group, close, isOpen, opener, central, openedAt }
@@ -48,6 +51,8 @@ export function createSurfaces(closes = CLOSES) {
     onDialogOpen: null,
     /** Fylls i av main.js: anropas när en meny öppnas (#3564: spelningen pausas medan en plats följs, så att den inte går vidare bakom menyn). */
     onMenuOpen: null,
+    /** Fylls i av main.js: anropas med ytans id och grupp när någon yta öppnas (#4203: Visste du?-arket i mobil fälls ner till handtaget). */
+    onSurfaceOpen: null,
     /**
      * Anmäl en yta: `close(refocus)` stänger den och måste tåla att anropas när ytan redan är stängd. En ny dialog som
      * öppnas anropar close(false) på de andra, Escape close(true). Valfritt (#1323): `isOpen()` säger om ytan är öppen, `opener` är knappen som fokus går tillbaka till vid Escape (element eller
@@ -65,6 +70,7 @@ export function createSurfaces(closes = CLOSES) {
       for (const [other, m] of members) if (other !== id && closes[self.group].includes(m.group) && m.isOpen?.() !== false) m.close(false, id);
       if (self.group === 'dialog') this.onDialogOpen?.(id);
       if (self.group === 'meny') this.onMenuOpen?.(id);
+      this.onSurfaceOpen?.(id, self.group);
     },
     /**
      * Anmäl en yta som visas och döljs med attributet `hidden` på `el`, och låt registret märka att den öppnas utan att ytans egen

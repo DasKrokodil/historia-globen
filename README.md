@@ -132,6 +132,7 @@ js/ui/qr-sheet.js     QR-kod och länk i lektionsläget: dialogen som visar kode
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
 js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta öppnar ett ark med före-kolumn, riket och efter-kolumn (#3782)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
+js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
 js/search-index.js    sökningens index och matchning (#570)
