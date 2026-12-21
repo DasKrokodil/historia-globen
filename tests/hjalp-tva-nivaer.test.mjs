@@ -15,7 +15,7 @@ const dicts = Object.fromEntries(LANGS.map(l => [l, json(`data/ui/${l}.json`)]))
 const html = read('index.html');
 const css = read('css/style.css');
 const helpHtml = html.slice(html.indexOf('<aside id="help"'), html.indexOf('</aside>', html.indexOf('<aside id="help"')));
-const menuHtml = html.slice(html.indexOf('<div id="extra-menu"'), html.indexOf('<aside id="help"'));
+const menuHtml = html.slice(html.indexOf('<div id="more-menu"'), html.indexOf('<aside id="help"'));
 
 // Tangentbordsord per språk. Texter som visas på pekskärm får inte innehålla något av dem.
 const KEYBOARD = {
@@ -75,7 +75,7 @@ for (const l of LANGS) test(`${l}: texterna som visas på pekskärm nämner inga
 });
 
 test('franskan har hårt blanksteg före kolon i de nya texterna', () => {
-  for (const k of ['help.s4k', 'help.s4t', 'help.m5', 'help.moreTimeline', 'more.help', 'more.learn', 'more.project']) {
+  for (const k of ['help.s4k', 'help.s4t', 'help.m5', 'help.moreTimeline', 'restart.ask']) {
     assert.doesNotMatch(dicts.fr[k], /\S :/, `fr: ${k} har ett vanligt blanksteg före kolon`);
   }
   assert.match(dicts.fr['help.s4k'], /clavier :/);
@@ -91,33 +91,37 @@ test('artigt tilltal i de nya hjälptexterna: Sie, usted och vous (inte du, tú 
   assert.match(dicts.fr['help.s4k'], /\bdéplacez\b/);
 });
 
-test('Mer-menyn: Börja om från början överst och avskild, sedan Hjälp och guide (#4182)', () => {
-  const order = [...menuHtml.matchAll(/<(span|button|a) id="(btn-[a-z]+)"|<span class="extra-label"[^>]*data-i18n="([^"]+)"|<span class="extra-sep"/g)]
-    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'sep'));
+test('Menyn: fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om, avskilt och med en fråga (#4261, L-05)', () => {
+  const order = [...menuHtml.matchAll(/<(button|a) id="(btn-[a-z]+)"|<span id="mg-[a-z]+-l" class="menu-label"[^>]*data-i18n="([^"]+)"|<div class="menu-end"/g)]
+    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'end'));
   assert.deepEqual(order, [
-    'btn-restart', 'sep',
-    'label:more.help', 'btn-help', 'btn-intro',
-    'label:more.school', 'btn-teacher',
-    'label:more.learn', 'btn-sources', 'btn-about', 'btn-quote',
-    'label:more.customize', 'btn-settings',
-    'label:more.project', 'btn-share', 'btn-feedback', 'btn-support',
+    'label:menu.map', 'btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare',
+    'label:menu.show', 'btn-layers', 'btn-themes', 'btn-focus',
+    'label:top.help', 'btn-help', 'btn-intro', 'btn-teacher',
+    'label:menu.about', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy', 'btn-quote',
+    'label:menu.share', 'btn-share', 'btn-feedback', 'btn-support',
+    'end', 'btn-restart',
   ]);
-  // Börja om från början (#4182, hette Återställ vyn #3501): samma id och samma nycklar för namn och förklaring
+  // Börja om från början (#4182, hette Återställ vyn #3501): samma id och samma nycklar för namn och förklaring; sist i menyn med en fråga (L-05)
   assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Börja om från början<\/button>/);
-  assert.match(css, /\.extra-sep \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen under Börja om från början syns');
+  assert.match(menuHtml, /<button id="restart-yes"[^>]*data-i18n="restart\.yes"/);
+  assert.match(css, /\.menu-end \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen över Börja om från början syns');
+  assert.ok(!/id="btn-more"|id="extra-menu"/.test(html), 'Mer är borta: en meny på alla skärmar');
 });
 
-test('gruppnamnen i Mer finns på alla fem språk och skiljer sig från knapparna', () => {
+test('gruppnamnen i Meny finns på alla fem språk och skiljer sig från varandra', () => {
   for (const l of LANGS) {
     const d = dicts[l];
-    const names = ['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => d[k]);
+    const names = ['menu.map', 'menu.show', 'top.help', 'menu.about', 'menu.share'].map(k => d[k]);
     assert.equal(new Set(names).size, names.length, `${l}: gruppnamnen är unika`);
-    for (const n of names) assert.ok(n?.length > 3, `${l}: gruppnamn saknas`);
-    assert.notEqual(d['more.help'], d['top.help'], `${l}: gruppen Hjälp och guide ska inte heta som knappen Hjälp`);
-    assert.notEqual(d['more.project'], d['top.help'], `${l}: Dela och bidra ska inte låta som Hjälp`);
+    for (const n of names) assert.ok(n?.length >= 2, `${l}: gruppnamn saknas`);
+    for (const k of ['restart.ask', 'restart.yes', 'restart.no']) assert.ok(d[k]?.trim(), `${l}: ${k} saknas`);
   }
-  assert.deepEqual(['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => dicts.sv[k]),
-    ['Hjälp och guide', 'För skolan', 'Läs mer', 'Anpassa', 'Dela och bidra']);
+  assert.deepEqual(['menu.map', 'menu.show', 'top.help', 'menu.about', 'menu.share'].map(k => dicts.sv[k]), ['Karta', 'Visa', 'Hjälp', 'Om', 'Dela']);
+  // Namnen från granskningen 2026-12-21 (L-02, L-03): Gammal karta i stället för Upptäcktsresor som kartstil, Sök i stället för Sök och följ
+  assert.equal(dicts.sv['top.discovery'], 'Gammal karta');
+  assert.equal(dicts.sv['top.focus'], 'Sök');
+  assert.equal(dicts.sv['top.compare'], 'Jämför två tider');
 });
 
 test('Hjälpen har hopfällda avsnitt om Samtidigt och Lager (#4207, ID-03), på alla fem språk, och de nämner knapparnas riktiga namn', () => {

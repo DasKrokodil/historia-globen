@@ -124,18 +124,16 @@ test('Kom igång, Hjälp och Sök och följ nämner knappen Teman på alla fem s
   assert.ok(read('index.html').includes(`>${dicts.sv['help.s3t']}</span>`), 'reservtexten i index.html är samma som sv.json');
 });
 
-test('knappen Teman står först under Utforska bland knapparna som blir kvar i mobilens Meny, och menyn följer stängregistret', () => {
+test('knappen Teman står mellan Lager och Sök i gruppen Visa i Meny, och menyn följer stängregistret (#4261)', () => {
   const html = read('index.html');
-  const group = html.slice(html.indexOf('id="ag-explore"'), html.indexOf('<div class="extra-wrap">'));
+  const group = html.slice(html.indexOf('id="mg-show-body"'), html.indexOf('id="mg-help-l"'));
   const ids = [...group.matchAll(/<button id="([^"]+)"/g)].map(m => m[1]);
-  // Samtidigt och Händelser flyttas ut ur gruppen i smal skärm (js/ui/viewmenu.js), så Teman blir först kvar
-  // Händelser (#4202) står bredvid Samtidigt och följer med det ut ur gruppen
-  assert.deepEqual(ids.slice(0, 4), ['btn-panel', 'btn-events', 'btn-themes', 'btn-focus']);
+  assert.deepEqual(ids, ['btn-layers', 'btn-themes', 'btn-focus']);
   assert.match(html, /id="theme-menu"[^>]*class="[^"]*layer-menu/);
   // Lägenas Escape (Platt vy, Fokus, regionvyn) ser menyn genom registret (surfaces.anyOpen(), #3495 ersatte listan OVERLAY_IDS): den måste ha isOpen
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'[^\n]*isOpen: \(\) => focusCtl\.themeMenu\.isOpen/);
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'/);
-  assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök och följ');
+  assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök');
 });
 
 test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
