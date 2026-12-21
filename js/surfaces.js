@@ -23,7 +23,9 @@
 //             dialogen öppen. Den stänger inget annat, men stängs av varje dialog och meny som öppnas
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
-//   lasning   Visste du?-kortet (#4354): en läsruta som inte stänger något via CLOSES; antalet rutor som är öppna samtidigt styrs av RUTREGEL nedan
+//   lasning   Visste du?-kortet (#4354): en läsruta som inte stänger något via CLOSES; antalet rutor som är öppna samtidigt styrs av RUTREGEL nedan.
+//             Den räknas i RUTREGEL men syns inte i list() och anyOpen() utan grupp: kortet stängs inte av Escape (uttalat undantag) och ska inte
+//             ta Escape från lägena (Platt vy, Fokus, regionvyn)
 //
 // Rutor som är öppna samtidigt (#4354, beslut 2026-12-21, fråga 1): rutorna delas i läsrutor (Samtidigt-panelen, platskortet, händelsekortet och
 // Visste du?), val (menyerna och årshoppet) och dialoger. Hur många som får vara öppna samtidigt beror på skärmen och står här, inte i varje
@@ -174,12 +176,12 @@ export function createSurfaces(closes = CLOSES) {
      * tar Escape före lägena utan att någon lista behöver ändras.
      */
     anyOpen(group = null) {
-      for (const m of members.values()) if ((group == null || m.group === group) && m.isOpen?.()) return true;
+      for (const m of members.values()) if ((group == null ? m.group !== 'lasning' : m.group === group) && m.isOpen?.()) return true;
       return false;
     },
     /** Ytorna som är anmälda (#3495): id, grupp och om de är öppna. För provet "stängregler" och felsökning. */
     list() {
-      return [...members].map(([id, m]) => ({ id, group: m.group, open: m.isOpen ? !!m.isOpen() : null, central: m.central }));
+      return [...members].filter(([, m]) => m.group !== 'lasning').map(([id, m]) => ({ id, group: m.group, open: m.isOpen ? !!m.isOpen() : null, central: m.central }));
     },
     /** Fylls i av main.js (#4354): ger skärmklassen för RUTREGEL (skarmklass()). Utan den, eller med null, gäller ingen gräns (proven av registret). */
     screen: null,
