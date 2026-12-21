@@ -7,6 +7,7 @@
 //   NODE_PATH=<Playwrights node_modules> [THREE_LOCAL=<three.module.js>] node tests/paneler-ovanfor-tidsreglaget-3418.webblasare.mjs 8001
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import { oppnaMenyval } from './meny-hjalp.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const base = `http://localhost:${Number(process.argv[2] || 8001)}/`;
@@ -56,9 +57,7 @@ for (const [namn, profil] of Object.entries(PROFILER)) {
     try {
       const fel = [];
       for (const [titel, knapp, panel] of PANELER) {
-        if (!(await page.locator(knapp).first().isVisible())) {
-          for (const via of ['#btn-more', '#more-toggle']) if (await page.locator(via).first().isVisible()) { await page.click(via); break; }
-        }
+        await oppnaMenyval(page, knapp);
         if (!(await page.locator(knapp).first().isVisible())) { fel.push(`${titel}: knappen nås inte`); continue; }
         await page.click(knapp);
         await page.waitForSelector(panel, { state: 'visible', timeout: 15000 });

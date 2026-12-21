@@ -41,7 +41,7 @@ import { FlatMap } from './ui/flatmap.js';
 import { downloadPoster, baseMapNoteText } from './ui/poster.js';
 import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
-import { ViewMenu, ExtraMenu } from './ui/viewmenu.js';
+import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
 import { LayerRegistry } from './layers/registry.js';
@@ -217,8 +217,7 @@ async function start() {
   }, { funfacts: [...data.funfacts, ...warCards(data.events), ...perspectiveCards(data.perspektiv, data.byId)], byId: data.byId, srcById: data.srcById, styles: data.styles, surprise: $('ff-surprise') });
   // Smal skärm (#361): faktarutan som ark nedifrån med tre lägen, och mobilmenyn (#530): Samtidigt och Meny i raden överst
   const detailSheet = new Sheet($('detail'));
-  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), keep: $('samtidigt-split'), label: t(views?.menu?.label) });
-  const extraMenu = new ExtraMenu({ toggle: $('btn-more'), menu: $('extra-menu') });
+  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), label: t(views?.menu?.label) });
   const sources = new SourcesDialog({ root: $('sources-dialog'), body: $('sources-body'), close: $('sources-close'), openBtn: $('btn-sources') }, data);
 
   const timeline = new Timeline({
@@ -835,13 +834,11 @@ async function start() {
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
   surfaces.register('themes', 'meny', () => focusCtl.themeMenu.close(false), { isOpen: () => focusCtl.themeMenu.isOpen, opener: $('btn-themes'), central: true }); // Teman (#3465)
-  // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
+  // Meny (en meny på alla skärmar sedan #4261; förut Meny i mobilen och Mer i datorn) stängs när en annan meny öppnas, till exempel språklistan (#1167)
   menu('viewmenu', () => viewMenu.isOpen, () => viewMenu.set(false), 'more-toggle');
-  menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
   panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
-  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny och Mer anmäler sig som öppnade (#3533): de stänger Hoppa till år och andra menyer också med tangentbord
-  extraMenu.onOpen = () => surfaces.opened('extra');
+  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny anmäler sig som öppnad (#3533): den stänger Hoppa till år och andra menyer också med tangentbord
   // Under en tur väntar Samtidigt (#1865): knappen är inaktiv så länge klassen touring står på sidan (turen, lektionen och slutkortet)
   const syncPanelWait = () => panel.setWaiting($('app').classList.contains('touring'));
   new MutationObserver(syncPanelWait).observe($('app'), { attributes: true, attributeFilter: ['class'] });
@@ -959,9 +956,9 @@ async function start() {
   // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
   $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
   $('about-sources').addEventListener('click', () => { aboutCard.close(true); sources.open(); });
-  // Om dina uppgifter (#4240): integritetssidan har inget eget menyval. Den öppnas från Om projektet och från förslagsformuläret (som stängs
-  // utan att det skrivna försvinner) och läggs under menyknapparna som Om projektet. Länken till IMY går till myndighetens sida på valt språk.
-  const privacyCard = new Help({ root: $('privacy'), anchor: $('btn-about'), close: $('privacy-close') });
+  // Om dina uppgifter (#4240, menyval under Om sedan #4261): integritetssidan öppnas från menyn, från Om projektet och från förslagsformuläret (som stängs
+  // utan att det skrivna försvinner) och läggs under menyknapparna. Länken till IMY går till myndighetens sida på valt språk.
+  const privacyCard = new Help({ root: $('privacy'), button: $('btn-privacy'), anchor: $('btn-about'), close: $('privacy-close') });
   $('privacy-imy').href = ui('privacy.complain.url');
   $('about-privacy').addEventListener('click', () => { aboutCard.close(false); privacyCard.open(true, $('btn-about')); });
   $('fb-privacy-open').addEventListener('click', () => { const back = feedback.opener; feedback.close(); privacyCard.open(true, back?.isConnected ? back : $('btn-about')); });
@@ -1007,7 +1004,7 @@ async function start() {
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),
-    fallbackFocus: () => $('btn-more'),
+    fallbackFocus: () => $('more-toggle'),
   });
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
@@ -1043,7 +1040,7 @@ async function start() {
     eventMeta: $('quiz-event-meta'), question: $('quiz-question'), options: $('quiz-options'), result: $('quiz-result'),
     verdict: $('quiz-verdict'), funfact: $('quiz-funfact'), sources: $('quiz-sources'), next: $('quiz-next'),
     title: $('quiz-title'), origin: $('quiz-origin'),
-  }, data, { fallbackFocus: () => $('btn-more') });
+  }, data, { fallbackFocus: () => $('more-toggle') });
 
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.
   const refreshDetail = () => { if (panel.selectedId && !$('detail').hidden) panel.showDetail(data.byId[panel.selectedId]); };
@@ -1051,7 +1048,7 @@ async function start() {
     root: $('hunt'), title: $('hunt-title'), task: $('hunt-task'), years: $('hunt-years'), progress: $('hunt-progress'),
     list: $('hunt-list'), message: $('hunt-message'), done: $('hunt-done'), reflection: $('hunt-reflection'),
     sources: $('hunt-sources'), closeBtn: $('hunt-close'), endBtn: $('hunt-end'),
-  }, await loadMissions(), { timeline, byId: data.byId, srcById: data.srcById, onChange: refreshDetail, fallbackFocus: () => $('btn-more'), store, get lesson() { return app.lesson; }, get tour() { return app.tour; } });
+  }, await loadMissions(), { timeline, byId: data.byId, srcById: data.srcById, onChange: refreshDetail, fallbackFocus: () => $('more-toggle'), store, get lesson() { return app.lesson; }, get tour() { return app.tour; } });
   app.hunt = hunt;
   panel.huntFor = e => hunt.buttonFor(e);
   panel.onHunt = e => hunt.add(e);

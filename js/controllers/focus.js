@@ -299,7 +299,7 @@ export function createFocus(app) {
     e.preventDefault();
     leaveFocus();
     // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
-    ['btn-focus', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
+    ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   }, { capture: true });
 
   // Fokusmenyn listar posternas grupper. Resorna, religionerna, temana och platserna hämtas när menyn öppnas.
@@ -339,7 +339,7 @@ export function createFocus(app) {
   focusMenu.onPick = async key => {
     app.detailFocus?.pickFromMenu(true);
     // Menyns knapp är den synliga (i smal skärm Meny), så att raden om flytten hör till den (#3467)
-    const button = ['btn-focus', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length) ?? $('btn-focus');
+    const button = ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length) ?? $('btn-focus');
     try { return await startFocus(key, { announce: button }); } finally { app.detailFocus?.pickFromMenu(false); }
   };
   // Knappen Teman (#3465, del av #3460): samma teman som fliken Teman i Sök och följ, som en egen kortlista. Ett val startar temat med startFocus,
@@ -355,7 +355,7 @@ export function createFocus(app) {
   };
   themeMenu.onPick = async key => {
     app.detailFocus?.pickFromMenu(true, 'btn-themes');
-    const button = ['btn-themes', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length) ?? $('btn-themes');
+    const button = ['btn-themes', 'more-toggle'].map($).find(el => el?.getClientRects().length) ?? $('btn-themes');
     try { return await startFocus(key, { announce: button }); } finally { app.detailFocus?.pickFromMenu(false); }
   };
   focusMenu.onRetryPlaces = async () => {

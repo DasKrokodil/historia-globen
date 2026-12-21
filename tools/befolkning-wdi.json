@@ -1,0 +1,1003 @@
+{
+ "note": "Underlag för tools/tackning.py --per-invanare (#4309). Läses inte av appen. Skrivs av python3 tools/tackning.py --hamta-befolkning; redigera inte för hand.",
+ "source": {
+  "title": "World Bank, World Development Indicators: Population, total (SP.POP.TOTL)",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=400",
+  "license": "CC BY-4.0",
+  "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "lastUpdated": "2026-12-16",
+  "fetched": "2026-12-21"
+ },
+ "mapping": {
+  "title": "Natural Earth 5.1.2, Admin 0 Countries 1:50m (ISO_N3 → ISO_A3)",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson",
+  "license": "public domain"
+ },
+ "countries": {
+  "afghanistan": {
+   "iso3": "AFG",
+   "population": 43844111,
+   "year": 2025
+  },
+  "albanien": {
+   "iso3": "ALB",
+   "population": 2349622,
+   "year": 2025
+  },
+  "algeriet": {
+   "iso3": "DZA",
+   "population": 47435312,
+   "year": 2025
+  },
+  "andorra": {
+   "iso3": "AND",
+   "population": 82904,
+   "year": 2025
+  },
+  "angola": {
+   "iso3": "AGO",
+   "population": 39040039,
+   "year": 2025
+  },
+  "antigua-och-barbuda": {
+   "iso3": "ATG",
+   "population": 94209,
+   "year": 2025
+  },
+  "aotearoa": {
+   "iso3": "NZL",
+   "population": 5324700,
+   "year": 2025
+  },
+  "argentina": {
+   "iso3": "ARG",
+   "population": 45851378,
+   "year": 2025
+  },
+  "armenien": {
+   "iso3": "ARM",
+   "population": 3086600,
+   "year": 2025
+  },
+  "australien": {
+   "iso3": "AUS",
+   "population": 27611026,
+   "year": 2025
+  },
+  "azerbajdzjan": {
+   "iso3": "AZE",
+   "population": 10243620,
+   "year": 2025
+  },
+  "bahamas": {
+   "iso3": "BHS",
+   "population": 403033,
+   "year": 2025
+  },
+  "bahrain": {
+   "iso3": "BHR",
+   "population": 1603260,
+   "year": 2025
+  },
+  "bangladesh": {
+   "iso3": "BGD",
+   "population": 175686899,
+   "year": 2025
+  },
+  "barbados": {
+   "iso3": "BRB",
+   "population": 282623,
+   "year": 2025
+  },
+  "belarus": {
+   "iso3": "BLR",
+   "population": 9082690,
+   "year": 2025
+  },
+  "belgien": {
+   "iso3": "BEL",
+   "population": 11919402,
+   "year": 2025
+  },
+  "belize": {
+   "iso3": "BLZ",
+   "population": 422924,
+   "year": 2025
+  },
+  "benin": {
+   "iso3": "BEN",
+   "population": 14814460,
+   "year": 2025
+  },
+  "bhutan": {
+   "iso3": "BTN",
+   "population": 796682,
+   "year": 2025
+  },
+  "bolivia": {
+   "iso3": "BOL",
+   "population": 12581843,
+   "year": 2025
+  },
+  "bosnien-och-hercegovina": {
+   "iso3": "BIH",
+   "population": 3140095,
+   "year": 2025
+  },
+  "botswana": {
+   "iso3": "BWA",
+   "population": 2562122,
+   "year": 2025
+  },
+  "brasilien": {
+   "iso3": "BRA",
+   "population": 212812405,
+   "year": 2025
+  },
+  "brunei": {
+   "iso3": "BRN",
+   "population": 466330,
+   "year": 2025
+  },
+  "bulgarien": {
+   "iso3": "BGR",
+   "population": 6430284,
+   "year": 2025
+  },
+  "burkina-faso": {
+   "iso3": "BFA",
+   "population": 24074580,
+   "year": 2025
+  },
+  "burundi": {
+   "iso3": "BDI",
+   "population": 14390003,
+   "year": 2025
+  },
+  "centralafrikanska-republiken": {
+   "iso3": "CAF",
+   "population": 5513282,
+   "year": 2025
+  },
+  "chile": {
+   "iso3": "CHL",
+   "population": 19859921,
+   "year": 2025
+  },
+  "colombia": {
+   "iso3": "COL",
+   "population": 53425635,
+   "year": 2025
+  },
+  "costa-rica": {
+   "iso3": "CRI",
+   "population": 5152950,
+   "year": 2025
+  },
+  "cypern": {
+   "iso3": "CYP",
+   "population": 1370754,
+   "year": 2025
+  },
+  "danmark": {
+   "iso3": "DNK",
+   "population": 6009169,
+   "year": 2025
+  },
+  "djibouti": {
+   "iso3": "DJI",
+   "population": 1184076,
+   "year": 2025
+  },
+  "dominica": {
+   "iso3": "DMA",
+   "population": 65871,
+   "year": 2025
+  },
+  "dominikanska-republiken": {
+   "iso3": "DOM",
+   "population": 11520487,
+   "year": 2025
+  },
+  "ecuador": {
+   "iso3": "ECU",
+   "population": 18289896,
+   "year": 2025
+  },
+  "egypten": {
+   "iso3": "EGY",
+   "population": 118365995,
+   "year": 2025
+  },
+  "ekvatorialguinea": {
+   "iso3": "GNQ",
+   "population": 1938431,
+   "year": 2025
+  },
+  "el-salvador": {
+   "iso3": "SLV",
+   "population": 6365503,
+   "year": 2025
+  },
+  "elfenbenskusten": {
+   "iso3": "CIV",
+   "population": 32711547,
+   "year": 2025
+  },
+  "eritrea": {
+   "iso3": "ERI",
+   "population": 3607003,
+   "year": 2025
+  },
+  "estland": {
+   "iso3": "EST",
+   "population": 1365370,
+   "year": 2025
+  },
+  "etiopien": {
+   "iso3": "ETH",
+   "population": 135472051,
+   "year": 2025
+  },
+  "fiji": {
+   "iso3": "FJI",
+   "population": 933154,
+   "year": 2025
+  },
+  "filippinerna": {
+   "iso3": "PHL",
+   "population": 116786962,
+   "year": 2025
+  },
+  "finland": {
+   "iso3": "FIN",
+   "population": 5644426,
+   "year": 2025
+  },
+  "forenade-arabemiraten": {
+   "iso3": "ARE",
+   "population": 11513149,
+   "year": 2025
+  },
+  "frankrike": {
+   "iso3": "FRA",
+   "population": 68997455,
+   "year": 2025
+  },
+  "gabon": {
+   "iso3": "GAB",
+   "population": 2593130,
+   "year": 2025
+  },
+  "gambia": {
+   "iso3": "GMB",
+   "population": 2822093,
+   "year": 2025
+  },
+  "georgien": {
+   "iso3": "GEO",
+   "population": 3935766,
+   "year": 2025
+  },
+  "ghana": {
+   "iso3": "GHA",
+   "population": 35064272,
+   "year": 2025
+  },
+  "grekland": {
+   "iso3": "GRC",
+   "population": 10369461,
+   "year": 2025
+  },
+  "grenada": {
+   "iso3": "GRD",
+   "population": 117303,
+   "year": 2025
+  },
+  "guatemala": {
+   "iso3": "GTM",
+   "population": 18687881,
+   "year": 2025
+  },
+  "guinea": {
+   "iso3": "GIN",
+   "population": 15099727,
+   "year": 2025
+  },
+  "guinea-bissau": {
+   "iso3": "GNB",
+   "population": 2249515,
+   "year": 2025
+  },
+  "guyana": {
+   "iso3": "GUY",
+   "population": 835986,
+   "year": 2025
+  },
+  "haiti": {
+   "iso3": "HTI",
+   "population": 11906095,
+   "year": 2025
+  },
+  "honduras": {
+   "iso3": "HND",
+   "population": 11005850,
+   "year": 2025
+  },
+  "indien": {
+   "iso3": "IND",
+   "population": 1463865525,
+   "year": 2025
+  },
+  "indonesien": {
+   "iso3": "IDN",
+   "population": 285721236,
+   "year": 2025
+  },
+  "irak": {
+   "iso3": "IRQ",
+   "population": 47020774,
+   "year": 2025
+  },
+  "iran": {
+   "iso3": "IRN",
+   "population": 92417681,
+   "year": 2025
+  },
+  "irland": {
+   "iso3": "IRL",
+   "population": 5475422,
+   "year": 2025
+  },
+  "island": {
+   "iso3": "ISL",
+   "population": 391884,
+   "year": 2025
+  },
+  "israel": {
+   "iso3": "ISR",
+   "population": 10122800,
+   "year": 2025
+  },
+  "italien": {
+   "iso3": "ITA",
+   "population": 58943146,
+   "year": 2025
+  },
+  "jamaica": {
+   "iso3": "JAM",
+   "population": 2837077,
+   "year": 2025
+  },
+  "japan": {
+   "iso3": "JPN",
+   "population": 123366734,
+   "year": 2025
+  },
+  "jemen": {
+   "iso3": "YEM",
+   "population": 41773878,
+   "year": 2025
+  },
+  "jordanien": {
+   "iso3": "JOR",
+   "population": 11520684,
+   "year": 2025
+  },
+  "kambodja": {
+   "iso3": "KHM",
+   "population": 17847982,
+   "year": 2025
+  },
+  "kamerun": {
+   "iso3": "CMR",
+   "population": 29879337,
+   "year": 2025
+  },
+  "kanada": {
+   "iso3": "CAN",
+   "population": 41651653,
+   "year": 2025
+  },
+  "kap-verde": {
+   "iso3": "CPV",
+   "population": 527326,
+   "year": 2025
+  },
+  "kazakstan": {
+   "iso3": "KAZ",
+   "population": 20843754,
+   "year": 2025
+  },
+  "kenya": {
+   "iso3": "KEN",
+   "population": 57532493,
+   "year": 2025
+  },
+  "kina": {
+   "iso3": "CHN",
+   "population": 1406585000,
+   "year": 2025
+  },
+  "kirgizistan": {
+   "iso3": "KGZ",
+   "population": 7343064,
+   "year": 2025
+  },
+  "kiribati": {
+   "iso3": "KIR",
+   "population": 136488,
+   "year": 2025
+  },
+  "komorerna": {
+   "iso3": "COM",
+   "population": 882847,
+   "year": 2025
+  },
+  "kongo-brazzaville": {
+   "iso3": "COG",
+   "population": 6484437,
+   "year": 2025
+  },
+  "kongo-kinshasa": {
+   "iso3": "COD",
+   "population": 112832473,
+   "year": 2025
+  },
+  "kosovo": {
+   "iso3": "XKX",
+   "population": 1583956,
+   "year": 2025
+  },
+  "kroatien": {
+   "iso3": "HRV",
+   "population": 3874993,
+   "year": 2025
+  },
+  "kuba": {
+   "iso3": "CUB",
+   "population": 10937203,
+   "year": 2025
+  },
+  "kuwait": {
+   "iso3": "KWT",
+   "population": 4865298,
+   "year": 2025
+  },
+  "laos": {
+   "iso3": "LAO",
+   "population": 7873046,
+   "year": 2025
+  },
+  "lesotho": {
+   "iso3": "LSO",
+   "population": 2363325,
+   "year": 2025
+  },
+  "lettland": {
+   "iso3": "LVA",
+   "population": 1852831,
+   "year": 2025
+  },
+  "libanon": {
+   "iso3": "LBN",
+   "population": 5849421,
+   "year": 2025
+  },
+  "liberia": {
+   "iso3": "LBR",
+   "population": 5731206,
+   "year": 2025
+  },
+  "libyen": {
+   "iso3": "LBY",
+   "population": 7458555,
+   "year": 2025
+  },
+  "liechtenstein": {
+   "iso3": "LIE",
+   "population": 41057,
+   "year": 2025
+  },
+  "litauen": {
+   "iso3": "LTU",
+   "population": 2889128,
+   "year": 2025
+  },
+  "luxemburg": {
+   "iso3": "LUX",
+   "population": 686466,
+   "year": 2025
+  },
+  "madagaskar": {
+   "iso3": "MDG",
+   "population": 32740678,
+   "year": 2025
+  },
+  "malawi": {
+   "iso3": "MWI",
+   "population": 22216120,
+   "year": 2025
+  },
+  "malaysia": {
+   "iso3": "MYS",
+   "population": 35977838,
+   "year": 2025
+  },
+  "maldiverna": {
+   "iso3": "MDV",
+   "population": 529676,
+   "year": 2025
+  },
+  "mali": {
+   "iso3": "MLI",
+   "population": 25198821,
+   "year": 2025
+  },
+  "malta": {
+   "iso3": "MLT",
+   "population": 581252,
+   "year": 2025
+  },
+  "marocko": {
+   "iso3": "MAR",
+   "population": 38430770,
+   "year": 2025
+  },
+  "marshalloarna": {
+   "iso3": "MHL",
+   "population": 36282,
+   "year": 2025
+  },
+  "mauretanien": {
+   "iso3": "MRT",
+   "population": 5315065,
+   "year": 2025
+  },
+  "mauritius": {
+   "iso3": "MUS",
+   "population": 1243741,
+   "year": 2025
+  },
+  "mexiko": {
+   "iso3": "MEX",
+   "population": 131946900,
+   "year": 2025
+  },
+  "mikronesiska-federationen": {
+   "iso3": "FSM",
+   "population": 113683,
+   "year": 2025
+  },
+  "mocambique": {
+   "iso3": "MOZ",
+   "population": 35631653,
+   "year": 2025
+  },
+  "moldavien": {
+   "iso3": "MDA",
+   "population": 2377108,
+   "year": 2025
+  },
+  "monaco": {
+   "iso3": "MCO",
+   "population": 38341,
+   "year": 2025
+  },
+  "mongoliet": {
+   "iso3": "MNG",
+   "population": 3572835,
+   "year": 2025
+  },
+  "montenegro": {
+   "iso3": "MNE",
+   "population": 623115,
+   "year": 2025
+  },
+  "myanmar": {
+   "iso3": "MMR",
+   "population": 54850648,
+   "year": 2025
+  },
+  "namibia": {
+   "iso3": "NAM",
+   "population": 3092816,
+   "year": 2025
+  },
+  "nauru": {
+   "iso3": "NRU",
+   "population": 12025,
+   "year": 2025
+  },
+  "nederlanderna": {
+   "iso3": "NLD",
+   "population": 18087118,
+   "year": 2025
+  },
+  "nepal": {
+   "iso3": "NPL",
+   "population": 29618118,
+   "year": 2025
+  },
+  "nicaragua": {
+   "iso3": "NIC",
+   "population": 7007502,
+   "year": 2025
+  },
+  "niger": {
+   "iso3": "NER",
+   "population": 27917831,
+   "year": 2025
+  },
+  "nigeria": {
+   "iso3": "NGA",
+   "population": 237527782,
+   "year": 2025
+  },
+  "nordkorea": {
+   "iso3": "PRK",
+   "population": 26571036,
+   "year": 2025
+  },
+  "nordmakedonien": {
+   "iso3": "MKD",
+   "population": 1820509,
+   "year": 2025
+  },
+  "norge": {
+   "iso3": "NOR",
+   "population": 5610870,
+   "year": 2025
+  },
+  "oman": {
+   "iso3": "OMN",
+   "population": 5494691,
+   "year": 2025
+  },
+  "osterrike": {
+   "iso3": "AUT",
+   "population": 9206585,
+   "year": 2025
+  },
+  "osttimor": {
+   "iso3": "TLS",
+   "population": 1418517,
+   "year": 2025
+  },
+  "pakistan": {
+   "iso3": "PAK",
+   "population": 255219554,
+   "year": 2025
+  },
+  "palau": {
+   "iso3": "PLW",
+   "population": 17663,
+   "year": 2025
+  },
+  "palestina": {
+   "iso3": "PSE",
+   "population": 5413596,
+   "year": 2025
+  },
+  "panama": {
+   "iso3": "PAN",
+   "population": 4571189,
+   "year": 2025
+  },
+  "papua-nya-guinea": {
+   "iso3": "PNG",
+   "population": 10762817,
+   "year": 2025
+  },
+  "paraguay": {
+   "iso3": "PRY",
+   "population": 7013078,
+   "year": 2025
+  },
+  "peru": {
+   "iso3": "PER",
+   "population": 34576665,
+   "year": 2025
+  },
+  "polen": {
+   "iso3": "POL",
+   "population": 36415130,
+   "year": 2025
+  },
+  "portugal": {
+   "iso3": "PRT",
+   "population": 11405627,
+   "year": 2025
+  },
+  "qatar": {
+   "iso3": "QAT",
+   "population": 2873401,
+   "year": 2025
+  },
+  "rumanien": {
+   "iso3": "ROU",
+   "population": 19042237,
+   "year": 2025
+  },
+  "rwanda": {
+   "iso3": "RWA",
+   "population": 14569341,
+   "year": 2025
+  },
+  "ryssland": {
+   "iso3": "RUS",
+   "population": 143513328,
+   "year": 2025
+  },
+  "saint-kitts-och-nevis": {
+   "iso3": "KNA",
+   "population": 46922,
+   "year": 2025
+  },
+  "saint-lucia": {
+   "iso3": "LCA",
+   "population": 180149,
+   "year": 2025
+  },
+  "saint-vincent-och-grenadinerna": {
+   "iso3": "VCT",
+   "population": 99924,
+   "year": 2025
+  },
+  "salomonoarna": {
+   "iso3": "SLB",
+   "population": 838645,
+   "year": 2025
+  },
+  "samoa": {
+   "iso3": "WSM",
+   "population": 219306,
+   "year": 2025
+  },
+  "san-marino": {
+   "iso3": "SMR",
+   "population": 34109,
+   "year": 2025
+  },
+  "sao-tome-och-principe": {
+   "iso3": "STP",
+   "population": 240254,
+   "year": 2025
+  },
+  "saudiarabien": {
+   "iso3": "SAU",
+   "population": 36973555,
+   "year": 2025
+  },
+  "schweiz": {
+   "iso3": "CHE",
+   "population": 9087659,
+   "year": 2025
+  },
+  "senegal": {
+   "iso3": "SEN",
+   "population": 18931966,
+   "year": 2025
+  },
+  "serbien": {
+   "iso3": "SRB",
+   "population": 6549901,
+   "year": 2025
+  },
+  "seychellerna": {
+   "iso3": "SYC",
+   "population": 122730,
+   "year": 2025
+  },
+  "sierra-leone": {
+   "iso3": "SLE",
+   "population": 8819794,
+   "year": 2025
+  },
+  "singapore": {
+   "iso3": "SGP",
+   "population": 6111175,
+   "year": 2025
+  },
+  "slovakien": {
+   "iso3": "SVK",
+   "population": 5414429,
+   "year": 2025
+  },
+  "slovenien": {
+   "iso3": "SVN",
+   "population": 2132979,
+   "year": 2025
+  },
+  "somalia": {
+   "iso3": "SOM",
+   "population": 19654739,
+   "year": 2025
+  },
+  "spanien": {
+   "iso3": "ESP",
+   "population": 49359198,
+   "year": 2025
+  },
+  "sri-lanka": {
+   "iso3": "LKA",
+   "population": 21756000,
+   "year": 2025
+  },
+  "storbritannien": {
+   "iso3": "GBR",
+   "population": 69502000,
+   "year": 2025
+  },
+  "sudan": {
+   "iso3": "SDN",
+   "population": 51662147,
+   "year": 2025
+  },
+  "surinam": {
+   "iso3": "SUR",
+   "population": 639850,
+   "year": 2025
+  },
+  "sverige": {
+   "iso3": "SWE",
+   "population": 10596620,
+   "year": 2025
+  },
+  "swaziland": {
+   "iso3": "SWZ",
+   "population": 1256174,
+   "year": 2025
+  },
+  "sydafrika": {
+   "iso3": "ZAF",
+   "population": 64747319,
+   "year": 2025
+  },
+  "sydkorea": {
+   "iso3": "KOR",
+   "population": 51684564,
+   "year": 2025
+  },
+  "sydsudan": {
+   "iso3": "SSD",
+   "population": 12188788,
+   "year": 2025
+  },
+  "syrien": {
+   "iso3": "SYR",
+   "population": 25731836,
+   "year": 2025
+  },
+  "tadzjikistan": {
+   "iso3": "TJK",
+   "population": 10786734,
+   "year": 2025
+  },
+  "taiwan": {
+   "iso3": "TWN",
+   "population": null,
+   "year": null
+  },
+  "tanzania": {
+   "iso3": "TZA",
+   "population": 70545865,
+   "year": 2025
+  },
+  "tchad": {
+   "iso3": "TCD",
+   "population": 21003705,
+   "year": 2025
+  },
+  "thailand": {
+   "iso3": "THA",
+   "population": 71619863,
+   "year": 2025
+  },
+  "tjeckien": {
+   "iso3": "CZE",
+   "population": 10912670,
+   "year": 2025
+  },
+  "togo": {
+   "iso3": "TGO",
+   "population": 8591626,
+   "year": 2025
+  },
+  "tonga": {
+   "iso3": "TON",
+   "population": 103742,
+   "year": 2025
+  },
+  "trinidad-och-tobago": {
+   "iso3": "TTO",
+   "population": 1367764,
+   "year": 2025
+  },
+  "tunisien": {
+   "iso3": "TUN",
+   "population": 12348573,
+   "year": 2025
+  },
+  "turkiet": {
+   "iso3": "TUR",
+   "population": 85878556,
+   "year": 2025
+  },
+  "turkmenistan": {
+   "iso3": "TKM",
+   "population": 7618847,
+   "year": 2025
+  },
+  "tuvalu": {
+   "iso3": "TUV",
+   "population": 9492,
+   "year": 2025
+  },
+  "tyskland": {
+   "iso3": "DEU",
+   "population": 83522129,
+   "year": 2025
+  },
+  "uganda": {
+   "iso3": "UGA",
+   "population": 51384894,
+   "year": 2025
+  },
+  "ukraina": {
+   "iso3": "UKR",
+   "population": 38980376,
+   "year": 2025
+  },
+  "ungern": {
+   "iso3": "HUN",
+   "population": 9513965,
+   "year": 2025
+  },
+  "uruguay": {
+   "iso3": "URY",
+   "population": 3384688,
+   "year": 2025
+  },
+  "usa": {
+   "iso3": "USA",
+   "population": 341784857,
+   "year": 2025
+  },
+  "uzbekistan": {
+   "iso3": "UZB",
+   "population": 37053428,
+   "year": 2025
+  },
+  "vanuatu": {
+   "iso3": "VUT",
+   "population": 335169,
+   "year": 2025
+  },
+  "vatikanstaten": {
+   "iso3": "VAT",
+   "population": null,
+   "year": null
+  },
+  "venezuela": {
+   "iso3": "VEN",
+   "population": 28516896,
+   "year": 2025
+  },
+  "vietnam": {
+   "iso3": "VNM",
+   "population": 101598527,
+   "year": 2025
+  },
+  "zambia": {
+   "iso3": "ZMB",
+   "population": 21913874,
+   "year": 2025
+  },
+  "zimbabwe": {
+   "iso3": "ZWE",
+   "population": 16950795,
+   "year": 2025
+  }
+ }
+}
