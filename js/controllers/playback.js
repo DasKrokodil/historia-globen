@@ -12,6 +12,7 @@ import { routeStops as stopsForRoute } from '../layers/lines.js';
 import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
+import { setIconLabel } from '../ui/icons.js';
 import { themeStops, themeSequence, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
 
 export function createPlayback(app) {
@@ -294,7 +295,8 @@ export function createPlayback(app) {
     const replayPlace = !running && !!activePlaceSequence() && timeline.atEnd;
     const label = ui(running ? 'play.pause' : replayPlace ? 'play.again' : timeline.resumable ? 'play.resume' : timeline.atEnd ? 'play.again' : finish ? 'play.finishLabel' : 'play.play');
     action.dataset.action = running ? 'pause' : finish ? 'finish' : 'play';
-    action.textContent = `${running ? 'Ⅱ' : '▶'} ${label}`;
+    // Samma ikoner som Spela-knappen i tidsraden: pausa, spela igen (pil runt) eller spela (#4346)
+    setIconLabel(action, running ? 'pause' : (replayPlace || (!timeline.resumable && timeline.atEnd)) ? 'again' : 'play', label);
     action.setAttribute('aria-label', ui('play.focusActionLabel', { action: label }));
     $('focus-state').textContent = `${timeline.format(timeline.year)} · ${ui(running ? 'play.playing' : 'play.still')}`;
   }

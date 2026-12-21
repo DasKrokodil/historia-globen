@@ -37,10 +37,12 @@ test('Händelser är av vid start: startvalet från 2026-12-10 är orört', () =
   assert.match(read('js/ui/panel.js'), /if \(!root\.classList\.contains\('open'\) && this\.eventsOn === false\) this\.onEnableEvents\(\)/, 'Samtidigt tänder bara när besökaren öppnar listan (#4177)');
 });
 
-test('knapparna följs åt i mobilen och panelen följer stängregistret', () => {
+test('Samtidigt och Händelser står i toppraden på alla skärmar, och panelen följer stängregistret (#4261)', () => {
   const main = read('js/main.js');
-  assert.match(main, /keep: \$\('samtidigt-split'\)/, 'ViewMenu flyttar paret');
+  const html = read('index.html');
+  const top = html.slice(html.indexOf('<div class="top-actions">'), html.indexOf('<div id="more-menu"'));
+  assert.match(top, /<span id="samtidigt-split"[\s\S]*id="btn-panel"[\s\S]*id="btn-events"[\s\S]*id="btn-tour"[\s\S]*id="more-toggle"/, 'Samtidigt, Händelser, Turer och Meny står i toppraden i den ordningen');
+  assert.doesNotMatch(main, /keep: \$\('samtidigt-split'\)/, 'ViewMenu flyttar inte längre paret');
   assert.match(main, /surfaces\.register\('panel', 'sidopanel'/);
   assert.match(main, /panel\.onToggleEvents = on =>/);
-  assert.match(read('css/style.css'), /\.app\.lesson \.action-group:has\(> #ag-explore\):not\(:has\(> #samtidigt-split\)\)/, 'lektionsläget döljer gruppen när paret saknas');
 });

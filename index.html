@@ -12,9 +12,14 @@
 <meta property="og:url" content="https://historiagloben.se/">
 <meta property="og:title" content="Historia-globen – se vad som hände samtidigt i världen">
 <meta property="og:description" content="Utforska världshistorien på en snurrbar jordglob. Dra i tiden och se vad som hände samtidigt på olika håll i världen.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://historiagloben.se/img/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Historia-globen: en jordglob i mörkt observatorietema med Afrika och Främre Orienten, årtalet 2561 f.Kr. och en tidslinje längst ned.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Historia-globen – se vad som hände samtidigt i världen">
 <meta name="twitter:description" content="Utforska världshistorien på en snurrbar jordglob. Dra i tiden och se vad som hände samtidigt på olika håll i världen.">
+<meta name="twitter:image" content="https://historiagloben.se/img/delningsbild.png">
 <script type="application/ld+json">
 [
   {
@@ -53,6 +58,37 @@
 <noscript>
   <p>Historia-globen är en interaktiv jordglob för att utforska vad som hände samtidigt i världens historia. Sidan behöver JavaScript för globen och tidslinjen. <a href="data/sources.json">Om källorna och källregistret</a>.</p>
 </noscript>
+<!-- Ikonbladet (#4262, I-06 och I-13 i granskningen 2026-12-21): alla ikoner i knappar ritas här som <symbol> och används med <use href="#i-namn">.
+     Egna ritningar, inga bibliotek och inga andra tjänsters loggor (I-10). En regel för alla: 24 × 24, linje 1,5, ärver textfärgen, rundade ändar
+     (CSS: .icon, variablerna --icon-size och --icon-stroke). Ikonen är dekor (aria-hidden): ordet i knappen bär namnet. Ordlistan finns i docs/beslut/2026-12-21-stora-knappar-borja-har-4262.md. -->
+<svg id="icon-sprite" class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-samtidigt" viewBox="0 0 24 24"><path d="M12 3v18M8 12h8"/><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/></symbol>
+  <symbol id="i-handelser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-turer" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><path d="M8.2 17.2c5.5-1 .5-6 7.3-6.7" stroke-dasharray="2 2.4"/><path d="M17.5 12.5V3.5M17.5 4l4 2.2-4 2.2"/></symbol>
+  <symbol id="i-teman" viewBox="0 0 24 24"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-sok" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></symbol>
+  <symbol id="i-lager" viewBox="0 0 24 24"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12.2 9 4.5 9-4.5"/><path d="m3 16.4 9 4.5 9-4.5"/></symbol>
+  <symbol id="i-jamfor" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M12 4.5a7.5 7.5 0 0 0 0 15"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15"/><path d="M5.5 12h3M15.5 12h3"/></symbol>
+  <symbol id="i-glob" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.6" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-karta" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-skepp" viewBox="0 0 24 24"><path d="M3 15.5h18l-2.6 4.5H5.6z"/><path d="M12 15.5V3.5M12 4.5l6 7.5h-6M12 7.5 7 12h5"/></symbol>
+  <symbol id="i-meny" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sprak" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3.8 8h16.4M3.8 16h16.4"/></symbol>
+  <symbol id="i-hjalp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.8 2.3c-.9.5-1.3 1-1.3 2.1M12 17h.01"/></symbol>
+  <symbol id="i-kom-igang" viewBox="0 0 24 24"><path d="M6 21V3.5"/><path d="M6 4.5h12l-2.4 3.7 2.4 3.8H6"/></symbol>
+  <symbol id="i-larare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="m8 21 2-5M16 21l-2-5M7 8.5h8M7 12h4"/></symbol>
+  <symbol id="i-kallor" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-om" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-installningar" viewBox="0 0 24 24"><path d="M4 6h9.5M18 6h2M4 12h3.5M12 12h8M4 18h11.5"/><circle cx="15.7" cy="6" r="2.2"/><circle cx="9.7" cy="12" r="2.2"/><circle cx="17.7" cy="18" r="2.2"/></symbol>
+  <symbol id="i-integritet" viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9.5" rx="1.8"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-citat" viewBox="0 0 24 24"><path d="M9.5 7C6.4 7.6 4.5 9.7 4.5 12.8V17h5v-5h-3.2"/><path d="M19.5 7c-3.1.6-5 2.7-5 5.8V17h5v-5h-3.2"/></symbol>
+  <symbol id="i-dela" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-forslag" viewBox="0 0 24 24"><path d="M4 5h16v11.5h-8.5L7 20.5v-4H4z"/><path d="M12 8v5M9.5 10.5h5"/></symbol>
+  <symbol id="i-kaffe" viewBox="0 0 24 24"><path d="M4.5 9h11v5.5a4.5 4.5 0 0 1-4.5 4.5h-2a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M15.5 10h1.2a2.4 2.4 0 0 1 0 4.8h-1.2M8 3.5v2M12 3.5v2"/></symbol>
+  <symbol id="i-borja-om" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.4-5.6"/><path d="M4.2 4v4.6h4.6"/></symbol>
+  <symbol id="i-extern" viewBox="0 0 24 24"><path d="M10.5 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-4"/><path d="M13.5 4.5H19.5V10.5M19.5 4.5l-9 9"/></symbol>
+  <symbol id="i-stang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
 <div class="app" id="app">
   <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter följer platsen i mitten av vyn, om den har ett kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
   <div id="labels" class="labels"></div>
@@ -131,7 +167,7 @@
     <div class="duk-controls">
       <div class="duk-side">
         <button id="duk-exit" class="duk-btn duk-quiet" type="button" data-i18n="lesson.exit">Lämna lektionen</button>
-        <button id="duk-plain" class="duk-btn duk-quiet" type="button" data-i18n="duk.plain">Vanlig lektionsvy</button>
+        <button id="duk-plain" class="duk-btn duk-quiet" type="button" data-i18n="duk.plain">Tillbaka till lektionen</button>
         <button id="duk-qr" class="duk-btn duk-quiet" type="button" hidden data-i18n="qr.show">Visa QR-kod</button>
       </div>
       <p id="duk-count" class="duk-count" role="status" aria-live="polite"></p>
@@ -140,7 +176,11 @@
         <button id="duk-next" class="duk-btn duk-nav duk-primary" type="button"></button>
       </div>
     </div>
-    <p class="duk-keys" data-i18n="duk.keys">Byt steg med PageDown och PageUp, eller med pilarna. S visar ett möjligt svar. Esc frågar om du vill lämna lektionen.</p>
+    <!-- Två tangenttips, stora nog för en projektor (#4364): tangenterna som kbd, vad de gör som text -->
+    <p class="duk-keys">
+      <span class="duk-tip"><kbd data-i18n="duk.tipStepKeys">PageDown · PageUp</kbd> <span data-i18n="duk.tipStep">byter steg, och pilarna går också</span></span>
+      <span class="duk-tip"><kbd data-i18n="duk.tipEscKeys">Esc</kbd> <span data-i18n="duk.tipEsc">frågar om du vill lämna lektionen</span></span>
+    </p>
   </nav>
   <!-- Eleven bekräftar innan lektionen lämnas (#1572); läraren lämnar direkt. Samma plats och utseende som förklaringen nedan (js/ui/lesson.js) -->
   <section id="lesson-confirm" class="lesson-band lesson-notice" role="group" aria-labelledby="lesson-confirm-text" hidden>
@@ -156,7 +196,8 @@
   </section>
 
   <header class="masthead">
-    <h1 class="brand">Historia-globen</h1>
+    <!-- Märket (#4357, I-01): vindrosen ur img/favicon.svg, samma fil som flikens ikon; dekoration, så alt är tomt och aria-hidden. Döljs med .brand på mobil. -->
+    <h1 class="brand"><img class="brand-mark" src="img/favicon.svg" alt="" aria-hidden="true" width="28" height="28" decoding="async">Historia-globen</h1>
     <!-- Vad sidan är (#4182, S-22): en rad under titeln, bara på stor, hög skärm; döljs på mobil och iPad så att globen inte tappar plats -->
     <p class="brand-tag" data-i18n="brand.tagline">Dra i tiden och se vad som hände samtidigt i världen.</p>
     <div class="year-readout">
@@ -215,79 +256,93 @@
 
   <div class="top-actions">
     <a id="presentation-exit" class="chip-btn presentation-exit" href="index.html" hidden data-i18n="top.presentationExit">Avsluta presentationsläge</a>
-    <!-- Mobilmenyn (#530): i smal skärm står bara Samtidigt och Meny i sidhuvudet, och resten av knapparna samlas
-         i en nedfällbar panel bakom Meny (Samtidigt flyttas då ut ur gruppen, js/ui/viewmenu.js). I datorn syns
-         knappen Meny inte och menyn är osynlig (display: contents): grupperna Utforska och Visa står som förut. -->
+    <!-- Toppraden (#4261, beslut 4 i granskningen 2026-12-21): bara Samtidigt, Turer, Meny och språk syns, på alla skärmar. Allt annat ligger i Meny,
+         i fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om (js/ui/viewmenu.js). I smal skärm fälls grupperna ut en i taget, i bred skärm
+         står de uppställda i två kolumner. -->
     <!-- Språkväljaren (#63, i översta raden sedan #1167): jordglob och språkkod, listan med språkens egna namn och
          "beta" för ofärdiga översättningar. Språken i data/ui/sprak.json; byte laddar om sidan och behåller året (js/i18n.js). -->
     <div class="lang-wrap">
-      <button id="btn-lang" class="chip-btn lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Språk" title="Språk"><svg class="lang-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.8" ry="6.5"/><path d="M1.5 8h13M2.6 4.6h10.8M2.6 11.4h10.8"/></svg><span class="lang-code">SV</span></button>
+      <button id="btn-lang" class="chip-btn lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Språk" title="Språk"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sprak"/></svg><span class="lang-code">SV</span></button>
       <ul id="lang-menu" class="lang-menu" aria-label="Språk" hidden></ul>
     </div>
-    <button id="more-toggle" class="chip-btn more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><span id="more-label" data-i18n="top.menu">Meny</span><span class="more-chev" aria-hidden="true"></span></button>
+    <!-- Samtidigt är två knappar i en pillerform (#4202, beslut 1 i designgranskningen 2026-12-20): Samtidigt öppnar listan, Händelser tänder och släcker markörerna.
+         Siffran (eller "av") hör till Händelser: den säger hur många som pågår, eller att lagret är av. Texten Händelser syns i datorbredd; i mobil står bara siffran. -->
+    <span id="samtidigt-split" class="split-btn">
+      <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-samtidigt"/></svg>Samtidigt</button>
+      <button id="btn-events" data-human-only class="chip-btn events-toggle" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-handelser"/></svg><span class="ev-word" data-i18n="top.events">Händelser</span> <span id="panel-count" class="count">0</span></button>
+    </span>
+    <button id="btn-tour" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-turer"/></svg>Turer</button>
+    <button id="more-toggle" class="chip-btn more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-meny"/></svg><span id="more-label" data-i18n="top.menu">Meny</span><span class="more-chev" aria-hidden="true"></span></button>
     <div id="more-menu" class="more-menu">
-      <!-- Vy och stil (#1577): Glob och Platt karta (#292) väljer yta. Upptäcktsresor (#101) är en stil som
-           kan visas på båda ytorna; den styr lagret discovery med resorna (js/ui/viewmode.js). -->
-      <div class="action-group view-mode" role="group" aria-labelledby="ag-mode">
-        <span id="ag-mode" class="action-label" data-i18n="top.mode">Vy</span>
-        <button id="btn-globe" class="chip-btn" type="button" aria-pressed="true" data-i18n="top.globe">Glob</button>
-        <button id="btn-flat" class="chip-btn" type="button" aria-pressed="false" title="Visa världen som en platt karta" data-i18n-title="top.flatTitle" data-i18n="top.flat">Platt karta</button>
+      <!-- Karta (#1577, #4261): Glob och Platt karta (#292) väljer yta. Gammal karta (#101; hette Upptäcktsresor) är en stil som kan visas på båda ytorna och styr
+           lagret discovery med resorna (js/ui/viewmode.js). Jämför två tider (#3485, mobil #3550) hämtar js/ui/comparebar.js vid första trycket och finns här
+           i alla fönsterhöjder (L-07, #4341; förut dold under 600 px höjd). -->
+      <div class="menu-group" data-group="map">
+        <span id="mg-map-l" class="menu-label" data-i18n="menu.map">Karta</span>
+        <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-map-body"><span data-i18n="menu.map">Karta</span><span class="more-chev" aria-hidden="true"></span></button>
+        <div id="mg-map-body" class="menu-group-body" role="group" aria-labelledby="mg-map-l">
+          <button id="btn-globe" class="chip-btn map-pick" type="button" aria-pressed="true" data-i18n="top.globe"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-glob"/></svg>Glob</button>
+          <button id="btn-flat" class="chip-btn map-pick" type="button" aria-pressed="false" title="Visa världen som en platt karta" data-i18n-title="top.flatTitle" data-i18n="top.flat"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-karta"/></svg>Platt karta</button>
+          <button id="btn-discovery" data-human-only class="chip-btn map-pick" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skepp"/></svg>Gammal karta</button>
+          <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-jamfor"/></svg>Jämför två tider</button>
+        </div>
       </div>
-      <div class="action-group style-mode" role="group" aria-labelledby="ag-style">
-        <span id="ag-style" class="action-label" data-i18n="top.style">Stil</span>
-        <button id="btn-discovery" data-human-only class="chip-btn" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery">Upptäckts&shy;resor</button>
+      <!-- Visa (#4261): Lager, Teman (#3465) och Sök (hette Sök och följ, #651; Fokus och Sök i en ruta, #570). Sök listar träffar; Teman har sin egen knapp. -->
+      <div class="menu-group" data-group="show">
+        <span id="mg-show-l" class="menu-label" data-i18n="menu.show">Visa</span>
+        <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-show-body"><span data-i18n="menu.show">Visa</span><span class="more-chev" aria-hidden="true"></span></button>
+        <div id="mg-show-body" class="menu-group-body" role="group" aria-labelledby="mg-show-l">
+          <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lager"/></svg>Lager</button>
+          <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat (js/ui/thememenu.js) -->
+          <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-teman"/></svg>Teman</button>
+          <button id="btn-focus" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sok"/></svg>Sök</button>
+        </div>
       </div>
-      <div class="action-group" role="group" aria-labelledby="ag-explore">
-        <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
-        <!-- Samtidigt är två knappar i en pillerform (#4202, beslut 1 i designgranskningen 2026-12-20): Samtidigt öppnar listan, Händelser tänder och släcker markörerna.
-             Siffran (eller "av") hör till Händelser: den säger hur många som pågår, eller att lagret är av. Texten Händelser syns i datorbredd; i mobil står bara siffran. -->
-        <span id="samtidigt-split" class="split-btn">
-          <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt</button>
-          <button id="btn-events" data-human-only class="chip-btn events-toggle" type="button" aria-pressed="false"><span class="ev-word" data-i18n="top.events">Händelser</span> <span id="panel-count" class="count">0</span></button>
-        </span>
-        <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
-        <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
-        <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
-        <button id="btn-focus" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
-        <button id="btn-tour" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
-        <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers">Lager</button>
-        <!-- Jämför två tider (#3485, mobil #3550): döljs i låga fönster (liggande telefon, css); js/ui/comparebar.js hämtas vid första trycket -->
-        <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
+      <!-- Hjälp (#4261): Hjälp och Kom igång (#996, introduktionen i tre stilla steg; öppnas aldrig av sig själv, #516) samt För lärare (#1315, #3417): lektioner, utskrift, quiz,
+           jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
+      <div class="menu-group" data-group="help">
+        <span id="mg-help-l" class="menu-label" data-i18n="top.help">Hjälp</span>
+        <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-help-body"><span data-i18n="top.help">Hjälp</span><span class="more-chev" aria-hidden="true"></span></button>
+        <div id="mg-help-body" class="menu-group-body" role="group" aria-labelledby="mg-help-l">
+          <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hjalp"/></svg>Hjälp</button>
+          <button id="btn-intro" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-kom-igang"/></svg><span class="btn-label"></span></button>
+          <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-larare"/></svg>För lärare</button>
+        </div>
       </div>
-      <!-- Mer (#651): Källor, Hjälp och Dela (Språk står i översta raden sedan #1167). I datorn en liten meny bakom knappen Mer, i mobilen en rad
-           längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
-      <div class="extra-wrap">
-        <button id="btn-more" class="chip-btn extra-toggle" type="button" aria-expanded="false" aria-controls="extra-menu" title="Källor, hjälp och dela" data-i18n-title="top.moreTitle"><span class="extra-dots" aria-hidden="true"></span><span data-i18n="top.more">Mer</span></button>
-        <a class="chip-btn support-chip" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
-        <div id="extra-menu" class="extra-menu" role="group" aria-label="Mer" data-i18n-aria-label="top.more">
-          <!-- Mer i grupper (#1575, omgjord i #3500): Hjälp och guide överst, sedan För skolan, Läs mer, Anpassa och Dela och bidra. Börja om står sist, avskild med en linje, så att
-               "Kom igång" (introduktionen, överst) och återställningen inte läses som samma sak. Stöd och Lämna förslag är egna, lågmälda rader. -->
-          <!-- Börja om från början (#4182, S-11; hette Återställ vyn #3501): överst i Mer, där besökare letar efter en väg hem. Samma funktion som knappen i raden Just nu (js/controllers/restart.js); läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar. -->
-          <button id="btn-restart" data-human-only class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Börja om från början</button>
-          <span class="extra-sep" role="separator" aria-hidden="true"></span>
-          <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
-          <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
-          <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
-          <button id="btn-intro" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"></button>
-          <!-- För skolan (#3417): en lärare ska hitta För lärare utan att leta -->
-          <span class="extra-label" data-i18n="more.school">För skolan</span>
-          <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
-          <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
-          <span class="extra-label" data-i18n="more.learn">Läs mer</span>
-          <button id="btn-sources" class="chip-btn" type="button" aria-expanded="false" aria-controls="sources-dialog" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
-          <!-- Om projektet (#3414, beslut 6 i #3394): vem som står bakom, licenser och hur urvalet görs; texterna är samma som överst i Om källorna (js/ui/sources.js) -->
-          <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
-          <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
-          <button id="btn-quote" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
-          <span class="extra-label" data-i18n="more.customize">Anpassa</span>
-          <!-- Inställningar (#1574): Lugn rörelse och Pausa vid, flyttade från Lager -->
-          <button id="btn-settings" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n="top.settings">Inställningar</button>
-          <span class="extra-label" data-i18n="more.project">Dela och bidra</span>
-          <!-- Dela (#64): länken till vyn som den ser ut nu, med år, kamera, fokus, lager och kategorier (#501) -->
-          <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button">Dela</button>
-          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
-          <!-- Stöd (#1575): flyttat hit från Hjälp; en länk ut ur sidan, öppnas i en ny flik och döljs för elever i lektionsläget -->
-          <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
+      <!-- Om (#4261): Om projektet (#3414), Källor, Inställningar (#1574), Om dina uppgifter (#4240, #4261) och Dagens citat (#2617, del av #566; ett citat per dag ur data/citat.json,
+           urvalet i js/citat-rules.js). Citatet står kvar som menyval eftersom raden i toppen kan stängas för gott (#3649) och kortet då är enda vägen till det. -->
+      <div class="menu-group" data-group="about">
+        <span id="mg-about-l" class="menu-label" data-i18n="menu.about">Om</span>
+        <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-about-body"><span data-i18n="menu.about">Om</span><span class="more-chev" aria-hidden="true"></span></button>
+        <div id="mg-about-body" class="menu-group-body" role="group" aria-labelledby="mg-about-l">
+          <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-om"/></svg>Om projektet</button>
+          <button id="btn-sources" class="chip-btn" type="button" aria-expanded="false" aria-controls="sources-dialog" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-kallor"/></svg>Källor</button>
+          <button id="btn-settings" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n="top.settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-installningar"/></svg>Inställningar</button>
+          <button id="btn-privacy" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="privacy" data-i18n="privacy.link"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-integritet"/></svg>Om dina uppgifter</button>
+          <button id="btn-quote" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-citat"/></svg>Dagens citat</button>
+        </div>
+      </div>
+      <!-- Dela (#4261): Dela (#64: länken till vyn som den ser ut nu, med år, kamera, fokus, lager och kategorier, #501), förslagsformuläret och Bjud på en kaffe (#1575, #4210: en länk ut ur sidan,
+           öppnas i en ny flik och döljs för elever i lektionsläget) -->
+      <div class="menu-group" data-group="share">
+        <span id="mg-share-l" class="menu-label" data-i18n="menu.share">Dela</span>
+        <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-share-body"><span data-i18n="menu.share">Dela</span><span class="more-chev" aria-hidden="true"></span></button>
+        <div id="mg-share-body" class="menu-group-body" role="group" aria-labelledby="mg-share-l">
+          <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dela"/></svg>Dela</button>
+          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-forslag"/></svg>Lämna förslag</button>
+          <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="icon support-cup" aria-hidden="true" focusable="false"><use href="#i-kaffe"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><svg class="icon icon-end" aria-hidden="true" focusable="false"><use href="#i-extern"/></svg> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
+        </div>
+      </div>
+      <!-- Börja om från början (#4182, S-11; hette Återställ vyn #3501): sist i menyn, avskild med en linje och med en fråga (L-05; förut överst och mest framträdande). Första trycket visar frågan, Ja gör
+           återställningen (js/controllers/restart.js). Samma funktion som knappen i raden Just nu. -->
+      <div class="menu-end" data-group="restart">
+        <button id="btn-restart" data-human-only class="chip-btn" type="button" data-keep-open aria-expanded="false" aria-controls="restart-confirm" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-borja-om"/></svg>Börja om från början</button>
+        <div id="restart-confirm" class="restart-confirm" role="group" aria-labelledby="restart-ask" hidden>
+          <p id="restart-ask" class="restart-ask" data-i18n="restart.ask">Börja om från början?</p>
+          <div class="restart-actions">
+            <button id="restart-yes" class="chip-btn btn-primary" type="button" data-i18n="restart.yes">Ja, börja om</button>
+            <button id="restart-no" class="chip-btn btn-secondary" type="button" data-keep-open data-i18n="restart.no">Avbryt</button>
+          </div>
         </div>
       </div>
     </div>
@@ -302,7 +357,7 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
     </ol>
     <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
     <!-- Samtidigt och Lager i Hjälpen (#4207, ID-03): två hopfällda rader som beskriver knapparna som de är. Texterna följer panel.js (listans grupper, flikar, Kategorier, Händelser av/på) och js/ui/layers.js (förval, Fler val, Stäng av alla, Återställ, symbolerna). -->
@@ -402,7 +457,7 @@
   <!-- Om projektet (#3414): samma kort som Hjälp (js/ui/help.js). Texterna är de som redan finns i Om källorna (sources.about, sources.urval.*); inga personuppgifter. -->
   <aside id="about" class="help-card about-card" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
     <div class="help-head">
-      <h2 id="about-title" class="help-title" data-i18n="about.title">Om projektet</h2>
+      <h2 id="about-title" class="help-title"><img class="brand-mark about-mark" src="img/favicon.svg" alt="" aria-hidden="true" width="28" height="28" decoding="async"><span data-i18n="about.title">Om projektet</span></h2>
       <button id="about-close" class="panel-x" type="button" aria-label="Stäng Om projektet" data-i18n-aria-label="about.close">×</button>
     </div>
     <p class="teacher-intro" data-i18n="sources.urval.p1">Globen visar ett urval, inte allt som har hänt. Urvalet görs av en person som har skapat sidan som ett hobbyprojekt, utan redaktion.</p>
@@ -415,7 +470,7 @@
       <p class="teacher-text" data-i18n="sources.urval.p2">Att något finns med är inget ställningstagande. Sidan tar inte ställning i politiska eller omstridda frågor. Där en gräns eller status är omstridd följer kartan den svenska regeringens officiella hållning, som den står på regeringen.se (Utrikesdepartementet), med en källa för varje fall.</p>
       <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
       <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
-      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i Hjälp. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i menyn Meny, under Dela. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
     </section>
     <section class="teacher-section" aria-labelledby="about-saved-h">
       <h3 id="about-saved-h" class="teacher-h" data-i18n="about.saved.title">Sparade val</h3>
@@ -439,6 +494,18 @@
       <h2 id="privacy-title" class="help-title" data-i18n="privacy.title">Om dina uppgifter</h2>
       <button id="privacy-close" class="panel-x" type="button" aria-label="Stäng Om dina uppgifter" data-i18n-aria-label="privacy.close">×</button>
     </div>
+    <!-- Lättläst del (#4361, T-24): högst fyra korta rader som bara säger det den fullständiga texten under "Läs mer" också säger -->
+    <section id="privacy-easy" class="teacher-section privacy-easy" aria-labelledby="privacy-easy-h">
+      <h3 id="privacy-easy-h" class="teacher-h" data-i18n="privacy.easy.title">Kort version</h3>
+      <ul class="privacy-easy-list">
+        <li data-i18n="privacy.easy.1">Inga cookies.</li>
+        <li data-i18n="privacy.easy.2">Dina val, till exempel språk, sparas bara i din egen webbläsare. Inget av det skickas till oss.</li>
+        <li data-i18n="privacy.easy.3">Cloudflare, som driver sidan, får din IP-adress (datorns adress på nätet). Så är det på alla webbplatser.</li>
+        <li data-i18n="privacy.easy.4">Förslag du skickar sparas privat hos GitHub. Skriv inte mer om dig själv än du behöver.</li>
+      </ul>
+    </section>
+    <details id="privacy-full" class="help-marks privacy-full">
+      <summary data-i18n="privacy.full">Läs mer</summary>
     <p class="teacher-intro" data-i18n="privacy.intro">Historia-globen har inga konton, ingen inloggning och inget statistikskript. Här står vad som sparas och vart det skickas.</p>
     <section class="teacher-section" aria-labelledby="privacy-cookies-h">
       <h3 id="privacy-cookies-h" class="teacher-h" data-i18n="privacy.cookies.title">Inga cookies</h3>
@@ -471,6 +538,7 @@
       <p class="teacher-text" data-i18n="privacy.complain.text">Du har rätt att klaga hos Integritetsskyddsmyndigheten (IMY).</p>
       <p class="teacher-text about-links"><a id="privacy-imy" href="https://www.imy.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="privacy.complain.link">Integritetsskyddsmyndighetens webbplats</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a></p>
     </section>
+    </details>
     <!-- Fast "Stäng" längst ned på mobil (#3518), som i Om projektet -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
@@ -665,15 +733,14 @@
 
   <!-- Besökarnas förslag (docs/feedback.md). Avstängt så länge data-sitekey är tom eller integritetstexten inte är
        godkänd (data-privacy="approved"). Då skickas inget och inget externt skript laddas. Servern har en egen spärr. -->
-  <aside id="feedback" class="help-card feedback-card" role="dialog" aria-modal="false" aria-labelledby="fb-title" hidden
+  <aside id="feedback" class="help-card feedback-card" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden
          data-endpoint="/api/feedback" data-sitekey="0x4AAAAAAFs0Q2EHn4NZMjJ5" data-privacy="approved">
     <div class="help-head">
       <h2 id="fb-title" class="help-title" data-i18n="feedback.title">Lämna förslag</h2>
       <button id="fb-close" class="panel-x" type="button" aria-label="Stäng formuläret" data-i18n-aria-label="feedback.closeLabel">×</button>
     </div>
     <form id="fb-form" class="fb-form" novalidate autocomplete="on">
-      <p id="fb-privacy" class="fb-privacy" data-i18n="feedback.privacy">Vi sparar bara det du skriver här, för att kunna granska förslaget. Förslaget lagras privat och publiceras aldrig automatiskt. E-post är frivillig och används bara om vi behöver fråga något.</p>
-      <p id="fb-expect" class="fb-expect" data-i18n="feedback.expect">Historia-globen är ett ideellt projekt. Alla förslag läses, men vi kan inte lova att svara.</p>
+      <p id="fb-privacy" class="fb-privacy" data-i18n="feedback.privacy">Det du skriver sparas privat. E-post är frivilligt.</p>
       <div id="fb-closed" class="fb-closed" hidden>
         <p data-i18n="feedback.closedIntro">Formuläret öppnas snart. Tills dess kan du lämna förslag via GitHub:</p>
         <ul>
@@ -718,22 +785,26 @@
         <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <div id="fb-turnstile" class="fb-turnstile"></div>
-      <details class="help-marks fb-about">
-        <summary data-i18n="feedback.about.title">Om dina uppgifter</summary>
-        <div class="fb-about-body">
-          <p><b data-i18n="feedback.about.why.label">Varför:</b> <span data-i18n="feedback.about.why">för att kunna granska ditt förslag och rätta eller förbättra globen.</span></p>
-          <p><b data-i18n="feedback.about.use.label">Hur de används:</b> <span data-i18n="feedback.about.use">förslaget läses av den som sköter Historia-globen. Historiska uppgifter kontrolleras mot tillförlitliga källor innan något ändras. Inget publiceras automatiskt.</span></p>
-          <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar då att det är en människa som skickar. Cloudflare behandlar då din IP-adress för att stoppa spam. Medan du bara tittar på formuläret skickas inget till Turnstile.</span></p>
-          <p><b data-i18n="feedback.about.email.label">E-post:</b> <span data-i18n="feedback.about.email">frivillig och används bara för att svara dig. Den sparas bara i det privata ärendet.</span></p>
-          <p><b data-i18n="feedback.about.retention.label">Hur länge:</b> <span data-i18n="feedback.about.retention">ärendet och din e-post raderas när förslaget är färdigbehandlat, senast efter 12 månader.</span></p>
-          <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
-        </div>
-      </details>
-      <p class="fb-hint fb-privacy-more"><button id="fb-privacy-open" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="feedback.privacyLink">Läs hela texten Om dina uppgifter</button></p>
       <p id="fb-status" class="fb-status" role="status" aria-live="polite"></p>
       <div class="fb-actions">
         <button id="fb-cancel" class="link-btn" type="button" data-i18n="feedback.cancel">Avbryt</button>
         <button id="fb-submit" class="chip-btn fb-submit" type="submit" data-i18n="feedback.submit">Skicka förslag</button>
+      </div>
+      <div class="fb-after">
+        <p id="fb-privacy-more" class="fb-hint" data-i18n="feedback.privacyMore">Vi sparar bara det du skriver här, för att kunna granska förslaget. Förslaget lagras privat och publiceras aldrig automatiskt. E-post är frivillig och används bara om vi behöver fråga något.</p>
+        <p id="fb-expect" class="fb-hint fb-expect" data-i18n="feedback.expect">Historia-globen är ett ideellt projekt. Alla förslag läses, men vi kan inte lova att svara.</p>
+        <details class="help-marks fb-about">
+          <summary data-i18n="feedback.about.title">Om dina uppgifter</summary>
+          <div class="fb-about-body">
+            <p><b data-i18n="feedback.about.why.label">Varför:</b> <span data-i18n="feedback.about.why">för att kunna granska ditt förslag och rätta eller förbättra globen.</span></p>
+            <p><b data-i18n="feedback.about.use.label">Hur de används:</b> <span data-i18n="feedback.about.use">förslaget läses av den som sköter Historia-globen. Historiska uppgifter kontrolleras mot tillförlitliga källor innan något ändras. Inget publiceras automatiskt.</span></p>
+            <p><b data-i18n="feedback.about.where.label">Var de lagras:</b> <span data-i18n="feedback.about.where">Cloudflare tar emot förfrågan. Förslaget sparas som ett ärende i ett privat GitHub-repo som bara projektet kan läsa. Cloudflare Turnstile laddas först när du trycker Skicka förslag och kontrollerar då att det är en människa som skickar. Cloudflare behandlar då din IP-adress för att stoppa spam. Medan du bara tittar på formuläret skickas inget till Turnstile.</span></p>
+            <p><b data-i18n="feedback.about.email.label">E-post:</b> <span data-i18n="feedback.about.email">frivillig och används bara för att svara dig. Den sparas bara i det privata ärendet.</span></p>
+            <p><b data-i18n="feedback.about.retention.label">Hur länge:</b> <span data-i18n="feedback.about.retention">ärendet och din e-post raderas när förslaget är färdigbehandlat, senast efter 12 månader.</span></p>
+            <p><b data-i18n="feedback.about.delete.label">Radering:</b> <span data-i18n="feedback.about.delete">vill du att vi raderar dina uppgifter tidigare, skicka ett nytt förslag med kategorin Övrig feedback och skriv vad som ska raderas.</span></p>
+          </div>
+        </details>
+        <p class="fb-hint fb-privacy-more"><button id="fb-privacy-open" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="feedback.privacyLink">Läs hela texten Om dina uppgifter</button></p>
       </div>
     </form>
     <div id="fb-done" class="fb-done" hidden tabindex="-1">
@@ -754,8 +825,8 @@
   <div id="cluster-list" class="cluster-list" role="dialog" aria-label="Händelser här" data-i18n-aria-label="cluster.listTitle" hidden></div>
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
-  <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök och följ" data-i18n-aria-label="top.focus"></div>
-  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök och följ -->
+  <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök" data-i18n-aria-label="top.focus"></div>
+  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök -->
   <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
     <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
@@ -815,11 +886,19 @@
 
   <section id="detail" class="detail detail-card" hidden aria-label="Om händelsen" data-i18n-aria-label="detail.label"></section>
 
+  <!-- Börja här! (#4262): en liten lapp vid första besöket som pekar på första steget, Visste du?-kortet. Ingen modal ruta: den tar inget tryck från globen, står still
+       (rörelsen stängs av med Lugn rörelse) och går att stänga; den visas inte igen när den har stängts eller när besökaren har börjat (js/ui/borjahar.js).
+       Länken öppnar samma introduktion som Kom igång i Meny. Lappen är ett besked i stängregistret (js/surfaces.js): en öppnad meny, panel eller dialog stänger den. -->
+  <div id="borja-har" class="borja-har" role="note" aria-labelledby="borja-har-title" hidden>
+    <p class="borja-har-text"><strong id="borja-har-title" class="borja-har-title" data-i18n="start.here">Börja här!</strong> <span data-i18n="start.line">Läs kortet nedanför.</span></p>
+    <button id="borja-har-intro" class="btn-tertiary borja-har-intro" type="button" aria-haspopup="dialog" aria-controls="intro" hidden></button>
+    <button id="borja-har-close" class="borja-har-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-stang"/></svg></button>
+  </div>
   <section id="funfact" class="funfact" hidden aria-label="Visste du?-kortet" data-i18n-aria-label="ff.card">
     <button id="ff-handle" class="ff-handle" type="button" aria-expanded="true" aria-label="Visste du?-kortet: visa mer"><span class="ff-grip" aria-hidden="true"></span><span class="ff-chev" aria-hidden="true"></span><span id="ff-drag-hint" class="ff-drag-hint" aria-hidden="true" hidden data-i18n="ff.dragHint">Visa mer</span></button>
     <div id="ff-pics" class="ff-pics" hidden></div>
     <div class="ff-eyebrow">
-      <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span></span>
+      <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span><span id="ff-relation" class="ff-relation" hidden></span></span>
       <span class="ff-right"><span id="ff-pager" class="ff-pager"></span>
         <button id="ff-min" class="ff-min" type="button" aria-label="Dölj Visste du?-kortet" data-i18n-aria-label="ff.minLabel" data-i18n="ff.min">Dölj</button></span>
     </div>
@@ -927,7 +1006,7 @@
     <span id="focus-state" class="focus-state"></span>
     <!-- Före start i Följ plats (#4181): hur Spela fungerar; js/controllers/playback.js (updatePlaceEventButtons) visar och döljer raden -->
     <span id="focus-play-hint" class="focus-play-hint" hidden data-i18n="focus.playHint">Spela rullar fram till varje händelse och stannar där.</span>
-    <button id="focus-action" class="focus-action" type="button" data-i18n="focus.play">&#9654; Spela</button>
+    <button id="focus-action" class="focus-action" type="button" data-icon="play" data-i18n="focus.play">Spela</button>
     <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
     <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
     <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>
@@ -965,17 +1044,17 @@
       <span id="pause-countdown" class="pause-countdown" aria-hidden="true" hidden></span>
       <!-- Platsens och temats stopp väntar alltid på Fortsätt (#3563). Texten står still (ingen nedräkning) och läses därför som en del av pausrutan (role="status") -->
       <span id="pause-wait" class="pause-wait" hidden data-i18n="play.waitsForContinue">Står still tills du trycker Fortsätt.</span>
-      <button id="pause-finish" class="pause-finish" type="button" hidden data-i18n="play.finish">Spela klart &#9654;</button>
+      <button id="pause-finish" class="pause-finish" type="button" hidden data-icon-end="play" data-i18n="play.finish">Spela klart</button>
       <button id="pause-prev-stop" class="pause-step" type="button" hidden data-i18n="route.prevStop">Föregående stopp</button>
       <button id="pause-next-stop" class="pause-step" type="button" hidden data-i18n="route.nextStop">Nästa stopp</button>
-      <button id="pause-go" class="pause-go" type="button" aria-describedby="pause-text" data-i18n="play.continue">&#9654; Fortsätt</button>
+      <button id="pause-go" class="pause-go" type="button" aria-describedby="pause-text" data-icon="play" data-i18n="play.continue">Fortsätt</button>
     </div>
     <div class="controls">
       <div id="war-play" class="war-play" hidden>
         <span class="wp-label" data-i18n="play.pauses">Pauser:</span>
         <span id="wp-major" class="wp-item"></span>
         <span id="wp-ff" class="wp-item"></span>
-        <button id="wp-finish" class="wp-finish" type="button" data-i18n="play.finish">Spela klart &#9654;</button>
+        <button id="wp-finish" class="wp-finish" type="button" data-icon-end="play" data-i18n="play.finish">Spela klart</button>
       </div>
       <button class="step" type="button" data-step="-100" aria-label="100 år bakåt" data-i18n-aria-label="play.back100">−100</button>
       <button class="step" type="button" data-step="-10" aria-label="10 år bakåt" data-i18n-aria-label="play.back10">−10</button>
@@ -1022,7 +1101,7 @@
     </details>
     <p id="timeline-mark-note" class="timeline-mark-note" aria-live="polite" hidden></p>
     <!-- Engångstips (#996): visas vid första besöket, försvinner efter första draget i tidslinjen (js/main.js) -->
-    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra, eller tryck på året för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng tipset" data-i18n-aria-label="tip.yearClose">×</button></p>
+    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra i tidslinjen eller tryck på årtalet för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng tipset" data-i18n-aria-label="tip.yearClose">×</button></p>
   </footer>
   <p id="screen-reader-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
