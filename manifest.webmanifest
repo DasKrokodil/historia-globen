@@ -1,0 +1,16 @@
+{
+  "name": "Historia-globen",
+  "short_name": "Historia-globen",
+  "description": "Utforska världshistorien på en snurrbar jordglob. Dra i tiden och se vad som hände samtidigt på olika håll i världen.",
+  "lang": "sv",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1219",
+  "theme_color": "#0b1219",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
