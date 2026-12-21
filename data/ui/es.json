@@ -987,6 +987,7 @@
   "legend.hintClose": "Cerrar el consejo",
   "legend.title": "Leyenda",
   "legend.empires": "Estados y áreas",
+  "legend.noBorders": "Las zonas vacías no significan que no hubiera Estados ni sociedades: la fuente (Cliopatria) no dibuja fronteras para todos, sobre todo antes de la época colonial en África, América y Oceanía.",
   "legend.warAreas": "Zonas de guerra",
   "legend.followLayers": "Capas durante el seguimiento",
   "legend.themeLayers": "El tema muestra: {layers}.",

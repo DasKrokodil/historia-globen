@@ -755,6 +755,7 @@
   "legend.title": "Teckenförklaring",
   "legend.religions": "Religioner",
   "legend.empires": "Stater och områden",
+  "legend.noBorders": "Tomma ytor betyder inte att det saknades stater eller samhällen: källan (Cliopatria) ritar inte gränser för alla, särskilt inte före kolonialtiden i Afrika, Amerika och Oceanien.",
   "legend.warAreas": "Krigsområden",
   "legend.followLayers": "Lager medan du följer",
   "legend.themeLayers": "Temat visar: {layers}.",

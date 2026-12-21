@@ -987,6 +987,7 @@
   "legend.hintClose": "Hinweis schließen",
   "legend.title": "Zeichenerklärung",
   "legend.empires": "Staaten und Gebiete",
+  "legend.noBorders": "Leere Flächen bedeuten nicht, dass es dort keine Staaten oder Gesellschaften gab: Die Quelle (Cliopatria) zeichnet nicht für alle Grenzen, besonders nicht vor der Kolonialzeit in Afrika, Amerika und Ozeanien.",
   "legend.warAreas": "Kriegsgebiete",
   "legend.followLayers": "Ebenen während des Verfolgens",
   "legend.themeLayers": "Das Thema zeigt: {layers}.",

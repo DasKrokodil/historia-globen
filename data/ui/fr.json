@@ -987,6 +987,7 @@
   "legend.hintClose": "Fermer le conseil",
   "legend.title": "Légende",
   "legend.empires": "États et aires",
+  "legend.noBorders": "Les zones vides ne signifient pas qu’il n’y avait ni États ni sociétés : la source (Cliopatria) ne trace pas de frontières pour tous, surtout avant l’époque coloniale en Afrique, en Amérique et en Océanie.",
   "legend.warAreas": "Zones de guerre",
   "legend.followLayers": "Calques pendant le suivi",
   "legend.themeLayers": "Le thème montre : {layers}.",
