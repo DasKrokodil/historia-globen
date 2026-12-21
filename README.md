@@ -189,6 +189,7 @@ js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång
 img/icons/            ikoner för händelser och religionernas symboler (egna SVG-teckningar, till exempel treaty.svg för fredsavtal, cross.svg och dharma-wheel.svg, #271)
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
 img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm); samma fil är märket med vindrosen i sidhuvudet, i Om projektet och på affisch A (#4357), ingen kopia per ställe
+img/delningsbild.png  delningsbilden, 1200×630 (og:image och twitter:image i index.html, #4358); tas ur appen med tools/delningsbild.mjs
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
@@ -267,6 +268,7 @@ tools/dela_data.py    bygger events.json ur data/handelser/ och delar upp hände
 tools/dela_platser.py delar data/platser.json i listan data/genererat/platser.json (med bbox, bounds och platsens händelser uträknade) och en gränsfil per plats i data/platser/gransen/ (#4255)
 tools/oversattning.py spärren mot oöversatta texter och kontrollen av inaktuella översättningar (#675)
 tools/markortak.mjs   räknar hur många markörer som syns samtidigt i vanligt läge, år för år, och varnar över taket 60 (#1192)
+tools/delningsbild.mjs tar delningsbilden img/delningsbild.png ur appen med Playwright (#4358)
 tools/tackning.py     skriver täckningsrapporten med luckor per period, världsdel och kategori i docs/granskningar/ (#563); --per-invanare skriver docs/tackning-per-invanare.md (händelser per invånare och land, #4309)
 tools/befolkning-wdi.json  Världsbankens befolkning per land (CC BY 4.0), underlag för tackning.py --per-invanare; läses inte av appen (#4309)
 tools/tackningsrapport.py  skriver docs/tackningsrapport.md med täckningen per världsdel, århundrade och kategori
