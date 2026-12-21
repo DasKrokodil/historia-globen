@@ -31,16 +31,9 @@ test('Hjälp nämner teman, knappen Teman och Sök och följ på alla fem språk
   assert.ok(html.includes(`>${dicts.sv['help.s3t']}</span>`), 'den svenska reservtexten i index.html ska vara samma som sv.json');
 });
 
-test('Sök och följ har en mening om att teman finns och var (knappen Teman), på alla fem språk', () => {
-  for (const l of LANGS) {
-    const text = dicts[l]['focus.themesHint'];
-    assert.ok(text && text.length > 20, `${l}: saknar focus.themesHint`);
-    assert.match(text, THEME_WORD[l], `${l}: meningen nämner inte teman`);
-    assert.ok(text.includes(dicts[l]['top.themes']), `${l}: meningen ska nämna knappen (${dicts[l]['top.themes']})`);
-  }
-  const menu = read('js/ui/focusmenu.js');
-  assert.match(menu, /ui\('focus\.themesHint'\)/, 'focusmenu.js ska visa meningen');
-  assert.match(menu, /this\.tab === 'Alla'/, 'meningen visas i fliken Alla');
+test('Sök har ingen mening om knappen Teman längre (#4261, L-03)', () => {
+  for (const l of LANGS) assert.ok(!('focus.themesHint' in dicts[l]), `${l}: focus.themesHint ska vara borta`);
+  assert.doesNotMatch(read('js/ui/focusmenu.js'), /focus\.themesHint/, 'focusmenu.js ska inte visa meningen');
 });
 
 test('nearestGaps ger avståndet till närmaste granne och räknar samma plats en gång', () => {

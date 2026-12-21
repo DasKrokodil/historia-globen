@@ -101,6 +101,7 @@ js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med 
 js/ui/landscape.js liggande telefon: panelen till höger och globen till vänster (setViewShift, klassen lp-panel och --lp-panel-w på roten) och knappen som fäller ihop tidsknapparna, bred layout under 480 px höjd (#4204)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, filter, detaljvy
+js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
 js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
 js/ui/sources.js      sidan Om källorna

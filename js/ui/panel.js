@@ -1,7 +1,8 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { truncateCaption } from './bildtext.js';
+import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
@@ -352,15 +353,7 @@ const uncertaintyMark = (e, what, copy = {}) => {
  */
 const RECONSTRUCTION = /rekonstruktion\p{L}*|reconstruction\p{L}*|reconstrucci[oó]n\p{L}*|reconstitution\p{L}*/iu;
 const CAPTION_LINE_LENGTH = 80;
-
-function truncateCaption(text, length) {
-  const chars = Array.from(text.trim());
-  if (chars.length <= length) return text.trim();
-  let short = chars.slice(0, Math.max(1, length - 1)).join('');
-  const boundary = short.lastIndexOf(' ');
-  if (boundary > short.length * 0.55) short = short.slice(0, boundary);
-  return `${short.trimEnd()}…`;
-}
+const CAPTION_SENTENCE_SLACK = 10; // en hel mening på upp till 90 tecken ryms på två rader och kortas inte med "…" (#4343)
 
 function reconstructionMarker(caption) {
   const match = RECONSTRUCTION.exec(caption);
@@ -385,7 +378,7 @@ function captionLine(caption, kind) {
   }
   const short = marker
     ? truncateCaption(caption, CAPTION_LINE_LENGTH - Array.from(marker).length - 3)
-    : initial;
+    : truncateCaption(caption, CAPTION_LINE_LENGTH, CAPTION_SENTENCE_SLACK);
   return { short, marker };
 }
 
@@ -430,7 +423,7 @@ export function imageCredit(e, srcById, linkLicense = true) {
   const src = img.source && srcById[img.source];
   const licenseText = t(img.license ?? src?.license);
   const license = src && linkLicense ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(licenseText)}</a>` : esc(licenseText);
-  return [esc(t(img.credit)), license].filter(Boolean).join(' · ');
+  return [esc(localizeIsoDates(t(img.credit))), license].filter(Boolean).join(' · ');
 }
 
 /**
