@@ -58,6 +58,8 @@ CONTENT-LICENSE.md   sammanfattning av licenserna för kod, data och bilder
 THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
+manifest.webmanifest manifestet för hemskärmen (name, short_name, start_url, display standalone, nattfärgen som background_color och theme_color, ikoner 192, 512 och maskbar 512; ingen service worker, #4359)
+favicon.ico          sidans ikon i 16, 32 och 48 px, där webbläsare letar utan länk (#4359); görs av tools/ikoner.mjs
 css/style.css
 fonts/               typsnitten som woff2 (IM Fell English, Instrument Sans, IBM Plex Mono, latin och latin-ext), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
 vendor/three/0.160.0/ three.module.min.js (three.js 0.160.0, samma fil som npm-paketet) och MIT-licensen, från egen domän (#4239)
@@ -186,6 +188,7 @@ js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång
 img/icons/            ikoner för händelser och religionernas symboler (egna SVG-teckningar, till exempel treaty.svg för fredsavtal, cross.svg och dharma-wheel.svg, #271)
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
 img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm)
+img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png  manifestets ikoner (den maskbara har rosen skalad till 62 % på fylld bakgrund) och img/apple-touch-icon.png (180×180, heltäckande bakgrund utan rundade hörn); alla görs ur favicon.svg med `node tools/ikoner.mjs` (#4359)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
