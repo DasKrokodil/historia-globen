@@ -9,7 +9,7 @@
 //   filter      alla kategorier
 //   hastighet   standardfarten, och det sparade valet tas bort (timeline.resetSpeed)
 //   kort, menyer  faktarutan, Samtidigt-listan, menyerna och popovrarna stängs
-// Den lämnar språket, ytan (Glob eller Platt karta) och Inställningar (Lugn rörelse, Pausa vid). Den frågar inte: Tillbaka finns.
+// Den lämnar språket, ytan (Glob eller Platt karta) och Inställningar (Lugn rörelse, Pausa vid). Knappen i raden Just nu frågar inte: Tillbaka finns. Knappen i Meny frågar först (L-05, #4261).
 // Är reglaget låst av en tur eller en lektion görs ingenting; besked-raden förklarar varför (#1324), i stället för en halv återställning.
 import { ui } from '../i18n.js';
 import { startView, WIDE_QUERY } from '../start-view.js';
@@ -54,6 +54,7 @@ export function createRestart(app, { jumpBack, startYear }) {
     return true;
   }
 
-  button.addEventListener('click', () => run(button));
+  // I Meny frågar Börja om först (L-05, #4261; js/ui/viewmenu.js visar frågan): Ja gör återställningen. Knappen i raden Just nu frågar inte, Tillbaka finns.
+  $('restart-yes')?.addEventListener('click', () => run(button));
   return { reset, run };
 }
