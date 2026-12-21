@@ -104,6 +104,42 @@ await check('A3: samma innehåll, sidstorleken sätts i @page', async () => {
   assert.equal(await page.locator('.card').count(), 6);
   await context.close();
 });
+await check('märket med vindrosen: före raden HISTORIA-GLOBEN, samma fil som faviconen, skrivs ut utan bakgrund, och adressen står i foten (#4357)', async () => {
+  for (const lang of LANGS) {
+    const { page, context, errors } = await open(`?year=1000&lang=${lang}&size=a4`);
+    const d = await page.evaluate(() => {
+      const mark = document.querySelector('.kicker .brand-mark');
+      const kicker = document.querySelector('.kicker');
+      const icon = document.querySelector('link[rel="icon"]');
+      const addr = document.querySelector('.foot-address a');
+      return {
+        src: mark.src, icon: icon.href, aria: mark.getAttribute('aria-hidden'), alt: mark.getAttribute('alt'), laddad: mark.complete && mark.naturalWidth > 0,
+        före: !!(mark.compareDocumentPosition(kicker.querySelector('span')) & Node.DOCUMENT_POSITION_FOLLOWING), rad: kicker.textContent.trim().toLowerCase(),
+        adress: addr?.href, text: addr?.textContent, foot: document.querySelector('.foot').innerText, h1: document.querySelectorAll('h1').length,
+      };
+    });
+    assert.equal(d.src, d.icon, 'märket och flikens ikon är samma fil');
+    assert.ok(d.src.endsWith('/img/favicon.svg'));
+    assert.equal(d.aria, 'true'); assert.equal(d.alt, ''); assert.ok(d.laddad, 'bilden laddades'); assert.ok(d.före, 'märket står före raden');
+    assert.equal(d.rad, 'historia-globen');
+    assert.equal(d.adress.replace(/^https?:\/\//, ''), d.text, 'adressen är en riktig länk och står som text utan https://');
+    const u = new URL(d.adress);
+    assert.equal(u.pathname, '/affisch-a.html');
+    assert.equal(u.searchParams.get('year'), '1000'); assert.equal(u.searchParams.get('lang'), lang); assert.equal(u.searchParams.get('size'), 'a4');
+    assert.ok(d.foot.includes(d.text), 'adressen syns i foten');
+    await page.emulateMedia({ media: 'print' });
+    const p = await page.evaluate(() => {
+      const mark = document.querySelector('.kicker .brand-mark');
+      const r = mark.getBoundingClientRect();
+      return { adjust: getComputedStyle(mark).printColorAdjust || getComputedStyle(mark).webkitPrintColorAdjust, rootAdjust: getComputedStyle(document.documentElement).printColorAdjust,
+        mm: r.width / (96 / 25.4), bg: getComputedStyle(mark).backgroundImage };
+    });
+    assert.equal(p.adjust, 'exact'); assert.equal(p.rootAdjust, 'exact'); assert.equal(p.bg, 'none', 'märket är en bild, inte en bakgrund');
+    assert.ok(p.mm > 6 && p.mm < 10, `märket är ${p.mm.toFixed(1)} mm i utskrift`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});
 await check('verktygsraden är nåbar med tangentbordet och göms i utskrift', async () => {
   const { page, context } = await open('?year=1000&lang=sv');
   await page.keyboard.press('Tab');
