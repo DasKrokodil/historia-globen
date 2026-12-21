@@ -712,6 +712,7 @@
 "fajansflodhasten-william-fran-meir":{"place":{"es":"Meir, Egipto Medio (lugar del hallazgo: la tumba de Senbi II)"},"title":{"es":"Se hace el hipopótamo de fayenza “William”"},"note":{"title":{"es":"La datación del museo se refiere solo a este objeto"}}},
 "amaravati-stupan-byggs":{"place":{"es":"Amaravati, Andhra Pradesh, India"},"title":{"es":"Se construye la estupa de Amarāvati"}},
 "nineves-fall-612-fkr":{"place":{"es":"Nínive, junto a la actual Mosul, Irak"},"title":{"es":"La caída de Nínive"}},
+"san-malningar-vid-thune-daterade":{"place":{"es":"Junto a la presa de Thune, en el sureste de Botsuana"},"title":{"es":"Las pinturas rupestres san de Botsuana tienen al menos 4400 años"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "forsta-hijra-till-aksum":{"place":{"es":"El Reino de Aksum (marcador en Aksum)"},"title":{"es":"Los primeros musulmanes buscan refugio en Aksum"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "ise-helgedomen-byggs-om":{"place":{"es":"Ise"},"title":{"es":"El santuario de Ise se reconstruye cada veinte años"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "todai-ji-stora-buddha-752":{"place":{"es":"Tōdai-ji, en Nara"},"title":{"es":"Se consagra el Gran Buda de Tōdai-ji"},"note":{"title":{"es":"Sobre la datación"}}},
@@ -2413,6 +2414,7 @@
 "ugandabanan-byggs-1896":{"place":{"es":"Mombasa, Kenia"},"title":{"es":"Comienza la construcción del ferrocarril de Uganda"}},
 "dakar-blir-egen-kommun-1887":{"place":{"es":"Dakar, Senegal"},"title":{"es":"Dakar se convierte en comuna propia"}},
 "pietersburg-grundas-1886":{"place":{"es":"Polokwane (entonces Pietersburg), Limpopo, Sudáfrica"},"title":{"es":"Se funda Pietersburg, hoy Polokwane"}},
+"umgungundlovu-dinganes-huvudstad-1829":{"place":{"es":"uMgungundlovu, en el valle de eMakhosini, KwaZulu-Natal, Sudáfrica"},"title":{"es":"El rey Dingane funda la capital uMgungundlovu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -2797,6 +2799,10 @@
 "tsingtao-bryggeri-grundas-1903":{"place":{"es":"Qingdao (Tsingtao), Shandong, China"},"title":{"es":"Se funda la cervecería Tsingtao"}},
 "hebreiska-universitetet-grundas-1918":{"place":{"es":"Jerusalén"},"title":{"es":"Se funda la Universidad Hebrea de Jerusalén"}},
 "champaransatyagraha-1917":{"place":{"es":"Champarán, Bihar, India"},"title":{"es":"El Satyagraha de Champarán"}},
+"ilanga-lase-natal-1903":{"place":{"es":"Durban, Natal (hoy KwaZulu-Natal), Sudáfrica"},"title":{"es":"Ilanga lase Natal, el primer periódico en isiZulu"}},
+"fuze-abantu-abamnyama-1922":{"place":{"es":"Natal (hoy KwaZulu-Natal), Sudáfrica; Fuze creció cerca de Pietermaritzburg"},"title":{"es":"Magema Fuze publica una historia del pueblo zulú en zulú"}},
+"teatern-romen-1931":{"place":{"es":"Moscú, Rusia"},"title":{"es":"Se funda en Moscú el teatro romaní Romen"}},
+"quintette-du-hot-club-de-france-1934":{"place":{"es":"París, Francia"},"title":{"es":"Django Reinhardt forma el Quintette du Hot Club de France"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3127,6 +3133,7 @@
 "nationalmonumentet-i-jakarta-byggs-1961":{"place":{"es":"Plaza Merdeka, Yakarta, Indonesia"},"title":{"es":"Se construye el Monumento Nacional de Yakarta"}},
 "fasil-ghebbi-blir-varldsarv-1979":{"place":{"es":"Gondar, Amhara, Etiopía"},"title":{"es":"Fasil Ghebbi se convierte en Patrimonio Mundial"}},
 "nanjing-yangtzebron-oppnas-1968":{"place":{"es":"Nankín, Jiangsu, China"},"title":{"es":"Se inaugura el puente del Yangtsé en Nankín"}},
+"forsta-romska-varldskongressen-1971":{"place":{"es":"Orpington, cerca de Londres, Reino Unido"},"title":{"es":"El primer Congreso Mundial Romaní"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -3521,5 +3528,7 @@
 "slim-mjuklandar-pa-manen-2024":{"place":{"es":"Centro Espacial de Tanegashima, Kagoshima, Japón (el lugar de lanzamiento)"},"title":{"es":"La SLIM de Japón realiza un alunizaje suave"},"note":{"title":{"es":"Sobre la fecha"}}},
 "vls-1-exploderar-pa-rampen-i-alcantara-2003":{"place":{"es":"Alcântara, Maranhão, Brasil (la plataforma de lanzamiento)"},"title":{"es":"El cohete VLS-1 explota en la plataforma de Alcântara"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "nuri-satter-satellit-i-bana-2022":{"place":{"es":"Centro Espacial de Naro, Goheung, Jeolla del Sur, Corea del Sur (el lugar de lanzamiento)"},"title":{"es":"El cohete Nuri de Corea del Sur pone un satélite en órbita"}},
-"omid-irans-forsta-satellit-2009":{"place":{"es":"Centro Espacial de Semnan, Semnan, Irán (el lugar de lanzamiento)"},"title":{"es":"Se lanza Omid, el primer satélite iraní de fabricación nacional"},"note":{"title":{"es":"Las fuentes difieren"}}}
+"omid-irans-forsta-satellit-2009":{"place":{"es":"Centro Espacial de Semnan, Semnan, Irán (el lugar de lanzamiento)"},"title":{"es":"Se lanza Omid, el primer satélite iraní de fabricación nacional"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"richtersveld-varldsarv-2007":{"place":{"es":"Richtersveld, Cabo Septentrional, Sudáfrica"},"title":{"es":"El Richtersveld del pueblo nama se convierte en Patrimonio Mundial"}},
+"san-forskningsetisk-kod-2017":{"place":{"es":"Ciudad del Cabo, Sudáfrica"},"title":{"es":"Los san dan a los investigadores su propio código ético"}}
 }}
