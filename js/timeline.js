@@ -3,6 +3,7 @@
 import { formatYear, groupDigits, formatDate, isBCE, bce, BCE_TXT, parseYear, parseYearInput, yearParts, edtfSpan, dayParts, formatDay, monthStarts, roundDay, MONTHS_SHORT, CE_TXT, isVisibleReview, t, roundToStep, stepAt, formatDecimal, pluralUi } from './model.js';
 import { selectEventsForDate } from './date-events.js';
 import { say, clearStatus } from './ui/status.js';
+import { ICON_PATHS, setIconLabel } from './ui/icons.js';
 import { LANG, ui } from './i18n.js';
 import { clampYear } from './year-clamp.js';
 import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#1141), så att url-state.js inte behöver importera hela tidsreglaget
@@ -130,10 +131,10 @@ const fmtRate = r => ui('time.rateYears', { rate: fmtNum(r) });
 // I fokusläget för korta krig (#204) räknas farten och stegen i dagar
 const DAYS_PER_YEAR = 365.25;
 const dayUnit = n => ui('time.dayNames')[n === '1' ? 0 : 1];
-// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232)
-const ICON_PLAY = 'M4 2.5v11l9-5.5z';
-const ICON_PAUSE = 'M4 2.5h3v11H4zM9 2.5h3v11H9z';
-const ICON_AGAIN = 'M8 2.5V0L4.2 3.6 8 7.2V4.5a3.5 3.5 0 1 1-3.5 3.5h-2A5.5 5.5 0 1 0 8 2.5z';
+// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232); banorna delas med alla spelknappar (js/ui/icons.js, #4346)
+const ICON_PLAY = ICON_PATHS.play;
+const ICON_PAUSE = ICON_PATHS.pause;
+const ICON_AGAIN = ICON_PATHS.again;
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
@@ -907,7 +908,7 @@ export class Timeline extends EventTarget {
     this.playIcon.setAttribute('d', this.playing ? ICON_PAUSE : again ? ICON_AGAIN : ICON_PLAY);
     this.playBtn.setAttribute('aria-label', t);
     this.playBtn.title = t;
-    if (this.pauseGo) this.pauseGo.textContent = `${again ? '\u21BB' : '\u25B6'} ${ui(again ? 'time.replay' : 'time.resume')}`;
+    if (this.pauseGo) setIconLabel(this.pauseGo, again ? 'again' : 'play', ui(again ? 'time.replay' : 'time.resume'));
     this.dispatchEvent(new CustomEvent('playstate'));
   }
   /** Läs om knappens läge, till exempel när slutkortet har visats utan att året ändrades. */

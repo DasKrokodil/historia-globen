@@ -2553,7 +2553,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .war-list h4 { margin: 10px 0 4px; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .war-list ol { margin: 0; padding-left: 18px; font-size: var(--fs-2); line-height: 1.6; }
 .war-list .meta { font: 400 11px/1 var(--f-mono); color: var(--parchment-dim); }
-/* Dagens länder i rikeskortet (#1955): knappen har ▶ som tecken, så listan har inga punkter; förklaringen kan vara flera rader */
+/* Dagens länder i rikeskortet (#1955): knappen har en spela-ikon (#4346), så listan har inga punkter; förklaringen kan vara flera rader */
 .places-jump { margin: 6px 0 10px; font-size: var(--fs-2); }
 .empire-places h4:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; }
 .empire-places ul { margin: 0; padding: 0; list-style: none; font-size: var(--fs-2); line-height: 1.6; }
@@ -2674,6 +2674,9 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
 }
 .focus-action:hover { background: var(--brass-light); }
+/* Spela-ikonen i knapptexter (#4346, js/ui/icons.js): SVG i textfärg och textstorlek i stället för ett spelatecken, som kan bli en emoji på iOS */
+.btn-ico { width: .85em; height: .85em; vertical-align: -.1em; margin-inline-end: .4em; flex: none; }
+.btn-ico-end { margin-inline-end: 0; margin-inline-start: .4em; }
 .focus-event-step[aria-disabled="true"] { opacity: .58; }
 /* Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"); namnet för skärmläsare är alltid det långa (aria-label) */
 .focus-event-step .step-short { display: none; }

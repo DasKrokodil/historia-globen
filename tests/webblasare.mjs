@@ -17285,6 +17285,21 @@ async function run(browser, vp) {
     return `${label} → "${title}"`;
   });
 
+  // #4346 (I-11): spelknapparna har en SVG-ikon i stället för textteckenet U+25B6, som kan bli en emoji på iOS.
+  await check('spelknapparna har SVG-ikon och inget textmärke för spela (#4346)', async () => {
+    const res = await page.evaluate(() => ['focus-action', 'pause-go', 'pause-finish', 'wp-finish', 'btn-play'].map(id => {
+      const el = document.getElementById(id);
+      const svg = el?.querySelector(':scope > svg');
+      return { id, svg: !!svg, hidden: svg?.getAttribute('aria-hidden'), fill: svg?.querySelector('path')?.getAttribute('fill'), text: el?.textContent ?? '' };
+    }));
+    for (const r of res) {
+      if (!r.svg) throw new Error(`#${r.id} saknar SVG-ikon`);
+      if (r.hidden !== 'true' || r.fill !== 'currentColor') throw new Error(`#${r.id}: ikonen ska vara aria-hidden och i textfärg: ${JSON.stringify(r)}`);
+      if (/[\u25B6\u25C0\u23F8\u23EF\u2161]/.test(r.text)) throw new Error(`#${r.id} har ett spelatecken i texten: ${r.text}`);
+    }
+    return 'focus-action, pause-go, pause-finish, wp-finish och btn-play har SVG';
+  });
+
   await check('Fokus har en huvudknapp för uppspelning', async () => {
     try {
       await clickView('#btn-focus');
@@ -17305,14 +17320,16 @@ async function run(browser, vp) {
           if (playLabel === 'Pausa') return actionText.includes('Pausa');
           if (playLabel === 'Fortsätt') return actionText.includes('Fortsätt');
           if (playLabel === 'Spela igen') return actionText.includes('Spela igen');
-          return playLabel === 'Spela upp tiden' && (/▶ Spela$/.test(actionText) || actionText.includes('Spela klart'));
+          return playLabel === 'Spela upp tiden' && (/^Spela$/.test(actionText.trim()) || actionText.includes('Spela klart'));
         }, null, { timeout: 3000 });
         return page.locator('#btn-play').getAttribute('aria-label');
       };
       const initial = await synced();
       if (initial !== 'Spela upp tiden') throw new Error(`huvudknappen börjar i fel läge: ${initial}`);
+      if (!await action.locator(':scope > svg.btn-ico').count()) throw new Error('Fokus-knappen saknar SVG-ikon');
       await action.click();
       const afterStart = await synced();
+      if (!await action.locator(':scope > svg.btn-ico').count()) throw new Error('Fokus-knappen tappade SVG-ikonen vid uppspelning');
       const noteVisible = await page.locator('#pause-note').isVisible();
       if (afterStart !== 'Pausa' && afterStart !== 'Fortsätt' && !noteVisible) {
         throw new Error(`första klicket startade inte eller pausade vid ett stopp: ${afterStart}`);
