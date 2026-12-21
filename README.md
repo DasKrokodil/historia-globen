@@ -147,6 +147,7 @@ js/global-events.js   händelser som gäller hela jorden (scope "global"): isGlo
 js/date-events.js     återanvändbart urval av händelser för år eller exakt datum (#483, #489, #485)
 js/route-steps.js     stegningen mellan en resas stopp: Föregående och Nästa stopp i pausraden (#1380)
 js/theme-stops.js     stoppen när man följer en plats eller ett tema: urval och ordning, flera samma år köas (#1255, #1620)
+js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg, från Utforska (#363, #516)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)

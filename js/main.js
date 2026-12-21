@@ -69,6 +69,7 @@ import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
+import { StartHint } from './ui/borjahar.js';
 import { Humor } from './ui/humor.js';
 import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
@@ -267,8 +268,9 @@ async function start() {
   // Startvyn (#2559): ett nytt besök börjar i den vy som datan utser (defaultView, Visste du?-korten utan riken), ett sparat
   // uttryckligt vyval går före den, och en delad adress börjar som förut i linkView. Länkens egna lager, en tur och en lektion
   // ställs in efteråt (adressen) och får alltid företräde. Bara ett tryck på en vy i Lager sparas; Återställ startvyn tar bort valet.
+  const sharedStart = hasSharedAddress({ hash: location.hash, search: location.search }); // läses före att sidan skriver sin egen adress; Börja här! (#4262) visas inte med en delad adress
   const firstView = chooseStartView({
-    shared: hasSharedAddress({ hash: location.hash, search: location.search }), saved: readSavedView(),
+    shared: sharedStart, saved: readSavedView(),
     defaultView: views?.defaultView ?? null, linkView: views?.linkView ?? null, ids: views?.views?.map(v => v.id) ?? [],
   });
   if (firstView) layers.applyView(firstView);
@@ -1011,8 +1013,14 @@ async function start() {
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
-  introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
+  const introLabel = introButton.querySelector('.btn-label'); // ikonen står kvar framför texten (#4262)
+  introLabel.textContent = introData?.labels?.start ? t(introData.labels.start) : introLabel.textContent;
   introButton.addEventListener('click', () => intro.open(introButton));
+  // Börja här! (#4262): lappen vid första besöket, över Visste du?-kortet; stänger sig själv när besökaren börjar och visas inte igen (js/ui/borjahar.js)
+  app.startHint = new StartHint({
+    root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
+    anchors: [$('funfact'), $('ff-tab')], app: $('app'), surfaces: app.surfaces, shared: sharedStart,
+  });
 
   // Engångstips vid tidslinjen (#996): visas tills besökaren har rört tidslinjen eller stängt det, sedan aldrig igen
   const yearTip = $('year-tip');
