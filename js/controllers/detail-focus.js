@@ -23,7 +23,7 @@ export function createDetailFocus({ $, doc, esc, defer = queueMicrotask, later =
   const escape = esc ?? (s => globalThis.CSS?.escape?.(s) ?? s);
   let cardFocus = null, listFocus = null, markFocus = null, menuPick = false, menuFocus = false, pickOpener = null;
   // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
-  const MENU_BUTTONS = ['btn-focus', 'more-toggle', 'btn-more'];
+  const MENU_BUTTONS = ['btn-focus', 'more-toggle'];
 
   const visible = el => !!el && !el.hidden && el.getClientRects().length > 0;
 
