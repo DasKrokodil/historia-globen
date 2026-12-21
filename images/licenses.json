@@ -17925,6 +17925,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-maling-342-fkr",
+      "eventTitle": "Slaget vid Maling",
+      "file": "images/events/slaget-vid-maling-342-fkr.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-maling-342-fkr",
+        "title": "孫臏（新鐫繡像旁批詳註總斷廣百將傳） (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E8%87%8F%EF%BC%88%E6%96%B0%E9%90%AB%E7%B9%A1%E5%83%8F%E6%97%81%E6%89%B9%E8%A9%B3%E8%A8%BB%E7%B8%BD%E6%96%B7%E5%BB%A3%E7%99%BE%E5%B0%87%E5%82%B3%EF%BC%89.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-21"
+      }
+    },
+    {
       "eventId": "slaget-vid-marathon",
       "eventTitle": "Slaget vid Marathon",
       "file": "images/events/slaget-vid-marathon.webp",
@@ -20535,6 +20550,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:TIMBUKTU-EINZUG.jpg",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "tionde-kavalleriet-bildas-1866",
+      "eventTitle": "Tionde kavalleriet bildas: buffalo soldiers",
+      "file": "images/events/tionde-kavalleriet-bildas-1866.webp",
+      "kind": "historisk",
+      "credit": "Kurz & Allison / Library of Congress via Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tionde-kavalleriet-bildas-1866",
+        "title": "Painting of the Battle of Las Guasimas – Kurz & Allison (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Painting_of_the_Battle_of_Las_Guasimas.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-21"
       }
     },
     {
