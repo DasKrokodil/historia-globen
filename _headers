@@ -11,6 +11,10 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+# Manifestet (#4359): rätt MIME-typ direkt, och alltid kontroll först (det pekar på ikoner i img/)
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
 /js/*
   Cache-Control: no-cache
 /css/*
