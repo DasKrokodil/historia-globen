@@ -459,6 +459,20 @@ Dubbeltryck (#233): med finger eller penna zoomar två tryck inom 350 ms och 30 
 
 Lugn rörelse (#246): en kryssruta i Lager (`data-calm`, sparas som `hg-calm` i localStorage med try/catch) som är på från början om webbläsaren har `prefers-reduced-motion: reduce`, och som ett sparat val övertrumfar. `LayerMenu.calm` sätter klassen `calm` på `html` (CSS stänger av animationer och övergångar, samma regel finns i `@media (prefers-reduced-motion)`) och `globe.calm`: ingen automatisk snurr, ingen utrullning efter drag, och `flyTo` hoppar direkt i stället för att flyga. Fokus flyttas in i Lager, Fokus, Samtidigt-listan och Källor (sidan Om källorna) när de öppnas och tillbaka till knappen när de stängs.
 
+## Rutor som är öppna samtidigt (#4354)
+
+Regeln står i stängregistret (`js/surfaces.js`, `RUTREGEL`), inte i varje panel, så att menyn (#4261) och nya ytor följer samma regel. Rutorna delas i **läsrutor** (Samtidigt-panelen, platskortet, händelsekortet, Visste du?, turkortet), **val** (menyerna, Hoppa till år) och **dialoger**. Skärmen ger en klass (`skarmklass()`, ur `matchMedia` i `main.js`) och klassen ger `max` (högsta antalet rutor) och `las` (högsta antalet läsrutor av dem):
+
+| Klass | Skärm | `max` | `las` | Hur |
+|---|---|---|---|---|
+| `dator` | 1400 px och bredare | 2 | 2 | En läsruta till höger och Visste du? till vänster, eller en meny |
+| `datorTrang` | dator under 1400 px | 2 | 1 | Som dator, men Visste du? fälls ihop till fliken när Samtidigt öppnas, och Visste du? stänger Samtidigt |
+| `ipad` | 761-1100 px, pekskärm till 1194 px | 1 | 1 | Visste du?-fliken stänger Samtidigt och tvärtom |
+| `mobil` | högst 760 px | 1 | 1 | En ruta åt gången, Visste du? är handtaget (#4203) |
+| `liggande` | högst 480 px hög, liggande | 1 | 1 | Som mobil |
+
+När en yta öppnas (`opened(id)`) anropar registret `trim(id)`: överskrids `max` eller `las` stängs de äldsta av de andra, Visste du? först. Den som öppnas sist vinner. Det kommer ovanpå `CLOSES` (en meny och en dialog stänger fortfarande läsrutorna). Visste du? är anmält som yta i gruppen `lasning` (`foldForSurface()` i `js/ui/funfact.js` fäller ihop kortet utan att spara valet), och `main.js` märker att kortet öppnas på dess `hidden` och klass: besökarens tryck stänger det som annars blir kvar, men visas kortet av sig självt (ett år får nya kort) viker det sig i stället (`trim(id, { passive: true })`). Av popoverna räknas bara årshoppet och intervallformuläret (`POPOVERS_I_REGELN`), inte rutorna på kartan. Händelsekortet anropar inte `opened()`; Samtidigt-panelen stänger det på alla skärmar (S-07), men en panel som redan är öppen när kortet öppnas ur dess lista ligger kvar dold under kortet (#2781) och räknas inte. Turkortet och liggande telefonens "aldrig tur- och händelsekort samtidigt" ligger i läget tur (#4204). Prov: `tests/oppna-rutor.test.mjs` (reglerna) och kontrollerna "Rutor som är öppna samtidigt" i `tests/webblasare.mjs` (en per skärmstorlek).
+
 ## Mobilen (#361)
 
 **Surfplattans topprad (#992).** I bredder 761–1100 px ligger årtalsblocket under knappraden. `ViewMenu` mäter knappradens höjd med `ResizeObserver` och skriver den till sidhuvudets egen CSS-variabel `--tablet-actions-height`, så att även radbrytning, språkbyte och fontladdning får rätt utrymme. CSS-regeln gäller bara denna bredd och behåller lektionslägets placering under det egna bandet. Mobil och bred dator har samma placering som tidigare.
