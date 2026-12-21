@@ -91,6 +91,8 @@ function warCards(events) {
       review: RANK[Math.min(...evs.map(e => Math.max(0, RANK.indexOf(e.review))))],
       // Texten på valt språk (#1240); språkbyte laddar om sidan, så den byggs en gång
       text: { sv: ui('ff.warStarts', { war: t(war.title), year: formatYear(war.start) }) },
+      // Ett senare år än starten (#4266): "bröt ut 1967" på 1969 ska inte låta som om det hände nu
+      textLater: { sv: ui('ff.warStartedEarlier', { war: t(war.title), year: formatYear(war.start) }) },
     }];
   });
 }
@@ -243,7 +245,7 @@ async function start() {
   ff.setSurpriseRange(() => timeline.focus);
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
+    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755) och Samtidigt följer året (#4267); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
@@ -1098,6 +1100,9 @@ async function start() {
   surfaces.onDialogOpen = () => { timeline.pause(); app.playback.stopCountdown(); };
   // En meny som öppnas medan en plats spelas (#3564, underlaget till #3557, 1.2): spelningen pausas, så att den inte går vidare bakom menyn, och
   // fortsätter inte av sig själv (Spela i Följ-raden). Bara när tidslinjen spelar: står den still vid ett stopp ska pausrutan stå kvar som den är.
+  // En sak i taget på mobil (#4203, ID-04): en öppnad meny, sidopanel, dialog eller popover (Hoppa till år, intervallet) fäller ner Visste du?-arket
+  // till handtaget. Det fälls inte upp igen av sig självt. Kort (platskort, händelsekort) och besked fäller inte ner det.
+  surfaces.onSurfaceOpen = (id, group) => { if (group === 'meny' || group === 'sidopanel' || group === 'dialog' || id === 'jump' || id === 'range') ff.yieldToSurface(); };
   surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
