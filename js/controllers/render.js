@@ -264,6 +264,8 @@ export function createRender(app) {
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
       // Raden visar bara perioden (#3558: "även N år före och efter" togs bort för att ge plats åt Dagens citat). Förklaringen av tidsfönstret
       // finns kvar i title på raden och som dold text för skärmläsare (windowNote nedan, #1191, #1307).
+      // I förhistorien var raden samma år en gång till ("3002 F.KR." under "3002 f.Kr.", #4347): året står i huvudet och raden lämnas då tom (den döljs i CSS)
+      : formatWindowYear(year) === timeline.format(year) ? ''
       : formatWindowYear(year);
     // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
     app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });

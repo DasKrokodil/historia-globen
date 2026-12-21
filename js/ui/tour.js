@@ -83,6 +83,12 @@ export function tripProgress(tour, trips) {
 
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
 
+/** Byter knappens text men lämnar ikonen framför den (#4262): den sista textnoden i knappen, eller en ny efter ikonen. */
+function setButtonText(button, text) {
+  const node = [...button.childNodes].reverse().find(n => n.nodeType === Node.TEXT_NODE);
+  if (node) node.textContent = text; else button.append(text);
+}
+
 export class TourPlayer {
   /**
    * els: knappen, menyn, listan och kortets delar (index.html).
@@ -107,7 +113,7 @@ export class TourPlayer {
     if (!this.entries.length) return;
 
     const label = key => t(this.labels[key]) || '';
-    this.button.textContent = label('button') || ui('tour.button');
+    setButtonText(this.button, label('button') || ui('tour.button'));
     this.menuTitle.textContent = label('menuTitle');
     this.back.textContent = `← ${label('back')}`;
     this.closeBtn.setAttribute('aria-label', label('end'));

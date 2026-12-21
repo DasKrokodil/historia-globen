@@ -65,9 +65,9 @@
   --z-kort-over-tur: 15;   /* faktarutan öppnas ovanpå turkortet under en tur och i lektionsläget (#862, F7) */
   --z-detalj: 16;          /* faktarutan över den öppna Samtidigt-panelen i bred skärm: de delar läsyta (#998, #1051) */
   --z-band: 16;            /* lektionsbandet och helt utfällda ark på mobil: över panelerna, under menyerna */
-  --z-meny: 17;            /* knapparna överst och deras öppna menyer ligger över sidopanelerna, annars tar panelen emot klicken (#887) */
-  /* Menyer och dialoger (#894, steg 2). Egna namn med samma siffror som förut, så ingen visuell ändring. */
-  --z-hjalp: 14;           /* hjälpkortet under knapparna */
+  --z-meny: 18;            /* knapparna överst och deras öppna menyer ligger över sidopanelerna, annars tar panelen emot klicken (#887); 18 sedan #4336, så att Hjälp (17) ligger under dem */
+  /* Menyer och dialoger (#894, steg 2). */
+  --z-hjalp: 17;           /* hjälpkortet under knapparna; över Följ-fältet (14), tur- och lektionsbanden (16) och Just nu, under knapparna och deras menyer (#4336, S-08) */
   --z-lagermeny: 16;       /* Lager-menyn (ligger under de övriga menyerna, --z-meny) */
   --z-formular: 18;        /* formuläret för förslag */
   --z-poppa: 20;           /* årtalshoppets ruta under tidsreglaget */
@@ -304,13 +304,13 @@ body {
 .year-jump.fine .year-big, .year-jump.fine .year-era { text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
 .year-jump.fine .year-era { color: var(--parchment); }
 .year-jump:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 4px; }
-/* En diskret penna till höger om årtalet vid hovring och fokus (#310). Den ligger utanför flödet, så inget flyttar sig. */
+/* En penna till höger om årtalet (#310): alltid synlig (#4262), tydligare vid hovring och fokus. Den ligger utanför flödet, så inget flyttar sig. */
 .year-jump { position: relative; }
 .year-pen {
   position: absolute; left: 100%; top: 50%; margin: -8px 0 0 8px;
-  color: var(--brass); opacity: 0; transition: opacity .15s ease-out; pointer-events: none;
+  color: var(--brass); opacity: .7; transition: opacity .15s ease-out; pointer-events: none; /* syns hela tiden (#4262, L-11): året ska se ut som något man kan trycka på, inte bara vid hovring */
 }
-.year-jump:hover .year-pen, .year-jump:focus-visible .year-pen, .year-jump[aria-expanded="true"] .year-pen { opacity: .85; }
+.year-jump:hover .year-pen, .year-jump:focus-visible .year-pen, .year-jump[aria-expanded="true"] .year-pen { opacity: 1; }
 /* Öppen-stil för årtalet (#3497): fylld i mässing som de andra rullgardinsknapparna. Fyllningen lånar plats utanför knappen med box-shadow, så att årtalet och
    raderna under inte flyttar sig; mörk text i stället för pergament och mässing. */
 .year-jump[aria-expanded="true"] { background: var(--brass); border-radius: 6px; box-shadow: 0 0 0 5px var(--brass); }
@@ -432,6 +432,7 @@ body {
   text-transform: uppercase;
   color: var(--parchment-dim);
 }
+#year-segment:empty { display: none; } /* förhistorien: året står redan i huvudet, så raden är tom och tar ingen plats (#4347, L-15) */
 /* Behåll det lilla e:et i franska århundraden, till exempel XIVe siècle (#3411). */
 #year-segment:lang(fr) { text-transform: none; }
 
@@ -1092,6 +1093,9 @@ body {
 .ff-right { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
+/* Relationen i tid ("Nära i tid: cirka 1 år isär", #4342) på en egen rad under "Visste du?", i gemener: sidhuvudets versaler gäller inte den */
+.ff-relation { display: block; margin-top: 3px; font: inherit; font-weight: 500; line-height: 1.3; letter-spacing: .02em; text-transform: none; color: var(--ff-ink-soft); }
+.ff-relation[hidden] { display: none; }
 .ff-sep { opacity: .6; }
 .ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
   min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
@@ -1140,7 +1144,7 @@ body {
 /* Dubbelspåret i Visste du?-kortet (#4222): en rad per händelse, ett band per rad på en gemensam skala, överlappet tonat och en årstråd i mässing.
    Raderna är knapparna som förut var piller (samma klass ff-chip, så att tryckytorna och fokusringen är desamma). */
 #funfact .ff-events.ff-ruler { display: block; position: relative; padding: 0; }
-.ff-ruler .ff-ruler-rows { position: relative; display: flex; flex-direction: column; padding-top: 16px; }
+.ff-ruler .ff-ruler-rows { position: relative; display: flex; flex-direction: column; padding-top: 4px; }
 .ff-ruler .ff-row {
   display: block; width: 100%; box-sizing: border-box; text-align: left; white-space: normal; line-height: 1.2;
   background: none; border: 0; border-radius: 0;
@@ -1154,12 +1158,9 @@ body {
 .ff-row-when { flex: none; font: 500 11.5px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
 .ff-row-bar { position: relative; display: block; height: 5px; margin-top: 2px; border-radius: 3px; background: var(--ff-track); }
 .ff-span { position: absolute; top: 0; bottom: 0; min-width: 5px; border-radius: 3px; background: var(--ff-brass); box-shadow: inset 0 0 0 1px rgba(34,25,12,.25); }
-.ff-overlap { position: absolute; top: 16px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
-.ff-now { position: absolute; top: 12px; bottom: 2px; width: 0; border-left: 1.5px solid var(--ff-brass-deep); pointer-events: none; transition: left .25s ease-out; }
-.ff-now-label {
-  position: absolute; top: -15px; left: 0; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; white-space: nowrap;
-  font: 600 11px/1.3 var(--f-mono); color: var(--parchment); background: var(--ff-brass-deep);
-}
+.ff-overlap { position: absolute; top: 4px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
+/* Årtråden har ingen årsetikett (#4342): etiketten såg ut som en pin som pekade på tidslinjen, men skalan är kortets egen. Året står i sidhuvudet. */
+.ff-now { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 1.5px solid var(--ff-brass-deep); pointer-events: none; transition: left .25s ease-out; }
 /* Den stora siffran: avståndet i år, räknat ur årtalen (js/samtidighet.js); "cirka" när något årtal är ungefärligt */
 .ff-gap { margin: 4px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; color: #22190c; }
 .ff-gap-n { font: 400 26px/1 var(--f-display); color: var(--ff-brass-deep); }
@@ -1186,7 +1187,7 @@ body {
    som visas så länge mer finns att läsa. Klassen ff-scrolls sätts av funfact.js. */
 .funfact { scrollbar-width: thin; scrollbar-color: var(--ff-scroll) transparent; }
 @media (min-width: 761px) {
-  .funfact::after { content: ""; display: none; position: sticky; bottom: 0; height: 34px; margin: -34px -16px 0; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none; }
+  .funfact::after { content: ""; display: none; position: sticky; bottom: 0; height: 12px; margin: -12px -16px 0; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none; }
   .funfact.ff-scrolls::after { display: block; }
 }
 
@@ -1405,6 +1406,9 @@ body {
 .teacher-item-title { font: 400 17px/1.2 var(--f-display); }
 .teacher-item-text { font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
 /* Markörer och klungor (#242, #243): små exempel på medaljen och klungan */
+.privacy-easy-list { margin: 4px 0 0; padding-left: 18px; font: 400 14px/1.5 var(--f-body); color: var(--parchment); } /* Om dina uppgifter, lättläst del (#4361) */
+.privacy-easy-list li { margin: 4px 0; overflow-wrap: anywhere; }
+.help-marks.privacy-full { margin-top: 10px; }
 .help-marks { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
 .help-marks summary { cursor: pointer; font: 600 13px/1.4 var(--f-body); color: var(--brass); padding: 4px 0; }
 .help-marks ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: min(48vh, 360px); overflow-y: auto; }
@@ -2000,6 +2004,15 @@ html.calm .year-tip { animation: none; }
 .timeline-scale-note:not([hidden]) + .timeline-legend:not(:focus-within) summary { visibility: visible; opacity: 0; pointer-events: none; }
 .timebar:has(.timeline-legend:focus-within) .timeline-scale-note { visibility: hidden; }
 .app.lesson .timeline-scale-note, .app.touring .timeline-scale-note, .app.focusing .timeline-scale-note { display: none; }
+/* Hjälptexten längst ner (skalraden, teckenförklaringen och engångstipset) låg mot skärmens nederkant (#4347, L-20): en normal marginal under texten, både på
+   dator och på mobil (telefonens egen kant, env(safe-area-inset-bottom), ligger redan i tidsradens fyllnad och i tipsets läge). Raderna lyfts i stället för att
+   tidsraden görs högre, eftersom korten ovanför ligger på fasta avstånd från den. Marginalerna ger samma nettohöjd som förut: teckenförklaringen −6 + 14 − 6 = 2,
+   skalraden −6 + 14 − 14 = −6 och ligger på teckenförklaringen (−14 mot −6 ger −14), så tidsradens höjd är oförändrad. Liggande telefon (högst 480 px hög) rörs inte. */
+@media (min-height: 481px) {
+  .timeline-legend { margin: -6px 0 -6px; }
+  .timeline-scale-note { margin: -6px 0 -14px; }
+  .year-tip { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+}
 /* Växlaren mellan tidsreglagen (#1959) och nivåväxlarens form (js/ui/level-switch.js, delas med lägesväxlaren i #1517): nivåerna står från kant till kant
    ovanför reglaget. Nivån man är på är nedtryckt; de andra är dörrar med en pil åt det håll nivån ligger, vid den kant man går ut genom. Namnen är alltid de två
    reglagens, med eller utan pil. **Träffytan är knappens egen yta, utan osynlig utvidgning:** den är 44 px hög i stående mobil (som resten av ytorna där, #1309), 32 px i övrigt och 28 px i liggande telefon, där höjden inte räcker,
@@ -2643,6 +2656,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .pause-note:has(.pause-wait:not([hidden])) { border-radius: var(--r); }
   .pause-wait:not([hidden]) { flex-basis: 100%; }
 }
+/* En öppen dialog (#4336, S-08): i smal skärm döljs Följ-fältet, så att det inte ritas ovanpå dialogen. visibility, inte display: fältet behåller sin höjd, så att
+   korten som räknar med den (--focus-top, trackFocusBar i js/main.js) inte hoppar medan dialogen är öppen. I bred skärm ligger dialogerna över fältet (--z-hjalp). */
+@media (max-width: 760px) { .app.dialog-open .focus-bar { visibility: hidden; } }
 .focus-bar {
   position: absolute; z-index: var(--z-fokus);
   left: 50%; transform: translateX(-50%);
@@ -3433,7 +3449,7 @@ details.used-by summary:hover { color: var(--parchment); }
   #funfact.ff-s-closed :is(.ff-pics, .ff-text, .ff-events, .ff-foot, .ff-start) { display: none; }
   #funfact.ff-s-closed .ff-eyebrow { cursor: pointer; min-height: 22px; }
   /* Den stängda panelen är en rad: "Visste du? 4" (#1867). Rikets berättelse har ingen sådan rad och behåller sin rubrik och sin räknare. */
-  #funfact.ff-s-closed:not(.ff-story) :is(.ff-sep, .ff-kind, .ff-pager) { display: none; }
+  #funfact.ff-s-closed:not(.ff-story) :is(.ff-sep, .ff-kind, .ff-relation, .ff-pager) { display: none; }
   #funfact.ff-s-closed:not(.ff-story) .ff-peek-count {
     display: inline-block; min-width: 18px; margin-left: 2px; padding: 2px 6px; border-radius: 999px; box-sizing: border-box;
     background: var(--ff-ink-soft); color: var(--parchment); font: 600 12px/1 var(--f-mono); letter-spacing: 0; text-align: center;
@@ -3534,7 +3550,7 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Språkväljaren (#63, i översta raden sedan #1167): jordglob och språkkod, och en kort lista under knappen */
 .lang-wrap { position: relative; display: flex; align-items: center; }
 .lang-toggle { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); letter-spacing: .04em; }
-.lang-globe { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; }
+/* Jordgloben i språkknappen är en ikon ur bladet (.icon, #4262); storleken och linjen följer ikonregeln */
 .lang-toggle:focus-visible, .lang-item:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .lang-menu {
   position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
@@ -3595,7 +3611,8 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) { .feedback-card { left: var(--gut); right: var(--gut-r); width: auto; } }
 .fb-form, .fb-done { margin-top: 8px; }
 .fb-privacy { margin: 0 0 10px; font-size: var(--fs-2); color: var(--parchment-dim); }
-.fb-expect { margin: -4px 0 10px; font-size: var(--fs-2); color: var(--parchment-dim); } /* förväntan på svar (#310) */
+.fb-expect { margin: 6px 0 0; font-size: var(--fs-2); color: var(--parchment-dim); } /* förväntan på svar (#310), nu under knappen (#4361) */
+.fb-after { padding: 4px 0 14px; } /* integritetsinformationen under Skicka (#4361) */
 .fb-closed { margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--brass-deep); border-radius: 8px; background: var(--night); }
 .fb-closed p { margin: 0; }
 .fb-closed ul { margin: 6px 0; padding-left: 18px; }
@@ -3627,7 +3644,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .fb-event-time { font: 400 11.5px/1.4 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .fb-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .fb-turnstile:not(:empty) { margin: 4px 0 10px; min-height: 65px; }
-.fb-about { margin-top: 4px; }
+.fb-about { margin-top: 8px; }
 .fb-about-body p { margin: 4px 0; font-size: var(--fs-2); color: var(--parchment-dim); }
 .fb-about-body b { color: var(--parchment); font-weight: 600; }
 .fb-status { min-height: 0; margin: 6px 0 0; font-size: var(--fs-2); color: var(--parchment-dim); }
@@ -3701,7 +3718,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .restart-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .restart-actions .chip-btn { flex: 1 1 auto; text-align: center; }
 /* Kaffekopp (#3794, flyttad till Mer i #4210, GD-11, MD-17; i gruppen Dela i Meny sedan #4261): bara raden i menyn, på dator och mobil; knappen efter Mer är borttagen. Den ser ut som de andra raderna. */
-.support-cup { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; color: var(--brass); }
+.support-cup { color: var(--brass); } /* koppen är en ikon ur bladet (.icon, #4262): formen och linjen följer ikonregeln, bara färgen är egen */
 #btn-support:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 #btn-support { box-sizing: border-box; min-height: 44px; }
 .app.presentation-mode #btn-support, .app.presentation-mode .about-support { display: none !important; }
@@ -3879,6 +3896,16 @@ details.used-by summary:hover { color: var(--parchment); }
   #detail .place-row:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; border-radius: 4px; }
   .place-pin { flex: none; width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 0 2px 2px; }
   .place-go { flex: none; text-decoration: underline; text-underline-offset: 3px; }
+}
+/* Hjälptexten längst ner i stående mobil (#4347, L-20): här är tidsradens nedre fyllnad bara 6 px, så texten lyfts 4 px. Årtalen på skalan ligger direkt över den
+   (kontrollen i #1713 kräver att teckenförklaringen ligger under årtalens rutor), så deras ruta kortas lika mycket: strecket 2 px högre och 2 px mindre luft
+   mellan strecket och siffrorna (6 → 4 px), så att siffrorna står 4 px högre och strecket inte nuddar linjen. Nettohöjden är oförändrad: teckenförklaringen
+   −7 + 14 − 2 = 5 som förut, skalraden ligger på den (−14 mot −7 ger −14). */
+@media (max-width: 760px) and (min-height: 481px) {
+  .timeline-legend { margin: -7px 0 -2px; }
+  .timeline-scale-note { margin: -7px 0 -14px; }
+  .app:not(.lesson):not(.touring):not(.focusing) .ticks { top: 25px; }
+  .app:not(.lesson):not(.touring):not(.focusing) .tick { padding-top: 4px; }
 }
 /* Smala skärmar (högst 430 px): språkknappen visar bara jordgloben (namnet är kvar för skärmläsare: aria-label), så att årtalet och de fem knapparna överst ryms (#4261) */
 @media (max-width: 430px) { .lang-code { display: none; } .lang-toggle { justify-content: center; gap: 0; } }
@@ -5525,6 +5552,77 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
     border-radius: 0; padding-bottom: 14px;
   }
 }
+
+/* ---------- Stora knappar med ord och ikon, och lappen Börja här! (#4262, beslut 4 i designalternativen 2026-12-20; ikonerna I-05, I-06, I-13 och L-11 i granskningen 2026-12-21) ----------
+   Knapparna som syns framme (Samtidigt, Händelser, Turer, Meny, språk) och alla val i Meny har ikon och ord: ordet bär namnet, ikonen är dekor (aria-hidden).
+   Idén är upptäckarbokens (stora knappar med ord och ikon), men i dagens färger: mässing och pergament, inte gult och lila.
+   Ikonregeln (I-06): en storlek (--icon-size, 18 px och växer med Stor text), en linje (--icon-stroke, 1,5 i en 24-ruta), textfärgen (currentColor) och rundade ändar.
+   Ikonerna ligger som <symbol> i bladet överst i index.html (I-13) och används med <use href="#i-namn">; inga bibliotek och inga loggor från andra tjänster. */
+:root { --icon-size: 18px; --icon-stroke: 1.5; --btn-big-h: 44px; }
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  flex: none; display: inline-block; width: calc(var(--icon-size) * var(--ui-scale)); height: calc(var(--icon-size) * var(--ui-scale));
+  fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+.icon-end { margin-left: 2px; }
+/* En knapp med ikon: ikonen först, sedan ordet. Menyvalen står åt vänster, knapparna överst står mitt i. */
+.chip-btn:has(> .icon) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.menu-group-body .chip-btn:has(> .icon) { justify-content: flex-start; }
+.btn-label:empty { display: none; }
+.more-toggle .more-chev { display: none; } /* Meny har hamburgaren som ikon (#4262); öppet läge syns som mässingsfyllning, så pilen behövs inte */
+/* Toppraden i bred skärm: stora knappar, 44 px höga med 15 px text (16 px gjorde franskans rad för bred för 1280 px; mobil har egna mått nedan, där raden ryms bredvid årtalet) */
+@media (min-width: 761px) {
+  .top-actions > .chip-btn, .top-actions > .lang-wrap > .chip-btn, .top-actions .split-btn > .chip-btn { min-height: var(--btn-big-h); padding: 0 13px; font-size: 15px; }
+  .top-actions .split-btn > .chip-btn { padding: 0 11px; }
+  .top-actions .chip-btn:has(> .icon) { gap: 6px; }
+  .top-actions .chip-btn .count { font-size: var(--fs-1); }
+  .more-menu .chip-btn { min-height: var(--btn-big-h); padding: 0 14px; font-size: var(--fs-3); }
+  .more-menu { column-gap: 20px; }
+  .menu-group-body { gap: 6px; }
+  .menu-group { margin-bottom: 14px; }
+}
+@media (min-width: 1100px) {
+  /* Tre kolumner i bred skärm: med 44 px höga val skulle två kolumner nå ner över tidsraden (menyn stannar ovanför den) */
+  .more-menu { width: min(780px, calc(100vw - var(--gut) - var(--gut-r))); columns: 3; }
+}
+@media (max-width: 760px) {
+  .more-menu .chip-btn { font-size: var(--fs-3); padding: 0 12px; }
+  /* Raden överst ryms bredvid årtalet på alla fem språk: ikonen är 17 px och glappet 5 px (franska "Au même moment" är det längsta ordet; två rader som förut) */
+  .top-actions { --icon-size: 17px; }
+  .top-actions .chip-btn:has(> .icon) { gap: 5px; }
+}
+/* Telefonbredd: de längsta orden (franska och spanska) fyller första raden. Märket för Händelser är bara siffran eller "av" (som förut) och på de smalaste telefonerna
+   (högst 370 px) har Samtidigt bara ordet, så att raden inte bryts i tre. Turer och Meny står på rad två och har ikon på alla bredder. */
+@media (max-width: 430px) { .top-actions .events-toggle > .icon { display: none; } }
+@media (max-width: 370px) { .top-actions #btn-panel > .icon { display: none; } }
+
+/* Lappen Börja här!: en liten lapp i mässing som står över Visste du?-kortet med en pil mot det. Ingen modal ruta: den täcker ingen knapp, tar inget tryck från globen
+   och går att stänga. js/ui/borjahar.js lägger den (--bh-left, --bh-top, --bh-arrow) och döljer den när den inte ska visas. Med Lugn rörelse och prefers-reduced-motion står den still. */
+.borja-har {
+  position: absolute; z-index: var(--z-turkort); left: var(--bh-left, var(--gut)); top: var(--bh-top, 0); box-sizing: border-box;
+  width: min(368px, calc(100vw - var(--gut) - var(--gut-r))); display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px;
+  padding: 6px 4px 6px 16px; border-radius: 14px; background: var(--brass); color: var(--night);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45); animation: borja-in .4s ease-out;
+}
+.borja-har::after { /* pilen mot kortet */
+  content: ""; position: absolute; top: 100%; left: var(--bh-arrow, 40px); width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--brass);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform: translateY(2px); animation: borja-nick 1.1s ease-in-out .5s 3;
+}
+.borja-har-text { margin: 0; flex: 1 1 auto; min-width: 0; font: 500 var(--fs-2)/1.3 var(--f-body); }
+.borja-har-title { font: 400 var(--fs-4)/1.1 var(--f-display); margin-right: 4px; }
+.borja-har .borja-har-intro { color: var(--night); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; position: relative; }
+.borja-har .borja-har-intro:focus-visible, .borja-har-x:focus-visible { outline: 2px solid var(--night); outline-offset: -3px; border-radius: 10px; }
+.borja-har-x {
+  flex: none; width: 44px; height: 44px; padding: 0; display: inline-grid; place-items: center; background: none; border: 0; border-radius: 50%; color: var(--night); cursor: pointer;
+}
+.borja-har-x:hover { background: color-mix(in srgb, var(--night) 14%, transparent); }
+@keyframes borja-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes borja-nick { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(7px); } }
+html.calm .borja-har, html.calm .borja-har::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .borja-har, .borja-har::after { animation: none; } }
+.app:is(.lesson, .touring, .focusing, .presentation-mode, .duk, .region-view) .borja-har { display: none; }
+@media print { .borja-har { display: none; } }
+
 /* Lager och Teman som låga ark i mobil (#4261, S-04): ligger längst ner och tar högst cirka 45 % av höjden, så att globen syns ovanför och går att dra i.
    Bara i stående mobil (smal och minst 561 px hög); i liggande eller låga fönster gäller menyernas egna regler (#4204). JS sätter top och max-height
    inline (de räknar med en meny under knappen), därför !important. */
@@ -5538,15 +5636,16 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 }
 
 /* Telefonbredd (#4261): knappnamnen på spanska, franska och tyska ryms inte i en rad bredvid årtalet. Raden får därför samma två rader på alla språk:
-   språk och Samtidigt överst, Turer och Meny under, åt höger, så att inget växer över årtalet. */
-@media (max-width: 430px) {
+   språk och Samtidigt överst, Turer och Meny under, åt höger, så att inget växer över årtalet. Sedan ikonerna (#4262) gäller det upp till 600 px:
+   raden med ikon och ord är 40 till 80 px bredare, och på 431 till 600 px nådde den annars över årtalet. */
+@media (max-width: 600px) {
   .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 112px); }
   .top-actions #btn-lang { min-width: 44px; }
   .app.focusing .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar */
 }
 
 /* Det helt utfällda arket börjar under knapparna (#4261): med två rader knappar överst i telefonbredd är det 46 px mer att hålla undan. */
-@media (max-width: 430px) {
+@media (max-width: 600px) {
   #detail[data-sheet="full"], #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 118px - env(safe-area-inset-top, 0px)); }
   .app.lesson #detail[data-sheet="full"], .app.lesson #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 158px - env(safe-area-inset-top, 0px)); }
   .app.lesson-teacher #detail[data-sheet="full"], .app.lesson-teacher #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 188px - env(safe-area-inset-top, 0px)); }
