@@ -4789,7 +4789,8 @@ span.theme-event:hover { background: none; outline: none; }
   .app:not(.lesson):not(.touring):not(.focusing) .detail-card { bottom: 160px; } /* stegknapparna är 12 px högre */
   .app:not(.lesson):not(.touring):not(.focusing) :is(.funfact, .ff-tab) { left: calc(var(--gut) + 316px); } /* till höger om årtalets förklaring, som nu ligger högre */
   .app:not(.lesson):not(.touring):not(.focusing) .funfact { width: min(460px, calc(100vw - var(--gut) - 316px - var(--gut-r))); }
-  .app:not(.lesson):not(.touring):not(.focusing) .funfact { max-height: calc(100dvh - 156px - 122px); } /* kortets underkant 156 px upp, menyraden slutar cirka 118 px ned */
+  /* Samma specificitet som iPad-regeln (#4178): dess golv på 160 px ryms inte under menyn i liggande telefon (#4193). */
+  .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing) .funfact { max-height: calc(100dvh - 156px - 122px); } /* kortets underkant 156 px upp, menyraden slutar cirka 118 px ned */
   .ff-eyebrow { letter-spacing: .06em; }
   .ff-kind { white-space: nowrap; }
 }

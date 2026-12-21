@@ -24065,6 +24065,7 @@ async function run(browser, vp) {
           if (m.kortBottom > m.stegTop + 0.5) throw new Error(`${label}: kortet slutar vid y ${Math.round(m.kortBottom)} men stegknapparna börjar vid y ${Math.round(m.stegTop)}`);
           if (m.kindH > m.lh * 1.5 || m.rader > 1) throw new Error(`${label}: etikettraden "${m.kindText}" bryts över ${m.rader} rader (${Math.round(m.kindH)} px, radhöjd ${m.lh} px)`);
           if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+          await tp.screenshot({ path: path.join(OUT, `${vp.name}-4193-${width}-${lang}.png`) });
         } finally { await stangSida(tctx); }
       }
     }
