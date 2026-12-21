@@ -301,7 +301,9 @@ export class FlatMap {
     }
     // I jordens läge (#3779) är människans knappar gömda och kartan slutar ovanför jordens tidsreglage
     const below = document.body.dataset.domain === 'geologic' ? document.getElementById('geo-slider') : document.querySelector('.timebar .controls');
-    const bottom = below.getBoundingClientRect().top - 8;
+    // Tidsknapparna är gömda medan en panel står till höger i liggande telefon (#4204): då mäts från tidsraden
+    const edge = below.getClientRects().length ? below : document.querySelector('.timebar');
+    const bottom = edge.getBoundingClientRect().top - 8;
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
 
