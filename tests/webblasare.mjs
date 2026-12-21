@@ -20444,12 +20444,14 @@ async function run(browser, vp) {
       const row = document.querySelector('.src-version');
       return row && !row.hidden;
     }, null, { timeout: T.step });
-    // Om urvalet (#916): rubriken och de fem styckena finns, och ingen rå textnyckel syns
+    // Om urvalet (#916): rubriken och de sex styckena finns (#4316: stycket om Sverige och Norden), och ingen rå textnyckel syns
     const urval = page.locator('.src-urval');
     await urval.waitFor({ state: 'attached', timeout: T.step });
     if (await page.locator('.src-method:not(.src-news)').evaluate(el => el.open)) throw new Error('Hur vi kontrollerar källor är öppen från början');
     // Raden om projektet (#1575) står sist i avsnittet men är inget stycke om urvalet
-    if (await urval.locator('p:not(.src-about)').count() !== 5) throw new Error('Om urvalet har inte fem stycken');
+    if (await urval.locator('p:not(.src-about)').count() !== 6) throw new Error('Om urvalet har inte sex stycken');
+    // #4316: säger öppet att Sverige och Norden har fler händelser än stora delar av världen
+    if (!/Sverige och Norden har fler händelser/.test(await urval.locator('.src-balance').textContent())) throw new Error('Om urvalet saknar stycket om Sverige och Norden');
     if (/sources\.urval/.test(await urval.textContent())) throw new Error('Om urvalet visar en rå textnyckel');
     const version = await page.evaluate(() => fetch('data/version.json').then(response => response.json()));
     const versionRow = page.locator('.src-version');

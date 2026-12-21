@@ -230,6 +230,7 @@ export class SourcesDialog {
           <p>${esc(ui('sources.urval.p2'))}</p>
           <p>${esc(ui('sources.urval.p3'))}</p>
           <p>${esc(ui('sources.urval.p4'))}</p>
+          <p class="src-balance">${esc(ui('sources.urval.balance'))}</p>
           <p>${esc(ui('sources.urval.p5'))}</p>
           <!-- Om projektet (#1575): licenser, en ingång för förslag och stöd där tvivlet uppstår, och länken till källkoden -->
           <p class="src-about">${esc(ui('sources.about'))} <button type="button" class="link-btn" data-open-feedback aria-haspopup="dialog" aria-controls="feedback">${esc(ui('help.feedbackBtn'))}</button> · <a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="${esc(ui('help.kofiLabel'))}">${esc(ui('more.support'))}<span aria-hidden="true"> ↗</span></a> · <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer">${esc(ui('sources.sourceCode'))}<span aria-hidden="true"> ↗</span><span class="sr-only"> ${esc(ui('legend.newTab'))}</span></a></p>
