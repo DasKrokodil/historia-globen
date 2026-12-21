@@ -8549,6 +8549,94 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #4348 (fynd L-17): Visste du?-romberna (cirka 13 × 13 px, över 80 stycken) får en osynlig träffyta på minst 24 × 24 px och 44 × 44 px på pekskärm och i smal
+  // skärm (400 px), utan att märket ändras (9 px, roterat), och där ytorna överlappar vinner märket närmast pekpunkten. Namnet börjar som kontrollen ovan, så att
+  // den ligger i samma jobb (tests/jobb.json).
+  await check('tidslinjens temamärken och Visste du?-märken: träffytan är 44 px på pekskärm och närmaste romb vinner (#4348)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?ny=tz3#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('.tff', { state: 'attached', timeout: T.step });
+      const info = await tp.evaluate(() => {
+        const want = matchMedia('(max-width: 760px), (pointer: coarse)').matches ? 44 : 24;
+        const marks = [...document.querySelectorAll('.tff')], zones = [...document.querySelectorAll('.tz-ff')];
+        const cs = getComputedStyle(marks[0]);
+        const small = zones.map((z, i) => { const r = z.getBoundingClientRect(); return [i, r.width, r.height]; }).filter(([, w, h]) => w < want - 0.5 || h < want - 0.5);
+        // 12 px från rombens mitt (rakt ner, över linjen): ska ligga på en yta (eller på ett märke), aldrig på reglaget under
+        const miss = marks.map((m, i) => {
+          const b = m.getBoundingClientRect(), el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2 + 12);
+          return el?.closest('.tz, .tff, .tdot, .tspan, .troute, .wmark') ? null : `${i}: ${el?.className || el?.tagName}`;
+        }).filter(Boolean);
+        const xs = marks.map(m => { const b = m.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b);
+        const near = px => xs.filter((x, i) => (i && x - xs[i - 1] < px) || (i < xs.length - 1 && xs[i + 1] - x < px)).length;
+        return { want, marks: marks.length, zones: zones.length, small, miss, css: [cs.width, cs.height, cs.transform], box: marks.map(m => m.getBoundingClientRect().width).reduce((a, b) => Math.max(a, b), 0), near24: near(24), width: innerWidth, hscroll: document.documentElement.scrollWidth > innerWidth + 1 };
+      });
+      if (!info.marks) throw new Error('inga Visste du?-märken');
+      if (info.zones !== info.marks) throw new Error(`${info.marks} märken men ${info.zones} träffytor`);
+      if (info.width <= 760 && info.want !== 44) throw new Error(`i ${info.width} px bredd ska ytan vara 44 px, prövningen väntar ${info.want}`);
+      if (info.small.length) throw new Error(`${info.small.length} träffytor under ${info.want} px (${info.small.slice(0, 3).map(([i, w, h]) => `${i}: ${Math.round(w)}×${Math.round(h)}`).join(', ')})`);
+      if (info.miss.length) throw new Error(`${info.miss.length} romber har ingen träffyta 12 px under sig: ${info.miss.slice(0, 3).join('; ')}`);
+      if (info.css[0] !== '9px' || info.css[1] !== '9px' || !/^matrix\(0\.7071/.test(info.css[2])) throw new Error(`rombens utseende har ändrats: ${info.css.join(' ')} (ska vara 9 × 9 px, roterad 45°)`);
+      if (info.box > 13.5) throw new Error(`rombens ruta har vuxit till ${info.box.toFixed(1)} px (ska vara cirka 13 px)`);
+      if (info.hscroll) throw new Error('horisontell scroll');
+
+      // Närmaste romb vinner: ett tryck 12 px under ett märke ger det märket, också där grannarna ligger 5 px bort och ytorna överlappar.
+      // Prövat med tryck (mus i en pekemulerad sida) på åtta märken jämnt över raden, och på det tätaste av dem.
+      const pick = async k => tp.evaluate(k => {
+        const ms = [...document.querySelectorAll('.tff')].map(m => { const b = m.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: m.getAttribute('aria-label') }; });
+        const gap = a => Math.min(...ms.filter(b => b !== a).map(b => Math.abs(b.x - a.x)));
+        const sorted = [...ms].sort((a, b) => a.x - b.x);
+        const a = k === 'dense' ? ms.reduce((p, c) => (gap(c) < gap(p) ? c : p)) : sorted[Math.round((k + 0.5) / 8 * (sorted.length - 1))];
+        // alla märken på samma plats (samma år) är lika bra svar
+        return { x: a.x, y: a.y + 12, ok: ms.filter(b => Math.abs(b.x - a.x) < 0.5).map(b => b.label), gap: gap(a) };
+      }, k);
+      const dense = [];
+      for (const k of [0, 1, 2, 3, 4, 5, 6, 7, 'dense']) {
+        const t = await pick(k);
+        await tp.mouse.click(t.x, t.y); // musklick: pekarens träffpunkt är exakt (Chromiums pektröst flyttar annars ett tryck till närmaste knapp)
+        const got = await tp.evaluate(() => document.getElementById('timeline-mark-note').textContent);
+        if (!t.ok.includes(got)) throw new Error(`ett tryck 12 px under märket ${JSON.stringify(t.ok[0])} (granne ${t.gap.toFixed(1)} px bort) gav noten ${JSON.stringify(got)}`);
+        dense.push(t.gap);
+      }
+
+      // Tidsaxeln försvåras inte: ett tryck och en drag som börjar i en träffyta flyttar året som förut
+      const year = () => tp.evaluate(() => Number(document.getElementById('track').getAttribute('aria-valuenow')));
+      const ax = await tp.evaluate(() => { const b = document.querySelector('.tff').getBoundingClientRect(), t = document.getElementById('track').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 + 14, w: t.width }; });
+      await tp.mouse.move(ax.x, ax.y); await tp.mouse.down();
+      const y0 = await year(); // trycket hoppar till året vid fingret
+      await tp.mouse.move(ax.x + ax.w * 0.3, ax.y, { steps: 8 }); await tp.mouse.up();
+      const y1 = await year();
+      if (!(y1 > y0)) throw new Error(`en drag som börjar i en träffyta flyttade inte året framåt (${y0} till ${y1})`);
+      await tp.mouse.click(ax.x, ax.y);
+      const y2 = await year();
+      if (Math.abs(y2 - y0) > 40) throw new Error(`ett tryck på reglaget i en träffyta hoppade inte till året vid fingret (${y2}, väntade cirka ${y0})`);
+
+      // Fokusringen är den vanliga: 2 px, 3 px ut, på märket (inte på ytan)
+      await tp.keyboard.press('Shift');
+      const ring = await tp.evaluate(() => { const m = document.querySelector('.tff'); m.focus(); const s = getComputedStyle(m); return [s.outlineWidth, s.outlineOffset, s.outlineStyle, m.matches(':focus-visible'), document.activeElement === m]; });
+      if (ring[3] && (ring[0] !== '2px' || ring[1] !== '3px' || ring[2] === 'none')) throw new Error(`fokusringen på märket har ändrats: ${ring.join(' ')}`);
+      // Mus utan pekskärm i bred skärm: ytan är kvar på 24 × 24 px (inte 44), märket oförändrat
+      let fine = '';
+      if (vp.width > 760) {
+        const fctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+        try {
+          const fp = await fctx.newPage();
+          await fp.goto(`${BASE}?ny=tz4#y=1325`);
+          await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await fp.waitForSelector('.tff', { state: 'attached', timeout: T.step });
+          const f = await fp.evaluate(() => ({ coarse: matchMedia('(pointer: coarse)').matches, sizes: [...document.querySelectorAll('.tz-ff')].map(z => { const r = z.getBoundingClientRect(); return [r.width, r.height]; }), px: getComputedStyle(document.querySelector('.tff')).width }));
+          if (f.coarse) throw new Error('sidan utan pekskärm räknas som pekskärm');
+          if (f.sizes.some(([w, h]) => w < 23.5 || h < 23.5 || h > 24.5)) throw new Error(`med mus ska ytorna vara minst 24 px breda och 24 px höga: ${f.sizes.slice(0, 3).map(a => a.map(Math.round).join('×')).join(', ')}`);
+          if (f.px !== '9px') throw new Error(`rombens utseende har ändrats med mus: ${f.px}`);
+          fine = '; med mus 24 px';
+        } finally { await fctx.close(); }
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${info.marks} romber, ${info.near24} av dem med en granne inom 24 px; ytan ${info.want} × ${info.want} px, märket 9 px; närmaste romb vinner (tätaste grannavstånd ${Math.min(...dense).toFixed(1)} px); drag och tryck på axeln som förut${fine}`;
+    } finally { await tctx.close(); }
+  });
+
   // #3465 (del av #3460, etapp 2): knappen Teman öppnar en kortlista (namn, antal händelser och tidsspann), ett val startar temat, och temakortet
   // säger vad som ingår ("N händelser · M linjer"), har Börja vid första händelsen och växeln Visa alla linjer / Visa temats linjer. Temat visar sina
   // linjer i full styrka och dämpar övriga (js/layers/lines.js, emphasis); linjerna härleds ur route.event. I smal skärm ligger knappen först under
