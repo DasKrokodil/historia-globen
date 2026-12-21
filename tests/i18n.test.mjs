@@ -146,7 +146,6 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 const identicalUiExceptions = {
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
-  'top.style': ['de'], // Stil är också det tyska ordet.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
   'theme.label': ['es'], // Tema är också det spanska ordet.

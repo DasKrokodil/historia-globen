@@ -241,7 +241,10 @@ export class LayerMenu {
     // Stängknappen i mobil (#1309): först i menyn. Den ligger här och inte i index.html, eftersom raderna i menyn flyttas in i "Anpassa själv".
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'menu-x'; close.textContent = '×'; close.setAttribute('aria-label', ui('common.close'));
-    this.menu.prepend(close);
+    // Rubriken Lager (#4210): panelmallen har en rubrik i varje panel; texten är den som står på knappen
+    const title = document.createElement('h2');
+    title.className = 'panel-title'; title.id = 'layer-menu-title'; title.textContent = ui('top.layers');
+    this.menu.prepend(close, title);
     this.setCustomOpen(customOpen, false);
     this.syncView();
   }
