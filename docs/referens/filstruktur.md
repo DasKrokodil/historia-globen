@@ -108,6 +108,7 @@ js/ui/panel.js        "Samtidigt i världen" per världsdel, filter, detaljvy
 js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
 js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
+js/ui/ff-cluster.js   listan för en klunga av Visste du?-märken i smal skärm (#4409)
 js/ui/sources.js      sidan Om källorna
 js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
 js/ui/qr.js           egen QR-kodare (byte-läge, felkorrigering L och M, version 1–40, SVG med tyst zon), ren funktion utan beroenden; prov i tests/qr.test.mjs (#4185)

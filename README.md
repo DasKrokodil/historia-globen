@@ -131,6 +131,7 @@ js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och 
 js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
 js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och bågar på globen
+js/ui/ff-cluster.js   listan för en klunga av Visste du?-märken i smal skärm (#4409)
 js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
 js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
 js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)

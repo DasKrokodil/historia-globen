@@ -1299,6 +1299,7 @@
   "tlegend.title": "Leyenda",
   "tlegend.event": "acontecimiento",
   "tlegend.funfact": "¿Sabía que…?",
+  "tlegend.funfactCluster": "{count} × ¿Sabía que…? · {when}",
   "tlegend.funfactAt": "¿Sabía que…? · {when}",
   "tlegend.route": "viaje",
   "tlegend.seam": "aquí cambia la escala de tiempo",

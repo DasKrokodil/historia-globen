@@ -1299,6 +1299,7 @@
   "tlegend.title": "Légende",
   "tlegend.event": "événement",
   "tlegend.funfact": "Le saviez-vous ?",
+  "tlegend.funfactCluster": "{count} × Le saviez-vous ? · {when}",
   "tlegend.funfactAt": "Le saviez-vous ? · {when}",
   "tlegend.route": "voyage",
   "tlegend.seam": "l’échelle de temps change ici",

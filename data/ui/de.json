@@ -1299,6 +1299,7 @@
   "tlegend.title": "Zeichen",
   "tlegend.event": "Ereignis",
   "tlegend.funfact": "Wussten Sie?",
+  "tlegend.funfactCluster": "{count} × Wussten Sie? · {when}",
   "tlegend.funfactAt": "Wussten Sie? · {when}",
   "tlegend.route": "Reise",
   "tlegend.seam": "hier ändert sich der Zeitmaßstab",
