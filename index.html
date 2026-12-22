@@ -1123,6 +1123,14 @@
       <span class="tl-item tl-item-seam"><i class="tl-seam" aria-hidden="true"></i><span data-i18n="tlegend.seam">tidsskalan ändras här</span></span>
     </details>
     <p id="timeline-mark-note" class="timeline-mark-note" aria-live="polite" hidden></p>
+    <!-- Listan för en klunga av Visste du?-märken i smal skärm (#4409): js/ui/ff-cluster.js -->
+    <div id="ff-cluster" class="ff-cluster" role="dialog" aria-labelledby="ff-cluster-title" hidden>
+      <div class="ff-cluster-head">
+        <h2 id="ff-cluster-title"></h2>
+        <button id="ff-cluster-close" class="ff-cluster-close" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
+      </div>
+      <ul id="ff-cluster-list"></ul>
+    </div>
     <!-- Engångstips (#996): visas vid första besöket, försvinner efter första draget i tidslinjen (js/main.js) -->
     <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra i tidslinjen eller tryck på årtalet för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button></p>
   </footer>

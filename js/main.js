@@ -14,6 +14,7 @@ import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
+import { createFfCluster } from './ui/ff-cluster.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LandscapePanel } from './ui/landscape.js';
 import { LAYERS } from './layers/index.js';
@@ -1158,12 +1159,21 @@ async function start() {
   // fortsätter inte av sig själv (Spela i Följ-raden). Bara när tidslinjen spelar: står den still vid ett stopp ska pausrutan stå kvar som den är.
   // En sak i taget på mobil (#4203, ID-04): en öppnad meny, sidopanel, dialog eller popover (Hoppa till år, intervallet) fäller ner Visste du?-arket
   // till handtaget. Det fälls inte upp igen av sig självt. Kort (platskort, händelsekort) och besked fäller inte ner det.
-  surfaces.onSurfaceOpen = (id, group) => { if (group === 'meny' || group === 'sidopanel' || group === 'dialog' || id === 'jump' || id === 'range') ff.yieldToSurface(); };
+  surfaces.onSurfaceOpen = (id, group) => { if (group === 'meny' || group === 'sidopanel' || group === 'dialog' || id === 'jump' || id === 'range' || id === 'ff-cluster') ff.yieldToSurface(); };
   surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
   // Visste du? är en läsruta i regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js): kortet viker sig (fälls ihop till fliken eller
   // handtaget) när en annan ruta öppnas och skärmen inte rymmer båda, och ett tryck på fliken eller handtaget stänger i sin tur det som annars blir kvar
   // (surfaces.opened). Öppnandet märks på kortets hidden och klass, så att FunFacts egen kod inte behöver känna till registret.
   surfaces.register('funfact', 'lasning', () => ff.foldForSurface(), { isOpen: () => ff.shown, central: false });
+  // Klungan av Visste du?-märken i smal skärm (#4409): ett val går till kortets år (samma år som märket står på) och öppnar just det kortet
+  createFfCluster({ root: $('ff-cluster'), title: $('ff-cluster-title'), list: $('ff-cluster-list'), close: $('ff-cluster-close'), track: $('track'), timeline, surfaces,
+    onPick: mark => {
+      ff.requestedId = mark.id;
+      timeline.pause();
+      timeline.year = Math.round((mark.from + mark.to) / 2);
+      ff.setSheet('half');
+      app.refresh();
+    } });
   // Besökarens eget tryck (fliken, handtaget, kortet, en dragning) stänger det som annars blir kvar; när kortet visas av sig självt (ett år får nya kort,
   // Spela öppnar det) vinner de som redan är öppna, och kortet viker sig i stället (surfaces.trim med passive).
   let ffWasShown = ff.shown, ffByUser = false;

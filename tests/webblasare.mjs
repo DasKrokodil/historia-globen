@@ -8872,7 +8872,8 @@ async function run(browser, vp) {
   // skärm (400 px), utan att märket ändras (9 px, roterat), och där ytorna överlappar vinner märket närmast pekpunkten. Namnet börjar som kontrollen ovan, så att
   // den ligger i samma jobb (tests/jobb.json).
   await check('tidslinjens temamärken och Visste du?-märken: träffytan är 44 px på pekskärm och närmaste romb vinner (#4348)', async () => {
-    const { tp, tctx, errs } = await touchPage();
+    // Smalare än 761 px slås täta romber ihop till klungor (#4409, egen kontroll nedan): de enskilda romberna prövas på bredare pekskärm
+    const { tp, tctx, errs } = await touchPage({ width: Math.max(vp.width, 820), height: vp.height });
     try {
       await tp.goto(`${BASE}?ny=tz3#y=1325`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -8953,6 +8954,63 @@ async function run(browser, vp) {
       }
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${info.marks} romber, ${info.near24} av dem med en granne inom 24 px; ytan ${info.want} × ${info.want} px, märket 9 px; närmaste romb vinner (tätaste grannavstånd ${Math.min(...dense).toFixed(1)} px); drag och tryck på axeln som förut${fine}`;
+    } finally { await tctx.close(); }
+  });
+
+  // #4409: i smal skärm blir romber närmare än 20 px ett märke med antalet; ett tryck öppnar listan och ett val öppnar kortet.
+  await check('tidslinjens temamärken och Visste du?-märken: täta romber är klungor i smal skärm och öppnar en lista (#4409)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+    try {
+      await tp.goto(`${BASE}?ny=tz5#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('.tff-cluster', { state: 'attached', timeout: T.step });
+      const info = () => tp.evaluate(() => {
+        const marks = [...document.querySelectorAll('.tff')];
+        const xs = marks.map(m => { const b = m.getBoundingClientRect(); return b.left + b.width / 2; }).sort((a, b) => a - b);
+        return { marks: marks.length, clusters: marks.filter(m => m.matches('.tff-cluster')).length,
+          total: marks.reduce((n, m) => n + (m.matches('.tff-cluster') ? Number(m.textContent) : 1), 0),
+          gap: Math.min(...xs.slice(1).map((x, i) => x - xs[i])), hscroll: document.documentElement.scrollWidth > innerWidth + 1 };
+      });
+      const small = await info();
+      if (small.gap < 19.5) throw new Error(`två märken ligger ${small.gap.toFixed(1)} px isär`);
+      if (small.hscroll) throw new Error('horisontell scroll');
+      const year = () => tp.evaluate(() => Number(document.getElementById('track').getAttribute('aria-valuenow')));
+      const list = tp.locator('#ff-cluster');
+      const mark = tp.locator('.tff-cluster').nth(2);
+      const count = Number(await mark.textContent());
+      const box = await mark.boundingBox();
+      const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      const before = await year();
+      await tp.mouse.click(at.x, at.y);
+      await list.waitFor({ state: 'visible', timeout: T.step });
+      if (await list.locator('li').count() !== count) throw new Error(`märket säger ${count} men listan har ${await list.locator('li').count()} rader`);
+      if (await year() !== before) throw new Error(`ett tryck på klungan flyttade året (${before} till ${await year()})`);
+      await tp.keyboard.press('Escape');
+      if (await list.isVisible()) throw new Error('Escape stänger inte listan');
+      await tp.mouse.click(at.x, at.y);
+      await tp.mouse.click(at.x, 200);
+      if (await list.isVisible()) throw new Error('ett tryck utanför stänger inte listan');
+      await tp.mouse.move(at.x, at.y + 8); await tp.mouse.down(); await tp.mouse.move(at.x + 100, at.y + 8, { steps: 8 }); await tp.mouse.up();
+      if (await list.isVisible()) throw new Error('ett drag från en klunga öppnar listan');
+      if (!(await year() > before)) throw new Error('ett drag från en klunga flyttar inte året');
+      await tp.mouse.click(at.x, at.y);
+      const row = list.locator('li button').nth(1);
+      const id = await row.getAttribute('data-id');
+      await row.click();
+      await list.waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForSelector('#funfact.ff-s-half', { timeout: T.step });
+      const want = await tp.evaluate(async id => (await (await fetch('data/funfacts.json')).json()).funfacts.find(f => f.id === id), id);
+      const y = await year();
+      if (y < want.show[0] || y > want.show[1]) throw new Error(`valet ${id} gick till år ${y}, utanför ${want.show.join('–')}`);
+      const text = (await tp.textContent('#ff-text')).replace(/\s+/g, ' ').trim();
+      if (!text.startsWith(want.text.sv.slice(0, 20))) throw new Error(`kortet visar inte ${id}: ${text.slice(0, 60)}`);
+      // Bred skärm är oförändrad: inga klungor och lika många romber som korten i de smala märkena tillsammans
+      await tp.setViewportSize({ width: 1280, height: 800 });
+      await tp.waitForFunction(() => !document.querySelector('.tff-cluster'), null, { timeout: T.step });
+      const wide = await info();
+      if (wide.marks !== small.total) throw new Error(`bred skärm har ${wide.marks} romber men klungorna räknar ${small.total}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${small.total} romber blir ${small.marks} märken (${small.clusters} klungor, minst ${small.gap.toFixed(1)} px isär); lista, Escape, drag och val fungerar; bred skärm oförändrad`;
     } finally { await tctx.close(); }
   });
 

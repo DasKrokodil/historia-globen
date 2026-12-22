@@ -1299,6 +1299,7 @@
   "tlegend.title": "Key",
   "tlegend.event": "event",
   "tlegend.funfact": "Did you know?",
+  "tlegend.funfactCluster": "{count} × Did you know? · {when}",
   "tlegend.funfactAt": "Did you know? · {when}",
   "tlegend.route": "journey",
   "tlegend.seam": "the time scale changes here",

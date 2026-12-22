@@ -48,7 +48,7 @@ export const RUTREGEL = {
 const LASGRUPPER = ['sidopanel', 'kort', 'lasning'];
 const RUTGRUPPER = [...LASGRUPPER, 'meny', 'dialog'];
 /** Popovers som räknas som val i RUTREGEL (årshoppet och intervallformuläret); rutorna på kartan (rike, religion, väg, klunga) räknas inte. */
-export const POPOVERS_I_REGELN = ['jump', 'range'];
+export const POPOVERS_I_REGELN = ['jump', 'range', 'ff-cluster']; // ff-cluster: listan för en klunga på tidslinjen (#4409)
 
 /**
  * Skärmklassen för RUTREGEL ur matchMedia-svaren (rena värden, så att den går att prova utan webbläsare): `smal` högst 760 px, `liggande` låg
