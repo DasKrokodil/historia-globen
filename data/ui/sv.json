@@ -1075,6 +1075,7 @@
   "tlegend.title": "Tecken",
   "tlegend.event": "händelse",
   "tlegend.funfact": "Visste du?",
+  "tlegend.funfactCluster": "{count} × Visste du? · {when}",
   "tlegend.funfactAt": "Visste du? · {when}",
   "tlegend.route": "resa",
   "tlegend.seam": "tidsskalan ändras här",

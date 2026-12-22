@@ -1986,6 +1986,21 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   background: var(--parchment); transform: rotate(45deg); border-radius: 1px;
 }
 .troute { position: absolute; top: 10px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; }
+/* Klunga av Visste du?-märken i smal skärm (#4409): antalet i en utdragen romb, 18 px bred (klungorna står minst 20 px isär, js/timeline.js).
+   Formen ligger i ::before, så att fokusringen inte klipps bort. */
+.tff.tff-cluster { z-index: 1; /* över handtaget, så att siffran går att läsa också vid det valda året */ top: -2px; width: 18px; height: 16px; margin-left: -9px; background: none; transform: none; isolation: isolate; font: 600 12px/16px var(--f-mono); letter-spacing: -.04em; color: var(--night); text-align: center; }
+.tff-cluster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--parchment); clip-path: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%); }
+/* Klungans lista (js/ui/ff-cluster.js): strax ovanför tidsraden (bottom sätts i JS) */
+.ff-cluster { position: fixed; z-index: var(--z-poppa); left: 12px; right: 12px; max-width: 420px; margin: 0 auto; max-height: min(50dvh, 360px); display: flex; flex-direction: column; padding: 8px 8px 8px 12px; background: var(--night-2); border: 1px solid var(--line); border-radius: 12px; color: var(--parchment); }
+.ff-cluster[hidden] { display: none; }
+.ff-cluster-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ff-cluster h2 { margin: 0; font: 400 16px/1.25 var(--f-display); }
+.ff-cluster-close { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--parchment); font-size: 22px; cursor: pointer; }
+.ff-cluster ul { list-style: none; margin: 0; padding: 0 4px 0 0; overflow-y: auto; overscroll-behavior: contain; }
+.ff-cluster li + li { border-top: 1px solid var(--line); }
+.ff-cluster li button { display: block; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.ff-cluster-year { display: block; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
+.ff-cluster-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 400 14px/1.4 var(--f-body); }
 /* Markeringarna är små (6, 9 och 3 px) och får ingen utökad yta på sig själva (#1138): ett ::after på märket kunde täcka grannmärket eller stjäla drag och klick
    i reglaget intill. Temamärkena (.tdot) och Visste du?-märkena (.tff) får i stället osynliga träffytor i ett eget skikt under märkena (#3464,
    js/timeline.js, _drawZones): minst 24 × 24 px, upp till 44 px breda där grannen ligger längre bort. Utseendet är oförändrat. Märket är alltid
@@ -5367,7 +5382,7 @@ span.theme-event:hover { background: none; outline: none; }
    gäller människans läge blir grå. Människans läge har inget av detta. */
 body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note, #just-nu, #quote-strip, #panel, #detail, #funfact, #ff-tab,
   #religion-legend, #empire-legend, #compare-bar, #pause-note, #lesson-band, #lesson-confirm, #lesson-notice, #tour-card, #focus-bar,
-  #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch) { display: none !important; }
+  #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch, #ff-cluster) { display: none !important; }
 .domain-off, .domain-off:hover { opacity: .45; cursor: not-allowed; }
 .domain-off:focus-visible { opacity: .8; }
 
