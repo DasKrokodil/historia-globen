@@ -46,6 +46,8 @@ jobs:
         run: python3 -I tests/major-balans-test.py
       - name: Kontrollera att significance sitter på exakt de godkända händelserna (#1021)
         run: python3 -I tests/significance-test.py
+      - name: Kontrollera lokal nivå för landskapshändelser - förslagsregeln, skriv och reglerna för reach (#4315)
+        run: python3 -I tests/lokal-niva-test.py
       - name: Kontrollera att en ombyggnad av rikena behåller flaggor, handskrivna fält och översatta namn (#1220)
         run: python3 -I tests/riken-bevara-test.py
       - name: Kontrollera att Cliopatrias f.Kr.-år räknas om till astronomiska år (#1989)
