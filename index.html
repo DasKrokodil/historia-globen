@@ -225,7 +225,6 @@
     <div id="just-nu" class="just-nu" role="group" aria-labelledby="just-nu-title" hidden>
       <span id="just-nu-title" class="just-nu-title" data-i18n="justnu.title">Just nu</span>
       <ul id="just-nu-list" class="just-nu-list" role="list"></ul>
-      <button id="just-nu-reset" class="just-nu-reset" type="button"></button>
     </div>
     <!-- Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Byggs i js/ui/citat.js (renderStrip); kortet under Mer finns kvar -->
     <section id="quote-strip" class="quote-strip" aria-labelledby="quote-strip-title" hidden>
@@ -429,21 +428,28 @@
     </div>
     <div class="settings-rows">
       <div class="layer-subheading" data-i18n="layers.motion">Rörelse</div>
-      <label class="layer-row"><input type="checkbox" data-calm> <span data-i18n="layers.calm">Lugn rörelse</span> <span class="layer-note" data-i18n="layers.calmNote">ingen automatisk snurr, globen hoppar i stället för att flyga, inga övergångar · följer webbläsarens inställning för reducerad rörelse</span></label>
-      <div class="layer-subheading" data-i18n="layers.pauseAt">Pausa uppspelningen vid</div>
-      <label class="layer-row"><input type="checkbox" data-pause="funfacts" checked aria-label="Pausa vid Visste du?-kortet" data-i18n-aria-label="layers.pFfLabel"> <span data-i18n="layers.pFf">Visste du?-kortet</span> <span class="layer-note" data-i18n="layers.pFfNote">fun facts och annat som hände samtidigt</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="focusFunfacts" aria-label="Pausa vid Visste du?-kortet även när du följer en händelse" data-i18n-aria-label="layers.pFocusLabel"> <span data-i18n="layers.pFocus">Visste du?-kortet även när du följer en händelse</span> <span class="layer-note" data-i18n="layers.pFocusNote">annars pausar uppspelningen bara vid det man följer</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="ffAuto" checked aria-label="Fortsätt själv efter Visste du?-kortet" data-i18n-aria-label="layers.pAutoLabel"> <span data-i18n="layers.pAuto">Fortsätt själv efter Visste du?-kortet</span> <span class="layer-note" data-i18n="layers.pAutoNote">nedräkning efter textens längd; av = står still tills du trycker Fortsätt</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="wars"> <span data-i18n="layers.pWars">När ett krig bryter ut</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="major" checked> <span data-i18n="layers.pMajor">Stora händelser när man följer ett krig</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="empire" checked> <span data-i18n="layers.pEmpire">Nyckelår när man följer ett rike</span> <span class="layer-note" data-i18n="layers.pEmpireNote">varför riket växer eller krymper</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">Stopp när man följer en resa</span> <span class="layer-note" data-i18n="layers.pRouteNote">platser med datum i resans data</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
+      <label class="layer-row"><input type="checkbox" data-calm> <span data-i18n="layers.calm">Lugn rörelse</span> <span class="layer-note" data-i18n="layers.calmNote">Globen snurrar inte av sig själv och hoppar i stället för att flyga, och inga övergångar syns. Följer webbläsarens inställning för reducerad rörelse.</span></label>
+      <!-- Pauserna (#4360, T-22): rubriken är gruppens namn och varje rad en halv mening som fortsätter den ("Pausa uppspelningen när … ett krig bryter ut") -->
+      <div class="settings-group" role="group" aria-labelledby="settings-pause-h">
+      <div id="settings-pause-h" class="layer-subheading" data-i18n="layers.pauseAt">Pausa uppspelningen när …</div>
+      <label class="layer-row"><input type="checkbox" data-pause="funfacts" checked> <span data-i18n="layers.pFf">Visste du?-kortet visas</span> <span class="layer-note" data-i18n="layers.pFfNote">Det gäller Visste du?-kort och annat som hände samtidigt.</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="focusFunfacts"> <span data-i18n="layers.pFocus">Visste du?-kortet visas även när du följer en händelse</span> <span class="layer-note" data-i18n="layers.pFocusNote">Annars pausar uppspelningen bara vid det du följer.</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="wars"> <span data-i18n="layers.pWars">ett krig bryter ut</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="major" checked> <span data-i18n="layers.pMajor">en stor händelse inträffar medan du följer ett krig</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="empire" checked> <span data-i18n="layers.pEmpire">ett nyckelår inträffar medan du följer ett rike</span> <span class="layer-note" data-i18n="layers.pEmpireNote">Nyckelår visar varför riket växer eller krymper.</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">resan når ett stopp medan du följer den</span> <span class="layer-note" data-i18n="layers.pRouteNote">Stopp är platser som har ett datum i resan.</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">en händelse inträffar medan du följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">Uppspelningen pausar vid de viktiga händelserna, och vid alla om inga är viktiga.</span></label>
+      </div>
+      <div class="settings-group" role="group" aria-labelledby="settings-after-h">
+      <div id="settings-after-h" class="layer-subheading" data-i18n="layers.afterCard">Efter Visste du?-kortet</div>
+      <label class="layer-row"><input type="checkbox" data-pause="ffAuto" checked> <span data-i18n="layers.pAuto">Fortsätt själv</span> <span class="layer-note" data-i18n="layers.pAutoNote">Fortsätt automatiskt när du läst kortet. Av: uppspelningen väntar tills du trycker Fortsätt.</span></label>
+      </div>
       <div class="layer-subheading" data-i18n="humor.heading">Visning</div>
       <label class="layer-row"><input type="checkbox" data-big-text> <span data-i18n="settings.bigText">Stor text (projektor)</span> <span class="layer-note" data-i18n="settings.bigTextNote">Förstorar gränssnittet till 125–150 %, till exempel för en projektor. Gäller skärmar från 900 px bredd.</span></label>
-      <label class="layer-row"><input type="checkbox" data-humor> <span data-i18n="humor.label">Humorläge</span> <span class="layer-note" data-humor-note data-i18n="humor.note">Visa tydligt märkt satir bredvid faktatexten.</span></label>
+      <label class="layer-row"><input type="checkbox" data-humor> <span data-i18n="humor.label">Skämttexter</span> <span class="layer-note" data-humor-note data-i18n="humor.note">Visa satir bredvid fakta. Den märks alltid som satir.</span></label>
       <div class="layer-subheading" data-i18n="forget.heading">Sparat i webbläsaren</div>
       <p class="layer-note forget-note" data-i18n="forget.note">Dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, sparas bara i den här webbläsaren. Inget skickas till någon server.</p>
+      <p class="layer-note forget-note"><button id="settings-privacy" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="privacy.link">Om dina uppgifter</button></p>
       <div class="forget-row"><button id="settings-forget" class="chip-btn" type="button" aria-expanded="false" aria-controls="settings-forget-confirm" data-i18n="forget.button">Glöm mina inställningar</button></div>
       <div id="settings-forget-confirm" class="forget-confirm" role="group" aria-labelledby="settings-forget-text" hidden>
         <p id="settings-forget-text" class="forget-text" data-i18n="forget.confirm">Glömma allt som sidan har sparat i den här webbläsaren? Sidan laddas om och börjar om med grundinställningarna.</p>
@@ -577,7 +583,7 @@
       <li id="teacher-quiz-row">
         <button id="teacher-quiz" class="teacher-item" type="button" aria-controls="quiz">
           <span class="teacher-item-title" data-i18n="top.quiz">Quiz</span>
-          <span class="teacher-item-text" data-i18n="teacher.quizText">Frågor om vad som hände samtidigt, ur sidans fun facts. Varje svar visar källorna.</span>
+          <span class="teacher-item-text" data-i18n="teacher.quizText">Frågor om vad som hände samtidigt, ur sidans Visste du?-kort. Varje svar visar källorna.</span>
         </button>
       </li>
       <li id="teacher-daily-row">
@@ -832,9 +838,14 @@
   <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
     <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
-    <p class="layer-note pad" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
-    <!-- Förvarningen (#3467): ett tema som väljs här börjar vid sin första händelse, och raden under årtalet ger vägen tillbaka -->
-    <p class="layer-note pad" data-i18n="theme.jumpNote">Temat börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.</p>
+    <!-- Högst en rad syns från start (#4360, T-13); resten ligger bakom Vad är det här? (js/ui/explain.js). Förvarningen (#3467) är kvar där: ett tema som väljs här
+         börjar vid sin första händelse, och raden under årtalet ger vägen tillbaka -->
+    <p class="layer-note pad" data-i18n="theme.lead">Ett urval händelser som hör ihop.</p>
+    <div class="explain"><button type="button" class="explain-btn btn-tertiary" aria-expanded="false" aria-controls="theme-explain" data-i18n="explain.button">Vad är det här?</button>
+      <div id="theme-explain" class="explain-body" hidden>
+        <p class="layer-note" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
+        <p class="layer-note" data-i18n="theme.jumpNote">Temat börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.</p>
+      </div></div>
     <ul id="theme-list" class="theme-list"></ul>
   </div>
   <!-- Guidade turer (#47): listan över turerna i data/turer/index.json (js/ui/tour.js) -->
@@ -842,7 +853,11 @@
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
     <p id="tour-menu-title" class="layer-heading"></p>
     <!-- Tur eller lektion (#3417): samma tur, olika sätt att använda den; texten följer hur lektionsläget fungerar (js/ui/lesson.js) -->
-    <p class="tour-lesson-note" data-i18n="tour.lessonNote">En tur bläddrar du i själv. En lektion är samma tur i klassrummet: menyerna döljs, tiden stannar inom lektionens år och läraren kan skriva ut elev- och lärarblad.</p>
+    <p class="tour-lesson-note" data-i18n="tour.lessonLead">Bläddra själv i en tur, eller starta den som lektion.</p>
+    <div class="explain"><button type="button" class="explain-btn btn-tertiary" aria-expanded="false" aria-controls="tour-explain" data-i18n="explain.button">Vad är det här?</button>
+      <div id="tour-explain" class="explain-body" hidden>
+        <p class="tour-lesson-more" data-i18n="tour.lessonNote">En tur bläddrar du i själv. En lektion är samma tur i klassrummet: menyerna döljs, tiden stannar inom lektionens år och läraren kan skriva ut elev- och lärarblad.</p>
+      </div></div>
     <ul id="tour-list" class="tour-list"></ul>
   </div>
 
@@ -882,7 +897,7 @@
     <!-- En flik per världsdel (beslut i #1782, alternativ C); fylls av js/ui/panel.js -->
     <div id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Världsdel" data-i18n-aria-label="panel.regionsLabel" hidden></div>
     <!-- Förklarar flikarnas siffror mot talet på knappen (#2956); står direkt under flikarna, där siffrorna syns (#3498) -->
-    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Händelser räknar bara det som pågår.</p>
+    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Siffran på knappen är det som pågår. Flikarna räknar även det som ligger nära i tid.</p>
     <div id="event-list" class="event-list"></div>
   </aside>
 
@@ -1101,7 +1116,7 @@
       <span class="tl-item"><i class="tl-dot" aria-hidden="true"></i><span data-i18n="tlegend.event">händelse</span></span>
       <span class="tl-item"><i class="tl-diamond" aria-hidden="true"></i><span data-i18n="tlegend.funfact">Visste du?</span></span>
       <span class="tl-item"><i class="tl-bar" aria-hidden="true"></i><span data-i18n="tlegend.route">resa</span></span>
-      <span class="tl-item tl-item-seam"><i class="tl-seam" aria-hidden="true"></i><span data-i18n="tlegend.seam">ny skala</span></span>
+      <span class="tl-item tl-item-seam"><i class="tl-seam" aria-hidden="true"></i><span data-i18n="tlegend.seam">tidsskalan ändras här</span></span>
     </details>
     <p id="timeline-mark-note" class="timeline-mark-note" aria-live="polite" hidden></p>
     <!-- Engångstips (#996): visas vid första besöket, försvinner efter första draget i tidslinjen (js/main.js) -->

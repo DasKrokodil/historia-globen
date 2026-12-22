@@ -18,6 +18,7 @@
 // - Tangentbord: pil ner från sökrutan går till listan, pilarna flyttar i listan, Enter väljer (i sökrutan
 //   den första träffen), Escape stänger. Pilarna hoppar över rader i en ihopfälld nivå. På dator får sökrutan fokus när menyn öppnas.
 import { ui } from '../i18n.js';
+import { explainHtml } from './explain.js';
 import { REGIONS } from '../model.js';
 import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 import { normalize, scoreWords, keywordScore, wordScore, isGroupQuery } from '../search-index.js';
@@ -316,8 +317,13 @@ export class FocusMenu {
       <span class="focus-active-text"><strong>${esc(ui('focus.results', { count: found }))}</strong> · ${activeHtml.join(' · ')}</span>
       <button type="button" class="focus-clear" data-clear>${esc(ui('focus.clearAll'))}</button>
     </div>` : '';
-    const intro = !q && relevance && tm && groups.some(g => !g.all && !g.tree)
-      ? `<div class="layer-note pad">${esc(ui('focus.nearFirst', { window: tm.label }))}</div>` : '';
+    // Högst en rad förklaring syns (#4360, T-13). Resten, meningen om tidsfönstret och förklaringen av en flik (Stater och områden, Teman, Länder och
+    // landskap …), ligger bakom Vad är det här? (explain.js). Förklaringen av en flik visas bara på flikens egen sida, inte i Alla eller vid sökning.
+    const introLine = !q && relevance && tm && groups.some(g => !g.all && !g.tree) ? ui('focus.nearFirst', { window: tm.label }) : '';
+    const ownTab = this.tab !== 'Alla' && !q;
+    const moreTexts = [introLine ? ui('focus.nearMore') : '', ...(ownTab ? groups.filter(g => g.note).map(g => g.note) : [])].filter(Boolean);
+    const intro = (introLine ? `<div class="layer-note pad">${esc(introLine)}</div>` : '')
+      + (moreTexts.length ? explainHtml('focus-explain', moreTexts.map(text => `<p class="layer-note focus-note">${esc(text)}</p>`).join('')) : '');
     // Meningen om att Teman finns under en egen knapp är borta (#4261, L-03): Teman är en egen knapp i Meny.
     // Länder och landskap (#1261): urvalsraden står överst (inte sist bakom rullningen). N är länderna på nivån land i trädet, räknade ur de
     // laddade platserna, inte träffarna; ett landskap vars land saknas räknas som eget land, som i treeHtml. Ingen siffra för alla länder (saknar källa).
@@ -335,8 +341,6 @@ export class FocusMenu {
     const missing = this.tab === PLACES && !placeError && !placeLoading && q && !found ? ui('focus.places.missing', { query: this.query.trim() }) : '';
     const empty = esc(q ? ui('focus.noMatch', { query: this.query.trim() })
       : this.tab === EVENTS ? ui('focus.eventsHint') : ui('focus.nothing'));
-    // Förklaringen under en rubrik visas på gruppens egen flik, inte i Alla eller vid sökning, så att listan blir kort
-    const own = this.tab !== 'Alla' && !q;
     const rows = items => items.map(it => `<button type="button" class="layer-row focus-item" data-key="${esc(it.key)}"${it.key.startsWith('religion:') ? ` data-religion="${esc(it.key.slice(9))}"` : ''}>
         <span class="swatch${it.rhombus ? ' swatch-rhombus' : ''}" style="background:${esc(it.color)}"></span>${it.symbol ? `<img class="rel-sym" src="${esc(it.symbol)}" alt="" width="16" height="16">` : ''}<span class="focus-name">${esc(it.label)}</span>
         ${it.also ? `<span class="layer-note focus-also">${esc(ui('focus.also', { name: it.also }))}</span>` : ''}
@@ -367,7 +371,7 @@ export class FocusMenu {
     this.body.innerHTML = sample + activeRow + intro + (placeStatus || groups.map(g => {
       const expanded = q || (this.tab !== 'Alla' ? true : this.openGroup === g.title);
       return `<section class="focus-group"><button type="button" class="focus-group-toggle" data-group="${esc(g.title)}" aria-expanded="${expanded}"><span>${esc(tabName(g.title))} <span class="focus-group-count">(${g.total})</span></span><span class="focus-group-chev" aria-hidden="true"></span></button>
-      ${g.note && own && !g.tree ? `<div class="layer-note pad focus-note">${esc(g.note)}</div>` : ''}${groupItems(g, expanded)}${g.note && own && g.tree ? `<div class="layer-note pad focus-note">${esc(g.note)}</div>` : ''}</section>`;
+      ${groupItems(g, expanded)}</section>`;
     }).join('')
       || (missing ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(missing)}</p><button type="button" class="focus-clear focus-missing-link" data-to-near>${esc(ui('focus.places.toNear'))}</button></div>`
         : `<div class="layer-note pad">${empty}</div>`));
