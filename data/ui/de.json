@@ -1952,5 +1952,8 @@
   "resa.lost": "Die Zeitenergie ist aufgebraucht. Diesmal hat dir jemand nach Hause geholfen.",
   "resa.again": "Noch einmal reisen",
   "resa.sources": "Quellen",
-  "resa.close": "Schließen"
+  "resa.close": "Schließen",
+  "resa.photoAlt": "Postkarte aus {place}",
+  "resa.illustration": "Illustration, kein historisches Bild.",
+  "resa.stamped": "(gestempelt)"
 }

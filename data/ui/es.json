@@ -1952,5 +1952,8 @@
   "resa.lost": "Se acabó la energía temporal. Esta vez alguien te ayudó a volver.",
   "resa.again": "Viajar otra vez",
   "resa.sources": "Fuentes",
-  "resa.close": "Cerrar"
+  "resa.close": "Cerrar",
+  "resa.photoAlt": "Postal de {place}",
+  "resa.illustration": "Ilustración, no es una imagen histórica.",
+  "resa.stamped": "(sellado)"
 }

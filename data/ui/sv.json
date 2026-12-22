@@ -1832,5 +1832,8 @@
   "resa.lost": "Tidsenergin är slut. Någon hjälpte dig hem den här gången.",
   "resa.again": "Res igen",
   "resa.sources": "Källor",
-  "resa.close": "Stäng"
+  "resa.close": "Stäng",
+  "resa.photoAlt": "Vykort från {place}",
+  "resa.illustration": "Illustration, ingen historisk bild.",
+  "resa.stamped": "(stämplad)"
 }

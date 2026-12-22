@@ -1,8 +1,9 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gör ett jobb, välj nästa hopp.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Inget sparas.
-import { t, formatEventTime, isVisibleReview, needDetails, loadResa } from '../model.js';
+import { t, formatEventTime, isVisibleReview, needDetails, loadResa, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
-import { stopsOf, destinations, job, reward, passport, ageOf, regionOf } from '../resa-rules.js';
+import { figure, imageCredit } from './panel.js';
+import { stopsOf, destinations, job, reward, passport, regionOf } from '../resa-rules.js';
 
 const AGE_KEY = { early: 'resa.ageEarly', middle: 'resa.ageMiddle', late: 'resa.ageLate' };
 
@@ -30,9 +31,10 @@ export class TimeTravel {
     this.closeBtn.addEventListener('click', () => this.close());
     head.append(title, this.closeBtn);
     this.status = node('div', 'resa-status');
+    this.book = node('div', 'resa-book'); // passet ligger under scenen, så att platsen syns först
     this.body = node('div', 'resa-body');
     this.body.setAttribute('aria-live', 'polite');
-    this.root.append(head, this.status, this.body);
+    this.root.append(head, this.status, this.body, this.book);
     parent.append(this.root);
   }
 
@@ -49,13 +51,36 @@ export class TimeTravel {
     if (refocus) document.getElementById('more-toggle')?.focus({ preventScroll: true });
   }
 
-  button(label, meta, onClick) {
-    const b = node('button', 'intro-choice quiz-option');
+  button(label, meta, onClick, stub) {
+    const b = node('button', stub ? 'intro-choice resa-ticket' : 'intro-choice resa-choice');
     b.type = 'button';
-    b.append(node('span', 'quiz-option-title', label));
-    if (meta) b.append(node('span', 'quiz-option-time', meta));
+    const main = node('span', 'resa-main');
+    main.append(node('span', 'resa-label', label));
+    if (meta) main.append(node('span', 'resa-meta', meta));
+    b.append(main);
+    if (stub) b.append(node('span', 'resa-stub', stub));
     b.addEventListener('click', onClick);
     return b;
+  }
+
+  /** Vykortet: händelsens bild med kredit. Bildtexten kan avslöja året och visas därför först efter svaret. */
+  postcard(e) {
+    const img = e.image;
+    if (!img) return null;
+    const card = node('figure', 'resa-postcard');
+    const picture = node('img');
+    picture.src = img.file;
+    picture.alt = ui('resa.photoAlt', { place: t(e.place) });
+    picture.width = 800;
+    picture.height = 600;
+    picture.addEventListener('error', () => card.remove());
+    const caption = node('figcaption');
+    if (img.kind !== 'historisk') caption.append(node('strong', null, `${ui('resa.illustration')} `));
+    const credit = node('span');
+    credit.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
+    caption.append(credit);
+    card.append(picture, caption);
+    return card;
   }
 
   show(...children) {
@@ -66,6 +91,7 @@ export class TimeTravel {
 
   intro() {
     this.status.replaceChildren();
+    this.book.replaceChildren();
     const { goal } = this.config;
     this.show(node('p', 'intro-text', ui('resa.intro', goal)), this.button(ui('resa.start'), null, () => {
       this.energy = this.config.startEnergy;
@@ -75,32 +101,50 @@ export class TimeTravel {
   }
 
   drawStatus() {
-    const { goal } = this.config;
+    const { ages } = this.config;
     const stamps = passport(this.config, this.visited);
-    const ages = this.config.ages.filter(a => stamps.ages.has(a.id)).map(a => ui(AGE_KEY[a.id]));
-    this.status.replaceChildren(
-      node('p', 'resa-energy', ui('resa.energy', { n: this.energy })),
-      node('p', 'resa-stamps', `${ui('resa.passport')}: ${ui('resa.stampNeeded', { n: stamps.regions.size, goal: goal.regions })} 🌍 · ${ui('resa.stampNeeded', { n: stamps.ages.size, goal: goal.ages })} ⌛`),
-      node('p', 'resa-stamps', [...[...stamps.regions].map(r => ui(`region.${r}`)), ...ages].join(' · ')),
-    );
+    const row = (ids, got, label, goal) => {
+      const list = node('ul', 'resa-stamps');
+      list.setAttribute('aria-label', ui('resa.stampNeeded', { n: got.size, goal }));
+      for (const id of ids) {
+        const li = node('li', got.has(id) ? 'resa-stamp is-stamped' : 'resa-stamp', label(id));
+        if (got.has(id)) li.append(node('span', 'sr-only', ` ${ui('resa.stamped')}`));
+        list.append(li);
+      }
+      const head = node('p', 'resa-count', ui('resa.stampNeeded', { n: got.size, goal }));
+      return [head, list];
+    };
+    const meter = node('div', 'resa-meter');
+    meter.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < Math.max(this.energy, this.config.startEnergy); i++) meter.append(node('span', i < this.energy ? 'is-full' : ''));
+    const book = node('div', 'resa-passport');
+    book.append(node('p', 'resa-passport-title', ui('resa.passport')),
+      ...row(REGIONS, stamps.regions, r => ui(`region.${r}`), this.config.goal.regions),
+      ...row(ages.map(a => a.id), stamps.ages, id => ui(AGE_KEY[id]), this.config.goal.ages));
+    this.status.replaceChildren(node('p', 'resa-energy', ui('resa.energy', { n: this.energy })), meter);
+    this.book.replaceChildren(book);
   }
 
   /** Landar vid en händelse: globen vrids dit, men året ställs först efter svaret så att det inte avslöjas. */
-  arrive(here) {
+  async arrive(here) {
     this.here = here;
     this.visited.push(here);
     const [lon, lat] = here.location.coordinates;
     this.globe.flyTo(lat, lon);
     const q = job(this.config, this.stops, here, this.visited.length);
-    if (q.kind === 'meanwhile') this.timeline.year = here.start;
+    // Vid tidsfrågan ställs årtalet till i år, så att förra platsens år inte ger en ledtråd
+    this.timeline.year = q.kind === 'meanwhile' ? here.start : new Date().getFullYear();
     this.drawStatus();
+    this.body.replaceChildren();
+    try { await needDetails([here]); } catch { /* utan detaljer: inget vykort */ }
+    if (this.here !== here) return;
     const vars = { title: t(here.title), time: formatEventTime(here) };
     const options = node('div', 'intro-choices');
     for (const e of q.options) {
       options.append(this.button(q.kind === 'when' ? formatEventTime(e) : t(e.title), null, () => this.answer(q, e)));
     }
-    this.show(node('p', 'intro-event-label', ui('resa.arrived', { place: t(here.place) })),
-      node('p', 'intro-text', ui(q.kind === 'when' ? 'resa.jobWhen' : 'resa.jobMeanwhile', vars)), options);
+    this.show(...[node('p', 'resa-place', ui('resa.arrived', { place: t(here.place) })), this.postcard(here),
+      node('p', 'intro-text', ui(q.kind === 'when' ? 'resa.jobWhen' : 'resa.jobMeanwhile', vars)), options].filter(Boolean));
   }
 
   answer(q, choice) {
@@ -112,9 +156,11 @@ export class TimeTravel {
     const verdict = node('p', 'quiz-verdict', n === 3 ? ui('resa.right', { n }) : n ? ui('resa.near', { n }) : ui('resa.wrong', { answer }));
     const fact = node('p', 'intro-funfact', `${t(this.here.title)}: ${formatEventTime(this.here)}`
       + (q.kind === 'meanwhile' ? ` · ${answer}` : ''));
+    const about = node('div', 'resa-about');
+    about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
     const sources = node('div', 'resa-sources');
     this.drawSources(sources, q.kind === 'meanwhile' ? [this.here, q.answer] : [this.here]);
-    this.show(verdict, fact, ...this.choices(), sources);
+    this.show(verdict, fact, ...this.choices(), about, sources);
   }
 
   async drawSources(box, events) {
@@ -147,7 +193,7 @@ export class TimeTravel {
       for (const d of list) {
         const e = d.event;
         const meta = [ui(`region.${regionOf(e)}`), ui('resa.cost', { n: d.cost }), d.together ? ui('resa.together') : null];
-        box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => { this.energy -= d.cost; this.arrive(e); }));
+        box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => { this.energy -= d.cost; this.arrive(e); }, `−${d.cost}`));
       }
       out.push(box);
     } else if (!out.length) {

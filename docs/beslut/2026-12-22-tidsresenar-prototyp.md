@@ -9,4 +9,6 @@
 - Målet är stämplar från 4 världsdelar och 3 tidsåldrar och sedan hem. Tar energin slut får man hjälp hem.
 - Inget sparas.
 
-**Inte med än:** ledtrådar som löses i tidslinjen, sparat pass, ljud och bilder.
+**Utseende (önskemål DasKrokodil 2026-12-22, ”i stil med Backpacker”):** en resedagbok i pergament med pass och stämplar, vykort med händelsens befintliga bild och resmål som biljetter. Egen grafik och egna färger ur sidans tema; inget kopieras från Backpacker.
+
+**Inte med än:** ledtrådar som löses i tidslinjen, sparat pass och ljud.

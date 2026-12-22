@@ -1952,5 +1952,8 @@
   "resa.lost": "You are out of time energy. Someone helped you home this time.",
   "resa.again": "Travel again",
   "resa.sources": "Sources",
-  "resa.close": "Close"
+  "resa.close": "Close",
+  "resa.photoAlt": "Postcard from {place}",
+  "resa.illustration": "Illustration, not a historical image.",
+  "resa.stamped": "(stamped)"
 }

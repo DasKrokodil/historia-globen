@@ -1952,5 +1952,8 @@
   "resa.lost": "Plus d'énergie temporelle. Cette fois, quelqu'un t'a aidé à rentrer.",
   "resa.again": "Repartir",
   "resa.sources": "Sources",
-  "resa.close": "Fermer"
+  "resa.close": "Fermer",
+  "resa.photoAlt": "Carte postale : {place}",
+  "resa.illustration": "Illustration, pas une image historique.",
+  "resa.stamped": "(tamponné)"
 }
