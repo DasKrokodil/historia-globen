@@ -10,6 +10,9 @@ import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../mod
 import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink, gradeText } from './print-sheet.js';
 import { ui } from '../i18n.js';
+
+// Ett år som slutar med punkt ("2600 f.Kr.") före meningens punkt ger annars "f.Kr.." (#1862, som panel.js); tre punkter rörs inte
+const oneStop = text => String(text).replace(/(?<!\.)\.\.(?!\.)/g, '.');
 import { takeawaysHtml } from './panel.js';
 import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
@@ -152,6 +155,14 @@ export class TourPlayer {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
       if (app.lesson?.active) return;
+      // Ligger ett händelsekort öppnat ur turen (Läs om händelsen) är det den översta ytan: Esc stänger det först (#4336), och turfrågan kommer först när inget kort ligger över (fynd A3 före v6.9.0).
+      // Platskortet som ett steg visar hör till steget och räknas inte.
+      const detail = document.getElementById('detail');
+      if (detail && !detail.hidden && !detail.classList.contains('detail-place')) {
+        app.select(null, false);
+        this.read?.focus?.({ preventScroll: true });
+        return;
+      }
       this.escapeTour();
     });
 
@@ -743,7 +754,7 @@ export class TourPlayer {
   /** Texten när uppgiften är klar: gjort-raden, och för ett svar förklaringen med källornas namn. */
   doneText(step) {
     const task = step.task;
-    if (task.kind === 'goToYear') return ui('tour.task.doneYear', { year: formatYear(Math.round(step.at)) });
+    if (task.kind === 'goToYear') return oneStop(ui('tour.task.doneYear', { year: formatYear(Math.round(step.at)) }));
     if (task.kind === 'openEvent') return ui('tour.task.doneEvent');
     const src = (task.explain?.sources ?? []).map(id => this.app.srcById?.[id]).filter(Boolean).map(x => (typeof x.title === 'string' ? x.title : t(x.title)));
     return [ui('tour.task.right'), t(task.explain?.text), src.length ? `${ui('tour.task.sources')}: ${src.join('; ')}.` : '', ui('tour.task.goOn')].filter(Boolean).join(' ');
@@ -801,7 +812,7 @@ export class TourPlayer {
     this.card.dataset.ending = '1';
     this.card.scrollTop = 0;
     const year = formatYear(Math.round(app.timeline.year));
-    const lead = ui('tour.left', { year });
+    const lead = oneStop(ui('tour.left', { year }));
     // Krigsturen visar krigets punkter (#500); en annan tur kan ha egna (#1920); annars stegens rubriker
     const takeaways = takeawaysHtml(war ? war.story?.takeaways : tour.takeaways, app.srcById, false, 4) // rubrikerna ligger direkt under kortets titel (H3), den dolda rubriken är H4;
     this.title.textContent = takeaways ? ui('story.takeaways') : ui('tour.recap');
@@ -1170,7 +1181,7 @@ export class TourPlayer {
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(ui(wasLesson ? 'lesson.left' : 'tour.left', { year }), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+      app.linkNotice.showText(oneStop(ui(wasLesson ? 'lesson.left' : 'tour.left', { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
     }
     this.opener = null;
   }
