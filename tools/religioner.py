@@ -40,6 +40,11 @@ Regler för ett rikes religion ett visst år (religion_at):
 - Rikesdelar som Cliopatria har fel tas bort före allt annat (KLIPP, #2162): USA:s del över södra Vietnam 1967–2005,
   samma ruta som tools/riken.py klipper bort i rikeslagret (#2151).
 
+- Säger faktarutan bara statsateism eller ingen religion, eller att en majoritet över 50 procent saknar religion (först i listan),
+  blir regeln "ingen religion" (#4376): riket får ingen religion och tar bort arvet där det ligger, som en koloni.
+- Riken med etapper (stages = [{"since": år, "religion": id eller null, "sure": bool, "sources": [källor]}, ...], #4376) har
+  etappens religion från dess år, när faktarutan själv anger etapper med årtal (Champa).
+
 Arv (#269, gäller alla religioner utom i kolonier, se colonial ovan): ett område som har haft en religion behåller den när rikena
 som följer där saknar religion i faktarutan (eller bara har en religion som enligt reglerna ovan
 inte gäller det året), tills ett rike med en annan angiven religion täcker området. Arvet kräver att
@@ -619,6 +624,10 @@ def main():
              'inte säger något om befolkningens tro. Med home gäller det bara delen utanför kolonialmaktens eget land ("europe" = '
              'Europa utan Nordafrika, Cypern och Malta, med Azorerna, Madeira och Kanarieöarna), med until bara till och med det året. '
              'Där visas inget område (uppgift saknas), och arvet tas bort. '
+             'Ingen religion (#4376): säger faktarutan bara statsateism eller att en majoritet saknar religion (regel "ingen religion") '
+             'får riket ingen religion och ärver ingen. Etapper (stages, #4376): anger faktarutan religionen i etapper med årtal gäller '
+             'varje etapp från sitt år. Samlingsposterna (#4317, beslut 2026-12-22): en tradition får egen post bara där faktarutan '
+             'namnger den; afrikansk och folkreligion samlar resten och säger det i namnet. '
              'Ändring av Cliopatria (#2162): USA-postens del över södra Vietnam 1967–2005 (103,0–110,5 grader öst, 8,0–17,6 nord) '
              'är borttagen, som i rikeslagret (#2151). '
              'Byggt med tools/religioner.py.')
