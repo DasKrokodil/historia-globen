@@ -436,7 +436,7 @@ body {
 /* Behåll det lilla e:et i franska århundraden, till exempel XIVe siècle (#3411). */
 #year-segment:lang(fr) { text-transform: none; }
 
-/* "Just nu"-raden (#3466) ersätter .segment-note medan man följer något (js/ui/justnu.js). Märken i mässingsram, × och Återställ vyn som knappar
+/* "Just nu"-raden (#3466) ersätter .segment-note medan man följer något (js/ui/justnu.js). Märken i mässingsram och × som knappar
    på minst 28 px; raden radbryts i stället för att rulla i sidled, så ingen sida får horisontell scroll. Mörkt tema och mässing som resten. */
 .just-nu {
   margin: 6px 0 0; max-width: 100%; box-sizing: border-box;
@@ -455,7 +455,7 @@ body {
 }
 .just-nu-chip.is-plain { padding-right: 10px; }
 .just-nu-text { min-width: 0; overflow-wrap: anywhere; }
-.just-nu-x, .just-nu-reset { pointer-events: auto; cursor: pointer; font-family: var(--f-body); }
+.just-nu-x { pointer-events: auto; cursor: pointer; font-family: var(--f-body); }
 .just-nu-x {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--brass); font-size: var(--fs-4); line-height: 1;
@@ -463,28 +463,22 @@ body {
 .just-nu-open { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; min-width: 24px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--brass-deep); text-underline-offset: 3px; }
 .just-nu-open:hover { color: var(--brass-light); text-decoration-color: var(--brass); }
 .just-nu-x:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass-light); }
-.just-nu-reset {
-  min-height: 28px; padding: 0 12px; border: 1px solid var(--brass-deep); border-radius: 999px;
-  background: color-mix(in srgb, var(--night-2) 92%, transparent); color: var(--brass); font-size: var(--fs-1); line-height: 1.3;
-}
-.just-nu-reset:hover { border-color: var(--brass); color: var(--brass-light); }
-.just-nu :is(.just-nu-x, .just-nu-reset, .just-nu-open):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.just-nu :is(.just-nu-x, .just-nu-open):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
 @media (pointer: coarse) {
-  .just-nu-x, .just-nu-reset { position: relative; }
+  .just-nu-x { position: relative; }
   /* Utöka krysset in över det egna märket så att nästa knapp får hela sin träffyta. */
-  .just-nu-x::after, .just-nu-reset::after {
+  .just-nu-x::after {
     content: ""; position: absolute; top: 50%; transform: translateY(-50%); height: 44px;
   }
   .just-nu-x::after { right: -3px; width: 44px; }
-  .just-nu-reset::after { inset-inline: -1px; }
 }
 /* Låg liggande yta: detaljkortet ligger till höger om rubriken och fokusfältet strax under, så raden får inte växa i höjd eller bredd.
    Den blir en enda rad som rullar i sidled inuti sig själv (inte sidan) och slutar före kortet; fokusringen får luft av utfyllnaden (#3466). */
 @media (max-height: 480px) and (orientation: landscape) {
   .just-nu { flex-wrap: nowrap; max-width: calc(50vw - 28px); overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
   .just-nu::-webkit-scrollbar { display: none; }
-  .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
+  .just-nu :is(.just-nu-title, .just-nu-chip) { flex: none; }
   .just-nu-chip { max-width: none; white-space: nowrap; }
 }
 /* Telefon (smal skärm): raden "Just nu" (#3466) tog två eller tre rader (94 px i Kazakstan på globen) och flyttade ned rutan i platsens karta. I alla Följ-lägen är den
@@ -494,7 +488,7 @@ body {
 @media (max-width: 760px), (pointer: coarse) {
   .app.focusing .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
   .app.focusing .just-nu::-webkit-scrollbar { display: none; }
-  .app.focusing .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
+  .app.focusing .just-nu :is(.just-nu-title, .just-nu-chip) { flex: none; }
   .app.focusing .just-nu-chip { max-width: none; white-space: nowrap; }
 }
 @media (max-width: 760px) {
@@ -510,7 +504,7 @@ body {
   /* Lägg mer av träffytan nedåt, fri från språk- och panelknapparna ovanför. */
   .app.focusing .just-nu { padding-block: 3px 13px; margin-block: 3px -10px; }
   .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
-  .just-nu-x::after, .just-nu-reset::after { top: calc(50% + 5px); }
+  .just-nu-x::after { top: calc(50% + 5px); }
 }
 
 .top-actions {
@@ -1292,6 +1286,9 @@ body {
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
 .quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
 .quote-label { color: var(--brass); font-weight: 600; }
+.quote-original-label { margin: 0 0 4px; font-size: var(--fs-2); }
+.quote-card .help-head { margin-bottom: 14px; } /* luft mellan rubriken och citatet (#4360, T-21) */
+.quote-card .explain { padding: 0; margin: 8px 0 0; }
 .quote-by { margin-top: 6px; font-family: var(--f-mono); font-size: var(--fs-2); opacity: .85; }
 .quote-note, .quote-context, .quote-rule, .quote-source { font-size: var(--fs-2); opacity: .9; }
 .quote-go { margin-top: 8px; }
@@ -1362,10 +1359,15 @@ body {
 @media (max-width: 760px) { .quote-card { width: auto; } .quote-card .panel-x { min-width: 44px; min-height: 44px; } }
 .settings-rows { margin-top: 4px; }
 .settings-rows .layer-row { padding: 9px 6px; }
+/* Raderna i Inställningar är halva meningar och kan vara långa (#4360): texten bryts bredvid rutan i stället för att hamna under den */
+.settings-rows .layer-row > span:not(.layer-note) { flex: 1 1 0; min-width: 0; }
+.settings-rows .layer-row > input { flex: none; }
 .settings-rows .layer-subheading { margin: 10px 6px 2px; }
 .forget-note { margin: 2px 6px 6px; }
 .forget-row { margin: 0 6px; }
 .forget-row .chip-btn, .forget-actions .chip-btn { min-height: 44px; }
+#settings-privacy { font-size: var(--fs-2); }
+@media (max-width: 760px) { #settings-privacy { min-height: 44px; } }
 .forget-confirm[hidden] { display: none; }
 .forget-confirm { margin: 10px 6px 4px; padding: 10px 12px; border: 1px solid var(--brass-deep); border-radius: 8px; }
 .forget-text { margin: 0 0 10px; font: 400 14px/1.5 var(--f-body); color: var(--parchment); }
@@ -1874,6 +1876,19 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-pick-lesson { font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--brass); }
 .tour-row[open] .tour-pick-lesson { display: none; } /* samma uppgift står i raden med knapparna när raden är utfälld */
 .tour-lesson-note { margin: 0 0 8px; padding: 0 10px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
+.tour-lesson-more { margin: 0 0 8px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
+/* Vad är det här? (#4360, js/ui/explain.js): en rad förklaring syns, resten ligger bakom en knapp med aria-expanded. Knappen är den tredje knapptypen (mässingslänk) med en liten pil. */
+.explain { margin: 0 0 8px; padding: 0 10px; }
+.explain-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: var(--fs-2); }
+.explain-btn::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.explain-btn[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+.explain-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.explain-body { margin-top: 4px; }
+.explain-body[hidden] { display: none; }
+.explain-body > :first-child { margin-top: 0; }
+.explain-body .layer-note { padding-left: 0; }
+@media (max-width: 760px) { .explain-btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .explain-btn::after { transition: none; } }
 @media (max-width: 760px) { .tour-pick-lesson { font-size: var(--fs-1); } }
 .tour-pick-meta { margin: 0; padding: 0 10px 4px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
 .tour-pick-audience { margin: 0; padding: 0 10px 4px; font: 500 12px/1.35 var(--f-body); color: var(--brass); }
@@ -4061,6 +4076,11 @@ span.theme-event:hover { background: none; outline: none; }
    skiljer den från brödtexten också utan färg. Under samma rubrik som typraden, så att de syns på första skärmen. */
 .place-today { margin: 4px 0 6px; font-size: var(--fs-2); line-height: 1.45; }
 .place-state { margin: 4px 0 8px; padding: 6px 8px; border: 1px dashed currentColor; border-radius: 4px; font-size: var(--fs-2); line-height: 1.4; font-style: italic; }
+/* Hoppa till platsens nästa händelse (#4363, T-16): en riktig knapp i tillståndsraden, med händelsens namn under; inte kursiv som raden */
+.place-jump { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 4px; padding: 2px 0; text-align: left; font-style: normal; text-decoration: none; line-height: 1.3; }
+.place-jump-label { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.place-jump-title { font-weight: 400; opacity: .85; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .place-jump { min-height: 44px; justify-content: center; } }
 .place-empire-status { font-style: italic; color: var(--card-dim); }
 .place-head h3:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 3px; border-radius: 3px; }
 /* Träffytor på touch (#1464): raderna i händelselistan är minst 44 px höga (18 px text och 13 + 13 px luft),
