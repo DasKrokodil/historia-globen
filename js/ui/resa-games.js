@@ -1,8 +1,9 @@
 // Tidsresenären (#472): småspelen. Vilket jobb det blir lottas vid landningen. Allt räknas ur händelsernas år, platser
 // och bilder; här skrivs inga fakta. Varje spel ger { kind, el, postcard } och anropar done({ points, facit, events }) en gång.
 import { t, formatEventTime } from '../model.js';
+import { LANG } from '../i18n.js';
 import { ui } from '../i18n.js';
-import { job, reward, orderSet, courierResult, shuffledTiles, memorySet } from '../resa-rules.js';
+import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, isLit, VAULT } from '../resa-rules.js';
 import { node } from './resa-dom.js';
 
 const line = e => `${t(e.title)}: ${formatEventTime(e)}`;
@@ -200,7 +201,127 @@ function memory(ctx) {
   return { kind: 'memory', el, postcard: false };
 }
 
+const languageName = code => new Intl.DisplayNames([LANG], { type: 'language' }).of(baseLang(code));
+const pick = list => list[Math.floor(Math.random() * list.length)];
+
+/** Fyra språk att välja mellan. */
+function languageButtons(ctx, answer, list, onPick) {
+  const options = node('div', 'intro-choices');
+  for (const code of languageOptions(answer, list)) {
+    options.append(ctx.button(languageName(code), null, () => onPick(code === baseLang(answer))));
+  }
+  return options;
+}
+
+/** Språkörat: lyssna på ett klipp ur en händelse och gissa språket. */
+function ear(ctx) {
+  const clip = pick(ctx.clips);
+  const el = node('div');
+  const audio = node('audio', 'resa-audio');
+  audio.controls = true;
+  audio.preload = 'none';
+  audio.src = clip.file;
+  const source = ctx.data.srcById[clip.source];
+  el.append(node('p', 'intro-text', ui('resa.earTask')), audio, languageButtons(ctx, clip.lang, ctx.config.languages, right => ctx.done({
+    points: right ? 3 : 0,
+    // Upphovet visas efter svaret, eftersom det kan avslöja språket
+    facit: [`”${clip.text}” – ${languageName(clip.lang)}`, [clip.speaker, t(source?.license)].filter(Boolean).join(' · ')],
+    events: [{ sources: [clip.source] }],
+  })));
+  return { kind: 'ear', el, postcard: false };
+}
+
+/** Den okända skriften: vilket språk är citatet skrivet på? */
+function quote(ctx) {
+  const q = pick(ctx.quotes);
+  const el = node('div');
+  const text = node('blockquote', 'resa-quote', q.original.text);
+  text.lang = q.original.lang;
+  el.append(node('p', 'intro-text', ui('resa.quoteTask')), text,
+    languageButtons(ctx, q.original.lang, ctx.quotes.map(x => x.original.lang), right => ctx.done({
+      points: right ? 3 : 0, facit: [languageName(q.original.lang), t(q.translation)], events: [{ sources: q.sources }],
+    })));
+  return { kind: 'quote', el, postcard: false };
+}
+
+/** Ryktet på torget: sant eller bara ett rykte? Ur data/missuppfattningar.json. */
+function rumor(ctx) {
+  const m = pick(ctx.myths);
+  const isTrue = !!m.trueClaim && Math.random() < 0.5;
+  const el = node('div');
+  el.append(node('p', 'intro-text', ui('resa.rumorTask')), node('blockquote', 'resa-quote', t(isTrue ? m.trueClaim : m.claim)));
+  const options = node('div', 'intro-choices');
+  for (const said of [true, false]) {
+    options.append(ctx.button(ui(said ? 'resa.true' : 'resa.false'), null, () => ctx.done({
+      points: said === isTrue ? 3 : 0, facit: [t(m.truth)], events: [{ sources: m.sources }],
+    })));
+  }
+  el.append(options);
+  return { kind: 'rumor', el, postcard: false };
+}
+
+/** Ljusarkivet: smuggla ut dokumentet. Ett drag i taget; strålarna byter för varje drag. */
+function vault({ done }) {
+  const maze = makeVault();
+  const el = node('div');
+  el.append(node('p', 'intro-text', ui('resa.vaultTask')));
+  const board = node('div', 'resa-vault');
+  board.tabIndex = 0;
+  board.setAttribute('role', 'application');
+  board.setAttribute('aria-label', ui('resa.vaultKeys'));
+  const status = node('p', 'resa-count');
+  status.setAttribute('role', 'status');
+  const cells = [...Array(VAULT.cols * VAULT.rows)].map(() => board.appendChild(node('span')));
+  let at = VAULT.start, turn = 0, moves = 0, lives = 3, over = false;
+  const draw = message => {
+    cells.forEach((cell, i) => {
+      const lit = isLit(maze, i, turn), soon = isLit(maze, i, turn + 1);
+      cell.className = maze.walls.includes(i) ? 'is-wall' : [lit ? 'is-lit' : '', soon ? 'is-soon' : ''].join(' ');
+      cell.textContent = i === at ? '🕵' : i === VAULT.goal ? '🚪' : '';
+    });
+    const near = [['dirUp', [0, -1]], ['dirLeft', [-1, 0]], ['dirRight', [1, 0]], ['dirDown', [0, 1]]].map(([dir, move]) => {
+      const to = vaultStep(maze, at, move);
+      return `${ui(`resa.${dir}`)}: ${ui(to == null ? 'resa.wall' : isLit(maze, to, turn + 1) ? 'resa.danger' : 'resa.clear')}`;
+    });
+    status.textContent = [message, ui('resa.vaultStatus', { n: lives, moves }), near.join(', ')].filter(Boolean).join(' · ');
+  };
+  const finish = points => { over = true; done({ points, facit: [ui(points ? 'resa.vaultOut' : 'resa.vaultCaught')], events: [] }); };
+  const move = step => {
+    if (over) return;
+    const to = vaultStep(maze, at, step);
+    if (to == null) return;
+    turn++;
+    moves++;
+    if (isLit(maze, to, turn)) {
+      if (--lives === 0) return finish(0);
+      at = VAULT.start;
+      return draw(ui('resa.vaultHit'));
+    }
+    at = to;
+    if (at === VAULT.goal) return finish(moves <= maze.par + 3 ? 3 : 1);
+    draw();
+  };
+  const pad = node('div', 'resa-pad');
+  for (const [key, area, label, step] of [['dirUp', 'up', '↑', [0, -1]], ['dirLeft', 'left', '←', [-1, 0]], ['wait', 'wait', '⏳', [0, 0]], ['dirRight', 'right', '→', [1, 0]], ['dirDown', 'down', '↓', [0, 1]]]) {
+    const b = node('button', `resa-${area}`, label);
+    b.type = 'button';
+    b.setAttribute('aria-label', ui(`resa.${key}`));
+    b.addEventListener('click', () => move(step));
+    pad.append(b);
+  }
+  board.addEventListener('keydown', e => {
+    const step = { ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, 1], ' ': [0, 0] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    move(step);
+  });
+  draw();
+  el.append(board, pad, status);
+  return { kind: 'vault', el, postcard: false };
+}
+
 const GAMES = {
+  vault, ear, quote, rumor,
   when: ctx => choice(ctx, 'when'),
   meanwhile: ctx => choice(ctx, 'meanwhile'),
   order, courier, puzzle, memory,

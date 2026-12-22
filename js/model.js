@@ -740,6 +740,7 @@ export async function loadAll() {
 
 /** Tidsresenärens regler och resmål (#472), bara när spelet öppnas. */
 export const loadResa = () => getJSON('data/resa.json');
+export const loadQuotes = () => getJSON('data/citat.json').then(doc => doc.citat ?? []);
 
 /** Källregistret (data/sources.json), första gången en faktaruta, Om källorna eller en källrad behöver det. */
 let sourcesPromise = null;

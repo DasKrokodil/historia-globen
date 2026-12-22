@@ -85,7 +85,7 @@ export function reward(q, choice) {
 
 // ---------- Småspelen: man vet inte vilket jobb som väntar förrän man har landat ----------
 
-export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory'];
+export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory', 'vault', 'ear', 'quote', 'rumor'];
 
 /** Lottar nästa jobb, aldrig något av de två senaste. allowed: de spel som går att spela här. */
 export function pickGame(history, allowed, rnd = Math.random) {
@@ -122,4 +122,69 @@ export function memorySet(stops, here, rnd = Math.random) {
   const others = shuffle(stops.filter(e => e.id !== here.id && e.image), rnd);
   others.sort((a, b) => (regionOf(a) === regionOf(here)) - (regionOf(b) === regionOf(here)));
   return here.image && others.length >= 2 ? [here, ...others.slice(0, 2)] : null;
+}
+
+/** Kan spelet spelas här? Frågas före lottningen, så att rubriken, årtalet och spelet alltid stämmer överens. */
+export function canPlay(config, stops, here, kind) {
+  if (kind === 'meanwhile') return job(config, stops, here, 1).kind === 'meanwhile';
+  if (kind === 'puzzle') return !!here.image;
+  if (kind === 'memory') return !!memorySet(stops, here);
+  return true;
+}
+
+/** Språkets huvudkod: zh-Hant → zh, rm-sursilv → rm. */
+export const baseLang = code => code.split('-')[0];
+
+/** Rätt språk och tre andra ur listan, blandade. */
+export function languageOptions(answer, list, rnd = Math.random) {
+  const wrong = shuffle([...new Set(list.map(baseLang))].filter(l => l !== baseLang(answer)), rnd).slice(0, 3);
+  return shuffle([baseLang(answer), ...wrong], rnd);
+}
+
+// ---------- Ljusarkivet: smuggla ut dokumentet förbi strålarna. Turordning, inga reflexer. ----------
+
+export const VAULT = { cols: 5, rows: 6, start: 27, goal: 2, walls: 5, beams: 5 };
+const MOVES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+
+/** Lyser rutan efter drag nummer t? */
+export const isLit = (vault, cell, t) => vault.beams.some(b => b.cells.includes(cell) && (t + b.offset) % b.period === 0);
+
+/** Rutan man hamnar i med steget [dx, dy], eller null vid vägg eller kant. */
+export function vaultStep(vault, cell, [dx, dy]) {
+  const x = cell % VAULT.cols + dx, y = Math.floor(cell / VAULT.cols) + dy;
+  const next = y * VAULT.cols + x;
+  return x >= 0 && x < VAULT.cols && y >= 0 && y < VAULT.rows && !vault.walls.includes(next) ? next : null;
+}
+
+/** Minsta antalet drag (att stå kvar räknas) till målet utan att träffas, eller null. Perioderna 2 och 3 går jämnt upp i 6. */
+export function vaultPar(vault) {
+  let front = [VAULT.start];
+  const seen = new Set([`${VAULT.start}:0`]);
+  for (let t = 1; front.length; t++) {
+    const next = [];
+    for (const cell of front) for (const move of MOVES) {
+      const to = vaultStep(vault, cell, move);
+      if (to == null || isLit(vault, to, t) || seen.has(`${to}:${t % 6}`)) continue;
+      if (to === VAULT.goal) return t;
+      seen.add(`${to}:${t % 6}`);
+      next.push(to);
+    }
+    front = next;
+  }
+  return null;
+}
+
+/** En lottad, lösbar labyrint. */
+export function makeVault(rnd = Math.random) {
+  const { cols, rows, start, goal } = VAULT;
+  for (;;) {
+    const walls = shuffle([...Array(cols * rows).keys()].filter(c => c !== start && c !== goal), rnd).slice(0, VAULT.walls);
+    const beams = shuffle([...Array(rows - 2).keys()].map(y => y + 1), rnd).concat(2).slice(0, VAULT.beams).map(y => {
+      const from = Math.floor(rnd() * 2);
+      return { cells: [0, 1, 2, 3].map(i => y * cols + from + i).filter(c => !walls.includes(c)), period: 2 + Math.floor(rnd() * 2), offset: Math.floor(rnd() * 3) };
+    });
+    const vault = { walls, beams };
+    const par = vaultPar(vault);
+    if (par >= 7) return { ...vault, par };
+  }
 }

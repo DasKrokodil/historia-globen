@@ -57,5 +57,21 @@
   "apollo-11",
   "www",
   "sydafrikas-forsta-fria-val"
+ ],
+ "audioEvents": [
+  "luxemburgska-blir-nationalsprak",
+  "retoromanska-blir-nationalsprak"
+ ],
+ "languages": [
+  "lb",
+  "rm",
+  "nl",
+  "de",
+  "fr",
+  "it",
+  "pt",
+  "es",
+  "ro",
+  "da"
  ]
 }

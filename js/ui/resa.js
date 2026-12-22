@@ -1,9 +1,9 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gör ett jobb, välj nästa hopp.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Inget sparas.
-import { t, isVisibleReview, needDetails, loadResa, REGIONS } from '../model.js';
+import { t, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, pickGame, GAMES } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, pickGame, canPlay, GAMES } from '../resa-rules.js';
 import { node } from './resa-dom.js';
 import { playGame } from './resa-games.js';
 
@@ -129,14 +129,23 @@ export class TimeTravel {
     this.globe.flyTo(lat, lon);
     this.drawStatus();
     this.body.replaceChildren();
-    try { await needDetails(this.stops); } catch { /* utan detaljer: inga bilder */ }
+    const audio = this.config.audioEvents.map(id => this.data.byId[id]).filter(e => e && isVisibleReview(e.review));
+    try { await needDetails([...this.stops, ...audio]); } catch { /* utan detaljer: inga bilder eller ljud */ }
+    let quotes = [];
+    try { [quotes] = await Promise.all([loadQuotes(), loadMisconceptions()]); } catch { /* utan citaten lottas de inte */ }
     if (this.here !== here) return;
-    const kind = pickGame(this.games, GAMES.filter(k => (k !== 'puzzle' && k !== 'memory') || here.image));
+    const extra = {
+      quotes: quotes.filter(q => isVisibleReview(q.review) && q.original.lang !== 'en'),
+      clips: audio.flatMap(e => (e.audio ?? []).filter(c => !c.reconstructed).map(c => ({ ...c, event: e }))),
+      myths: this.data.misconceptions ?? [],
+    };
+    const ready = { quote: extra.quotes.length, ear: extra.clips.length, rumor: extra.myths.length };
+    const kind = pickGame(this.games, GAMES.filter(k => (k in ready ? ready[k] : canPlay(this.config, this.stops, here, k))));
     this.games.push(kind);
     // Vid samtidighetsjobbet visas platsens år; annars i år, så att förra platsens år inte ger en ledtråd
     this.timeline.year = kind === 'meanwhile' ? here.start : new Date().getFullYear();
     const game = playGame(kind, {
-      here, stops: this.stops, config: this.config, data: this.data, turn: this.visited.length,
+      here, stops: this.stops, ...extra, config: this.config, data: this.data, turn: this.visited.length,
       button: (...args) => this.button(...args),
       credit: e => {
         const p = node('p', 'resa-credit');

@@ -13,4 +13,6 @@
 
 **Småspel (önskemål DasKrokodil 2026-12-22: roliga småspel, och man vet inte vilket uppdrag som väntar):** sex jobb lottas vid landningen (tid, samtidighet, tidsordning, kurir på en karta, vykortspussel och bildmemory), aldrig något av de två senaste. Alla räknas ur befintlig data.
 
+**Fler spel (samma dag, efter en granskning i rollen speldesigner):** laserlabyrinten Ljusarkivet, språk på ljudklipp (bara två språk finns än), språk på citat och sant eller rykte. Ett spel lottas bara om det går att spela på platsen, så att årtalet inte avslöjar svaret.
+
 **Inte med än:** ledtrådar som löses i tidslinjen, sparat pass och ljud.

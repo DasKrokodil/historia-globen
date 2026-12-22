@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -76,4 +76,22 @@ test('varje resmål ger en tydlig ordningsfråga, kurirpoäng och ett pussel som
     assert.ok(tiles.some((v, i) => v !== i));
     if (here.image) assert.equal(memorySet(stops, here, rnd).length, 3);
   }
+});
+
+test('Ljusarkivet går alltid att lösa och kräver minst sju drag', () => {
+  const rnd = seeded(5);
+  for (let i = 0; i < 300; i++) {
+    const vault = makeVault(rnd);
+    assert.ok(vault.par >= 7 && vault.par === vaultPar(vault));
+  }
+});
+
+test('språkfrågan har rätt svar bland fyra olika språk', () => {
+  const o = languageOptions('rm-sursilv', config.languages, seeded(2));
+  assert.equal(new Set(o).size, 4);
+  assert.ok(o.includes('rm'));
+});
+
+test('samtidighetsjobbet lottas bara där det finns något samtidigt', () => {
+  for (const here of stops) if (canPlay(config, stops, here, 'meanwhile')) assert.equal(job(config, stops, here, 1).kind, 'meanwhile');
 });
