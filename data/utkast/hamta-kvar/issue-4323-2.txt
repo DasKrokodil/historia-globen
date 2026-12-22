@@ -1,0 +1,21 @@
+# #4323, omgång 2: fler riktiga bilder för Afrika. Listan kommer från data/utkast/bildbatch/4323-2-lista.txt (rad: File:Namn, tabb, <händelse-id>__<Commons-namn>); de 16 huvudvalen och sist de fyra reserverna (hämtas med, så att ingen ny hemhämtning behövs om ett huvudval faller). Licens och motiv: docs/granskningar/2026-12-21-faktabalans/bilder-4323.md, "Omgång 2". Läs in med bild_hamta.py --lokal-mapp inkommande/issue-4323-2.
+File:Door of the Moristan of Kala'oon (1878) - TIMEA.jpg	qalawuns-komplex-med-sjukhus-1284__Door of the Moristan of Kala'oon (1878) - TIMEA.jpg
+File:Nyos Lake.jpg	nyossjoen-gasutslapp-1986__Nyos Lake.jpg
+File:Debre Damo monastery (2017).jpg	debre-damo-klostret__Debre Damo monastery (2017).jpg
+File:Papyrus Prisse 187.jpg	ptahhoteps-lardomar__Papyrus Prisse 187.jpg
+File:Death of General Gordon at Khartoum, by J.L.G. Ferris.jpg	belagringen-av-khartoum-1884__Death of General Gordon at Khartoum, by J.L.G. Ferris.jpg
+File:Battle of Magersfontein USLoC.jpg	slaget-vid-magersfontein-1899__Battle of Magersfontein USLoC.jpg
+File:Cidade Velha Nossa Senhora do Rosário ext 2011.jpg	rosenkyrkan-cidade-velha__Cidade Velha Nossa Senhora do Rosário ext 2011.jpg
+File:Hippodrome, Leptis Magna - panoramio.jpg	cirkusen-i-leptis-magna__Hippodrome, Leptis Magna - panoramio.jpg
+File:Agricultural terraces in the Konso Cultural Landscape.jpg	konsolandskapet-varldsarv-2011__Agricultural terraces in the Konso Cultural Landscape.jpg
+File:Earth Observations taken during Expedition 69 (iss069e014332).jpg	okavangodeltat-blir-varldsarv-2014__Earth Observations taken during Expedition 69 (iss069e014332).jpg
+File:Bandiagara Escarpment Mali.jpg	dogonfolket-vid-bandiagara-1300-talet__Bandiagara Escarpment Mali.jpg
+File:Map of the Uganda Railway.png	ugandabanan-byggs-1896__Map of the Uganda Railway.png
+File:ETH-BIB-Kraterring des Kibo aus 6100 m Höhe-Kilimanjaroflug 1929-30-LBS MH02-07-0116.tif	kilimanjaros-topp-nas-1889__ETH-BIB-Kraterring des Kibo aus 6100 m Höhe-Kilimanjaroflug 1929-30-LBS MH02-07-0116.tif
+File:Tomb of Hesy Games.webp	senet-i-hesy-res-grav__Tomb of Hesy Games.webp
+File:Mutsamudu, capitale d'Anjouan.jpg	staden-mutsamudu__Mutsamudu, capitale d'Anjouan.jpg
+File:Ta'rikh al-Fattash Mamma Haidara Library 34122 n01.jpg	timbuktus-manuskript-raddas-2012__Ta'rikh al-Fattash Mamma Haidara Library 34122 n01.jpg
+File:Kurve bei Mombasa.jpg	ugandabanan-byggs-1896__Kurve bei Mombasa.jpg
+File:Mutsamudu 2006.jpg	staden-mutsamudu__Mutsamudu 2006.jpg
+File:General Gordon's Last Stand.jpg	belagringen-av-khartoum-1884__General Gordon's Last Stand.jpg
+File:Lake Nyos 1992 001.jpg	nyossjoen-gasutslapp-1986__Lake Nyos 1992 001.jpg
