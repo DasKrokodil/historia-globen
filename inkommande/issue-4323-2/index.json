@@ -1,0 +1,226 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Door of the Moristan of Kala'oon (1878) - TIMEA.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "qalawuns-komplex-med-sjukhus-1284__Door_of_the_Moristan_of_Kala_oon_(1878)_-_TIMEA.jpg",
+   "bytes": 224341,
+   "sha256": "e4c287d6a4acbd9f443ebf6e5035ff8292cf8af765fadf8b787b6e58bfa0a56b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Door_of_the_Moristan_of_Kala%27oon_%281878%29_-_TIMEA.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Nyos Lake.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "nyossjoen-gasutslapp-1986__Nyos_Lake.jpg",
+   "bytes": 35859,
+   "sha256": "20a216186b69c7841d4703b7e5f9905ef34c97417f0aaba7f119aa20da7155ca",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nyos_Lake.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Debre Damo monastery (2017).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "debre-damo-klostret__Debre_Damo_monastery_(2017).jpg",
+   "bytes": 204961,
+   "sha256": "fa330cbabef3e2300f06c1baacc5a51f760db1198e4c97bc7f0f14f4aada5aa9",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Debre_Damo_monastery_%282017%29.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Papyrus Prisse 187.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ptahhoteps-lardomar__Papyrus_Prisse_187.jpg",
+   "bytes": 185576,
+   "sha256": "605236408c6248628200bf6d221e5a70f6b4d8ed546c4355c48787e23b54feec",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Papyrus_Prisse_187.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Death of General Gordon at Khartoum, by J.L.G. Ferris.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "belagringen-av-khartoum-1884__Death_of_General_Gordon_at_Khartoum,_by_J.L.G._Ferris.jpg",
+   "bytes": 668502,
+   "sha256": "43584d7a2a96368ed8ccda100ef6a5dfa3c36c48f85703b55d286e43ddf1da58",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Death_of_General_Gordon_at_Khartoum%2C_by_J.L.G._Ferris.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Battle of Magersfontein USLoC.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slaget-vid-magersfontein-1899__Battle_of_Magersfontein_USLoC.jpg",
+   "bytes": 200253,
+   "sha256": "943331aa9a2cb7381047f724526f8006e46040587ba306b9e859480173f35ba1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Magersfontein_USLoC.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Cidade Velha Nossa Senhora do Rosário ext 2011.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "rosenkyrkan-cidade-velha__Cidade_Velha_Nossa_Senhora_do_Rosário_ext_2011.jpg",
+   "bytes": 278368,
+   "sha256": "3e31ef21e4989cf0e43bfddfb1ed7ed26c8dc35d4b038388f9387e61aaa9756f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_Velha_Nossa_Senhora_do_Ros%C3%A1rio_ext_2011.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Hippodrome, Leptis Magna - panoramio.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "cirkusen-i-leptis-magna__Hippodrome,_Leptis_Magna_-_panoramio.jpg",
+   "bytes": 193742,
+   "sha256": "2de666893e12dd47bc9933ca9e645585becb78b1253569a3ff9e1510edf2c957",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hippodrome%2C_Leptis_Magna_-_panoramio.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Agricultural terraces in the Konso Cultural Landscape.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "konsolandskapet-varldsarv-2011__Agricultural_terraces_in_the_Konso_Cultural_Landscape.jpg",
+   "bytes": 271435,
+   "sha256": "35bdc62492d37ddd93c6b0df97fbfaf6740457fb6618b20c6bbfad0e504f3970",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural_terraces_in_the_Konso_Cultural_Landscape.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Earth Observations taken during Expedition 69 (iss069e014332).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "okavangodeltat-blir-varldsarv-2014__Earth_Observations_taken_during_Expedition_69_(iss069e014332).jpg",
+   "bytes": 211342,
+   "sha256": "5124e61d1bc2b8595b499055c34382735a69f94fd6fe0ed5eb92897af6362006",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Earth_Observations_taken_during_Expedition_69_%28iss069e014332%29.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Bandiagara Escarpment Mali.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "dogonfolket-vid-bandiagara-1300-talet__Bandiagara_Escarpment_Mali.jpg",
+   "bytes": 235142,
+   "sha256": "f3561e14ecbca5e4ad43f5f760b86c26eb23b237800e04fc172b86b3ea21b2fd",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandiagara_Escarpment_Mali.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Map of the Uganda Railway.png",
+   "id": null,
+   "status": "ok",
+   "fil": "ugandabanan-byggs-1896__Map_of_the_Uganda_Railway.png",
+   "bytes": 1037206,
+   "sha256": "e7ac7b79405c4ac1aee0c7bf677b01a43c6aeaf586ca74fe68f403075a49a3f4",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_the_Uganda_Railway.png?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:ETH-BIB-Kraterring des Kibo aus 6100 m Höhe-Kilimanjaroflug 1929-30-LBS MH02-07-0116.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "kilimanjaros-topp-nas-1889__ETH-BIB-Kraterring_des_Kibo_aus_6100_m_Höhe-Kilimanjaroflug_1929-30-LBS_MH02-07-0116.jpg",
+   "bytes": 106424,
+   "sha256": "a6685233535e85db70553e1df4f1e8c8b09880747940d6ccee66be359c9f5048",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ETH-BIB-Kraterring_des_Kibo_aus_6100_m_H%C3%B6he-Kilimanjaroflug_1929-30-LBS_MH02-07-0116.tif?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Tomb of Hesy Games.webp",
+   "id": null,
+   "status": "ok",
+   "fil": "senet-i-hesy-res-grav__Tomb_of_Hesy_Games.webp",
+   "bytes": 110544,
+   "sha256": "65598f2c83fb63f8e642b768fec39b908df7af13e744271a8fbba9029d130e06",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Hesy_Games.webp?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Mutsamudu, capitale d'Anjouan.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "staden-mutsamudu__Mutsamudu,_capitale_d_Anjouan.jpg",
+   "bytes": 119709,
+   "sha256": "6e484f4590d09808ad33f4bcce8ac49ad2a0329dac773bf343d16b81312e83fe",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutsamudu%2C_capitale_d%27Anjouan.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Ta'rikh al-Fattash Mamma Haidara Library 34122 n01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "timbuktus-manuskript-raddas-2012__Ta_rikh_al-Fattash_Mamma_Haidara_Library_34122_n01.jpg",
+   "bytes": 218928,
+   "sha256": "d94f85369d0d25c3264f7aa0ddc3944ff46355eda4374e0d6812f47410d5741d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ta%27rikh_al-Fattash_Mamma_Haidara_Library_34122_n01.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Kurve bei Mombasa.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ugandabanan-byggs-1896__Kurve_bei_Mombasa.jpg",
+   "bytes": 23210,
+   "sha256": "40c5594b2c9a4431d1fee533c26629c503c04b73e744c14458b5daa9a1bbe3cf",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kurve_bei_Mombasa.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Mutsamudu 2006.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "staden-mutsamudu__Mutsamudu_2006.jpg",
+   "bytes": 173868,
+   "sha256": "45c261fbc17491c69839d3e186306341da0a57561add7fcf2251b36fed30ce87",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutsamudu_2006.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:General Gordon's Last Stand.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "belagringen-av-khartoum-1884__General_Gordon_s_Last_Stand.jpg",
+   "bytes": 86673,
+   "sha256": "c4717472b2332479db4738d3dfa2da452043b0ea96a59c87d59218787a941caa",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/General_Gordon%27s_Last_Stand.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Lake Nyos 1992 001.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "nyossjoen-gasutslapp-1986__Lake_Nyos_1992_001.jpg",
+   "bytes": 263548,
+   "sha256": "9dd3066bbf8ee082c81fcb656049b23058a5d03f33fc5bb09bd3a5d53379a856",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Nyos_1992_001.jpg?width=960",
+   "datum": "2026-12-22"
+  }
+ ],
+ "stoppad": null
+}
