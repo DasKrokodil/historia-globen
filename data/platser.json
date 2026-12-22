@@ -1070977,7 +1070977,18 @@
     "wikidata",
     "wp-alaska"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "shuka-kaa-i-on-your-knees-cave",
+    "boplatsen-pa-anangula",
+    "sista-mammutarna-pa-saint-paul",
+    "aniakchak-kalderan",
+    "mount-churchill-utbrottet",
+    "alaskakopet-1867",
+    "world-eskimo-olympics-fairbanks-1961",
+    "alaska-native-claims-settlement-act-1971",
+    "marie-smith-jones-dor"
+   ]
   },
   {
    "id": "hawaii",
