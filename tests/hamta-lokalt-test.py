@@ -4,6 +4,7 @@ och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,8 @@ def main():
     # --- filtyp efter innehållet, inte efter vad servern säger
     check([hl.filtyp(x) for x in (JPEG, PNG, SVG, HTML, b'', b'GIF89a..', b'%PDF-1.4')] == ['jpg', 'png', 'svg', None, None, 'gif', 'pdf'], 'filtyp')
     check(hl.filtyp(b'\xef\xbb\xbf<svg xmlns="x"></svg>') == 'svg', 'SVG med BOM')
+    check([hl.filtyp(x) for x in (b'OggS\x00\x02' + b'0' * 20, b'RIFF\x00\x00\x00\x00WAVEfmt ', b'fLaC\x00\x00', b'ID3\x04\x00', b'\xff\xfb\x90\x00', b'<html>')] == ['ogg', 'wav', 'flac', 'mp3', 'mp3', None], 'ljudfiler (#2628)')
+    check(hl.filtyp(b'PK\x03\x04' + b'0' * 50) == 'zip' and hl.filtyp(b'PK') is None, 'zip (#3735), men inte en avskuren rad')
 
     with tempfile.TemporaryDirectory() as tmp:
         mapp = Path(tmp) / 'inkommande' / 'prov'
@@ -279,9 +282,48 @@ def main():
     huvudstader_stader()
     teman()
     lander()
+    regionkort()
     jordens_historia()
+    jordens_arter()
     bildsok()
+    artbilder()
     print('hamta-lokalt-test: ok')
+
+
+def artbilder():
+    """--artbilder: sökningen per art (inspelade Commons-svar), kandidaterna att hämta och manifestet med licens och upphovsperson."""
+    import urllib.parse
+    fix = ROOT / 'tests' / 'fixtures' / 'bildkandidater'
+    anrop = []
+
+    def opener(url):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        anrop.append(q['gsrsearch'][0])
+        return json.loads((fix / 'commons-search.json').read_text(encoding='utf-8'))
+
+    bk = hl.bildkandidater_modul()
+    klient = bk.Klient(opener=opener, sleep=lambda s: None, log=lambda m: None)
+    sok = (('art-a', ('text ett', 'text två')), ('art-b', ('text tre',)))
+    ut = hl.artbilder_sok(klient, logg=lambda *_: None, sok=sok)
+    check(list(ut) == ['art-a', 'art-b'] and len(anrop) == 3 and all(q.endswith('filetype:bitmap') for q in anrop),
+          f'artbilder: en sökning per söktext på Commons: {anrop}')
+    a = ut['art-a']['kandidater']
+    check(a and len({k['fil'] for k in a}) == len(a), 'artbilder: dubbletter mellan söktexterna tas bort')
+    check(all('licensklass' in k and 'upphovsperson' in k and k['kalla'] == 'artbilder' for k in a), 'artbilder: licens och upphovsperson följer med')
+    poster = hl.artbilder_poster(ut, per_art=1)
+    check(len(poster) == len({p['id'] for p in poster}) and all(p['id'] in ('art-a', 'art-b') for p in poster), f'artbilder: högst en per art: {poster}')
+    check(all(p['ref'] in {k['fil'] for d in ut.values() for k in d['kandidater'] if k['licensstatus'] != 'avvisad'} for p in poster),
+          'artbilder: aldrig en avvisad licens')
+    kvar = hl.artbilder_poster(ut, per_art=1, hoppa_over={p['ref'] for p in poster})
+    check(not ({p['ref'] for p in poster} & {p['ref'] for p in kvar}), 'artbilder: hoppa_over tar bort det som redan hämtats')
+    with tempfile.TemporaryDirectory() as tmp:
+        index = {'filer': [{'ref': poster[0]['ref'], 'status': 'ok', 'fil': 'x.jpg'}]} if poster else {}
+        m = hl.skriv_artbilder_manifest(tmp, ut, index, idag='2026-12-18')
+        lagrad = json.loads((Path(tmp) / hl.ARTBILDER_MANIFEST).read_text(encoding='utf-8'))
+        check(lagrad == m and m['schema'] == 'historia-globen/artbilder-inkommande@1' and [x['id'] for x in m['arter']] == ['art-a', 'art-b'],
+              'artbilder: manifestet skrivs')
+        check(any(c.get('hamtad_fil') == 'x.jpg' for x in m['arter'] for c in x['kandidater']) or not poster, 'artbilder: hämtad fil i manifestet')
+        check('skulpt' in m['anmarkning'], 'artbilder: manifestet påminner om skulptörens rätt')
 
 
 def teman():
@@ -787,6 +829,113 @@ def huvudstader_stader():
                   f'hela: manifestet listar hela artiklarna: {man["riken"][0]}')
 
 
+def regionkort():
+    """--regionkort: urvalet ur Natural Earth och händelserna, parning via wikidataid, grupper via P131, namnreserv, artikelval, manifest."""
+    wd = 'http://www.wikidata.org/entity/'
+    rang = 'http://wikiba.se/ontology#'
+
+    def ruta(adm1, adm0, namn, x0, y0, x1, y1, **extra):
+        p = {'adm1_code': adm1, 'adm0_a3': adm0, 'iso_a2': adm0[:2], 'admin': adm0, 'name': namn, 'name_en': namn, 'type_en': 'Department',
+             'iso_3166_2': adm1, 'latitude': (y0 + y1) / 2, 'longitude': (x0 + x1) / 2}
+        p.update(extra)
+        return {'type': 'Feature', 'properties': p, 'geometry': {'type': 'Polygon', 'coordinates': [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
+    ne = {'type': 'FeatureCollection', 'features': [
+        ruta('FRA-1', 'FRA', 'Ain', 0, 0, 1, 1, wikidataid='Q3', region='Auvergne', name_sv='Ain', name_de='Ain', name_fr='Ain'),
+        ruta('FRA-2', 'FRA', 'Allier', 1, 0, 2, 1, wikidataid='Q4', region='Auvergne'),
+        ruta('FRA-3', 'FRA', 'Nord', 2, 0, 3, 1, wikidataid='Q5'),
+        ruta('SWE-1', 'SWE', 'Skåne', 5, 0, 6, 1, wikidataid='Q6'),
+        ruta('SWE-2', 'SWE', 'Halland', 6, 0, 7, 1, wikidataid='Q7'),
+        ruta('KEN-1', 'KEN', 'Kisumu', 10, 0, 11, 1, wikidataid=None, wikipedia='http://en.wikipedia.org/wiki/Kisumu_County', name_local='Kisumu kaunti'),
+        ruta('KEN-2', 'KEN', 'Nairobi', 11, 0, 12, 1, wikidataid='Q9'),
+        ruta('SOL-1', 'SOL', 'Ensam', 20, 0, 21, 1, wikidataid='Q10')]}
+
+    def handelse(i, x, y):
+        return {'id': i, 'category': 'krig', 'start': 1500, 'location': {'type': 'Point', 'coordinates': [x, y]}, 'review': 'source-checked'}
+    handelser = [handelse(f'h{i}', x, 0.5) for i, x in enumerate([0.5, 1.5, 1.6, 2.5, 5.5, 5.6, 6.5, 10.5, 10.6, 20.5, 20.6])]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / 'ne.geojson').write_text(json.dumps(ne), encoding='utf-8')
+        (tmp / 'e.json').write_text(json.dumps({'events': handelser}), encoding='utf-8')
+        rk = hl.regionkort_urval(tmp / 'ne.geojson', tmp / 'e.json', minst=2)
+        e = {x['adm1']: x for x in rk['enheter']}
+        check(set(e) == {'FRA-2', 'KEN-1'}, f'regionkort: minst 2 händelser, inte Sverige, inte landet självt: {sorted(e)}')
+        check(e['KEN-1']['qid'] is None and e['KEN-1']['ne_wikipedia'].endswith('Kisumu_County') and e['KEN-1']['ne']['lokalt'] == 'Kisumu kaunti',
+              f'regionkort: utan wikidataid används Natural Earths artikellänk: {e["KEN-1"]}')
+        g = rk['grupper']
+        check(len(g) == 1 and g[0]['nyckel'] == 'FRA:Auvergne' and g[0]['handelser'] == 3 and g[0]['medlemmar'] == ['Q3', 'Q4'],
+              f'regionkort: grupp av två enheter med summan av händelserna: {g}')
+        check(not rk['grupper'][0]['qid'], 'regionkort: gruppens qid sätts först efter svaret')
+        poster = hl.regionkort_forsta_poster(rk)
+        check(len(poster) == 2 and 'query.wikidata.org' in poster[0]['ref'], f'regionkort: första varvet är en fråga för enheterna och en för föräldrarna: {len(poster)}')
+        check('wdt:P131/wdt:P131?' in hl.regionkort_foralder_fraga(['Q3']) and 'wd:Q3' in hl.regionkort_foralder_fraga(['Q3']), 'regionkort: föräldrafrågan')
+        fraga = hl.regionkort_fraga(['Q4'])
+        check(all(x in fraga for x in ('P1448', 'P1705', 'P300', 'P41', 'P94', 'wiki:sv', 'wiki:fr', 'LANG(?varde) IN ("sv", "en", "de", "es", "fr")')), 'regionkort: frågan')
+        # föräldrasvar: Auvergne (Q100) ligger över båda, Rhône-Alpes (Q101) bara över en
+        (tmp / (hl.REGIONKORT_FORALDRAR + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q100'}, 'etikett': {'value': 'Auvergne'}},
+            {'q': {'value': wd + 'Q4'}, 'omr': {'value': wd + 'Q100'}, 'etikett': {'value': 'Auvergne'}},
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q101'}, 'etikett': {'value': 'Rhône-Alpes'}},
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q102'}, 'etikett': {'value': 'AUVERGNE'}}]}}), encoding='utf-8')
+        hl.regionkort_los_grupper(tmp, rk)
+        check(rk['grupper'][0]['qid'] == 'Q100', f'regionkort: gruppen paras med området som flest enheter hör till: {rk["grupper"]}')
+        check(hl.regionkort_alla_qids(rk) == (['Q4'], ['Q100']), f'regionkort: qids {hl.regionkort_alla_qids(rk)}')
+        # huvudsvaret
+        b = lambda q, eg, v, **x: dict({'q': {'value': wd + q}, 'egenskap': {'value': eg}, 'varde': {'value': v}}, **{k: {'value': w} for k, w in x.items()})
+        fil = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        (tmp / (hl.REGIONKORT_SVAR + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('Q4', 'namn:en', 'Allier'), b('Q4', 'namn:fr', 'Allier'), b('Q4', 'officiellt:fr', 'Département de l\'Allier'), b('Q4', 'P300', 'FR-03'),
+            b('Q4', 'P625', 'Point(3.1 46.4)'), b('Q4', 'P31', wd + 'Q6465'),
+            b('Q4', 'P41', fil + 'Drapeau%20Allier.svg', rang=rang + 'NormalRank'), b('Q4', 'P41', fil + 'Gammal.svg', rang=rang + 'NormalRank', slut='1900-01-01T00:00:00Z'),
+            b('Q4', 'P41', fil + 'Fel.svg', rang=rang + 'DeprecatedRank'), b('Q4', 'P94', fil + 'Blason%20Allier.svg', rang=rang + 'PreferredRank'),
+            b('Q4', 'wiki:sv', 'https://sv.wikipedia.org/wiki/Allier'), b('Q4', 'wiki:fr', 'https://fr.wikipedia.org/wiki/Allier_(d%C3%A9partement)'),
+            b('Q3', 'namn:sv', 'Ain'), b('Q3', 'wiki:en', 'https://en.wikipedia.org/wiki/Ain')]}}), encoding='utf-8')
+        (tmp / (hl.REGIONKORT_GRUPPER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('Q100', 'namn:en', 'Auvergne'), b('Q100', 'namn:sv', 'Auvergne'), b('Q100', 'wiki:en', 'https://en.wikipedia.org/wiki/Auvergne_(region)')]}}), encoding='utf-8')
+        svar = hl.regionkort_alla_svar(tmp, rk)
+        s = svar['Q4']
+        check([f['commons'] for f in s['flaggor']] == ['File:Drapeau Allier.svg', 'File:Gammal.svg'] and [v['commons'] for v in s['vapen']] == ['File:Blason Allier.svg'],
+              f'regionkort: gällande flagga först, utfasad bort: {s["flaggor"]}')
+        check(s['P300'] == ['FR-03'] and s['koord'] == 'Point(3.1 46.4)' and s['wiki'] == {'sv': 'Allier', 'fr': 'Allier (département)'}, f'regionkort: egenskaperna {s}')
+        check(hl.regionkort_artikel(s) == ('sv', 'Allier') and hl.regionkort_artikel(svar['Q100']) == ('en', 'Auvergne (region)'), 'regionkort: engelska först, annars sv, de, es, fr')
+        check(hl.regionkort_artikel(None, 'http://en.wikipedia.org/wiki/Kisumu_County') == ('en', 'Kisumu County') and hl.regionkort_artikel({'wiki': {}}) is None
+              and hl.regionkort_artikel(None) is None, 'regionkort: Natural Earths länk bara när Wikidata-posten saknas')
+        check(hl.wikipedia_url_sprak('sv', 'Allier').startswith('https://sv.wikipedia.org/w/api.php?') and hl.wikipedia_url_sprak('en', 'Allier') == hl.wikipedia_url('Allier')
+              and hl.wikipedia_filnamn_sprak('en', 'Allier') == hl.wikipedia_filnamn('Allier') and hl.wikipedia_filnamn_sprak('sv', 'Allier').startswith('wikipedia-sv__'),
+              'regionkort: artikeladress och filnamn per språk')
+        mal = hl.regionkort_mal(rk)
+        media = hl.regionkort_media_poster(mal, svar, annan={hl.wikipedia_url('Auvergne (region)'): 'lander-2/x.json'})
+        refs = [p['ref'] for p in media]
+        check('File:Blason Allier.svg' in refs and hl.wikipedia_url_sprak('sv', 'Allier') in refs and hl.wikipedia_url('Kisumu County') in refs
+              and hl.wikipedia_url('Auvergne (region)') not in refs, f'regionkort: artiklar och emblem, men inte det som redan finns i en annan mapp: {refs}')
+        # namn: Wikidata, Natural Earth, engelska, lokalt
+        namn, kalla, lokalt = hl.regionnamn({'sv': 'Ne-sv', 'lokalt': 'Lokal'}, {'namn': {'en': 'En', 'fr': 'Fr'}, 'officiellt': {'ar': 'Arabiskt'}, 'inhemskt': {}})
+        check(namn == {'sv': 'Ne-sv', 'en': 'En', 'de': 'En', 'es': 'En', 'fr': 'Fr'} and kalla == {'sv': 'natural-earth', 'en': 'wikidata', 'de': 'engelska', 'es': 'engelska', 'fr': 'wikidata'}
+              and lokalt == 'Arabiskt', f'regionkort: namnordning {namn} {kalla}')
+        namn, kalla, _ = hl.regionnamn({'lokalt': 'Lokal'}, None)
+        check(namn == {l: 'Lokal' for l in hl.SPRAK} and set(kalla.values()) == {'lokalt'}, 'regionkort: bara lokalt namn finns')
+        check(hl.regionnamn({}, None)[0] == {}, 'regionkort: inget namn alls')
+        # manifest
+        index = {'filer': [{'ref': 'File:Blason Allier.svg', 'status': 'ok', 'fil': 'Q4__Blason_Allier.svg'},
+                           {'ref': hl.wikipedia_url_sprak('sv', 'Allier'), 'status': 'ok', 'fil': 'wikipedia-sv__Allier.json'}]}
+        m = hl.skriv_regionkort_manifest(tmp, rk, index, {hl.wikipedia_url('Auvergne (region)'): 'lander-2/wikipedia__Auvergne_(region).json'}, idag='2026-12-15', minst=2)
+        r = {x['adm1']: x for x in m['regioner']}
+        check(m['schema'] == 'historia-globen/regionkort-inkommande@1' and set(r) == {'FRA-2', 'KEN-1', 'FRA:Auvergne'}, f'regionkort: manifestets regioner {sorted(r)}')
+        check(r['FRA-2']['artikel'] == {'sprak': 'sv', 'titel': 'Allier', 'fil': 'wikipedia-sv__Allier.json'} and r['FRA-2']['vapen'][0]['fil'] == 'Q4__Blason_Allier.svg'
+              and r['FRA-2']['flaggor'][0]['fil'] is None, f'regionkort: artikel och emblem med filen: {r["FRA-2"]["artikel"]}')
+        check(r['FRA:Auvergne']['grupp'] is True and r['FRA:Auvergne']['artikel']['var'] == 'annan mapp' and r['FRA:Auvergne']['artikel']['fil'].startswith('lander-2/'),
+              f'regionkort: gruppens artikel finns i en annan mapp: {r["FRA:Auvergne"]["artikel"]}')
+        k = m['kontroll']
+        check(k['utanWikidata'] == ['KEN-1'] and 'KEN-1' in k['utanArtikel'] and k['gruppUtanWikidata'] == [] and 'FRA-2' in k['namnReserv']['de'], f'regionkort: kontrollrutan {k}')
+        check(r['KEN-1']['namn']['en'] == 'Kisumu' and r['KEN-1']['namnKalla']['en'] == 'natural-earth' and r['KEN-1']['lokaltNamn'] == 'Kisumu kaunti',
+              f'regionkort: namn utan Wikidata-post {r["KEN-1"]["namn"]}')
+        check(len(m['sparqlFiler']) == 3, f'regionkort: tre SPARQL-filer {m["sparqlFiler"]}')
+        # redan hämtade i en annan mapp
+        (tmp / 'lander-2').mkdir()
+        (tmp / 'lander-2' / 'a.json').write_text('{}', encoding='utf-8')
+        (tmp / 'lander-2' / 'index.json').write_text(json.dumps({'schema': hl.SCHEMA, 'filer': [{'ref': 'r1', 'status': 'ok', 'fil': 'a.json'}, {'ref': 'r2', 'status': 'ok', 'fil': 'saknas.json'}]}), encoding='utf-8')
+        check(hl.redan_hamtade_filer(tmp) == {'r1': 'lander-2/a.json'} and hl.redan_hamtade_filer(tmp, utom='lander-2') == {}, 'regionkort: redan hämtat i en annan mapp')
+
+
 def jordens_historia():
     """--jordens-historia: PBDB-adresserna, temat med artiklarna och manifestet med licensen ur varje svar."""
     poster = hl.pbdb_poster()
@@ -803,6 +952,89 @@ def jordens_historia():
         m = json.loads((mapp / hl.JORD_MANIFEST).read_text(encoding='utf-8'))
         check(m['pbdb'][0]['licens'] == 'Creative Commons CC0' and m['pbdb'][0]['poster'] == 2 and m['pbdb'][1]['fil'] is None,
               f'jord: manifestet anger licens och antal: {m["pbdb"][:2]}')
+
+
+def jordens_arter():
+    """--jordens-arter: släktena i urvalet blir ett tema med bara Wikipedia- och Wikidata-frågor (ingen PBDB)."""
+    t = hl.jord_arter_teman()
+    namn = t[0]['titlar']
+    ur_filen = [a['namn'] for a in json.loads((ROOT / hl.JORD_ARTER_FIL).read_text(encoding='utf-8'))['arter']]
+    check(len(t) == 1 and t[0]['issue'] == 52 and t[0]['fil'] == hl.JORD_ARTER_FIL and not t[0]['qids'], 'arter: ett tema för #52')
+    check(namn == ur_filen and len(namn) == len(set(namn)) >= 30, f'arter: släktena ur urvalsfilen, unika: {len(namn)}')
+    poster = hl.tema_poster(t)
+    check(len(poster) == len(hl.tema_bitar(t)) + len(namn), f'arter: SPARQL-bitarna och en artikel per släkte: {len(poster)}')
+    check(not any(hl.PBDB in p['ref'] for p in poster), 'arter: PBDB hämtas inte om')
+    check(all(p['typ'] == 'json' for p in poster), 'arter: bara JSON-svar (frågor och artiklar) i första varvet')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        try:
+            hl.jord_arter_teman(rot)
+            check(False, 'arter: saknad urvalsfil ska ge fel')
+        except ValueError as e:
+            check('git pull' in str(e), f'arter: felet säger vad användaren gör: {e}')
+        (rot / 'data' / 'utkast' / 'jordens-historia').mkdir(parents=True)
+        fil = rot / hl.JORD_ARTER_FIL
+        fil.write_text(json.dumps({'arter': [{'namn': 'Tyrannosaurus'}, {'namn': 'Iguanodon'}, {'namn': 'Tyrannosaurus'}, {}]}), encoding='utf-8')
+        check(hl.jord_arter_teman(rot)[0]['titlar'] == ['Tyrannosaurus', 'Iguanodon'], 'arter: dubbletter och poster utan namn tas bort')
+        fil.write_text(json.dumps({'arter': []}), encoding='utf-8')
+        try:
+            hl.jord_arter_teman(rot)
+            check(False, 'arter: tom lista ska ge fel')
+        except ValueError as e:
+            check('inga släkten' in str(e), f'arter: tom lista ger fel: {e}')
+    check('--jordens-arter' in hl.__doc__, 'arter: lägesraden finns i hjälptexten')
+    prov_allt_kvar()
+
+
+def prov_allt_kvar():
+    """--allt-kvar: ett kommando för allt som väntar; omgångar vars gren finns hoppas över; listor i hamta-kvar/ blir --urls-omgångar."""
+    fasta = [n for n, _, _ in hl.ALLT_KVAR]
+    check(len(set(fasta)) == len(fasta), 'allt-kvar: omgångarnas namn är unika')
+    ljud = [(n, arg) for n, arg, _ in hl.ALLT_KVAR if n == 'ljud-2']
+    check(len(ljud) == 1 and '--original' in ljud[0][1] and ljud[0][1][ljud[0][1].index('--lista') + 1] == 'data/utkast/ljud/hamta-2.txt',
+          'allt-kvar: ljudomgången hämtar originalfilerna ur data/utkast/ljud/hamta-2.txt (#4199)')
+    check((ROOT / 'data/utkast/ljud/hamta-2.txt').is_file(), 'allt-kvar: listan för ljudomgången finns')
+    check(all(re.fullmatch(r'[\w\-]+', n) for n in fasta), 'allt-kvar: namnen går att använda som gren')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        check([n for n, _, _ in hl.allt_kvar_steg(rot)] == fasta, 'allt-kvar: utan listor körs bara den fasta listan')
+        (rot / hl.ALLT_KVAR_MAPP).mkdir(parents=True)
+        (rot / hl.ALLT_KVAR_MAPP / 'kartor-loc.txt').write_text('https://example.org/a.jpg\ta.jpg\n', encoding='utf-8')
+        (rot / hl.ALLT_KVAR_MAPP / 'README.md').write_text('inte en lista', encoding='utf-8')
+        steg = hl.allt_kvar_steg(rot)
+        check(len(steg) == len(fasta) + 1, 'allt-kvar: bara *.txt räknas')
+        check(steg[-1][0] == 'kartor-loc' and steg[-1][1][0] == '--urls', f'allt-kvar: varje .txt blir en --urls-omgång: {steg[-1]}')
+    korda = []
+
+    def falsk_kor(argv2):
+        korda.append(argv2)
+        return 1 if argv2[1] == fasta[1] else 0
+
+    def tyst(**kw):
+        gamla, ut = sys.stdout, io.StringIO()
+        sys.stdout = ut
+        try:
+            kod = hl.allt_kvar_main(kor_steg=falsk_kor, **kw)
+        finally:
+            sys.stdout = gamla
+        return kod, ut.getvalue()
+
+    kod, text = tyst(argv=['--allt-kvar', '--torr'], frag_gren=lambda n: n == fasta[0])
+    check(kod == 0 and not korda, f'allt-kvar: --torr kör ingenting: {kod} {korda}')
+    check('hoppas över' in text and 'skulle köras' in text, 'allt-kvar: --torr visar både hoppade och väntande omgångar')
+    kod, _ = tyst(argv=['--allt-kvar'], frag_gren=lambda n: n == fasta[0])
+    # listorna i data/utkast/hamta-kvar/ får finnas utan att provet faller: bara de fasta omgångarna jämförs
+    check([k[1] for k in korda if k[1] in fasta] == fasta[1:], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
+    check(kod == 1, 'allt-kvar: en omgång som inte blev helt klar ger kod 1')
+    check(all('--push' not in k for k in korda), 'allt-kvar: utan --push pushas inget')
+    korda.clear()
+    kod, text = tyst(argv=['--allt-kvar'], frag_gren=lambda n: None)
+    check([k[1] for k in korda if k[1] in fasta] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
+    check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
+
+    # ljud_in.py (#2628) provas här, så att det körs i samma CI-steg
+    r = subprocess.run([sys.executable, '-I', str(ROOT / 'tests' / 'ljud-in-test.py')], capture_output=True, text=True)
+    check(r.returncode == 0, f'ljud-in-test: {r.stdout.strip()} {r.stderr.strip()}')
 
 
 if __name__ == '__main__':

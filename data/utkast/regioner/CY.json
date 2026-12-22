@@ -1,0 +1,112 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "CY",
+ "qid": "Q229",
+ "namn": {
+  "sv": "Cypern",
+  "en": "Cyprus",
+  "de": "Zypern",
+  "es": "Chipre",
+  "fr": "Chypre"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 6,
+ "antalNaturalEarth": 5,
+ "antalParade": 5,
+ "regioner": [
+  {
+   "adm1": "CYP-3464",
+   "iso": "CY-01",
+   "namnNE": "Nicosia",
+   "typ": "District",
+   "qid": "Q59147",
+   "namn": {
+    "de": "Bezirk Nikosia",
+    "en": "Nicosia District",
+    "es": "distrito de Nicosia",
+    "fr": "district de Nicosie",
+    "sv": "Eparchía Lefkosías"
+   },
+   "koord": "Point(33.345541 35.161749)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nicosia_District.json"
+  },
+  {
+   "adm1": "CYP-3489",
+   "iso": "CY-02",
+   "namnNE": "Limassol",
+   "typ": "District",
+   "qid": "Q59150",
+   "namn": {
+    "es": "Limasol",
+    "de": "Bezirk Limassol",
+    "en": "Limassol District",
+    "fr": "district de Limassol",
+    "sv": "Eparchía Lemesoú"
+   },
+   "koord": "Point(33.043888888 34.678888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Limassol_District.json"
+  },
+  {
+   "adm1": "CYP-3463",
+   "iso": "CY-03",
+   "namnNE": "Larnaca",
+   "typ": "District",
+   "qid": "Q59153",
+   "namn": {
+    "es": "Lárnaca",
+    "de": "Bezirk Larnaka",
+    "en": "Larnaca District",
+    "fr": "district de Lárnaca",
+    "sv": "Eparchía Lárnakas"
+   },
+   "koord": "Point(33.63749355 34.91691661)",
+   "metod": "iso",
+   "underlag": "wikipedia__Larnaca_District.json"
+  },
+  {
+   "adm1": "CYP-3466",
+   "iso": "CY-04",
+   "namnNE": "Famagusta",
+   "typ": "District",
+   "qid": "Q59148",
+   "namn": {
+    "es": "Famagusta",
+    "sv": "Famagusta",
+    "de": "Bezirk Famagusta",
+    "en": "Famagusta District",
+    "fr": "district de Famagouste"
+   },
+   "koord": "Point(33.99059641 35.04088945)",
+   "metod": "iso",
+   "underlag": "wikipedia__Famagusta_District.json"
+  },
+  {
+   "adm1": "CYP-3465",
+   "iso": "CY-05",
+   "namnNE": "Paphos",
+   "typ": "District",
+   "qid": "Q59133",
+   "namn": {
+    "es": "Pafos",
+    "de": "Bezirk Paphos",
+    "en": "Paphos District",
+    "fr": "district de Paphos",
+    "sv": "Eparchía Páfou"
+   },
+   "koord": "Point(32.419736 34.77682)",
+   "metod": "iso",
+   "underlag": "wikipedia__Paphos_District.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q59146",
+   "iso": "CY-06",
+   "namn": "Kyrenia District"
+  }
+ ],
+ "barNaturalEarth": []
+}

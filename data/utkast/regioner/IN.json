@@ -1,0 +1,645 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "IN",
+ "qid": "Q668",
+ "namn": {
+  "sv": "Indien",
+  "en": "India",
+  "de": "Indien",
+  "es": "India",
+  "fr": "Inde"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 39,
+ "antalNaturalEarth": 36,
+ "antalParade": 36,
+ "regioner": [
+  {
+   "adm1": "IND-2474",
+   "iso": "IN-AN",
+   "namnNE": "Andaman and Nicobar",
+   "typ": "Union Territory",
+   "qid": "Q40888",
+   "namn": {
+    "de": "Andamanen und Nikobaren",
+    "en": "Andaman and Nicobar Islands",
+    "es": "Islas Andamán y Nicobar",
+    "fr": "Îles Andaman-et-Nicobar",
+    "sv": "Andamanerna och Nikobarerna"
+   },
+   "koord": "Point(92.72 11.68)",
+   "metod": "iso",
+   "underlag": "wikipedia__Andaman_and_Nicobar_Islands.json"
+  },
+  {
+   "adm1": "IND-2441",
+   "iso": "IN-AP",
+   "namnNE": "Andhra Pradesh",
+   "typ": "State",
+   "qid": "Q1159",
+   "namn": {
+    "de": "Andhra Pradesh",
+    "en": "Andhra Pradesh",
+    "es": "Andhra Pradesh",
+    "fr": "Andhra Pradesh",
+    "sv": "Andhra Pradesh"
+   },
+   "koord": "Point(80.866666666 16.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Andhra_Pradesh.json"
+  },
+  {
+   "adm1": "IND-3299",
+   "iso": "IN-AR",
+   "namnNE": "Arunachal Pradesh",
+   "typ": "State",
+   "qid": "Q1162",
+   "namn": {
+    "de": "Arunachal Pradesh",
+    "en": "Arunachal Pradesh",
+    "es": "Arunachal Pradesh",
+    "fr": "Arunachal Pradesh",
+    "sv": "Arunachal Pradesh"
+   },
+   "koord": "Point(93.37 27.06)",
+   "metod": "iso",
+   "underlag": "wikipedia__Arunachal_Pradesh.json"
+  },
+  {
+   "adm1": "IND-2477",
+   "iso": "IN-AS",
+   "namnNE": "Assam",
+   "typ": "State",
+   "qid": "Q1164",
+   "namn": {
+    "en": "Assam",
+    "de": "Assam",
+    "es": "Assam",
+    "fr": "Assam",
+    "sv": "Assam"
+   },
+   "koord": "Point(93.0 26.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Assam.json"
+  },
+  {
+   "adm1": "IND-3258",
+   "iso": "IN-BR",
+   "namnNE": "Bihar",
+   "typ": "State",
+   "qid": "Q1165",
+   "namn": {
+    "en": "Bihar",
+    "de": "Bihar",
+    "es": "Bihar",
+    "fr": "Bihar",
+    "sv": "Bihar"
+   },
+   "koord": "Point(85.13 25.37)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bihar.json"
+  },
+  {
+   "adm1": "IND-3260",
+   "iso": "IN-CT",
+   "namnNE": "Chhattisgarh",
+   "typ": "State",
+   "qid": "Q1168",
+   "namn": {
+    "de": "Chhattisgarh",
+    "en": "Chhattisgarh",
+    "es": "Chhattisgarh",
+    "fr": "Chhattisgarh",
+    "sv": "Chhattisgarh"
+   },
+   "koord": "Point(81.923888888 21.663611111)",
+   "metod": "namn",
+   "underlag": "wikipedia__Chhattisgarh.json"
+  },
+  {
+   "adm1": "IND-2427",
+   "iso": "IN-CH",
+   "namnNE": "Chandigarh",
+   "typ": "Union Territory",
+   "qid": "Q120971341",
+   "namn": {
+    "en": "Chandigarh",
+    "sv": "Chandigarh"
+   },
+   "koord": "Point(76.777777777 30.727777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Union_Territory_of_Chandigarh.json"
+  },
+  {
+   "adm1": "IND-2445",
+   "iso": "IN-DH",
+   "namnNE": "Dadra and Nagar Haveli and Daman and Diu",
+   "typ": "Union Territory",
+   "qid": "Q77997266",
+   "namn": {
+    "de": "Dadra und Nagar Haveli und Daman und Diu",
+    "en": "Dadra and Nagar Haveli and Daman and Diu",
+    "es": "Dadra y Nagar Haveli y Damán y Diu",
+    "fr": "Dadra et Nagar Haveli et Daman et Diu",
+    "sv": "Dadra och Nagar Haveli och Daman och Diu"
+   },
+   "koord": "Point(72.83 20.42)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dadra_and_Nagar_Haveli_and_Daman_and_Diu.json"
+  },
+  {
+   "adm1": "IND-3265",
+   "iso": "IN-GA",
+   "namnNE": "Goa",
+   "typ": "State",
+   "qid": "Q1171",
+   "namn": {
+    "en": "Goa",
+    "es": "Goa",
+    "de": "Goa",
+    "fr": "Goa",
+    "sv": "Goa"
+   },
+   "koord": "Point(74.043333333 15.401944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Goa.json"
+  },
+  {
+   "adm1": "IND-3264",
+   "iso": "IN-GJ",
+   "namnNE": "Gujarat",
+   "typ": null,
+   "qid": "Q1061",
+   "namn": {
+    "de": "Gujarat",
+    "en": "Gujarat",
+    "es": "Guyarat",
+    "fr": "Gujarat",
+    "sv": "Gujarat"
+   },
+   "koord": "Point(71.838 23.156444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gujarat.json"
+  },
+  {
+   "adm1": "IND-2429",
+   "iso": "IN-HP",
+   "namnNE": "Himachal Pradesh",
+   "typ": "Union Territory",
+   "qid": "Q1177",
+   "namn": {
+    "sv": "Himachal Pradesh",
+    "de": "Himachal Pradesh",
+    "en": "Himachal Pradesh",
+    "es": "Himachal Pradesh",
+    "fr": "Himachal Pradesh"
+   },
+   "koord": "Point(77.172222222 31.103333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Himachal_Pradesh.json"
+  },
+  {
+   "adm1": "IND-2430",
+   "iso": "IN-HR",
+   "namnNE": "Haryana",
+   "typ": "State",
+   "qid": "Q1174",
+   "namn": {
+    "en": "Haryana",
+    "de": "Haryana",
+    "es": "Haryana",
+    "fr": "Haryana",
+    "sv": "Haryana"
+   },
+   "koord": "Point(76.324722222 29.184166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Haryana.json"
+  },
+  {
+   "adm1": "IND-3256",
+   "iso": "IN-JH",
+   "namnNE": "Jharkhand",
+   "typ": "State",
+   "qid": "Q1184",
+   "namn": {
+    "de": "Jharkhand",
+    "en": "Jharkhand",
+    "es": "Jharkhand",
+    "fr": "Jharkhand",
+    "sv": "Jharkhand"
+   },
+   "koord": "Point(85.0 23.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jharkhand.json"
+  },
+  {
+   "adm1": "IND-2431",
+   "iso": "IN-JK",
+   "namnNE": "Jammu and Kashmir",
+   "typ": "Union Territory",
+   "qid": "Q66278313",
+   "namn": {
+    "en": "Jammu and Kashmir",
+    "es": "Jammu y Cachemira",
+    "fr": "Jammu-et-Cachemire",
+    "de": "Jammu und Kashmir"
+   },
+   "koord": "Point(74.806111111 34.091111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jammu_and_Kashmir_(union_territory).json"
+  },
+  {
+   "adm1": "IND-2446",
+   "iso": "IN-KA",
+   "namnNE": "Karnataka",
+   "typ": "State",
+   "qid": "Q1185",
+   "namn": {
+    "de": "Karnataka",
+    "en": "Karnataka",
+    "es": "Karnataka",
+    "fr": "Karnataka",
+    "sv": "Karnataka"
+   },
+   "koord": "Point(76.0 15.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Karnataka.json"
+  },
+  {
+   "adm1": "IND-2442",
+   "iso": "IN-KL",
+   "namnNE": "Kerala",
+   "typ": "State",
+   "qid": "Q1186",
+   "namn": {
+    "en": "Kerala",
+    "de": "Kerala",
+    "es": "Kerala",
+    "fr": "Kerala",
+    "sv": "Kerala"
+   },
+   "koord": "Point(76.3 10.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kerala.json"
+  },
+  {
+   "adm1": "IND-20012",
+   "iso": "IN-LA",
+   "namnNE": "Ladakh",
+   "typ": "Union Territory",
+   "qid": "Q200667",
+   "namn": {
+    "de": "Ladakh",
+    "en": "Ladakh",
+    "es": "Ladakh",
+    "fr": "Ladakh",
+    "sv": "Ladakh"
+   },
+   "koord": "Point(77.583333333 34.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ladakh.json"
+  },
+  {
+   "adm1": "IND-2443",
+   "iso": "IN-LD",
+   "namnNE": "Lakshadweep",
+   "typ": "Union Territory",
+   "qid": "Q26927",
+   "namn": {
+    "en": "Lakshadweep",
+    "de": "Lakshadweep",
+    "es": "Laquedivas",
+    "fr": "Lakshadweep",
+    "sv": "Lakshadweep"
+   },
+   "koord": "Point(72.64 10.57)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lakshadweep.json"
+  },
+  {
+   "adm1": "IND-2447",
+   "iso": "IN-MH",
+   "namnNE": "Maharashtra",
+   "typ": "State",
+   "qid": "Q1191",
+   "namn": {
+    "en": "Maharashtra",
+    "es": "Maharashtra",
+    "fr": "Maharashtra",
+    "sv": "Maharashtra",
+    "de": "Maharashtra"
+   },
+   "koord": "Point(75.713888055 19.75148)",
+   "metod": "iso",
+   "underlag": "wikipedia__Maharashtra.json"
+  },
+  {
+   "adm1": "IND-2489",
+   "iso": "IN-ML",
+   "namnNE": "Meghalaya",
+   "typ": "State",
+   "qid": "Q1195",
+   "namn": {
+    "en": "Meghalaya",
+    "de": "Meghalaya",
+    "es": "Meghalaya",
+    "fr": "Meghalaya",
+    "sv": "Meghalaya"
+   },
+   "koord": "Point(91.88 25.57)",
+   "metod": "iso",
+   "underlag": "wikipedia__Meghalaya.json"
+  },
+  {
+   "adm1": "IND-2478",
+   "iso": "IN-MN",
+   "namnNE": "Manipur",
+   "typ": "State",
+   "qid": "Q1193",
+   "namn": {
+    "sv": "Manipur",
+    "en": "Manipur",
+    "de": "Manipur",
+    "es": "Manipur",
+    "fr": "Manipur"
+   },
+   "koord": "Point(93.94 24.81)",
+   "metod": "iso",
+   "underlag": "wikipedia__Manipur.json"
+  },
+  {
+   "adm1": "IND-3261",
+   "iso": "IN-MP",
+   "namnNE": "Madhya Pradesh",
+   "typ": "State",
+   "qid": "Q1188",
+   "namn": {
+    "en": "Madhya Pradesh",
+    "de": "Madhya Pradesh",
+    "es": "Madhya Pradesh",
+    "fr": "Madhya Pradesh",
+    "sv": "Madhya Pradesh"
+   },
+   "koord": "Point(78.656893888 22.973423055)",
+   "metod": "iso",
+   "underlag": "wikipedia__Madhya_Pradesh.json"
+  },
+  {
+   "adm1": "IND-3300",
+   "iso": "IN-MZ",
+   "namnNE": "Mizoram",
+   "typ": "State",
+   "qid": "Q1502",
+   "namn": {
+    "en": "Mizoram",
+    "de": "Mizoram",
+    "es": "Mizoram",
+    "fr": "Mizoram",
+    "sv": "Mizoram"
+   },
+   "koord": "Point(92.8 23.36)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mizoram.json"
+  },
+  {
+   "adm1": "IND-2479",
+   "iso": "IN-NL",
+   "namnNE": "Nagaland",
+   "typ": "State",
+   "qid": "Q1599",
+   "namn": {
+    "en": "Nagaland",
+    "de": "Nagaland",
+    "es": "Nagaland",
+    "fr": "Nagaland",
+    "sv": "Nagaland"
+   },
+   "koord": "Point(94.6525 26.229169444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nagaland.json"
+  },
+  {
+   "adm1": "IND-2444",
+   "iso": "IN-OR",
+   "namnNE": "Odisha",
+   "typ": "State",
+   "qid": "Q22048",
+   "namn": {
+    "en": "Odisha",
+    "es": "Orissa",
+    "sv": "Orissa",
+    "de": "Odisha",
+    "fr": "Odisha"
+   },
+   "koord": "Point(83.5 20.15)",
+   "metod": "namn",
+   "underlag": "wikipedia__Odisha.json"
+  },
+  {
+   "adm1": "IND-3249",
+   "iso": "IN-PB",
+   "namnNE": "Punjab",
+   "typ": "State",
+   "qid": "Q22424",
+   "namn": {
+    "en": "Punjab",
+    "de": "Punjab",
+    "es": "Punyab",
+    "sv": "Punjab",
+    "fr": "Pendjab"
+   },
+   "koord": "Point(75.466666666 30.766666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Punjab,_India.json"
+  },
+  {
+   "adm1": "IND-3262",
+   "iso": "IN-PY",
+   "namnNE": "Puducherry",
+   "typ": "Union Territory",
+   "qid": "Q66743",
+   "namn": {
+    "de": "Puducherry",
+    "en": "Puducherry",
+    "es": "Puducherry",
+    "sv": "Pondicherry",
+    "fr": "Territoire de Pondichéry"
+   },
+   "koord": "Point(79.83 11.93)",
+   "metod": "iso",
+   "underlag": "wikipedia__Puducherry_(union_territory).json"
+  },
+  {
+   "adm1": "IND-3250",
+   "iso": "IN-RJ",
+   "namnNE": "Rajasthan",
+   "typ": "State",
+   "qid": "Q1437",
+   "namn": {
+    "en": "Rajasthan",
+    "de": "Rajasthan",
+    "es": "Rajastán",
+    "fr": "Rajasthan",
+    "sv": "Rajasthan"
+   },
+   "koord": "Point(73.838888888 26.572777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rajasthan.json"
+  },
+  {
+   "adm1": "IND-3259",
+   "iso": "IN-SK",
+   "namnNE": "Sikkim",
+   "typ": "State",
+   "qid": "Q1505",
+   "namn": {
+    "de": "Sikkim",
+    "en": "Sikkim",
+    "es": "Sikkim",
+    "fr": "Sikkim",
+    "sv": "Sikkim"
+   },
+   "koord": "Point(88.5 27.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sikkim.json"
+  },
+  {
+   "adm1": "IND-3263",
+   "iso": "IN-TN",
+   "namnNE": "Tamil Nadu",
+   "typ": "State",
+   "qid": "Q1445",
+   "namn": {
+    "en": "Tamil Nadu",
+    "de": "Tamil Nadu",
+    "es": "Tamil Nadu",
+    "fr": "Tamil Nadu",
+    "sv": "Tamil Nadu"
+   },
+   "koord": "Point(79.0 11.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tamil_Nadu.json"
+  },
+  {
+   "adm1": "IND-3301",
+   "iso": "IN-TR",
+   "namnNE": "Tripura",
+   "typ": "State",
+   "qid": "Q1363",
+   "namn": {
+    "de": "Tripura",
+    "en": "Tripura",
+    "es": "Tripura",
+    "fr": "Tripura",
+    "sv": "Tripura"
+   },
+   "koord": "Point(91.28 23.84)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tripura.json"
+  },
+  {
+   "adm1": "IND-20011",
+   "iso": "IN-TG",
+   "namnNE": "Telangana",
+   "typ": "State",
+   "qid": "Q677037",
+   "namn": {
+    "en": "Telangana",
+    "de": "Telangana",
+    "es": "Telangana",
+    "fr": "Telangana",
+    "sv": "Telangana"
+   },
+   "koord": "Point(79.3 17.9)",
+   "metod": "namn",
+   "underlag": "wikipedia__Telangana.json"
+  },
+  {
+   "adm1": "IND-3254",
+   "iso": "IN-UT",
+   "namnNE": "Uttarakhand",
+   "typ": "State",
+   "qid": "Q1499",
+   "namn": {
+    "sv": "Uttarakhand",
+    "de": "Uttarakhand",
+    "en": "Uttarakhand",
+    "es": "Uttarakhand",
+    "fr": "Uttarakhand"
+   },
+   "koord": "Point(78.953888888 30.511111111)",
+   "metod": "namn",
+   "underlag": "wikipedia__Uttarakhand.json"
+  },
+  {
+   "adm1": "IND-3253",
+   "iso": "IN-UP",
+   "namnNE": "Uttar Pradesh",
+   "typ": "State",
+   "qid": "Q1498",
+   "namn": {
+    "de": "Uttar Pradesh",
+    "en": "Uttar Pradesh",
+    "es": "Uttar Pradesh",
+    "fr": "Uttar Pradesh",
+    "sv": "Uttar Pradesh"
+   },
+   "koord": "Point(80.91 26.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Uttar_Pradesh.json"
+  },
+  {
+   "adm1": "IND-3257",
+   "iso": "IN-WB",
+   "namnNE": "West Bengal",
+   "typ": "State",
+   "qid": "Q1356",
+   "namn": {
+    "de": "Westbengalen",
+    "en": "West Bengal",
+    "es": "Bengala Occidental",
+    "fr": "Bengale-Occidental",
+    "sv": "Västbengalen"
+   },
+   "koord": "Point(87.0 23.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__West_Bengal.json"
+  },
+  {
+   "adm1": "IND-2428",
+   "iso": "IN-DL",
+   "namnNE": "Delhi",
+   "typ": "Union Territory",
+   "qid": "Q1353",
+   "namn": {
+    "es": "Delhi",
+    "fr": "Delhi",
+    "en": "Delhi",
+    "de": "Delhi",
+    "sv": "Delhi"
+   },
+   "koord": "Point(77.216666666 28.666666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Delhi.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q66710",
+   "iso": "IN-DD",
+   "namn": "Daman and Diu"
+  },
+  {
+   "qid": "Q46107",
+   "iso": "IN-DN",
+   "namn": "Dadra and Nagar Haveli district"
+  },
+  {
+   "qid": "Q1180",
+   "iso": null,
+   "namn": "Jammu and Kashmir"
+  }
+ ],
+ "barNaturalEarth": []
+}

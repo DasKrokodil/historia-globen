@@ -1,0 +1,461 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "MT",
+ "qid": "Q233",
+ "namn": {
+  "sv": "Malta",
+  "en": "Malta",
+  "de": "Malta",
+  "es": "Malta",
+  "fr": "Malte"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 6,
+ "antalNaturalEarth": 68,
+ "antalParade": 0,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q120512566",
+   "iso": null,
+   "namn": "Port Region"
+  },
+  {
+   "qid": "Q120512576",
+   "iso": null,
+   "namn": "Western Region"
+  },
+  {
+   "qid": "Q120512582",
+   "iso": null,
+   "namn": "Eastern Region"
+  },
+  {
+   "qid": "Q20199334",
+   "iso": null,
+   "namn": "Northern Region"
+  },
+  {
+   "qid": "Q20199405",
+   "iso": null,
+   "namn": "Southern Region"
+  },
+  {
+   "qid": "Q2054290",
+   "iso": null,
+   "namn": "Gozo Region"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "MLT-5950",
+   "iso": "MT-21",
+   "namn": "Kalkara",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5949",
+   "iso": "MT-60",
+   "namn": "Valletta",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5936",
+   "iso": "MT-56",
+   "namn": "Sliema",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5935",
+   "iso": "MT-48",
+   "namn": "San Giljan",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5934",
+   "iso": "MT-40",
+   "namn": "Pembroke",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5928",
+   "iso": "MT-38",
+   "namn": "Naxxar",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5926",
+   "iso": "MT-51",
+   "namn": "San Pawl il-Bahar",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5925",
+   "iso": "MT-30",
+   "namn": "Mellieħa",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5924",
+   "iso": "MT-31",
+   "namn": "Mġarr",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5923",
+   "iso": "MT-46",
+   "namn": "Rabat",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5947",
+   "iso": "MT-07",
+   "namn": "Dingli",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5948",
+   "iso": "MT-55",
+   "namn": "Siġġiewi",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5972",
+   "iso": "MT-44",
+   "namn": "Qrendi",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5973",
+   "iso": "MT-68",
+   "namn": "Żurrieq",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5968",
+   "iso": "MT-05",
+   "namn": "Birżebbuġa",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5963",
+   "iso": "MT-28",
+   "namn": "Marsaxlokk",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5962",
+   "iso": "MT-27",
+   "namn": "Marsaskala",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5956",
+   "iso": "MT-64",
+   "namn": "Żabbar",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5952",
+   "iso": "MT-63",
+   "namn": "Xgħajra",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5974",
+   "iso": "MT-50",
+   "namn": "San Lawrenz",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5981",
+   "iso": "MT-22",
+   "namn": "Kerċem",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5984",
+   "iso": "MT-36",
+   "namn": "Munxar",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5985",
+   "iso": "MT-52",
+   "namn": "Sannat",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5987",
+   "iso": "MT-13",
+   "namn": "Għajnsielem",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5980",
+   "iso": "MT-42",
+   "namn": "Qala",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5979",
+   "iso": "MT-37",
+   "namn": "Nadur",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5978",
+   "iso": "MT-61",
+   "namn": "Xagħra",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5977",
+   "iso": "MT-65",
+   "namn": "Żebbuġ",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5976",
+   "iso": "MT-16",
+   "namn": "Għasri",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5975",
+   "iso": "MT-14",
+   "namn": "Għarb",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5982",
+   "iso": "MT-45",
+   "namn": "Victoria",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5983",
+   "iso": "MT-10",
+   "namn": "Fontana, Gozo",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5986",
+   "iso": "MT-62",
+   "namn": "Xewkija",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5927",
+   "iso": "MT-32",
+   "namn": "Mosta",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5929",
+   "iso": "MT-24",
+   "namn": "Lija",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5920",
+   "iso": "MT-01",
+   "namn": "Attard",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5922",
+   "iso": "MT-35",
+   "namn": "Mtarfa",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5921",
+   "iso": "MT-29",
+   "namn": "Mdina",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5946",
+   "iso": "MT-66",
+   "namn": "Żebbuġ",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5945",
+   "iso": "MT-43",
+   "namn": "Qormi",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5933",
+   "iso": "MT-57",
+   "namn": "Swieqi",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5932",
+   "iso": "MT-15",
+   "namn": "Għargħur",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5937",
+   "iso": "MT-49",
+   "namn": "San Ġwann",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5931",
+   "iso": "MT-19",
+   "namn": "Iklin",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5939",
+   "iso": "MT-04",
+   "namn": "Birkirkara",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5930",
+   "iso": "MT-02",
+   "namn": "Balzan",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5943",
+   "iso": "MT-54",
+   "namn": "Santa Venera",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5944",
+   "iso": "MT-18",
+   "namn": "Ħamrun",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5957",
+   "iso": "MT-26",
+   "namn": "Marsa",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5964",
+   "iso": "MT-25",
+   "namn": "Luqa",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5969",
+   "iso": "MT-33",
+   "namn": "Mqabba",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5970",
+   "iso": "MT-23",
+   "namn": "Kirkop",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5971",
+   "iso": "MT-47",
+   "namn": "Safi",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5967",
+   "iso": "MT-17",
+   "namn": "Għaxaq",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5961",
+   "iso": "MT-67",
+   "namn": "Żejtun",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5959",
+   "iso": "MT-08",
+   "namn": "Fgura",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5960",
+   "iso": "MT-59",
+   "namn": "Tarxien",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5965",
+   "iso": "MT-53",
+   "namn": "Santa Luċija",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5966",
+   "iso": "MT-11",
+   "namn": "Gudja",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5958",
+   "iso": "MT-39",
+   "namn": "Paola",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5938",
+   "iso": "MT-12",
+   "namn": "Gżira",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5954",
+   "iso": "MT-09",
+   "namn": "Floriana",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5941",
+   "iso": "MT-58",
+   "namn": "Ta' Xbiex",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5953",
+   "iso": "MT-20",
+   "namn": "Isla",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5955",
+   "iso": "MT-06",
+   "namn": "Cospicua",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5942",
+   "iso": "MT-41",
+   "namn": "Pietà",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5940",
+   "iso": "MT-34",
+   "namn": "Msida",
+   "typ": null
+  },
+  {
+   "adm1": "MLT-5951",
+   "iso": "MT-03",
+   "namn": "Birgu",
+   "typ": null
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

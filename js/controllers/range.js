@@ -148,6 +148,9 @@ export function createRange(app) {
   capNote.id = 'range-capped'; capNote.className = 'range-note'; capNote.hidden = true;
   bar.append(areasNote, capNote);
   $('year-segment').after(bar);
+  // Radens underkant som CSS-variabel (#3691): beskedraden (link-notice) ska ligga under raden även när den växer, till exempel med raden om 300 markörer
+  const publishBottom = () => document.documentElement.style.setProperty('--range-bar-bottom', bar.hidden ? '0px' : `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(publishBottom).observe(bar);
 
   // ---- Epokknapparna: byggs första gången formuläret öppnas, när data/perioder.json har laddats ----
   let presetsBuilt = false;
@@ -175,7 +178,10 @@ export function createRange(app) {
           const years = document.createElement('span');
           years.className = 'range-preset-years';
           const extra = [r.clippedStart && ui('range.preset.clipped'), r.openEnd && ui('range.preset.today')].filter(Boolean);
-          years.textContent = [rangeText(r.from, r.to), ...extra].join(' · ');
+          // Region först (#1343) så att ingen knapp läses som global, och "cirka" när årtalen är ungefärliga och namnet inte redan säger det
+          const approx = /~/.test(period.edtf ?? '') && !/\d/.test(name.textContent);
+          const range = rangeText(r.from, r.to);
+          years.textContent = [period.region && t(period.region), approx ? ui('range.preset.approx', { range }) : range, ...extra].filter(Boolean).join(' · ');
           // Namn med årtal läses redan i sin helhet. Övriga knappar behåller den egna årsraden och dess förklaringar.
           if (/\d/.test(name.textContent)) years.setAttribute('aria-hidden', 'true');
           b.append(name, years);
@@ -314,6 +320,7 @@ export function createRange(app) {
     syncAvailability();
     const r = state.range;
     bar.hidden = !r;
+    publishBottom();
     $('year-jump').classList.toggle('is-range', !!r);
     if (!r) { barText.textContent = ''; return; }
     const epoch = periodOf(r);

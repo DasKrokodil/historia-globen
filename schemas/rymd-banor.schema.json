@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: schematiska banor runt jorden (#60, #3742, beslut 2026-12-17)",
+  "description": "Filen data/rymd-banor.json läses av lagret Banor runt jorden (js/layers/orbits.js, #3742), som är av som standard. Banorna är märkta, schematiska markspår med egen data, aldrig verklig position och aldrig levande bandata.",
+  "type": "object",
+  "required": ["schema", "objects"],
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/rymd-banor@1$" },
+    "caption": { "$ref": "#/$defs/text", "description": "Fast bildtext under varje bana: schematisk bana, inte verklig position." },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "launch", "sources", "review"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["earth-orbit", "card-only"], "description": "earth-orbit ritas som markspår; card-only (till exempel JWST, som kretsar kring solen vid L2) får bara ett märkt kort i faktarutan och aldrig en kurva." },
+          "launch": { "$ref": "#/$defs/date" },
+          "end": { "$ref": "#/$defs/date", "description": "Slutdatum ur en öppnad källa. Saknas det visas objektet inte som avslutat, och uppgiften markeras som okänd." },
+          "orbit": {
+            "type": "object",
+            "description": "Bara för earth-orbit. Varje värde har en egen källa (post i data/sources.json) och skrivs som källan anger det.",
+            "properties": {
+              "periapsisKm": { "$ref": "#/$defs/sourcedNumber" },
+              "apoapsisKm": { "$ref": "#/$defs/sourcedNumber" },
+              "inclinationDeg": { "$ref": "#/$defs/sourcedNumber" },
+              "periodMin": { "$ref": "#/$defs/sourcedNumber" }
+            },
+            "required": ["inclinationDeg", "periodMin"],
+            "additionalProperties": false
+          },
+          "note": { "$ref": "#/$defs/text" },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "review": { "enum": ["draft", "source-checked", "two-sources"] }
+        },
+        "if": { "properties": { "kind": { "const": "earth-orbit" } } },
+        "then": { "required": ["orbit"] },
+        "else": { "not": { "required": ["orbit"] } }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": {
+      "sv": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 }, "de": { "type": "string", "minLength": 1 },
+      "es": { "type": "string", "minLength": 1 }, "fr": { "type": "string", "minLength": 1 } } },
+    "date": { "type": "object", "required": ["edtf", "precision"], "properties": {
+      "edtf": { "type": "string", "description": "EDTF, till exempel 1957-10-04. Osäkerhet skrivs med ~ eller spann." },
+      "precision": { "type": "integer", "description": "Wikidatas skala (9 = år, 10 = månad, 11 = dag)." } } },
+    "sourcedNumber": { "type": "object", "required": ["value", "source"], "properties": {
+      "value": { "type": "number" },
+      "source": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "id i data/sources.json" } } }
+  }
+}

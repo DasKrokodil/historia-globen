@@ -103,7 +103,7 @@ test('ett klick träffar temats linje före en dämpad som ligger lika nära, me
 
 test('texterna för knappen Teman och temakortet finns på alla fem språk med samma platshållare', () => {
   const KEYS = ['top.themes', 'theme.scope.events', 'theme.scope.lines', 'theme.scope.start', 'theme.lines.all', 'theme.lines.theme',
-    'theme.lines.onlyTheme', 'theme.lines.everything', 'theme.lines.off'];
+    'theme.lines.onlyTheme', 'theme.lines.everything', 'theme.lines.off', 'theme.layersOn', 'theme.contents', 'theme.layers.title', 'theme.current'];
   const holders = v => [...new Set((Array.isArray(v) ? v.join(' ') : v).match(/\{\w+\}/g) ?? [])].sort().join();
   for (const key of KEYS) for (const l of LANGS) {
     assert.ok(dicts[l][key], `${l}: ${key} saknas`);
@@ -113,26 +113,36 @@ test('texterna för knappen Teman och temakortet finns på alla fem språk med s
   assert.equal(dicts.sv['top.themes'], 'Teman');
 });
 
-test('Kom igång, Hjälp och Sök och följ nämner knappen Teman på alla fem språk', () => {
+test('Kom igång och Hjälp nämner knappen Teman på alla fem språk', () => {
   const WORD = { sv: /knappen Teman/, en: /Themes button/, de: /Schaltfläche Themen/, es: /botón Temas/, fr: /bouton Thèmes/ };
   const intro = json('data/intro.json').steps.find(s => s.kind === 'choices');
   for (const l of LANGS) {
     assert.match(intro.text[l], WORD[l], `${l}: Kom igång nämner inte knappen`);
     assert.match(dicts[l]['help.s3t'], WORD[l], `${l}: Hjälp nämner inte knappen`);
-    assert.match(dicts[l]['focus.themesHint'], WORD[l], `${l}: meningen i Sök och följ nämner inte knappen`);
   }
   assert.ok(read('index.html').includes(`>${dicts.sv['help.s3t']}</span>`), 'reservtexten i index.html är samma som sv.json');
 });
 
-test('knappen Teman står först under Utforska bland knapparna som blir kvar i mobilens Meny, och menyn följer stängregistret', () => {
+test('knappen Teman står mellan Lager och Sök i gruppen Visa i Meny, och menyn följer stängregistret (#4261)', () => {
   const html = read('index.html');
-  const group = html.slice(html.indexOf('id="ag-explore"'), html.indexOf('<div class="extra-wrap">'));
+  const group = html.slice(html.indexOf('id="mg-show-body"'), html.indexOf('id="mg-help-l"'));
   const ids = [...group.matchAll(/<button id="([^"]+)"/g)].map(m => m[1]);
-  // Samtidigt flyttas ut ur gruppen i smal skärm (js/ui/viewmenu.js), så Teman blir först kvar
-  assert.deepEqual(ids.slice(0, 3), ['btn-panel', 'btn-themes', 'btn-focus']);
+  assert.deepEqual(ids, ['btn-layers', 'btn-themes', 'btn-focus']);
   assert.match(html, /id="theme-menu"[^>]*class="[^"]*layer-menu/);
   // Lägenas Escape (Platt vy, Fokus, regionvyn) ser menyn genom registret (surfaces.anyOpen(), #3495 ersatte listan OVERLAY_IDS): den måste ha isOpen
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'[^\n]*isOpen: \(\) => focusCtl\.themeMenu\.isOpen/);
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'/);
-  assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök och följ');
+  assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök');
+});
+
+test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
+  const { themes } = JSON.parse(read('data/teman.json'));
+  const icons = themes.filter(th => th.icon);
+  assert.equal(icons.length, 8); // sju händelseteman och artstemat (#3722)
+  assert.equal(themes.find(th => th.id === 'forintelsen').icon, undefined);
+  assert.equal(themes.find(th => th.id === 'teknik').icon, 'press');
+  for (const { icon } of icons) {
+    assert.match(icon, /^[a-z0-9-]+$/);
+    assert.match(read(`img/icons/${icon}.svg`), /<svg\b/);
+  }
 });

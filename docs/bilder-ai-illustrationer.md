@@ -17,7 +17,7 @@ Rutin för riktiga bilder (Commons och loc.gov, anropsregler, licenskontroll): [
    - Ser inte ut som ett foto eller ett äkta dokument. Den ska tydligt vara en illustration.
    - Inga närbilder av riktiga personer, inget blod, inga döda.
    - Inga detaljer som händelsens källa inte stöder.
-   - Profeten Muhammed avbildas aldrig. För människoarter inga ansiktsrekonstruktioner (beslutet 2026-11-14).
+   - Profeten Muhammed avbildas aldrig. För människoarter genererar du aldrig ansikten (beslutet 2026-11-14); öppna, gråa approximationer och foton av skulpturer med skulptörens tillstånd i #1877 hämtas i stället från Commons (beslut 2026-12-15, [forstudie-svar-1877](beslut/2026-12-15-forstudie-svar-1877.md)).
    - Passar bilden inte: generera om, högst 3 försök. Ändra inte prompten utan att skriva det i issuet.
 3. Spara bilden som `images/incoming/<händelse-id>.png` (filnamnet är händelsens id).
 4. Lägg en post i `images/incoming/bildlogg.json` (en lista, följ de befintliga posterna):

@@ -1,7 +1,7 @@
 // Lagertyp "punkt" (beslut 2): händelser som punkter på globen.
 // Varje lager har samma gränssnitt: update(state) och drawOverlay(ctx, W, H).
 import { THREE, latLonToVec3, R } from '../globe.js';
-import { CAT, formatYear, isLongRunning, isVisibleReview, isPerson, t, eventTags, OVERVIEW_TAG } from '../model.js';
+import { CAT, CAT_SHAPE, formatYear, isLongRunning, isVisibleReview, isPerson, t, eventTags, OVERVIEW_TAG } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
 import { selectEventsForRange, markersToHide, DEFAULT_RANGE_MARKER_LIMIT } from '../date-events.js';
@@ -60,7 +60,8 @@ export function hasTag(e, tag) {
 export function markerInfo(e, when = 'now') {
   const unsure = /[~?]/.test(e.edtf ?? '') || e.note?.kind === 'disagreement';
   // Personer (#3149, beslut 2026-12-10): en oval kamé i stället för den runda medaljen, så att formen och inte bara färgen säger att det är en person
-  return { when, major: !!(e.top || e.major), unsure, person: e.kind === 'person' };
+  // shape (#1931): kategorins form i stället för pricken, bara när händelsen saknar egen ikon (ikonen skiljer redan)
+  return { when, major: !!(e.top || e.major), unsure, person: e.kind === 'person', shape: e.icon ? null : (CAT_SHAPE[e.category] ?? null) };
 }
 
 /** Samma betydelse som medaljen, i ord (för aria-label och title). */
@@ -85,11 +86,24 @@ export function medalSize({ big, activity }, want) {
   return { px, full };
 }
 
+// Kategoriformerna (#1931): r är pricken radie; formerna är lite större så att de syns lika kraftigt som pricken
+function shapePath(g, shape, cx, cy, r) {
+  if (!shape) { g.arc(cx, cy, r, 0, Math.PI * 2); return; }
+  const poly = pts => { pts.forEach(([x, y], i) => (i ? g.lineTo(cx + x, cy + y) : g.moveTo(cx + x, cy + y))); g.closePath(); };
+  const k = r * 1.2;
+  if (shape === 'square') poly([[-k * 0.85, -k * 0.85], [k * 0.85, -k * 0.85], [k * 0.85, k * 0.85], [-k * 0.85, k * 0.85]]);
+  else if (shape === 'diamond') poly([[0, -k * 1.2], [k * 1.2, 0], [0, k * 1.2], [-k * 1.2, 0]]);
+  else if (shape === 'triangle') poly([[0, -k * 1.15], [k * 1.15, k * 0.85], [-k * 1.15, k * 0.85]]);
+  else if (shape === 'triangle-down') poly([[0, k * 1.15], [k * 1.15, -k * 0.85], [-k * 1.15, -k * 0.85]]);
+  else if (shape === 'plus') { const a = k * 1.15, b = k * 0.4; poly([[-b, -a], [b, -a], [b, -b], [a, -b], [a, b], [b, b], [b, a], [-b, a], [-b, b], [-a, b], [-a, -b], [-b, -b]]); }
+  else g.arc(cx, cy, r, 0, Math.PI * 2);
+}
+
 const medalCache = new Map();
 /** Kamén (#3149): ovalens bredd som andel av höjden. */
 export const KAME_BREDD = 0.74;
-export function medalTexture(icon, color, { when, major, unsure, person = false }, full) {
-  const key = [icon, color, full ? when : '', major, full && unsure, full, person].join('|');
+export function medalTexture(icon, color, { when, major, unsure, person = false, shape = null }, full) {
+  const key = [icon, color, full ? when : '', major, full && unsure, full, person, icon ? '' : shape].join('|');
   if (medalCache.has(key)) return medalCache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d');
@@ -114,16 +128,16 @@ export function medalTexture(icon, color, { when, major, unsure, person = false 
       g.setLineDash([]);
     }
     // Ring: rund medalj, eller för en person en stående oval kamé (#3149), lika hög men smalare
-    const shape = r => (person ? g.ellipse(64, 64, r * KAME_BREDD, r, 0, 0, Math.PI * 2) : g.arc(64, 64, r, 0, Math.PI * 2));
+    const ringPath = r => (person ? g.ellipse(64, 64, r * KAME_BREDD, r, 0, 0, Math.PI * 2) : g.arc(64, 64, r, 0, Math.PI * 2));
     g.fillStyle = GROUND;
-    g.beginPath(); shape(ring); g.fill();
+    g.beginPath(); ringPath(ring); g.fill();
     g.lineWidth = ringW; g.strokeStyle = BRASS;
-    g.beginPath(); shape(ring); g.stroke();
+    g.beginPath(); ringPath(ring); g.stroke();
     g.lineWidth = full ? 2.5 : 3.5; g.strokeStyle = color;
-    g.beginPath(); shape(inner); g.stroke();
+    g.beginPath(); ringPath(inner); g.stroke();
     if (!icon) {
       g.fillStyle = color;
-      g.beginPath(); g.arc(64, 64, full ? 13 : 17, 0, Math.PI * 2); g.fill();
+      g.beginPath(); shapePath(g, shape, 64, 64, full ? 13 : 17); g.fill();
     } else {
       const gl = glyph(icon);
       const gs = person ? glyphSize * KAME_BREDD : glyphSize; // symbolen ryms i den smalare kamén
@@ -341,8 +355,8 @@ export function entry({ globe, data }) {
     update: s => (layer.heat = heatStyle(s.labels?.flatPx, !!s.on?.areas), layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
       selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) })),
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
-    frame: (now, s) => layer.frame(now, s.selectedId),
-    frameAnimating: s => !s.calm && layer.hasSelected(s.selectedId),
+    frame: (now, s) => { layer.frame(now, s.selectedId); layer.frameRing(now, s.pauseRing, s.calm); },
+    frameAnimating: s => !s.calm && (layer.hasSelected(s.selectedId) || layer.hasSelected(s.pauseRing)),
     // Två ritningar (#3461): händelsernas ytor (footprint) under vägarna, resorna och krigsområdena, och skenet på sin vanliga plats
     passes: [
       { z: Z.footprints, draw: (ctx, W, H, view) => layer.drawFootprints(ctx, W, H, view) },
@@ -365,10 +379,28 @@ export function heatStyle(flatPx, areasOn) {
   return { alpha: (areasOn ? 0.6 : 1) * (1 - 0.45 * close), maxPx: HEAT_FLAT_PX, pxPerImg: flatPx };
 }
 
+/** Ringen runt platsen där Spela har stannat i Följ plats (#4181): en tjock mässingsring med mörk kant, större än medaljen. */
+let pauseRingTex = null;
+function pauseRingTexture() {
+  if (pauseRingTex) return pauseRingTex;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.beginPath(); g.arc(64, 64, 52, 0, Math.PI * 2);
+  g.lineWidth = 15; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 8; g.strokeStyle = GOLD; g.stroke();
+  pauseRingTex = new THREE.CanvasTexture(c);
+  pauseRingTex.colorSpace = THREE.SRGBColorSpace;
+  return pauseRingTex;
+}
+
 export class EventsLayer {
   constructor(globe, events) {
     this.globe = globe;
     this.events = events;
+    this.pauseRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: pauseRingTexture(), transparent: true, depthWrite: false }));
+    this.pauseRing.visible = false;
+    this.pauseRing.renderOrder = 1;
+    globe.markerGroup.add(this.pauseRing);
     this.state = new Map(); // id -> { activity, inside, dist, when, fought, opacity }
     this.sprites = [];
     this.byId = new Map(); // händelse-id -> sprite
@@ -462,12 +494,12 @@ export class EventsLayer {
       s.userData.active = activity > 0; // klustringen döljer markörer som ingår i ett kluster
       s.material.opacity = opacity;
       s.userData.baseScale = (s.userData.big ? 0.078 : 0.045 + 0.018 * activity);
-      if (activity > 0) { this._paint(s); lit.push({ id: e.id, s, top: !!e.top, major: !!e.major, partial, pinned: e.id === selectedId || highlight.has(e.id) }); }
+      if (activity > 0) { this._paint(s); lit.push({ id: e.id, s, top: !!e.top, major: !!e.major, reach: e.reach, partial, pinned: e.id === selectedId || highlight.has(e.id) }); }
       // Panelen räknar även gamla öppna spann, men markören ritas först när posten väljs.
       if ((activity > 0 || longRunning) && okFilter) visible.push({ e, activity, inside, dist, when, longRunning, partial });
     }
     // Markörgränsen (#756): i intervalläget visas högst rangeMarkerLimit markörer, de viktigaste först (valda och
-    // markerade, top, major). De som döljs finns kvar i listan (visible) men får ingen markör eller sken på kartan.
+    // markerade, top, major; lokala sist). De som döljs finns kvar i listan (visible) men får ingen markör eller sken på kartan.
     this.capped = null;
     if (range) {
       const hide = markersToHide(lit, this.rangeMarkerLimit);
@@ -568,6 +600,18 @@ export class EventsLayer {
       u.px = px; // storleken på skärmen, för etiketterna i main.js
       s.scale.setScalar(px * perPx * pulse);
     }
+  }
+
+  /** Ringen där Spela har stannat (#4181): ligger runt platsens medalj och pulserar bara utan Lugn rörelse (calm). */
+  frameRing(t, id, calm) {
+    const ring = this.pauseRing, s = id ? this.byId.get(id) : null;
+    ring.visible = !!s?.visible;
+    // Märken för proven (ritas om bara vid ändring): vilken händelse som ringas in och om ringen pulserar
+    const cv = this.globe.canvas, mark = ring.visible ? `${id}:${calm ? 'stilla' : 'pulserar'}` : '';
+    if (cv.dataset.pauseRing !== mark) { if (mark) cv.dataset.pauseRing = mark; else delete cv.dataset.pauseRing; }
+    if (!ring.visible) return;
+    ring.position.copy(s.position);
+    ring.scale.setScalar(s.scale.x * (calm ? 2.1 : 2.1 + 0.14 * Math.sin(t / 300)));
   }
 }
 

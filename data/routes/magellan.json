@@ -6,7 +6,7 @@
       "category": "upptackter",
       "title": {
         "sv": "Magellans och Elcanos världsomsegling",
-        "en": "Magellan and Elcano's circumnavigation",
+        "en": "Magellan and Elcano’s circumnavigation",
         "de": "Die Weltumsegelung von Magellan und Elcano",
         "es": "La vuelta al mundo de Magallanes y Elcano",
         "fr": "Le tour du monde de Magellan et d’Elcano"
@@ -26,7 +26,7 @@
         "title": {
           "sv": "Källorna skiljer sig",
           "en": "The sources differ",
-          "de": "Die Quellen unterscheiden sich",
+          "de": "Die Quellen weichen voneinander ab",
           "es": "Las fuentes difieren",
           "fr": "Les sources divergent"
         },
@@ -50,6 +50,7 @@
         {
           "from": 1519.605,
           "to": 1519.718,
+          "mode": "ship",
           "edtf": "1519-08-10/1519-09-20",
           "path": [
             [
@@ -107,12 +108,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1519.718,
           "to": 1519.734,
+          "mode": "ship",
           "edtf": "1519-09-20/1519-09-26",
           "path": [
             [
@@ -156,12 +159,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1519.753,
           "to": 1519.948,
+          "mode": "ship",
           "edtf": "1519-10-03/1519-12-13",
           "path": [
             [
@@ -260,12 +265,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1519.986,
           "to": 1520.027,
+          "mode": "ship",
           "edtf": "1519-12-27/1520-01-11",
           "path": [
             [
@@ -317,12 +324,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1520.09,
           "to": 1520.246,
+          "mode": "ship",
           "edtf": "1520-02-03/1520-03-31",
           "path": [
             [
@@ -391,12 +400,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1520.645,
           "to": 1520.795,
+          "mode": "ship",
           "edtf": "1520-08-24/1520-10-18",
           "path": [
             [
@@ -435,12 +446,14 @@
           ],
           "sources": [
             "wp-magellan-expedition",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1520.795,
           "to": 1520.907,
+          "mode": "ship",
           "edtf": "1520-10-18/1520-11-28",
           "path": [
             [
@@ -522,12 +535,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1520.907,
           "to": 1521.175,
+          "mode": "ship",
           "edtf": "1520-11-28/1521-03-06",
           "path": [
             [
@@ -630,12 +645,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1521.184,
           "to": 1521.263,
+          "mode": "ship",
           "edtf": "1521-03-09/1521-04-07",
           "path": [
             [
@@ -791,6 +808,7 @@
         {
           "from": 1521.329,
           "to": 1521.518,
+          "mode": "ship",
           "edtf": "1521-05-01/1521-07-09",
           "path": [
             [
@@ -871,12 +889,14 @@
           "sources": [
             "wp-magellan-expedition",
             "eb1911-magellan",
-            "wikidata"
+            "wikidata",
+            "pigafetta-blair-robertson-33"
           ]
         },
         {
           "from": 1521.737,
           "to": 1521.852,
+          "mode": "ship",
           "edtf": "1521-09-27/1521-11-08",
           "path": [
             [
@@ -949,6 +969,7 @@
         {
           "from": 1521.97,
           "to": 1522.342,
+          "mode": "ship",
           "edtf": "1521-12-21/1522-05-06",
           "path": [
             [
@@ -1044,6 +1065,7 @@
         {
           "from": 1522.342,
           "to": 1522.518,
+          "mode": "ship",
           "edtf": "1522-05-06/1522-07-09",
           "path": [
             [
@@ -1112,6 +1134,7 @@
         {
           "from": 1522.534,
           "to": 1522.679,
+          "mode": "ship",
           "edtf": "1522-07-15/1522-09-06",
           "path": [
             [

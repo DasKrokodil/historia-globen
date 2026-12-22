@@ -1,0 +1,305 @@
+{
+ "routes": [
+  {
+   "id": "qhapaq-nan-inkavagarna",
+   "kind": "trade",
+   "category": "ekonomi",
+   "title": {
+    "sv": "Qhapaq Ñan, inkarikets vägnät",
+    "en": "Qhapaq Ñan, the Inca road system",
+    "de": "Qhapaq Ñan, das Straßennetz der Inka",
+    "es": "Qhapaq Ñan, la red de caminos inca",
+    "fr": "Qhapaq Ñan, le réseau routier inca"
+   },
+   "summary": {
+    "sv": "Inkarikets vägar utgick från Cusco åt fyra håll. Huvudvägen i bergen gick norrut till Quito och söderut förbi Titicacasjön mot dagens Chile och Argentina. Vägarna användes av budlöpare, soldater och lamakaravaner, utan hjul. Delar byggdes redan av Wari och Tiwanaku.",
+    "en": "The Inca roads led out of Cusco in four directions. The main mountain road ran north to Quito and south past Lake Titicaca towards present-day Chile and Argentina. The roads were used by relay runners, soldiers and llama caravans, without wheels. Parts had already been built by the Wari and Tiwanaku.",
+    "de": "Die Straßen der Inka führten von Cusco in vier Richtungen. Die Hauptstraße im Gebirge lief nach Norden bis Quito und nach Süden am Titicacasee vorbei in Richtung des heutigen Chile und Argentinien. Genutzt wurden sie von Stafettenläufern, Soldaten und Lamakarawanen, ohne Räder. Teile hatten schon Wari und Tiwanaku gebaut.",
+    "es": "Los caminos incas salían de Cuzco en cuatro direcciones. El camino principal de la sierra iba al norte hasta Quito y al sur, pasando por el lago Titicaca, hacia los actuales Chile y Argentina. Los usaban corredores de postas, soldados y caravanas de llamas, sin ruedas. Algunas partes ya las habían construido los wari y Tiwanaku.",
+    "fr": "Les routes incas partaient de Cuzco dans quatre directions. La grande route de montagne allait au nord jusqu’à Quito et au sud, par le lac Titicaca, vers le Chili et l’Argentine actuels. Elles servaient aux coureurs-relais, aux soldats et aux caravanes de lamas, sans roues. Certaines parties avaient déjà été construites par les Wari et Tiwanaku."
+   },
+   "start": 1463,
+   "end": 1572,
+   "edtf": "1463~/1572",
+   "precision": 8,
+   "event": "pachacuti-inkariket",
+   "sources": [
+    "wp-qhapaq-nan",
+    "wp-incas-in-central-chile",
+    "wp-conquest-inca",
+    "wp-koordinater-vagar-4319"
+   ],
+   "review": "source-checked",
+   "note": {
+    "title": {
+     "sv": "Källorna skiljer sig",
+     "en": "The sources differ",
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren",
+     "fr": "Les sources divergent"
+    },
+    "text": {
+     "sv": "Linjerna är raka mellan förvaltningscentrum som Wikipedia nämner längs vägarna; de verkliga vägarna slingrar genom bergen, och hela nätet var enligt olika uppskattningar 23 000–60 000 km långt. Inkarikets utbyggnad började omkring 1438, och omkring 1463 nådde Topa Inca Yupanqui trakten kring Quito, så den norra vägen visas från 1463. Den södra vägen visas från 1470-talet, då de flesta tidiga spanska krönikorna daterar erövringen av mellersta Chile; en studie av keramik från 2014 tyder på inkainflytande där redan omkring 1390, och när sträckan Cusco–Titicacasjön byggdes anger källan inte. Inkas styre i Chile varade till 1530-talet. Linjen visas till 1572, när den spanska erövringen var fullbordad; under kolonitiden förföll stora delar av vägnätet, men delar används än i dag.",
+     "en": "The lines are straight between administrative centres that Wikipedia names along the roads; the real roads wind through the mountains, and the whole network was 23,000–60,000 km long according to different estimates. The expansion of the Inca Empire began around 1438, and around 1463 Topa Inca Yupanqui reached the area around Quito, so the northern road is shown from 1463. The southern road is shown from the 1470s, the date most early Spanish chronicles give for the conquest of central Chile; a 2014 study of ceramics suggests Inca influence there as early as about 1390, and the source does not say when the stretch Cusco–Lake Titicaca was built. Inca rule in Chile lasted until the 1530s. The line is shown until 1572, when the Spanish conquest was complete; during the colonial period large parts of the network fell into disrepair, but parts are still used today.",
+     "de": "Die Linien verlaufen gerade zwischen Verwaltungszentren, die Wikipedia an den Straßen nennt; die wirklichen Straßen winden sich durch die Berge, und das ganze Netz war nach verschiedenen Schätzungen 23.000–60.000 km lang. Die Ausdehnung des Inkareichs begann um 1438, und um 1463 erreichte Topa Inca Yupanqui die Gegend um Quito, deshalb wird die nördliche Straße ab 1463 gezeigt. Die südliche Straße wird ab den 1470er-Jahren gezeigt, in die die meisten frühen spanischen Chroniken die Eroberung Mittelchiles datieren; eine Keramikstudie von 2014 deutet dort schon um 1390 auf Einfluss der Inka hin, und wann die Strecke Cusco–Titicacasee gebaut wurde, sagt die Quelle nicht. Die Herrschaft der Inka in Chile dauerte bis in die 1530er-Jahre. Die Linie wird bis 1572 gezeigt, als die spanische Eroberung abgeschlossen war; in der Kolonialzeit verfielen große Teile des Netzes, doch Teile werden bis heute genutzt.",
+     "es": "Las líneas son rectas entre centros administrativos que Wikipedia menciona a lo largo de los caminos; los caminos reales serpentean por las montañas, y toda la red medía entre 23 000 y 60 000 km según distintas estimaciones. La expansión del Imperio inca comenzó hacia 1438, y hacia 1463 Túpac Inca Yupanqui llegó a la región de Quito, por lo que el camino del norte se muestra desde 1463. El camino del sur se muestra desde la década de 1470, la fecha que la mayoría de las primeras crónicas españolas dan para la conquista del centro de Chile; un estudio de cerámica de 2014 indica influencia inca allí ya hacia 1390, y la fuente no dice cuándo se construyó el tramo Cuzco–lago Titicaca. El dominio inca en Chile duró hasta la década de 1530. La línea se muestra hasta 1572, cuando la conquista española se completó; durante la época colonial gran parte de la red se deterioró, pero algunos tramos se siguen usando hoy.",
+     "fr": "Les lignes sont droites entre des centres administratifs que Wikipédia mentionne le long des routes ; les vraies routes serpentent dans les montagnes, et le réseau entier mesurait entre 23 000 et 60 000 km selon les estimations. L’expansion de l’Empire inca commença vers 1438, et vers 1463 Topa Inca Yupanqui atteignit la région de Quito ; la route du nord est donc montrée à partir de 1463. La route du sud est montrée à partir des années 1470, date que la plupart des premières chroniques espagnoles donnent à la conquête du Chili central ; une étude de céramiques de 2014 indique une influence inca dès 1390 environ, et la source ne dit pas quand le tronçon Cuzco–lac Titicaca fut construit. La domination inca au Chili dura jusqu’aux années 1530. La ligne est montrée jusqu’en 1572, quand la conquête espagnole fut achevée ; à l’époque coloniale, une grande partie du réseau tomba en ruine, mais certains tronçons sont encore utilisés aujourd’hui."
+    }
+   },
+   "legs": [
+    {
+     "from": 1463,
+     "to": 1572,
+     "edtf": "1463~/1572",
+     "uncertain": true,
+     "path": [
+      [
+       -71.9786,
+       -13.5169
+      ],
+      [
+       -73.95396,
+       -13.65311
+      ],
+      [
+       -75.5,
+       -11.775
+      ],
+      [
+       -76.81583,
+       -9.87417
+      ],
+      [
+       -78.5175,
+       -7.1575
+      ],
+      [
+       -78.99667,
+       -2.90667
+      ],
+      [
+       -78.5125,
+       -0.22
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -71.9786,
+        -13.5169
+       ],
+       "name": {
+        "sv": "Cusco",
+        "en": "Cusco",
+        "de": "Cusco",
+        "es": "Cuzco",
+        "fr": "Cuzco"
+       }
+      },
+      {
+       "at": [
+        -73.95396,
+        -13.65311
+       ],
+       "name": {
+        "sv": "Vilcashuamán",
+        "en": "Vilcashuamán",
+        "de": "Vilcashuamán",
+        "es": "Vilcashuamán",
+        "fr": "Vilcashuamán"
+       }
+      },
+      {
+       "at": [
+        -75.5,
+        -11.775
+       ],
+       "name": {
+        "sv": "Xauxa (Jauja)",
+        "en": "Xauxa (Jauja)",
+        "de": "Xauxa (Jauja)",
+        "es": "Xauxa (Jauja)",
+        "fr": "Xauxa (Jauja)"
+       }
+      },
+      {
+       "at": [
+        -76.81583,
+        -9.87417
+       ],
+       "name": {
+        "sv": "Huánuco Pampa",
+        "en": "Huánuco Pampa",
+        "de": "Huánuco Pampa",
+        "es": "Huánuco Pampa",
+        "fr": "Huánuco Pampa"
+       }
+      },
+      {
+       "at": [
+        -78.5175,
+        -7.1575
+       ],
+       "name": {
+        "sv": "Cajamarca",
+        "en": "Cajamarca",
+        "de": "Cajamarca",
+        "es": "Cajamarca",
+        "fr": "Cajamarca"
+       }
+      },
+      {
+       "at": [
+        -78.99667,
+        -2.90667
+       ],
+       "name": {
+        "sv": "Tumebamba",
+        "en": "Tumebamba",
+        "de": "Tumebamba",
+        "es": "Tumebamba",
+        "fr": "Tumebamba"
+       }
+      },
+      {
+       "at": [
+        -78.5125,
+        -0.22
+       ],
+       "name": {
+        "sv": "Quito",
+        "en": "Quito",
+        "de": "Quito",
+        "es": "Quito",
+        "fr": "Quito"
+       },
+       "date": "1463~",
+       "edtf": "1463~"
+      }
+     ],
+     "sources": [
+      "wp-qhapaq-nan",
+      "wp-conquest-inca",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1471,
+     "to": 1572,
+     "edtf": "147X/1572",
+     "uncertain": true,
+     "path": [
+      [
+       -71.9786,
+       -13.5169
+      ],
+      [
+       -69.88889,
+       -15.89389
+      ],
+      [
+       -67.01972,
+       -17.82278
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -71.9786,
+        -13.5169
+       ],
+       "name": {
+        "sv": "Cusco",
+        "en": "Cusco",
+        "de": "Cusco",
+        "es": "Cuzco",
+        "fr": "Cuzco"
+       }
+      },
+      {
+       "at": [
+        -69.88889,
+        -15.89389
+       ],
+       "name": {
+        "sv": "Chucuito vid Titicacasjön",
+        "en": "Chucuito on Lake Titicaca",
+        "de": "Chucuito am Titicacasee",
+        "es": "Chucuito, junto al lago Titicaca",
+        "fr": "Chucuito, au bord du lac Titicaca"
+       }
+      },
+      {
+       "at": [
+        -67.01972,
+        -17.82278
+       ],
+       "name": {
+        "sv": "Paria",
+        "en": "Paria",
+        "de": "Paria",
+        "es": "Paria",
+        "fr": "Paria"
+       }
+      }
+     ],
+     "sources": [
+      "wp-qhapaq-nan",
+      "wp-incas-in-central-chile",
+      "wp-conquest-inca",
+      "wp-koordinater-vagar-4319"
+     ]
+    },
+    {
+     "from": 1471,
+     "to": 1539,
+     "edtf": "147X/153X",
+     "uncertain": true,
+     "path": [
+      [
+       -67.01972,
+       -17.82278
+      ],
+      [
+       -71.6288,
+       -33.6134
+      ]
+     ],
+     "places": [
+      {
+       "at": [
+        -67.01972,
+        -17.82278
+       ],
+       "name": {
+        "sv": "Paria",
+        "en": "Paria",
+        "de": "Paria",
+        "es": "Paria",
+        "fr": "Paria"
+       }
+      },
+      {
+       "at": [
+        -71.6288,
+        -33.6134
+       ],
+       "name": {
+        "sv": "Maipofloden",
+        "en": "Maipo River",
+        "de": "Maipo-Fluss",
+        "es": "Río Maipo",
+        "fr": "Fleuve Maipo"
+       }
+      }
+     ],
+     "sources": [
+      "wp-qhapaq-nan",
+      "wp-incas-in-central-chile",
+      "wp-koordinater-vagar-4319"
+     ]
+    }
+   ]
+  }
+ ]
+}

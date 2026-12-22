@@ -9,9 +9,13 @@
 // läge (controllers/render.js, placeHints), aldrig i tur, lektion eller intervall. Följer man platsen (Fokus, regionvyn) öppnar ett tryck
 // på den kortet igen (#1791). Ett tryck som träffar en
 // händelsemarkör, en väg eller en religion hanteras som förut (main.js) och kommer aldrig hit.
-import { loadPlaces, isVisibleReview, t } from '../model.js';
-import { placeAt, placeEvents, placeBounds } from '../place-geo.js';
-import { showPlaceCard, visibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
+//
+// Gränserna laddas per plats (#4255): listan har bara platsens ruta (bbox). Konturerna ritas och trycken prövas för de platser vars
+// gräns har laddats, och när konturerna syns laddas gränserna för platserna i bild (loadVisible). Så gäller fortfarande att det som
+// syns är det som går att trycka på. Enter och statusraden laddar gränserna under mitten av vyn innan de svarar.
+import { loadPlaces, loadBoundary, loadBoundaries, t } from '../model.js';
+import { placeAt, placeBounds, placeBox, candidatesAt } from '../place-geo.js';
+import { showPlaceCard, visibleEvents, warmVisibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
 import { createPlacesHere } from '../ui/places-here.js';
@@ -22,6 +26,8 @@ const TOUCH_WAIT_MS = 380;
 const ANNOUNCE_MS = 900;
 /** Hur länge beskedet om att Enter inte öppnar en plats syns för den som ser: tillräckligt för att läsa två meningar; Stäng och nästa handling tar bort det förr. */
 const BUSY_NOTICE_MS = 10000;
+/** Globens synliga radie i grader vid förstoring 1, delad med förstoringen (generöst räknat, så att kanten av bilden kommer med). */
+const VIEW_DEG = 110;
 
 export function createPlaces(app) {
   const { $, state, data, globe, flatMap, registry } = app;
@@ -29,7 +35,7 @@ export function createPlaces(app) {
   let cards = [], request = null, loading = null, pending = 0, lastSaid = null, announceTimer = 0;
 
   /** Vanligt läge: inget Fokus, ingen tur, lektion eller intervall (en jakt pågår bredvid, #893). */
-  const allowed = () => !state.focus && !state.modes.some(m => m.mode !== 'jakt');
+  const allowed = () => state.domain !== 'geologic' && !state.focus && !state.modes.some(m => m.mode !== 'jakt'); // dagens länder hör inte till jordens läge (#3779)
   /** Syns konturerna just nu, och är platserna laddade? Då går ett tryck på dem att göra. */
   const hintsOn = () => !!state.labels?.placeHints && cards.length > 0;
   /** Platsen man följer (Fokus på en plats, också i regionvyn, #1791): ett tryck på dess yta öppnar kortet igen, utan nytt Fokus. */
@@ -41,11 +47,12 @@ export function createPlaces(app) {
     const next = loadPlaces();
     if (next !== request) {
       request = next;
-      loading = request.then(list => {
-        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)) || isBareCountry(p, []));
+      loading = request.then(async list => {
+        await warmVisibleEvents(list, data.events); // i omgångar, så att sidan inte fryser (#4245); visibleEvents svarar sedan ur minnet
+        cards = list.filter(p => visibleEvents(p, data.events).length > 0 || isBareCountry(p, []));
         layer.cards = cards;
         app.compare?.invalidate(); // jämförelsens andra bild ritas om när platsernas gränser har laddats (#3485)
-        if (state.labels?.placeHints && cards.length) app.refresh();
+        if (state.labels?.placeHints && cards.length) { loadVisible(); app.refresh(); }
         return cards;
       });
     }
@@ -53,6 +60,32 @@ export function createPlaces(app) {
   }
 
   const at = ll => (ll ? placeAt(cards, ll.lon, ll.lat) : null);
+  /** Ladda gränserna under punkten (bara de platser vars ruta innehåller den), sedan svarar at() för dem också (#4255). */
+  const loadAt = ll => (ll ? loadBoundaries(candidatesAt(cards, ll.lon, ll.lat)) : Promise.resolve([]));
+
+  /** Det som syns ungefär, som { lon, lat, dLon, dLat } (halva bredden och höjden i grader): kartans utsnitt eller globens synliga del. */
+  function viewBox() {
+    if (flatOpen()) {
+      const c = flatMap.centre(), d = flatMap.degPerPx();
+      return { lon: c.lon, lat: c.lat, dLon: d.lon * flatMap.w / 2, dLat: d.lat * flatMap.h / 2 };
+    }
+    const { lon, lat } = globe.view, r = Math.min(90, VIEW_DEG / Math.max(1, globe.magnification?.() ?? 1));
+    return { lon, lat, dLon: Math.min(180, r / Math.max(0.2, Math.cos(lat * Math.PI / 180))), dLat: r };
+  }
+  const inView = (p, v) => {
+    const b = placeBox(p);
+    if (!b || b.north < v.lat - v.dLat || b.south > v.lat + v.dLat) return false;
+    return v.dLon >= 180 || [0, 360, -360].some(s => b.west <= v.lon + s + v.dLon && b.east >= v.lon + s - v.dLon);
+  };
+  /**
+   * Konturerna syns (inzoomat, vanligt läge): ladda gränserna för platserna med kort som ligger i bild och rita om när de har kommit
+   * (#4255). Anropas när zoomen ändras (controllers/render.js) och när mitten flyttas (raden Länder och landskap här).
+   */
+  function loadVisible() {
+    if (!hintsOn() || !allowed()) return;
+    const v = viewBox(), want = cards.filter(p => !p.boundary?.geometry && inView(p, v));
+    if (want.length) loadBoundaries(want).then(got => { if (got.length && state.labels?.placeHints) app.refresh(); });
+  }
   const canTapAt = ll => inFollowed(ll) || (!app.region?.place && allowed() && hintsOn() && !!at(ll));
   const follow = place => app.startFocus(`place:${place.id}`);
 
@@ -123,6 +156,7 @@ export function createPlaces(app) {
       return;
     }
     await ensure();
+    await loadAt(centre());
     const place = at(centre());
     if (place) follow(place);
     else say(ui('place.noneHere'), 'plats', { priority: 1 });
@@ -134,6 +168,7 @@ export function createPlaces(app) {
     announceTimer = 0;
     if (!allowed()) return;
     await ensure();
+    await loadAt(centre());
     const place = at(centre());
     if (place?.id === lastSaid) return;
     lastSaid = place?.id ?? null;
@@ -153,6 +188,8 @@ export function createPlaces(app) {
    * högst 15 grader, Skåne, Danmark, Polen) får regionvyn i stället (#1641, controllers/region.js): en skarp, inzoomad karta.
    */
   function showInFlat(place) {
+    // Gränsen laddas när platsen följs (#4255); gick det inte då görs ett nytt försök här, och vyn byts när den har kommit
+    if (!place.boundary?.geometry) { loadBoundary(place).then(p => { if (p) showInFlat(p); }); return; }
     // Regionvyn kommer ihåg vyn och kameran man kommer från, innan vyn byts, så att Lämna regionvyn kan ställa tillbaka dem (#1864)
     if (app.region?.eligible(place)) app.region.rememberOrigin();
     // En stor plats (Aotearoa, Grönland) får regionvyn på globen (#1644): globen flyger in, och Platt vy öppnas inte
@@ -177,7 +214,7 @@ export function createPlaces(app) {
     const place = (await loadPlaces()).find(p => p.id === id);
     const events = place ? visibleEvents(place, data.events) : [];
     if (!place || !events.length) return false;
-    await ensurePlaceFacts(place); // rikenas rad Om kartan vid raderna i kortet (#1448)
+    await Promise.all([ensurePlaceFacts(place), loadBoundary(place)]); // rikenas rad Om kartan vid raderna i kortet (#1448); konturen (#4255)
     if (!current()) return false;
     layer.step = place;
     if (card) showPlaceCard(app, place, events, { follow: false, focus });
@@ -209,7 +246,7 @@ export function createPlaces(app) {
     }
   }
 
-  const api = { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, cards: () => cards };
+  const api = { allowed, ensure, loadVisible, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, cards: () => cards };
   // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
   if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
   return api;

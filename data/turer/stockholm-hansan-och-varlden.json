@@ -1,0 +1,521 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "stockholm-hansan-och-varlden",
+  "group": "tid",
+  "title": {
+    "sv": "Stockholm, Hansan och världen, 1250–1400",
+    "en": "Stockholm, the Hanseatic League and the world, 1250–1400",
+    "de": "Stockholm, die Hanse und die Welt, 1250–1400",
+    "es": "Estocolmo, la Hansa y el mundo, 1250–1400",
+    "fr": "Stockholm, la Hanse et le monde, 1250–1400"
+  },
+  "summary": {
+    "sv": "Från Stockholms första brev 1252 till Kalmarunionen 1397: vad hände i världen medan Hansans köpmän handlade i Norden?",
+    "en": "From Stockholm’s first letters in 1252 to the Kalmar Union in 1397: what happened in the world while the merchants of the Hanseatic League traded in the Nordic region?",
+    "de": "Von Stockholms ersten Briefen 1252 bis zur Kalmarer Union 1397: Was geschah in der Welt, während die Kaufleute der Hanse im Norden handelten?",
+    "es": "De las primeras cartas de Estocolmo en 1252 a la Unión de Kalmar en 1397: ¿qué pasaba en el mundo mientras los comerciantes de la Hansa comerciaban en los países nórdicos?",
+    "fr": "Des premières lettres de Stockholm en 1252 à l’Union de Kalmar en 1397 : que se passait-il dans le monde pendant que les marchands de la Hanse commerçaient dans le Nord ?"
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Kulturmöten och statsbildning i Norden, cirka 800–1500: Nordens kulturmöten med andra delar av världen genom medeltidens handelssystem, och statsbildning i Norden.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, Cultural encounters and state formation in the Nordic region c. 800–1500: the Nordic region’s encounters with other parts of the world through the trading systems of the Middle Ages, and state formation in the Nordic region.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Kulturbegegnungen und Staatsbildung im Norden ca. 800–1500: die Begegnungen des Nordens mit anderen Teilen der Welt durch die Handelssysteme des Mittelalters und die Staatsbildung im Norden.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Encuentros culturales y formación de estados en los países nórdicos, c. 800–1500: los encuentros del Norte con otras partes del mundo a través de los sistemas comerciales de la Edad Media, y la formación de estados en el Norte.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 4 à 6 (numérotation suédoise), Rencontres culturelles et formation des États dans le Nord, v. 800–1500 : les rencontres du Nord avec d’autres parties du monde à travers les systèmes commerciaux du Moyen Âge, et la formation des États dans le Nord."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6: vad historiska källor är, till exempel arkeologiska fynd och texter, och hur de kan ge kunskap om det förflutna.",
+          "en": "Linked to Lgr22, history in Swedish school years 4–6: what historical sources are, for example archaeological finds and texts, and how they can give knowledge about the past.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 4–6: was historische Quellen sind, zum Beispiel archäologische Funde und Texte, und wie sie Wissen über die Vergangenheit geben können.",
+          "es": "Vinculado a Lgr22, historia en los cursos 4–6: qué son las fuentes históricas, por ejemplo hallazgos arqueológicos y textos, y cómo pueden darnos conocimiento sobre el pasado.",
+          "fr": "En lien avec Lgr22, histoire en classes 4 à 6 : ce que sont les sources historiques, par exemple les découvertes archéologiques et les textes, et comment elles peuvent nous renseigner sur le passé."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna vet ungefär var Sverige, Norge och Danmark ligger på en karta. Det hjälper om de har gått igenom vikingatiden, men det behövs inte.",
+      "en": "The students know roughly where Sweden, Norway and Denmark are on a map. It helps if they have studied the Viking Age, but it is not needed.",
+      "de": "Die Schülerinnen und Schüler wissen ungefähr, wo Schweden, Norwegen und Dänemark auf einer Karte liegen. Es hilft, wenn sie die Wikingerzeit schon behandelt haben, ist aber nicht nötig.",
+      "es": "El alumnado sabe más o menos dónde están Suecia, Noruega y Dinamarca en un mapa. Ayuda que haya estudiado la era vikinga, pero no es necesario.",
+      "fr": "Les élèves savent à peu près où se trouvent la Suède, la Norvège et le Danemark sur une carte. Il est utile qu’ils aient étudié l’ère viking, mais ce n’est pas nécessaire."
+    },
+    "teacher": {
+      "sv": "Öppna För lärare, välj Starta som lektion och välj Stockholm, Hansan och världen, 1250–1400. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen fortsätter där Vikingatiden och världen samtidigt slutar. Den har 8 steg i tre kapitel och går mellan Europa, Asien, Afrika och Oceanien. Låt eleverna peka ut var på globen varje steg utspelar sig och säga vilken världsdel det är. Fyra steg har en fråga att fundera på (Stockholm, Aotearoa, Cheongju och Kalmar). Frågorna handlar om hur vi vet saker, till exempel brev, krönikor, vulkanaska och DNA, och om varför kungadömen gick samman. Digerdöden ligger också i den här tiden; den finns på globen men är inget steg i turen. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket). Förväntade svar och ordförklaringar står på bladen.",
+      "en": "Open “For teachers” and choose “Start as a lesson” next to “Stockholm, the Hanseatic League and the world, 1250–1400”. Use the “Presentation mode” button or let the students go through it in pairs. The tour continues where “The Viking Age and the world at the same time” ends. It has 8 steps in three chapters and moves between Europe, Asia, Africa and Oceania. Ask the students to point out where on the globe each step takes place and say which continent it is. Four steps have a question to think about (Stockholm, Aotearoa, Cheongju and Kalmar). The questions are about how we know things, for example letters, chronicles, volcanic ash and DNA, and about why kingdoms joined together. The Black Death also falls in this period; it is on the globe but is not a step in the tour. Suggested timing: 5 minutes to start, 20 minutes for the tour and questions, and 5 minutes for the last question (exit ticket). Expected answers and word explanations are on the sheets.",
+      "de": "Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Stockholm, die Hanse und die Welt, 1250–1400“. Verwenden Sie die Schaltfläche „Präsentationsmodus“ oder lassen Sie die Schülerinnen und Schüler sie zu zweit durchgehen. Die Tour setzt dort an, wo „Die Wikingerzeit und die Welt zur gleichen Zeit“ endet. Sie hat 8 Schritte in drei Kapiteln und wechselt zwischen Europa, Asien, Afrika und Ozeanien. Lassen Sie die Klasse zeigen, wo auf dem Globus jeder Schritt spielt, und sagen, welcher Kontinent es ist. Vier Schritte haben eine Frage zum Nachdenken (Stockholm, Aotearoa, Cheongju und Kalmar). Die Fragen handeln davon, woher wir etwas wissen, zum Beispiel aus Briefen, Chroniken, Vulkanasche und DNA, und davon, warum sich Königreiche zusammenschlossen. Auch der Schwarze Tod fällt in diese Zeit; er ist auf dem Globus zu finden, aber kein Schritt der Tour. Vorschlag für die Zeit: 5 Minuten Einstieg, 20 Minuten Tour mit Fragen und 5 Minuten für die letzte Frage (Exit Ticket). Erwartete Antworten und Worterklärungen stehen auf den Blättern.",
+      "es": "Abra Para docentes, elija Empezar como lección y elija Estocolmo, la Hansa y el mundo, 1250–1400. Use el botón Modo presentación o deje que el alumnado lo recorra en parejas. El recorrido continúa donde termina La era vikinga y el mundo al mismo tiempo. Tiene 8 pasos en tres capítulos y alterna entre Europa, Asia, África y Oceanía. Pida al alumnado que señale en el globo dónde ocurre cada paso y diga de qué continente se trata. Cuatro pasos tienen una pregunta para pensar (Estocolmo, Aotearoa, Cheongju y Kalmar). Las preguntas tratan de cómo sabemos las cosas, por ejemplo por cartas, crónicas, ceniza volcánica y ADN, y de por qué se unieron los reinos. La peste negra también cae en esta época; está en el globo, pero no es un paso del recorrido. Tiempo sugerido: 5 minutos de inicio, 20 minutos de recorrido con preguntas y 5 minutos para la última pregunta (exit ticket). Las respuestas esperadas y las explicaciones de palabras están en las hojas.",
+      "fr": "Ouvrez Pour les enseignants, choisissez Commencer comme leçon puis Stockholm, la Hanse et le monde, 1250–1400. Utilisez le bouton Mode présentation ou laissez les élèves la parcourir en binômes. La visite reprend là où s’arrête L’ère viking et le monde au même moment. Elle compte 8 étapes en trois chapitres et passe de l’Europe à l’Asie, l’Afrique et l’Océanie. Demandez aux élèves de montrer sur le globe où se déroule chaque étape et de dire de quel continent il s’agit. Quatre étapes ont une question à méditer (Stockholm, Aotearoa, Cheongju et Kalmar). Les questions portent sur la façon dont nous savons les choses, par exemple grâce à des lettres, des chroniques, de la cendre volcanique et l’ADN, et sur les raisons pour lesquelles des royaumes se sont unis. La peste noire se situe aussi dans cette période ; elle figure sur le globe mais n’est pas une étape de la visite. Durée suggérée : 5 minutes de démarrage, 20 minutes de visite avec les questions et 5 minutes pour la dernière question (ticket de sortie). Les réponses attendues et les explications de mots figurent sur les fiches."
+    },
+    "exitTicket": {
+      "sv": "Välj två händelser i turen som hände ungefär samtidigt i olika världsdelar. Vad hände, och hur vet vi det?",
+      "en": "Choose two events in the tour that happened at about the same time on different continents. What happened, and how do we know?",
+      "de": "Wähle zwei Ereignisse aus der Tour, die ungefähr gleichzeitig auf verschiedenen Kontinenten geschahen. Was geschah, und woher wissen wir das?",
+      "es": "Elige dos acontecimientos del recorrido que ocurrieron más o menos al mismo tiempo en continentes distintos. ¿Qué pasó y cómo lo sabemos?",
+      "fr": "Choisis deux événements de la visite qui se sont produits à peu près au même moment sur des continents différents. Que s’est-il passé, et comment le savons-nous ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: Stockholm nämns för första gången i två brev från 1252 (Europa), och enligt templets egna anteckningar görs den stora Buddhan i brons i Kamakura omkring samma år (Asien). Eller: Hansan får ett kontor på Bryggen i Bergen omkring 1350 (Europa), och polynesier bosätter sig på Aotearoa omkring 1320–1350 (Oceanien). Det vet forskarna genom ett lager vulkanaska från omkring 1314, DNA och släkttavlor som berättats muntligt.",
+        "en": "For example: Stockholm is mentioned for the first time in two letters from 1252 (Europe), and according to the temple’s own records the Great Buddha of Kamakura is made in bronze around the same year (Asia). Or: the Hanseatic League gets an office at Bryggen in Bergen around 1350 (Europe), and Polynesians settle in Aotearoa around 1320–1350 (Oceania). Researchers know this from a layer of volcanic ash from around 1314, DNA and family histories passed down orally.",
+        "de": "Zum Beispiel: Stockholm wird zum ersten Mal in zwei Briefen von 1252 genannt (Europa), und laut den eigenen Aufzeichnungen des Tempels wird der Große Buddha von Kamakura etwa im selben Jahr aus Bronze gefertigt (Asien). Oder: Die Hanse bekommt um 1350 ein Kontor auf Bryggen in Bergen (Europa), und Polynesier lassen sich um 1320–1350 in Aotearoa nieder (Ozeanien). Das wissen Forschende durch eine Schicht Vulkanasche von etwa 1314, durch DNA und durch mündlich überlieferte Stammbäume.",
+        "es": "Por ejemplo: Estocolmo se menciona por primera vez en dos cartas de 1252 (Europa) y, según los registros del propio templo, el Gran Buda de Kamakura se hace en bronce hacia el mismo año (Asia). O bien: la Hansa abre una oficina en Bryggen, en Bergen, hacia 1350 (Europa), y los polinesios se establecen en Aotearoa hacia 1320–1350 (Oceanía). Los investigadores lo saben por una capa de ceniza volcánica de hacia 1314, por el ADN y por genealogías transmitidas oralmente.",
+        "fr": "Par exemple : Stockholm est mentionnée pour la première fois dans deux lettres de 1252 (Europe) et, d’après les registres du temple lui-même, le Grand Bouddha de Kamakura est fait en bronze vers la même année (Asie). Ou bien : la Hanse ouvre un comptoir à Bryggen, à Bergen, vers 1350 (Europe), et des Polynésiens s’installent à Aotearoa vers 1320–1350 (Océanie). Les chercheurs le savent grâce à une couche de cendre volcanique datant d’environ 1314, à l’ADN et à des généalogies transmises oralement."
+      },
+      "sources": [
+        "wp-sv-stockholms-historia",
+        "wp-kotoku-in",
+        "wp-bryggen",
+        "wp-history-of-new-zealand"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Hansan",
+          "en": "Hanseatic League",
+          "de": "Hanse",
+          "es": "Hansa",
+          "fr": "Hanse"
+        },
+        "text": {
+          "sv": "Ett förbund av tyska köpmän och handelsstäder. Hansan hade ett kontor på Bryggen i Bergen, och tyska köpmän hade en stark ställning i Stockholm.",
+          "en": "A league of German merchants and trading towns. The Hanseatic League had an office at Bryggen in Bergen, and German merchants had a strong position in Stockholm.",
+          "de": "Ein Bund deutscher Kaufleute und Handelsstädte. Die Hanse hatte ein Kontor auf Bryggen in Bergen, und deutsche Kaufleute hatten eine starke Stellung in Stockholm.",
+          "es": "Una liga de comerciantes y ciudades comerciales alemanas. La Hansa tenía una oficina en Bryggen, en Bergen, y los comerciantes alemanes tenían una posición fuerte en Estocolmo.",
+          "fr": "Une ligue de marchands et de villes marchandes allemandes. La Hanse avait un comptoir à Bryggen, à Bergen, et les marchands allemands avaient une position forte à Stockholm."
+        },
+        "sources": [
+          "wp-bryggen",
+          "wp-sv-stockholms-historia"
+        ]
+      },
+      {
+        "term": {
+          "sv": "kloster",
+          "en": "monastery",
+          "de": "Kloster",
+          "es": "monasterio",
+          "fr": "monastère"
+        },
+        "text": {
+          "sv": "En plats där nunnor eller munkar bor och ber tillsammans. I Vadstena kloster bodde både nunnor och munkar.",
+          "en": "A place where nuns or monks live and pray together. Both nuns and monks lived in Vadstena Abbey.",
+          "de": "Ein Ort, an dem Nonnen oder Mönche zusammen leben und beten. Im Kloster Vadstena lebten sowohl Nonnen als auch Mönche.",
+          "es": "Un lugar donde monjas o monjes viven y rezan juntos. En el monasterio de Vadstena vivían monjas y monjes.",
+          "fr": "Un lieu où des religieuses ou des moines vivent et prient ensemble. À l’abbaye de Vadstena vivaient à la fois des religieuses et des moines."
+        },
+        "sources": [
+          "wp-sv-vadstena-kloster"
+        ]
+      },
+      {
+        "term": {
+          "sv": "lösa metalltyper",
+          "en": "movable metal type",
+          "de": "bewegliche Metalllettern",
+          "es": "tipos móviles de metal",
+          "fr": "caractères mobiles en métal"
+        },
+        "text": {
+          "sv": "Små tecken av metall som kan flyttas och sättas ihop till text för att trycka. Jikji trycktes så i Korea 1377.",
+          "en": "Small metal characters that can be moved and put together into text for printing. Jikji was printed this way in Korea in 1377.",
+          "de": "Kleine Zeichen aus Metall, die man verschieben und zu einem Text zusammensetzen kann, um zu drucken. Jikji wurde 1377 in Korea so gedruckt.",
+          "es": "Pequeños caracteres de metal que se pueden mover y juntar para formar un texto e imprimirlo. El Jikji se imprimió así en Corea en 1377.",
+          "fr": "De petits caractères en métal que l’on peut déplacer et assembler en texte pour imprimer. Le Jikji a été imprimé ainsi en Corée en 1377."
+        },
+        "sources": [
+          "wp-jikji"
+        ]
+      },
+      {
+        "term": {
+          "sv": "union",
+          "en": "union",
+          "de": "Union",
+          "es": "unión",
+          "fr": "union"
+        },
+        "text": {
+          "sv": "När flera länder går ihop. I Kalmarunionen hade Danmark, Norge och Sverige samma kung men egna lagar.",
+          "en": "When several countries join together. In the Kalmar Union, Denmark, Norway and Sweden had the same king but their own laws.",
+          "de": "Wenn sich mehrere Länder zusammenschließen. In der Kalmarer Union hatten Dänemark, Norwegen und Schweden denselben König, aber eigene Gesetze.",
+          "es": "Cuando varios países se unen. En la Unión de Kalmar, Dinamarca, Noruega y Suecia tenían el mismo rey, pero sus propias leyes.",
+          "fr": "Quand plusieurs pays s’unissent. Dans l’Union de Kalmar, le Danemark, la Norvège et la Suède avaient le même roi, mais leurs propres lois."
+        },
+        "sources": [
+          "wp-kalmar-union"
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1252,
+        1397
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "stockholm",
+      "at": 1252,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "1252: en ny stad och en stor Buddha",
+        "en": "1252: a new town and a great Buddha",
+        "de": "1252: eine neue Stadt und ein großer Buddha",
+        "es": "1252: una ciudad nueva y un gran Buda",
+        "fr": "1252 : une nouvelle ville et un grand Bouddha"
+      },
+      "title": {
+        "sv": "Stockholm, 1252",
+        "en": "Stockholm, 1252",
+        "de": "Stockholm, 1252",
+        "es": "Estocolmo, 1252",
+        "fr": "Stockholm, 1252"
+      },
+      "text": {
+        "sv": "Namnet Stockholm står för första gången i två brev på latin, båda undertecknade av Birger jarl. Staden låg där Mälaren möter havet. En borg skulle skydda landet runt Mälaren mot fiendeflottor, och Stockholm blev hamn för järn och koppar från Bergslagen.",
+        "en": "The name Stockholm appears for the first time in two letters in Latin, both signed by Birger Jarl. The town lay where Lake Mälaren meets the sea. A castle was to protect the land around Mälaren against enemy fleets, and Stockholm became the port for iron and copper from Bergslagen.",
+        "de": "Der Name Stockholm steht zum ersten Mal in zwei Briefen auf Latein, beide von Birger Jarl unterschrieben. Die Stadt lag dort, wo der Mälarsee auf das Meer trifft. Eine Burg sollte das Land um den Mälaren vor feindlichen Flotten schützen, und Stockholm wurde der Hafen für Eisen und Kupfer aus Bergslagen.",
+        "es": "El nombre de Estocolmo aparece por primera vez en dos cartas en latín, ambas firmadas por Birger Jarl. La ciudad estaba donde el lago Mälaren se encuentra con el mar. Un castillo debía proteger las tierras alrededor del Mälaren de las flotas enemigas, y Estocolmo se convirtió en el puerto del hierro y el cobre de Bergslagen.",
+        "fr": "Le nom de Stockholm apparaît pour la première fois dans deux lettres en latin, toutes deux signées par Birger Jarl. La ville se trouvait là où le lac Mälar rencontre la mer. Un château devait protéger les terres autour du Mälar contre les flottes ennemies, et Stockholm devint le port du fer et du cuivre du Bergslagen."
+      },
+      "question": {
+        "sv": "En krönika säger att Stockholm grundades redan 1187. Varför räknar man ändå oftast från breven 1252?",
+        "en": "A chronicle says that Stockholm was founded as early as 1187. Why do people still usually count from the letters of 1252?",
+        "de": "Eine Chronik sagt, Stockholm sei schon 1187 gegründet worden. Warum zählt man trotzdem meistens ab den Briefen von 1252?",
+        "es": "Una crónica dice que Estocolmo se fundó ya en 1187. ¿Por qué se cuenta casi siempre a partir de las cartas de 1252?",
+        "fr": "Une chronique dit que Stockholm a été fondée dès 1187. Pourquoi compte-t-on quand même le plus souvent à partir des lettres de 1252 ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Uppgiften om 1187 kommer från Visbykrönikan, som skrevs ner först omkring 1410, långt efteråt, och den är ifrågasatt. Breven från 1252 skrevs samma år och har Birger jarls underskrift. Ett brev från samma tid är en säkrare källa än en text som skrevs ner mer än 200 år senare.",
+          "en": "The claim about 1187 comes from the Visby Chronicle, which was first written down around 1410, long afterwards, and it is questioned. The letters from 1252 were written that same year and bear Birger Jarl’s signature. A letter from the same time is a safer source than a text written down more than 200 years later.",
+          "de": "Die Angabe 1187 stammt aus der Visby-Chronik, die erst um 1410 aufgeschrieben wurde, lange danach, und sie ist umstritten. Die Briefe von 1252 wurden im selben Jahr geschrieben und tragen Birger Jarls Unterschrift. Ein Brief aus derselben Zeit ist eine sicherere Quelle als ein Text, der mehr als 200 Jahre später aufgeschrieben wurde.",
+          "es": "El dato de 1187 viene de la Crónica de Visby, que se escribió hacia 1410, mucho tiempo después, y está en duda. Las cartas de 1252 se escribieron ese mismo año y llevan la firma de Birger Jarl. Una carta de la misma época es una fuente más segura que un texto escrito más de 200 años después.",
+          "fr": "L’indication de 1187 vient de la Chronique de Visby, mise par écrit seulement vers 1410, bien plus tard, et elle est contestée. Les lettres de 1252 ont été écrites cette année-là et portent la signature de Birger Jarl. Une lettre de la même époque est une source plus sûre qu’un texte écrit plus de 200 ans après."
+        },
+        "sources": [
+          "wp-sv-stockholms-historia"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "stockholm-namns-1252",
+      "sources": [
+        "wp-sv-stockholms-historia"
+      ]
+    },
+    {
+      "id": "kamakura",
+      "at": 1252,
+      "camera": {
+        "lat": 35.32,
+        "lon": 139.54,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kamakura, omkring 1252",
+        "en": "Kamakura, around 1252",
+        "de": "Kamakura, um 1252",
+        "es": "Kamakura, hacia 1252",
+        "fr": "Kamakura, vers 1252"
+      },
+      "text": {
+        "sv": "Samma år i Japan görs en stor Buddha i brons, enligt templets egna anteckningar. Den ersätter en Buddha av trä som en storm skadade 1248. Med sockeln är den 13,35 meter hög. Huset runt statyn spolades bort av en tsunami 1498, och sedan dess står Buddhan under bar himmel.",
+        "en": "The same year in Japan, a great Buddha is made in bronze, according to the temple’s own records. It replaces a wooden Buddha that a storm damaged in 1248. With its base it is 13.35 metres tall. The building around the statue was washed away by a tsunami in 1498, and since then the Buddha has stood in the open air.",
+        "de": "Im selben Jahr wird in Japan laut den eigenen Aufzeichnungen des Tempels ein großer Buddha aus Bronze gefertigt. Er ersetzt einen Buddha aus Holz, den ein Sturm 1248 beschädigt hatte. Mit Sockel ist er 13,35 Meter hoch. Das Gebäude um die Statue wurde 1498 von einem Tsunami weggespült, und seitdem steht der Buddha unter freiem Himmel.",
+        "es": "Ese mismo año, en Japón, se hace un gran Buda de bronce, según los registros del propio templo. Sustituye a un Buda de madera que una tormenta dañó en 1248. Con el pedestal mide 13,35 metros. El edificio que rodeaba la estatua fue arrastrado por un tsunami en 1498, y desde entonces el Buda está al aire libre.",
+        "fr": "La même année, au Japon, un grand Bouddha est fait en bronze, d’après les registres du temple lui-même. Il remplace un Bouddha en bois qu’une tempête avait endommagé en 1248. Avec son socle, il mesure 13,35 mètres. Le bâtiment qui entourait la statue fut emporté par un tsunami en 1498, et depuis, le Bouddha se dresse en plein air."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "stora-buddha-i-kamakura",
+      "sources": [
+        "wp-kotoku-in"
+      ]
+    },
+    {
+      "id": "aotearoa",
+      "at": 1320,
+      "camera": {
+        "lat": -40.5,
+        "lon": 174.5,
+        "zoom": 1.4
+      },
+      "chapter": {
+        "sv": "1320–1346: resor, handel och ett kloster",
+        "en": "1320–1346: journeys, trade and a monastery",
+        "de": "1320–1346: Reisen, Handel und ein Kloster",
+        "es": "1320–1346: viajes, comercio y un monasterio",
+        "fr": "1320–1346 : voyages, commerce et un monastère"
+      },
+      "title": {
+        "sv": "Aotearoa, omkring 1320–1350",
+        "en": "Aotearoa, around 1320–1350",
+        "de": "Aotearoa, um 1320–1350",
+        "es": "Aotearoa, hacia 1320–1350",
+        "fr": "Aotearoa, vers 1320–1350"
+      },
+      "text": {
+        "sv": "Polynesier från östra Polynesien seglar till Aotearoa, i dag Nya Zeeland, och blir de första människorna där. De odlar växter som de har med sig, till exempel sötpotatis och taro. Ur deras kultur växer det som i dag kallas maorisk kultur. Exakt när de kom är forskarna inte helt överens om.",
+        "en": "Polynesians from eastern Polynesia sail to Aotearoa, today New Zealand, and become the first people there. They grow plants they have brought with them, for example sweet potato and taro. From their culture grows what is today called Māori culture. Researchers do not fully agree on exactly when they arrived.",
+        "de": "Polynesier aus Ostpolynesien segeln nach Aotearoa, dem heutigen Neuseeland, und werden die ersten Menschen dort. Sie bauen Pflanzen an, die sie mitgebracht haben, zum Beispiel Süßkartoffel und Taro. Aus ihrer Kultur entsteht, was heute Māori-Kultur heißt. Wann genau sie ankamen, darüber ist sich die Forschung nicht ganz einig.",
+        "es": "Polinesios del este de la Polinesia navegan hasta Aotearoa, hoy Nueva Zelanda, y se convierten en sus primeros habitantes. Cultivan plantas que han traído consigo, por ejemplo boniato y taro. De su cultura surge lo que hoy se llama cultura maorí. Los investigadores no se ponen del todo de acuerdo sobre cuándo llegaron exactamente.",
+        "fr": "Des Polynésiens de Polynésie orientale naviguent jusqu’à Aotearoa, l’actuelle Nouvelle-Zélande, et en deviennent les premiers habitants. Ils cultivent des plantes qu’ils ont apportées, par exemple la patate douce et le taro. De leur culture naît ce qu’on appelle aujourd’hui la culture maorie. Les chercheurs ne sont pas tout à fait d’accord sur la date exacte de leur arrivée."
+      },
+      "question": {
+        "sv": "Det finns inga skrivna källor om när polynesierna kom. Hur kan forskarna ändå räkna ut det?",
+        "en": "There are no written sources about when the Polynesians arrived. How can researchers still work it out?",
+        "de": "Es gibt keine schriftlichen Quellen darüber, wann die Polynesier ankamen. Wie können Forschende es trotzdem herausfinden?",
+        "es": "No hay fuentes escritas sobre cuándo llegaron los polinesios. ¿Cómo pueden los investigadores averiguarlo de todos modos?",
+        "fr": "Il n’existe aucune source écrite sur la date d’arrivée des Polynésiens. Comment les chercheurs peuvent-ils quand même la déterminer ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Ett lager vulkanaska från ett utbrott omkring 1314 är det äldsta säkra spåret: inga spår av människor under askan kan dateras säkert. DNA hos maorier pekar på åren 1250–1300. Släkttavlor som har berättats muntligt pekar på omkring 1350. Källorna skiljer sig alltså, men de flesta forskare tror att de flesta kom under årtiondena efter 1314.",
+          "en": "A layer of volcanic ash from an eruption around 1314 is the oldest certain clue: no traces of people below the ash can be dated with confidence. DNA among Māori points to 1250–1300. Family histories passed down orally point to around 1350. So the sources differ, but most researchers think that most settlers came in the decades after 1314.",
+          "de": "Eine Schicht Vulkanasche von einem Ausbruch um 1314 ist der älteste sichere Hinweis: Keine Spuren von Menschen unter der Asche lassen sich sicher datieren. Die DNA von Māori weist auf die Jahre 1250–1300. Mündlich überlieferte Stammbäume weisen auf etwa 1350. Die Quellen weichen also voneinander ab, aber die meisten Forschenden glauben, dass die meisten in den Jahrzehnten nach 1314 kamen.",
+          "es": "Una capa de ceniza volcánica de una erupción de hacia 1314 es la pista segura más antigua: ninguna huella humana bajo la ceniza puede fecharse con seguridad. El ADN de los maoríes apunta a 1250–1300. Las genealogías transmitidas oralmente apuntan a hacia 1350. Así que las fuentes difieren, pero la mayoría de los investigadores cree que la mayoría llegó en las décadas posteriores a 1314.",
+          "fr": "Une couche de cendre volcanique d’une éruption vers 1314 est l’indice sûr le plus ancien : aucune trace humaine sous la cendre ne peut être datée avec certitude. L’ADN des Maoris indique 1250–1300. Les généalogies transmises oralement indiquent vers 1350. Les sources divergent donc, mais la plupart des chercheurs pensent que la plupart des colons sont arrivés dans les décennies qui ont suivi 1314."
+        },
+        "sources": [
+          "wp-history-of-new-zealand"
+        ]
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "polynesier-nar-aotearoa",
+      "sources": [
+        "wp-history-of-new-zealand"
+      ]
+    },
+    {
+      "id": "kilwa",
+      "at": 1331,
+      "camera": {
+        "lat": -8.96,
+        "lon": 39.51,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kilwa, 1331",
+        "en": "Kilwa, 1331",
+        "de": "Kilwa, 1331",
+        "es": "Kilwa, 1331",
+        "fr": "Kilwa, 1331"
+      },
+      "text": {
+        "sv": "På 1300-talet är Kilwa den mäktigaste staden på Swahilikusten i Östafrika. Härifrån går guld, järn och elfenben ut på Indiska oceanen, och pärlor, tyger, porslin och kryddor kommer från Asien. Resenären Ibn Battuta besöker staden 1331 och kallar den en av världens vackraste.",
+        "en": "In the 1300s Kilwa is the most powerful city on the Swahili Coast in East Africa. From here gold, iron and ivory go out across the Indian Ocean, and beads, cloth, porcelain and spices come from Asia. The traveller Ibn Battuta visits the city in 1331 and calls it one of the most beautiful in the world.",
+        "de": "Im 14. Jahrhundert ist Kilwa die mächtigste Stadt an der Swahiliküste in Ostafrika. Von hier gehen Gold, Eisen und Elfenbein über den Indischen Ozean, und Perlen, Stoffe, Porzellan und Gewürze kommen aus Asien. Der Reisende Ibn Battuta besucht die Stadt 1331 und nennt sie eine der schönsten der Welt.",
+        "es": "En el siglo XIV, Kilwa es la ciudad más poderosa de la costa suajili, en África oriental. Desde aquí salen oro, hierro y marfil por el océano Índico, y llegan de Asia cuentas, telas, porcelana y especias. El viajero Ibn Battuta visita la ciudad en 1331 y la llama una de las más bellas del mundo.",
+        "fr": "Au XIVe siècle, Kilwa est la ville la plus puissante de la côte swahilie, en Afrique de l’Est. D’ici partent l’or, le fer et l’ivoire à travers l’océan Indien, et des perles, des tissus, de la porcelaine et des épices arrivent d’Asie. Le voyageur Ibn Battuta visite la ville en 1331 et la dit l’une des plus belles du monde."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "kilwa-pa-sin-hojd",
+      "sources": [
+        "wp-kilwa-kisiwani"
+      ]
+    },
+    {
+      "id": "vadstena",
+      "at": 1346,
+      "camera": {
+        "lat": 58.45,
+        "lon": 14.89,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Vadstena, 1346",
+        "en": "Vadstena, 1346",
+        "de": "Vadstena, 1346",
+        "es": "Vadstena, 1346",
+        "fr": "Vadstena, 1346"
+      },
+      "text": {
+        "sv": "Kung Magnus Eriksson och drottning Blanka testamenterar kungsgården i Vadstena till ett kloster för den orden som Birgitta planerar. Klostret, med både nunnor och munkar, invigs 1384. Där skrevs böcker, och biblioteket var troligen det största i Norden under senmedeltiden.",
+        "en": "King Magnus Eriksson and Queen Blanka leave the royal estate in Vadstena in their will to a monastery for the order that Birgitta is planning. The monastery, with both nuns and monks, is consecrated in 1384. Books were written there, and its library was probably the largest in Scandinavia in the late Middle Ages.",
+        "de": "König Magnus Eriksson und Königin Blanka vermachen den Königshof in Vadstena einem Kloster für den Orden, den Birgitta plant. Das Kloster mit Nonnen und Mönchen wird 1384 geweiht. Dort wurden Bücher geschrieben, und die Bibliothek war im Spätmittelalter wahrscheinlich die größte in Skandinavien.",
+        "es": "El rey Magnus Eriksson y la reina Blanca dejan en su testamento la finca real de Vadstena a un monasterio para la orden que planea Brígida. El monasterio, con monjas y monjes, se consagra en 1384. Allí se escribían libros, y su biblioteca fue probablemente la más grande de Escandinavia a finales de la Edad Media.",
+        "fr": "Le roi Magnus Eriksson et la reine Blanche lèguent par testament le domaine royal de Vadstena à un monastère pour l’ordre que Brigitte prépare. Le monastère, avec des religieuses et des moines, est consacré en 1384. On y écrivait des livres, et sa bibliothèque était sans doute la plus grande de Scandinavie à la fin du Moyen Âge."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "vadstena-kloster",
+      "sources": [
+        "wp-sv-vadstena-kloster"
+      ]
+    },
+    {
+      "id": "bergen",
+      "at": 1350,
+      "camera": {
+        "lat": 60.4,
+        "lon": 5.32,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1350–1397: Hansan, en bok och en union",
+        "en": "1350–1397: the Hanseatic League, a book and a union",
+        "de": "1350–1397: die Hanse, ein Buch und eine Union",
+        "es": "1350–1397: la Hansa, un libro y una unión",
+        "fr": "1350–1397 : la Hanse, un livre et une union"
+      },
+      "title": {
+        "sv": "Bergen, omkring 1350",
+        "en": "Bergen, around 1350",
+        "de": "Bergen, um 1350",
+        "es": "Bergen, hacia 1350",
+        "fr": "Bergen, vers 1350"
+      },
+      "text": {
+        "sv": "Hansan, ett förbund av tyska köpmän och handelsstäder, öppnar ett kontor på Bryggen i Bergen i Norge. I lagerhusen ligger mest torkad fisk från norra Norge och spannmål från Europa. Kontoret finns kvar till 1754, och husen på Bryggen är i dag ett världsarv.",
+        "en": "The Hanseatic League, a league of German merchants and trading towns, opens an office at Bryggen in Bergen in Norway. The warehouses mostly hold dried fish from northern Norway and grain from Europe. The office stays until 1754, and the buildings at Bryggen are today a World Heritage Site.",
+        "de": "Die Hanse, ein Bund deutscher Kaufleute und Handelsstädte, eröffnet ein Kontor auf Bryggen in Bergen in Norwegen. In den Lagerhäusern liegen vor allem getrockneter Fisch aus Nordnorwegen und Getreide aus Europa. Das Kontor besteht bis 1754, und die Häuser auf Bryggen sind heute ein Welterbe.",
+        "es": "La Hansa, una liga de comerciantes y ciudades comerciales alemanas, abre una oficina en Bryggen, en Bergen (Noruega). En los almacenes hay sobre todo pescado seco del norte de Noruega y cereal de Europa. La oficina sigue allí hasta 1754, y las casas de Bryggen son hoy Patrimonio de la Humanidad.",
+        "fr": "La Hanse, une ligue de marchands et de villes marchandes allemandes, ouvre un comptoir à Bryggen, à Bergen, en Norvège. Les entrepôts contiennent surtout du poisson séché du nord de la Norvège et des céréales d’Europe. Le comptoir reste jusqu’en 1754, et les maisons de Bryggen sont aujourd’hui inscrites au patrimoine mondial."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "hansan-pa-bryggen",
+      "sources": [
+        "wp-bryggen",
+        "snl-bryggen-i-bergen"
+      ]
+    },
+    {
+      "id": "cheongju",
+      "at": 1377,
+      "camera": {
+        "lat": 36.64,
+        "lon": 127.47,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Cheongju, juli 1377",
+        "en": "Cheongju, July 1377",
+        "de": "Cheongju, Juli 1377",
+        "es": "Cheongju, julio de 1377",
+        "fr": "Cheongju, juillet 1377"
+      },
+      "text": {
+        "sv": "I ett tempel i Korea trycks den buddhistiska boken Jikji med lösa metalltyper. Det är den äldsta bevarade bok som har tryckts så. Den kom till 78 år före Gutenbergs bibel i Europa.",
+        "en": "In a temple in Korea, the Buddhist book Jikji is printed with movable metal type. It is the oldest surviving book printed this way. It was made 78 years before Gutenberg’s Bible in Europe.",
+        "de": "In einem Tempel in Korea wird das buddhistische Buch Jikji mit beweglichen Metalllettern gedruckt. Es ist das älteste erhaltene Buch, das so gedruckt wurde. Es entstand 78 Jahre vor Gutenbergs Bibel in Europa.",
+        "es": "En un templo de Corea se imprime el libro budista Jikji con tipos móviles de metal. Es el libro más antiguo conservado impreso de esta manera. Se hizo 78 años antes de la Biblia de Gutenberg en Europa.",
+        "fr": "Dans un temple de Corée, le livre bouddhique Jikji est imprimé avec des caractères mobiles en métal. C’est le plus ancien livre conservé imprimé de cette façon. Il a été fait 78 ans avant la Bible de Gutenberg en Europe."
+      },
+      "question": {
+        "sv": "Den enda bevarade delen av Jikji finns i dag i Paris. Hur kan en bok från Korea ha hamnat där?",
+        "en": "The only surviving part of Jikji is today in Paris. How might a book from Korea have ended up there?",
+        "de": "Der einzige erhaltene Teil von Jikji liegt heute in Paris. Wie kann ein Buch aus Korea dorthin gekommen sein?",
+        "es": "La única parte conservada del Jikji está hoy en París. ¿Cómo pudo un libro de Corea llegar hasta allí?",
+        "fr": "La seule partie conservée du Jikji se trouve aujourd’hui à Paris. Comment un livre de Corée a-t-il pu arriver là ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "En fransk diplomat, Victor Collin de Plancy, köpte boken i Seoul i slutet av 1800-talet och tog den till Frankrike. År 1911 köptes den på en auktion av en boksamlare, som i sitt testamente gav den till Frankrikes nationalbibliotek. Bara den andra av bokens två delar finns kvar.",
+          "en": "A French diplomat, Victor Collin de Plancy, bought the book in Seoul at the end of the 1800s and took it to France. In 1911 it was bought at an auction by a book collector, who left it to the National Library of France in his will. Only the second of the book’s two volumes survives.",
+          "de": "Ein französischer Diplomat, Victor Collin de Plancy, kaufte das Buch Ende des 19. Jahrhunderts in Seoul und brachte es nach Frankreich. 1911 wurde es auf einer Auktion von einem Buchsammler gekauft, der es in seinem Testament der Französischen Nationalbibliothek vermachte. Nur der zweite der beiden Bände ist erhalten.",
+          "es": "Un diplomático francés, Victor Collin de Plancy, compró el libro en Seúl a finales del siglo XIX y lo llevó a Francia. En 1911 lo compró en una subasta un coleccionista de libros, que en su testamento lo dejó a la Biblioteca Nacional de Francia. Solo se conserva el segundo de los dos volúmenes del libro.",
+          "fr": "Un diplomate français, Victor Collin de Plancy, a acheté le livre à Séoul à la fin du XIXe siècle et l’a rapporté en France. En 1911, il a été acheté aux enchères par un collectionneur de livres, qui l’a légué par testament à la Bibliothèque nationale de France. Seul le second des deux volumes du livre est conservé."
+        },
+        "sources": [
+          "wp-jikji"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "jikji",
+      "sources": [
+        "wp-jikji"
+      ]
+    },
+    {
+      "id": "kalmar",
+      "at": 1397,
+      "camera": {
+        "lat": 56.66,
+        "lon": 16.36,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kalmar, 17 juni 1397",
+        "en": "Kalmar, 17 June 1397",
+        "de": "Kalmar, 17. Juni 1397",
+        "es": "Kalmar, 17 de junio de 1397",
+        "fr": "Kalmar, 17 juin 1397"
+      },
+      "text": {
+        "sv": "I Kalmar kröns Erik av Pommern till kung över Danmark, Norge och Sverige. Unionen var drottning Margaretas verk. Länderna fick samma kung men behöll sina egna lagar. Sverige lämnade unionen för gott 1523, när Gustav Vasa valdes till kung.",
+        "en": "In Kalmar, Eric of Pomerania is crowned king of Denmark, Norway and Sweden. The union was the work of Queen Margaret. The countries got the same king but kept their own laws. Sweden left the union for good in 1523, when Gustav Vasa was elected king.",
+        "de": "In Kalmar wird Erich von Pommern zum König von Dänemark, Norwegen und Schweden gekrönt. Die Union war das Werk von Königin Margarete. Die Länder bekamen denselben König, behielten aber ihre eigenen Gesetze. Schweden verließ die Union endgültig 1523, als Gustav Vasa zum König gewählt wurde.",
+        "es": "En Kalmar, Erico de Pomerania es coronado rey de Dinamarca, Noruega y Suecia. La unión fue obra de la reina Margarita. Los países tuvieron el mismo rey, pero conservaron sus propias leyes. Suecia dejó la unión definitivamente en 1523, cuando Gustavo Vasa fue elegido rey.",
+        "fr": "À Kalmar, Éric de Poméranie est couronné roi du Danemark, de la Norvège et de la Suède. L’union était l’œuvre de la reine Marguerite. Les pays eurent le même roi, mais gardèrent leurs propres lois. La Suède quitta définitivement l’union en 1523, quand Gustave Vasa fut élu roi."
+      },
+      "question": {
+        "sv": "Varför ville man att Danmark, Norge och Sverige skulle ha samma kung?",
+        "en": "Why did people want Denmark, Norway and Sweden to have the same king?",
+        "de": "Warum wollte man, dass Dänemark, Norwegen und Schweden denselben König haben?",
+        "es": "¿Por qué se quería que Dinamarca, Noruega y Suecia tuvieran el mismo rey?",
+        "fr": "Pourquoi voulait-on que le Danemark, la Norvège et la Suède aient le même roi ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Enligt källan var unionen till stor del adelns verk. De ville minska Hansans inflytande och stoppa tyskarnas utbredning i Östersjön. Men kungen ville ha ett starkt, samlat rike, och adeln i Sverige och Danmark ville inte det. Därför blev det strider, och unionen blev aldrig helt samlad.",
+          "en": "According to the source, the union was largely the work of the nobility. They wanted to reduce the influence of the Hanseatic League and stop German expansion into the Baltic. But the king wanted a strong, united realm, and the nobility in Sweden and Denmark did not. That led to conflicts, and the union never became fully united.",
+          "de": "Laut der Quelle war die Union zum großen Teil das Werk des Adels. Er wollte den Einfluss der Hanse verringern und die Ausbreitung der Deutschen in der Ostsee stoppen. Aber der König wollte ein starkes, geeintes Reich, und der Adel in Schweden und Dänemark wollte das nicht. Deshalb kam es zu Streit, und die Union wurde nie ganz geeint.",
+          "es": "Según la fuente, la unión fue en gran parte obra de la nobleza. Quería reducir la influencia de la Hansa y frenar la expansión alemana en el Báltico. Pero el rey quería un reino fuerte y unido, y la nobleza de Suecia y Dinamarca no. Por eso hubo conflictos, y la unión nunca llegó a estar del todo unida.",
+          "fr": "Selon la source, l’union était en grande partie l’œuvre de la noblesse. Elle voulait réduire l’influence de la Hanse et arrêter l’expansion allemande en Baltique. Mais le roi voulait un royaume fort et uni, et la noblesse de Suède et du Danemark n’en voulait pas. Il y eut donc des conflits, et l’union ne fut jamais complètement unie."
+        },
+        "sources": [
+          "wp-kalmar-union"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "kalmarunionen-bildas",
+      "sources": [
+        "wp-kalmar-union"
+      ]
+    }
+  ]
+}

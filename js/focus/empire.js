@@ -48,7 +48,7 @@ export function entry(app) {
     facts: { has: f => !!group(f.id)?.file || isCapitalPointGroup(group(f.id)), show: f => app.showEmpireFacts(f.id) },
     menu: () => [
       { title: 'Riken', note: ui('focus.note.empires'), items: data.empireGroups.filter(g => !g.vanished).map(g =>
-        ({ key: `empire:${g.id}`, label: t(g.name), terms: empireTerms(g), sub: isCapitalPointGroup(g) ? statePoint(g) : [areaKindWord(g.areaKind), mapData(g)].filter(Boolean).join(' · '), color: g.color, symbol: g.areaKind ? null : symbolUrl(g), from: g.from, to: g.to })) }, // typordet för ett område som inte är en stat (#1300)
+        ({ key: `empire:${g.id}`, label: t(g.name), terms: empireTerms(g), sub: isCapitalPointGroup(g) ? statePoint(g) : [areaKindWord(g.areaKind), mapData(g)].filter(Boolean).join(' · '), color: g.color, rhombus: isCapitalPointGroup(g), symbol: g.areaKind ? null : symbolUrl(g), from: g.from, to: g.to })) }, // rhombus: en stat utan känd gräns har en romb som tecken, som på kartan (#2982); typordet för ett område som inte är en stat (#1300)
       // Försvunna länder (#72): listas alla, i tidsordning, med när de bildades och upplöstes och vad de blev
       { title: 'Försvunna länder', all: true, note: ui('focus.note.vanished'), items: data.empireGroups.filter(g => g.vanished).map(g => {
         const [from, to] = empireSpan(g);

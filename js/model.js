@@ -5,7 +5,7 @@
 // Gränssnittets texter hämtas med ui('nyckel') ur data/ui/<språk>.json.
 import { LANG, ui, hasUi } from './i18n.js';
 import { HUMAN_SCALE, HISTORY_FIRST } from './time-scale.js';
-import { linkIncludeEvents } from './place-geo.js';
+import { linkIncludeEvents, hasBoundary } from './place-geo.js';
 import { splitGlobal } from './global-events.js';
 export { LANG, ui };
 const FALLBACK = ['en', 'sv'];
@@ -48,6 +48,20 @@ for (const c of CATEGORIES) {
 }
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
+// Grafisk symbol när en händelse saknar bild (#237, #3654): händelsens egen ikon, annars kategorins.
+// Varje kategori har en egen symbol, och ingen symbol delas av två kategorier (#4362, docs/beslut/2026-12-22-kategorisymboler-4362.md; prov i tests/kategoriforklaring.test.mjs).
+// Symbolen är en andra kodning bredvid färgen och formen (CAT_SHAPE); namnet är fortfarande det som bär betydelsen.
+export const CAT_ICON = {
+  natur: 'leaf', manniskan: 'footprint', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', krig: 'swords',
+  kultur: 'columns', sport: 'trophy', ekonomi: 'scales', halsa: 'heart-pulse', klimat: 'mountain-city', katastrofer: 'flame', rymden: 'rocket',
+};
+
+// Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
+// i kategorins färg. Fem kategorier ersätter pricken med en form, så att alla par som annars blandas ihop vid simulerad
+// färgblindhet (religion/vetenskap, civilisationer/sport, upptäcktsresor/kultur, religion/klimat, sport/ekonomi,
+// vetenskap/klimat, civilisationer/ekonomi) har minst en form som skiljer. Övriga kategorier behåller pricken.
+export const CAT_SHAPE = { religion: 'triangle', vetenskap: 'square', civilisationer: 'diamond', sport: 'triangle-down', upptackter: 'plus' };
+
 // Granskningsstatus (källpolicy). Bara kontrollerade uppgifter visas som standard.
 // Nivån säger hur väl källorna är kontrollerade; ingen människogranskning (#252).
 // Texterna står i data/ui/<språk>.json (review.<status>), label är texten på valt språk.
@@ -78,6 +92,18 @@ export const OVERVIEW_TAG = 'oversikt';
  * Ligger i model.js och inte i layers/events.js, som drar in three.js och därför inte går att läsa i node-testerna.
  */
 export const eventTags = e => [...(Array.isArray(e?.tags) ? e.tags : []), ...(e?.significance === 1 ? [OVERVIEW_TAG] : [])];
+
+// Lokal nivå (#4315, beslut 2026-12-22): landskapshändelser med reach "local" väger lägre i världsvyerna.
+export const isLocal = e => e?.reach === 'local';
+/** Vikt i världsvyerna, lägst först: top 0, major 1, vanlig 2, lokal med major 3, lokal 4. */
+export const worldTier = e => (e.top ? 0 : isLocal(e) ? (e.major ? 3 : 4) : e.major ? 1 : 2);
+/** Sorteringsnyckel som bara flyttar ner lokala händelser: 0 för alla andra, så att deras inbördes ordning är orörd. */
+export const localDemotion = e => (isLocal(e) && !e.top ? worldTier(e) : 0);
+/** Listan med de lokala händelserna sist (stabil sortering, #4437). exempt(item): väger som vanligt. Utan något att flytta ges samma lista tillbaka. */
+export function localLast(items, eventOf, exempt = () => false) {
+  const demotion = it => (exempt(it) ? 0 : localDemotion(eventOf(it)));
+  return items.some(demotion) ? items.slice().sort((a, b) => demotion(a) - demotion(b)) : items;
+}
 
 export const isVisibleReview = r => settings.showDrafts || r === 'source-checked' || r === 'two-sources';
 /** Personer (#161, #2644, beslut 2026-12-01 punkt 8 och 10): kind "person" syns bara i temat Personer (och när de väljs eller söks fram), inte bland vanliga händelser. */
@@ -222,10 +248,39 @@ export function formatYear(y) {
  * (time.millionYears.one och .other) och decimaltecknet ur Intl. `years` är antalet år, inte ett astronomiskt år.
  */
 export function formatYearCount(years) {
-  const m = years / 1e6;
-  const n = new Intl.NumberFormat(NUM_LOCALE, { maximumFractionDigits: 1 }).format(m);
-  const form = new Intl.PluralRules(NUM_LOCALE).select(Number(m.toFixed(1))) === 'one' ? 'one' : 'other';
-  return ui(`time.millionYears.${form}`).replace('{n}', n);
+  return millionYears(years / 1e6, 1);
+}
+
+// "N miljoner år" med högst `digits` decimaler; singular och plural väljs på det avrundade talet. `key` är språkfilens nyckel utan
+// .one/.other (delas av formatYearCount, time.millionYears, och formatMa, time.ma.ago, som har hela frasen för att ordföljden och böjningen följer språket).
+function millionYears(m, digits, key = 'time.millionYears') {
+  const n = new Intl.NumberFormat(NUM_LOCALE, { maximumFractionDigits: digits }).format(m);
+  const form = new Intl.PluralRules(NUM_LOCALE).select(Number(m.toFixed(digits))) === 'one' ? 'one' : 'other';
+  return ui(`${key}.${form}`).replace('{n}', n);
+}
+
+/**
+ * En tid i jordens läge (#3778): miljoner år före nutid som text, "cirka 66 miljoner år sedan", "cirka 251,9 miljoner år sedan",
+ * "cirka 12 000 år sedan" och "i dag". Avrundningen följer hur bred osäkerheten är: `margin` (± i miljoner år, som i data/geologi.json)
+ * på 5 eller mer ger jämna tiotal, på 0,5 eller mer hela miljoner, annars en decimal (aldrig fler, så att ingen falsk exakthet
+ * visas); utan margin visas tal från 100 som hela miljoner och mindre tal med en decimal om talet inte är helt. Under en miljon år
+ * visas hela år avrundade till två gällande siffror. Hela frasen ligger i språkfilen (time.ma.ago.one och .other, time.ma.yearsAgo och time.ma.today),
+ * så att ordföljd och böjning följer språket (tyskans "vor etwa 66 Millionen Jahren"). Ett värde som inte är ett tal ger tom text.
+ */
+export function formatMa(ma, margin = 0) {
+  if (typeof ma !== 'number' || !Number.isFinite(ma) || ma < 0) return '';
+  if (ma === 0) return ui('time.ma.today');
+  if (ma < 1) {
+    const years = ma * 1e6;
+    const unit = 10 ** Math.max(0, Math.floor(Math.log10(years)) - 1);
+    return ui('time.ma.yearsAgo').replace('{n}', groupDigits(Math.max(unit, Math.round(years / unit) * unit)));
+  }
+  const m = Number.isFinite(margin) && margin > 0 ? margin : 0;
+  let value = ma, digits = 1;
+  if (m >= 5) { value = Math.round(ma / 10) * 10; digits = 0; }
+  else if (m >= 0.5 || (m === 0 && ma >= 100)) { value = Math.round(ma); digits = 0; }
+  else value = Math.round(ma * 10) / 10;
+  return millionYears(value, digits, 'time.ma.ago');
 }
 
 /**
@@ -386,10 +441,18 @@ function isValidDate(y, m, d) {
 export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
   const value = String(text ?? '').trim();
   if (!value) return { type: 'invalid', year: null, date: null, error: ui('time.error.input') };
-  // Årshoppets era väljs uttryckligen, aldrig med ett inledande minustecken (#1075).
-  if (/[-−–]/.test(value) && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return { type: 'invalid', year: null, date: null, error: ui('jump.error.negative') };
-  // Besökarens 0 är modellens astronomiska år 0, alltså 1 f.Kr. i visningen.
-  if (/^0{1,4}$/.test(value)) return { type: 'year', year: 0, date: null };
+  // Ett inledande minustecken (#4265, ändrar #1075) betyder f.Kr., som besökaren menar: −2500 är 2500 f.Kr. (astronomiskt 1 − 2500 = −2499),
+  // inte astronomiska −2500 (2501 f.Kr.). Minus gäller före eraknapparna. `read` säger att året tolkades, så att rutan kan visa tolkningen.
+  // Minus tillsammans med f.Kr./e.Kr. i texten ("-500 f.Kr.", "AD -500") är tvetydigt och avvisas.
+  if (/[-−–]/.test(value) && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const minus = /^[-−–]\s*(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{1,9})$/.exec(value);
+    if (!minus) return { type: 'invalid', year: null, date: null, error: ui(parseYear(value) != null ? 'jump.error.minusEra' : 'time.error.input') };
+    const n = Number(minus[1].replace(/[ \u00a0\u202f]/g, ''));
+    // −0 finns inte som år: samma som 0, alltså 1 f.Kr.
+    return n === 0 ? { type: 'year', year: 0, date: null, read: 'zero' } : { type: 'year', year: 1 - n, date: null, read: 'minus' };
+  }
+  // Besökarens 0 är modellens astronomiska år 0, alltså 1 f.Kr. i visningen (#1075); det finns inget år 0, och rutan säger det.
+  if (/^0{1,4}$/.test(value)) return { type: 'year', year: 0, date: null, read: 'zero' };
   // Stora år (#1085): sex och åtta siffror utan något annat är datum (860426, 19860426). Ett stort år skrivs med
   // mellanrum ("300 000") eller med tideräkning ("300000 f.Kr."); fem, sju och nio siffror läses som år av parseYear.
 
@@ -445,6 +508,14 @@ export function formatDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   return m && isValidDate(Number(m[1]), Number(m[2]), Number(m[3]))
     ? formatCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]), m[1]) : (iso || '');
+}
+
+/**
+ * Ersätter datum på formen ÅÅÅÅ-MM-DD inne i en text (till exempel kreditraden "AI-genererad med ChatGPT, 2026-10-29") med
+ * språkets datumform: "29 oktober 2026". Månadsnamnen kommer ur språkfilen via formatDate; ogiltiga datum lämnas som de är (#4343).
+ */
+export function localizeIsoDates(text) {
+  return String(text ?? '').replace(/(?<![\d-])\d{4}-\d{2}-\d{2}(?![\d-])/g, iso => formatDate(iso));
 }
 
 // EDTF:s årstidskoder (nivå 1): 21 vår, 22 sommar, 23 höst, 24 vinter. Texterna ligger i språkfilerna (time.season.*, #1473).
@@ -611,7 +682,7 @@ function mergeLanguages(docs, key, target) {
 let DATA = null; // det loadAll() returnerade; de senare laddningarna fyller i samma objekt
 
 export async function loadAll() {
-  const [events, funfacts, land, empires, styles, discovery, imageLayers] = await Promise.all([
+  const [events, funfacts, land, empires, styles, discovery, imageLayers, perspektiv] = await Promise.all([
     getJSON('data/genererat/handelser.json'),
     getJSON('data/funfacts.json'),
     getJSON('data/land.json'),
@@ -620,6 +691,8 @@ export async function loadAll() {
     // Upptäcktsvyn (#101): liten fil; saknas den fungerar sidan ändå, utan upptäcktsvyn
     getJSON('data/upptackt.json').catch(err => { console.warn('Upptäcktsvyn kunde inte laddas', err); return null; }),
     getJSON('data/bildlager.json').catch(err => { console.warn('Bildlagren kunde inte laddas', err); return { layers: [] }; }),
+    // "I perspektiv" (#128): liten fil; saknas den fungerar sidan ändå, utan jämförelserna
+    getJSON('data/perspektiv.json').catch(err => { console.warn('Jämförelserna kunde inte laddas', err); return { perspektiv: [] }; }),
   ]);
   const byId = Object.fromEntries(events.events.map(e => [e.id, e]));
   // Språkfilerna för händelserna och rikena (#675) läggs på innan något annat räknas ut
@@ -652,7 +725,7 @@ export async function loadAll() {
   // De finns i byId (faktarutan, sökningen, teman) och i globalEvents, som rutan Hela jorden visar (js/ui/global-box.js).
   const { local, global } = splitGlobal(events.events);
   DATA = {
-    events: local, globalEvents: global, byId, funfacts: funfacts.funfacts, land,
+    events: local, globalEvents: global, byId, funfacts: funfacts.funfacts, perspektiv: perspektiv.perspektiv ?? [], land,
     // Källregistret laddas vid första klick (loadSources); sources och srcById fylls i då, i samma objekt och lista
     sources: [], srcById: {},
     // Händelsernas långa fält (sammanfattning, källor, bild, berättelse) ligger per period (loadEventDetails)
@@ -660,7 +733,7 @@ export async function loadAll() {
     // Rikena ligger i en fil per rike (R1): indexet vid start, själva gränserna med loadEmpire(), faktarutorna med loadEmpireFacts()
     empireGroups: empires.groups, polities: empires.groups.flatMap(g => g.polities.map(p => ({ ...p, group: g.id }))),
     // Dagens gränser laddas när lagret slås på (loadBorders)
-    borders: null, styles, discovery, imageLayers,
+    borders: null, orbits: null, styles, discovery, imageLayers,
   };
   return DATA;
 }
@@ -698,19 +771,23 @@ export function loadPerioder() {
  * fil som saknas eller inte går att läsa ger en tom lista; sidan fungerar ändå.
  */
 /**
- * Platser (data/platser.json, #579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första
- * gången Fokusmenyn öppnas eller en plats i adressen börjar. Bara kontrollerade platser (inte draft) behålls; en
+ * Platser (#579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första gången Fokusmenyn öppnas
+ * eller en plats i adressen börjar. Sidan läser listan data/genererat/platser.json (#4255, beslut 2026-12-20), som
+ * tools/dela_platser.py skriver ur källfilen data/platser.json: utan gränsens geometri, men med platsens ruta och händelser
+ * uträknade (js/place-geo.js). Gränsen laddas per plats med loadBoundary. Bara kontrollerade platser (inte draft) behålls; en
  * fil som saknas eller inte går att läsa ger en tom lista.
  */
+/** Platslistan som sidan laddar (#4255); källfilen data/platser.json läses bara av verktygen och proven. */
+export const PLACES_LIST = 'data/genererat/platser.json';
 let placesPromise = null, placesList = [], placesStatus = 'idle';
 export const placesLoadStatus = () => placesStatus;
 export function loadPlaces({ retry = false } = {}) {
   if (retry && placesStatus === 'error') placesPromise = null;
   if (!placesPromise) {
     placesStatus = 'loading';
-    placesPromise = getJSON('data/platser.json').then(doc => {
-      if (!Array.isArray(doc?.places)) throw new Error('Ogiltig lista i data/platser.json');
-      return doc.places.filter(p => p && typeof p.id === 'string' && p.boundary?.geometry && isVisibleReview(p.review));
+    placesPromise = getJSON(PLACES_LIST).then(doc => {
+      if (!Array.isArray(doc?.places)) throw new Error(`Ogiltig lista i ${PLACES_LIST}`);
+      return doc.places.filter(p => p && typeof p.id === 'string' && hasBoundary(p) && isVisibleReview(p.review));
     }).then(linkIncludeEvents).then(list => { // #2333
       placesStatus = 'ready';
       placesList = list;
@@ -725,6 +802,41 @@ export function loadPlaces({ retry = false } = {}) {
 }
 /** Platserna som redan har laddats (tom lista före loadPlaces). Regionvyn öppnas från ett platskort, så då finns de (#1674). */
 export const loadedPlaces = () => placesList;
+
+/**
+ * Platsens gräns (data/platser/gransen/<id>.json, #4255): läggs på platsen som `boundary.geometry` första gången den behövs (platsen
+ * följs, ett turssteg visar den, regionvyn öppnas, konturerna syns inzoomat eller ett tryck på kartan prövas). En gång per plats.
+ * Samma felhantering som loadOrtnamn: en fil som saknas eller inte går att läsa ger null och en varning, och nästa gång försöker
+ * den igen. Ger platsen när gränsen finns, annars null. En plats som redan har sin gräns (källfilen, proven) ges direkt.
+ */
+const boundaryPromises = new Map();
+export function loadBoundary(place) {
+  if (!place) return Promise.resolve(null);
+  if (place.boundary?.geometry) return Promise.resolve(place);
+  const id = place.id;
+  if (!/^[a-z0-9-]+$/.test(String(id)) || !place.bbox) return Promise.resolve(null);
+  if (!boundaryPromises.has(id)) {
+    boundaryPromises.set(id, getJSON(`data/platser/gransen/${id}.json`).then(doc => (doc?.place === id && doc.geometry ? doc.geometry : null)).catch(err => {
+      console.warn('Platsens gräns kunde inte laddas', err);
+      boundaryPromises.delete(id); // ett tillfälligt nätfel: nästa gång försöker den igen
+      return null;
+    }));
+  }
+  return boundaryPromises.get(id).then(geometry => {
+    if (!geometry) return null;
+    if (!place.boundary?.geometry) place.boundary = { ...place.boundary, geometry };
+    return place;
+  });
+}
+/** Gränserna för flera platser; ger dem vars gräns finns. */
+export const loadBoundaries = places => Promise.all(places.map(loadBoundary)).then(list => list.filter(Boolean));
+/**
+ * Platsen och det som ritas med den (#4255): för ett landskap också syskonlandskapens gränser (`_siblings`, grannarnas linjer i platsens
+ * karta, #2698). Ger platsen när dess egen gräns finns, annars null; ett syskon som inte gick att ladda ritas bara inte.
+ */
+export function loadPlaceBoundary(place) {
+  return Promise.all([loadBoundary(place), ...(place?._siblings ?? []).map(loadBoundary)]).then(([own]) => own);
+}
 
 /**
  * Ortnamn för regionvyn (data/ortnamn/<plats>.json, #1643, #1642): orter, grannländer och hav runt en plats, skrivna av
@@ -752,6 +864,30 @@ export function loadThemes() {
     return [];
   });
   return themesPromise;
+}
+
+/**
+ * Människoarterna (data/arter.json, #3721) för temat Människoarter (#3722). Bara de som är kontrollerade (inte draft) behålls.
+ * Filen hämtas första gången temat eller menyn behöver den; ett fel ger en tom lista, så att temat bara inte visas.
+ */
+let speciesDocPromise = null;
+function loadSpeciesDoc() {
+  speciesDocPromise ??= getJSON('data/arter.json').catch(err => {
+    console.warn('Arterna kunde inte laddas', err);
+    return null;
+  });
+  return speciesDocPromise;
+}
+export function loadSpecies() {
+  return loadSpeciesDoc().then(doc => (Array.isArray(doc?.species) ? doc.species : [])
+    .filter(s => s && typeof s.id === 'string' && isVisibleReview(s.review)));
+}
+/** Nutida referensen för kroppskonturerna i artjämförelsen (#3725): medellängd för vuxna, med källa. Saknas den ritas inga konturer. */
+export function loadSpeciesReference() {
+  return loadSpeciesDoc().then(doc => {
+    const r = doc?.reference, h = r?.height;
+    return h && [h.women, h.men, h.drawn].every(v => Number.isFinite(v) && v > 0) ? r : null;
+  });
 }
 
 /**
@@ -857,6 +993,14 @@ export function loadSpread() {
   return spreadPromise;
 }
 
+/** Schematiska banor runt jorden (data/rymd-banor.json, #3742) och källregistret, när lagret slås på eller Om källorna öppnas. */
+let orbitsPromise = null;
+export function loadOrbits() {
+  orbitsPromise ??= Promise.all([getJSON('data/rymd-banor.json'), loadSources()]).then(([doc]) => (DATA.orbits = doc))
+    .catch(err => { orbitsPromise = null; throw err; });
+  return orbitsPromise;
+}
+
 /**
  * Rymden (data/rymd.json, #1527): platser på andra himlakroppar. Filen är liten och laddas efter starten, så att knappen
  * Visa på månen kan visas i faktarutan; själva månkartan (bilden) laddas först när månvyn öppnas. Saknas filen, eller
@@ -879,15 +1023,23 @@ export function loadMoments() {
   return momentsPromise;
 }
 
-/** Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. */
-export function spaceFor(eventId, body = 'moon') {
-  const item = DATA.space?.items?.find(x => x.eventId === eventId && x.body === body);
-  return item && (settings.showDrafts || item.review !== 'draft') ? item : null;
+/**
+ * Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. Utan body
+ * (Mars, #3738) är det händelsens första synliga post på vilken himlakropp som helst.
+ */
+export function spaceFor(eventId, body = null) {
+  const item = DATA.space?.items?.find(x => x.eventId === eventId && (!body || x.body === body) && (settings.showDrafts || x.review !== 'draft'));
+  return item ?? null;
 }
+/**
+ * Gränssnittsnyckeln för en himlakropp (#3738): månens nycklar har sina gamla namn (space.show), de andra kropparna samma namn med
+ * kroppens namn efter (space.showMars). Måste finnas på alla fem språken, som övrig gränssnittstext.
+ */
+export const spaceKey = (base, body) => (!body || body === 'moon' ? base : `${base}${body.charAt(0).toUpperCase()}${body.slice(1)}`);
 
 /** Allt som Om källorna räknar med: källregistret, alla händelsers källor och bilder, rikenas faktarutor och gränserna, och rymden (#1527). */
 export function loadForSources() {
-  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders(), loadSpace()]);
+  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders(), loadSpace(), loadOrbits()]);
 }
 
 /** Ett rikes gränser (data/empires/<grupp>.json), laddas första gången riket behövs.

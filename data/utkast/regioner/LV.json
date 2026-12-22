@@ -1,0 +1,942 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "LV",
+ "qid": "Q211",
+ "namn": {
+  "sv": "Lettland",
+  "en": "Latvia",
+  "de": "Lettland",
+  "es": "Letonia",
+  "fr": "Lettonie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 41,
+ "antalNaturalEarth": 119,
+ "antalParade": 30,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q97229842",
+   "iso": "LV-002",
+   "namn": "Aizkraukle Municipality"
+  },
+  {
+   "qid": "Q3393445",
+   "iso": "LV-007",
+   "namn": "Alūksne Municipality"
+  },
+  {
+   "qid": "Q97233421",
+   "iso": "LV-011",
+   "namn": "Ādaži Municipality"
+  },
+  {
+   "qid": "Q97230143",
+   "iso": "LV-015",
+   "namn": "Balvi Municipality"
+  },
+  {
+   "qid": "Q97230394",
+   "iso": "LV-022",
+   "namn": "Cēsis Municipality"
+  },
+  {
+   "qid": "Q97230466",
+   "iso": "LV-026",
+   "namn": "Dobele Municipality"
+  },
+  {
+   "qid": "Q209187",
+   "iso": "LV-033",
+   "namn": "Gulbene Municipality"
+  },
+  {
+   "qid": "Q97231093",
+   "iso": "LV-041",
+   "namn": "Jelgava Municipality"
+  },
+  {
+   "qid": "Q97231194",
+   "iso": "LV-042",
+   "namn": "Jēkabpils Municipality"
+  },
+  {
+   "qid": "Q97231555",
+   "iso": "LV-047",
+   "namn": "Krāslava Municipality"
+  },
+  {
+   "qid": "Q97231583",
+   "iso": "LV-050",
+   "namn": "Kuldīga Municipality"
+  },
+  {
+   "qid": "Q97233440",
+   "iso": "LV-052",
+   "namn": "Ķekava Municipality"
+  },
+  {
+   "qid": "Q97231916",
+   "iso": "LV-054",
+   "namn": "Limbaži Municipality"
+  },
+  {
+   "qid": "Q2277489",
+   "iso": "LV-056",
+   "namn": "Līvāni Municipality"
+  },
+  {
+   "qid": "Q97231943",
+   "iso": "LV-058",
+   "namn": "Ludza Municipality"
+  },
+  {
+   "qid": "Q97231990",
+   "iso": "LV-059",
+   "namn": "Madona Municipality"
+  },
+  {
+   "qid": "Q97232200",
+   "iso": "LV-062",
+   "namn": "Mārupe Municipality"
+  },
+  {
+   "qid": "Q97232220",
+   "iso": "LV-067",
+   "namn": "Ogre Municipality"
+  },
+  {
+   "qid": "Q2451375",
+   "iso": "LV-068",
+   "namn": "Olaine Municipality"
+  },
+  {
+   "qid": "Q97232413",
+   "iso": "LV-073",
+   "namn": "Preiļi Municipality"
+  },
+  {
+   "qid": "Q97232589",
+   "iso": "LV-077",
+   "namn": "Rēzekne Municipality"
+  },
+  {
+   "qid": "Q97232560",
+   "iso": "LV-080",
+   "namn": "Ropaži Municipality"
+  },
+  {
+   "qid": "Q2140753",
+   "iso": "LV-087",
+   "namn": "Salaspils Municipality"
+  },
+  {
+   "qid": "Q97232673",
+   "iso": "LV-088",
+   "namn": "Saldus Municipality"
+  },
+  {
+   "qid": "Q97232692",
+   "iso": "LV-089",
+   "namn": "Saulkrasti Municipality"
+  },
+  {
+   "qid": "Q97232700",
+   "iso": "LV-091",
+   "namn": "Sigulda Municipality"
+  },
+  {
+   "qid": "Q97232760",
+   "iso": "LV-094",
+   "namn": "Smiltene Municipality"
+  },
+  {
+   "qid": "Q97232890",
+   "iso": "LV-097",
+   "namn": "Talsi Municipality"
+  },
+  {
+   "qid": "Q97232977",
+   "iso": "LV-099",
+   "namn": "Tukums Municipality"
+  },
+  {
+   "qid": "Q1945263",
+   "iso": "LV-101",
+   "namn": "Valka Municipality"
+  },
+  {
+   "qid": "Q1345325",
+   "iso": "LV-106",
+   "namn": "Ventspils Municipality"
+  },
+  {
+   "qid": "Q97230083",
+   "iso": "LV-111",
+   "namn": "Augšdaugava Municipality"
+  },
+  {
+   "qid": "Q97230452",
+   "iso": "LV-112",
+   "namn": "South Kurzeme Municipality"
+  },
+  {
+   "qid": "Q97233086",
+   "iso": "LV-113",
+   "namn": "Valmiera Municipality"
+  },
+  {
+   "qid": "Q80021",
+   "iso": "LV-DGV",
+   "namn": "Daugavpils"
+  },
+  {
+   "qid": "Q179830",
+   "iso": "LV-JEL",
+   "namn": "Jelgava"
+  },
+  {
+   "qid": "Q178382",
+   "iso": "LV-JUR",
+   "namn": "Jūrmala"
+  },
+  {
+   "qid": "Q167668",
+   "iso": "LV-LPX",
+   "namn": "Liepāja"
+  },
+  {
+   "qid": "Q180379",
+   "iso": "LV-REZ",
+   "namn": "Rēzekne"
+  },
+  {
+   "qid": "Q1773",
+   "iso": "LV-RIX",
+   "namn": "Riga"
+  },
+  {
+   "qid": "Q104036",
+   "iso": "LV-VEN",
+   "namn": "Ventspils"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "LVA-5796",
+   "iso": "LV-084",
+   "namn": "Rujienas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5791",
+   "iso": "LV-060",
+   "namn": "Mazsalacas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5755",
+   "iso": "LV-005",
+   "namn": "Alojas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5792",
+   "iso": "LV-064",
+   "namn": "Nauksenu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5774",
+   "iso": "LV-085",
+   "namn": "Salacgrivas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5782",
+   "iso": "LV-009",
+   "namn": "Apes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1077",
+   "iso": "LV-101",
+   "namn": "Valkas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1076",
+   "iso": "LV-007",
+   "namn": "Aluksne",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5742",
+   "iso": "LV-108",
+   "namn": "Vilakas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5743",
+   "iso": "LV-014",
+   "namn": "Baltinavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5744",
+   "iso": "LV-044",
+   "namn": "Karsavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5745",
+   "iso": "LV-023",
+   "namn": "Ciblas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1065",
+   "iso": "LV-058",
+   "namn": "Ludzas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5746",
+   "iso": "LV-110",
+   "namn": "Zilupes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5724",
+   "iso": "LV-065",
+   "namn": "Neretas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5733",
+   "iso": "LV-107",
+   "namn": "Viesites",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5735",
+   "iso": "LV-105",
+   "namn": "Vecumnieku",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1068",
+   "iso": "LV-088",
+   "namn": "Saldus",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5718",
+   "iso": "LV-081",
+   "namn": "Rucavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5715",
+   "iso": "LV-074",
+   "namn": "Priekules",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5713",
+   "iso": "LV-100",
+   "namn": "Vainodes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5740",
+   "iso": "LV-010",
+   "namn": "Auces",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1079",
+   "iso": "LV-016",
+   "namn": "Bauska",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5739",
+   "iso": "LV-098",
+   "namn": "Tervetes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1084",
+   "iso": "LV-JEL",
+   "namn": "Jelgava",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5738",
+   "iso": "LV-083",
+   "namn": "Rundales",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5734",
+   "iso": "LV-004",
+   "namn": "Aknistes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5749",
+   "iso": "LV-036",
+   "namn": "Ilukstes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1081",
+   "iso": "LV-DGV",
+   "namn": "Daugavpils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5747",
+   "iso": "LV-024",
+   "namn": "Dagdas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1064",
+   "iso": "LV-047",
+   "namn": "Kraslavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5717",
+   "iso": "LV-066",
+   "namn": "Nicas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-4848",
+   "iso": "LV-LPX",
+   "namn": "Liepāja",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-5716",
+   "iso": "LV-032",
+   "namn": "Grobinas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5719",
+   "iso": "LV-071",
+   "namn": "Pavilostas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-934",
+   "iso": "LV-VEN",
+   "namn": "Ventspils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-4852",
+   "iso": "LV-VEN",
+   "namn": "Ventspils",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-5721",
+   "iso": "LV-027",
+   "namn": "Dundagas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5722",
+   "iso": "LV-079",
+   "namn": "Rojas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1091",
+   "iso": "LV-097",
+   "namn": "Talsi",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5723",
+   "iso": "LV-063",
+   "namn": "Mersraga",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5759",
+   "iso": "LV-029",
+   "namn": "Engures",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5764",
+   "iso": "LV-JUR",
+   "namn": "Jurmala",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-1094",
+   "iso": "LV-RIX",
+   "namn": "Riga",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-5758",
+   "iso": "LV-020",
+   "namn": "Carnikavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5776",
+   "iso": "LV-089",
+   "namn": "Saulkrastu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1086",
+   "iso": "LV-054",
+   "namn": "Limbaži",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5798",
+   "iso": "LV-094",
+   "namn": "Smiltenes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1063",
+   "iso": "LV-015",
+   "namn": "Balvu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5795",
+   "iso": "LV-096",
+   "namn": "Strencu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5783",
+   "iso": "LV-017",
+   "namn": "Beverinas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5784",
+   "iso": "LV-019",
+   "namn": "Burtnieku",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5788",
+   "iso": "LV-045",
+   "namn": "Kocenu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1066",
+   "iso": "LV-REZ",
+   "namn": "Rezeknes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5797",
+   "iso": "LV-104",
+   "namn": "Vecpiebalgas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5799",
+   "iso": "LV-076",
+   "namn": "Raunas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5794",
+   "iso": "LV-075",
+   "namn": "Priekulu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5793",
+   "iso": "LV-070",
+   "namn": "Pargaujas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5768",
+   "iso": "LV-048",
+   "namn": "Krimuldas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1083",
+   "iso": "LV-033",
+   "namn": "Gulbene",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5741",
+   "iso": "LV-082",
+   "namn": "Rugaju",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5787",
+   "iso": "LV-039",
+   "namn": "Jaunpiebalgas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5748",
+   "iso": "LV-001",
+   "namn": "Aglonas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5752",
+   "iso": "LV-078",
+   "namn": "Riebinu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5753",
+   "iso": "LV-109",
+   "namn": "Vilanu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5756",
+   "iso": "LV-012",
+   "namn": "Babites",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5760",
+   "iso": "LV-031",
+   "namn": "Garkalnes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5767",
+   "iso": "LV-052",
+   "namn": "Kekavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5771",
+   "iso": "LV-062",
+   "namn": "Marupes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5772",
+   "iso": "LV-068",
+   "namn": "Olaines",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5775",
+   "iso": "LV-087",
+   "namn": "Salaspils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5780",
+   "iso": "LV-095",
+   "namn": "Stopinu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5777",
+   "iso": "LV-090",
+   "namn": "Sejas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5770",
+   "iso": "LV-061",
+   "namn": "Malpils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5778",
+   "iso": "LV-091",
+   "namn": "Siguldas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1087",
+   "iso": "LV-059",
+   "namn": "Madona",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5790",
+   "iso": "LV-057",
+   "namn": "Lubanas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5800",
+   "iso": "LV-102",
+   "namn": "Varaklanu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5781",
+   "iso": "LV-008",
+   "namn": "Amatas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5786",
+   "iso": "LV-030",
+   "namn": "Erglu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5785",
+   "iso": "LV-021",
+   "namn": "Cesvaines",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1088",
+   "iso": "LV-067",
+   "namn": "Ogre",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5773",
+   "iso": "LV-080",
+   "namn": "Ropazu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5761",
+   "iso": "LV-035",
+   "namn": "Ikskiles",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5757",
+   "iso": "LV-013",
+   "namn": "Baldones",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5766",
+   "iso": "LV-051",
+   "namn": "Keguma",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5736",
+   "iso": "LV-034",
+   "namn": "Iecavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5728",
+   "iso": "LV-072",
+   "namn": "Plavinu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5729",
+   "iso": "LV-046",
+   "namn": "Kokneses",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5730",
+   "iso": "LV-002",
+   "namn": "Aizkraukles",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5731",
+   "iso": "LV-092",
+   "namn": "Skriveru",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5769",
+   "iso": "LV-053",
+   "namn": "Lielvardes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5732",
+   "iso": "LV-038",
+   "namn": "Jaunjelgavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1089",
+   "iso": "LV-073",
+   "namn": "Preilu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5750",
+   "iso": "LV-056",
+   "namn": "Livanu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5751",
+   "iso": "LV-103",
+   "namn": "Varkavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5725",
+   "iso": "LV-JKB",
+   "namn": "Jekabpils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5726",
+   "iso": "LV-049",
+   "namn": "Krustpils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5727",
+   "iso": "LV-086",
+   "namn": "Salas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5714",
+   "iso": "LV-003",
+   "namn": "Aizputes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5709",
+   "iso": "LV-050",
+   "namn": "Kuldigas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5710",
+   "iso": "LV-006",
+   "namn": "Alsungas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5712",
+   "iso": "LV-093",
+   "namn": "Skrundas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5765",
+   "iso": "LV-043",
+   "namn": "Kandavas",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1092",
+   "iso": "LV-099",
+   "namn": "Tukums",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1082",
+   "iso": "LV-026",
+   "namn": "Dobele",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5763",
+   "iso": "LV-040",
+   "namn": "Jaunpils",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5711",
+   "iso": "LV-018",
+   "namn": "Brocenu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5737",
+   "iso": "LV-069",
+   "namn": "Ozolnieku",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-4849",
+   "iso": "LV-JEL",
+   "namn": "Jelgava",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-4850",
+   "iso": "LV-DGV",
+   "namn": "Daugavpils",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-4851",
+   "iso": "LV-REZ",
+   "namn": "Rezekne",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-5720",
+   "iso": "LV-028",
+   "namn": "Durbes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5762",
+   "iso": "LV-037",
+   "namn": "Incukalna",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5754",
+   "iso": "LV-011",
+   "namn": "Ādaži",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1093",
+   "iso": "LV-VMR",
+   "namn": "Valmiera",
+   "typ": "Republican City"
+  },
+  {
+   "adm1": "LVA-1080",
+   "iso": "LV-022",
+   "namn": "Cesu",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-5789",
+   "iso": "LV-055",
+   "namn": "Ligatnes",
+   "typ": "Municipality"
+  },
+  {
+   "adm1": "LVA-1085",
+   "iso": "LV-JKB",
+   "namn": "Jekabpils",
+   "typ": "Republican City"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

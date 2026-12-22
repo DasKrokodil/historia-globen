@@ -12,6 +12,15 @@ export function themeStops(themeEvents = []) {
   return important.length ? important : evs;
 }
 
+/**
+ * Ett temas händelser som hållplatser (#3650, beslut 2026-12-14): varje händelse är en hållplats, i tidsordning, utan gräns och utan
+ * top/major. Spela hoppar mellan dem (som i en gles plats) och Spola tiden pausar vid var och en. Tomt tema: null.
+ */
+export function themeSequence(themeEvents = []) {
+  if (!themeEvents.length) return null;
+  return [...themeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+}
+
 /** Landskap med högst så här många händelser pausar vid alla (beslut 2026-11-27, #1847; alternativ A i #2453). */
 export const ALL_STOPS_MAX = 9;
 
@@ -30,6 +39,10 @@ export function sparsePlaceEvents(placeEvents = []) {
  * med högst tre krig bland pauserna (#2714).
  */
 export function placeStops(place, placeEvents = []) {
+  if (place?.localStops?.length) {
+    const ids = new Set(place.localStops);
+    return capWarStops(themeSequence(placeEvents.filter(e => ids.has(e.id))) ?? []);
+  }
   if (place?.type === 'landskap' && placeEvents.length <= ALL_STOPS_MAX) {
     return [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
   }

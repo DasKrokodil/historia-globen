@@ -3,9 +3,10 @@
 // mellan de platser som hör ihop. Det kan fällas ihop till en flik (#120).
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
-import { CAT, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
-import { funfactTiming } from '../samtidighet.js';
-import { ui } from '../i18n.js';
+import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
+import { funfactTiming, gapFigure, distanceFigure, rulerLayout, arcLit } from '../samtidighet.js';
+import { compare } from '../perspektiv.js';
+import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
 
 // Kortets slag (funfact, war, empire, vanished); rubriken står i ff.kind.<slag> i data/ui/ (#670)
@@ -39,12 +40,12 @@ export function empireStory(group, byId) {
     sources: m.sources ?? [], review: group.facts.review,
   }));
 }
-// Grafisk symbol när ett krigskort saknar bilder (#237): händelsens egen ikon, annars kategorins.
-const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
 // Panelens lägen i smal skärm (#239), från minst till störst
 const SHEET = ['closed', 'half', 'full'];
 const narrow = matchMedia('(max-width: 760px)');
-const HINT_KEY = 'hg-ff-drag-hint'; // "Dra upp för mer" har visats (#310)
+// Surfplatta (#4179, S-16): 761-1100 px, och iPad med pekskärm upp till 1194 px (iPad Pro 11 liggande, 1180 px för iPad Air). Där börjar kortet också hopfällt.
+const tabletStart = matchMedia('(min-width: 761px) and (max-width: 1100px), (pointer: coarse) and (min-width: 761px) and (max-width: 1194px)');
+const HINT_KEY = 'hg-ff-drag-hint'; // "Visa mer" vid handtaget har visats (#310, ny text #4215)
 const HINT_MS = 6000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -108,19 +109,27 @@ export class FunFacts {
     this.minimized = true; this.chosen = false;
     try { const saved = localStorage.getItem('hg-ff-min'); this.minimized = saved !== '0'; this.chosen = saved === '0' || saved === '1'; } catch { /* utan lagring */ }
     this.peekCount = this.root.querySelector('#ff-peek-count');
+    this.relation = this.root.querySelector('#ff-relation'); // relationen i tid på en egen rad under "Visste du?" (#4342)
     // Panelen i smal skärm (#239): ihopfällt kort (minimized) visas som stängd panel i stället för en flik.
     // autoClosed: stängd av att man drar i globen. Det sparas inte, och nästa nya kort öppnar panelen igen.
     this.sheet = 'half'; this.autoClosed = false;
     // På bred skärm delar faktarutan och kortet samma läsyta (#998). Detta är
     // tillfälligt och ska därför inte skriva över besökarens sparade val ovan.
     this.detailOpen = false;
-    // "Dra upp för mer" vid handtaget första gången panelen visas (#310). Utan lagring visas den varje gång.
+    // "Visa mer" vid handtaget första gången panelen visas (#310). Utan lagring visas den varje gång.
     this.hint = this.root.querySelector('#ff-drag-hint');
     this.hintDone = false; this.hintTimer = 0;
     try { this.hintDone = localStorage.getItem(HINT_KEY) === '1'; } catch { /* utan lagring */ }
     this._initSheet();
     narrow.addEventListener('change', () => this._show());
-    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this._show(); });
+    this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this.root.scrollTop = 0; this._show(); });
+    // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
+    this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
+    // Klippet vid hel rad (#4342) räknas om när fönstret ändras och när typsnitten har kommit (raderna flyttas då)
+    let fitFrame = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); });
+    document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
@@ -166,6 +175,7 @@ export class FunFacts {
 
   /** themeIds: händelserna i temat man följer (#398), eller null. Då visas bara kort vars händelser alla ingår i temat. */
   update(year, filters, themeIds = null) {
+    this.year = year;
     this._prepareSurprise();
     // Rikets berättelse hör till fokusläget och visas även när Samtidigt-lagret är av, först i kortet
     const story = this.story.filter(f => year >= f.show[0] && year <= f.show[1] && isVisibleReview(f.review));
@@ -175,14 +185,15 @@ export class FunFacts {
       f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))
       // Kort som jämför flera händelser (samtidighet) först, sedan det som började senast, så att det nya syns
       .sort((a, b) => (b.events.length > 1) - (a.events.length > 1) || b.show[0] - a.show[0]))];
-    const key = active.map(f => f.id).join('|');
+    this.year = year;
+    const key = active.map(f => f.id + (f.textLater && year > f.show[0] ? '+' : '')).join('|');
     const requestedIndex = this.requestedId ? active.findIndex(f => f.id === this.requestedId) : -1;
-    if (key === this.shownKey && requestedIndex < 0) return;
+    if (key === this.shownKey && requestedIndex < 0) { this._syncYear(); return; } // samma kort: bara årslinjen och bågarna följer året (#4222)
     // Rikets berättelse pausar uppspelningen själv (main.js), med egen orsak och eget val i Lager
     const fresh = active.some(f => f.kind !== 'empire' && !this.active.includes(f));
     this.shownKey = key; this.active = active; this.index = requestedIndex >= 0 ? requestedIndex : 0;
     this.requestedId = null;
-    if (fresh && this.autoClosed) { this.autoClosed = false; this.sheet = 'half'; }
+    if (fresh && this.autoClosed === true) { this.autoClosed = false; this.sheet = 'half'; } // 'yield' (#4203) står kvar: en meny eller dialog har fällt ner arket, och det fälls inte upp av sig självt
     this._show();
     if (fresh) this.onNew();
   }
@@ -203,12 +214,12 @@ export class FunFacts {
   /**
    * Startvyn (#2559): vyn Visste du? visar bara kortet och dess egna händelser, och utan öppet kort vore kartan tom. Kortet öppnas
    * därför på samma villkor som vid Spela: inte sparat, och inte när besökaren själv har öppnat eller fällt ihop kortet (`chosen`).
-   * Vid själva starten (initial) i smal skärm öppnas inget (#3412).
+   * Vid själva starten (initial) i smal skärm och på surfplatta öppnas inget (#3412, #4179).
    */
   openForStart(initial = false) {
     // I smal skärm (högst 760 px) börjar kortet hopfällt (#3412, ändrar punkt 4 i beslutet 2026-12-10 för små skärmar): globen ska synas först,
     // och handtaget visar "Visste du? 1". Det gäller bara själva starten (initial); väljer besökaren vyn Visste du? i Lager öppnas kortet som förut.
-    if (initial && narrow.matches) return false;
+    if (initial && (narrow.matches || tabletStart.matches)) return false; // också surfplatta (#4179): kortet är då en flik som kan fällas ut
     return this.openForPlay();
   }
 
@@ -227,6 +238,23 @@ export class FunFacts {
     this._show();
   }
 
+  /** Syns kortet som en öppen läsruta just nu (#4354)? Inte som flik, stängd panel eller dolt under faktarutan. */
+  get shown() { return !this.root.hidden && this.sheetState !== 'closed'; }
+
+  /**
+   * Regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js) ber kortet vika sig för en annan ruta. Mobil: arket fälls ner till
+   * handtaget (yieldToSurface). Dator, surfplatta och liggande telefon: kortet fälls ihop till fliken, men valet sparas inte (`hg-ff-min` rörs inte)
+   * och fokus flyttas inte. `chosen` blir sant, så att Spela inte öppnar kortet igen bakom den nya rutan; ett tryck på fliken öppnar det.
+   */
+  foldForSurface() {
+    if (!this.shown) return;
+    if (narrow.matches) return this.yieldToSurface();
+    const hadFocus = this.root.contains(document.activeElement);
+    this.minimized = true; this.chosen = true; this.autoClosed = false;
+    this._show();
+    if (hadFocus) this.tab.focus?.({ preventScroll: true }); // fokus ligger inte kvar i ett dolt kort
+  }
+
   /** Panelens läge i smal skärm: stängd, halv eller hel (#239). */
   get sheetState() { return this.minimized || this.autoClosed ? 'closed' : this.sheet; }
 
@@ -242,6 +270,17 @@ export class FunFacts {
   autoClose() {
     if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
     this.autoClosed = true;
+    this._show();
+  }
+
+  /**
+   * En meny, panel eller dialog öppnades (#4203, ID-04): i smal skärm fälls arket ner till handtaget, så att det inte ligger över eller
+   * bakom ytan. Valet sparas inte (som autoClose), men till skillnad från det öppnar inte ett nytt kort arket igen (`autoClosed` är
+   * 'yield', inte true); bara ett tryck på handtaget eller kortet öppnar det. Fokus flyttas inte: ytan som öppnades har fokus.
+   */
+  yieldToSurface() {
+    if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
+    this.autoClosed = 'yield';
     this._show();
   }
 
@@ -277,7 +316,7 @@ export class FunFacts {
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null;
-      if (!d.moved) return; // ett tryck hanteras av click
+      if (!d.moved) { this._fitRows(); return; } // ett tryck hanteras av click
       const now = this.root.getBoundingClientRect().height;
       this.root.classList.remove('ff-dragging');
       this.root.style.height = '';
@@ -300,13 +339,14 @@ export class FunFacts {
   /** Kortets höjd i de tre lägena, mätt utan att något ritas (klassen byts och återställs i samma steg). */
   _measureSheet() {
     const cls = this.root.classList, cur = `ff-s-${this.sheetState}`, out = {};
+    this.root.style.maxHeight = ''; // klippet vid hel rad (#4342) räknas om efter draget
     cls.remove(cur);
     for (const s of SHEET) { cls.add(`ff-s-${s}`); out[s] = this.root.getBoundingClientRect().height; cls.remove(`ff-s-${s}`); }
     cls.add(cur);
     return out;
   }
 
-  /** Visa "Dra upp för mer" en gång, när panelen syns i smal skärm och kan dras upp. Försvinner av sig själv. */
+  /** Visa "Visa mer" (en etikett som passar både drag och tryck, #4215) en gång, när panelen syns i smal skärm och kan dras upp. Försvinner av sig själv. */
   _maybeHint() {
     if (!this.hint || this.hintDone) return;
     if (!this.hint.hidden) { if (this.sheetState === 'full' || !narrow.matches) this._hideHint(); return; }
@@ -346,8 +386,11 @@ export class FunFacts {
     this.root.classList.toggle('ff-has-pics', !!shown.length);
     this.root.classList.remove('ff-sym');
     if (!withImg.length && kind === 'war' && evs.length) return this._renderSymbol(evs[0]);
-    if (!shown.length) { this.pics.innerHTML = ''; return; }
+    if (!shown.length) { this.pics.innerHTML = ''; this.pics.classList.remove('ff-hero-2', 'ff-hero-3'); return; }
     this.pics.style.setProperty('--n', shown.length);
+    // Större bild först (#4264): den första riktiga bilden får mer av raden än de övriga (bredden sätts i CSS), samma radhöjd i smal skärm.
+    // Bara en bild som redan finns; en reservruta eller en ensam bild (som redan fyller raden) görs inte större.
+    for (const n of [2, 3]) this.pics.classList.toggle(`ff-hero-${n}`, shown.length === n && !!shown[0].image);
     this.pics.innerHTML = shown.map(e => {
       const st = styleFor(e, this.styles), img = e.image, reserve = !img;
       const icon = e.icon || CAT_ICON[e.category] || 'star';
@@ -374,6 +417,7 @@ export class FunFacts {
     const year = formatYear(e.start);
     this.pics.hidden = false;
     this.root.classList.add('ff-sym');
+    this.pics.classList.remove('ff-hero-2', 'ff-hero-3');
     this.pics.style.setProperty('--n', 1);
     this.pics.innerHTML = `<button type="button" class="ff-pic ff-symbol ff-reserve frame-${st.frame}" data-id="${esc(e.id)}" aria-label="${esc(`${category}, ${year}, ${t(e.title)}: ${ui('ff.readMoreAbout', { title: t(e.title) })}`)}" style="--ff-reserve-color:${esc(CAT[e.category]?.color || 'var(--brass)')}">
       <span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span>
@@ -394,7 +438,8 @@ export class FunFacts {
 
   /** Texten som skärmläsaren får när ett nytt Samtidigt-kort visas. */
   announcement() {
-    return `${this.kind.textContent.trim()}. ${this.text.textContent.trim()}`;
+    // Hårda mellanrum och radbrytningar blir vanliga mellanrum, så att uppläsningen och kortets text är samma text (jämförelsekortet, #128)
+    return `${[this.kind.textContent.trim(), (this.relation?.textContent ?? '').trim()].filter(Boolean).join(' · ')}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
   }
 
   /** Intervallets egen live-rad får tala utan ett konkurrerande Samtidigt-kort (#977). */
@@ -414,6 +459,115 @@ export class FunFacts {
     say(text, 'funfact'); // via statusraden (js/ui/status.js, #1419): faktarutans rubrik går före
   }
 
+  /**
+   * "I perspektiv" (#128): rubriken, de två leden med värde och källa, och uträkningen. Kvoten räknas här ur värdena
+   * (js/perspektiv.js) och avrundas öppet; inget i texten är skrivet för hand.
+   */
+  perspectiveHtml(p) {
+    const c = compare(p);
+    if (!c) return '';
+    const num = n => n.toLocaleString(LANG, { maximumFractionDigits: 2 });
+    const side = s => {
+      const srcs = (s.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
+      return `<li class="ff-persp-side"><span class="ff-persp-label"${langAttr(s.label)}>${esc(t(s.label))}</span> <b class="ff-persp-value">${esc(num(s.value))}\u00a0${esc(t(s.unit))}</b>`
+        + (s.note ? ` <span class="ff-persp-note"${langAttr(s.note)}>${esc(t(s.note))}</span>` : '')
+        + (srcs.length ? ` <span class="ff-persp-src">${esc(ui('detail.source'))} ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(', ')}</span>` : '')
+        + `</li>`;
+    };
+    return `<span class="ff-persp-head"${langAttr(p.title)}>${esc(t(p.title))}</span> `
+      + `<span class="ff-persp-measure">${esc(ui('ff.perspective.measure', { measure: t(p.measure) }))}</span> `
+      + `<ul class="ff-persp-list">${side(p.a)} ${side(p.b)}</ul> `
+      + `<span class="ff-persp-calc"><b>${esc(ui('ff.perspective.calc'))}</b> ${esc(ui('ff.perspective.calcLine', { big: `${num(c.big.value)}\u00a0${t(c.big.unit)}`, small: `${num(c.small.value)}\u00a0${t(c.small.unit)}`, ratio: num(c.rounded) }))}</span>`;
+  }
+
+  /**
+   * Dubbelspåret (#4222, samtidighetslinjalen): en rad per händelse med namn och tid och ett band som visar när den pågick, på en
+   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas (utan årsetikett: den såg ut som en pin
+   * som pekade på tidslinjen, men skalan här är kortets egen, #4342; året står i sidhuvudet och i raderna). Den stora siffran
+   * ("cirka 1 år isär") räknas med regeln i js/samtidighet.js och skrivs med "cirka" när något årtal är ungefärligt. Raderna är
+   * knapparna som öppnar händelsen (samma klass som förut, ff-chip). Allt kommer ur händelsernas start och slut.
+   */
+  _rulerHtml(evs, f) {
+    const L = rulerLayout(evs, this.year);
+    const rows = evs.map((e, i) => {
+      const b = L.bars[i];
+      return `<button type="button" class="ff-chip ff-row" data-id="${esc(e.id)}"${langAttr(e.title)}>
+        <span class="ff-row-head"><span class="ff-row-title">${esc(t(e.title))}</span><span class="ff-row-when">${esc(formatEventTime(e))}</span></span>
+        <span class="ff-row-bar" aria-hidden="true"><i class="ff-span" style="left:${b.left.toFixed(2)}%;width:${b.width.toFixed(2)}%"></i></span>
+      </button>`;
+    }).join('');
+    const ov = L.overlap;
+    const gap = gapFigure(f, this.byId);
+    const num = gap ? gap.years.toLocaleString(LANG) : '';
+    const figure = gap ? `<p class="ff-gap"><span class="ff-gap-approx">${gap.approx ? esc(ui('ff.gap.approx')) : ''}</span> <b class="ff-gap-n">${esc(num)}</b> <span class="ff-gap-unit">${esc(pluralUi('ff.gap.unit', gap.years))}</span></p>` : '';
+    // Avståndet mellan platserna (#4263): bara när regeln i js/samtidighet.js tillåter det. Platstexten visas inte här.
+    const dist = distanceFigure(f, this.byId);
+    const distance = dist ? `<p class="ff-distance">${esc(ui('ff.distance', { n: dist.km.toLocaleString(LANG) }))}</p>` : '';
+    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"></span></div>${figure}`;
+  }
+
+  /** Flyttar årstråden i dubbelspåret när året ändras utan att kortet byts. */
+  _moveRuler() {
+    const now = this.events?.querySelector('.ff-now');
+    const f = this.active[this.index];
+    if (!now || !f || !Number.isFinite(this.year)) return;
+    const { now: p } = rulerLayout(f.events.map(id => this.byId[id]), this.year);
+    now.style.left = `${p}%`;
+  }
+
+  /**
+   * Bågarna mellan platserna (#4222): en båge från första händelsen till en annan lyser bara när det valda året ligger där båda
+   * pågår. Ändras bara när uppsättningen ändras, så att bågarna inte byggs om för varje steg på tidslinjen.
+   */
+  _syncArcs(force = false) {
+    const f = this.active[this.index];
+    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed');
+    const [a, ...rest] = hidden ? [] : f.events.map(id => this.byId[id]);
+    const lit = rest.filter(b => arcLit(a, b, this.year));
+    const key = lit.map(b => b.id).join('|') + (hidden ? '!' : '');
+    if (!force && key === this._arcKey) return;
+    this._arcKey = key;
+    this.root.dataset.arcs = String(lit.length); // hur många bågar som lyser nu (för proven och för stilen)
+    this.onArcs(lit.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+  }
+
+  _syncYear() {
+    this._moveRuler();
+    this._syncArcs();
+  }
+
+  /**
+   * Kortet klipps vid hel rad (#4342). Rullar kortet och kanten (kortets nederkant, eller den fasta knappraden i halvt läge på mobil)
+   * går genom en rad i dubbelspåret, sänks kortets högsta höjd så att kanten hamnar ovanför raden: ingen rad syns halv i första
+   * visningen. Kortet rullar som förut. Måttet räknas om när kortet ritas om, när fönstret ändras och när typsnitten har laddats.
+   */
+  _fitRows() {
+    const r = this.root;
+    r.style.maxHeight = '';
+    if (r.hidden || r.classList.contains('ff-dragging')) return;
+    const rows = [...r.querySelectorAll('.ff-ruler .ff-row')];
+    if (!rows.length || r.scrollHeight <= r.clientHeight + 1) return;
+    const saved = r.scrollTop;
+    r.scrollTop = 0;
+    const box = r.getBoundingClientRect();
+    const foot = r.querySelector('.ff-foot');
+    const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + r.clientTop + r.clientHeight;
+    const cut = rows.findIndex(e => { const b = e.getBoundingClientRect(); return b.top < edge - 0.5 && b.bottom > edge + 0.5; });
+    if (cut >= 0) {
+      // Är det första raden som klipps hamnar kanten ovanför hela dubbelspåret (inte en rad eller en tråd som sticker upp)
+      const top = (cut ? rows[cut] : r.querySelector('.ff-ruler-rows')).getBoundingClientRect().top;
+      const cs = getComputedStyle(r);
+      const extra = cs.boxSizing === 'border-box' ? 0 : r.offsetHeight - parseFloat(cs.height);
+      r.style.maxHeight = `${(box.height - (edge - top) - extra).toFixed(2)}px`;
+    }
+    r.scrollTop = saved;
+  }
+
+  _syncScrollCue() {
+    const r = this.root;
+    r.classList.toggle('ff-scrolls', !r.hidden && r.scrollHeight - r.clientHeight - r.scrollTop > 2);
+  }
+
   _show() {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
@@ -425,14 +579,18 @@ export class FunFacts {
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
-    if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this.onArcs([]); return; }
+    if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
     this.root.classList.toggle('ff-story', story);
     this.root.classList.remove('ff-open');
     // I stängd mobilpanel döljs typen och prefixet bär kortnamnet. På ett öppet vanligt kort finns namnet redan i typen.
     if (this.pre) this.pre.hidden = story || (!f.kind && !(asSheet && this.sheetState === 'closed'));
-    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : [kindLabel('funfact'), relationLabel(f, this.byId)].filter(Boolean).join(' · ');
+    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : kindLabel('funfact');
+    // "Nära i tid: cirka 1 år isär" står på en egen rad i gemener under "Visste du?" (#4342), inte i versaler på samma rad; skärmläsaren får båda (announcement)
+    const relation = story || f.kind ? '' : relationLabel(f, this.byId);
+    this.relation.textContent = relation;
+    this.relation.hidden = !relation;
     const evs = f.events.map(id => this.byId[id]);
     // Bilderna står i händelsernas långa fält, som laddas per period (#337): kortet ritas om när de har kommit
     needDetails(evs, { sources: false })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
@@ -441,8 +599,17 @@ export class FunFacts {
       this.text.innerHTML = `<span class="ff-story-head"><span class="ff-year">${esc(f.label)}</span> ${esc(f.title)}</span>`
         + `<span class="ff-story-text">${esc(f.body)}</span>`
         + (f.mapNote ? `<span class="ff-story-map"><b>${esc(ui('facts.aboutMapInline'))}</b> ${esc(f.mapNote)}</span>` : '');
-    } else this.text.textContent = t(f.text);
-    this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
+    } else if (f.kind === 'perspective') {
+      this.text.innerHTML = this.perspectiveHtml(f.perspective);
+      // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
+      needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
+    } else this.text.textContent = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
+    // Två till fyra händelser på en vanlig fun fact får dubbelspåret (#4222); krigskort, perspektiv och rikets berättelse behåller knapparna
+    const ruler = !story && !f.kind && evs.length >= 2 && evs.length <= 4;
+    this.events.classList.toggle('ff-ruler', ruler);
+    if (ruler) { this.events.setAttribute('role', 'group'); this.events.setAttribute('aria-label', ui('ff.ruler.label')); } else { this.events.removeAttribute('role'); this.events.removeAttribute('aria-label'); }
+    this.events.innerHTML = ruler ? this._rulerHtml(evs, f) : evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
+    if (ruler) this._moveRuler();
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     const rv = REVIEW[f.review] ?? REVIEW.draft;
     this.review.className = `review-badge ${rv.cls}`;
@@ -456,8 +623,9 @@ export class FunFacts {
     this.root.hidden = false;
     this._announce(f);
     this._maybeHint();
-    // Bågar från första händelsen till de övriga (inte när panelen är stängd)
-    const [a, ...rest] = evs;
-    this.onArcs(story || (asSheet && this.sheetState === 'closed') ? [] : rest.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+    // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
+    this._syncArcs(true);
+    this._fitRows();
+    this._syncScrollCue();
   }
 }

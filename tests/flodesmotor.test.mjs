@@ -4,7 +4,7 @@
 // node --test tests/flodesmotor.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { register } from 'node:module';
 import { LayerRegistry, FADE } from '../js/layers/registry.js';
 import { flowProvOn, createFlow, FLOW_PROV_URL } from '../js/controllers/flow.js';
@@ -127,9 +127,11 @@ test('provläget slås bara på med ?flodesprov=1, och utan det skapas ingenting
   assert.equal(createFlow(app, { search: '' }), null);
 });
 
-test('provdatan ligger utanför data/, är märkt som provdata och pekar på slavhandelns etapper', () => {
-  assert.ok(!FLOW_PROV_URL.startsWith('data/'), 'provdatan får inte ligga i data/');
-  const prov = read(FLOW_PROV_URL);
+test('provdatan ligger utanför data/ i källträdet, är märkt som provdata och pekar på slavhandelns etapper', () => {
+  // Appen läser data/prov/flodesprov.json, som bara dev-bygget får (scripts/flodesprov.py, #3868); i repot ligger källan i tests/fixtures/
+  assert.equal(FLOW_PROV_URL, 'data/prov/flodesprov.json');
+  assert.ok(!existsSync(new URL('../data/prov', import.meta.url)), 'data/prov/ får inte finnas i repot: provdatan ligger bara i tests/fixtures/');
+  const prov = read('tests/fixtures/flodesprov.json');
   assert.equal(prov.provdata, true);
   assert.match(prov.note, /PROVDATA/);
   assert.ok(prov.perParticle > 0);
@@ -157,4 +159,66 @@ test('flöde i data/routes/ har källor för varje period och en flowUnit (inga 
       }
     }
   }
+});
+
+test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med källans summa och ger rätt antal prickar (#399)', () => {
+  const r = read('data/routes/slavhandeln.json').routes.find(x => x.id === 'slavhandel-triangeln');
+  const leg = r.legs.find(l => l.flow);
+  assert.ok(leg, 'etappen Ouidah–Kingston har flow');
+  assert.equal(r.legs.filter(l => l.flow).length, 1, 'bara den etapp som källans väg 5-2 motsvarar har flow');
+  assert.deepEqual(leg.path[0], [2.1, 6.25], 'riktningen: etappen börjar i Ouidah (Beninbukten) och slutar i Kingston, som väg 5-2 (embarkation → ankomst)');
+  assert.deepEqual(leg.path.at(-1), [-76.8, 17.92]);
+  // Manning och Liu (2020), tabell 5: väg 5-2 har 921 134 embarkerade 1650–1869; spannet [kom fram, embarkerade] ska rymma den
+  const lo = leg.flow.reduce((n, p) => n + p.people[0], 0);
+  const hi = leg.flow.reduce((n, p) => n + p.people[1], 0);
+  assert.ok(lo <= 921134 && 921134 <= hi, `summan ${lo}–${hi} rymmer tabell 5 (921 134)`);
+  for (const p of leg.flow) assert.ok(p.people[0] <= p.people[1] && p.to - p.from === 9, 'ett årtionde per period, lägst före högst');
+  const l = new LinesLayer([r]);
+  l.flowOn = true;
+  l.update({ year: 1725 });
+  assert.equal(l.flowCount(), 99, 'år 1725: spannets lägsta värde 99 000 delat med 1 000');
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  l.update({ year: 1600 });
+  assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
+});
+
+test('fem regionpar använder hela årtionden till 1849 utan att dubbelräkna Brasilien (#3749)', () => {
+  const routes = read('data/routes/slavhandeln.json').routes;
+  const brazil = routes.find(r => r.id === 'slavhandel-angola-brasilien');
+  const regions = routes.find(r => r.id === 'slavhandel-regionpar');
+  assert.equal(brazil.legs[1].flow, undefined);
+  assert.equal(regions.legs.length, 4);
+  // Data8, summor av anlända och ombordförda avrundade till personer, kolumner F–BM.
+  const luanda = [13.23, -8.8], brazilEnd = [-38.6, -13.05], caribbean = [-76.8, 17.92];
+  const expected = [
+    [luanda, brazilEnd, 2431464, 2676171],
+    [[8.358, 3.933], caribbean, 1034856, 1263195],
+    [luanda, caribbean, 1063086, 1199571],
+    [[2.1, 6.25], brazilEnd, 999938, 1066015],
+    [[-1.249986, 5.110372], caribbean, 794317, 916352],
+  ];
+  for (const [i, leg] of [brazil.legs[0], ...regions.legs].entries()) {
+    const [start, end, arrived, embarked] = expected[i];
+    assert.deepEqual(leg.path[0], start);
+    assert.deepEqual(leg.path.at(-1), end);
+    let lo = 0, hi = 0, prev = 1649;
+    for (const p of leg.flow) {
+      assert.ok(p.from > prev && p.from % 10 === 0 && p.to === p.from + 9 && p.to <= 1849);
+      prev = p.to;
+      lo += p.people[0];
+      hi += p.people[1];
+    }
+    assert.ok(lo <= arrived && arrived - lo < 1000 * leg.flow.length);
+    assert.ok(hi >= embarked && hi - embarked < 1000 * leg.flow.length);
+  }
+  const layer = new LinesLayer([regions]);
+  layer.update({ year: 1750 });
+  assert.equal(layer.flowCount(), 0);
+  layer.flowOn = true;
+  layer.setFlowOverlay(read('tests/fixtures/flodesprov.json'));
+  layer.update({ year: 1750 });
+  assert.equal(layer.flowCount(), 0, 'inga källvärden bland provdata');
+  layer.setFlowOverlay(null);
+  layer.update({ year: 1750 });
+  assert.ok(layer.flowCount() > 0);
 });

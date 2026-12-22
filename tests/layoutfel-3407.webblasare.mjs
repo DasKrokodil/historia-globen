@@ -23,7 +23,7 @@ const check = async (name, fn) => {
 async function open({ width, height, touch = false, hash = '', storage = null }) {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, locale: 'sv-SE' });
   if (process.env.THREE_LOCAL) {
-    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', route => route.fulfill({
+    await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', route => route.fulfill({
       contentType: 'application/javascript', body: fs.readFileSync(process.env.THREE_LOCAL, 'utf8') }));
   }
   await context.route(/fonts\.(googleapis|gstatic)\.com/, route => route.abort());
@@ -93,27 +93,24 @@ for (const [namn, vp] of [['dator', { width: 1400, height: 900 }], ['mobil', { w
     const { page, context, errors } = await open({ ...vp, hash: '#t=andra-varldskriget&m=lektion&s=stalingrad&lang=sv' });
     try {
       await page.waitForFunction(() => document.querySelector('.app')?.classList.contains('lesson'), null, { timeout: 30000 });
-      await page.click(vp.width > 760 ? '#btn-more' : '#more-toggle');
+      await page.click('#more-toggle');
+      await page.evaluate(() => document.querySelectorAll('.menu-group-btn[aria-expanded="false"]').forEach(b => b.click()));
       await page.waitForTimeout(400);
       const tomma = await page.evaluate(() => {
         const synlig = el => { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
-        // En rubrik är tom om ingen annan synlig knapp eller länk hör till den: i en grupp (action-group) alla knappar i gruppen, i Mer-menyn
-        // knapparna fram till nästa rubrik
+        // En rubrik är tom om ingen synlig knapp eller länk hör till den. I smal skärm är rubriken en knapp (.menu-group-btn), i bred en etikett.
         const ut = [];
-        for (const label of document.querySelectorAll('.action-label, .extra-label')) {
-          if (!synlig(label)) continue;
-          let innehall = 0;
-          if (label.classList.contains('action-label')) innehall = [...label.parentElement.querySelectorAll('button, a')].filter(synlig).length;
-          else {
-            for (let el = label.nextElementSibling; el && !el.classList.contains('extra-label'); el = el.nextElementSibling) if (synlig(el)) innehall++;
-          }
+        for (const g of document.querySelectorAll('.menu-group')) {
+          const label = g.querySelector('.menu-label, .menu-group-btn');
+          if (![...g.querySelectorAll('.menu-label, .menu-group-btn')].some(synlig)) continue;
+          const innehall = [...g.querySelectorAll('.menu-group-body button, .menu-group-body a')].filter(synlig).length;
           if (!innehall) ut.push(label.textContent.trim());
         }
         return ut;
       });
       if (tomma.length) throw new Error(`tomma rubriker syns: ${tomma.join(', ')}`);
       // Rubrikerna som har rader kvar ska finnas (så att provet inte godkänner att allt döljs)
-      const rubriker = await page.evaluate(() => [...document.querySelectorAll('.extra-label')].filter(l => getComputedStyle(l).display !== 'none').map(l => l.textContent.trim()));
+      const rubriker = await page.evaluate(() => [...document.querySelectorAll('.menu-group')].filter(g => g.querySelector('.menu-group-body button, .menu-group-body a') && [...g.querySelectorAll('.menu-group-body button, .menu-group-body a')].some(e => e.getClientRects().length)).map(g => g.querySelector('.menu-label')).map(l => l.textContent.trim()));
       if (rubriker.length < 2) throw new Error(`rubrikerna med innehåll ska finnas kvar: ${rubriker.join(', ')}`);
       if (errors.length) throw new Error(`konsolfel: ${errors.join(' | ')}`);
     } finally { await context.close(); }

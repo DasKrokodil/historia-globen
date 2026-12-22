@@ -1,0 +1,220 @@
+// Jordens tidsreglage (#3778, del 2 av #1516 och av #397): segmenterat reglage, tidsrad, stegknappar, uppspelning och fart för jordens läge.
+// Komponenten ritar bara det skalposten (js/jordens-skala.js) och spelaren (js/jordens-spelare.js) ger; tiden ägs av tillståndet (`ma`).
+// Den är avstängd för besökare: ingen kod monterar den förrän jordens läge slås på (GEOLOGIC_ENABLED i js/state.js, #3779). Människans
+// Timeline rörs inte.
+import { ui } from '../i18n.js';
+import { formatMa, t } from '../model.js';
+import { buildOverview } from './jordens-oversikt.js';
+import { stepAt, viewOf, viewPos, viewMa, keepView } from '../jordens-skala.js';
+
+const RES = 1000; // reglagets upplösning: 6 segment på 1 000 lägen räcker för dragning; de små stegen tas med stegknapparna
+const fmtNum = n => new Intl.NumberFormat(document.documentElement.lang || 'sv', { maximumFractionDigits: 1 }).format(n);
+
+export class GeologicSlider {
+  /**
+   * @param {HTMLElement} root elementet som fylls (rör inget annat)
+   * @param {import('../jordens-spelare.js').GeologicPlayer} player
+   * @param {{ subscribe: Function }} store tillståndet; reglaget ritar om när `ma` eller `domain` ändras
+   */
+  constructor(root, player, store, { bigHost = null } = {}) {
+    this.root = root;
+    this.viewId = null; // nivån som visas (#1517): null = hela jorden, annars en enhets id (eon, era eller period)
+    this.view = viewOf(player.scale, null);
+    this.player = player;
+    this.scale = player.scale;
+    this.store = store;
+    root.classList.add('geo-slider');
+    root.setAttribute('role', 'group');
+    root.setAttribute('aria-label', ui('geo.label'));
+    this.readout = el('p', 'geo-readout');
+    this.readout.setAttribute('aria-live', 'polite');
+    this.path = el('nav', 'geo-path');
+    this.path.setAttribute('aria-label', ui('geo.crumbs.label'));
+    this.big = bigHost ? el('p', 'geo-big') : null; // den stora avläsningen i huvudet (#1517); skärmläsaren läser den i readout
+    if (this.big) { this.big.setAttribute('aria-hidden', 'true'); bigHost.append(this.big); }
+    this.ends = el('p', 'geo-ends');
+
+    this.range = el('input', 'geo-range');
+    Object.assign(this.range, { type: 'range', min: 0, max: RES, step: 1 });
+    this.range.setAttribute('aria-label', ui('geo.label'));
+    this.range.addEventListener('input', () => {
+      this.player.pause();
+      this.player.setMa(viewMa(this.scale, this.view, Number(this.range.value) / RES));
+      this._sync();
+    });
+    // Ett tangenttryck ska alltid flytta tiden ett helt steg (reglagets egna steg är mindre än upplösningen och fastnar på samma tid)
+    this.range.addEventListener('keydown', e => {
+      const big = e.shiftKey || e.key === 'PageUp' || e.key === 'PageDown';
+      const dir = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key];
+      if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        this.player.pause();
+        this.player.setMa(e.key === 'Home' ? this.view.oldest : this.view.youngest);
+        return;
+      }
+      if (!dir) return;
+      e.preventDefault();
+      this.player.step(dir, stepAt(this.scale, this.player.ma) * (big ? 10 : 1));
+    });
+    this.segs = el('div', 'geo-segs');
+    this.segs.setAttribute('aria-hidden', 'true');
+    const track = el('div', 'geo-track');
+    track.append(this.segs, this.range);
+
+    this.back = this.scale.steps.map(n => this._stepButton(-1, n));
+    this.fwd = [...this.scale.steps].reverse().map(n => this._stepButton(1, n));
+    this.playBtn = el('button', 'geo-play');
+    this.playBtn.type = 'button';
+    this.playBtn.addEventListener('click', () => { this.player.toggle(); this._sync(); });
+    const controls = el('div', 'geo-controls');
+    controls.append(...this.back, this.playBtn, ...this.fwd);
+
+    this.speedLabel = el('label', 'geo-speed');
+    this.speedSelect = el('select');
+    this.speedSelect.addEventListener('change', () => { this.player.setSpeed(Number(this.speedSelect.value)); this._sync(); });
+    this.speedLabel.append(el('span'), this.speedSelect);
+    this.mapNote = el('p', 'geo-map');
+    // Märkningen av kartan (#1518): står alltid, med streckad kant (inte bara färg). Tills kustkartorna finns (#51) ritar globen dagens kust.
+    this.mark = el('p', 'geo-mark');
+    this.about = this._aboutBox();
+    // Översiktsraden (#1519): hela jordens historia på en rad; ett drag där flyttar tiden (också före fanerozoikum, där kartan saknas)
+    this.overview = buildOverview({ scale: this.scale, player, onJump: () => this._sync() });
+    this.noMap = el('p', 'geo-nomap'); // förklaringen står synlig när ingen karta finns, inte bara i "Om kartan"
+
+    controls.append(this.speedLabel);
+    // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
+    if (bigHost) bigHost.append(this.mark);
+    else root.append(this.mark);
+    this.about.firstChild.after(this.mapNote);
+    root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.noMap, ...(bigHost ? [] : [this.mark]), this.overview.root, this.about);
+    this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
+    player.onChange = () => this._sync();
+    this._sync();
+  }
+
+  _stepButton(direction, size) {
+    const b = el('button', 'geo-step');
+    b.type = 'button';
+    b.dataset.step = String(direction * size);
+    b.textContent = `${direction < 0 ? '−' : '+'}${fmtNum(size)}`;
+    b.setAttribute('aria-label', ui(direction < 0 ? 'geo.back' : 'geo.forward', { n: fmtNum(size), unit: ui('geo.unit') }));
+    b.addEventListener('click', () => { this.player.step(direction, size); this._sync(); });
+    return b;
+  }
+
+  /** Väljer nivån som visas (en enhets id, eller null för hela jorden). Tiden flyttas in i nivån om den ligger utanför. */
+  setView(id) {
+    const view = viewOf(this.scale, id);
+    this.player.pause();
+    this.viewId = view.id;
+    this.view = view;
+    this.player.setLevel(view.speedLevel);
+    const ma = this.player.ma;
+    if (ma > view.oldest) this.player.setMa(view.oldest);
+    else if (ma < view.youngest) this.player.setMa(view.youngest);
+    this._sync();
+  }
+
+  _drawSegments() {
+    const narrow = c => c.b - c.a;
+    this.segs.replaceChildren(...this.view.children.map(c => {
+      const d = el('div', 'geo-seg');
+      d.style.width = `${(c.b - c.a) * 100}%`;
+      d.textContent = d.title = t(this.scale.units.find(u => u.id === c.id).name);
+      if (narrow(c) < 0.1) d.classList.add('geo-seg-narrow');
+      else if (narrow(c) < 0.24) d.classList.add('geo-seg-mid');
+      return d;
+    }));
+    this.segsFor = this.viewId;
+  }
+
+  /** Ritar om allt som beror på tiden: texten, reglagets läge, knapparnas läge, farten och kartraden. */
+  _sync() {
+    const p = this.player;
+    const ma = p.ma, units = p.units;
+    // Flyttas tiden ur nivån (ett steg över en gräns, en länk) följer nivån med till grannen på samma djup
+    const keep = keepView(this.scale, this.viewId, ma);
+    if (keep !== this.viewId) { this.viewId = keep; this.view = viewOf(this.scale, keep); }
+    p.setLevel(this.view.speedLevel);
+    if (this.segsFor !== this.viewId || !this.segs.firstChild) this._drawSegments();
+    const text = formatMa(ma, units.at(-1)?.youngest?.margin ?? 0);
+    this.readout.textContent = text;
+    if (this.big) this.big.textContent = text;
+    this.range.value = String(Math.round(viewPos(this.scale, this.view, ma) * RES));
+    this.range.setAttribute('aria-valuetext', text);
+    this._drawCrumbs(units);
+    this.ends.textContent = ui('geo.span', { from: formatMa(this.view.oldest), to: formatMa(this.view.youngest) });
+    this.playBtn.textContent = ui(p.playing ? 'geo.pause' : 'geo.play');
+    this.playBtn.setAttribute('aria-pressed', p.playing ? 'true' : 'false');
+    for (const b of this.back) b.disabled = ma >= this.scale.oldest; // stegen går över nivåns gräns; vyn följer med till grannen (keepView)
+    for (const b of this.fwd) b.disabled = ma <= this.scale.youngest;
+    const speeds = this.scale.speeds[this.view.speedLevel];
+    this.speedLabel.firstChild.textContent = ui('geo.speed');
+    this.speedSelect.replaceChildren(...speeds.map(n => {
+      const o = el('option');
+      o.value = String(n);
+      o.textContent = ui('geo.speedOption', { n: fmtNum(n), unit: ui('geo.unit') });
+      o.selected = n === p.currentSpeed;
+      return o;
+    }));
+    this.mark.textContent = ui('geo.mark.today');
+    this.overview.sync(this.view);
+    const map = p.mapStep;
+    this.noMap.textContent = map ? '' : ui('geo.map.none');
+    this.noMap.hidden = !!map;
+    this.mapNote.textContent = !map ? '' : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
+  }
+
+  /** "Om kartan" (#1518): de tre nivåerna Fynd, Rekonstruktion och Omstritt som text, hur åldrar anges och var kustlinjerna kommer ifrån. */
+  _aboutBox() {
+    const box = el('details', 'geo-about');
+    const sum = el('summary');
+    sum.textContent = ui('facts.aboutMap');
+    const list = el('ul');
+    for (const key of ['geo.about.find', 'geo.about.recon', 'geo.about.disputed', 'geo.about.noFinds']) {
+      const li = el('li');
+      li.textContent = ui(key);
+      list.append(li);
+    }
+    const dug = el('p'), dating = el('p'), source = el('p');
+    dug.textContent = ui('geo.about.dug');
+    dating.textContent = ui('geo.about.dating');
+    source.textContent = ui('geo.about.source');
+    box.append(sum, list, dug, dating, source);
+    return box;
+  }
+
+  /** Brödsmulan: hela jorden och enheterna tiden ligger i. Ett tryck på en nivå visar den nivån; den som visas är markerad. */
+  _drawCrumbs(units) {
+    const items = [{ id: null, label: ui('geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name) }))];
+    const nodes = [];
+    items.forEach((it, i) => {
+      if (i) { const sep = el('span', 'geo-crumb-sep'); sep.setAttribute('aria-hidden', 'true'); sep.textContent = '›'; nodes.push(sep); }
+      const b = el('button', 'geo-crumb');
+      b.type = 'button';
+      b.dataset.unit = it.id ?? '';
+      b.textContent = it.label;
+      if (it.id === this.viewId) b.setAttribute('aria-current', 'true');
+      else b.setAttribute('aria-label', ui('geo.crumbs.show', { name: it.label }));
+      b.addEventListener('click', () => this.setView(it.id));
+      nodes.push(b);
+    });
+    this.path.replaceChildren(...nodes);
+  }
+
+  destroy() {
+    this._unsub?.();
+    this.player.pause();
+    this.player.onChange = () => {};
+    this.big?.remove();
+    this.mark?.remove();
+    this.root.replaceChildren();
+    this.root.classList.remove('geo-slider');
+  }
+}
+
+function el(tag, cls) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  return e;
+}

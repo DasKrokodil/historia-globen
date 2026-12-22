@@ -1,0 +1,184 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "TW",
+ "qid": "Q865",
+ "namn": {
+  "sv": "Taiwan",
+  "en": "Taiwan",
+  "de": "Taiwan",
+  "es": "República de China",
+  "fr": "Taïwan"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 7,
+ "antalNaturalEarth": 21,
+ "antalParade": 6,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q181557",
+   "iso": "TW-KHH",
+   "namn": "Kaohsiung"
+  },
+  {
+   "qid": "Q244898",
+   "iso": "TW-NWT",
+   "namn": "New Taipei City"
+  },
+  {
+   "qid": "Q115256",
+   "iso": "TW-TAO",
+   "namn": "Taoyuan"
+  },
+  {
+   "qid": "Q140631",
+   "iso": "TW-TNN",
+   "namn": "Tainan"
+  },
+  {
+   "qid": "Q1867",
+   "iso": "TW-TPE",
+   "namn": "Taipei"
+  },
+  {
+   "qid": "Q245023",
+   "iso": "TW-TXG",
+   "namn": "Taichung"
+  },
+  {
+   "qid": "Q245107",
+   "iso": null,
+   "namn": "Taiwan Area"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "TWN-1168",
+   "iso": "TW-TAO",
+   "namn": "Taoyuan",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1162",
+   "iso": "TW-HSQ",
+   "namn": "Hsinchu",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1161",
+   "iso": "TW-HSZ",
+   "namn": "Hsinchu City",
+   "typ": "Provincial City"
+  },
+  {
+   "adm1": "TWN-1165",
+   "iso": "TW-MIA",
+   "namn": "Miaoli",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1174",
+   "iso": "TW-TXG",
+   "namn": "Taichung City",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "TWN-1169",
+   "iso": "TW-CHA",
+   "namn": "Changhua",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1176",
+   "iso": "TW-YUN",
+   "namn": "Yunlin",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1170",
+   "iso": "TW-CYQ",
+   "namn": "Chiayi",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1160",
+   "iso": "TW-TNN",
+   "namn": "Tainan City",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "TWN-1156",
+   "iso": "TW-KHH",
+   "namn": "Kaohsiung City",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "TWN-1158",
+   "iso": "TW-PIF",
+   "namn": "Pingtung",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1177",
+   "iso": "TW-TTT",
+   "namn": "Taitung",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1172",
+   "iso": "TW-HUA",
+   "namn": "Hualien",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1163",
+   "iso": "TW-ILA",
+   "namn": "Yilan",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1167",
+   "iso": "TW-TPQ",
+   "namn": "New Taipei City",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "TWN-1164",
+   "iso": "TW-KEE",
+   "namn": "Keelung City",
+   "typ": "Provincial City"
+  },
+  {
+   "adm1": "TWN-3415",
+   "iso": "TW-KIN",
+   "namn": "Kinmen",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-3414",
+   "iso": "TW-PEN",
+   "namn": "Penghu",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1173",
+   "iso": "TW-NAN",
+   "namn": "Nantou",
+   "typ": "County"
+  },
+  {
+   "adm1": "TWN-1166",
+   "iso": "TW-TPE",
+   "namn": "Taipei City",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "TWN-1171",
+   "iso": "TW-CYI",
+   "namn": "Chiayi City",
+   "typ": "Provincial City"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

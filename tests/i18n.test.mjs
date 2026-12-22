@@ -145,8 +145,9 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 // Listan omfattar även gemensamma ord; att de råkar stavas lika är inget översättningsfel.
 const identicalUiExceptions = {
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
+  'duk.tipStepKeys': ['en'], // Tangentnamnen PageDown och PageUp är engelska på tangentbordet (#4364); de andra språken har egna tangentnamn.
+  'duk.tipEscKeys': ['en', 'de', 'es'], // Tangenten heter Esc på tangentbordet (franskt tangentbord: Échap) (#4364).
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
-  'top.style': ['de'], // Stil är också det tyska ordet.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
   'theme.label': ['es'], // Tema är också det spanska ordet.
@@ -187,14 +188,17 @@ const identicalUiExceptions = {
   'space.north': ['en', 'de', 'es', 'fr'], // N för nord på alla fem språken (#1527).
   'space.south': ['en', 'de', 'es', 'fr'], // S för syd på alla fem språken (#1527).
   'layers.opacityValue': ['de', 'es', 'fr'], // Bara platshållare, hårt mellanrum och procenttecken (#2694); engelskan har inget mellanrum.
-  'watch.channel.ur': ['en', 'de', 'es', 'fr'], // Kanalnamnet UR översätts inte (#2620).
-  'watch.channel.svt': ['en', 'de', 'es', 'fr'], // Kanalnamnet SVT översätts inte (#2620).
+  'place.type.region': ['en', 'de'], // Region stavas lika (regionkort, #3758).
+  'place.type.territory': ['de'], // Territorium heter det på svenska och tyska (#3755).
+  'teacher.prehist.t1': ['de'], // Art heter Art också på tyska (#1102).
+  'detail.perspectives.experiment': ['en', 'de'], // Experiment stavas lika (märkningen av perspektivrutan, #2610).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 
 const properNameExceptions = [
   'Skåne', // Originalstavningen får behållas när ortnamnet används.
   'Åland', // Originalstavningen får behållas när ortnamnet används.
+  'Schöningen', // Fyndplatsen i förhistoriekortet under För lärare (#1102).
 ];
 const uiStrings = value => Array.isArray(value) ? value.flatMap(uiStrings) : [String(value)];
 for (const lang of ['en', 'de', 'es', 'fr']) {

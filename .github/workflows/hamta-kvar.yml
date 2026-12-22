@@ -1,0 +1,63 @@
+# Hämta allt kvar: kör `python3 tools/hamta_lokalt.py --allt-kvar --push` på GitHubs egna servrar, på begäran.
+# Gör att nedladdningar som annars görs hemifrån (docs/hamta-lokalt.md, beslut 2026-12-09 och 2026-12-10) kan startas
+# från telefonen: GitHub-appen, Actions, "Hämta allt kvar", "Run workflow". Ingen dator behövs.
+# Bara workflow_dispatch: ingen schedule och ingen push- eller pull_request-trigger, och bara från main.
+# Varje väntande omgång (tools/hamta_lokalt.py, ALLT_KVAR, och listorna i data/utkast/hamta-kvar/) läggs på sin egen
+# gren inkommande/<namn>. Grenen rör aldrig main, skickas aldrig med force, och en omgång vars gren redan finns hoppas över.
+# Flödet hämtar bara filer och ändrar inga fakta; licens, motiv och källor bedöms efteråt av en agent (källpolicyn).
+# Inga hemligheter används; skriptet anropar bara öppna tjänster (Wikimedia, Wikidata, Wikipedia) med en generisk User-Agent.
+# Stoppar en tjänst oss (429) tar nästa körning vid där den slutade.
+name: Hämta allt kvar
+
+on:
+  workflow_dispatch:
+    inputs:
+      torr:
+        description: Bara visa vad som skulle hämtas (ingenting hämtas eller pushas)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hamta-kvar
+  cancel-in-progress: false
+
+jobs:
+  hamta:
+    name: Hämta allt kvar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    env:
+      TORR: ${{ inputs.torr }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hämta
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$TORR" = "true" ]; then
+            python3 tools/hamta_lokalt.py --allt-kvar --torr 2>&1 | tee "$RUNNER_TEMP/hamta.log"
+          else
+            python3 tools/hamta_lokalt.py --allt-kvar --push 2>&1 | tee "$RUNNER_TEMP/hamta.log"
+          fi
+          kod=${PIPESTATUS[0]}
+          {
+            echo "### Hämta allt kvar"
+            echo
+            echo '```'
+            sed -n '/^Sammanfattning:/,$p' "$RUNNER_TEMP/hamta.log"
+            echo '```'
+            echo
+            echo "Grenar som pushades heter inkommande/<namn>. Säg till Claude Code: \"Grenarna är pushade\"."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$kod"

@@ -1,0 +1,230 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "ML",
+ "qid": "Q912",
+ "namn": {
+  "sv": "Mali",
+  "en": "Mali",
+  "de": "Mali",
+  "es": "Mali",
+  "fr": "Mali"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 20,
+ "antalNaturalEarth": 9,
+ "antalParade": 9,
+ "regioner": [
+  {
+   "adm1": "MLI-2793",
+   "iso": "ML-1",
+   "namnNE": "Kayes",
+   "typ": "Region",
+   "qid": "Q332113",
+   "namn": {
+    "es": "Kayes",
+    "fr": "Kayes",
+    "sv": "Kayes",
+    "de": "Region Kayes",
+    "en": "Kayes Region"
+   },
+   "koord": "Point(-10.568611111 14.115)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kayes_Region.json"
+  },
+  {
+   "adm1": "MLI-4860",
+   "iso": "ML-2",
+   "namnNE": "Koulikoro",
+   "typ": "Region",
+   "qid": "Q287789",
+   "namn": {
+    "fr": "Koulikoro",
+    "sv": "Koulikoro",
+    "de": "Region Koulikoro",
+    "en": "Koulikoro Region",
+    "es": "Kulikoró"
+   },
+   "koord": "Point(-7.624444 13.944722)",
+   "metod": "iso",
+   "underlag": "wikipedia__Koulikoro_Region.json"
+  },
+  {
+   "adm1": "MLI-2794",
+   "iso": "ML-3",
+   "namnNE": "Sikasso",
+   "typ": "Region",
+   "qid": "Q461298",
+   "namn": {
+    "sv": "Sikasso",
+    "es": "Sikasso",
+    "de": "Region Sikasso",
+    "en": "Sikasso Region",
+    "fr": "Région de Sikasso"
+   },
+   "koord": "Point(-7.096944444 11.199722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sikasso_Region.json"
+  },
+  {
+   "adm1": "MLI-2810",
+   "iso": "ML-4",
+   "namnNE": "Ségou",
+   "typ": "Region",
+   "qid": "Q656845",
+   "namn": {
+    "sv": "Ségou",
+    "es": "Segú",
+    "de": "Region Ségou",
+    "en": "Ségou Region",
+    "fr": "région de Ségou"
+   },
+   "koord": "Point(-5.273333333 13.368055555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ségou_Region.json"
+  },
+  {
+   "adm1": "MLI-2809",
+   "iso": "ML-5",
+   "namnNE": "Mopti",
+   "typ": "Region",
+   "qid": "Q214155",
+   "namn": {
+    "fr": "Mopti",
+    "sv": "Mopti",
+    "de": "Region Mopti",
+    "en": "Mopti Region",
+    "es": "Región de Mopti"
+   },
+   "koord": "Point(-3.185833333 14.498333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mopti_Region.json"
+  },
+  {
+   "adm1": "MLI-2688",
+   "iso": "ML-6",
+   "namnNE": "Timbuktu",
+   "typ": "Region",
+   "qid": "Q339462",
+   "namn": {
+    "es": "Tombuctú",
+    "sv": "Timbuktu",
+    "de": "Region Timbuktu",
+    "en": "Timbuktu Region",
+    "fr": "région de Tombouctou"
+   },
+   "koord": "Point(-3.0 16.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tombouctou_Region.json"
+  },
+  {
+   "adm1": "MLI-2690",
+   "iso": "ML-7",
+   "namnNE": "Gao",
+   "typ": "Region",
+   "qid": "Q332392",
+   "namn": {
+    "fr": "Gao",
+    "es": "Gao",
+    "sv": "Gao",
+    "de": "Region Gao",
+    "en": "Gao Region"
+   },
+   "koord": "Point(0.351389 17.098611)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gao_Region.json"
+  },
+  {
+   "adm1": "MLI-2689",
+   "iso": "ML-8",
+   "namnNE": "Kidal",
+   "typ": "Region",
+   "qid": "Q338988",
+   "namn": {
+    "es": "Kidal",
+    "de": "Region Kidal",
+    "en": "Kidal Region",
+    "fr": "Kidal",
+    "sv": "Kidal"
+   },
+   "koord": "Point(0.746944444 19.973333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kidal_Region.json"
+  },
+  {
+   "adm1": "MLI-2792",
+   "iso": "ML-BKO",
+   "namnNE": "Bamako",
+   "typ": "District",
+   "qid": "Q3703",
+   "namn": {
+    "en": "Bamako",
+    "de": "Bamako",
+    "es": "Bamako",
+    "fr": "Bamako",
+    "sv": "Bamako"
+   },
+   "koord": "Point(-7.992222222 12.645833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bamako.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q2424657",
+   "iso": "ML-10",
+   "namn": "Taoudénit Region"
+  },
+  {
+   "qid": "Q131314964",
+   "iso": "ML-11",
+   "namn": "Nioro Region"
+  },
+  {
+   "qid": "Q131447789",
+   "iso": "ML-12",
+   "namn": "Kita Region"
+  },
+  {
+   "qid": "Q131468014",
+   "iso": "ML-13",
+   "namn": "Dioila Region"
+  },
+  {
+   "qid": "Q131467708",
+   "iso": "ML-14",
+   "namn": "Nara Region"
+  },
+  {
+   "qid": "Q130390762",
+   "iso": "ML-15",
+   "namn": "Bougouni Region"
+  },
+  {
+   "qid": "Q131522025",
+   "iso": "ML-16",
+   "namn": "Koutiala Region"
+  },
+  {
+   "qid": "Q131522532",
+   "iso": "ML-17",
+   "namn": "San Region"
+  },
+  {
+   "qid": "Q130755512",
+   "iso": "ML-18",
+   "namn": "Douentza Region"
+  },
+  {
+   "qid": "Q130581074",
+   "iso": "ML-19",
+   "namn": "Bandiagara Region"
+  },
+  {
+   "qid": "Q3455550",
+   "iso": "ML-9",
+   "namn": "Ménaka Region"
+  }
+ ],
+ "barNaturalEarth": []
+}

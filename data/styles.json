@@ -327,7 +327,7 @@
    "id": "tidig-medeltid",
    "name": {
     "sv": "Bysantinsk ikon och insulär bokmålning",
-    "en": "Byzantine icon and Insular manuscript",
+    "en": "Byzantine icon and Insular manuscript illumination",
     "de": "Byzantinische Ikone und insulare Buchmalerei",
     "fr": "Icône byzantine et enluminure insulaire",
     "es": "Icono bizantino e iluminación insular"
@@ -608,7 +608,7 @@
    "id": "etiopien",
    "name": {
     "sv": "Etiopisk kyrkokonst och handskrift",
-    "en": "Ethiopian church painting and manuscript",
+    "en": "Ethiopian church art and manuscript",
     "de": "Äthiopische Kirchenmalerei und Handschrift",
     "fr": "Peinture d’église et manuscrit éthiopiens",
     "es": "Pintura de iglesia y manuscrito etíopes"
@@ -625,7 +625,7 @@
    "id": "islamisk",
    "name": {
     "sv": "Geometriska mönster, kalligrafi och arkitektur",
-    "en": "Islamic geometric pattern and architecture",
+    "en": "Geometric patterns, calligraphy and architecture",
     "de": "Geometrische Muster, Kalligrafie und Architektur",
     "fr": "Motifs géométriques, calligraphie et architecture",
     "es": "Motivos geométricos, caligrafía y arquitectura"
@@ -645,7 +645,7 @@
    "id": "miniatyr",
    "name": {
     "sv": "Miniatyrmålning",
-    "en": "Persian, Mughal and Ottoman miniature",
+    "en": "Miniature painting",
     "de": "Miniaturmalerei",
     "fr": "Peinture miniature",
     "es": "Pintura en miniatura"
@@ -699,7 +699,7 @@
    "id": "benin",
    "name": {
     "sv": "Textilmönster och bronsrelief",
-    "en": "West African textile and Benin bronze relief",
+    "en": "Textile patterns and bronze relief",
     "de": "Textilmuster und Bronzerelief",
     "fr": "Motifs textiles et reliefs en bronze",
     "es": "Motivos textiles y relieves de bronce"

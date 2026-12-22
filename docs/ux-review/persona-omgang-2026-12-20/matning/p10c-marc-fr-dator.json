@@ -1,0 +1,51 @@
+{
+ "enhet": "dator",
+ "språk": "fr",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 12,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 120,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 28,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "summary \"Légende\"",
+    "storlek": "56×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#tour-progress.tour-progress \"Étape 2 sur 6\"",
+    "storlek": "11 px",
+    "text": "Étape 2 sur 6"
+   },
+   {
+    "var": "h2#tour-name.tour-name \"Vous l'avez sûrement entendu. Est-ce vra\"",
+    "storlek": "11.5 px",
+    "text": "Vous l'avez sûrement entendu. "
+   },
+   {
+    "var": "p#tour-chapter.tour-chapter \"Quelqu'un a-t-il vérifié ?\"",
+    "storlek": "11 px",
+    "text": "Quelqu'un a-t-il vérifié ?"
+   },
+   {
+    "var": "p.tour-part-label \"On dit\"",
+    "storlek": "11 px",
+    "text": "On dit"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 51
+ }
+}

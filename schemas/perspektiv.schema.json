@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: I perspektiv (jämförelser, #128)",
+  "type": "object",
+  "required": ["schema", "perspektiv"],
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/perspektiv@1$" },
+    "notes": { "type": "string" },
+    "perspektiv": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "events", "show", "review", "title", "measure", "a", "b"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "events": { "description": "Händelserna jämförelsen hör till (id i events.json); kan vara en enda, när det ena ledet är en sak utan egen händelse.", "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+          "show": { "description": "Astronomiska år [från, till] då kortet visas.", "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+          "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
+          "title": { "$ref": "#/$defs/text" },
+          "measure": { "description": "Det som jämförs (höjd, tid, sträcka), per språk.", "$ref": "#/$defs/text" },
+          "a": { "$ref": "#/$defs/side" },
+          "b": { "$ref": "#/$defs/side" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } }, "additionalProperties": { "type": "string" } },
+    "side": {
+      "description": "Ett led: värdet är ett tal ur en öppnad källa. Kvoten lagras inte, den räknas fram i js/perspektiv.js.",
+      "type": "object", "required": ["label", "value", "unit", "sources"], "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "value": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,399 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "ME",
+ "qid": "Q236",
+ "namn": {
+  "sv": "Montenegro",
+  "en": "Montenegro",
+  "de": "Montenegro",
+  "es": "Montenegro",
+  "fr": "Monténégro"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 25,
+ "antalNaturalEarth": 21,
+ "antalParade": 21,
+ "regioner": [
+  {
+   "adm1": "MNE-1508",
+   "iso": "ME-01",
+   "namnNE": "Andrijevica",
+   "typ": "Municipality",
+   "qid": "Q2384773",
+   "namn": {
+    "de": "Gemeinde Andrijevica",
+    "en": "Andrijevica Municipality",
+    "es": "Municipio de Andrijevica",
+    "fr": "Andrijevica",
+    "sv": "Andrijevica"
+   },
+   "koord": "Point(19.79 42.73)",
+   "metod": "iso",
+   "underlag": "wikipedia__Andrijevica_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1496",
+   "iso": "ME-02",
+   "namnNE": "Bar",
+   "typ": "Municipality",
+   "qid": "Q2604068",
+   "namn": {
+    "sv": "Bar",
+    "fr": "Bar",
+    "de": "Gemeinde Bar",
+    "en": "Bar Municipality",
+    "es": "Municipio de Bar"
+   },
+   "koord": "Point(19.1 42.1)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bar_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1509",
+   "iso": "ME-03",
+   "namnNE": "Berane",
+   "typ": "Municipality",
+   "qid": "Q4853794",
+   "namn": {
+    "sv": "Berane",
+    "fr": "Berane",
+    "de": "Gemeinde Berane",
+    "en": "Berane Municipality",
+    "es": "Municipio de Berane"
+   },
+   "koord": "Point(19.866666666 42.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Berane_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1510",
+   "iso": "ME-04",
+   "namnNE": "Bijelo Polje",
+   "typ": "Municipality",
+   "qid": "Q4086488",
+   "namn": {
+    "fr": "Bijelo Polje",
+    "sv": "Bijelo Polje",
+    "de": "Gemeinde Bijelo Polje",
+    "en": "Bijelo Polje Municipality",
+    "es": "Municipio de Bijelo Polje"
+   },
+   "koord": "Point(19.74555557 43.02916668)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bijelo_Polje_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1499",
+   "iso": "ME-05",
+   "namnNE": "Budva",
+   "typ": "Municipality",
+   "qid": "Q3739214",
+   "namn": {
+    "fr": "Budva",
+    "sv": "Budva",
+    "de": "Gemeinde Budva",
+    "en": "Budva Municipality",
+    "es": "Municipio de Budva"
+   },
+   "koord": "Point(18.85 42.28333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Budva_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1500",
+   "iso": "ME-06",
+   "namnNE": "Cetinje",
+   "typ": "Municipality",
+   "qid": "Q3305075",
+   "namn": {
+    "fr": "Cetinje",
+    "sv": "Cetinje",
+    "de": "Gemeinde Cetinje",
+    "en": "Old Royal Capital Cetinje",
+    "es": "Municipio de Cetinje"
+   },
+   "koord": "Point(18.91972 42.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Old_Royal_Capital_Cetinje.json"
+  },
+  {
+   "adm1": "MNE-1511",
+   "iso": "ME-07",
+   "namnNE": "Danilovgrad",
+   "typ": "Municipality",
+   "qid": "Q3741507",
+   "namn": {
+    "de": "Gemeinde Danilovgrad",
+    "en": "Danilovgrad Municipality",
+    "es": "Municipio de Danilovgrad",
+    "fr": "Danilovgrad",
+    "sv": "Danilovgrad"
+   },
+   "koord": "Point(19.05 42.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Danilovgrad_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1506",
+   "iso": "ME-08",
+   "namnNE": "Herceg Novi",
+   "typ": "Municipality",
+   "qid": "Q3317366",
+   "namn": {
+    "fr": "Herceg Novi",
+    "sv": "Herceg Novi",
+    "de": "Gemeinde Herceg Novi",
+    "en": "Herceg Novi Municipality",
+    "es": "Municipio de Herceg Novi"
+   },
+   "koord": "Point(18.533333333 42.45)",
+   "metod": "iso",
+   "underlag": "wikipedia__Herceg_Novi_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1512",
+   "iso": "ME-09",
+   "namnNE": "Kolašin",
+   "typ": "Municipality",
+   "qid": "Q3303233",
+   "namn": {
+    "sv": "Kolašin",
+    "de": "Gemeinde Kolašin",
+    "en": "Kolašin Municipality",
+    "es": "Municipio de Kolašin",
+    "fr": "Kolašin"
+   },
+   "koord": "Point(19.5186 42.8239)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kolašin_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1507",
+   "iso": "ME-10",
+   "namnNE": "Kotor",
+   "typ": "Municipality",
+   "qid": "Q4856305",
+   "namn": {
+    "sv": "Kotor",
+    "fr": "Kotor",
+    "de": "Gemeinde Kotor",
+    "en": "Kotor Municipality",
+    "es": "Municipio de Kotor"
+   },
+   "koord": "Point(18.76666667 42.43333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kotor_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1513",
+   "iso": "ME-11",
+   "namnNE": "Mojkovac",
+   "typ": "Municipality",
+   "qid": "Q3299782",
+   "namn": {
+    "sv": "Mojkovac",
+    "de": "Gemeinde Mojkovac",
+    "en": "Mojkovac Municipality",
+    "es": "Municipio de Mojkovac",
+    "fr": "Mojkovac"
+   },
+   "koord": "Point(19.581666666 42.958611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mojkovac_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1514",
+   "iso": "ME-12",
+   "namnNE": "Nikšic",
+   "typ": "Municipality",
+   "qid": "Q4865016",
+   "namn": {
+    "fr": "Nikšić",
+    "sv": "Niksic",
+    "de": "Gemeinde Nikšić",
+    "en": "Nikšić Municipality",
+    "es": "Municipio de Nikšić"
+   },
+   "koord": "Point(18.94 42.78)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nikšić_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1503",
+   "iso": "ME-13",
+   "namnNE": "Plav",
+   "typ": "Municipality",
+   "qid": "Q4859821",
+   "namn": {
+    "sv": "Plav",
+    "fr": "Plav",
+    "de": "Gemeinde Plav",
+    "en": "Plav Municipality",
+    "es": "Municipio de Plav"
+   },
+   "koord": "Point(19.93333333 42.58333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Plav_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1516",
+   "iso": "ME-14",
+   "namnNE": "Pljevlja",
+   "typ": "Municipality",
+   "qid": "Q3299950",
+   "namn": {
+    "fr": "Pljevlja",
+    "sv": "Pljevlja",
+    "de": "Gemeinde Pljevlja",
+    "en": "Pljevlja Municipality",
+    "es": "Municipio de Pljevlja"
+   },
+   "koord": "Point(19.35 43.35)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pljevlja_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1515",
+   "iso": "ME-15",
+   "namnNE": "Plužine",
+   "typ": "Municipality",
+   "qid": "Q4864476",
+   "namn": {
+    "fr": "Plužine",
+    "sv": "Plužine",
+    "de": "Gemeinde Plužine",
+    "en": "Plužine Municipality",
+    "es": "Municipio de Plužine"
+   },
+   "koord": "Point(18.833333333 43.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Plužine_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1517",
+   "iso": "ME-16",
+   "namnNE": "Podgorica",
+   "typ": "Municipality",
+   "qid": "Q3305250",
+   "namn": {
+    "fr": "Podgorica",
+    "sv": "Podgorica",
+    "de": "Gemeinde Podgorica",
+    "en": "Podgorica Capital City",
+    "es": "Municipio de Podgorica"
+   },
+   "koord": "Point(19.28 42.47)",
+   "metod": "iso",
+   "underlag": "wikipedia__Podgorica_Capital_City.json"
+  },
+  {
+   "adm1": "MNE-1501",
+   "iso": "ME-17",
+   "namnNE": "Rožaje",
+   "typ": "Municipality",
+   "qid": "Q3296677",
+   "namn": {
+    "de": "Gemeinde Rožaje",
+    "en": "Rožaje Municipality",
+    "es": "Municipio de Rožaje",
+    "fr": "Rožaje",
+    "sv": "Rožaje"
+   },
+   "koord": "Point(20.16666667 42.83333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rožaje_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1519",
+   "iso": "ME-18",
+   "namnNE": "Šavnik",
+   "typ": "Municipality",
+   "qid": "Q13365880",
+   "namn": {
+    "de": "Gemeinde Šavnik",
+    "en": "Šavnik Municipality",
+    "es": "Municipio de Šavnik",
+    "fr": "Šavnik",
+    "sv": "Šavnik"
+   },
+   "koord": "Point(19.09389 42.95639)",
+   "metod": "iso",
+   "underlag": "wikipedia__Šavnik_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1518",
+   "iso": "ME-19",
+   "namnNE": "Tivat",
+   "typ": "Municipality",
+   "qid": "Q3738564",
+   "namn": {
+    "fr": "Tivat",
+    "sv": "Tivat",
+    "de": "Gemeinde Tivat",
+    "en": "Tivat Municipality",
+    "es": "Municipio de Tivat"
+   },
+   "koord": "Point(18.7 42.43)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tivat_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1497",
+   "iso": "ME-20",
+   "namnNE": "Ulcinj",
+   "typ": "Municipality",
+   "qid": "Q3305169",
+   "namn": {
+    "fr": "Ulcinj",
+    "de": "Gemeinde Ulcinj",
+    "en": "Ulcinj Municipality",
+    "es": "Municipio de Ulcinj",
+    "sv": "Ulcinj kommun"
+   },
+   "koord": "Point(19.216666666 41.933333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ulcinj_Municipality.json"
+  },
+  {
+   "adm1": "MNE-1520",
+   "iso": "ME-21",
+   "namnNE": "Žabljak",
+   "typ": "Municipality",
+   "qid": "Q3304454",
+   "namn": {
+    "fr": "Žabljak",
+    "sv": "Žabljak",
+    "de": "Gemeinde Žabljak",
+    "en": "Žabljak Municipality",
+    "es": "Municipio de Žabljak"
+   },
+   "koord": "Point(19.11666667 43.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Žabljak_Municipality.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q16085370",
+   "iso": "ME-22",
+   "namn": "Gusinje Municipality"
+  },
+  {
+   "qid": "Q15630696",
+   "iso": "ME-23",
+   "namn": "Petnjica Municipality"
+  },
+  {
+   "qid": "Q12750439",
+   "iso": "ME-24",
+   "namn": "Tuzi Municipality"
+  },
+  {
+   "qid": "Q12750430",
+   "iso": "ME-25",
+   "namn": "Zeta Municipality"
+  }
+ ],
+ "barNaturalEarth": []
+}

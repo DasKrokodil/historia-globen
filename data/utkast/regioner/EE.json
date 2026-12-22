@@ -1,0 +1,276 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "EE",
+ "qid": "Q191",
+ "namn": {
+  "sv": "Estland",
+  "en": "Estonia",
+  "de": "Estland",
+  "es": "Estonia",
+  "fr": "Estonie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 15,
+ "antalNaturalEarth": 15,
+ "antalParade": 15,
+ "regioner": [
+  {
+   "adm1": "EST-1654",
+   "iso": "EE-37",
+   "namnNE": "Harju",
+   "typ": "County",
+   "qid": "Q180200",
+   "namn": {
+    "fr": "Harju",
+    "de": "Kreis Harju",
+    "en": "Harju County",
+    "es": "Condado de Harju",
+    "sv": "Harjumaa"
+   },
+   "koord": "Point(25.0 59.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Harju_County.json"
+  },
+  {
+   "adm1": "EST-1660",
+   "iso": "EE-39",
+   "namnNE": "Hiiu",
+   "typ": "County",
+   "qid": "Q1466462",
+   "namn": {
+    "de": "Kreis",
+    "fr": "Hiiu",
+    "en": "Hiiu County",
+    "es": "Condado de Hiiu",
+    "sv": "Hiiu län"
+   },
+   "koord": "Point(22.666666666 58.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hiiu_County.json"
+  },
+  {
+   "adm1": "EST-1655",
+   "iso": "EE-44",
+   "namnNE": "Ida-Viru",
+   "typ": "County",
+   "qid": "Q189963",
+   "namn": {
+    "de": "Kreis Ida-Viru",
+    "en": "Ida-Viru County",
+    "es": "Condado de Ida-Viru",
+    "fr": "Viru oriental",
+    "sv": "Ida-Virumaa"
+   },
+   "koord": "Point(27.3 59.216666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Ida-Viru_County.json"
+  },
+  {
+   "adm1": "EST-1657",
+   "iso": "EE-49",
+   "namnNE": "Jõgeva",
+   "typ": "County",
+   "qid": "Q189974",
+   "namn": {
+    "fr": "Jõgeva",
+    "de": "Kreis Jõgeva",
+    "en": "Jõgeva County",
+    "es": "Condado de Jõgeva",
+    "sv": "Jõgevamaa"
+   },
+   "koord": "Point(26.4 58.7)",
+   "metod": "namn",
+   "underlag": "wikipedia__Jõgeva_County.json"
+  },
+  {
+   "adm1": "EST-1656",
+   "iso": "EE-51",
+   "namnNE": "Järva",
+   "typ": "County",
+   "qid": "Q188068",
+   "namn": {
+    "sv": "Järvamaa",
+    "fr": "Järva",
+    "de": "Kreis Järva",
+    "en": "Järva County",
+    "es": "Condado de Järva"
+   },
+   "koord": "Point(25.55 58.883333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Järva_County.json"
+  },
+  {
+   "adm1": "EST-1661",
+   "iso": "EE-57",
+   "namnNE": "Lääne",
+   "typ": "County",
+   "qid": "Q189968",
+   "namn": {
+    "es": "Condado de Lääne",
+    "fr": "Lääne",
+    "sv": "Läänemaa",
+    "de": "Kreis Lääne",
+    "en": "Lääne County"
+   },
+   "koord": "Point(23.75 58.916666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lääne_County.json"
+  },
+  {
+   "adm1": "EST-1658",
+   "iso": "EE-59",
+   "namnNE": "Lääne-Viru",
+   "typ": "County",
+   "qid": "Q189952",
+   "namn": {
+    "de": "Kreis Lääne-Viru",
+    "en": "Lääne-Viru County",
+    "es": "Condado de Lääne-Viru",
+    "fr": "Viru occidental",
+    "sv": "Lääne-Virumaa"
+   },
+   "koord": "Point(26.348055555 59.349444444)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lääne-Viru_County.json"
+  },
+  {
+   "adm1": "EST-2347",
+   "iso": "EE-65",
+   "namnNE": "Põlva",
+   "typ": "County",
+   "qid": "Q191813",
+   "namn": {
+    "fr": "Põlva",
+    "de": "Kreis Põlva",
+    "en": "Põlva County",
+    "es": "Condado de Põlva",
+    "sv": "Põlva län"
+   },
+   "koord": "Point(27.083333333 58.083333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Põlva_County.json"
+  },
+  {
+   "adm1": "EST-2346",
+   "iso": "EE-67",
+   "namnNE": "Pärnu",
+   "typ": "County",
+   "qid": "Q185036",
+   "namn": {
+    "fr": "Pärnu",
+    "de": "Kreis Pärnu",
+    "en": "Pärnu County",
+    "es": "Condado de Pärnu",
+    "sv": "Pärnu län"
+   },
+   "koord": "Point(24.583333333 58.416666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Pärnu_County.json"
+  },
+  {
+   "adm1": "EST-2348",
+   "iso": "EE-70",
+   "namnNE": "Rapla",
+   "typ": "County",
+   "qid": "Q192352",
+   "namn": {
+    "de": "Kreis Rapla",
+    "en": "Rapla County",
+    "es": "Condado de Rapla",
+    "sv": "Rapla län",
+    "fr": "Rapla"
+   },
+   "koord": "Point(24.75 58.916666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Rapla_County.json"
+  },
+  {
+   "adm1": "EST-2352",
+   "iso": "EE-74",
+   "namnNE": "Saare",
+   "typ": "Municipality",
+   "qid": "Q203272",
+   "namn": {
+    "de": "Kreis Saare",
+    "es": "Condado de Saare",
+    "sv": "Saare län",
+    "en": "Saare County",
+    "fr": "Saare"
+   },
+   "koord": "Point(22.583333333 58.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saare_County.json"
+  },
+  {
+   "adm1": "EST-1659",
+   "iso": "EE-78",
+   "namnNE": "Tartu",
+   "typ": "County",
+   "qid": "Q192370",
+   "namn": {
+    "sv": "Tartumaa",
+    "fr": "Tartu",
+    "de": "Kreis Tartu",
+    "en": "Tartu County",
+    "es": "Condado de Tartu"
+   },
+   "koord": "Point(26.716666666 58.366666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Tartu_County.json"
+  },
+  {
+   "adm1": "EST-2349",
+   "iso": "EE-82",
+   "namnNE": "Valga",
+   "typ": "County",
+   "qid": "Q192362",
+   "namn": {
+    "fr": "Valga",
+    "de": "Kreis Valga",
+    "en": "Valga County",
+    "es": "condado de Valga",
+    "sv": "Valga län"
+   },
+   "koord": "Point(26.166666666 57.866666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Valga_County.json"
+  },
+  {
+   "adm1": "EST-2350",
+   "iso": "EE-84",
+   "namnNE": "Viljandi",
+   "typ": "County",
+   "qid": "Q192061",
+   "namn": {
+    "fr": "Viljandi",
+    "de": "Kreis Viljandi",
+    "en": "Viljandi County",
+    "es": "Condado de Viljandi",
+    "sv": "Viljandi län"
+   },
+   "koord": "Point(25.583333333 58.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Viljandi_County.json"
+  },
+  {
+   "adm1": "EST-2351",
+   "iso": "EE-86",
+   "namnNE": "Võru",
+   "typ": "County",
+   "qid": "Q188076",
+   "namn": {
+    "sv": "Võru län",
+    "fr": "Võru",
+    "de": "Kreis Võru",
+    "en": "Võru County",
+    "es": "Condado de Võru"
+   },
+   "koord": "Point(26.916666666 57.75)",
+   "metod": "namn",
+   "underlag": "wikipedia__Võru_County.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

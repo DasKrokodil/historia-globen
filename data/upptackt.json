@@ -1,17 +1,17 @@
 {
   "schema": "historia-globen/upptackt@2",
   "title": { "sv": "Upptäcktsresor", "en": "Voyages of discovery", "de": "Entdeckungsreisen", "es": "Viajes de descubrimiento", "fr": "Grandes découvertes" },
-  "notes": "Upptäcktsvyn (#101): ett läge i Lager med gammal kartstil. Allt ritas på lagerbilden (beslut 1) av js/layers/discovery.js. perspective är raden som förklarar vad 'upptäckt' betyder här. paper är den åldrade papperskartan som täcker grundkartan medan vyn är på: grain = papperskornens styrka (0–1), stains = antal fläckar, stainStrength = fläckarnas styrka, seed = fröet som bestämmer var korn och fläckar hamnar, waterLines = vattenlinjer längs kusten (count = antal band, widthDeg = det bredaste bandets bredd i grader, opacity), coastPx = bläckkustens bredd i bildpunkter på lagerbilden, vignette = mörkare kanter mot polerna (0–1), vignetteSides = hur stor del av den som gäller mot datumlinjen, rhumb = portolanlinjer ut från varje dekoration med rhumb: true (directions = antal riktningar, avrundas till en multipel av 8; lengthDeg = linjernas längd i grader; opacity; widthPx = bredd i bildpunkter). home är vyns utgångspunkt i Europa: regions = regioner som är kända från vyns början och aldrig ligger under dimman (id, file = GeoJSON-geometri; europa kommer ur Natural Earth 1:50m via tools/europa_dimma.py, utan områden över haven, med Ryssland till Uralbergen och utan Turkiet och Kaukasus; #872), empires = grupp-id i data/empires/index.json för de europeiska rikena, där dimman är lyft för varje period som har börjat, och neighborDeg = hur nära (i grader) ett annat rikes område ska ha legat ett hemrikes område under samma år för att räknas som granne; då lyfts dimman över grannen från det året, för varje period som har börjat (grannarnas grannar räknas inte). fog är dimman som täcker kartan: den lyfts i en korridor (corridorDeg grader bred) längs varje etapp i data/routes som har börjat, så långt som linjelagret har ritat den, och förblir lyft senare år. När en lyft korridor når ett rikes område i data/empires (någon period, före eller under rikets tid) lyfts dimman över hela riket, för varje period som har börjat (#377, regel A). opacity är dimmans täckning (0–1; nära 1 döljer det okända helt), soften hur mycket bredare korridorens mjuka kant är, grain papperskornen i dimman, hatch styrkan på bläckskrafferingen längs dimmans kant (0 = ingen), hatchDeg skrafferingsbandets bredd i grader och hatchSpacingDeg avståndet mellan strecken i grader. labels är texterna i dimman (at = [longitud, latitud], size = textens höjd i grader). decorations är bilder ur gamla kartor (public domain) mitt i öppna hav: file, at = [longitud, latitud] för bildens mitt, width = bredd i grader, fade = tonas bort när en lyft korridor kommer nära (inom bildens radie), rhumb = portolanlinjer ut från bildens mitt (kompassrosor), source = id i sources.json. Färgerna står som CSS-variabler (--discovery-fog, --discovery-ink, --discovery-sea, --discovery-land, --discovery-stain, --discovery-edge, --discovery-rhumb-half, --discovery-rhumb-quarter).",
+  "notes": "knowledge: level anger hur stor andel av dimman som lyfts (större än 0 och högst 1, standard 1). Upptäcktsvyn (#101): ett läge i Lager med gammal kartstil. Allt ritas på lagerbilden (beslut 1) av js/layers/discovery.js. perspective är raden som förklarar vad 'upptäckt' betyder här. paper är den åldrade papperskartan som täcker grundkartan medan vyn är på: grain = papperskornens styrka (0–1), stains = antal fläckar, stainStrength = fläckarnas styrka, seed = fröet som bestämmer var korn och fläckar hamnar, waterLines = vattenlinjer längs kusten (count = antal band, widthDeg = det bredaste bandets bredd i grader, opacity), coastPx = bläckkustens bredd i bildpunkter på lagerbilden, vignette = mörkare kanter mot polerna (0–1), vignetteSides = hur stor del av den som gäller mot datumlinjen, rhumb = portolanlinjer ut från varje dekoration med rhumb: true (directions = antal riktningar, avrundas till en multipel av 8; lengthDeg = linjernas längd i grader; opacity; widthPx = bredd i bildpunkter). home är vyns utgångspunkt i Europa: regions = regioner som är kända från vyns början och aldrig ligger under dimman (id, file = GeoJSON-geometri; europa kommer ur Natural Earth 1:50m via tools/europa_dimma.py, utan områden över haven, med Ryssland till Uralbergen och utan Turkiet och Kaukasus; #872), empires = grupp-id i data/empires/index.json för de europeiska rikena, där dimman är lyft för varje period som har börjat, och neighborDeg = hur nära (i grader) ett annat rikes område ska ha legat ett hemrikes område under samma år för att räknas som granne; då lyfts dimman över grannen från det året, för varje period som har börjat (grannarnas grannar räknas inte). fog är dimman som täcker kartan: den lyfts i en korridor (corridorDeg grader bred) längs varje etapp i data/routes som har börjat, så långt som linjelagret har ritat den, och förblir lyft senare år. När en lyft korridor når ett rikes område i data/empires (någon period, före eller under rikets tid) lyfts dimman över hela riket, för varje period som har börjat (#377, regel A). opacity är dimmans täckning (0–1; nära 1 döljer det okända helt), soften hur mycket bredare korridorens mjuka kant är, grain papperskornen i dimman, hatch styrkan på bläckskrafferingen längs dimmans kant (0 = ingen), hatchDeg skrafferingsbandets bredd i grader och hatchSpacingDeg avståndet mellan strecken i grader. labels är texterna i dimman (at = [longitud, latitud], size = textens höjd i grader). decorations är bilder ur gamla kartor (public domain) mitt i öppna hav: file, at = [longitud, latitud] för bildens mitt, width = bredd i grader, fade = tonas bort när en lyft korridor kommer nära (inom bildens radie), rhumb = portolanlinjer ut från bildens mitt (kompassrosor), source = id i sources.json. Färgerna står som CSS-variabler (--discovery-fog, --discovery-ink, --discovery-sea, --discovery-land, --discovery-stain, --discovery-edge, --discovery-rhumb-half, --discovery-rhumb-quarter).",
   "perspective": {
-    "sv": "Vyn ser världen från Europa och visar källbelagd kartkunskap där sådan har lagts in. Europa är känt från början: dimman ligger aldrig över Europa, och den är lyft över de europeiska rikena i datan, till exempel Rom och Makedonien med Alexanders erövringar, och över rikena som gränsade till dem. Utöver resor och riken lyfts dimman över områden som samtida kartkällor återger. Europa är här länderna som Natural Earth räknar dit, med Ryssland till Uralbergen. Dimman säger inte att andra platser var obebodda eller okända för dem som levde där.",
-    "en": "The view sees the world from Europe and shows sourced cartographic knowledge where it has been added. Europe is known from the start: the fog never covers Europe, and it is lifted over the European states in the data, for example Rome and Macedon with Alexander's conquests, and over the states that bordered them. In addition to journeys and states, the fog lifts over areas shown in contemporary cartographic sources. Here, Europe means the countries that Natural Earth counts as European, with Russia up to the Ural Mountains. The fog does not mean that other places were uninhabited or unknown to the people who lived there.",
-    "de": "Die Ansicht betrachtet die Welt von Europa aus und zeigt quellenbelegte kartographische Kenntnisse, soweit sie hinzugefügt wurden. Europa ist von Anfang an bekannt: Der Nebel liegt nie über Europa, und er ist über den europäischen Reichen in den Daten gelichtet, zum Beispiel über Rom und Makedonien mit den Eroberungen Alexanders, und über den Reichen, die an sie grenzten. Zusätzlich zu Reisen und Reichen lichtet sich der Nebel über Gebieten, die zeitgenössische Karten zeigen. Europa sind hier die Länder, die Natural Earth zu Europa zählt, mit Russland bis zum Ural. Der Nebel bedeutet nicht, dass andere Orte unbewohnt oder den dort lebenden Menschen unbekannt waren.",
-    "es": "La vista observa el mundo desde Europa y muestra conocimiento cartográfico con fuentes allí donde se ha añadido. Europa es conocida desde el principio: la niebla nunca cubre Europa, y está despejada sobre los estados europeos de los datos, por ejemplo Roma y Macedonia con las conquistas de Alejandro, y sobre los estados que lindaban con ellos. Además de los viajes y los estados, la niebla se despeja sobre zonas que muestran fuentes cartográficas contemporáneas. Aquí, Europa son los países que Natural Earth cuenta como europeos, con Rusia hasta los montes Urales. La niebla no significa que otros lugares estuvieran deshabitados o fueran desconocidos para quienes vivían allí.",
-    "fr": "La vue regarde le monde depuis l’Europe et montre les connaissances cartographiques sourcées là où elles ont été ajoutées. L’Europe est connue dès le début : le brouillard ne couvre jamais l’Europe, et il est levé sur les États européens des données, par exemple Rome et la Macédoine avec les conquêtes d’Alexandre, et sur les États qui les bordaient. Outre les voyages et les États, le brouillard se lève sur les zones que montrent des sources cartographiques contemporaines. Ici, l’Europe désigne les pays que Natural Earth compte comme européens, avec la Russie jusqu’à l’Oural. Le brouillard ne signifie pas que les autres lieux étaient inhabités ou inconnus des personnes qui y vivaient."
+    "sv": "Vyn ser världen från Europa och visar källbelagd europeisk kartografi där sådan har lagts in. Ytorna är vår tolkning av samtida kartor. Europa är känt från början: dimman ligger aldrig över Europa, och den är lyft över de europeiska rikena i datan, till exempel Rom och Makedonien med Alexanders erövringar, och över rikena som gränsade till dem. Utöver resor och riken lyfts dimman över områden som samtida kartkällor återger. Europa är här länderna som Natural Earth räknar dit, med Ryssland till Uralbergen. Dimman säger inte att andra platser var obebodda eller okända för dem som levde där.",
+    "en": "The view sees the world from Europe and shows sourced European cartography where it has been added. The areas are our interpretation of contemporary maps. Europe is known from the start: the fog never covers Europe, and it is lifted over the European states in the data, for example Rome and Macedon with Alexander’s conquests, and over the states that bordered them. In addition to journeys and states, the fog lifts over areas shown in contemporary cartographic sources. Here, Europe means the countries that Natural Earth counts as European, with Russia up to the Ural Mountains. The fog does not mean that other places were uninhabited or unknown to the people who lived there.",
+    "de": "Die Ansicht betrachtet die Welt von Europa aus und zeigt quellenbelegte europäische Kartografie, soweit sie hinzugefügt wurde. Die Flächen sind unsere Interpretation zeitgenössischer Karten. Europa ist von Anfang an bekannt: Der Nebel liegt nie über Europa, und er ist über den europäischen Reichen in den Daten gelichtet, zum Beispiel über Rom und Makedonien mit den Eroberungen Alexanders, und über den Reichen, die an sie grenzten. Zusätzlich zu Reisen und Reichen lichtet sich der Nebel über Gebieten, die zeitgenössische Karten zeigen. Europa sind hier die Länder, die Natural Earth zu Europa zählt, mit Russland bis zum Ural. Der Nebel bedeutet nicht, dass andere Orte unbewohnt oder den dort lebenden Menschen unbekannt waren.",
+    "es": "La vista observa el mundo desde Europa y muestra cartografía europea con fuentes allí donde se ha añadido. Las áreas son nuestra interpretación de mapas de la época. Europa es conocida desde el principio: la niebla nunca cubre Europa, y está despejada sobre los estados europeos de los datos, por ejemplo Roma y Macedonia con las conquistas de Alejandro, y sobre los estados que lindaban con ellos. Además de los viajes y los estados, la niebla se despeja sobre zonas que muestran fuentes cartográficas contemporáneas. Aquí, Europa son los países que Natural Earth cuenta como europeos, con Rusia hasta los montes Urales. La niebla no significa que otros lugares estuvieran deshabitados o fueran desconocidos para quienes vivían allí.",
+    "fr": "La vue regarde le monde depuis l’Europe et montre la cartographie européenne sourcée là où elle a été ajoutée. Les surfaces sont notre interprétation des cartes de l’époque. L’Europe est connue dès le début : le brouillard ne couvre jamais l’Europe, et il est levé sur les États européens des données, par exemple Rome et la Macédoine avec les conquêtes d’Alexandre, et sur les États qui les bordaient. Outre les voyages et les États, le brouillard se lève sur les zones que montrent des sources cartographiques contemporaines. Ici, l’Europe désigne les pays que Natural Earth compte comme européens, avec la Russie jusqu’à l’Oural. Le brouillard ne signifie pas que les autres lieux étaient inhabités ou inconnus des personnes qui y vivaient."
   },
   "credit": {
     "sv": "Kartbilder: havsmonster ur Olaus Magnus Carta marina (1539) och en kompassros ur Guillaume Brouscons världskarta (1543). Public domain, via Wikimedia Commons.",
-    "en": "Map images: sea monsters from Olaus Magnus's Carta marina (1539) and a compass rose from Guillaume Brouscon's world chart (1543). Public domain, via Wikimedia Commons.",
+    "en": "Map images: sea monsters from Olaus Magnus’s Carta marina (1539) and a compass rose from Guillaume Brouscon’s world chart (1543). Public domain, via Wikimedia Commons.",
     "de": "Kartenbilder: Seeungeheuer aus Olaus Magnus’ Carta marina (1539) und eine Kompassrose aus Guillaume Brouscons Weltkarte (1543). Gemeinfrei, über Wikimedia Commons.",
     "fr": "Images de la carte : monstres marins tirés de la Carta marina d’Olaus Magnus (1539) et rose des vents tirée de la carte du monde de Guillaume Brouscon (1543). Domaine public, via Wikimedia Commons.",
     "es": "Imágenes del mapa: monstruos marinos de la Carta marina de Olaus Magnus (1539) y una rosa de los vientos del mapamundi de Guillaume Brouscon (1543). Dominio público, vía Wikimedia Commons."
@@ -60,7 +60,7 @@
       "sources": ["loc-burr-usa-1839"],
       "note": {
         "sv": "Ungefärligt område som Burrs karta från 1839 visar för USA och delar av grannländerna. Ytan är inte en nutida gräns och säger inte att varje plats var lika väl uppmätt.",
-        "en": "Approximate area shown by Burr's 1839 map for the United States and parts of adjacent countries. It is not a modern boundary and does not say every place was equally surveyed.",
+        "en": "Approximate area shown by Burr’s 1839 map for the United States and parts of adjacent countries. It is not a modern boundary and does not say every place was equally surveyed.",
         "de": "Ungefähres Gebiet, das Burrs Karte von 1839 für die Vereinigten Staaten und Teile der Nachbarländer zeigt. Es ist keine moderne Grenze und besagt nicht, dass jeder Ort gleich gut vermessen war.",
         "es": "Área aproximada mostrada por el mapa de Burr de 1839 para Estados Unidos y partes de los países vecinos. No es una frontera moderna ni afirma que todos los lugares estuvieran medidos por igual.",
         "fr": "Zone approximative montrée par la carte de Burr de 1839 pour les États-Unis et une partie des pays voisins. Ce n’est pas une frontière moderne et elle ne signifie pas que tous les lieux étaient relevés avec la même précision."
@@ -75,7 +75,7 @@
       "sources": ["loc-piadyshev-russian-empire-1827"],
       "note": {
         "sv": "Ungefärligt område med kartkunskap om Sibirien i Piadyshevs atlas från 1827. Centralasien, Fjärran östern och de arktiska polarområdena räknas inte som fullt kartlagda här.",
-        "en": "Approximate area of mapped knowledge of Siberia in Piadyshev's 1827 atlas. Central Asia, the Far East, and the Arctic polar regions are not treated as fully mapped here.",
+        "en": "Approximate area of mapped knowledge of Siberia in Piadyshev’s 1827 atlas. Central Asia, the Far East, and the Arctic polar regions are not treated as fully mapped here.",
         "de": "Ungefähres Gebiet kartographischen Wissens über Sibirien in Piadyshevs Atlas von 1827. Zentralasien, der Ferne Osten und die arktischen Polarregionen gelten hier nicht als vollständig kartiert.",
         "es": "Área aproximada de conocimiento cartográfico de Siberia en el atlas de Piadyshev de 1827. Asia Central, el Lejano Oriente y las regiones polares árticas no se consideran plenamente cartografiadas aquí.",
         "fr": "Zone approximative des connaissances cartographiques sur la Sibérie dans l’atlas de Piadyshev de 1827. L’Asie centrale, l’Extrême-Orient et les régions polaires arctiques ne sont pas considérés comme entièrement cartographiés ici."
@@ -90,7 +90,7 @@
       "sources": ["loc-berghaus-central-asia-1839", "loc-black-world-1840"],
       "note": {
         "sv": "Ungefärligt område som Berghaus karta Iran und Turan från 1839 återger. Kartan skiljer stater och större geografiska regioner; den innebär inte att varje del av Centralasien var lika noggrant uppmätt.",
-        "en": "Approximate area shown by Berghaus's 1839 map Iran und Turan. The map distinguishes states and major geographical regions; it does not mean every part of Central Asia was surveyed equally closely.",
+        "en": "Approximate area shown by Berghaus’s 1839 map Iran und Turan. The map distinguishes states and major geographical regions; it does not mean every part of Central Asia was surveyed equally closely.",
         "de": "Ungefähres Gebiet, das Berghaus’ Karte Iran und Turan von 1839 zeigt. Die Karte unterscheidet Staaten und große geografische Regionen; sie bedeutet nicht, dass jeder Teil Zentralasiens gleich genau vermessen war.",
         "es": "Área aproximada mostrada por el mapa Iran und Turan de Berghaus de 1839. El mapa distingue estados y grandes regiones geográficas; no significa que cada parte de Asia Central fuera medida con la misma precisión.",
         "fr": "Zone approximative montrée par la carte Iran und Turan de Berghaus de 1839. La carte distingue les États et les grandes régions géographiques ; elle ne signifie pas que chaque partie de l’Asie centrale ait été relevée avec la même précision."
@@ -120,7 +120,7 @@
       "sources": ["loc-tanner-atlas-1844"],
       "note": {
         "sv": "Ungefärligt område för Canada West, Canada East och de atlantiska kolonier som har egna kartor i Tanners atlas från 1844. Det omfattar inte Kanadas nordliga inland eller arktiska övärld.",
-        "en": "Approximate area for Canada West, Canada East, and the Atlantic colonies with their own maps in Tanner's 1844 atlas. It does not include Canada's northern interior or Arctic archipelago.",
+        "en": "Approximate area for Canada West, Canada East, and the Atlantic colonies with their own maps in Tanner’s 1844 atlas. It does not include Canada’s northern interior or Arctic archipelago.",
         "de": "Ungefähres Gebiet von Canada West, Canada East und den atlantischen Kolonien, die in Tanners Atlas von 1844 eigene Karten haben. Kanadas nördliches Binnenland und die arktische Inselwelt sind nicht enthalten.",
         "es": "Área aproximada de Canada West, Canada East y las colonias atlánticas con mapas propios en el atlas de Tanner de 1844. No incluye el interior septentrional de Canadá ni el archipiélago ártico.",
         "fr": "Zone approximative de Canada West, Canada East et des colonies atlantiques qui disposent de leurs propres cartes dans l’atlas de Tanner de 1844. Elle n’inclut ni l’intérieur nord du Canada ni l’archipel arctique."
@@ -150,7 +150,7 @@
       "sources": ["loc-ortelius-africa-1575", "loc-black-world-1840"],
       "note": {
         "sv": "Försiktig avgränsning av Afrikas kuster och tydligt återgivna nordliga regioner i Ortelius karta från 1575. Inlandet lämnas delvis i dimma: även kartor från 1840 beskriver särskilt Afrikas inland som spekulativt.",
-        "en": "Conservative outline of Africa's coasts and clearly depicted northern regions in Ortelius's 1575 map. Much of the interior remains fogged: maps as late as 1840 describe Africa's interior as especially speculative.",
+        "en": "Conservative outline of Africa’s coasts and clearly depicted northern regions in Ortelius’s 1575 map. Part of the interior remains under fog: maps as late as 1840 describe Africa’s interior as especially speculative.",
         "de": "Vorsichtige Abgrenzung der afrikanischen Küsten und klar dargestellten nördlichen Regionen auf Ortelius’ Karte von 1575. Große Teile des Binnenlands bleiben im Nebel: Selbst Karten von 1840 beschreiben besonders Afrikas Inneres als spekulativ.",
         "es": "Delimitación prudente de las costas africanas y de las regiones septentrionales claramente representadas en el mapa de Ortelius de 1575. Gran parte del interior permanece en la niebla: incluso mapas de 1840 describen especialmente el interior de África como especulativo.",
         "fr": "Délimitation prudente des côtes africaines et des régions septentrionales clairement représentées sur la carte d’Ortelius de 1575. Une grande partie de l’intérieur reste dans le brouillard : même des cartes de 1840 décrivent l’intérieur de l’Afrique comme particulièrement spéculatif."
@@ -168,7 +168,7 @@
       "sources": ["loc-gutierrez-americas-1562", "loc-black-world-1840"],
       "note": {
         "sv": "Försiktig avgränsning av Sydamerikas kuster och de tydligt återgivna områdena på Gutiérrez karta över Amerika. Det omfattande inlandet lämnas delvis i dimma, eftersom även kartor från 1840 beskriver Sydamerikas inre som spekulativt.",
-        "en": "Conservative outline of South American coasts and the clearly depicted areas on Gutiérrez's map of the Americas. The extensive interior remains partly fogged, because maps as late as 1840 describe the interior of South America as speculative.",
+        "en": "Conservative outline of South American coasts and the clearly depicted areas on Gutiérrez’s map of the Americas. The extensive interior remains partly fogged, because maps as late as 1840 describe the interior of South America as speculative.",
         "de": "Vorsichtige Abgrenzung der südamerikanischen Küsten und der klar dargestellten Gebiete auf Gutiérrez’ Amerika-Karte. Das weitläufige Binnenland bleibt teilweise im Nebel, da selbst Karten von 1840 das Innere Südamerikas als spekulativ beschreiben.",
         "es": "Delimitación prudente de las costas sudamericanas y de las zonas claramente representadas en el mapa de América de Gutiérrez. El extenso interior permanece parcialmente en la niebla, ya que incluso mapas de 1840 describen el interior de Sudamérica como especulativo.",
         "fr": "Délimitation prudente des côtes sud-américaines et des zones clairement représentées sur la carte des Amériques de Gutiérrez. Le vaste intérieur reste en partie dans le brouillard, car même des cartes de 1840 décrivent l’intérieur de l’Amérique du Sud comme spéculatif."
@@ -185,7 +185,7 @@
       "sources": ["loc-gutierrez-americas-1562"],
       "note": {
         "sv": "Större karibiska öar som Gutiérrez karta över Amerika från 1562 återger. Små öar och exakta kuster är medvetet inte påstådda.",
-        "en": "Major Caribbean islands shown by Gutiérrez's 1562 map of the Americas. Small islands and exact coastlines are deliberately not asserted.",
+        "en": "Major Caribbean islands shown by Gutiérrez’s 1562 map of the Americas. Small islands and exact coastlines are deliberately not asserted.",
         "de": "Größere karibische Inseln, die Gutiérrez’ Amerika-Karte von 1562 zeigt. Kleine Inseln und genaue Küstenlinien werden bewusst nicht behauptet.",
         "es": "Islas caribeñas principales mostradas por el mapa de América de Gutiérrez de 1562. No se afirman deliberadamente las islas pequeñas ni las costas exactas.",
         "fr": "Principales îles des Caraïbes montrées par la carte des Amériques de Gutiérrez de 1562. Les petites îles et les côtes exactes ne sont délibérément pas affirmées."
@@ -203,7 +203,7 @@
       "sources": ["loc-cook-south-pacific-1777"],
       "note": {
         "sv": "Ungefärliga lägen för några ögrupper i södra Stilla havet som Cooks karta från 1777 redovisar med latitud och longitud. Detta gör inte hela oceanen känd.",
-        "en": "Approximate positions of several South Pacific island groups recorded with latitude and longitude on Cook's 1777 chart. This does not make the whole ocean known.",
+        "en": "Approximate positions of several South Pacific island groups recorded with latitude and longitude on Cook’s 1777 chart. This does not make the whole ocean known.",
         "de": "Ungefähre Lagen einiger südpazifischer Inselgruppen, die Cooks Karte von 1777 mit Breite und Länge verzeichnet. Dadurch wird nicht der ganze Ozean als bekannt dargestellt.",
         "es": "Posiciones aproximadas de varios grupos de islas del Pacífico Sur registrados con latitud y longitud en la carta de Cook de 1777. Esto no hace conocido todo el océano.",
         "fr": "Positions approximatives de plusieurs groupes d’îles du Pacifique Sud relevés avec latitude et longitude sur la carte de Cook de 1777. Cela ne rend pas tout l’océan connu."
@@ -221,7 +221,7 @@
       "sources": ["loc-ortelius-asia-1579"],
       "note": {
         "sv": "Försiktig avgränsning av områden som Ortelius Asienkarta återger. Norra Asien och Korea lämnas utanför, eftersom källan själv är ofullständig där.",
-        "en": "Cautious outline of areas shown by Ortelius's Asia map. Northern Asia and Korea are excluded because the source itself is incomplete there.",
+        "en": "Cautious outline of areas shown by Ortelius’s Asia map. Northern Asia and Korea are excluded because the source itself is incomplete there.",
         "de": "Vorsichtige Abgrenzung der Gebiete auf Ortelius’ Asienkarte. Nordasien und Korea bleiben aus, weil die Quelle dort selbst unvollständig ist.",
         "es": "Delimitación prudente de las zonas mostradas por el mapa de Asia de Ortelius. Se excluyen el norte de Asia y Corea porque la propia fuente es incompleta allí.",
         "fr": "Délimitation prudente des zones montrées par la carte d’Asie d’Ortelius. L’Asie du Nord et la Corée sont exclues, car la source elle-même y est incomplète."
@@ -238,7 +238,7 @@
       "sources": ["loc-blaeu-new-holland-1659"],
       "note": {
         "sv": "Endast den västliga del av Nya Holland som Blaeus karta återger. Östra och inre Australien lämnas medvetet okända i detta lager.",
-        "en": "Only the western part of New Holland shown by Blaeu's map. Eastern and inland Australia deliberately remain unknown in this layer.",
+        "en": "Only the western part of New Holland shown by Blaeu’s map. Eastern and inland Australia deliberately remain unknown in this layer.",
         "de": "Nur der westliche Teil von Neu-Holland, den Blaeus Karte zeigt. Ost- und Binnenaustralien bleiben in dieser Ebene bewusst unbekannt.",
         "es": "Solo la parte occidental de Nueva Holanda mostrada por el mapa de Blaeu. El este y el interior de Australia permanecen deliberadamente desconocidos en esta capa.",
         "fr": "Seule la partie occidentale de la Nouvelle-Hollande montrée par la carte de Blaeu. L’est et l’intérieur de l’Australie restent délibérément inconnus dans ce calque."
@@ -271,13 +271,285 @@
       "sources": ["loc-wilkes-antarctica-1844"],
       "note": {
         "sv": "En begränsad kustsektor ur Wilkes expeditionens antarktiska karta, inte en fullständig Antarktis-kontur.",
-        "en": "A limited coastal sector from the Wilkes expedition's Antarctic map, not a complete outline of Antarctica.",
+        "en": "A limited coastal sector from the Wilkes expedition’s Antarctic map, not a complete outline of Antarctica.",
         "de": "Ein begrenzter Küstenabschnitt aus der Antarktiskarte der Wilkes-Expedition, keine vollständige Kontur der Antarktis.",
         "es": "Un sector costero limitado del mapa antártico de la expedición Wilkes, no un contorno completo de la Antártida.",
         "fr": "Un secteur côtier limité de la carte antarctique de l’expédition Wilkes, et non un contour complet de l’Antarctique."
       },
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[110,-65],[126,-64],[140,-65],[150,-67],[149,-70],[136,-70],[123,-69],[110,-68],[110,-65]]]
+      ]}
+    },
+    {
+      "id": "amazonas-1707",
+      "from": 1707,
+      "level": 0.8,
+      "sources": ["loc-fritz-maranon-1707"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: jesuitmissionären Samuel Fritz karta från 1707 återger Amazonflodens huvudfåra med bifloderna Marañón, Ucayali, Napo, Negro och Madeira. Ytan är ett försiktigt band längs floderna, med tunnare dimma (nivå 0,8), och inlandet däremellan lämnas i dimma. Kartan säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: the Jesuit missionary Samuel Fritz’s 1707 map shows the main stem of the Amazon with its tributaries the Marañón, Ucayali, Napo, Negro and Madeira. The area is a cautious band along the rivers, with thinner fog (level 0.8); the interior between them stays in fog. The map says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Die Karte des Jesuitenmissionars Samuel Fritz von 1707 zeigt den Hauptstrom des Amazonas mit den Nebenflüssen Marañón, Ucayali, Napo, Negro und Madeira. Das Gebiet ist ein vorsichtiges Band entlang der Flüsse mit dünnerem Nebel (Stufe 0,8); das Binnenland dazwischen bleibt im Nebel. Die Karte sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa del misionero jesuita Samuel Fritz de 1707 muestra el cauce principal del Amazonas con sus afluentes Marañón, Ucayali, Napo, Negro y Madeira. La zona es una banda prudente a lo largo de los ríos, con niebla más tenue (nivel 0,8); el interior entre ellos sigue en la niebla. El mapa no dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte du missionnaire jésuite Samuel Fritz de 1707 montre le cours principal de l’Amazone avec ses affluents, le Marañón, l’Ucayali, le Napo, le Negro et le Madeira. La zone est une bande prudente le long des fleuves, avec un brouillard plus mince (niveau 0,8) ; l’intérieur entre eux reste dans le brouillard. La carte ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-77.66,-3.3],[-75.74,-3.22],[-73.37,-2.5],[-70.12,-2.91],[-67.19,-1.91],[-64.72,-2.1],[-60.13,-1.81],[-57.31,-1.34],[-55.81,-0.74],[-52.87,-0.25],[-51.08,0.66],[-49.92,-1.66],[-52.13,-2.75],[-55.19,-3.26],[-56.69,-3.86],[-59.87,-4.39],[-64.68,-4.7],[-66.81,-4.49],[-69.88,-5.49],[-73.23,-5.1],[-75.26,-5.78],[-77.54,-5.9],[-77.66,-3.3]]],
+        [[[-76.3,-4.6],[-76.3,-6.83],[-75.74,-8.64],[-75.33,-10.05],[-77.87,-10.75],[-78.26,-9.36],[-78.9,-7.17],[-78.9,-4.6],[-76.3,-4.6]]],
+        [[[-72.05,-4.98],[-72.94,-7.84],[-73.61,-10.7],[-76.19,-10.1],[-75.46,-7.16],[-74.55,-4.22],[-72.05,-4.98]]],
+        [[[-73.76,-4.75],[-76.17,-4.02],[-78.47,-1.96],[-76.73,-0.04],[-74.83,-1.78],[-73.04,-2.25],[-73.76,-4.75]]],
+        [[[-60.7,-4.2],[-63.62,-2.34],[-67.04,-0.78],[-65.96,1.58],[-62.38,-0.06],[-59.3,-2.0],[-60.7,-4.2]]],
+        [[[-57.91,-4.45],[-60.64,-6.97],[-63.65,-9.49],[-65.35,-7.51],[-62.36,-5.03],[-59.69,-2.55],[-57.91,-4.45]]]
+      ]}
+    },
+    {
+      "id": "hudsonbukten-1718",
+      "from": 1718,
+      "level": 0.7,
+      "sources": ["loc-delisle-canada-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Kanada (Paris, katalogiserad 1718; själva bladet är daterat 1703) återger Hudsonbukten med James Bay och Hudsonsundet med kuster och namngivna handelsplatser. Ytan är bred och har tunnare dimma (nivå 0,7), eftersom inlandet bara är schematiskt ritat och norra delen av kartan visar gissade \"arktiska länder\". Den säger inget om vad Cree, Inuit och andra folk kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Canada (Paris, catalogued as 1718; the sheet itself is dated 1703) shows Hudson Bay with James Bay and Hudson Strait, with coasts and named trading posts. The area is broad and has thinner fog (level 0.7), because the interior is only drawn schematically and the northern part of the map shows conjectural \"Arctic lands\". It says nothing about what the Cree, Inuit and other peoples knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte von Kanada (Paris, als 1718 katalogisiert; das Blatt selbst ist auf 1703 datiert) zeigt die Hudsonbai mit der James Bay und die Hudsonstraße mit Küsten und benannten Handelsposten. Das Gebiet ist weit gefasst und hat dünneren Nebel (Stufe 0,7), weil das Binnenland nur schematisch gezeichnet ist und der Norden der Karte vermutete „arktische Länder“ zeigt. Sie sagt nichts darüber, was Cree, Inuit und andere Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Canadá de Guillaume de l’Isle (París, catalogado como de 1718; la hoja misma está fechada en 1703) muestra la bahía de Hudson con la bahía James y el estrecho de Hudson, con costas y factorías con nombre. La zona es amplia y tiene niebla más tenue (nivel 0,7), porque el interior solo está dibujado de forma esquemática y el norte del mapa muestra «tierras árticas» conjeturales. No dice nada sobre lo que sabían los cree, los inuit y otros pueblos.",
+        "fr": "Interprétation de la cartographie européenne : la carte du Canada de Guillaume de l’Isle (Paris, cataloguée en 1718 ; la feuille elle-même est datée de 1703) montre la baie d’Hudson avec la baie James et le détroit d’Hudson, avec leurs côtes et des comptoirs nommés. La zone est large et le brouillard plus mince (niveau 0,7), car l’intérieur n’est dessiné que de façon schématique et le nord de la carte montre des « terres arctiques » conjecturales. Elle ne dit rien de ce que savaient les Cris, les Inuits et d’autres peuples."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-95.5,51.5],[-95.5,56],[-95,59.5],[-93,62],[-90.5,64.2],[-87,65.8],[-82,66],[-78.5,64.2],[-77,62.8],[-76,60.5],[-76.5,57.5],[-77.5,55],[-78,52.8],[-79.5,51],[-82,50.3],[-85.5,51.3],[-89,52],[-92,53],[-95.5,51.5]]],
+        [[[-78,62.6],[-74,62.5],[-70,61.8],[-66,60.5],[-64,60.3],[-64,62],[-67,63.5],[-71,64.2],[-75,64.2],[-78,64.2],[-78,62.6]]]
+      ]}
+    },
+    {
+      "id": "orinoco-1732",
+      "from": 1732,
+      "level": 0.8,
+      "sources": ["loc-orinoco-1732"],
+      "note": {
+        "sv": "Tolkning av en handritad spansk karta från 1732 över Orinoco med raviner, öar, bifloder, missioner och folkgrupper längs floden. Ytan är ett smalt band längs huvudfåran från deltat upp till Guaviare, med tunnare dimma (nivå 0,8); kartan är orienterad med norr nedåt och bifloderna går bara en bit in i landet. Folken längs floden är namngivna på kartan, men kartan visar spansk missionskunskap, inte deras egen.",
+        "en": "Interpretation of a Spanish manuscript map of 1732 of the Orinoco with rapids, islands, tributaries, missions and peoples along the river. The area is a narrow band along the main stem from the delta up to the Guaviare, with thinner fog (level 0.8); the map is oriented with north at the bottom and the tributaries run only a short way inland. The peoples along the river are named on the map, but it shows Spanish mission knowledge, not their own.",
+        "de": "Deutung einer handschriftlichen spanischen Karte des Orinoco von 1732 mit Stromschnellen, Inseln, Nebenflüssen, Missionen und Völkern entlang des Flusses. Das Gebiet ist ein schmales Band entlang des Hauptstroms vom Delta bis zum Guaviare mit dünnerem Nebel (Stufe 0,8); die Karte ist nach Süden ausgerichtet (Norden unten), und die Nebenflüsse reichen nur ein Stück ins Land. Die Völker am Fluss sind auf der Karte benannt, doch sie zeigt das Wissen der spanischen Mission, nicht ihr eigenes.",
+        "es": "Interpretación de un mapa manuscrito español de 1732 del Orinoco con raudales, islas, afluentes, misiones y pueblos a lo largo del río. La zona es una banda estrecha a lo largo del cauce principal desde el delta hasta el Guaviare, con niebla más tenue (nivel 0,8); el mapa está orientado con el norte abajo y los afluentes entran solo un trecho en el interior. Los pueblos del río están nombrados en el mapa, pero este muestra el conocimiento de la misión española, no el suyo.",
+        "fr": "Interprétation d’une carte manuscrite espagnole de 1732 de l’Orénoque, avec rapides, îles, affluents, missions et peuples le long du fleuve. La zone est une bande étroite le long du cours principal, du delta jusqu’au Guaviare, avec un brouillard plus mince (niveau 0,8) ; la carte est orientée avec le nord en bas et les affluents ne pénètrent que de peu dans les terres. Les peuples du fleuve sont nommés sur la carte, mais elle montre le savoir de la mission espagnole, pas le leur."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-60.78,7.52],[-61.84,7.35],[-63.16,6.85],[-64.56,6.62],[-65.37,6.59],[-65.83,5.46],[-66.37,5.16],[-66.4,3.92],[-69.0,4.08],[-68.83,6.04],[-67.97,6.94],[-67.03,8.61],[-65.04,9.18],[-63.84,9.35],[-62.56,9.85],[-61.22,10.08],[-60.78,7.52]]]
+      ]}
+    },
+    {
+      "id": "nordvastkusten-alaska-1778",
+      "from": 1778,
+      "level": 0.5,
+      "sources": ["loc-vancouver-nw-america-1778"],
+      "note": {
+        "sv": "Tolkning av en handritad brittisk sjökarta över nordvästkusten från 1778 (George Vancouver, midskeppsman på Cooks tredje resa): Alaskabukten från Mount Saint Elias till Alaskahalvön, samt Norton Sound och Berings sund. Bara kustsektorer, med halv nivå (0,5) eftersom det är en löpande kustmätning och inlandet är okänt för kartan. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of a hand-drawn British sea chart of the north-west coast from 1778 (George Vancouver, a midshipman on Cook’s third voyage): the Gulf of Alaska from Mount Saint Elias to the Alaska Peninsula, plus Norton Sound and the Bering Strait. Coastal sectors only, at half level (0.5) because it is a running coastal survey and the interior is unknown to the chart. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung einer handgezeichneten britischen Seekarte der Nordwestküste von 1778 (George Vancouver, Seekadett auf Cooks dritter Reise): der Golf von Alaska vom Mount Saint Elias bis zur Alaska-Halbinsel sowie Norton Sound und Beringstraße. Nur Küstenabschnitte, mit halber Stufe (0,5), weil es sich um eine laufende Küstenaufnahme handelt und das Binnenland für die Karte unbekannt ist. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de una carta náutica británica dibujada a mano de la costa noroeste de 1778 (George Vancouver, guardiamarina en el tercer viaje de Cook): el golfo de Alaska desde el monte Saint Elias hasta la península de Alaska, además de Norton Sound y el estrecho de Bering. Solo tramos costeros, con nivel medio (0,5), porque es un levantamiento costero en marcha y el interior es desconocido para la carta. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation d’une carte marine britannique dessinée à la main de la côte nord-ouest, 1778 (George Vancouver, aspirant lors du troisième voyage de Cook) : le golfe d’Alaska du mont Saint-Élie à la péninsule de l’Alaska, ainsi que Norton Sound et le détroit de Béring. Seulement des tronçons côtiers, à demi-niveau (0,5), car il s’agit d’un relevé côtier en cours et l’intérieur est inconnu de la carte. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-141,59.0],[-141,61.5],[-146,62.0],[-150,61.8],[-152.5,60.8],[-156,58.8],[-159,57.2],[-163,55.6],[-165,54.6],[-163,53.6],[-158,54.4],[-153,56.2],[-149,58.0],[-145,58.6],[-141,59.0]]],
+        [[[-167.5,63.0],[-161.5,63.0],[-160.5,64.9],[-163,66.0],[-166,66.6],[-169,66.8],[-170.5,66.5],[-170.5,65.4],[-168.5,64.3],[-167.5,63.0]]]
+      ]}
+    },
+    {
+      "id": "nya-zeeland-och-ostra-australien-1791",
+      "from": 1791,
+      "level": 0.5,
+      "sources": ["loc-bowles-world-1791"],
+      "note": {
+        "sv": "Tolkning av en världskarta i fickformat från 1791 (Bowles) som återger Nya Zeelands två öar och New South Wales östkust efter Cooks resor. Bladet är litet och grovt, så ytorna är breda och har halv nivå (0,5): bara kustremsan söderut till Kap Howe, inte inlandet. Den säger inget om vad maorierna och Australiens ursprungsfolk kände till.",
+        "en": "Interpretation of a pocket-sized world map of 1791 (Bowles) that shows the two islands of New Zealand and the east coast of New South Wales following Cook’s voyages. The sheet is small and coarse, so the areas are broad and at half level (0.5): only the coastal strip south to Cape Howe, not the interior. It says nothing about what the Māori and Australia’s First Peoples knew.",
+        "de": "Deutung einer Weltkarte im Taschenformat von 1791 (Bowles), die die beiden Inseln Neuseelands und die Ostküste von New South Wales nach Cooks Reisen zeigt. Das Blatt ist klein und grob, daher sind die Flächen weit gefasst und auf halber Stufe (0,5): nur der Küstenstreifen südwärts bis Kap Howe, nicht das Binnenland. Sie sagt nichts darüber, was die Māori und die Ureinwohner Australiens wussten.",
+        "es": "Interpretación de un mapamundi de bolsillo de 1791 (Bowles) que muestra las dos islas de Nueva Zelanda y la costa oriental de Nueva Gales del Sur tras los viajes de Cook. La hoja es pequeña y tosca, de modo que las zonas son amplias y de nivel medio (0,5): solo la franja costera hacia el sur hasta cabo Howe, no el interior. No dice nada sobre lo que sabían los maoríes y los pueblos originarios de Australia.",
+        "fr": "Interprétation d’un planisphère de poche de 1791 (Bowles) qui montre les deux îles de la Nouvelle-Zélande et la côte orientale de la Nouvelle-Galles du Sud après les voyages de Cook. La feuille est petite et grossière, si bien que les zones sont larges et à demi-niveau (0,5) : seulement la bande côtière vers le sud jusqu’au cap Howe, pas l’intérieur. Elle ne dit rien de ce que savaient les Māori et les peuples premiers d’Australie."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[172.3,-34.2],[175.8,-35.2],[179.0,-37.0],[179.0,-39.0],[177.3,-40.0],[176.0,-41.8],[174.2,-41.8],[173.8,-39.5],[172.3,-34.2]]],
+        [[[172.2,-40.3],[174.6,-41.2],[174.0,-42.8],[172.9,-43.9],[171.5,-45.0],[170.8,-46.0],[169.0,-46.9],[166.0,-46.5],[166.0,-45.2],[167.8,-44.0],[170.0,-42.5],[171.5,-41.2],[172.2,-40.3]]],
+        [[[143.96,-10.26],[144.95,-13.46],[146.52,-14.57],[147.27,-16.37],[148.06,-18.39],[150.39,-20.09],[151.99,-22.37],[154.68,-24.32],[154.78,-27.36],[155.31,-28.8],[154.71,-30.85],[152.98,-34.35],[152.56,-35.51],[151.83,-37.88],[147.81,-37.04],[148.69,-34.6],[149.29,-33.13],[151.16,-29.64],[151.55,-28.8],[151.08,-27.67],[151.43,-25.82],[149.37,-24.63],[147.77,-22.31],[145.28,-20.39],[144.04,-17.54],[143.83,-16.61],[141.98,-15.09],[140.75,-11.23],[143.96,-10.26]]]
+      ]}
+    },
+    {
+      "id": "arabiska-halvon-kuster-1745",
+      "from": 1745,
+      "level": 0.5,
+      "sources": ["loc-bellin-arabia-1745"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Jacques-Nicolas Bellins kustkarta över Arabien, Röda havet och Persiska viken (Paris, 1745–1746; bladet daterat 1740) återger kusterna med hamnar och namn, medan inlandet står i stort sett tomt. Ytan är därför bara tre kustremsor (Röda havet, sydkusten och Persiska viken) med halv nivå (0,5); inlandet lämnas i dimma. Den säger inget om vad de som bodde och reste där kände till.",
+        "en": "Interpretation of European cartography: Jacques-Nicolas Bellin’s coastal chart of Arabia, the Red Sea and the Persian Gulf (Paris, 1745–1746; sheet dated 1740) shows the coasts with ports and names, while the interior is largely blank. The area is therefore only three coastal strips (the Red Sea, the south coast and the Persian Gulf) at half level (0.5); the interior stays in fog. It says nothing about what the people who lived and travelled there knew.",
+        "de": "Deutung europäischer Kartografie: Jacques-Nicolas Bellins Küstenkarte von Arabien, dem Roten Meer und dem Persischen Golf (Paris, 1745–1746; Blatt auf 1740 datiert) zeigt die Küsten mit Häfen und Namen, während das Binnenland weitgehend leer ist. Das Gebiet besteht daher nur aus drei Küstenstreifen (Rotes Meer, Südküste und Persischer Golf) auf halber Stufe (0,5); das Binnenland bleibt im Nebel. Sie sagt nichts darüber, was die dort lebenden und reisenden Menschen wussten.",
+        "es": "Interpretación de la cartografía europea: la carta costera de Arabia, el mar Rojo y el golfo Pérsico de Jacques-Nicolas Bellin (París, 1745–1746; hoja fechada en 1740) muestra las costas con puertos y nombres, mientras que el interior está en gran parte en blanco. La zona son por tanto solo tres franjas costeras (el mar Rojo, la costa sur y el golfo Pérsico) con nivel medio (0,5); el interior sigue en la niebla. No dice nada sobre lo que sabían las personas que vivían y viajaban allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte des côtes d’Arabie, de la mer Rouge et du golfe Persique de Jacques-Nicolas Bellin (Paris, 1745-1746 ; feuille datée de 1740) montre les côtes avec ports et noms, tandis que l’intérieur est en grande partie vide. La zone se réduit donc à trois bandes côtières (la mer Rouge, la côte sud et le golfe Persique) à demi-niveau (0,5) ; l’intérieur reste dans le brouillard. Elle ne dit rien de ce que savaient les personnes qui y vivaient et y voyageaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[36.92,29.88],[37.15,28.66],[38.72,26.41],[40.24,23.81],[40.95,22.26],[42.12,19.95],[44.2,17.27],[45.01,13.9],[41.7,13.17],[41.08,15.86],[39.15,18.21],[37.74,20.87],[37.05,22.32],[35.57,24.74],[33.76,27.27],[33.22,29.18],[36.92,29.88]]],
+        [[[43.37,14.5],[44.58,14.55],[46.22,15.13],[48.15,16.2],[51.28,17.66],[54.07,18.56],[56.17,20.29],[57.16,21.44],[58.03,23.25],[61.27,21.87],[60.16,19.71],[58.61,17.93],[55.78,15.7],[52.6,14.62],[49.71,13.27],[47.65,12.14],[45.35,11.34],[43.6,11.2],[43.37,14.5]]],
+        [[[57.42,22.09],[56.07,23.04],[54.83,22.63],[51.4,22.38],[49.73,24.32],[48.89,25.13],[48.33,25.98],[46.84,27.74],[49.88,29.68],[51.39,27.85],[51.84,27.09],[52.79,26.11],[52.5,25.53],[54.22,25.88],[56.86,26.26],[59.4,24.85],[57.42,22.09]]]
+      ]}
+    },
+    {
+      "id": "centralasien-tartarie-1757",
+      "from": 1757,
+      "level": 0.5,
+      "sources": ["loc-delisle-tartary-1757"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över \"Tartarie\" (Amsterdam 1757, en senare upplaga av en karta från 1706) återger Centralasien och Mongoliet med floder, bergskedjor, städer och riken, byggd på resenärers berättelser. Ytan är bred och har halv nivå (0,5), eftersom kartan blandar iakttagelser med rykten och stora områden är tunt belagda. Den säger inget om vad stäppfolken och städerna i Centralasien själva kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of \"Tartarie\" (Amsterdam 1757, a later edition of a map from 1706) shows Central Asia and Mongolia with rivers, mountain ranges, towns and realms, built on travellers’ accounts. The area is broad and at half level (0.5), because the map mixes observation with hearsay and large areas are thinly attested. It says nothing about what the steppe peoples and the towns of Central Asia themselves knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte der „Tartarie“ (Amsterdam 1757, eine spätere Auflage einer Karte von 1706) zeigt Zentralasien und die Mongolei mit Flüssen, Gebirgen, Städten und Reichen, gestützt auf Reiseberichte. Das Gebiet ist weit gefasst und auf halber Stufe (0,5), weil die Karte Beobachtung mit Hörensagen mischt und große Gebiete nur dünn belegt sind. Sie sagt nichts darüber, was die Steppenvölker und die Städte Zentralasiens selbst wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de la «Tartarie» de Guillaume de l’Isle (Ámsterdam 1757, una edición posterior de un mapa de 1706) muestra Asia Central y Mongolia con ríos, cordilleras, ciudades y reinos, basado en relatos de viajeros. La zona es amplia y de nivel medio (0,5), porque el mapa mezcla observación con rumores y amplias áreas están poco documentadas. No dice nada sobre lo que sabían los pueblos de la estepa y las ciudades de Asia Central.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la « Tartarie » de Guillaume de l’Isle (Amsterdam, 1757, édition tardive d’une carte de 1706) montre l’Asie centrale et la Mongolie avec fleuves, chaînes de montagnes, villes et royaumes, d’après des récits de voyageurs. La zone est large et à demi-niveau (0,5), car la carte mêle observation et ouï-dire et de vastes régions sont peu attestées. Elle ne dit rien de ce que savaient les peuples de la steppe et les villes d’Asie centrale."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[52,40],[52,47],[60,52],[75,54],[90,52],[105,52],[118,50],[120,42],[110,38],[100,35],[88,34],[78,35],[70,36],[60,36],[52,40]]]
+      ]}
+    },
+    {
+      "id": "gronland-kuster-1718",
+      "from": 1718,
+      "level": 0.4,
+      "sources": ["loc-delisle-canada-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Kanada (katalogiserad 1718; bladet daterat 1703) återger Grönlands västkust och en bit av östkusten med uddar och fjordar. Ytorna är två smala kustremsor med tunn dimma (nivå 0,4); inlandsisen och norra Grönland lämnas i dimma. Den säger inget om vad inuiterna kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Canada (catalogued as 1718; the sheet itself is dated 1703) shows the west coast of Greenland and part of the east coast with capes and fjords. The areas are two narrow coastal strips with thin fog (level 0.4); the ice sheet and northern Greenland stay in fog. It says nothing about what the Inuit knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte von Kanada (als 1718 katalogisiert; das Blatt selbst ist auf 1703 datiert) zeigt die Westküste Grönlands und einen Teil der Ostküste mit Kaps und Fjorden. Die Flächen sind zwei schmale Küstenstreifen mit dünnem Nebel (Stufe 0,4); das Inlandeis und Nordgrönland bleiben im Nebel. Sie sagt nichts darüber, was die Inuit wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Canadá de Guillaume de l’Isle (catalogado como de 1718; la hoja misma está fechada en 1703) muestra la costa occidental de Groenlandia y parte de la oriental con cabos y fiordos. Las zonas son dos franjas costeras estrechas con niebla tenue (nivel 0,4); el casquete glaciar y el norte de Groenlandia siguen en la niebla. No dice nada sobre lo que sabían los inuit.",
+        "fr": "Interprétation de la cartographie européenne : la carte du Canada de Guillaume de l’Isle (cataloguée en 1718 ; la feuille elle-même est datée de 1703) montre la côte ouest du Groenland et une partie de la côte est, avec caps et fjords. Les zones sont deux bandes côtières étroites au brouillard mince (niveau 0,4) ; la calotte glaciaire et le nord du Groenland restent dans le brouillard. Elle ne dit rien de ce que savaient les Inuits."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-45.36,58.63],[-47.99,59.66],[-52.6,61.6],[-55.26,63.97],[-57.1,66.07],[-58.99,68.17],[-60.32,70.09],[-62.49,71.43],[-50.52,72.95],[-48.8,71.19],[-48.35,69.06],[-47.49,67.22],[-46.57,65.38],[-45.67,64.0],[-42.68,62.7],[-40.41,61.76],[-45.36,58.63]]],
+        [[[-48.09,61.29],[-46.79,62.52],[-46.01,64.03],[-43.29,66.47],[-39.16,68.37],[-34.32,69.91],[-29.1,71.79],[-20.94,68.93],[-27.41,66.86],[-32.51,65.38],[-35.63,64.12],[-37.99,62.38],[-39.13,60.89],[-41.23,59.23],[-48.09,61.29]]]
+      ]}
+    },
+    {
+      "id": "melanesien-kuster-1791",
+      "from": 1791,
+      "level": 0.3,
+      "sources": ["loc-bowles-world-1791"],
+      "note": {
+        "sv": "Tolkning av en världskarta i fickformat från 1791 (Bowles) som återger Nya Guineas kuster (\"Papua or New Guinea\"), Nya Britannien, Nya Irland, Louisiaderna och Salomonöarna efter Cooks och Bougainvilles resor. Bladet är litet och grovt: Nya Guinea är bara en kontur och inlandet är tomt. Ytorna är därför breda och har tunn dimma (nivå 0,3, otillräckligt belagd). Den säger inget om vad folken i Melanesien kände till.",
+        "en": "Interpretation of a pocket-sized world map of 1791 (Bowles) that shows the coasts of New Guinea (\"Papua or New Guinea\"), New Britain, New Ireland, the Louisiade and the Solomon Islands following the voyages of Cook and Bougainville. The sheet is small and coarse: New Guinea is only an outline and the interior is blank. The areas are therefore broad and have thin fog (level 0.3, insufficiently attested). It says nothing about what the peoples of Melanesia knew.",
+        "de": "Deutung einer Weltkarte im Taschenformat von 1791 (Bowles), die die Küsten Neuguineas („Papua or New Guinea“), Neubritannien, Neuirland, die Louisiaden und die Salomonen nach den Reisen von Cook und Bougainville zeigt. Das Blatt ist klein und grob: Neuguinea ist nur ein Umriss, das Binnenland leer. Die Flächen sind daher weit gefasst und haben dünnen Nebel (Stufe 0,3, unzureichend belegt). Sie sagt nichts darüber, was die Völker Melanesiens wussten.",
+        "es": "Interpretación de un mapamundi de bolsillo de 1791 (Bowles) que muestra las costas de Nueva Guinea («Papua or New Guinea»), Nueva Bretaña, Nueva Irlanda, las Luisiadas y las islas Salomón tras los viajes de Cook y Bougainville. La hoja es pequeña y tosca: Nueva Guinea es solo un contorno y el interior está en blanco. Las zonas son por tanto amplias y con niebla tenue (nivel 0,3, insuficientemente documentadas). No dice nada sobre lo que sabían los pueblos de Melanesia.",
+        "fr": "Interprétation d’un planisphère de poche de 1791 (Bowles) qui montre les côtes de la Nouvelle-Guinée (« Papua or New Guinea »), la Nouvelle-Bretagne, la Nouvelle-Irlande, les Louisiade et les îles Salomon après les voyages de Cook et de Bougainville. La feuille est petite et grossière : la Nouvelle-Guinée n’est qu’un contour et l’intérieur est vide. Les zones sont donc larges et au brouillard mince (niveau 0,3, insuffisamment attesté). Elle ne dit rien de ce que savaient les peuples de Mélanésie."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[130.5,-0.5],[134,-0.3],[138,-1.2],[142,-2.2],[146,-4],[148.5,-5.5],[151.5,-9],[151.5,-11],[148,-10.8],[144,-9.5],[141,-9.8],[138,-9],[135,-6],[133,-4.5],[131.5,-3.5],[130.5,-0.5]]],
+        [[[147.5,-4.2],[149.5,-4.2],[153.5,-2.2],[153.5,-4.9],[152.0,-6.6],[148.0,-6.4],[147.5,-4.2]]],
+        [[[155.0,-5.5],[157.5,-6.0],[162.5,-9.0],[162.5,-11.0],[160.0,-11.2],[156.0,-8.0],[155.0,-5.5]]]
+      ]}
+    },
+    {
+      "id": "afrika-nigritie-1718",
+      "from": 1718,
+      "level": 0.3,
+      "sources": ["loc-delisle-barbarie-nigritie-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Barbariet, Nigritien och Guinea (Paris; katalogiserad 1718, bladet bär privilegiet 1707) återger Västafrika från Atlanten till Tchadsjön-trakten med kungariken, öknar och Nigerflodens lopp. Library of Congress påpekar att kartan fortfarande är spekulativ i inlandet, och kartan nämner själv att vissa trodde att Niger var en gren av Nilen. Ytan är därför bred och har tunn dimma (nivå 0,3, otillräckligt belagd); områdena är inte gränser. Den säger inget om vad de folk som bodde i Sudanregionen kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Barbary, Nigritia and Guinea (Paris; catalogued as 1718, the sheet carries a privilege of 1707) shows West Africa from the Atlantic to the Lake Chad region with kingdoms, deserts and the course of the Niger. The Library of Congress points out that the map remains speculative in the interior, and the map itself notes that some believed the Niger to be an arm of the Nile. The area is therefore broad and has thin fog (level 0.3, insufficiently attested); the areas are not borders. It says nothing about what the peoples of the Sudan region knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte der Barbarei, Nigritiens und Guineas (Paris; als 1718 katalogisiert, das Blatt trägt ein Privileg von 1707) zeigt Westafrika vom Atlantik bis in die Gegend des Tschadsees mit Königreichen, Wüsten und dem Lauf des Niger. Die Library of Congress weist darauf hin, dass die Karte im Binnenland spekulativ bleibt, und die Karte selbst vermerkt, manche hielten den Niger für einen Arm des Nils. Das Gebiet ist daher weit gefasst und hat dünnen Nebel (Stufe 0,3, unzureichend belegt); die Flächen sind keine Grenzen. Sie sagt nichts darüber, was die Völker der Sudanregion wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Berbería, Nigricia y Guinea de Guillaume de l’Isle (París; catalogado como de 1718, la hoja lleva un privilegio de 1707) muestra África occidental desde el Atlántico hasta la región del lago Chad con reinos, desiertos y el curso del Níger. La Library of Congress señala que el mapa sigue siendo especulativo en el interior, y el propio mapa anota que algunos creían que el Níger era un brazo del Nilo. La zona es por tanto amplia y tiene niebla tenue (nivel 0,3, insuficientemente documentada); las áreas no son fronteras. No dice nada sobre lo que sabían los pueblos de la región del Sudán.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la Barbarie, de la Nigritie et de la Guinée de Guillaume de l’Isle (Paris ; cataloguée en 1718, la feuille porte un privilège de 1707) montre l’Afrique de l’Ouest de l’Atlantique à la région du lac Tchad, avec royaumes, déserts et le cours du Niger. La Library of Congress souligne que la carte reste spéculative dans l’intérieur, et la carte note elle-même que certains croyaient le Niger être un bras du Nil. La zone est donc large et le brouillard mince (niveau 0,3, insuffisamment attesté) ; les zones ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples de la région du Soudan."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-17.0,22.0],[-11.0,25.0],[-4.0,26.0],[6.0,26.0],[14.0,26.0],[23.0,25.0],[23.0,12.0],[22.0,5.0],[15.0,2.0],[9.0,1.5],[9.5,4.0],[6.0,4.3],[3.0,6.0],[-3.0,4.8],[-8.0,4.3],[-13.0,8.0],[-16.0,11.5],[-17.0,14.5],[-17.0,22.0]]]
+      ]}
+    },
+    {
+      "id": "nordamerika-ostkust-1562",
+      "from": 1562,
+      "level": 0.3,
+      "sources": ["loc-gutierrez-americas-1562"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Diego Gutiérrez karta över Amerika (graverad i Antwerpen 1562) återger Nordamerikas Atlantkust från Florida till Newfoundland och Labrador med namn som Tierra Francisca, Norumbega, Canada och Baccalaos, men inlandet är bara antytt och en inskription på kartan anger att landet längre västerut förblev okänt. Ytan är därför ett kustband med mycket tunn dimma (nivå 0,3, otillräckligt belagd); den är inte gränser. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: Diego Gutiérrez’s map of the Americas (engraved in Antwerp, 1562) shows the Atlantic coast of North America from Florida to Newfoundland and Labrador with names such as Tierra Francisca, Norumbega, Canada and Baccalaos, but the interior is only suggested and an inscription on the map says that the land further west remained unknown. The area is therefore a coastal band with very thin fog (level 0.3, insufficiently attested); it is not borders. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Diego Gutiérrez’ Amerikakarte (Antwerpen 1562 gestochen) zeigt die atlantische Küste Nordamerikas von Florida bis Neufundland und Labrador mit Namen wie Tierra Francisca, Norumbega, Canada und Baccalaos, doch das Landesinnere ist nur angedeutet, und eine Inschrift auf der Karte besagt, dass das Land weiter im Westen unbekannt blieb. Das Gebiet ist daher ein Küstenband mit sehr dünnem Nebel (Stufe 0,3, unzureichend belegt); es sind keine Grenzen. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de América de Diego Gutiérrez (grabado en Amberes en 1562) muestra la costa atlántica de Norteamérica desde Florida hasta Terranova y Labrador con nombres como Tierra Francisca, Norumbega, Canadá y Baccalaos, pero el interior solo se insinúa y una inscripción del mapa indica que la tierra más al oeste seguía siendo desconocida. La zona es por tanto una franja costera con niebla muy tenue (nivel 0,3, insuficientemente documentada); no son fronteras. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte de l’Amérique de Diego Gutiérrez (gravée à Anvers en 1562) montre la côte atlantique de l’Amérique du Nord de la Floride à Terre-Neuve et au Labrador, avec des noms comme Tierra Francisca, Norumbega, Canada et Baccalaos, mais l’intérieur n’est qu’esquissé et une inscription de la carte indique que la terre plus à l’ouest restait inconnue. La zone est donc une bande côtière au brouillard très mince (niveau 0,3, insuffisamment attesté) ; ce ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-81.0,25.0],[-79.8,25.3],[-80.4,28.6],[-81.2,30.4],[-79.0,33.6],[-75.4,35.4],[-75.0,38.4],[-73.9,40.6],[-70.0,41.7],[-70.6,43.0],[-66.8,44.6],[-65.8,43.7],[-61.0,45.5],[-60.0,46.2],[-60.3,47.2],[-64.5,47.8],[-65.5,48.3],[-68.0,47.0],[-70.5,45.2],[-72.5,43.2],[-74.5,41.5],[-77.3,39.5],[-77.0,37.5],[-79.5,35.0],[-82.0,33.5],[-83.0,30.5],[-82.0,27.0],[-81.0,25.0]]],
+        [[[-59.5,47.6],[-56.0,46.8],[-52.7,46.7],[-52.8,48.5],[-55.5,51.5],[-57.5,50.5],[-59.4,48.5],[-59.5,47.6]]],
+        [[[-60.0,50.2],[-56.0,51.5],[-55.8,53.5],[-57.5,55.5],[-60.8,56.8],[-62.5,55.5],[-60.5,53.0],[-61.5,51.0],[-60.0,50.2]]]
+      ]}
+    },
+    {
+      "id": "saint-lawrence-stora-sjoarna-1657",
+      "from": 1657,
+      "level": 0.8,
+      "sources": ["loc-bressani-new-france-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: jesuiten Francesco Bressanis karta över Nya Frankrike (Novae Franciae accurata delineatio, 1657) återger Saint Lawrence-floden med dess mynning i Sankt Lorenzbukten (Sinus S. Laurentii), Acadia och Anticosti samt Ontariosjön och andra av Stora sjöarna (Huronsjön som Mare Dulce), med huronernas land i en egen karta. Library of Congress beskriver Stora sjöarna som anmärkningsvärt noggranna. Ytan är bred och har tunnare dimma (nivå 0,8), eftersom inlandet söder och norr om sjöarna bara är antytt. Kartan bygger på jesuiternas mission hos huronerna och säger inget om vad huroner, irokeser, algonkiner, mi’kmaq och andra folk kände till.",
+        "en": "Interpretation of European cartography: the Jesuit Francesco Bressani’s map of New France (Novae Franciae accurata delineatio, 1657) shows the St Lawrence River with its mouth in the Gulf of St Lawrence (Sinus S. Laurentii), Acadia and Anticosti, as well as Lake Ontario and other Great Lakes (Lake Huron as Mare Dulce), with the Huron country in an inset. The Library of Congress describes the Great Lakes as remarkably accurate. The area is broad and has thinner fog (level 0.8), because the interior to the south and north of the lakes is only suggested. The map rests on the Jesuit mission among the Huron and says nothing about what the Huron, Iroquois, Algonquin, Mi’kmaq and other peoples knew.",
+        "de": "Deutung europäischer Kartografie: Die Karte Neufrankreichs des Jesuiten Francesco Bressani (Novae Franciae accurata delineatio, 1657) zeigt den Sankt-Lorenz-Strom mit seiner Mündung im Sankt-Lorenz-Golf (Sinus S. Laurentii), Akadien und Anticosti, dazu den Ontariosee und andere der Großen Seen (den Huronsee als Mare Dulce), mit dem Huronenland in einer Nebenkarte. Die Library of Congress beschreibt die Großen Seen als bemerkenswert genau. Das Gebiet ist weit gefasst und hat dünneren Nebel (Stufe 0,8), weil das Binnenland südlich und nördlich der Seen nur angedeutet ist. Die Karte beruht auf der Jesuitenmission bei den Huronen und sagt nichts darüber, was Huronen, Irokesen, Algonkin, Mi’kmaq und andere Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Nueva Francia del jesuita Francesco Bressani (Novae Franciae accurata delineatio, 1657) muestra el río San Lorenzo con su desembocadura en el golfo de San Lorenzo (Sinus S. Laurentii), Acadia y Anticosti, además del lago Ontario y otros de los Grandes Lagos (el lago Hurón como Mare Dulce), con el país de los hurones en un mapa aparte. La Library of Congress describe los Grandes Lagos como notablemente precisos. La zona es amplia y tiene niebla más tenue (nivel 0,8), porque el interior al sur y al norte de los lagos solo se insinúa. El mapa se basa en la misión jesuita entre los hurones y no dice nada sobre lo que sabían los hurones, iroqueses, algonquinos, mi’kmaq y otros pueblos.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la Nouvelle-France du jésuite Francesco Bressani (Novae Franciae accurata delineatio, 1657) montre le Saint-Laurent avec son embouchure dans le golfe du Saint-Laurent (Sinus S. Laurentii), l’Acadie et Anticosti, de même que le lac Ontario et d’autres Grands Lacs (le lac Huron sous le nom de Mare Dulce), avec le pays des Hurons dans une carte à part. La Library of Congress décrit les Grands Lacs comme remarquablement précis. La zone est large et le brouillard plus mince (niveau 0,8), car l’intérieur au sud et au nord des lacs n’est qu’esquissé. La carte repose sur la mission jésuite chez les Hurons et ne dit rien de ce que savaient les Hurons, les Iroquois, les Algonquins, les Micmacs et d’autres peuples."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-84.6,45.8],[-83.6,46.5],[-81.0,46.8],[-79.2,46.6],[-77.0,46.4],[-74.5,47.0],[-72.0,47.8],[-69.5,48.8],[-67.0,49.4],[-64.5,49.8],[-62.0,49.6],[-60.4,48.2],[-59.8,46.3],[-60.3,45.6],[-61.5,45.0],[-63.5,44.5],[-65.8,43.7],[-66.8,44.5],[-68.5,44.5],[-70.2,43.8],[-71.5,43.7],[-73.2,44.7],[-75.5,43.6],[-77.5,43.4],[-79.2,42.9],[-80.5,42.2],[-82.7,41.5],[-83.4,42.0],[-82.5,43.2],[-83.3,44.2],[-84.3,45.3],[-84.6,45.8]]]
+      ]}
+    },
+    {
+      "id": "atlantkusten-nya-nederlanderna-1657",
+      "from": 1657,
+      "level": 0.5,
+      "sources": ["loc-bressani-new-france-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: samma karta av Francesco Bressani (1657) återger kusten söder om Nya Frankrike, med namnen Nova Belgium, Nova Suecia och Virginia, flodmynningar och en antydd kustlinje, men inlandet är schematiskt. Ytan är därför ett kustband med tunn dimma (nivå 0,5); den är inte gränser. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: the same map by Francesco Bressani (1657) shows the coast south of New France, with the names Nova Belgium, Nova Suecia and Virginia, river mouths and a suggested shoreline, but the interior is schematic. The area is therefore a coastal band with thin fog (level 0.5); it is not borders. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Dieselbe Karte von Francesco Bressani (1657) zeigt die Küste südlich von Neufrankreich mit den Namen Nova Belgium, Nova Suecia und Virginia, Flussmündungen und einer angedeuteten Küstenlinie, doch das Binnenland ist schematisch. Das Gebiet ist daher ein Küstenband mit dünnem Nebel (Stufe 0,5); es sind keine Grenzen. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mismo mapa de Francesco Bressani (1657) muestra la costa al sur de Nueva Francia, con los nombres Nova Belgium, Nova Suecia y Virginia, desembocaduras de ríos y una línea de costa insinuada, pero el interior es esquemático. La zona es por tanto una franja costera con niebla tenue (nivel 0,5); no son fronteras. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la même carte de Francesco Bressani (1657) montre la côte au sud de la Nouvelle-France, avec les noms Nova Belgium, Nova Suecia et Virginia, des embouchures de fleuves et un tracé de côte esquissé, mais l’intérieur est schématique. La zone est donc une bande côtière au brouillard mince (niveau 0,5) ; ce ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-70.7,42.6],[-69.9,41.8],[-71.5,41.3],[-73.7,40.8],[-74.0,39.7],[-75.1,38.4],[-75.8,37.2],[-76.0,36.7],[-77.3,36.9],[-77.4,38.0],[-77.3,39.3],[-76.5,40.5],[-75.5,41.8],[-74.0,43.0],[-72.6,42.9],[-71.5,42.8],[-70.7,42.6]]]
+      ]}
+    },
+    {
+      "id": "nilen-nubien-etiopien-1707",
+      "from": 1707,
+      "level": 0.6,
+      "sources": ["loc-delisle-egypte-abissinie-1707"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume Delisles karta Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) återger Nildalen genom Nubien, kungariket Sennar, ”Royaume d’Éthiopie ou Abissinie” och kungadömena Gingiro och Alaba samt Gallas land söderut, med många ortnamn i höglandet. Ytan har tunnare dimma (nivå 0,6), eftersom södra delen på kartan mest är långa beskrivande texter i stället för detaljer. Kartan bygger på europeiska rapporter och säger inget om vad folken i området kände till.",
+        "en": "Interpretation of European cartography: Guillaume Delisle’s map Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) shows the Nile valley through Nubia, the kingdom of Sennar, the “Royaume d’Éthiopie ou Abissinie” and the kingdoms of Gingiro and Alaba with the land of the Gallas to the south, with many place names in the highlands. The area has thinner fog (level 0.6), because the southern part of the map is mostly long descriptive texts rather than detail. The map rests on European reports and says nothing about what the peoples of the area knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume Delisles Karte Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) zeigt das Niltal durch Nubien, das Königreich Sennar, das „Royaume d’Éthiopie ou Abissinie“ und die Königreiche Gingiro und Alaba mit dem Land der Galla im Süden, mit vielen Ortsnamen im Hochland. Das Gebiet hat dünneren Nebel (Stufe 0,6), weil der südliche Teil der Karte meist aus langen Beschreibungstexten statt aus Einzelheiten besteht. Die Karte beruht auf europäischen Berichten und sagt nichts darüber, was die Völker der Gegend wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) muestra el valle del Nilo a través de Nubia, el reino de Sennar, el «Royaume d’Éthiopie ou Abissinie» y los reinos de Gingiro y Alaba con la tierra de los gallas al sur, con muchos topónimos en las tierras altas. La zona tiene niebla más tenue (nivel 0,6), porque la parte sur del mapa son sobre todo textos descriptivos largos y no detalles. El mapa se basa en informes europeos y no dice nada sobre lo que sabían los pueblos de la región.",
+        "fr": "Interprétation de la cartographie européenne : la carte de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) montre la vallée du Nil à travers la Nubie, le royaume de Sennar, le « Royaume d’Éthiopie ou Abissinie » et les royaumes de Gingiro et d’Alaba avec le pays des Gallas au sud, avec de nombreux noms de lieux sur les hauts plateaux. La zone a un brouillard plus mince (niveau 0,6), car la partie sud de la carte se compose surtout de longs textes descriptifs plutôt que de détails. La carte repose sur des rapports européens et ne dit rien de ce que savaient les peuples de la région."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[30,24],[33,23],[36,22],[37.5,19],[39,16],[41,13.5],[43.5,12],[45,10],[44,7.5],[41,5],[37,5],[34,7],[32,10],[30,13],[29.5,17],[30,21],[30,24]]]
+      ]}
+    },
+    {
+      "id": "mississippi-ohio-1718",
+      "from": 1718,
+      "level": 0.8,
+      "sources": ["loc-delisle-louisiane-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume Delisles karta Carte de la Louisiane et du cours du Mississipi (1718, ”dressée sur un grand nombre de mémoires”) återger Mississippi från mynningen vid Mexikanska golfen upp mot Saint Anthony-fallen, Ohio (”Ohio ou la Belle Rivière”), Illinoisfloden och floderna i Mississippis östra sida ner mot Mobile, med många namn på folk och orter. Ytan följer det kartan tecknar noggrannast och har tunnare dimma (nivå 0,8). Kartan bygger på franska rapporter och säger inget om vad de folk som bodde längs floderna kände till.",
+        "en": "Interpretation of European cartography: Guillaume Delisle’s map Carte de la Louisiane et du cours du Mississipi (1718, “dressée sur un grand nombre de mémoires”, drawn up from a large number of memoirs) shows the Mississippi from its mouth at the Gulf of Mexico up towards the Falls of Saint Anthony, the Ohio (“Ohio ou la Belle Rivière”), the Illinois River and the rivers on the Mississippi’s eastern side down towards Mobile, with many names of peoples and places. The area follows what the map draws most carefully and has thinner fog (level 0.8). The map rests on French reports and says nothing about what the peoples living along the rivers knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume Delisles Karte Carte de la Louisiane et du cours du Mississipi (1718, „dressée sur un grand nombre de mémoires“, nach zahlreichen Berichten gezeichnet) zeigt den Mississippi von der Mündung am Golf von Mexiko bis hinauf zu den Saint-Anthony-Fällen, den Ohio („Ohio ou la Belle Rivière“), den Illinois River und die Flüsse auf der Ostseite des Mississippi hinunter Richtung Mobile, mit vielen Namen von Völkern und Orten. Das Gebiet folgt dem, was die Karte am genauesten zeichnet, und hat dünneren Nebel (Stufe 0,8). Die Karte beruht auf französischen Berichten und sagt nichts darüber, was die an den Flüssen lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Guillaume Delisle Carte de la Louisiane et du cours du Mississipi (1718, «dressée sur un grand nombre de mémoires», trazado a partir de numerosas memorias) muestra el Misisipi desde su desembocadura en el golfo de México hasta las cataratas de San Antonio, el Ohio («Ohio ou la Belle Rivière»), el río Illinois y los ríos de la orilla oriental del Misisipi hacia Mobile, con muchos nombres de pueblos y lugares. La zona sigue lo que el mapa dibuja con más esmero y tiene niebla más tenue (nivel 0,8). El mapa se basa en informes franceses y no dice nada sobre lo que sabían los pueblos que vivían a lo largo de los ríos.",
+        "fr": "Interprétation de la cartographie européenne : la carte de Guillaume Delisle Carte de la Louisiane et du cours du Mississipi (1718, « dressée sur un grand nombre de mémoires ») montre le Mississippi de son embouchure dans le golfe du Mexique jusqu’aux chutes de Saint-Antoine, l’Ohio (« Ohio ou la Belle Rivière »), la rivière des Illinois et les rivières de la rive est du Mississippi jusqu’à la Mobile, avec de nombreux noms de peuples et de lieux. La zone suit ce que la carte dessine le plus soigneusement et le brouillard est plus mince (niveau 0,8). La carte repose sur des rapports français et ne dit rien de ce que savaient les peuples qui vivaient le long des fleuves."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-94,46],[-87,46],[-84.5,44],[-83,41.8],[-80.5,41.3],[-80,39.7],[-81.5,37.7],[-83.5,36.2],[-84.5,34.5],[-85.3,32.5],[-85.3,30.6],[-87.5,30.2],[-89.2,29.3],[-91,29.2],[-93.5,29.6],[-95.5,28.8],[-96.5,31],[-96.5,35],[-96,39],[-95.5,42.5],[-94,46]]]
+      ]}
+    },
+    {
+      "id": "vastra-louisiana-1718",
+      "from": 1718,
+      "level": 0.4,
+      "sources": ["loc-delisle-louisiane-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: samma karta av Guillaume Delisle (1718) tecknar också landet väster om Mississippi, med Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique och kusten mot Rio Grande. Här är kartan glesare och en anteckning säger att uppgifter kommer från indianernas berättelser, så ytan har tätare dimma (nivå 0,4). Kartan säger inget om vad folken i området kände till.",
+        "en": "Interpretation of European cartography: the same map by Guillaume Delisle (1718) also draws the land west of the Mississippi, with the Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique and the coast towards the Rio Grande. Here the map is sparser and a note says that some information comes from what Indigenous people reported, so the area has denser fog (level 0.4). The map says nothing about what the peoples of the area knew.",
+        "de": "Deutung europäischer Kartografie: Dieselbe Karte von Guillaume Delisle (1718) zeichnet auch das Land westlich des Mississippi, mit dem Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique und der Küste Richtung Rio Grande. Hier ist die Karte spärlicher, und eine Anmerkung sagt, dass einige Angaben aus Berichten Indigener stammen; das Gebiet hat deshalb dichteren Nebel (Stufe 0,4). Die Karte sagt nichts darüber, was die Völker der Gegend wussten.",
+        "es": "Interpretación de la cartografía europea: el mismo mapa de Guillaume Delisle (1718) dibuja también la tierra al oeste del Misisipi, con el Misuri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique y la costa hacia el Río Grande. Aquí el mapa es más escaso y una nota dice que algunos datos proceden de lo que contaron los indígenas, por eso la zona tiene niebla más densa (nivel 0,4). El mapa no dice nada sobre lo que sabían los pueblos de la región.",
+        "fr": "Interprétation de la cartographie européenne : la même carte de Guillaume Delisle (1718) dessine aussi le pays à l’ouest du Mississippi, avec le Missouri, le Pays des Osages, le Pays des Apaches et des Padoucas, le Nouveau Mexique et la côte vers le Rio Grande. Ici la carte est plus clairsemée et une note indique que certaines informations viennent de ce que des Indiens ont rapporté, de sorte que la zone a un brouillard plus dense (niveau 0,4). La carte ne dit rien de ce que savaient les peuples de la région."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-106.5,26.5],[-97.3,26.5],[-97.3,28.3],[-95.5,28.8],[-96.5,31],[-96.5,35],[-96,39],[-95.5,42.5],[-94,46],[-106.5,46],[-106.5,26.5]]]
       ]}
     }
   ],

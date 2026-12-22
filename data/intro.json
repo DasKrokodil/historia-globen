@@ -17,13 +17,12 @@
     },
     {
       "kind": "choices",
-      "title": { "sv": "Nu är det din tur", "en": "Now it's your turn", "fr": "À vous de jouer", "de": "Jetzt sind Sie dran", "es": "Ahora le toca a usted" },
-      "text": { "sv": "Du står kvar på 1889. Dra i tidslinjen och leta efter fler saker som händer samtidigt. Under knappen Teman finns urval av händelser som hör ihop.", "en": "You are still in 1889. Drag the timeline and look for more things that happen at the same time. Under the Themes button you will find selections of events that belong together.", "fr": "Vous êtes toujours en 1889. Faites glisser la frise chronologique et cherchez d'autres choses qui se passent en même temps. Sous le bouton Thèmes, vous trouverez des sélections d’événements liés.", "de": "Sie sind immer noch im Jahr 1889. Ziehen Sie an der Zeitleiste und suchen Sie nach weiteren Dingen, die gleichzeitig geschehen. Unter der Schaltfläche Themen finden Sie Auswahlen zusammengehöriger Ereignisse.", "es": "Sigue en 1889. Arrastre la línea de tiempo y busque más cosas que ocurren al mismo tiempo. En el botón Temas encontrará selecciones de acontecimientos relacionados." }
+      "title": { "sv": "Nu är det din tur", "en": "Now it’s your turn", "fr": "À vous de jouer", "de": "Jetzt sind Sie dran", "es": "Ahora le toca a usted" },
+      "text": { "sv": "Du står kvar på 1889. Dra i tidslinjen och leta efter fler saker som händer samtidigt. Under knappen Teman finns urval av händelser som hör ihop.", "en": "You are still in 1889. Drag the timeline and look for more things that happen at the same time. Under the Themes button you will find selections of events that belong together.", "fr": "Vous êtes toujours en 1889. Faites glisser la frise chronologique et cherchez d’autres choses qui se passent en même temps. Sous le bouton Thèmes, vous trouverez des sélections d’événements liés.", "de": "Sie sind immer noch im Jahr 1889. Ziehen Sie an der Zeitleiste und suchen Sie nach weiteren Dingen, die gleichzeitig geschehen. Unter der Schaltfläche Themen finden Sie Auswahlen zusammengehöriger Ereignisse.", "es": "Sigue en 1889. Arrastre la línea de tiempo y busque más cosas que ocurren al mismo tiempo. En el botón Temas encontrará selecciones de acontecimientos relacionados." }
     }
   ],
   "labels": {
-    "close": { "sv": "Stäng introduktionen", "en": "Close the introduction", "fr": "Fermer l'introduction", "de": "Einführung schließen", "es": "Cerrar la introducción" },
-    "skip": { "sv": "Hoppa över", "en": "Skip", "fr": "Passer", "de": "Überspringen", "es": "Omitir" },
+    "close": { "sv": "Stäng", "en": "Close", "fr": "Fermer", "de": "Schließen", "es": "Cerrar" },
     "back": { "sv": "Tillbaka", "en": "Back", "fr": "Retour", "de": "Zurück", "es": "Atrás" },
     "next": { "sv": "Nästa", "en": "Next", "fr": "Suivant", "de": "Weiter", "es": "Siguiente" },
     "step": { "sv": "Steg {current} av {total}", "en": "Step {current} of {total}", "fr": "Étape {current} sur {total}", "de": "Schritt {current} von {total}", "es": "Paso {current} de {total}" },

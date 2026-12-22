@@ -1,0 +1,486 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "EG",
+ "qid": "Q79",
+ "namn": {
+  "sv": "Egypten",
+  "en": "Egypt",
+  "de": "Ägypten",
+  "es": "Egipto",
+  "fr": "Égypte"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 28,
+ "antalNaturalEarth": 27,
+ "antalParade": 27,
+ "regioner": [
+  {
+   "adm1": "EGY-1543",
+   "iso": "EG-ALX",
+   "namnNE": "Al Iskandariyah",
+   "typ": "Governorate",
+   "qid": "Q29943",
+   "namn": {
+    "sv": "Alexandria",
+    "es": "Alejandría",
+    "fr": "Alexandrie",
+    "de": "Gouvernement Alexandria",
+    "en": "Alexandria Governorate"
+   },
+   "koord": "Point(29.91667 31.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Alexandria_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1548",
+   "iso": "EG-ASN",
+   "namnNE": "Aswan",
+   "typ": "Governorate",
+   "qid": "Q29937",
+   "namn": {
+    "fr": "Assouan",
+    "de": "Aswan",
+    "es": "Asuán",
+    "sv": "Assuan",
+    "en": "Aswan Governorate"
+   },
+   "koord": "Point(32.82 23.59)",
+   "metod": "iso",
+   "underlag": "wikipedia__Aswan_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1549",
+   "iso": "EG-AST",
+   "namnNE": "Asyut",
+   "typ": "Governorate",
+   "qid": "Q29965",
+   "namn": {
+    "fr": "Assiout",
+    "de": "Asyut",
+    "en": "Asyut Governorate",
+    "es": "Asiut",
+    "sv": "Asyut"
+   },
+   "koord": "Point(31.09 27.251944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Asyut_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1556",
+   "iso": "EG-BA",
+   "namnNE": "Al Bahr al Ahmar",
+   "typ": "Governorate",
+   "qid": "Q30831",
+   "namn": {
+    "de": "Gouvernement Rotes Meer",
+    "en": "Red Sea Governorate",
+    "es": "Gobernación del Mar Rojo",
+    "fr": "gouvernorat de la Mer-Rouge",
+    "sv": "al-Bahr al-Ahmar"
+   },
+   "koord": "Point(33.438333333 25.533611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Red_Sea_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1541",
+   "iso": "EG-BH",
+   "namnNE": "Al Buhayrah",
+   "typ": "Governorate",
+   "qid": "Q30630",
+   "namn": {
+    "de": "al-Buhaira",
+    "en": "Beheira Governorate",
+    "es": "Behera",
+    "fr": "Beheira",
+    "sv": "al-Buhayra"
+   },
+   "koord": "Point(30.43 30.61)",
+   "metod": "iso",
+   "underlag": "wikipedia__Beheira_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1546",
+   "iso": "EG-BNS",
+   "namnNE": "Bani Suwayf",
+   "typ": "Governorate",
+   "qid": "Q30683",
+   "namn": {
+    "sv": "Bani Suwayf",
+    "es": "Beni Suef",
+    "de": "Bani Suwaif",
+    "en": "Beni Suef Governorate",
+    "fr": "Beni Souef"
+   },
+   "koord": "Point(30.68 28.88)",
+   "metod": "iso",
+   "underlag": "wikipedia__Beni_Suef_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1533",
+   "iso": "EG-C",
+   "namnNE": "Al Qahirah",
+   "typ": "Governorate",
+   "qid": "Q30805",
+   "namn": {
+    "sv": "Kairo",
+    "de": "Gouvernement Kairo",
+    "en": "Cairo Governorate",
+    "es": "Gobernación de El Cairo",
+    "fr": "gouvernorat du Caire"
+   },
+   "koord": "Point(31.551 30.023)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cairo_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1537",
+   "iso": "EG-DK",
+   "namnNE": "Ad Daqahliyah",
+   "typ": "Governorate",
+   "qid": "Q31068",
+   "namn": {
+    "de": "ad-Daqahliyya",
+    "en": "Dakahlia Governorate",
+    "es": "Dacalia",
+    "fr": "Dakahleya",
+    "sv": "Ad-Daqahliyya"
+   },
+   "koord": "Point(31.3833 31.05)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dakahlia_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1539",
+   "iso": "EG-DT",
+   "namnNE": "Dumyat",
+   "typ": "Governorate",
+   "qid": "Q30644",
+   "namn": {
+    "de": "Dumyat",
+    "sv": "Dumyat",
+    "es": "Damieta",
+    "fr": "Damiette",
+    "en": "Damietta Governorate"
+   },
+   "koord": "Point(31.72 31.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Damietta_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1542",
+   "iso": "EG-FYM",
+   "namnNE": "Al Fayyum",
+   "typ": "Governorate",
+   "qid": "Q30656",
+   "namn": {
+    "es": "Fayún",
+    "de": "al-Fayyum",
+    "en": "Faiyum Governorate",
+    "fr": "Fayoum",
+    "sv": "al-Fayyum"
+   },
+   "koord": "Point(30.745833333 29.363333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Faiyum_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1530",
+   "iso": "EG-GH",
+   "namnNE": "Al Gharbiyah",
+   "typ": "Governorate",
+   "qid": "Q30835",
+   "namn": {
+    "sv": "al-Gharbiyya",
+    "es": "Occidental",
+    "de": "al-Gharbiyya",
+    "en": "Gharbia Governorate",
+    "fr": "Gharbeya"
+   },
+   "koord": "Point(31.06 30.881111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gharbia_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1544",
+   "iso": "EG-GZ",
+   "namnNE": "Al Jizah",
+   "typ": "Governorate",
+   "qid": "Q30832",
+   "namn": {
+    "sv": "Giza",
+    "fr": "Gizeh",
+    "es": "Guiza",
+    "de": "al-Dschiza",
+    "en": "Giza Governorate"
+   },
+   "koord": "Point(29.67 29.26)",
+   "metod": "iso",
+   "underlag": "wikipedia__Giza_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1531",
+   "iso": "EG-IS",
+   "namnNE": "Al Isma`iliyah",
+   "typ": "Governorate",
+   "qid": "Q31067",
+   "namn": {
+    "es": "Ismailia",
+    "sv": "Ismailia",
+    "de": "Gouvernement Ismailia",
+    "en": "Ismailia Governorate",
+    "fr": "Gouvernorat d'Ismaïlia"
+   },
+   "koord": "Point(32.283333333 30.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ismailia_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1557",
+   "iso": "EG-JS",
+   "namnNE": "Janub Sina'",
+   "typ": "Governorate",
+   "qid": "Q30815",
+   "namn": {
+    "de": "Dschanub Sina",
+    "en": "South Sinai Governorate",
+    "es": "Sinaí del Sur",
+    "fr": "Sinaï Sud",
+    "sv": "Södra Sinai"
+   },
+   "koord": "Point(33.83 29.05)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Sinai_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1534",
+   "iso": "EG-KB",
+   "namnNE": "Al Qalyubiyah",
+   "typ": "Governorate",
+   "qid": "Q31075",
+   "namn": {
+    "de": "al-Qalyubiyya",
+    "en": "Qalyubia Governorate",
+    "es": "Caliubia",
+    "fr": "Qalyubiya",
+    "sv": "Al-Qalyubiyya"
+   },
+   "koord": "Point(31.21 30.41)",
+   "metod": "iso",
+   "underlag": "wikipedia__Qalyubiyya_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1547",
+   "iso": "EG-KFS",
+   "namnNE": "Kafr ash Shaykh",
+   "typ": "Governorate",
+   "qid": "Q30946",
+   "namn": {
+    "de": "Kafr asch-Schaich",
+    "en": "Kafr el-Sheikh Governorate",
+    "es": "Kafr el Sheij",
+    "fr": "Gouvernorat de Kafr el-Cheik",
+    "sv": "Kafr ash-Shaykh"
+   },
+   "koord": "Point(30.93 31.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kafr_El_Sheikh_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1551",
+   "iso": "EG-KN",
+   "namnNE": "Qina",
+   "typ": "Governorate",
+   "qid": "Q31065",
+   "namn": {
+    "es": "Quena",
+    "de": "Qina",
+    "sv": "Qina",
+    "en": "Qena Governorate",
+    "fr": "Qena"
+   },
+   "koord": "Point(32.728 26.143)",
+   "metod": "iso",
+   "underlag": "wikipedia__Qena_Governorate.json"
+  },
+  {
+   "adm1": "EGY-5494",
+   "iso": "EG-LX",
+   "namnNE": "Luxor",
+   "typ": "Governorate",
+   "qid": "Q30797",
+   "namn": {
+    "fr": "Louxor",
+    "sv": "Luxor",
+    "de": "al-Uqsur",
+    "en": "Luxor Governorate",
+    "es": "Gobernación de Lúxor"
+   },
+   "koord": "Point(32.65 25.683333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Luxor_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1545",
+   "iso": "EG-MN",
+   "namnNE": "Al Minya",
+   "typ": "Governorate",
+   "qid": "Q30675",
+   "namn": {
+    "fr": "Minya",
+    "es": "Menia",
+    "de": "al-Minya",
+    "en": "Minya Governorate",
+    "sv": "al-Minya"
+   },
+   "koord": "Point(30.11 28.11)",
+   "metod": "iso",
+   "underlag": "wikipedia__Minya_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1532",
+   "iso": "EG-MNF",
+   "namnNE": "Al Minufiyah",
+   "typ": "Governorate",
+   "qid": "Q30786",
+   "namn": {
+    "de": "al-Minufiyya",
+    "en": "Monufia Governorate",
+    "es": "Menufia",
+    "fr": "Menufeya",
+    "sv": "Guvernementet Al-Minufiyya"
+   },
+   "koord": "Point(30.99 30.52)",
+   "metod": "iso",
+   "underlag": "wikipedia__Monufia_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1540",
+   "iso": "EG-MT",
+   "namnNE": "Matruh",
+   "typ": "Governorate",
+   "qid": "Q30682",
+   "namn": {
+    "sv": "Matruh",
+    "de": "Gouvernement Matruh",
+    "en": "Matruh Governorate",
+    "es": "Gobernación de Matrú",
+    "fr": "Gouvernorat de Matrouh"
+   },
+   "koord": "Point(27.15 29.82)",
+   "metod": "iso",
+   "underlag": "wikipedia__Matrouh_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1538",
+   "iso": "EG-PTS",
+   "namnNE": "Bur Sa`id",
+   "typ": "Governorate",
+   "qid": "Q31079",
+   "namn": {
+    "sv": "Port Said",
+    "fr": "Port-Saïd",
+    "es": "Puerto Saíd",
+    "de": "Bur Saʿid",
+    "en": "Port Said Governorate"
+   },
+   "koord": "Point(32.3 31.266666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Port_Said_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1552",
+   "iso": "EG-SHG",
+   "namnNE": "Suhaj",
+   "typ": "Governorate",
+   "qid": "Q30669",
+   "namn": {
+    "fr": "Sohag",
+    "sv": "Sohag",
+    "de": "Sauhadsch",
+    "en": "Sohag Governorate",
+    "es": "Suhag"
+   },
+   "koord": "Point(31.7 26.56)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sohag_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1535",
+   "iso": "EG-SHR",
+   "namnNE": "Ash Sharqiyah",
+   "typ": "Governorate",
+   "qid": "Q31074",
+   "namn": {
+    "fr": "Ach-Charqiya",
+    "es": "Oriental",
+    "de": "asch-Scharqiyya",
+    "en": "Sharqia Governorate",
+    "sv": "ash-Sharqiyya"
+   },
+   "koord": "Point(31.63 30.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sharqia_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1558",
+   "iso": "EG-SIN",
+   "namnNE": "Shamal Sina'",
+   "typ": "Governorate",
+   "qid": "Q30662",
+   "namn": {
+    "sv": "Norra Sinai",
+    "de": "Schimal Sina",
+    "en": "North Sinai Governorate",
+    "es": "Sinaí del Norte",
+    "fr": "Sinaï Nord"
+   },
+   "koord": "Point(33.6 30.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Sinai_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1536",
+   "iso": "EG-SUZ",
+   "namnNE": "As Suways",
+   "typ": "Governorate",
+   "qid": "Q31070",
+   "namn": {
+    "sv": "Suez",
+    "en": "Suez Governorate",
+    "es": "Gobernación de Suez",
+    "fr": "gouvernorat de Suez",
+    "de": "Gouvernement Suez"
+   },
+   "koord": "Point(32.55 29.983333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Suez_Governorate.json"
+  },
+  {
+   "adm1": "EGY-1550",
+   "iso": "EG-WAD",
+   "namnNE": "Al Wadi at Jadid",
+   "typ": "Governorate",
+   "qid": "Q30650",
+   "namn": {
+    "es": "Nuevo Valle",
+    "de": "al-Wadi al-dschadid",
+    "en": "New Valley Governorate",
+    "fr": "la Nouvelle-Vallée",
+    "sv": "Al-Wadi al-Jadid"
+   },
+   "koord": "Point(27.173333333 24.545555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__New_Valley_Governorate.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q475035",
+   "iso": "EG-HU",
+   "namn": "Helwan"
+  }
+ ],
+ "barNaturalEarth": []
+}

@@ -1,0 +1,463 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "CH",
+ "qid": "Q39",
+ "namn": {
+  "sv": "Schweiz",
+  "en": "Switzerland",
+  "de": "Schweiz",
+  "es": "Suiza",
+  "fr": "Suisse"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 26,
+ "antalNaturalEarth": 26,
+ "antalParade": 26,
+ "regioner": [
+  {
+   "adm1": "CHE-162",
+   "iso": "CH-AG",
+   "namnNE": "Aargau",
+   "typ": "Canton",
+   "qid": "Q11972",
+   "namn": {
+    "de": "Kanton Aargau",
+    "es": "Argovia",
+    "fr": "canton d'Argovie",
+    "sv": "Aargau",
+    "en": "Canton of Aargau"
+   },
+   "koord": "Point(8.11 47.418)",
+   "metod": "iso",
+   "underlag": "wikipedia__Aargau.json"
+  },
+  {
+   "adm1": "CHE-3473",
+   "iso": "CH-AI",
+   "namnNE": "Appenzell Innerrhoden",
+   "typ": "Canton",
+   "qid": "Q12094",
+   "namn": {
+    "sv": "Appenzell Innerrhoden",
+    "de": "Kanton Appenzell Innerrhoden",
+    "en": "Canton of Appenzell Innerrhoden",
+    "es": "Appenzell Rodas Interiores",
+    "fr": "canton d'Appenzell Rhodes-Intérieures"
+   },
+   "koord": "Point(9.4 47.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Appenzell_Innerrhoden.json"
+  },
+  {
+   "adm1": "CHE-166",
+   "iso": "CH-AR",
+   "namnNE": "Appenzell Ausserrhoden",
+   "typ": "Canton",
+   "qid": "Q12079",
+   "namn": {
+    "de": "Kanton Appenzell Ausserrhoden",
+    "en": "Canton of Appenzell Ausserrhoden",
+    "es": "Appenzell Rodas Exteriores",
+    "fr": "canton d'Appenzell Rhodes-Extérieures",
+    "sv": "Appenzell Ausserrhoden"
+   },
+   "koord": "Point(9.3128 47.3784)",
+   "metod": "iso",
+   "underlag": "wikipedia__Appenzell_Ausserrhoden.json"
+  },
+  {
+   "adm1": "CHE-3424",
+   "iso": "CH-BE",
+   "namnNE": "Bern",
+   "typ": "Canton",
+   "qid": "Q11911",
+   "namn": {
+    "de": "Kanton Bern",
+    "es": "Berna",
+    "fr": "canton de Berne",
+    "sv": "Bern",
+    "en": "Canton of Berne"
+   },
+   "koord": "Point(7.6 46.84)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Bern.json"
+  },
+  {
+   "adm1": "CHE-3423",
+   "iso": "CH-BL",
+   "namnNE": "Basel-Landschaft",
+   "typ": "Canton",
+   "qid": "Q12146",
+   "namn": {
+    "de": "Kanton Basel-Landschaft",
+    "en": "Canton of Basel-Landschaft",
+    "es": "Basilea-Campiña",
+    "fr": "canton de Bâle-Campagne",
+    "sv": "Basel-Landschaft"
+   },
+   "koord": "Point(7.755833333 47.463055555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Basel-Landschaft.json"
+  },
+  {
+   "adm1": "CHE-3425",
+   "iso": "CH-BS",
+   "namnNE": "Basel-Stadt",
+   "typ": "Canton",
+   "qid": "Q12172",
+   "namn": {
+    "de": "Kanton Basel-Stadt",
+    "en": "Canton of Basel-Stadt",
+    "es": "Basilea-Ciudad",
+    "fr": "canton de Bâle-Ville",
+    "sv": "Basel-Stadt"
+   },
+   "koord": "Point(7.6 47.566666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Basel-Stadt.json"
+  },
+  {
+   "adm1": "CHE-3421",
+   "iso": "CH-FR",
+   "namnNE": "Fribourg",
+   "typ": "Canton",
+   "qid": "Q12640",
+   "namn": {
+    "de": "Kanton Freiburg",
+    "en": "Canton of Fribourg",
+    "es": "Friburgo",
+    "fr": "canton de Fribourg",
+    "sv": "Fribourg"
+   },
+   "koord": "Point(7.083333333 46.716666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Fribourg.json"
+  },
+  {
+   "adm1": "CHE-159",
+   "iso": "CH-GE",
+   "namnNE": "Genève",
+   "typ": "Canton",
+   "qid": "Q11917",
+   "namn": {
+    "sv": "Genève",
+    "es": "Ginebra",
+    "de": "Kanton Genf",
+    "en": "Canton of Geneva",
+    "fr": "canton de Genève"
+   },
+   "koord": "Point(6.166 46.218)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Geneva.json"
+  },
+  {
+   "adm1": "CHE-169",
+   "iso": "CH-GL",
+   "namnNE": "Glarus",
+   "typ": "Canton",
+   "qid": "Q11922",
+   "namn": {
+    "es": "Glaris",
+    "de": "Kanton Glarus",
+    "en": "Canton of Glarus",
+    "fr": "canton de Glaris",
+    "sv": "Glarus"
+   },
+   "koord": "Point(9.066666666 46.983333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Glarus.json"
+  },
+  {
+   "adm1": "CHE-170",
+   "iso": "CH-GR",
+   "namnNE": "Graubünden",
+   "typ": "Canton",
+   "qid": "Q11925",
+   "namn": {
+    "en": "Canton of the Grisons",
+    "de": "Kanton Graubünden",
+    "es": "Cantón de Grisones",
+    "fr": "canton des Grisons",
+    "sv": "Graubünden"
+   },
+   "koord": "Point(9.6 46.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Grisons.json"
+  },
+  {
+   "adm1": "CHE-160",
+   "iso": "CH-JU",
+   "namnNE": "Jura",
+   "typ": "Canton",
+   "qid": "Q12755",
+   "namn": {
+    "sv": "Kanton Jura",
+    "es": "Jura",
+    "de": "Kanton Jura",
+    "en": "Canton of Jura",
+    "fr": "canton du Jura"
+   },
+   "koord": "Point(7.15 47.366666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Jura.json"
+  },
+  {
+   "adm1": "CHE-163",
+   "iso": "CH-LU",
+   "namnNE": "Lucerne",
+   "typ": "Canton",
+   "qid": "Q12121",
+   "namn": {
+    "sv": "Luzern",
+    "es": "Lucerna",
+    "de": "Kanton Luzern",
+    "en": "Canton of Lucerne",
+    "fr": "canton de Lucerne"
+   },
+   "koord": "Point(8.116666666 47.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Lucerne.json"
+  },
+  {
+   "adm1": "CHE-161",
+   "iso": "CH-NE",
+   "namnNE": "Neuchâtel",
+   "typ": "Canton",
+   "qid": "Q12738",
+   "namn": {
+    "de": "Kanton Neuenburg",
+    "en": "Canton of Neuchâtel",
+    "es": "Cantón de Neuchâtel",
+    "fr": "canton de Neuchâtel",
+    "sv": "Neuchâtel"
+   },
+   "koord": "Point(6.783333333 46.983333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Neuchâtel.json"
+  },
+  {
+   "adm1": "CHE-164",
+   "iso": "CH-NW",
+   "namnNE": "Nidwalden",
+   "typ": "Canton",
+   "qid": "Q12592",
+   "namn": {
+    "de": "Kanton Nidwalden",
+    "en": "Canton of Nidwalden",
+    "es": "Nidwalden",
+    "fr": "canton de Nidwald",
+    "sv": "Nidwalden"
+   },
+   "koord": "Point(8.4 46.95)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nidwalden.json"
+  },
+  {
+   "adm1": "CHE-3427",
+   "iso": "CH-OW",
+   "namnNE": "Obwalden",
+   "typ": "Canton",
+   "qid": "Q12573",
+   "namn": {
+    "de": "Kanton Obwalden",
+    "en": "Canton of Obwalden",
+    "es": "Obwalden",
+    "fr": "canton d'Obwald",
+    "sv": "Obwalden"
+   },
+   "koord": "Point(8.033333333 46.866666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Obwalden.json"
+  },
+  {
+   "adm1": "CHE-167",
+   "iso": "CH-SG",
+   "namnNE": "Sankt Gallen",
+   "typ": "Canton",
+   "qid": "Q12746",
+   "namn": {
+    "de": "Kanton St. Gallen",
+    "en": "Canton of St. Gallen",
+    "es": "San Galo",
+    "fr": "canton de Saint-Gall",
+    "sv": "Sankt Gallen"
+   },
+   "koord": "Point(9.166666666 47.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_St__Gallen.json"
+  },
+  {
+   "adm1": "CHE-171",
+   "iso": "CH-SH",
+   "namnNE": "Schaffhausen",
+   "typ": "Canton",
+   "qid": "Q12697",
+   "namn": {
+    "de": "Kanton Schaffhausen",
+    "en": "Canton of Schaffhausen",
+    "es": "Schaffhausen",
+    "fr": "canton de Schaffhouse",
+    "sv": "Schaffhausen"
+   },
+   "koord": "Point(8.566666666 47.716666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Schaffhausen.json"
+  },
+  {
+   "adm1": "CHE-3426",
+   "iso": "CH-SO",
+   "namnNE": "Solothurn",
+   "typ": "Canton",
+   "qid": "Q11929",
+   "namn": {
+    "sv": "Solothurn",
+    "de": "Kanton Solothurn",
+    "en": "Canton of Solothurn",
+    "es": "Soleura",
+    "fr": "canton de Soleure"
+   },
+   "koord": "Point(7.633333333 47.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Solothurn.json"
+  },
+  {
+   "adm1": "CHE-173",
+   "iso": "CH-SZ",
+   "namnNE": "Schwyz",
+   "typ": "Canton",
+   "qid": "Q12433",
+   "namn": {
+    "de": "Kanton Schwyz",
+    "en": "Canton of Schwyz",
+    "es": "Schwyz",
+    "fr": "canton de Schwytz",
+    "sv": "Schwyz"
+   },
+   "koord": "Point(8.75 47.066666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Schwyz.json"
+  },
+  {
+   "adm1": "CHE-174",
+   "iso": "CH-TG",
+   "namnNE": "Thurgau",
+   "typ": "Canton",
+   "qid": "Q12713",
+   "namn": {
+    "de": "Kanton Thurgau",
+    "es": "Turgovia",
+    "fr": "canton de Thurgovie",
+    "sv": "Thurgau",
+    "en": "Canton of Thurgau"
+   },
+   "koord": "Point(9.066666666 47.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Thurgau.json"
+  },
+  {
+   "adm1": "CHE-168",
+   "iso": "CH-TI",
+   "namnNE": "Ticino",
+   "typ": "Canton",
+   "qid": "Q12724",
+   "namn": {
+    "sv": "Ticino",
+    "es": "cantón de Tesino",
+    "en": "Canton of Ticino",
+    "de": "Kanton Tessin",
+    "fr": "canton du Tessin"
+   },
+   "koord": "Point(8.816666666 46.316666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ticino.json"
+  },
+  {
+   "adm1": "CHE-175",
+   "iso": "CH-UR",
+   "namnNE": "Uri",
+   "typ": "Canton",
+   "qid": "Q12404",
+   "namn": {
+    "es": "Uri",
+    "fr": "canton d'Uri",
+    "sv": "Uri",
+    "de": "Kanton Uri",
+    "en": "Canton of Uri"
+   },
+   "koord": "Point(8.616666666 46.783333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Uri.json"
+  },
+  {
+   "adm1": "CHE-3422",
+   "iso": "CH-VD",
+   "namnNE": "Vaud",
+   "typ": "Canton",
+   "qid": "Q12771",
+   "namn": {
+    "de": "Kanton Waadt",
+    "es": "Vaud",
+    "fr": "canton de Vaud",
+    "sv": "Vaud",
+    "en": "Canton of Vaud"
+   },
+   "koord": "Point(6.55 46.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vaud.json"
+  },
+  {
+   "adm1": "CHE-165",
+   "iso": "CH-VS",
+   "namnNE": "Valais",
+   "typ": "Canton",
+   "qid": "Q834",
+   "namn": {
+    "en": "Canton of Valais",
+    "es": "Valais",
+    "sv": "Valais",
+    "de": "Kanton Wallis",
+    "fr": "canton du Valais"
+   },
+   "koord": "Point(7.5 46.275)",
+   "metod": "iso",
+   "underlag": "wikipedia__Valais.json"
+  },
+  {
+   "adm1": "CHE-177",
+   "iso": "CH-ZG",
+   "namnNE": "Zug",
+   "typ": "Canton",
+   "qid": "Q11933",
+   "namn": {
+    "es": "Zug",
+    "de": "Kanton Zug",
+    "en": "Canton of Zug",
+    "fr": "canton de Zoug",
+    "sv": "Zug"
+   },
+   "koord": "Point(8.548 47.1648)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Zug.json"
+  },
+  {
+   "adm1": "CHE-176",
+   "iso": "CH-ZH",
+   "namnNE": "Zürich",
+   "typ": "Canton",
+   "qid": "Q11943",
+   "namn": {
+    "sv": "Zürich",
+    "de": "Kanton Zürich",
+    "en": "Canton of Zurich",
+    "es": "Zúrich",
+    "fr": "canton de Zurich"
+   },
+   "koord": "Point(8.656388888 47.413055611)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canton_of_Zurich.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

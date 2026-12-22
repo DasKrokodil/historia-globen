@@ -20,9 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 try:
     import shapely  # noqa: F401
 except ImportError:
-    for name in ('shapely', 'shapely.geometry', 'shapely.ops'):
+    for name in ('shapely', 'shapely.geometry', 'shapely.ops', 'shapely.errors'):
         sys.modules[name] = types.ModuleType(name)
     sys.modules['shapely'].STRtree = None
+    sys.modules['shapely.errors'].GEOSException = Exception
     sys.modules['shapely.geometry'].mapping = sys.modules['shapely.geometry'].shape = None
     sys.modules['shapely.ops'].unary_union = None
 
@@ -116,8 +117,8 @@ for bad in ({'religion': 'okand', 'since': 1, 'sources': ['a']}, {'religion': 'i
         pass
 
 
-def rad(text, conv=None):
-    entry = {'name': 'X', **({'conversion': conv} if conv else {})}
+def rad(text, conv=None, before=None):
+    entry = {'name': 'X', **({'conversion': conv} if conv else {}), **({'before': before} if before else {})}
     return religioner.Row({'FromYear': 0, 'ToYear': 2000, 'Name': 'X'}, None, {'text': text}, entry)
 
 
@@ -130,6 +131,73 @@ check(rad('African traditional religion ; Later Islam').religion_at(1100) == ('a
 alodia = rad('Coptic Orthodox Christianity ; Traditional African religion', {'religion': 'kristendom', 'since': 580, 'sources': ['a']})
 check(alodia.religion_at(500) == (None, False), f'Alodia 500 gav {alodia.religion_at(500)}')
 check(alodia.religion_at(600) == ('kristendom', True), f'Alodia 600 gav {alodia.religion_at(600)}')
+
+# Religion före kristnandet (before, #866): osäker, till året i conversion eller till "until", annars hela rikets tid
+before_religion = religioner.before_religion
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a']}, ('kristendom', 965)) == ('germansk', 965),
+      'before med conversion ger inte (religion, conversion-året)')
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a']}, None) == ('germansk', None),
+      'before utan conversion och until ger inte (religion, None)')
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a'], 'until': 1002}, None) == ('germansk', 1002),
+      'before med until ger inte (religion, until)')
+for bad in ({'religion': 'okand', 'sources': ['a']}, {'religion': 'germansk'}, {'religion': 'germansk', 'sources': []},
+            {'religion': 'germansk', 'sources': ['a'], 'until': '1002'}, {'religion': 'germansk', 'sources': ['a'], 'until': True},
+            {'religion': 'germansk', 'sources': ['a'], 'note': {'en': 'x'}}):
+    try:
+        before_religion('X', bad, None)
+        fel.append(f'before {bad!r} stoppar inte bygget')
+    except ValueError:
+        pass
+danmark = rad(None, {'religion': 'kristendom', 'since': 965, 'sources': ['a']}, {'religion': 'germansk', 'sources': ['a']})
+check(danmark.religion_at(900) == ('germansk', False), f'Danmark 900 gav {danmark.religion_at(900)}')
+check(danmark.religion_at(965) == ('kristendom', True), f'Danmark 965 gav {danmark.religion_at(965)}')
+check(rad(None, {'religion': 'kristendom', 'since': 965, 'sources': ['a']}).religion_at(900) == (None, False),
+      'Danmark utan before ändras')
+smakungar = rad(None, None, {'religion': 'germansk', 'sources': ['a'], 'until': 1003})
+check(smakungar.religion_at(600) == ('germansk', False) and smakungar.religion_at(1003) == (None, False),
+      f'småkungadömen med until gav {smakungar.religion_at(600)} och {smakungar.religion_at(1003)}')
+
+# Samlingsposterna delade (#4317, beslut 2026-12-22): traditioner som faktarutan namnger får egen post, de allmänna orden står kvar
+for text, rel in (('Yoruba religion , Islam', 'yoruba'), ('Akan religion', 'akan'), ('Kushite religion ; Ancient Egyptian religion', 'kushitisk'),
+                  ('Georgian paganism ; Zoroastrianism ; Christianity (from 319)', 'georgisk'), ('South Arabian polytheism', 'sydarabisk'),
+                  ('Musok , possibly Koshinto', 'koreansk'), ('African traditional religion', 'afrikansk'),
+                  ('Traditional African religion ; Islam', 'afrikansk'), ('Thracian polytheism', 'folkreligion'),
+                  ('Animism , Islam', 'folkreligion'), ('Tengrism , Buddhism', 'tengrism')):
+    check(classify(text)[0] == rel, f'{text!r} gav {classify(text)[0]}, inte {rel}')
+
+# Ingen religion (#4376): bara statsateism utan religion; en nutida majoritet utan religion räknas inte (den gäller i dag, inte 1900)
+for text in ('State atheism (official)', 'Secular state ( de jure ) ; State atheism ( de facto )'):
+    check(classify(text) == (None, True, 'ingen religion'), f'{text!r} gav {classify(text)}')
+for text, want in (('Secular state', (None, False, 'okänd')),
+                   ('58% no religion ; 28% Christianity 16% Catholicism ; 12% Protestantism ; ; 6% Islam ; 7% other', ('kristendom', False, 'först nämnd')),
+                   ('79.6% Christianity ; 18.9% no religion', ('kristendom', True, 'majoritet'))):
+    check(classify(text) == want, f'{text!r} gav {classify(text)}, inte {want}')
+nederlanderna = rad('58% no religion ; 28% Christianity 16% Catholicism ; 12% Protestantism ; ; 6% Islam ; 7% other')
+check(not nederlanderna.none_at(1900) and not nederlanderna.none_at(1950), 'Nederländerna 1900 eller 1950 är "ingen religion"')
+# Nordkorea: en etapp utan religion från 1948 (stages med religion null), inte en regel ur procentsiffran
+nk = religioner.Row({'FromYear': 1948, 'ToYear': 2024, 'Name': 'X'}, None, {'text': '72.9% no religion ; 13% Chondoism ; 12% Shamanism'},
+                    {'name': 'X', 'stages': [{'since': 1948, 'religion': None, 'sure': True, 'sources': ['a']}]})
+check(nk.none_at(1950) and nk.religion_at(1950) == (None, False), f'Nordkorea 1950 gav {nk.religion_at(1950)}')
+
+# Etapper ur faktarutan (stages, #4376): Champa
+champa_stages = [{'since': 401, 'religion': 'hinduism', 'sure': False, 'sources': ['a']},
+                 {'since': 1501, 'religion': 'islam', 'sure': True, 'sources': ['a']}]
+champa = religioner.Row({'FromYear': 0, 'ToYear': 2000, 'Name': 'X'}, None,
+                        {'text': 'Before 5th century: Chamic indigenous religions ; From 5th century: Hinduism – Buddhism (Syncretism) ; '
+                                 'From 16th century: Islam'}, {'name': 'X', 'stages': champa_stages})
+check(champa.religion_at(300) == ('folkreligion', False), f'Champa 300 gav {champa.religion_at(300)}')
+check(champa.religion_at(1000) == ('hinduism', False), f'Champa 1000 gav {champa.religion_at(1000)}')
+check(champa.religion_at(1550) == ('islam', True), f'Champa 1550 gav {champa.religion_at(1550)}')
+for bad in ([], [{'since': 401, 'religion': 'okand', 'sure': False, 'sources': ['a']}], [{'since': '401', 'religion': 'hinduism', 'sure': False, 'sources': ['a']}],
+            [{'since': 401, 'religion': 'hinduism', 'sources': ['a']}], [{'since': 401, 'religion': 'hinduism', 'sure': False, 'sources': []}]):
+    try:
+        religioner.stages('X', bad)
+        fel.append(f'stages {bad!r} stoppar inte bygget')
+    except ValueError:
+        pass
+
+# Gyllene horden efter 1502 (#4376): Cliopatrias område i Mongoliet 1547–1695 tas bort helt
+check(klipp.get('Golden Horde') == (1503, 1700, (-180.0, -90.0, 180.0, 90.0)), f"Gyllene hordens klippning är {klipp.get('Golden Horde')}")
 
 if fel:
     print('\n'.join(fel))

@@ -47,6 +47,7 @@ from licens_commons import gissa  # noqa: E402  (samma licensklassning som bild_
 ROOT = Path(__file__).resolve().parent.parent
 UTKAST = ROOT / 'data' / 'utkast' / 'bildkandidater'
 SAKNAS = ROOT / 'docs' / 'bilder-saknas.md'
+TERMER = ROOT / 'data' / 'utkast' / 'bildsok-termer.json'
 
 USER_AGENT = 'HistoriaGlobenBildkandidater/1.1 (https://github.com/DasKrokodil/historia-globen; tools/bildkandidater.py)'
 WIKIDATA_API = 'https://www.wikidata.org/w/api.php'
@@ -445,9 +446,46 @@ def fler_satt(klient, e, kategori=None):
     return [], ''
 
 
+def las_termer(sokvag=None):
+    """Handskrivna söktermer per händelse ur data/utkast/bildsok-termer.json: {händelse-id: [söksträng, ...]}. En sträng som börjar
+    med Category: hämtar den Commons-kategorin i stället för att söka. Saknas filen är svaret {}. Termerna är ett sätt att hitta
+    kandidater åt händelser där titelsökningen inte ger något; de ersätter inte kontrollen av licens och motiv."""
+    sokvag = Path(sokvag) if sokvag else TERMER
+    if not sokvag.is_file():
+        return {}
+    d = json.loads(sokvag.read_text(encoding='utf-8'))
+    return {k: [t for t in v if isinstance(t, str) and t.strip()] for k, v in (d.get('termer') or {}).items()}
+
+
+def manuella_termer(klient, e, termer, post, log):
+    """Lägger kandidater ur handskrivna söktermer till en händelses post (utan dubbletter). Returnerar antalet nya."""
+    nya = 0
+    sedda = {k['fil'] for k in post['kandidater']}
+    for t in termer:
+        try:
+            if t.startswith('Category:'):
+                funna = commons_kategori(klient, t[len('Category:'):].strip())
+            else:
+                funna = commons_sok(klient, e, t, 'commons-sok-manuell')
+        except Hamtningsfel as ex:
+            log(f'  söktermen "{t}" för {e["id"]} gav inget svar ({ex}); går vidare')
+            if not post['kandidater']:
+                post['ej_hamtad'] = {'felkod': ex.kod, 'datum': post['hamtad']}
+            continue
+        for k in funna:
+            if k['fil'] not in sedda:
+                sedda.add(k['fil'])
+                post['kandidater'].append(k)
+                nya += 1
+    if nya:
+        post.setdefault('anmarkningar', []).append(f'{nya} kandidater ur handskrivna söktermer (data/utkast/bildsok-termer.json): ' + '; '.join(termer))
+        post.pop('ej_hamtad', None)
+    return nya
+
+
 # ---------------------------------------------------------------- körning
 
-def kor(handelser, klient, idag=None, log=None):
+def kor(handelser, klient, idag=None, log=None, termer=None):
     """Returnerar {id: post} för de valda händelserna."""
     log = log or (lambda m: print(m, file=sys.stderr))
     idag = idag or date.today().isoformat()
@@ -517,6 +555,10 @@ def kor(handelser, klient, idag=None, log=None):
         if k:
             post['kandidater'].extend(k)
             post.setdefault('anmarkningar', []).append(f'Kandidaterna kommer ur ett andra försök: {hur}')
+    termer = las_termer() if termer is None else termer
+    for e in handelser:
+        if termer.get(e['id']):
+            manuella_termer(klient, e, termer[e['id']], poster[e['id']], log)
     return poster
 
 

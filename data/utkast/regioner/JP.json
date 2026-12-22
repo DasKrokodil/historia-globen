@@ -1,0 +1,820 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "JP",
+ "qid": "Q17",
+ "namn": {
+  "sv": "Japan",
+  "en": "Japan",
+  "de": "Japan",
+  "es": "Japón",
+  "fr": "Japon"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 47,
+ "antalNaturalEarth": 47,
+ "antalParade": 47,
+ "regioner": [
+  {
+   "adm1": "JPN-1847",
+   "iso": "JP-01",
+   "namnNE": "Hokkaidō",
+   "typ": "Circuit",
+   "qid": "Q1037393",
+   "namn": {
+    "de": "Hokkaidō",
+    "en": "Hokkaido Prefecture",
+    "es": "Prefectura de Hokkaido",
+    "fr": "préfecture de Hokkaidō",
+    "sv": "Hokkaido prefektur"
+   },
+   "koord": "Point(141.346888888 43.064333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hokkaido_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1863",
+   "iso": "JP-02",
+   "namnNE": "Aomori",
+   "typ": "Prefecture",
+   "qid": "Q71699",
+   "namn": {
+    "fr": "préfecture d'Aomori",
+    "sv": "Aomori prefektur",
+    "de": "Präfektur Aomori",
+    "en": "Aomori Prefecture",
+    "es": "Prefectura de Aomori"
+   },
+   "koord": "Point(140.740555555 40.824611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Aomori_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1865",
+   "iso": "JP-03",
+   "namnNE": "Iwate",
+   "typ": "Prefecture",
+   "qid": "Q48326",
+   "namn": {
+    "de": "Präfektur Iwate",
+    "en": "Iwate Prefecture",
+    "es": "Prefectura de Iwate",
+    "fr": "préfecture d'Iwate",
+    "sv": "Iwate prefektur"
+   },
+   "koord": "Point(141.152722222 39.7035)",
+   "metod": "iso",
+   "underlag": "wikipedia__Iwate_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1866",
+   "iso": "JP-04",
+   "namnNE": "Miyagi",
+   "typ": "Prefecture",
+   "qid": "Q47896",
+   "namn": {
+    "sv": "Miyagi prefektur",
+    "de": "Präfektur Miyagi",
+    "en": "Miyagi Prefecture",
+    "es": "Prefectura de Miyagi",
+    "fr": "préfecture de Miyagi"
+   },
+   "koord": "Point(140.872027777 38.268583333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Miyagi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1862",
+   "iso": "JP-05",
+   "namnNE": "Akita",
+   "typ": "Prefecture",
+   "qid": "Q81863",
+   "namn": {
+    "de": "Präfektur Akita",
+    "en": "Akita Prefecture",
+    "es": "Prefectura de Akita",
+    "fr": "préfecture d'Akita",
+    "sv": "Akita prefektur"
+   },
+   "koord": "Point(140.1025 39.718611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Akita_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1868",
+   "iso": "JP-06",
+   "namnNE": "Yamagata",
+   "typ": "Prefecture",
+   "qid": "Q125863",
+   "namn": {
+    "de": "Präfektur Yamagata",
+    "en": "Yamagata Prefecture",
+    "es": "Prefectura de Yamagata",
+    "fr": "préfecture de Yamagata",
+    "sv": "Yamagata prefektur"
+   },
+   "koord": "Point(140.363555555 38.240444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yamagata_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1864",
+   "iso": "JP-07",
+   "namnNE": "Fukushima",
+   "typ": "Prefecture",
+   "qid": "Q71707",
+   "namn": {
+    "de": "Präfektur Fukushima",
+    "en": "Fukushima Prefecture",
+    "es": "Prefectura de Fukushima",
+    "fr": "préfecture de Fukushima",
+    "sv": "Fukushima prefektur"
+   },
+   "koord": "Point(140.46775 37.750277777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fukushima_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1856",
+   "iso": "JP-08",
+   "namnNE": "Ibaraki",
+   "typ": "Prefecture",
+   "qid": "Q83273",
+   "namn": {
+    "sv": "Ibaraki prefektur",
+    "de": "Präfektur Ibaraki",
+    "en": "Ibaraki Prefecture",
+    "es": "Prefectura de Ibaraki",
+    "fr": "préfecture d'Ibaraki"
+   },
+   "koord": "Point(140.446833333 36.341722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ibaraki_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1859",
+   "iso": "JP-09",
+   "namnNE": "Tochigi",
+   "typ": "Prefecture",
+   "qid": "Q44843",
+   "namn": {
+    "de": "Präfektur Tochigi",
+    "en": "Tochigi Prefecture",
+    "es": "Prefectura de Tochigi",
+    "fr": "préfecture de Tochigi",
+    "sv": "Tochigi prefektur"
+   },
+   "koord": "Point(139.883527777 36.565555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tochigi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-3503",
+   "iso": "JP-10",
+   "namnNE": "Gunma",
+   "typ": "Prefecture",
+   "qid": "Q129499",
+   "namn": {
+    "de": "Präfektur Gunma",
+    "en": "Gunma Prefecture",
+    "es": "Prefectura de Gunma",
+    "fr": "préfecture de Gunma",
+    "sv": "Gunma prefektur"
+   },
+   "koord": "Point(139.06 36.39)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gunma_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1858",
+   "iso": "JP-11",
+   "namnNE": "Saitama",
+   "typ": "Prefecture",
+   "qid": "Q128186",
+   "namn": {
+    "de": "Präfektur Saitama",
+    "en": "Saitama Prefecture",
+    "es": "prefectura de Saitama",
+    "fr": "préfecture de Saitama",
+    "sv": "Saitama prefektur"
+   },
+   "koord": "Point(139.649194444 35.857166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saitama_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1855",
+   "iso": "JP-12",
+   "namnNE": "Chiba",
+   "typ": "Prefecture",
+   "qid": "Q80011",
+   "namn": {
+    "de": "Präfektur Chiba",
+    "en": "Chiba Prefecture",
+    "es": "Prefectura de Chiba",
+    "fr": "préfecture de Chiba",
+    "sv": "Chiba prefektur"
+   },
+   "koord": "Point(140.123055555 35.604444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Chiba_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1860",
+   "iso": "JP-13",
+   "namnNE": "Tokyo",
+   "typ": "Metropolis",
+   "qid": "Q1490",
+   "namn": {
+    "en": "Tokyo",
+    "fr": "Tokyo",
+    "de": "Tokio",
+    "es": "Tokio",
+    "sv": "Tokyo"
+   },
+   "koord": "Point(139.691666666 35.689444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tokyo.json"
+  },
+  {
+   "adm1": "JPN-1857",
+   "iso": "JP-14",
+   "namnNE": "Kanagawa",
+   "typ": "Prefecture",
+   "qid": "Q127513",
+   "namn": {
+    "de": "Präfektur Kanagawa",
+    "en": "Kanagawa Prefecture",
+    "es": "Prefectura de Kanagawa",
+    "fr": "préfecture de Kanagawa",
+    "sv": "Kanagawa prefektur"
+   },
+   "koord": "Point(139.642527777 35.44775)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kanagawa_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1867",
+   "iso": "JP-15",
+   "namnNE": "Niigata",
+   "typ": "Prefecture",
+   "qid": "Q132705",
+   "namn": {
+    "en": "Niigata Prefecture",
+    "de": "Präfektur Niigata",
+    "es": "Prefectura de Niigata",
+    "fr": "préfecture de Niigata",
+    "sv": "Niigata prefektur"
+   },
+   "koord": "Point(139.023166666 37.902472222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Niigata_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1846",
+   "iso": "JP-16",
+   "namnNE": "Toyama",
+   "typ": "Prefecture",
+   "qid": "Q132929",
+   "namn": {
+    "sv": "Toyama prefektur",
+    "de": "Präfektur Toyama",
+    "en": "Toyama Prefecture",
+    "es": "Prefectura de Toyama",
+    "fr": "préfecture de Toyama"
+   },
+   "koord": "Point(137.211305555 36.695305555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Toyama_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1842",
+   "iso": "JP-17",
+   "namnNE": "Ishikawa",
+   "typ": "Prefecture",
+   "qid": "Q131281",
+   "namn": {
+    "de": "Präfektur Ishikawa",
+    "en": "Ishikawa Prefecture",
+    "es": "Prefectura de Ishikawa",
+    "fr": "préfecture d'Ishikawa",
+    "sv": "Ishikawa prefektur"
+   },
+   "koord": "Point(136.625 36.595)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ishikawa_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1848",
+   "iso": "JP-18",
+   "namnNE": "Fukui",
+   "typ": "Prefecture",
+   "qid": "Q133879",
+   "namn": {
+    "sv": "Fukui prefektur",
+    "de": "Präfektur Fukui",
+    "en": "Fukui Prefecture",
+    "es": "Prefectura de Fukui",
+    "fr": "préfecture de Fukui"
+   },
+   "koord": "Point(136.221666666 36.065194444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fukui_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1861",
+   "iso": "JP-19",
+   "namnNE": "Yamanashi",
+   "typ": "Prefecture",
+   "qid": "Q132720",
+   "namn": {
+    "de": "Präfektur Yamanashi",
+    "en": "Yamanashi Prefecture",
+    "es": "Prefectura de Yamanashi",
+    "fr": "préfecture de Yamanashi",
+    "sv": "Yamanashi prefektur"
+   },
+   "koord": "Point(138.568416666 35.664138888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yamanashi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1844",
+   "iso": "JP-20",
+   "namnNE": "Nagano",
+   "typ": "Prefecture",
+   "qid": "Q127877",
+   "namn": {
+    "de": "Präfektur Nagano",
+    "en": "Nagano Prefecture",
+    "es": "Prefectura de Nagano",
+    "fr": "préfecture de Nagano",
+    "sv": "Nagano prefektur"
+   },
+   "koord": "Point(138.180944444 36.651277777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nagano_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1841",
+   "iso": "JP-21",
+   "namnNE": "Gifu",
+   "typ": "Prefecture",
+   "qid": "Q131277",
+   "namn": {
+    "de": "Präfektur Gifu",
+    "en": "Gifu Prefecture",
+    "es": "Prefectura de Gifu",
+    "fr": "préfecture de Gifu",
+    "sv": "Gifu prefektur"
+   },
+   "koord": "Point(136.722194444 35.391194444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gifu_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1845",
+   "iso": "JP-22",
+   "namnNE": "Shizuoka",
+   "typ": "Prefecture",
+   "qid": "Q131320",
+   "namn": {
+    "de": "Präfektur Shizuoka",
+    "en": "Shizuoka Prefecture",
+    "es": "Prefectura de Shizuoka",
+    "fr": "préfecture de Shizuoka",
+    "sv": "Shizuoka prefektur"
+   },
+   "koord": "Point(138.383 34.976944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shizuoka_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1840",
+   "iso": "JP-23",
+   "namnNE": "Aichi",
+   "typ": "Prefecture",
+   "qid": "Q80434",
+   "namn": {
+    "fr": "préfecture d'Aichi",
+    "de": "Präfektur Aichi",
+    "en": "Aichi Prefecture",
+    "es": "Prefectura de Aichi",
+    "sv": "Aichi prefektur"
+   },
+   "koord": "Point(136.906416666 35.180166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Aichi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1843",
+   "iso": "JP-24",
+   "namnNE": "Mie",
+   "typ": "Prefecture",
+   "qid": "Q128196",
+   "namn": {
+    "de": "Präfektur Mie",
+    "en": "Mie Prefecture",
+    "es": "Prefectura de Mie",
+    "fr": "préfecture de Mie",
+    "sv": "Mie prefektur"
+   },
+   "koord": "Point(136.508666666 34.73025)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mie_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1853",
+   "iso": "JP-25",
+   "namnNE": "Shiga",
+   "typ": "Prefecture",
+   "qid": "Q131358",
+   "namn": {
+    "de": "Präfektur Shiga",
+    "en": "Shiga Prefecture",
+    "es": "Prefectura de Shiga",
+    "fr": "préfecture de Shiga",
+    "sv": "Shiga prefektur"
+   },
+   "koord": "Point(135.8685 35.004361111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shiga_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1850",
+   "iso": "JP-26",
+   "namnNE": "Kyōto",
+   "typ": "Urban Prefecture",
+   "qid": "Q120730",
+   "namn": {
+    "de": "Präfektur Kyōto",
+    "en": "Kyoto Prefecture",
+    "es": "Prefectura de Kioto",
+    "fr": "préfecture de Kyoto",
+    "sv": "Kyoto prefektur"
+   },
+   "koord": "Point(135.755583333 35.021027777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kyoto_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1852",
+   "iso": "JP-27",
+   "namnNE": "Ōsaka",
+   "typ": "Urban Prefecture",
+   "qid": "Q122723",
+   "namn": {
+    "sv": "Osaka prefektur",
+    "de": "Präfektur Osaka",
+    "en": "Osaka Prefecture",
+    "es": "Prefectura de Osaka",
+    "fr": "préfecture d'Osaka"
+   },
+   "koord": "Point(135.519861111 34.686333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Osaka_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1849",
+   "iso": "JP-28",
+   "namnNE": "Hyōgo",
+   "typ": "Prefecture",
+   "qid": "Q130290",
+   "namn": {
+    "de": "Präfektur Hyogo",
+    "en": "Hyōgo Prefecture",
+    "es": "Prefectura de Hyōgo",
+    "fr": "préfecture de Hyōgo",
+    "sv": "Hyogo prefektur"
+   },
+   "koord": "Point(135.183083333 34.69125)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hyōgo_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1851",
+   "iso": "JP-29",
+   "namnNE": "Nara",
+   "typ": "Prefecture",
+   "qid": "Q131287",
+   "namn": {
+    "de": "Präfektur Nara",
+    "en": "Nara Prefecture",
+    "es": "Prefectura de Nara",
+    "fr": "préfecture de Nara",
+    "sv": "Nara prefektur"
+   },
+   "koord": "Point(135.832944444 34.685194444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nara_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1854",
+   "iso": "JP-30",
+   "namnNE": "Wakayama",
+   "typ": "Prefecture",
+   "qid": "Q131314",
+   "namn": {
+    "de": "Präfektur Wakayama",
+    "en": "Wakayama Prefecture",
+    "es": "Prefectura de Wakayama",
+    "fr": "préfecture de Wakayama",
+    "sv": "Wakayama prefektur"
+   },
+   "koord": "Point(135.1675 34.226027777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Wakayama_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1825",
+   "iso": "JP-31",
+   "namnNE": "Tottori",
+   "typ": "Prefecture",
+   "qid": "Q133935",
+   "namn": {
+    "sv": "Tottori prefektur",
+    "de": "Präfektur Tottori",
+    "en": "Tottori Prefecture",
+    "es": "Prefectura de Tottori",
+    "fr": "préfecture de Tottori"
+   },
+   "koord": "Point(134.2375 35.503888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tottori_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1824",
+   "iso": "JP-32",
+   "namnNE": "Shimane",
+   "typ": "Prefecture",
+   "qid": "Q132751",
+   "namn": {
+    "de": "Präfektur Shimane",
+    "en": "Shimane Prefecture",
+    "es": "Prefectura de Shimane",
+    "fr": "préfecture de Shimane",
+    "sv": "Shimane prefektur"
+   },
+   "koord": "Point(133.050277777 35.472222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shimane_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1822",
+   "iso": "JP-33",
+   "namnNE": "Okayama",
+   "typ": "Prefecture",
+   "qid": "Q132936",
+   "namn": {
+    "de": "Präfektur Okayama",
+    "en": "Okayama Prefecture",
+    "es": "Prefectura de Okayama",
+    "fr": "préfecture d'Okayama",
+    "sv": "Okayama prefektur"
+   },
+   "koord": "Point(133.934722222 34.661666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Okayama_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1821",
+   "iso": "JP-34",
+   "namnNE": "Hiroshima",
+   "typ": "Prefecture",
+   "qid": "Q617375",
+   "namn": {
+    "sv": "Hiroshima prefektur",
+    "en": "Hiroshima Prefecture",
+    "de": "Präfektur Hiroshima",
+    "es": "Prefectura de Hiroshima",
+    "fr": "préfecture de Hiroshima"
+   },
+   "koord": "Point(132.459722222 34.396388888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hiroshima_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1826",
+   "iso": "JP-35",
+   "namnNE": "Yamaguchi",
+   "typ": "Prefecture",
+   "qid": "Q127264",
+   "namn": {
+    "de": "Präfektur Yamaguchi",
+    "en": "Yamaguchi Prefecture",
+    "es": "prefectura de Yamaguchi",
+    "fr": "préfecture de Yamaguchi",
+    "sv": "Yamaguchi prefektur"
+   },
+   "koord": "Point(131.470277777 34.186111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yamaguchi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1836",
+   "iso": "JP-36",
+   "namnNE": "Tokushima",
+   "typ": "Prefecture",
+   "qid": "Q160734",
+   "namn": {
+    "de": "Präfektur Tokushima",
+    "en": "Tokushima Prefecture",
+    "es": "Prefectura de Tokushima",
+    "fr": "préfecture de Tokushima",
+    "sv": "Tokushima prefektur"
+   },
+   "koord": "Point(134.559166666 34.065555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tokushima_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1833",
+   "iso": "JP-37",
+   "namnNE": "Kagawa",
+   "typ": "Prefecture",
+   "qid": "Q161454",
+   "namn": {
+    "fr": "préfecture de Kagawa",
+    "sv": "Kagawa prefektur",
+    "de": "Präfektur Kagawa",
+    "en": "Kagawa Prefecture",
+    "es": "Prefectura de Kagawa"
+   },
+   "koord": "Point(134.043055555 34.34)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kagawa_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1832",
+   "iso": "JP-38",
+   "namnNE": "Ehime",
+   "typ": "Prefecture",
+   "qid": "Q123376",
+   "namn": {
+    "sv": "Ehime prefektur",
+    "de": "Präfektur Ehime",
+    "en": "Ehime Prefecture",
+    "es": "Prefectura de Ehime",
+    "fr": "préfecture d'Ehime"
+   },
+   "koord": "Point(132.766666666 33.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ehime_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1834",
+   "iso": "JP-39",
+   "namnNE": "Kōchi",
+   "typ": "Prefecture",
+   "qid": "Q134093",
+   "namn": {
+    "de": "Präfektur Kōchi",
+    "en": "Kōchi Prefecture",
+    "es": "Prefectura de Kōchi",
+    "fr": "préfecture de Kōchi",
+    "sv": "Kochi prefektur"
+   },
+   "koord": "Point(133.530833333 33.559444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kōchi_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1829",
+   "iso": "JP-40",
+   "namnNE": "Fukuoka",
+   "typ": "Prefecture",
+   "qid": "Q123258",
+   "namn": {
+    "de": "Präfektur Fukuoka",
+    "en": "Fukuoka Prefecture",
+    "es": "prefectura de Fukuoka",
+    "fr": "préfecture de Fukuoka",
+    "sv": "Fukuoka prefektur"
+   },
+   "koord": "Point(130.418055555 33.606111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fukuoka_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1827",
+   "iso": "JP-41",
+   "namnNE": "Saga",
+   "typ": "Prefecture",
+   "qid": "Q160420",
+   "namn": {
+    "de": "Präfektur Saga",
+    "en": "Saga Prefecture",
+    "es": "prefectura de Saga",
+    "fr": "préfecture de Saga",
+    "sv": "Saga prefektur"
+   },
+   "koord": "Point(130.299444444 33.249166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saga_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-3500",
+   "iso": "JP-42",
+   "namnNE": "Nagasaki",
+   "typ": "Prefecture",
+   "qid": "Q169376",
+   "namn": {
+    "sv": "Nagasaki prefektur",
+    "de": "Präfektur Nagasaki",
+    "en": "Nagasaki Prefecture",
+    "es": "prefectura de Nagasaki",
+    "fr": "préfecture de Nagasaki"
+   },
+   "koord": "Point(129.8675 32.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nagasaki_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1830",
+   "iso": "JP-43",
+   "namnNE": "Kumamoto",
+   "typ": "Prefecture",
+   "qid": "Q130308",
+   "namn": {
+    "sv": "Kumamoto prefektur",
+    "de": "Präfektur Kumamoto",
+    "en": "Kumamoto Prefecture",
+    "es": "prefectura de Kumamoto",
+    "fr": "préfecture de Kumamoto"
+   },
+   "koord": "Point(130.741388888 32.789722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kumamoto_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1835",
+   "iso": "JP-44",
+   "namnNE": "Ōita",
+   "typ": "Prefecture",
+   "qid": "Q133924",
+   "namn": {
+    "de": "Präfektur Ōita",
+    "en": "Ōita Prefecture",
+    "es": "prefectura de Oita",
+    "fr": "préfecture d'Ōita",
+    "sv": "Oita prefektur"
+   },
+   "koord": "Point(131.6125 33.238055555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ōita_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-1831",
+   "iso": "JP-45",
+   "namnNE": "Miyazaki",
+   "typ": "Prefecture",
+   "qid": "Q130300",
+   "namn": {
+    "de": "Präfektur Miyazaki",
+    "en": "Miyazaki Prefecture",
+    "es": "prefectura de Miyazaki",
+    "fr": "préfecture de Miyazaki",
+    "sv": "Miyazaki prefektur"
+   },
+   "koord": "Point(131.423611111 31.910833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Miyazaki_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-3501",
+   "iso": "JP-46",
+   "namnNE": "Kagoshima",
+   "typ": "Prefecture",
+   "qid": "Q15701",
+   "namn": {
+    "sv": "Kagoshima prefektur",
+    "de": "Präfektur Kagoshima",
+    "en": "Kagoshima Prefecture",
+    "es": "prefectura de Kagoshima",
+    "fr": "préfecture de Kagoshima"
+   },
+   "koord": "Point(130.558055555 31.56)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kagoshima_Prefecture.json"
+  },
+  {
+   "adm1": "JPN-3502",
+   "iso": "JP-47",
+   "namnNE": "Okinawa",
+   "typ": "Prefecture",
+   "qid": "Q766445",
+   "namn": {
+    "en": "Okinawa Prefecture",
+    "de": "Präfektur Okinawa",
+    "es": "prefectura de Okinawa",
+    "fr": "préfecture d'Okinawa",
+    "sv": "Okinawa prefektur"
+   },
+   "koord": "Point(127.680833333 26.212222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Okinawa_Prefecture.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

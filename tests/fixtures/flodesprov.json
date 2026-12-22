@@ -1,7 +1,7 @@
 {
   "schema": "historia-globen/flodesprov@1",
   "provdata": true,
-  "note": "PROVDATA, INTE HISTORISKA SIFFROR. Syntetiska värden för att prova flödesmotorn (#399): alla etapper har samma runda tal under hela vägens tid. De säger ingenting om hur många människor som fördes längs vägarna. Läses bara i provläget ?flodesprov=1 (js/controllers/flow.js) och publiceras inte (tests/ kopieras inte till dist/). Riktiga siffror kräver öppnade källor med tillåten licens och historikerns godkännande; se docs/flodesmotor.md.",
+  "note": "PROVDATA, INTE HISTORISKA SIFFROR. Syntetiska värden för att prova flödesmotorn (#399): alla etapper har samma runda tal under hela vägens tid. De säger ingenting om hur många människor som fördes längs vägarna. Läses bara i provläget ?flodesprov=1 (js/controllers/flow.js) och publiceras bara i bygget för dev (data/prov/flodesprov.json, scripts/flodesprov.py), aldrig i produktion. Riktiga siffror kräver öppnade källor med tillåten licens och historikerns godkännande; se docs/flodesmotor.md.",
   "perParticle": 1000,
   "routes": {
     "slavhandel-triangeln": {

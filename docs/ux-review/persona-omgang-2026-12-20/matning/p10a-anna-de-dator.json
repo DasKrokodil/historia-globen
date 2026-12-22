@@ -1,0 +1,83 @@
+{
+ "enhet": "dator",
+ "språk": "de",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 11,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 111,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 39,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiöses \"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 Wirtschafts\"",
+    "tacks_av": "footer.timebar \"Tour: Woher wissen wir das? Sechs Dinge,\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Die Große Moschee von Córdoba wird gebau\"",
+    "tacks_av": "div.tick.lvl3 \"1250\"",
+    "rutor": "393×24"
+   },
+   {
+    "knapp": "button.glabel \"Das Wassergrab von Levänluhta, um 300–80\"",
+    "tacks_av": "div.top-actions \"Präsentationsmodus beenden DE SvenskaEng\"",
+    "rutor": "207×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "summary \"Zeichen\"",
+    "storlek": "56×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#tour-progress.tour-progress \"Schritt 2 von 6\"",
+    "storlek": "11 px",
+    "text": "Schritt 2 von 6"
+   },
+   {
+    "var": "h2#tour-name.tour-name \"Woher wissen wir das? Sechs Dinge, an di\"",
+    "storlek": "11.5 px",
+    "text": "Woher wissen wir das? Sechs Di"
+   },
+   {
+    "var": "p#tour-chapter.tour-chapter \"Alte Bilder, neue Geschichten\"",
+    "storlek": "11 px",
+    "text": "Alte Bilder, neue Geschichten"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Die Große Moschee von Córdoba wird gebau\"",
+    "b": "footer.timebar \"Tour: Woher wissen wir das? Sechs Dinge,\"",
+    "yta": 9442
+   },
+   {
+    "a": "button.glabel.glabel-near \"Karl der Große wird zum Kaiser gekrönt, \"",
+    "b": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "yta": 3997
+   },
+   {
+    "a": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "b": "footer.timebar \"Tour: Woher wissen wir das? Sechs Dinge,\"",
+    "yta": 9485
+   }
+  ],
+  "fri_glob_procent": 34
+ }
+}

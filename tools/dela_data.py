@@ -6,7 +6,9 @@ Det man redigerar (redigeringsformatet, #394):
   data/empires/index.json       rikena
 
 Skriptet skriver data/events.json (alla händelser i en fil, för verktyg, tester och formulärets
-serverfunktion) och de uppdelade filerna i data/genererat/ (det sidan laddar). Allt checkas in. Inget
+serverfunktion) och de uppdelade filerna i data/genererat/ (det sidan laddar). Platsernas lista och gränsfiler
+(data/genererat/platser.json och data/platser/gransen/, #4255) byggs också, med tools/dela_platser.py, eftersom listan
+räknar vilka händelser som hör till varje plats: en ändrad händelse ändrar listan. Allt checkas in. Inget
 byggsteg (CLAUDE.md punkt 1): skriptet körs för hand efter varje ändring i redigeringsfilerna, och
 scripts/validate-site.py kontrollerar att de byggda filerna stämmer med dem, så att ingen glömmer att köra det.
 
@@ -45,7 +47,7 @@ from pathlib import Path
 
 # Fälten som flyttas till periodfilerna. note stannar med bara sin typ (kind) och rubrik i indexet, eftersom markören
 # visar "osäker" när typen är disagreement (js/layers/events.js, #613); hela noten ligger i periodfilen.
-DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence', 'watch', 'turningPoint']  # watch: filmtipsen (#2620) och turningPoint: vändpunkten (#2612) visas bara i faktarutan
+DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence', 'watch', 'turningPoint', 'perspectives', 'audio']  # watch: filmtipsen (#2620), turningPoint: vändpunkten (#2612) och perspectives: krigets andra namn (#2610) visas bara i faktarutan
 
 # Perioderna efter händelsens start (astronomiskt år). from = första året i perioden, None = från början.
 # Gränserna är valda så att filerna blir ungefär lika stora (40–120 kB). Samma perioder används för
@@ -78,6 +80,7 @@ EVENTS_NOTES = ('start/end = astronomiska år (ISO 8601): 0 = 1 f.Kr., -1 = 2 f.
                 'händelser i ett krig. top = true för krigets enda viktigaste händelse, som syns även utzoomat; '
                 'major = true för viktiga händelser där uppspelningen pausar i fokusläget: krigets stora händelser, och '
                 'platsens och temats viktiga händelser (#1255, #1620); i fokusläge syns krigets alla händelser. '
+                'reach = "local" (#4315) för en lokal händelse i ett landskap, som väger lägre i världsvyerna. '
                 'icon = namn på en ikon i img/icons/ (valfritt). empires = grupp-id i data/empires/index.json för '
                 'riken som var krigförande part i ett krig (valfritt, #76); slagen ärver dem via partOf.')
 
@@ -313,12 +316,26 @@ def build_from(events, empires, langs=(BASE_LANG,)):
     return out
 
 
+def _dela_platser():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('dela_platser', Path(__file__).resolve().parent / 'dela_platser.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def build(root):
-    """(alla byggda filer som {relativ sökväg: innehåll}, fel i redigeringsfilerna) ur filerna under root."""
+    """(alla byggda filer som {relativ sökväg: innehåll}, fel i redigeringsfilerna) ur filerna under root.
+    Platsernas lista och gränsfiler (#4255) räknas med händelserna som byggs här, om data/platser.json finns."""
     root = Path(root)
     events, errors = read_events(root)
     empires = json.loads((root / 'data/empires/index.json').read_text(encoding='utf-8'))
-    return build_from(events, empires, read_langs(root)), errors
+    out = build_from(events, empires, read_langs(root))
+    if not errors:
+        places = _dela_platser().build(root, events)
+        if places:
+            out.update(places)
+    return out, errors
 
 
 def check(root, gen_root=None):
@@ -340,6 +357,9 @@ def check(root, gen_root=None):
             errors.append(f'{path} stämmer inte med redigeringsfilerna (kör python3 tools/dela_data.py){hint}')
     extra = sorted(p.relative_to(gen_root).as_posix() for p in (gen_root / OUT).glob('*.json')
                    if p.relative_to(gen_root).as_posix() not in want) if (gen_root / OUT).is_dir() else []
+    dp = _dela_platser()
+    extra += sorted(p.relative_to(gen_root).as_posix() for p in (gen_root / dp.BOUNDARY_DIR).glob('*.json')
+                    if p.relative_to(gen_root).as_posix() not in want) if (gen_root / dp.BOUNDARY_DIR).is_dir() else []
     errors += [f'{p} genereras inte längre (ta bort filen)' for p in extra]
     return errors
 
@@ -357,13 +377,20 @@ def main():
             print(f'dela_data: {e}', file=sys.stderr)
         print('dela_data: ingenting skrevs; rätta redigeringsfilerna i data/handelser/ först', file=sys.stderr)
         sys.exit(1)
+    dp = _dela_platser()
+    places = {p: t for p, t in files.items() if p == dp.LIST or p.startswith(dp.BOUNDARY_DIR + '/')}
     (root / OUT).mkdir(parents=True, exist_ok=True)
     for old in (root / OUT).glob('*.json'):
         if old.relative_to(root).as_posix() not in files:
             old.unlink()
     for path, text in files.items():
+        if path in places:
+            continue
         (root / path).write_text(text, encoding='utf-8')
         print(f'{path}: {len(text.encode()):>8} byte')
+    if places:  # platsernas lista och gränsfiler (#4255): bara ändrade filer skrivs, och gränsfiler som inte längre byggs tas bort
+        for line in dp.write(root, places):
+            print(line)
 
 
 if __name__ == '__main__':

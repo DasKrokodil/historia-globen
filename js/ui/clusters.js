@@ -1,6 +1,8 @@
 // Klustring (#26): händelser som hamnar nära varandra på skärmen slås ihop till en
 // bricka med antalet, så att globen går att läsa även med hundratals händelser.
 // Vald händelse och händelser i en fun fact slås aldrig ihop.
+import { isLocal } from '../model.js';
+
 const RADIUS = 30; // px på skärmen
 
 /**
@@ -159,7 +161,9 @@ export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked =
   // musen får ändå sin etikett en bit längre ut
   const inView = singles.filter(it => (it.p.facing ?? 1) >= (it.e.id === hoverId ? 0.2 : LABEL_MIN_FACING));
   const urgent = new Set(inView.filter(priority).slice(0, WAR_LABELS));
-  for (const it of [...urgent, ...inView.filter(s => !urgent.has(s))].slice(0, 14)) {
+  // Lokala händelser (#4315) efter de 14 prövas också, men får bara etikett där det finns ledig plats (#4436)
+  const ranked = [...urgent, ...inView.filter(s => !urgent.has(s))];
+  for (const it of [...ranked.slice(0, 14), ...ranked.slice(14).filter(s => isLocal(s.e))]) {
     const { e, p } = it;
     const label = text(e);
     const w = label.length * 6.6 + 30, h = 22;

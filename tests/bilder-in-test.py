@@ -86,6 +86,14 @@ def check(cond, msg):
 
 
 def main():
+    source = entry('bild', 'Okänd fotograf / Arkiv')
+    source['license'] = 'Public domain'
+    image = bilder_in.image_field(source, {'kina-tusch'})
+    check(image['credit']['en'] == 'Unknown photographer / Arkiv', 'bevara arkivnamnet')
+    check(image['license']['de'] == 'gemeinfrei', 'tysk licensfras')
+    check(bilder_in.translate('credit', image['credit']) == image['credit'], 'bevara språkobjekt')
+    check(bilder_in.translate('credit', 'Arkiv / Okänd fotograf') == 'Arkiv / Okänd fotograf', 'byt bara prefix')
+
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'data' / 'handelser').mkdir(parents=True)

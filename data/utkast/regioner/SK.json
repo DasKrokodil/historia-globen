@@ -1,0 +1,157 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "SK",
+ "qid": "Q214",
+ "namn": {
+  "sv": "Slovakien",
+  "en": "Slovakia",
+  "de": "Slowakei",
+  "es": "Eslovaquia",
+  "fr": "Slovaquie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 8,
+ "antalNaturalEarth": 8,
+ "antalParade": 8,
+ "regioner": [
+  {
+   "adm1": "SVK-1052",
+   "iso": "SK-BC",
+   "namnNE": "Banskobystrický",
+   "typ": "Region",
+   "qid": "Q183640",
+   "namn": {
+    "en": "Banská Bystrica Region",
+    "sv": "Banská Bystrica",
+    "de": "Banskobystrický kraj",
+    "es": "Región de Banská Bystrica",
+    "fr": "région de Banská Bystrica"
+   },
+   "koord": "Point(19.149166666 48.729722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Banská_Bystrica_Region.json"
+  },
+  {
+   "adm1": "SVK-1051",
+   "iso": "SK-BL",
+   "namnNE": "Bratislavský",
+   "typ": "Region",
+   "qid": "Q183498",
+   "namn": {
+    "fr": "région de Bratislava",
+    "en": "Bratislava Region",
+    "sv": "Bratislava",
+    "de": "Bratislavský kraj",
+    "es": "Región de Bratislava"
+   },
+   "koord": "Point(17.109722222 48.143888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bratislava_Region.json"
+  },
+  {
+   "adm1": "SVK-1057",
+   "iso": "SK-KI",
+   "namnNE": "Košický",
+   "typ": "Region",
+   "qid": "Q186295",
+   "namn": {
+    "en": "Košice Region",
+    "sv": "Košice",
+    "de": "Košický kraj",
+    "es": "Región de Košice",
+    "fr": "région de Košice"
+   },
+   "koord": "Point(21.863055555 48.716111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Košice_Region.json"
+  },
+  {
+   "adm1": "SVK-1054",
+   "iso": "SK-NI",
+   "namnNE": "Nitriansky",
+   "typ": "Region",
+   "qid": "Q184548",
+   "namn": {
+    "de": "Nitriansky kraj",
+    "en": "Nitra Region",
+    "es": "Región de Nitra",
+    "fr": "région de Nitra",
+    "sv": "Nitra"
+   },
+   "koord": "Point(18.086388888 48.306944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nitra_Region.json"
+  },
+  {
+   "adm1": "SVK-1058",
+   "iso": "SK-PV",
+   "namnNE": "Prešov",
+   "typ": "Region",
+   "qid": "Q189001",
+   "namn": {
+    "de": "Eperieser Landschaftsverband",
+    "en": "Prešov Region",
+    "es": "Región de Prešov",
+    "fr": "région de Prešov",
+    "sv": "Prešov"
+   },
+   "koord": "Point(21.239444444 49.001666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Prešov_Region.json"
+  },
+  {
+   "adm1": "SVK-1056",
+   "iso": "SK-TA",
+   "namnNE": "Trnavský",
+   "typ": "Region",
+   "qid": "Q181342",
+   "namn": {
+    "sv": "Trnava",
+    "de": "Trnavský kraj",
+    "en": "Trnava Region",
+    "es": "Región de Trnava",
+    "fr": "région de Trnava"
+   },
+   "koord": "Point(17.588333333 48.3775)",
+   "metod": "iso",
+   "underlag": "wikipedia__Trnava_Region.json"
+  },
+  {
+   "adm1": "SVK-1055",
+   "iso": "SK-TC",
+   "namnNE": "Trenciansky",
+   "typ": "Region",
+   "qid": "Q183139",
+   "namn": {
+    "sv": "Trenčín",
+    "de": "Trenčiansky kraj",
+    "en": "Trenčín Region",
+    "es": "Región de Trenčín",
+    "fr": "région de Trenčín"
+   },
+   "koord": "Point(18.040555555 48.894166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Trenčín_Region.json"
+  },
+  {
+   "adm1": "SVK-1053",
+   "iso": "SK-ZI",
+   "namnNE": "Žilinský",
+   "typ": "Region",
+   "qid": "Q184228",
+   "namn": {
+    "de": "Žilinský kraj",
+    "en": "Žilina region",
+    "es": "Región de Žilina",
+    "fr": "région de Žilina",
+    "sv": "Žilina"
+   },
+   "koord": "Point(18.739444444 49.222777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Žilina_Region.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

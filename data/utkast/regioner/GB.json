@@ -1,0 +1,1435 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "GB",
+ "qid": "Q145",
+ "namn": {
+  "sv": "Storbritannien",
+  "en": "United Kingdom",
+  "de": "Vereinigtes Königreich",
+  "es": "Reino Unido",
+  "fr": "Royaume-Uni"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 4,
+ "antalNaturalEarth": 232,
+ "antalParade": 0,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q21",
+   "iso": "GB-ENG",
+   "namn": "England"
+  },
+  {
+   "qid": "Q26",
+   "iso": "GB-NIR",
+   "namn": "Northern Ireland"
+  },
+  {
+   "qid": "Q22",
+   "iso": "GB-SCT",
+   "namn": "Scotland"
+  },
+  {
+   "qid": "Q25",
+   "iso": "GB-WLS",
+   "namn": "Wales"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "GBR-2083",
+   "iso": "GB-DRY",
+   "namn": "Derry",
+   "typ": "London Borough (city)"
+  },
+  {
+   "adm1": "GBR-2135",
+   "iso": "GB-STB",
+   "namn": "Strabane",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2136",
+   "iso": "GB-FER",
+   "namn": "Fermanagh",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2089",
+   "iso": "GB-DGN",
+   "namn": "Dungannon",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2085",
+   "iso": "GB-ARM",
+   "namn": "Armagh",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2086",
+   "iso": "GB-NYM",
+   "namn": "Newry and Mourne",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2126",
+   "iso": "GB-FLN",
+   "namn": "Flintshire",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-5707",
+   "iso": "GB-CHW",
+   "namn": "Cheshire West and Chester",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2127",
+   "iso": "GB-WRX",
+   "namn": "Wrexham",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2779",
+   "iso": "GB-SHR",
+   "namn": "Shropshire",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-2111",
+   "iso": "GB-POW",
+   "namn": "Powys",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2775",
+   "iso": "GB-HEF",
+   "namn": "Herefordshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2132",
+   "iso": "GB-MON",
+   "namn": "Monmouthshire",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2039",
+   "iso": "GB-GLS",
+   "namn": "Gloucestershire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2026",
+   "iso": "GB-SCB",
+   "namn": "Scottish Borders",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2034",
+   "iso": "GB-NBL",
+   "namn": "Northumberland",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-2139",
+   "iso": "GB-CMA",
+   "namn": "Cumbria",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2138",
+   "iso": "GB-DGY",
+   "namn": "Dumfries and Galloway",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2102",
+   "iso": "GB-LMV",
+   "namn": "Limavady",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2100",
+   "iso": "GB-CLR",
+   "namn": "Coleraine",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2773",
+   "iso": "GB-MYL",
+   "namn": "Moyle",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2095",
+   "iso": "GB-LRN",
+   "namn": "Larne",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2096",
+   "iso": "GB-CKF",
+   "namn": "Carrickfergus",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2097",
+   "iso": "GB-NTA",
+   "namn": "Newtownabbey",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2082",
+   "iso": "GB-BFS",
+   "namn": "Belfast",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2098",
+   "iso": "GB-NDN",
+   "namn": "North Down",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2137",
+   "iso": "GB-ARD",
+   "namn": "Ards",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2099",
+   "iso": "GB-DOW",
+   "namn": "Down",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2017",
+   "iso": "GB-CLK",
+   "namn": "Clackmannanshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2016",
+   "iso": "GB-STG",
+   "namn": "Stirling",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2015",
+   "iso": "GB-FAL",
+   "namn": "Falkirk",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2025",
+   "iso": "GB-WLN",
+   "namn": "West Lothian",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2023",
+   "iso": "GB-EDH",
+   "namn": "Edinburgh",
+   "typ": "Unitary District (city)"
+  },
+  {
+   "adm1": "GBR-2024",
+   "iso": "GB-MLN",
+   "namn": "Midlothian",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2022",
+   "iso": "GB-ELN",
+   "namn": "East Lothian",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-5662",
+   "iso": "GB-NTY",
+   "namn": "North Tyneside",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5663",
+   "iso": "GB-STY",
+   "namn": "South Tyneside",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5664",
+   "iso": "GB-SND",
+   "namn": "Sunderland",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2029",
+   "iso": "GB-DUR",
+   "namn": "Durham",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-2030",
+   "iso": "GB-HPL",
+   "namn": "Hartlepool",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2032",
+   "iso": "GB-RCC",
+   "namn": "Redcar and Cleveland",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2140",
+   "iso": "GB-NYK",
+   "namn": "North Yorkshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2124",
+   "iso": "GB-ERY",
+   "namn": "East Riding of Yorkshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2055",
+   "iso": "GB-KHL",
+   "namn": "Kingston upon Hull",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2057",
+   "iso": "GB-NLN",
+   "namn": "North Lincolnshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2056",
+   "iso": "GB-NEL",
+   "namn": "North East Lincolnshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2081",
+   "iso": "GB-LIN",
+   "namn": "Lincolnshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2319",
+   "iso": "GB-NFK",
+   "namn": "Norfolk",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2318",
+   "iso": "GB-SFK",
+   "namn": "Suffolk",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2317",
+   "iso": "GB-ESS",
+   "namn": "Essex",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2679",
+   "iso": "GB-SOS",
+   "namn": "Southend-on-Sea",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2676",
+   "iso": "GB-THR",
+   "namn": "Thurrock",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-3409",
+   "iso": "GB-KEN",
+   "namn": "Kent",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2678",
+   "iso": "GB-MDW",
+   "namn": "Medway",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2677",
+   "iso": "GB-ESX",
+   "namn": "East Sussex",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2674",
+   "iso": "GB-BNH",
+   "namn": "Brighton and Hove",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2748",
+   "iso": "GB-WSX",
+   "namn": "West Sussex",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2035",
+   "iso": "GB-HAM",
+   "namn": "Hampshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2759",
+   "iso": "GB-POR",
+   "namn": "Portsmouth",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2036",
+   "iso": "GB-STH",
+   "namn": "Southampton",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2051",
+   "iso": "GB-DOR",
+   "namn": "Dorset",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2050",
+   "iso": "GB-BMH",
+   "namn": "Bournemouth",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2052",
+   "iso": "GB-POL",
+   "namn": "Poole",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2048",
+   "iso": "GB-DEV",
+   "namn": "Devon",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2142",
+   "iso": "GB-TOB",
+   "namn": "Torbay",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2141",
+   "iso": "GB-PLY",
+   "namn": "Plymouth",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2110",
+   "iso": "GB-CON",
+   "namn": "Cornwall",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-2047",
+   "iso": "GB-SOM",
+   "namn": "Somerset",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2045",
+   "iso": "GB-NSM",
+   "namn": "North Somerset",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2044",
+   "iso": "GB-BST",
+   "namn": "Bristol",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2046",
+   "iso": "GB-SGC",
+   "namn": "South Gloucestershire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2133",
+   "iso": "GB-NWP",
+   "namn": "Newport",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2116",
+   "iso": "GB-CRF",
+   "namn": "Cardiff",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2117",
+   "iso": "GB-VGL",
+   "namn": "Vale of Glamorgan",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2112",
+   "iso": "GB-BGE",
+   "namn": "Bridgend",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2118",
+   "iso": "GB-NTL",
+   "namn": "Neath Port Talbot",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2119",
+   "iso": "GB-SWA",
+   "namn": "Swansea",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2104",
+   "iso": "GB-CMN",
+   "namn": "Carmarthenshire",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2106",
+   "iso": "GB-PEM",
+   "namn": "Pembrokeshire",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2105",
+   "iso": "GB-CGN",
+   "namn": "Ceredigion",
+   "typ": "Principality"
+  },
+  {
+   "adm1": "GBR-2130",
+   "iso": "GB-GWN",
+   "namn": "Gwynedd",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2129",
+   "iso": "GB-CWY",
+   "namn": "Conwy",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2125",
+   "iso": "GB-DEN",
+   "namn": "Denbighshire",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2108",
+   "iso": "GB-WRL",
+   "namn": "Halton",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5708",
+   "iso": "GB-HAL",
+   "namn": "Halton",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5666",
+   "iso": "GB-KWL",
+   "namn": "Knowsley",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5668",
+   "iso": "GB-LIV",
+   "namn": "Liverpool",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5667",
+   "iso": "GB-SFT",
+   "namn": "Sefton",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2123",
+   "iso": "GB-LAN",
+   "namn": "Lancashire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-5670",
+   "iso": "GB-BPL",
+   "namn": "Blackpool",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2009",
+   "iso": "GB-SAY",
+   "namn": "South Ayrshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2006",
+   "iso": "GB-NAY",
+   "namn": "North Ayshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2005",
+   "iso": "GB-IVC",
+   "namn": "Inverclyde",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2008",
+   "iso": "GB-RFW",
+   "namn": "Renfrewshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2011",
+   "iso": "GB-WDU",
+   "namn": "West Dunbartonshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2746",
+   "iso": "GB-AGB",
+   "namn": "Argyll and Bute",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2745",
+   "iso": "GB-HLD",
+   "namn": "Highland",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2014",
+   "iso": "GB-MRY",
+   "namn": "Moray",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2013",
+   "iso": "GB-ABD",
+   "namn": "Aberdeenshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2012",
+   "iso": "GB-ABE",
+   "namn": "Aberdeen",
+   "typ": "Unitary District (city)"
+  },
+  {
+   "adm1": "GBR-2019",
+   "iso": "GB-ANS",
+   "namn": "Angus",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2020",
+   "iso": "GB-DND",
+   "namn": "Dundee",
+   "typ": "Unitary District (city)"
+  },
+  {
+   "adm1": "GBR-2018",
+   "iso": "GB-PKN",
+   "namn": "Perthshire and Kinross",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2021",
+   "iso": "GB-FIF",
+   "namn": "Fife",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2758",
+   "iso": "GB-IOW",
+   "namn": "Isle of Wight",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2128",
+   "iso": "GB-AGY",
+   "namn": "Anglesey",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2772",
+   "iso": "GB-ELS",
+   "namn": "Eilean Siar",
+   "typ": "Island Area"
+  },
+  {
+   "adm1": "GBR-2744",
+   "iso": "GB-ORK",
+   "namn": "Orkney",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2747",
+   "iso": "GB-ZET",
+   "namn": "Shetland Islands",
+   "typ": "Unitary District (city)"
+  },
+  {
+   "adm1": "GBR-5988",
+   "iso": "GB-IOS",
+   "namn": "Isles of Scilly",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-2113",
+   "iso": "GB-CAY",
+   "namn": "Caerphilly",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2115",
+   "iso": "GB-RCT",
+   "namn": "Rhondda, Cynon, Taff",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2131",
+   "iso": "GB-BGW",
+   "namn": "Blaenau Gwent",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2134",
+   "iso": "GB-TOF",
+   "namn": "Torfaen",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2114",
+   "iso": "GB-MTY",
+   "namn": "Merthyr Tydfil",
+   "typ": "Unitary Authority (wales)"
+  },
+  {
+   "adm1": "GBR-2007",
+   "iso": "GB-NLK",
+   "namn": "North Lanarkshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2002",
+   "iso": "GB-EDU",
+   "namn": "East Dunbartonshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2004",
+   "iso": "GB-GLG",
+   "namn": "Glasgow",
+   "typ": "Unitary District (city)"
+  },
+  {
+   "adm1": "GBR-2003",
+   "iso": "GB-ERW",
+   "namn": "East Renfrewshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2001",
+   "iso": "GB-EAY",
+   "namn": "East Ayrshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2010",
+   "iso": "GB-SLK",
+   "namn": "South Lanarkshire",
+   "typ": "Unitary District"
+  },
+  {
+   "adm1": "GBR-2093",
+   "iso": "GB-MFT",
+   "namn": "Magherafelt",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2084",
+   "iso": "GB-OMH",
+   "namn": "Omagh",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2091",
+   "iso": "GB-CKT",
+   "namn": "Mid Ulster",
+   "typ": "Province"
+  },
+  {
+   "adm1": "GBR-2088",
+   "iso": "GB-CGV",
+   "namn": "Craigavon",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2087",
+   "iso": "GB-BNB",
+   "namn": "Banbridge",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2092",
+   "iso": "GB-ANT",
+   "namn": "Antrim",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2090",
+   "iso": "GB-LSB",
+   "namn": "Lisburn",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2101",
+   "iso": "GB-BLY",
+   "namn": "Ballymoney",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2094",
+   "iso": "GB-BLA",
+   "namn": "Ballymena",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2103",
+   "iso": "GB-CSR",
+   "namn": "Castlereagh",
+   "typ": "District"
+  },
+  {
+   "adm1": "GBR-2079",
+   "iso": "GB-WND",
+   "namn": "Wandsworth",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2073",
+   "iso": "GB-MRT",
+   "namn": "Merton",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2080",
+   "iso": "GB-WSM",
+   "namn": "Westminster",
+   "typ": "London Borough (city)"
+  },
+  {
+   "adm1": "GBR-2072",
+   "iso": "GB-KEC",
+   "namn": "Kensington and Chelsea",
+   "typ": "London Borough (royal)"
+  },
+  {
+   "adm1": "GBR-2070",
+   "iso": "GB-HNS",
+   "namn": "Hounslow",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2066",
+   "iso": "GB-EAL",
+   "namn": "Ealing",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2069",
+   "iso": "GB-HMF",
+   "namn": "Hammersmith and Fulham",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2033",
+   "iso": "GB-STT",
+   "namn": "Stockton-on-Tees",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2028",
+   "iso": "GB-DAL",
+   "namn": "Darlington",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2031",
+   "iso": "GB-MDB",
+   "namn": "Middlesbrough",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2075",
+   "iso": "GB-RIC",
+   "namn": "Richmond upon Thames",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-4809",
+   "iso": "GB-LND",
+   "namn": "City",
+   "typ": "City Corporation"
+  },
+  {
+   "adm1": "GBR-2077",
+   "iso": "GB-TWH",
+   "namn": "Tower Hamlets",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-5665",
+   "iso": "GB-GAT",
+   "namn": "Gateshead",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5661",
+   "iso": "GB-NET",
+   "namn": "Newcastle upon Tyne",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2120",
+   "iso": "GB-YOR",
+   "namn": "York",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5669",
+   "iso": "GB-SHN",
+   "namn": "Merseyside",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2067",
+   "iso": "GB-ENF",
+   "namn": "Enfield",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2042",
+   "iso": "GB-HRT",
+   "namn": "Hertfordshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-5705",
+   "iso": "GB-BNE",
+   "namn": "Barnet",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2078",
+   "iso": "GB-WFT",
+   "namn": "Waltham Forest",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2074",
+   "iso": "GB-RDB",
+   "namn": "Redbridge",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2675",
+   "iso": "GB-HAV",
+   "namn": "Havering",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2053",
+   "iso": "GB-CAM",
+   "namn": "Cambridgeshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2061",
+   "iso": "GB-BEX",
+   "namn": "Bexley",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2076",
+   "iso": "GB-STN",
+   "namn": "Sutton",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2038",
+   "iso": "GB-MIK",
+   "namn": "Milton Keynes",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2040",
+   "iso": "GB-BKM",
+   "namn": "Buckinghamshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2753",
+   "iso": "GB-HIL",
+   "namn": "Hillingdon",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2062",
+   "iso": "GB-BEN",
+   "namn": "Brent",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2752",
+   "iso": "GB-LUT",
+   "namn": "Luton",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2767",
+   "iso": "GB-HRW",
+   "namn": "Harrow",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-5697",
+   "iso": "GB-CBF",
+   "namn": "Central Bedfordshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5698",
+   "iso": "GB-BDF",
+   "namn": "Bedford",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2762",
+   "iso": "GB-RUT",
+   "namn": "Rutland",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2764",
+   "iso": "GB-NTT",
+   "namn": "Nottinghamshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2749",
+   "iso": "GB-NTH",
+   "namn": "Northamptonshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2064",
+   "iso": "GB-CMD",
+   "namn": "Camden",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2071",
+   "iso": "GB-ISL",
+   "namn": "Islington",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2760",
+   "iso": "GB-PTE",
+   "namn": "Peterborough",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2768",
+   "iso": "GB-LBH",
+   "namn": "Lambeth",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2771",
+   "iso": "GB-SWK",
+   "namn": "Southwark",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-5689",
+   "iso": "GB-DNC",
+   "namn": "Doncaster",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2065",
+   "iso": "GB-CRY",
+   "namn": "Croydon",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2769",
+   "iso": "GB-LEW",
+   "namn": "Lewisham",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2766",
+   "iso": "GB-HRY",
+   "namn": "Haringey",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2754",
+   "iso": "GB-KTT",
+   "namn": "Kingston upon Thames",
+   "typ": "London Borough (royal)"
+  },
+  {
+   "adm1": "GBR-2770",
+   "iso": "GB-NWM",
+   "namn": "Newham",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2068",
+   "iso": "GB-GRE",
+   "namn": "Greenwich",
+   "typ": "London Borough (royal)"
+  },
+  {
+   "adm1": "GBR-2765",
+   "iso": "GB-HCK",
+   "namn": "Hackney",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2060",
+   "iso": "GB-BDG",
+   "namn": "Barking and Dagenham",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2054",
+   "iso": "GB-LEC",
+   "namn": "Leicestershire",
+   "typ": "Kingdom"
+  },
+  {
+   "adm1": "GBR-5706",
+   "iso": "GB-CHE",
+   "namn": "Cheshire East",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2059",
+   "iso": "GB-DBY",
+   "namn": "Derbyshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-5686",
+   "iso": "GB-ROT",
+   "namn": "Rotherham",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5687",
+   "iso": "GB-SHF",
+   "namn": "Sheffield",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2778",
+   "iso": "GB-STE",
+   "namn": "Stoke-on-Trent",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2121",
+   "iso": "GB-TFW",
+   "namn": "Telford and Wrekin",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2777",
+   "iso": "GB-STS",
+   "namn": "Staffordshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2063",
+   "iso": "GB-BRY",
+   "namn": "Bromley",
+   "typ": "London Borough"
+  },
+  {
+   "adm1": "GBR-2776",
+   "iso": "GB-WOR",
+   "namn": "Worcestershire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2750",
+   "iso": "GB-WAR",
+   "namn": "Warwickshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2751",
+   "iso": "GB-OXF",
+   "namn": "Oxfordshire",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-5677",
+   "iso": "GB-WGN",
+   "namn": "Wigan",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5683",
+   "iso": "GB-SKP",
+   "namn": "Stockport",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2774",
+   "iso": "GB-WRT",
+   "namn": "Warrington",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5700",
+   "iso": "GB-WBK",
+   "namn": "West Berkshire",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5701",
+   "iso": "GB-WOK",
+   "namn": "Wokingham",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5702",
+   "iso": "GB-BRC",
+   "namn": "Bracknell Forest",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5703",
+   "iso": "GB-WNM",
+   "namn": "Royal Borough of Windsor and Maidenhead",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5704",
+   "iso": "GB-SLG",
+   "namn": "Slough",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5699",
+   "iso": "GB-RDG",
+   "namn": "Reading",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2755",
+   "iso": "GB-SRY",
+   "namn": "Surrey",
+   "typ": "Administrative County"
+  },
+  {
+   "adm1": "GBR-2122",
+   "iso": "GB-BBD",
+   "namn": "Blackburn with Darwen",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2756",
+   "iso": "GB-SWD",
+   "namn": "Swindon",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2043",
+   "iso": "GB-BAS",
+   "namn": "Bath and North East Somerset",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2757",
+   "iso": "GB-WIL",
+   "namn": "Wiltshire",
+   "typ": "Unitary Single-Tier County"
+  },
+  {
+   "adm1": "GBR-5672",
+   "iso": "GB-CLD",
+   "namn": "Calderdale",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5671",
+   "iso": "GB-KIR",
+   "namn": "Kirklees",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-2763",
+   "iso": "GB-NGM",
+   "namn": "Nottingham",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2761",
+   "iso": "GB-LCE",
+   "namn": "Leicester",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-2058",
+   "iso": "GB-DER",
+   "namn": "Derby",
+   "typ": "Unitary Authority"
+  },
+  {
+   "adm1": "GBR-5674",
+   "iso": "GB-LDS",
+   "namn": "Leeds",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5673",
+   "iso": "GB-BRD",
+   "namn": "Bradford",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5675",
+   "iso": "GB-WKF",
+   "namn": "Wakefield",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5688",
+   "iso": "GB-BNS",
+   "namn": "Barnsley",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5676",
+   "iso": "GB-SLF",
+   "namn": "Salford",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5678",
+   "iso": "GB-BOL",
+   "namn": "Bolton",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5685",
+   "iso": "GB-TRF",
+   "namn": "Trafford",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5684",
+   "iso": "GB-MAN",
+   "namn": "Manchester",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5681",
+   "iso": "GB-OLD",
+   "namn": "Oldham",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5680",
+   "iso": "GB-RCH",
+   "namn": "Rochdale",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5682",
+   "iso": "GB-TAM",
+   "namn": "Tameside",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5679",
+   "iso": "GB-BUR",
+   "namn": "Bury",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5695",
+   "iso": "GB-SOL",
+   "namn": "Solihull",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5696",
+   "iso": "GB-COV",
+   "namn": "Coventry",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5690",
+   "iso": "GB-BIR",
+   "namn": "Birmingham",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5691",
+   "iso": "GB-SAW",
+   "namn": "Sandwell",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5692",
+   "iso": "GB-DUD",
+   "namn": "Dudley",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5694",
+   "iso": "GB-WLL",
+   "namn": "Walsall",
+   "typ": "Metropolitan Borough"
+  },
+  {
+   "adm1": "GBR-5693",
+   "iso": "GB-WLV",
+   "namn": "Wolverhampton",
+   "typ": "Metropolitan Borough"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

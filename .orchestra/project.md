@@ -50,7 +50,7 @@ isolering, test och bevis före pull request, tokenbudget, kontextgrupper, plane
 - **Leverans (PR-läge):** pusha aldrig till `main`. Varje issue levereras på en egen gren `claude/issue-<N>-<namn>` som en
   pull request på svenska, med `Closes #N`, vad som ändrats, varför och hur DasKrokodil testar. Ingen force push. DasKrokodil slår ihop.
   Uppdatera `docs/` och beslutet som egen fil i `docs/beslut/` i samma pull request. `docs/beslut.md` är fryst.
-- **Installerad version:** uppströms release **v0.8.2**, commit `5a67f022cea5ec2a81fcadb99b727d9f3482e26a` (tagg `v0.8.2`, 2026-11-05), via git subtree med squash. Godkänd av Rikard 2026-11-05 (tidigare: v0.7.0, `2bd0021`). Slå ihop uppdateringar med **Create a merge commit**, så att subtree-historiken bevaras.
+- **Installerad version:** uppströms release **v0.18.1**, commit `7e0fcb6394c49dfd074a1f2fcecd0b8912c1cc9a` (tagg `v0.18.1`, 2026-12-15), via git subtree med squash. Uppdaterad automatiskt av flödet Orkesterns version och godkänd när DasKrokodil slog ihop pull requesten (tidigare: v0.8.2, `5a67f02`). Slå ihop uppdateringar med **Create a merge commit**, så att subtree-historiken bevaras.
   Uppdatera enligt [shared/INSTALL.md](shared/INSTALL.md). Uppströms: https://github.com/solwation/dirigenten-och-orkestern; flödet Orkesterns version
   (`.github/workflows/orkesterversion.yml`) läser och skriver om raden ovan, så den måste behålla formen (fetstilt version, commit, parentes med tagg och datum, "via git subtree med squash" och sedan "Slå ihop uppdateringar"). Varje måndag öppnar flödet en pull request med uppdateringen (beslut 2026-12-12); den importeras först när DasKrokodil slår ihop den.
 

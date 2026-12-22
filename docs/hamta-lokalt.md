@@ -60,6 +60,8 @@ python3 tools/hamta_lokalt.py --namn kandidater-asien --bildkandidater --region 
 
 Filer som redan hämtats till en annan mapp under `inkommande/` hoppas över, så du kan köra dem i valfri ordning och om samma kommando om det stoppar.
 
+**Varning (2026-12-14):** hoppet över redan hämtade filer läser bara mappar som finns på din dator. På en ren kopia av repot ser skriptet därför inte det som redan ligger på grenarna `inkommande/*`. Kör **inte** om `--bildbacklogg`, `--bildkandidater` eller `--bildsok alla` på en ren kopia: då hämtas ungefär 560 respektive 1 000 filer (cirka 270 MB) en gång till. Antalen som nämns nedan är från december 2026 och är nu inaktuella; allt i de omgångarna är redan hämtat och upplagt. Det som återstår står i [planering/2026-12-14-vecka-och-tokensnal-plan.md](planering/2026-12-14-vecka-och-tokensnal-plan.md).
+
 **En färdig lista** (till exempel en agents lista över vapen eller flaggor, en rad per fil: `File:Namn.svg`, ev. tabb och id). SVG-filer ska alltid hämtas som original:
 
 ```bash
@@ -155,6 +157,13 @@ Allt hämtas som med `--stader`, och dessutom hela den engelska artikeln (`wikip
 
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
+**Resultat, omgången `huvudstader-sista` (inläst 2026-12-19):** 106 filer för 27 riken (4 av 114 filer hämtades aldrig: tre Wikipedia-titlar som inte finns, rättade i listorna). Två riken fick huvudstad, bara där källorna ger både stad och koordinat: Ghuriderna (Herat och Ghazni; Firozkoh saknar koordinat) och Gökturkiska khaganatet (Suyab; Ötüken saknar koordinat). De 25 övriga får ingen markering, av dessa skäl:
+- Staden finns i källorna men saknar koordinat, så den kan inte ritas: Akkadiska riket (Akkad), Funan (Vyadhapura), Khazarerna (Balanjar, Samandar, Atil), Östturkiska khaganatet (Ötüken, där Wikidata i stället anger Ordu Baliq), Kimek-Kipchak, Rouran, Tarumanagara (Sundapura, med "citation needed" i Wikipedia).
+- Källorna anger ingen huvudstad, eller anger att den är okänd eller omstridd: Maliriket ("Location disputed"), Jin (Korea) ("Unknown"), Västra regionernas protektorat, Era of Fragmentation, Jämtland, Four Oirats, Oiratförbundet, Tümed, Avarkhanatet, Sjölandsdynastin, Shanstaterna (Wikipedia anger bara dagens Taunggyi).
+- Artikeln gäller en annan enhet än riket, så uppgiften går inte att överföra utan eget antagande: Lilla nogajhorden (Nogajhorden), Södra Xiongnu (Xiongnu), Vita och Blå horden (Gyllene horden), Hertigdömet Akvitanien (artikeln som hämtades var Poitiers), Kastilianska kronan (huvudstäderna Madrid och Valladolid gäller 1561 och senare, riket här 1236–1515).
+- Tysk-romerska riket: Wikipedia anger "Multiple" och hänvisar till avsnittet om huvudstäder och förvaltningscentra. Det är hämtat (`wikipedia-hel__Holy_Roman_Empire.json`) men inte inlagt; det kräver ett eget urval.
+Ingen av dessa har lagts i `utan-huvudstad.txt`, eftersom det är DasKrokodils beslut (2026-12-11) vilka riken som får stå där. De räknas därför fortfarande som saknade av `--huvudstader kvar`.
+
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)
 
 Urvalen för byggnadsverk (#2646), utbildning (#2648), teknik och medicin (#2663), politik (#2649), kulturpaketet (#2651), krigare (#2655) och personerna (#2643) är godkända. Ett kommando hämtar underlaget för alla sju:
@@ -222,6 +231,25 @@ Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efter
 
 Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
 
+**Andra steget: släktena i urvalet (`--jordens-arter`, #52).** Kör först `git pull`, så att du har `data/utkast/jordens-historia/urval-arter.json`. Kommandot hämtar bara det som saknas efter första steget (PBDB hämtas inte om):
+
+```bash
+python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
+```
+
+- För varje släkte i urvalet (36 stycken) hämtas Wikidata (en fråga: läge, namn på fem språk, artikel, bilder), den engelska Wikipedia-inledningen och högst två Commons-bilder i 960 px. Wikipedia svarar 429 från molnet, därför görs det hemma.
+- Kontrollerat från molnet 2026-12-15: Wikidata-frågan gav träff för alla 36 släkten och 70 bildnamn; Wikipedia och Commons gick inte att nå därifrån.
+- Uppskattning: cirka 110 filer, 10–20 MB och 6–10 minuter med tre sekunders paus. Stoppar Wikimedia, vänta tio minuter och kör samma kommando igen.
+- Resultat: `teman.json` säger vilken artikel och vilka bilder som hör till vilket släkte; ett släkte vars artikel har ett annat namn än i PBDB står som ej hämtat i `ej-hamtade.txt`. Licensen för varje bild kontrolleras per fil när bilden används.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-2` finns".
+
+**Resultat (inläst 2026-12-15):** grenen har 107 filer (36 Wikipedia-artiklar, 70 bilder, `teman.json`, `wikidata-teman-1.json`, `index.json`), alla `ok`, inget stoppat, 13,7 MB. Ingen ny nedladdning behövs för #52: läs in grenen med `git checkout origin/inkommande/jordens-historia-2 -- inkommande/jordens-historia-2` och ta bort mappen i din pull request (behåll grenen). Kör inte `--jordens-historia` eller `--jordens-arter` igen.
+
+`python3 tools/jordens_arter_underlag.py inkommande/jordens-historia-2` samlar det som behövs till en liten fil, `data/utkast/jordens-historia/arter-underlag.json` (läses inte av appen): per släkte PBDB:s ålder, Wikidatas start och slut (P580/P582) med precision, de två siffrorna i Wikipedias `fossil range` och bildfilerna. Där två källor skiljer sig mer än 10 miljoner år står `skiljer: true` (19 av 36), och uppgiften ska då skrivas öppet med spannet, inte med ett av värdena i tysthet. Ingen Wikipedia-text kopieras. Inget är avgjort av skriptet.
+
+**Det som inte hämtades:** licensen per bild. Commons API svarade 429 från molnet även 2026-12-15. En agent kontrollerar den för just de bilder som används med `python3 tools/bild_hamta.py` (`--lokal-mapp inkommande/jordens-historia-2` läser filerna i grenen). Svarar Commons 429 även då, ska agenten lämna listan och be DasKrokodil om ett litet hemmakörning, inte försöka om i molnet.
+
 ## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)
 
 Sökningen på Commons stoppas ofta av 429 i molnet, och `--bildkandidater` hämtar bara kandidater som redan är funna. `--bildsok` gör båda delarna i ett kommando. Ge ett tema i `data/teman.json`, händelse-id eller `alla`:
@@ -237,6 +265,18 @@ python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
 - **Tid:** ungefär en minut per händelse när Commons svarar, längre vid 429. Avbryts det, kör samma kommando igen.
 
 Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar licensen och att motivet visar händelsen, och skriver bildtext och källpost (`tools/bild_hamta.py --lokal-mapp inkommande/sprak-skrift`). Skriv sedan till Claude Code: "Grenen `inkommande/sprak-skrift` finns".
+
+## Utseendebilder till artkorten (#3728, del av #1877)
+
+Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare, tidig sapiens (Jebel Irhoud), Harbin och LB1 (`ARTBILDER_SOK` i skriptet) och hämtar de främsta träffarna per art:
+
+```bash
+python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
+```
+
+- **Resultat:** `artbilder.json` har per art alla kandidater med licensklass, upphovsperson, kredit, beskrivning och filsida, och vilka som hämtades (`--per-art N`, standard 6). Hittades inget, står arten där utan kandidater, och det betyder inte att en fri bild saknas; en sökning som stoppades står under `ej_sokt` och tas om nästa gång.
+- **Skriptet godkänner ingen bild.** Agenten öppnar varje filsida och kontrollerar både fotografens licens och **skulptörens rätt** (uppladdad av skulptören själv, en VRTS-bekräftelse som namnger skulptören och täcker verket, eller fritt av ålder; fotografens licens räcker inte), att motivet är en grå omålad approximation och vilken skalle den bygger på. `forhistoriker` granskar varje bild före release.
+- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-1` finns".
 
 ## Terräng till platsens karta (#3018)
 
@@ -254,6 +294,18 @@ python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 - Marginalen runt varje land är 0,5 (som i piloten); skivor gjorda med 0,3 gav synliga kanter i datorfönstret och används inte (beslutet 2026-12-11). Körningen tar bara någon minut, så en omgång om fem länder kan lika gärna göras i molnet: `python3 tools/terrang.py --kvar 5 --typ country`.
 - Skriptet varnar för skivor vars rutor är identiska. Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018); `scripts/validate-site.py` underkänner bara identiska rutor.
 
+### Små terrängskivor (#3668)
+
+`--min-grader 0` tar med även ramar under fem grader. Standardgränserna är fortfarande 5–45 grader. Med `--visa-kvar --min-grader 0` ser du kön utan att hämta bilder. För små ramar ger `--hojd` finare relief ur GEBCO. Verktyget hämtar bara höjderna för varje ram och använder Natural Earth för att avgränsa land. Det väntar tio sekunder mellan platserna i den här kön.
+
+För att göra de fem minsta återstående skivorna hemma och skicka dem till en egen inkommande gren kan du köra följande från projektets rot.
+
+```bash
+python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd --push terrang-sma
+```
+
+Ändra antalet efter hur många små platser som återstår. En ram under fem grader får en enda WebP med högst 800 pixlar på längsta sidan och kvalitet 70. Ramar över datumlinjen och små ramar utan synlig relief hoppas över. Vid avbrott ligger färdiga bilder och `terrang.json` kvar i `inkommande/terrang-sma/`.
+
 ## Odlad mark ur HYDE (#8)
 
 `tools/hyde_odling.py` (#3451) hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, cirka 47,5 MB för alla åtta steg, bara odlad mark), räknar ut grova rutnät (0,5°, fyra klasser) och skriver dem till `data/hyde/`. Bara Pythons standardbibliotek. Det går i molnet (hämtning cirka en minut, beräkning cirka tio sekunder), men skriptet fungerar lika bra hemifrån om DANS stoppar molnets adress:
@@ -268,6 +320,21 @@ python3 -I tools/hyde_odling.py alla --kvar
 
 Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr.) finns kvar eftersom `hyde_odling.py` hämtar med dess kod; dess utdata i `data/utkast/hyde/` rensades i #3452. Bilderna till bildlagret ritas ur de incheckade rutnäten, utan nätverk: `python3 -I tools/hyde_odling.py bilder` (en PNG per steg i `images/lager/`).
 
+## Allt som väntar, med ett kommando (`--allt-kvar`)
+
+Beslut 2026-12-10: för varje stor hämtning ett skript som själv hittar det som återstår. Det här läget kör alla omgångar som ännu väntar, en i taget:
+
+```bash
+python3 tools/hamta_lokalt.py --allt-kvar --push
+```
+
+- Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728, de huvudstäder som saknas #3074 och ljudklippen till ljudpiloten #2628, som `ljud-2` (meningsklippet till luxemburgskan, #4199; pilotens första omgång `ljud` är inläst): originalfiler ur `data/utkast/ljud/hamta-2.txt`, inlästa med `tools/ljud_in.py`). Ta bort en rad när omgången är inläst.
+- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
+- En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
+- `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
+- **Från telefonen, utan dator:** arbetsflödet `.github/workflows/hamta-kvar.yml` kör samma kommando på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (kryssa i "Bara visa" först om du vill se planen). Det kan bara startas från `main` och pushar bara till `inkommande/<namn>`.
+- Kräver bara Python 3 och git. Skriv sedan till Claude Code: "Grenarna är pushade", så läser en agent in dem enligt beskrivningarna ovan.
+
 ## Om något går fel
 
 | Du ser | Gör så här |
@@ -279,3 +346,98 @@ Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och stege
 | `Kunde inte pusha automatiskt` | Använd uppladdningen på GitHub ovan. Filerna ligger kvar. |
 
 Skriptet gör inget annat än att hämta och spara filer i `inkommande/` (och, med `--push`, committa den mappen på en egen gren). Det skickar ingen information om dig: användaragenten har bara projektets publika adress.
+
+## Skog i platsens karta (#3022, #3658)
+
+Kör från projektets rot med samma Python, Pillow och NumPy som för terrängen. Ett kommando gör upp till fem nya skogsskivor, från minsta ramen räknat.
+
+```bash
+python3 tools/skog_skiva.py --kvar 5
+```
+
+Byt `--kvar 5` mot `--alla` för alla återstående skivor eller mot `--plats skane blekinge` för namngivna platser. Kommandot läser de delar av [ESA WorldCover 2021](granskningar/2026-12-11-skogsdata-kallkontroll.md) som behövs. Det sparar en WebP per plats under `images/karta/`, högst 800 pixlar på längsta sidan och kvalitet 70 enligt #3659. Märket på kartan anger att skogen gäller 2021.
+
+Efter varje färdig bild uppdateras skogsraden i `data/bildlager.json` och listan i `tests/grund-skivor.test.mjs` i terrängens ordning. Vid ett avbrott finns de färdiga skivorna kvar. Vid nästa körning hoppar verktyget över dem. Det skriver ut varför en skiva saknas om det inte finns träd i ramen eller om hela ramen ligger utanför täckningen. För en delvis täckt ram syns en anmärkning på kartan.
+
+För att bara mäta filstorlekar, välj en separat tom mapp. Då lämnas både registret och provlistan orörda.
+
+```bash
+python3 tools/skog_skiva.py --plats sverige polen kenya --ut /tmp/skog-matning
+```
+
+## Marktäcke och skog för hela världen (#3022)
+
+`tools/skog_varlden.py` läser ESA WorldCover 2021 (CC BY 4.0) för alla 2 651 rutor om 3 × 3 grader, men hämtar inte rutorna (hela världen är cirka 117 GB). Filerna är Cloud Optimized GeoTIFF: verktyget läser bara filhuvudet och den minsta nedskalade bildnivån med HTTP-delhämtning, cirka 20 kB per ruta, och sparar varje ruta som en liten PNG där värdet är WorldCover-klassen (10 = träd, 80 = vatten och så vidare; `index.json` har klasserna, gränserna och trädandelen per ruta). Allt blir cirka 55 MB och tar cirka 10–15 minuter. Standardbiblioteket räcker och inget kräver Wikimedia, så det går också från molnet.
+
+```bash
+python3 tools/skog_varlden.py --namn skog-varlden --push
+```
+
+`--fin` ger den näst minsta nivån (cirka 300 m i stället för 590 m, cirka 400 MB). `--ruta N54E015 N57E015` tar bara några rutor. Samma kommando kan köras om efter ett avbrott. Skriv sedan till Claude Code: "Grenen `inkommande/skog-varlden` finns". Skogen är dagens (2021), inte skogen vid händelsens tid; märkningen ska säga det, och källans kreditering står i `index.json`.
+
+## Skogens historia och klimatzoner (#3667, #55)
+
+Ett kommando hämtar underlaget till båda förstudierna ([skogens historia](forstudier/2026-12-15-skogens-historia-3667.md), [klimatzoner](forstudier/2026-12-15-klimatzoner-55.md)):
+
+```bash
+python3 tools/hamta_lokalt.py --namn naturdata-1 --naturdata --push
+```
+
+- **Skog:** pollenbaserad andel träd och öppen mark i Europa (LandClimII, PANGAEA, CC BY 4.0) för 25 tidsfönster från 11 700 år sedan till i dag, med medelfel och rutornas kvalitet, och samma sak för Nordamerika (Dryad, CC0).
+- **Klimat:** Köppen–Geiger-kartor för 1901–1930, 1931–1960, 1961–1990 och 1991–2020 (Beck m.fl. 2023, figshare, CC BY 4.0) med teckenförklaringen. De plockas ur ett arkiv på 130 MB med delhämtning, så bara cirka 1 MB hämtas.
+- **Förr:** BIOME 6000 (University of Reading, CC BY 4.0), vegetationstyp ur pollen på cirka 2 100 platser för 6 000 och 21 000 år sedan.
+
+Allt blir cirka 2,5 MB och tar ungefär en minut. CSV-filerna krymps till de kolumner som behövs; `naturdata.json` i mappen anger källa, licens och det som skiljer sig mellan källorna (Becks egen webbsida länkar till fel licens, se förstudien). Kör du kommandot igen hämtas bara det som saknas, och finns grenen `inkommande/naturdata-1` redan på GitHub hämtas ingenting. I molnet gick allt utom Nordamerika (Dryad svarar 403 till molnets adress). Svarar Dryad 403 även hemifrån: pusha ändå, och skriv det till Claude Code. Skriv sedan: "Grenen `inkommande/naturdata-1` finns". Ingenting av detta läggs i appen förrän DasKrokodil har beslutat (#3667, #55).
+
+## Regioner (delstater, provinser) för de länder som saknas i `lander-1`
+
+`inkommande/lander-1` (2026-12-11) tog de 142 länder som då saknade landkort, med 2 352 regioner på första nivån (namn på fem språk, ISO 3166-2, koordinat, artikelinledning). De 53 länder som redan hade landkort fanns inte med, bland dem USA, Tyskland, Frankrike, Kina, Indien, Japan, Storbritannien, Australien och Mexiko. Deras regioner hämtas med ISO-koder (cirka 600–800 regioner, räkna med 1–2 timmar; Wikimedia kan be dig vänta, kör då samma kommando igen):
+
+```bash
+python3 tools/hamta_lokalt.py --namn lander-2 --lander AL,AT,AU,BA,BE,BG,BY,CH,CN,CY,CZ,DE,EE,EG,ES,ET,FI,FR,GB,GR,HR,HU,IE,IN,IS,IT,JP,KE,LT,LU,LV,MD,ME,MK,ML,MT,MX,NG,NL,NO,NZ,PE,PL,PT,RO,RS,SE,SI,SK,TW,UA,US,ZA --regioner --push
+```
+
+Gränserna för regionerna hämtas inte här: de finns för hela världen i Natural Earth 1:10m admin 1 (4 596 enheter, public domain, 5.1.2), och `tools/platser_gransar.py` tar dem direkt när en region byggs (det kräver inte Wikimedia). En region byggs bara när den har minst fem synliga händelser (beslutet 2026-11-14).
+
+### Resultat: `lander-2` och `tools/regioner_lander.py` (#3674)
+
+`inkommande/lander-2` (2026-12-14, 53 länder, 1 371 regioner, 45 MB) är inläst som underlag och ligger kvar som gren tills regionkorten byggs (mappen läggs inte i `main`: bilderna och artikelinledningarna behövs inte där). `python3 tools/regioner_lander.py --lander inkommande/lander-2/lander.json --ne ne_10m_admin_1_states_provinces.geojson` parar varje Wikidata-region med en Natural Earth-enhet (samma ISO 3166-2, annars samma namn, annars att koordinaten ligger i enhetens polygon, då märkt `punkt-osaker`) och skriver `data/utkast/regioner/<ISO>.json` (läses inte av appen; 1 082 parade regioner, nycklarna `adm1` är Natural Earth-koderna som `tools/platser_gransar.py` använder). Inget är ur minnet och inga artikelinledningar kopieras. Prov: `tests/regioner-lander-test.py`.
+
+Nivån per land står i varje fil (`niva`), och det som inte paras listas öppet (`barWikidata`, `barNaturalEarth`):
+
+| Nivå | Betyder | Länder |
+|---|---|---|
+| samma | minst 90 % av båda listorna paras | AL, AT, BG, BY, CH, CN, CZ, EE, EG, FI, GR, HR, IN, JP, MD, MX, NG, PE, PL, PT, RO, SE, SI, SK, UA, US, ZA |
+| ne-finare | Natural Earth har fler enheter än Wikidata-listan | HU, KE, MK, NO, NZ |
+| wd-finare | Wikidata har fler (kommuner, utomeuropeiska områden) | CY, DE, ET, LU, ME, ML, RS |
+| delvis | minst 60 % paras, resten listas | AU, IE |
+| olika | listorna avser olika nivåer: ingen koppling skrivs, DasKrokodil avgör | BA, BE, ES, FR, GB, IS, IT, LT, LV, MT, NL, TW |
+
+Det här bör du känna till (listan är inte granskad av en människa, bara kontrollerad mot de två källorna):
+- **Kommuner är inte regioner.** Slovenien (212), Nordmakedonien (81), Litauen (59) och Lettland (41) har kommuner i Wikidata-listan. I Slovenien och Nordmakedonien är Natural Earth också på kommunnivå, så de paras men blir sällan regionkort (fem händelser per enhet). Litauen och Lettland paras inte.
+- **Natural Earth ligger på en annan nivå än Wikidata** i bland annat Frankrike (101 departement mot 26 regioner), Italien (110 provinser mot 20 regioner), Storbritannien (232 enheter mot 4 länder) och Spanien (52 mot 20). Vilken nivå som ska gälla är ett beslut för DasKrokodil; regionen byggs i appen enligt Natural Earth.
+- **Natural Earth är äldre än Wikidata** i Norge (före 2020 års sammanslagningar; fyra regioner paras bara via koordinaten), och två enheter i Kroatien har samma namn i fältet `name` (HRV-1602 och HRV-1604, rätt namn står i `name_en`).
+- Områden som bara finns i Wikidata (till exempel Puerto Rico, Guam, Hongkong, Macao, Åland, Sevastopol) listas som `barWikidata`.
+- Namnen finns inte på alla fem språk i alla poster: sv saknas på 46, es på 44, fr på 21, de på 7 och en på 1 av de parade regionerna. De fylls inte på; appen visar `en` och sedan `sv` när ett språk saknas.
+
+
+### Regionkort: ett kommando för allt som återstår (#579, U9)
+
+Förstudien [2026-12-15](forstudier/2026-12-15-regionkort-tackning-579.md) visade att `--lander … --regioner` inte räcker: Wikidatas lista över första nivån är en annan nivå än Natural Earths i tolv länder, och Grönland och Kosovo ingår inte i landlistan. Läget `--regionkort` utgår därför från Natural Earth i stället. Det räknar själv ut vilka regioner som har minst tre synliga händelser i `data/events.json` (`--minst N`; regionkort kräver fem, men regionerna med tre och fyra är nästa i tur, och täckningen ökar), hoppar över Sveriges landskap (`--utom SWE`) och hämtar för varje region:
+
+- Wikidata-posten via Natural Earths eget fält `wikidataid` (saknas den används Natural Earths `wikipedia`-länk): namn på sv, en, de, es och fr, officiellt och inhemskt namn, ISO 3166-2, typ, koordinat och grundande.
+- Fransk, italiensk och spansk region: `--slaihop FRA,ITA,ESP` (standard) slår ihop départements och provinser till Natural Earths fält `region`, och gruppens Wikidata-post hittas via överordnat område (P131) med samma namn.
+- Artikelns inledning på engelska Wikipedia, annars svenska, tyska, spanska eller franska.
+- Högst två flaggor och två vapen per region från Commons.
+
+**Namn som saknas på ett språk** fylls i `regionkort.json` med engelska, och saknas även det med det lokala namnet. Varje språk har en källa i `namnKalla` (`wikidata`, `natural-earth`, `engelska` eller `lokalt`), så att språkexperterna ser vad som är reserv. Det som redan hämtats i en annan mapp (`lander-1`, `lander-2`) hämtas inte igen; manifestet säger i vilken mapp filen finns (`var: "annan mapp"`).
+
+Kommandot hemma (cirka 300 regioner; räkna med 1–2 timmar, Wikimedia kan be dig vänta, kör då samma kommando igen). Natural Earth (40 MB) hämtas först till `inkommande/_cache/`, som inte följer med i `--push`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
+```
+
+`--original` ger flaggor och vapen som SVG. Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". `regionkort.json` har en ruta `kontroll` med det en människa bör se över: regioner utan Wikidata-post (`utanWikidata`), utan hämtad artikel (`utanArtikel`), grupper utan Wikidata-post (`gruppUtanWikidata`), regioner där Natural Earths och Wikidatas engelska namn skiljer sig (`namnAvviker`, ofta en felpekande `wikidataid`) och namn som fått reservspråk (`namnReserv`). Verktyget väljer ingen text och skriver ingen data i `data/`; texterna skrivs av en agent med öppnad källa per uppgift.
+
+Prov: `tests/hamta-lokalt-test.py` (utan nätverk).

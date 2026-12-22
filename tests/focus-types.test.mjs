@@ -33,9 +33,9 @@ function fakeApp() {
     data: { events, byId, empireGroups, religionsDoc: null },
     registry: { get: () => ({ add: note('areas.add') }) },
     panel: { showStory: note('showStory'), showSelection: note('showSelection') },
-    layers: { applyView: note('applyView') },
+    layers: { applyView: note('applyView'), set: note('set'), onChange: note('onChange') },
     store: { setSelected: note('setSelected'), subscribe: note('subscribe') },
-    state: { layers: { routes: true } },
+    state: { layers: { routes: true, events: true } },
     timeline: { format: y => String(y) },
     surfaces: { closeAll: note('closeAll'), closeGroup: note('closeGroup'), opened: note('opened') },
     narrow: { matches: false },
@@ -228,6 +228,34 @@ test('tema: kortet visar urvalets händelser och stänger menyerna', () => {
   assert.deepEqual(app.calls, [['applyView', 'standard']]);
 });
 
+test('tema: slår på Händelser, och Resor om temat har linjer, och säger det i kortet (#3646)', () => {
+  const doc = json('data/teman.json').themes[0];
+  const evs = doc.events.map(id => byId[id]).filter(Boolean);
+  const run = (layersState, routes, opts) => {
+    const app = fakeApp();
+    app.state.layers = { ...layersState };
+    const theme = createFocusTypes(FOCUS_ENTRIES.map(entry => entry(app))).get('theme');
+    const f = { type: 'theme', id: doc.id, theme: { ...doc, view: undefined }, themeEvents: evs, from: evs[0].start, routeIds: new Set(routes), linesOnly: false };
+    theme.prepare(f, opts);
+    theme.start(f);
+    return { app, f, card: app.calls.find(c => c[0] === 'showSelection')[1] };
+  };
+  // Allt är av och temat har linjer: båda lagren slås på och kortet säger det
+  const off = run({ events: false, routes: false }, ['a']);
+  assert.deepEqual(off.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true], ['set', 'routes', true]]);
+  assert.deepEqual(off.f.layersOn, [ui('layer.events'), ui('layer.routes')]);
+  assert.ok(off.card.scope.text.endsWith(ui('theme.layersOn', { layers: `${ui('layer.events')}, ${ui('layer.routes')}` })));
+  // Utan linjer rörs inte Resor; redan påslagna lager rörs inte och kortet tiger
+  const noLines = run({ events: false, routes: false }, []);
+  assert.deepEqual(noLines.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true]]);
+  const already = run({ events: true, routes: true }, ['a']);
+  assert.deepEqual(already.app.calls.filter(c => c[0] === 'set'), []);
+  assert.doesNotMatch(already.card.scope.text, /slogs på|switched on/);
+  // Ur en adress gäller lagren adressen bär
+  const fromAddress = run({ events: false, routes: false }, ['a'], { fromAddress: true });
+  assert.deepEqual(fromAddress.app.calls.filter(c => c[0] === 'set'), []);
+});
+
 test('tema: temakortet säger vad som ingår och växeln för linjerna följer lagret (#3465)', () => {
   const doc = json('data/teman.json').themes[0];
   const evs = doc.events.map(id => byId[id]).filter(Boolean);
@@ -259,7 +287,9 @@ test('tema: temakortet säger vad som ingår och växeln för linjerna följer l
   // Lagret är av: raden säger det, knappen erbjuder temats linjer, och ett tryck slår på lagret (och betonar temats linjer)
   const off = make(false);
   assert.equal(off.scope.lines.text, ui('theme.lines.theme'));
-  assert.equal(off.scope.lines.note, ui('theme.lines.off'));
+  assert.equal(off.scope.lines.note, ui('theme.lines.off', { layer: ui('layer.routes') }));
+  // #3632: ingen platshållare får vara kvar i den visade texten
+  for (const f of [on, off, make(true, 3)]) assert.doesNotMatch(f.scope.lines.note, /\{\w+\}/, 'obytt {…} i texten om linjerna');
   off.f.linesOnly = false;
   off.scope.onToggleLines();
   assert.equal(off.f.linesOnly, true);
@@ -394,4 +424,31 @@ test('mittpunkten för spridda punkter klarar datumgränsen', () => {
   const [lat, lon] = pointCenter([{ _lat: 0, _lon: 179 }, { _lat: 0, _lon: -179 }]);
   assert.ok(Math.abs(lat) < 1e-9);
   assert.ok(Math.abs(Math.abs(lon) - 180) < 1e-9);
+});
+
+
+test('temaboken: innehåll utan omslagstvång, växling, kapitelnummer och exakt år vid ett val (#3652)', () => {
+  const app = fakeApp();
+  const doc = json('data/teman.json').themes[0];
+  const evs = doc.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+  const f = { type: 'theme', id: doc.id, theme: doc, themeEvents: evs, from: evs[0].start, routeIds: new Set(), linesOnly: false };
+  app.state.focus = f;
+  app.timeline.pause = () => {};
+  const node = app.$(); node.querySelector = () => ({ focus: () => {} }); app.$ = () => node;
+  const driver = createFocusTypes(FOCUS_ENTRIES.map(entry => entry(app))).get('theme');
+  const card = () => app.calls.filter(c => c[0] === 'showSelection').at(-1)[1];
+  driver.start(f);
+  assert.equal(card().scope.book.page, 'contents');
+  card().scope.book.onSwitch();
+  assert.equal(card().scope.book.page, 'cover');
+  card().scope.book.onSwitch();
+  assert.equal(card().scope.book.page, 'contents');
+  assert.equal(app.panel.themeChapterFor(evs[1]).n, 2);
+  assert.equal(app.panel.themeChapterFor(evs[1]).total, evs.length);
+  assert.equal(app.panel.themeChapterFor({ id: 'outside-book' }), null);
+  card().scope.book.onEvent(evs[1].id);
+  assert.equal(app.timeline.year, evs[1].start);
+  assert.deepEqual(app.calls.filter(c => c[0] === 'select').at(-1), ['select', evs[1].id, false]);
+  app.state.focus = { type: 'place' };
+  assert.equal(app.panel.themeChapterFor(evs[1]), null);
 });

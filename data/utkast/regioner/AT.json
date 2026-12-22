@@ -1,0 +1,174 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "AT",
+ "qid": "Q40",
+ "namn": {
+  "sv": "Österrike",
+  "en": "Austria",
+  "de": "Österreich",
+  "es": "Austria",
+  "fr": "Autriche"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 9,
+ "antalNaturalEarth": 9,
+ "antalParade": 9,
+ "regioner": [
+  {
+   "adm1": "AUT-2322",
+   "iso": "AT-1",
+   "namnNE": "Burgenland",
+   "typ": "State",
+   "qid": "Q43210",
+   "namn": {
+    "sv": "Burgenland",
+    "es": "Burgenland",
+    "de": "Burgenland",
+    "en": "Burgenland",
+    "fr": "Burgenland"
+   },
+   "koord": "Point(16.416666666 47.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Burgenland.json"
+  },
+  {
+   "adm1": "AUT-2325",
+   "iso": "AT-2",
+   "namnNE": "Kärnten",
+   "typ": "State",
+   "qid": "Q37985",
+   "namn": {
+    "sv": "Kärnten",
+    "en": "Carinthia",
+    "de": "Kärnten",
+    "es": "Carintia",
+    "fr": "Carinthie"
+   },
+   "koord": "Point(13.8617 46.7525)",
+   "metod": "iso",
+   "underlag": "wikipedia__Carinthia.json"
+  },
+  {
+   "adm1": "AUT-2330",
+   "iso": "AT-3",
+   "namnNE": "Niederösterreich",
+   "typ": "State",
+   "qid": "Q42497",
+   "namn": {
+    "sv": "Niederösterreich",
+    "de": "Niederösterreich",
+    "en": "Lower Austria",
+    "es": "Baja Austria",
+    "fr": "Basse-Autriche"
+   },
+   "koord": "Point(15.75 48.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lower_Austria.json"
+  },
+  {
+   "adm1": "AUT-2326",
+   "iso": "AT-4",
+   "namnNE": "Oberösterreich",
+   "typ": "State",
+   "qid": "Q41967",
+   "namn": {
+    "sv": "Oberösterreich",
+    "de": "Oberösterreich",
+    "en": "Upper Austria",
+    "fr": "Haute-Autriche",
+    "es": "Alta Austria"
+   },
+   "koord": "Point(14.0 48.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Upper_Austria.json"
+  },
+  {
+   "adm1": "AUT-2327",
+   "iso": "AT-5",
+   "namnNE": "Salzburg",
+   "typ": "State",
+   "qid": "Q43325",
+   "namn": {
+    "de": "Salzburg",
+    "en": "Salzburg",
+    "sv": "Salzburg",
+    "es": "Salzburgo",
+    "fr": "Salzbourg"
+   },
+   "koord": "Point(13.22 47.42)",
+   "metod": "iso",
+   "underlag": "wikipedia__Salzburg_(state).json"
+  },
+  {
+   "adm1": "AUT-2323",
+   "iso": "AT-6",
+   "namnNE": "Steiermark",
+   "typ": "State",
+   "qid": "Q41358",
+   "namn": {
+    "de": "Steiermark",
+    "en": "Styria",
+    "es": "Estiria",
+    "fr": "Styrie",
+    "sv": "Steiermark"
+   },
+   "koord": "Point(15.166666666 47.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Styria.json"
+  },
+  {
+   "adm1": "AUT-2329",
+   "iso": "AT-7",
+   "namnNE": "Tirol",
+   "typ": "State",
+   "qid": "Q42880",
+   "namn": {
+    "sv": "Tyrolen",
+    "de": "Tirol",
+    "es": "Tirol",
+    "en": "Tyrol",
+    "fr": "Tyrol"
+   },
+   "koord": "Point(11.4 47.266666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tyrol_(state).json"
+  },
+  {
+   "adm1": "AUT-2320",
+   "iso": "AT-8",
+   "namnNE": "Vorarlberg",
+   "typ": "State",
+   "qid": "Q38981",
+   "namn": {
+    "de": "Vorarlberg",
+    "en": "Vorarlberg",
+    "es": "Vorarlberg",
+    "fr": "Vorarlberg",
+    "sv": "Vorarlberg"
+   },
+   "koord": "Point(9.9 47.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vorarlberg.json"
+  },
+  {
+   "adm1": "AUT-2331",
+   "iso": "AT-9",
+   "namnNE": "Wien",
+   "typ": "State",
+   "qid": "Q1741",
+   "namn": {
+    "fr": "Vienne",
+    "en": "Vienna",
+    "sv": "Wien",
+    "es": "Viena",
+    "de": "Wien"
+   },
+   "koord": "Point(16.3725 48.208333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vienna.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

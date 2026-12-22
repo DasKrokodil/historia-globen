@@ -3,12 +3,14 @@
 import { formatYear, groupDigits, formatDate, isBCE, bce, BCE_TXT, parseYear, parseYearInput, yearParts, edtfSpan, dayParts, formatDay, monthStarts, roundDay, MONTHS_SHORT, CE_TXT, isVisibleReview, t, roundToStep, stepAt, formatDecimal, pluralUi } from './model.js';
 import { selectEventsForDate } from './date-events.js';
 import { say, clearStatus } from './ui/status.js';
+import { ICON_PATHS, setIconLabel } from './ui/icons.js';
 import { LANG, ui } from './i18n.js';
 import { clampYear } from './year-clamp.js';
 import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#1141), så att url-state.js inte behöver importera hela tidsreglaget
 export { MIN_YEAR, MAX_YEAR };
 
 import { warpPos, warpYear } from './focus-warp.js';
+import { metreFacts } from './time-metaphor.js';
 import { HUMAN_SCALE, HUMAN_SCALES, scaleForYear, scaleEntryYear, nominal } from './time-scale.js';
 export { HUMAN_SCALE, HUMAN_SCALES, scaleForYear };
 // Alla delar och skarvar i tidsordning, över båda reglagen (människans reglage är "Före 3000 f.Kr." och "3000 f.Kr.–i dag", #1958)
@@ -129,10 +131,10 @@ const fmtRate = r => ui('time.rateYears', { rate: fmtNum(r) });
 // I fokusläget för korta krig (#204) räknas farten och stegen i dagar
 const DAYS_PER_YEAR = 365.25;
 const dayUnit = n => ui('time.dayNames')[n === '1' ? 0 : 1];
-// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232)
-const ICON_PLAY = 'M4 2.5v11l9-5.5z';
-const ICON_PAUSE = 'M4 2.5h3v11H4zM9 2.5h3v11H9z';
-const ICON_AGAIN = 'M8 2.5V0L4.2 3.6 8 7.2V4.5a3.5 3.5 0 1 1-3.5 3.5h-2A5.5 5.5 0 1 0 8 2.5z';
+// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232); banorna delas med alla spelknappar (js/ui/icons.js, #4346)
+const ICON_PLAY = ICON_PATHS.play;
+const ICON_PAUSE = ICON_PATHS.pause;
+const ICON_AGAIN = ICON_PATHS.again;
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
@@ -141,6 +143,41 @@ const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tr
 export function nearestGaps(positions) {
   const xs = [...new Set(positions)].sort((p, q) => p - q);
   return new Map(xs.map((x, i) => [x, Math.min(i ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity)]));
+}
+/**
+ * Närmast pekpunkten (#4348): av punkter `{ x, y, ... }` den som ligger närmast (px, py), eller null när listan är tom. Vid lika avstånd vinner den första.
+ * Används när träffytor under märkena överlappar, så att trycket går till märket närmast fingret och inte till det som råkar ligga överst.
+ */
+export function nearestPoint(px, py, points) {
+  let best = null, bestD = Infinity;
+  for (const p of points) {
+    const d = Math.hypot(px - p.x, py - p.y);
+    if (d < bestD) { best = p; bestD = d; }
+  }
+  return best;
+}
+/** Smal skärm (#4409): där slås Visste du?-romber närmare än CLUSTER_PX ihop till ett märke med antalet. */
+const NARROW_QUERY = '(max-width: 760px)';
+export const CLUSTER_PX = 20;
+const DRAG_PX = 8; // så långt får fingret röra sig och trycket på en klunga ändå öppna listan
+/**
+ * Klungor (#4409): av punkterna `items` (med `x` i pixlar) slås de två närmaste grupperna ihop, om och om igen, så länge deras mitt
+ * ligger närmare än `min`. Kvar blir grupper `{ x, items }` i ordning från vänster, minst `min` isär. x är medlemmarnas medelvärde.
+ * Jämfört med att kedja ihop varje granne med nästa blir inte ett helt tätt block en enda jätteklunga.
+ */
+export function clusterByDistance(items, min = CLUSTER_PX) {
+  const groups = [...items].sort((a, b) => a.x - b.x).map(item => ({ x: item.x, items: [item] }));
+  for (;;) {
+    let best = -1;
+    for (let i = 0; i + 1 < groups.length; i++) {
+      const d = groups[i + 1].x - groups[i].x;
+      if (d < min && (best < 0 || d < groups[best + 1].x - groups[best].x)) best = i;
+    }
+    if (best < 0) return groups;
+    const [a, b] = [groups[best], groups[best + 1]];
+    const all = [...a.items, ...b.items];
+    groups.splice(best, 2, { x: all.reduce((sum, m) => sum + m.x, 0) / all.length, items: all });
+  }
 }
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
@@ -179,6 +216,11 @@ export class Timeline extends EventTarget {
     this._story = null; // kapitel och markeringar när man följer ett krig (#244)
     this._drawScale();
     addEventListener('resize', () => { if (this.focus) { this._drawScale(); this._drawStory(); } else this._hideOverlaps(); }); // antal årtal beror på bredden
+    // Klungorna (#4409) räknas i pixlar: de ritas om när reglagets bredd ändras och när skärmen går över gränsen för smal skärm
+    this._narrow = typeof matchMedia === 'function' ? matchMedia(NARROW_QUERY) : null;
+    const redrawMarks = () => { if (this._marks) this.setMarks(...this._marks); };
+    this._narrow?.addEventListener('change', redrawMarks);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { this._trackW = track.clientWidth; if (this._narrow?.matches) redrawMarks(); }).observe(track);
 
     speedBtn.addEventListener('click', () => {
       this.speed = this.scale.speeds[(this.scale.speeds.indexOf(this.speed) + 1) % this.scale.speeds.length];
@@ -194,9 +236,28 @@ export class Timeline extends EventTarget {
       const r = track.getBoundingClientRect();
       this.setByUser(this.toYear((x - r.left) / r.width));
     };
-    track.addEventListener('pointerdown', e => { if (this.locked) return; track.setPointerCapture(e.pointerId); this._held = true; this.pause(); setFromX(e.clientX); });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) track.addEventListener(ev, () => { this._held = false; });
-    track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) setFromX(e.clientX); });
+    // Ett tryck på en klunga (#4409) flyttar inte året utan öppnar listan när fingret släpps; dras det i stället mer än DRAG_PX blir det ett vanligt drag
+    track.addEventListener('pointerdown', e => {
+      const press = this._press;
+      this._press = null;
+      if (this.locked) return;
+      track.setPointerCapture(e.pointerId); this._held = true; this.pause();
+      if (press) this._press = { ...press, id: e.pointerId, x: e.clientX, y: e.clientY };
+      else setFromX(e.clientX);
+    });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) track.addEventListener(ev, e => {
+      this._held = false;
+      const press = this._press;
+      if (!press || press.id !== e.pointerId) return;
+      this._press = null;
+      if (ev === 'pointerup') this._openCluster(press.mark);
+    });
+    track.addEventListener('pointermove', e => {
+      if (!track.hasPointerCapture(e.pointerId)) return;
+      if (this._press && Math.hypot(e.clientX - this._press.x, e.clientY - this._press.y) <= DRAG_PX) return;
+      this._press = null;
+      setFromX(e.clientX);
+    });
     track.addEventListener('keydown', e => {
       if (this.locked) return;
       const big = e.shiftKey ? 10 : 1;
@@ -258,13 +319,13 @@ export class Timeline extends EventTarget {
     if (segBefore && segBefore !== now) this._scaleFrom = segBefore;
     else if (el.hidden) this._scaleFrom = null;
     const text = this._scaleFrom ? scaleText(this._year, this._scaleFrom, this.scale) : '';
-    if (!text) { this._hideScale(); return; }
+    if (!text) { if (!this._metreShown) this._hideScale(); return; } // raden om metern (#1103) står kvar sin tid
     el.textContent = text;
     el.hidden = false;
     clearTimeout(this._scaleTimer);
     this._scaleTimer = setTimeout(() => (this._held ? this._showScale(segFor(this._year, this.scale)) : this._hideScale()), SCALE_NOTE_MS); // ligger fingret kvar står raden kvar
   }
-  _hideScale() { clearTimeout(this._scaleTimer); this._scaleFrom = null; if (this.scaleNoteEl) this.scaleNoteEl.hidden = true; }
+  _hideScale() { clearTimeout(this._scaleTimer); this._scaleFrom = null; this._metreShown = false; if (this.scaleNoteEl) this.scaleNoteEl.hidden = true; }
   /** Beskedet sedan senast om byte av reglage (#1958), ny skala och ny upplösning, eller tom text. Läses en gång. */
   takeStepNote() { const n = [this._trackNote, this._stepNote].filter(Boolean).join(' '); this._trackNote = this._stepNote = ''; return n; }
   /**
@@ -336,7 +397,10 @@ export class Timeline extends EventTarget {
   /** Händelsens tid på reglaget: hela år, eller datum ur edtf i fokusläget för korta krig. */
   spanOf(e) { return this.focus?.fine ? edtfSpan(e) : [e.start, e.end]; }
   // Avrundning för visning får inte flytta ett valt år till nästa reglage (#2152).
+  // I Fokus räknas steget i hela år (stepUnit), så året visas exakt: klockan, knappen och raden om hoppet ska säga samma år som händelsen
+  // börjar på (7051 f.Kr., inte 7100 f.Kr. som reglagets grova steg i djup tid, #3639).
   displayYear(y) {
+    if (this.focus) return Math.round(y);
     const scale = this.scaleAt(y), rounded = roundToStep(y, scale);
     return rounded > scale.to ? y : rounded;
   }
@@ -609,6 +673,7 @@ export class Timeline extends EventTarget {
    * aria-valuemin och aria-valuemax är fokusspannet i Fokus (_render) och berörs inte av bytet.
    */
   _swapScale(from) {
+    let metre = '';
     if (this.focus) this._labelTrack();
     else {
       this._drawScale();
@@ -616,6 +681,8 @@ export class Timeline extends EventTarget {
       if (this._marks) this.setMarks(...this._marks);
       this._placeRange();
       this._hideScale();
+      metre = this._metreNote(this.scale); // metern (#1103): en rad som säger hur stor del av en meter reglaget är
+      if (metre && this.scaleNoteEl) { this.scaleNoteEl.textContent = metre; this.scaleNoteEl.hidden = false; this._metreShown = true; clearTimeout(this._scaleTimer); this._scaleTimer = setTimeout(() => this._hideScale(), SCALE_NOTE_MS); }
       if (!(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         this.track.classList.remove('scale-swap');
         void this.track.offsetWidth; // starta om övertoningen om ett nytt byte kommer medan den spelar
@@ -627,9 +694,15 @@ export class Timeline extends EventTarget {
     // uppspelningen passerar gränsen, eftersom året inte läses upp medan det spelar
     // Namnet slutar ofta på "f.Kr." och meddelandet får ändå bara en punkt; mallen i språkfilen har ingen slutpunkt
     const sentence = ui('time.trackNow', { name: this._trackName(this.scale) });
-    const note = /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
+    const note = [/[.!?]$/.test(sentence) ? sentence : `${sentence}.`, metre].filter(Boolean).join(' ');
     if (this.playing) this._announce(note); else this._trackNote = note;
     this.dispatchEvent(new CustomEvent('scalechange', { detail: { from, to: this.scale } }));
+  }
+  /** Metern (#1103): "På en tidslinje på en meter är det här de första 97 cm." Tom text när det bara finns ett reglage. */
+  _metreNote(sc) {
+    if (this.scales.length !== 2) return '';
+    const m = metreFacts();
+    return sc === this.scales[0] ? ui('time.metreFirst', { n: m.beforeCm }) : ui('time.metreLast', { n: m.recentCm });
   }
   /** Reglagets namn efter tid: "före 3000 f.Kr." och "3000 f.Kr.–i dag" (språkfilens text med årtalet från skalposten, #1958). */
   _trackName(sc) {
@@ -672,7 +745,9 @@ export class Timeline extends EventTarget {
     const marks = this.focus ? all : all.filter(m => spanInScale(m.at, m.until ?? m.at, sc));
     // curated: vyn visar redan ett litet, valt urval (Översikt, Framsteg), och då får alla märken vara enskilda (#868, #1000)
     const band = !curated && !this.focus && !this.range && marks.filter(m => m.type === 'event').length > DENSITY_LIMIT;
-    const key = this.scale.id + '\u001c' + band + '\u001d' + marks.map(mark => [mark.type, mark.at, mark.until ?? '', mark.color ?? '', mark.label ?? ''].join('\u001f')).join('\u001e');
+    // Smal skärm (#4409): klungorna beror på reglagets bredd i pixlar, som därför hör till nyckeln
+    const clusterW = this._narrow?.matches ? (this._trackW ||= this.track.clientWidth) : 0;
+    const key = this.scale.id + '\u001c' + clusterW + '\u001c' + band + '\u001d' + marks.map(mark => [mark.type, mark.at, mark.until ?? '', mark.color ?? '', mark.label ?? ''].join('\u001f')).join('\u001e');
     if (key === this._marksKey) return;
     this._marksKey = key;
     this._marks = [all, { curated }]; // alla märken, så att ett byte av reglage eller Fokus kan välja om
@@ -692,13 +767,14 @@ export class Timeline extends EventTarget {
     // Romberna (samband) ligger kvar; resornas streck döljs i bandet. Fokus, tur, tema, intervall och
     // smala filter har färre märken och visar dem som förut.
     if (band) this._drawDensity(marks.filter(m => m.type === 'event'));
-    for (const mark of marks) {
+    for (const mark of clusterW ? this._clusterFunfacts(marks, clusterW) : marks) {
       if (band && (mark.type === 'event' || mark.type === 'route')) continue;
       const [s0, s1] = mark.until == null ? [mark.at, mark.at] : this.spanOf({ start: mark.at, end: mark.until, edtf: '' });
       if (this.focus && (s1 < this.focus.from || s0 > this.focus.to)) continue;
       const a = this.toPos(s0), b = this.focus?.fine && s1 - s0 <= 1.5 / DAYS_PER_YEAR ? a : this.toPos(s1);
       const d = document.createElement('button');
       d.type = 'button'; d.className = mark.type === 'funfact' ? 'tff' : mark.type === 'route' ? 'troute' : 'tdot';
+      if (mark.cluster) { d.classList.add('tff-cluster'); d.textContent = String(mark.cluster.length); d.setAttribute('aria-haspopup', 'dialog'); }
       d.setAttribute('aria-label', mark.label); d.title = mark.label;
       d.tabIndex = -1; // reglaget (#track) är tabbstoppet; markeringarna nås med mus och finger, och Samtidigt i världen är textalternativet (#1003)
       if (mark.type === 'route-stop') d.classList.add('route-stop');
@@ -712,25 +788,65 @@ export class Timeline extends EventTarget {
       // Märkena täcker en stor del av reglagets höjd (tff, tdot och tspan, 4–6 px höga men med tryckyta, och på pekskärm träffar fingret
       // dem lätt), så ett tryck på dem får inte sluta i ingenting: noten visas och trycket går vidare till reglaget, som hoppar till året
       // vid fingret och låter en drag fortsätta. Noten visas redan vid trycket, eftersom reglaget fångar pekaren och click då inte når märket.
-      d.addEventListener('pointerdown', () => show(mark));
-      d.addEventListener('focus', () => show(mark));
-      d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
+      if (mark.cluster) {
+        d.addEventListener('pointerdown', () => { this._press = { mark }; });
+        d.addEventListener('focus', () => show(mark));
+        // Utan pekare (skärmläsarens aktivering, tangentbordet) kommer bara click; pekartrycket öppnar i reglagets pointerup
+        d.addEventListener('click', e => { e.stopPropagation(); if (!e.detail) this._openCluster(mark); });
+      } else {
+        d.addEventListener('pointerdown', () => show(mark));
+        d.addEventListener('focus', () => show(mark));
+        d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
+      }
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
-      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark });
-      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark });
+      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark, btn: d });
+      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark, btn: d });
     }
     this._drawZones(zones, show);
   }
 
+  /** Smal skärm (#4409): Visste du?-märken närmare än CLUSTER_PX blir ett märke med antalet. Övriga märken rörs inte. */
+  _clusterFunfacts(marks, width) {
+    const facts = marks.filter(m => m.type === 'funfact');
+    const groups = clusterByDistance(facts.map(mark => ({ x: this.toPos(mark.at) * width, mark })));
+    return [...marks.filter(m => m.type !== 'funfact'), ...groups.map(g => {
+      if (g.items.length === 1) return g.items[0].mark;
+      const members = g.items.map(i => i.mark).sort((a, b) => a.at - b.at);
+      const from = formatYear(Math.min(...members.map(m => m.from))), to = formatYear(Math.max(...members.map(m => m.to)));
+      return { type: 'funfact', at: this.toYear(g.x / width), cluster: members,
+        label: ui('tlegend.funfactCluster', { count: members.length, when: from === to ? from : `${from}–${to}` }) };
+    })];
+  }
+
+  /** Säger till att klungans lista ska öppnas (#4409). Inte när tiden är låst (en tur): listan kunde ändå inte flytta året. */
+  _openCluster(mark) {
+    if (this.locked) return;
+    this.dispatchEvent(new CustomEvent('cluster', { detail: { label: mark.label, marks: mark.cluster } }));
+  }
+
   /**
-   * Osynliga träffytor under märkena (#3464): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
-   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort. Ytorna ligger i ett eget
-   * skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett grannmärke, och märkena, spannen, kapitelbanden och reglaget
-   * behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten) och går vidare till reglaget, som hoppar till året vid
-   * fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag), så den följer med när fönstret ändrar storlek.
+   * Osynliga träffytor under märkena (#3464, #4348): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
+   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort; på pekskärm och i smal skärm
+   * är Visste du?-ytan 44 × 44 px (css, `.tz-ff`). Ytorna ligger i ett eget skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett
+   * grannmärke, och märkena, spannen, kapitelbanden och reglaget behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten)
+   * och går vidare till reglaget, som hoppar till året vid fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag),
+   * så den följer med när fönstret ändrar storlek.
+   * Där ytor överlappar (märkena ligger tätt) vinner det märke som ligger närmast pekpunkten, inte det som ritades sist (#4348): ett tryck rakt över
+   * ett märke ger alltså alltid just det märket, hur många grannar ytan än täcker.
    */
   _drawZones(zones, show) {
     if (!this.zonesEl) return;
+    const made = []; // { el, z } för alla ytor, så att trycket kan avgöras mellan dem
+    const nearest = (e, own) => {
+      const hit = [];
+      for (const c of made) {
+        const r = c.el.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue; // bara ytor som träffas av trycket
+        const b = c.z.btn.getBoundingClientRect();
+        hit.push({ x: b.left + b.width / 2, y: b.top + b.height / 2, z: c.z });
+      }
+      return nearestPoint(e.clientX, e.clientY, hit)?.z ?? own;
+    };
     for (const kind of ['dot', 'ff']) {
       const mine = zones.filter(z => z.kind === kind);
       const gap = nearestGaps(mine.map(z => z.at));
@@ -740,7 +856,12 @@ export class Timeline extends EventTarget {
         el.style.left = `${z.at * 100}%`;
         const g = gap.get(z.at);
         if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
-        el.addEventListener('pointerdown', () => show(z.mark));
+        el.addEventListener('pointerdown', e => {
+          const { mark } = nearest(e, z);
+          if (mark.cluster) this._press = { mark };
+          else show(mark);
+        });
+        made.push({ el, z });
         this.zonesEl.append(el);
       }
     }
@@ -894,7 +1015,7 @@ export class Timeline extends EventTarget {
     this.playIcon.setAttribute('d', this.playing ? ICON_PAUSE : again ? ICON_AGAIN : ICON_PLAY);
     this.playBtn.setAttribute('aria-label', t);
     this.playBtn.title = t;
-    if (this.pauseGo) this.pauseGo.textContent = `${again ? '\u21BB' : '\u25B6'} ${ui(again ? 'time.replay' : 'time.resume')}`;
+    if (this.pauseGo) setIconLabel(this.pauseGo, again ? 'again' : 'play', ui(again ? 'time.replay' : 'time.resume'));
     this.dispatchEvent(new CustomEvent('playstate'));
   }
   /** Läs om knappens läge, till exempel när slutkortet har visats utan att året ändrades. */
@@ -1048,20 +1169,24 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
   const showError = text => {
     msg.textContent = text;
     if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    if (text && note) note.textContent = '';
   };
+  // Hur ett minustecken eller år 0 tolkades (#4265): en statusrad under fältet, och rutan står kvar öppen så att tolkningen syns
+  const note = pop.querySelector('#jump-note');
+  const showNote = text => { if (note) note.textContent = text; };
   let era = 'ce';
   const setEra = e => {
     era = e;
     for (const b of pop.querySelectorAll('.jump-era-btn')) b.setAttribute('aria-pressed', String(b.dataset.era === era));
   };
-  const close = () => { clearResult(); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
   const open = () => {
     setEra('ce'); input.value = ''; showError(''); clearResult();
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
     input.focus();
   };
-  const jump = y => {
+  const jump = (y, told = '') => {
     timeline.pause();
     timeline.year = y;
     // I fokusläget för korta krig hamnar ett år inom kriget på krigets första dag det året (#204)
@@ -1069,12 +1194,14 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
       showError(ui('jump.outsideFocus', { from: timeline.format(timeline.focus.from), to: timeline.format(timeline.focus.to) }));
       return;
     }
-    close(); button.focus();
+    // Ett tolkat år (#4265) lämnar rutan öppen med tolkningen, som ett datumresultat; annars stängs den
+    if (told) showNote(told); else { close(); button.focus(); }
     onJump?.(y, timeline); // bara hopp, inte uppspelning eller stegknappar (#165)
   };
   const showDateResult = (date, year, found) => {
     if (!result || !summary || !list) return;
-    summary.textContent = ui(date ? 'jump.dateResult' : 'jump.yearResult', {
+    const resultKey = (date ? 'jump.dateResult' : 'jump.yearResult') + (found.length === 1 ? '.one' : ''); // singular vid en träff
+    summary.textContent = ui(resultKey, {
       date: date ? formatDate(date) : '', year: formatYear(year), count: found.length,
     });
     list.replaceChildren(...found.slice(0, 5).map(event => {
@@ -1131,13 +1258,19 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
     (pop.hidden ? open() : close());
   };
   primaryButton.addEventListener('click', () => toggleFor(primaryButton, primaryTimeline));
-  for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); input.focus(); });
+  for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); showNote(''); input.focus(); });
   pop.addEventListener('submit', ev => {
     ev.preventDefault();
+    showNote('');
     const parsed = parseYearInput(input.value, era === 'bce' ? 'bce' : 'ce');
     if (parsed.type === 'invalid') { clearResult(); showError(parsed.error); return; }
     const y = parsed.year;
-    if (y < MIN_YEAR || y > MAX_YEAR) { clearResult(); showError(ui('jump.outsideBounds', { from: formatYear(MIN_YEAR), to: formatYear(MAX_YEAR) })); return; }
+    // Tolkningen i klartext (#4265): "Tolkat som 2500 f.Kr.", och för 0 och −0 att det inte finns något år 0
+    // (en punkt, inte två, när årtalet slutar med "f.Kr.": samma regel som oneStop i js/ui/panel.js)
+    const told = (parsed.read === 'minus' ? ui('jump.interpreted', { year: formatYear(y) }) : parsed.read === 'zero' ? ui('jump.noYearZero', { year: formatYear(y) }) : '')
+      .replace(/(?<!\.)\.\.(?!\.)/g, '.');
+    // Ett minus före människans tidslinje (miljoner år, jordens historia) säger både tolkningen och gränserna
+    if (y < MIN_YEAR || y > MAX_YEAR) { clearResult(); showError([told, ui('jump.outsideBounds', { from: formatYear(MIN_YEAR), to: formatYear(MAX_YEAR) })].filter(Boolean).join(' ')); return; }
     // Datum och en era i texten bestämmer året; knapparna speglar samma tolkning.
     setEra(isBCE(y) ? 'bce' : 'ce');
     if (parsed.type === 'year') input.value = String(isBCE(y) ? bce(y) : y);
@@ -1162,9 +1295,9 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
       }
       return;
     }
-    jump(y);
+    jump(y, told);
   });
-  input.addEventListener('input', () => { showError(''); clearResult(); });
+  input.addEventListener('input', () => { showError(''); showNote(''); clearResult(); });
   pop.addEventListener('keydown', ev => { if (ev.key === 'Escape') { close(); button.focus(); } });
   document.addEventListener('pointerdown', ev => { if (!pop.hidden && !pop.contains(ev.target) && !button.contains(ev.target)) close(); });
   return {

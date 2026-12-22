@@ -44,7 +44,7 @@
         "en": "The dates are Confucius’s approximate lifetime; when the words were written down is uncertain.",
         "de": "Die Jahreszahlen geben die ungefähre Lebenszeit des Konfuzius an; wann die Worte aufgeschrieben wurden, ist unsicher.",
         "es": "Las fechas son la vida aproximada de Confucio; no se sabe con certeza cuándo se pusieron por escrito sus palabras.",
-        "fr": "Les dates sont la vie approximative de Confucius ; on ne sait pas avec certitude quand ses paroles ont été mises par écrit."
+        "fr": "Les dates correspondent à la durée approximative de la vie de Confucius ; on ne sait pas avec certitude quand ses paroles ont été mises par écrit."
       },
       "review": "source-checked"
     },
@@ -378,7 +378,7 @@
         "en": "Haile Selassie",
         "de": "Haile Selassie",
         "es": "Haile Selassie",
-        "fr": "Hailé Sélassié"
+        "fr": "Haïlé Sélassié"
       },
       "work": {
         "sv": "Tal till konferensen för PAFMECA (Pan-African Freedom Movement of East and Central Africa), Addis Abeba",
@@ -408,7 +408,7 @@
         "en": "Haile Selassie was Emperor of Ethiopia. He was deposed by the Derg military council in 1974.",
         "de": "Haile Selassie war Kaiser von Äthiopien. Er wurde 1974 vom Militärrat Derg abgesetzt.",
         "es": "Haile Selassie fue emperador de Etiopía. El consejo militar Derg lo derrocó en 1974.",
-        "fr": "Hailé Sélassié était empereur d’Éthiopie. Il fut déposé par le conseil militaire du Derg en 1974."
+        "fr": "Haïlé Sélassié était empereur d’Éthiopie. Il fut déposé par le conseil militaire du Derg en 1974."
       },
       "review": "source-checked"
     },
@@ -1383,7 +1383,7 @@
         "sv": "Vi ber om hjälp utanför stationen. Folk ber varandra om det de saknar.",
         "de": "Wir bitten außerhalb der Station um Hilfe. Die Leute bitten einander um das, was ihnen fehlt.",
         "es": "Pedimos ayuda fuera de la estación. Nos pedimos unos a otros lo que nos falta.",
-        "fr": "Nous demandons de l’aide en dehors de la station. Les gens se demandent entre eux ce qui leur manque."
+        "fr": "Nous demandons de l’aide en dehors de la station. Les gens demandent aux autres ce dont ils manquent."
       },
       "person": {
         "sv": "William Barak",
@@ -1588,7 +1588,7 @@
         "sv": "Jag hade rätt att rösta och hoppades få göra det innan jag blev för skröplig för att stappla till vallokalen.",
         "de": "Mir stand das Wahlrecht zu, und ich hoffte, es ausüben zu können, bevor ich zu gebrechlich wäre, um zum Wahllokal zu humpeln.",
         "es": "Tenía derecho a votar y esperaba poder ejercerlo antes de estar demasiado débil para llegar renqueando a las urnas.",
-        "fr": "J’avais le droit de voter et j’espérais pouvoir l’exercer avant d’être trop faible pour aller jusqu’aux urnes en boitant."
+        "fr": "J’avais le droit de voter et j’espérais pouvoir l’exercer avant d’être trop faible pour marcher péniblement jusqu’au bureau de vote."
       },
       "person": {
         "sv": "Catherine Helen Spence",
@@ -1749,6 +1749,99 @@
         "de": "Zitkala-Ša erinnert sich im Abschnitt über ihre Mutter an ihre Kindheit. Auf der Karte steht das Erscheinungsjahr der Sammlung.",
         "es": "Zitkala-Ša recuerda su infancia en la sección sobre su madre. El año de la ficha corresponde a la publicación del volumen.",
         "fr": "Zitkala-Ša évoque son enfance dans le passage consacré à sa mère. L’année de la fiche est celle de la publication du recueil."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "wollstonecraft-makt-over-sig-sjalva",
+      "original": {
+        "lang": "en",
+        "text": "I do not wish them to have power over men; but over themselves."
+      },
+      "translation": {
+        "sv": "Jag önskar inte att de ska ha makt över män, utan över sig själva.",
+        "de": "Ich wünsche nicht, dass sie Macht über Männer haben, sondern über sich selbst.",
+        "es": "No deseo que tengan poder sobre los hombres, sino sobre sí mismas.",
+        "fr": "Je ne souhaite pas qu’elles aient du pouvoir sur les hommes, mais sur elles-mêmes."
+      },
+      "person": {
+        "sv": "Mary Wollstonecraft",
+        "en": "Mary Wollstonecraft",
+        "de": "Mary Wollstonecraft",
+        "es": "Mary Wollstonecraft",
+        "fr": "Mary Wollstonecraft"
+      },
+      "work": {
+        "sv": "Till försvar för kvinnans rättigheter (A Vindication of the Rights of Woman), kapitel 4",
+        "en": "A Vindication of the Rights of Woman, chapter 4",
+        "de": "Die Verteidigung der Rechte der Frau (A Vindication of the Rights of Woman), Kapitel 4",
+        "es": "Vindicación de los derechos de la mujer (A Vindication of the Rights of Woman), capítulo 4",
+        "fr": "Défense des droits de la femme (A Vindication of the Rights of Woman), chapitre 4"
+      },
+      "year": 1792,
+      "edtf": "1792",
+      "sources": [
+        {
+          "id": "citat-wollstonecraft-vindication",
+          "locator": "Kapitel 4 (Observations on the State of Degradation to which Woman is Reduced by Various Causes), avsnittet som slutar med meningen"
+        },
+        {
+          "id": "ia-wollstonecraft-vindication-1792",
+          "locator": "Katalogposten för upplagan från 1792 (årtalet)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Hon svarar på ett citat av Rousseau i samma stycke: ”Educate women like men … the less power will they have over us.” Texten är hennes egen engelska; översättningen är Historia-globens.",
+        "en": "She answers a quotation from Rousseau in the same paragraph: “Educate women like men … the less power will they have over us.”",
+        "de": "Sie antwortet im selben Absatz auf ein Zitat von Rousseau: „Educate women like men … the less power will they have over us.“",
+        "es": "Responde a una cita de Rousseau en el mismo párrafo: «Educate women like men … the less power will they have over us».",
+        "fr": "Elle répond à une citation de Rousseau dans le même paragraphe : « Educate women like men … the less power will they have over us. »"
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "lazarus-trotta-fattiga-fria",
+      "original": {
+        "lang": "en",
+        "text": "\"Give me your tired, your poor,\nYour huddled masses yearning to be free,\nThe wretched refuse of your teeming shore.\nSend these, the homeless, tempest-tost to me,\nI lift my lamp beside the golden door!\""
+      },
+      "translation": {
+        "sv": "”Ge mig era trötta, era fattiga,\nera hopträngda massor som längtar efter att vara fria,\ndet usla avskrädet från er myllrande kust.\nSkicka dem, de hemlösa, stormdrabbade, till mig,\njag lyfter min lampa vid den gyllene dörren!”",
+        "de": "„Gebt mir eure Müden, eure Armen,\neure zusammengedrängten Massen, die sich danach sehnen, frei zu sein,\nden elenden Abfall eurer wimmelnden Küste.\nSchickt sie mir, die Heimatlosen, die vom Sturm Gebeutelten,\nich hebe meine Lampe neben der goldenen Tür!“",
+        "es": "«Dadme a vuestros cansados, a vuestros pobres,\na vuestras masas hacinadas que anhelan ser libres,\nel desecho miserable de vuestras costas abarrotadas.\nEnviadme a estos, los sin hogar, zarandeados por la tempestad,\n¡yo alzo mi lámpara junto a la puerta dorada!»",
+        "fr": "« Donnez-moi vos fatigués, vos pauvres,\nvos masses entassées qui aspirent à être libres,\nle rebut misérable de vos rivages grouillants.\nEnvoyez-moi ceux-là, les sans-abri, ballottés par la tempête,\nje lève ma lampe près de la porte d’or ! »"
+      },
+      "person": {
+        "sv": "Emma Lazarus",
+        "en": "Emma Lazarus",
+        "de": "Emma Lazarus",
+        "es": "Emma Lazarus",
+        "fr": "Emma Lazarus"
+      },
+      "work": {
+        "sv": "The New Colossus (dikten om Frihetsgudinnan), sista fem raderna",
+        "en": "The New Colossus (the poem on the Statue of Liberty), last five lines",
+        "de": "The New Colossus (das Gedicht zur Freiheitsstatue), die letzten fünf Zeilen",
+        "es": "The New Colossus (el poema sobre la Estatua de la Libertad), los cinco últimos versos",
+        "fr": "The New Colossus (le poème sur la statue de la Liberté), les cinq derniers vers"
+      },
+      "year": 1883,
+      "edtf": "1883",
+      "event": "frihetsgudinnan-invigs",
+      "sources": [
+        {
+          "id": "citat-lazarus-new-colossus",
+          "locator": "The New Colossus, raderna 10–14 (fotnoten: skriven 1883 till förmån för Bartholdi-piedestalens insamling)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Dikten skrevs 1883 till förmån för insamlingen till Frihetsgudinnans piedestal, alltså före invigningen 1886. Det är statyn som talar i dikten.",
+        "en": "The poem was written in 1883 in aid of the Bartholdi Pedestal Fund, before the statue’s dedication in 1886. It is the statue that speaks in the poem.",
+        "de": "Das Gedicht entstand 1883 zugunsten der Spendenaktion für den Sockel der Freiheitsstatue, also vor der Einweihung 1886. Im Gedicht spricht die Statue.",
+        "es": "El poema se escribió en 1883 a favor de la colecta para el pedestal de la Estatua de la Libertad, antes de su inauguración en 1886. En el poema habla la estatua.",
+        "fr": "Le poème a été écrit en 1883 au profit de la collecte pour le piédestal de la statue de la Liberté, avant son inauguration en 1886. C’est la statue qui parle dans le poème."
       },
       "review": "source-checked"
     }

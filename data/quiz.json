@@ -15,7 +15,7 @@
     { "id": "ordna-lindisfarne-gustav-vasa", "kind": "order", "events": ["gustav-vasa", "lindisfarne", "konstantinopels-fall", "lanse-aux-meadows"] },
     { "id": "ordna-columbus-kopernikus-watt", "kind": "order", "events": ["watt-separat-kondensor", "columbus", "kopernikus-de-revolutionibus"] },
     { "id": "ordna-bastiljen-webben", "kind": "order", "events": ["om-arternas-uppkomst", "www", "stormningen-av-bastiljen", "oktoberrevolutionen"] },
-    { "id": "ordna-karthago-diamantsutran", "kind": "order", "events": ["diamantsutran-trycks", "karthago-grundas", "muhammeds-forsta-uppenbarelse", "vastromerska-rikets-fall"] },
+    { "id": "ordna-karthago-diamantsutran", "kind": "order", "events": ["diamantsutran-trycks", "karthago-grundas", "pakal-i-palenque", "vastromerska-rikets-fall"] },
     { "id": "ordna-mansa-musa-kapkolonin", "kind": "order", "events": ["kapkolonin-1652", "mansa-musa-kairo", "gustav-vasa", "konstantinopels-fall"] },
     { "id": "ordna-wright-sputnik-paris", "kind": "order", "events": ["parisavtalet", "wright", "sputnik"] },
     { "id": "ordna-slavhandel-saltmarsch", "kind": "order", "events": ["sydafrikas-forsta-fria-val", "slavhandeln-forbjuds-1807", "saltmarschen"] },
@@ -34,6 +34,11 @@
     { "id": "first-flyktingkonvention-ungern", "kind": "first", "minGap": 5, "events": ["flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
     { "id": "first-turkiet-genve", "kind": "first", "minGap": 10, "events": ["rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979"] },
     { "id": "ordna-flykt-dorrar", "kind": "order", "minGap": 5, "events": ["usa-invandringslagen-1924", "evian-konferensen-1938", "flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
-    { "id": "ordna-flykt-varlden", "kind": "order", "minGap": 5, "events": ["sverige-tar-emot-ungerska-flyktingar-1956", "rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979", "flyktingkrisen-2015-sverige"] }
+    { "id": "ordna-flykt-varlden", "kind": "order", "minGap": 5, "events": ["sverige-tar-emot-ungerska-flyktingar-1956", "rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979", "flyktingkrisen-2015-sverige"] },
+    { "id": "ordna-forhistoria-spar", "kind": "order", "events": ["blombosgrottan", "chauvetgrottan", "white-sands-fotspar", "jordbrukets-borjan"] },
+    { "id": "first-madjedbebe-chauvet", "kind": "first", "events": ["madjedbebe", "chauvetgrottan"] },
+    { "id": "first-chauvet-jordbruket", "kind": "first", "events": ["chauvetgrottan", "jordbrukets-borjan"] },
+    { "id": "ordna-norden-stenalder", "kind": "order", "events": ["natet-fran-antrea", "tybrind-vig", "alvastra-palbyggnad", "egtvedflickan"] },
+    { "id": "first-barumkvinnan-alta", "kind": "first", "events": ["barumkvinnan", "hallristningarna-i-alta"] }
   ]
 }

@@ -9,7 +9,8 @@ Vatten är en jämn grå ton. Landet inom bilden maskas därför mot Natural Ear
 grundkartan och data/vatten.json ritar), inte mot gråtonen: en slätt är lika grå som vatten.
 
 Vad verktyget gör för varje plats i PLATSER:
-  1. Ramen runt platsen: ortnamn.frame(plats, PLATSER[plats]) [väst, syd, öst, nord], samma beräkning som ortnamn och vatten.
+  1. Ramen runt platsen: ortnamn.frame(plats, PLATSER[plats]) [väst, syd, öst, nord], samma beräkning som ortnamn och vatten. Ramen klipps vid ±180°
+     (en ö nära datumlinjen får en kant där) och Australien räknas ur en egen ruta, RUTA (#4015).
   2. Beskär reliefbilden till ramen och räknar om den till bildpunkter per grad (PPD) som ger högst LONG_SIDE bildpunkter på längsta
      sidan och högst MAX_UPSCALE gånger källans upplösning. Bilden är ekvirektangulär: en grad i öst–väst och en grad i nord–syd är
      lika många bildpunkter, och platsens karta sträcker den med cos(mittbredden) som resten av kartan.
@@ -31,6 +32,8 @@ Kör från projektets rot:
     python3 tools/terrang.py --hojd --plats skane blekinge       landskapen ur GEBCO i stället för Natural Earth (#3019)
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
     python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna som får platsens karta (landet högst 15 grader) och har ram på 5–45 grader utan terräng (#3018, #3356)
+    python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd    även små ramar, med finare relief ur GEBCO (#3668)
+    python3 tools/terrang.py --registrera [--hojd] [--plats id …]   skriver raderna i data/bildlager.json och provlistan för nya skivor i images/karta/ (#3668); --hojd för skivor ur GEBCO, --plats begränsar till vissa (en körning per källa)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
     python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
@@ -51,6 +54,7 @@ import re
 import sys
 import shutil
 import tempfile
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -264,13 +268,30 @@ def round_size(fr):
     return size_for(fr)[1:]
 
 
-def save(rgba, path, w, h):
-    Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
+def save(rgba, path, w, h, quality=QUALITY):
+    Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=quality, alpha_quality=ALPHA_QUALITY, method=6)
+
+
+# Platser vars ram räknas ur en egen ruta [väst, syd, öst, nord] i stället för hela gränsen (#4015). Australiens gräns har med
+# Macquarieön (54,7° S) och Torres sund, vilket gjorde ramen 94° × 89° med 13 px/grad; rutan är fastlandet och Tasmanien.
+# Marginalen står i PLATSER som för andra: 0,08 ger cirka 25 px/grad. Ramen är en ruta för skivan, inte platsens gräns.
+RUTA = {'australien': [112.9, -43.7, 153.7, -10.0]}
+RUTA_PLATSER = {'australien': 0.08}
 
 
 def ram(place, pid):
-    """Ramen [väst, syd, öst, nord] avrundad som den skrivs i data/bildlager.json."""
-    return [round(v, 3) for v in ortnamn.frame(place, PLATSER.get(pid, MARGINAL))[0]]
+    """Ramen [väst, syd, öst, nord] avrundad som den skrivs i data/bildlager.json. Ligger platsens egen ruta inom ±180° men ramen
+    sticker ut över datumlinjen klipps ramen vid ±180° (#4015; reliefbilden går bara till 180). En plats som själv korsar datumlinjen
+    (Aotearoa) ger en ram över 180 som före, och hoppas över (over_datumlinjen)."""
+    if pid in RUTA:
+        w, s, e, n = RUTA[pid]
+        egen = {'boundary': {'geometry': {'coordinates': [[[[w, s], [e, s], [e, n], [w, n], [w, s]]]]}}}
+        fr, ruta, _ = ortnamn.frame(egen, RUTA_PLATSER.get(pid, MARGINAL))
+    else:
+        fr, ruta, _ = ortnamn.frame(place, PLATSER.get(pid, MARGINAL))
+    if -180 <= ruta[0] and ruta[2] <= 180:
+        fr = [max(-180.0, fr[0]), fr[1], min(180.0, fr[2]), fr[3]]
+    return [round(v, 3) for v in fr]
 
 
 def langsta_sida(fr):
@@ -297,6 +318,12 @@ def markstorlek(plats):
     return max((max(xs) - min(xs)) * math.cos(math.radians(lat0)), max(ys) - min(ys))
 
 
+def over_datumlinjen(fr):
+    """Ligger ramen [väst, syd, öst, nord] utanför reliefbilden i längd (över datumlinjen)? Det gäller bara platser som själva korsar
+    datumlinjen; andra ramar klipps vid ±180° i ram() (#4015). Sådana ramar delas i två skivor, vilket inte är byggt."""
+    return fr[0] < -180 or fr[2] > 180
+
+
 def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grader=KVAR_MAX, typ=None):
     """[(id, längsta sida i grader)] för platserna vars ram har längsta sidan min_grader–max_grader och som saknar terräng (id inte i
     finns), minsta ram först och sedan id. antal=None tar alla. typ begränsar till en platstyp (country, landskap …). places är
@@ -307,11 +334,26 @@ def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grade
             continue
         if markstorlek(plats) > REGION_MAX_DEG:
             continue  # får globflyget i stället för platsens karta (js/region-frame.js): en skiva skulle aldrig visas
-        span = langsta_sida(ram(plats, pid))
+        fr = ram(plats, pid)
+        if over_datumlinjen(fr):
+            continue  # en ram över datumlinjen går inte att bygga än (Tuvalu); står i skippade_datumlinje
+        span = langsta_sida(fr)
         if min_grader <= span <= max_grader:
             kand.append((pid, span))
     kand.sort(key=lambda x: (x[1], x[0]))
     return kand if antal is None else kand[:antal]
+
+
+def skippade_datumlinje(places, finns, typ=None, min_grader=KVAR_MIN, max_grader=KVAR_MAX):
+    """Id för platser som annars hade kommit med i --kvar men har en ram över datumlinjen."""
+    ut = []
+    for pid, plats in places.items():
+        if pid in finns or not plats.get('boundary') or (typ and plats.get('type') != typ) or markstorlek(plats) > REGION_MAX_DEG:
+            continue
+        fr = ram(plats, pid)
+        if over_datumlinjen(fr) and min_grader <= langsta_sida(fr) <= max_grader:
+            ut.append(pid)
+    return sorted(ut)
 
 
 def har_terrang(out=OUT):
@@ -371,37 +413,124 @@ def hamta_lokalt_modul():
     return m
 
 
+def rad_text(post):
+    """En rad i raden "terrang" i data/bildlager.json, i filens stil (bounds och small på en rad)."""
+    falt = [('id', post['id']), ('format', 'raster'), ('file', post['file']), ('width', post['width']), ('height', post['height'])]
+    if post.get('small'):
+        falt.append(('small', post['small']))
+    falt += [('from', -99999), ('bounds', post['bounds']), ('sources', post['sources']), ('review', 'source-checked'),
+             ('license', 'Public domain, bearbetad')]
+    rader = []
+    for k, v in falt:
+        if k == 'small':
+            v = '{ "file": %s, "width": %d, "height": %d }' % (json.dumps(v['file']), v['width'], v['height'])
+        else:
+            v = json.dumps(v, ensure_ascii=False)
+        rader.append(f'          "{k}": {v}')
+    return '        {\n' + ',\n'.join(rader) + '\n        }'
+
+
+def registrera(places, hojd, lagerfil=None, testfil=None, out=OUT, ids=None):
+    """Skriver raderna i data/bildlager.json för de terrängskivor i out som saknar rad (#3668): id, mått, ram och källa. Ramen räknas
+    ur platsen som verktyget gör den (ram()), så den blir densamma som när bilden gjordes. Lägger även id:na sist i TERRANG_SMA i
+    tests/grund-skivor.test.mjs och höjer provets lägsta antal. ids begränsar till vissa platser (när skivorna har olika källa: en körning
+    per källa). Ändrar ingenting om allt redan har rad. Returnerar de nya id:na."""
+    lagerfil = Path(lagerfil or ROOT / 'data' / 'bildlager.json')
+    testfil = Path(testfil or ROOT / 'tests' / 'grund-skivor.test.mjs')
+    text = lagerfil.read_text(encoding='utf-8')
+    doc = json.loads(text)
+    rad = next(x for x in doc['layers'] if x['id'] == 'terrang')
+    finns = {x['id'][len('terrang-'):] for x in rad['slices']}
+    nya = []
+    for f in sorted(Path(out).glob('terrang-*.webp')):
+        if f.name.endswith('-small.webp'):
+            continue
+        pid = f.name[len('terrang-'):-len('.webp')]
+        if pid in finns or (ids and pid not in ids):
+            continue
+        if pid not in places:
+            sys.exit(f'{f.name}: platsen {pid} finns inte i data/platser.json')
+        fr = ram(places[pid], pid)
+        with Image.open(f) as im:
+            w, h = im.size
+        post = {'id': f'terrang-{pid}', 'file': f'images/karta/{f.name}', 'width': w, 'height': h, 'bounds': fr,
+                'sources': ['gebco-2026' if hojd else 'natural-earth-relief']}
+        kf = f.with_name(f'terrang-{pid}-small.webp')
+        if kf.is_file():
+            with Image.open(kf) as im:
+                post['small'] = {'file': f'images/karta/{kf.name}', 'width': im.size[0], 'height': im.size[1]}
+        nya.append(post)
+    if not nya:
+        return []
+    start = text.index('[', text.index('"slices"', re.search(r'"id"\s*:\s*"terrang"', text).end()))
+    _, slut = json.JSONDecoder().raw_decode(text, start)
+    ny = text[:slut - 1].rstrip() + ',\n' + ',\n'.join(rad_text(p) for p in nya) + '\n      ' + text[slut - 1:]
+    json.loads(ny)
+    prov = testfil.read_text(encoding='utf-8')
+    i = prov.index('const TERRANG_SMA = [')
+    j = prov.index('];', i)
+    namn = [repr(p['id']) for p in nya]
+    rader = ''.join('  ' + ', '.join(namn[k:k + 5]) + ',\n' for k in range(0, len(namn), 5))
+    prov2 = prov[:j].rstrip() + '\n' + rader + prov[j:]
+    prov2 = re.sub(r'(slices\.length >= )\d+', lambda m: m.group(1) + str(len(finns) + len(nya)), prov2, count=1)
+    lagerfil.write_text(ny, encoding='utf-8')
+    testfil.write_text(prov2, encoding='utf-8')
+    return [p['id'] for p in nya]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
     ap.add_argument('--land', help='ne_10m_land.geojson (annars hämtas den)')
     ap.add_argument('--hojd-z', type=float, metavar='Z', help=f'med --hojd: höjdlägesfaktor (standard {HOJD_Z:g}; lägre för berg)')
-    ap.add_argument('--hojd', action='store_true', help='skivan ur GEBCO_2026 (höjddata, 240 px/grad) i stället för Natural Earth, för landskap och små platser (#3019); kräver --plats')
+    ap.add_argument('--hojd', action='store_true', help='skivan ur GEBCO_2026 (höjddata, 240 px/grad) i stället för Natural Earth, för landskap och små platser (#3019); kräver --plats eller --kvar')
     ap.add_argument('--plats', nargs='+', help='id i data/platser.json; marginalen står i PLATSER (standard: de som står där)')
     ap.add_argument('--kvar', nargs='?', type=int, const=KVAR_ANTAL, metavar='N',
                     help=f'de N (standard {KVAR_ANTAL}) minsta platserna med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader som saknar terräng')
+    ap.add_argument('--min-grader', type=float, metavar='GRADER',
+                    help=f'undre gräns för ramens längsta sida med --kvar och --visa-kvar (standard {KVAR_MIN:g})')
     ap.add_argument('--typ', help='med --kvar och --visa-kvar: bara en platstyp i data/platser.json (till exempel country)')
     ap.add_argument('--push', metavar='NAMN', help='lägg skivorna i inkommande/NAMN/ i stället för images/karta/ och pusha dem på grenen inkommande/NAMN '
                     '(för körning hemifrån, när adressen är spärrad i molnet)')
+    ap.add_argument('--registrera', action='store_true', help='skriv raderna i data/bildlager.json och provlistan för skivor i images/karta/ som saknar rad (#3668); med --hojd om de gjordes ur GEBCO')
     ap.add_argument('--visa-kvar', action='store_true', help='skriv bara ut vilka som återstår och avsluta (ingen nedladdning)')
     args = ap.parse_args()
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
+    if args.registrera:
+        nya = registrera(places, args.hojd, ids=set(args.plats or []))
+        print(f'Skrev {len(nya)} rader i data/bildlager.json: {", ".join(nya)}' if nya else 'Inget att registrera: alla skivor har redan rad.')
+        return
     if args.kvar is not None and args.plats:
         ap.error('--kvar och --plats går inte att kombinera')
-    if args.hojd and (args.kvar is not None or args.visa_kvar or not args.plats or args.relief):
-        ap.error('--hojd går bara att kombinera med --plats (och --land, --push)')
-    if args.visa_kvar:
-        kvar = kvar_platser(places, har_terrang(), antal=None, typ=args.typ)
-        print(f'{len(kvar)} platser med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader saknar terräng, minst ram först:')
-        for pid, span in kvar:
-            print(f'  {pid}\t{span:.1f} grader')
-        if kvar:
-            print(f'Nästa omgång: python3 tools/terrang.py --kvar {KVAR_ANTAL}')
-        return
-    if args.kvar is not None:
-        omgang = kvar_platser(places, har_terrang(), antal=args.kvar, typ=args.typ)
+    urval = args.kvar is not None or args.visa_kvar
+    if args.min_grader is not None and (not urval or not 0 <= args.min_grader <= KVAR_MAX):
+        ap.error(f'--min-grader kräver --kvar eller --visa-kvar och ett tal mellan 0 och {KVAR_MAX:g}')
+    if args.hojd and (not (args.plats or urval) or args.relief):
+        ap.error('--hojd kräver --plats, --kvar eller --visa-kvar och kan inte användas med --relief')
+    if urval:
+        minimum = KVAR_MIN if args.min_grader is None else args.min_grader
+        finns = har_terrang()
+        omgang = kvar_platser(places, finns, antal=None if args.visa_kvar else args.kvar,
+                              min_grader=minimum, typ=args.typ)
+        skippade = skippade_datumlinje(places, finns, typ=args.typ, min_grader=minimum)
+        if skippade and (args.min_grader is not None or (omgang and not args.visa_kvar)):
+            print(f'Hoppar över {", ".join(skippade)}: ramen går över datumlinjen och behöver delas i två skivor.')
+        if args.visa_kvar:
+            print(f'{len(omgang)} platser med ram på {minimum:g}–{KVAR_MAX:g} grader saknar terräng, minst ram först:')
+            for pid, span in omgang:
+                print(f'  {pid}\t{span:.1f} grader')
+            if omgang:
+                kommando = f'python3 tools/terrang.py --kvar {KVAR_ANTAL}'
+                if args.min_grader is not None:
+                    kommando += f' --min-grader {minimum:g}'
+                if args.typ:
+                    kommando += f' --typ {args.typ}'
+                if args.hojd:
+                    kommando += ' --hojd'
+                print(f'Nästa omgång: {kommando}')
+            return
         if not omgang:
-            print('Inget kvar: alla platser som får platsens karta och har ram på 5–45 grader har redan terräng.')
+            print(f'Inget kvar: inga byggbara ramar på {minimum:g}–{KVAR_MAX:g} grader saknar terräng.')
             return
         ids = [pid for pid, _ in omgang]
         print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
@@ -425,18 +554,44 @@ def main():
     polys = land_polygons(args.land)
     out.mkdir(parents=True, exist_ok=True)
     manifest = []
+    if args.push and (out / 'terrang.json').exists():
+        # återuppta efter ett avbrott: skivor som redan står i manifestet (och finns som fil) görs inte om
+        try:
+            gamla = json.loads((out / 'terrang.json').read_text(encoding='utf-8')).get('skivor', [])
+        except ValueError:
+            gamla = []
+        manifest = [x for x in gamla if (out / x['file']).is_file()]
+        klara = {x['id'] for x in manifest}
+        if klara:
+            print(f'Återupptar: {len(klara)} skivor är redan gjorda i {out.name}/ och görs inte om.')
+        ids = [pid for pid in ids if pid not in klara]
     total = 0
     avkodat = 0.0
-    for pid in ids:
+    for nr, pid in enumerate(ids):
         if pid not in places:
             sys.exit(f'Okänd plats: {pid}')
         fr = ram(places[pid], pid)
+        if over_datumlinjen(fr):
+            print(f'{pid}: hoppas över, ramen {fr} ligger över datumlinjen (delas i två skivor, inte byggt)')
+            continue
         ppd, w, h = size_for(fr, GEBCO_PPD) if args.hojd else size_for(fr)
+        if args.hojd and args.kvar is not None and nr:
+            # Sprid ut små OPeNDAP-uttag. Ingen automatisk omhämtning vid HTTP 429 (#3668).
+            time.sleep(10)
         gray = hojd_gray(fr, args.hojd_z) if args.hojd else np.asarray(crop(relief, fr))
         rgba = tone(gray, land_mask(polys, fr, w, h))
         files = {}
         path = out / f'terrang-{pid}.webp'
-        save(rgba, path, w, h)
+        liten = args.kvar is not None and langsta_sida(fr) < KVAR_MIN
+        if liten:
+            # Små ramar (#3668) får en enda bild, utan att förstora källans minsta utsnitt.
+            if not (rgba[..., 3] > 8).any():
+                print(f'{pid}: hoppas över, ingen synlig relief på land i ramen')
+                continue
+            skala = min(1.0, SMALL_SIDE / max(w, h))
+            w, h = max(1, round(w * skala)), max(1, round(h * skala))
+            ppd *= skala
+        save(rgba, path, w, h, quality=70 if liten else QUALITY)
         files['file'] = (path, w, h)
         if max(w, h) > SMALL_FROM:
             k = SMALL_SIDE / max(w, h)
@@ -456,6 +611,8 @@ def main():
         if 'small' in files:
             post['small'] = skivfil(*files['small'])
         manifest.append(post)
+        if args.push:
+            skriv_manifest(out, manifest, kalla='gebco-2026' if args.hojd else 'natural-earth-relief')  # löpande, så att ett avbrott kan återupptas
     print(f'Summa {total / 1024:.0f} kB, {avkodat:.1f} MiB avkodat (följ summan i #3021: minnestaket på mobil)')
     if args.push:
         skriv_manifest(out, manifest, kalla='gebco-2026' if args.hojd else 'natural-earth-relief')

@@ -1,5 +1,7 @@
 # Tro utan stat: korten, fälten och statusreglerna före bygget (#873, #2613)
 
+> Punkt 1 under "Redan beslutat" ändrad 2026-12-21: villkoret om en granskare från folket gäller inte längre, se [2026-12-21-faktabalans-och-granskare-fran-folk.md](2026-12-21-faktabalans-och-granskare-fran-folk.md).
+
 **Datum:** 2026-12-03 (DasKrokodil: "ja till rekommendationerna" 2026-12-03 på de fem förslagen; det som redan var beslutat är från 2026-11-13, [#873](https://github.com/DasKrokodil/historia-globen/issues/873))
 
 **Underlag:** expertgranskningen `docs/granskningar/2026-11-13-expertgranskning-873.md` (gren `claude/zealous-cori-p4cckm`) och [fokustyper som poster](2026-11-13-fokustyper-som-poster.md) (#1327).

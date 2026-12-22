@@ -82,9 +82,10 @@ test('en öppnad dialog stänger de andra dialogerna men inga andra ytor, och pa
   assert.deepEqual(paused, ['help', 'sources']);
 });
 
-test('Escape stänger det senast öppnade i den första gruppen som har något öppet', () => {
-  const { s, log, open, show } = dialogSetup();
-  show('sources'); show('jump'); show('hunt'); // en dialog som öppnas stänger årshoppet (#3518), så dialogen öppnas först
+test('Escape stänger de centrala ytorna i gruppernas ordning när de har lika öppningstid (#1323, oförändrat vid lika)', () => {
+  const { s, log, open } = dialogSetup();
+  // Ytor som aldrig anropat opened() (som hos kod som sätter isOpen själv) har openedAt 0: då avgör gruppernas ordning, som förut
+  for (const id of ['sources', 'jump', 'hunt']) open.add(id);
   assert.equal(s.escape(), true);
   assert.deepEqual(log, ['sources'], 'dialogen först');
   assert.equal(s.escape(), true);
@@ -93,6 +94,84 @@ test('Escape stänger det senast öppnade i den första gruppen som har något �
   assert.deepEqual(log, ['sources', 'jump', 'hunt'], 'sedan jakten');
   assert.equal(s.escape(), false, 'inget mer öppet');
   assert.equal(open.has('hunt'), false);
+});
+
+// Escape stänger den senast öppnade över alla grupper (#4336, S-01)
+test('Escape stänger rutan som öppnades sist, också när den ligger i en lägre grupp: Lämna förslag, sedan Hoppa till år (#4336, S-01)', () => {
+  const { s, log, show } = dialogSetup();
+  show('sources'); show('jump'); show('hunt'); // en dialog, sedan en popover, sedan jakten: ingen stänger den andra
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['hunt'], 'jakten öppnades sist');
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['hunt', 'jump'], 'sedan årshoppet, som öppnades före jakten');
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['hunt', 'jump', 'sources'], 'sist dialogen, som öppnades först');
+  assert.equal(s.escape(), false);
+});
+
+test('Escape stänger en meny som öppnades efter en dialog, och dialogen därefter (Hjälp, sedan Lager eller Teman) (#4336, S-01)', () => {
+  const { s, log, show } = dialogSetup();
+  show('help');
+  show('layers'); // en meny stänger inte dialoger
+  show('tours'); // och stänger Lager; Turer är en central meny
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['layers', 'tours'], 'Turer öppnades sist: Lager stängdes när Turer öppnades, och Escape stänger Turer');
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['layers', 'tours', 'help']);
+});
+
+test('en dialog som öppnas efter en popover stängs först av Escape (omvänd ordning mot S-01) (#4336)', () => {
+  const { s, log, show } = dialogSetup();
+  show('jump');
+  show('help'); // en dialog stänger popovers (#3518): bara dialogen är öppen
+  assert.deepEqual(log, ['jump']);
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['jump', 'help']);
+});
+
+test('en öppen bekräftelse stängs av Escape före allt annat, också före en yta som öppnades efter den (#4244, #4336)', () => {
+  const s = createSurfaces(), open = new Set(), log = [];
+  const add = (id, group) => s.register(id, group, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id) });
+  add('installningar', 'dialog'); add('glom', 'bekraftelse'); add('jump', 'popover');
+  for (const id of ['installningar', 'glom', 'jump']) { open.add(id); s.opened(id); } // popovern stänger inte bekräftelsen eller dialogen (#3518)
+  assert.deepEqual([...open], ['installningar', 'glom', 'jump']);
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['glom'], 'frågan först, fast årshoppet öppnades sist');
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['glom', 'jump'], 'sedan den senast öppnade av resten');
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['glom', 'jump', 'installningar']);
+});
+
+test('modalOpen och onStateChange: en modal dialog blockerar medan den är öppen, och dialog säger om någon dialog är öppen (#4336, S-02, S-08)', () => {
+  const s = createSurfaces(), open = new Set(), seen = [];
+  const add = (id, group, opts = {}) => s.register(id, group, () => open.delete(id), { isOpen: () => open.has(id), ...opts });
+  add('help', 'dialog'); add('feedback', 'dialog', { modal: true }); add('jump', 'popover'); add('panel', 'sidopanel');
+  s.onStateChange = st => seen.push(st);
+  assert.equal(s.modalOpen(), false);
+  open.add('help'); s.opened('help');
+  assert.deepEqual(seen, [{ dialog: true, modal: false }], 'Hjälp är en dialog men inte modal');
+  open.add('feedback'); s.opened('feedback'); // stänger Hjälp (bara en dialog åt gången)
+  assert.equal(s.modalOpen(), true);
+  assert.deepEqual(seen.at(-1), { dialog: true, modal: true });
+  s.sync(); s.sync();
+  assert.equal(seen.length, 2, 'sync utan ändring meddelar inget');
+  open.delete('feedback'); s.sync(); // formuläret stängs av egen kod
+  assert.deepEqual(seen.at(-1), { dialog: false, modal: false });
+  open.add('jump'); s.opened('jump');
+  assert.equal(seen.length, 3, 'en popover är varken dialog eller modal');
+});
+
+test('Escape släpper det modala läget innan fokus går tillbaka till knappen (#4336, S-02)', () => {
+  const s = createSurfaces(), open = new Set(['feedback']), seen = [];
+  let modalWhenFocused = null;
+  const opener = { isConnected: true, offsetParent: {}, focus: () => { modalWhenFocused = s.modalOpen(); } };
+  s.register('feedback', 'dialog', () => open.delete('feedback'), { isOpen: () => open.has('feedback'), modal: true, opener });
+  s.onStateChange = st => seen.push(st);
+  s.sync();
+  assert.equal(s.escape(), true);
+  assert.equal(modalWhenFocused, false, 'knappen i den blockerade toppraden skulle inte ta emot fokus');
+  assert.deepEqual(seen, [{ dialog: true, modal: true }, { dialog: false, modal: false }]);
 });
 
 test('Escape tar bara med menyer som är anmälda som centrala', () => {
@@ -323,4 +402,21 @@ test('CLOSES: meny och popover stänger varandra och dialog stänger meny och po
   assert.ok(CLOSES.dialog.includes('dialog') && CLOSES.dialog.includes('sidopanel') && CLOSES.dialog.includes('kort') && CLOSES.dialog.includes('besked'));
   assert.ok(!CLOSES.sidopanel.includes('popover'), 'oförändrat: Samtidigt stänger inte rutorna på kartan');
   assert.ok(!CLOSES.dialog.includes('uppdrag'), 'oförändrat: jakten står kvar');
+});
+
+test('bekräftelsen i en dialog: Escape avbryter den först och lämnar dialogen öppen, och en öppnad dialog stänger den (#4244)', async () => {
+  const { CLOSES, createSurfaces } = await import('../js/surfaces.js');
+  assert.deepEqual(CLOSES.bekraftelse, [], 'en bekräftelse stänger inget annat');
+  assert.ok(CLOSES.dialog.includes('bekraftelse') && CLOSES.meny.includes('bekraftelse'));
+  const s = createSurfaces(), open = { dialog: true, fraga: true }, log = [];
+  s.register('installningar', 'dialog', () => { open.dialog = false; log.push('dialog'); }, { isOpen: () => open.dialog });
+  s.register('glom', 'bekraftelse', () => { open.fraga = false; log.push('fraga'); }, { isOpen: () => open.fraga });
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['fraga'], 'första Escape stänger bara frågan');
+  assert.equal(open.dialog, true);
+  assert.equal(s.escape(), true);
+  assert.deepEqual(log, ['fraga', 'dialog']);
+  open.fraga = true; log.length = 0;
+  s.opened('installningar'); // en dialog som öppnas stänger frågan
+  assert.deepEqual(log, ['fraga']);
 });

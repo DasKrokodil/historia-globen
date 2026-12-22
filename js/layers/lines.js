@@ -13,6 +13,10 @@
 // åt det håll (väst eller öst) som etappen går just där. reached() ger de delar av alla vägar som har ritats
 // fram till ett år, för dimman i upptäcktsvyn (layers/discovery.js).
 //
+// Resetecken (#1576, #2600, beslut 2026-12-18): där etappen har ett källbelagt färdsätt (mode, i dag bara "ship", #2598) ritas färdsättets
+// tecken, en liten båt, i stället för pricken; utan mode ritas den neutrala pricken. Tecknet ligger på vägens framryckning och står alltså
+// stilla när tiden står stilla och vid etappens slut; det rör sig bara med tidsreglaget, så Lugn rörelse och prefers-reduced-motion berörs inte.
+//
 // Allt ritas på den platta lagerbilden (beslut 1), så Platt vy visar samma sak. Långa sträckor följer
 // storcirklar (punkter läggs in längs vägen), och linjer över datumlinjen ritas en bildbredd åt andra
 // hållet också, så att de fortsätter på andra sidan bilden.
@@ -178,6 +182,21 @@ function drawShip(ctx, x, y, s, dir, col, ink, sail) {
   ctx.restore();
 }
 
+/**
+ * Färdsättets tecken (#2600) för en etapp med belagd sjöfärd: en båt (silhuetten "Båt B" ur förslagen i #2597), pergament med mörk kant, så att den syns
+ * mot både hav och land. s = skalan (1 = 24 enheter bred). Ritas i samma färger som resten av lagret; inga bilder hämtas.
+ */
+let boat = null; // Path2D skapas första gången tecknet ritas (modulen läses också där Path2D saknas, till exempel i prov)
+function drawBoatSign(ctx, x, y, s, ink, fill) {
+  const BOAT = boat ??= new Path2D('M3 17h18l-3 4H6zm8-14v12H4zm2 0 7 12h-7z');
+  ctx.save();
+  ctx.translate(x - 12 * s, y - 12 * s); ctx.scale(s, s);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 3.8; ctx.strokeStyle = ink; ctx.fillStyle = ink;
+  ctx.stroke(BOAT); ctx.fill(BOAT);
+  ctx.fillStyle = fill; ctx.fill(BOAT);
+  ctx.restore();
+}
+
 /** Avstånd i grader (longitud skalad med cos(lat)) från punkten p till sträckan a–b, nära p. */
 export function segDist(p, a, b) {
   const near = q => [q[0] - 360 * Math.round((q[0] - p[0]) / 360), q[1]];
@@ -217,7 +236,7 @@ export class LinesLayer {
     this.shipStyle = 'dot'; // 'ship' i upptäcktsvyn (#101)
     this.onlyRoute = null;  // resan i Fokus (#376)
     this.emphasis = null;   // Set med linje-id:n som ritas i full styrka medan övriga dämpas (#3465), eller null: alla i full styrka
-    this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir], ...] }]
+    this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir, mode], ...] }]
     this.flowOn = false; // flödet (#399) ritas bara när det är påslaget (i dag bara i provläget)
     this.flow = [];      // [{ route, track, count, unit }]: etapperna med prickar i året, från update
     this.setRoutes(routes);
@@ -234,7 +253,7 @@ export class LinesLayer {
         .filter(({ leg: l }) => Array.isArray(l.path) && l.path.length >= 2 && Number.isFinite(l.from) && Number.isFinite(l.to))
         .sort((a, b) => a.leg.from - b.leg.from)
         // Flödet (#399): etappens flow, eller provdatans perioder för etappen (nyckeln är etappens plats i legs, räknat från 0)
-        .map(({ leg, index }) => ({ leg, prep: prepare(leg.path), flow: own?.[index] ?? leg.flow ?? null }));
+        .map(({ leg, index }) => ({ leg, prep: prepare(leg.path), flow: this.flowOverlay ? (own?.[index] ?? null) : (leg.flow ?? null) }));
       const flowUnit = own ? this.flowOverlay.perParticle : route.flowUnit;
       return { route, legs, flowUnit };
     }).filter(r => r.legs.length);
@@ -336,12 +355,12 @@ export class LinesLayer {
         if (leg.to <= now) {
           shown.push({ leg, pts: prep.pts, dashed: !!leg.uncertain });
           if (leg.to > latest) { latest = leg.to; docked = []; }
-          if (leg.to === latest) docked.push([...prep.pts.at(-1), dirOf(prep.pts.at(-2), prep.pts.at(-1))]);
+          if (leg.to === latest) docked.push([...prep.pts.at(-1), dirOf(prep.pts.at(-2), prep.pts.at(-1)), leg.mode]);
           continue;
         }
         const p = partial(prep, (now - leg.from) / (leg.to - leg.from));
         shown.push({ leg, pts: p.pts, dashed: !!leg.uncertain, current: true });
-        moving.push([...p.at, dirOf(p.pts.at(-2) ?? p.at, p.at)]);
+        moving.push([...p.at, dirOf(p.pts.at(-2) ?? p.at, p.at), leg.mode]);
       }
       const ended = now >= last;
       const dim = this._dimmed(route);
@@ -469,6 +488,11 @@ export class LinesLayer {
         if (this.shipStyle === 'ship') {
           const r = 16 * k;
           for (const dx of x < r ? [0, W] : x > W - r ? [0, -W] : [0]) drawShip(ctx, x + dx, y - 2 * k, 1.15 * k, ship[2] ?? 1, col, '#0b1219', '#f1dfb4');
+          continue;
+        }
+        if (ship[3] === 'ship') { // belagd sjöfärd: båtens tecken (#2600), cirka 24 bildpunkter i 2048-bilden
+          const r = 10 * k;
+          for (const dx of x < r ? [0, W] : x > W - r ? [0, -W] : [0]) drawBoatSign(ctx, x + dx, y, 1.0 * k, '#0b1219', '#f1dfb4');
           continue;
         }
         for (const dx of x < 8 * k ? [0, W] : x > W - 8 * k ? [0, -W] : [0]) {

@@ -1,15 +1,17 @@
 // Besökarnas förslag (docs/feedback.md): ett formulär i samma stil som Hjälp-kortet. Öppnas från Hjälp
-// ("Lämna förslag") och från en händelses faktaruta ("Rapportera faktafel"). Året, fokus och globens vy rörs inte.
+// ("Skicka förslag") och från en händelses faktaruta ("Rapportera faktafel"). Året, fokus och globens vy rörs inte.
 //
 // Avstängt tills index.html har en site key för Cloudflare Turnstile (data-sitekey) OCH integritetstexten är
 // godkänd (data-privacy="approved"). Avstängt visas länkar till repots issue-mallar, skicka-knappen är avstängd och
-// inget externt skript laddas. Påslaget laddas Turnstiles skript först när formuläret öppnas.
+// inget externt skript laddas. Påslaget laddas Turnstiles skript och kontrollen körs först när besökaren trycker Skicka
+// (#4242), så att den som bara tittar på formuläret inte skickar något till Cloudflare.
 // Händelser skickar bara id:t för titel och tid. Övriga faktarutor skickar en validerad
 // objektmarkör; adressen rensas alltid från sökparametrar och fragment.
 import { FEEDBACK_CATEGORIES, LIMITS, validateFeedback } from '../feedback-rules.js';
 import { ui } from '../i18n.js';
 import { t, formatEventTime } from '../model.js';
 
+const TURNSTILE_WAIT_MS = 90000; // en kontroll som kräver ett klick kan ta en stund
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 const message = (field, error) => ui(`feedback.error.${field}.${error}`, {
@@ -47,6 +49,7 @@ export class Feedback {
     this.event = null;
     this.object = null;
     this.opener = null;
+    this.onToggle = () => {}; // fylls i av main.js: stängregistret räknar om modalt läge direkt när formuläret öppnas eller stängs (#4336)
     this.token = '';
     this.widgetId = null;
     this.sending = false;
@@ -67,6 +70,8 @@ export class Feedback {
     root.addEventListener('keydown', ev => {
       if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); this.close(); }
     });
+    // Tab stannar i formuläret medan det är öppet (modalt, #4336), också när fokus har hamnat utanför det (ett tryck på globen)
+    document.addEventListener('keydown', ev => { if (ev.key === 'Tab' && !this.root.hidden) this.trapTab(ev); });
     // Länkarna i felsammanfattningen flyttar fokus till fältet
     this.errorsEl.addEventListener('click', ev => {
       const a = ev.target.closest('a[data-field]');
@@ -99,17 +104,33 @@ export class Feedback {
     this.applyMode();
     this.place();
     this.root.hidden = false;
+    this.onToggle(); // toppraden blockeras (modalt, #4336) innan fokus flyttas in i formuläret
     this.root.scrollTop = 0;
     (event ? this.description : this.category).focus({ preventScroll: true });
-    if (this.enabled) this.mountTurnstile();
   }
 
-  /** Stäng utan att röra det besökaren har skrivit. Fokus tillbaka till knappen som öppnade formuläret. */
-  close() {
+  /**
+   * Stäng utan att röra det besökaren har skrivit. Fokus tillbaka till knappen som öppnade formuläret, utom när `refocus` är false (#4336,
+   * S-10): en annan dialog har öppnats och har tagit fokus, och den ska behålla det.
+   */
+  close(refocus = true) {
     if (this.root.hidden) return;
     this.root.hidden = true;
+    this.onToggle(); // släpp toppraden före fokus går tillbaka till en knapp där (inert tar emot inget fokus)
+    if (!refocus) return;
     const back = this.opener?.isConnected && this.opener.offsetParent !== null ? this.opener : document.getElementById('btn-help');
     back?.focus({ preventScroll: true });
+  }
+
+  /** Tab stannar i formuläret medan det är modalt (#4336): från sista kontrollen till första och tvärtom, som i Hjälp-korten (#1713); utifrån in till första eller sista. */
+  trapTab(ev) {
+    const items = [...this.root.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+    const first = items[0], last = items.at(-1);
+    if (!first) return;
+    const ute = !this.root.contains(document.activeElement);
+    if (ev.shiftKey && (ute || document.activeElement === first)) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
   }
 
   /** I dator till vänster under rubriken, så att globen och faktarutan syns; i mobil under knapparna. */
@@ -145,25 +166,28 @@ export class Feedback {
     this.count.textContent = n ? ui('feedback.count', { n, max: LIMITS.descriptionMax }) : '';
   }
 
-  mountTurnstile() {
-    if (this.widgetId !== null) return;
-    loadTurnstile().then(ts => {
-      if (this.widgetId !== null) return;
+  /** Ladda Turnstile och kör kontrollen först nu, när besökaren har tryckt Skicka (#4242). Ger token, eller kastar fel. */
+  getToken() {
+    if (this.token) return Promise.resolve(this.token);
+    return loadTurnstile().then(ts => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { this.removeTurnstile(); reject(new Error('turnstile')); }, TURNSTILE_WAIT_MS);
+      const done = (token, fail) => { clearTimeout(timer); this.token = token; if (fail) reject(new Error('turnstile')); else resolve(token); };
       this.widgetId = ts.render(this.widget, {
         sitekey: this.root.dataset.sitekey,
         theme: 'dark', language: 'sv', action: 'feedback',
-        callback: token => { this.token = token; },
+        callback: token => done(token, false),
         'expired-callback': () => { this.token = ''; },
-        'error-callback': () => { this.token = ''; },
+        'error-callback': () => done('', true),
       });
-    }).catch(() => {
-      this.setStatus(ui('feedback.turnstileLoadFailed'), true);
-    });
+    }));
   }
 
-  resetTurnstile() {
+  /** Ta bort widgeten, så att den inte kör en ny kontroll mot Cloudflare av sig själv. En token gäller bara en gång. */
+  removeTurnstile() {
     this.token = '';
-    if (this.widgetId !== null) { try { window.turnstile?.reset(this.widgetId); } catch { /* ingen widget */ } }
+    if (this.widgetId !== null) { try { window.turnstile?.remove(this.widgetId); } catch { /* ingen widget */ } }
+    this.widgetId = null;
+    this.widget.replaceChildren();
   }
 
   // ---------- Fel ----------
@@ -216,9 +240,22 @@ export class Feedback {
     this.showErrors(errors);
     if (Object.keys(errors).length) return;
     if (!this.enabled) { this.setStatus(ui('feedback.server.disabled'), true); return; }
-    if (!this.token) { this.setStatus(ui('feedback.waitForTurnstile'), true); return; }
 
-    const body = { category: value.category, description: value.description, turnstileToken: this.token, website: this.website.value };
+    // Turnstile laddas först nu (#4242). Knappen är låst medan kontrollen körs, och en kontroll som kräver ett klick syns ovanför knappen.
+    this.sending = true; this.applyMode();
+    this.form.setAttribute('aria-busy', 'true');
+    this.setStatus(ui('feedback.waitForTurnstile'));
+    let token = '';
+    try { token = await this.getToken(); } catch { /* visas nedan */ }
+    if (!token) {
+      this.removeTurnstile();
+      this.sending = false; this.applyMode();
+      this.form.removeAttribute('aria-busy');
+      this.setStatus(ui('feedback.turnstileLoadFailed'), true);
+      return;
+    }
+
+    const body = { category: value.category, description: value.description, turnstileToken: token, website: this.website.value };
     if (value.source) body.source = value.source;
     if (value.email) body.email = value.email;
     if (value.eventId) body.eventId = value.eventId;
@@ -229,8 +266,6 @@ export class Feedback {
       body.pageUrl = currentPageUrl();
     }
 
-    this.sending = true; this.applyMode();
-    this.form.setAttribute('aria-busy', 'true');
     this.setStatus(ui('feedback.sending'));
     let res = null, out = null;
     try {
@@ -239,7 +274,7 @@ export class Feedback {
     } catch { /* nätverksfel */ }
     this.sending = false; this.applyMode();
     this.form.removeAttribute('aria-busy');
-    this.resetTurnstile(); // en token gäller bara en gång
+    this.removeTurnstile(); // en token gäller bara en gång; nästa Skicka kör en ny kontroll
     if (out?.error === 'disabled') { this.serverClosed = true; this.applyMode(); } // servern är avstängd trots att klienten är påslagen (#1581)
 
     if (res?.status === 201 && out?.ok === true) {

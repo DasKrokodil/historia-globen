@@ -14,8 +14,9 @@
 //
 // Medan månvyn är öppen döljs faktarutan och Samtidigt-kortet (klassen moon-open på #app), så att ett kort visas i taget; de kommer
 // tillbaka oförändrade när man går tillbaka till jorden.
-import { t, formatYear, formatEventTime, pluralUi, reviewLabel } from '../model.js';
+import { t, formatYear, formatEventTime, pluralUi, reviewLabel, spaceKey } from '../model.js';
 import { ui, LANG, langAttr, textLang } from '../i18n.js';
+import { journeyHtml, wireJourney } from './farden.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NUM_LOCALE = LANG === 'en' ? 'en-GB' : LANG;
@@ -64,7 +65,8 @@ export class MoonView {
    * Öppna månvyn för händelsen e med posten item och kartan map (maps[item.body] i data/rymd.json). year är jordens år som visas
    * (tidslinjen styr oförändrat, beslutet punkt 4). opener är knappen som fokus går tillbaka till (eller en funktion som hittar den).
    */
-  open({ event: e, item, map, year, opener }) {
+  open({ event: e, item, map, year, opener, journey = null }) {
+    this.journey?.stop(); // en färd som spelades för en annan händelse (#2607)
     this.opener = opener;
     this.eventId = e.id;
     const pos = mapPosition(item.coord, map.bounds);
@@ -76,18 +78,22 @@ export class MoonView {
     const srcs = (item.sources ?? []).map(id => this.srcById[id] && { ...this.srcById[id], id }).filter(Boolean);
     const credit = ui('space.mapCredit', { credit: map.credit, license: map.license });
     const sourcesHeading = pluralUi('space.aboutData', srcs.length);
-    const review = reviewLabel(item.review, 'Platsen på månen');
+    // Månen eller Mars (#3738): rubrikens band, kartans text och meningarna följer himlakroppen (spaceKey), allt på alla fem språken
+    const k = base => spaceKey(base, item.body);
+    const review = reviewLabel(item.review, item.body === 'mars' ? 'Platsen på Mars' : 'Platsen på månen');
+    const band = this.root.querySelector('.moon-band');
+    if (band) band.textContent = ui(k('space.band'));
     this.title.textContent = t(e.title);
     const titleLang = textLang(e.title); // rubriken på ett reservspråk får lang (#1308)
     if (titleLang && titleLang !== LANG) this.title.setAttribute('lang', titleLang); else this.title.removeAttribute('lang');
     this.body.innerHTML = `
       <p class="moon-year" id="moon-year">${esc(ui('space.year', { year: formatYear(Math.round(year)) }))}<br><span class="moon-when">${esc(ui('space.eventWhen', { when: formatEventTime(e) }))}</span></p>
       <figure class="moon-map">
-        <div class="moon-frame" role="img" aria-label="${esc(ui('space.mapAlt', { places: `${name}, ${typeInline}, ${coord}` }))}">
+        <div class="moon-frame" role="img" aria-label="${esc(ui(k('space.mapAlt'), { places: `${name}, ${typeInline}, ${coord}` }))}">
           <img class="moon-img" alt="" width="${map.width}" height="${map.height}" decoding="async" hidden>
           <span class="moon-marker" data-moon-marker="${esc(item.id)}" style="left:${pos.x.toFixed(3)}%;top:${pos.y.toFixed(3)}%" aria-hidden="true"></span>
         </div>
-        <p class="moon-loading" data-moon-loading>${esc(ui('space.loading'))}</p>
+        <p class="moon-loading" data-moon-loading>${esc(ui(k('space.loading')))}</p>
         <p class="moon-missing" data-moon-missing hidden>${esc(ui('space.missing'))}</p>
         <figcaption data-moon-caption${langAttr(map.caption)}>${esc(t(map.caption))}</figcaption>
       </figure>
@@ -99,12 +105,16 @@ export class MoonView {
         </button></li>
       </ul>
       <p class="moon-summary"${langAttr(item.summary)}>${esc(t(item.summary))}</p>
-      <p class="moon-note">${esc(ui('space.noTime'))}</p>
+      <p class="moon-note">${esc(ui(k('space.noTime')))}</p>
+      ${journey ? journeyHtml(journey, (journey.sources ?? []).map(id => this.srcById[id] && { ...this.srcById[id], id }).filter(Boolean)) : ''}
       <details class="detail-about">
         <summary>${esc(sourcesHeading)} · ${esc(review)}</summary>
         <p class="moon-credit">${esc(credit)}</p>
         <div class="src">${esc(ui('detail.source'))} ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ') || esc(ui('detail.sourceMissing'))}</div>
       </details>`;
+    // Färden (#2607): stegen, markören och Spela färden kopplas; texten läses upp i dialogens aria-live-rad
+    const jn = this.body.querySelector('[data-journey]');
+    this.journey = jn && journey ? wireJourney(jn, journey, text => this.say(text)) : null;
     // Kartan laddas först nu (lazy). Fel eller offline: en lugn text, och listan och Tillbaka till jorden fungerar ändå
     const img = this.body.querySelector('.moon-img'), loading = this.body.querySelector('[data-moon-loading]');
     const frame = this.body.querySelector('.moon-frame');
@@ -131,7 +141,7 @@ export class MoonView {
     this.root.hidden = false; // stängregistret märker öppnandet (surfaces.watch) och stänger andra dialoger
     this.body.scrollTop = 0;
     this.title.focus({ preventScroll: true });
-    this.say(ui('space.announce', { name, type: typeInline }));
+    this.say(ui(k('space.announce'), { name, type: typeInline }));
   }
 
   /** Säg något i dialogens egen rad aria-live (töms först, så att samma text kan läsas igen). */
@@ -147,6 +157,7 @@ export class MoonView {
   close(refocus = true) {
     if (this.root.hidden) return;
     this.root.hidden = true;
+    this.journey?.stop();
     this.app?.classList.remove('moon-open');
     this.live.textContent = '';
     const img = this.body.querySelector('.moon-img');

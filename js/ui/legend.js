@@ -6,6 +6,7 @@
 import { t, CAT, formatYear, symbolImg } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { areaKindWord } from '../area-kind.js';
+import { speciesMark } from './species-mark.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cleanName = n => String(n).replace(/^\((.*)\)$/, '$1'); // "(Kingdom of France)" → "Kingdom of France"
@@ -16,6 +17,28 @@ const OBSTACLES = '.funfact, .ff-tab, .detail-card, .panel, .focus-bar, .pause-n
 const GAP = 10; // luft mellan förklaringen och det som ligger under
 const HINT_KEY = 'hg-rel-tip'; // tipsraden har visats (#308)
 const DISCOVERY_KEY = 'hg-discovery-legend-open'; // den hopfällda upptäcktsvyn (#375)
+
+const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // samma gräns som låg liggande yta i css/style.css
+
+/**
+ * Lägger förklaringen under rubriken uppe till vänster och ger dess topp i px. I låg liggande yta (liggande telefon, #3606) kan stegknapparna eller, medan
+ * ett land följs, följarket ligga över knappen (css/style.css lägger den då 110 px över kanten): då flyttas den överst till vänster, ovanför rubriken,
+ * om det ryms (data-low-top, som css läser). Bara när något täcker den, så att alla andra ytor ligger som förut.
+ */
+function legendTop(lg) {
+  const mast = document.querySelector('.masthead');
+  let top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
+  delete lg.dataset.lowTop;
+  lg.style.top = `${top}px`;
+  if (!matchMedia(LOW_LANDSCAPE).matches) return top;
+  const me = lg.getBoundingClientRect(); // där den hamnar nu: css har en egen plats medan ett land följs
+  const h = (lg.querySelector('.rl-toggle')?.offsetHeight ?? 40) + 10;
+  const bar = document.querySelector(document.querySelector('.app.focusing.focus-var') ? '#focus-bar' : '.controls');
+  const r = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
+  const covered = r && me.top + h > r.top + 8 && me.top < r.bottom - 8;
+  if (covered && (mast ? mast.getBoundingClientRect().top : Infinity) >= h + 16) { lg.dataset.lowTop = '1'; lg.style.top = '8px'; top = 8; }
+  return top;
+}
 
 /** Tecknet för en post i människans spridning (#1094), som på kartan (layers/spread.js): formen bär betydelsen, inte färgen. */
 function spreadSwatch({ kind, certainty, color }) {
@@ -109,7 +132,7 @@ export class ReligionLegend {
   /**
    * items från ReligionsLayer.legendItems(). focus (valfritt, fokusläget): war = ett följt krigs områden syns,
    * fadable = namnen på lager som dämpas (eller skulle dämpas) och keep = om de visas som vanligt (#235).
-   * discovery (upptäcktsvyn, #101) = { perspective, credit, sources: [{ title, url }], coverage } eller null.
+   * discovery (upptäcktsvyn, #101) = { perspective, credit, sources: [{ title, url }], coverage, partial } eller null.
    * spread (människans spridning, #1094) = { items: [{ kind, certainty, color, title, summary, note, sources }], coast } eller null;
    *   coast = raden om kusten (#1565): modellens kust och is, eller dagens kust utanför modellens spann; tom utan områden;
    * listan är också kartans textalternativ (#1106).
@@ -138,7 +161,9 @@ export class ReligionLegend {
       `<li data-religion="${esc(r.id)}" tabindex="0" role="button" aria-pressed="${this.pinned === r.id}" class="${this.highlight === r.id ? 'on' : ''}" title="${esc(ui('legend.highlightReligion', { religion: religionName(r) }))}"><span class="swatch" style="background:${esc(r.color)}"></span>${symbolImg(r)}<span class="rl-name">${esc(t(r.name))}${
         sure ? '' : u ? ` <em>${esc(ui('legend.unsure'))}</em>` : i ? ` <em>${esc(ui('legend.inherited'))}</em>` : ''}</span></li>`).join('')}</ul>${
       unsure ? `<p class="rl-note"><span class="swatch rl-unsure"></span>${esc(ui('legend.unsureNote'))}</p>` : ''}${
-      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}`;
+      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}${
+      // Uppgift saknas (#4317): områden utan färg, också kolonier, där kolonialmaktens religion inte visas
+      `<p class="rl-note rl-missing"><span class="swatch" aria-hidden="true" style="background:transparent;border:1px solid var(--line)"></span>${esc(ui('legend.missingNote'))}</p>`}`;
     // Krigsskådeplatsen: skraffering i krigets färg med hel kantlinje, som på kartan (wars.js)
     const warHtml = !war ? '' : `<div class="rl-war"><p class="rl-note rl-row"><span class="swatch rl-hatch" style="--war:${esc(CAT.krig.color)}"></span>${esc(ui('legend.warNote'))}</p>
       <p class="rl-note">${esc(ui('legend.continentNote'))}</p></div>`;
@@ -154,7 +179,7 @@ export class ReligionLegend {
       const head = narrow
         ? `<button type="button" class="rl-spread-toggle" data-spread-toggle="${esc(i.title)}" aria-expanded="${isOpen}" aria-controls="${id}"><span>${esc(i.title)}</span><span class="sr-only">, ${esc(ui('legend.spreadDetails'))}</span><span class="rl-chev" aria-hidden="true"></span></button>`
         : esc(i.title);
-      return `<li class="rl-spread-item" style="display:block;margin-top:6px"><div class="rl-note rl-row"><span class="swatch" aria-hidden="true" style="${spreadSwatch(i)}"></span>${i.kind === 'wave' && i.certainty !== 'huvudvag' ? '<span aria-hidden="true">?</span>' : ''}<span><h3 class="rl-spread-head">${head}</h3> <em>(${esc(ui(`spread.certainty.${i.certainty}`))})</em></span></div>
+      return `<li class="rl-spread-item" style="display:block;margin-top:6px"><div class="rl-note rl-row"><span class="swatch" aria-hidden="true" style="${spreadSwatch(i)}"></span>${i.kind === 'wave' && i.certainty !== 'huvudvag' ? '<span aria-hidden="true">?</span>' : ''}<span><h3 class="rl-spread-head">${head}</h3> <em>(${esc(ui(`spread.certainty.${i.certainty}`))})</em>${i.species ? ` <span class="rl-species" style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">${speciesMark(i.species.marker, i.color, 24)}${esc(i.species.name)}</span>` : ''}</span></div>
         <p class="rl-spread-text" id="${id}" ${isOpen ? '' : 'hidden'}>${esc(i.summary)}${i.note ? ` ${esc(i.note)}` : ''}${i.sources.length ? ` ${esc(ui('legend.spreadSources'))} ${
           i.sources.map((s, k) => `<a class="rl-spread-src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${k + 1}<span class="sr-only"> ${esc(s.title)} ${esc(ui('legend.newTab'))}</span></a>`).join(', ')}.` : ''}</p></li>`;
     }).join('')}</ul></div>`;
@@ -173,14 +198,16 @@ export class ReligionLegend {
     // Faktarutan på begäran (#308), när någon religion som syns har en
     const aboutHtml = !items.some(i => i.religion.facts) ? '' : `<button type="button" class="info-btn rl-about" data-about>${esc(ui('legend.aboutReligions'))}</button>`;
     // Tipsraden första gången lagret slås på (#308). Den står utanför den hopfällbara listan, så att den syns även i mobil.
-    const hintHtml = !this.hint || !items.length ? '' : `<p class="rl-hint" role="note"><span>${esc(ui('legend.hint'))}</span><button type="button" class="rl-hint-close" data-hint-close aria-label="${esc(ui('legend.hintClose'))}">×</button></p>`;
+    const hintHtml = !this.hint || !items.length ? '' : `<p class="rl-hint" role="note"><span>${esc(ui('legend.hint'))}</span><button type="button" class="rl-hint-close" data-hint-close aria-label="${esc(ui('common.close'))}">×</button></p>`;
     // Upptäcktsvyn (#375): förklaringen och kartkrediten följer samma hopfällbara kropp,
     // så att den inte täcker kartan i mobil. Den korta rubriken ligger kvar i knappen.
     const coverageHtml = !discovery || discovery.coverage == null ? '' : `<p class="rl-coverage" role="status">${esc(ui('discovery.coverage', { percent: discovery.coverage }))}</p>
       <p class="rl-note rl-coverage-note">${esc(ui('discovery.coverageNote'))}</p>`;
+    const levelHtml = discovery?.partial ? `<p class="rl-note">${esc(ui('discovery.levelNote'))}</p>` : '';
     const discHtml = !discovery ? '' : `<details class="rl-sect" data-sect="read"${this.sect.read ? ' open' : ''}><summary>${esc(ui('discovery.readTitle'))}</summary><p class="rl-disc" role="note">${esc(discovery.perspective)}</p></details>`;
     // Kartbildernas kredit och filsidor (#1571): krediten står kvar att läsa i ett hopfällt avsnitt med antalet filsidor på raden;
     // filsidorna är 36 px stora rutor i en rullbar lista (under 24 px är träffytan för liten)
+    const noKnowledge = discovery?.knowledgeCount === 0 ? `<p class="rl-note rl-no-knowledge">${esc(ui('discovery.noKnowledge'))}</p>` : '';
     const nSrc = discovery?.sources?.length ?? 0;
     const imagesTitle = n => String(ui('discovery.imagesTitle')[n === 1 ? 0 : 1]).replace('{n}', n);
     const creditHtml = !discovery ? '' : !nSrc ? `<p class="rl-note rl-credit">${esc(discovery.credit)}</p>`
@@ -205,7 +232,7 @@ export class ReligionLegend {
       items.length > shown.length ? `<span class="rl-more">+${items.length - shown.length}</span>` : ''}${
       war ? `<span class="rl-dot rl-hatch" style="--war:${esc(CAT.krig.color)}" title="${esc(ui('legend.warTheatre'))}"></span>` : ''}</span>`;
     const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}
-      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${discHtml}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
+      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${levelHtml}${discHtml}${noKnowledge}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
     // Samma innehåll ritas inte om, så att musen och tangentbordets fokus ligger kvar på raden (#271)
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.religion;
@@ -232,15 +259,14 @@ export class ReligionLegend {
   fit() {
     const lg = this.legend;
     if (lg.hidden) return;
-    const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
-    lg.style.top = `${top}px`;
+    const top = legendTop(lg);
+    const mast = lg.dataset.lowTop ? document.querySelector('.masthead') : null; // ovanför rubriken: listan slutar där rubriken börjar
     const body = lg.querySelector('.rl-body'); if (!body) return;
     const open = this.focus?.discovery ? this.discoveryOpen : this.open;
     body.hidden = !open; body.style.maxHeight = '';
     if (!open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
@@ -290,12 +316,16 @@ export class ReligionLegend {
 
   /**
    * Meningen om rikets religionsbyte (conversion.note i religions.json, #2162), till exempel att källorna skiljer sig om
-   * hur Ghanariket blev muslimskt. Den visas bara när området har religionen som riket bytte till, från bytets år.
+   * hur Ghanariket blev muslimskt. Den visas bara när området har religionen som riket bytte till, från bytets år. Före bytet visas
+   * meningen om religionen före kristnandet (before.note, #866) när området har den religionen.
    */
   conversionNote(hit) {
     const { religion: r, snapshot: s, polities, here } = hit;
     if (s.inherited) return '';
-    const c = (here?.[0] ?? (polities.length === 1 ? polities[0] : null))?.conversion;
+    const p = here?.[0] ?? (polities.length === 1 ? polities[0] : null);
+    const c = p?.conversion, b = p?.before;
+    // Före kristnandet (before.note, #866): meningen om varför riket visas med sin äldre religion, till bytets år (eller until)
+    if (b?.note && b.religion === r.id && s.start < (c?.since ?? b.until ?? Infinity)) return `<p class="rp-note">${esc(t(b.note))}</p>`;
     return c?.note && c.religion === r.id && s.start >= c.since ? `<p class="rp-note">${esc(t(c.note))}</p>` : '';
   }
 
@@ -361,7 +391,7 @@ export class EmpireAreaPop {
     this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3 class="rp-head">${esc(ui('empire.areaChoose'))}</h3>
       <ul class="empire-area-choices">${items.map((item, i) => `<li><button type="button" class="empire-area-choice" data-empire-choice="${i}">
-        <span class="swatch" style="background:${esc(item.color)}"></span><span>${esc(item.label)}</span></button></li>`).join('')}</ul>`;
+        <span class="swatch${item.state ? ' swatch-rhombus' : ''}" style="background:${esc(item.color)}"></span><span>${esc(item.label)}${item.state && item.span ? ` <span class="empire-area-span">${esc(item.span)}</span>` : ''}</span></button></li>`).join('')}</ul>`;
     this.pop.hidden = false;
     const host = this.pop.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
     const w = this.pop.offsetWidth, h = this.pop.offsetHeight;
@@ -445,7 +475,7 @@ export class EmpireLegend {
       // En stat utan känd gräns (#2930): skärmläsaren hör vad romben betyder; raden öppnar också faktarutan (main.js, onPin)
       const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"`
         : group.capitalPoint ? ` aria-label="${esc(`${name}, ${ui('facts.kind.capitalPoint')}`)}"` : '';
-      return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}"><span class="swatch" style="background:${esc(group.color)}"></span>${mark}<span class="rl-name">${esc(label)}</span></li>`;
+      return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}">${group.capitalPoint && !kindWord ? '' : `<span class="swatch" style="background:${esc(group.color)}"></span>`}${mark}<span class="rl-name">${esc(label)}</span></li>`;
     };
     const areasHtml = areas.length ? `<p class="el-heading">${esc(ui('legend.areaKinds'))}</p><ul>${areas.map(item).join('')}</ul>` : '';
     const statesHtml = states.length ? `<p class="el-heading">${esc(ui('legend.capitalPoint'))}</p><ul>${states.map(item).join('')}</ul>` : '';
@@ -455,9 +485,10 @@ export class EmpireLegend {
     const dots = this.open ? '' : `<span class="rl-dots" aria-hidden="true">${this.items.slice(0, 10).map(({ group }) =>
       `<span class="rl-dot" style="background:${esc(group.color)}" title="${esc(t(group.name))}"></span>`).join('')}${
       this.items.length > 10 ? `<span class="rl-more">+${this.items.length - 10}</span>` : ''}</span>`;
+    // Noten om tomma ytor (#4318): Cliopatria ritar inte gränser för alla stater och samhällen, så tom yta är inte "ingen stat"
     const html = `<button type="button" class="rl-toggle el-toggle" aria-expanded="${this.open}" aria-controls="el-body"><span class="rl-title">${esc(this.text.title ?? ui('legend.empires'))}</span><span class="rl-chev" aria-hidden="true"></span>${dots}</button>
-      <button type="button" class="el-close" data-empire-close aria-label="${esc(ui('legend.closeEmpires'))}">×</button>
-      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${statesHtml}${othersHtml}<p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
+      <button type="button" class="el-close" data-empire-close aria-label="${esc(ui('common.close'))}">×</button>
+      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${statesHtml}${othersHtml}<p class="rl-note el-note el-no-borders">${esc(ui('legend.noBorders'))}</p><p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.empire;
       const scroll = this.legend.querySelector('.rl-body')?.scrollTop ?? 0;
@@ -471,14 +502,13 @@ export class EmpireLegend {
   fit() {
     const lg = this.legend;
     if (lg.hidden) return;
-    const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
-    lg.style.top = `${top}px`;
+    const top = legendTop(lg);
+    const mast = lg.dataset.lowTop ? document.querySelector('.masthead') : null; // ovanför rubriken: listan slutar där rubriken börjar
     const body = lg.querySelector('.rl-body'); if (!body) return;
     body.hidden = !this.open; body.style.maxHeight = '';
     if (!this.open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();

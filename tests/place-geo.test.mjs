@@ -410,3 +410,30 @@ test('Ukrainas landskort följer kartbesluten om Krim och de fyra regionerna (#1
   }
   assert.equal(inGeometry(geometry, 39.000, 45.020), false, 'Krasnodar');
 });
+
+test('regionkortens kustmarginal tar inte med grannregionernas händelser (#3751)', () => {
+  const nsw = idsIn('new-south-wales'), kyoto = idsIn('kyoto');
+  assert.ok(nsw.has('cook-nar-australien'));
+  assert.ok(!nsw.has('mabodomen') && !nsw.has('stillahavskabeln-blir-klar-1902'));
+  assert.ok(kyoto.has('kyotoprotokollet') && !kyoto.has('todai-ji-stora-buddha-752'));
+  assert.ok(idsIn('kalifornien').has('ockupationen-av-alcatraz-1969'));
+  assert.ok(idsIn('vastra-kapprovinsen').has('blombosgrottan'));
+  assert.ok(idsIn('cusco').has('machu-picchu'));
+});
+
+test('edgeKm med within ger samma avstånd som utan inom within, och within annars (#3857)', () => {
+  // Platsernas gränser prövas mot alla händelser när de laddas; inPlace ger within så att långt bortliggande ringar hoppas över (nord–syd och öst–väst).
+  // Prunningen får aldrig ändra svaret: jämför mot full sökning på ett rutnät över och runt tre riktiga gränser.
+  for (const id of ['sverige', 'gronland', 'aotearoa']) {
+    const g = place(id).boundary.geometry;
+    const box = placeBounds(place(id));
+    for (let lat = box.south - 8; lat <= box.north + 8; lat += 2.5) {
+      for (let lon = box.west - 8; lon <= box.east + 8; lon += 2.5) {
+        const full = edgeKm(g, lon, lat);
+        const kort = edgeKm(g, lon, lat, COAST_MARGIN_KM + 1);
+        assert.equal(kort, Math.min(full, COAST_MARGIN_KM + 1), `${id} ${lon},${lat}`);
+        assert.equal(kort <= COAST_MARGIN_KM, full <= COAST_MARGIN_KM, `${id} ${lon},${lat}: kustmarginalen`);
+      }
+    }
+  }
+});

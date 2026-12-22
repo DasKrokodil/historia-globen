@@ -13,7 +13,7 @@ const sourceIds = new Set(sources.map(s => s.id));
 function religionsAt(polity, year) {
   const out = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (s.start <= year && year <= s.end && (s.polities || []).includes(polity)) out.push(r.id);
     }
   }
@@ -57,7 +57,7 @@ test('de brittiska rikena har inte germansk religion', () => {
 test('inget rike med religionsbyte (conversion) visas i en annan religion efter bytets år', () => {
   const fel = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       for (const name of s.polities || []) {
         const c = register.get(name)?.conversion;
         if (c && c.religion !== r.id && s.start >= c.since) fel.push(`${name} i ${r.id} ${s.start}–${s.end}`);

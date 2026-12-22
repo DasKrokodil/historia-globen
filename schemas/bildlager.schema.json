@@ -27,7 +27,7 @@
               "type": "object",
               "required": ["swatch", "text"],
               "properties": {
-                "swatch": { "type": "string", "enum": ["shelf", "ice", "crop1", "crop2", "crop3"], "description": "Tecknets ytstil i teckenförklaringen (CSS-klassen rl-<swatch>). crop1–crop3 är de tre klasserna för odlad mark (#3452)." },
+                "swatch": { "type": "string", "enum": ["shelf", "ice", "crop1", "crop2", "crop3", "zon-a", "zon-b", "zon-c", "zon-d", "zon-e", "skog-1", "skog-2", "skog-3", "skog-4", "skog-osaker", "bio-1", "bio-2", "bio-3", "bio-4", "bio-5", "bio-6", "bio-7", "bio-8"], "description": "Tecknets ytstil i teckenförklaringen (CSS-klassen rl-<swatch>). crop1–crop3 är de tre klasserna för odlad mark (#3452), zon-a–zon-e klimatzonernas fem huvudgrupper (#3802), skog-1–skog-4 och skog-osaker pollenskogens klasser och randiga osäkra rutor (#3798)." },
                 "text": { "$ref": "#/$defs/text" }
               }
             }
@@ -61,6 +61,7 @@
                 },
                 "fixed": { "type": "boolean", "description": "Fast tidsskiva (#2694): bilden följer inte tidsreglaget utan visas vid alla år, och from är bildens eget år (kartans år). Kräver att skivan är radens enda och saknar to (scripts/validate-site.py)." },
                 "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+                "approx": { "type": "boolean", "description": "Bara false har verkan (#3802): en skiva med caveat har annars ungefärliga gränser i raden om täckningen i Lager (cirka N, avrundat till 500 år). false säger att from och to är exakta år, till exempel klimatzonernas mätperioder." },
                 "caveat": { "$ref": "#/$defs/text" },
                 "credit": { "$ref": "#/$defs/text", "description": "Kreditraden som står i teckenförklaringen när skivan syns (#2694): verk, år, upphovspersoner, arkivets kreditrad och licensen." },
                 "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },

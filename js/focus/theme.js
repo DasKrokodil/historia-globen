@@ -1,8 +1,11 @@
 // Fokustypen tema (#398): ett namngivet urval av händelser, valt med en händelselista (data/teman.json).
 // Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
 // linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
-import { loadThemes, loadRoutes, t, isVisibleReview } from '../model.js';
-import { ui } from '../i18n.js';
+import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, t, isVisibleReview } from '../model.js';
+import { MIN_YEAR, MAX_YEAR } from '../state.js';
+import { clampYear } from '../year-clamp.js';
+import { PREHISTORY_SCALE } from '../time-scale.js';
+import { ui, LANG } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
@@ -13,8 +16,39 @@ export function entry(app) {
   const { $, data, panel, layers } = app;
   let list = null; // temana, hämtade första gången menyn öppnas
   let keywords = new Map(); // temats id → nyckelorden (#3462), räknade när temana har hämtats
+  let allSpecies = []; // arterna (data/arter.json), för artstemats rad i menyn (#3722)
   // Temat visar bara händelser som syns (draft räknas inte)
   const visible = theme => theme.events.map(i => data.byId[i]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+  /**
+   * Ett artstema (#3722, beslut 2026-12-15 punkt 12): artposterna ur data/arter.json i stället för händelser. Arterna har inga koordinater och
+   * ingen koppling till händelser, så temat har inga händelser (themeEvents och eventIds är tomma: globen visar inga händelsemarkörer, och
+   * lagret Människans spridning, view spridning, bär kartan). Året klipps till tidslinjens gränser som för händelser före reglagets början
+   * (selectionSpan, js/year-clamp.js); kortet visar det verkliga årtalet och noten theme.beforeScale. Rader i alfabetisk ordning efter språk.
+   */
+  async function loadSpeciesTheme(theme) {
+    const [all, reference] = await Promise.all([loadSpecies(), loadSpeciesReference()]);
+    const rows = theme.species.map(id => all.find(s => s.id === id)).filter(Boolean)
+      .sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
+    if (!rows.length) return { unavailable: 'theme.unavailable' };
+    const first = Math.min(...rows.map(s => s.start)), last = Math.max(...rows.map(s => s.end ?? s.start));
+    const from = clampYear(first, { from: MIN_YEAR, to: MAX_YEAR });
+    const to = clampYear(last, { from, to: MAX_YEAR });
+    const view = app.globe.view; // arterna har ingen plats att flyga till: kameran står kvar
+    return { title: `${t(theme.name)} · ${formatYearSpan(first, last)}`, short: t(theme.name), from, to, center: [view.lat, view.lon], zoom: view.zoom ?? 1,
+      theme, themeEvents: [], eventIds: new Set(), routeIds: new Set(), linesOnly: false, species: rows, speciesReference: reference };
+  }
+  /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats, fynd, datering, not och källor, och om fyndet ligger före tidslinjens början (#3723). */
+  const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
+    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, size: s.size, sources: s.sources ?? [],
+    span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
+  // Samma axel för hela temat, oberoende av urval. Äldsta fyndet avrundas uppåt till en gällande siffra;
+  // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 400 000–10 000 f.Kr. (#3724; äldsta fyndet är H. naledi, cirka 335 000 år).
+  const speciesAxis = f => {
+    const oldest = 1 - Math.min(...f.species.map(s => s.start));
+    const unit = 10 ** Math.floor(Math.log10(oldest));
+    return { from: 1 - Math.ceil(oldest / unit) * unit,
+      to: Math.max(PREHISTORY_SCALE.seams[0].year, ...f.species.map(s => s.end ?? s.start)) };
+  };
   /**
    * Raderna i temakortet under namnet (#3465): vad som ingår, Börja vid första händelsen och växeln mellan temats linjer och alla linjer.
    * Texten och knappen följer f.linesOnly, och om lagret Resor och handelsvägar är av säger raden det i stället för att låta som att linjer syns.
@@ -24,41 +58,60 @@ export function entry(app) {
     const events = ui('theme.scope.events')[f.themeEvents.length === 1 ? 0 : 1].replace('{count}', f.themeEvents.length);
     const linesText = lines ? ui('theme.scope.lines')[lines === 1 ? 0 : 1].replace('{count}', lines) : '';
     const year = app.timeline.format(Math.round(f.from));
+    // Lagren som temat slog på när det började (#3646) står i samma rad, så att en tom glob aldrig är en gåta
+    const turnedOn = f.layersOn?.length ? `. ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
     return {
-      text: `${events}${linesText}`,
-      start: { text: ui('theme.scope.start', { year }) },
+      text: `${events}${linesText}${turnedOn}`,
+      start: { text: ui('theme.book.openFirst', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
-        note: ui(layerOff ? 'theme.lines.off' : f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
+        note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
     };
   }
+  /** Raden i Innehåll som hör till året: den som visas, annars den senaste som har börjat (#3651); före första raden ingen. */
+  function currentEvent(f) {
+    const shown = f.themeEvents.find(e => e.id === app.state.selectedId);
+    if (shown) return shown;
+    const year = app.timeline.year;
+    return [...f.themeEvents].reverse().find(e => e.start <= year) ?? null;
+  }
+  // Bokens kapitel är befintliga händelser. Ingen separat karta, data eller uppspelningsmodell (#3652).
+  if (panel) panel.themeChapterFor = e => { // panel saknas i prov som bara bygger fokustypens post (tests/domains.test.mjs)
+    const f = app.state.focus;
+    if (f?.type !== 'theme') return null;
+    const index = f.themeEvents.findIndex(row => row.id === e.id);
+    return index < 0 ? null : { n: index + 1, total: f.themeEvents.length, contents: () => showCard(f, true) };
+  };
+  function openChapter(f, id) {
+    const e = f.themeEvents.find(row => row.id === id);
+    if (!e || app.state.focus !== f) return;
+    app.timeline.pause?.();
+    app.timeline.year = Math.round(e.start);
+    app.select(e.id, false);
+    $('detail').querySelector('h3')?.focus({ preventScroll: true });
+  }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
-  function showCard(f) {
+  function showCard(f, contents = true) {
+    if (f.species) {
+      app.store.setSelected(null);
+      panel.showSelection({ label: ui('theme.label'), name: f.theme.name, icon: f.theme.icon, intro: f.theme.intro, notes: [ui('theme.species.note')],
+        summary: '', events: [], sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
+        species: { rows: speciesRows(f), axis: speciesAxis(f), reference: f.speciesReference ?? null, onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
+      app.surfaces.closeAll({ narrow: app.narrow.matches });
+      $('app').classList.add('has-detail');
+      return;
+    }
+    const currentId = currentEvent(f)?.id ?? null;
     app.store.setSelected(null);
-    panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
-      summary: ui('theme.events', { count: f.themeEvents.length }), events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
-      scope: { ...scopeOf(f), onStart: () => startAtFirst(f), onToggleLines: () => toggleLines(f) } });
+    panel.showSelection({ label: ui('theme.label'), name: f.theme.name, icon: f.theme.icon, intro: f.theme.intro, notes: [ui('theme.filters')],
+      summary: ui('theme.contents', { count: f.themeEvents.length }), currentId, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
+      scope: { ...scopeOf(f), onStart: () => openChapter(f, f.themeEvents[0].id), onToggleLines: () => toggleLines(f),
+        book: { page: contents ? 'contents' : 'cover', onSwitch: () => showCard(f, !contents), onEvent: id => openChapter(f, id) } } });
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
   }
   /** Raderna om linjerna i det öppna kortet ritas om (växeln eller lagret har ändrats) utan att kortet ritas om. */
   function syncScope(f) {
     if (app.state.focus === f) panel.setSelectionScope(scopeOf(f));
-  }
-  /**
-   * Börja vid första händelsen (#3465): tiden går till temats första år (timeline klämmer det mot fokusspannet) och globen vänder sig dit.
-   * Flyttas året visas raden "Vi hoppade från … till … · Tillbaka till …" (jump-back, #997, #3467), som när temat börjar.
-   */
-  function startAtFirst(f) {
-    const go = () => {
-      app.timeline.pause?.();
-      app.playback.startAt(Math.round(f.from));
-      app.timeline.year = Math.round(f.from);
-      const first = f.themeEvents.find(hasPoint);
-      if (first) { app.globe.flyTo(first._lat, first._lon); app.flatMap.reveal?.(first._lat, first._lon); }
-      app.refresh();
-    };
-    if (!app.jumpBack || Math.abs(app.timeline.year - Math.round(f.from)) < 0.5) { go(); return; }
-    app.jumpBack.run(go, $('detail').querySelector('[data-scope-start]') ?? undefined, { fromTo: true });
   }
   /**
    * Växeln Visa temats linjer / Visa alla linjer (#3465). Visa temats linjer slår också på lagret Resor och handelsvägar om det är av,
@@ -86,6 +139,7 @@ export function entry(app) {
     empty: { year: 'theme.emptyYear', next: 'theme.emptyYearNext' },
     async load(id) {
       const theme = (await loadThemes()).find(x => x.id === id);
+      if (theme?.species) return loadSpeciesTheme(theme);
       const evs = theme ? visible(theme) : [];
       // Saknas alla händelser börjar inget tema
       if (!evs.length) return { unavailable: 'theme.unavailable' };
@@ -101,23 +155,43 @@ export function entry(app) {
     startsAtFirst: true,
     // Temats vy slås på före urvalet. Lagren, vyns urval och kameran blir som innan när temat slutar (#3467, MODE_RULES.fokus.restoreFor
     // i js/state.js; ersätter "lagren står kvar efteråt" från #398)
-    prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
+    // Temat slår också på lagren det behöver (#3646): Händelser alltid, Resor och handelsvägar om temat har linjer. Ur en adress gäller
+    // lagren adressen bär. Namnen på lagren som slogs på sparas i f.layersOn, och kortet säger det.
+    prepare: (f, { fromAddress = false } = {}) => {
+      if (f.theme.view) layers.applyView(f.theme.view);
+      f.layersOn = [];
+      if (fromAddress) return;
+      for (const [name, needed] of [['events', true], ['routes', f.routeIds?.size > 0]]) {
+        if (!needed || app.state.layers[name]) continue;
+        app.layers.set(name, true);
+        app.layers.onChange(name, true);
+        f.layersOn.push(ui(`layer.${name}`));
+      }
+    },
     start(f) {
       watchLayers();
       showCard(f);
+      if (f.species) return; // ingen jakt att varna för: temat har inga händelser
       // En jakt pågår samtidigt med temat (#893). Temat begränsar vad som syns, så säg det när uppdraget inte går att klara
       warnHuntImpossible(app.hunt, f.themeEvents, 'theme.huntImpossible');
     },
     facts: { has: () => true, show: showCard },
-    async menuLoad() { if (!list) { list = await loadThemes(); keywords = themeKeywords(list); } },
+    async menuLoad() { if (!list) { [list, allSpecies] = await Promise.all([loadThemes(), loadSpecies()]); keywords = themeKeywords(list); } },
     // Ett tema visas med antal synliga händelser och spann ("12 händelser · 2200 f.Kr.–1989", #398).
     // Teman är en egen ingång högst upp under Alla (#1113), men fortfarande en del av Sök och följ.
     // Sökningen hittar teman på namnet och på nyckelord ur temats egen inledning (#3462); frågan "tema" visar hela gruppen (byTabName).
-    menu: () => [{ title: 'Teman', note: `${ui('focus.note.themes')} ${ui('theme.jumpNote')}`, loading: !list, byTabName: true, items: !list ? [] : list.map(th => {
+    menu: () => [{ title: 'Teman', note: `${ui('focus.note.themes')} ${ui('theme.jumpNote')}`, loading: !list, byTabName: true, items: !list ? [] : [...list].sort((a, b) => !!b.species - !!a.species).map(th => {
+      if (th.species) { // artstemat står först (#3722) och räknar arter, inte händelser
+        const rows = th.species.map(id => allSpecies.find(s => s.id === id)).filter(Boolean);
+        if (!rows.length) return null;
+        const first = Math.min(...rows.map(s => s.start)), last = Math.max(...rows.map(s => s.end ?? s.start));
+        return { key: `theme:${th.id}`, label: t(th.name), icon: th.icon, terms: langs(th.name), keywords: keywords.get(th.id),
+          sub: `${ui('focus.speciesCount', { count: rows.length })} · ${formatYearSpan(first, last)}`, from: clampYear(first, { from: MIN_YEAR, to: MAX_YEAR }), to: last };
+      }
       const evs = visible(th);
       if (!evs.length) return null;
       const to = Math.max(...evs.map(e => e.end));
-      return { key: `theme:${th.id}`, label: t(th.name), terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
+      return { key: `theme:${th.id}`, label: t(th.name), icon: th.icon, terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
     }).filter(Boolean) }],
   };
 }

@@ -1,0 +1,1764 @@
+{
+ "enhet": "dator1366",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 14,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 123,
+ "sista_mått": {
+  "vyn": "1366×768",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 248,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "div.controls \"Pauser: Spela klart ▶ −100 −10 −1 +1 +10\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "tacks_av": "button.story-tour \"Följ fallet: Hur föll Songhairiket? (8 s\"",
+    "rutor": "328×24"
+   },
+   {
+    "knapp": "button.glabel \"Engaruka: bevattningsbygd i Östafrikas R\"",
+    "tacks_av": "dt \"När och var det uppstod\"",
+    "rutor": "286×24"
+   },
+   {
+    "knapp": "button.tspan \"Dorsetkulturen i Nordamerikas Arktis · 5\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"De senegambiska stencirklarna · 300 f.Kr\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1251×4"
+   },
+   {
+    "knapp": "button.tspan \"Ise-helgedomen byggs om vart tjugonde år\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Undervisning i Oxford · 1096–2026\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Osmanska riket · 1299–1922\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Tenochtitlan · 1325–1521\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "534×4"
+   },
+   {
+    "knapp": "button.tspan \"Mingdynastin · 1368–1644\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Machu Picchu byggs · 1450–1470\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "64×4"
+   },
+   {
+    "knapp": "button.tdot \"Columbus når Amerika · 1492\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Guru Nanak grundar sikhismen · 1469–1539\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "644×4"
+   },
+   {
+    "knapp": "button.tspan \"Stora Zimbabwe, en stad av sten · 1201–1\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Vasco da Gama når Indien sjövägen · 1498\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Rapa Nui och moai-statyerna · 1250–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Kopparhuvudena från Ife gjuts · 1300–149\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "331×4"
+   },
+   {
+    "knapp": "button.tdot \"Bartolomeu Dias seglar runt Afrikas syds\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Chan Chan, chimúfolkets huvudstad · 850–\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "64×4"
+   },
+   {
+    "knapp": "button.tspan \"Pachacuti gör Cusco till Inkariket · 143\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "74×4"
+   },
+   {
+    "knapp": "button.tspan \"Moriori bosätter sig på Chathamöarna · 1\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Oba Ewuare bygger upp kungariket Benin ·\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "92×4"
+   },
+   {
+    "knapp": "button.tspan \"Askia Muhammad tar makten i Songhairiket\"",
+    "tacks_av": "button.tspan \"Rafael målar Skolan i Aten · 1509–1511\"",
+    "rutor": "322×4"
+   },
+   {
+    "knapp": "button.tspan \"Vulkanön Rangitoto bildas · 1400–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Tuʻi Haʻatakalaua tar makten i Tonga · 1\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Polynesier bor på Henderson och Pitcairn\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Piʻilani enar Maui · 1475–1499\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "221×4"
+   },
+   {
+    "knapp": "button.tspan \"Roi Mata-hövdingarna i Vanuatu · 1001–17\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Hansan växer fram · 1159–1669\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Österbygden överges · 1400–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Uppsala universitet grundas · 1477\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Moundville blir ett regionalt hövdingadö\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"La Isabela: ett tidigt exempel på det co\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "9×4"
+   },
+   {
+    "knapp": "button.tspan \"Mutapariket växer fram · 1430–1760\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Köpenhamns universitet invigs · 1479\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tordesillasfördraget · 1494\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Helgedomen Pachacámac · 200–1533\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "644×4"
+   },
+   {
+    "knapp": "button.tspan \"Hansans kontor på Bryggen i Bergen · 135\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Saltgruvan i Wieliczka · 1201–1996\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Spišstäderna pantsätts till Polen · 1412\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Academia Istropolitana grundas · 1465\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Rongorongo på Påskön · 1450–1860\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Nederluleå kyrka invigs · 1492\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Gravstenarna i Radimlja · 1400–1599\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1251×4"
+   },
+   {
+    "knapp": "button.tspan \"Angra blir anlöpshamn · 1401–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Sockret präglar Madeira · 1401–1600\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Hövdingar bygger kullar för duvfångst i \"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Niutao slår tillbaka krigare från Tonga \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "331×4"
+   },
+   {
+    "knapp": "button.tdot \"Mustafa paschas moské byggs · 1492\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Elmina slott vid Guldkusten · 1482\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Barnens hälsa på Guam under lattetiden ·\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "534×4"
+   },
+   {
+    "knapp": "button.tspan \"Den medeltida fästningen i Soroca · 1401\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "736×4"
+   },
+   {
+    "knapp": "button.tdot \"Venedig tar över Cypern · 1489\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kölnerdomen byggs · 1248–1880\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Sufier i Jemen dricker kaffe · 1401–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"En meteorit faller vid Ensisheim · 1492\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kyrkan Nossa Senhora do Rosário byggs · \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Staden São Tomé vid Guineabukten · 1485\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Mutsamudu på Anjouan · 1482\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Keralaskolan i matematik och astronomi b\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1260×4"
+   },
+   {
+    "knapp": "button.tdot \"Mahmud Gawans madrasa i Bidar står klar \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kalyani-inskrifterna om buddhismens refo\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Sabuncuoğlu skriver kirurgiboken Cerrahi\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tsunamin 1498 sköljer bort hallen kring \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Swahilistaden Songo Mnara är bebodd · 13\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Gobarau-moskén byggs i Katsina · 1445–14\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "294×4"
+   },
+   {
+    "knapp": "button.tspan \"Engaruka: bevattningsbygd i Östafrikas R\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Askias grav byggs i Gao · 1491–1500\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "83×4"
+   },
+   {
+    "knapp": "button.tspan \"Rabinal Achí, ett mayadrama med dans · 1\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1251×4"
+   },
+   {
+    "knapp": "button.tdot \"Cetinje-oktoih, första kyrilliska boken \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Guldengroschen, det stora silvermyntet, \"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Blomsterkrigen börjar · 1454–1519\"",
+    "tacks_av": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "rutor": "515×4"
+   },
+   {
+    "knapp": "button.tspan \"Handelsplatsen Ing'ombe Ilede vid Zambez\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Beninbronserna gjuts för kungapalatset ·\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "1251×4"
+   },
+   {
+    "knapp": "button.tdot \"Jokkmokks vintermarknad börjar · 1605\"",
+    "tacks_av": "button.tdot \"Don Quijote, del I, utkommer · 1605\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Pizarro grundar Lima · 1535\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vicekungadömet Peru inrättas · 1542\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Oromofolkens stora vandringar · 1550–160\"",
+    "tacks_av": "button.tdot \"Slaget vid Nagashino · 1575\"",
+    "rutor": "460×4"
+   },
+   {
+    "knapp": "button.tspan \"Imjinkriget · 1592–1598\"",
+    "tacks_av": "button.tspan \"Brestunionen · 1595–1596\"",
+    "rutor": "55×4"
+   },
+   {
+    "knapp": "button.tdot \"Sjöslaget vid Noryang · 1598\"",
+    "tacks_av": "button.tdot \"Det äldsta säkra omnämnandet av cricket \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Första slaget vid Panipat · 1526\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Andra slaget vid Panipat · 1556\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Huarochirí-manuskriptet skrivs ner på qu\"",
+    "tacks_av": "button.tdot \"Oyoriket blir en stormakt · 1608–1835\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Etiopisk-adalska kriget · 1529–1543\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "129×4"
+   },
+   {
+    "knapp": "button.tdot \"Etiopien segrar vid Wayna Daga · 1543\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Spanska erövringen av Aztekriket · 1519–\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "18×4"
+   },
+   {
+    "knapp": "button.tdot \"Tenochtitlan faller · 1521\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Spanska erövringen av Inkariket · 1532–1\"",
+    "tacks_av": "button.tdot \"Badianus-manuskriptet skrivs om aztekern\"",
+    "rutor": "368×4"
+   },
+   {
+    "knapp": "button.tdot \"Atahualpa tillfångatas i Cajamarca · 153\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Gustav Vasa väljs till kung · 1523\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Striderna vid Komaki och Nagakute · 1584\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Ridaniya · 1517\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Tondibi · 1591\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Portugal erövrar Goa · 1510\"",
+    "tacks_av": "button.tspan \"Rafael målar Skolan i Aten · 1509–1511\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Engelsmännen grundar Jamestown · 1607\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Cocoliztli, den stora farsoten i Mexiko \"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "28×4"
+   },
+   {
+    "knapp": "button.tspan \"Cocoliztli slår till igen · 1576–1580\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "37×4"
+   },
+   {
+    "knapp": "button.tdot \"Nya lagarna ska skydda urfolken i Amerik\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tvångsarbetet mit'a börjar i silvergruvo\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Luthers 95 teser · 1517\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Den första seglingen jorden runt · 1519–\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Kopernikus: jorden kretsar kring solen ·\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Den transatlantiska slavhandeln · 1519–1\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "819×4"
+   },
+   {
+    "knapp": "button.tdot \"Magellans flotta når Guam · 1521\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Mendaña når Salomonöarna · 1568\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Queirós på Espiritu Santo · 1606\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Willem Janszoon och Duyfken når Australi\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Torres seglar genom Torressundet · 1606\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Funjsultanatet grundas i Sennar · 1504–1\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "957×4"
+   },
+   {
+    "knapp": "button.tspan \"Afonso I blir kung av Kongo · 1509–1543\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "313×4"
+   },
+   {
+    "knapp": "button.tspan \"Portugiserna bygger Fort Jesus i Mombasa\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Moskén i Agadez byggs · 1515\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Harar blir Adalsultanatets huvudstad · 1\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Reformationen: ärkebiskopsdömet i Lund u\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Francis Xavier kommer till Japan · 1549–\"",
+    "tacks_av": "button.tdot \"Popol Vuh tecknas ned · 1550\"",
+    "rutor": "18×4"
+   },
+   {
+    "knapp": "button.tspan \"Manilagaleonerna förbinder Asien och Ame\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "396×4"
+   },
+   {
+    "knapp": "button.tdot \"Färden till Västern ges ut · 1592\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Matteo Riccis världskarta trycks i Pekin\"",
+    "tacks_av": "button.tspan \"Tōkaidō, Edoperiodens viktigaste landsvä\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kabukiteatern börjar i Kyoto · 1603\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Adi Granth placeras i Gyllene templet · \"",
+    "tacks_av": "button.tdot \"Kepler följer den nya stjärnan från Prag\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Saavedra seglar från Mexiko över Stilla \"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Universitetet San Marcos grundas i Lima \"",
+    "tacks_av": "button.tdot \"Commedia dell’arte spelas i Rom · 1551\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Quilombon Palmares, ett samhälle av förr\"",
+    "tacks_av": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "rutor": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Samuel de Champlain grundar Québec · 160\"",
+    "tacks_av": "button.tdot \"Oyoriket blir en stormakt · 1608–1835\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"De lärdas storhetstid i Timbuktu · 1501–\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "856×4"
+   },
+   {
+    "knapp": "button.tdot \"Reformationen införs i Danmark · 1536\"",
+    "tacks_av": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ismail I blir shah och safaviderna tar m\"",
+    "tacks_av": "button.tdot \"Petrucci trycker den första flerstämmiga\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Jordbävningen i Shaanxi · 1556\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Michelangelo målar Sixtinska kapellets t\"",
+    "tacks_av": "button.tspan \"Rafael målar Skolan i Aten · 1509–1511\"",
+    "rutor": "37×4"
+   },
+   {
+    "knapp": "button.tdot \"Agricolas ABC-bok, den första boken på f\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Biskop Jón Arason avrättas · 1550\"",
+    "tacks_av": "button.tdot \"Popol Vuh tecknas ned · 1550\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Hertigdömet Kurland bildas · 1561\"",
+    "tacks_av": "button.tdot \"Biblioteket Tianyi Ge byggs i Ningbo · 1\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vilnius universitet grundas · 1579\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Bibeln på walesiska · 1588\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Trinity College grundas i Dublin · 1592\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Bretagne förenas med Frankrike · 1532\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Franska blir rättens språk · 1539\"",
+    "tacks_av": "button.tspan \"Tennisbanan vid Falkland Palace byggs · \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ediktet i Nantes ger hugenotterna rättig\"",
+    "tacks_av": "button.tdot \"Det äldsta säkra omnämnandet av cricket \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Antwerpens börs öppnar · 1531\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Hudiksvall grundas · 1582\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Utrechtunionen · 1579\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ostindiska kompaniet VOC grundas · 1602\"",
+    "tacks_av": "button.tspan \"Tōkaidō, Edoperiodens viktigaste landsvä\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Zwingli börjar predika i Zürich · 1519\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Calvin återvänder till Genève · 1541\"",
+    "tacks_av": "button.tdot \"Santiago grundas · 1541\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Lublinunionen: Polen och Litauen blir en\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Warszawakonfederationen lovar religionsf\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Mäster Pauls altare i Levoča · 1507–1517\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "92×4"
+   },
+   {
+    "knapp": "button.tspan \"Pressburg blir Ungerns huvudstad och krö\"",
+    "tacks_av": "button.tdot \"Tycho Brahe ser en ny stjärna vid Herrev\"",
+    "rutor": "662×4"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Mohács · 1526\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Osmanerna intar Buda · 1541\"",
+    "tacks_av": "button.tdot \"Santiago grundas · 1541\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Härnösand grundas · 1585\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "350×4"
+   },
+   {
+    "knapp": "button.tdot \"Riksdagen i Västerås · 1527\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Skogsfinnarna i Värmland · 1580–1650\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "258×4"
+   },
+   {
+    "knapp": "button.tdot \"Karlstad får stadsrättigheter · 1584\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Stenkyrkan i Backen byggs · 1501–1508\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "64×4"
+   },
+   {
+    "knapp": "button.tspan \"Örebro slott blir renässansslott · 1573–\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "322×4"
+   },
+   {
+    "knapp": "button.tspan \"Dackefejden · 1542–1543\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Det första boktryckeriet i Amerika · 153\"",
+    "tacks_av": "button.tspan \"Tennisbanan vid Falkland Palace byggs · \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Stångebro · 1598\"",
+    "tacks_av": "button.tdot \"Det äldsta säkra omnämnandet av cricket \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ronneby blodbad · 1564\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kristianopel anläggs · 1599–1600\"",
+    "tacks_av": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "rutor": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Huaynaputinas utbrott kyler norra halvkl\"",
+    "tacks_av": "button.tspan \"Tōkaidō, Edoperiodens viktigaste landsvä\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"En stenbro över Drina i Višegrad · 1571–\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "55×4"
+   },
+   {
+    "knapp": "button.tdot \"Florentinerkodexen om nahuas värld · 156\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kiplingcotes Derby, enligt traditionen E\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Tennisbanan vid Falkland Palace byggs · \"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "18×4"
+   },
+   {
+    "knapp": "button.tdot \"Oda Nobunagas stora sumoturnering · 1578\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Pesten når Kotor · 1572\"",
+    "tacks_av": "button.tdot \"Tycho Brahe ser en ny stjärna vid Herrev\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Paradesi-synagogan byggs i Kochi · 1568\"",
+    "tacks_av": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "tacks_av": "button.tdot \"Kepler följer den nya stjärnan från Prag\"",
+    "rutor": "74×4"
+   },
+   {
+    "knapp": "button.tdot \"Kyrkan i Curtea de Argeș blir färdig · 1\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Balboa når Stilla havets kust vid San Mi\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Johanniterna får Malta · 1530\"",
+    "tacks_av": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Columbus förutsäger en månförmörkelse på\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kaffe förbjuds i Mecka · 1511\"",
+    "tacks_av": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Codex Mendoza målas · 1541\"",
+    "tacks_av": "button.tdot \"Santiago grundas · 1541\"",
+    "rutor": "6×6"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.tspan \"Dorsetkulturen i Nordamerikas Arktis · 5\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"De senegambiska stencirklarna · 300 f.Kr\"",
+    "storlek": "1251×4"
+   },
+   {
+    "knapp": "button.tspan \"Ise-helgedomen byggs om vart tjugonde år\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Undervisning i Oxford · 1096–2026\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Osmanska riket · 1299–1922\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Tenochtitlan · 1325–1521\"",
+    "storlek": "534×4"
+   },
+   {
+    "knapp": "button.tspan \"Mingdynastin · 1368–1644\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Machu Picchu byggs · 1450–1470\"",
+    "storlek": "64×4"
+   },
+   {
+    "knapp": "button.tdot \"Columbus når Amerika · 1492\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Guru Nanak grundar sikhismen · 1469–1539\"",
+    "storlek": "644×4"
+   },
+   {
+    "knapp": "button.tspan \"Stora Zimbabwe, en stad av sten · 1201–1\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Vasco da Gama når Indien sjövägen · 1498\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Rapa Nui och moai-statyerna · 1250–1500\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Kopparhuvudena från Ife gjuts · 1300–149\"",
+    "storlek": "331×4"
+   },
+   {
+    "knapp": "button.tdot \"Bartolomeu Dias seglar runt Afrikas syds\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Chan Chan, chimúfolkets huvudstad · 850–\"",
+    "storlek": "64×4"
+   },
+   {
+    "knapp": "button.tspan \"Pachacuti gör Cusco till Inkariket · 143\"",
+    "storlek": "74×4"
+   },
+   {
+    "knapp": "button.tspan \"Moriori bosätter sig på Chathamöarna · 1\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Oba Ewuare bygger upp kungariket Benin ·\"",
+    "storlek": "92×4"
+   },
+   {
+    "knapp": "button.tspan \"Askia Muhammad tar makten i Songhairiket\"",
+    "storlek": "322×4"
+   },
+   {
+    "knapp": "button.tspan \"Vulkanön Rangitoto bildas · 1400–1500\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Tuʻi Haʻatakalaua tar makten i Tonga · 1\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Polynesier bor på Henderson och Pitcairn\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Piʻilani enar Maui · 1475–1499\"",
+    "storlek": "221×4"
+   },
+   {
+    "knapp": "button.tspan \"Roi Mata-hövdingarna i Vanuatu · 1001–17\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Hansan växer fram · 1159–1669\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Österbygden överges · 1400–1500\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"Uppsala universitet grundas · 1477\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Moundville blir ett regionalt hövdingadö\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"La Isabela: ett tidigt exempel på det co\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tspan \"Mutapariket växer fram · 1430–1760\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Köpenhamns universitet invigs · 1479\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tordesillasfördraget · 1494\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Helgedomen Pachacámac · 200–1533\"",
+    "storlek": "644×4"
+   },
+   {
+    "knapp": "button.tspan \"Hansans kontor på Bryggen i Bergen · 135\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Saltgruvan i Wieliczka · 1201–1996\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Spišstäderna pantsätts till Polen · 1412\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Academia Istropolitana grundas · 1465\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Rongorongo på Påskön · 1450–1860\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tdot \"Nederluleå kyrka invigs · 1492\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Gravstenarna i Radimlja · 1400–1599\"",
+    "storlek": "1251×4"
+   },
+   {
+    "knapp": "button.tspan \"Angra blir anlöpshamn · 1401–1500\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tspan \"Sockret präglar Madeira · 1401–1600\"",
+    "storlek": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Hövdingar bygger kullar för duvfångst i \"",
+    "storlek": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Niutao slår tillbaka krigare från Tonga \"",
+    "storlek": "331×4"
+   },
+   {
+    "knapp": "button.tdot \"Mustafa paschas moské byggs · 1492\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Elmina slott vid Guldkusten · 1482\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Barnens hälsa på Guam under lattetiden ·\"",
+    "storlek": "534×4"
+   },
+   {
+    "knapp": "button.tspan \"Den medeltida fästningen i Soroca · 1401\"",
+    "storlek": "736×4"
+   },
+   {
+    "knapp": "button.tdot \"Venedig tar över Cypern · 1489\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kölnerdomen byggs · 1248–1880\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Sufier i Jemen dricker kaffe · 1401–1500\"",
+    "storlek": "340×4"
+   },
+   {
+    "knapp": "button.tdot \"En meteorit faller vid Ensisheim · 1492\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kyrkan Nossa Senhora do Rosário byggs · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Staden São Tomé vid Guineabukten · 1485\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Mutsamudu på Anjouan · 1482\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Keralaskolan i matematik och astronomi b\"",
+    "storlek": "1260×4"
+   },
+   {
+    "knapp": "button.tdot \"Mahmud Gawans madrasa i Bidar står klar \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kalyani-inskrifterna om buddhismens refo\"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Sabuncuoğlu skriver kirurgiboken Cerrahi\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tsunamin 1498 sköljer bort hallen kring \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Swahilistaden Songo Mnara är bebodd · 13\"",
+    "storlek": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Gobarau-moskén byggs i Katsina · 1445–14\"",
+    "storlek": "294×4"
+   },
+   {
+    "knapp": "button.tspan \"Engaruka: bevattningsbygd i Östafrikas R\"",
+    "storlek": "1334×4"
+   },
+   {
+    "knapp": "button.tspan \"Askias grav byggs i Gao · 1491–1500\"",
+    "storlek": "83×4"
+   },
+   {
+    "knapp": "button.tspan \"Rabinal Achí, ett mayadrama med dans · 1\"",
+    "storlek": "1251×4"
+   },
+   {
+    "knapp": "button.tdot \"Cetinje-oktoih, första kyrilliska boken \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Guldengroschen, det stora silvermyntet, \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Blomsterkrigen börjar · 1454–1519\"",
+    "storlek": "515×4"
+   },
+   {
+    "knapp": "button.tspan \"Handelsplatsen Ing'ombe Ilede vid Zambez\"",
+    "storlek": "1260×4"
+   },
+   {
+    "knapp": "button.tspan \"Beninbronserna gjuts för kungapalatset ·\"",
+    "storlek": "1251×4"
+   },
+   {
+    "knapp": "button.tspan \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "storlek": "331×4"
+   },
+   {
+    "knapp": "button.tdot \"Jokkmokks vintermarknad börjar · 1605\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Pizarro grundar Lima · 1535\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vicekungadömet Peru inrättas · 1542\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Oromofolkens stora vandringar · 1550–160\"",
+    "storlek": "460×4"
+   },
+   {
+    "knapp": "button.tspan \"Imjinkriget · 1592–1598\"",
+    "storlek": "55×4"
+   },
+   {
+    "knapp": "button.tdot \"Sjöslaget vid Noryang · 1598\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Första slaget vid Panipat · 1526\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Andra slaget vid Panipat · 1556\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Huarochirí-manuskriptet skrivs ner på qu\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Etiopisk-adalska kriget · 1529–1543\"",
+    "storlek": "129×4"
+   },
+   {
+    "knapp": "button.tdot \"Etiopien segrar vid Wayna Daga · 1543\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Spanska erövringen av Aztekriket · 1519–\"",
+    "storlek": "18×4"
+   },
+   {
+    "knapp": "button.tdot \"Tenochtitlan faller · 1521\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Spanska erövringen av Inkariket · 1532–1\"",
+    "storlek": "368×4"
+   },
+   {
+    "knapp": "button.tdot \"Atahualpa tillfångatas i Cajamarca · 153\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Gustav Vasa väljs till kung · 1523\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Striderna vid Komaki och Nagakute · 1584\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Ridaniya · 1517\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Tondibi · 1591\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Portugal erövrar Goa · 1510\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Engelsmännen grundar Jamestown · 1607\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Cocoliztli, den stora farsoten i Mexiko \"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tspan \"Cocoliztli slår till igen · 1576–1580\"",
+    "storlek": "37×4"
+   },
+   {
+    "knapp": "button.tdot \"Nya lagarna ska skydda urfolken i Amerik\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tvångsarbetet mit'a börjar i silvergruvo\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Luthers 95 teser · 1517\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Den första seglingen jorden runt · 1519–\"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Kopernikus: jorden kretsar kring solen ·\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Den transatlantiska slavhandeln · 1519–1\"",
+    "storlek": "819×4"
+   },
+   {
+    "knapp": "button.tdot \"Magellans flotta når Guam · 1521\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Mendaña når Salomonöarna · 1568\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Queirós på Espiritu Santo · 1606\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Willem Janszoon och Duyfken når Australi\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Torres seglar genom Torressundet · 1606\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Funjsultanatet grundas i Sennar · 1504–1\"",
+    "storlek": "957×4"
+   },
+   {
+    "knapp": "button.tspan \"Afonso I blir kung av Kongo · 1509–1543\"",
+    "storlek": "313×4"
+   },
+   {
+    "knapp": "button.tspan \"Portugiserna bygger Fort Jesus i Mombasa\"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Moskén i Agadez byggs · 1515\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Harar blir Adalsultanatets huvudstad · 1\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Reformationen: ärkebiskopsdömet i Lund u\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Francis Xavier kommer till Japan · 1549–\"",
+    "storlek": "18×4"
+   },
+   {
+    "knapp": "button.tspan \"Manilagaleonerna förbinder Asien och Ame\"",
+    "storlek": "396×4"
+   },
+   {
+    "knapp": "button.tdot \"Färden till Västern ges ut · 1592\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Matteo Riccis världskarta trycks i Pekin\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kabukiteatern börjar i Kyoto · 1603\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Adi Granth placeras i Gyllene templet · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Saavedra seglar från Mexiko över Stilla \"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Universitetet San Marcos grundas i Lima \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Quilombon Palmares, ett samhälle av förr\"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Samuel de Champlain grundar Québec · 160\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Oyoriket blir en stormakt · 1608–1835\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"De lärdas storhetstid i Timbuktu · 1501–\"",
+    "storlek": "856×4"
+   },
+   {
+    "knapp": "button.tdot \"Reformationen införs i Danmark · 1536\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ismail I blir shah och safaviderna tar m\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Jordbävningen i Shaanxi · 1556\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Michelangelo målar Sixtinska kapellets t\"",
+    "storlek": "37×4"
+   },
+   {
+    "knapp": "button.tdot \"Agricolas ABC-bok, den första boken på f\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Biskop Jón Arason avrättas · 1550\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Hertigdömet Kurland bildas · 1561\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vilnius universitet grundas · 1579\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Bibeln på walesiska · 1588\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Trinity College grundas i Dublin · 1592\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Bretagne förenas med Frankrike · 1532\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Franska blir rättens språk · 1539\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ediktet i Nantes ger hugenotterna rättig\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Antwerpens börs öppnar · 1531\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Hudiksvall grundas · 1582\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Utrechtunionen · 1579\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ostindiska kompaniet VOC grundas · 1602\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Zwingli börjar predika i Zürich · 1519\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Calvin återvänder till Genève · 1541\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Lublinunionen: Polen och Litauen blir en\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Warszawakonfederationen lovar religionsf\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Mäster Pauls altare i Levoča · 1507–1517\"",
+    "storlek": "92×4"
+   },
+   {
+    "knapp": "button.tspan \"Pressburg blir Ungerns huvudstad och krö\"",
+    "storlek": "662×4"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Mohács · 1526\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Osmanerna intar Buda · 1541\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Härnösand grundas · 1585\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Silvret i Sala · 1512–1550\"",
+    "storlek": "350×4"
+   },
+   {
+    "knapp": "button.tdot \"Riksdagen i Västerås · 1527\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Skogsfinnarna i Värmland · 1580–1650\"",
+    "storlek": "258×4"
+   },
+   {
+    "knapp": "button.tdot \"Karlstad får stadsrättigheter · 1584\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Stenkyrkan i Backen byggs · 1501–1508\"",
+    "storlek": "64×4"
+   },
+   {
+    "knapp": "button.tdot \"Gustav Vasa bygger Gripsholm · 1537\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Örebro slott blir renässansslott · 1573–\"",
+    "storlek": "322×4"
+   },
+   {
+    "knapp": "button.tspan \"Dackefejden · 1542–1543\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Det första boktryckeriet i Amerika · 153\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Stångebro · 1598\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ronneby blodbad · 1564\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kristianopel anläggs · 1599–1600\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Huaynaputinas utbrott kyler norra halvkl\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kallare tid vid Malawisjön · 1570–1820\"",
+    "storlek": "350×4"
+   },
+   {
+    "knapp": "button.tspan \"En stenbro över Drina i Višegrad · 1571–\"",
+    "storlek": "55×4"
+   },
+   {
+    "knapp": "button.tdot \"Florentinerkodexen om nahuas värld · 156\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kiplingcotes Derby, enligt traditionen E\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Tennisbanan vid Falkland Palace byggs · \"",
+    "storlek": "18×4"
+   },
+   {
+    "knapp": "button.tdot \"Virginia Tacci rider i Sienas palio · 15\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Det äldsta säkra omnämnandet av cricket \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Oda Nobunagas stora sumoturnering · 1578\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Pesten når Kotor · 1572\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Paradesi-synagogan byggs i Kochi · 1568\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Bencao gangmu trycks i Nanjing · 1596\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Fasil Ghebbi, kejsarstaden i Gondar · 16\"",
+    "storlek": "74×4"
+   },
+   {
+    "knapp": "button.tspan \"Megatorkan i Mexiko på 1500-talet · 1540\"",
+    "storlek": "359×4"
+   },
+   {
+    "knapp": "button.tdot \"Kyrkan i Curtea de Argeș blir färdig · 1\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Brestbibeln ges ut · 1563\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Slottet i Njasvizj · 1583\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Skolan i Ostroh grundas · 1576\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Wan Quan skriver om variolation · 1549\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Berget Monte Nuovo bildas på en vecka · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Balboa når Stilla havets kust vid San Mi\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Johanniterna får Malta · 1530\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Den stora belägringen av Malta · 1565\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Valletta grundas · 1566\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Osmanerna belägrar Famagusta och tar Cyp\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Biblioteket Tianyi Ge byggs i Ningbo · 1\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Columbus förutsäger en månförmörkelse på\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Tycho Brahe ser en ny stjärna vid Herrev\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Den stora kometen 1577 iakttas i Konstan\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Potatis skeppas från Gran Canaria till A\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kaffe förbjuds i Mecka · 1511\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kepler följer den nya stjärnan från Prag\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Tōkaidō, Edoperiodens viktigaste landsvä\"",
+    "storlek": "28×4"
+   },
+   {
+    "knapp": "button.tdot \"Commedia dell’arte spelas i Rom · 1551\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Hospital San Nicolás de Bari i Santo Dom\"",
+    "storlek": "175×4"
+   },
+   {
+    "knapp": "button.tdot \"Badianus-manuskriptet skrivs om aztekern\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Patioprocessen: silver utvinns med kvick\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Popol Vuh tecknas ned · 1550\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Don Quijote, del I, utkommer · 1605\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Petrucci trycker den första flerstämmiga\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Brestunionen · 1595–1596\"",
+    "storlek": "9×4"
+   },
+   {
+    "knapp": "button.tdot \"Slaget vid Nagashino · 1575\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Codex Mendoza målas · 1541\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Rafael målar Skolan i Aten · 1509–1511\"",
+    "storlek": "18×4"
+   },
+   {
+    "knapp": "button.tspan \"Shah Tahmasps Shahnameh illustreras i Ta\"",
+    "storlek": "138×4"
+   },
+   {
+    "knapp": "button.tdot \"Santiago grundas · 1541\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Fǝre Ṣǝyons triptyk med Maria och Jesusb\"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 7869
+   },
+   {
+    "a": "button.glabel \"Engaruka: bevattningsbygd i Östafrikas R\"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 6861
+   },
+   {
+    "a": "button.glabel \"Gobarau-moskén byggs i Katsina, cirka 14\"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 1587
+   }
+  ],
+  "fri_glob_procent": 48
+ }
+}

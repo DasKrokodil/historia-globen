@@ -19,7 +19,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const PORT = Number(process.argv[2] || 8000);
 const BASE = `http://localhost:${PORT}/`;
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'; // sidan hämtar three.js från egen domän sedan #4239, så THREE_LOCAL behövs inte
 const THREE_LOCAL = process.env.THREE_LOCAL;
 const SEK = Number(process.env.SEK || 8);
 const LAGEN = (process.env.LAGEN || 'utan|snurr|0|1000|5000').split('|');
@@ -50,7 +50,7 @@ async function measure(browser, profile, view, mode) {
     await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
     await page.route(u => /fonts\.(googleapis|gstatic)\.com/.test(u.href), r => r.abort());
   }
-  if (!utanFlode(mode)) await page.route(u => u.pathname.endsWith('/tests/fixtures/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(provMed(Number(mode))) }));
+  if (!utanFlode(mode)) await page.route(u => u.pathname.endsWith('/data/prov/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(provMed(Number(mode))) }));
   if (profile.cpu > 1) {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: profile.cpu });

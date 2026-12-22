@@ -340,7 +340,7 @@ test('brickan väjer för zoomknapparna och kortet, i sidled eller nedåt', () =
 test('raderna i platsens kort är knappar med data-theme-event, som regionvyn läser (panel.js och region.js hör ihop)', () => {
   const panel = readFileSync(new URL('../js/ui/panel.js', import.meta.url), 'utf8');
   const region = readFileSync(new URL('../js/controllers/region.js', import.meta.url), 'utf8');
-  assert.match(panel, /<button type="button" class="theme-event" data-theme-event="\$\{esc\(e\.id\)\}">/, 'raderna i showSelection');
+  assert.match(panel, /<button type="button" class="theme-event" data-theme-event="\$\{esc\(e\.id\)\}"[^>]*>/, 'raderna i showSelection (aria-current för aktuell rad, #3651)');
   assert.match(region, /querySelectorAll\('\[data-theme-event\]'\)/, 'regionvyn läser raderna med samma attribut');
   assert.match(region, /dataset\.themeEvent/);
 });

@@ -16,3 +16,4 @@ Beslut 2026-11-23 ([docs/beslut/2026-11-23-farre-granskningar-sparar-tokens.md](
 | [orkestern.md](orkestern.md) | Orkesterns projektpolicy i full text | .orchestra/project.md |
 | [riken-bygge.md](riken-bygge.md) | Vad en hel körning av `tools/riken.py` ändrar i befintliga rikesfiler och varför, och hur nya grupper byggs med `--bara` (#2903) | Ny 2026-12-05, inte flyttad |
 | [ersatta-granskningsregler.md](ersatta-granskningsregler.md) | Gammal ordalydelse av granskningsregler som ersattes 2026-11-23 (gäller inte) | alla tre |
+| [natt-korning.md](natt-korning.md) | Nattkörningen 18–28 december 2026: tillstånd, regler för självgående sammanslagning och de tretton spåren (#3805) | Ny 2026-12-15, tillfällig |

@@ -17,7 +17,8 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
-import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX } from '../capital-point.js';
+import { groupsToPrefetch } from '../area-prefetch.js';
+import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX, STATE_MIN_PX_TOUCH } from '../capital-point.js';
 
 /**
  * Lagrets post i registret (#338): på som standard. I fokusläget syns riket man följer även om lagret är av, bara
@@ -55,11 +56,14 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
   // bildruta: vid ett långt hopp (till exempel till andra världskriget) kommer över hundra filer nästan samtidigt,
   // och en hel omritning per fil låste sidan i över 20 sekunder utan grafikkort (#692).
   const loads = new Set();
-  const ensure = year => {
+  // Förhämtningens marginal (#4246): runt året hämtas bara rikesgrupper vars tid ligger inom PREFETCH_PAD år (js/area-prefetch.js), så att ett hopp (en
+  // lektion, ett tema, en sökträff) inte hämtar hundratals filer på en gång (Andra världskriget: 274 filer med ±100 år, 156 med ±25).
+  // Under uppspelning är marginalen längre, PLAY_PAD (högsta hastighet 100 år/s), så att filerna hinner komma före året: de hämtas
+  // då steg för steg med tiden, bara de som året närmar sig.
+  const ensure = (year, playing = false) => {
     if (!layer.enabled) return;
-    const pad = 100;
-    for (const g of data.empireGroups) {
-      if (loads.has(g.id) || year < g.from - pad || year > g.to + pad) continue;
+    for (const g of groupsToPrefetch(data.empireGroups, year, playing)) {
+      if (loads.has(g.id)) continue;
       loads.add(g.id);
       loadEmpire(g).then(ps => { layer.add(ps); refreshSoon(); }).catch(err => { console.error(err); loads.delete(g.id); });
     }
@@ -84,7 +88,7 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       layer.showNames = s.labels.empireNames;
       layer.modernFlags = s.labels.modernFlags ?? true;
       layer.factsGroup = s.factsGroup ?? null; // rikets faktaruta är öppen (#3076): dess huvudstad visas
-      ensure(s.areaYear); // i ett tidsintervall slutåret (#756)
+      ensure(s.areaYear, s.playing); // i ett tidsintervall slutåret (#756)
       if (s.areaView) layer.setView(s.areaView); // den andra tiden i jämförelsen (#3484): zoomnivån nu, utan huvudtidens händelser; huvudtiden sätter sin vy i render.js efter sin update
       const out = views.update(layer, s.view, { year: s.areaYear, playing: s.playing });
       // layer.transition och layer.active är nu vyns egna tills nästa update: den andra tiden ritas direkt efter sin update (render.js)
@@ -351,8 +355,12 @@ export class AreasLayer {
     }
     // Staternas namn (#2930) som de små staternas: till höger om romben, annars till vänster, från zoomnivån Världsdel och när
     // det finns plats (alltid i Fokus). Utzoomat syns bara romben
+    // På globen ligger 3D-romben (24–36 px) över lagerbildens, så namnet står minst en halv markör plus lite luft från mitten (#2982:
+    // "Jolof" hamnade under markören). I Platt karta finns ingen 3D-markör
+    const markGap = v.minMedalPx ? (STATE_MIN_PX_TOUCH / 2 + 4) / unit : 0;
     for (const st of states) {
-      const w = mw(t(st.g.name), font), g = st.r * 1.6 / kx;
+      st.gap = Math.max(st.r * 1.6, markGap);
+      const w = mw(t(st.g.name), font), g = st.gap / kx;
       const right = { x0: st.x + g, x1: st.x + g + w, y0: st.y - size * 0.55, y1: st.y + size * 0.55 };
       const left = { x0: st.x - g - w, x1: st.x - g, y0: right.y0, y1: right.y1 };
       const nb = [right, left].filter(b => b.x0 >= 0 && b.x1 <= 2048).find(b => keep || (v.level >= 1 && free(b)));
@@ -638,7 +646,7 @@ export class AreasLayer {
       if (!st.named) continue;
       ctx.globalAlpha = this.labelAlpha * alpha;
       ctx.textAlign = st.left ? 'right' : 'left';
-      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.r * 1.6 * ky / k, st.y);
+      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.gap * ky / k, st.y);
       ctx.textAlign = 'center';
     }
     ctx.restore();

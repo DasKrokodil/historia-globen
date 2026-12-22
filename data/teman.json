@@ -3,6 +3,7 @@
   "themes": [
     {
       "id": "teknik",
+      "icon": "press",
       "name": {
         "sv": "Teknik och medicin",
         "en": "Technology and medicine",
@@ -56,6 +57,7 @@
     },
     {
       "id": "sprak-skrift",
+      "icon": "scroll",
       "name": {
         "sv": "Språk och skrift",
         "en": "Language and writing",
@@ -68,7 +70,7 @@
         "en": "A selection, not a complete list, of events about writing and language: how writing arose in different places, how alphabets and scripts spread, how ancient scripts were read again and how printing came, and how languages have been banned, threatened and given new life. Follow them in time order and see where they happened. Some dates are uncertain.",
         "de": "Eine Auswahl (keine vollständige Liste) von Ereignissen rund um Schrift und Sprache: wie Schrift an verschiedenen Orten entstand, wie sich Alphabete und Schriften verbreiteten, wie alte Schriften wieder gelesen wurden und wie der Druck aufkam, und wie Sprachen verboten, bedroht und wiederbelebt wurden. Verfolgen Sie sie zeitlich und sehen Sie, wo sie stattfanden. Einige Jahreszahlen sind unsicher.",
         "es": "Una selección, no una lista exhaustiva, de acontecimientos sobre la escritura y las lenguas: cómo surgió la escritura en distintos lugares, cómo se difundieron alfabetos y escrituras, cómo se volvieron a leer escrituras antiguas y cómo llegó la imprenta, y cómo se han prohibido, amenazado y revivido lenguas. Siga el orden cronológico y vea dónde ocurrieron. Algunas fechas son inciertas.",
-        "fr": "Une sélection, non une liste exhaustive, d’événements sur l’écriture et les langues : comment l’écriture est née en différents endroits, comment alphabets et écritures se sont diffusés, comment d’anciennes écritures ont été relues et comment l’imprimerie est venue, et comment des langues ont été interdites, menacées et ranimées. Suivez-les dans l’ordre chronologique et voyez où ils ont eu lieu. Certaines dates sont incertaines."
+        "fr": "Une sélection, non une liste exhaustive, d’événements sur l’écriture et les langues : comment l’écriture est née en différents endroits, comment alphabets et écritures se sont diffusés, comment d’anciennes écritures ont pu être lues à nouveau et comment l’imprimerie est apparue, et comment des langues ont été interdites, menacées et ranimées. Suivez-les dans l’ordre chronologique et voyez où ils ont eu lieu. Certaines dates sont incertaines."
       },
       "events": [
         "hieroglyferna-i-egypten",
@@ -114,6 +116,7 @@
     },
     {
       "id": "forintelsen",
+      "contentWarning": "forintelsen",
       "name": {
         "sv": "Förintelsen (Shoah)",
         "en": "The Holocaust (Shoah)",
@@ -122,11 +125,11 @@
         "fr": "La Shoah"
       },
       "intro": {
-        "sv": "Händelser från 1933 till 1963 som visar nazistregimens förföljelse och mord på Europas judar som ett förlopp: från boykotten och lagarna via gettona, mordplatserna och dödsmarscherna till befrielsen, räddarna och rättegångarna. Aktion T4 ingår som föregångare. Urvalet är inte heltäckande; andra grupper förföljdes också. Siffror och osäkerhet står i varje händelse.",
-        "en": "Events from 1933 to 1963 that show the Nazi regime’s persecution and murder of Europe’s Jews as a process: from the boycott and the laws through the ghettos, the killing sites and the death marches to the liberation, the rescuers and the trials. Aktion T4 is included as a precursor. The selection is not comprehensive; other groups were persecuted too. Figures and uncertainty are given in each event.",
-        "de": "Ereignisse von 1933 bis 1963, die Verfolgung und Ermordung der Juden Europas durch das NS-Regime als Prozess zeigen: vom Boykott und den Gesetzen über Ghettos, Mordstätten und Todesmärsche bis zu Befreiung, Rettern und Prozessen. Die Aktion T4 ist als Vorläufer enthalten. Die Auswahl ist nicht vollständig; auch andere Gruppen wurden verfolgt. Zahlen und Unsicherheiten stehen bei jedem Ereignis.",
-        "es": "Acontecimientos de 1933 a 1963 que muestran como proceso la persecución y el asesinato de los judíos de Europa por el régimen nazi: del boicot y las leyes a los guetos, los lugares de exterminio y las marchas de la muerte, hasta la liberación, los rescatadores y los juicios. La Aktion T4 se incluye como precursora. Selección no exhaustiva; también se persiguió a otros grupos. Cifras e incertidumbre en cada acontecimiento.",
-        "fr": "Des événements de 1933 à 1963 qui montrent comme un processus la persécution et le meurtre des Juifs d’Europe par le régime nazi : du boycott et des lois aux ghettos, aux lieux de massacre et aux marches de la mort, jusqu’à la libération, les sauveteurs et les procès. L’Aktion T4 est incluse comme précurseur. Sélection non exhaustive ; d’autres groupes furent aussi persécutés. Chiffres et incertitudes dans chaque événement."
+        "sv": "Händelser från 1933 till 1965 som visar nazistregimens förföljelse och mord på Europas judar som ett förlopp: från boykotten och lagarna via gettona, mordplatserna och dödsmarscherna till befrielsen, räddarna och rättegångarna. Aktion T4 ingår som föregångare. Urvalet är inte heltäckande; andra grupper förföljdes också. Siffror och osäkerhet står i varje händelse.",
+        "en": "Events from 1933 to 1965 that show the Nazi regime’s persecution and murder of Europe’s Jews as a process: from the boycott and the laws through the ghettos, the killing sites and the death marches to the liberation, the rescuers and the trials. Aktion T4 is included as a precursor. The selection is not comprehensive; other groups were persecuted too. Figures and uncertainty are given in each event.",
+        "de": "Ereignisse von 1933 bis 1965, die Verfolgung und Ermordung der Juden Europas durch das NS-Regime als Prozess zeigen: vom Boykott und den Gesetzen über Ghettos, Mordstätten und Todesmärsche bis zu Befreiung, Rettern und Prozessen. Die Aktion T4 ist als Vorläufer enthalten. Die Auswahl ist nicht vollständig; auch andere Gruppen wurden verfolgt. Zahlen und Unsicherheiten stehen bei jedem Ereignis.",
+        "es": "Acontecimientos de 1933 a 1965 que muestran como proceso la persecución y el asesinato de los judíos de Europa por el régimen nazi: del boicot y las leyes a los guetos, los lugares de exterminio y las marchas de la muerte, hasta la liberación, los rescatadores y los juicios. La Aktion T4 se incluye como precursora. Selección no exhaustiva; también se persiguió a otros grupos. Cifras e incertidumbre en cada acontecimiento.",
+        "fr": "Des événements de 1933 à 1965 qui montrent comme un processus la persécution et le meurtre des Juifs d’Europe par le régime nazi : du boycott et des lois aux ghettos, aux lieux de massacre et aux marches de la mort, jusqu’à la libération, les sauveteurs et les procès. L’Aktion T4 est incluse comme précurseur. Sélection non exhaustive ; d’autres groupes furent aussi persécutés. Chiffres et incertitudes dans chaque événement."
       },
       "events": [
         "boykotten-av-judiska-affarer-1933",
@@ -178,11 +181,11 @@
         "fr": "Personnages"
       },
       "intro": {
-        "sv": "Ett urval av 115 personer ur världshistorien, från Tutankhamon till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
-        "en": "A selection of 115 people from world history, from Tutankhamun to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
-        "de": "Eine Auswahl von 115 Personen der Weltgeschichte, von Tutanchamun bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
-        "es": "Una selección de 115 personas de la historia universal, de Tutankamón a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
-        "fr": "Une sélection de 115 personnages de l’histoire mondiale, de Toutânkhamon à Michael Jackson. Chaque personne apparaît avec sa vie, de la naissance à la mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
+        "sv": "Ett urval av 135 personer ur världshistorien, från Tutankhamon till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
+        "en": "A selection of 135 people from world history, from Tutankhamun to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
+        "de": "Eine Auswahl von 135 Personen der Weltgeschichte, von Tutanchamun bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
+        "es": "Una selección de 135 personas de la historia universal, de Tutankamón a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
+        "fr": "Une sélection de 135 personnages de l’histoire mondiale, de Toutânkhamon à Michael Jackson. Chaque personne est représentée sur la durée de sa vie, de sa naissance à sa mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
       },
       "events": [
         "person-tutankhamon",
@@ -299,13 +302,127 @@
         "person-franciskus",
         "person-saddam-hussein",
         "person-kofi-annan",
-        "person-michael-jackson"
+        "person-michael-jackson",
+        "person-hatshepsut",
+        "person-sappho",
+        "person-hypatia",
+        "person-wu-zetian",
+        "person-hildegard-av-bingen",
+        "person-yaa-asantewaa",
+        "person-harriet-tubman",
+        "person-mary-wollstonecraft",
+        "person-wangari-maathai",
+        "person-liliuokalani",
+        "person-benazir-bhutto",
+        "person-amanirenas",
+        "person-himiko",
+        "person-zenobia",
+        "person-razia-sultan",
+        "person-njinga",
+        "person-malintzin",
+        "person-kaahumanu",
+        "person-salote-tupou-iii",
+        "person-anacaona"
+      ],
+      "sources": [],
+      "review": "source-checked"
+    },
+    {
+      "id": "kvinnor",
+      "name": {
+        "sv": "Kvinnors historia",
+        "en": "Women’s history",
+        "de": "Frauengeschichte",
+        "es": "Historia de las mujeres",
+        "fr": "Histoire des femmes"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av kvinnors historia bland globens händelser: drottningar och ledare, författare och konstnärer, forskare, rösträtt och rättigheter, idrott och rymdfärder. Fyrtio avlidna kvinnor ur temat Personer ingår. Urvalet har slagsida mot Europa och 1900-talet, och många kvinnor saknas.",
+        "en": "A hand-picked selection, not a complete list, of women’s history among the events on the globe: queens and leaders, writers and artists, scientists, the vote and rights, sport and spaceflight. Forty deceased women from the theme People are included. The selection leans towards Europe and the 20th century, and many women are missing.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) der Frauengeschichte unter den Ereignissen des Globus: Königinnen und Führungspersönlichkeiten, Schriftstellerinnen und Künstlerinnen, Wissenschaftlerinnen, Wahlrecht und Rechte, Sport und Raumfahrt. Vierzig verstorbene Frauen aus dem Thema Personen sind dabei. Die Auswahl neigt zu Europa und zum 20. Jahrhundert, und viele Frauen fehlen.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de la historia de las mujeres entre los acontecimientos del globo: reinas y dirigentes, escritoras y artistas, científicas, el voto y los derechos, el deporte y los vuelos espaciales. Incluye a cuarenta mujeres fallecidas del tema Personas. La selección se inclina hacia Europa y el siglo XX, y faltan muchas mujeres.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de l’histoire des femmes parmi les événements du globe : reines et dirigeantes, écrivaines et artistes, scientifiques, droit de vote et droits, sport et vols spatiaux. Quarante femmes décédées du thème Personnages y figurent. La sélection penche vers l’Europe et le XXe siècle, et beaucoup de femmes manquent."
+      },
+      "events": [
+        "person-elizabeth-ii",
+        "person-marie-curie",
+        "person-marilyn-monroe",
+        "person-indira-gandhi",
+        "person-kleopatra-vii",
+        "person-margaret-thatcher",
+        "person-jane-austen",
+        "person-frida-kahlo",
+        "person-moder-teresa",
+        "person-jeanne-darc",
+        "person-agatha-christie",
+        "person-rosa-luxemburg",
+        "person-elisabet-i-av-england",
+        "person-sarah-bernhardt",
+        "person-marlene-dietrich",
+        "person-aisha",
+        "person-cixi",
+        "person-murasaki-shikibu",
+        "person-nadine-gordimer",
+        "person-corazon-aquino",
+        "hatshepsuts-expedition-till-punt",
+        "idrottande-kvinnor-i-villa-romana-del-casale",
+        "sagan-om-genji",
+        "beginerna-i-flandern",
+        "musallakomplexet-i-herat",
+        "shin-sawbu-drottning-pegu-1454",
+        "virginia-tacci-rider-i-siena-1581",
+        "kabuki-borjar-1603",
+        "nzinga-drottning-av-ndongo",
+        "kvinnor-forbjuds-i-kabuki-1629",
+        "sor-juana-respuesta-1691",
+        "belagringen-av-jhansi",
+        "kvinnlig-rostratt-nya-zeeland",
+        "guldstolskriget-kumasi-1900",
+        "kvinnor-far-rostratt-1902",
+        "lantdagsreformen-i-finland-1906",
+        "kvinnlig-rostratt-norge-1913",
+        "rostratt-for-kvinnor-i-storbritannien-1918",
+        "kvinnors-rostratt-tillagg-19-1920",
+        "dick-kerr-ladies-goodison-park-1920",
+        "kvinnor-rostar-1921",
+        "kvinnor-rostar-1946",
+        "kvinnor-far-rosta-i-mexiko-1953",
+        "tereshkova-vostok-6",
+        "kvinnlig-rostratt-i-schweiz-1971",
+        "grona-baltet-maathai",
+        "forsta-jamstalldhetslagen-1980",
+        "vigdis-finnbogadottir-valjs-1980",
+        "nawal-el-moutawakel-guld-1984",
+        "forsta-damfotbolls-vm-1991",
+        "sirleaf-valjs-i-liberia",
+        "aflw-premiarmatch-melbourne-2017",
+        "person-hatshepsut",
+        "person-sappho",
+        "person-hypatia",
+        "person-wu-zetian",
+        "person-hildegard-av-bingen",
+        "person-yaa-asantewaa",
+        "person-harriet-tubman",
+        "person-mary-wollstonecraft",
+        "person-wangari-maathai",
+        "person-liliuokalani",
+        "person-benazir-bhutto",
+        "person-amanirenas",
+        "person-himiko",
+        "person-zenobia",
+        "person-razia-sultan",
+        "person-njinga",
+        "person-malintzin",
+        "person-kaahumanu",
+        "person-salote-tupou-iii",
+        "person-anacaona"
       ],
       "sources": [],
       "review": "source-checked"
     },
     {
       "id": "byggnadsverk",
+      "icon": "columns",
       "name": {
         "sv": "Byggnadsverk",
         "en": "Buildings and monuments",
@@ -346,6 +463,7 @@
     },
     {
       "id": "utbildning",
+      "icon": "book",
       "name": {
         "sv": "Utbildning",
         "en": "Education",
@@ -387,6 +505,7 @@
     },
     {
       "id": "himlen",
+      "icon": "armillary",
       "name": {
         "sv": "Himlen",
         "en": "The sky",
@@ -396,7 +515,7 @@
       },
       "intro": {
         "sv": "Ett handplockat urval, inte en heltäckande lista, av sådant som människor har sett på himlen: förmörkelser, kometer, nya stjärnor, venuspassager, en meteorstorm och nedslag, från den assyriska solförmörkelsen 763 f.Kr. till meteoren över Tjeljabinsk 2013. Följ dem i tidsordning och se vad som hände samtidigt på andra håll i världen. Punkten är där vittnet fanns, inte där fenomenet syntes bäst, och för flera händelser är den ungefärlig. Datum och förlopp bygger bland annat på NASA:s förmörkelsekataloger (Fred Espenak, NASA/GSFC), JPL och Chandra. Urvalet har få vittnen från Afrika och Oceanien, och Oceanien finns med först från 1769.",
-        "en": "A hand-picked selection, not a complete list, of things people have seen in the sky: eclipses, comets, new stars, transits of Venus, a meteor storm and impacts, from the Assyrian eclipse of 763 BC to the Chelyabinsk meteor in 2013. Follow them in time order and see what was happening at the same time elsewhere in the world. The point marks where the witness was, not where the phenomenon was best seen, and for several events it is approximate. Dates and details draw among other sources on NASA's eclipse catalogues (Fred Espenak, NASA/GSFC), JPL and Chandra. The selection has few witnesses from Africa and Oceania, and Oceania appears only from 1769.",
+        "en": "A hand-picked selection, not a complete list, of things people have seen in the sky: eclipses, comets, new stars, transits of Venus, a meteor storm and impacts, from the Assyrian eclipse of 763 BC to the Chelyabinsk meteor in 2013. Follow them in time order and see what was happening at the same time elsewhere in the world. The point marks where the witness was, not where the phenomenon was best seen, and for several events it is approximate. Dates and details draw among other sources on NASA’s eclipse catalogues (Fred Espenak, NASA/GSFC), JPL and Chandra. The selection has few witnesses from Africa and Oceania, and Oceania appears only from 1769.",
         "de": "Eine handverlesene Auswahl (keine vollständige Liste) dessen, was Menschen am Himmel gesehen haben: Finsternisse, Kometen, neue Sterne, Venustransits, ein Meteorsturm und Einschläge, von der assyrischen Sonnenfinsternis 763 v. Chr. bis zum Meteor von Tscheljabinsk 2013. Verfolgen Sie sie zeitlich und sehen Sie, was gleichzeitig anderswo auf der Welt geschah. Der Punkt zeigt, wo sich der Zeuge befand, nicht wo das Ereignis am besten zu sehen war, und bei mehreren Ereignissen ist er nur ungefähr. Daten und Abläufe stützen sich unter anderem auf die Finsterniskataloge der NASA (Fred Espenak, NASA/GSFC), das JPL und Chandra. Die Auswahl hat wenige Zeugen aus Afrika und Ozeanien, und Ozeanien ist erst ab 1769 vertreten.",
         "es": "Una selección escogida a mano, no una lista exhaustiva, de lo que la gente ha visto en el cielo: eclipses, cometas, estrellas nuevas, tránsitos de Venus, una tormenta de meteoros e impactos, desde el eclipse asirio del 763 a. C. hasta el meteoro de Cheliábinsk en 2013. Sígalos en orden cronológico y vea qué ocurría al mismo tiempo en otras partes del mundo. El punto marca dónde estaba el testigo, no dónde mejor se vio el fenómeno, y en varios casos es aproximado. Las fechas y los detalles se basan, entre otras fuentes, en los catálogos de eclipses de la NASA (Fred Espenak, NASA/GSFC), el JPL y Chandra. La selección tiene pocos testigos de África y Oceanía, y Oceanía solo aparece a partir de 1769.",
         "fr": "Une sélection choisie à la main, et non une liste exhaustive, de ce que les humains ont vu dans le ciel : éclipses, comètes, nouvelles étoiles, transits de Vénus, une pluie d’étoiles filantes et des impacts, de l’éclipse assyrienne de 763 av. J.-C. au météore de Tcheliabinsk en 2013. Suivez-les dans l’ordre chronologique et voyez ce qui se passait au même moment ailleurs dans le monde. Le point indique où se trouvait le témoin, et non où le phénomène était le mieux visible ; pour plusieurs événements, il est approximatif. Les dates et le déroulement s’appuient notamment sur les catalogues d’éclipses de la NASA (Fred Espenak, NASA/GSFC), le JPL et Chandra. La sélection compte peu de témoins d’Afrique et d’Océanie, et l’Océanie n’apparaît qu’à partir de 1769."
@@ -453,7 +572,7 @@
       },
       "intro": {
         "sv": "Ett handplockat urval, inte en heltäckande lista, av hur sju grödor tämjdes och spreds: ris, majs, potatis, kaffe, te, kakao och vin, från de första spåren för flera tusen år sedan till Tetteh Quarshies kakaoträd på Guldkusten 1879. Följ dem i tidsordning och se vad som hände samtidigt på andra håll i världen. Tämjningen var en lång process, och årtalen för de äldsta fynden är ungefärliga. Punkterna visar var fynden gjordes eller grödan kom fram. I lagret Linjer visas några steg i spridningen också som streckade linjer från där grödan kom ifrån; vägen den tog är inte utritad. Ingen öppnad källa daterar när kaffet tämjdes, så kaffet börjar i Jemen.",
-        "en": "A hand-picked selection, not a complete list, of how seven crops were domesticated and spread: rice, maize, potato, coffee, tea, cacao and wine, from the first traces several thousand years ago to Tetteh Quarshie's cacao trees on the Gold Coast in 1879. Follow them in time order and see what was happening at the same time elsewhere in the world. Domestication was a long process, and the dates of the oldest finds are approximate. The points show where finds were made or where a crop arrived. In the layer Lines, some steps in the spread are also shown as dashed lines from where the crop came; the route it took is not drawn. No source consulted dates the domestication of coffee, so coffee starts in Yemen.",
+        "en": "A hand-picked selection, not a complete list, of how seven crops were domesticated and spread: rice, maize, potato, coffee, tea, cacao and wine, from the first traces several thousand years ago to Tetteh Quarshie’s cacao trees on the Gold Coast in 1879. Follow them in time order and see what was happening at the same time elsewhere in the world. Domestication was a long process, and the dates of the oldest finds are approximate. The points show where finds were made or where a crop arrived. In the layer Lines, some steps in the spread are also shown as dashed lines from where the crop came; the route it took is not drawn. No source consulted dates the domestication of coffee, so coffee starts in Yemen.",
         "de": "Eine handverlesene Auswahl (keine vollständige Liste) dazu, wie sieben Nutzpflanzen domestiziert wurden und sich ausbreiteten: Reis, Mais, Kartoffel, Kaffee, Tee, Kakao und Wein, von den ersten Spuren vor mehreren Jahrtausenden bis zu Tetteh Quarshies Kakaobäumen an der Goldküste 1879. Verfolgen Sie sie zeitlich und sehen Sie, was gleichzeitig anderswo auf der Welt geschah. Die Domestizierung war ein langer Prozess, und die Daten der ältesten Funde sind ungefähr. Die Punkte zeigen, wo Funde gemacht wurden oder eine Pflanze ankam. In der Ebene Linien sind einige Schritte der Ausbreitung auch als gestrichelte Linien von der Herkunft der Pflanze gezeigt; der Weg, den sie nahm, ist nicht eingezeichnet. Keine geöffnete Quelle datiert die Domestizierung des Kaffees, daher beginnt der Kaffee im Jemen.",
         "es": "Una selección escogida a mano, no una lista exhaustiva, de cómo se domesticaron y difundieron siete cultivos: arroz, maíz, patata, café, té, cacao y vid, desde las primeras huellas hace varios milenios hasta los cacaos de Tetteh Quarshie en la Costa de Oro en 1879. Sígalos en orden cronológico y vea qué ocurría al mismo tiempo en otras partes del mundo. La domesticación fue un proceso largo, y las fechas de los hallazgos más antiguos son aproximadas. Los puntos marcan dónde se hicieron los hallazgos o adónde llegó un cultivo. En la capa Líneas, algunos pasos de la difusión se muestran también como líneas discontinuas desde el lugar de origen del cultivo; el camino que siguió no está dibujado. Ninguna fuente consultada fecha la domesticación del café, así que el café empieza en Yemen.",
         "fr": "Une sélection choisie à la main, et non une liste exhaustive, de la manière dont sept cultures ont été domestiquées et se sont répandues : riz, maïs, pomme de terre, café, thé, cacao et vigne, des premières traces il y a plusieurs millénaires aux cacaoyers de Tetteh Quarshie sur la Côte-de-l’Or en 1879. Suivez-les dans l’ordre chronologique et voyez ce qui se passait au même moment ailleurs dans le monde. La domestication fut un long processus, et les dates des plus anciennes découvertes sont approximatives. Les points indiquent où les découvertes ont été faites ou où une culture est arrivée. Dans le calque Lignes, certaines étapes de la diffusion apparaissent aussi en pointillés depuis le lieu d’où venait la culture ; le chemin suivi n’est pas tracé. Aucune source consultée ne date la domestication du café : le café commence donc au Yémen."
@@ -495,6 +614,7 @@
     },
     {
       "id": "transport-kommunikation",
+      "icon": "ship",
       "view": "resor",
       "name": {
         "sv": "Transport och kommunikation",
@@ -555,6 +675,7 @@
     },
     {
       "id": "miljo",
+      "icon": "mountain-city",
       "name": {
         "sv": "Miljöhistoria",
         "en": "Environmental history",
@@ -626,6 +747,107 @@
         "massblekning-stora-barriarrevet-2016",
         "black-summer-australien-2019",
         "forsta-kalenderaret-over-1-5-grader-2024"
+      ],
+      "sources": [],
+      "review": "source-checked"
+    },
+    {
+      "id": "manniskoarter",
+      "icon": "torches",
+      "name": {
+        "sv": "Människoarter",
+        "en": "Human species",
+        "de": "Menschenarten",
+        "es": "Especies humanas",
+        "fr": "Espèces humaines"
+      },
+      "intro": {
+        "sv": "Här finns de människoarter som globen har ett daterat fynd av. Välj en art för att se när och var fyndet gjordes. Tiden som visas är fyndets, inte artens: en art kan ha funnits både före och efter sina fynd, och fynden är få och svåra att datera. Kartan visar Människans spridning.",
+        "en": "These are the human species for which the globe has a dated find. Choose a species to see when and where the find was made. The time shown is that of the find, not of the species: a species may have existed both before and after its finds, and finds are few and hard to date. The map shows Human dispersal.",
+        "de": "Hier finden Sie die Menschenarten, von denen der Globus einen datierten Fund hat. Wählen Sie eine Art, um zu sehen, wann und wo der Fund gemacht wurde. Die angezeigte Zeit ist die des Funds, nicht die der Art: Eine Art kann vor und nach ihren Funden existiert haben, und Funde sind selten und schwer zu datieren. Die Karte zeigt die Ausbreitung des Menschen.",
+        "es": "Aquí están las especies humanas de las que el globo tiene un hallazgo fechado. Elija una especie para ver cuándo y dónde se hizo el hallazgo. El tiempo mostrado es el del hallazgo, no el de la especie: una especie puede haber existido antes y después de sus hallazgos, y los hallazgos son pocos y difíciles de fechar. El mapa muestra la dispersión humana.",
+        "fr": "Voici les espèces humaines dont le globe possède une découverte datée. Choisissez une espèce pour voir quand et où la découverte a été faite. Le temps indiqué est celui de la découverte, non celui de l’espèce : une espèce a pu exister avant et après ses découvertes, et les découvertes sont rares et difficiles à dater. La carte montre la dispersion humaine."
+      },
+      "events": [],
+      "species": [
+        "denisovaner",
+        "homo-erectus",
+        "homo-floresiensis",
+        "homo-luzonensis",
+        "homo-naledi",
+        "sapiens",
+        "neandertalare",
+        "arkaisk-manniska"
+      ],
+      "view": "spridning",
+      "sources": [
+        "curnoe-2025-gua-dagang",
+        "detroit-2019-homo-luzonensis",
+        "dirks-2017-dinaledi",
+        "elife-berger-2015",
+        "harvati-2022-homo-mlp",
+        "heydari-guran-2021-bawa-yawan",
+        "indriati-2011-solo-terrace",
+        "kaifu-2024-mata-menge",
+        "mijares-2010-callao",
+        "rizal-2020-ngandong",
+        "xia-2024-baishiya"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "krigare-och-vapen",
+      "name": {
+        "sv": "Krigare och vapen",
+        "en": "Warriors and weapons",
+        "de": "Krieger und Waffen",
+        "es": "Guerreros y armas",
+        "fr": "Guerriers et armes"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, om krigare och vapen från flera världsdelar: samurajer, romerska legionärer och aztekernas jaguarkrigare, men också Väringagardet, mamlukerna, janitsarerna, gurkhorna och Dahomeys amazoner, samt vapen som långbågen, grekisk eld och luntlåsgeväret. Urvalet täcker fyra världsdelar, men Oceanien saknas än så länge. Följ hur de uppstod, vad som gjorde dem kända och hur deras tid tog slut. Krig visas utan att glorifieras, och den som drabbades nämns. Många uppgifter är omstridda, och när källorna skiljer sig står det öppet.",
+        "en": "A hand-picked selection, not a complete list, about warriors and weapons from several continents: samurai, Roman legionaries and the Aztec jaguar warriors, but also the Varangian Guard, the Mamluks, the Janissaries, the Gurkhas and the Amazons of Dahomey, as well as weapons such as the longbow, Greek fire and the matchlock. The selection covers four continents, but Oceania is still missing. Follow how they arose, what made them famous and how their time came to an end. War is shown without glorifying it, and those who suffered are mentioned. Many details are disputed, and where sources differ it says so openly.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) zu Kriegern und Waffen aus mehreren Erdteilen: Samurai, römische Legionäre und die Jaguarkrieger der Azteken, aber auch die Warägergarde, die Mamluken, die Janitscharen, die Gurkhas und die Amazonen von Dahomey sowie Waffen wie der Langbogen, das Griechische Feuer und das Luntenschlossgewehr. Die Auswahl umfasst vier Erdteile, Ozeanien fehlt aber noch. Verfolgen Sie, wie sie entstanden, wodurch sie berühmt wurden und wie ihre Zeit endete. Krieg wird ohne Verherrlichung gezeigt, und die Betroffenen werden erwähnt. Viele Angaben sind umstritten, und wo die Quellen voneinander abweichen, steht das offen da.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, sobre guerreros y armas de varios continentes: samuráis, legionarios romanos y los guerreros jaguar de los aztecas, pero también la Guardia Varega, los mamelucos, los jenízaros, los gurkhas y las amazonas de Dahomey, además de armas como el arco largo, el fuego griego y el arcabuz de mecha. La selección abarca cuatro continentes, pero Oceanía aún falta. Siga cómo surgieron, qué los hizo famosos y cómo terminó su tiempo. La guerra se muestra sin glorificarla, y se menciona a quienes la sufrieron. Muchos datos son discutidos, y cuando las fuentes difieren, se dice abiertamente.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, sur des guerriers et des armes de plusieurs continents : samouraïs, légionnaires romains et guerriers jaguars des Aztèques, mais aussi la garde varangienne, les Mamelouks, les janissaires, les Gurkhas et les amazones du Dahomey, ainsi que des armes comme l’arc long, le feu grégeois et l’arquebuse à mèche. La sélection couvre quatre continents, mais l’Océanie manque encore. Suivez comment ils sont apparus, ce qui les a rendus célèbres et comment leur temps a pris fin. La guerre est montrée sans être glorifiée, et ceux qui l’ont subie sont mentionnés. Beaucoup de données sont contestées, et lorsque les sources divergent, cela est dit ouvertement."
+      },
+      "events": [
+        "slaget-vid-maling-342-fkr",
+        "terrakottaarmen",
+        "marius-reformer-av-armen-107-fkr",
+        "varusslaget",
+        "legionen-i-aquincum",
+        "grekisk-eld-vid-konstantinopel-674",
+        "lindisfarne",
+        "vaaringagardet-bildas-988",
+        "genpeikriget",
+        "slaget-vid-legnica-1241",
+        "slaget-vid-mohi",
+        "mamlukerna-tar-makten-i-egypten-1250",
+        "slaget-vid-ain-jalut",
+        "mongolernas-invasioner-av-japan",
+        "slaget-vid-crecy-1346",
+        "aztekiska-trippelalliansen",
+        "pachacuti-inkariket",
+        "blomsterkrigen-borjar-1454",
+        "tenochtitlans-fall",
+        "codex-mendoza-malas-omkring-1541",
+        "slaget-vid-nagashino-1575",
+        "slaget-vid-tondibi",
+        "slaget-vid-poltava",
+        "slaget-vid-vertieres-1803",
+        "gurkhorna-i-brittisk-tjanst-1815",
+        "shaka-bygger-zuluriket",
+        "janitsarkaren-upplos-1826",
+        "slaget-vid-blood-river-1838",
+        "tionde-kavalleriet-bildas-1866",
+        "meijirestaurationen",
+        "haito-ediktet-1876",
+        "satsumaupproret-1877",
+        "slaget-vid-shiroyama-1877",
+        "slaget-vid-isandlwana",
+        "dahomeys-amazoner-upplos-1894",
+        "slaget-vid-omdurman-1898"
       ],
       "sources": [],
       "review": "source-checked"

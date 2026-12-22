@@ -6,6 +6,7 @@
 //   war     valfritt: kriget (händelse-id) som turen berättar om; krigets första kort får då "Följ berättelsen" (#247)
 //   empire  valfritt: riket (grupp-id i data/empires/index.json) vars fall turen följer; rikets faktaruta får då en knapp (#499)
 //   group   valfritt: gruppen i Turer-menyn (#1573): kallkritik, krig, tid eller fall. Saknas fältet följer gruppen av war (krig) och empire (fall)
+//   contentWarning  valfritt (#4183): nyckel till en förvarning (warning.<nyckel> i data/ui/<språk>.json) som visas med Fortsätt och Tillbaka innan turen börjar
 //   lesson  valfritt: lärarfält för en lektionstur (skolpiloten, #737):
 //           { grades, minutes, curriculum: [{ text, sources }], prerequisites?, teacher, exitTicket }
 //           grades     årskurs: F-3, 4-6, 7-9 eller gy
@@ -51,6 +52,13 @@
 //           eller en plats: { label: text per språk, lat?, lon?, approx? }. Utan lat och lon står markören på kamerans mitt (camera).
 //           approx: true ritar ringen streckad ("ungefärlig plats"), för något som är långt eller som markören bara pekar ut en punkt på
 //   line    valfritt (#1785): linjer på kartan i stegets stil, som en mur: { file: data/turer/linjer/<namn>.json, label: text per språk, namnet som ritas under linjens mittersta punkt, source: id i data/sources.json }. Filen har lines (lista av linjer med [lon, lat]) och source.
+//   task    valfritt (#2625, beslut 2026-12-11): en uppgift som barnet gör innan turen går vidare (resespelet). { kind, prompt, hint?, choices?, correct?, explain? }
+//           kind    goToYear (tryck på biljettens år; målet är stegets at), openEvent (öppna händelsen; målet är stegets open) eller answerFromChoices
+//           prompt  uppmaningen, text på alla fem språk, du-form
+//           hint    valfri ledtråd, text på alla fem språk; avslöjar inte svaret
+//           choices bara answerFromChoices: 2–3 svar { id, text }, unika id; correct är ett av dem (avgörs av id, aldrig av ordning eller text)
+//           explain bara answerFromChoices (krävs): { text, sources }, text på alla fem språk; källorna är några av stegets egna
+//           Ett steg med task har inte question eller answer. En tur med task är en resa: group är då "resa" (och bara då), utan lesson, war och empire.
 //   sources källorna för stegets text (id i data/sources.json)
 
 export const TOUR_VERSION = 1;
@@ -59,6 +67,9 @@ export const TOUR_REVIEW = ['draft', 'source-checked', 'two-sources'];
 // Samma gräns står i css/style.css (@media med "Låga fönster (#2147, #2169)"); tests/lagt-turkort-2169.test.mjs håller dem lika.
 export const LOW_WINDOW = '(max-height: 600px), (min-width: 761px) and (max-height: 700px)';
 export const STEP_STATUS = ['belagt', 'omtvistat', 'okant'];
+export const TOUR_GROUPS = ['kallkritik', 'krig', 'tid', 'fall', 'resa'];
+export const TASK_KINDS = ['goToYear', 'openEvent', 'answerFromChoices'];
+export const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
 export const LESSON_GRADES = ['F-3', '4-6', '7-9', 'gy'];
 // Årskurserna för elever till och med 13 år (beslut 2026-11-08 om tilltal): elevbladet och faktarutan väljer då de enklare texterna (#1316)
 export const YOUNG_GRADES = ['F-3', '4-6'];
@@ -85,9 +96,15 @@ export function tourProblems(tour, known = {}) {
   if (!TOUR_REVIEW.includes(tour.review)) say(`okänd granskningsstatus ${tour.review}.`);
   if (tour.war != null && (typeof tour.war !== 'string' || (known.events && !known.events.has(tour.war)))) say(`kriget ${tour.war} finns inte.`);
   if (tour.empire != null && (typeof tour.empire !== 'string' || (known.empires && !known.empires.has(tour.empire)))) say(`riket ${tour.empire} finns inte.`);
-  if (tour.group != null && !['kallkritik', 'krig', 'tid', 'fall'].includes(tour.group)) say(`okänd grupp ${tour.group} (kallkritik, krig, tid, fall).`);
+  if (tour.group != null && !TOUR_GROUPS.includes(tour.group)) say(`okänd grupp ${tour.group} (${TOUR_GROUPS.join(', ')}).`);
+  if (tour.contentWarning != null && !/^[a-z0-9-]+$/.test(String(tour.contentWarning))) say('contentWarning ska vara en nyckel av gemener, siffror och bindestreck.');
   if (tour.lesson != null) lessonProblems(tour.lesson, known, tour).forEach(say);
+  if (tour.takeaways != null) takeawayProblems(tour, known).forEach(say);
   if (!Array.isArray(tour.steps) || !tour.steps.length) { say('har inga steg.'); return out; }
+  const hasTask = tour.steps.some(s => s && typeof s === 'object' && s.task != null);
+  if (hasTask && tour.group !== 'resa') say('har uppgifter (task) men group är inte "resa".');
+  if (!hasTask && tour.group === 'resa') say('group "resa" kräver minst ett steg med uppgift (task).');
+  if (tour.group === 'resa') for (const key of ['lesson', 'war', 'empire']) if (tour[key] != null) say(`en resa har inte ${key}.`);
   const ids = new Set();
   tour.steps.forEach((s, i) => {
     const where = `steg ${i + 1}${s?.id ? ` (${s.id})` : ''}`;
@@ -104,6 +121,7 @@ export function tourProblems(tour, known = {}) {
     if (s.chapter != null && !isText(s.chapter)) say(`${where}: kapitlet ska vara text per språk.`);
     if (s.question != null && !isText(s.question)) say(`${where}: frågan ska vara text per språk.`);
     if (s.answer != null) answerProblems(s.answer, new Set(Array.isArray(s.sources) ? s.sources : []), s.question == null).forEach(msg => say(`${where}: ${msg}`));
+    if (s.task != null) taskProblems(s, known).forEach(msg => say(`${where}: ${msg}`));
     if (s.status != null && !STEP_STATUS.includes(s.status)) say(`${where}: okänd status ${s.status}.`);
     if (!Array.isArray(s.layers)) say(`${where}: layers ska vara en lista med lager-id.`);
     else for (const l of s.layers) if (known.layers && !known.layers.has(l)) say(`${where}: lagret ${l} finns inte.`);
@@ -119,6 +137,48 @@ export function tourProblems(tour, known = {}) {
     if (!Array.isArray(s.sources) || !s.sources.length) say(`${where}: källor saknas (sources).`);
     else for (const id of s.sources) if (known.sources && !known.sources.has(id)) say(`${where}: källan ${id} finns inte.`);
   });
+  return out;
+}
+
+/** Text med alla fem språk (uppgifterna i en resa ska finnas på sv, en, de, es och fr, beslut 2026-12-11). */
+const isFullText = v => !!v && typeof v === 'object' && !Array.isArray(v) && LANGS.every(l => typeof v[l] === 'string' && v[l].trim() !== '');
+
+/** Uppgiften i ett steg (task, #2625). Returnerar problemen utan stegets namn. */
+function taskProblems(s, known) {
+  const t = s.task;
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return ['uppgiften (task) ska vara ett objekt.'];
+  const out = [];
+  if (!TASK_KINDS.includes(t.kind)) out.push(`task: okänd sort ${t.kind} (${TASK_KINDS.join(', ')}).`);
+  if (!isFullText(t.prompt)) out.push('task: uppmaningen (prompt) ska finnas på alla fem språk.');
+  if (t.hint != null && !isFullText(t.hint)) out.push('task: ledtråden (hint) ska finnas på alla fem språk.');
+  if (s.question != null || s.answer != null) out.push('task: ett steg med uppgift har inte question eller answer.');
+  if (t.kind !== 'answerFromChoices') {
+    for (const key of ['choices', 'correct', 'explain']) if (t[key] != null) out.push(`task: ${key} hör bara till answerFromChoices.`);
+  }
+  if (t.kind === 'openEvent' && typeof s.open !== 'string') out.push('task: openEvent kräver att steget har open (händelsen).');
+  if (t.kind === 'goToYear' && !isNum(s.at)) out.push('task: goToYear kräver att steget har ett år (at).');
+  if (t.kind === 'answerFromChoices') {
+    const ch = t.choices;
+    if (!Array.isArray(ch) || ch.length < 2 || ch.length > 3) out.push('task: choices ska vara 2–3 svar.');
+    else {
+      const seen = new Set();
+      ch.forEach((c, i) => {
+        if (!c || typeof c.id !== 'string' || !ID.test(c.id)) out.push(`task: svar ${i + 1} har inget giltigt id.`);
+        else if (seen.has(c.id)) out.push(`task: svaret ${c.id} finns två gånger.`);
+        else seen.add(c.id);
+        if (!c || !isFullText(c.text)) out.push(`task: svar ${i + 1} ska ha text på alla fem språk.`);
+      });
+      if (typeof t.correct !== 'string' || !seen.has(t.correct)) out.push(`task: correct (${t.correct}) är inte ett av svaren.`);
+    }
+    const own = new Set(Array.isArray(s.sources) ? s.sources : []);
+    const e = t.explain;
+    if (!e || typeof e !== 'object' || Array.isArray(e)) out.push('task: förklaringen (explain) krävs för answerFromChoices.');
+    else {
+      if (!isFullText(e.text)) out.push('task: förklaringen (explain.text) ska finnas på alla fem språk.');
+      if (!Array.isArray(e.sources) || !e.sources.length) out.push('task: förklaringen saknar källor (explain.sources).');
+      else for (const id of e.sources) if (!own.has(id)) out.push(`task: förklaringens källa ${id} är inte en av stegets källor.`);
+    }
+  }
   return out;
 }
 
@@ -147,6 +207,11 @@ function lineProblems(line, known) {
   return out;
 }
 
+function imageText(value) {
+  const valid = text => typeof text === 'string' && text.trim().length > 0;
+  return valid(value) || ['sv', 'en', 'de', 'es', 'fr'].every(lang => valid(value?.[lang]));
+}
+
 function imageProblems(img, known) {
   if (!img || typeof img !== 'object' || Array.isArray(img)) return ['bilden (image) ska vara ett objekt.'];
   const out = [];
@@ -154,8 +219,8 @@ function imageProblems(img, known) {
   if (!['photo', 'illustration'].includes(img.kind)) out.push('bildens slag (kind) ska vara photo eller illustration.');
   if (!isText(img.caption)) out.push('bildtexten saknas (image.caption.sv).');
   else if (img.kind === 'illustration' && !/illustration/i.test(img.caption.sv)) out.push('en illustrations bildtext ska säga att den är en illustration.');
-  if (typeof img.credit !== 'string' || !img.credit.trim()) out.push('bildens kredit saknas (image.credit).');
-  if (typeof img.license !== 'string' || !img.license.trim()) out.push('bildens licens saknas (image.license).');
+  if (!imageText(img.credit)) out.push('bildens kredit saknas (image.credit).');
+  if (!imageText(img.license)) out.push('bildens licens saknas (image.license).');
   if (typeof img.source !== 'string' || (known.sources && !known.sources.has(img.source))) out.push(`bildens källa ${img.source} finns inte i källregistret.`);
   return out;
 }
@@ -228,6 +293,23 @@ function glossaryProblems(list, tourSources) {
     if (!g || !isText(g.text)) out.push(`${where}: förklaringen saknas (text.sv).`);
     if (!Array.isArray(g?.sources) || !g.sources.length) out.push(`${where}: källor saknas (sources).`);
     else for (const id of g.sources) if (!tourSources.has(id)) out.push(`${where}: källan ${id} anges inte av något steg i turen.`);
+  });
+  return out;
+}
+
+const TAKEAWAY_STATUS = ['belagt', 'omtvistat', 'okant'];
+/** Turens egna punkter att ta med sig (#1920): samma form som krigets story.takeaways (#500), med källa per punkt. Inte på krigsturer. */
+function takeawayProblems(tour, known) {
+  const out = [];
+  if (!Array.isArray(tour.takeaways) || !tour.takeaways.length) return ['takeaways ska vara en lista med minst en punkt.'];
+  if (tour.war != null) out.push('en krigstur visar krigets punkter, inte egna takeaways.');
+  tour.takeaways.forEach((x, i) => {
+    const where = `takeaways[${i + 1}]`;
+    if (!x || typeof x !== 'object' || Array.isArray(x)) { out.push(`${where}: ska vara ett objekt.`); return; }
+    if (!TAKEAWAY_STATUS.includes(x.status)) out.push(`${where}: okänd status ${x.status} (${TAKEAWAY_STATUS.join(', ')}).`);
+    if (!isText(x.text)) out.push(`${where}: texten saknas (text.sv).`);
+    if (!Array.isArray(x.sources) || !x.sources.length) out.push(`${where}: källor saknas (sources).`);
+    else for (const id of x.sources) if (typeof id !== 'string' || (known.sources && !known.sources.has(id))) out.push(`${where}: källan ${id} finns inte.`);
   });
   return out;
 }

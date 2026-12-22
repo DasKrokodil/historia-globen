@@ -203,7 +203,7 @@ test('turerna i data/turer/ följer formatet och pekar på befintliga händelser
 });
 
 test('lektionsturerna har lås, och intervallet har händelser från minst två världsdelar (#795)', () => {
-  for (const id of ['andra-varldskriget', 'vikingatiden-och-varlden']) {
+  for (const id of ['andra-varldskriget', 'vikingatiden-och-varlden', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden']) {
     const t = read(`data/turer/${id}.json`);
     const years = t.lesson?.lock?.years;
     assert.ok(Array.isArray(years), `${id} saknar lesson.lock.years`);
@@ -316,6 +316,12 @@ test('Det här har du hört: stycken med rubriker på alla fem språk, orden of�
 test('bilden i ett steg kontrolleras (#1794)', () => {
   const ok = { file: 'images/turer/muren.webp', kind: 'photo', caption: { sv: 'Kinesiska muren.' }, credit: 'Wikimedia Commons', license: 'CC0', source: 's1' };
   assert.deepEqual(tourProblems(tour({ steps: [step({ image: ok })] }), known), []);
+  const labels = { sv: 'Bild', en: 'Image', de: 'Bild', es: 'Imagen', fr: 'Image' };
+  const problems = image => tourProblems(tour({ steps: [step({ image })] }), known);
+  for (const key of ['credit', 'license']) {
+    assert.deepEqual(problems({ ...ok, [key]: labels }), []);
+    assert.ok(problems({ ...ok, [key]: { ...labels, fr: ' ' } }).some(s => s.includes('image.' + key)));
+  }
   const bad = tourProblems(tour({ steps: [
     step({ image: { ...ok, file: 'images/events/x.webp' } }),
     step({ id: 'b', image: { ...ok, kind: 'foto' } }),
@@ -398,4 +404,118 @@ test('Det här har du hört: Mingmuren som linje har källa med licens, namn på
   assert.ok(line.lines.length > 100 && line.lines.every(l => l.length >= 2 && l.every(([lon, lat]) => Math.abs(lon) <= 180 && Math.abs(lat) <= 90)));
   const lons = line.lines.flat().map(p => p[0]);
   assert.ok(Math.min(...lons) > 97 && Math.max(...lons) < 126, 'linjen ska ligga i Kina');
+});
+
+// Resespelet (#2625, beslut 2026-12-11): stegfältet task och gruppen resa
+const all5 = txt => ({ sv: txt, en: `${txt} en`, de: `${txt} de`, es: `${txt} es`, fr: `${txt} fr` });
+const choices = () => [{ id: 'a', text: all5('Svar A') }, { id: 'b', text: all5('Svar B') }, { id: 'c', text: all5('Svar C') }];
+const taskStep = (kind, over = {}, task = {}) => step({
+  id: kind.toLowerCase(), ...(kind === 'goToYear' ? {} : { open: 'e1' }),
+  task: { kind, prompt: all5('Gör så här.'), ...(kind === 'answerFromChoices' ? { choices: choices(), correct: 'b', explain: { text: all5('Därför.'), sources: ['s1'] } } : {}), ...task },
+  ...over,
+});
+const resa = (steps, over = {}) => tour({ group: 'resa', steps, ...over });
+const allKinds = () => [taskStep('goToYear'), taskStep('openEvent'), taskStep('answerFromChoices')];
+
+test('en resa med tre uppgifter har inga problem (#2625)', () => {
+  assert.deepEqual(tourProblems(resa(allKinds()), known), []);
+  assert.deepEqual(tourProblems(resa([taskStep('goToYear', {}, { hint: all5('Titta i biljetten.') })]), known), []);
+});
+
+test('uppgiftens fält kontrolleras (#2625)', () => {
+  const run = (st, over) => tourProblems(resa([st], over), known).join('\n');
+  const cases = [
+    [taskStep('goToYear', {}, { kind: 'flyg' }), 'okänd sort flyg'],
+    [taskStep('goToYear', {}, { prompt: { sv: 'Bara svenska.' } }), 'uppmaningen \\(prompt\\) ska finnas på alla fem språk'],
+    [taskStep('goToYear', {}, { hint: { sv: 'x' } }), 'ledtråden \\(hint\\)'],
+    [taskStep('goToYear', { question: { sv: 'Varför?' } }), 'har inte question eller answer'],
+    [taskStep('goToYear', {}, { correct: 'a' }), 'correct hör bara till answerFromChoices'],
+    [taskStep('openEvent', { open: undefined }), 'openEvent kräver att steget har open'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: all5('A') }] }), 'choices ska vara 2–3 svar'],
+    [taskStep('answerFromChoices', {}, { choices: [...choices(), { id: 'd', text: all5('D') }, { id: 'e', text: all5('E') }] }), 'choices ska vara 2–3 svar'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: all5('A') }, { id: 'a', text: all5('B') }] }), 'finns två gånger'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: { sv: 'A' } }, { id: 'b', text: all5('B') }] }), 'ska ha text på alla fem språk'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'A B', text: all5('A') }, { id: 'b', text: all5('B') }] }), 'inget giltigt id'],
+    [taskStep('answerFromChoices', {}, { correct: 'z' }), 'correct \\(z\\) är inte ett av svaren'],
+    [taskStep('answerFromChoices', {}, { explain: undefined }), 'förklaringen \\(explain\\) krävs'],
+    [taskStep('answerFromChoices', {}, { explain: { text: { sv: 'x' }, sources: ['s1'] } }), 'explain.text'],
+    [taskStep('answerFromChoices', {}, { explain: { text: all5('x'), sources: [] } }), 'saknar källor'],
+    [taskStep('answerFromChoices', {}, { explain: { text: all5('x'), sources: ['s2'] } }), 'källa s2 är inte en av stegets källor'],
+  ];
+  for (const [st, part] of cases) assert.match(run(st), new RegExp(part), `saknar: ${part}`);
+});
+
+test('en resa är en tur med uppgifter och group resa, och bara då (#2625)', () => {
+  const run = t => tourProblems(t, known).join('\n');
+  assert.match(run(tour({ steps: allKinds() })), /har uppgifter \(task\) men group är inte "resa"/);
+  assert.match(run(tour({ group: 'resa', steps: [step()] })), /kräver minst ett steg med uppgift/);
+  assert.match(run(resa(allKinds(), { war: 'e1' })), /en resa har inte war/);
+  assert.match(run(resa(allKinds(), { lesson: {} })), /en resa har inte lesson/);
+  assert.match(run(resa(allKinds(), { empire: 'x' })), /en resa har inte empire/);
+  assert.doesNotMatch(run(tour({ group: 'tid' })), /group/);
+});
+
+test('schemat har gruppen resa och uppgiftens fält (#2625)', () => {
+  const schema = read('schemas/tour.schema.json');
+  assert.ok(schema.properties.group.enum.includes('resa'));
+  assert.deepEqual(schema.$defs.task.properties.kind.enum, ['goToYear', 'openEvent', 'answerFromChoices']);
+  assert.equal(schema.$defs.task.properties.choices.minItems, 2);
+  assert.equal(schema.$defs.task.properties.choices.maxItems, 3);
+});
+
+test('Mammuten och pyramiden: resan följer händelsernas data och har uppgifterna på alla fem språk (#2625)', () => {
+  const t = read('data/turer/mammuten-och-pyramiden.json');
+  const events = Object.fromEntries(read('data/events.json').events.map(e => [e.id, e]));
+  const sources = new Set(read('data/sources.json').sources.map(s => s.id));
+  assert.equal(t.group, 'resa');
+  assert.deepEqual(t.steps.map(s => s.task.kind), ['goToYear', 'openEvent', 'answerFromChoices']);
+  assert.deepEqual(tourProblems(t, { events: new Set(Object.keys(events)), layers: new Set(['events']), sources }), []);
+  const pyramid = events.cheopspyramiden, mammoth = events['mammutar-wrangel'];
+  // Biljettens år är pyramidens år (samma värde som händelsen), och båda händelserna syns det året
+  assert.equal(t.steps[0].at, pyramid.start);
+  for (const s of t.steps) assert.equal(s.at, pyramid.start);
+  assert.ok(mammoth.start <= pyramid.start && pyramid.start <= mammoth.end, 'mammutarna ska synas pyramidens år');
+  for (const id of ['cheopspyramiden', 'mammutar-wrangel']) assert.notEqual(events[id].review, 'draft');
+  // Rätt svar avgörs av id och förklaringen säger det som händelsens uppgifter säger (omkring 2000 f.Kr.)
+  const q = t.steps[2].task;
+  assert.equal(q.correct, 'b');
+  assert.match(q.choices.find(c => c.id === q.correct).text.sv, /mammut/i);
+  assert.match(q.explain.text.sv, /2000 f\.Kr\./);
+  assert.deepEqual([...q.explain.sources].sort(), [...mammoth.sources].sort());
+  // Samma uppgift står i det källkontrollerade fun factet
+  const ff = read('data/funfacts.json').funfacts.find(f => f.id === 'mammut-pyramid');
+  assert.deepEqual([...ff.events].sort(), ['cheopspyramiden', 'mammutar-wrangel']);
+  assert.match(ff.text.sv, /2000 f\.Kr\./);
+});
+
+test('turens egna punkter att ta med sig kontrolleras och finns på pilotturen (#1920)', () => {
+  const k = { ...known, sources: new Set(['s1', 's2']) };
+  const ok = tour({ takeaways: [{ status: 'belagt', text: { sv: 'Ett påstående.' }, sources: ['s1'] }, { status: 'okant', text: { sv: 'Ett vi inte vet.' }, sources: ['s2'] }] });
+  assert.deepEqual(tourProblems(ok, k), []);
+  const bad = tour({ war: 'e1', takeaways: [{ status: 'vet-ej', text: { en: 'x' }, sources: [] }, { status: 'belagt', text: { sv: 'Y.' }, sources: ['saknas'] }] });
+  const all = tourProblems(bad, k).join('\n');
+  for (const part of ['krigstur', 'okänd status vet-ej', 'texten saknas', 'källor saknas', 'källan saknas finns inte']) assert.match(all, new RegExp(part), `saknar ${part}`);
+  assert.match(tourProblems(tour({ takeaways: [] }), k).join('\n'), /minst en punkt/);
+  // Pilotturen: varje punkt har text på alla fem språk och källor som finns, och minst en punkt säger vad vi inte vet
+  const sources = new Set(read('data/sources.json').sources.map(x => x.id));
+  const pilot = read('data/turer/mammuten-och-pyramiden.json');
+  assert.ok(pilot.takeaways.length >= 3);
+  assert.ok(pilot.takeaways.some(x => x.status === 'okant'));
+  for (const x of pilot.takeaways) {
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(x.text[lang]?.trim(), `${x.sources}: ${lang}`);
+    for (const id of x.sources) assert.ok(sources.has(id), id);
+  }
+});
+
+test('turregistret bär en post per tur och stämmer med turfilerna (#4247)', async () => {
+  const { buildIndex, format } = await import('../tools/tur_index.mjs');
+  const index = read('data/turer/index.json');
+  assert.deepEqual(Object.keys(index.meta), index.tours, 'en post per tur, i registrets ordning');
+  for (const id of index.tours) {
+    const m = index.meta[id], t = read(`data/turer/${id}.json`);
+    assert.deepEqual(m.title, t.title, `${id}: rubriken`);
+    assert.equal(m.stepCount, t.steps.length, `${id}: antal steg`);
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(m.title[lang], `${id}: rubriken saknar ${lang}`);
+  }
+  assert.equal(readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8'), format(buildIndex(index)), 'kör node tools/tur_index.mjs och checka in data/turer/index.json');
 });

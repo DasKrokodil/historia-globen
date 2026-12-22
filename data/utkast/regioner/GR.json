@@ -1,0 +1,257 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "GR",
+ "qid": "Q41",
+ "namn": {
+  "sv": "Grekland",
+  "en": "Greece",
+  "de": "Griechenland",
+  "es": "Grecia",
+  "fr": "Grèce"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 14,
+ "antalNaturalEarth": 14,
+ "antalParade": 14,
+ "regioner": [
+  {
+   "adm1": "GRC-2992",
+   "iso": "GR-69",
+   "namnNE": "Ayion Oros",
+   "typ": "Autonomous Monastic State",
+   "qid": "Q780149",
+   "namn": {
+    "de": "Autonome Mönchsrepublik Athos",
+    "en": "monastic community of Mount Athos",
+    "es": "Comunidad monástica del Monte Athos",
+    "fr": "Communauté monastique du mont Athos"
+   },
+   "koord": "Point(24.2442 40.2619)",
+   "metod": "iso",
+   "underlag": "wikipedia__Monastic_community_of_Mount_Athos.json"
+  },
+  {
+   "adm1": "GRC-3001",
+   "iso": "GR-A",
+   "namnNE": "Anatoliki Makedonia kai Thraki",
+   "typ": "Region",
+   "qid": "Q171314",
+   "namn": {
+    "de": "Ostmakedonien und Thrakien",
+    "en": "Eastern Macedonia and Thrace Region",
+    "es": "periferia de Macedonia Oriental y Tracia",
+    "fr": "Macédoine-Orientale-et-Thrace",
+    "sv": "Östra Makedonien och Thrakien"
+   },
+   "koord": "Point(25.0 41.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Eastern_Macedonia_and_Thrace.json"
+  },
+  {
+   "adm1": "GRC-2991",
+   "iso": "GR-B",
+   "namnNE": "Kentriki Makedonia",
+   "typ": "Region",
+   "qid": "Q17152",
+   "namn": {
+    "es": "periferia de Macedonia Central",
+    "fr": "Macédoine-Centrale",
+    "sv": "Mellersta Makedonien",
+    "de": "Zentralmakedonien",
+    "en": "Central Macedonia Region"
+   },
+   "koord": "Point(23.0 40.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Central_Macedonia.json"
+  },
+  {
+   "adm1": "GRC-2892",
+   "iso": "GR-C",
+   "namnNE": "Dytiki Makedonia",
+   "typ": "Region",
+   "qid": "Q165408",
+   "namn": {
+    "de": "Westmakedonien",
+    "en": "Western Macedonia Region",
+    "es": "periferia de Macedonia Occidental",
+    "fr": "Macédoine-Occidentale",
+    "sv": "Västra Makedonien"
+   },
+   "koord": "Point(21.5 40.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Western_Macedonia.json"
+  },
+  {
+   "adm1": "GRC-2949",
+   "iso": "GR-D",
+   "namnNE": "Ipeiros",
+   "typ": "Region",
+   "qid": "Q180484",
+   "namn": {
+    "de": "Epirus",
+    "fr": "Épire",
+    "sv": "Epirus",
+    "en": "Epirus Region",
+    "es": "periferia de Epiro"
+   },
+   "koord": "Point(20.833333333 39.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Epirus_(region).json"
+  },
+  {
+   "adm1": "GRC-2900",
+   "iso": "GR-E",
+   "namnNE": "Thessalia",
+   "typ": "Region",
+   "qid": "Q22807284",
+   "namn": {
+    "fr": "Thessalie",
+    "de": "Thessalien",
+    "sv": "Thessalien",
+    "en": "Thessaly Region",
+    "es": "periferia de Thessalia"
+   },
+   "koord": "Point(22.0 39.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Thessaly_Periphery.json"
+  },
+  {
+   "adm1": "GRC-2883",
+   "iso": "GR-F",
+   "namnNE": "Ionioi Nisoi",
+   "typ": "Region",
+   "qid": "Q1147674",
+   "namn": {
+    "de": "Ionische Inseln",
+    "en": "Ionian Islands Region",
+    "es": "periferia de las Islas Jónicas",
+    "fr": "périphérie des Îles Ioniennes"
+   },
+   "koord": "Point(20.3 38.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ionian_Islands_(region).json"
+  },
+  {
+   "adm1": "GRC-2886",
+   "iso": "GR-G",
+   "namnNE": "Dytiki Ellada",
+   "typ": "Region",
+   "qid": "Q170291",
+   "namn": {
+    "de": "Westgriechenland",
+    "en": "West Greece Region",
+    "es": "periferia de Grecia Occidental",
+    "fr": "Grèce-Occidentale",
+    "sv": "Västra Grekland"
+   },
+   "koord": "Point(21.4 38.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Western_Greece.json"
+  },
+  {
+   "adm1": "GRC-2989",
+   "iso": "GR-H",
+   "namnNE": "Stereá Elláda",
+   "typ": "Region",
+   "qid": "Q199580",
+   "namn": {
+    "de": "Mittelgriechenland",
+    "en": "Central Greece Region",
+    "es": "periferia de Grecia Central",
+    "fr": "Grèce-Centrale",
+    "sv": "Grekiska fastlandet"
+   },
+   "koord": "Point(22.666666666 38.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Central_Greece_(administrative_region).json"
+  },
+  {
+   "adm1": "GRC-2884",
+   "iso": "GR-A1",
+   "namnNE": "Attiki",
+   "typ": "Region",
+   "qid": "Q758056",
+   "namn": {
+    "de": "Attika",
+    "sv": "Attika",
+    "en": "Attica Region",
+    "es": "periferia del Ática",
+    "fr": "périphérie d'Attique"
+   },
+   "koord": "Point(23.7 38.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__Attica_(region).json"
+  },
+  {
+   "adm1": "GRC-2885",
+   "iso": "GR-J",
+   "namnNE": "Peloponnisos",
+   "typ": "Region",
+   "qid": "Q202484",
+   "namn": {
+    "sv": "Peloponnesos",
+    "de": "Peloponnes",
+    "en": "Peloponnese Region",
+    "es": "periferia del Peloponeso",
+    "fr": "Péloponnèse"
+   },
+   "koord": "Point(22.416666666 37.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Peloponnese_(region).json"
+  },
+  {
+   "adm1": "GRC-2988",
+   "iso": "GR-K",
+   "namnNE": "Voreio Aigaio",
+   "typ": "Region",
+   "qid": "Q173620",
+   "namn": {
+    "de": "Nördliche Ägäis",
+    "en": "North Aegean Region",
+    "es": "periferia del Egeo Septentrional",
+    "fr": "Égée-Septentrionale",
+    "sv": "Nordegeiska öarna"
+   },
+   "koord": "Point(26.0 38.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Aegean.json"
+  },
+  {
+   "adm1": "GRC-3013",
+   "iso": "GR-L",
+   "namnNE": "Notio Aigaio",
+   "typ": "Region",
+   "qid": "Q173616",
+   "namn": {
+    "de": "Südliche Ägäis",
+    "en": "South Aegean Region",
+    "es": "periferia del Egeo Meridional",
+    "fr": "Égée-Méridionale",
+    "sv": "Sydegeiska öarna"
+   },
+   "koord": "Point(26.2 36.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Aegean.json"
+  },
+  {
+   "adm1": "GRC-2990",
+   "iso": "GR-M",
+   "namnNE": "Kriti",
+   "typ": "Region",
+   "qid": "Q1267522",
+   "namn": {
+    "sv": "Kreta",
+    "de": "Kreta",
+    "en": "Crete Region",
+    "es": "periferia de Creta",
+    "fr": "Crète"
+   },
+   "koord": "Point(24.916666666 35.216666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Crete_(Region).json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

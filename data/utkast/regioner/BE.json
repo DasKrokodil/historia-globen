@@ -1,0 +1,119 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "BE",
+ "qid": "Q31",
+ "namn": {
+  "sv": "Belgien",
+  "en": "Belgium",
+  "de": "Belgien",
+  "es": "Bélgica",
+  "fr": "Belgique"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 6,
+ "antalNaturalEarth": 11,
+ "antalParade": 1,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q240",
+   "iso": "BE-BRU",
+   "namn": "Brussels-Capital Region"
+  },
+  {
+   "qid": "Q9337",
+   "iso": "BE-VLG",
+   "namn": "Flemish Region"
+  },
+  {
+   "qid": "Q231",
+   "iso": "BE-WAL",
+   "namn": "Wallonia"
+  },
+  {
+   "qid": "Q89959",
+   "iso": null,
+   "namn": "French Community"
+  },
+  {
+   "qid": "Q90027",
+   "iso": null,
+   "namn": "German-speaking Community"
+  },
+  {
+   "qid": "Q9331",
+   "iso": null,
+   "namn": "Flemish Community"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "BEL-3479",
+   "iso": "BE-VWV",
+   "namn": "West Flanders",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-2",
+   "iso": "BE-WHT",
+   "namn": "Hainaut",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3476",
+   "iso": "BE-WNA",
+   "namn": "Namur",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3477",
+   "iso": "BE-WLX",
+   "namn": "Luxembourg",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3481",
+   "iso": "BE-WLG",
+   "namn": "Liege",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3478",
+   "iso": "BE-VOV",
+   "namn": "East Flanders",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3480",
+   "iso": "BE-VAN",
+   "namn": "Antwerp",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3",
+   "iso": "BE-VLI",
+   "namn": "Limburg",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3474",
+   "iso": "BE-BRU",
+   "namn": "Brussels",
+   "typ": "Capital Region"
+  },
+  {
+   "adm1": "BEL-3475",
+   "iso": "BE-VBR",
+   "namn": "Flemish Brabant",
+   "typ": "Province"
+  },
+  {
+   "adm1": "BEL-3482",
+   "iso": "BE-WBR",
+   "namn": "Walloon Brabant",
+   "typ": "Province"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

@@ -101,13 +101,21 @@ test('kortet visar länderna som knappar med namn för skärmläsare, och i lekt
   Panel.prototype.showFacts.call(panel, opts);
   const out = html.at(-1);
   assert.match(out, /<h4[^>]*>Dagens länder<\/h4>/);
-  assert.match(out, /<button type="button" class="link-btn" data-follow-place="sverige" aria-label="Följ Sverige">▶ Sverige<\/button> <span class="meta">1402–1501, 1521–1525<\/span>/);
+  assert.match(out, /<button type="button" class="link-btn" data-follow-place="sverige" aria-label="Följ Sverige"><svg class="btn-ico"[^>]*aria-hidden="true"[^>]*><path d="[^"]+" fill="currentColor"\/><\/svg>Sverige<\/button> <span class="meta">1402–1501, 1521–1525<\/span>/);
   assert.match(out, /<details class="facts-section" open><summary>/, 'Kortfattat öppnas när det bara finns länderna');
   assert.equal(panel.detail.dataset.facts, 'kalmarunionen:', 'kortet säger vilket rike det visar, så att det ritas om när platserna kommer');
   Panel.prototype.showFacts.call(make({ onFollowPlace() {}, followLocked: () => true }), opts);
   assert.ok(!html.at(-1).includes('data-follow-place') && html.at(-1).includes('Sverige'), 'i lektionsläget är landet text');
   Panel.prototype.showFacts.call(make({ onFollowPlace() {} }), { ...opts, places: [] });
   assert.ok(!html.at(-1).includes('empire-places'), 'utan länder ingen lista');
+  const lineage = { groups: [], review: 'source-checked', successors: [
+    { name: { sv: 'Sverige' }, place: 'sverige' }, { name: { sv: 'Utan länk' } },
+  ] };
+  const ties = { ...opts, places: [], lineage };
+  Panel.prototype.showFacts.call(panel, ties);
+  assert.match(html.at(-1), /data-follow-place="sverige" aria-label="Följ Sverige">Sverige<\/button>, Utan länk/);
+  Panel.prototype.showFacts.call(make({ onFollowPlace() {}, followLocked: () => true }), ties);
+  assert.ok(!html.at(-1).includes('data-follow-place') && html.at(-1).includes('Sverige, Utan länk'));
 });
 
 test('de nya texterna finns på alla fem språken med samma platshållare', () => {

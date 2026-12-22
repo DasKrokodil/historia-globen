@@ -22,7 +22,7 @@ const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
 function religionsHere(year, [lon, lat]) {
   const out = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (!s.inherited && s.start <= year && year <= s.end && inGeometry(s.geometry, lon, lat)) {
         out.push({ id: r.id, sure: s.sure, polities: s.polities });
       }
@@ -47,7 +47,7 @@ test('christianSince och source finns inte kvar; varje religionsbyte har religio
   }
 });
 
-test('de 26 kristnade rikena har samma år och källa som i christianSince före #2162', () => {
+test('de 26 kristnade rikena har samma år och källa som i christianSince före #2162 (plus Norge och Jämtland, #866)', () => {
   const fore = {
     Alodia: [580, 'wp-alodia'], 'Caucasian Iberia': [337, 'wp-christianization-iberia'],
     'Ethiopian Empire': [1270, 'wp-ethiopian-empire'], 'Grand Duchy of Lithuania': [1387, 'wp-christianization-lithuania'],
@@ -63,7 +63,9 @@ test('de 26 kristnade rikena har samma år och källa som i christianSince före
     Nobatia: [543, 'wp-nobatia'], 'Roman Empire': [380, 'wp-edict-thessalonica'], Visigoths: [390, 'wp-gothic-christianity'],
   };
   const kristna = data.polities.filter(p => p.conversion?.religion === 'kristendom').map(p => p.name).sort();
-  assert.deepEqual(kristna, Object.keys(fore).sort());
+  // #866: Norge, Jämtland och Norse Greenland har fått ett byte (och "(Kingdom of Denmark)" samma byte som Danmark), utöver de 26
+  const nya = ['(Kingdom of Denmark)', 'Jaemtland', 'Norse Greenland', 'Old Kingdom of Norway'];
+  assert.deepEqual(kristna, [...Object.keys(fore), ...nya].sort());
   // Sedan #2271 har Visigoths och Caucasian Iberia också en note (källorna skiljer sig), och Visigoths en andra källa
   // (wp-visigoths); året och den första källan är desamma
   for (const [name, [since, source]] of Object.entries(fore)) {
@@ -83,7 +85,7 @@ test('Visigoterna och Kaukasiska Iberien: en mening om att källorna skiljer sig
 test('efter bytet är riket säkert i den nya religionen i varje egen ögonblicksbild', () => {
   const fel = [];
   for (const r of data.religions) {
-    for (const s of r.snapshots) {
+    for (const s of r.snapshots ?? []) {
       if (s.inherited) continue;
       for (const name of s.polities) {
         const c = register.get(name)?.conversion;

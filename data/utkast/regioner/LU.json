@@ -1,0 +1,118 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "LU",
+ "qid": "Q32",
+ "namn": {
+  "sv": "Luxemburg",
+  "en": "Luxembourg",
+  "de": "Luxemburg",
+  "es": "Luxemburgo",
+  "fr": "Luxembourg"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 12,
+ "antalNaturalEarth": 3,
+ "antalParade": 3,
+ "regioner": [
+  {
+   "adm1": "LUX-906",
+   "iso": "LU-D",
+   "namnNE": "Diekirch",
+   "typ": "District",
+   "qid": "Q691842",
+   "namn": {
+    "sv": "Diekirch",
+    "de": "Kanton Diekirch",
+    "en": "Canton of Diekirch",
+    "es": "Cantón de Diekirch",
+    "fr": "Canton de Diekirch"
+   },
+   "koord": "Point(6.2 49.8)",
+   "metod": "namn",
+   "underlag": "wikipedia__Canton_of_Diekirch.json"
+  },
+  {
+   "adm1": "LUX-907",
+   "iso": "LU-G",
+   "namnNE": "Grevenmacher",
+   "typ": "District",
+   "qid": "Q836002",
+   "namn": {
+    "sv": "Grevenmacher",
+    "de": "Kanton Grevenmacher",
+    "en": "Canton of Grevenmacher",
+    "es": "Cantón de Grevenmacher",
+    "fr": "Canton de Grevenmacher"
+   },
+   "koord": "Point(6.343055555 49.683333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Canton_of_Grevenmacher.json"
+  },
+  {
+   "adm1": "LUX-908",
+   "iso": "LU-L",
+   "namnNE": "Luxembourg",
+   "typ": "District",
+   "qid": "Q691741",
+   "namn": {
+    "sv": "Luxemburg",
+    "de": "Kanton Luxemburg",
+    "en": "Canton of Luxembourg",
+    "es": "Cantón de Luxemburgo",
+    "fr": "Canton de Luxembourg"
+   },
+   "koord": "Point(6.1 49.6)",
+   "metod": "namn",
+   "underlag": "wikipedia__Canton_of_Luxembourg.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q397678",
+   "iso": "LU-CA",
+   "namn": "Canton of Capellen"
+  },
+  {
+   "qid": "Q691793",
+   "iso": "LU-CL",
+   "namn": "Canton of Clervaux"
+  },
+  {
+   "qid": "Q720221",
+   "iso": "LU-EC",
+   "namn": "Canton of Echternach"
+  },
+  {
+   "qid": "Q188283",
+   "iso": "LU-ES",
+   "namn": "Canton of Esch-sur-Alzette"
+  },
+  {
+   "qid": "Q753917",
+   "iso": "LU-ME",
+   "namn": "Canton of Mersch"
+  },
+  {
+   "qid": "Q835980",
+   "iso": "LU-RD",
+   "namn": "Canton of Redange"
+  },
+  {
+   "qid": "Q691781",
+   "iso": "LU-RM",
+   "namn": "Canton of Remich"
+  },
+  {
+   "qid": "Q845600",
+   "iso": "LU-VD",
+   "namn": "Canton of Vianden"
+  },
+  {
+   "qid": "Q550021",
+   "iso": "LU-WI",
+   "namn": "Canton of Wiltz"
+  }
+ ],
+ "barNaturalEarth": []
+}

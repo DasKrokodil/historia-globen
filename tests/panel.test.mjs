@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, perspectivesHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -80,6 +80,33 @@ test('vändpunkten ritas inte utan fält, medan källorna laddas eller i en lekt
   assert.equal(turningPointHtml({ id: 'x' }, srcs), '');
   assert.equal(turningPointHtml(turn, srcs, true), '');
   assert.equal(turningPointHtml(turn, srcs, false, true), '');
+});
+
+// Samma krig, andra namn (#2610): påhittat testexempel, ingen riktig data
+
+const war = { id: 'prov-krig', kind: 'war', perspectives: [
+  { side: { sv: 'Sida <b>A</b>' }, title: { sv: 'Namn A' }, start: 1941, end: 1945, note: { sv: 'Not A' }, sources: ['a', 'saknas'] },
+  { side: { sv: 'Sida B' }, title: { sv: 'Namn B' }, end: 1945, sources: ['a'] },
+] };
+
+test('perspektiven står i en egen ruta märkt experiment, en rad per sida med källa, och undflyr HTML', () => {
+  const html = perspectivesHtml(war, srcs);
+  assert.match(html, /class="detail-note detail-perspectives" data-perspectives/);
+  assert.match(html, /experiment-badge/);
+  assert.equal((html.match(/data-perspective>/g) ?? []).length, 2);
+  assert.match(html, /Sida &lt;b&gt;A&lt;\/b&gt;/);
+  assert.ok(!html.includes('<b>A</b>'), 'texten ska inte tolkas som HTML');
+  assert.match(html, /1941–1945/);
+  assert.match(html, /till 1945/, 'en sida utan startår visar bara slutet');
+  assert.match(html, /Not A/);
+  assert.match(html, /href="https:\/\/example\.org\/a"/);
+});
+
+test('perspektiven ritas inte utan fält, på något som inte är krig, medan källorna laddas eller i en lektion för åk 4–6', () => {
+  assert.equal(perspectivesHtml({ id: 'x', kind: 'war' }, srcs), '');
+  assert.equal(perspectivesHtml({ ...war, kind: 'battle' }, srcs), '');
+  assert.equal(perspectivesHtml(war, srcs, true), '');
+  assert.equal(perspectivesHtml(war, srcs, false, true), '');
 });
 
 // Varför listan är tom (#886)
@@ -177,6 +204,45 @@ test('datumläget skiljer en dag från ett spann inom samma år (#1312)', () => 
 });
 
 // Öppet kort när året flyttas (#3413, U-03)
+test('arttabellens intervall delar axel, klipps till den och skiljs från punkter (#3724)', () => {
+  const axis = { from: -100, to: 0 };
+  assert.deepEqual(speciesTimelineBand(-90, -50, axis), { left: 10, width: 40, point: false });
+  assert.deepEqual(speciesTimelineBand(-80, -40, axis), { left: 20, width: 40, point: false });
+  assert.deepEqual(speciesTimelineBand(-120, -50, axis), { left: 0, width: 50, point: false });
+  assert.deepEqual(speciesTimelineBand(-50, 20, axis), { left: 50, width: 50, point: false });
+  assert.deepEqual(speciesTimelineBand(-50, -50, axis), { left: 50, width: 0, point: true });
+  assert.equal(speciesTimelineBand(-200, -101, axis), null);
+  assert.equal(speciesTimelineBand(-1, -2, axis), null);
+  assert.equal(speciesTimelineBand(NaN, -2, axis), null);
+  assert.equal(speciesTimelineBand(-50, -20, { from: 0, to: 0 }), null);
+});
+
+test('arttabellen har alfabetiska kolumnrubriker, radhuvuden och synlig källkonflikt (#3724)', () => {
+  const row = { id: 'a', name: { sv: 'Alfa' }, start: -50, end: -50, span: 'Ett fynd',
+    marker: { letter: 'A', shape: 'circle' }, color: '#ffffff', place: { sv: 'Plats <A>' },
+    find: { sv: 'Ett <fynd>' }, dating: { sv: 'Datering A' }, sources: ['prov'],
+    size: { scope: { sv: 'Gäller <gruppen>' }, height: { lo: 144.8, hi: 191.6, n: 60 }, mass: { lo: 42.7, hi: 91.3, n: 57 } },
+    note: { kind: 'disagreement', title: { sv: 'Källorna skiljer sig' }, text: { sv: 'Metod <ett> och <två>' } } };
+  const rows = [{ ...row, id: 'b', name: { sv: 'Beta' }, start: -90, end: -40, size: undefined }, row];
+  const html = speciesComparisonHtml(rows, { from: -100, to: 0 }, { prov: { title: 'Provkälla', url: 'https://example.org/a' } });
+  assert.ok(html.indexOf('>Alfa</span>') < html.indexOf('>Beta</span>'));
+  assert.deepEqual(rows.map(r => r.id), ['b', 'a'], 'originalordningen får inte ändras');
+  assert.match(html, /<caption[^>]*>Arter: fynd och datering<\/caption>/);
+  assert.equal((html.match(/<th scope="col">/g) ?? []).length, 3);
+  assert.equal((html.match(/<th scope="row">/g) ?? []).length, 8);
+  // Längd och vikt (#3725): spann med antal och "uppskattat"; arten utan mått får "ingen uppgift"
+  assert.match(html, /144,8–191,6 cm · n = 60 · uppskattat/);
+  assert.match(html, /42,7–91,3 kg · n = 57 · uppskattat/);
+  assert.match(html, /Gäller &lt;gruppen&gt;/);
+  assert.equal((html.match(/Ingen uppgift i vår data/g) ?? []).length, 2, 'Beta saknar mått');
+  assert.match(html, /species-compare-disagreement[^>]*><strong[^>]*>Källorna skiljer sig<\/strong><p[^>]*>Metod &lt;ett&gt; och &lt;två&gt;/);
+  assert.ok(!html.includes('<details'), 'konflikten ska synas direkt i cellen');
+  assert.match(html, /species-compare-point/);
+  assert.match(html, /href="https:\/\/example.org\/a"/);
+  assert.match(html, /Ett &lt;fynd&gt;/);
+  assert.ok(!html.includes('<img'), 'inga bilder eller rekonstruktioner i tabellen');
+});
+
 test('kortet märks "Från …" när året flyttats bort från händelsen, annars inte', () => {
   const mansa = { id: 'prov', start: 1324, end: 1324, edtf: '1324', title: { sv: 'Mansa Musa i Kairo' } };
   assert.equal(detailYearNote(mansa, 1325, 1325), '', 'året står kvar där kortet öppnades');
@@ -192,4 +258,70 @@ test('kortet märks "Från …" när året flyttats bort från händelsen, annar
   const ongoing = { id: 'x', start: 1900 }; // utan slutår: samma som startåret
   assert.equal(detailYearNote(ongoing, 1900, 1900), '');
   assert.match(detailYearNote(ongoing, 1900, 1901), /^Från 1900/);
+});
+
+test('kroppskonturen skalas efter spannets mitt, har samma form för alla och finns inte för arter utan längd (#3725)', () => {
+  const base = { name: { sv: 'Alfa' }, start: -50, end: -50, span: 'x', marker: { letter: 'A', shape: 'circle' }, color: '#abcdef', sources: [] };
+  const rows = [
+    { ...base, id: 'a', size: { scope: { sv: 's' }, height: { lo: 100, hi: 150, n: 3 }, mass: { lo: 30, hi: 40, n: 3 }, sources: [] } },
+    { ...base, id: 'b', name: { sv: 'Beta' }, size: { scope: { sv: 's' }, height: { lo: 106, hi: 106, n: 1 }, mass: { lo: 30, hi: 30, n: 1 }, sources: [] } },
+    { ...base, id: 'c', name: { sv: 'Gamma' } }];
+  const reference = { label: { sv: 'Nutida vuxna' }, scope: { sv: 'Global medel <159>' }, height: { women: 159, men: 171, drawn: 165 }, sources: [] };
+  const html = speciesComparisonHtml(rows, { from: -100, to: 0 }, {}, reference);
+  assert.equal((html.match(/class="species-shape"/g) ?? []).length, 2, 'bara arter med längd får kontur');
+  assert.match(html, /Kontur vid 125 cm \(spannets mitt\)/);
+  assert.match(html, /Kontur vid 106 cm/);
+  assert.match(html, /106 cm · ett skelett · uppskattat/);
+  assert.match(speciesShapeKeyHtml(reference, {}), /Global medel &lt;159&gt;/);
+  assert.equal(speciesShapeKeyHtml(null), '');
+  assert.match(html, /aria-hidden="true"/);
+  // Samma kroppsform, bara skala: ritas med samma bana och skalfaktorn är längd / 100
+  assert.match(bodyOutlineSvg(125, 165, '#abcdef'), /scale\(1\.25\)/);
+  assert.match(bodyOutlineSvg(125, 165, '#abcdef'), /scale\(1\.65\)/);
+  assert.equal(bodyOutlineSvg(NaN, 165), '');
+  // Utan referens ritas ingen kontur och inga extra rader
+  const plain = speciesComparisonHtml(rows, { from: -100, to: 0 }, {});
+  assert.ok(!plain.includes('species-shape'));
+});
+
+// Ljudklipp (#2407, #2627): påhittade testexempel, ingen riktig data
+
+const audioSrcs = { a: { id: 'a', title: 'Filsida A', url: 'https://example.org/a', license: 'CC BY-SA 4.0' }, r: { id: 'r', title: 'Rekonstruktionen', url: 'https://example.org/r', license: 'CC BY 4.0' } };
+const clip = { file: 'audio/prov-1.mp3', source: 'a', speaker: 'Anna <b>Test</b>', lang: 'xx', text: 'Provtext', translation: { sv: 'Provöversättning' }, reconstructed: false };
+
+test('ljudrutan har spelare utan autouppspelning, text, talare och licens med länk till filsidan', () => {
+  const html = audioHtml({ id: 'prov', audio: [clip] }, audioSrcs);
+  assert.match(html, /<audio controls preload="none" src="audio\/prov-1\.mp3"/);
+  assert.ok(!/autoplay/.test(html), 'aldrig autouppspelning');
+  assert.match(html, /lang="xx">Provtext</);
+  assert.match(html, /Provöversättning/);
+  assert.match(html, /Anna &lt;b&gt;Test&lt;\/b&gt;/);
+  assert.ok(!html.includes('<b>Test</b>'), 'talarens namn ska undfly HTML');
+  assert.match(html, /<a href="https:\/\/example\.org\/a"[^>]*>CC BY-SA 4\.0/);
+  assert.ok(!/is-reconstructed/.test(html));
+});
+
+test('ett rekonstruerat klipp märks "ingen inspelning från tiden" med källa', () => {
+  const html = audioHtml({ id: 'prov', audio: [{ ...clip, reconstructed: true, reconstruction: { text: { sv: 'Provmetoden' }, source: 'r' } }] }, audioSrcs);
+  assert.match(html, /is-reconstructed/);
+  assert.match(html, /Rekonstruerat uttal enligt Provmetoden, ingen inspelning från tiden/);
+  assert.match(html, /href="https:\/\/example\.org\/r"/);
+});
+
+test('ljudrutan ritas inte utan klipp, medan källorna laddas eller när filsidan saknas i registret', () => {
+  assert.equal(audioHtml({ id: 'x' }, audioSrcs), '');
+  assert.equal(audioHtml({ id: 'x', audio: [clip] }, audioSrcs, true), '');
+  assert.equal(audioHtml({ id: 'x', audio: [{ ...clip, source: 'saknas' }] }, audioSrcs), '');
+});
+
+test('en kort fakta om språket visas under klippet med källa, och ritas inte utan källa (#4199)', () => {
+  const withAbout = { ...clip, about: { text: { sv: 'Provfakta <b>om</b> språket' }, sources: ['a'] } };
+  const html = audioHtml({ id: 'prov', audio: [withAbout] }, audioSrcs);
+  assert.match(html, /class="audio-about"/);
+  assert.match(html, /Om språket:/);
+  assert.match(html, /Provfakta &lt;b&gt;om&lt;\/b&gt; språket/);
+  assert.ok(!html.includes('<b>om</b>'), 'texten ska undfly HTML');
+  assert.match(html, /audio-about-src[^>]*>[^<]*<a href="https:\/\/example\.org\/a"/);
+  assert.ok(!/audio-about/.test(audioHtml({ id: 'prov', audio: [clip] }, audioSrcs)), 'utan fält ingen rad');
+  assert.ok(!/audio-about/.test(audioHtml({ id: 'prov', audio: [{ ...withAbout, about: { text: { sv: 'x' }, sources: ['saknas'] } }] }, audioSrcs)), 'utan känd källa ingen rad');
 });

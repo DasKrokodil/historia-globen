@@ -47,9 +47,10 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
         legend: element(), visible: true, open: true, text: {}, items: [{ group: { id: 'test', name: 'Test', color: '#fff' }, colonial: true }],
       });
       empire.render();
-      for (const key of ['colonialEmpires', 'highlightEmpire', 'closeEmpires']) {
+      for (const key of ['colonialEmpires', 'highlightEmpire']) {
         assert.ok(empire.legend.innerHTML.includes(ui('legend.' + key)), key);
       }
+      assert.ok(empire.legend.innerHTML.includes('aria-label="' + ui('common.close') + '"'), 'krysset heter Stäng (#4355)');
       const output = html() + inherited + empire.legend.innerHTML;
       assert.ok(!/legend\\.[a-zA-Z]+|\\{(?:religion|empires|empire|reason|year|layers|count|title)\\}/.test(output), 'rå nyckel eller platshållare');
       if ('${lang}' !== 'sv') assert.ok(!/Teckenförklaring|Söker riket|Läs mer om|Ärvt område|Stäng|osäkert/.test(output), 'svensk reservtext');
@@ -58,6 +59,39 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
         assert.ok(legend.legend.innerHTML.includes('TestReligion'));
         assert.ok(!legend.legend.innerHTML.includes('testreligion'));
       }
+    `], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr || result.error?.message);
+  });
+}
+
+// Källurvalets gränser prövas med syntetiska poster, utan historiska påståenden.
+test('upptäcktsvyns källor följer året, inkluderar gränsåren och tar bort dubbletter (#3787)', async () => {
+  const { discoverySourcesForYear: at } = await import('../js/layers/discovery.js');
+  const doc = { decorations: [{ source: 'dekor' }, { source: 'dekor' }], knowledge: [
+    { from: 1600, to: 1700, sources: ['äldre', 'dekor'] },
+    { from: 1767, sources: ['nyare'] },
+  ] };
+  assert.deepEqual(at(doc, 1500), { knowledgeCount: 0, ids: ['dekor'] });
+  assert.deepEqual(at(doc, 1600), { knowledgeCount: 1, ids: ['dekor', 'äldre'] });
+  assert.deepEqual(at(doc, 1700), { knowledgeCount: 1, ids: ['dekor', 'äldre'] });
+  assert.deepEqual(at(doc, 1701), { knowledgeCount: 0, ids: ['dekor'] });
+  assert.deepEqual(at(doc, 1767), { knowledgeCount: 1, ids: ['dekor', 'nyare'] });
+  assert.deepEqual(at(doc, 1900), { knowledgeCount: 1, ids: ['dekor', 'nyare'] });
+});
+
+for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+  test(`tom kartkunskap sägs synligt i förklaringen på ${lang} (#3787)`, () => {
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import assert from 'node:assert/strict';
+      globalThis.location = { search: '?lang=${lang}' };
+      globalThis.document = { activeElement: null };
+      const { ReligionLegend } = await import('./js/ui/legend.js');
+      const { ui } = await import('./js/i18n.js');
+      const el = { hidden: true, innerHTML: '', contains: () => false, querySelector: () => null, setAttribute() {} };
+      const discovery = { title: 'Test', perspective: 'Test', credit: 'Test', sources: [], knowledgeCount: 0 };
+      const legend = Object.assign(Object.create(ReligionLegend.prototype), { legend: el, items: [], focus: { discovery }, discoveryOpen: true, sect: {} });
+      legend.render(); assert(el.innerHTML.includes(ui('discovery.noKnowledge')));
+      discovery.knowledgeCount = 1; legend.render(); assert(!el.innerHTML.includes(ui('discovery.noKnowledge')));
     `], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr || result.error?.message);
   });

@@ -1,15 +1,16 @@
 // "Om källorna": källpolicy och källregistret från data/sources.json.
 // Källorna grupperas efter vad de används till (#141). Grupperna räknas fram ur datan:
 // vilka händelser, fun facts, riken, religioner, kartlager och bilder som pekar på varje källa.
-import { t, settings, loadReligions, loadForSources } from '../model.js';
+import { t, settings, loadReligions, loadForSources, spaceKey } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
-import { FIRST_ROWS, nextLimit, visibleRows, progress } from './sources-batches.js';
+import { FIRST_ROWS, nextLimit, visibleRows, progress, formatCount, totalText } from './sources-batches.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Sökningen bryr sig inte om stora bokstäver eller accenter (å, ä, ö räknas som a, a, o)
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const nf = n => formatCount(n, LANG);
 const short = (s, n = 70) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 const GROUPS = [
@@ -38,7 +39,7 @@ async function loadVersion() {
 }
 
 /** Räknar fram vilka uppgifter som pekar på varje källa, grupp för grupp. */
-function collect({ sources, events, funfacts, polities, empireGroups = [], land, borders, discovery, imageLayers, space }, religionsDoc) {
+function collect({ sources, events, funfacts, polities, empireGroups = [], land, borders, discovery, imageLayers, space, orbits }, religionsDoc) {
   const groups = Object.fromEntries(GROUPS.map(g => [g.id, { ...g, uses: new Map(), items: [] }]));
   const add = (gid, ids, label, review, item = true) => {
     const g = groups[gid];
@@ -53,7 +54,12 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   // Rymden (#1527): platsen på månen för en händelse har egna källor och egen status
   for (const x of space?.items ?? []) {
     if (!settings.showDrafts && x.review === 'draft') continue;
-    add('events', x.sources ?? [], ui('sources.spacePlace', { name: t(x.name), title: t(events.find(e => e.id === x.eventId)?.title ?? '') }), x.review);
+    add('events', x.sources ?? [], ui(spaceKey('sources.spacePlace', x.body), { name: t(x.name), title: t(events.find(e => e.id === x.eventId)?.title ?? '') }), x.review);
+  }
+  // Banor runt jorden (#3742): objektets uppgifter och varje banvärde har egna källor och egen status
+  for (const o of orbits?.objects ?? []) {
+    if (!settings.showDrafts && o.review === 'draft') continue;
+    add('events', [...(o.sources ?? []), ...Object.values(o.orbit ?? {}).map(v => v?.source).filter(Boolean)], ui('sources.orbit', { name: t(o.name) }), o.review);
   }
   for (const p of polities) add('empires', p.sources ?? [], t(p.name), p.review);
   // Faktarutan om riket (#170) och dess nyckelår
@@ -94,7 +100,7 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   if (land?.source) add('maps', [land.source], ui('sources.baseMap'), null);
   if (borders?.source) add('maps', [borders.source], ui('sources.modernBorders'), null);
   // Månkartan i månvyn (#1527): en kartbild utan egen granskningsnivå, som upptäcktsvyns bilder
-  for (const m of Object.values(space?.maps ?? {})) if (m.source) add('maps', [m.source], ui('sources.moonMap'), null, false);
+  for (const [body, m] of Object.entries(space?.maps ?? {})) if (m.source) add('maps', [m.source], ui(body === 'moon' ? 'sources.moonMap' : `sources.${body}Map`), null, false);
   // Upptäcktsvyns kartbilder (#101): havsmonster och kompassrosor ur gamla kartor, public domain
   for (const d of new Map((discovery?.decorations ?? []).map(d => [d.source, d])).values()) if (d.source) add('maps', [d.source], ui('sources.discovery', { title: t(d.title) }), null, false);
   // Bildlagren (#54, #1325): varje skiva som sidan visar (imageRows tar bort utkast) med sin källa och granskningsstatus (#1410)
@@ -126,7 +132,7 @@ export class SourcesDialog {
     Object.assign(this, { root, body, data, openBtn });
     this.versionPromise = null;
     this.onSettings = () => {};
-    this.onFeedback = () => {}; // Lämna förslag i raden om projektet (main.js öppnar formuläret)
+    this.onFeedback = () => {}; // Skicka förslag i raden om projektet (main.js öppnar formuläret)
     this.query = '';
     this.group = null;
     this.status = '';   // statusfiltret (#517): '' = alla, annars en nyckel i LEVELS
@@ -176,7 +182,7 @@ export class SourcesDialog {
         else if (x.review === 'source-checked') counts.checked++;
         else counts.draft++;
       }
-      return ui('sources.total', { checked: counts.checked + counts.two, two: counts.two, draft: counts.draft });
+      return totalText(counts, ui, LANG);
     };
 
     this.body.innerHTML = `
@@ -203,7 +209,6 @@ export class SourcesDialog {
       <div class="src-list"></div>
       <!-- Registret ritas i omgångar (#3529): första vyn är kort, resten läses in med Visa fler -->
       <div class="src-more" hidden>
-        <p class="src-more-status"></p>
         <button type="button" class="chip-btn src-more-btn"></button>
       </div>
       <div class="check-row">
@@ -211,7 +216,6 @@ export class SourcesDialog {
         <label for="show-drafts">${esc(ui('sources.showDrafts'))}</label>
       </div>
       <details class="src-method src-news" data-news hidden></details>
-      <p class="src-version" hidden></p>
       <details class="src-method">
         <summary>${esc(ui('sources.methods'))}</summary>
         ${this.summaryHtml()}
@@ -225,11 +229,13 @@ export class SourcesDialog {
           <p>${esc(ui('sources.urval.p2'))}</p>
           <p>${esc(ui('sources.urval.p3'))}</p>
           <p>${esc(ui('sources.urval.p4'))}</p>
+          <p class="src-balance">${esc(ui('sources.urval.balance'))}</p>
           <p>${esc(ui('sources.urval.p5'))}</p>
           <!-- Om projektet (#1575): licenser, en ingång för förslag och stöd där tvivlet uppstår, och länken till källkoden -->
           <p class="src-about">${esc(ui('sources.about'))} <button type="button" class="link-btn" data-open-feedback aria-haspopup="dialog" aria-controls="feedback">${esc(ui('help.feedbackBtn'))}</button> · <a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="${esc(ui('help.kofiLabel'))}">${esc(ui('more.support'))}<span aria-hidden="true"> ↗</span></a> · <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer">${esc(ui('sources.sourceCode'))}<span aria-hidden="true"> ↗</span><span class="sr-only"> ${esc(ui('legend.newTab'))}</span></a></p>
         </section>
-      </details>`;
+      </details>
+      <p class="src-version" hidden></p>`;
     this.body.querySelector('[data-all]')?.addEventListener('click', () => this.open());
     this.body.querySelector('[data-open-feedback]')?.addEventListener('click', () => this.onFeedback());
     for (const b of this.body.querySelectorAll('[data-jump]')) b.addEventListener('click', () => this.jumpTo(b.dataset.jump));
@@ -377,7 +383,7 @@ export class SourcesDialog {
     const groups = GROUPS.map(g => this.groups[g.id]).filter(g => g.id !== 'other' || g.uses.size);
     const loadingReligions = !this.data.religionsDoc;
     const pick = this.highlight ? s => this.highlight.includes(s.id) : () => true;
-    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const plural = (n, one, many) => `${nf(n)} ${n === 1 ? one : many}`;
     const status = LEVELS.find(l => l.key === this.status) ?? null;
     const options = this.statusOptions(groups);
     const select = this.body.querySelector('#src-status');
@@ -402,7 +408,7 @@ export class SourcesDialog {
         : g.id === 'other' ? ui('sources.unused')
         : g.items.length ? ui('sources.noReview') : ui('sources.noItems');
       const status = g.reviewed
-        ? LEVELS.filter(l => l.key !== 'draft' || g.counts.draft).map(l => `<span class="lv-txt"><i class="lv-${l.key}"></i>${g.counts[l.key]} ${l.label}</span>`).join('')
+        ? LEVELS.filter(l => l.key !== 'draft' || g.counts.draft).map(l => `<span class="lv-txt"><i class="lv-${l.key}"></i>${nf(g.counts[l.key])} ${l.label}</span>`).join('')
         : `<span class="lv-txt">${note}</span>`;
       return `<button type="button" class="src-group" data-group="${g.id}" aria-pressed="${this.group === g.id}">
         <span class="src-group-name">${esc(g.label)}</span>
@@ -416,8 +422,6 @@ export class SourcesDialog {
     // HTML byggs sedan bara för de rader som ritas (#3529).
     const q = norm(this.query.trim());
     const byId = new Map(sources.map(s => [s.id, s]));
-    const shown = new Set();
-    let imgShown = 0;
     const plan = groups.filter(g => !this.group || g.id === this.group).map(g => {
       const groupHit = q && norm(g.label).includes(q);
       const rows = [];
@@ -430,7 +434,6 @@ export class SourcesDialog {
         const srcHit = !q || groupHit || [s.title, s.id, s.license].some(x => norm(x).includes(q));
         const useHits = q ? uses.filter(u => norm(u).includes(q)) : [];
         if (!srcHit && !useHits.length) continue;
-        shown.add(s.id);
         rows.push(() => `<tr>
           <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${usedBy(uses, srcHit ? null : useHits)}</td>
           <td>${esc(s.license)}</td>
@@ -438,7 +441,6 @@ export class SourcesDialog {
         </tr>`);
       }
       const imgRows = this.highlight || status ? [] : (g.images ?? []).map(x => imageRow(x, byId, q, groupHit)).filter(Boolean);
-      imgShown += imgRows.length;
       return { g, rows, imgRows };
     }).filter(sec => sec.rows.length || sec.imgRows.length);
 
@@ -451,7 +453,7 @@ export class SourcesDialog {
     const sections = plan.map(({ g, rows, imgRows }) => {
       const imgHtml = take(imgRows), rowHtml = take(rows);
       if (!imgHtml.length && !rowHtml.length) return '';
-      const imgTable = imgHtml.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${imgRows.length}</span></h5>
+      const imgTable = imgHtml.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${nf(imgRows.length)}</span></h5>
         <div class="src-table-wrap"><table class="src-table src-images">
           <thead><tr><th>${esc(ui('sources.event'))}</th><th>${esc(ui('sources.kind'))}</th><th>${esc(ui('sources.credit'))}</th><th>${esc(ui('sources.license'))}</th></tr></thead>
           <tbody>${imgHtml.join('')}</tbody>
@@ -462,29 +464,24 @@ export class SourcesDialog {
           <tbody>${rowHtml.join('')}</tbody>
         </table></div>` : '';
       return `<section class="src-section" data-group="${g.id}">
-        <h4>${esc(g.label)} <span class="src-n">${g.images ? imgRows.length + rows.length : rows.length}</span></h4>
+        <h4>${esc(g.label)} <span class="src-n">${nf(g.images ? imgRows.length + rows.length : rows.length)}</span></h4>
         ${imgTable}${srcTable}
       </section>`;
     }).filter(Boolean);
 
-    const all = sources.filter(pick).length;
     const where = (this.group ? ui('sources.inGroup', { group: this.groups[this.group].label }) : '')
       + (status ? ` ${ui('sourcesSummary.filtered', { status: `"${statusLabel}"` })}` : '');
-    const items = [shown.size || !imgShown ? ui('sources.sourceFraction', { n: shown.size, all }) : '',
-      imgShown ? plural(imgShown, ...ui('sources.noun.image')) : ''].filter(Boolean).join(ui('sources.join'));
-    const listShown = more.rest ? ui('sources.listShown', { shown: more.shown, total: more.total }) : '';
-    const hits = q || this.group || status
-      ? (shown.size || imgShown ? ui('sources.showing', { items, where })
-        : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where }))
-      : `${plural(all, ...ui('sources.noun.source'))}.`;
-    // Raden är en aria-live-yta: antalet rader som ritas läses upp när Visa fler har tryckts
-    this.body.querySelector('.src-hits').textContent = [hits, listShown].filter(Boolean).join(' ');
+    // En källa kan finnas i flera grupper och bilder har egna rader. Räkna samma rader som Visa fler.
+    const listShown = ui(more.total === 1 ? 'sources.listOne' : 'sources.listShown', {
+      shown: nf(more.shown), total: nf(more.total), where,
+    });
+    this.body.querySelector('.src-hits').textContent = more.total ? listShown
+      : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where });
     this.body.querySelector('.src-list').innerHTML = sections.join('');
     const moreRow = this.body.querySelector('.src-more');
     moreRow.hidden = !more.rest;
     if (more.rest) {
-      moreRow.querySelector('.src-more-status').textContent = listShown;
-      moreRow.querySelector('.src-more-btn').textContent = ui('sources.more', { n: more.next });
+      moreRow.querySelector('.src-more-btn').textContent = ui(more.next === 1 ? 'sources.moreOne' : 'sources.more', { n: nf(more.next) });
     }
   }
 
@@ -503,8 +500,9 @@ export class SourcesDialog {
     target.focus();
   }
 
-  hide() {
+  hide(refocus = true) {
     this.root.hidden = true;
+    if (!refocus) { this.returnTo = null; this.returnHost = null; return; } // en annan dialog har öppnats och behåller fokus (#4336)
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
     const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
     const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;

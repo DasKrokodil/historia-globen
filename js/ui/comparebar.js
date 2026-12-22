@@ -106,6 +106,19 @@ export function createCompareBar(app) {
   el.exit.addEventListener('click', () => leave());
   for (const part of [el.bar, el.divider]) part.addEventListener('keydown', e => { if (e.key === 'Escape') { leave(); e.stopPropagation(); } });
 
+  // Telefonen vrids liggande medan jämförelsen är på (#3610): fönstret blir för lågt för reglaget och årtalen, som annars läggs över stegraden och
+  // Visste du?-märket. Jämförelsen avslutas då med samma besked som länken och knappen ger ("behöver ett högre fönster"), i stället för att stå kvar.
+  if (typeof matchMedia === 'function') {
+    const tall = matchMedia('(min-height: 601px)');
+    tall.addEventListener('change', () => {
+      if (tall.matches || !compare.active) return;
+      compare.stop();
+      const text = ui('compare.blocked.narrow');
+      say2(text);
+      app.linkNotice?.showText(text, { ms: NOTICE_MS, announce: false });
+    });
+  }
+
   /** Börjar jämförelsen (eller säger varför den inte får börja). Ger true när den pågår. */
   function begin({ year = null } = {}) {
     const why = compare.blocked();

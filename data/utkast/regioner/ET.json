@@ -1,0 +1,219 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "ET",
+ "qid": "Q115",
+ "namn": {
+  "sv": "Etiopien",
+  "en": "Ethiopia",
+  "de": "Äthiopien",
+  "es": "Etiopía",
+  "fr": "Éthiopie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 14,
+ "antalNaturalEarth": 11,
+ "antalParade": 10,
+ "regioner": [
+  {
+   "adm1": "ETH-3133",
+   "iso": "ET-AA",
+   "namnNE": "Addis Ababa",
+   "typ": "Administrative State",
+   "qid": "Q3624",
+   "namn": {
+    "en": "Addis Ababa",
+    "de": "Addis Abeba",
+    "es": "Adís Abeba",
+    "fr": "Addis-Abeba",
+    "sv": "Addis Abeba"
+   },
+   "koord": "Point(38.7525 9.035833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Addis_Ababa.json"
+  },
+  {
+   "adm1": "ETH-3111",
+   "iso": "ET-AF",
+   "namnNE": "Afar",
+   "typ": "Administrative State",
+   "qid": "Q193494",
+   "namn": {
+    "fr": "Afar",
+    "de": "Afar-Region",
+    "en": "Afar Region",
+    "es": "región Afar",
+    "sv": "Afar"
+   },
+   "koord": "Point(41.416666666 11.816666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Afar_Region.json"
+  },
+  {
+   "adm1": "ETH-3109",
+   "iso": "ET-AM",
+   "namnNE": "Amhara",
+   "typ": "Administrative State",
+   "qid": "Q203009",
+   "namn": {
+    "fr": "Amhara",
+    "de": "Amhara",
+    "en": "Amhara Region",
+    "es": "Región de Amhara",
+    "sv": "Amhara"
+   },
+   "koord": "Point(37.9578 11.6608)",
+   "metod": "iso",
+   "underlag": "wikipedia__Amhara_Region.json"
+  },
+  {
+   "adm1": "ETH-3132",
+   "iso": "ET-BE",
+   "namnNE": "Benshangul-Gumaz",
+   "typ": "Administrative State",
+   "qid": "Q207635",
+   "namn": {
+    "fr": "Benishangul-Gumuz",
+    "sv": "Benishangul-Gumuz",
+    "de": "Benishangul-Gumuz",
+    "en": "Benishangul-Gumuz Region",
+    "es": "Benishangul-Gumaz"
+   },
+   "koord": "Point(35.733030555 10.639013888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Benishangul-Gumuz_Region.json"
+  },
+  {
+   "adm1": "ETH-3135",
+   "iso": "ET-DD",
+   "namnNE": "Dire Dawa",
+   "typ": "Administrative State",
+   "qid": "Q193486",
+   "namn": {
+    "en": "Dire Dawa",
+    "de": "Dire Dawa",
+    "es": "Dire Dawa",
+    "fr": "Dire Dawa",
+    "sv": "Dire Dawa"
+   },
+   "koord": "Point(41.866666666 9.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dire_Dawa.json"
+  },
+  {
+   "adm1": "ETH-3130",
+   "iso": "ET-GA",
+   "namnNE": "Gambela Peoples",
+   "typ": "Administrative State",
+   "qid": "Q207638",
+   "namn": {
+    "de": "Gambela",
+    "en": "Gambela Region",
+    "es": "Gambela",
+    "fr": "Gambela",
+    "sv": "Gambela Hizboch"
+   },
+   "koord": "Point(34.689330555 7.618441666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gambela_Region.json"
+  },
+  {
+   "adm1": "ETH-3136",
+   "iso": "ET-HA",
+   "namnNE": "Harari People",
+   "typ": "Administrative State",
+   "qid": "Q1033855",
+   "namn": {
+    "de": "Harar",
+    "en": "Harari Region",
+    "es": "Región Harar",
+    "fr": "Harar",
+    "sv": "Harari"
+   },
+   "koord": "Point(42.123813888 9.310994444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Harari_Region.json"
+  },
+  {
+   "adm1": "ETH-3131",
+   "iso": "ET-OR",
+   "namnNE": "Oromiya",
+   "typ": "Administrative State",
+   "qid": "Q202107",
+   "namn": {
+    "de": "Oromia",
+    "en": "Oromia Region",
+    "es": "Región de Oromía",
+    "fr": "Oromia",
+    "sv": "Oromia"
+   },
+   "koord": "Point(39.381180555 7.989061111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Oromia.json"
+  },
+  {
+   "adm1": "ETH-3134",
+   "iso": "ET-SO",
+   "namnNE": "Somali",
+   "typ": "Administrative State",
+   "qid": "Q202800",
+   "namn": {
+    "de": "Somali",
+    "fr": "Somali",
+    "sv": "Somali",
+    "en": "Somali Region",
+    "es": "región Somalí"
+   },
+   "koord": "Point(44.296875 7.438730555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Somali_Region.json"
+  },
+  {
+   "adm1": "ETH-3110",
+   "iso": "ET-TI",
+   "namnNE": "Tigray",
+   "typ": "Administrative State",
+   "qid": "Q200127",
+   "namn": {
+    "fr": "Tigré",
+    "de": "Tigray",
+    "es": "Tigray",
+    "en": "Tigray Region",
+    "sv": "Tigray"
+   },
+   "koord": "Point(39.0875 13.575)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tigray_Region.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q1070673",
+   "iso": "ET-SI",
+   "namn": "Sidama Region"
+  },
+  {
+   "qid": "Q109788993",
+   "iso": "ET-SW",
+   "namn": "Southwest Ethiopia Regional State"
+  },
+  {
+   "qid": "Q122148951",
+   "iso": null,
+   "namn": "South Ethiopia Regional State"
+  },
+  {
+   "qid": "Q122415622",
+   "iso": null,
+   "namn": "Central Ethiopia Regional State"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "ETH-3129",
+   "iso": "ET-SN",
+   "namn": "Southern Nations, Nationalities and Peoples",
+   "typ": "Administrative State"
+  }
+ ]
+}

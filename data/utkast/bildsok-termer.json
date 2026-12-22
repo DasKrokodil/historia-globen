@@ -1,0 +1,28 @@
+{
+ "schema": "historia-globen/bildsok-termer@1",
+ "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Fjärde rundan för de två händelser som fortfarande saknar bild (#2655, #436): Maling och tionde kavalleriet.",
+ "termer": {
+  "slaget-vid-maling-342-fkr": [
+   "Category:Sun Bin",
+   "Category:Battle of Maling",
+   "Category:Pang Juan",
+   "Category:Art of War by Sun Bin",
+   "Sun Bin Qi general Warring States painting",
+   "Sun Bin Pang Juan Maling ambush",
+   "Battle of Maling Warring States",
+   "Warring States period Qi Wei war illustration",
+   "Maling Road ambush crossbow Sun Bin"
+  ],
+  "tionde-kavalleriet-bildas-1866": [
+   "Category:10th Cavalry Regiment (United States)",
+   "Category:Buffalo Soldiers",
+   "Category:Buffalo Soldiers in the American Old West",
+   "Captain Thomas C. Lebo 10th Cavalry Grabill",
+   "10th Cavalry ambulances Trexler",
+   "10th Cavalry Regiment 1890s photograph",
+   "Buffalo Soldiers 10th Cavalry Library of Congress",
+   "10th Cavalry troopers Fort Concho",
+   "Troop 10th Cavalry Montana 1893"
+  ]
+ }
+}

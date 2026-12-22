@@ -6,7 +6,7 @@
       "category": "upptackter",
       "title": {
         "sv": "Cooks första resa (Endeavour)",
-        "en": "Cook's first voyage (Endeavour)",
+        "en": "Cook’s first voyage (Endeavour)",
         "de": "Cooks erste Reise (Endeavour)",
         "fr": "Premier voyage de Cook (Endeavour)",
         "es": "Primer viaje de Cook (Endeavour)"
@@ -26,13 +26,13 @@
         "title": {
           "sv": "Källorna skiljer sig",
           "en": "The sources differ",
-          "de": "Die Quellen unterscheiden sich",
+          "de": "Die Quellen weichen voneinander ab",
           "fr": "Les sources divergent",
           "es": "Las fuentes difieren"
         },
         "text": {
           "sv": "Avfärden från Plymouth anges till den 26 augusti 1768 (Wikipedia) eller den 25 augusti (Dictionary of National Biography och Encyclopædia Britannica 1911). Ankomsten till Downs anges till den 12 juli 1771 i Wikipedia men den 12 juni i båda de äldre uppslagsverken. Botany Bay siktades den 28 april 1770 enligt Britannica; enligt Wikipedia gick Cook i land där den 29 april. Point Hicks siktades den 19 april enligt loggboken, vilket enligt Wikipedia motsvarar den 20 april i dagens tideräkning. Sträckorna till sjöss är ritade ungefärligt mellan de platser källorna nämner.",
-          "en": "The departure from Plymouth is given as 26 August 1768 (Wikipedia) or 25 August (Dictionary of National Biography and Encyclopædia Britannica 1911). Arrival in the Downs is given as 12 July 1771 in Wikipedia but 12 June in both older reference works. Botany Bay was sighted on 28 April 1770 according to Britannica; according to Wikipedia Cook landed there on 29 April. Point Hicks was sighted on 19 April by the ship's log, which Wikipedia says corresponds to 20 April in civil reckoning. The sea legs are drawn approximately between the places the sources name.",
+          "en": "The departure from Plymouth is given as 26 August 1768 (Wikipedia) or 25 August (Dictionary of National Biography and Encyclopædia Britannica 1911). Arrival in the Downs is given as 12 July 1771 in Wikipedia but 12 June in both older reference works. Botany Bay was sighted on 28 April 1770 according to Britannica; according to Wikipedia Cook landed there on 29 April. Point Hicks was sighted on 19 April by the ship’s log, which Wikipedia says corresponds to 20 April in civil reckoning. The sea legs are drawn approximately between the places the sources name.",
           "de": "Die Abfahrt von Plymouth wird auf den 26. August 1768 (Wikipedia) oder den 25. August (Dictionary of National Biography und Encyclopædia Britannica 1911) datiert. Die Ankunft in den Downs wird bei Wikipedia auf den 12. Juli 1771 datiert, in beiden älteren Nachschlagewerken aber auf den 12. Juni. Die Botany Bay wurde laut Britannica am 28. April 1770 gesichtet; laut Wikipedia ging Cook dort am 29. April an Land. Point Hicks wurde laut Logbuch am 19. April gesichtet, was laut Wikipedia nach heutiger Zeitrechnung dem 20. April entspricht. Die Strecken auf See sind ungefähr zwischen den Orten gezeichnet, die die Quellen nennen.",
           "fr": "Le départ de Plymouth est daté du 26 août 1768 (Wikipédia) ou du 25 août (Dictionary of National Biography et Encyclopædia Britannica 1911). L’arrivée aux Downs est datée du 12 juillet 1771 sur Wikipédia, mais du 12 juin dans les deux encyclopédies plus anciennes. Botany Bay fut aperçue le 28 avril 1770 selon la Britannica ; selon Wikipédia, Cook y débarqua le 29 avril. Point Hicks fut aperçu le 19 avril selon le journal de bord, ce qui correspond selon Wikipédia au 20 avril dans le calendrier actuel. Les trajets en mer sont tracés de façon approximative entre les lieux mentionnés par les sources.",
           "es": "La salida de Plymouth se fecha el 26 de agosto de 1768 (Wikipedia) o el 25 de agosto (Dictionary of National Biography y Encyclopædia Britannica 1911). La llegada a los Downs se fecha el 12 de julio de 1771 en Wikipedia, pero el 12 de junio en las dos enciclopedias más antiguas. Botany Bay se avistó el 28 de abril de 1770 según la Britannica; según Wikipedia, Cook desembarcó allí el 29 de abril. Point Hicks se avistó el 19 de abril según el cuaderno de bitácora, lo que según Wikipedia corresponde al 20 de abril en el calendario actual. Los tramos por mar están dibujados de forma aproximada entre los lugares que mencionan las fuentes."
@@ -50,6 +50,7 @@
         {
           "from": 1768.65,
           "to": 1768.872,
+          "mode": "ship",
           "edtf": "1768-08-26/1768-11-15",
           "path": [
             [-4.1, 50.4],
@@ -109,6 +110,7 @@
         {
           "from": 1768.918,
           "to": 1769.279,
+          "mode": "ship",
           "edtf": "1768-12-02/1769-04-13",
           "path": [
             [-43.2, -22.9],
@@ -181,6 +183,7 @@
         {
           "from": 1769.529,
           "to": 1769.603,
+          "mode": "ship",
           "edtf": "1769-07-13/1769-08-09",
           "path": [
             [-149.5, -17.5],
@@ -218,12 +221,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1769.603,
           "to": 1769.764,
+          "mode": "ship",
           "edtf": "1769-08-09/1769-10-07",
           "path": [
             [-151.4, -16.8],
@@ -279,6 +284,7 @@
         {
           "from": 1769.764,
           "to": 1770.038,
+          "mode": "ship",
           "edtf": "1769-10-07/1770-01",
           "path": [
             [178.0, -38.7],
@@ -385,6 +391,7 @@
         {
           "from": 1770.096,
           "to": 1770.244,
+          "mode": "ship",
           "edtf": "1770-02-05/1770-03-31",
           "path": [
             [174.0, -41.2],
@@ -443,12 +450,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1770.244,
           "to": 1770.323,
+          "mode": "ship",
           "edtf": "1770-03-31/1770-04-29",
           "path": [
             [173.9, -41.0],
@@ -468,7 +477,7 @@
               "at": [148.9, -38.0],
               "name": {
                 "sv": "Point Hicks: Australiens östkust siktas",
-                "en": "Point Hicks: Australia's east coast sighted",
+                "en": "Point Hicks: Australia’s east coast sighted",
                 "de": "Point Hicks: Australiens Ostküste in Sicht",
                 "fr": "Point Hicks : la côte est de l’Australie est aperçue",
                 "es": "Point Hicks: se avista la costa este de Australia"
@@ -507,6 +516,7 @@
         {
           "from": 1770.342,
           "to": 1770.455,
+          "mode": "ship",
           "edtf": "1770-05-06/1770-06-16",
           "path": [
             [151.2, -34.0],
@@ -581,6 +591,7 @@
         {
           "from": 1770.586,
           "to": 1770.773,
+          "mode": "ship",
           "edtf": "1770-08-03/1770-10",
           "path": [
             [145.2, -15.5],
@@ -649,12 +660,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1770.984,
           "to": 1771.526,
+          "mode": "ship",
           "edtf": "1770-12-26/1771-07-12",
           "path": [
             [106.8, -6.2],
@@ -756,7 +769,7 @@
       "category": "upptackter",
       "title": {
         "sv": "Cooks andra resa (Resolution och Adventure)",
-        "en": "Cook's second voyage (Resolution and Adventure)",
+        "en": "Cook’s second voyage (Resolution and Adventure)",
         "de": "Cooks zweite Reise (Resolution und Adventure)",
         "fr": "Deuxième voyage de Cook (Resolution et Adventure)",
         "es": "Segundo viaje de Cook (Resolution y Adventure)"
@@ -776,7 +789,7 @@
         "title": {
           "sv": "Källorna skiljer sig",
           "en": "The sources differ",
-          "de": "Die Quellen unterscheiden sich",
+          "de": "Die Quellen weichen voneinander ab",
           "fr": "Les sources divergent",
           "es": "Las fuentes difieren"
         },
@@ -800,6 +813,7 @@
         {
           "from": 1772.53,
           "to": 1772.582,
+          "mode": "ship",
           "edtf": "1772-07-13/1772-08-01",
           "path": [
             [-4.1, 50.4],
@@ -853,6 +867,7 @@
         {
           "from": 1772.59,
           "to": 1772.612,
+          "mode": "ship",
           "edtf": "1772-08/1772-08-12",
           "path": [
             [-16.9, 32.6],
@@ -882,12 +897,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1772.62,
           "to": 1772.828,
+          "mode": "ship",
           "edtf": "1772-08/1772-10-30",
           "path": [
             [-23.5, 14.9],
@@ -919,12 +936,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1772.891,
           "to": 1773.23,
+          "mode": "ship",
           "edtf": "1772-11-22/1773-03-26",
           "path": [
             [18.4, -33.9],
@@ -951,7 +970,7 @@
               "at": [11.2, -59.3],
               "name": {
                 "sv": "Bouvets Kap Circoncision är inte land",
-                "en": "Bouvet's Cape Circoncision is not land",
+                "en": "Bouvet’s Cape Circoncision is not land",
                 "de": "Bouvets Kap Circoncision ist kein Land",
                 "fr": "Le cap de la Circoncision de Bouvet n’est pas une terre",
                 "es": "El cabo Circoncisión de Bouvet no es tierra"
@@ -1009,6 +1028,7 @@
         {
           "from": 1773.342,
           "to": 1773.375,
+          "mode": "ship",
           "edtf": "1773-05/1773-05-18",
           "path": [
             [166.6, -45.8],
@@ -1042,12 +1062,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.43,
           "to": 1773.625,
+          "mode": "ship",
           "edtf": "1773-06-07/1773-08",
           "path": [
             [174.0, -41.2],
@@ -1094,12 +1116,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.644,
           "to": 1773.767,
+          "mode": "ship",
           "edtf": "1773-08-24/1773-10-08",
           "path": [
             [-149.2, -17.7],
@@ -1176,12 +1200,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.767,
           "to": 1773.838,
+          "mode": "ship",
           "edtf": "1773-10-08/1773-11-03",
           "path": [
             [-175.2, -21.2],
@@ -1214,12 +1240,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.899,
           "to": 1774.189,
+          "mode": "ship",
           "edtf": "1773-11-25/1774-03-11",
           "path": [
             [174.0, -41.2],
@@ -1315,6 +1343,7 @@
         {
           "from": 1774.203,
           "to": 1774.304,
+          "mode": "ship",
           "edtf": "1774-03-16/1774-04-22",
           "path": [
             [-109.3, -27.1],
@@ -1357,12 +1386,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1774.364,
           "to": 1774.786,
+          "mode": "ship",
           "edtf": "1774-05/1774-10",
           "path": [
             [-149.5, -17.5],
@@ -1489,12 +1520,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1774.858,
           "to": 1775.216,
+          "mode": "ship",
           "edtf": "1774-11-10/1775-03",
           "path": [
             [174.0, -41.2],
@@ -1586,6 +1619,7 @@
         {
           "from": 1775.318,
           "to": 1775.575,
+          "mode": "ship",
           "edtf": "1775-04/1775-07-30",
           "path": [
             [18.4, -33.9],
@@ -1671,14 +1705,14 @@
       "category": "upptackter",
       "title": {
         "sv": "Cooks tredje resa (Resolution och Discovery)",
-        "en": "Cook's third voyage (Resolution and Discovery)",
+        "en": "Cook’s third voyage (Resolution and Discovery)",
         "de": "Cooks dritte Reise (Resolution und Discovery)",
         "fr": "Troisième voyage de Cook (Resolution et Discovery)",
         "es": "Tercer viaje de Cook (Resolution y Discovery)"
       },
       "summary": {
         "sv": "Cooks sista resa ska hitta Nordvästpassagen mellan Stilla havet och Atlanten, och föra hem Omai från Raiatea. Cook följer Nordamerikas västkust från Oregon till Alaska, går genom Berings sund och stoppas av packis på omkring 70° N i augusti 1778. Vintern tillbringas på Hawaii. I Kealakekuabukten dödas Cook den 14 februari 1779 i en strid med invånarna.",
-        "en": "Cook's last voyage is to find the Northwest Passage between the Pacific and the Atlantic, and to take Omai home to Raiatea. Cook follows the west coast of North America from Oregon to Alaska, passes through the Bering Strait and is stopped by pack ice at about 70° N in August 1778. The winter is spent in Hawaii. At Kealakekua Bay Cook is killed on 14 February 1779 in a clash with the islanders.",
+        "en": "Cook’s last voyage is to find the Northwest Passage between the Pacific and the Atlantic, and to take Omai, who came from Raiatea, home. Cook follows the west coast of North America from Oregon to Alaska, passes through the Bering Strait and is stopped by pack ice at about 70° N in August 1778. The winter is spent in Hawaii. At Kealakekua Bay Cook is killed on 14 February 1779 in a clash with the islanders.",
         "de": "Cooks letzte Reise soll die Nordwestpassage zwischen dem Pazifik und dem Atlantik finden und Omai heim nach Raiatea bringen. Cook folgt der Westküste Nordamerikas von Oregon bis Alaska, fährt durch die Beringstraße und wird im August 1778 bei etwa 70° N von Packeis gestoppt. Den Winter verbringt er auf Hawaii. In der Kealakekua-Bucht wird Cook am 14. Februar 1779 bei einem Gefecht mit den Einwohnern getötet.",
         "fr": "Le dernier voyage de Cook doit trouver le passage du Nord-Ouest entre le Pacifique et l’Atlantique et ramener Omai à Raiatea. Cook suit la côte ouest de l’Amérique du Nord de l’Oregon à l’Alaska, franchit le détroit de Béring et est arrêté par la banquise vers 70° N en août 1778. L’hiver se passe à Hawaï. Dans la baie de Kealakekua, Cook est tué le 14 février 1779 lors d’un affrontement avec les habitants.",
         "es": "El último viaje de Cook debe encontrar el paso del Noroeste entre el Pacífico y el Atlántico y llevar a Omai de vuelta a Raiatea. Cook sigue la costa oeste de Norteamérica desde Oregón hasta Alaska, cruza el estrecho de Bering y la banquisa lo detiene hacia los 70° N en agosto de 1778. El invierno lo pasan en Hawái. En la bahía de Kealakekua, Cook muere el 14 de febrero de 1779 en un enfrentamiento con los habitantes."
@@ -1691,13 +1725,13 @@
         "title": {
           "sv": "Källorna skiljer sig",
           "en": "The sources differ",
-          "de": "Die Quellen unterscheiden sich",
+          "de": "Die Quellen weichen voneinander ab",
           "fr": "Les sources divergent",
           "es": "Las fuentes difieren"
         },
         "text": {
           "sv": "Skeppen lämnade Godahoppsudden tillsammans den 1 december 1776 enligt Wikipedia men den 30 november enligt Dictionary of National Biography och Encyclopædia Britannica 1911. Hawaiiöarna siktades den 18 januari 1778 enligt Wikipedia; Britannica skriver i början av februari 1778 och nämner att spanjoren Gaetano kanske såg öarna redan 1555. Ankomsten till Kealakekuabukten den 17 januari 1779 och Cooks död den 14 februari 1779 står i Wikipedia och Britannica; Dictionary of National Biography anger inget uttryckligt datum för Cooks död. Hur långt norrut isen stoppade skeppen 1778 anges som 70° N den 17 augusti (Wikipedia) och 70° 41′ N (Britannica). Sträckorna till sjöss är ritade ungefärligt mellan de platser källorna nämner.",
-          "en": "The ships left the Cape of Good Hope together on 1 December 1776 according to Wikipedia but on 30 November according to the Dictionary of National Biography and Encyclopædia Britannica 1911. The Hawaiian Islands were sighted on 18 January 1778 according to Wikipedia; Britannica says early February 1778 and mentions that the Spaniard Gaetano may have seen the islands as early as 1555. Arrival at Kealakekua Bay on 17 January 1779 and Cook's death on 14 February 1779 are given by Wikipedia and Britannica; the Dictionary of National Biography gives no explicit date for Cook's death. How far north the ice stopped the ships in 1778 is given as 70° N on 17 August (Wikipedia) and 70° 41′ N (Britannica). The sea legs are drawn approximately between the places the sources name.",
+          "en": "The ships left the Cape of Good Hope together on 1 December 1776 according to Wikipedia but on 30 November according to the Dictionary of National Biography and Encyclopædia Britannica 1911. The Hawaiian Islands were sighted on 18 January 1778 according to Wikipedia; Britannica says early February 1778 and mentions that the Spaniard Gaetano may have seen the islands as early as 1555. Arrival at Kealakekua Bay on 17 January 1779 and Cook’s death on 14 February 1779 are given by Wikipedia and Britannica; the Dictionary of National Biography gives no explicit date for Cook’s death. How far north the ice stopped the ships in 1778 is given as 70° N on 17 August (Wikipedia) and 70° 41′ N (Britannica). The sea legs are drawn approximately between the places the sources name.",
           "de": "Die Schiffe verließen das Kap der Guten Hoffnung laut Wikipedia gemeinsam am 1. Dezember 1776, laut Dictionary of National Biography und Encyclopædia Britannica 1911 aber am 30. November. Die Hawaii-Inseln wurden laut Wikipedia am 18. Januar 1778 gesichtet; Britannica schreibt Anfang Februar 1778 und erwähnt, dass der Spanier Gaetano die Inseln vielleicht schon 1555 gesehen hat. Die Ankunft in der Kealakekua-Bucht am 17. Januar 1779 und Cooks Tod am 14. Februar 1779 stehen bei Wikipedia und in der Britannica; das Dictionary of National Biography nennt kein ausdrückliches Datum für Cooks Tod. Wie weit nördlich das Eis die Schiffe 1778 stoppte, wird mit 70° N am 17. August (Wikipedia) und 70° 41′ N (Britannica) angegeben. Die Strecken auf See sind ungefähr zwischen den Orten gezeichnet, die die Quellen nennen.",
           "fr": "Les navires quittèrent ensemble le cap de Bonne-Espérance le 1er décembre 1776 selon Wikipédia, mais le 30 novembre selon le Dictionary of National Biography et l’Encyclopædia Britannica 1911. Les îles Hawaï furent aperçues le 18 janvier 1778 selon Wikipédia ; la Britannica écrit début février 1778 et mentionne que l’Espagnol Gaetano vit peut-être les îles dès 1555. L’arrivée dans la baie de Kealakekua le 17 janvier 1779 et la mort de Cook le 14 février 1779 figurent dans Wikipédia et la Britannica ; le Dictionary of National Biography ne donne pas de date explicite pour la mort de Cook. La limite nord où la glace arrêta les navires en 1778 est indiquée comme 70° N le 17 août (Wikipédia) et 70° 41′ N (Britannica). Les trajets en mer sont tracés de façon approximative entre les lieux mentionnés par les sources.",
           "es": "Los barcos dejaron juntos el cabo de Buena Esperanza el 1 de diciembre de 1776 según Wikipedia, pero el 30 de noviembre según el Dictionary of National Biography y la Encyclopædia Britannica 1911. Las islas Hawái se avistaron el 18 de enero de 1778 según Wikipedia; la Britannica escribe a comienzos de febrero de 1778 y menciona que el español Gaetano quizá vio las islas ya en 1555. La llegada a la bahía de Kealakekua el 17 de enero de 1779 y la muerte de Cook el 14 de febrero de 1779 figuran en Wikipedia y la Britannica; el Dictionary of National Biography no da una fecha explícita de la muerte de Cook. Hasta dónde llegaron los barcos hacia el norte antes de que el hielo los detuviera en 1778 se indica como 70° N el 17 de agosto (Wikipedia) y 70° 41′ N (Britannica). Los tramos por mar están dibujados de forma aproximada entre los lugares que mencionan las fuentes."
@@ -1715,6 +1749,7 @@
         {
           "from": 1776.527,
           "to": 1776.582,
+          "mode": "ship",
           "edtf": "1776-07-12/1776-08",
           "path": [
             [-4.1, 50.4],
@@ -1768,6 +1803,7 @@
         {
           "from": 1776.59,
           "to": 1776.795,
+          "mode": "ship",
           "edtf": "1776-08-04/1776-10-18",
           "path": [
             [-16.2, 28.5],
@@ -1810,12 +1846,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1776.915,
           "to": 1777.068,
+          "mode": "ship",
           "edtf": "1776-12-01/1777-01-26",
           "path": [
             [18.4, -33.9],
@@ -1857,7 +1895,7 @@
               "at": [147.0, -42.0],
               "name": {
                 "sv": "Van Diemens land (Tasmanien)",
-                "en": "Van Diemen's Land (Tasmania)",
+                "en": "Van Diemen’s Land (Tasmania)",
                 "de": "Van-Diemens-Land (Tasmanien)",
                 "fr": "Terre de Van Diemen (Tasmanie)",
                 "es": "Tierra de Van Diemen (Tasmania)"
@@ -1869,12 +1907,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.079,
           "to": 1777.115,
+          "mode": "ship",
           "edtf": "1777-01/1777-02-12",
           "path": [
             [147.6, -43.6],
@@ -1906,12 +1946,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.151,
           "to": 1777.321,
+          "mode": "ship",
           "edtf": "1777-02/1777-04",
           "path": [
             [174.0, -41.2],
@@ -1966,12 +2008,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.534,
           "to": 1777.611,
+          "mode": "ship",
           "edtf": "1777-07/1777-08-12",
           "path": [
             [-174.8, -20.6],
@@ -2011,12 +2055,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.611,
           "to": 1777.838,
+          "mode": "ship",
           "edtf": "1777-08-12/1777-11-03",
           "path": [
             [-149.5, -17.5],
@@ -2055,12 +2101,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.932,
           "to": 1777.978,
+          "mode": "ship",
           "edtf": "1777-12/1777-12-24",
           "path": [
             [-151.4, -16.8],
@@ -2108,12 +2156,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.003,
           "to": 1778.088,
+          "mode": "ship",
           "edtf": "1778-01-02/1778-02-02",
           "path": [
             [-157.4, 1.9],
@@ -2176,6 +2226,7 @@
         {
           "from": 1778.088,
           "to": 1778.238,
+          "mode": "ship",
           "edtf": "1778-02-02/1778-03-29",
           "path": [
             [-160.0, 21.8],
@@ -2233,6 +2284,7 @@
         {
           "from": 1778.315,
           "to": 1778.438,
+          "mode": "ship",
           "edtf": "1778-04-26/1778-06",
           "path": [
             [-126.6, 49.8],
@@ -2282,12 +2334,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.438,
           "to": 1778.625,
+          "mode": "ship",
           "edtf": "1778-06/1778-08-17",
           "path": [
             [-153.2, 58.9],
@@ -2389,6 +2443,7 @@
         {
           "from": 1778.625,
           "to": 1778.786,
+          "mode": "ship",
           "edtf": "1778-08-17/1778-10",
           "path": [
             [-161.9, 70.68],
@@ -2421,12 +2476,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.822,
           "to": 1779.044,
+          "mode": "ship",
           "edtf": "1778-10/1779-01-17",
           "path": [
             [-166.6, 53.7],
@@ -2481,12 +2538,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.093,
           "to": 1779.121,
+          "mode": "ship",
           "edtf": "1779-02-04/1779-02-14",
           "path": [
             [-155.9, 19.5],
@@ -2528,6 +2587,7 @@
         {
           "from": 1779.142,
           "to": 1779.323,
+          "mode": "ship",
           "edtf": "1779-02-22/1779-04-29",
           "path": [
             [-155.9, 19.5],
@@ -2572,12 +2632,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.447,
           "to": 1779.644,
+          "mode": "ship",
           "edtf": "1779-06-13/1779-08",
           "path": [
             [158.6, 52.9],
@@ -2619,12 +2681,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.77,
           "to": 1779.915,
+          "mode": "ship",
           "edtf": "1779-10-09/1779-12-01",
           "path": [
             [158.6, 52.9],
@@ -2679,6 +2743,7 @@
         {
           "from": 1780.033,
           "to": 1780.276,
+          "mode": "ship",
           "edtf": "1780-01-13/1780-04-11",
           "path": [
             [113.5, 22.2],
@@ -2729,12 +2794,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1780.352,
           "to": 1780.634,
+          "mode": "ship",
           "edtf": "1780-05-09/1780-08",
           "path": [
             [18.4, -34.2],
@@ -2772,12 +2839,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1780.648,
           "to": 1780.757,
+          "mode": "ship",
           "edtf": "1780-08/1780-10-04",
           "path": [
             [-3.3, 59.0],

@@ -435,3 +435,47 @@ print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns;
       f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns; '
       f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns; ett provkort för tro utan stat godkänns och '
       f'{len(card_cases)} kortfel underkänns)')
+
+
+# Ljudklipp (#2407, #2627): påhittade testexempel (ingen riktig data) godkänns, och fel underkänns av rätt skäl.
+import tempfile
+from pathlib import Path as _P
+audio_problems = helpers['audio_problems']
+aevent = copy.deepcopy(event_doc['events'][0])
+aevent['id'] = 'prov'
+aclip = {'file': 'audio/prov-1.mp3', 'source': 'a', 'speaker': 'Anna', 'lang': 'xx', 'text': 'Provtext',
+         'translation': {'sv': 'Provöversättning'}, 'reconstructed': False}
+asrc = {'a': {'id': 'a', 'license': 'CC BY-SA 4.0'}, 'nc': {'id': 'nc', 'license': 'CC BY-NC 4.0'}, 'r': {'id': 'r', 'license': 'CC0'}}
+with tempfile.TemporaryDirectory() as tmp:
+    root = _P(tmp)
+    (root / 'audio').mkdir()
+    (root / 'audio' / 'prov-1.mp3').write_bytes(b'x' * 1000)
+    (root / 'audio' / 'prov-2.mp3').write_bytes(b'x' * (200 * 1024))
+    def with_clip(**changes):
+        e = copy.deepcopy(aevent); e['audio'] = [{**aclip, **changes}]; return e
+    if schema_errors({'schema': event_doc['schema'], 'events': [with_clip()]}, event_schema) or audio_problems(with_clip(), asrc, root):
+        raise SystemExit('Ett giltigt ljudklipp ska godkännas av schemat och valideringen.')
+    about_ok = with_clip(about={'text': {'sv': 'Fakta.'}, 'sources': ['a']}); about_ok['sources'] = ['a']
+    if schema_errors({'schema': event_doc['schema'], 'events': [about_ok]}, event_schema) or audio_problems(about_ok, asrc, root):
+        raise SystemExit('Ett klipp med about ska godkännas.')
+    rec_ok = with_clip(reconstructed=True, reconstruction={'text': {'sv': 'Metoden'}, 'source': 'r'})
+    if schema_errors({'schema': event_doc['schema'], 'events': [rec_ok]}, event_schema) or audio_problems(rec_ok, asrc, root):
+        raise SystemExit('Ett giltigt rekonstruerat klipp ska godkännas.')
+    audio_cases = [
+        ('okänd källa', audio_problems(with_clip(source='finns-inte'), asrc, root), 'källan finns-inte finns inte i sources.json'),
+        ('NC-licens', audio_problems(with_clip(source='nc'), asrc, root), 'är inte tillåten för ljud'),
+        ('filen saknas', audio_problems(with_clip(file='audio/prov-9.mp3'), asrc, root), 'saknas i dist/'),
+        ('för stor fil', audio_problems(with_clip(file='audio/prov-2.mp3'), asrc, root), 'gränsen är cirka 100 kB'),
+        ('fel filnamn', audio_problems(with_clip(file='audio/annat-1.mp3'), asrc, root), 'filnamnet ska börja med audio/prov-'),
+        ('rekonstruktion saknas', audio_problems(with_clip(reconstructed=True), asrc, root), 'reconstruction (text och källa) saknas'),
+        ('rekonstruktion på inspelning', audio_problems(with_clip(reconstruction={'text': {'sv': 'x'}, 'source': 'r'}), asrc, root), 'hör bara till ett rekonstruerat klipp'),
+        ('rekonstruktionens källa', audio_problems(with_clip(reconstructed=True, reconstruction={'text': {'sv': 'x'}, 'source': 'nej'}), asrc, root), 'reconstruction.source nej finns inte'),
+        ('about: okänd källa', audio_problems({**with_clip(about={'text': {'sv': 'x'}, 'sources': ['finns-inte']}), 'sources': ['a']}, asrc, root), 'about.sources: källan finns-inte finns inte'),
+        ('about: källan utanför händelsen', audio_problems({**with_clip(about={'text': {'sv': 'x'}, 'sources': ['r']}), 'sources': ['a']}, asrc, root), 'about.sources: källan r saknas i händelsens sources'),
+        ('about: saknad källa', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(about={'text': {'sv': 'x'}, 'sources': []})]}, event_schema), 'sources'),
+        ('tom text', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(text=' ')]}, event_schema), 'text'),
+        ('fel filsökväg', schema_errors({'schema': event_doc['schema'], 'events': [with_clip(file='images/x.mp3')]}, event_schema), 'file'),
+    ]
+    for name, problems, expected in audio_cases:
+        if not any(expected in problem for problem in problems):
+            raise SystemExit(f'Ljud, {name}: underkändes inte av rätt skäl: {problems}')

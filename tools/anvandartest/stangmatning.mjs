@@ -38,7 +38,7 @@ const ut = path.resolve(arg('ut'));
 const enheter = arg('enheter', 'dator1280,mobil400').split(',');
 const urval = arg('ytor') ? arg('ytor').split(',') : null;
 const THREE_LOCAL = arg('three', process.env.THREE_LOCAL || '');
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const START = '?lang=sv#y=1325';
 fs.mkdirSync(path.join(ut, 'bild'), { recursive: true });
 
@@ -101,6 +101,11 @@ const RECEPT = {
     await p.evaluate(() => { document.querySelector('#event-list .event-btn[data-id="apollo-11"]').click(); });
     await p.waitForSelector('#detail [data-moon]', { state: 'attached', timeout: 4000 });
     await p.evaluate(() => document.querySelector('#detail [data-moon]').click());
+  } },
+  lineage: { markeras: false, rot: '#lineage-dialog', oppnare: '#detail [data-lineage-tree]', dialog: true, oppna: async (p) => {
+    await hook(p, (h) => { h.app.startFocus('empire:sovjetunionen'); });
+    await p.waitForSelector('#detail [data-lineage-tree]', { state: 'attached', timeout: 6000 });
+    await p.evaluate(() => document.querySelector('#detail [data-lineage-tree]').click());
   } },
   hunt: { markeras: false, rot: '#hunt', oppnare: '#btn-teacher', oppna: async (p) => { await lärare(p); await tryck(p, '#teacher-hunt'); } },
   jump: { rot: '#jump-pop', oppnare: '#year-jump', rullgardin: true, oppna: (p) => tryck(p, '#year-jump') },

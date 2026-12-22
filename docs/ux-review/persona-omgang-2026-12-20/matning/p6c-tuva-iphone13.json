@@ -1,0 +1,75 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 8,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 71,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 20,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.qs-fold \"Visa Dagens citat\"",
+    "tacks_av": "h2 \"Samtidigt i världen\"",
+    "rutor": "109×28"
+   },
+   {
+    "knapp": "button.qs-close \"Dölj Dagens citat (finns kvar i Mer)\"",
+    "tacks_av": "button#panel-close.panel-x \"Stäng\"",
+    "rutor": "28×28"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.qs-fold \"Visa Dagens citat\"",
+    "storlek": "109×28"
+   },
+   {
+    "knapp": "button.qs-close \"Dölj Dagens citat (finns kvar i Mer)\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "41×44"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "header.masthead \"Historia-globen Före 1425 Efter 1400-tal\"",
+    "b": "aside#panel.panel.open \"Samtidigt i världen\"",
+    "yta": 19399
+   }
+  ],
+  "fri_glob_procent": 27
+ }
+}

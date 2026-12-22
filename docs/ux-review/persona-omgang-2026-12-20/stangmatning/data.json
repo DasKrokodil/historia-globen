@@ -1,0 +1,5619 @@
+{
+ "meta": {
+  "datum": "2026-12-20",
+  "sajt": "site",
+  "ref": "main 8cfe675",
+  "enheter": [
+   "dator1280",
+   "mobil400"
+  ],
+  "hooks": {
+   "app": true,
+   "popover": true
+  },
+  "meddelanden": []
+ },
+ "enheter": [
+  {
+   "namn": "dator1280",
+   "vy": "1280×800",
+   "pekenhet": false,
+   "smal": false,
+   "rader": [
+    {
+     "id": "jump",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "jump"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Före 1325",
+      "element": "button#year-jump.year-jump \"Före 1325\"",
+      "w": 121,
+      "h": 85,
+      "rutaW": 162,
+      "rutaH": 77,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.jump-go \"Gå\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 190,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "input#jump-input.jump-input",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--jump.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#year-jump.year-jump \"Före 1325\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "range",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "range"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.panel-x.range-x \"Stäng\"",
+      "w": 42,
+      "h": 42,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.range-preset \"PleistocenHela världen · cirka\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 4309,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "input#range-from.jump-input.range-input",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--range.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "panel",
+     "grupp": "sidopanel",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "panel"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button#panel-close.panel-x \"Stäng\"",
+      "w": 42,
+      "h": 42,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#panel-filter-toggle.panel-filter-toggle \"Kategorier: alla 14▾\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1568,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#panel-close.panel-x \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--panel.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt, 64 pågår, 95 nära\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": false
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "empire-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "empire-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 30,
+      "h": 30,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.empire-area-choice \"A\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 35,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.empire-area-choice \"A\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--empire-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "religion-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "religion-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 30,
+      "h": 30,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 30,
+     "fokusOppning": {
+      "plats": "oppnaren",
+      "beskrivning": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--religion-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "route-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "route-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 30,
+      "h": 30,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.info-btn.rp-more \"Läs mer om Första telegrafkabe\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 435,
+     "fokusOppning": {
+      "plats": "oppnaren",
+      "beskrivning": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--route-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.click: Element is not attached to the DOM"
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "cluster-list",
+     "grupp": "popover",
+     "nadd": false,
+     "orsak": "inget recept (ny yta: lägg till i RECEPT i stangmatning.mjs)",
+     "problem": []
+    },
+    {
+     "id": "place-card",
+     "grupp": "kort",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.chip-btn.theme-exit \"Visa på kartan: Sverige\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1134,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h3 \"Sverige\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--place-card.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-focus.chip-btn \"Sök och följ\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "event-card",
+     "grupp": "kort",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "panel",
+      "event-card"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.review-info.unc-mark \"Visa vad som är osäkert\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 803,
+     "fokusOppning": {
+      "plats": "body",
+      "beskrivning": "body",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--event-card.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": [
+      "flera-oppna"
+     ]
+    },
+    {
+     "id": "layers",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "layers"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.view-chip \"Visste du?\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 571,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button.menu-x \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--layers.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-layers.chip-btn \"Lager\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "focus",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "focus"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.chip-btn \"Alla\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 509,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "input.focus-search \"Sök händelser, krig, stater oc\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--focus.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-focus.chip-btn \"Sök och följ\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "themes",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "themes"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.theme-pick \"Människoarter8 arter · 333 000\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 911,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "div#theme-menu.layer-menu.theme-menu \"× Teman Följ ett tema: ett urv\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--themes.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-themes.chip-btn \"Teman\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "extra",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "extra"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Mer",
+      "element": "button#btn-more.chip-btn.extra-toggle \"Mer\"",
+      "w": 72,
+      "h": 32,
+      "rutaW": 71.53125,
+      "rutaH": 31,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#btn-help.chip-btn \"Hjälp\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 164,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#btn-help.chip-btn \"Hjälp\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--extra.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "lang",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "lang"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Språk: Svenska",
+      "element": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\"",
+      "w": 62,
+      "h": 32,
+      "rutaW": 61.703125,
+      "rutaH": 32,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.lang-item \"Svenska\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 137,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.lang-item \"Svenska\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--lang.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "help",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "help"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng hjälpen",
+      "element": "button#help-close.panel-x \"Stäng hjälpen\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "summary \"Läs om en plats\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 530,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#help-close.panel-x \"Stäng hjälpen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--help.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "settings",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "settings"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng Inställningar",
+      "element": "button#settings-close.panel-x \"Stäng Inställningar\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "input",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 805,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#settings-close.panel-x \"Stäng Inställningar\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--settings.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "about",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "about"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng Om projektet",
+      "element": "button#about-close.panel-x \"Stäng Om projektet\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 1110,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#about-close.panel-x \"Stäng Om projektet\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--about.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "teacher",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "teacher"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng För lärare",
+      "element": "button#teacher-close.panel-x \"Stäng För lärare\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.tour-lesson-start.teacher-lesson-start \"Starta som lektion: Historiebr\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 3023,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#teacher-close.panel-x \"Stäng För lärare\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--teacher.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "sources",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "sources"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng",
+      "element": "button#sources-close.chip-btn \"Stäng\"",
+      "w": 63,
+      "h": 32,
+      "rutaW": 62.15625,
+      "rutaH": 31,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.link-btn \"Licens och öppen källkod\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 2693,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#sources-close.chip-btn \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--sources.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "intro",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "intro"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng introduktionen",
+      "element": "button#intro-close.panel-x \"Stäng introduktionen\"",
+      "w": 42,
+      "h": 42,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#intro-skip.link-btn \"Hoppa över\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 203,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#intro-close.panel-x \"Stäng introduktionen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--intro.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": []
+    },
+    {
+     "id": "quiz",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "quiz"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng quizet",
+      "element": "button#quiz-close.panel-x \"Stäng quizet\"",
+      "w": 42,
+      "h": 42,
+      "rutaW": 30,
+      "rutaH": 30,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.intro-choice.quiz-option \"Mjölk i lerkärlen i Kyrkslättc\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 238,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.intro-choice.quiz-option \"Mjölk i lerkärlen i Kyrkslättc\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--quiz.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": []
+    },
+    {
+     "id": "feedback",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "feedback"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng formuläret",
+      "element": "button#fb-close.panel-x \"Stäng formuläret\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#fb-cancel.link-btn \"Avbryt\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 881,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "select#fb-category \"Välj … Föreslå en historisk hä\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--feedback.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "moon",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card",
+      "moon"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till jorden",
+      "element": "button#moon-back.chip-btn.moon-back \"Tillbaka till jorden\"",
+      "w": 121,
+      "h": 44,
+      "rutaW": 135.09375,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.moon-place \"Statio Tranquillitatis Landnin\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1607,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#moon-title \"Apollo 11 landar på månen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--moon.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button.chip-btn.moon-btn \"Visa på månen: Apollo 11 landa\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "flera-oppna",
+      "texttung"
+     ]
+    },
+    {
+     "id": "lineage",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card",
+      "lineage"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 4,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka",
+      "element": "button#lineage-back.chip-btn.lineage-back \"Tillbaka\"",
+      "w": 76,
+      "h": 44,
+      "rutaW": 74.515625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.lineage-node.lineage-follow \"Följ Ryssland i Fokus\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 663,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#lineage-title \"Släktträd: Sovjetunionen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--lineage.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button.chip-btn.lineage-tree-btn \"Visa släktträd\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "flera-oppna"
+     ]
+    },
+    {
+     "id": "hunt",
+     "grupp": "uppdrag",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "hunt"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Avsluta jakten",
+      "element": "button#hunt-close.panel-x \"Avsluta jakten\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 231,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#hunt-title.help-title \"Samtidighetsjakten: år 1500\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--hunt.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-more.chip-btn.extra-toggle \"Mer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "tours",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "tours"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "summary.tour-pick \"Hur vet vi det här? Sex saker \"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1592,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "summary.tour-pick \"Hur vet vi det här? Sex saker \"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--tours.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-tour.chip-btn \"Turer\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "link-notice",
+     "grupp": "besked",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "link-notice"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng",
+      "element": "button#link-notice-close.link-btn \"Stäng\"",
+      "w": 36,
+      "h": 32,
+      "rutaW": 35.625,
+      "rutaH": 32,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 58,
+     "fokusOppning": {
+      "plats": "body",
+      "beskrivning": "body",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--link-notice.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "funfact",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [],
+     "oppnaOvriga": [
+      "funfact"
+     ],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Dölj Visste du?-kortet",
+      "element": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+      "w": 44,
+      "h": 26,
+      "rutaW": 43.96875,
+      "rutaH": 26,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.ff-pic.frame-medeltid \"Bildkort: Läs mer om Mansa Mus\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 389,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--funfact.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "tur-kort",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card"
+     ],
+     "oppnaOvriga": [
+      "tur-kort",
+      "paus-ruta"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Lämna turen",
+      "element": "button#tour-end.tour-end \"Lämna turen\"",
+      "w": 88,
+      "h": 44,
+      "rutaW": 86.28125,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#tour-read.link-btn \"Läs om händelsen\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 491,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#tour-next.tour-next \"Nästa →\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--tur-kort.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-tour.chip-btn \"Turer\""
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.click: Timeout 3000ms exceeded."
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "foljband",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till hela tiden",
+      "element": "button#focus-exit.chip-btn \"Tillbaka till hela tiden\"",
+      "w": 121,
+      "h": 32,
+      "rutaW": 156.46875,
+      "rutaH": 31,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Spela tiden för det du följer\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 102,
+     "fokusOppning": {
+      "plats": "annat",
+      "beskrivning": "h3 \"Sverige\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--foljband.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "platsens-karta",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband"
+     ],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng platsens karta",
+      "element": "button#flat-region-back.flat-region-back \"Stäng platsens karta\"",
+      "w": 121,
+      "h": 32,
+      "rutaW": 153.3125,
+      "rutaH": 32,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 266,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#flat-region-back.flat-region-back \"Stäng platsens karta\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--platsens-karta.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": [
+      "esc-stanger-inte"
+     ]
+    },
+    {
+     "id": "folj-smaland-paus",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [
+      "event-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "paus-ruta"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Sluta följa Småland",
+      "element": "button#focus-exit.chip-btn \"Sluta följa Småland\"",
+      "w": 121,
+      "h": 32,
+      "rutaW": 144.515625,
+      "rutaH": 31,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 139,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--folj-smaland-paus.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.click: Timeout 3000ms exceeded."
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": [],
+     "folj": {
+      "m": {
+       "vy": "1280×800",
+       "bredd": 1280,
+       "hojd": 800,
+       "appKlasser": [
+        "focusing",
+        "folj-plats",
+        "region-view",
+        "place-sequence",
+        "has-detail"
+       ],
+       "foljerPlats": true,
+       "arText": "1475",
+       "lager": [
+        {
+         "namn": "årtal",
+         "x": 6,
+         "y": 12,
+         "w": 540,
+         "h": 177,
+         "r": 546,
+         "b": 189
+        },
+        {
+         "namn": "just-nu",
+         "x": 16,
+         "y": 119,
+         "w": 520,
+         "h": 64,
+         "r": 536,
+         "b": 183
+        },
+        {
+         "namn": "platsens-karta-ruta",
+         "x": 16,
+         "y": 213,
+         "w": 280,
+         "h": 186,
+         "r": 296,
+         "b": 399
+        },
+        {
+         "namn": "zoom",
+         "x": 792,
+         "y": 209,
+         "w": 66,
+         "h": 194,
+         "r": 858,
+         "b": 403
+        },
+        {
+         "namn": "följ-rad",
+         "x": 70,
+         "y": 597,
+         "w": 1141,
+         "h": 49,
+         "r": 1210,
+         "b": 646
+        },
+        {
+         "namn": "pausruta",
+         "x": 370,
+         "y": 654,
+         "w": 540,
+         "h": 30,
+         "r": 910,
+         "b": 684
+        },
+        {
+         "namn": "tidslinje",
+         "x": 0,
+         "y": 644,
+         "w": 1280,
+         "h": 156,
+         "r": 1280,
+         "b": 800
+        },
+        {
+         "namn": "platskort",
+         "x": 860,
+         "y": 179,
+         "w": 404,
+         "h": 410,
+         "r": 1264,
+         "b": 589
+        },
+        {
+         "namn": "etikett",
+         "x": 404,
+         "y": 291,
+         "w": 175,
+         "h": 24,
+         "r": 579,
+         "b": 315
+        }
+       ],
+       "antalLager": 9,
+       "friKartaPx": null,
+       "friKartaProcent": null,
+       "friYtaProcent": 26,
+       "horisontellScroll": false,
+       "utanfor": [],
+       "avkortad": [
+        {
+         "lager": "platskort",
+         "element": "span.fig-caption-text \"Sagaholmshögen under utgrävnin\"",
+         "text": "Sagaholmshögen under utgrävningen 1971. ",
+         "klippt": 174
+        }
+       ],
+       "paus": {
+        "synlig": true,
+        "text": "Pausad vid Gravhögen vid Sagaholm",
+        "forald": "timebar",
+        "iFoljarket": false,
+        "ruta": {
+         "x": 370,
+         "y": 654,
+         "w": 540,
+         "h": 30,
+         "r": 910,
+         "b": 684
+        },
+        "vantarPaFortsatt": true,
+        "iKortet": true,
+        "synsForOgat": true
+       },
+       "fortsatt": {
+        "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+        "w": 96,
+        "h": 28,
+        "inne": true,
+        "tackt": null
+       },
+       "stegknappar": 0,
+       "hjalpOppen": null
+      },
+      "hold": {
+       "sek": 6,
+       "kvar": true,
+       "arFore": "1475",
+       "arEfter": "1475",
+       "gickVidareEfterS": null
+      },
+      "meny": {
+       "sek": 3.5,
+       "arFore": "1475",
+       "arEfter": "1475",
+       "spelarVidare": false,
+       "menyOppen": true
+      },
+      "kontroll": {
+       "gickVidare": true
+      }
+     }
+    },
+    {
+     "id": "folj-kazakstan-paus",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [
+      "event-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "paus-ruta",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 4,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till hela tiden",
+      "element": "button#focus-exit.chip-btn \"Tillbaka till hela tiden\"",
+      "w": 121,
+      "h": 32,
+      "rutaW": 156.46875,
+      "rutaH": 31,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 146,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/dator1280--folj-kazakstan-paus.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": [],
+     "folj": {
+      "m": {
+       "vy": "1280×800",
+       "bredd": 1280,
+       "hojd": 800,
+       "appKlasser": [
+        "focusing",
+        "folj-plats",
+        "place-sequence",
+        "has-detail"
+       ],
+       "foljerPlats": true,
+       "arText": "3700",
+       "lager": [
+        {
+         "namn": "årtal",
+         "x": 6,
+         "y": 12,
+         "w": 540,
+         "h": 177,
+         "r": 546,
+         "b": 189
+        },
+        {
+         "namn": "just-nu",
+         "x": 16,
+         "y": 119,
+         "w": 520,
+         "h": 64,
+         "r": 536,
+         "b": 183
+        },
+        {
+         "namn": "följ-rad",
+         "x": 58,
+         "y": 597,
+         "w": 1163,
+         "h": 49,
+         "r": 1222,
+         "b": 646
+        },
+        {
+         "namn": "pausruta",
+         "x": 363,
+         "y": 654,
+         "w": 554,
+         "h": 30,
+         "r": 917,
+         "b": 684
+        },
+        {
+         "namn": "tidslinje",
+         "x": 0,
+         "y": 644,
+         "w": 1280,
+         "h": 156,
+         "r": 1280,
+         "b": 800
+        },
+        {
+         "namn": "platskort",
+         "x": 866,
+         "y": 175,
+         "w": 398,
+         "h": 414,
+         "r": 1264,
+         "b": 589
+        }
+       ],
+       "antalLager": 6,
+       "friKartaPx": null,
+       "friKartaProcent": null,
+       "friYtaProcent": 45,
+       "horisontellScroll": false,
+       "utanfor": [],
+       "avkortad": [],
+       "paus": {
+        "synlig": true,
+        "text": "Pausad vid Botaifolket och hästarna",
+        "forald": "timebar",
+        "iFoljarket": false,
+        "ruta": {
+         "x": 363,
+         "y": 654,
+         "w": 554,
+         "h": 30,
+         "r": 917,
+         "b": 684
+        },
+        "vantarPaFortsatt": true,
+        "iKortet": true,
+        "synsForOgat": true
+       },
+       "fortsatt": {
+        "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+        "w": 96,
+        "h": 28,
+        "inne": true,
+        "tackt": null
+       },
+       "stegknappar": 0,
+       "hjalpOppen": null
+      },
+      "hold": {
+       "sek": 6,
+       "kvar": true,
+       "arFore": "3700",
+       "arEfter": "3700",
+       "gickVidareEfterS": null
+      },
+      "meny": {
+       "sek": 3.5,
+       "arFore": "3700",
+       "arEfter": "3700",
+       "spelarVidare": false,
+       "menyOppen": true
+      },
+      "kontroll": {
+       "gickVidare": true
+      }
+     }
+    }
+   ],
+   "oppetVidStart": {
+    "reg": [],
+    "ovriga": []
+   },
+   "utanRecept": [
+    "cluster-list"
+   ],
+   "sidfel": []
+  },
+  {
+   "namn": "mobil400",
+   "vy": "400×800",
+   "pekenhet": true,
+   "smal": true,
+   "rader": [
+    {
+     "id": "jump",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "jump"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Före 1325",
+      "element": "button#year-jump.year-jump \"Före 1325\"",
+      "w": 60,
+      "h": 44,
+      "rutaW": 60,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.jump-go \"Gå\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 190,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "input#jump-input.jump-input",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--jump.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#year-jump.year-jump \"Före 1325\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "range",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "range"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.panel-x.range-x \"Stäng\"",
+      "w": 43,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.range-preset \"PleistocenHela världen · cirka\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 4309,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "input#range-from.jump-input.range-input",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--range.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": [
+      "stangsatt-litet",
+      "texttung"
+     ]
+    },
+    {
+     "id": "panel",
+     "grupp": "sidopanel",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "panel"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button#panel-close.panel-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#panel-filter-toggle.panel-filter-toggle \"Kategorier: alla 14▾\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1312,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#panel-close.panel-x \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--panel.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt, 64 pågår, 95 nära\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": false
+     },
+     "problem": []
+    },
+    {
+     "id": "empire-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "empire-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.empire-area-choice \"A\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 35,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.empire-area-choice \"A\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--empire-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "religion-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "religion-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 30,
+     "fokusOppning": {
+      "plats": "oppnaren",
+      "beskrivning": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--religion-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "route-pop",
+     "grupp": "popover",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "route-pop"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.info-btn.rp-more \"Läs mer om Första telegrafkabe\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 435,
+     "fokusOppning": {
+      "plats": "oppnaren",
+      "beskrivning": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--route-pop.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.tap: Element is not attached to the DOM"
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": true
+     },
+     "problem": [
+      "utanfor-avviker"
+     ]
+    },
+    {
+     "id": "cluster-list",
+     "grupp": "popover",
+     "nadd": false,
+     "orsak": "inget recept (ny yta: lägg till i RECEPT i stangmatning.mjs)",
+     "problem": []
+    },
+    {
+     "id": "place-card",
+     "grupp": "kort",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 46,
+      "h": 45,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#detail-handle.sheet-handle \"Faktarutan, halvt. Tryck för a\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 670,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h3 \"Sverige\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--place-card.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "event-card",
+     "grupp": "kort",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.detail-close \"Stäng\"",
+      "w": 46,
+      "h": 45,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#detail-handle.sheet-handle \"Faktarutan, halvt. Tryck för a\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 665,
+     "fokusOppning": {
+      "plats": "annat",
+      "beskrivning": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt, 64 pågår, 95 nära\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--event-card.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt, 64 pågår, 95 nära\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "layers",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "layers"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.view-chip \"Visste du?\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 571,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button.menu-x \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--layers.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "focus",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "focus"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.chip-btn \"Alla\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 509,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "div#focus-menu.layer-menu.focus-menu \"Sök och följ\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--focus.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "themes",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "themes"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.theme-pick \"Människoarter8 arter · 333 000\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 911,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "div#theme-menu.layer-menu.theme-menu \"× Teman Följ ett tema: ett urv\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--themes.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "viewmenu",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "viewmenu"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Meny",
+      "element": "button#more-toggle.chip-btn.more-toggle \"Meny\"",
+      "w": 68,
+      "h": 50,
+      "rutaW": 66.265625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#btn-globe.chip-btn \"Glob\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 293,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#btn-globe.chip-btn \"Glob\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--viewmenu.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "lang",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "lang"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "oppnare",
+      "namn": "Språk: Svenska",
+      "element": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\"",
+      "w": 56,
+      "h": 50,
+      "rutaW": 55.0625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.lang-item \"Svenska\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 137,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.lang-item \"Svenska\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--lang.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": []
+    },
+    {
+     "id": "help",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "help"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng hjälpen",
+      "element": "button#help-close.panel-x \"Stäng hjälpen\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#help-teacher.link-btn \"Öppna För lärare\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 536,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#help-close.panel-x \"Stäng hjälpen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--help.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "settings",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "settings"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng Inställningar",
+      "element": "button#settings-close.panel-x \"Stäng Inställningar\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "input",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 811,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#settings-close.panel-x \"Stäng Inställningar\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--settings.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "about",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "about"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng Om projektet",
+      "element": "button#about-close.panel-x \"Stäng Om projektet\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#about-feedback.link-btn \"Lämna förslag\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1116,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#about-close.panel-x \"Stäng Om projektet\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--about.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "teacher",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "teacher"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng För lärare",
+      "element": "button#teacher-close.panel-x \"Stäng För lärare\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.tour-lesson-start.teacher-lesson-start \"Starta som lektion: Historiebr\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 2913,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#teacher-close.panel-x \"Stäng För lärare\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--teacher.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "sources",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "sources"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng",
+      "element": "button#sources-close.chip-btn \"Stäng\"",
+      "w": 63,
+      "h": 44,
+      "rutaW": 62.15625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.link-btn \"Licens och öppen källkod\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 2693,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#sources-close.chip-btn \"Stäng\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--sources.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "intro",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "intro"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng introduktionen",
+      "element": "button#intro-close.panel-x \"Stäng introduktionen\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#intro-skip.link-btn \"Hoppa över\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 203,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#intro-close.panel-x \"Stäng introduktionen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--intro.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": []
+    },
+    {
+     "id": "quiz",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "quiz"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng quizet",
+      "element": "button#quiz-close.panel-x \"Stäng quizet\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.intro-choice.quiz-option \"Nauru befolkascirka 1000 f.Kr.\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 273,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button.intro-choice.quiz-option \"Nauru befolkascirka 1000 f.Kr.\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--quiz.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": []
+    },
+    {
+     "id": "feedback",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "feedback"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng formuläret",
+      "element": "button#fb-close.panel-x \"Stäng formuläret\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#fb-cancel.link-btn \"Avbryt\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 881,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "select#fb-category \"Välj … Föreslå en historisk hä\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--feedback.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "moon",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card",
+      "moon"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till jorden",
+      "element": "button#moon-back.chip-btn.moon-back \"Tillbaka till jorden\"",
+      "w": 121,
+      "h": 44,
+      "rutaW": 360,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.moon-place \"Statio Tranquillitatis Landnin\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1607,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#moon-title \"Apollo 11 landar på månen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--moon.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button.chip-btn.moon-btn \"Visa på månen: Apollo 11 landa\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "flera-oppna",
+      "texttung"
+     ]
+    },
+    {
+     "id": "lineage",
+     "grupp": "dialog",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "event-card",
+      "lineage"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 4,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka",
+      "element": "button#lineage-back.chip-btn.lineage-back \"Tillbaka\"",
+      "w": 76,
+      "h": 44,
+      "rutaW": 74.515625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button.lineage-node.lineage-follow \"Följ Ryssland i Fokus\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 663,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#lineage-title \"Släktträd: Sovjetunionen\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--lineage.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": true,
+      "fokusEfter": "button.chip-btn.lineage-tree-btn \"Visa släktträd\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": true
+     },
+     "utanfor": {
+      "stanger": null,
+      "forvantat": null,
+      "notis": "ingen tom kartplats att trycka på"
+     },
+     "problem": [
+      "flera-oppna"
+     ]
+    },
+    {
+     "id": "hunt",
+     "grupp": "uppdrag",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "hunt"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Avsluta jakten",
+      "element": "button#hunt-close.panel-x \"Avsluta jakten\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 231,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "h2#hunt-title.help-title \"Samtidighetsjakten: år 1500\"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--hunt.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "tours",
+     "grupp": "meny",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "tours"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "kryss",
+      "namn": "Stäng",
+      "element": "button.menu-x \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 44,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "summary.tour-pick \"Hur vet vi det här? Sex saker \"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 1592,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "summary.tour-pick \"Hur vet vi det här? Sex saker \"",
+      "ok": true
+     },
+     "oppnare": {
+      "ariaExpanded": "true",
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--tours.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": true
+     },
+     "problem": [
+      "texttung"
+     ]
+    },
+    {
+     "id": "link-notice",
+     "grupp": "besked",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "link-notice"
+     ],
+     "oppnaOvriga": [],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng",
+      "element": "button#link-notice-close.link-btn \"Stäng\"",
+      "w": 44,
+      "h": 44,
+      "rutaW": 35.625,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": null,
+     "tecken": 58,
+     "fokusOppning": {
+      "plats": "body",
+      "beskrivning": "body",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--link-notice.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "body"
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": true,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "funfact",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [],
+     "oppnaOvriga": [
+      "funfact"
+     ],
+     "oppnaTotalt": 1,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Dölj Visste du?-kortet",
+      "element": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+      "w": 62,
+      "h": 44,
+      "rutaW": 43.96875,
+      "rutaH": 26,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#ff-handle.ff-handle \"Visste du?-kortet, halvt. Tryc\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 389,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#ff-handle.ff-handle \"Visste du?-kortet, halvt. Tryc\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--funfact.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "tur-kort",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [],
+     "oppnaOvriga": [
+      "tur-kort",
+      "paus-ruta"
+     ],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Lämna turen",
+      "element": "button#tour-end.tour-end \"Lämna turen\"",
+      "w": 88,
+      "h": 44,
+      "rutaW": 86.28125,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#tour-more.tour-more \"Fortsätt läsa ↓\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 466,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#tour-next.tour-next \"Nästa →\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--tur-kort.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "div#track.track \"År, 3000 f.Kr.–i dag\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "foljband",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till hela tiden",
+      "element": "button#focus-exit.chip-btn \"Tillbaka till hela tiden\"",
+      "w": 118,
+      "h": 56,
+      "rutaW": 113.34375,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Spela tiden för det du följer\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 95,
+     "fokusOppning": {
+      "plats": "annat",
+      "beskrivning": "h3 \"Sverige\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--foljband.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "platsens-karta",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": null,
+     "oppnaIRegistret": [
+      "place-card"
+     ],
+     "oppnaOvriga": [
+      "foljband"
+     ],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Stäng platsens karta",
+      "element": "button#flat-region-back.flat-region-back \"Stäng platsens karta\"",
+      "w": 121,
+      "h": 44,
+      "rutaW": 153.3125,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#flat-region-help.flat-region-help \"Så använder du kartan\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 157,
+     "fokusOppning": {
+      "plats": "krysset",
+      "beskrivning": "button#flat-region-back.flat-region-back \"Stäng platsens karta\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--platsens-karta.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "canvas#globe-canvas.globe-canvas \"Snurrbar jordglob. Dra för att\""
+     },
+     "kryssKlick": {
+      "stanger": true,
+      "fokusTillbaka": null
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": []
+    },
+    {
+     "id": "folj-smaland-paus",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [],
+     "oppnaOvriga": [
+      "foljband",
+      "paus-ruta"
+     ],
+     "oppnaTotalt": 2,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Sluta följa Småland",
+      "element": "button#focus-exit.chip-btn \"Sluta följa Småland\"",
+      "w": 118,
+      "h": 56,
+      "rutaW": 113.34375,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 227,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--folj-smaland-paus.png",
+     "escape": {
+      "stanger": false
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.tap: Timeout 3000ms exceeded."
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": [],
+     "folj": {
+      "m": {
+       "vy": "400×800",
+       "bredd": 400,
+       "hojd": 800,
+       "appKlasser": [
+        "focusing",
+        "folj-plats",
+        "region-view",
+        "place-sequence"
+       ],
+       "foljerPlats": true,
+       "arText": "1475",
+       "lager": [
+        {
+         "namn": "årtal",
+         "x": 6,
+         "y": 4,
+         "w": 378,
+         "h": 53,
+         "r": 384,
+         "b": 57
+        },
+        {
+         "namn": "platsens-karta-ruta",
+         "x": 16,
+         "y": 94,
+         "w": 221,
+         "h": 54,
+         "r": 237,
+         "b": 148
+        },
+        {
+         "namn": "zoom",
+         "x": 318,
+         "y": 70,
+         "w": 66,
+         "h": 194,
+         "r": 384,
+         "b": 264
+        },
+        {
+         "namn": "följ-rad",
+         "x": 16,
+         "y": 580,
+         "w": 368,
+         "h": 151,
+         "r": 384,
+         "b": 731
+        },
+        {
+         "namn": "tidslinje",
+         "x": 0,
+         "y": 735,
+         "w": 400,
+         "h": 65,
+         "r": 400,
+         "b": 800
+        },
+        {
+         "namn": "etikett",
+         "x": 26,
+         "y": 276,
+         "w": 175,
+         "h": 24,
+         "r": 201,
+         "b": 300
+        }
+       ],
+       "antalLager": 6,
+       "friKartaPx": 432,
+       "friKartaProcent": 54,
+       "friYtaProcent": 55,
+       "horisontellScroll": false,
+       "utanfor": [],
+       "avkortad": [],
+       "paus": {
+        "synlig": true,
+        "text": "Pausad vid Gravhögen vid Sagaholm",
+        "forald": "focus-bar",
+        "iFoljarket": true,
+        "ruta": {
+         "x": 29,
+         "y": 633,
+         "w": 348,
+         "h": 45,
+         "r": 377,
+         "b": 678
+        },
+        "vantarPaFortsatt": true,
+        "iKortet": false,
+        "synsForOgat": true
+       },
+       "fortsatt": {
+        "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+        "w": 113,
+        "h": 44,
+        "inne": true,
+        "tackt": null
+       },
+       "stegknappar": 0,
+       "hjalpOppen": false
+      },
+      "hold": {
+       "sek": 6,
+       "kvar": true,
+       "arFore": "1475",
+       "arEfter": "1475",
+       "gickVidareEfterS": null
+      },
+      "meny": {
+       "sek": 3.5,
+       "arFore": "1475",
+       "arEfter": "1475",
+       "spelarVidare": false,
+       "menyOppen": true
+      },
+      "kontroll": {
+       "gickVidare": true
+      }
+     }
+    },
+    {
+     "id": "folj-kazakstan-paus",
+     "grupp": "utanför registret",
+     "nadd": true,
+     "escUndantag": "stängregeln del 3",
+     "oppnaIRegistret": [],
+     "oppnaOvriga": [
+      "foljband",
+      "paus-ruta",
+      "religionsforklaring"
+     ],
+     "oppnaTotalt": 3,
+     "stangsatt": {
+      "typ": "knapp",
+      "namn": "Tillbaka till hela tiden",
+      "element": "button#focus-exit.chip-btn \"Tillbaka till hela tiden\"",
+      "w": 88,
+      "h": 56,
+      "rutaW": 84,
+      "rutaH": 44,
+      "synlig": true,
+      "inne": true,
+      "tackt": null
+     },
+     "primar": {
+      "element": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "tackt": null,
+      "inne": true
+     },
+     "tecken": 260,
+     "fokusOppning": {
+      "plats": "i-ytan",
+      "beskrivning": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "ok": null
+     },
+     "oppnare": {
+      "ariaExpanded": null,
+      "fyllning": null
+     },
+     "bild": "bild/mobil400--folj-kazakstan-paus.png",
+     "escape": {
+      "stanger": true,
+      "fokusTillbaka": null,
+      "fokusEfter": "button#more-toggle.chip-btn.more-toggle \"Meny\""
+     },
+     "kryssKlick": {
+      "stanger": null,
+      "fel": "elementHandle.tap: Timeout 3000ms exceeded."
+     },
+     "utanfor": {
+      "stanger": false,
+      "forvantat": null
+     },
+     "problem": [],
+     "folj": {
+      "m": {
+       "vy": "400×800",
+       "bredd": 400,
+       "hojd": 800,
+       "appKlasser": [
+        "focusing",
+        "folj-plats",
+        "place-sequence"
+       ],
+       "foljerPlats": true,
+       "arText": "3700",
+       "lager": [
+        {
+         "namn": "årtal",
+         "x": 6,
+         "y": 4,
+         "w": 378,
+         "h": 92,
+         "r": 384,
+         "b": 96
+        },
+        {
+         "namn": "just-nu",
+         "x": 13,
+         "y": 54,
+         "w": 358,
+         "h": 46,
+         "r": 371,
+         "b": 100
+        },
+        {
+         "namn": "följ-rad",
+         "x": 16,
+         "y": 580,
+         "w": 368,
+         "h": 151,
+         "r": 384,
+         "b": 731
+        },
+        {
+         "namn": "tidslinje",
+         "x": 0,
+         "y": 735,
+         "w": 400,
+         "h": 65,
+         "r": 400,
+         "b": 800
+        }
+       ],
+       "antalLager": 4,
+       "friKartaPx": 480,
+       "friKartaProcent": 60,
+       "friYtaProcent": 62,
+       "horisontellScroll": false,
+       "utanfor": [],
+       "avkortad": [],
+       "paus": {
+        "synlig": true,
+        "text": "Pausad vid Botaifolket och hästarna",
+        "forald": "focus-bar",
+        "iFoljarket": true,
+        "ruta": {
+         "x": 29,
+         "y": 633,
+         "w": 348,
+         "h": 45,
+         "r": 377,
+         "b": 678
+        },
+        "vantarPaFortsatt": true,
+        "iKortet": false,
+        "synsForOgat": true
+       },
+       "fortsatt": {
+        "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+        "w": 113,
+        "h": 44,
+        "inne": true,
+        "tackt": null
+       },
+       "stegknappar": 0,
+       "hjalpOppen": null
+      },
+      "hold": {
+       "sek": 6,
+       "kvar": true,
+       "arFore": "3700",
+       "arEfter": "3700",
+       "gickVidareEfterS": null
+      },
+      "meny": {
+       "sek": 3.5,
+       "arFore": "3700",
+       "arEfter": "3700",
+       "spelarVidare": false,
+       "menyOppen": true
+      },
+      "kontroll": {
+       "gickVidare": true
+      }
+     }
+    }
+   ],
+   "oppetVidStart": {
+    "reg": [],
+    "ovriga": []
+   },
+   "utanRecept": [
+    "cluster-list"
+   ],
+   "sidfel": []
+  }
+ ],
+ "par": [
+  {
+   "enhet": "dator1280",
+   "a": "panel",
+   "b": "layers",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "layers",
+   "b": "focus",
+   "efterA": [
+    "layers",
+    "funfact"
+   ],
+   "efterB": [
+    "focus",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "focus",
+   "b": "panel",
+   "efterA": [
+    "focus",
+    "funfact"
+   ],
+   "efterB": [
+    "panel",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "panel",
+   "b": "help",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "help",
+   "b": "layers",
+   "efterA": [
+    "help",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "layers",
+   "b": "help",
+   "efterA": [
+    "layers",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "help",
+   "b": "sources",
+   "efterA": [
+    "help",
+    "funfact"
+   ],
+   "efterB": [
+    "sources",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av span.lv-txt \"2760 källkontrollerade\""
+   ],
+   "bOppen": true,
+   "bild": "bild/dator1280--par-help+sources.png"
+  },
+  {
+   "enhet": "dator1280",
+   "a": "settings",
+   "b": "help",
+   "efterA": [
+    "settings",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "lang",
+   "b": "layers",
+   "efterA": [
+    "lang",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "themes",
+   "b": "layers",
+   "efterA": [
+    "themes",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "tours",
+   "b": "panel",
+   "efterA": [
+    "tours",
+    "funfact"
+   ],
+   "efterB": [
+    "panel",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "panel",
+   "b": "place-card",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "place-card",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "event-card",
+   "b": "help",
+   "efterA": [
+    "panel",
+    "event-card"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "event-card",
+   "b": "layers",
+   "efterA": [
+    "panel",
+    "event-card"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "event-card",
+   "b": "focus",
+   "efterA": [
+    "panel",
+    "event-card"
+   ],
+   "efterB": [
+    "focus",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "tur-kort",
+   "b": "help",
+   "efterA": [
+    "event-card",
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "efterB": [
+    "help",
+    "tur-kort"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "tur-kort",
+   "b": "layers",
+   "efterA": [
+    "event-card",
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "efterB": [
+    "layers",
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "foljband",
+   "b": "help",
+   "efterA": [
+    "place-card",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "efterB": [
+    "help",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "funfact",
+   "b": "help",
+   "efterA": [
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "dator1280",
+   "a": "funfact",
+   "b": "layers",
+   "efterA": [
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "mobil400",
+   "a": "panel",
+   "b": "layers",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-panel+layers.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "layers",
+   "b": "focus",
+   "efterA": [
+    "layers",
+    "funfact"
+   ],
+   "efterB": [
+    "focus",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av button.focus-group-toggle \"Teman (13)\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-layers+focus.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "focus",
+   "b": "panel",
+   "efterA": [
+    "focus",
+    "funfact"
+   ],
+   "efterB": [
+    "panel",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av span.meta \"Religion · 1309–1376 · Avignon\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-focus+panel.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "panel",
+   "b": "help",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av details#help-glossary.help-marks \"Vad betyder land, stat och rik\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-panel+help.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "help",
+   "b": "layers",
+   "efterA": [
+    "help",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-help+layers.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "layers",
+   "b": "help",
+   "efterA": [
+    "layers",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av details#help-glossary.help-marks \"Vad betyder land, stat och rik\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-layers+help.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "help",
+   "b": "sources",
+   "efterA": [
+    "help",
+    "funfact"
+   ],
+   "efterB": [
+    "sources",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av span.src-group-name \"Stater och områden\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-help+sources.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "settings",
+   "b": "help",
+   "efterA": [
+    "settings",
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av details#help-glossary.help-marks \"Vad betyder land, stat och rik\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-settings+help.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "lang",
+   "b": "layers",
+   "efterA": [
+    "lang",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-lang+layers.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "themes",
+   "b": "layers",
+   "efterA": [
+    "themes",
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-themes+layers.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "tours",
+   "b": "panel",
+   "efterA": [
+    "tours",
+    "funfact"
+   ],
+   "efterB": [
+    "panel",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av span.meta \"Religion · 1309–1376 · Avignon\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-tours+panel.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "panel",
+   "b": "place-card",
+   "efterA": [
+    "panel",
+    "funfact"
+   ],
+   "efterB": [
+    "place-card",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "mobil400",
+   "a": "event-card",
+   "b": "help",
+   "efterA": [
+    "event-card"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av details#help-glossary.help-marks \"Vad betyder land, stat och rik\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-event-card+help.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "event-card",
+   "b": "layers",
+   "efterA": [
+    "event-card"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-event-card+layers.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "event-card",
+   "b": "focus",
+   "efterA": [
+    "event-card"
+   ],
+   "efterB": [
+    "focus",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av button.focus-group-toggle \"Teman (13)\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-event-card+focus.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "tur-kort",
+   "b": "help",
+   "efterA": [
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "efterB": [
+    "help",
+    "tur-kort"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "mobil400",
+   "a": "tur-kort",
+   "b": "layers",
+   "efterA": [
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "efterB": [
+    "layers",
+    "tur-kort",
+    "paus-ruta"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "mobil400",
+   "a": "foljband",
+   "b": "help",
+   "efterA": [
+    "place-card",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "efterB": [
+    "help",
+    "foljband",
+    "religionsforklaring"
+   ],
+   "tackta": [],
+   "bOppen": true
+  },
+  {
+   "enhet": "mobil400",
+   "a": "funfact",
+   "b": "help",
+   "efterA": [
+    "funfact"
+   ],
+   "efterB": [
+    "help",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av details#help-glossary.help-marks \"Vad betyder land, stat och rik\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-funfact+help.png"
+  },
+  {
+   "enhet": "mobil400",
+   "a": "funfact",
+   "b": "layers",
+   "efterA": [
+    "funfact"
+   ],
+   "efterB": [
+    "layers",
+    "funfact"
+   ],
+   "tackta": [
+    "funfact: Dölj Visste du?-kortet täcks av div.layer-views \"Förval: vad vill du se på kart\""
+   ],
+   "bOppen": true,
+   "bild": "bild/mobil400--par-funfact+layers.png"
+  }
+ ],
+ "namn": {
+  "namnlosa": [],
+  "ikoner": [
+   {
+    "enhet": "mobil400",
+    "element": "button.gorigin.gempire",
+    "antal": 4,
+    "exempel": [
+     "Kungariket Benin, stat utan känd gräns, 1170–1897. Öppnar faktarutan om staten.",
+     "Gyllene horden: rikets symbol. Öppnar faktarutan om riket."
+    ],
+    "lagen": [
+     "start, upptäcktsresor"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button.gorigin.gempire",
+    "antal": 3,
+    "exempel": [
+     "Kungariket Benin, stat utan känd gräns, 1170–1897. Öppnar faktarutan om staten.",
+     "Tysk-romerska riket: rikets symbol. Öppnar faktarutan om riket."
+    ],
+    "lagen": [
+     "start, upptäcktsresor"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button.qs-close",
+    "antal": 1,
+    "exempel": [
+     "Dölj Dagens citat (finns kvar i Mer)"
+    ],
+    "lagen": [
+     "start"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#btn-play.play",
+    "antal": 1,
+    "exempel": [
+     "Spela upp tiden"
+    ],
+    "lagen": [
+     "start, platt-karta, upptäcktsresor"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#year-tip-close.year-tip-close",
+    "antal": 1,
+    "exempel": [
+     "Stäng tipset"
+    ],
+    "lagen": [
+     "start, platt-karta, upptäcktsresor"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button.panel-x.range-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "range"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#panel-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "panel"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button.detail-close",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "empire-pop, religion-pop, route-pop, place-card, event-card"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button.menu-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "layers, focus, themes, tours"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#help-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng hjälpen"
+    ],
+    "lagen": [
+     "help"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#settings-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng Inställningar"
+    ],
+    "lagen": [
+     "settings"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#about-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng Om projektet"
+    ],
+    "lagen": [
+     "about"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#teacher-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng För lärare"
+    ],
+    "lagen": [
+     "teacher"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#intro-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng introduktionen"
+    ],
+    "lagen": [
+     "intro"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#quiz-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng quizet"
+    ],
+    "lagen": [
+     "quiz"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#fb-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng formuläret"
+    ],
+    "lagen": [
+     "feedback"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#hunt-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Avsluta jakten"
+    ],
+    "lagen": [
+     "hunt"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#flat-in.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Zooma in"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#flat-out.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Zooma ut"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   },
+   {
+    "enhet": "dator1280",
+    "element": "button#flat-reset.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Hela världen"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button.qs-close",
+    "antal": 1,
+    "exempel": [
+     "Dölj Dagens citat (finns kvar i Mer)"
+    ],
+    "lagen": [
+     "start"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#btn-play.play",
+    "antal": 1,
+    "exempel": [
+     "Spela upp tiden"
+    ],
+    "lagen": [
+     "start, platt-karta, upptäcktsresor"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#year-tip-close.year-tip-close",
+    "antal": 1,
+    "exempel": [
+     "Stäng tipset"
+    ],
+    "lagen": [
+     "start"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button.panel-x.range-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "range"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#panel-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "panel"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button.detail-close",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "empire-pop, religion-pop, route-pop, place-card, event-card"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#detail-handle.sheet-handle",
+    "antal": 1,
+    "exempel": [
+     "Faktarutan, halvt. Tryck för att visa mer, eller använd pil upp och ner."
+    ],
+    "lagen": [
+     "place-card, event-card"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button.menu-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng"
+    ],
+    "lagen": [
+     "layers, focus, themes, tours"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#help-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng hjälpen"
+    ],
+    "lagen": [
+     "help"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#settings-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng Inställningar"
+    ],
+    "lagen": [
+     "settings"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#about-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng Om projektet"
+    ],
+    "lagen": [
+     "about"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#teacher-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng För lärare"
+    ],
+    "lagen": [
+     "teacher"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#intro-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng introduktionen"
+    ],
+    "lagen": [
+     "intro"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#quiz-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng quizet"
+    ],
+    "lagen": [
+     "quiz"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#fb-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Stäng formuläret"
+    ],
+    "lagen": [
+     "feedback"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#hunt-close.panel-x",
+    "antal": 1,
+    "exempel": [
+     "Avsluta jakten"
+    ],
+    "lagen": [
+     "hunt"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#flat-region-help.flat-region-help",
+    "antal": 1,
+    "exempel": [
+     "Så använder du kartan"
+    ],
+    "lagen": [
+     "platsens-karta"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#flat-in.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Zooma in"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#flat-out.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Zooma ut"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   },
+   {
+    "enhet": "mobil400",
+    "element": "button#flat-reset.flat-zbtn",
+    "antal": 1,
+    "exempel": [
+     "Hela världen"
+    ],
+    "lagen": [
+     "platt-karta"
+    ]
+   }
+  ]
+ },
+ "folj": [
+  {
+   "enhet": "dator1280",
+   "lage": "folj-smaland-paus",
+   "folj": {
+    "m": {
+     "vy": "1280×800",
+     "bredd": 1280,
+     "hojd": 800,
+     "appKlasser": [
+      "focusing",
+      "folj-plats",
+      "region-view",
+      "place-sequence",
+      "has-detail"
+     ],
+     "foljerPlats": true,
+     "arText": "1475",
+     "lager": [
+      {
+       "namn": "årtal",
+       "x": 6,
+       "y": 12,
+       "w": 540,
+       "h": 177,
+       "r": 546,
+       "b": 189
+      },
+      {
+       "namn": "just-nu",
+       "x": 16,
+       "y": 119,
+       "w": 520,
+       "h": 64,
+       "r": 536,
+       "b": 183
+      },
+      {
+       "namn": "platsens-karta-ruta",
+       "x": 16,
+       "y": 213,
+       "w": 280,
+       "h": 186,
+       "r": 296,
+       "b": 399
+      },
+      {
+       "namn": "zoom",
+       "x": 792,
+       "y": 209,
+       "w": 66,
+       "h": 194,
+       "r": 858,
+       "b": 403
+      },
+      {
+       "namn": "följ-rad",
+       "x": 70,
+       "y": 597,
+       "w": 1141,
+       "h": 49,
+       "r": 1210,
+       "b": 646
+      },
+      {
+       "namn": "pausruta",
+       "x": 370,
+       "y": 654,
+       "w": 540,
+       "h": 30,
+       "r": 910,
+       "b": 684
+      },
+      {
+       "namn": "tidslinje",
+       "x": 0,
+       "y": 644,
+       "w": 1280,
+       "h": 156,
+       "r": 1280,
+       "b": 800
+      },
+      {
+       "namn": "platskort",
+       "x": 860,
+       "y": 179,
+       "w": 404,
+       "h": 410,
+       "r": 1264,
+       "b": 589
+      },
+      {
+       "namn": "etikett",
+       "x": 404,
+       "y": 291,
+       "w": 175,
+       "h": 24,
+       "r": 579,
+       "b": 315
+      }
+     ],
+     "antalLager": 9,
+     "friKartaPx": null,
+     "friKartaProcent": null,
+     "friYtaProcent": 26,
+     "horisontellScroll": false,
+     "utanfor": [],
+     "avkortad": [
+      {
+       "lager": "platskort",
+       "element": "span.fig-caption-text \"Sagaholmshögen under utgrävnin\"",
+       "text": "Sagaholmshögen under utgrävningen 1971. ",
+       "klippt": 174
+      }
+     ],
+     "paus": {
+      "synlig": true,
+      "text": "Pausad vid Gravhögen vid Sagaholm",
+      "forald": "timebar",
+      "iFoljarket": false,
+      "ruta": {
+       "x": 370,
+       "y": 654,
+       "w": 540,
+       "h": 30,
+       "r": 910,
+       "b": 684
+      },
+      "vantarPaFortsatt": true,
+      "iKortet": true,
+      "synsForOgat": true
+     },
+     "fortsatt": {
+      "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "w": 96,
+      "h": 28,
+      "inne": true,
+      "tackt": null
+     },
+     "stegknappar": 0,
+     "hjalpOppen": null
+    },
+    "hold": {
+     "sek": 6,
+     "kvar": true,
+     "arFore": "1475",
+     "arEfter": "1475",
+     "gickVidareEfterS": null
+    },
+    "meny": {
+     "sek": 3.5,
+     "arFore": "1475",
+     "arEfter": "1475",
+     "spelarVidare": false,
+     "menyOppen": true
+    },
+    "kontroll": {
+     "gickVidare": true
+    }
+   },
+   "problem": []
+  },
+  {
+   "enhet": "dator1280",
+   "lage": "folj-kazakstan-paus",
+   "folj": {
+    "m": {
+     "vy": "1280×800",
+     "bredd": 1280,
+     "hojd": 800,
+     "appKlasser": [
+      "focusing",
+      "folj-plats",
+      "place-sequence",
+      "has-detail"
+     ],
+     "foljerPlats": true,
+     "arText": "3700",
+     "lager": [
+      {
+       "namn": "årtal",
+       "x": 6,
+       "y": 12,
+       "w": 540,
+       "h": 177,
+       "r": 546,
+       "b": 189
+      },
+      {
+       "namn": "just-nu",
+       "x": 16,
+       "y": 119,
+       "w": 520,
+       "h": 64,
+       "r": 536,
+       "b": 183
+      },
+      {
+       "namn": "följ-rad",
+       "x": 58,
+       "y": 597,
+       "w": 1163,
+       "h": 49,
+       "r": 1222,
+       "b": 646
+      },
+      {
+       "namn": "pausruta",
+       "x": 363,
+       "y": 654,
+       "w": 554,
+       "h": 30,
+       "r": 917,
+       "b": 684
+      },
+      {
+       "namn": "tidslinje",
+       "x": 0,
+       "y": 644,
+       "w": 1280,
+       "h": 156,
+       "r": 1280,
+       "b": 800
+      },
+      {
+       "namn": "platskort",
+       "x": 866,
+       "y": 175,
+       "w": 398,
+       "h": 414,
+       "r": 1264,
+       "b": 589
+      }
+     ],
+     "antalLager": 6,
+     "friKartaPx": null,
+     "friKartaProcent": null,
+     "friYtaProcent": 45,
+     "horisontellScroll": false,
+     "utanfor": [],
+     "avkortad": [],
+     "paus": {
+      "synlig": true,
+      "text": "Pausad vid Botaifolket och hästarna",
+      "forald": "timebar",
+      "iFoljarket": false,
+      "ruta": {
+       "x": 363,
+       "y": 654,
+       "w": 554,
+       "h": 30,
+       "r": 917,
+       "b": 684
+      },
+      "vantarPaFortsatt": true,
+      "iKortet": true,
+      "synsForOgat": true
+     },
+     "fortsatt": {
+      "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "w": 96,
+      "h": 28,
+      "inne": true,
+      "tackt": null
+     },
+     "stegknappar": 0,
+     "hjalpOppen": null
+    },
+    "hold": {
+     "sek": 6,
+     "kvar": true,
+     "arFore": "3700",
+     "arEfter": "3700",
+     "gickVidareEfterS": null
+    },
+    "meny": {
+     "sek": 3.5,
+     "arFore": "3700",
+     "arEfter": "3700",
+     "spelarVidare": false,
+     "menyOppen": true
+    },
+    "kontroll": {
+     "gickVidare": true
+    }
+   },
+   "problem": []
+  },
+  {
+   "enhet": "mobil400",
+   "lage": "folj-smaland-paus",
+   "folj": {
+    "m": {
+     "vy": "400×800",
+     "bredd": 400,
+     "hojd": 800,
+     "appKlasser": [
+      "focusing",
+      "folj-plats",
+      "region-view",
+      "place-sequence"
+     ],
+     "foljerPlats": true,
+     "arText": "1475",
+     "lager": [
+      {
+       "namn": "årtal",
+       "x": 6,
+       "y": 4,
+       "w": 378,
+       "h": 53,
+       "r": 384,
+       "b": 57
+      },
+      {
+       "namn": "platsens-karta-ruta",
+       "x": 16,
+       "y": 94,
+       "w": 221,
+       "h": 54,
+       "r": 237,
+       "b": 148
+      },
+      {
+       "namn": "zoom",
+       "x": 318,
+       "y": 70,
+       "w": 66,
+       "h": 194,
+       "r": 384,
+       "b": 264
+      },
+      {
+       "namn": "följ-rad",
+       "x": 16,
+       "y": 580,
+       "w": 368,
+       "h": 151,
+       "r": 384,
+       "b": 731
+      },
+      {
+       "namn": "tidslinje",
+       "x": 0,
+       "y": 735,
+       "w": 400,
+       "h": 65,
+       "r": 400,
+       "b": 800
+      },
+      {
+       "namn": "etikett",
+       "x": 26,
+       "y": 276,
+       "w": 175,
+       "h": 24,
+       "r": 201,
+       "b": 300
+      }
+     ],
+     "antalLager": 6,
+     "friKartaPx": 432,
+     "friKartaProcent": 54,
+     "friYtaProcent": 55,
+     "horisontellScroll": false,
+     "utanfor": [],
+     "avkortad": [],
+     "paus": {
+      "synlig": true,
+      "text": "Pausad vid Gravhögen vid Sagaholm",
+      "forald": "focus-bar",
+      "iFoljarket": true,
+      "ruta": {
+       "x": 29,
+       "y": 633,
+       "w": 348,
+       "h": 45,
+       "r": 377,
+       "b": 678
+      },
+      "vantarPaFortsatt": true,
+      "iKortet": false,
+      "synsForOgat": true
+     },
+     "fortsatt": {
+      "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "w": 113,
+      "h": 44,
+      "inne": true,
+      "tackt": null
+     },
+     "stegknappar": 0,
+     "hjalpOppen": false
+    },
+    "hold": {
+     "sek": 6,
+     "kvar": true,
+     "arFore": "1475",
+     "arEfter": "1475",
+     "gickVidareEfterS": null
+    },
+    "meny": {
+     "sek": 3.5,
+     "arFore": "1475",
+     "arEfter": "1475",
+     "spelarVidare": false,
+     "menyOppen": true
+    },
+    "kontroll": {
+     "gickVidare": true
+    }
+   },
+   "problem": []
+  },
+  {
+   "enhet": "mobil400",
+   "lage": "folj-kazakstan-paus",
+   "folj": {
+    "m": {
+     "vy": "400×800",
+     "bredd": 400,
+     "hojd": 800,
+     "appKlasser": [
+      "focusing",
+      "folj-plats",
+      "place-sequence"
+     ],
+     "foljerPlats": true,
+     "arText": "3700",
+     "lager": [
+      {
+       "namn": "årtal",
+       "x": 6,
+       "y": 4,
+       "w": 378,
+       "h": 92,
+       "r": 384,
+       "b": 96
+      },
+      {
+       "namn": "just-nu",
+       "x": 13,
+       "y": 54,
+       "w": 358,
+       "h": 46,
+       "r": 371,
+       "b": 100
+      },
+      {
+       "namn": "följ-rad",
+       "x": 16,
+       "y": 580,
+       "w": 368,
+       "h": 151,
+       "r": 384,
+       "b": 731
+      },
+      {
+       "namn": "tidslinje",
+       "x": 0,
+       "y": 735,
+       "w": 400,
+       "h": 65,
+       "r": 400,
+       "b": 800
+      }
+     ],
+     "antalLager": 4,
+     "friKartaPx": 480,
+     "friKartaProcent": 60,
+     "friYtaProcent": 62,
+     "horisontellScroll": false,
+     "utanfor": [],
+     "avkortad": [],
+     "paus": {
+      "synlig": true,
+      "text": "Pausad vid Botaifolket och hästarna",
+      "forald": "focus-bar",
+      "iFoljarket": true,
+      "ruta": {
+       "x": 29,
+       "y": 633,
+       "w": 348,
+       "h": 45,
+       "r": 377,
+       "b": 678
+      },
+      "vantarPaFortsatt": true,
+      "iKortet": false,
+      "synsForOgat": true
+     },
+     "fortsatt": {
+      "namn": "button#focus-action.focus-action \"Fortsätt tiden för det du följ\"",
+      "w": 113,
+      "h": 44,
+      "inne": true,
+      "tackt": null
+     },
+     "stegknappar": 0,
+     "hjalpOppen": null
+    },
+    "hold": {
+     "sek": 6,
+     "kvar": true,
+     "arFore": "3700",
+     "arEfter": "3700",
+     "gickVidareEfterS": null
+    },
+    "meny": {
+     "sek": 3.5,
+     "arFore": "3700",
+     "arEfter": "3700",
+     "spelarVidare": false,
+     "menyOppen": true
+    },
+    "kontroll": {
+     "gickVidare": true
+    }
+   },
+   "problem": []
+  }
+ ]
+}

@@ -24,12 +24,15 @@
 //   lyssnas på redan innan startens egen inställning är klar, så att en vy som byts medan ett fokus laddas inte går
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
-import { toJSON } from '../state.js';
-import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
+import { toJSON, geologicAllowed } from '../state.js';
+import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, decodeDuk, isNewStep, LESSON_MODE, DUK_VIEW } from '../url-state.js';
 import { ui } from '../i18n.js';
+import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
 
 const POLL_MS = 700;
+/** En länk med d=geologic (#3779): jordens läge har varken tur, lektion, uppdrag eller jämförelse, så de fälten i hashen läses inte. */
+const isGeoLink = hash => geologicAllowed() && new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('d') === 'geologic';
 
 export function createAddress(app) {
   const { state, globe, timeline, layers, panel, data, views } = app;
@@ -48,7 +51,8 @@ export function createAddress(app) {
   const mission = () => app.hunt?.missionId ?? null; // elevuppdraget som pågår (#741)
   const mode = () => (app.lesson?.active ? LESSON_MODE : null); // lektionsläget (#795)
   const compareNow = () => (app.compare?.active ? { year: app.compare.year, split: app.compare.split } : null); // jämförelsen (#3550)
-  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow());
+  const view = () => (app.duk?.active ? DUK_VIEW : null); // duken (#4223) hör till lektionen
+  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow(), view());
   /** Sidans adress utan den äldre ?tur= (turen står i hashen när den väl har startat). */
   const search = () => {
     const q = new URLSearchParams(location.search);
@@ -113,6 +117,15 @@ export function createAddress(app) {
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
       timeline.pause();
+      // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
+      // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
+      if (s.domain === 'geologic') {
+        app.store.setDomain('geologic', { ma: s.ma });
+        if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
+        app.refresh();
+        return found;
+      }
+      if (state.domain === 'geologic') app.store.setDomain('human');
       // Tidsintervallet (#755): en adress med y2 och utan fokus väljer intervallet, annars stängs ett valt intervall
       const wantRange = s.yearEnd != null && !s.focus;
       // Jämförelsen (#3550) hör till en vy utan fokus och utan intervall; annars lämnas den
@@ -165,17 +178,19 @@ export function createAddress(app) {
    * lektionstur (#795). Läget börjar före turen, så att första steget redan ligger inom låset. Ger false när turen
    * inte finns. Utan m, eller för en tur som inte är en lektion, blir det en vanlig tur.
    */
-  function applyTour(tl, lessonWanted = false, teacher = false) {
+  async function applyTour(tl, lessonWanted = false, teacher = false, duk = false) {
     const tour = app.tour, lesson = app.lesson;
     if (!tl || !tour) return false;
+    await tour.load(); // turfilerna hämtas först nu, när en länk behöver dem (#4247)
     const asLesson = lessonWanted && !!lesson?.canStart(tl.id);
     if (lessonWanted && !asLesson) lesson?.explain(tl.id); // länken ville ha en lektion men blev en vanlig tur eller ingen alls (#877)
     if (tour.active && tour.position?.id === tl.id) {
-      if (asLesson !== !!lesson?.active) { if (asLesson) lesson.enter(tl.id, { teacher }); else lesson.leave(); }
+      if (asLesson !== !!lesson?.active) { if (asLesson) lesson.enter(tl.id, { teacher, duk }); else lesson.leave(); }
+      else if (asLesson) lesson.setDuk(duk); // Bakåt och Framåt mellan duken och bandet (#4223)
       tour.go(tour.stepIndex(tl.step));
       return true;
     }
-    if (asLesson) lesson.enter(tl.id, { teacher }); else if (lesson?.active) lesson.leave();
+    if (asLesson) lesson.enter(tl.id, { teacher, duk }); else if (lesson?.active) lesson.leave();
     const ok = tour.start(tl.id, null, tl.step);
     if (!ok && asLesson) lesson.leave();
     return ok;
@@ -205,36 +220,39 @@ export function createAddress(app) {
   async function start({ read = true } = {}) {
     // Bakåt, Framåt och en ändrad hash lyssnas på före startens egen inställning: ett fokus i länken kan ta tid att
     // ladda, och en vy som byts under tiden ska gälla (fyndet från #888 i #893)
-    addEventListener('popstate', () => {
+    addEventListener('popstate', async () => {
       // Turen och lektionsläget först, sedan elevuppdraget: i en lektion (#795) avgör låset om jakten får börja, och
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {
         // Elevuppdraget följer adressen: Bakåt till innan jakten avslutar den, Framåt startar den igen (#741)
-        const m = decodeMission(location.hash);
+        const m = isGeoLink(location.hash) ? null : decodeMission(location.hash);
         if (m && m !== mission()) app.hunt?.start(m);
         else if (!m && app.hunt?.active) app.hunt.end(false);
       };
-      const tl = decodeTour(location.hash), lessonWanted = !!decodeMode(location.hash);
+      const geo = isGeoLink(location.hash);
+      const tl = geo ? null : decodeTour(location.hash), lessonWanted = !geo && !!decodeMode(location.hash);
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
-        if (applyTour(tl, lessonWanted)) { followMission(); done = mine; settle(); return; }
+        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { followMission(); done = mine; settle(); return; }
         done = mine;
         if (!lessonWanted) found.push(tourProblem(tl.id)); // en lektionslänk förklaras av bandet (#877)
       }
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
-      const t = decodeHash(location.hash);
+      const t = decodeHash(location.hash, { geologic: geologicAllowed() });
       if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
     // Länken som den var när sidan öppnades: adressen skrivs om längre ner, och felkanalen ska läsa den ursprungliga
     const hash = location.hash, query = location.search;
     // En tur i länken går före en delad vy; finns turen inte läses resten av länken som vanligt
-    const tl = read ? decodeTour(hash, query) : null, lessonWanted = !!decodeMode(hash);
-    const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
+    // En länk med d=geologic (#3779) har varken tur, lektion, uppdrag eller jämförelse: de hör till människans år
+    const geoLink = isGeoLink(hash);
+    const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
+    const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash), !geoLink && decodeDuk(hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
-    const s = read && !touring ? (decodeHash(location.hash) ?? legacyCamera()) : null;
+    const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;
     // Felkanalen (#1324): turen som inte startade (en lektionslänk förklaras av bandet, #877) och det apply() inte hittade
     const found = tl && !touring && !lessonWanted ? [tourProblem(tl.id)] : [];
@@ -243,7 +261,7 @@ export function createAddress(app) {
     // Har Bakåt eller en ändrad hash tagit över medan startens inställning pågick, äger den adressen nu
     if (version !== before + (s ? 1 : 0)) return touring || !!s;
     // Ett elevuppdrag i länken (u, #741) startar efter vyn, så att uppdragets år gäller
-    const missionId = read ? decodeMission(location.hash) : null;
+    const missionId = read && !geoLink ? decodeMission(location.hash) : null;
     const hunting = !!missionId && !!app.hunt?.start(missionId);
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();
@@ -259,19 +277,42 @@ export function createAddress(app) {
     return `${location.origin}${location.pathname}${search()}${hashOf(current(), position())}`;
   }
 
-  /** Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text, slag) visar resultatet; slag är 'copied' eller 'manual'. */
-  async function share(status) {
+  /**
+   * Vart länken leder, som en kort rad (#4185): lektionen eller turen med steget, annars året och det man följer i Fokus. Raden följer
+   * det som länken bär (encodeHash): en lektion eller tur med steg, annars året (jordens läge: tiden) och Fokus.
+   */
+  function opens() {
+    const tour = app.tour?.tour, step = app.tour?.index ?? 0;
+    if (tour && position()) {
+      return ui(mode() ? 'share.opens.lesson' : 'share.opens.tour', { title: t(tour.title), n: step + 1, total: tour.steps.length });
+    }
+    const when = state.domain === 'geologic' ? formatMa(state.ma) : formatYear(Math.round(state.year));
+    const f = state.focus?.short ?? state.focus?.title;
+    return f ? ui('share.opens.focus', { when, what: String(f) }) : ui('share.opens.year', { when });
+  }
+
+  /** Länken till vyn nu och raden om vart den leder, för QR-rutan i lektionsläget (#4185). Skriver länken i adressen, som Dela. */
+  function describe() {
     const url = link();
     history.replaceState(null, '', url);
     settle();
+    return { url, opens: opens() };
+  }
+
+  /**
+   * Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text, slag, info) visar resultatet; slag är 'copied' eller
+   * 'manual' och info är { url, opens } (länken och raden om vart den leder, #4185), så att bekräftelsen kan visa länken.
+   */
+  async function share(status) {
+    const { url, opens: leads } = describe();
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err?.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(url);
-      status(ui('share.copied'), 'copied');
+      status(ui('share.copied'), 'copied', { url, opens: leads });
     } catch {
-      status(ui('share.manual'), 'manual');
+      status(ui('share.manual'), 'manual', { url, opens: leads });
       window.prompt(ui('share.prompt'), url);
     }
   }
@@ -283,5 +324,5 @@ export function createAddress(app) {
    */
   function flush({ push = false } = {}) { write(true, push); }
 
-  return { start, link, share, flush };
+  return { start, link, share, describe, flush };
 }

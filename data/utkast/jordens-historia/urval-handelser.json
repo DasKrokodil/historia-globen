@@ -9,6 +9,7 @@
   "PBDB:s tidsskala (ICS-skalan som PBDB återger, CC0) ger gränsvärden för perioder; Wikidata (CC0) ger händelsetid där den finns (P585 tidpunkt, P580/P582 start/slut, P571 bildades) med Wikidatas precision.",
   "Där källorna skiljer sig står det i 'skiljer'. Inget har höjts över draft."
  ],
+ "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter på de fem utdöendena och, från omgång 2 (2026-12-18, Oliveira m.fl. 2023 och Yang m.fl. 2025, båda CC BY 4.0), på snöbollsjorden och ediacarafaunan (source-checked som förslag); omgång 3 (2026-12-18, Batchelor m.fl. 2019, Kadoya m.fl. 2020, Zhuravlev & Wood 2018, Li m.fl. 2022 och Patterson m.fl. 2024, alla CC BY 4.0) på kambriska explosionen, kvartära istider, PETM, syresättningen, senaste istidsmaximum och Chicxulub (de två sista som draft med uppgift om vad som saknas). Omgång 4 (Percival m.fl. 2018, Garza m.fl. 2023, Dunne m.fl. 2023, Correia & Murphy 2020 och Daczko m.fl. 2018, alla CC BY 4.0): sen-devonskt utdöende (source-checked för de två skedena), sen-ordovicisk utdöende, karbonskogens kollaps, Pangaea och Gondwana (draft med uppgift om vad som skiljer och saknas). Omgång 5 (2026-12-19; Del Rey m.fl. 2022, Nance 2022, Nimmo m.fl. 2024, Pickersgill m.fl. 2026, De Groeve m.fl. 2022 och Wharton m.fl. 2026, alla CC BY 4.0): ordoviciska diversifieringen, Rodinia, kollisionsteorin, Chicxulub, senaste istidsmaximum och Pangaea (source-checked som förslag, med skiljande källor noterade). Kvar som draft: Gondwana (årtal för bildande och uppbrott saknas), karbonskogens kollaps (årtal) och sen-ordovicisk utdöende (källorna skiljer sig, pulserna saknas). review_forslag är bara ett förslag, läses inte av appen.",
  "kallor": {
   "pbdb_tidsskala": "pbdb-tidsskala.json, hämtad 2026-12-11, licens CC0 (https://creativecommons.org/publicdomain/zero/1.0/)",
   "wikidata": "wikidata-teman-1.json, hämtad 2026-12-11, licens CC0",
@@ -26,6 +27,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 4567, "yngst": 4031}, "anm": "Hadeikum (eon)"}
    ],
    "skiljer": null,
+   "kallkontroll": {"oppnad": "2026-12-19", "kallor": [{"kalla": "nimmo-2024-moon-age", "oppnad": "2026-12-19", "varde": "'den senaste stora kollisionen på jorden anses ha bildat månen'; uppskattningar av månens ålder ligger mellan 4,35 och 4,51 miljarder år beroende på om hela bergarter eller enskilda zirkonkorn dateras; författarna argumenterar för att månen bildades inom 'några tiotals miljoner år' efter solsystemets bildande"}], "jamforelse": "Wikipedias 'cirka 4 500' (cirka 4,5 miljarder år) ryms i artikelns spann 4,35–4,51 Ga; PBDB:s hadeikum (4 567–4 031) är en tidsrymd, inte en datering. Hypotesen är en förklaring till månens uppkomst, inte ett observerat ögonblick. Skrivs som 'cirka 4,35–4,51 miljarder år sedan (uppskattningar)', stöd för att månen är gammal.", "review_forslag": "source-checked"},
    "bilder": ["File:Artist's concept of collision at HD 172555.jpg", "File:Giant impact.jpg"]
   },
   {
@@ -38,6 +40,7 @@
     {"kalla": "Wikidata", "alder_ma": "2 450", "anm": "P585, precision tiotals miljoner år"}
    ],
    "skiljer": "Mindre skillnad: Wikidata anger en tidpunkt (2 450), Wikipedia ett spann (2 460 till 2 060). Spannet följer.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "kadoya-2020-mantle-great-oxidation", "oppnad": "2026-12-18", "varde": "'den cirka 2,4 Ga stora syresättningen' (Great Oxidation Event); syretransienter redan vid 2,5 Ga; atmosfären var syrefattig i hundratals miljoner år före"}], "jamforelse": "Början (Wikipedia 2 460–2 426 Ma) stämmer ungefär med artikelns cirka 2,4 Ga. Slutet (2 060 Ma) och spannets bredd finns inte i den öppna artikeln.", "saknas": "En öppen källa för när syresättningen anses avslutad (Wikipedias 2 060 Ma, rhyacium) före source-checked på hela spannet; en artikel som går att öppna fritt hittades i omgång 2 bara med licensen CC BY-NC-ND (används inte). Skrivs tills dess som 'från cirka 2,4 miljarder år sedan'.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -51,6 +54,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 720, "yngst": 635}, "anm": "Kryogenium (period)"}
    ],
    "skiljer": "Omstritt: hypotesen om att jorden var helt frusen bestrids av en del forskare (isfri ekvatorzon eller 'slushball'). Märks 'Omstritt' enligt #1518.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "yang-2025-neoproterozoic-timescale", "oppnad": "2026-12-18", "varde": "Sturtian: början 717,4 ± 0,2 till 716,9 ± 0,4 Ma (NV Kanada); slut senast 663,03 ± 0,11 Ma (Sydaustralien, maximiålder) och före 659 Ma i Sydkina. Marinoan: slut cirka 635 Ma (634,57 ± 0,88 och 635,23 ± 0,57 Ma i Sydkina); artikeln skriver att Marinoans början inte är väl bestämd med radioisotopdatering"}], "jamforelse": "Sturtian 717–660 stämmer med artikeln (början cirka 717, slut mellan cirka 663 och 659). Marinoans slut 635 stämmer. Wikipedias 650 för Marinoans början stöds inte av artikeln, som säger att den inte är väl bestämd: skrivs som 'slut cirka 635 Ma' utan början.", "saknas": "en öppen källa som dateras Marinoans början, och en öppen källa för själva hypotesen om en helfrusen jord (omstridd; texten ska säga det).", "review_forslag": "source-checked"},
    "bilder": ["File:Snowball Huronian.jpg"]
   },
   {
@@ -62,6 +66,7 @@
     {"kalla": "Wikipedia", "alder_ma": {"bildades": "1 260–900", "splittrades": "750–633"}, "anm": "att 'bildades' och 'splittrades' är spann, inte ögonblick"}
    ],
    "skiljer": "Wikidatas slutdatum (P582) är 'okänt värde' och används inte. Kontinentens form är dåligt känd: paleomagnetiken ger breddgrad men inte längdgrad.",
+   "kallkontroll": {"oppnad": "2026-12-19", "kallor": [{"kalla": "nance-2022-supercontinent-cycle", "oppnad": "2026-12-19", "varde": "Rodinias existens som superkontinent återges som 'c. 950–800 Ma' (förenklad rekonstruktion efter Li m.fl.); nedisningen Sturtian 'c. 717–663 Ma' följde på Rodinias uppbrott; artikeln skriver att tidpunkten och antalet för före-Pangea-superkontinenternas sammansättning och uppbrott 'förblir dåligt bestämda'"}], "jamforelse": "Artikelns 950–800 Ma ryms i Wikipedias spann för bildandet (1 260–900) och uppbrottet (750–633); Sturtian-nedisningen 717–663 Ma ryms i det senare. Wikipedias spann är mycket bredare än artikelns tenure. Skrivs som 'cirka 950–800 Ma, rekonstruktionen osäker', inte som ett ögonblick.", "review_forslag": "source-checked"},
    "bilder": ["File:Rodinia 900Ma.jpg"]
   },
   {
@@ -74,7 +79,8 @@
     {"kalla": "Wikipedia", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "levde under ediacarium; en föreslagen snabb diversifiering ('Avalon-explosionen') cirka 575"},
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "Ediacarium (period)"}
    ],
-   "skiljer": null,
+   "skiljer": "Wikipedia och PBDB anger ediacarium (635–538,8 Ma), men den period fynden hör till är inte detsamma som tiden då faunan finns: de daterade fossilförande lagren ligger mellan cirka 574 och 538,6 Ma. Skriv spannet ur lagren, inte periodens.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "yang-2025-neoproterozoic-timescale", "oppnad": "2026-12-18", "varde": "tre sammansättningar av makrofossil: Avalon 574,17 ± 0,19 till 564,13 ± 0,20 Ma (Newfoundland), Vita havet 557,28 ± 0,14 och 552,96 ± 0,19 Ma (askskikt), Nama med övre gräns < 538,74 Ma (cloudinider) och < 538,57 Ma (mjukkroppade); Dickinsonia och Kimberella i lagren runt 557 Ma"}, {"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ediacarium–kambrium 538,8 Ma (ICS: nedre gräns för kambrium)"}], "jamforelse": "De daterade lagren (cirka 574 till före 538,6 Ma) ligger inom ediacarium (635–538,8), men faunans äldsta daterade fynd är cirka 574 Ma, inte 635. Wikipedias 'Avalon-explosionen cirka 575' stämmer med Avalon-daterna (574,17).", "saknas": "en öppen källa som anger var de äldsta ediacarafossilen finns före 574 Ma, om sådana finns; spannet skrivs som 'cirka 574 till 538,6 Ma enligt daterade lager'.", "review_forslag": "source-checked"},
    "bilder": ["File:DickinsoniaCostata.jpg"]
   },
   {
@@ -89,6 +95,7 @@
     {"kalla": "Wikidata", "alder_ma": "543", "anm": "P585, precision miljoner år"}
    ],
    "skiljer": "Källorna skiljer sig: Wikidata anger 543 Ma, vilket är den äldre gränsen för kambrium; den nuvarande ICS-skalan (PBDB, Wikipedia) har 538,8. 538,8 följer.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ediacarium–kambrium (kambriums bas) 538,8 ± 0,6 Ma"}, {"kalla": "zhuravlev-wood-2018-cambrian-explosion", "oppnad": "2026-12-18", "varde": "skelettbärande stamgrupper dyker upp i terminala ediacarium (cirka 542 Ma) och diversifieras i tidiga kambrium; kronrupper av armfotingar och blötdjur från Fortunian (cirka 537 Ma) och strålar ut i stadium 3 (cirka 522 Ma); Sinsk-händelsen (cirka 513 Ma) slår ut många. Artikeln beskriver förloppet som två faser"}], "jamforelse": "538,8 stämmer med ICS (± 0,6). Wikidatas 543 och artikelns cirka 542 hör till den äldre gränsen mellan ediacarium och kambrium. Explosionen är ett förlopp, inte ett ögonblick: skrivs som början cirka 538,8 Ma med strålningen i tidiga kambrium (cirka 537–513 Ma enligt artikeln).", "saknas": "Wikipedias 'varade 13–25 miljoner år' är inte öppnad mot en källa och ska inte skrivas före det.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -102,6 +109,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 486.85, "yngst": 443.1}, "anm": "Ordovicium (period)"}
    ],
    "skiljer": "Wikidatas start (497,05) ligger i kambrium, före ordovicium (486,85). Wikipedia säger 'under ordovicium'. Ska avgöras av forhistoriker.",
+   "kallkontroll": {"oppnad": "2026-12-19", "kallor": [{"kalla": "ics-chart-data", "oppnad": "2026-12-19", "varde": "dapingium 471,3–469,4 Ma och darriwilium 469,4–458,2 Ma (ICS chart.ttl, v2026/06)"}, {"kalla": "del-rey-2022-gobe-redox", "oppnad": "2026-12-19", "varde": "den största ökningen av släktrikedomen (GOBE:s huvudfas) ligger i dapingium–tidiga darriwilium; huvuddelen av starten utanför Sydkina och Gondwanas rand 'inom kanske så lite som två miljoner år' i tidigaste darriwilium; den undersökta delen av huvudfasen är ett cirka 10 miljoner år långt intervall; släktrikedomen ökade fyra gånger under mellersta–tidiga sena ordovicium; mellersta ordovicium återges som 'cirka 465 Ma'"}], "jamforelse": "Huvudfasen stämmer med mellersta ordovicium (ICS: dapingium börjar 471,3 Ma) och inte med Wikidatas start 497,05 Ma, som ligger i kambrium. Wikipedias 'under hela ordovicium' är bredare än den öppna artikelns huvudfas. Skrivs som 'huvudfasen i mellersta ordovicium, från cirka 471 Ma', med öppet att förloppet var utdraget och inte skedde samtidigt överallt.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -116,6 +124,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 445.2, "yngst": 443.1}, "anm": "Hirnantium"}
    ],
    "skiljer": "Mindre skillnad (443,8 mot cirka 445). Båda ligger inom hirnantium, så ett spann 445,2–443,1 är ärligast.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ordovicium–silur 443,1 ± 0,9 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Ordovician som ett av de fem stora; ger ingen egen ålder"}, {"kalla": "garza-2023-dobs-linn", "oppnad": "2026-12-18", "varde": "gränsstratotypen (GSSP) vid Dob's Linn är kalibrerad till 443,8 ± 1,5 Ma (hirnantium–rhuddanium); författarnas nya CA-ID-TIMS-ålder för biozonen Coronagraptus cyphus är 440,44 ± 0,55 Ma, och de ifrågasätter om Dob's Linn passar som gränsstratotyp"}], "jamforelse": "Källorna skiljer sig: ICS 443,1 ± 0,9, GSSP-kalibreringen 443,8 ± 1,5 (Wikidatas 443,8) och Garza m.fl.s nya 440,44 ± 0,55 för en zon strax över gränsen. Alla gäller gränsen ordovicium–silur, inte utdöendets egna pulser. Skrivs som spann (cirka 445–440 Ma) med osäkerheten öppen, inte som ett år.", "saknas": "En öppen artikel som dateras utdöendets två pulser (inom hirnantium) före source-checked.", "review_forslag": "draft"},
    "bilder": ["File:Ordovician extinction.jpg"]
   },
   {
@@ -130,6 +139,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"frasnium_famennium": 372.15, "devon_karbon": 358.86}}
    ],
    "skiljer": "Stämmer. Wikidata har bara det första skedet; ska skrivas som två skeden med osäkerheten öppen.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns frasnium–famennium 372,15 ± 0,46 Ma och devon–karbon 358,86 ± 0,19 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner Late Devonian som ett av de fem stora; ger ingen egen ålder"}, {"kalla": "percival-2018-frasnian-famennian", "oppnad": "2026-12-18", "varde": "ny U–Pb-ålder 372,36 ± 0,053 Ma för en bentonit i översta frasnium (Tyskland); gränsen frasnium–famennium inte äldre än 372,4 Ma och inskränkt till 371,93–371,78 Ma; Geological Time Scale anger 372,2 ± 1,6 Ma"}], "jamforelse": "Det första skedet (frasnium–famennium, Kellwasser) stämmer med ICS och PBDB (372,15) och är nu kontrollerat mot en egen datering: 372,4–371,8 Ma. Det andra skedet (Hangenberg, vid devon–karbon-gränsen 358,86 ± 0,19 Ma) bygger bara på ICS-gränsen; pulsens egen datering är inte öppnad.", "saknas": "En öppen artikel som dateras Hangenberghändelsen och hur utdraget förloppet var (0,5–25 miljoner år enligt Wikipedia). Skrivs tills dess som 'två skeden vid cirka 372 och 359 Ma' utan längd.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -143,6 +153,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"moscovium_kasimovium": 307}}
    ],
    "skiljer": "Källorna skiljer sig något (305 mot 307). Skrivs som 'cirka 305–307 miljoner år sedan'.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns moscovium–kasimovium 307,0 ± 0,1 Ma"}, {"kalla": "dunne-2023-tetrapod-diversity", "oppnad": "2026-12-18", "varde": "den sena karbon- och tidiga permperioden (323–272 Ma) avbröts av en klimatdriven växtomsättning 'vid karbonets slut', kallad Carboniferous rainforest collapse (CRC); artikeln anger ingen egen datering av kollapsen"}], "jamforelse": "Källorna skiljer sig: Wikipedia och Wikidata placerar kollapsen vid cirka 305–307 Ma (moscovium–kasimovium, ICS-gräns 307,0 Ma), artikeln vid 'karbonets slut' (cirka 299 Ma enligt ICS). Ingen av de öppna källorna dateras kollapsen själv.", "saknas": "En öppen artikel som dateras kollapsen (växtomsättningen) före source-checked; tills dess skrivs den som 'sent i karbon' utan siffra.", "review_forslag": "draft"},
    "bilder": []
   },
   {
@@ -156,6 +167,7 @@
     {"kalla": "Wikidata", "alder_ma": "175", "anm": "P582 slut, precision miljoner år"}
    ],
    "skiljer": "Wikidata har bara slutet (175). PBDB:s jura börjar 201,4; Wikipedia och Wikidata säger 175. Uppbrottet var ett långt förlopp, inte ett ögonblick.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "correia-2020-pangaea-a", "oppnad": "2026-12-18", "varde": "bildningen och uppbrottet av Pangaea har 'dominerat jordens utveckling de senaste 320 miljoner åren'; Gondwana och Laurasia var förbundna i sen pennsylvanium (307–299 Ma), vilket bekräftar konfigurationen Pangaea-A"}, {"kalla": "nance-2022-supercontinent-cycle", "oppnad": "2026-12-19", "varde": "Wegeners Pangea återges som 'c. 325–200 Ma' (tid som superkontinent); sammanslagningen åtföljdes av Gondwana-nedisningen 'c. 335–260 Ma'; Pangea-rekonstruktion för sen trias (200 Ma); uppbrottet kopplas till drivhusklimatet i mesozoikum"}], "jamforelse": "Två öppna källor: Correia & Murphy 2020 (cirka 320 Ma, Gondwana–Laurasia förbundna 307–299 Ma) och Nance 2022 (cirka 325–200 Ma). Wikipedias 'samlades cirka 335' och 'bryts upp cirka 175' stöds inte av dem och används inte: uppbrottet börjar enligt Nance omkring 200 Ma (i linje med ICS-gränsen till jura, 201,4 Ma), och 175 Ma är ett senare skede av förloppet. Källorna skiljer sig från Wikipedia/Wikidata; öppet. Skrivs som 'cirka 325–200 Ma som sammanhållen superkontinent; uppbrottet ett långt förlopp'.", "review_forslag": "source-checked"},
    "bilder": ["File:Pangea animation 03.gif"]
   },
   {
@@ -170,6 +182,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": 251.902, "anm": "gräns perm–trias"}
    ],
    "skiljer": "Stämmer. Andelarna i artikeln (till exempel 81 % av havets arter) hör till den artikelns uppskattning och ska följa med som 'uppskattning'.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns perm–trias 251,902 ± 0,024 Ma"}, {"kalla": "burgess-2017-siberian-traps", "oppnad": "2026-12-18", "varde": "utdöendet börjar 251,941 ± 0,037 Ma (U–Pb-dateringar, Nature Communications)"}], "jamforelse": "Stämmer inom osäkerheten: Burgess avser utdöendets början, ICS periodgränsen (skillnad 0,039 Ma). Skrivs som spann, inte som ett år.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -183,6 +196,7 @@
    ],
    "skiljer": null,
    "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns trias–jura 201,4 ± 0,2 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Triassic som ett av de fem stora; ger ingen egen ålder"}, {"kalla": "oliveira-2023-camp-ete", "oppnad": "2026-12-18", "varde": "havets utdöende 201,51 ± 0,15 Ma och landlivets utdöende 201,564 ± 0,015 Ma (återgivna ur tidigare studier i artikeln); CAMP-vulkanism i Brasilien 201,579 ± 0,057 Ma och Kanada 201,464 ± 0,017 Ma"}], "jamforelse": "Stämmer: ICS-gränsen trias–jura 201,4 ± 0,2 Ma och PBDB 201,4 ligger nära utdöendets 201,5 Ma inom osäkerheten. Gränsen är en stratigrafisk gräns, utdöendets egen datering är cirka 201,5 Ma.", "saknas": "Wikidata-post (qid saknas; ska slås upp före bygget). Orsaken (CAMP-vulkanismen) beskrivs i artikeln som 'ledande hypotes', inte som bevisad: skrivs så.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -196,6 +210,7 @@
     {"kalla": "Wikidata", "alder_ma": {"start": "600 (precision hundratals miljoner år)", "slut": "335"}}
    ],
    "skiljer": "Källorna skiljer sig: Wikidatas slut (335 Ma) är tiden då Gondwana gick ihop med Laurasia till Pangaea, inte uppbrottet (cirka 180 Ma enligt Wikipedia). Wikidatas start 600 har bara hundratals miljoner års precision. Wikipedias beskrivning följer.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "daczko-2018-kuunga-orogen", "oppnad": "2026-12-18", "varde": "Gondwana bildades genom 'Ediacaran–Cambrian Gondwana amalgamation' (kollision längs Kuunga-orogenen i Antarktis); inga enskilda årtal för själva sammansättningen i artikeln utöver zirkondateringar"}, {"kalla": "correia-2020-pangaea-a", "oppnad": "2026-12-18", "varde": "Gondwana och Laurasia förbundna i sen pennsylvanium (307–299 Ma)"}], "jamforelse": "Att Gondwana bildades under ediacarium–kambrium stämmer med Wikipedia (cirka 600–530 Ma), men artikeln ger inga egna årtal för det. Wikidatas slut (335 Ma) är sammanslagningen med Laurasia; artikeln anger 307–299 Ma. Uppbrottet (cirka 180 Ma) är inte öppnat.", "saknas": "En öppen källa med årtal för Gondwanas bildande och uppbrott före source-checked.", "review_forslag": "draft"},
    "bilder": []
   },
   {
@@ -210,6 +225,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": 66, "anm": "gräns krita–paleogen"}
    ],
    "skiljer": "Stämmer. Det finns forskare som tillmäter vulkanismen (Dekkan) en roll vid sidan av nedslaget; öppet i texten.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns krita–paleogen 66,00 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "66,043 ± 0,043 Ma (2σ); Marshall återger Sprain m.fl. 2018 och skriver att utdöendet här inte sammanfaller med ett glapp i bergarterna"}], "jamforelse": "Stämmer (66,043 mot 66,00, inom osäkerheten).", "review_forslag": "source-checked"},
    "bilder": ["File:Impact event.jpg", "File:KT-impact.jpg"]
   },
   {
@@ -224,6 +240,7 @@
     {"kalla": "Wikidata", "alder_ma": "66", "anm": "P571 bildades, precision miljoner år"}
    ],
    "skiljer": null,
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns krita–paleogen 66,00 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "66,043 ± 0,043 Ma för utdöendet vid krita–paleogen (återger Sprain m.fl. 2018)"}, {"kalla": "pickersgill-2026-chicxulub-hydrothermal", "oppnad": "2026-12-19", "varde": "kraterns nedslag '66,052 ± 0,086 Ma' (2σ, återger tidigare datering); kratern är cirka 200 km i diameter och ligger i Yucatán, Mexiko; 40Ar/39Ar-dateringar av impaktsmälta 58–66 Ma tolkas som en hydrotermisk period på minst cirka 8 miljoner år efter nedslaget"}], "jamforelse": "Nedslagets ålder (66,052 ± 0,086 Ma) stämmer med Marshalls 66,043 ± 0,043 Ma för utdöendet, med ICS-gränsen 66,00 Ma, med Wikipedias 'något över 66' och Wikidatas 66. Kratern ligger enligt artikeln i Yucatán, Mexiko; koordinaterna (Wikidata P625) är inte jämförda med en öppen källa.", "saknas": "Koordinaterna (Wikidata P625) är inte jämförda med en öppen källa. Nedslagsåldern i Pickersgill m.fl. är återgiven ur en tidigare studie, inte en ny datering.", "review_forslag": "source-checked"},
    "bilder": ["File:Chicxulub.jpg", "File:Chicxulub Impact Crater, Gulf of Mexico (33789560443).jpg"]
   },
   {
@@ -237,6 +254,7 @@
    ],
    "skiljer": null,
    "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns paleocen–eocen (ypresiums bas) 56,00 Ma"}, {"kalla": "li-2022-petm-astrochronology", "oppnad": "2026-12-18", "varde": "astrokronologi vid Atlantiska kustslätten: starten på PETM:s kolisotopskift (CIE) tog cirka 6 000 år; kurvorna ritas för tidsfönstret 55,66–55,41 Ma (modellen La2004); tidigare studier, som artikeln refererar, ger cirka 210–220 000 år för hela PETM"}], "jamforelse": "ICS-gränsen 56,00 Ma och artikelns modellfönster 55,66–55,41 Ma skiljer cirka 0,3–0,6 Ma; fönstret är modellens tidsaxel för kurvorna, inte en ny datering av gränsen. Längden cirka 200 000 år stämmer med de 210–220 000 år artikeln refererar. Skrivs som 'cirka 56 Ma' med spannet öppet.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -249,6 +267,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 2.58, "yngst": 0}, "anm": "Kvartär (period)"}
    ],
    "skiljer": null,
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "kvartärens bas 2,58 Ma; holocenens bas 0,0117 Ma"}, {"kalla": "batchelor-2019-ice-sheets", "oppnad": "2026-12-18", "varde": "inlandsisar på norra halvklotet fluktuerar under 'de senaste 2,6 Ma (kvartärperioden)'; den tidiga Matuyama-kronen (1,78–2,6 Ma) rymmer starten på stor nedisning på norra halvklotet, belagd på land cirka 2,4–2,5 Ma"}], "jamforelse": "Perioden 2,58 Ma till nu stämmer med ICS. Själva nedisningen på norra halvklotet börjar enligt artikeln något senare (cirka 2,4–2,5 Ma) än periodgränsen. Skrivs som 'kvartärperioden, cirka 2,58 Ma till nu, med stor nedisning på norra halvklotet från cirka 2,4–2,5 Ma'. Att vi lever i en mellanistid följer av holocenens bas (11,7 tusen år) i ICS.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -261,6 +280,7 @@
     {"kalla": "Wikidata", "alder_ma": "årtal -19000 (före vår tideräkning), precision tusen år", "anm": "P585; ett kalenderår, inte 'år före nutid'"}
    ],
    "skiljer": "Källorna skiljer sig om hur tiden anges: Wikidata ger ett kalenderår (cirka 21 000 år sedan om -19000 läses som år), Wikipedia ett spann (26 000–20 000 år sedan). Inte samma tidsmodell som dagens heltalsår; avgörs i #397.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "batchelor-2019-ice-sheets", "oppnad": "2026-12-18", "varde": "'det relativt väldefinierade senaste istidsmaximum, cirka 26,5 ka'"}, {"kalla": "patterson-2024-pgm-lgm", "oppnad": "2026-12-18", "varde": "använder cirka 21 ka som tid för senaste istidsmaximum (LGM) i en klimat–inlandsismodell, med växthusgaser och instrålning jämförda med PGM för cirka 140 000 år sedan"}, {"kalla": "degroeve-2022-coastline-lgm", "oppnad": "2026-12-19", "varde": "'början av senaste istidsmaximum (LGM) 26 ka', havsnivån då mer än 130 m lägre än i dag"}, {"kalla": "wharton-2026-lgm-deep-water", "oppnad": "2026-12-19", "varde": "'Senaste istidsmaximum (19–23 tusen år sedan)', låga halter av växthusgaser och inlandsisar över stora delar av Nordamerika och Europa"}], "jamforelse": "Öppna källor ger olika fönster: 26 ka som start (De Groeve m.fl. 2022; Batchelor m.fl. 2019), cirka 21 ka som typtid (Patterson m.fl. 2024) och 19–23 ka som tiden för maximum (Wharton m.fl. 2026). Wikipedias 26 000–20 000 år sedan ryms i dem; slutet cirka 20 000 år sedan ligger inom Whartons 19–23 ka. Wikidatas -19000 är ett kalenderår och jämförs inte. Skrivs som 'cirka 26 000 till cirka 19 000 år sedan, med cirka 21 000 som typtid; definitionen varierar'.", "review_forslag": "source-checked"},
    "bilder": []
   }
  ],

@@ -1,0 +1,174 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "ZA",
+ "qid": "Q258",
+ "namn": {
+  "sv": "Sydafrika",
+  "en": "South Africa",
+  "de": "Südafrika",
+  "es": "Sudáfrica",
+  "fr": "Afrique du Sud"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 9,
+ "antalNaturalEarth": 9,
+ "antalParade": 9,
+ "regioner": [
+  {
+   "adm1": "ZAF-1926",
+   "iso": "ZA-EC",
+   "namnNE": "Eastern Cape",
+   "typ": "Province",
+   "qid": "Q130840",
+   "namn": {
+    "en": "Eastern Cape",
+    "de": "Ostkap",
+    "es": "Provincia Oriental del Cabo",
+    "fr": "Cap-Oriental",
+    "sv": "Östra Kapprovinsen"
+   },
+   "koord": "Point(27.0 -32.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Eastern_Cape.json"
+  },
+  {
+   "adm1": "ZAF-1206",
+   "iso": "ZA-FS",
+   "namnNE": "Free State",
+   "typ": "Province",
+   "qid": "Q160284",
+   "namn": {
+    "de": "Freistaat",
+    "en": "Free State",
+    "es": "Provincia del Estado Libre",
+    "fr": "État libre",
+    "sv": "Fristatsprovinsen"
+   },
+   "koord": "Point(27.0 -28.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Free_State_(province).json"
+  },
+  {
+   "adm1": "ZAF-1208",
+   "iso": "ZA-GT",
+   "namnNE": "Gauteng",
+   "typ": "Province",
+   "qid": "Q133083",
+   "namn": {
+    "en": "Gauteng",
+    "de": "Gauteng",
+    "es": "Gauteng",
+    "fr": "Gauteng",
+    "sv": "Gauteng"
+   },
+   "koord": "Point(28.0 -26.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__Gauteng.json"
+  },
+  {
+   "adm1": "ZAF-1216",
+   "iso": "ZA-NL",
+   "namnNE": "KwaZulu-Natal",
+   "typ": "Province",
+   "qid": "Q81725",
+   "namn": {
+    "en": "KwaZulu-Natal",
+    "de": "KwaZulu-Natal",
+    "es": "KwaZulu-Natal",
+    "fr": "KwaZulu-Natal",
+    "sv": "KwaZulu-Natal"
+   },
+   "koord": "Point(31.0 -29.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__KwaZulu-Natal.json"
+  },
+  {
+   "adm1": "ZAF-1210",
+   "iso": "ZA-LP",
+   "namnNE": "Limpopo",
+   "typ": "Province",
+   "qid": "Q134907",
+   "namn": {
+    "en": "Limpopo",
+    "de": "Limpopo",
+    "es": "Provincia de Limpopo",
+    "fr": "Limpopo",
+    "sv": "Limpopoprovinsen"
+   },
+   "koord": "Point(29.5 -24.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Limpopo.json"
+  },
+  {
+   "adm1": "ZAF-1209",
+   "iso": "ZA-MP",
+   "namnNE": "Mpumalanga",
+   "typ": "Province",
+   "qid": "Q132410",
+   "namn": {
+    "de": "Mpumalanga",
+    "en": "Mpumalanga",
+    "sv": "Mpumalanga",
+    "es": "Mpumalanga",
+    "fr": "Mpumalanga"
+   },
+   "koord": "Point(30.0 -26.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mpumalanga.json"
+  },
+  {
+   "adm1": "ZAF-1188",
+   "iso": "ZA-NC",
+   "namnNE": "Northern Cape",
+   "typ": "Province",
+   "qid": "Q132418",
+   "namn": {
+    "de": "Nordkap",
+    "en": "Northern Cape",
+    "es": "Provincia Septentrional del Cabo",
+    "fr": "Cap-Nord",
+    "sv": "Norra Kapprovinsen"
+   },
+   "koord": "Point(22.0 -30.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Northern_Cape.json"
+  },
+  {
+   "adm1": "ZAF-1201",
+   "iso": "ZA-NW",
+   "namnNE": "North West",
+   "typ": "Province",
+   "qid": "Q165956",
+   "namn": {
+    "sv": "Nordvästprovinsen",
+    "en": "North West",
+    "de": "Provinz Nordwest",
+    "es": "Provincia del Noroeste",
+    "fr": "Province du Nord-Ouest"
+   },
+   "koord": "Point(26.0 -27.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_West_(South_African_province).json"
+  },
+  {
+   "adm1": "ZAF-1189",
+   "iso": "ZA-WC",
+   "namnNE": "Western Cape",
+   "typ": "Province",
+   "qid": "Q127167",
+   "namn": {
+    "en": "Western Cape",
+    "de": "Westkap",
+    "es": "Provincia Occidental del Cabo",
+    "fr": "Cap-Occidental",
+    "sv": "Västra Kapprovinsen"
+   },
+   "koord": "Point(20.0 -34.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Western_Cape.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

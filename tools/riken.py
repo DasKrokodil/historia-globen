@@ -5688,7 +5688,7 @@ def main():
              'är moderlandet huvudöarna och Ryukyuöarna, avgränsade med en polygon ur rikets eget område. index.json har då '
              'homeland.name, moderlandets namn. '
              'Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och '
-             'efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). '
+             'efterträdare (predecessors, successors; group pekar på ett rike i den här filen, place på ett land i platser.json, wikidata är kontrollerat). '
              'Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Rhenförbundet 1809–1813 och Tyska förbundet 1815–1867 i Cliopatria är Preussens territorium; Preussen får polygonen 1809–1813 och de delar av Tyska förbundet som ligger i Östpreussen, Västpreussen och Posen (grupp tyska-forbunden, #2390, #2976). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i '
              'Cliopatria och har ingen fil, bara en punkt (vanished.point). '
              'Sverige (#70): Cliopatrias "Swedish Empire" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet '

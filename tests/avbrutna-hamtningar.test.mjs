@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { skapaAbortWatch, urlKey, WEBKIT_ABORT, ABORTED_FETCH, textifyConsoleErrors } from './avbrutna-hamtningar.mjs';
+import { skapaAbortWatch, urlKey, WEBKIT_ABORT, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 
 const HOST = 'localhost:8000';
 // WebKits rad som Playwright ger den som sidfel: första kolonet delar namn och text, så "http:" försvinner och en snedstreck med det
@@ -66,6 +66,40 @@ test('räknas bort: ordningen mellan sidfel och avbruten begäran spelar ingen r
   await aw.reload();
   assert.deepEqual(aw.settle(), []);
   assert.equal(filtrerade(), 1);
+});
+
+test('räknas bort: flera adresser i samma sidfel, åtskilda av "; ", när varje adress har ett avbrott (#3602)', async () => {
+  const { sidan, aw, filtrerade } = uppsattning();
+  const tre = ['/data/genererat/handelser-1500-1799.json', '/data/genererat/handelser-1800-1899.json', '/data/genererat/handelser-1980-.json'];
+  sidan.reload = async () => {
+    assert.equal(aw.defer(tre.map(p => rad(p)).join('; ')), true);
+    for (const p of tre) sidan.emit('requestfailed', begaran(p, 'cancelled'));
+  };
+  await aw.reload();
+  assert.deepEqual(aw.settle(), []);
+  assert.equal(filtrerade(), 3);
+});
+
+test('fäller: en av flera adresser i samma sidfel har ingen avbruten begäran och misslyckades på riktigt (#3602)', async () => {
+  const { sidan, aw } = uppsattning();
+  sidan.reload = async () => {
+    assert.equal(aw.defer([rad('/data/a.json'), rad('/data/b.json')].join('; ')), true);
+    sidan.emit('requestfailed', begaran('/data/a.json', 'cancelled'));
+    sidan.emit('requestfailed', begaran('/data/b.json', 'net::ERR_CONNECTION_REFUSED'));
+  };
+  await aw.reload();
+  const kvar = aw.settle();
+  assert.equal(kvar.length, 1);
+  assert.match(kvar[0], /\/data\/b\.json/);
+});
+
+test('fäller: en del som inte är WebKits rad, eller en annan webbplats, gör att hela sidfelet fäller direkt (#3602)', async () => {
+  const { sidan, aw } = uppsattning();
+  sidan.reload = async () => {
+    assert.equal(aw.defer([rad('/data/a.json'), 'TypeError: x is undefined'].join('; ')), false);
+    assert.equal(aw.defer([rad('/data/a.json'), rad('/data/b.json', 'annan.example')].join('; ')), false);
+  };
+  await aw.reload();
 });
 
 test('räknas bort: goBack, goForward och nav (appens egen omladdning) är sidbyten', async () => {
@@ -520,4 +554,27 @@ test('initskriptet utan argument omsluter den riktiga console i sidan', () => {
     console.error(new TypeError('Load failed'), 'extra');
     assert.deepEqual(sett, [['TypeError: Load failed', 'extra']]);
   } finally { console.error = orig.error; console.warn = orig.warn; }
+});
+
+test('ofarligt ResizeObserver-meddelande når inte sidans pageerror-lyssnare (#3600), övriga sidfel gör det', () => {
+  const sidan = tystaOfarligaSidfel(new EventEmitter());
+  const fel = [];
+  sidan.on('pageerror', e => fel.push(e.message));
+  const ofarligt = 'ResizeObserver loop completed with undelivered notifications.';
+  sidan.emit('pageerror', new Error(ofarligt));
+  sidan.emit('pageerror', new Error(ofarligt.slice(0, -1))); // utan slutpunkt
+  assert.deepEqual(fel, []);
+  // Det som bara liknar meddelandet, andra fel och andra händelser rörs inte
+  sidan.emit('pageerror', new Error(`${ofarligt} Och mer.`));
+  sidan.emit('pageerror', new Error('ResizeObserver loop limit exceeded'));
+  sidan.emit('pageerror', new Error('TypeError: x is undefined'));
+  assert.equal(fel.length, 3);
+  let andra = 0;
+  sidan.on('console', () => { andra++; });
+  sidan.emit('console', {});
+  assert.equal(andra, 1);
+  // En andra anrop gör inte om filtreringen (ingen dubbel inpackning)
+  assert.equal(tystaOfarligaSidfel(sidan), sidan);
+  sidan.emit('pageerror', new Error('annat'));
+  assert.equal(fel.length, 4);
 });

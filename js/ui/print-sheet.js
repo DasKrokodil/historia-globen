@@ -20,10 +20,12 @@
 // Uppdraget (#3050, del av #1710): lektionens uppdrag (data/uppdrag.json, samma urval som slutkortet i js/ui/lesson.js, #1340)
 // står som en rad på elevbladet och som en rad bland fakta på lärarbladet, med beskedet att det inte ryms i lektionens tid.
 // Raderna är opersonliga och passar båda åldrarna; uppgiften med tilltal efter ålder står i uppdraget på globen.
-import { t, loadSources } from '../model.js';
+import { t, loadSources, formatYear } from '../model.js';
 import { TEACHER_ROLE } from '../url-state.js';
 import { YOUNG_GRADES } from '../tour-format.js';
-import { ui } from '../i18n.js';
+import { ui, LANG } from '../i18n.js';
+import { reachesDeepTime, paperFacts, questionAnswer } from '../time-metaphor.js';
+import { PREHISTORY_LAST } from '../time-scale.js';
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -41,7 +43,8 @@ const lines = n => {
 };
 
 /** Årskursen som den skrivs: 7–9, F–3 eller Gymnasiet. */
-const gradeText = g => (g === 'gy' ? ui('print.gy') : String(g).replace('-', '–'));
+// Utanför Sverige förstås inte årskurserna: varje språk har egen text per årskurs (#4186), svenskan oförändrad, de andra med ålder.
+export const gradeText = g => ui(`grades.${g}`)
 
 /** Länken till turen, så att läraren kan öppna den direkt (#736). */
 /** Länken som läraren delar: turen som lektion (#795). Bladen skrivs bara ut för turer med lärarfält. */
@@ -112,6 +115,7 @@ function studentSheet(tour, srcById, missions) {
   const exit = el('div', 'print-exit');
   exit.append(el('h2', null, exitLabel(tour)), el('p', 'print-q', t(tour.lesson.exitTicket)), lines(3));
   page.append(exit, ...missionLines(missions));
+  if (reachesDeepTime(tour)) page.append(timeQuestion());
   const words = glossary(tour);
   if (words) page.append(words);
   const sources = sourceBox(questions(tour), srcById);
@@ -168,6 +172,37 @@ function detectiveSheet(tour, cases, srcById) {
   return page;
 }
 
+const nf = n => new Intl.NumberFormat(LANG).format(n);
+
+/** Mätfrågan på elevbladet (#1103, del 4): en räkneuppgift med meterremsans skala, bara i lektioner som når före 3000 f.Kr. Svaret står i lärarens Tidsbild. */
+function timeQuestion() {
+  const box = el('div', 'print-time-q print-exit');
+  box.append(el('h2', null, ui('print.timeline')), el('p', 'print-q', ui('print.timeQuestion', { years: nf(questionAnswer().years) })), lines(1));
+  return box;
+}
+
+/**
+ * Tidsbilden på lärarbladet (#1103, del 4, beslut 2026-12-18): bara när lektionen når före 3000 f.Kr. Papperets linje är 1 mm = 1 000 år
+ * (cirka 102 mm, hela tidslinjen) med de sista cirka 5 mm markerade; linjen är dekoration (aria-hidden) och raderna står som text.
+ * Talen räknas ur tidslinjens gränser (js/time-metaphor.js), aldrig hårdkodade.
+ */
+function timeBox(tour) {
+  const f = paperFacts(tour), a = questionAnswer();
+  const box = el('div', 'print-block print-time');
+  box.append(el('h2', null, ui('print.timeline')));
+  box.append(el('p', null, ui('print.timelineIntro', { cm: nf(f.cm), recentCm: nf(f.recentCm), paperMm: nf(f.paperMm) })));
+  const bar = el('div', 'print-time-bar');
+  bar.setAttribute('aria-hidden', 'true');
+  const recent = el('span');
+  recent.style.width = `${(f.recentShare * 100).toFixed(2)}%`;
+  bar.append(recent);
+  box.append(bar);
+  box.append(el('p', null, ui('print.timelineMarks', { split: formatYear(PREHISTORY_LAST + 1), before: nf(f.paperMm - f.paperRecentMm), mm: nf(f.paperMm) }).replace(/\.\.(?=\s|$)/g, '.'))); // årtalet slutar redan på punkt
+  box.append(el('p', null, ui('print.timelineLesson', { from: nf(f.firstCm), to: nf(f.lastCm) })));
+  box.append(el('p', null, ui('print.timelineAnswer', { years: nf(a.years), mm: nf(a.mm), cm: nf(a.cm) })));
+  return box;
+}
+
 function teacherSheet(tour, srcById, missions) {
   const { lesson } = tour;
   const page = el('section', 'print-page print-teacher');
@@ -211,6 +246,7 @@ function teacherSheet(tour, srcById, missions) {
   if (hasAnswers(tour)) ol.append(el('li', 'print-answers-note', ui('print.answersNote')));
   qs.append(ol);
   page.append(qs);
+  if (reachesDeepTime(tour)) page.append(timeBox(tour));
   const cases = detective(tour);
   if (cases.length) {
     const det = el('div', 'print-block print-detective-teacher');

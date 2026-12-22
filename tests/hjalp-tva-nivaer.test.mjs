@@ -15,7 +15,7 @@ const dicts = Object.fromEntries(LANGS.map(l => [l, json(`data/ui/${l}.json`)]))
 const html = read('index.html');
 const css = read('css/style.css');
 const helpHtml = html.slice(html.indexOf('<aside id="help"'), html.indexOf('</aside>', html.indexOf('<aside id="help"')));
-const menuHtml = html.slice(html.indexOf('<div id="extra-menu"'), html.indexOf('<aside id="help"'));
+const menuHtml = html.slice(html.indexOf('<div id="more-menu"'), html.indexOf('<aside id="help"'));
 
 // Tangentbordsord per språk. Texter som visas på pekskärm får inte innehålla något av dem.
 const KEYBOARD = {
@@ -75,7 +75,7 @@ for (const l of LANGS) test(`${l}: texterna som visas på pekskärm nämner inga
 });
 
 test('franskan har hårt blanksteg före kolon i de nya texterna', () => {
-  for (const k of ['help.s4k', 'help.s4t', 'help.m5', 'help.moreTimeline', 'more.help', 'more.learn', 'more.project']) {
+  for (const k of ['help.s4k', 'help.s4t', 'help.m5', 'help.moreTimeline', 'restart.ask']) {
     assert.doesNotMatch(dicts.fr[k], /\S :/, `fr: ${k} har ett vanligt blanksteg före kolon`);
   }
   assert.match(dicts.fr['help.s4k'], /clavier :/);
@@ -91,31 +91,69 @@ test('artigt tilltal i de nya hjälptexterna: Sie, usted och vous (inte du, tú 
   assert.match(dicts.fr['help.s4k'], /\bdéplacez\b/);
 });
 
-test('Mer-menyn: Hjälp och guide överst, Återställ vyn sist och avskild från Kom igång', () => {
-  const order = [...menuHtml.matchAll(/<(span|button|a) id="(btn-[a-z]+)"|<span class="extra-label"[^>]*data-i18n="([^"]+)"|<span class="extra-sep"/g)]
-    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'sep'));
+test('Menyn: fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om, avskilt och med en fråga (#4261, L-05)', () => {
+  const order = [...menuHtml.matchAll(/<(button|a) id="(btn-[a-z]+)"|<span id="mg-[a-z]+-l" class="menu-label"[^>]*data-i18n="([^"]+)"|<div class="menu-end"/g)]
+    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'end'));
   assert.deepEqual(order, [
-    'label:more.help', 'btn-help', 'btn-intro',
-    'label:more.school', 'btn-teacher',
-    'label:more.learn', 'btn-sources', 'btn-about', 'btn-quote',
-    'label:more.customize', 'btn-settings',
-    'label:more.project', 'btn-share', 'btn-feedback', 'btn-support',
-    'sep', 'btn-restart',
+    'label:menu.map', 'btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare',
+    'label:menu.show', 'btn-layers', 'btn-themes', 'btn-focus',
+    'label:top.help', 'btn-help', 'btn-intro', 'btn-teacher',
+    'label:menu.about', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy', 'btn-quote',
+    'label:menu.share', 'btn-share', 'btn-feedback', 'btn-support',
+    'end', 'btn-restart',
   ]);
-  // Återställ vyn (#3501, tidigare Börja om): samma id och samma nycklar för namn och förklaring
-  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Återställ vyn<\/button>/);
-  assert.match(css, /\.extra-sep \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen före Återställ vyn syns');
+  // Börja om från början (#4182, hette Återställ vyn #3501): samma id och samma nycklar för namn och förklaring; sist i menyn med en fråga (L-05)
+  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button"><svg class="icon"[^>]*><use href="#i-borja-om"\/><\/svg>Börja om från början<\/button>/); // med ikon (#4262): ordet står kvar direkt efter ikonen
+  assert.match(menuHtml, /<button id="restart-yes"[^>]*data-i18n="restart\.yes"/);
+  assert.match(css, /\.menu-end \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen över Börja om från början syns');
+  assert.ok(!/id="btn-more"|id="extra-menu"/.test(html), 'Mer är borta: en meny på alla skärmar');
 });
 
-test('gruppnamnen i Mer finns på alla fem språk och skiljer sig från knapparna', () => {
+test('gruppnamnen i Meny finns på alla fem språk och skiljer sig från varandra', () => {
   for (const l of LANGS) {
     const d = dicts[l];
-    const names = ['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => d[k]);
+    const names = ['menu.map', 'menu.show', 'top.help', 'menu.about', 'menu.share'].map(k => d[k]);
     assert.equal(new Set(names).size, names.length, `${l}: gruppnamnen är unika`);
-    for (const n of names) assert.ok(n?.length > 3, `${l}: gruppnamn saknas`);
-    assert.notEqual(d['more.help'], d['top.help'], `${l}: gruppen Hjälp och guide ska inte heta som knappen Hjälp`);
-    assert.notEqual(d['more.project'], d['top.help'], `${l}: Dela och bidra ska inte låta som Hjälp`);
+    for (const n of names) assert.ok(n?.length >= 2, `${l}: gruppnamn saknas`);
+    for (const k of ['restart.ask', 'restart.yes', 'restart.no']) assert.ok(d[k]?.trim(), `${l}: ${k} saknas`);
   }
-  assert.deepEqual(['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => dicts.sv[k]),
-    ['Hjälp och guide', 'För skolan', 'Läs mer', 'Anpassa', 'Dela och bidra']);
+  assert.deepEqual(['menu.map', 'menu.show', 'top.help', 'menu.about', 'menu.share'].map(k => dicts.sv[k]), ['Karta', 'Visa', 'Hjälp', 'Om', 'Dela']);
+  // Namnen från granskningen 2026-12-21 (L-02, L-03): Gammal karta i stället för Upptäcktsresor som kartstil, Sök i stället för Sök och följ
+  assert.equal(dicts.sv['top.discovery'], 'Gammal karta');
+  assert.equal(dicts.sv['top.focus'], 'Sök');
+  assert.equal(dicts.sv['top.compare'], 'Jämför två tider');
+});
+
+test('Hjälpen har hopfällda avsnitt om Samtidigt och Lager (#4207, ID-03), på alla fem språk, och de nämner knapparnas riktiga namn', () => {
+  for (const id of ['help-samtidigt', 'help-lager']) {
+    const tag = new RegExp(`<details id="${id}"[^>]*>`).exec(helpHtml)?.[0];
+    assert.ok(tag, `${id} är en <details> i Hjälpen`);
+    assert.doesNotMatch(tag, /\sopen[\s>=]/, `${id} är stängd från början`);
+  }
+  const keys = ['help.samtidigt', 'help.samtidigtT', 'help.samtidigtE', 'help.lager', 'help.lagerT', 'help.lagerS'];
+  for (const k of keys) assert.ok(helpHtml.includes(`data-i18n="${k}"`), `${k} står i Hjälpen`);
+  for (const l of LANGS) for (const k of keys) assert.ok(dicts[l][k]?.length > 15, `${l}: ${k} saknas`);
+  // Svenska HTML-texten är samma som i sv.json (HTML-texten visas innan språkfilen hunnit laddas)
+  for (const k of keys.filter(k => k.endsWith('T') || k.endsWith('E') || k.endsWith('S'))) assert.ok(helpHtml.includes(`>${dicts.sv[k]}<`), `${k}: texten i index.html skiljer sig från sv.json`);
+  // Namnen i texterna är de som står på knapparna och i menyerna på varje språk (top.panel, top.events, top.layers, Fler val, Stäng av alla, Återställ)
+  const views = json('data/vyer.json');
+  for (const l of LANGS) {
+    const sa = `${dicts[l]['help.samtidigtT']} ${dicts[l]['help.samtidigtE']}`;
+    const la = `${dicts[l]['help.lagerT']} ${dicts[l]['help.lagerS']}`;
+    for (const name of [dicts[l]['top.panel'], dicts[l]['top.events'], dicts[l]['layers.categories']]) assert.ok(sa.includes(name), `${l}: avsnittet om Samtidigt nämner inte "${name}"`);
+    for (const name of [dicts[l]['top.layers'], views.customize[l], views.layerActions.disableAll[l], views.layerActions.restore[l], dicts[l]['legend.symbols']]) assert.ok(la.replace(/\u00a0/g, ' ').includes(name.replace(/\u00a0/g, ' ')), `${l}: avsnittet om Lager nämner inte "${name}"`);
+  }
+  // Tangentbordsord får inte stå i texter som syns på pekskärm
+  for (const l of LANGS) for (const k of keys) assert.doesNotMatch(dicts[l][k], KEYBOARD[l], `${l}: ${k} nämner tangentbord`);
+});
+
+test('Lager och Teman är låga ark i stående mobil, högst 45 % av höjden (#4261, S-04)', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const i = css.indexOf('Lager och Teman som låga ark i mobil');
+  assert.ok(i > 0, 'regeln finns');
+  const block = css.slice(i, i + 1500);
+  assert.match(block, /max-width: 760px\) and \(min-height: 561px\)/);
+  assert.match(block, /#layer-menu, #app:not\(\.touring\) \.theme-menu/);
+  assert.match(block, /max-height: 45dvh !important/);
+  assert.match(block, /bottom: 0/);
 });

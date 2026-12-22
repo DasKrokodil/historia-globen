@@ -5,7 +5,7 @@
 //
 // Varje typ är en post i js/focus/ (#1327, kontraktet står överst i js/focus/registry.js): posten laddar och räknar
 // spannet, säger vad kortet visar och ger sin grupp i menyn. Här står bara det som är lika för alla typer.
-import { formatYear, groupDigits, placesLoadStatus } from '../model.js';
+import { formatYear, groupDigits, placesLoadStatus, loadThemes } from '../model.js';
 import { FocusMenu } from '../ui/focusmenu.js';
 import { ThemeMenu } from '../ui/thememenu.js';
 import { ui } from '../i18n.js';
@@ -53,6 +53,27 @@ export function createFocus(app) {
   };
 
   /**
+   * Förvarning (#4183): ett tema med contentWarning (data/teman.json) frågar först, i alla vägar in (menyerna, Sök och följ, länkar och Följ-knappar).
+   * Fortsätt börjar temat med samma val, Tillbaka börjar inget. Ger true medan frågan väntar: temat är på väg, länken är inte trasig.
+   * Ett annat fokus eller en tur som hunnit börja under tiden stoppar Fortsätt (startFocusNow kontrollerar biljetten).
+   */
+  async function startFocus(key, opts = {}) {
+    const [type, id] = key.split(':');
+    if (type === 'theme' && app.contentWarning) {
+      const warning = (await loadThemes()).find(x => x.id === id)?.contentWarning;
+      if (warning && app.contentWarning.needs(warning)) {
+        app.contentWarning.ask(warning, {
+          kind: 'theme', // Välj ett annat tema (#4208)
+          opener: opts.announce ?? document.activeElement,
+          onContinue: () => { if (app.store.canEnter('fokus')) startFocusNow(key, opts); },
+        });
+        return true;
+      }
+    }
+    return startFocusNow(key, opts);
+  }
+
+  /**
    * Börjar läget Fokus (#893). Fokuset börjar bara om biljetten fortfarande gäller när det har laddats: ingen nyare
    * begäran om Fokus (en annan länk, Bakåt, Avsluta) och ingen tur, lektion eller intervall har börjat under tiden
    * (#865). Ger true när fokuset började.
@@ -72,7 +93,7 @@ export function createFocus(app) {
    * En typ med startsAtFirst (temat) börjar då vid sin första händelse, med kameran där, och raden "Vi hoppade från … till … · Tillbaka
    * till …" (jump-back, #997) ger vägen tillbaka, som efter Kom igång (#3404). Utan announce (adress, en turs utgång) börjar den som förut.
    */
-  async function startFocus(key, { within = null, origin = null, fromAddress = false, announce = null } = {}) {
+  async function startFocusNow(key, { within = null, origin = null, fromAddress = false, announce = null } = {}) {
     const ticket = app.store.ticket('fokus');
     const [type, id] = key.split(':');
     clearNotice();
@@ -103,7 +124,7 @@ export function createFocus(app) {
       return false;
     }
     const f = { type, id, ...loaded };
-    if (origin?.key) f.origin = { key: origin.key, name: origin.name };
+    if (origin?.key) f.origin = { key: origin.key, name: origin.name, label: origin.label };
     types.checkLoaded(post, f);
     // Något annat tog över medan fokuset laddades, eller ett läge som stoppar Fokus pågår (lektionen, #795)
     if (!app.store.current(ticket) || !app.store.canEnter('fokus')) return false;
@@ -126,7 +147,8 @@ export function createFocus(app) {
     // Temat börjar vid sin första händelse när det väljs i en meny (#3467), inte ur en adress, ett intervall eller en period
     const atFirst = !!(announce && post.startsAtFirst && !fromAddress && !closedRange && !within);
     const first = atFirst ? f.themeEvents?.find(hasPoint) : null;
-    post.prepare?.(f);
+    if (atFirst) f.yearBefore = prevYear; // Tillbaka till hela tiden återställer året före temat (#3647)
+    post.prepare?.(f, { fromAddress });
     const { war = null, route = null } = post.follows?.(f) ?? {};
     app.store.setFocus(f, { war, route });
     app.playback.clearRouteStops();
@@ -136,8 +158,8 @@ export function createFocus(app) {
     globe.setZoom(f.zoom);
     $('focus-title').textContent = f.title;
     $('focus-facts').hidden = !post.facts?.has(f);
-    // Platsens knapp heter Om platsen i stället för det anonyma Fakta (#1790); data-i18n följer med vid språkbyte
-    const factsKey = f.type === 'place' ? 'place.cardLabel' : 'focus.facts';
+    // Platsens knapp heter Om platsen och temats Om temat i stället för det anonyma Fakta (#1790, #3648); data-i18n följer med vid språkbyte
+    const factsKey = { place: 'place.cardLabel', theme: 'theme.aboutButton' }[f.type] ?? 'focus.facts';
     $('focus-facts').dataset.i18n = factsKey;
     $('focus-facts').textContent = ui(factsKey);
     showOrigin(f.origin);
@@ -167,7 +189,7 @@ export function createFocus(app) {
     // hela tiden, med temats återställning av lagren), eftersom tidslinjen annars håller året inom spannet
     if (atFirst && Math.abs(prevYear - startYear) >= 0.5) {
       app.jumpBack?.offer({ year: prevYear, camera: beforeCamera }, announce instanceof Element ? announce : undefined, {
-        to: startYear, back: saved => { if (state.focus === f && !inSpan(saved.year)) endFocus(false); } });
+        to: startYear, sticky: true, back: saved => { if (state.focus === f && !inSpan(saved.year)) endFocus(false); } });
     }
     return true;
   }
@@ -218,7 +240,7 @@ export function createFocus(app) {
   function showOrigin(origin) {
     const button = $('focus-origin');
     button.hidden = !origin;
-    button.textContent = origin ? ui('focus.originPlace', { name: origin.name }) : '';
+    button.textContent = origin ? ui(origin.label ?? 'focus.originPlace', { name: origin.name }) : '';
   }
   $('focus-origin').addEventListener('click', async () => {
     const origin = state.focus?.origin;
@@ -226,6 +248,15 @@ export function createFocus(app) {
     // Platsens kort tar tangentbordsfokus själv när det ritas (showPlaceCard); misslyckas starten ligger fokus kvar på knappen
     await startFocus(origin.key);
   });
+  /**
+   * Besökaren lämnar fokus (Tillbaka till hela tiden, Avsluta temat, Escape). Ett tema som började i en meny lämnar året från före temat (#3647),
+   * inte året där temat råkade stå; övriga fokus lämnar året som det är.
+   */
+  function leaveFocus() {
+    const y = state.focus?.yearBefore;
+    endFocus(y == null);
+    if (y != null) { timeline.year = y; app.refresh(); }
+  }
   function endFocus(redraw = true) {
     const wasTheme = isSelection();
     // Lägeskontraktet (#893): ett tema återställer lager, vyns urval och kamera (MODE_RULES.fokus.restoreFor, #3467); andra fokus inget
@@ -236,6 +267,7 @@ export function createFocus(app) {
       panel.setDetailOpen(false);
     }
     app.playback.reset(); showMoved(null);
+    app.jumpBack?.clearSticky(); // raden "Tillbaka till …" hör till temat (#3647)
     app.applyLayers();
     $('focus-bar').hidden = true;
     showOrigin(null);
@@ -265,9 +297,9 @@ export function createFocus(app) {
     const overlay = app.surfaces.anyOpen() || !$('detail').hidden; // stängregistrets ytor (#3495) och faktarutan
     if (overlay || $('app').classList.contains('panel-open')) return;
     e.preventDefault();
-    endFocus();
+    leaveFocus();
     // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
-    ['btn-focus', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
+    ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   }, { capture: true });
 
   // Fokusmenyn listar posternas grupper. Resorna, religionerna, temana och platserna hämtas när menyn öppnas.
@@ -307,7 +339,7 @@ export function createFocus(app) {
   focusMenu.onPick = async key => {
     app.detailFocus?.pickFromMenu(true);
     // Menyns knapp är den synliga (i smal skärm Meny), så att raden om flytten hör till den (#3467)
-    const button = ['btn-focus', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length) ?? $('btn-focus');
+    const button = ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length) ?? $('btn-focus');
     try { return await startFocus(key, { announce: button }); } finally { app.detailFocus?.pickFromMenu(false); }
   };
   // Knappen Teman (#3465, del av #3460): samma teman som fliken Teman i Sök och följ, som en egen kortlista. Ett val startar temat med startFocus,
@@ -319,10 +351,11 @@ export function createFocus(app) {
     const post = types.get('theme');
     await post.menuLoad?.();
     themeMenu.setItems(post.menu().flatMap(g => g.items));
+    themeMenu.setCurrent(state.focus?.type === 'theme' ? `theme:${state.focus.id}` : null); // det följda temat markeras (#3651)
   };
   themeMenu.onPick = async key => {
     app.detailFocus?.pickFromMenu(true, 'btn-themes');
-    const button = ['btn-themes', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length) ?? $('btn-themes');
+    const button = ['btn-themes', 'more-toggle'].map($).find(el => el?.getClientRects().length) ?? $('btn-themes');
     try { return await startFocus(key, { announce: button }); } finally { app.detailFocus?.pickFromMenu(false); }
   };
   focusMenu.onRetryPlaces = async () => {
@@ -333,5 +366,5 @@ export function createFocus(app) {
     focusMenu.setGroups(types.menu());
   };
 
-  return { startFocus, endFocus, founding, focusMenu, themeMenu, showFacts, isSelection, clearNotice };
+  return { startFocus, endFocus, leaveFocus, founding, focusMenu, themeMenu, showFacts, isSelection, clearNotice };
 }

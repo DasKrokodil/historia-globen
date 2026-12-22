@@ -1,0 +1,570 @@
+{
+ "schema": "historia-globen/tur@1",
+ "version": 1,
+ "id": "mongolvaldet-fall",
+ "title": {
+  "sv": "Hur föll Mongolväldet?",
+  "en": "How did the Mongol Empire fall?",
+  "de": "Wie fiel das Mongolische Reich?",
+  "es": "¿Cómo cayó el Imperio mongol?",
+  "fr": "Comment l’Empire mongol est-il tombé ?"
+ },
+ "summary": {
+  "sv": "Från Möngkes död 1259 till de sista khanaten på 1600- och 1700-talen, och varför det inte finns ett enda datum för när det föll.",
+  "en": "From Möngke’s death in 1259 to the last khanates in the 17th and 18th centuries, and why there is no single date for when it fell.",
+  "de": "Von Möngkes Tod 1259 bis zu den letzten Khanaten im 17. und 18. Jahrhundert, und warum es kein einzelnes Datum für den Fall gibt.",
+  "es": "De la muerte de Möngke en 1259 a los últimos kanatos de los siglos XVII y XVIII, y por qué no hay una única fecha para su caída.",
+  "fr": "De la mort de Möngke en 1259 aux derniers khanats des XVIIe et XVIIIe siècles, et pourquoi il n’y a pas une seule date pour sa chute."
+ },
+ "empire": "mongolriket",
+ "review": "source-checked",
+ "steps": [
+  {
+   "id": "mongke-1259",
+   "at": 1259,
+   "camera": {
+    "lat": 29.6,
+    "lon": 106.5,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Tronstriden",
+    "en": "The succession struggle",
+    "de": "Der Thronstreit",
+    "es": "La lucha por la sucesión",
+    "fr": "La lutte de succession"
+   },
+   "title": {
+    "sv": "Möngke dör, 1259",
+    "en": "Möngke dies, 1259",
+    "de": "Möngke stirbt, 1259",
+    "es": "Muere Möngke, 1259",
+    "fr": "Mort de Möngke, 1259"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Möngke, Mongolrikets fjärde khagan (stor khan), dör den 11 augusti 1259 vid belägringen av Diaoyucheng nära dagens Chongqing, utan att ha utsett någon efterträdare. Hur han dog är omtvistat: enligt Wikipedia-artikeln finns ingen enighet. Kinesiska källor, och den syriske munken Bar Hebraeus, säger att han stupade av en armborstpil. Yuans historia, skriven under Mingdynastin, nämner i stället ett stenprojektil från en kanon eller en kastmaskin, och persiska berättelser som i huvudsak går tillbaka på Rashid al-Din säger dysenteri eller kolera. Artikeln nämner att det har spekulerats i att mongolerna dolde en död i strid genom att tala om sjukdom.",
+    "en": "Möngke, the fourth khagan (great khan) of the Mongol Empire, dies on 11 August 1259 during the siege of Diaoyucheng near present-day Chongqing, without having named a successor. How he died is disputed: according to the Wikipedia article there is no consensus. Chinese sources, and the Syriac monk Bar Hebraeus, say he was killed in battle by a crossbow arrow. The History of Yuan, written under the Ming dynasty, speaks instead of a stone projectile from a cannon or a trebuchet, and Persian accounts, largely going back to Rashid al-Din, say dysentery or cholera. The article notes that it has been speculated that the Mongols covered up a death in battle by speaking of illness.",
+    "de": "Möngke, der vierte Khagan (Großkhan) des Mongolischen Reichs, stirbt am 11. August 1259 bei der Belagerung von Diaoyucheng nahe dem heutigen Chongqing, ohne einen Nachfolger bestimmt zu haben. Wie er starb, ist umstritten: Laut dem Wikipedia-Artikel gibt es keinen Konsens. Chinesische Quellen und der syrische Mönch Bar Hebraeus sagen, er sei im Kampf durch einen Armbrustbolzen gefallen. Die Geschichte der Yuan, die unter den Ming entstand, nennt stattdessen ein Steingeschoss aus einer Kanone oder einem Wurfgeschütz, und persische Berichte, die größtenteils auf Raschid ad-Din zurückgehen, nennen Ruhr oder Cholera. Der Artikel erwähnt die Vermutung, die Mongolen hätten einen Tod im Kampf verschleiert, indem sie von Krankheit sprachen.",
+    "es": "Möngke, cuarto kan supremo (kagán) del Imperio mongol, muere el 11 de agosto de 1259 durante el asedio de Diaoyucheng, cerca de la actual Chongqing, sin haber designado sucesor. Cómo murió es objeto de debate: según el artículo de Wikipedia no hay consenso. Las fuentes chinas, y el monje sirio Bar Hebraeus, dicen que cayó en combate por una flecha de ballesta. La Historia de los Yuan, escrita bajo la dinastía Ming, habla en cambio de un proyectil de piedra lanzado por un cañón o una catapulta, y los relatos persas, que en su mayoría se remontan a Rashid al-Din, hablan de disentería o cólera. El artículo señala que se ha especulado con que los mongoles ocultaron una muerte en combate hablando de enfermedad.",
+    "fr": "Möngke, quatrième khagan (grand khan) de l’Empire mongol, meurt le 11 août 1259 pendant le siège de Diaoyucheng, près de l’actuelle Chongqing, sans avoir désigné de successeur. La manière dont il est mort est controversée : selon l’article de Wikipédia, il n’y a pas de consensus. Les sources chinoises, ainsi que le moine syriaque Bar Hebraeus, disent qu’il a été tué au combat par un carreau d’arbalète. L’Histoire des Yuan, écrite sous les Ming, évoque plutôt un projectile de pierre lancé par un canon ou un trébuchet, et les récits persans, qui remontent pour l’essentiel à Rachid ad-Din, parlent de dysenterie ou de choléra. L’article note qu’on a supposé que les Mongols avaient dissimulé une mort au combat en parlant de maladie."
+   },
+   "question": {
+    "sv": "Varför kan källor från olika håll berätta olika om hur en härskare dog, och hur avgör man vilken berättelse som är mest trolig?",
+    "en": "Why can sources from different places tell different stories of how a ruler died, and how do you decide which account is the most likely?",
+    "de": "Warum können Quellen aus verschiedenen Gegenden unterschiedlich erzählen, wie ein Herrscher starb, und wie entscheidet man, welche Darstellung am wahrscheinlichsten ist?",
+    "es": "¿Por qué pueden las fuentes de distintos lugares contar de forma distinta cómo murió un gobernante, y cómo se decide cuál es el relato más probable?",
+    "fr": "Pourquoi des sources de lieux différents peuvent-elles raconter autrement la mort d’un souverain, et comment décider quel récit est le plus probable ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-mongke-khan",
+    "wp-mongol-empire"
+   ]
+  },
+  {
+   "id": "tva-kurultai-1260",
+   "at": 1260,
+   "camera": {
+    "lat": 44.5,
+    "lon": 109.0,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Tronstriden",
+    "en": "The succession struggle",
+    "de": "Der Thronstreit",
+    "es": "La lucha por la sucesión",
+    "fr": "La lutte de succession"
+   },
+   "title": {
+    "sv": "Två stora khaner, 1260",
+    "en": "Two great khans, 1260",
+    "de": "Zwei Großkhane, 1260",
+    "es": "Dos grandes kanes, 1260",
+    "fr": "Deux grands khans, 1260"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Kublai ligger i krig mot Songdynastin när han 1260 får höra att brodern Ariq Böke gör anspråk på tronen. Båda håller en egen kurultai (rådsförsamling): Kublai i Kaiping i Kina, Ariq Böke i Karakorum, så att det finns två rivaliserande stora khaner. Artiklarna är oense om ordningen. Toluid-artikeln säger att Kublai utropades först, och Ariq Böke en månad senare. Artikeln om Mongolriket säger att Ariq Böke utropades först i Karakorum, och att Kublai då kallade till sin egen kurultai. Hülegü var på väg till Mongoliet för att delta, men mamlukernas seger vid Ain Jalut i början av september 1260 tvingade honom tillbaka till Mellanöstern.",
+    "en": "Kublai is fighting the Song dynasty when he hears in 1260 that his brother Ariq Böke is claiming the throne. Each holds a kurultai (council assembly) of his own: Kublai at Kaiping in China, Ariq Böke at Karakorum, so that there are two rival great khans. The articles disagree about the order. The Toluid Civil War article says Kublai was proclaimed first, and Ariq Böke a month later. The Mongol Empire article says Ariq Böke was proclaimed first at Karakorum, and that Kublai then summoned a kurultai of his own. Hülegü was on his way to Mongolia to attend, but the Mamluk victory at Ain Jalut in early September 1260 forced him back to the Middle East.",
+    "de": "Kublai führt Krieg gegen die Song-Dynastie, als er 1260 hört, dass sein Bruder Ariq Böke den Thron beansprucht. Beide halten eine eigene Kurultai (Ratsversammlung) ab: Kublai in Kaiping in China, Ariq Böke in Karakorum, sodass es zwei rivalisierende Großkhane gibt. Die Artikel sind sich über die Reihenfolge nicht einig. Der Artikel über den Toluidischen Bürgerkrieg sagt, Kublai sei zuerst ausgerufen worden und Ariq Böke einen Monat später. Der Artikel über das Mongolische Reich sagt, Ariq Böke sei zuerst in Karakorum ausgerufen worden, und Kublai habe daraufhin eine eigene Kurultai einberufen. Hülegü war auf dem Weg in die Mongolei, um teilzunehmen, doch der Sieg der Mamluken bei Ain Dschalut Anfang September 1260 zwang ihn zurück in den Nahen Osten.",
+    "es": "Kublai está en guerra con la dinastía Song cuando en 1260 se entera de que su hermano Ariq Böke reclama el trono. Cada uno celebra su propio kurultai (asamblea de jefes): Kublai en Kaiping, en China, y Ariq Böke en Karakórum, de modo que hay dos grandes kanes rivales. Los artículos discrepan sobre el orden. El artículo sobre la guerra civil toluida dice que Kublai fue proclamado primero y Ariq Böke un mes después. El artículo sobre el Imperio mongol dice que Ariq Böke fue proclamado primero en Karakórum y que Kublai convocó entonces su propio kurultai. Hülegü iba camino de Mongolia para asistir, pero la victoria mameluca en Ain Jalut, a principios de septiembre de 1260, lo obligó a volver a Oriente Próximo.",
+    "fr": "Kubilai est en guerre contre la dynastie Song lorsqu’il apprend en 1260 que son frère Ariq Böke revendique le trône. Chacun tient son propre kurultai (assemblée de chefs) : Kubilai à Kaiping, en Chine, Ariq Böke à Karakorum, de sorte qu’il y a deux grands khans rivaux. Les articles ne sont pas d’accord sur l’ordre. L’article sur la guerre civile toluide dit que Kubilai fut proclamé le premier, et Ariq Böke un mois plus tard. L’article sur l’Empire mongol dit qu’Ariq Böke fut proclamé le premier à Karakorum, et que Kubilai convoqua alors son propre kurultai. Hülegü était en route vers la Mongolie pour y participer, mais la victoire des Mamelouks à Aïn Djalout, début septembre 1260, l’obligea à retourner au Moyen-Orient."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "slaget-vid-ain-jalut",
+   "sources": [
+    "wp-toluid-civil-war",
+    "wp-mongol-empire",
+    "wp-ain-jalut"
+   ]
+  },
+  {
+   "id": "berke-hulegu-1262",
+   "at": 1262,
+   "camera": {
+    "lat": 41.5,
+    "lon": 47.0,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Mongol mot mongol",
+    "en": "Mongol against Mongol",
+    "de": "Mongole gegen Mongole",
+    "es": "Mongol contra mongol",
+    "fr": "Mongol contre Mongol"
+   },
+   "title": {
+    "sv": "Mongol mot mongol i Kaukasus, 1262",
+    "en": "Mongol against Mongol in the Caucasus, 1262",
+    "de": "Mongole gegen Mongole im Kaukasus, 1262",
+    "es": "Mongol contra mongol en el Cáucaso, 1262",
+    "fr": "Mongol contre Mongol dans le Caucase, 1262"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Berke, khan i Gyllene horden och muslim sedan 1252, blev rasande när Hülegü förstörde Bagdad 1258 och slöt förbund med mamlukerna i Egypten. Tidigt 1262 skickar han sin förtrupp förbi Derbent mot Ilkhanatet, och striderna svänger fram och tillbaka i Kaukasus. Artikeln återger att Berke först tvekade att strida mot andra mongoler: mongoler dödas av mongolers svärd, ska han ha sagt. Kriget löpte parallellt med tronstriden, där Hülegü stödde Kublai och Berke stödde Ariq Böke. Det tar slut när Berke insjuknar och dör på marsch mot Tbilisi, och hans här skingras. Artikeln kallar kriget ett viktigt ögonblick i rikets splittring.",
+    "en": "Berke, khan of the Golden Horde and a Muslim since 1252, was enraged when Hülegü destroyed Baghdad in 1258, and allied himself with the Mamluks of Egypt. In early 1262 he sends his vanguard past Derbent against the Ilkhanate, and the fighting swings back and forth in the Caucasus. The article reports that Berke at first hesitated to fight other Mongols: Mongols are killed by Mongol swords, he is said to have remarked. The war ran in parallel with the succession struggle, in which Hülegü backed Kublai and Berke backed Ariq Böke. It ends when Berke falls ill and dies on the march towards Tbilisi, and his army disperses. The article calls the war a key moment in the empire’s fragmentation.",
+    "de": "Berke, Khan der Goldenen Horde und seit 1252 Muslim, geriet in Wut, als Hülegü 1258 Bagdad zerstörte, und verbündete sich mit den Mamluken in Ägypten. Anfang 1262 schickt er seine Vorhut an Derbent vorbei gegen das Ilchanat, und die Kämpfe wogen im Kaukasus hin und her. Der Artikel berichtet, Berke habe anfangs gezögert, gegen andere Mongolen zu kämpfen: Mongolen würden von mongolischen Schwertern getötet, soll er gesagt haben. Der Krieg verlief parallel zum Thronstreit, in dem Hülegü Kublai und Berke Ariq Böke unterstützte. Er endet, als Berke auf dem Marsch nach Tiflis erkrankt und stirbt und sein Heer sich zerstreut. Der Artikel nennt den Krieg einen Wendepunkt in der Zersplitterung des Reichs.",
+    "es": "Berke, kan de la Horda de Oro y musulmán desde 1252, se enfureció cuando Hülegü destruyó Bagdad en 1258 y se alió con los mamelucos de Egipto. A principios de 1262 envía su vanguardia más allá de Derbent contra el Ilcanato, y los combates oscilan de un lado a otro en el Cáucaso. El artículo cuenta que Berke dudó al principio en combatir a otros mongoles: los mongoles mueren por espadas mongolas, habría dicho. La guerra transcurrió en paralelo a la lucha por la sucesión, en la que Hülegü apoyaba a Kublai y Berke a Ariq Böke. Termina cuando Berke enferma y muere en la marcha hacia Tiflis y su ejército se dispersa. El artículo llama a la guerra un momento clave de la fragmentación del imperio.",
+    "fr": "Berke, khan de la Horde d’or et musulman depuis 1252, fut furieux quand Hülegü détruisit Bagdad en 1258, et il s’allia aux Mamelouks d’Égypte. Début 1262, il envoie son avant-garde au-delà de Derbent contre l’Ilkhanat, et les combats oscillent dans le Caucase. L’article rapporte que Berke hésita d’abord à combattre d’autres Mongols : les Mongols sont tués par des sabres mongols, aurait-il dit. La guerre se déroula parallèlement à la lutte de succession, où Hülegü soutenait Kubilai et Berke soutenait Ariq Böke. Elle prend fin quand Berke tombe malade et meurt en marche vers Tbilissi, et que son armée se disperse. L’article qualifie cette guerre de moment clé de la fragmentation de l’empire."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-berke-hulegu-war",
+    "wp-toluid-civil-war"
+   ]
+  },
+  {
+   "id": "ariq-boke-1264",
+   "at": 1264,
+   "camera": {
+    "lat": 42.4,
+    "lon": 116.2,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Mongol mot mongol",
+    "en": "Mongol against Mongol",
+    "de": "Mongole gegen Mongole",
+    "es": "Mongol contra mongol",
+    "fr": "Mongol contre Mongol"
+   },
+   "title": {
+    "sv": "Ariq Böke ger upp, 1264",
+    "en": "Ariq Böke surrenders, 1264",
+    "de": "Ariq Böke gibt auf, 1264",
+    "es": "Ariq Böke se rinde, 1264",
+    "fr": "Ariq Böke se rend, 1264"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Utan allierade reser Ariq Böke 1264 ensam till Shangdu och ger upp inför Kublai (enligt artikeln om Mongolriket den 21 augusti). Han dog 1266 i fångenskap under oklara omständigheter. Kublai kallar till en kurultai för att få sin ställning som stor khan bekräftad, men ingen av de tre andra khanerna kommer. De flesta västra khanaten erkände honom inte som stor khan, även om några bad honom godkänna sina nya khaner. Enligt Toluid-artikeln var de fyra khanaten nu i praktiken självständiga stater, och det enade Mongolriket hade upplösts.",
+    "en": "With few allies left, Ariq Böke travels alone to Shangdu in 1264 and surrenders to Kublai (on 21 August, according to the Mongol Empire article). He died in captivity in 1266 in unclear circumstances. Kublai summons a kurultai to have his position as great khan confirmed, but none of the three other khans attends. Most of the western khanates did not recognise him as great khan, although some asked him to confirm their new khans. According to the Toluid Civil War article the four khanates were now functionally independent states, and the united Mongol Empire had disintegrated.",
+    "de": "Mit kaum noch Verbündeten reist Ariq Böke 1264 allein nach Shangdu und ergibt sich Kublai (laut dem Artikel über das Mongolische Reich am 21. August). Er starb 1266 in Gefangenschaft unter ungeklärten Umständen. Kublai beruft eine Kurultai ein, um seine Stellung als Großkhan bestätigen zu lassen, doch keiner der drei anderen Khane erscheint. Die meisten westlichen Khanate erkannten ihn nicht als Großkhan an, auch wenn einige ihn baten, ihre neuen Khane zu bestätigen. Laut dem Artikel über den Toluidischen Bürgerkrieg waren die vier Khanate nun faktisch unabhängige Staaten, und das geeinte Mongolische Reich hatte sich aufgelöst.",
+    "es": "Con pocos aliados, Ariq Böke viaja solo a Shangdu en 1264 y se rinde ante Kublai (el 21 de agosto, según el artículo sobre el Imperio mongol). Murió en 1266 en cautiverio, en circunstancias poco claras. Kublai convoca un kurultai para que se confirme su posición de gran kan, pero ninguno de los otros tres kanes acude. La mayoría de los kanatos occidentales no lo reconocieron como gran kan, aunque algunos le pidieron que confirmara a sus nuevos kanes. Según el artículo sobre la guerra civil toluida, los cuatro kanatos eran ya Estados independientes de hecho, y el Imperio mongol unido se había desintegrado.",
+    "fr": "Sans alliés, Ariq Böke se rend seul à Shangdu en 1264 et se soumet à Kubilai (le 21 août, selon l’article sur l’Empire mongol). Il mourut en 1266 en captivité, dans des circonstances peu claires. Kubilai convoque un kurultai pour faire confirmer sa position de grand khan, mais aucun des trois autres khans ne vient. La plupart des khanats occidentaux ne le reconnurent pas comme grand khan, même si certains lui demandèrent de confirmer leurs nouveaux khans. Selon l’article sur la guerre civile toluide, les quatre khanats étaient désormais des États indépendants de fait, et l’Empire mongol uni s’était désintégré."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-toluid-civil-war",
+    "wp-mongol-empire"
+   ]
+  },
+  {
+   "id": "kaidu-1268",
+   "at": 1268,
+   "camera": {
+    "lat": 44.0,
+    "lon": 75.0,
+    "zoom": 1.2
+   },
+   "chapter": {
+    "sv": "Mongol mot mongol",
+    "en": "Mongol against Mongol",
+    "de": "Mongole gegen Mongole",
+    "es": "Mongol contra mongol",
+    "fr": "Mongol contre Mongol"
+   },
+   "title": {
+    "sv": "Kaidus krig mot Kublai, 1268–1301",
+    "en": "Kaidu’s war against Kublai, 1268–1301",
+    "de": "Kaidus Krieg gegen Kublai, 1268–1301",
+    "es": "La guerra de Kaidu contra Kublai, 1268–1301",
+    "fr": "La guerre de Kaidu contre Kubilai, 1268–1301"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Kaidu, ur Ögedeis ätt och i praktiken khan över Chagatai-khanatet, vägrar infinna sig vid Kublais hov och bekämpar honom och efterträdaren Temür från 1268 till 1301. Toluid-artikeln anger i stället 1269 som året då Kaidu inledde sin resning. Baraq, som sändes till Chagatai-khanatet 1266, avvisade genast Kublais överhöghet. Enligt artikeln om kriget hade Mongolriket vid Kublais död 1294 splittrats i fyra delar: Gyllene horden i nordväst, Chagatai-khanatet i mitten, Ilkhanatet i sydväst och Yuandynastin i öst. Kaidu dog 1301 efter ett blodigt slag mot Temürs trupper vid floden Zawkhan.",
+    "en": "Kaidu, of the House of Ögedei and in practice khan of the Chagatai Khanate, refuses to appear at Kublai’s court and fights him and his successor Temür from 1268 to 1301. The Toluid Civil War article instead gives 1269 as the year Kaidu began his insurrection. Baraq, sent to the Chagatai Khanate in 1266, at once repudiated Kublai’s authority. According to the article on the war, by Kublai’s death in 1294 the Mongol Empire had fractured into four parts: the Golden Horde in the north-west, the Chagatai Khanate in the middle, the Ilkhanate in the south-west and the Yuan dynasty in the east. Kaidu died in 1301 after a bloody battle against Temür’s armies near the Zawkhan River.",
+    "de": "Kaidu aus dem Haus Ögedei, praktisch Khan des Tschagatai-Khanats, weigert sich, an Kublais Hof zu erscheinen, und bekämpft ihn und seinen Nachfolger Temür von 1268 bis 1301. Der Artikel über den Toluidischen Bürgerkrieg nennt dagegen 1269 als das Jahr, in dem Kaidu seinen Aufstand begann. Baraq, der 1266 ins Tschagatai-Khanat geschickt wurde, wies Kublais Oberhoheit sofort zurück. Laut dem Artikel über den Krieg war das Mongolische Reich beim Tod Kublais 1294 in vier Teile zerfallen: die Goldene Horde im Nordwesten, das Tschagatai-Khanat in der Mitte, das Ilchanat im Südwesten und die Yuan-Dynastie im Osten. Kaidu starb 1301 nach einer blutigen Schlacht gegen Temürs Heere am Fluss Zawkhan.",
+    "es": "Kaidu, de la casa de Ögedei y en la práctica kan del Kanato de Chagatai, se niega a presentarse en la corte de Kublai y lo combate a él y a su sucesor Temür de 1268 a 1301. El artículo sobre la guerra civil toluida da en cambio 1269 como el año en que Kaidu inició su rebelión. Baraq, enviado al Kanato de Chagatai en 1266, repudió de inmediato la autoridad de Kublai. Según el artículo sobre la guerra, a la muerte de Kublai en 1294 el Imperio mongol se había fracturado en cuatro partes: la Horda de Oro en el noroeste, el Kanato de Chagatai en el centro, el Ilcanato en el suroeste y la dinastía Yuan en el este. Kaidu murió en 1301 tras una sangrienta batalla contra los ejércitos de Temür cerca del río Zawkhan.",
+    "fr": "Kaïdou, de la maison d’Ögödei et en pratique khan du khanat de Djaghataï, refuse de se présenter à la cour de Kubilai et le combat, lui et son successeur Temür, de 1268 à 1301. L’article sur la guerre civile toluide donne plutôt 1269 comme année du début de sa révolte. Baraq, envoyé dans le khanat de Djaghataï en 1266, rejeta aussitôt l’autorité de Kubilai. Selon l’article sur la guerre, à la mort de Kubilai en 1294, l’Empire mongol s’était fracturé en quatre parties : la Horde d’or au nord-ouest, le khanat de Djaghataï au centre, l’Ilkhanat au sud-ouest et la dynastie Yuan à l’est. Kaïdou mourut en 1301 après une bataille sanglante contre les armées de Temür près de la rivière Zawkhan."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-kaidu-kublai-war",
+    "wp-toluid-civil-war",
+    "wp-mongol-empire"
+   ]
+  },
+  {
+   "id": "ett-rike-eller-fyra-1304",
+   "at": 1304,
+   "camera": {
+    "lat": 40.0,
+    "lon": 80.0,
+    "zoom": 1.0
+   },
+   "chapter": {
+    "sv": "Ett rike eller fyra?",
+    "en": "One empire or four?",
+    "de": "Ein Reich oder vier?",
+    "es": "¿Un imperio o cuatro?",
+    "fr": "Un empire ou quatre ?"
+   },
+   "title": {
+    "sv": "Ett rike eller fyra? 1304",
+    "en": "One empire or four? 1304",
+    "de": "Ein Reich oder vier? 1304",
+    "es": "¿Un imperio o cuatro? 1304",
+    "fr": "Un empire ou quatre ? 1304"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "När delades Mongolriket? Artiklarna svarar olika. Artiklarna om Gyllene horden och Chagatai-khanatet säger att riket delades efter 1259, då khanaten blev i praktiken självständiga. Toluid-artikeln skriver att det enade riket hade upplösts efter 1264, och artikeln om kriget mot Kaidu att delningen var permanent och att riket vid Kublais död 1294 hade fyra delar. Samtidigt säger artikeln om Mongolriket att alla khanaten 1304, efter Kaidus död, godkände ett fredsavtal och godtog Yuankejsaren Temürs överhöghet. Den överhögheten byggde på svagare grund än de tidigare khaganernas, och de fyra fortsatte som självständiga stater. Möngke-artikeln säger att det var först 1304 som mongolvärlden åter erkände en enda högste härskare.",
+    "en": "When was the Mongol Empire divided? The articles answer differently. The articles on the Golden Horde and the Chagatai Khanate say the empire was divided after 1259, when the khanates became functionally independent. The Toluid Civil War article writes that the united empire had disintegrated after 1264, and the article on the war against Kaidu that the division was permanent and that by Kublai’s death in 1294 the empire had four parts. At the same time the article on the Mongol Empire says that in 1304, after Kaidu’s death, all the khanates approved a peace treaty and accepted the supremacy of the Yuan emperor Temür. That supremacy rested on weaker foundations than that of the earlier khagans, and the four continued as independent states. The Möngke Khan article says it was not until 1304 that the Mongol world again acknowledged a single paramount sovereign.",
+    "de": "Wann wurde das Mongolische Reich geteilt? Die Artikel antworten unterschiedlich. Die Artikel über die Goldene Horde und das Tschagatai-Khanat sagen, das Reich sei nach 1259 geteilt worden, als die Khanate faktisch unabhängig wurden. Der Artikel über den Toluidischen Bürgerkrieg schreibt, das geeinte Reich habe sich nach 1264 aufgelöst, und der Artikel über den Krieg gegen Kaidu, die Teilung sei dauerhaft gewesen und das Reich habe beim Tod Kublais 1294 vier Teile gehabt. Zugleich sagt der Artikel über das Mongolische Reich, alle Khanate hätten 1304, nach Kaidus Tod, einen Friedensvertrag gebilligt und die Oberhoheit des Yuan-Kaisers Temür anerkannt. Diese Oberhoheit ruhte auf schwächeren Grundlagen als die der früheren Khagane, und die vier blieben unabhängige Staaten. Der Artikel über Möngke sagt, erst 1304 habe die mongolische Welt wieder einen einzigen obersten Herrscher anerkannt.",
+    "es": "¿Cuándo se dividió el Imperio mongol? Los artículos responden de forma distinta. Los artículos sobre la Horda de Oro y el Kanato de Chagatai dicen que el imperio se dividió después de 1259, cuando los kanatos se volvieron independientes de hecho. El artículo sobre la guerra civil toluida escribe que el imperio unido se había desintegrado después de 1264, y el artículo sobre la guerra contra Kaidu, que la división fue permanente y que a la muerte de Kublai en 1294 el imperio tenía cuatro partes. Al mismo tiempo, el artículo sobre el Imperio mongol dice que en 1304, tras la muerte de Kaidu, todos los kanatos aprobaron un tratado de paz y aceptaron la supremacía del emperador Yuan Temür. Esa supremacía se apoyaba en bases más débiles que la de los antiguos kaganes, y los cuatro siguieron como Estados independientes. El artículo sobre Möngke dice que solo en 1304 el mundo mongol volvió a reconocer a un único soberano supremo.",
+    "fr": "Quand l’Empire mongol a-t-il été divisé ? Les articles répondent différemment. Les articles sur la Horde d’or et sur le khanat de Djaghataï disent que l’empire fut divisé après 1259, quand les khanats devinrent indépendants de fait. L’article sur la guerre civile toluide écrit que l’empire uni s’était désintégré après 1264, et l’article sur la guerre contre Kaïdou que la division fut permanente et que, à la mort de Kubilai en 1294, l’empire comptait quatre parties. En même temps, l’article sur l’Empire mongol dit qu’en 1304, après la mort de Kaïdou, tous les khanats approuvèrent un traité de paix et acceptèrent la suprématie de l’empereur Yuan Temür. Cette suprématie reposait sur des bases plus fragiles que celle des anciens khagans, et les quatre continuèrent comme États indépendants. L’article sur Möngke dit que ce n’est qu’en 1304 que le monde mongol reconnut de nouveau un seul souverain suprême."
+   },
+   "question": {
+    "sv": "Var det ett rike som hade delats i fyra, eller fyra riken som en gång hade varit ett? Vad skulle du titta på för att avgöra det?",
+    "en": "Was it one empire that had been divided into four, or four realms that had once been one? What would you look at to decide?",
+    "de": "War es ein Reich, das in vier geteilt worden war, oder vier Reiche, die einst eins gewesen waren? Woran würden Sie das festmachen?",
+    "es": "¿Era un imperio que se había dividido en cuatro, o cuatro reinos que antes habían sido uno? ¿En qué te fijarías para decidirlo?",
+    "fr": "Était-ce un empire divisé en quatre, ou quatre royaumes qui avaient autrefois été un seul ? Que regarderiez-vous pour en décider ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-mongol-empire",
+    "wp-kaidu-kublai-war",
+    "wp-toluid-civil-war",
+    "wp-golden-horde",
+    "wp-chagatai-khanate",
+    "wp-mongke-khan"
+   ]
+  },
+  {
+   "id": "ilkhanatet-1335",
+   "at": 1335,
+   "camera": {
+    "lat": 35.0,
+    "lon": 52.0,
+    "zoom": 1.3
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "Ilkhanatet upplöses, 1335",
+    "en": "The Ilkhanate dissolves, 1335",
+    "de": "Das Ilchanat löst sich auf, 1335",
+    "es": "El Ilcanato se disuelve, 1335",
+    "fr": "L’Ilkhanat se dissout, 1335"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Abu Said, den siste ilkhanen, dör 1335, och enligt artikeln om Ilkhanatet upplöses riket därefter. Artikeln skriver att pesten härjade i riket på 1330-talet och att Abu Said och hans söner dog av den senast 1335. Det följer en rad kortlivade khaner, och i Iran tog bland andra jalayiriderna, chobaniderna och muzaffariderna över som de stora makterna. År 1357 erövrar Jani Beg av Gyllene horden Tabriz, som då hölls av chobaniderna, och enligt artikeln gör det slut på Ilkhanatets sista rest.",
+    "en": "Abu Said, the last ilkhan, dies in 1335, and according to the article on the Ilkhanate the realm disintegrates afterwards. The article writes that the Black Death ravaged the realm in the 1330s and that Abu Said and his sons were dead of it by 1335. A series of short-lived khans follows, and in Iran, among others, the Jalayirids, the Chobanids and the Muzaffarids took over as the major powers. In 1357 Jani Beg of the Golden Horde conquers Tabriz, which was then held by the Chobanids, and according to the article this puts an end to the last remnant of the Ilkhanate.",
+    "de": "Abu Said, der letzte Ilchan, stirbt 1335, und laut dem Artikel über das Ilchanat zerfällt das Reich danach. Der Artikel schreibt, die Pest habe das Reich in den 1330er-Jahren heimgesucht, und Abu Said und seine Söhne seien ihr bis 1335 erlegen. Es folgt eine Reihe kurzlebiger Khane, und in Iran traten unter anderen die Dschalairiden, die Tschobaniden und die Muzaffariden als die großen Mächte an die Stelle des Reichs. 1357 erobert Dschani Beg von der Goldenen Horde Täbris, das damals von den Tschobaniden gehalten wurde, und laut dem Artikel beendet das den letzten Rest des Ilchanats.",
+    "es": "Abu Said, el último ilkán, muere en 1335, y según el artículo sobre el Ilcanato el reino se desintegra a partir de entonces. El artículo escribe que la peste asoló el reino en la década de 1330 y que Abu Said y sus hijos habían muerto de ella en 1335. Sigue una serie de kanes de breve reinado, y en Irán los yalayiríes, los chobaníes y los muzaffaríes, entre otros, ocuparon el lugar de las grandes potencias. En 1357 Jani Beg, de la Horda de Oro, conquista Tabriz, que entonces estaba en manos de los chobaníes, y según el artículo eso pone fin al último resto del Ilcanato.",
+    "fr": "Abu Saïd, le dernier ilkhan, meurt en 1335, et selon l’article sur l’Ilkhanat le royaume se désagrège ensuite. L’article écrit que la peste ravagea le royaume dans les années 1330 et qu’Abu Saïd et ses fils en étaient morts en 1335. S’ensuit une série de khans éphémères, et en Iran les Djalayirides, les Tchoupanides et les Muzaffarides, entre autres, prirent la place de grandes puissances. En 1357, Djani Beg, de la Horde d’or, conquiert Tabriz, alors tenue par les Tchoupanides, et selon l’article cela met fin au dernier vestige de l’Ilkhanat."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-ilkhanate"
+   ]
+  },
+  {
+   "id": "yuan-1368",
+   "at": 1368,
+   "camera": {
+    "lat": 39.9,
+    "lon": 116.4,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "Yuan förlorar Kina, 1368",
+    "en": "The Yuan lose China, 1368",
+    "de": "Die Yuan verlieren China, 1368",
+    "es": "Los Yuan pierden China, 1368",
+    "fr": "Les Yuan perdent la Chine, 1368"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Från slutet av 1340-talet drabbades landsbygden i Kina av torka, översvämningar och hungersnöd, och regeringens bristande politik kostade den folkets stöd. År 1351 bröt Röda turbanernas uppror ut och växte till en resning över hela landet. År 1368 flyr Yuans siste kejsare, Toghon Temür, norrut till Shangdu från Khanbaliq (dagens Peking) när trupperna från Mingdynastin närmar sig. Ming grundades av Zhu Yuanzhang, som hade varit befälhavare i Röda turbanernas här. Yuanhovet drog sig tillbaka till Mongoliet, där namnet Stora Yuan fördes vidare. Forskningen kallar den staten Norra Yuan, och namnet användes formellt till 1388.",
+    "en": "From the late 1340s the Chinese countryside suffered droughts, floods and famine, and the government’s lack of effective policy cost it popular support. In 1351 the Red Turban Rebellion broke out and grew into an uprising across the whole country. In 1368 the last Yuan emperor, Toghon Temür, flees north to Shangdu from Khanbaliq (present-day Beijing) as the forces of the Ming dynasty approach. The Ming was founded by Zhu Yuanzhang, who had been a commander in the Red Turban army. The Yuan court withdrew to Mongolia, where the name Great Yuan was carried on. Historians call that state the Northern Yuan, and the name was formally used until 1388.",
+    "de": "Ab den späten 1340er-Jahren litt das chinesische Land unter Dürren, Überschwemmungen und Hungersnöten, und das Fehlen einer wirksamen Politik kostete die Regierung die Unterstützung des Volkes. 1351 brach der Aufstand der Roten Turbane aus und wuchs zu einer Erhebung im ganzen Land. 1368 flieht der letzte Yuan-Kaiser, Toghon Temür, aus Khanbaliq (dem heutigen Peking) nach Norden nach Shangdu, als sich die Truppen der Ming-Dynastie nähern. Die Ming wurde von Zhu Yuanzhang gegründet, der Befehlshaber im Heer der Roten Turbane gewesen war. Der Yuan-Hof zog sich in die Mongolei zurück, wo der Name Große Yuan weitergeführt wurde. Die Forschung nennt diesen Staat Nördliche Yuan, und der Name wurde formell bis 1388 verwendet.",
+    "es": "Desde finales de la década de 1340, el campo chino sufrió sequías, inundaciones y hambrunas, y la falta de una política eficaz costó al gobierno el apoyo popular. En 1351 estalló la rebelión de los Turbantes Rojos, que creció hasta convertirse en un levantamiento en todo el país. En 1368 el último emperador Yuan, Toghon Temür, huye al norte, a Shangdu, desde Khanbaliq (la actual Pekín) cuando se acercan las fuerzas de la dinastía Ming. Los Ming fueron fundados por Zhu Yuanzhang, que había sido comandante en el ejército de los Turbantes Rojos. La corte Yuan se retiró a Mongolia, donde se mantuvo el nombre de Gran Yuan. Los historiadores llaman a ese Estado Yuan del Norte, y el nombre se usó formalmente hasta 1388.",
+    "fr": "À partir de la fin des années 1340, les campagnes chinoises subirent sécheresses, inondations et famines, et l’absence de politique efficace coûta au gouvernement le soutien de la population. En 1351 éclata la révolte des Turbans rouges, qui devint un soulèvement dans tout le pays. En 1368, le dernier empereur Yuan, Toghon Temür, s’enfuit vers le nord, à Shangdu, depuis Khanbaliq (l’actuelle Pékin) à l’approche des forces de la dynastie Ming. Les Ming furent fondés par Zhu Yuanzhang, qui avait été commandant dans l’armée des Turbans rouges. La cour Yuan se retira en Mongolie, où le nom de Grands Yuan fut conservé. Les historiens appellent cet État les Yuan du Nord, et le nom fut utilisé officiellement jusqu’en 1388."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-yuan-dynasty",
+    "wp-red-turban-rebellions",
+    "wp-northern-yuan"
+   ]
+  },
+  {
+   "id": "kulikovo-timur-1380",
+   "at": 1380,
+   "camera": {
+    "lat": 52.5,
+    "lon": 40.0,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "Gyllene horden: Kulikovo och Timur Lenk, 1380–1395",
+    "en": "The Golden Horde: Kulikovo and Timur, 1380–1395",
+    "de": "Die Goldene Horde: Kulikowo und Timur, 1380–1395",
+    "es": "La Horda de Oro: Kulikovo y Tamerlán, 1380–1395",
+    "fr": "La Horde d’or : Koulikovo et Tamerlan, 1380–1395"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Efter 1359 följer det artikeln kallar de stora oroligheterna, då släktgrenar i Gyllene horden slåss om tronen, till 1381. Den 8 september 1380 besegrar storfurst Dmitrij av Moskva den mongoliske fältherren Mamai vid Kulikovo vid floden Don. Segern gjorde inte slut på mongolernas välde över Ryssland, men den räknas traditionellt som en vändpunkt. Tokhtamysh besegrade Mamai 1381 och enade för en tid Gyllene horden, och 1382 intog han Moskva. Men Timur Lenk slog honom 1391 vid floden Kondurcha och 1395 vid Terek och förstörde hans huvudstad. Därefter splittrades Gyllene horden i mindre khanat.",
+    "en": "After 1359 comes what the article calls the Great Troubles, until 1381, when branches of the family fight over the throne of the Golden Horde. On 8 September 1380 Grand Prince Dmitry of Moscow defeats the Mongol commander Mamai at Kulikovo by the River Don. The victory did not end Mongol rule over Russia, but it is traditionally regarded as a turning point. Tokhtamysh defeated Mamai in 1381 and for a time reunited the Golden Horde, and in 1382 he took Moscow. But Timur defeated him in 1391 at the Kondurcha River and in 1395 at the Terek, and destroyed his capital. After that the Golden Horde broke up into smaller khanates.",
+    "de": "Nach 1359 folgen die „Großen Wirren“, wie der Artikel sie nennt, bis 1381, in denen Zweige der Familie um den Thron der Goldenen Horde kämpfen. Am 8. September 1380 besiegt Großfürst Dmitri von Moskau den mongolischen Heerführer Mamai bei Kulikowo am Don. Der Sieg beendete die mongolische Herrschaft über Russland nicht, gilt aber traditionell als Wendepunkt. Tochtamisch besiegte Mamai 1381 und einte die Goldene Horde für eine Zeit, und 1382 nahm er Moskau ein. Doch Timur schlug ihn 1391 am Fluss Kondurtscha und 1395 am Terek und zerstörte seine Hauptstadt. Danach zerfiel die Goldene Horde in kleinere Khanate.",
+    "es": "Después de 1359 llegan lo que el artículo llama los Grandes Problemas, hasta 1381, cuando ramas de la familia se disputan el trono de la Horda de Oro. El 8 de septiembre de 1380 el gran príncipe Dmitri de Moscú derrota al jefe militar mongol Mamai en Kulikovo, junto al río Don. La victoria no puso fin al dominio mongol sobre Rusia, pero tradicionalmente se considera un punto de inflexión. Toqtamish derrotó a Mamai en 1381 y reunió por un tiempo la Horda de Oro, y en 1382 tomó Moscú. Pero Tamerlán lo derrotó en 1391 en el río Kondurcha y en 1395 en el Terek, y destruyó su capital. Después la Horda de Oro se fragmentó en kanatos más pequeños.",
+    "fr": "Après 1359 viennent ce que l’article appelle les Grands Troubles, jusqu’en 1381, où des branches de la famille se disputent le trône de la Horde d’or. Le 8 septembre 1380, le grand-prince Dimitri de Moscou bat le chef de guerre mongol Mamaï à Koulikovo, près du Don. La victoire ne mit pas fin à la domination mongole sur la Russie, mais elle est traditionnellement considérée comme un tournant. Tokhtamych battit Mamaï en 1381 et réunit pour un temps la Horde d’or, et en 1382 il prit Moscou. Mais Tamerlan le vainquit en 1391 sur la Kondourtcha et en 1395 sur le Terek, et détruisit sa capitale. Ensuite, la Horde d’or se fragmenta en khanats plus petits."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-golden-horde",
+    "wp-battle-of-kulikovo"
+   ]
+  },
+  {
+   "id": "ugra-1480",
+   "at": 1480,
+   "camera": {
+    "lat": 54.7,
+    "lon": 36.0,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "Ugra 1480: slutet på det tatariska oket?",
+    "en": "The Ugra, 1480: the end of the Tatar yoke?",
+    "de": "Die Ugra 1480: das Ende des Tatarenjochs?",
+    "es": "El Ugra, 1480: ¿el fin del yugo tártaro?",
+    "fr": "L’Ougra, 1480 : la fin du joug tatar ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Ivan III av Moskva har slutat betala tribut, och Akhmat, khan av Stora horden, drar mot Moskva. De två arméerna står mot varandra över floden Ugra, nästan utan strid. Akhmat väntade på litauiska förstärkningar som aldrig kom, ett mongoliskt försök att ta sig över floden slogs tillbaka, och han drog sig tillbaka. I rysk historieskrivning är det slutet på det tatariska oket, men enligt artikeln anser vissa historiker att händelsen var obetydlig och inte ändrade relationerna mellan ryssar och tatarer. Artikeln säger att den vanligen räknas som slutet på den nominella tatariska överhögheten, och att hotet inte försvann: tatarerna brände Moskva 1571.",
+    "en": "Ivan III of Moscow has stopped paying tribute, and Akhmat, khan of the Great Horde, marches against Moscow. The two armies face each other across the River Ugra, with almost no fighting. Akhmat waited for Lithuanian reinforcements that never came, one Mongol attempt to cross the river was beaten back, and he withdrew. In Russian historiography this is the end of the Tatar yoke, but according to the article some historians consider the event insignificant and not a change in relations between Russians and Tatars. The article says it is usually regarded as the end of nominal Tatar suzerainty, and that the threat did not disappear: the Tatars burned Moscow in 1571.",
+    "de": "Iwan III. von Moskau hat aufgehört, Tribut zu zahlen, und Achmat, Khan der Großen Horde, zieht gegen Moskau. Die beiden Heere stehen sich über den Fluss Ugra hinweg gegenüber, fast ohne Kampf. Achmat wartete auf litauische Verstärkung, die nie kam, ein mongolischer Versuch, den Fluss zu überqueren, wurde abgewehrt, und er zog sich zurück. In der russischen Geschichtsschreibung ist das das Ende des Tatarenjochs, doch laut dem Artikel halten manche Historiker das Ereignis für unbedeutend und für keine Änderung der Beziehungen zwischen Russen und Tataren. Der Artikel sagt, es gelte meist als Ende der nominellen tatarischen Oberhoheit und die Bedrohung sei nicht verschwunden: Die Tataren brannten Moskau 1571 nieder.",
+    "es": "Iván III de Moscú ha dejado de pagar tributo, y Ajmat, kan de la Gran Horda, marcha contra Moscú. Los dos ejércitos se enfrentan a ambos lados del río Ugra, casi sin combate. Ajmat esperaba refuerzos lituanos que nunca llegaron, un intento mongol de cruzar el río fue rechazado, y se retiró. En la historiografía rusa este es el fin del yugo tártaro, pero según el artículo algunos historiadores consideran el suceso insignificante y sin efecto en las relaciones entre rusos y tártaros. El artículo dice que suele considerarse el fin de la soberanía tártara nominal, y que la amenaza no desapareció: los tártaros quemaron Moscú en 1571.",
+    "fr": "Ivan III de Moscou a cessé de payer le tribut, et Akhmat, khan de la Grande Horde, marche sur Moscou. Les deux armées se font face de part et d’autre de l’Ougra, presque sans combat. Akhmat attendait des renforts lituaniens qui ne vinrent jamais, une tentative mongole de traverser la rivière fut repoussée, et il se retira. Dans l’historiographie russe, c’est la fin du joug tatar, mais selon l’article certains historiens jugent l’événement insignifiant et sans effet sur les relations entre Russes et Tatars. L’article dit qu’il est généralement considéré comme la fin de la suzeraineté tatare nominale, et que la menace ne disparut pas : les Tatars incendièrent Moscou en 1571."
+   },
+   "question": {
+    "sv": "Vad gör att en händelse räknas som slutet på ett herravälde: att något avgörs just den dagen, eller att man efteråt berättar det så?",
+    "en": "What makes an event count as the end of a rule: that something is decided on that very day, or that it is told that way afterwards?",
+    "de": "Was macht ein Ereignis zum Ende einer Herrschaft: dass an genau diesem Tag etwas entschieden wird, oder dass man es hinterher so erzählt?",
+    "es": "¿Qué hace que un suceso cuente como el fin de un dominio: que ese mismo día se decida algo, o que luego se cuente así?",
+    "fr": "Qu’est-ce qui fait qu’un événement compte comme la fin d’une domination : qu’une décision soit prise ce jour-là, ou qu’on le raconte ainsi après coup ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-great-stand-on-the-ugra-river",
+    "wp-golden-horde"
+   ]
+  },
+  {
+   "id": "sarai-1502",
+   "at": 1502,
+   "camera": {
+    "lat": 47.5,
+    "lon": 45.0,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "Sarai plundras, 1502",
+    "en": "Sarai is sacked, 1502",
+    "de": "Sarai wird geplündert, 1502",
+    "es": "Saqueo de Sarai, 1502",
+    "fr": "Sarai est pillée, 1502"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Under 1400-talet hade Kazan (1445), Krim (1449), Astrakhan (efter 1466) och Kazakhkhanatet (1458–1470) brutit sig loss från Gyllene horden. Det som var kvar kallades Stora horden och hade sin mitt i Sarai vid nedre Volga. År 1502 plundrar Krimkhanatet Sarai och förstör därmed det sista som fanns kvar av den. Krimkhanatet var sedan 1475 vasall under Osmanska riket och såg sig som Gyllene hordens arvtagare. Den siste khanen, Sheikh Ahmad, flydde till Litauen och dog i fängelse i Kaunas efter 1504. Enligt andra källor släpptes han ur fängelset 1527.",
+    "en": "During the 15th century Kazan (1445), Crimea (1449), Astrakhan (after 1466) and the Kazakh Khanate (1458–1470) had broken away from the Golden Horde. What remained was called the Great Horde and was centred on Sarai on the lower Volga. In 1502 the Crimean Khanate sacks Sarai and so destroys the last of what was left of it. The Crimean Khanate had been a vassal of the Ottoman Empire since 1475 and saw itself as the heir of the Golden Horde. The last khan, Sheikh Ahmad, fled to Lithuania and died in prison in Kaunas after 1504. According to other sources he was released from prison in 1527.",
+    "de": "Im 15. Jahrhundert hatten sich Kasan (1445), die Krim (1449), Astrachan (nach 1466) und das Kasachische Khanat (1458–1470) von der Goldenen Horde gelöst. Was blieb, hieß Große Horde und hatte ihren Mittelpunkt in Sarai an der unteren Wolga. 1502 plündert das Krim-Khanat Sarai und zerstört damit den letzten Rest. Das Krim-Khanat war seit 1475 Vasall des Osmanischen Reichs und sah sich als Erbe der Goldenen Horde. Der letzte Khan, Scheich Ahmad, floh nach Litauen und starb nach 1504 im Gefängnis in Kaunas. Nach anderen Quellen wurde er 1527 aus dem Gefängnis entlassen.",
+    "es": "En el siglo XV, Kazán (1445), Crimea (1449), Astracán (después de 1466) y el Kanato kazajo (1458–1470) se habían separado de la Horda de Oro. Lo que quedaba se llamaba la Gran Horda y tenía su centro en Sarai, en el bajo Volga. En 1502 el Kanato de Crimea saquea Sarai y destruye así lo último que quedaba de ella. El Kanato de Crimea era vasallo del Imperio otomano desde 1475 y se consideraba heredero de la Horda de Oro. El último kan, Sheikh Ahmad, huyó a Lituania y murió en prisión en Kaunas después de 1504. Según otras fuentes, fue liberado de la prisión en 1527.",
+    "fr": "Au XVe siècle, Kazan (1445), la Crimée (1449), Astrakhan (après 1466) et le khanat kazakh (1458–1470) s’étaient détachés de la Horde d’or. Ce qui restait s’appelait la Grande Horde et avait son centre à Sarai, sur la basse Volga. En 1502, le khanat de Crimée pille Sarai et détruit ainsi ce qui en subsistait. Le khanat de Crimée était vassal de l’Empire ottoman depuis 1475 et se voyait comme l’héritier de la Horde d’or. Le dernier khan, Cheikh Ahmad, s’enfuit en Lituanie et mourut en prison à Kaunas après 1504. Selon d’autres sources, il fut libéré de prison en 1527."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-golden-horde",
+    "wp-great-horde"
+   ]
+  },
+  {
+   "id": "sista-resterna-1680",
+   "at": 1680,
+   "camera": {
+    "lat": 45.0,
+    "lon": 70.0,
+    "zoom": 1.0
+   },
+   "chapter": {
+    "sv": "Khanaten faller ett efter ett",
+    "en": "The khanates fall one by one",
+    "de": "Die Khanate fallen eines nach dem anderen",
+    "es": "Los kanatos caen uno a uno",
+    "fr": "Les khanats tombent l’un après l’autre"
+   },
+   "title": {
+    "sv": "De sista resterna, 1634–1847",
+    "en": "The last remnants, 1634–1847",
+    "de": "Die letzten Reste, 1634–1847",
+    "es": "Los últimos restos, 1634–1847",
+    "fr": "Les derniers vestiges, 1634–1847"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Resterna levde i århundraden, och årtalen skiljer sig mellan källorna. Norra Yuan i Mongoliet varade enligt sin artikel till Ligden khans död 1634, medan artikeln om Yuandynastin säger att det underkastade sig Senare Jin 1635. De sista Chagatai-områdena förlorade sin självständighet till Dzungarkhanatet 1680 enligt artikelns text, medan rikets faktaruta på globen anger 1687. Kumul-khanatet i Kina, styrt av Chagatais ättlingar, avskaffades enligt samma artikel först 1930. Krimkhanatet erövrades av Ryssland 1783 och Kazakhkhanatet 1847, enligt artikeln om Gyllene horden.",
+    "en": "The remnants lived on for centuries, and the years differ between the sources. The Northern Yuan in Mongolia lasted, according to its article, until Ligden Khan’s death in 1634, while the article on the Yuan dynasty says it surrendered to the Later Jin in 1635. The last Chagatai domains lost their independence to the Dzungar Khanate in 1680 according to the article’s text, while the empire’s fact box on the globe says 1687. The Kumul Khanate in China, ruled by Chagatai’s descendants, was according to the same article abolished only in 1930. The Crimean Khanate was conquered by Russia in 1783 and the Kazakh Khanate in 1847, according to the article on the Golden Horde.",
+    "de": "Die Reste lebten jahrhundertelang fort, und die Jahreszahlen weichen zwischen den Quellen ab. Die Nördliche Yuan-Dynastie in der Mongolei bestand laut ihrem Artikel bis zum Tod Ligdan Khans 1634, während der Artikel über die Yuan-Dynastie sagt, sie habe sich 1635 den Späteren Jin unterworfen. Die letzten Tschagatai-Gebiete verloren ihre Unabhängigkeit 1680 an das Dsungarenkhanat, so der Text des Artikels, während der Infokasten des Reichs auf dem Globus 1687 nennt. Das Kumul-Khanat in China, von Nachkommen Tschagatais regiert, wurde laut demselben Artikel erst 1930 abgeschafft. Das Krim-Khanat wurde 1783 von Russland erobert und das Kasachische Khanat 1847, so der Artikel über die Goldene Horde.",
+    "es": "Los restos pervivieron durante siglos, y los años difieren entre las fuentes. El Yuan del Norte, en Mongolia, duró según su artículo hasta la muerte de Ligdan Kan en 1634, mientras que el artículo sobre la dinastía Yuan dice que se sometió a los Jin Posteriores en 1635. Los últimos dominios chagatai perdieron su independencia ante el Kanato zungaro en 1680 según el texto del artículo, mientras que la ficha del imperio en el globo indica 1687. El Kanato de Kumul, en China, gobernado por descendientes de Chagatai, fue abolido según el mismo artículo solo en 1930. El Kanato de Crimea fue conquistado por Rusia en 1783 y el Kanato kazajo en 1847, según el artículo sobre la Horda de Oro.",
+    "fr": "Les vestiges survécurent des siècles, et les années diffèrent selon les sources. Les Yuan du Nord, en Mongolie, durèrent selon leur article jusqu’à la mort de Ligdan Khan en 1634, tandis que l’article sur la dynastie Yuan dit qu’ils se soumirent aux Jin postérieurs en 1635. Les derniers domaines djaghataïdes perdirent leur indépendance au profit du khanat dzoungar en 1680 selon le texte de l’article, tandis que la fiche de l’empire sur le globe indique 1687. Le khanat de Kumul, en Chine, gouverné par des descendants de Djaghataï, ne fut aboli qu’en 1930 selon le même article. Le khanat de Crimée fut conquis par la Russie en 1783 et le khanat kazakh en 1847, selon l’article sur la Horde d’or."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-northern-yuan",
+    "wp-yuan-dynasty",
+    "wp-chagatai-khanate",
+    "wp-golden-horde"
+   ]
+  },
+  {
+   "id": "nar-foll-det",
+   "at": 1783,
+   "camera": {
+    "lat": 45.0,
+    "lon": 70.0,
+    "zoom": 1.0
+   },
+   "chapter": {
+    "sv": "När föll det?",
+    "en": "When did it fall?",
+    "de": "Wann fiel es?",
+    "es": "¿Cuándo cayó?",
+    "fr": "Quand est-il tombé ?"
+   },
+   "title": {
+    "sv": "När föll Mongolväldet?",
+    "en": "When did the Mongol Empire fall?",
+    "de": "Wann fiel das Mongolische Reich?",
+    "es": "¿Cuándo cayó el Imperio mongol?",
+    "fr": "Quand l’Empire mongol est-il tombé ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Det finns inget enda svar, för källorna räknar olika. Riket delades efter 1259, 1264 eller 1294 beroende på artikel, och 1304 erkände alla khanaten nominellt Yuankejsaren. Sedan föll delarna vid olika tidpunkter: Ilkhanatet upplöstes efter 1335, Yuan förlorade Kina 1368, Gyllene hordens välde över Ryssland räknas traditionellt som slut 1480 och dess sista rest förstördes 1502, de sista Chagatai-områdena föll 1680 (eller 1687) och Krimkhanatet 1783. Artikeln om kriget mellan Kaidu och Kublai skriver att de fyra efterföljarstaterna fortsatte sin egen utveckling och föll vid olika tidpunkter. Turen väljer inget av datumen.",
+    "en": "There is no single answer, because the sources count differently. The empire was divided after 1259, 1264 or 1294 depending on the article, and in 1304 all the khanates nominally acknowledged the Yuan emperor. Then the parts fell at different times: the Ilkhanate dissolved after 1335, the Yuan lost China in 1368, the Golden Horde’s rule over Russia is traditionally counted as ending in 1480 and its last remnant was destroyed in 1502, the last Chagatai domains fell in 1680 (or 1687) and the Crimean Khanate in 1783. The article on the war between Kaidu and Kublai writes that the four successor states continued their own development and fell at different times. The tour chooses none of the dates.",
+    "de": "Es gibt keine einzelne Antwort, weil die Quellen unterschiedlich zählen. Das Reich wurde je nach Artikel nach 1259, 1264 oder 1294 geteilt, und 1304 erkannten alle Khanate den Yuan-Kaiser nominell an. Danach fielen die Teile zu verschiedenen Zeiten: Das Ilchanat löste sich nach 1335 auf, die Yuan verloren 1368 China, die Herrschaft der Goldenen Horde über Russland gilt traditionell 1480 als beendet und ihr letzter Rest wurde 1502 zerstört, die letzten Tschagatai-Gebiete fielen 1680 (oder 1687) und das Krim-Khanat 1783. Der Artikel über den Krieg zwischen Kaidu und Kublai schreibt, die vier Nachfolgestaaten hätten ihre eigene Entwicklung fortgesetzt und seien zu verschiedenen Zeiten gefallen. Die Tour wählt keines der Daten.",
+    "es": "No hay una respuesta única, porque las fuentes cuentan de manera distinta. El imperio se dividió después de 1259, 1264 o 1294 según el artículo, y en 1304 todos los kanatos reconocieron nominalmente al emperador Yuan. Luego las partes cayeron en momentos distintos: el Ilcanato se disolvió después de 1335, los Yuan perdieron China en 1368, el dominio de la Horda de Oro sobre Rusia se suele dar por terminado en 1480 y su último resto fue destruido en 1502, los últimos dominios chagatai cayeron en 1680 (o 1687) y el Kanato de Crimea en 1783. El artículo sobre la guerra entre Kaidu y Kublai escribe que los cuatro Estados sucesores siguieron su propio desarrollo y cayeron en momentos distintos. El recorrido no elige ninguna de las fechas.",
+    "fr": "Il n’y a pas de réponse unique, car les sources comptent différemment. L’empire fut divisé après 1259, 1264 ou 1294 selon l’article, et en 1304 tous les khanats reconnurent nominalement l’empereur Yuan. Ensuite, les parties tombèrent à des moments différents : l’Ilkhanat se dissout après 1335, les Yuan perdent la Chine en 1368, la domination de la Horde d’or sur la Russie est traditionnellement considérée comme terminée en 1480 et son dernier vestige fut détruit en 1502, les derniers domaines djaghataïdes tombèrent en 1680 (ou 1687) et le khanat de Crimée en 1783. L’article sur la guerre entre Kaïdou et Kubilai écrit que les quatre États successeurs poursuivirent leur propre développement et tombèrent à des moments différents. La visite ne retient aucune des dates."
+   },
+   "question": {
+    "sv": "Hur skulle du själv definiera att ett rike faller när det delas i flera delar som lever kvar i århundraden? Vilket av årtalen skulle du välja, och varför?",
+    "en": "How would you yourself define a realm falling when it is divided into several parts that live on for centuries? Which of the years would you choose, and why?",
+    "de": "Wie würden Sie selbst definieren, dass ein Reich fällt, wenn es in mehrere Teile zerfällt, die jahrhundertelang weiterleben? Welches der Jahre würden Sie wählen, und warum?",
+    "es": "¿Cómo definirías tú que un imperio cae cuando se divide en varias partes que siguen viviendo durante siglos? ¿Qué año elegirías y por qué?",
+    "fr": "Comment définiriez-vous la chute d’un empire quand il se divise en plusieurs parties qui survivent des siècles ? Quelle année choisiriez-vous, et pourquoi ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-kaidu-kublai-war",
+    "wp-mongol-empire",
+    "wp-golden-horde",
+    "wp-chagatai-khanate",
+    "wp-ilkhanate"
+   ]
+  }
+ ]
+}

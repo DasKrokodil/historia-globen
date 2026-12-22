@@ -1,0 +1,399 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "stenaldern-i-norden",
+  "group": "tid",
+  "title": {
+    "sv": "Stenåldern i Norden",
+    "en": "The Stone Age in the Nordic region",
+    "de": "Die Steinzeit im Norden",
+    "es": "La Edad de Piedra en el Norte de Europa",
+    "fr": "L’âge de pierre dans le Nord de l’Europe"
+  },
+  "summary": {
+    "sv": "Från ett fisknät i Antrea till Egtvedflickan: vad har forskare hittat i Norden som visar hur människor levde under stenåldern och bronsåldern, och hur gammalt är det?",
+    "en": "From a fishing net at Antrea to the Egtved Girl: what have researchers found in the Nordic region that shows how people lived in the Stone Age and the Bronze Age, and how old is it?",
+    "de": "Von einem Fischernetz in Antrea bis zum Egtved-Mädchen: Was haben Forschende im Norden gefunden, das zeigt, wie Menschen in der Steinzeit und der Bronzezeit lebten, und wie alt ist es?",
+    "es": "De una red de pesca en Antrea a la joven de Egtved: ¿qué han encontrado los investigadores en los países nórdicos que muestre cómo vivía la gente en la Edad de Piedra y la Edad del Bronce, y qué antigüedad tiene?",
+    "fr": "D’un filet de pêche à Antrea à la jeune fille d’Egtved : qu’ont trouvé les chercheurs dans le Nord de l’Europe qui montre comment vivaient les gens à l’âge de pierre et à l’âge du bronze, et quel âge cela a-t-il ?"
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "F-3",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, de samhällsorienterande ämnena i årskurs 1–3, Att leva i världen: hur Norden befolkades och hur människor levde under nordisk stenålder och bronsålder.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), the social science subjects in Swedish school years 1–3, Living in the world: how the Nordic region was settled and how people lived in the Nordic Stone Age and Bronze Age.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), die gesellschaftskundlichen Fächer in den Klassen 1–3, In der Welt leben: wie der Norden besiedelt wurde und wie die Menschen in der nordischen Steinzeit und Bronzezeit lebten.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), las asignaturas de ciencias sociales en los cursos 1–3, Vivir en el mundo: cómo se poblaron los países nórdicos y cómo vivía la gente en la Edad de Piedra y la Edad del Bronce nórdicas.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), les matières de sciences sociales en classes 1 à 3 (numérotation suédoise), Vivre dans le monde : le peuplement du Nord de l’Europe et la vie des gens à l’âge de pierre et à l’âge du bronze nordiques."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Inga förkunskaper behövs.",
+      "en": "No prior knowledge is needed.",
+      "de": "Es sind keine Vorkenntnisse nötig.",
+      "es": "No hacen falta conocimientos previos.",
+      "fr": "Aucune connaissance préalable n’est nécessaire."
+    },
+    "teacher": {
+      "sv": "Öppna För lärare, välj Starta som lektion och välj Stenåldern i Norden. Visa turen med knappen Presentationsläge och läs texterna högt för eleverna, eller låt dem följa med två och två. Turen har 8 steg i tre kapitel och stannar vid platser i Norden och närliggande områden, från fisknätet i Antrea omkring 8540 f.Kr. till Egtvedflickan 1370 f.Kr. Låt eleverna peka ut var på globen varje steg utspelar sig. Fyra steg har en fråga att fundera på. Frågorna har inga givna svar: låt eleverna prata i par och gissa. Prata om att årtalen är forskarnas uppskattningar och att källorna ibland anger olika ålder, till exempel för skidan från Kalvträsk. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket).",
+      "en": "Open “For teachers”, choose “Start as a lesson” and choose “The Stone Age in the Nordic region”. Use the “Presentation mode” button and read the texts aloud to the students, or let them follow in pairs. The tour has 8 steps in three chapters and stops at places in the Nordic region and nearby areas, from the fishing net at Antrea around 8540 BC to the Egtved Girl in 1370 BC. Ask the students to point out where on the globe each step takes place. Four steps have a question to think about. The questions have no set answers: let the students talk in pairs and guess. Talk about how the years are the researchers’ estimates and how the sources sometimes give different ages, for example for the ski from Kalvträsk. Suggested timing: 5 minutes to start, 20 minutes for the tour with questions and 5 minutes for the last question (exit ticket).",
+      "de": "Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Die Steinzeit im Norden“. Zeigen Sie die Tour mit der Schaltfläche „Präsentationsmodus“ und lesen Sie den Schülerinnen und Schülern die Texte vor, oder lassen Sie sie zu zweit folgen. Die Tour hat 8 Schritte in drei Kapiteln und hält an Orten im Norden und in angrenzenden Gebieten, vom Fischernetz in Antrea um 8540 v. Chr. bis zum Egtved-Mädchen 1370 v. Chr. Lassen Sie die Schülerinnen und Schüler zeigen, wo auf dem Globus jeder Schritt spielt. Vier Schritte haben eine Frage zum Nachdenken. Die Fragen haben keine festen Antworten: Lassen Sie die Kinder in Paaren sprechen und vermuten. Sprechen Sie darüber, dass die Jahreszahlen Schätzungen der Forschenden sind und dass die Quellen manchmal unterschiedliche Alter nennen, zum Beispiel beim Ski von Kalvträsk. Zeitvorschlag: 5 Minuten Einstieg, 20 Minuten Tour mit Fragen und 5 Minuten für die letzte Frage (Exit Ticket).",
+      "es": "Abra «Para docentes», elija «Iniciar como lección» y elija «La Edad de Piedra en el Norte de Europa». Muestre el recorrido con el botón «Modo presentación» y lea los textos en voz alta al alumnado, o deje que lo sigan por parejas. El recorrido tiene 8 pasos en tres capítulos y se detiene en lugares de los países nórdicos y zonas cercanas, desde la red de pesca de Antrea hacia 8540 a. C. hasta la joven de Egtved en 1370 a. C. Pida al alumnado que señale dónde, en el globo, ocurre cada paso. Cuatro pasos tienen una pregunta para pensar. Las preguntas no tienen respuestas fijas: deje que hablen por parejas y que hagan suposiciones. Hable de que los años son estimaciones de los investigadores y de que las fuentes a veces dan edades distintas, por ejemplo para el esquí de Kalvträsk. Propuesta de tiempo: 5 minutos de inicio, 20 minutos de recorrido con preguntas y 5 minutos para la última pregunta (exit ticket).",
+      "fr": "Ouvrez « Pour les enseignants », choisissez « Lancer comme leçon » puis « L’âge de pierre dans le Nord de l’Europe ». Montrez la visite avec le bouton « Mode présentation » et lisez les textes à voix haute aux élèves, ou laissez-les suivre à deux. La visite compte 8 étapes en trois chapitres et s’arrête en des lieux du Nord de l’Europe et des régions voisines, du filet de pêche d’Antrea vers 8540 av. J.-C. à la jeune fille d’Egtved en 1370 av. J.-C. Demandez aux élèves de montrer où, sur le globe, se passe chaque étape. Quatre étapes ont une question à méditer. Les questions n’ont pas de réponse imposée : laissez les élèves discuter à deux et faire des hypothèses. Expliquez que les années sont des estimations des chercheurs et que les sources donnent parfois des âges différents, par exemple pour le ski de Kalvträsk. Durée proposée : 5 minutes pour démarrer, 20 minutes pour la visite avec les questions et 5 minutes pour la dernière question (exit ticket)."
+    },
+    "exitTicket": {
+      "sv": "Välj en plats i turen. Vad har forskarna hittat där, och hur gammalt är det enligt källorna?",
+      "en": "Choose a place in the tour. What have researchers found there, and how old is it according to the sources?",
+      "de": "Wähle einen Ort aus der Tour. Was haben Forschende dort gefunden, und wie alt ist es laut den Quellen?",
+      "es": "Elige un lugar del recorrido. ¿Qué han encontrado allí los investigadores y qué antigüedad tiene según las fuentes?",
+      "fr": "Choisis un lieu de la visite. Qu’ont trouvé les chercheurs à cet endroit, et quel âge cela a-t-il selon les sources ?"
+    }
+  },
+  "steps": [
+    {
+      "id": "natet-fran-antrea",
+      "at": -8539,
+      "camera": {
+        "lat": 60.95,
+        "lon": 29.1,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Jägare och fiskare",
+        "en": "Hunters and fishers",
+        "de": "Jäger und Fischer",
+        "es": "Cazadores y pescadores",
+        "fr": "Chasseurs et pêcheurs"
+      },
+      "title": {
+        "sv": "Nätet från Antrea",
+        "en": "The net from Antrea",
+        "de": "Das Netz von Antrea",
+        "es": "La red de Antrea",
+        "fr": "Le filet d’Antrea"
+      },
+      "text": {
+        "sv": "År 1913 hittade en bonde i Antrea, som då låg i Finland, delar av ett fisknät av vide, tillsammans med 31 sänken och 18 flöten. Nätet dateras till omkring 8540 f.Kr. och var cirka 27–30 meter långt, med maskor som passade lax och braxen.",
+        "en": "In 1913 a farmer in Antrea, then in Finland, found parts of a willow fishing net together with 31 net weights and 18 floats. The net is dated to about 8540 BC and was about 27–30 metres long, with a mesh suited to salmon and bream.",
+        "de": "1913 fand ein Bauer in Antrea, das damals in Finnland lag, Teile eines Fischernetzes aus Weide zusammen mit 31 Senkgewichten und 18 Schwimmern. Das Netz wird auf etwa 8540 v. Chr. datiert und war etwa 27–30 Meter lang, mit Maschen, die für Lachs und Brachsen passten.",
+        "es": "En 1913, un agricultor de Antrea, que entonces estaba en Finlandia, encontró partes de una red de pesca de sauce junto con 31 pesas y 18 flotadores. La red se data hacia 8540 a. C. y medía unos 27–30 metros, con una malla adecuada para salmones y brecas.",
+        "fr": "En 1913, un paysan d’Antrea, alors en Finlande, a trouvé des morceaux d’un filet de pêche en osier avec 31 poids et 18 flotteurs. Le filet est daté d’environ 8540 av. J.-C. et mesurait environ 27 à 30 mètres, avec des mailles adaptées au saumon et à la brème."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "natet-fran-antrea",
+      "sources": [
+        "wp-antrea-net",
+        "wp-kamennogorsk"
+      ]
+    },
+    {
+      "id": "barumkvinnan",
+      "at": -7009,
+      "camera": {
+        "lat": 56.1,
+        "lon": 14.3,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jägare och fiskare",
+        "en": "Hunters and fishers",
+        "de": "Jäger und Fischer",
+        "es": "Cazadores y pescadores",
+        "fr": "Chasseurs et pêcheurs"
+      },
+      "title": {
+        "sv": "Barumkvinnan i Skåne",
+        "en": "The Barum Woman in Scania",
+        "de": "Die Frau von Barum in Schonen",
+        "es": "La mujer de Barum, en Escania",
+        "fr": "La femme de Barum en Scanie"
+      },
+      "text": {
+        "sv": "En kvinna begravs sittande i en grop vid Oppmannasjön i nordöstra Skåne, troligen på våren. Radiokolmetoden daterar skelettet till mellan 7010 och 6540 f.Kr. Det är ett av de bäst bevarade skeletten från Sveriges tidiga stenålder. Hon hittades 1939 och finns i dag på Historiska museet i Stockholm.",
+        "en": "A woman is buried in a seated position in a pit by Lake Oppmannasjön in north-eastern Scania, probably in spring. Radiocarbon dating places the skeleton between 7010 and 6540 BC. It is one of the best-preserved skeletons from Sweden’s early Stone Age. She was found in 1939 and is now in the Swedish History Museum in Stockholm.",
+        "de": "Eine Frau wird sitzend in einer Grube am Oppmannasjön im Nordosten Schonens bestattet, wahrscheinlich im Frühling. Die Radiokarbonmethode datiert das Skelett zwischen 7010 und 6540 v. Chr. Es ist eines der am besten erhaltenen Skelette aus der frühen Steinzeit Schwedens. Sie wurde 1939 gefunden und befindet sich heute im Staatlichen historischen Museum in Stockholm.",
+        "es": "Una mujer es enterrada sentada en un hoyo junto al lago Oppmannasjön, en el noreste de Escania, probablemente en primavera. La datación por radiocarbono sitúa el esqueleto entre 7010 y 6540 a. C. Es uno de los esqueletos mejor conservados de la Edad de Piedra temprana de Suecia. Fue hallada en 1939 y hoy está en el Museo de Historia de Suecia, en Estocolmo.",
+        "fr": "Une femme est enterrée assise dans une fosse près du lac Oppmannasjön, dans le nord-est de la Scanie, probablement au printemps. La datation au radiocarbone situe le squelette entre 7010 et 6540 av. J.-C. C’est l’un des squelettes les mieux conservés du début de l’âge de pierre en Suède. Elle a été découverte en 1939 et se trouve aujourd’hui au Musée historique de Stockholm."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "barumkvinnan",
+      "sources": [
+        "historiska-barumkvinnan",
+        "wp-en-barum-woman"
+      ],
+      "question": {
+        "sv": "Vad kan en grav berätta om människorna som levde då? Vad kan den inte berätta?",
+        "en": "What can a grave tell us about the people who lived then? What can it not tell us?",
+        "de": "Was kann ein Grab über die Menschen erzählen, die damals lebten? Was kann es nicht erzählen?",
+        "es": "¿Qué puede contarnos una tumba sobre las personas que vivían entonces? ¿Qué no puede contarnos?",
+        "fr": "Que peut nous apprendre une tombe sur les gens qui vivaient alors ? Que ne peut-elle pas nous apprendre ?"
+      }
+    },
+    {
+      "id": "bagarna-fran-holmegards-mosse",
+      "at": -6999,
+      "camera": {
+        "lat": 55.3,
+        "lon": 11.8,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jägare och fiskare",
+        "en": "Hunters and fishers",
+        "de": "Jäger und Fischer",
+        "es": "Cazadores y pescadores",
+        "fr": "Chasseurs et pêcheurs"
+      },
+      "title": {
+        "sv": "Bågarna från Holmegårds mosse",
+        "en": "The bows from Holmegård Bog",
+        "de": "Die Bögen aus dem Holmegårds Mose",
+        "es": "Los arcos de la turbera de Holmegård",
+        "fr": "Les arcs de la tourbière de Holmegård"
+      },
+      "text": {
+        "sv": "I Holmegårds mosse på södra Själland har man hittat rester av manshöga bågar av alm från omkring 7000 f.Kr. De är 170–180 cm långa och har breda armar. Idegran växte ännu inte i Danmark. Nationalmuseet räknar dem till Europas äldsta och bäst bevarade bågar.",
+        "en": "In Holmegård Bog in southern Zealand, the remains of man-sized elm bows from around 7000 BC have been found. They are 170–180 cm long with wide limbs. Yew did not yet grow in Denmark. The National Museum counts them among Europe’s oldest and best-preserved bows.",
+        "de": "Im Holmegårds Mose auf Südseeland hat man Reste mannshoher Bögen aus Ulme von etwa 7000 v. Chr. gefunden. Sie sind 170–180 cm lang und haben breite Wurfarme. Die Eibe wuchs in Dänemark noch nicht. Das Nationalmuseum zählt sie zu den ältesten und am besten erhaltenen Bögen Europas.",
+        "es": "En la turbera de Holmegård, en el sur de Selandia, se han encontrado restos de arcos de olmo de la altura de un hombre, de hacia 7000 a. C. Miden 170–180 cm y tienen brazos anchos. El tejo aún no crecía en Dinamarca. El Museo Nacional los cuenta entre los arcos más antiguos y mejor conservados de Europa.",
+        "fr": "Dans la tourbière de Holmegård, dans le sud de la Zélande, on a trouvé des restes d’arcs en orme de la hauteur d’un homme, datant d’environ 7000 av. J.-C. Ils mesurent 170 à 180 cm et ont des branches larges. L’if ne poussait pas encore au Danemark. Le Musée national les compte parmi les plus anciens et les mieux conservés d’Europe."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "bagarna-fran-holmegards-mosse",
+      "sources": [
+        "natmus-holmegardsbuerne",
+        "wp-holmegaard-bow",
+        "wp-da-holmegards-mose"
+      ]
+    },
+    {
+      "id": "tybrind-vig",
+      "at": -5399,
+      "camera": {
+        "lat": 55.4,
+        "lon": 9.8,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jägare och fiskare",
+        "en": "Hunters and fishers",
+        "de": "Jäger und Fischer",
+        "es": "Cazadores y pescadores",
+        "fr": "Chasseurs et pêcheurs"
+      },
+      "title": {
+        "sv": "Boplatsen i Tybrind Vig",
+        "en": "The settlement at Tybrind Vig",
+        "de": "Der Wohnplatz bei Tybrind Vig",
+        "es": "El asentamiento de Tybrind Vig",
+        "fr": "L’habitat de Tybrind Vig"
+      },
+      "text": {
+        "sv": "Vid Tybrind Vig på västra Fyn bor stenåldersmänniskor från Ertebøllekulturen vid kusten. Boplatsen ligger i dag under vattnet och hittades 1978. Eftersom trä och annat organiskt material har bevarats där har man funnit stockbåtar, paddelblad med mönster, fiskeredskap och textilier.",
+        "en": "At Tybrind Vig on western Funen, Stone Age people of the Ertebølle culture live on the coast. The settlement now lies under water and was found in 1978. Because wood and other organic material survived there, dugout boats, decorated paddle blades, fishing gear and textiles have been found.",
+        "de": "Bei Tybrind Vig im Westen Fünens leben Menschen der Ertebølle-Kultur aus der Steinzeit an der Küste. Der Wohnplatz liegt heute unter Wasser und wurde 1978 gefunden. Weil dort Holz und anderes organisches Material erhalten blieb, hat man Einbäume, verzierte Paddelblätter, Fischereigerät und Textilien gefunden.",
+        "es": "En Tybrind Vig, en el oeste de Fionia, viven en la costa personas de la Edad de Piedra de la cultura de Ertebølle. El asentamiento está hoy bajo el agua y fue hallado en 1978. Como allí se conservaron la madera y otros materiales orgánicos, se han encontrado piraguas, palas de remo decoradas, aparejos de pesca y textiles.",
+        "fr": "À Tybrind Vig, dans l’ouest de la Fionie, des gens de l’âge de pierre de la culture d’Ertebølle vivent sur la côte. L’habitat se trouve aujourd’hui sous l’eau et a été découvert en 1978. Comme le bois et d’autres matières organiques s’y sont conservés, on y a trouvé des pirogues, des pales de pagaie décorées, des engins de pêche et des textiles."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tybrind-vig",
+      "sources": [
+        "lex-tybrind-vig-boplads",
+        "historiska-akermyra-paddeln"
+      ],
+      "question": {
+        "sv": "Vad kan stockbåtar och fiskeredskap berätta om hur människorna levde vid kusten?",
+        "en": "What can dugout boats and fishing gear tell us about how people lived on the coast?",
+        "de": "Was können Einbäume und Fischereigerät darüber erzählen, wie die Menschen an der Küste lebten?",
+        "es": "¿Qué pueden contarnos las piraguas y los aparejos de pesca sobre cómo vivía la gente en la costa?",
+        "fr": "Que peuvent nous apprendre les pirogues et les engins de pêche sur la vie des gens sur la côte ?"
+      }
+    },
+    {
+      "id": "hallristningarna-i-alta",
+      "at": -4199,
+      "camera": {
+        "lat": 69.9,
+        "lon": 23.2,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Ristningar, skidor och riter",
+        "en": "Carvings, skis and rituals",
+        "de": "Ritzungen, Ski und Riten",
+        "es": "Grabados, esquís y ritos",
+        "fr": "Gravures, skis et rites"
+      },
+      "title": {
+        "sv": "Hällristningarna i Alta",
+        "en": "The rock carvings at Alta",
+        "de": "Die Felsritzungen von Alta",
+        "es": "Los grabados rupestres de Alta",
+        "fr": "Les gravures rupestres d’Alta"
+      },
+      "text": {
+        "sv": "Från omkring 4200 till 500 f.Kr. hugger människor bilder i berghällarna vid Alta i Finnmark, den största samlingen hällristningar med jaktmotiv i norra Europa. Vanligast är ren, älg och björn, men där finns också scener med jakt, fiske från båt och ritualer. Platsen är ett världsarv.",
+        "en": "From around 4200 to 500 BC, people carve images into the bedrock at Alta in Finnmark, the largest collection of rock carvings with hunting motifs in northern Europe. Reindeer, elk and bears are the most common, but there are also scenes of hunting, fishing from boats and rituals. The site is a World Heritage Site.",
+        "de": "Von etwa 4200 bis 500 v. Chr. schlagen Menschen Bilder in den Fels bei Alta in Finnmark, die größte Sammlung von Felsbildern mit Jagdmotiven in Nordeuropa. Am häufigsten sind Rentier, Elch und Bär, aber es gibt auch Szenen von Jagd, Fischfang vom Boot aus und Ritualen. Der Ort ist Welterbe.",
+        "es": "Desde hacia 4200 hasta 500 a. C., la gente graba imágenes en la roca de Alta, en Finnmark, la mayor colección de grabados rupestres con motivos de caza del norte de Europa. Los más frecuentes son renos, alces y osos, pero también hay escenas de caza, de pesca desde barcas y de rituales. El lugar es Patrimonio de la Humanidad.",
+        "fr": "D’environ 4200 à 500 av. J.-C., des gens gravent des images dans la roche à Alta, dans le Finnmark, la plus grande collection de gravures rupestres à thèmes de chasse du nord de l’Europe. Les plus fréquents sont le renne, l’élan et l’ours, mais on y voit aussi des scènes de chasse, de pêche en bateau et de rituels. Le site est inscrit au patrimoine mondial."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "hallristningarna-i-alta",
+      "sources": [
+        "snl-alta-ristningene",
+        "wp-en-rock-art-of-alta"
+      ],
+      "question": {
+        "sv": "Vad tror du att människorna ville berätta när de högg bilder av ren, älg och björn i berget? Vad vet vi inte?",
+        "en": "What do you think people wanted to say when they carved pictures of reindeer, elk and bears into the rock? What do we not know?",
+        "de": "Was wollten die Menschen wohl erzählen, als sie Bilder von Rentier, Elch und Bär in den Fels schlugen? Was wissen wir nicht?",
+        "es": "¿Qué crees que quería contar la gente al grabar imágenes de renos, alces y osos en la roca? ¿Qué no sabemos?",
+        "fr": "Que voulaient raconter, à ton avis, les gens qui gravaient des images de rennes, d’élans et d’ours dans la roche ? Que ne savons-nous pas ?"
+      }
+    },
+    {
+      "id": "skidan-fran-kalvtrask",
+      "at": -3199,
+      "camera": {
+        "lat": 64.7,
+        "lon": 19.8,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Ristningar, skidor och riter",
+        "en": "Carvings, skis and rituals",
+        "de": "Ritzungen, Ski und Riten",
+        "es": "Grabados, esquís y ritos",
+        "fr": "Gravures, skis et rites"
+      },
+      "title": {
+        "sv": "Skidan från Kalvträsk",
+        "en": "The ski from Kalvträsk",
+        "de": "Der Ski von Kalvträsk",
+        "es": "El esquí de Kalvträsk",
+        "fr": "Le ski de Kalvträsk"
+      },
+      "text": {
+        "sv": "Två skidor och en skovelformad stav hamnar i en myr nära Kalvträsk och bevaras i den syrefattiga marken. Den hela skidan är 204 cm lång och gjord av tät tallved. Dikesgrävare hittade fynden 1924. Källorna anger olika ålder, från cirka 3200 f.Kr. till cirka 5 200 år.",
+        "en": "Two skis and a shovel-shaped pole end up in a mire near Kalvträsk and are preserved in the oxygen-poor ground. The intact ski is 204 cm long and made of dense pine wood. Men digging ditches found them in 1924. The sources give different ages, from about 3200 BC to about 5,200 years.",
+        "de": "Zwei Ski und ein schaufelförmiger Stock geraten in ein Moor bei Kalvträsk und bleiben im sauerstoffarmen Boden erhalten. Der ganze Ski ist 204 cm lang und aus dichtem Kiefernholz. Grabenbauer fanden die Stücke 1924. Die Quellen nennen unterschiedliche Alter, von etwa 3200 v. Chr. bis etwa 5200 Jahre.",
+        "es": "Dos esquís y un bastón en forma de pala acaban en una turbera cerca de Kalvträsk y se conservan en el suelo pobre en oxígeno. El esquí entero mide 204 cm y es de madera densa de pino. Unos hombres que cavaban zanjas lo encontraron en 1924. Las fuentes dan edades distintas, desde aproximadamente 3200 a. C. hasta unos 5200 años.",
+        "fr": "Deux skis et un bâton en forme de pelle finissent dans une tourbière près de Kalvträsk et se conservent dans le sol pauvre en oxygène. Le ski entier mesure 204 cm et est en pin dense. Des hommes qui creusaient des fossés les ont trouvés en 1924. Les sources donnent des âges différents, d’environ 3200 av. J.-C. à environ 5200 ans."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "skidan-fran-kalvtrask",
+      "sources": [
+        "wp-sv-kalvtraskskidan",
+        "wp-kalvtraskskidan",
+        "wd-kalvtrask"
+      ]
+    },
+    {
+      "id": "alvastra-palbyggnad",
+      "at": -3099,
+      "camera": {
+        "lat": 58.3,
+        "lon": 14.7,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Ristningar, skidor och riter",
+        "en": "Carvings, skis and rituals",
+        "de": "Ritzungen, Ski und Riten",
+        "es": "Grabados, esquís y ritos",
+        "fr": "Gravures, skis et rites"
+      },
+      "title": {
+        "sv": "Pålbyggnaden i Alvastra",
+        "en": "The pile structure at Alvastra",
+        "de": "Der Pfahlbau von Alvastra",
+        "es": "La construcción sobre pilotes de Alvastra",
+        "fr": "La construction sur pilotis d’Alvastra"
+      },
+      "text": {
+        "sv": "Omkring 3100–3000 f.Kr., under yngre stenåldern, bygger människor golv av stockar på pålar ute i en mosse nedanför Omberg, med en smal spång in till land. Platsen användes i drygt 40 år, troligen för riter och mot slutet för begravningar. Den hittades 1909.",
+        "en": "Around 3100–3000 BC, in the Neolithic, people build floors of logs on piles out in a bog below Omberg, with a narrow walkway to dry land. The site was used for just over 40 years, probably for rituals and towards the end for burials. It was found in 1909.",
+        "de": "Um 3100–3000 v. Chr., in der jüngeren Steinzeit, bauen Menschen Böden aus Baumstämmen auf Pfählen draußen in einem Moor unterhalb des Omberg, mit einem schmalen Steg zum Land. Der Ort wurde gut 40 Jahre lang genutzt, wahrscheinlich für Riten und gegen Ende für Bestattungen. Er wurde 1909 gefunden.",
+        "es": "Hacia 3100–3000 a. C., en el Neolítico, la gente construye suelos de troncos sobre pilotes en una turbera bajo el Omberg, con una pasarela estrecha hasta tierra firme. El lugar se usó algo más de 40 años, probablemente para ritos y hacia el final para enterramientos. Fue descubierto en 1909.",
+        "fr": "Vers 3100–3000 av. J.-C., au Néolithique, des gens construisent des planchers de rondins sur des pilotis dans une tourbière au pied de l’Omberg, avec une étroite passerelle jusqu’à la terre ferme. Le site a servi un peu plus de 40 ans, probablement pour des rites et, vers la fin, pour des sépultures. Il a été découvert en 1909."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "alvastra-palbyggnad",
+      "sources": [
+        "wp-sv-alvastra-palbyggnad",
+        "lex-alvastra-palbyggnad",
+        "wp-sv-ostergotland",
+        "wd-alvastra-palbyggnad"
+      ]
+    },
+    {
+      "id": "egtvedflickan",
+      "at": -1369,
+      "camera": {
+        "lat": 55.6,
+        "lon": 9.3,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Bronsåldern",
+        "en": "The Bronze Age",
+        "de": "Die Bronzezeit",
+        "es": "La Edad del Bronce",
+        "fr": "L’âge du bronze"
+      },
+      "title": {
+        "sv": "Egtvedflickan begravs",
+        "en": "The Egtved Girl is buried",
+        "de": "Das Egtved-Mädchen wird bestattet",
+        "es": "La joven de Egtved es enterrada",
+        "fr": "La jeune fille d’Egtved est enterrée"
+      },
+      "text": {
+        "sv": "En ung kvinna på 16–18 år begravs i en ekkista i en gravhög vid Egtved på Jylland, tillsammans med ett barn på 5–6 år. Årsringarna i kistan visar att trädet fälldes 1370 f.Kr., och en blomma i kistan visar att det var sommar. Hennes ylledräkt med snörkjol är ovanligt väl bevarad.",
+        "en": "A young woman aged 16–18 is buried in an oak coffin in a burial mound at Egtved in Jutland, together with a child aged 5–6. The tree rings of the coffin show that the tree was felled in 1370 BC, and a flower in the coffin shows that it was summer. Her woollen clothing with a corded skirt is unusually well preserved.",
+        "de": "Eine junge Frau von 16–18 Jahren wird in einem Eichensarg in einem Grabhügel bei Egtved in Jütland bestattet, zusammen mit einem Kind von 5–6 Jahren. Die Jahresringe des Sargs zeigen, dass der Baum 1370 v. Chr. gefällt wurde, und eine Blume im Sarg zeigt, dass es Sommer war. Ihre Wollkleidung mit Schnurrock ist ungewöhnlich gut erhalten.",
+        "es": "Una joven de 16–18 años es enterrada en un ataúd de roble en un túmulo en Egtved, en Jutlandia, junto con un niño de 5–6 años. Los anillos del ataúd muestran que el árbol se taló en 1370 a. C., y una flor en el ataúd muestra que era verano. Su ropa de lana con falda de cordones está inusualmente bien conservada.",
+        "fr": "Une jeune femme de 16 à 18 ans est enterrée dans un cercueil en chêne dans un tumulus à Egtved, au Jutland, avec un enfant de 5 à 6 ans. Les cernes du cercueil montrent que l’arbre a été abattu en 1370 av. J.-C., et une fleur dans le cercueil montre que c’était l’été. Ses vêtements de laine avec une jupe à cordelettes sont exceptionnellement bien conservés."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "egtvedflickan",
+      "sources": [
+        "lex-egtvedpigen",
+        "natmus-egtvedpigen",
+        "wp-en-egtved-girl"
+      ],
+      "question": {
+        "sv": "Vad kan kläder och en kista berätta om hur människor levde i bronsåldern? Vad kan de inte berätta?",
+        "en": "What can clothes and a coffin tell us about how people lived in the Bronze Age? What can they not tell us?",
+        "de": "Was können Kleidung und ein Sarg darüber erzählen, wie die Menschen in der Bronzezeit lebten? Was können sie nicht erzählen?",
+        "es": "¿Qué pueden contarnos la ropa y un ataúd sobre cómo vivía la gente en la Edad del Bronce? ¿Qué no pueden contarnos?",
+        "fr": "Que peuvent nous apprendre des vêtements et un cercueil sur la vie à l’âge du bronze ? Que ne peuvent-ils pas nous apprendre ?"
+      }
+    }
+  ]
+}

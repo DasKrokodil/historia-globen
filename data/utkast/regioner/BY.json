@@ -1,0 +1,140 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "BY",
+ "qid": "Q184",
+ "namn": {
+  "sv": "Belarus",
+  "en": "Belarus",
+  "de": "Belarus",
+  "es": "Bielorrusia",
+  "fr": "Biélorussie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 7,
+ "antalNaturalEarth": 7,
+ "antalParade": 7,
+ "regioner": [
+  {
+   "adm1": "BLR-2338",
+   "iso": "BY-BR",
+   "namnNE": "Brest",
+   "typ": "Region",
+   "qid": "Q173822",
+   "namn": {
+    "fr": "voblast de Brest",
+    "de": "Breszkaja Woblasz",
+    "en": "Brest region",
+    "es": "Provincia de Brest",
+    "sv": "Brest voblast"
+   },
+   "koord": "Point(25.199847222 52.382502777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Brest_region.json"
+  },
+  {
+   "adm1": "BLR-4825",
+   "iso": "BY-HM",
+   "namnNE": "City of Minsk",
+   "typ": "Region",
+   "qid": "Q2280",
+   "namn": {
+    "en": "Minsk",
+    "fr": "Minsk",
+    "sv": "Minsk",
+    "de": "Minsk",
+    "es": "Minsk"
+   },
+   "koord": "Point(27.561837 53.902246)",
+   "metod": "iso",
+   "underlag": "wikipedia__Minsk.json"
+  },
+  {
+   "adm1": "BLR-2339",
+   "iso": "BY-HO",
+   "namnNE": "Gomel",
+   "typ": "Region",
+   "qid": "Q188732",
+   "namn": {
+    "de": "Homelskaja Woblasz",
+    "en": "Gomel Region",
+    "es": "Provincia de Gómel",
+    "fr": "voblast de Homiel",
+    "sv": "Homel voblast"
+   },
+   "koord": "Point(29.666666666 52.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gomel_region.json"
+  },
+  {
+   "adm1": "BLR-2344",
+   "iso": "BY-HR",
+   "namnNE": "Grodno",
+   "typ": "Region",
+   "qid": "Q191061",
+   "namn": {
+    "de": "Woblast Hrodna",
+    "en": "Grodno Region",
+    "es": "Provincia de Grodno",
+    "sv": "Hrodnas voblast",
+    "fr": "voblast de Hrodna"
+   },
+   "koord": "Point(25.333333333 53.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Grodno_region.json"
+  },
+  {
+   "adm1": "BLR-2340",
+   "iso": "BY-MA",
+   "namnNE": "Mogilev",
+   "typ": "Region",
+   "qid": "Q189822",
+   "namn": {
+    "de": "Woblast Mahiljou",
+    "es": "Provincia de Maguilov",
+    "fr": "voblast de Mahiliow",
+    "sv": "Mahiljoŭ voblast",
+    "en": "Mogilev Region"
+   },
+   "koord": "Point(30.3863 53.7254)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mogilev_region.json"
+  },
+  {
+   "adm1": "BLR-2345",
+   "iso": "BY-MI",
+   "namnNE": "Minsk",
+   "typ": "Municipality",
+   "qid": "Q192959",
+   "namn": {
+    "sv": "Minsk voblast",
+    "de": "Woblast Minsk",
+    "en": "Minsk region",
+    "es": "Provincia de Minsk",
+    "fr": "voblast de Minsk"
+   },
+   "koord": "Point(27.75 53.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Minsk_region.json"
+  },
+  {
+   "adm1": "BLR-2341",
+   "iso": "BY-VI",
+   "namnNE": "Vitebsk",
+   "typ": "Region",
+   "qid": "Q185700",
+   "namn": {
+    "de": "Wizebskaja Woblasz",
+    "en": "Vitebsk Region",
+    "es": "Provincia de Vítebsk",
+    "sv": "Vitsebsk voblast",
+    "fr": "voblast de Vitebsk"
+   },
+   "koord": "Point(29.0 55.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vitebsk_region.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

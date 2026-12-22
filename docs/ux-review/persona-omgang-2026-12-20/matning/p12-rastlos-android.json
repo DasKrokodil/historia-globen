@@ -1,0 +1,987 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 4,
+ "jitter": 8,
+ "handlingar": 49,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 282,
+ "sista_mått": {
+  "vyn": "360×740",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 140,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.tdot \"Die Cheops-Pyramide wird gebaut · 2600 v\"",
+    "tacks_av": "button.tspan \"Caral, eine der ältesten Städte Amerikas\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Perserkriege · 499 v. Chr.–449 v. Ch\"",
+    "tacks_av": "button.tspan \"Die Nok-Kultur und ihre Terrakottaskulpt\"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Feldzüge Alexanders des Großen · 336\"",
+    "tacks_av": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Konfuzius lebt · 551 v. Chr.–479 v. Chr.\"",
+    "tacks_av": "button.tspan \"Die Nok-Kultur und ihre Terrakottaskulpt\"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Einigungskriege von Qin · 230 v. Chr\"",
+    "tacks_av": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kleopatra · 69 v. Chr.–30 v. Chr.\"",
+    "tacks_av": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Jesus wird geboren · 6 v. Chr.–4 v. Chr.\"",
+    "tacks_av": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Buddha begründet den Buddhismus · 600 v.\"",
+    "tacks_av": "button.tspan \"Die Nok-Kultur und ihre Terrakottaskulpt\"",
+    "rutor": "7×4"
+   },
+   {
+    "knapp": "button.tspan \"Caral, eine der ältesten Städte Amerikas\"",
+    "tacks_av": "button.tspan \"Mohenjo-daro, eine der Großstädte der In\"",
+    "rutor": "16×4"
+   },
+   {
+    "knapp": "button.tdot \"Kleisthenes und die Demokratie in Athen \"",
+    "tacks_av": "button.tspan \"Die Nok-Kultur und ihre Terrakottaskulpt\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Zhang Qians Reise öffnet die Seidenstraß\"",
+    "tacks_av": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Das Olmekenzentrum San Lorenzo und die K\"",
+    "tacks_av": "button.tdot \"Das phönizische Alphabet · 1050 v. Chr.\"",
+    "rutor": "13×4"
+   },
+   {
+    "knapp": "button.tdot \"Wikinger plündern Lindisfarne · 793\"",
+    "tacks_av": "button.tdot \"Das Diamant-Sutra wird gedruckt · 868\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Das Osmanische Reich · 1299–1922\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "114×4"
+   },
+   {
+    "knapp": "button.tspan \"Tenochtitlan · 1325–1521\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "17×4"
+   },
+   {
+    "knapp": "button.tdot \"Der Schwarze Tod · 1346–1353\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die mongolischen Eroberungen · 1209–1279\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Ming-Dynastie · 1368–1644\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "31×4"
+   },
+   {
+    "knapp": "button.tdot \"Gutenbergs Druckerpresse · 1440\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kolumbus erreicht Amerika · 1492\"",
+    "tacks_av": "button.tdot \"Luthers 95 Thesen · 1517\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Kreuzzüge · 1095–1291\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "15×4"
+   },
+   {
+    "knapp": "button.tdot \"Mansa Musa in Kairo · 1324\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Guru Nanak gründet den Sikhismus · 1469–\"",
+    "tacks_av": "button.tdot \"Luthers 95 Thesen · 1517\"",
+    "rutor": "8×4"
+   },
+   {
+    "knapp": "button.tdot \"Nordleute in Amerika: L'Anse aux Meadows\"",
+    "tacks_av": "button.tspan \"Polynesier erreichen Hawaii · 940–1130\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Polynesier siedeln sich in Aotearoa (Neu\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "8×4"
+   },
+   {
+    "knapp": "button.tspan \"Groß-Simbabwe, eine Stadt aus Stein · 12\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "24×4"
+   },
+   {
+    "knapp": "button.tdot \"Der Fall von Konstantinopel · 1453\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vasco da Gama erreicht Indien auf dem Se\"",
+    "tacks_av": "button.tdot \"Luthers 95 Thesen · 1517\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Karl der Große wird zum Kaiser gekrönt ·\"",
+    "tacks_av": "button.tdot \"Das Diamant-Sutra wird gedruckt · 868\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Angkor Wat wird gebaut · 1113–1150\"",
+    "tacks_av": "button.tspan \"Das Haus der Weisheit in Bagdad · 754–12\"",
+    "rutor": "3×4"
+   },
+   {
+    "knapp": "button.tspan \"Das Haus der Weisheit in Bagdad · 754–12\"",
+    "tacks_av": "button.tspan \"Polynesier erreichen Hawaii · 940–1130\"",
+    "rutor": "31×4"
+   },
+   {
+    "knapp": "button.tspan \"Rapa Nui und die Moai-Statuen · 1250–150\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "20×4"
+   },
+   {
+    "knapp": "button.tdot \"Al-Bakri beschreibt die Hauptstadt des G\"",
+    "tacks_av": "button.tspan \"Polynesier erreichen Hawaii · 940–1130\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Königreich Kongo wird gegründet · 13\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Chichén Itzá wird zum Machtzentrum der M\"",
+    "tacks_av": "button.tspan \"Polynesier erreichen Hawaii · 940–1130\"",
+    "rutor": "18×4"
+   },
+   {
+    "knapp": "button.tspan \"Pachacuti macht Cusco zum Inkareich · 14\"",
+    "tacks_av": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "rutor": "3×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Erste Schlacht bei Panipat · 1526\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die spanische Eroberung des Aztekenreich\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die spanische Eroberung des Inka-Reiches\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×4"
+   },
+   {
+    "knapp": "button.tdot \"Gustav Vasa wird zum König gewählt · 152\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Amerikanische Unabhängigkeitskrieg ·\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Haitianische Revolution · 1791–1804\"",
+    "tacks_av": "button.tdot \"Großbritannien verbietet den Sklavenhand\"",
+    "rutor": "3×4"
+   },
+   {
+    "knapp": "button.tspan \"Dreißigjähriger Krieg · 1618–1648\"",
+    "tacks_av": "button.tspan \"Japan schließt sich ab (Sakoku) · 1633–1\"",
+    "rutor": "4×4"
+   },
+   {
+    "knapp": "button.tspan \"Großer Nordischer Krieg · 1700–1721\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "3×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Niederländer gründen die Kapkolonie \"",
+    "tacks_av": "button.tspan \"Japan schließt sich ab (Sakoku) · 1633–1\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Luthers 95 Thesen · 1517\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kopernikus: Die Erde kreist um die Sonne\"",
+    "tacks_av": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Erste Flotte erreicht Sydney · 1788\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Bastille wird gestürmt · 1789\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "71×4"
+   },
+   {
+    "knapp": "button.tspan \"Japan schließt sich ab (Sakoku) · 1633–1\"",
+    "tacks_av": "button.tdot \"Großbritannien verbietet den Sklavenhand\"",
+    "rutor": "48×4"
+   },
+   {
+    "knapp": "button.tdot \"Watt hat die Idee des separaten Kondensa\"",
+    "tacks_av": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "61×4"
+   },
+   {
+    "knapp": "button.tspan \"Erster Opiumkrieg · 1839–1842\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "1×4"
+   },
+   {
+    "knapp": "button.tdot \"Erster Italienisch-Äthiopischer Krieg · \"",
+    "tacks_av": "button.tdot \"Die Brüder Wright fliegen · 1903\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Napoleonischen Kriege · 1803–1815\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×4"
+   },
+   {
+    "knapp": "button.tspan \"Amerikanischer Bürgerkrieg · 1861–1865\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tspan \"Die spanisch-amerikanischen Unabhängigke\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "11×4"
+   },
+   {
+    "knapp": "button.tdot \"Großbritannien verbietet den Sklavenhand\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Meiji-Restauration in Japan · 1868\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Berliner Afrika-Konferenz · 1884–188\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Frauen erhalten in Neuseeland das Wahlre\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Vertrag von Waitangi · 1840\"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Darwins Über die Entstehung der Arten · \"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Kommunistische Manifest erscheint · \"",
+    "tacks_av": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Brüder Wright fliegen · 1903\"",
+    "tacks_av": "button.tspan \"Der Völkermord an den Herero und Nama · \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Erster Weltkrieg · 1914–1918\"",
+    "tacks_av": "button.tdot \"Die Oktoberrevolution in Russland · 1917\"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Spanische Grippe · 1918–1920\"",
+    "tacks_av": "button.tdot \"Die Oktoberrevolution in Russland · 1917\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Zweiter Weltkrieg · 1939–1945\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "3×4"
+   },
+   {
+    "knapp": "button.tdot \"Indonesien ruft seine Unabhängigkeit aus\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die UN-Charta wird unterzeichnet und die\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Penicillin wird entdeckt · 1928\"",
+    "tacks_av": "button.tdot \"Gandhis Salzmarsch · 1930\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Börsenkrach an der Wall Street · 192\"",
+    "tacks_av": "button.tdot \"Gandhis Salzmarsch · 1930\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Arabisch-Israelischer Krieg 1948 · 1948–\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Sputnik 1, der erste Satellit · 1957\"",
+    "tacks_av": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Apollo 11 landet auf dem Mond · 1969\"",
+    "tacks_av": "button.tspan \"Vietnamkrieg · 1955–1975\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Koreakrieg · 1950–1953\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "2×4"
+   },
+   {
+    "knapp": "button.tspan \"Vietnamkrieg · 1955–1975\"",
+    "tacks_av": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "rutor": "13×4"
+   },
+   {
+    "knapp": "button.tdot \"Indien wird unabhängig · 1947\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ghana wird unabhängig · 1957\"",
+    "tacks_av": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Afrikas Jahr: 17 Kolonien werden unabhän\"",
+    "tacks_av": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die UN verabschieden die Allgemeine Erkl\"",
+    "tacks_av": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Kubakrise · 1962\"",
+    "tacks_av": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Web wird erfunden · 1989\"",
+    "tacks_av": "button.tdot \"Südafrikas erste freie Wahl: Das Ende de\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Berliner Mauer fällt · 1989\"",
+    "tacks_av": "button.tdot \"Südafrikas erste freie Wahl: Das Ende de\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Sowjetunion wird aufgelöst · 1991\"",
+    "tacks_av": "button.tdot \"Südafrikas erste freie Wahl: Das Ende de\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Völkermord in Ruanda · 1994\"",
+    "tacks_av": "button.tdot \"Südafrikas erste freie Wahl: Das Ende de\"",
+    "rutor": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Arabische Frühling · 2010–2012\"",
+    "tacks_av": "button.tdot \"Das Pariser Klimaabkommen · 2015\"",
+    "rutor": "6×6"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.glabel \"Tenochtitlan, um 1325–1521: pågår vid år\"",
+    "storlek": "99×24"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 Wirtschafts\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 nahe beieinanderliegende Ereignisse: 2\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Pachacuti macht Cusco zum Inkareich, 143\"",
+    "storlek": "241×24"
+   },
+   {
+    "knapp": "button.qs-fold \"Zitat des Tages anzeigen\"",
+    "storlek": "133×28"
+   },
+   {
+    "knapp": "button.qs-close \"Zitat des Tages ausblenden (bleibt unter\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button#ff-handle.ff-handle \"Die Karte „Wussten Sie?“, geschlossen. T\"",
+    "storlek": "328×36"
+   },
+   {
+    "knapp": "button.step \"100 Jahre zurück\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 Jahre zurück\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"1 Jahr zurück\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Zeit abspielen\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 Jahr vorwärts\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 Jahre vorwärts\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"100 Jahre vorwärts\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.tdot \"Die Cheops-Pyramide wird gebaut · 2600 v\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Perserkriege · 499 v. Chr.–449 v. Ch\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Feldzüge Alexanders des Großen · 336\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Konfuzius lebt · 551 v. Chr.–479 v. Chr.\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Einigungskriege von Qin · 230 v. Chr\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Kleopatra · 69 v. Chr.–30 v. Chr.\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Jesus wird geboren · 6 v. Chr.–4 v. Chr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Buddha begründet den Buddhismus · 600 v.\"",
+    "storlek": "7×4"
+   },
+   {
+    "knapp": "button.tspan \"Caral, eine der ältesten Städte Amerikas\"",
+    "storlek": "16×4"
+   },
+   {
+    "knapp": "button.tspan \"Mohenjo-daro, eine der Großstädte der In\"",
+    "storlek": "21×4"
+   },
+   {
+    "knapp": "button.tdot \"Hammurabis Gesetze · 1753 v. Chr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kleisthenes und die Demokratie in Athen \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Zhang Qians Reise öffnet die Seidenstraß\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Teotihuacán · 100 v. Chr.–550\"",
+    "storlek": "27×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Nok-Kultur und ihre Terrakottaskulpt\"",
+    "storlek": "47×4"
+   },
+   {
+    "knapp": "button.tspan \"Das Olmekenzentrum San Lorenzo und die K\"",
+    "storlek": "13×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Lapita-Kultur tritt im Bismarck-Arch\"",
+    "storlek": "11×4"
+   },
+   {
+    "knapp": "button.tdot \"Karthago wird gegründet · 814 v. Chr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Tikal entsteht als Maya-Stadt · 400 v. C\"",
+    "storlek": "21×4"
+   },
+   {
+    "knapp": "button.tdot \"Das phönizische Alphabet · 1050 v. Chr.\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Edikte des Ashoka · 268 v. Chr.–232 \"",
+    "storlek": "1×4"
+   },
+   {
+    "knapp": "button.tdot \"Wikinger plündern Lindisfarne · 793\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Das Osmanische Reich · 1299–1922\"",
+    "storlek": "114×4"
+   },
+   {
+    "knapp": "button.tspan \"Tenochtitlan · 1325–1521\"",
+    "storlek": "17×4"
+   },
+   {
+    "knapp": "button.tdot \"Der Schwarze Tod · 1346–1353\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die mongolischen Eroberungen · 1209–1279\"",
+    "storlek": "6×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Ming-Dynastie · 1368–1644\"",
+    "storlek": "31×4"
+   },
+   {
+    "knapp": "button.tdot \"Gutenbergs Druckerpresse · 1440\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kolumbus erreicht Amerika · 1492\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die arabischen Eroberungen · 622–750\"",
+    "storlek": "5×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Kreuzzüge · 1095–1291\"",
+    "storlek": "15×4"
+   },
+   {
+    "knapp": "button.tdot \"Mansa Musa in Kairo · 1324\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Beginn des Islam: Mohammeds erste Of\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Guru Nanak gründet den Sikhismus · 1469–\"",
+    "storlek": "8×4"
+   },
+   {
+    "knapp": "button.tdot \"Nordleute in Amerika: L'Anse aux Meadows\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Polynesier siedeln sich in Aotearoa (Neu\"",
+    "storlek": "8×4"
+   },
+   {
+    "knapp": "button.tspan \"Groß-Simbabwe, eine Stadt aus Stein · 12\"",
+    "storlek": "24×4"
+   },
+   {
+    "knapp": "button.tdot \"Der Fall von Konstantinopel · 1453\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Vasco da Gama erreicht Indien auf dem Se\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"König Ezana macht Aksum christlich · 320\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Das Weströmische Reich fällt · 476\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Karl der Große wird zum Kaiser gekrönt ·\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Angkor Wat wird gebaut · 1113–1150\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "button.tspan \"Das Haus der Weisheit in Bagdad · 754–12\"",
+    "storlek": "31×4"
+   },
+   {
+    "knapp": "button.tspan \"Rapa Nui und die Moai-Statuen · 1250–150\"",
+    "storlek": "20×4"
+   },
+   {
+    "knapp": "button.tdot \"Al-Bakri beschreibt die Hauptstadt des G\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Königreich Kongo wird gegründet · 13\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Chichén Itzá wird zum Machtzentrum der M\"",
+    "storlek": "18×4"
+   },
+   {
+    "knapp": "button.tspan \"Pachacuti macht Cusco zum Inkareich · 14\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "button.tspan \"Polynesier erreichen Hawaii · 940–1130\"",
+    "storlek": "13×4"
+   },
+   {
+    "knapp": "button.tspan \"Die Hanse entsteht · 1159–1669\"",
+    "storlek": "51×4"
+   },
+   {
+    "knapp": "button.tdot \"Das Diamant-Sutra wird gedruckt · 868\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Erste Schlacht bei Panipat · 1526\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die spanische Eroberung des Aztekenreich\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die spanische Eroberung des Inka-Reiches\"",
+    "storlek": "6×4"
+   },
+   {
+    "knapp": "button.tdot \"Gustav Vasa wird zum König gewählt · 152\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Amerikanische Unabhängigkeitskrieg ·\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Haitianische Revolution · 1791–1804\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "button.tspan \"Dreißigjähriger Krieg · 1618–1648\"",
+    "storlek": "4×4"
+   },
+   {
+    "knapp": "button.tspan \"Großer Nordischer Krieg · 1700–1721\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Niederländer gründen die Kapkolonie \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Luthers 95 Thesen · 1517\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Kopernikus: Die Erde kreist um die Sonne\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Erste Flotte erreicht Sydney · 1788\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Bastille wird gestürmt · 1789\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Der transatlantische Sklavenhandel · 151\"",
+    "storlek": "71×4"
+   },
+   {
+    "knapp": "button.tspan \"Japan schließt sich ab (Sakoku) · 1633–1\"",
+    "storlek": "48×4"
+   },
+   {
+    "knapp": "button.tdot \"Watt hat die Idee des separaten Kondensa\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Das Aschantireich entsteht · 1701–1902\"",
+    "storlek": "61×4"
+   },
+   {
+    "knapp": "button.tspan \"Erster Opiumkrieg · 1839–1842\"",
+    "storlek": "1×4"
+   },
+   {
+    "knapp": "button.tdot \"Erster Italienisch-Äthiopischer Krieg · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Napoleonischen Kriege · 1803–1815\"",
+    "storlek": "6×4"
+   },
+   {
+    "knapp": "button.tspan \"Amerikanischer Bürgerkrieg · 1861–1865\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tspan \"Die spanisch-amerikanischen Unabhängigke\"",
+    "storlek": "11×4"
+   },
+   {
+    "knapp": "button.tdot \"Großbritannien verbietet den Sklavenhand\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Meiji-Restauration in Japan · 1868\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Berliner Afrika-Konferenz · 1884–188\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Frauen erhalten in Neuseeland das Wahlre\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Vertrag von Waitangi · 1840\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Darwins Über die Entstehung der Arten · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Kommunistische Manifest erscheint · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Usman dan Fodio gründet das Kalifat von \"",
+    "storlek": "45×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Brüder Wright fliegen · 1903\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Erster Weltkrieg · 1914–1918\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Spanische Grippe · 1918–1920\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Zweiter Weltkrieg · 1939–1945\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "button.tdot \"Indonesien ruft seine Unabhängigkeit aus\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Der Völkermord an den Herero und Nama · \"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die UN-Charta wird unterzeichnet und die\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Oktoberrevolution in Russland · 1917\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Penicillin wird entdeckt · 1928\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Börsenkrach an der Wall Street · 192\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Gandhis Salzmarsch · 1930\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Arabisch-Israelischer Krieg 1948 · 1948–\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Sputnik 1, der erste Satellit · 1957\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Apollo 11 landet auf dem Mond · 1969\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Koreakrieg · 1950–1953\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tspan \"Vietnamkrieg · 1955–1975\"",
+    "storlek": "13×4"
+   },
+   {
+    "knapp": "button.tdot \"Indien wird unabhängig · 1947\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Ghana wird unabhängig · 1957\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Afrikas Jahr: 17 Kolonien werden unabhän\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die UN verabschieden die Allgemeine Erkl\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Volksrepublik China wird ausgerufen \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Kubakrise · 1962\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die Pocken werden ausgerottet · 1977–198\"",
+    "storlek": "2×4"
+   },
+   {
+    "knapp": "button.tdot \"Die Berliner Mauer wird gebaut · 1961\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Web wird erfunden · 1989\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Berliner Mauer fällt · 1989\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Sowjetunion wird aufgelöst · 1991\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Völkermord in Ruanda · 1994\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Südafrikas erste freie Wahl: Das Ende de\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Die Terroranschläge vom 11. September · \"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Der Arabische Frühling · 2010–2012\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tdot \"Das Pariser Klimaabkommen · 2015\"",
+    "storlek": "6×6"
+   },
+   {
+    "knapp": "button.tspan \"Die COVID-19-Pandemie · 2019–2023\"",
+    "storlek": "3×4"
+   },
+   {
+    "knapp": "summary \"Zeichen\"",
+    "storlek": "56×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 47
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 12,
+ "handlingar": 13,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 103,
+ "sista_mått": {
+  "vyn": "810×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 52,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "span.ff-name \"Karl den store kröns till kejsare\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Hällristningarna i Twyfelfontein, cirka \"",
+    "tacks_av": "div#ff-events.ff-events \"Borobudur byggs på JavaKarl den store kr\"",
+    "rutor": "202×24"
+   },
+   {
+    "knapp": "button.glabel \"De senegambiska stencirklarna, 300 f.Kr.\"",
+    "tacks_av": "span.ff-cap \"Karl den store kröns till kejsareLäs mer\"",
+    "rutor": "203×24"
+   },
+   {
+    "knapp": "button.glabel \"Gravarna från den kisaliska tiden i Upem\"",
+    "tacks_av": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "rutor": "304×24"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "tacks_av": "div#link-notice-card.link-notice-card \"Turen är slut. Du står kvar på år 800. S\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "tacks_av": "div#link-notice-card.link-notice-card \"Turen är slut. Du står kvar på år 800. S\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "tacks_av": "div#link-notice-card.link-notice-card \"Turen är slut. Du står kvar på år 800. S\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "tacks_av": "div#link-notice-card.link-notice-card \"Turen är slut. Du står kvar på år 800. S\"",
+    "rutor": "52×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "tacks_av": "div#link-notice-card.link-notice-card \"Turen är slut. Du står kvar på år 800. S\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "tacks_av": "button#link-notice-action.link-btn \"Starta om turen\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "tacks_av": "button#link-notice-action.link-btn \"Starta om turen\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "button#link-notice-close.link-btn \"Stäng\"",
+    "rutor": "64×44"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 händelse om\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 händelse om\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"3 händelser nära varandra: 2 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"3 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Hällristningarna i Twyfelfontein, cirka \"",
+    "storlek": "202×24"
+   },
+   {
+    "knapp": "button.glabel \"De senegambiska stencirklarna, 300 f.Kr.\"",
+    "storlek": "203×24"
+   },
+   {
+    "knapp": "button.glabel \"Gravarna från den kisaliska tiden i Upem\"",
+    "storlek": "304×24"
+   },
+   {
+    "knapp": "button.qs-close \"Dölj Dagens citat (finns kvar i Mer)\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "a.qs-source \"Källa\"",
+    "storlek": "44×24"
+   },
+   {
+    "knapp": "button.qs-toggle \"Visa originalet (engelska)\"",
+    "storlek": "138×24"
+   },
+   {
+    "knapp": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "storlek": "44×26"
+   },
+   {
+    "knapp": "button#link-notice-action.link-btn \"Starta om turen\"",
+    "storlek": "94×32"
+   },
+   {
+    "knapp": "button#link-notice-close.link-btn \"Stäng\"",
+    "storlek": "35×32"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "126×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Hällristningarna i Twyfelfontein, cirka \"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 3984
+   },
+   {
+    "a": "button.glabel \"De senegambiska stencirklarna, 300 f.Kr.\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 4883
+   },
+   {
+    "a": "button.glabel \"De senegambiska stencirklarna, 300 f.Kr.\"",
+    "b": "span.ff-cap \"Karl den store kröns till kejsareLäs mer\"",
+    "yta": 2187
+   },
+   {
+    "a": "button.glabel \"Gravarna från den kisaliska tiden i Upem\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 3988
+   }
+  ],
+  "fri_glob_procent": 48
+ }
+}

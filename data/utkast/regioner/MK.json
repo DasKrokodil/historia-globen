@@ -1,0 +1,1379 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "MK",
+ "qid": "Q221",
+ "namn": {
+  "sv": "Nordmakedonien",
+  "en": "North Macedonia",
+  "de": "Nordmazedonien",
+  "es": "Macedonia del Norte",
+  "fr": "Macédoine du Nord"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "ne-finare",
+ "antalWikidata": 81,
+ "antalNaturalEarth": 84,
+ "antalParade": 75,
+ "regioner": [
+  {
+   "adm1": "MKD-2915",
+   "iso": "MK-13",
+   "namnNE": "Veles",
+   "typ": "Statistical Region",
+   "qid": "Q2088561",
+   "namn": {
+    "fr": "Veles",
+    "sv": "Veles",
+    "de": "Opština Veles",
+    "en": "Veles Municipality",
+    "es": "Municipalidad de Veles"
+   },
+   "koord": "Point(21.78 41.73)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Veles_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2930",
+   "iso": "MK-20",
+   "namnNE": "Gradsko",
+   "typ": "Statistical Region",
+   "qid": "Q1992701",
+   "namn": {
+    "de": "Opština Gradsko",
+    "en": "Gradsko Municipality",
+    "es": "Municipalidad de Gradsko",
+    "fr": "Gradsko",
+    "sv": "Gradsko"
+   },
+   "koord": "Point(21.9333 41.5667)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Gradsko_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2927",
+   "iso": "MK-24",
+   "namnNE": "Demir Kapija",
+   "typ": "Statistical Region",
+   "qid": "Q2370973",
+   "namn": {
+    "fr": "Demir Kapija",
+    "sv": "Demir Kapija",
+    "de": "Opština Demir Kapija",
+    "en": "Demir Kapija Municipality",
+    "es": "Municipalidad de Demir Kapija"
+   },
+   "koord": "Point(22.244 41.409)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Demir_Kapija_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2936",
+   "iso": "MK-36",
+   "namnNE": "Kavadartsi",
+   "typ": "Statistical Region",
+   "qid": "Q1155055",
+   "namn": {
+    "de": "Opština Kavadarci",
+    "en": "Kavadarci Municipality",
+    "es": "Municipalidad de Kavadarci",
+    "fr": "Kavadarci",
+    "sv": "Opsjtina Kavadarci"
+   },
+   "koord": "Point(22.01 41.44)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kavadarci_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2931",
+   "iso": "MK-49",
+   "namnNE": "Lozovo",
+   "typ": "Statistical Region",
+   "qid": "Q1996470",
+   "namn": {
+    "de": "Opština Lozovo",
+    "en": "Lozovo Municipality",
+    "es": "Municipalidad de Lozovo",
+    "fr": "Lozovo",
+    "sv": "Lozovo"
+   },
+   "koord": "Point(21.901111111 41.780833333)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Lozovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2946",
+   "iso": "MK-54",
+   "namnNE": "Negotino",
+   "typ": "Statistical Region",
+   "qid": "Q3246545",
+   "namn": {
+    "fr": "Negotino",
+    "sv": "Negotino",
+    "de": "Opština Negotino",
+    "en": "Negotino Municipality",
+    "es": "Municipalidad de Negotino"
+   },
+   "koord": "Point(22.092239703 41.483194722)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Negotino_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2907",
+   "iso": "MK-67",
+   "namnNE": "Rosoman",
+   "typ": "Statistical Region",
+   "qid": "Q2088585",
+   "namn": {
+    "de": "Opština Rosoman",
+    "en": "Rosoman Municipality",
+    "es": "Municipalidad de Rosoman",
+    "fr": "Rosoman",
+    "sv": "Rosoman"
+   },
+   "koord": "Point(21.95 41.52)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Rosoman_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2914",
+   "iso": "MK-69",
+   "namnNE": "Sveti Nikole",
+   "typ": "Statistical Region",
+   "qid": "Q2308277",
+   "namn": {
+    "sv": "Sveti Nikole",
+    "de": "Opština Sveti Nikole",
+    "en": "Sveti Nikole Municipality",
+    "es": "Municipalidad de Sveti Nikole",
+    "fr": "Sveti Nikole"
+   },
+   "koord": "Point(21.94 41.91)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Sveti_Nikole_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2922",
+   "iso": "MK-80",
+   "namnNE": "Čaška",
+   "typ": "Statistical Region",
+   "qid": "Q1994547",
+   "namn": {
+    "fr": "Čaška",
+    "de": "Opština Čaška",
+    "en": "Čaška Municipality",
+    "es": "Municipalidad de Čaška",
+    "sv": "Čaška"
+   },
+   "koord": "Point(21.67 41.64)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Čaška_Municipality.json"
+  },
+  {
+   "adm1": "MKD-3004",
+   "iso": "MK-03",
+   "namnNE": "Berovo",
+   "typ": "Statistical Region",
+   "qid": "Q793727",
+   "namn": {
+    "en": "Berovo Municipality",
+    "es": "Municipalidad de Berovo",
+    "sv": "Berovo",
+    "fr": "Berovo",
+    "de": "Opština Berovo"
+   },
+   "koord": "Point(22.8533 41.7047)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Berovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-3003",
+   "iso": "MK-14",
+   "namnNE": "Vinica",
+   "typ": "Statistical Region",
+   "qid": "Q2479526",
+   "namn": {
+    "de": "Opština Vinica",
+    "en": "Vinica Municipality",
+    "es": "Municipalidad de Vinica",
+    "fr": "Vinica",
+    "sv": "Vinica"
+   },
+   "koord": "Point(22.5 41.9)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Vinica_Municipality,_North_Macedonia.json"
+  },
+  {
+   "adm1": "MKD-3005",
+   "iso": "MK-23",
+   "namnNE": "Delčevo",
+   "typ": "Statistical Region",
+   "qid": "Q1323322",
+   "namn": {
+    "de": "Opština Delčevo",
+    "en": "Delčevo Municipality",
+    "es": "Municipalidad de Delčevo",
+    "fr": "Delčevo",
+    "sv": "Delčevo"
+   },
+   "koord": "Point(22.7674 41.9764)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Delčevo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2934",
+   "iso": "MK-37",
+   "namnNE": "Karbinci",
+   "typ": "Statistical Region",
+   "qid": "Q1346554",
+   "namn": {
+    "de": "Opština Karbinci",
+    "en": "Karbinci Municipality",
+    "es": "Municipalidad de Karbinci",
+    "fr": "Karbinci",
+    "sv": "Karbinci"
+   },
+   "koord": "Point(22.2333 41.8167)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Karbinci_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2939",
+   "iso": "MK-42",
+   "namnNE": "Kočani",
+   "typ": "Statistical Region",
+   "qid": "Q1819289",
+   "namn": {
+    "de": "Opština Kočani",
+    "en": "Kočani Municipality",
+    "es": "Municipalidad de Kočani",
+    "fr": "Kotchani",
+    "sv": "Kočani"
+   },
+   "koord": "Point(22.4 41.93)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kočani_Municipality.json"
+  },
+  {
+   "adm1": "MKD-3006",
+   "iso": "MK-51",
+   "namnNE": "Makedonska Kamenica",
+   "typ": "Statistical Region",
+   "qid": "Q2041219",
+   "namn": {
+    "sv": "Makedonska Kamenica",
+    "de": "Opština Makedonska Kamenica",
+    "en": "Makedonska Kamenica Municipality",
+    "es": "Municipalidad de Makedonska Kamenica",
+    "fr": "Makedonska Kamenica"
+   },
+   "koord": "Point(22.58 42.01)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Makedonska_Kamenica_Municipality.json"
+  },
+  {
+   "adm1": "MKD-3007",
+   "iso": "MK-60",
+   "namnNE": "Pehčevo",
+   "typ": "Statistical Region",
+   "qid": "Q426114",
+   "namn": {
+    "sv": "Pehčevo",
+    "de": "Opština Pehčevo",
+    "en": "Pehčevo Municipality",
+    "es": "Municipalidad de Pehčevo",
+    "fr": "Pehčevo"
+   },
+   "koord": "Point(22.88 41.76)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Pehčevo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2904",
+   "iso": "MK-63",
+   "namnNE": "Probištip",
+   "typ": "Statistical Region",
+   "qid": "Q2270414",
+   "namn": {
+    "fr": "Probištip",
+    "de": "Opština Probištip",
+    "en": "Probištip Municipality",
+    "es": "Municipalidad de Probištip",
+    "sv": "Probistip"
+   },
+   "koord": "Point(22.15 42.01)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Probištip_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2925",
+   "iso": "MK-81",
+   "namnNE": "Češinovo-Obleševo",
+   "typ": "Statistical Region",
+   "qid": "Q281898",
+   "namn": {
+    "de": "Opština Češinovo-Obleševo",
+    "en": "Češinovo-Obleševo Municipality",
+    "es": "Municipalidad de Češinovo-Obleševo",
+    "fr": "Češinovo-Obleševo",
+    "sv": "Češinovo-Obleševo"
+   },
+   "koord": "Point(22.289166666 41.871388888)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Češinovo-Obleševo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2911",
+   "iso": "MK-83",
+   "namnNE": "Štip",
+   "typ": "Statistical Region",
+   "qid": "Q2423082",
+   "namn": {
+    "fr": "Štip",
+    "sv": "Štip",
+    "de": "Opština Štip",
+    "en": "Štip Municipality",
+    "es": "Municipalidad de Štip"
+   },
+   "koord": "Point(22.2 41.7)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Štip_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2895",
+   "iso": "MK-12",
+   "namnNE": "Vevčani",
+   "typ": "Statistical Region",
+   "qid": "Q2029825",
+   "namn": {
+    "sv": "Vevčani",
+    "de": "Opština Vevčani",
+    "en": "Vevčani Municipality",
+    "es": "Municipalidad de Vevčani",
+    "fr": "Vevčani"
+   },
+   "koord": "Point(20.5931 41.2403)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Vevčani_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2952",
+   "iso": "MK-21",
+   "namnNE": "Debar",
+   "typ": "Statistical Region",
+   "qid": "Q1344996",
+   "namn": {
+    "fr": "Debar",
+    "sv": "Debar",
+    "de": "Opština Debar",
+    "en": "Debar Municipality",
+    "es": "Municipalidad de Debar"
+   },
+   "koord": "Point(20.53 41.52)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Debar_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2899",
+   "iso": "MK-22",
+   "namnNE": "Debarca",
+   "typ": "Statistical Region",
+   "qid": "Q1323340",
+   "namn": {
+    "sv": "Debarca",
+    "de": "Opština Debarca",
+    "en": "Debarca Municipality",
+    "es": "Municipalidad de Debarca",
+    "fr": "Debrca"
+   },
+   "koord": "Point(20.83 41.3)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Debarca_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2954",
+   "iso": "MK-40",
+   "namnNE": "Kičevo",
+   "typ": "Statistical Region",
+   "qid": "Q2018957",
+   "namn": {
+    "fr": "Kičevo",
+    "sv": "Kicevo",
+    "de": "Opština Kičevo",
+    "en": "Kičevo Municipality",
+    "es": "Municipalidad de Kičevo"
+   },
+   "koord": "Point(20.97 41.51)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kičevo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2944",
+   "iso": "MK-52",
+   "namnNE": "Brod",
+   "typ": "Statistical Region",
+   "qid": "Q2364199",
+   "namn": {
+    "fr": "Makedonski Brod",
+    "sv": "Makedonski Brod",
+    "de": "Opština Makedonski Brod",
+    "en": "Makedonski Brod Municipality",
+    "es": "Municipalidad de Makedonski Brod"
+   },
+   "koord": "Point(21.23 41.52)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Makedonski_Brod_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2898",
+   "iso": "MK-58",
+   "namnNE": "Ohrid",
+   "typ": "Statistical Region",
+   "qid": "Q1125333",
+   "namn": {
+    "sv": "Ohrid Opština",
+    "de": "Opština Ohrid",
+    "en": "Ohrid Municipality",
+    "es": "Municipalidad de Ohrid",
+    "fr": "Ohrid"
+   },
+   "koord": "Point(20.8025 41.140555555)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Ohrid_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2902",
+   "iso": "MK-61",
+   "namnNE": "Plasnica",
+   "typ": "Statistical Region",
+   "qid": "Q2018921",
+   "namn": {
+    "de": "Opština Plasnica",
+    "en": "Plasnica Municipality",
+    "es": "Municipalidad de Plasnica",
+    "fr": "Plasnica",
+    "sv": "Plasnica"
+   },
+   "koord": "Point(21.118888888 41.466944444)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Plasnica_Municipality.json"
+  },
+  {
+   "adm1": "MKD-4845",
+   "iso": "MK-72",
+   "namnNE": "Struga",
+   "typ": "Statistical Region",
+   "qid": "Q749618",
+   "namn": {
+    "fr": "Struga",
+    "sv": "Struga",
+    "de": "Opština Struga",
+    "en": "Struga Municipality",
+    "es": "Municipalidad de Struga"
+   },
+   "koord": "Point(20.68 41.18)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Struga_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2951",
+   "iso": "MK-78",
+   "namnNE": "Centar župa",
+   "typ": "Statistical Region",
+   "qid": "Q1779085",
+   "namn": {
+    "sv": "Centar Župa",
+    "de": "Opština Centar Župa",
+    "en": "Centar Župa Municipality",
+    "es": "Municipalidad de Centar Župa",
+    "fr": "Centar Župa"
+   },
+   "koord": "Point(20.58 41.48)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Centar_Župa_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2996",
+   "iso": "MK-05",
+   "namnNE": "Bogdanci",
+   "typ": "Statistical Region",
+   "qid": "Q1992752",
+   "namn": {
+    "de": "Opština Bogdanci",
+    "en": "Bogdanci Municipality",
+    "es": "Municipalidad de Bogdanci",
+    "fr": "Bogdanci",
+    "sv": "Bogdanci"
+   },
+   "koord": "Point(22.56 41.23)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Bogdanci_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2997",
+   "iso": "MK-07",
+   "namnNE": "Bosilovo",
+   "typ": "Statistical Region",
+   "qid": "Q1779775",
+   "namn": {
+    "es": "Municipalidad de Bosilovo",
+    "fr": "Bosilovo",
+    "sv": "Bosilovo",
+    "de": "Opština Bosilovo",
+    "en": "Bosilovo Municipality"
+   },
+   "koord": "Point(22.75 41.43)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Bosilovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2994",
+   "iso": "MK-10",
+   "namnNE": "Valandovo",
+   "typ": "Statistical Region",
+   "qid": "Q2018965",
+   "namn": {
+    "de": "Opština Valandovo",
+    "en": "Valandovo Municipality",
+    "es": "Municipalidad de Valandovo",
+    "fr": "Valandovo"
+   },
+   "koord": "Point(22.55 41.3167)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Valandovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2995",
+   "iso": "MK-11",
+   "namnNE": "Vasilevo",
+   "typ": "Statistical Region",
+   "qid": "Q2018980",
+   "namn": {
+    "fr": "Vasilevo",
+    "sv": "Vasilevo",
+    "de": "Opština Vasilevo",
+    "en": "Vasilevo Municipality",
+    "es": "Municipalidad de Vasilevo"
+   },
+   "koord": "Point(22.6417 41.4758)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Vasilevo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2998",
+   "iso": "MK-18",
+   "namnNE": "Gevgelija",
+   "typ": "Statistical Region",
+   "qid": "Q2018974",
+   "namn": {
+    "fr": "Gevgelija",
+    "sv": "Gevgelija",
+    "de": "Opština Gevgelija",
+    "en": "Gevgelija Municipality",
+    "es": "Municipalidad de Gevgelija"
+   },
+   "koord": "Point(22.51 41.15)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Gevgelija_Municipality.json"
+  },
+  {
+   "adm1": "MKD-3000",
+   "iso": "MK-26",
+   "namnNE": "Dojran",
+   "typ": "Statistical Region",
+   "qid": "Q1996413",
+   "namn": {
+    "fr": "Dojran",
+    "sv": "Opština Dojran",
+    "de": "Opština Dojran",
+    "en": "Dojran Municipality",
+    "es": "Municipalidad de Dojran"
+   },
+   "koord": "Point(22.73 41.18)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Dojran_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2932",
+   "iso": "MK-41",
+   "namnNE": "Konče",
+   "typ": "Statistical Region",
+   "qid": "Q1992728",
+   "namn": {
+    "de": "Opština Konče",
+    "en": "Konče Municipality",
+    "es": "Municipalidad de Konče",
+    "fr": "Konče",
+    "sv": "Konce"
+   },
+   "koord": "Point(22.41 41.49)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Konče_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2999",
+   "iso": "MK-56",
+   "namnNE": "Novo Selo",
+   "typ": "Statistical Region",
+   "qid": "Q1946579",
+   "namn": {
+    "fr": "Novo Selo",
+    "sv": "Novo Selo",
+    "de": "Opština Novo Selo",
+    "en": "Novo Selo Municipality",
+    "es": "Municipalidad de Novo Selo"
+   },
+   "koord": "Point(22.87 41.42)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Novo_Selo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2905",
+   "iso": "MK-64",
+   "namnNE": "Radoviš",
+   "typ": "Statistical Region",
+   "qid": "Q2738284",
+   "namn": {
+    "de": "Opština Radoviš",
+    "en": "Radoviš Municipality",
+    "es": "Municipalidad de Radoviš",
+    "fr": "Radoviš",
+    "sv": "Radovisj"
+   },
+   "koord": "Point(22.459033 41.638451)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Radoviš_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2993",
+   "iso": "MK-73",
+   "namnNE": "Strumitsa",
+   "typ": "Statistical Region",
+   "qid": "Q2308287",
+   "namn": {
+    "fr": "Strumica",
+    "sv": "Strumica",
+    "de": "Opština Strumica",
+    "en": "Strumica Municipality",
+    "es": "Municipalidad de Strumica"
+   },
+   "koord": "Point(22.66 41.43)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Strumica_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2896",
+   "iso": "MK-04",
+   "namnNE": "Bitola",
+   "typ": "Statistical Region",
+   "qid": "Q159380",
+   "namn": {
+    "fr": "Bitola",
+    "de": "Opština Bitola",
+    "en": "Bitola Municipality",
+    "es": "Municipalidad de Bitola",
+    "sv": "Bitcola"
+   },
+   "koord": "Point(21.333333333 41.033333333)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Bitola_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2897",
+   "iso": "MK-25",
+   "namnNE": "Demir Hisar",
+   "typ": "Statistical Region",
+   "qid": "Q856278",
+   "namn": {
+    "sv": "Demir Hisar",
+    "fr": "Demir Hisar",
+    "de": "Opština Demir Hisar",
+    "en": "Demir Hisar Municipality",
+    "es": "Municipalidad de Demir Hisar"
+   },
+   "koord": "Point(21.203972222 41.223916666)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Demir_Hisar_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2928",
+   "iso": "MK-27",
+   "namnNE": "Dolneni",
+   "typ": "Statistical Region",
+   "qid": "Q1992691",
+   "namn": {
+    "de": "Opština Dolneni",
+    "en": "Dolneni Municipality",
+    "es": "Municipalidad de Dolneni",
+    "fr": "Dolneni",
+    "sv": "Dolneni"
+   },
+   "koord": "Point(21.45 41.45)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Dolneni_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2941",
+   "iso": "MK-45",
+   "namnNE": "Krivogaštani",
+   "typ": "Statistical Region",
+   "qid": "Q2018930",
+   "namn": {
+    "de": "Opština Krivogaštani",
+    "en": "Krivogaštani Municipality",
+    "es": "Municipalidad de Krivogaštani",
+    "fr": "Krivogaštani",
+    "sv": "Krivogaštani"
+   },
+   "koord": "Point(21.34 41.35)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Krivogaštani_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2945",
+   "iso": "MK-53",
+   "namnNE": "Mogila",
+   "typ": "Statistical Region",
+   "qid": "Q1839369",
+   "namn": {
+    "fr": "Mogila",
+    "de": "Opština Mogila",
+    "en": "Mogila Municipality",
+    "es": "Municipalidad de Mogila",
+    "sv": "Mogila"
+   },
+   "koord": "Point(21.39 41.11)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Mogila_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2947",
+   "iso": "MK-55",
+   "namnNE": "Novaci",
+   "typ": "Statistical Region",
+   "qid": "Q2088022",
+   "namn": {
+    "fr": "Novaci",
+    "de": "Opština Novaci",
+    "en": "Novaci Municipality",
+    "es": "Municipalidad de Novaci",
+    "sv": "Novaci"
+   },
+   "koord": "Point(21.45 41.04)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Novaci_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2903",
+   "iso": "MK-62",
+   "namnNE": "Prilep",
+   "typ": "Statistical Region",
+   "qid": "Q6312454",
+   "namn": {
+    "fr": "Prilep",
+    "sv": "Prilep",
+    "de": "Opština Prilep",
+    "en": "Prilep Municipality",
+    "es": "Municipalidad de Prilep"
+   },
+   "koord": "Point(21.67583 41.28778)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Prilep_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2894",
+   "iso": "MK-66",
+   "namnNE": "Resen",
+   "typ": "Statistical Region",
+   "qid": "Q740591",
+   "namn": {
+    "fr": "Resen",
+    "sv": "Resen",
+    "de": "Opština Resen",
+    "en": "Resen Municipality",
+    "es": "Municipalidad de Resen"
+   },
+   "koord": "Point(21.0122 41.0889)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Resen_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2960",
+   "iso": "MK-06",
+   "namnNE": "Bogovinje",
+   "typ": "Statistical Region",
+   "qid": "Q9035785",
+   "namn": {
+    "fr": "Bogovinje",
+    "sv": "Bogovinje",
+    "de": "Opština Bogovinje",
+    "en": "Bogovinje Municipality",
+    "es": "Municipalidad de Bogovinje"
+   },
+   "koord": "Point(20.916666666 41.933333333)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Bogovinje_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2958",
+   "iso": "MK-76",
+   "namnNE": "Tetovo",
+   "typ": "Statistical Region",
+   "qid": "Q1057563",
+   "namn": {
+    "de": "Opština Brvenica",
+    "en": "Brvenica Municipality",
+    "es": "Municipalidad de Brvenica",
+    "fr": "Brvenica",
+    "sv": "Brvenica"
+   },
+   "koord": "Point(20.98 41.98)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Brvenica_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2959",
+   "iso": "MK-16",
+   "namnNE": "Vrapcište",
+   "typ": "Statistical Region",
+   "qid": "Q1996740",
+   "namn": {
+    "de": "Opština Vrapčište",
+    "en": "Vrapčište Municipality",
+    "es": "Municipalidad de Vrapčište",
+    "fr": "Vrapčište",
+    "sv": "Vrapcisjte"
+   },
+   "koord": "Point(20.86 41.83)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Vrapčište_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2962",
+   "iso": "MK-19",
+   "namnNE": "Gostivar",
+   "typ": "Statistical Region",
+   "qid": "Q521112",
+   "namn": {
+    "fr": "Gostivar",
+    "de": "Opština Gostivar",
+    "en": "Gostivar Municipality",
+    "es": "Municipalidad de Gostivar",
+    "sv": "Opsjtina Gostivar"
+   },
+   "koord": "Point(20.916666666 41.8)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Gostivar_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2918",
+   "iso": "MK-30",
+   "namnNE": "Želino",
+   "typ": "Statistical Region",
+   "qid": "Q1996410",
+   "namn": {
+    "de": "Opština Želino",
+    "en": "Želino Municipality",
+    "es": "Municipalidad de Želino",
+    "fr": "Želino",
+    "sv": "Želino"
+   },
+   "koord": "Point(21.07 41.99)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Želino_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2963",
+   "iso": "MK-35",
+   "namnNE": "Jegunovce",
+   "typ": "Municipality",
+   "qid": "Q431908",
+   "namn": {
+    "en": "Jegunovce Municipality",
+    "es": "Municipalidad de Jegunovce",
+    "fr": "Jegunovce",
+    "sv": "Jegunovce",
+    "de": "Opština Jegunovce"
+   },
+   "koord": "Point(21.12 42.07)",
+   "metod": "namn",
+   "underlag": "wikipedia__Jegunovce_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2955",
+   "iso": "MK-50",
+   "namnNE": "Mavrovo and Rostusa",
+   "typ": "Statistical Region",
+   "qid": "Q1323332",
+   "namn": {
+    "de": "Opština Mavrovo i Rostuše",
+    "en": "Mavrovo i Rostuše Municipality",
+    "es": "Municipalidad de Mavrovo y Rostuše",
+    "fr": "Mavrovo i Rostuše",
+    "sv": "Mavrovo i Rostusja"
+   },
+   "koord": "Point(20.59 41.61)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Mavrovo_i_Rostuše_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2957",
+   "iso": "MK-75",
+   "namnNE": "Tearce",
+   "typ": "Municipality",
+   "qid": "Q2282274",
+   "namn": {
+    "de": "Opština Tearce",
+    "en": "Tearce Municipality",
+    "es": "Municipalidad de Tearce",
+    "fr": "Tearce",
+    "sv": "Tearce"
+   },
+   "koord": "Point(21.05 42.07)",
+   "metod": "namn",
+   "underlag": "wikipedia__Tearce_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2940",
+   "iso": "MK-43",
+   "namnNE": "Kratovo",
+   "typ": "Statistical Region",
+   "qid": "Q1992716",
+   "namn": {
+    "es": "Kratovo",
+    "fr": "Kratovo",
+    "sv": "Kratovo",
+    "de": "Opština Kratovo",
+    "en": "Kratovo Municipality"
+   },
+   "koord": "Point(22.1728 42.0781)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kratovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2906",
+   "iso": "MK-44",
+   "namnNE": "Kriva Palanka",
+   "typ": "Statistical Region",
+   "qid": "Q1422453",
+   "namn": {
+    "de": "Opština Kriva Palanka",
+    "en": "Kriva Palanka Municipality",
+    "es": "Municipalidad de Kriva Palanka",
+    "fr": "Kriva Palanka",
+    "sv": "Kriva Palanka"
+   },
+   "koord": "Point(22.33 42.22)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kriva_Palanka_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2943",
+   "iso": "MK-47",
+   "namnNE": "Kumanovo",
+   "typ": "Statistical Region",
+   "qid": "Q2352376",
+   "namn": {
+    "fr": "Kumanovo",
+    "sv": "Kumanovo",
+    "de": "Opština Kumanovo",
+    "en": "Kumanovo Municipality",
+    "es": "municipio de Kumanovo"
+   },
+   "koord": "Point(21.77278 42.08944)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Kumanovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2920",
+   "iso": "MK-48",
+   "namnNE": "Lipkovo",
+   "typ": "Statistical Region",
+   "qid": "Q2041236",
+   "namn": {
+    "de": "Opština Lipkovo",
+    "en": "Lipkovo Municipality",
+    "es": "Municipalidad de Lipkovo",
+    "fr": "Lipkovo",
+    "sv": "Opsjtina Lipkovo"
+   },
+   "koord": "Point(21.57 42.16)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Lipkovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-4846",
+   "iso": "MK-65",
+   "namnNE": "Rankovce",
+   "typ": "Statistical Region",
+   "qid": "Q1475001",
+   "namn": {
+    "de": "Opština Rankovce",
+    "en": "Rankovce Municipality",
+    "es": "Municipalidad de Rankovce",
+    "fr": "Rankovce",
+    "sv": "Opsjtina Rankovce"
+   },
+   "koord": "Point(22.1 42.183333333)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Rankovce_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2910",
+   "iso": "MK-71",
+   "namnNE": "Staro Nagoričane",
+   "typ": "Statistical Region",
+   "qid": "Q2128903",
+   "namn": {
+    "de": "Opština Staro Nagoričane",
+    "en": "Staro Nagoričane Municipality",
+    "es": "Municipalidad de Staro Nagoričane",
+    "fr": "Staro Nagoričane",
+    "sv": "Staro Nagoricane"
+   },
+   "koord": "Point(21.83 42.2)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Staro_Nagoričane_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2937",
+   "iso": "MK-01",
+   "namnNE": "Aerodrom",
+   "typ": "Municipality",
+   "qid": "Q1992708",
+   "namn": {
+    "fr": "Aerodrom",
+    "sv": "Aerodrom",
+    "de": "Opština Aerodrom",
+    "en": "Aerodrom Municipality",
+    "es": "Municipalidad de Aerodrom"
+   },
+   "koord": "Point(21.501814823 41.967670405)",
+   "metod": "namn",
+   "underlag": "wikipedia__Aerodrom_Municipality,_Skopje.json"
+  },
+  {
+   "adm1": "MKD-2919",
+   "iso": "MK-02",
+   "namnNE": "Aračinovo",
+   "typ": "Statistical Region",
+   "qid": "Q597345",
+   "namn": {
+    "de": "Opština Aračinovo",
+    "en": "Aračinovo Municipality",
+    "es": "Municipalidad de Aračinovo",
+    "fr": "Aračinovo",
+    "sv": "Aračinovo"
+   },
+   "koord": "Point(21.57 42.04)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Aračinovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2921",
+   "iso": "MK-09",
+   "namnNE": "Butel",
+   "typ": "Municipality",
+   "qid": "Q935620",
+   "namn": {
+    "fr": "Butel",
+    "sv": "Butel",
+    "de": "Opština Butel",
+    "en": "Butel Municipality",
+    "es": "Municipalidad de Butel"
+   },
+   "koord": "Point(21.460179249 42.081256905)",
+   "metod": "namn",
+   "underlag": "wikipedia__Butel_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2929",
+   "iso": "MK-17",
+   "namnNE": "Gazi Baba",
+   "typ": "Municipality",
+   "qid": "Q2019836",
+   "namn": {
+    "fr": "Gazi Baba",
+    "sv": "Gazi Baba",
+    "de": "Opština Gazi Baba",
+    "en": "Gazi Baba Municipality",
+    "es": "Municipalidad de Gazi Baba"
+   },
+   "koord": "Point(21.516974044 42.034980175)",
+   "metod": "namn",
+   "underlag": "wikipedia__Gazi_Baba_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2948",
+   "iso": "MK-29",
+   "namnNE": "Gjorče Petrov",
+   "typ": "Municipality",
+   "qid": "Q924278",
+   "namn": {
+    "fr": "Ǵorče Petrov",
+    "de": "Opština Ǵorče Petrov",
+    "en": "Ǵorče Petrov Municipality",
+    "es": "Municipalidad de Ǵorče Petrov",
+    "sv": "Opsjtina Ǵorče Petrov"
+   },
+   "koord": "Point(21.365228 42.007464)",
+   "metod": "namn",
+   "underlag": "wikipedia__Gjorče_Petrov_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2917",
+   "iso": "MK-32",
+   "namnNE": "Zelenikovo",
+   "typ": "Statistical Region",
+   "qid": "Q9050283",
+   "namn": {
+    "fr": "Zelenikovo",
+    "sv": "Zelenikovo",
+    "de": "Opština Zelenikovo",
+    "en": "Zelenikovo Municipality",
+    "es": "Municipalidad de Zelenikovo"
+   },
+   "koord": "Point(21.589444444 41.883055555)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Zelenikovo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2933",
+   "iso": "MK-34",
+   "namnNE": "Ilinden",
+   "typ": "Statistical Region",
+   "qid": "Q657754",
+   "namn": {
+    "fr": "Ilinden",
+    "sv": "Ilinden",
+    "de": "Opština Ilinden",
+    "en": "Ilinden Municipality",
+    "es": "Municipalidad de Ilinden"
+   },
+   "koord": "Point(21.58 41.99)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Ilinden_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2935",
+   "iso": "MK-38",
+   "namnNE": "Karpoš",
+   "typ": "Municipality",
+   "qid": "Q1463246",
+   "namn": {
+    "fr": "Karpoš",
+    "sv": "Karpoš",
+    "de": "Opština Karpoš",
+    "en": "Karpoš Municipality",
+    "es": "Municipalidad de Karpoš"
+   },
+   "koord": "Point(21.393721937 41.993208995)",
+   "metod": "namn",
+   "underlag": "wikipedia__Karpoš_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2938",
+   "iso": "MK-39",
+   "namnNE": "Kisela Voda",
+   "typ": "Municipality",
+   "qid": "Q1386136",
+   "namn": {
+    "de": "Opština Kisela Voda",
+    "en": "Kisela Voda Municipality",
+    "es": "Municipalidad de Kisela Voda",
+    "fr": "Kisela Voda",
+    "sv": "Kisela Voda"
+   },
+   "koord": "Point(21.480694444 41.934083333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Kisela_Voda_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2908",
+   "iso": "MK-68",
+   "namnNE": "Saraj",
+   "typ": "Municipality",
+   "qid": "Q1309481",
+   "namn": {
+    "de": "Opština Saraj",
+    "en": "Saraj Municipality",
+    "es": "Municipalidad de Saraj",
+    "fr": "Saraj",
+    "sv": "Saraj"
+   },
+   "koord": "Point(21.3248 42.0004)",
+   "metod": "namn",
+   "underlag": "wikipedia__Saraj_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2923",
+   "iso": "MK-77",
+   "namnNE": "Centar",
+   "typ": "Municipality",
+   "qid": "Q1463152",
+   "namn": {
+    "en": "Centar Municipality",
+    "fr": "Centar",
+    "de": "Opština Centar",
+    "sv": "Centar",
+    "es": "Municipalidad de Centar"
+   },
+   "koord": "Point(21.421212 42.002286)",
+   "metod": "namn",
+   "underlag": "wikipedia__Centar_Municipality,_Skopje.json"
+  },
+  {
+   "adm1": "MKD-2913",
+   "iso": "MK-79",
+   "namnNE": "Čair",
+   "typ": "Municipality",
+   "qid": "Q1419314",
+   "namn": {
+    "sv": "Čair",
+    "de": "Opština Čair",
+    "en": "Čair Municipality",
+    "es": "Municipalidad de Čair",
+    "fr": "Čair"
+   },
+   "koord": "Point(21.438055555 42.001944444)",
+   "metod": "namn",
+   "underlag": "wikipedia__Čair_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2926",
+   "iso": "MK-82",
+   "namnNE": "Čučer Sandevo",
+   "typ": "Statistical Region",
+   "qid": "Q629720",
+   "namn": {
+    "sv": "Čučer-Sandevo",
+    "de": "Opština Čučer-Sandevo",
+    "en": "Čučer-Sandevo Municipality",
+    "es": "Municipalidad de Čučer-Sandevo",
+    "fr": "Čučer-Sandevo"
+   },
+   "koord": "Point(21.38 42.11)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Čučer-Sandevo_Municipality.json"
+  },
+  {
+   "adm1": "MKD-5883",
+   "iso": "MK-84",
+   "namnNE": "Šuto Orizari",
+   "typ": "Municipality",
+   "qid": "Q1020859",
+   "namn": {
+    "de": "Opština Šuto Orizari",
+    "en": "Šuto Orizari Municipality",
+    "es": "Municipalidad de Šuto Orizari",
+    "fr": "Šuto Orizari",
+    "sv": "Šuto Orizari"
+   },
+   "koord": "Point(21.421944444 42.041944444)",
+   "metod": "namn",
+   "underlag": "wikipedia__Šuto_Orizari_Municipality.json"
+  },
+  {
+   "adm1": "MKD-2901",
+   "iso": "MK-85",
+   "namnNE": "Skopje",
+   "typ": "Statistical Region",
+   "qid": "Q2575820",
+   "namn": {
+    "de": "Skopje (Verwaltungseinheit)",
+    "en": "City of Skopje",
+    "fr": "Ville de Skopje"
+   },
+   "koord": null,
+   "metod": "iso",
+   "underlag": null
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q950881",
+   "iso": "MK-204",
+   "namn": "Zrnovci Municipality"
+  },
+  {
+   "qid": "Q2476159",
+   "iso": "MK-505",
+   "namn": "Kruševo Municipality"
+  },
+  {
+   "qid": "Q3245456",
+   "iso": "MK-609",
+   "namn": "Tetovo Municipality"
+  },
+  {
+   "qid": "Q1018191",
+   "iso": "MK-810",
+   "namn": "Petrovec Municipality"
+  },
+  {
+   "qid": "Q2282240",
+   "iso": "MK-812",
+   "namn": "Sopište Municipality"
+  },
+  {
+   "qid": "Q2088034",
+   "iso": "MK-813",
+   "namn": "Studeničani Municipality"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "MKD-2961",
+   "iso": "MK-08",
+   "namn": "Brvenica",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2956",
+   "iso": "MK-57",
+   "namn": "Oslomej",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2909",
+   "iso": "MK-70",
+   "namn": "Sopište",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2950",
+   "iso": "MK-31",
+   "namn": "Zajas",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2953",
+   "iso": "MK-28",
+   "namn": "Drugovo",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2942",
+   "iso": "MK-46",
+   "namn": "Kruševo",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2912",
+   "iso": "MK-74",
+   "namn": "Studeničani",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2916",
+   "iso": "MK-15",
+   "namn": "Vraneštica",
+   "typ": "Statistical Region"
+  },
+  {
+   "adm1": "MKD-2924",
+   "iso": "MK-33",
+   "namn": "Zrnovci",
+   "typ": "Statistical Region"
+  }
+ ]
+}

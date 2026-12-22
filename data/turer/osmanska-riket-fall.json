@@ -1,0 +1,546 @@
+{
+ "schema": "historia-globen/tur@1",
+ "version": 1,
+ "id": "osmanska-riket-fall",
+ "title": {
+  "sv": "Hur föll Osmanska riket?",
+  "en": "How did the Ottoman Empire fall?",
+  "de": "Wie fiel das Osmanische Reich?",
+  "es": "¿Cómo cayó el Imperio otomano?",
+  "fr": "Comment l’Empire ottoman est-il tombé ?"
+ },
+ "summary": {
+  "sv": "Från belägringen av Wien 1683 till kalifatets avskaffande 1924, och varför historiker inte längre talar om ett jämnt förfall.",
+  "en": "From the siege of Vienna in 1683 to the abolition of the caliphate in 1924, and why historians no longer speak of a steady decline.",
+  "de": "Von der Belagerung Wiens 1683 bis zur Abschaffung des Kalifats 1924, und warum Historikerinnen und Historiker nicht mehr von einem stetigen Niedergang sprechen.",
+  "es": "Del asedio de Viena en 1683 a la abolición del califato en 1924, y por qué los historiadores ya no hablan de una decadencia continua.",
+  "fr": "Du siège de Vienne en 1683 à l’abolition du califat en 1924, et pourquoi les historiens ne parlent plus d’un déclin continu."
+ },
+ "empire": "osmanska-riket",
+ "review": "source-checked",
+ "steps": [
+  {
+   "id": "wien-1683",
+   "at": 1683,
+   "camera": {
+    "lat": 48.2,
+    "lon": 16.4,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Förlusterna börjar",
+    "en": "The losses begin",
+    "de": "Die Verluste beginnen",
+    "es": "Empiezan las pérdidas",
+    "fr": "Les pertes commencent"
+   },
+   "title": {
+    "sv": "Wien, 1683",
+    "en": "Vienna, 1683",
+    "de": "Wien, 1683",
+    "es": "Viena, 1683",
+    "fr": "Vienne, 1683"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Efter två månaders osmansk belägring av Wien slår en tysk-romersk och polsk här under Polens kung Johan III Sobieski storvesiren Kara Mustafa vid Kahlenberg den 12 september 1683. I kriget som följde till 1699 fick habsburgarna det mesta av det osmanska Ungern.",
+    "en": "After a two-month Ottoman siege of Vienna, an Imperial and Polish army under King John III Sobieski defeats Grand Vizier Kara Mustafa at the Kahlenberg on 12 September 1683. In the war that followed until 1699 the Habsburgs gained most of Ottoman Hungary.",
+    "de": "Nach zweimonatiger osmanischer Belagerung Wiens schlägt ein kaiserliches und polnisches Heer unter König Johann III. Sobieski den Großwesir Kara Mustafa am 12. September 1683 am Kahlenberg. Im Krieg bis 1699 gewannen die Habsburger den Großteil des osmanischen Ungarn.",
+    "es": "Tras dos meses de asedio otomano de Viena, un ejército imperial y polaco al mando del rey Juan III Sobieski vence al gran visir Kara Mustafá en el Kahlenberg el 12 de septiembre de 1683. En la guerra que siguió hasta 1699, los Habsburgo ganaron casi toda la Hungría otomana.",
+    "fr": "Après deux mois de siège ottoman de Vienne, une armée impériale et polonaise menée par le roi Jean III Sobieski bat le grand vizir Kara Mustafa au Kahlenberg le 12 septembre 1683. Dans la guerre qui suivit jusqu’en 1699, les Habsbourg gagnèrent l’essentiel de la Hongrie ottomane."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "slaget-vid-wien-1683",
+   "sources": [
+    "wp-battle-of-vienna"
+   ]
+  },
+  {
+   "id": "karlowitz",
+   "at": 1699,
+   "camera": {
+    "lat": 45.2,
+    "lon": 19.9,
+    "zoom": 1.7
+   },
+   "chapter": {
+    "sv": "Förlusterna börjar",
+    "en": "The losses begin",
+    "de": "Die Verluste beginnen",
+    "es": "Empiezan las pérdidas",
+    "fr": "Les pertes commencent"
+   },
+   "title": {
+    "sv": "Freden i Karlowitz, 1699",
+    "en": "The Treaty of Karlowitz, 1699",
+    "de": "Der Friede von Karlowitz, 1699",
+    "es": "El Tratado de Karlowitz, 1699",
+    "fr": "Le traité de Karlowitz, 1699"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 26 januari 1699 undertecknas freden i Karlowitz. Den avslutar det stora turkiska kriget 1683–1699, där osmanerna besegrades av den Heliga ligan. Habsburgarna får stora delar av Ungern, Kroatien och Slavonien, och Venedig får större delen av Dalmatien och Morea på Peloponnesos, som osmanerna dock får tillbaka inom 20 år. Artikeln kallar det osmanernas första stora områdesförluster i Europa, efter nästan fyra århundraden av expansion.",
+    "en": "On 26 January 1699 the Treaty of Karlowitz is signed. It ends the Great Turkish War of 1683–1699, in which the Ottomans were defeated by the Holy League. The Habsburgs receive large parts of Hungary, Croatia and Slavonia, and Venice receives most of Dalmatia and the Morea (the Peloponnese), which the Ottomans get back within 20 years. The article calls it the Ottomans’ first major territorial losses in Europe, after almost four centuries of expansion.",
+    "de": "Am 26. Januar 1699 wird der Friede von Karlowitz unterzeichnet. Er beendet den Großen Türkenkrieg von 1683 bis 1699, in dem die Osmanen von der Heiligen Liga besiegt wurden. Die Habsburger erhalten große Teile Ungarns, Kroatien und Slawonien, Venedig den größten Teil Dalmatiens und den Morea (die Peloponnes), den die Osmanen innerhalb von 20 Jahren zurückerhalten. Der Artikel nennt es die ersten großen Gebietsverluste der Osmanen in Europa, nach fast vier Jahrhunderten der Expansion.",
+    "es": "El 26 de enero de 1699 se firma el Tratado de Karlowitz. Pone fin a la Gran Guerra Turca de 1683 a 1699, en la que los otomanos fueron derrotados por la Liga Santa. Los Habsburgo reciben gran parte de Hungría, Croacia y Eslavonia, y Venecia la mayor parte de Dalmacia y la Morea (el Peloponeso), que los otomanos recuperan en menos de 20 años. El artículo lo describe como las primeras grandes pérdidas territoriales de los otomanos en Europa, tras casi cuatro siglos de expansión.",
+    "fr": "Le 26 janvier 1699, le traité de Karlowitz est signé. Il met fin à la Grande Guerre turque de 1683 à 1699, où les Ottomans ont été vaincus par la Sainte-Ligue. Les Habsbourg reçoivent une grande partie de la Hongrie, de la Croatie et de la Slavonie, et Venise la plus grande partie de la Dalmatie et la Morée (le Péloponnèse), que les Ottomans récupèrent en moins de 20 ans. L’article y voit les premières grandes pertes territoriales des Ottomans en Europe, après près de quatre siècles d’expansion."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-treaty-of-karlowitz"
+   ]
+  },
+  {
+   "id": "nedgangstesen",
+   "at": 1700,
+   "camera": {
+    "lat": 41.0,
+    "lon": 29.0,
+    "zoom": 1.0
+   },
+   "chapter": {
+    "sv": "Ett omstritt begrepp",
+    "en": "A disputed concept",
+    "de": "Ein umstrittener Begriff",
+    "es": "Un concepto discutido",
+    "fr": "Une notion contestée"
+   },
+   "title": {
+    "sv": "Började en lång nedgång?",
+    "en": "Did a long decline begin?",
+    "de": "Begann ein langer Niedergang?",
+    "es": "¿Empezó un largo declive?",
+    "fr": "Un long déclin commence-t-il ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Länge berättades det osmanska riket som en gyllene tid under Süleyman den store (1520–1566), följd av en förfallstid som varade fram till 1923. Enligt Wikipedia-artikeln om den här \"nedgångstesen\" är den föråldrad: efter studier från 1980-talet och framåt har forskare som är specialister på osmansk historia enligt artikeln kommit överens om att föreställningen om nedgång är en myt och att riket förblev en livskraftig stat långt efter Süleymans död. Bilden finns enligt artikeln kvar i populärhistoria och hos forskare utanför fältet. Därför ska steg som visar förluster inte läsas som att allt gick utför sedan 1699.",
+    "en": "For a long time the Ottoman Empire was told as a golden age under Suleiman the Magnificent (1520–1566), followed by a decline that lasted until 1923. According to the Wikipedia article on this \"decline thesis\", it is obsolete: after studies from the 1980s onwards, the article says, academic specialists in Ottoman history have reached a consensus that the notion of decline is a myth and that the empire remained a vigorous state long after Suleiman’s death. The article says the picture lives on in popular history and among scholars outside the field. So the steps that show losses should not be read as saying that everything went downhill after 1699.",
+    "de": "Lange wurde das Osmanische Reich als goldenes Zeitalter unter Süleyman dem Prächtigen (1520–1566) erzählt, gefolgt von einem Verfall, der bis 1923 dauerte. Laut dem Wikipedia-Artikel über diese \"Niedergangsthese\" ist sie überholt: Nach Studien ab den 1980er-Jahren sind sich Fachleute für osmanische Geschichte laut Artikel einig, dass die Vorstellung vom Niedergang ein Mythos ist und das Reich noch lange nach Süleymans Tod ein lebendiger Staat blieb. Das Bild lebt laut Artikel in der populären Geschichtsschreibung und bei Forschenden außerhalb des Fachs weiter. Die Schritte, die Verluste zeigen, sind deshalb nicht so zu lesen, als sei seit 1699 alles bergab gegangen.",
+    "es": "Durante mucho tiempo el Imperio otomano se contó como una edad de oro bajo Solimán el Magnífico (1520–1566), seguida de una decadencia que duró hasta 1923. Según el artículo de Wikipedia sobre esta \"tesis de la decadencia\", está obsoleta: tras estudios desde la década de 1980, los especialistas en historia otomana han llegado, según el artículo, al consenso de que la idea de decadencia es un mito y de que el imperio siguió siendo un Estado vigoroso mucho después de la muerte de Solimán. El artículo dice que la imagen sigue viva en la historia divulgativa y entre investigadores ajenos al campo. Por eso, los pasos que muestran pérdidas no deben leerse como si todo fuera cuesta abajo desde 1699.",
+    "fr": "Longtemps, l’Empire ottoman a été raconté comme un âge d’or sous Soliman le Magnifique (1520–1566), suivi d’un déclin qui aurait duré jusqu’en 1923. Selon l’article de Wikipédia sur cette « thèse du déclin », elle est dépassée : après des études menées à partir des années 1980, les spécialistes de l’histoire ottomane sont parvenus, selon l’article, à un consensus pour dire que l’idée de déclin est un mythe et que l’empire est resté un État vigoureux longtemps après la mort de Soliman. Selon l’article, cette image survit dans l’histoire populaire et chez des chercheurs extérieurs au domaine. Les étapes qui montrent des pertes ne doivent donc pas être lues comme si tout allait à vau-l’eau depuis 1699."
+   },
+   "question": {
+    "sv": "Är ett förlorat krig ett tecken på förfall, eller något som drabbar alla stater någon gång? Vad skulle man behöva jämföra med för att veta?",
+    "en": "Is a lost war a sign of decline, or something that happens to every state at some point? What would you need to compare with to know?",
+    "de": "Ist ein verlorener Krieg ein Zeichen des Verfalls oder etwas, das jeden Staat irgendwann trifft? Womit müsste man vergleichen, um das zu wissen?",
+    "es": "¿Es una guerra perdida señal de decadencia o algo que le ocurre a todo Estado alguna vez? ¿Con qué habría que comparar para saberlo?",
+    "fr": "Une guerre perdue est-elle le signe d’un déclin, ou quelque chose qui arrive un jour à tout État ? Avec quoi faudrait-il comparer pour le savoir ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-ottoman-decline-thesis"
+   ]
+  },
+  {
+   "id": "kaynarca",
+   "at": 1774,
+   "camera": {
+    "lat": 44.0,
+    "lon": 27.4,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Trycket utifrån och inifrån",
+    "en": "Pressure from outside and inside",
+    "de": "Druck von außen und innen",
+    "es": "La presión de fuera y de dentro",
+    "fr": "La pression du dehors et du dedans"
+   },
+   "title": {
+    "sv": "Küçük Kaynarca, 1774",
+    "en": "Küçük Kaynarca, 1774",
+    "de": "Küçük Kaynarca, 1774",
+    "es": "Küçük Kaynarca, 1774",
+    "fr": "Küçük Kaynarca, 1774"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 21 juli 1774 avslutas kriget mellan Ryssland och Osmanska riket (1768–1774) med fördraget i Küçük Kaynarca, med stora eftergifter till Ryssland. Krimkhanatet (inte själva Krim) överlåts i praktiken till Ryssland, och Ryssland får rätt att bygga en rysk-ortodox kyrka i Konstantinopel och kallar sig beskyddare av rikets ortodoxa kristna, något som enligt artikeln blev svepskäl för många ingripanden under de följande decennierna. Artikeln kallar fördraget en milstolpe i det osmanska rikets förfallshistoria. Det ordet är omstritt, se steget om nedgångstesen.",
+    "en": "On 21 July 1774 the war between Russia and the Ottoman Empire (1768–1774) ends with the Treaty of Küçük Kaynarca, with major concessions to Russia. The Crimean Khanate (not Crimea itself) is effectively ceded to Russia, and Russia gains the right to build a Russian Orthodox church in Constantinople and calls itself protector of the empire’s Orthodox Christians, which the article says became a pretext for many interventions in the following decades. The article calls the treaty a milestone in the history of the Ottoman Empire’s decline. That word is disputed, see the step on the decline thesis.",
+    "de": "Am 21. Juli 1774 endet der Krieg zwischen Russland und dem Osmanischen Reich (1768–1774) mit dem Frieden von Küçük Kaynarca, mit großen Zugeständnissen an Russland. Das Krim-Khanat (nicht die Krim selbst) wird faktisch an Russland abgetreten, und Russland erhält das Recht, in Konstantinopel eine russisch-orthodoxe Kirche zu bauen, und bezeichnet sich als Schutzmacht der orthodoxen Christen im Reich. Laut Artikel wurde das zum Vorwand für zahlreiche Eingriffe in den folgenden Jahrzehnten. Der Artikel nennt den Frieden einen Meilenstein in der Geschichte des osmanischen Niedergangs. Dieses Wort ist umstritten, siehe den Schritt zur Niedergangsthese.",
+    "es": "El 21 de julio de 1774 termina la guerra entre Rusia y el Imperio otomano (1768–1774) con el Tratado de Küçük Kaynarca, con grandes concesiones a Rusia. El Janato de Crimea (no la propia Crimea) pasa de hecho a Rusia, y Rusia obtiene el derecho de construir una iglesia ortodoxa rusa en Constantinopla y se presenta como protectora de los cristianos ortodoxos del imperio, lo que según el artículo sirvió de pretexto para numerosas intervenciones en las décadas siguientes. El artículo lo llama un hito en la historia de la decadencia otomana. Esa palabra es discutida; véase el paso sobre la tesis de la decadencia.",
+    "fr": "Le 21 juillet 1774, la guerre entre la Russie et l’Empire ottoman (1768–1774) s’achève par le traité de Küçük Kaynarca, avec de grandes concessions à la Russie. Le khanat de Crimée (et non la Crimée elle-même) est de fait cédé à la Russie, et la Russie obtient le droit de construire une église orthodoxe russe à Constantinople et se dit protectrice des chrétiens orthodoxes de l’empire, ce qui, selon l’article, a servi de prétexte à de nombreuses interventions dans les décennies suivantes. L’article y voit un jalon de l’histoire du déclin ottoman. Ce mot est contesté ; voir l’étape sur la thèse du déclin."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-treaty-of-kucuk-kaynarca"
+   ]
+  },
+  {
+   "id": "grekiska-frihetskriget",
+   "at": 1821,
+   "camera": {
+    "lat": 38.0,
+    "lon": 23.0,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Trycket utifrån och inifrån",
+    "en": "Pressure from outside and inside",
+    "de": "Druck von außen und innen",
+    "es": "La presión de fuera y de dentro",
+    "fr": "La pression du dehors et du dedans"
+   },
+   "title": {
+    "sv": "Det grekiska upproret, 1821",
+    "en": "The Greek uprising, 1821",
+    "de": "Der griechische Aufstand, 1821",
+    "es": "El levantamiento griego, 1821",
+    "fr": "Le soulèvement grec, 1821"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "1821 gör grekiska revolutionärer uppror mot osmanskt styre i ett frihetskrig som varar till 1829. Från 1826 får grekerna hjälp av Storbritannien, Frankrike och Ryssland, medan osmanerna får hjälp av sin vasall Egypten. Kriget leder till att det moderna Grekland bildas. Wikipedias artikel om rikets nedgång nämner nationalismen, delvis väckt av franska revolutionen, som en kraft bakom uppror som det grekiska och det serbiska under 1800-talet.",
+    "en": "In 1821 Greek revolutionaries rise against Ottoman rule in a war of independence that lasts until 1829. From 1826 the Greeks are helped by Britain, France and Russia, while the Ottomans are helped by their vassal Egypt. The war leads to the formation of modern Greece. Wikipedia’s article on the empire’s decline names nationalism, inspired in part by the French Revolution, as a force behind uprisings such as the Greek and the Serbian in the 19th century.",
+    "de": "1821 erheben sich griechische Revolutionäre gegen die osmanische Herrschaft, in einem Unabhängigkeitskrieg, der bis 1829 dauert. Ab 1826 werden die Griechen von Großbritannien, Frankreich und Russland unterstützt, die Osmanen von ihrem Vasallen Ägypten. Der Krieg führt zur Entstehung des modernen Griechenlands. Der Wikipedia-Artikel über den Niedergang des Reichs nennt den Nationalismus, zum Teil von der Französischen Revolution angeregt, als Kraft hinter Aufständen wie dem griechischen und dem serbischen im 19. Jahrhundert.",
+    "es": "En 1821 los revolucionarios griegos se alzan contra el dominio otomano en una guerra de independencia que dura hasta 1829. Desde 1826 los griegos reciben ayuda de Gran Bretaña, Francia y Rusia, mientras que los otomanos cuentan con su vasallo Egipto. La guerra lleva a la formación de la Grecia moderna. El artículo de Wikipedia sobre la decadencia del imperio señala el nacionalismo, inspirado en parte por la Revolución francesa, como una fuerza detrás de levantamientos como el griego y el serbio en el siglo XIX.",
+    "fr": "En 1821, des révolutionnaires grecs se soulèvent contre la domination ottomane dans une guerre d’indépendance qui dure jusqu’en 1829. À partir de 1826, les Grecs sont aidés par la Grande-Bretagne, la France et la Russie, tandis que les Ottomans le sont par leur vassal égyptien. La guerre mène à la formation de la Grèce moderne. L’article de Wikipédia sur le déclin de l’empire cite le nationalisme, inspiré en partie par la Révolution française, comme une force à l’origine de soulèvements comme le soulèvement grec et le soulèvement serbe au XIXe siècle."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-greek-war-of-independence",
+    "wp-decline-of-the-ottoman-empire"
+   ]
+  },
+  {
+   "id": "gallipoli",
+   "at": 1915,
+   "camera": {
+    "lat": 40.2,
+    "lon": 26.3,
+    "zoom": 1.7
+   },
+   "chapter": {
+    "sv": "Världskriget",
+    "en": "The World War",
+    "de": "Der Weltkrieg",
+    "es": "La guerra mundial",
+    "fr": "La guerre mondiale"
+   },
+   "title": {
+    "sv": "Gallipoli, 1915",
+    "en": "Gallipoli, 1915",
+    "de": "Gallipoli, 1915",
+    "es": "Galípoli, 1915",
+    "fr": "Gallipoli, 1915"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "I november 1914 går riket in i första världskriget på centralmakternas sida. De allierade försöker ta kontroll över sunden till Konstantinopel. Flottan misslyckas i mars 1915, och trupperna som landstiger på halvön i april dras tillbaka i januari 1916 efter cirka 250 000 döda, sårade och tillfångatagna på vardera sidan. Landstigningsdagen 25 april är i dag Anzac Day i Australien och Nya Zeeland.",
+    "en": "In November 1914 the empire enters the First World War on the side of the Central Powers. The Allies try to take control of the straits to Constantinople. The fleet fails in March 1915, and the troops who land on the peninsula in April are withdrawn in January 1916 after about 250,000 killed, wounded and captured on each side. The day of the landing, 25 April, is today Anzac Day in Australia and New Zealand.",
+    "de": "Im November 1914 tritt das Reich auf der Seite der Mittelmächte in den Ersten Weltkrieg ein. Die Alliierten versuchen, die Kontrolle über die Meerengen nach Konstantinopel zu gewinnen. Die Flotte scheitert im März 1915, und die Truppen, die im April auf der Halbinsel landen, werden im Januar 1916 abgezogen, nach etwa 250.000 Toten, Verwundeten und Gefangenen auf jeder Seite. Der Tag der Landung, der 25. April, ist heute der Anzac Day in Australien und Neuseeland.",
+    "es": "En noviembre de 1914 el imperio entra en la Primera Guerra Mundial del lado de las Potencias Centrales. Los Aliados intentan controlar los estrechos que llevan a Constantinopla. La flota fracasa en marzo de 1915 y las tropas que desembarcan en la península en abril se retiran en enero de 1916, tras unos 250 000 muertos, heridos y prisioneros en cada bando. El día del desembarco, el 25 de abril, es hoy el Día de Anzac en Australia y Nueva Zelanda.",
+    "fr": "En novembre 1914, l’empire entre dans la Première Guerre mondiale aux côtés des Puissances centrales. Les Alliés tentent de prendre le contrôle des détroits menant à Constantinople. La flotte échoue en mars 1915, et les troupes qui débarquent sur la péninsule en avril sont retirées en janvier 1916, après environ 250 000 morts, blessés et prisonniers de chaque côté. Le jour du débarquement, le 25 avril, est aujourd’hui l’Anzac Day en Australie et en Nouvelle-Zélande."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "gallipolifalttaget",
+   "sources": [
+    "wp-gallipoli",
+    "wp-abolition-ottoman-sultanate"
+   ]
+  },
+  {
+   "id": "armenier",
+   "at": 1915,
+   "camera": {
+    "lat": 39.5,
+    "lon": 38.0,
+    "zoom": 1.1
+   },
+   "chapter": {
+    "sv": "Världskriget",
+    "en": "The World War",
+    "de": "Der Weltkrieg",
+    "es": "La guerra mundial",
+    "fr": "La guerre mondiale"
+   },
+   "title": {
+    "sv": "Armenierna, 1915",
+    "en": "The Armenians, 1915",
+    "de": "Die Armenier, 1915",
+    "es": "Los armenios, 1915",
+    "fr": "Les Arméniens, 1915"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Under första världskriget förstördes det armeniska folket och dess identitet i Osmanska riket systematiskt. På order av Talat pasha skickades 1915 och 1916 uppskattningsvis 800 000–1,2 miljoner armenier på dödsmarscher från Anatolien till Syriska öknen. Uppskattningarna av antalet döda går från 600 000 till 1,5 miljoner. Nästan alla historiker utanför Turkiet räknar det som ett folkmord, och 36 länder har erkänt det (2026). Turkiets regering hävdar att deportationerna var en legitim åtgärd som inte kan kallas folkmord.",
+    "en": "During the First World War the Armenian people and their identity in the Ottoman Empire were systematically destroyed. On the orders of Talaat Pasha, an estimated 800,000–1.2 million Armenians were sent on death marches from Anatolia to the Syrian desert in 1915 and 1916. Estimates of the number of dead range from 600,000 to 1.5 million. Almost all historians outside Turkey regard it as a genocide, and 36 countries have recognised it (2026). The Turkish government maintains that the deportations were a legitimate measure that cannot be called genocide.",
+    "de": "Während des Ersten Weltkriegs wurden das armenische Volk und seine Identität im Osmanischen Reich systematisch zerstört. Auf Befehl Talaat Paschas wurden 1915 und 1916 schätzungsweise 800.000 bis 1,2 Millionen Armenier auf Todesmärsche aus Anatolien in die Syrische Wüste geschickt. Die Schätzungen der Zahl der Toten reichen von 600.000 bis 1,5 Millionen. Fast alle Historiker außerhalb der Türkei werten es als Völkermord, und 36 Staaten haben es anerkannt (2026). Die türkische Regierung vertritt, die Deportationen seien eine legitime Maßnahme gewesen, die nicht als Völkermord bezeichnet werden könne.",
+    "es": "Durante la Primera Guerra Mundial, el pueblo armenio y su identidad fueron destruidos sistemáticamente en el Imperio otomano. Por orden de Talat Pachá, en 1915 y 1916 se envió a entre unos 800 000 y 1,2 millones de armenios en marchas de la muerte desde Anatolia hasta el desierto sirio. Las estimaciones del número de muertos van de 600 000 a 1,5 millones. Casi todos los historiadores fuera de Turquía lo consideran un genocidio, y 36 países lo han reconocido (2026). El Gobierno turco sostiene que las deportaciones fueron una medida legítima que no puede calificarse de genocidio.",
+    "fr": "Pendant la Première Guerre mondiale, le peuple arménien et son identité furent systématiquement détruits dans l’Empire ottoman. Sur ordre de Talaat Pacha, environ 800 000 à 1,2 million d’Arméniens furent envoyés en 1915 et 1916 dans des marches de la mort de l’Anatolie au désert de Syrie. Les estimations du nombre de morts vont de 600 000 à 1,5 million. Presque tous les historiens hors de Turquie le considèrent comme un génocide, et 36 pays l’ont reconnu (2026). Le gouvernement turc soutient que les déportations furent une mesure légitime qui ne peut être qualifiée de génocide."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "armeniska-folkmordet",
+   "sources": [
+    "wp-armenian-genocide"
+   ]
+  },
+  {
+   "id": "mudros",
+   "at": 1918,
+   "camera": {
+    "lat": 39.9,
+    "lon": 25.2,
+    "zoom": 1.7
+   },
+   "chapter": {
+    "sv": "Nederlaget",
+    "en": "The defeat",
+    "de": "Die Niederlage",
+    "es": "La derrota",
+    "fr": "La défaite"
+   },
+   "title": {
+    "sv": "Vapenstilleståndet i Mudros, 1918",
+    "en": "The Armistice of Mudros, 1918",
+    "de": "Der Waffenstillstand von Moudros, 1918",
+    "es": "El armisticio de Mudros, 1918",
+    "fr": "L’armistice de Moudros, 1918"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 30 oktober 1918 undertecknar den osmanske marinministern Rauf Orbay och den brittiske amiralen Somerset Gough-Calthorpe vapenstilleståndet i Mudros, ombord på HMS Agamemnon i hamnen på den grekiska ön Lemnos. Osmanerna lämnar ifrån sig sina garnisoner utanför Anatolien, ger de allierade rätt att ockupera forten vid Dardanellerna och Bosporen och demobiliserar armén. Efteråt ockuperas Istanbul (13 november 1918) av brittiska, franska och italienska styrkor, och riket delas upp.",
+    "en": "On 30 October 1918 the Ottoman Minister of Marine Affairs Rauf Orbay and the British admiral Somerset Gough-Calthorpe sign the Armistice of Mudros on board HMS Agamemnon in the harbour of the Greek island of Lemnos. The Ottomans surrender their garrisons outside Anatolia, give the Allies the right to occupy the forts at the Dardanelles and the Bosporus, and demobilise the army. Afterwards Istanbul is occupied (13 November 1918) by British, French and Italian forces, and the empire is partitioned.",
+    "de": "Am 30. Oktober 1918 unterzeichnen der osmanische Marineminister Rauf Orbay und der britische Admiral Somerset Gough-Calthorpe den Waffenstillstand von Moudros an Bord der HMS Agamemnon im Hafen der griechischen Insel Lemnos. Die Osmanen übergeben ihre Garnisonen außerhalb Anatoliens, gestehen den Alliierten das Recht zu, die Forts an den Dardanellen und am Bosporus zu besetzen, und demobilisieren die Armee. Danach wird Istanbul (13. November 1918) von britischen, französischen und italienischen Truppen besetzt, und das Reich wird aufgeteilt.",
+    "es": "El 30 de octubre de 1918, el ministro de Marina otomano Rauf Orbay y el almirante británico Somerset Gough-Calthorpe firman el armisticio de Mudros a bordo del HMS Agamemnon, en el puerto de la isla griega de Lemnos. Los otomanos entregan sus guarniciones fuera de Anatolia, conceden a los aliados el derecho a ocupar los fuertes de los Dardanelos y el Bósforo y desmovilizan el ejército. Después, Estambul es ocupada (13 de noviembre de 1918) por fuerzas británicas, francesas e italianas, y el imperio es repartido.",
+    "fr": "Le 30 octobre 1918, le ministre ottoman de la Marine Rauf Orbay et l’amiral britannique Somerset Gough-Calthorpe signent l’armistice de Moudros à bord du HMS Agamemnon, dans le port de l’île grecque de Lemnos. Les Ottomans remettent leurs garnisons situées hors d’Anatolie, accordent aux Alliés le droit d’occuper les forts des Dardanelles et du Bosphore et démobilisent l’armée. Ensuite, Istanbul est occupée (le 13 novembre 1918) par des forces britanniques, françaises et italiennes, et l’empire est démembré."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-armistice-of-mudros",
+    "wp-abolition-ottoman-sultanate"
+   ]
+  },
+  {
+   "id": "sevres",
+   "at": 1920,
+   "camera": {
+    "lat": 48.8,
+    "lon": 2.2,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Nederlaget",
+    "en": "The defeat",
+    "de": "Die Niederlage",
+    "es": "La derrota",
+    "fr": "La défaite"
+   },
+   "title": {
+    "sv": "Fördraget i Sèvres, 1920",
+    "en": "The Treaty of Sèvres, 1920",
+    "de": "Der Vertrag von Sèvres, 1920",
+    "es": "El Tratado de Sèvres, 1920",
+    "fr": "Le traité de Sèvres, 1920"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 10 augusti 1920 undertecknas fördraget i Sèvres mellan några av de allierade och Osmanska riket. Det skulle ha krävt att stora delar av riket lämnades till Frankrike, Storbritannien, Grekland och Italien och att stora ockupationszoner skapades. Fördraget ratificerades aldrig. Det väckte fientlighet och turkisk nationalism, och Stora nationalförsamlingen under Mustafa Kemal pascha fråntog undertecknarna deras medborgarskap. Enligt artikeln utlöste det det turkiska frihetskriget.",
+    "en": "On 10 August 1920 the Treaty of Sèvres is signed between some of the Allies and the Ottoman Empire. It would have required large parts of the empire to be ceded to France, the United Kingdom, Greece and Italy, and large occupation zones to be created. The treaty was never ratified. It stirred hostility and Turkish nationalism, and the Grand National Assembly under Mustafa Kemal Pasha stripped the signatories of their citizenship. According to the article, that ignited the Turkish War of Independence.",
+    "de": "Am 10. August 1920 wird der Vertrag von Sèvres zwischen einigen Alliierten und dem Osmanischen Reich unterzeichnet. Er hätte verlangt, große Teile des Reichs an Frankreich, das Vereinigte Königreich, Griechenland und Italien abzutreten und große Besatzungszonen einzurichten. Der Vertrag wurde nie ratifiziert. Er weckte Feindseligkeit und türkischen Nationalismus, und die Große Nationalversammlung unter Mustafa Kemal Pascha erkannte den Unterzeichnern die Staatsbürgerschaft ab. Laut Artikel löste das den türkischen Unabhängigkeitskrieg aus.",
+    "es": "El 10 de agosto de 1920 se firma el Tratado de Sèvres entre algunos de los aliados y el Imperio otomano. Habría exigido ceder grandes partes del imperio a Francia, el Reino Unido, Grecia e Italia y crear grandes zonas de ocupación. El tratado nunca fue ratificado. Suscitó hostilidad y nacionalismo turco, y la Gran Asamblea Nacional, dirigida por Mustafa Kemal Pasha, retiró la ciudadanía a los firmantes. Según el artículo, eso desencadenó la guerra de independencia turca.",
+    "fr": "Le 10 août 1920, le traité de Sèvres est signé entre certains des Alliés et l’Empire ottoman. Il aurait exigé la cession de vastes parties de l’empire à la France, au Royaume-Uni, à la Grèce et à l’Italie, et la création de vastes zones d’occupation. Le traité n’a jamais été ratifié. Il a suscité l’hostilité et le nationalisme turc, et la Grande Assemblée nationale, dirigée par Mustafa Kemal Pacha, a déchu les signataires de leur citoyenneté. Selon l’article, cela a déclenché la guerre d’indépendance turque."
+   },
+   "question": {
+    "sv": "Föll riket 1920, när fördraget skrevs under, trots att det aldrig trädde i kraft? Vad talar för och emot?",
+    "en": "Did the empire fall in 1920, when the treaty was signed, even though it never came into force? What speaks for and against?",
+    "de": "Fiel das Reich 1920, als der Vertrag unterzeichnet wurde, obwohl er nie in Kraft trat? Was spricht dafür und dagegen?",
+    "es": "¿Cayó el imperio en 1920, cuando se firmó el tratado, aunque nunca entró en vigor? ¿Qué argumentos hay a favor y en contra?",
+    "fr": "L’empire est-il tombé en 1920, quand le traité a été signé, même s’il n’est jamais entré en vigueur ? Qu’est-ce qui plaide pour et contre ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-treaty-of-sevres"
+   ]
+  },
+  {
+   "id": "sultanatet",
+   "at": 1922,
+   "camera": {
+    "lat": 41.0,
+    "lon": 29.0,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Slutet",
+    "en": "The end",
+    "de": "Das Ende",
+    "es": "El final",
+    "fr": "La fin"
+   },
+   "title": {
+    "sv": "Sultanatet avskaffas, 1922",
+    "en": "The sultanate is abolished, 1922",
+    "de": "Das Sultanat wird abgeschafft, 1922",
+    "es": "Se abole el sultanato, 1922",
+    "fr": "Le sultanat est aboli, 1922"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 1 november 1922 avskaffar Turkiets stora nationalförsamling monarkin. Enligt artikeln avslutade det Osmanska riket, som hade bestått sedan omkring 1299. Den siste sultanen, Mehmed VI, lämnar Konstantinopel den 17 november 1922 ombord på HMS Malaya.",
+    "en": "On 1 November 1922 the Grand National Assembly of Turkey abolishes the monarchy. According to the article, that ended the Ottoman Empire, which had lasted since about 1299. The last sultan, Mehmed VI, leaves Constantinople on 17 November 1922 aboard HMS Malaya.",
+    "de": "Am 1. November 1922 schafft die Große Nationalversammlung der Türkei die Monarchie ab. Laut Artikel beendete das das Osmanische Reich, das seit etwa 1299 bestanden hatte. Der letzte Sultan, Mehmed VI., verlässt Konstantinopel am 17. November 1922 an Bord der HMS Malaya.",
+    "es": "El 1 de noviembre de 1922 la Gran Asamblea Nacional de Turquía abole la monarquía. Según el artículo, eso puso fin al Imperio otomano, que había durado desde alrededor de 1299. El último sultán, Mehmed VI, abandona Constantinopla el 17 de noviembre de 1922 a bordo del HMS Malaya.",
+    "fr": "Le 1er novembre 1922, la Grande Assemblée nationale de Turquie abolit la monarchie. Selon l’article, cela met fin à l’Empire ottoman, qui durait depuis environ 1299. Le dernier sultan, Mehmed VI, quitte Constantinople le 17 novembre 1922 à bord du HMS Malaya."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abolition-ottoman-sultanate"
+   ]
+  },
+  {
+   "id": "lausanne",
+   "at": 1923,
+   "camera": {
+    "lat": 46.5,
+    "lon": 6.6,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Slutet",
+    "en": "The end",
+    "de": "Das Ende",
+    "es": "El final",
+    "fr": "La fin"
+   },
+   "title": {
+    "sv": "Freden i Lausanne, 1923",
+    "en": "The Treaty of Lausanne, 1923",
+    "de": "Der Friede von Lausanne, 1923",
+    "es": "El Tratado de Lausana, 1923",
+    "fr": "Le traité de Lausanne, 1923"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 24 juli 1923 undertecknas freden i Lausanne. Den ersätter det aldrig ratificerade fördraget i Sèvres, ger Republiken Turkiet självständighet och avskaffar kapitulationerna (artikel 28). Republiken utropas den 29 oktober 1923. Fördraget innehåller också en amnesti för brott begångna 1914–1922, bland dem det armeniska folkmordet.",
+    "en": "On 24 July 1923 the Treaty of Lausanne is signed. It replaces the never-ratified Treaty of Sèvres, provides for the independence of the Republic of Turkey and abolishes the capitulations (article 28). The republic is proclaimed on 29 October 1923. The treaty also contains an amnesty for crimes committed in 1914–1922, among them the Armenian genocide.",
+    "de": "Am 24. Juli 1923 wird der Friede von Lausanne unterzeichnet. Er ersetzt den nie ratifizierten Vertrag von Sèvres, sieht die Unabhängigkeit der Republik Türkei vor und schafft die Kapitulationen ab (Artikel 28). Die Republik wird am 29. Oktober 1923 ausgerufen. Der Vertrag enthält außerdem eine Amnestie für Verbrechen aus den Jahren 1914–1922, darunter den Völkermord an den Armeniern.",
+    "es": "El 24 de julio de 1923 se firma el Tratado de Lausana. Sustituye al nunca ratificado Tratado de Sèvres, prevé la independencia de la República de Turquía y abole las capitulaciones (artículo 28). La república se proclama el 29 de octubre de 1923. El tratado contiene además una amnistía por los crímenes cometidos en 1914–1922, entre ellos el genocidio armenio.",
+    "fr": "Le 24 juillet 1923, le traité de Lausanne est signé. Il remplace le traité de Sèvres, jamais ratifié, prévoit l’indépendance de la République de Turquie et abolit les capitulations (article 28). La république est proclamée le 29 octobre 1923. Le traité contient aussi une amnistie pour les crimes commis en 1914–1922, dont le génocide arménien."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-treaty-of-lausanne",
+    "wp-abolition-ottoman-sultanate"
+   ]
+  },
+  {
+   "id": "kalifatet",
+   "at": 1924,
+   "camera": {
+    "lat": 39.9,
+    "lon": 32.85,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Slutet",
+    "en": "The end",
+    "de": "Das Ende",
+    "es": "El final",
+    "fr": "La fin"
+   },
+   "title": {
+    "sv": "Kalifatet avskaffas, 1924",
+    "en": "The caliphate is abolished, 1924",
+    "de": "Das Kalifat wird abgeschafft, 1924",
+    "es": "Se abole el califato, 1924",
+    "fr": "Le califat est aboli, 1924"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 3 mars 1924 avskaffar Turkiets stora nationalförsamling kalifatet, den muslimska världens sista allmänt erkända kalifat. Abdülmecid II avsätts som siste osmanske kalif. Förslaget antas med 157 av de 158 närvarande ledamöternas röster. Samma kväll förs Abdülmecid med familj till gränsen med tåg, och dynastins medlemmar utvisas ur landet.",
+    "en": "On 3 March 1924 the Grand National Assembly of Turkey abolishes the caliphate, the Muslim world’s last widely recognised caliphate. Abdulmejid II is deposed as the last Ottoman caliph. The bill passes with the votes of 157 of the 158 members present. The same evening Abdulmejid and his family are put on a train to the border, and the members of the dynasty are expelled from the country.",
+    "de": "Am 3. März 1924 schafft die Große Nationalversammlung der Türkei das Kalifat ab, das letzte allgemein anerkannte Kalifat der muslimischen Welt. Abdülmecid II. wird als letzter osmanischer Kalif abgesetzt. Der Antrag wird mit 157 der 158 anwesenden Stimmen angenommen. Noch am selben Abend wird Abdülmecid mit seiner Familie per Zug an die Grenze gebracht, und die Mitglieder der Dynastie werden des Landes verwiesen.",
+    "es": "El 3 de marzo de 1924 la Gran Asamblea Nacional de Turquía abole el califato, el último califato ampliamente reconocido del mundo musulmán. Abdülmecid II es depuesto como último califa otomano. El proyecto se aprueba con 157 de los 158 votos de los miembros presentes. Esa misma noche Abdülmecid y su familia son llevados en tren a la frontera, y los miembros de la dinastía son expulsados del país.",
+    "fr": "Le 3 mars 1924, la Grande Assemblée nationale de Turquie abolit le califat, dernier califat largement reconnu du monde musulman. Abdülmecid II est déposé en tant que dernier calife ottoman. Le projet est adopté par 157 voix sur les 158 députés présents. Le soir même, Abdülmecid et sa famille sont emmenés en train jusqu’à la frontière, et les membres de la dynastie sont expulsés du pays."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abolition-of-the-caliphate"
+   ]
+  },
+  {
+   "id": "nar-foll-det",
+   "at": 1924,
+   "camera": {
+    "lat": 40.0,
+    "lon": 32.0,
+    "zoom": 1.1
+   },
+   "chapter": {
+    "sv": "När föll det?",
+    "en": "When did it fall?",
+    "de": "Wann fiel es?",
+    "es": "¿Cuándo cayó?",
+    "fr": "Quand est-il tombé ?"
+   },
+   "title": {
+    "sv": "Inget enda datum",
+    "en": "No single date",
+    "de": "Kein einzelnes Datum",
+    "es": "Ninguna fecha única",
+    "fr": "Pas de date unique"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Källorna ger olika svar. Artikeln om sultanatets avskaffande säger att nationalförsamlingen avslutade Osmanska riket genom att avskaffa monarkin den 1 november 1922. Artikeln om nedgångstesen anger att riket upplöstes 1923, året för freden i Lausanne och republikens utropande. Kalifatet, den sista resten av den gamla monarkin, avskaffades enligt artikeln om sultanatet i mars 1924. Källorna är alltså inte oense om vad som hände, men om vilken händelse som räknas som slutet.",
+    "en": "The sources give different answers. The article on the abolition of the sultanate says that the National Assembly ended the Ottoman Empire by abolishing the monarchy on 1 November 1922. The article on the decline thesis says the empire was dissolved in 1923, the year of the Treaty of Lausanne and the proclamation of the republic. The caliphate, the last remnant of the old monarchy, was abolished in March 1924, according to the article on the sultanate. So the sources do not disagree about what happened, but about which event counts as the end.",
+    "de": "Die Quellen geben unterschiedliche Antworten. Der Artikel über die Abschaffung des Sultanats sagt, die Nationalversammlung habe das Osmanische Reich beendet, indem sie am 1. November 1922 die Monarchie abschaffte. Der Artikel über die Niedergangsthese nennt 1923 als Jahr der Auflösung, das Jahr des Friedens von Lausanne und der Ausrufung der Republik. Das Kalifat, der letzte Rest der alten Monarchie, wurde laut dem Artikel über das Sultanat im März 1924 abgeschafft. Die Quellen widersprechen sich also nicht darin, was geschah, sondern darin, welches Ereignis als Ende gilt.",
+    "es": "Las fuentes dan respuestas distintas. El artículo sobre la abolición del sultanato dice que la Asamblea Nacional puso fin al Imperio otomano al abolir la monarquía el 1 de noviembre de 1922. El artículo sobre la tesis de la decadencia indica que el imperio se disolvió en 1923, el año del Tratado de Lausana y de la proclamación de la república. El califato, el último resto de la antigua monarquía, fue abolido en marzo de 1924, según el artículo sobre el sultanato. Así, las fuentes no discrepan sobre lo que ocurrió, sino sobre qué hecho cuenta como el final.",
+    "fr": "Les sources donnent des réponses différentes. L’article sur l’abolition du sultanat dit que l’Assemblée nationale a mis fin à l’Empire ottoman en abolissant la monarchie le 1er novembre 1922. L’article sur la thèse du déclin indique que l’empire a été dissous en 1923, année du traité de Lausanne et de la proclamation de la république. Le califat, dernier reste de l’ancienne monarchie, a été aboli en mars 1924 selon l’article sur le sultanat. Les sources ne divergent donc pas sur ce qui s’est passé, mais sur l’événement qui compte comme la fin."
+   },
+   "question": {
+    "sv": "Vilket datum är rimligast som rikets slut, och vad avgör valet: sultanen, regeringen, fredsfördraget eller kalifen?",
+    "en": "Which date is the most reasonable end of the empire, and what decides the choice: the sultan, the government, the peace treaty or the caliph?",
+    "de": "Welches Datum ist als Ende des Reichs am sinnvollsten, und was entscheidet die Wahl: der Sultan, die Regierung, der Friedensvertrag oder der Kalif?",
+    "es": "¿Qué fecha es la más razonable como final del imperio y qué decide la elección: el sultán, el gobierno, el tratado de paz o el califa?",
+    "fr": "Quelle date est la plus raisonnable comme fin de l’empire, et qu’est-ce qui décide du choix : le sultan, le gouvernement, le traité de paix ou le calife ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abolition-ottoman-sultanate",
+    "wp-ottoman-decline-thesis"
+   ]
+  }
+ ]
+}

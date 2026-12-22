@@ -1,0 +1,124 @@
+{
+ "anmarkning": "Underlag för ljudpiloten (#2628, beslut 2026-12-19). Allt här är öppnat på filsidan 2026-12-19; ingenting läses av appen. tools/ljud_in.py läser in klippen efter en hämtning hemifrån. Klipp som valts bort står i `ejvalda` med skäl.",
+ "klipp": [
+  {
+   "handelse": "luxemburgska-blir-nationalsprak",
+   "nr": 1,
+   "ref": "File:Lb-lëtzebuergesch.ogg",
+   "kalla": {
+    "id": "commons-lb-letzebuergesch-ogg",
+    "title": "Lb-lëtzebuergesch.ogg, uttal av ordet lëtzebuergesch, kvinnlig röst, ur Lëtzebuerger Online Dictionnaire (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Lb-l%C3%ABtzebuergesch.ogg",
+    "license": "CC0 1.0",
+    "checked": "2026-12-19"
+   },
+   "audio": {
+    "speaker": "Lëtzebuerger Online Dictionnaire (LOD), kvinnlig röst (talaren är inte namngiven på filsidan)",
+    "lang": "lb",
+    "text": "lëtzebuergesch",
+    "translation": {
+     "sv": "luxemburgska",
+     "en": "Luxembourgish",
+     "de": "Luxemburgisch",
+     "es": "luxemburgués",
+     "fr": "luxembourgeois"
+    },
+    "reconstructed": false
+   }
+  },
+  {
+   "handelse": "retoromanska-blir-nationalsprak",
+   "nr": 1,
+   "ref": "File:Roh-Sursilvan-Romontsch.ogg",
+   "kalla": {
+    "id": "commons-roh-sursilvan-romontsch-ogg",
+    "title": "Roh-Sursilvan-Romontsch.ogg, uttal av Romontsch på sursilvan av en 25-årig kvinna från Brigels, uppladdad av Terfili (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Roh-Sursilvan-Romontsch.ogg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-19"
+   },
+   "audio": {
+    "speaker": "Terfili (inspelning); talare: en 25-årig kvinna från Brigels med sursilvan som modersmål",
+    "lang": "rm-sursilv",
+    "text": "Romontsch",
+    "translation": {
+     "sv": "romanska",
+     "en": "Romansh",
+     "de": "Romanisch",
+     "es": "romanche",
+     "fr": "romanche"
+    },
+    "reconstructed": false
+   }
+  },
+  {
+   "handelse": "luxemburgska-blir-nationalsprak",
+   "nr": 2,
+   "ref": "File:Hues de gutt geschlof....ogg",
+   "kalla": {
+    "id": "commons-lb-hues-de-gutt-geschlof-ogg",
+    "title": "Hues de gutt geschlof....ogg, uttal av meningen Hues de gutt geschlof?, uppladdad av MoreCapablePir (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Hues_de_gutt_geschlof....ogg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-20"
+   },
+   "extra_kallor": [
+    {
+     "id": "wikiversity-luxembourgish-language",
+     "title": "Luxembourgish language – Wikiversity (översättningen av meningen)",
+     "url": "https://en.wikiversity.org/wiki/Luxembourgish_language",
+     "license": "CC BY-SA 4.0",
+     "checked": "2026-12-20"
+    }
+   ],
+   "anmarkning": "Filsidan (öppnad 2026-12-20): egen inspelning av MoreCapablePir 2017-01-05, CC BY-SA 4.0, 2,9 s, ingen talare namngiven; filsidan ger ingen översättning. Betydelsen 'Did you sleep well?' står i raden för 'Everyday life' på Wikiversity-sidan (öppnad 2026-12-20); sidan visas med den källan i händelsens sources när klippet läses in. Anonym uppläsare är ok (beslut 2026-12-20).",
+   "audio": {
+    "speaker": "MoreCapablePir (inspelning, egen insats); talarens modersmål anges inte på filsidan",
+    "lang": "lb",
+    "text": "Hues de gutt geschlof?",
+    "translation": {
+     "sv": "Har du sovit gott?",
+     "en": "Did you sleep well?",
+     "de": "Hast du gut geschlafen?",
+     "es": "¿Has dormido bien?",
+     "fr": "Tu as bien dormi ?"
+    },
+    "reconstructed": false
+   }
+  }
+ ],
+ "ejvalda": [
+  {
+   "ref": "File:Silbo.ogg",
+   "skal": "CC BY-SA 3.0 (och GFDL), men talaren är okänd (författare 'Unknown') och klippet är 57 sekunder: faller på respekten för talarna (beslut punkt 5) och längdgränsen."
+  },
+  {
+   "ref": "File:Faederureaudio2.ogg",
+   "skal": "Fäderrunsbönen på fornengelska, CC BY-SA 4.0, egen inspelning av uppladdaren Gottistgut; filsidan anger inget stöd för uttalet. Ett rekonstruerat klipp kräver en öppnad källa för rekonstruktionen (beslut punkt 1), så det kan inte märkas 'enligt …'."
+  },
+  {
+   "ref": "File:Grc-χώρα, κόρη, ἀγορά.ogg",
+   "skal": "CC BY-SA 4.0, 'Reconstructed Attic Greek pronunciation' av Erutuon, men filsidan namnger ingen rekonstruktion eller källa: kan inte märkas 'enligt …'."
+  },
+  {
+   "ref": "File:Qu-pata phata p'ata.ogg",
+   "skal": "CC BY-SA 3.0/GFDL, men talaren (Peter Isotalo) är inte modersmålstalare (beslut punkt 5)."
+  },
+  {
+   "ref": "File:Pronunciation of Latin (Text).ogg",
+   "skal": "CC BY-SA 3.0/GFDL, 88 sekunder, tysk talare som överdriver betoningen; filsidan anger ingen uttalstradition."
+  },
+  {
+   "ref": "File:Ave Maria in Latin language.ogg",
+   "skal": "Public domain, men kyrkolatin av en italiensk talare: en levande tradition, inte ett uttal från tiden, och ingen händelse i datan hör till den."
+  },
+  {
+   "ref": "File:Sanskrit Chanting Guru Stotram.ogg",
+   "skal": "CC0 men 4 min 55 s och en religiös recitation utan koppling till någon händelse i datan."
+  },
+  {
+   "ref": "File:Rm-rumgr-La vulp.oga",
+   "skal": "CC BY-SA 3.0, men 23 sekunder och talaren är inte namngiven eller beskriven."
+  }
+ ]
+}
