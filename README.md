@@ -276,6 +276,7 @@ tools/delningsbild.mjs tar delningsbilden img/delningsbild.png ur appen med Play
 tools/tackning.py     skriver täckningsrapporten med luckor per period, världsdel och kategori i docs/granskningar/ (#563); --per-invanare skriver docs/tackning-per-invanare.md (händelser per invånare och land, #4309)
 tools/befolkning-wdi.json  Världsbankens befolkning per land (CC BY 4.0), underlag för tackning.py --per-invanare; läses inte av appen (#4309)
 tools/tackningsrapport.py  skriver docs/tackningsrapport.md med täckningen per världsdel, århundrade och kategori
+tools/major_balans.py     räknar andelen major och top per världsdel och andelen krig bland dem (#4310); läses inte av appen
 tools/religioner.py   bygger religionslagret (data/religions.json) ur Cliopatria och faktarutornas texter, med arv av religion
 tools/religioner_riken.py  bygger rikenas gränser för religionslagrets klickruta ur Cliopatria
 tools/matning_hopp.mjs mäter hur länge sidan inte svarar vid ett långt hopp i tiden (Playwright, #692)
