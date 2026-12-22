@@ -162,3 +162,15 @@ Filerna hämtas av arbetsflödet "Hämta allt kvar" (kön `data/utkast/hamta-kva
 - **16, Taʾrīkh al-fattāsh:** filsidans mall säger felaktigt "object type = necklace"; beskrivningen och kategorierna säger handskrift. Krönikan är ingen religiös text. Fotot används under CC BY 4.0, och Marie-Lan Nguyen krediteras.
 - **3, Debre Damo:** foto av klosterkyrkan utifrån, inte av föremål inne i kyrkan.
 - **1, 7 och 15:** kyrkan i Cidade Velha är från 1495, och de andra två bilderna är från 1878 och före 1928, så panoramafriheten spelar ingen roll.
+
+### Inläsning av omgång 2 (2026-12-22)
+
+Filerna från grenen `inkommande/issue-4323-2` lästes in med `python3 tools/bild_hamta.py --lista data/utkast/bildbatch/4323-2-lista.txt --lokal-mapp inkommande/issue-4323-2`. Commons API svarade, och licensen lästes om för varje fil. Alla 16 huvudval godtogs, och ingen reserv behövdes. Varje färdig bild jämfördes med motivet i tabellen ovan.
+
+- **Små filer:** Nyossjön (640 × 428 px) och Mutsamudu (668 × 428 px) förstoras till 800 × 600. Flaggan `smal` varnar men avvisar inte (docs/bilder-riktiga.md). Huvudvalen behölls, eftersom en reserv bara används när ett huvudval faller. Storleken står i källposternas `note`.
+- **Kartan över Ugandabanan:** upphovet är okänt, och filsidan anger ingen källa. Kartan godtogs ändå, eftersom ett anonymt verk från 1909 är fritt både i EU (70 år efter publiceringen) och i USA (publicerat före 1931). Krediten är "Okänd upphovsperson", och bedömningen står i källans `note` så att historikern kan pröva den före release.
+- **Hesy-Re:** WebP-filen lästes som vanligt. Krediten är "Annie A. Quibell (1913)".
+- **Taʾrīkh al-fattāsh:** bilden används under fotots licens CC BY 4.0, och Marie-Lan Nguyen krediteras. Verktyget föreslog handskriftens public domain, men det gäller bara handskriften och inte fotot.
+- **Magersfontein:** `{{PD-US}}` flaggas av verktyget. Kurz & Allison var ett litografiföretag i Chicago, så trycket publicerades i USA. Det står i källans `note`.
+
+**Räkning efter (samma `region()`, utan `draft`):** riktig bild 226 före och 242 efter, av 589 afrikanska händelser, alltså 38,4 % → 41,1 %. Målet 40 % är nått.
