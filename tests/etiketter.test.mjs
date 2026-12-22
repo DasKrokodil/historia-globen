@@ -90,3 +90,11 @@ test('Första världskriget får etikett även när klungor ligger ovanför, und
   assert.ok(!blocked.some(hit), 'etiketten ligger inte över knappar eller rubrik');
   assert.ok(!markers.filter(m => m.id !== 'forsta-varldskriget').some(m => hit(m.box)), 'etiketten ligger inte över en grannmarkör');
 });
+
+test('en lokal händelse efter de 14 får etikett om det finns ledig plats, annars ingen; andra efter de 14 får ingen (#4436)', () => {
+  const at = (id, x, y, extra) => ({ e: { id, ...extra }, p: { x, y, facing: 1 } });
+  const first = Array.from({ length: 14 }, (_, i) => at(`h${i}`, 100 + (i % 7) * 150, i < 7 ? 100 : 200));
+  const rest = [at('vanlig', 100, 400), at('lokal', 400, 400, { reach: 'local' }), at('lokal-trang', 900, 400, { reach: 'local' })];
+  const ids = place([...first, ...rest], { W: 1200, H: 600, soft: cover(900, 400) }).map(o => o.e.id);
+  assert.deepEqual(ids, [...first.map(it => it.e.id), 'lokal']);
+});
