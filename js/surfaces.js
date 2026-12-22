@@ -23,6 +23,44 @@
 //             dialogen öppen. Den stänger inget annat, men stängs av varje dialog och meny som öppnas
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
+//   lasning   Visste du?-kortet (#4354): en läsruta som inte stänger något via CLOSES; antalet rutor som är öppna samtidigt styrs av RUTREGEL nedan.
+//             Den räknas i RUTREGEL men syns inte i list() och anyOpen() utan grupp: kortet stängs inte av Escape (uttalat undantag) och ska inte
+//             ta Escape från lägena (Platt vy, Fokus, regionvyn)
+//
+// Rutor som är öppna samtidigt (#4354, beslut 2026-12-21, fråga 1): rutorna delas i läsrutor (Samtidigt-panelen, platskortet, händelsekortet och
+// Visste du?), val (menyerna och årshoppet) och dialoger. Hur många som får vara öppna samtidigt beror på skärmen och står här, inte i varje
+// panel: `max` är högsta antalet rutor, `las` högsta antalet läsrutor av dem. Den som öppnas sist vinner: när en yta öppnas och reglerna annars
+// skulle brytas stänger registret de äldsta, Visste du? först (opened() anropar trim()). Skärmklassen kommer ur skarmklass() nedan.
+//   dator       1400 px och bredare: en läsruta till höger och Visste du? till vänster, eller en meny (2)
+//   datorTrang  1101-1399 px: som dator, men Visste du? fälls ihop till pillret när en annan läsruta öppnas, och tvärtom (en läsruta)
+//   ipad        761-1100 px, och pekskärm upp till 1194 px: en ruta åt gången (Visste du?-fliken stänger Samtidigt och tvärtom)
+//   mobil       högst 760 px: en ruta åt gången (Visste du? är handtaget)
+//   liggande    låg liggande yta (högst 480 px hög): som mobil
+// Undantag: Samtidigt-panelen som ligger kvar öppen under en faktaruta som öppnades ur den räknas inte (den är dold, #2781): trim() räknar bara
+// när en yta öppnas via opened(), och händelsekortet anropar inte opened(). Årshoppet och intervallformuläret räknas, rutorna på kartan inte.
+export const RUTREGEL = {
+  dator: { max: 2, las: 2 },
+  datorTrang: { max: 2, las: 1 },
+  ipad: { max: 1, las: 1 },
+  mobil: { max: 1, las: 1 },
+  liggande: { max: 1, las: 1 },
+};
+const LASGRUPPER = ['sidopanel', 'kort', 'lasning'];
+const RUTGRUPPER = [...LASGRUPPER, 'meny', 'dialog'];
+/** Popovers som räknas som val i RUTREGEL (årshoppet och intervallformuläret); rutorna på kartan (rike, religion, väg, klunga) räknas inte. */
+export const POPOVERS_I_REGELN = ['jump', 'range'];
+
+/**
+ * Skärmklassen för RUTREGEL ur matchMedia-svaren (rena värden, så att den går att prova utan webbläsare): `smal` högst 760 px, `liggande` låg
+ * liggande yta, `platta` surfplatta (761-1100 px eller pekskärm upp till 1194 px, samma som Visste du?-kortets surfplatteläge) och `trang`
+ * under 1400 px. Smal går före liggande, liggande före platta.
+ */
+export function skarmklass({ smal = false, liggande = false, platta = false, trang = false } = {}) {
+  if (smal) return 'mobil';
+  if (liggande) return 'liggande';
+  if (platta) return 'ipad';
+  return trang ? 'datorTrang' : 'dator';
+}
 // CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna, sidopanelen och korten (#3522),
 // en popover stänger de andra popoverna och menyerna (Lager och Hoppa till år är aldrig öppna samtidigt, #3518, också med tangentbord),
 // en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
@@ -36,10 +74,11 @@ export const CLOSES = {
   uppdrag: ['besked'],
   besked: [],
   bekraftelse: [],
+  lasning: [],
 };
 
 // Escape stänger den senast öppnade av de centrala ytorna, över alla grupper (#4336, S-01): rutan man just öppnade stängs först, också när den
-// ligger i en "lägre" grupp än en som öppnades tidigare (Hoppa till år öppnat efter Lämna förslag). Förut gick Escape grupp för grupp i
+// ligger i en "lägre" grupp än en som öppnades tidigare (Hoppa till år öppnat efter Skicka förslag). Förut gick Escape grupp för grupp i
 // ordningen nedan och stängde alltså dialogen före årshoppet oavsett vilken som öppnades sist. Två undantag från "senast öppnad":
 //   - en bekräftelse (#4244, Glöm mina inställningar) har alltid företräde: den är en fråga inne i en dialog som måste besvaras eller
 //     avbrytas, och Escape avbryter den först och lämnar dialogen öppen;
@@ -101,6 +140,7 @@ export function createSurfaces(closes = CLOSES) {
       if (!self) throw new Error(`Okänd yta: ${id}`);
       self.openedAt = ++counter;
       for (const [other, m] of members) if (other !== id && closes[self.group].includes(m.group) && m.isOpen?.() !== false) m.close(false, id);
+      this.trim(id);
       if (self.group === 'dialog') this.onDialogOpen?.(id);
       if (self.group === 'meny') this.onMenuOpen?.(id);
       this.onSurfaceOpen?.(id, self.group);
@@ -136,12 +176,45 @@ export function createSurfaces(closes = CLOSES) {
      * tar Escape före lägena utan att någon lista behöver ändras.
      */
     anyOpen(group = null) {
-      for (const m of members.values()) if ((group == null || m.group === group) && m.isOpen?.()) return true;
+      for (const m of members.values()) if ((group == null ? m.group !== 'lasning' : m.group === group) && m.isOpen?.()) return true;
       return false;
     },
     /** Ytorna som är anmälda (#3495): id, grupp och om de är öppna. För provet "stängregler" och felsökning. */
     list() {
-      return [...members].map(([id, m]) => ({ id, group: m.group, open: m.isOpen ? !!m.isOpen() : null, central: m.central }));
+      return [...members].filter(([, m]) => m.group !== 'lasning').map(([id, m]) => ({ id, group: m.group, open: m.isOpen ? !!m.isOpen() : null, central: m.central }));
+    },
+    /** Fylls i av main.js (#4354): ger skärmklassen för RUTREGEL (skarmklass()). Utan den, eller med null, gäller ingen gräns (proven av registret). */
+    screen: null,
+    /** Räknas ytan `id` i RUTREGEL? Läsrutor, menyer och dialoger, och av popoverna bara årshoppet och intervallformuläret (POPOVERS_I_REGELN). */
+    counts(id) {
+      const m = members.get(id);
+      return !!m && (RUTGRUPPER.includes(m.group) || (m.group === 'popover' && POPOVERS_I_REGELN.includes(id)));
+    },
+    /** Antalet öppna rutor som räknas i RUTREGEL, och av dem läsrutorna (#4354). Provet "öppna rutor" och felsökning. */
+    openCounts() {
+      let max = 0, las = 0;
+      for (const [id, m] of members) if (this.counts(id) && m.isOpen?.()) { max++; if (LASGRUPPER.includes(m.group)) las++; }
+      return { max, las };
+    },
+    /**
+     * Rutor som är öppna samtidigt (#4354): ytan `id` har just öppnats. Överskrider antalet rutor (max) eller läsrutor (las) i RUTREGEL för
+     * skärmen stängs de äldsta av de andra, Visste du? först: den som öppnas sist vinner. En yta stänger bara som med krysset (close(false, id));
+     * stängarna avgör själva om de ska stå kvar (ett platskort som en dialog öppnades inifrån). Med `passive` (ytan öppnades av sig själv, inte av
+     * besökaren: Visste du? när ett år får nya kort) vinner de som redan är öppna i stället: skulle något stängas stängs ytan själv.
+     */
+    trim(id, { passive = false } = {}) {
+      const rule = RUTREGEL[this.screen?.()];
+      const self = members.get(id);
+      if (!rule || !self || !this.counts(id)) return;
+      const las = m => LASGRUPPER.includes(m.group);
+      const others = [...members].filter(([other, m]) => other !== id && this.counts(other) && m.isOpen?.());
+      others.sort(([, a], [, b]) => (b.group === 'lasning') - (a.group === 'lasning') || a.openedAt - b.openedAt);
+      const left = others.slice(), drop = [];
+      const take = pick => { const i = left.findIndex(pick); if (i < 0) return false; drop.push(left.splice(i, 1)[0][1]); return true; };
+      if (las(self)) while (left.filter(([, m]) => las(m)).length + 1 > rule.las && take(([, m]) => las(m)));
+      while (left.length + 1 > rule.max && take(() => true));
+      if (passive && drop.length) self.close(false, id);
+      else for (const m of drop) m.close(false, id);
     },
     /** Knappen som öppnade ytan `id` (anmäld som opener), eller null. */
     openerOf(id) {

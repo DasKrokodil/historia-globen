@@ -132,7 +132,7 @@ export class SourcesDialog {
     Object.assign(this, { root, body, data, openBtn });
     this.versionPromise = null;
     this.onSettings = () => {};
-    this.onFeedback = () => {}; // Lämna förslag i raden om projektet (main.js öppnar formuläret)
+    this.onFeedback = () => {}; // Skicka förslag i raden om projektet (main.js öppnar formuläret)
     this.query = '';
     this.group = null;
     this.status = '';   // statusfiltret (#517): '' = alla, annars en nyckel i LEVELS

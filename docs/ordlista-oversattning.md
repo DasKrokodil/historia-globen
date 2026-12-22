@@ -88,6 +88,10 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Visste du? (kortet med fun facts, #1867; samma ord som knappen i kortet och teckenförklaringen) | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
 | Sök (menyn; hette Sök och följ före 2026-12-21, #4261) / följer (läget) | Search (de: *Suchen*) / following | Buscar / siguiendo | Chercher / vous suivez |
 | Fakta | Facts | Datos | Faits |
+| Skicka förslag (menyn, rutans rubrik och knappen i formuläret; hette Lämna förslag till 2026-12-21, #4355; "Lämna" betyder nu bara att ett läge tar slut) | Send a suggestion (knappen: Send suggestion; de: *Vorschlag senden*) | Enviar una sugerencia (knappen: Enviar sugerencia) | Envoyer une suggestion (knappen: Envoyer la suggestion) |
+| Stäng (alla × i rutor, kort och dialoger, #4355; inget "Stäng X": rutan har sitt eget namn) | Close (de: *Schließen*) | Cerrar | Fermer |
+| Nästa kort / Hoppa till {år} (Visste du?-kortet, #4355; Nästa ensamt är turens och Kom igångs steg) | Next card / Jump to {year} (de: *Nächste Karte* / *Zu {year} springen*) | Siguiente tarjeta / Ir a {year} | Carte suivante / Aller à {year} |
+| av (märket på Händelser-knappen när lagret är av, `panel.badgeOff` i `data/vyer.json`, #4345; kort, så att toppraden ryms i 1280 px) | off (de: *aus*) | no (inte *off*; *desactivado* och *apagado* bröt toppraden i 1280 px) | non (inte *off*; *désactivé*, *arrêt* och *éteint* bröt toppraden i 360-400 px) |
 | Spola tiden (växeln i fokusraden i ett tema, #3650; Spela hoppar annars mellan händelserna) | Fast-forward time | Avanzar el tiempo | Avance rapide du temps |
 | Om temat (knappen i fokusraden när ett tema följs, #3648; som Om platsen) | About the theme | Sobre el tema | À propos du thème |
 | Läs mer | Read more | Leer más | Lire la suite |
