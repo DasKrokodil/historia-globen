@@ -1,0 +1,94 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Ruinas del Templo Mayor - Centro Histórico de Ciudad de México.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tenochtitlan__Ruinas_del_Templo_Mayor_-_Centro_Histórico_de_Ciudad_de_México.jpg",
+   "bytes": 137202,
+   "sha256": "81b9e927b025b3d334c2b5ef8209e8bfb77b3e6aeb4fb0ff047a8e8470d61224",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ruinas_del_Templo_Mayor_-_Centro_Hist%C3%B3rico_de_Ciudad_de_M%C3%A9xico.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Machu Picchu, Peru.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "machu-picchu__Machu_Picchu,_Peru.jpg",
+   "bytes": 248531,
+   "sha256": "2df2f1b867664eb5824e62384cec5606943d22908aa48aabb5c44162dc37ea6f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Machu_Picchu%2C_Peru.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Nuuanu Pali (1252).JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "slaget-vid-nuuanu__Nuuanu_Pali_(1252).jpg",
+   "bytes": 171740,
+   "sha256": "9e27819e5ed4079d924e5255346f46912db68c02ce57715c4a15f49f6995959c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nuuanu_Pali_%281252%29.JPG?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Quba Mosque.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hijra__Quba_Mosque.jpg",
+   "bytes": 76935,
+   "sha256": "dd9da80ef0d82b5b94d1395daaa7eacbc02bdb7efbd98726adfc78a508ab5012",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Quba_Mosque.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:First European map of Tenochtitlan.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tenochtitlan__First_European_map_of_Tenochtitlan.jpg",
+   "bytes": 284027,
+   "sha256": "b8c659b4bb7f692e592385f854129e87de27d6c2e0fa2ea24ae4d490427ebfb7",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/First_European_map_of_Tenochtitlan.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Templo Mayor 2007.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "tenochtitlan__Templo_Mayor_2007.jpg",
+   "bytes": 62065,
+   "sha256": "c8f69f5f00e2362635ee0c4cec57a271f98069707f2513303898e3146658cf34",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo_Mayor_2007.JPG?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:MachuPicchuPeru.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "machu-picchu__MachuPicchuPeru.jpg",
+   "bytes": 183995,
+   "sha256": "76626a536ab2527536d63e6a5fcbb3b76a0c957b5464bdd7fd9d7aebadef248f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/MachuPicchuPeru.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Pali Lookout.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slaget-vid-nuuanu__Pali_Lookout.jpg",
+   "bytes": 55210,
+   "sha256": "748e3c55d87e531ae362ba77de05ddceafc56829970823f4b27e742cb38d1258",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pali_Lookout.jpg?width=960",
+   "datum": "2026-12-22"
+  }
+ ],
+ "stoppad": null
+}
