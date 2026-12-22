@@ -1,7 +1,7 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { truncateCaption } from './bildtext.js';
+import { captionLine as captionLineFor } from './bildtext.js';
 import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
@@ -14,6 +14,7 @@ import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 import { watchLinks, checkedDate } from '../watch-links.js';
 import { isGlobal } from '../global-events.js';
+import { iconSvg } from './icons.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -346,42 +347,14 @@ const uncertaintyMark = (e, what, copy = {}) => {
   return ` <button type="button" class="review-info unc-mark" data-unc-mark aria-controls="detail-uncertainty" aria-label="${esc(t(copy.markTitle))}" title="${esc(t(copy.markTitle))}">i</button>`;
 };
 
+// Bildraden (#4343): märkt rad som aldrig klipps mitt i en mening, se js/ui/bildtext.js
+const captionLine = (caption, kind) => captionLineFor(caption, kind, ui('sources.notHistorical'));
+
 /**
  * Bild överst i faktarutan (#129): en riktig historisk bild med källa och licens, eller
  * en illustration i tidens bildtradition som alltid märks med en synlig bildtext.
  * Bilden finns bara i kortet, så den laddas först när kortet öppnas.
  */
-const RECONSTRUCTION = /rekonstruktion\p{L}*|reconstruction\p{L}*|reconstrucci[oó]n\p{L}*|reconstitution\p{L}*/iu;
-const CAPTION_LINE_LENGTH = 80;
-const CAPTION_SENTENCE_SLACK = 10; // en hel mening på upp till 90 tecken ryms på två rader och kortas inte med "…" (#4343)
-
-function reconstructionMarker(caption) {
-  const match = RECONSTRUCTION.exec(caption);
-  if (!match) return '';
-  const before = caption.slice(0, match.index).trim().split(/\s+/).slice(-4);
-  const words = [...before, match[0]];
-  while (words.length > 1 && words.join(' ').length > 44) words.shift();
-  return words.join(' ');
-}
-
-function captionLine(caption, kind) {
-  const initial = truncateCaption(caption, CAPTION_LINE_LENGTH);
-  let marker = '';
-  if (kind === 'illustration') {
-    const notHistorical = ui('sources.notHistorical');
-    if (!initial.toLowerCase().includes(notHistorical.toLowerCase())) marker = notHistorical;
-  } else {
-    const reconstruction = RECONSTRUCTION.exec(caption);
-    if (reconstruction && !initial.toLowerCase().includes(reconstruction[0].toLowerCase())) {
-      marker = reconstructionMarker(caption);
-    }
-  }
-  const short = marker
-    ? truncateCaption(caption, CAPTION_LINE_LENGTH - Array.from(marker).length - 3)
-    : truncateCaption(caption, CAPTION_LINE_LENGTH, CAPTION_SENTENCE_SLACK);
-  return { short, marker };
-}
-
 /**
  * Liten symbol vid rubriken för en händelse utan bild (#4184, beslut 2026-12-20; ersätter den stora rutan från #3654):
  * händelsens egen ikon, annars kategorins, 22 px i kategorins färg. Märkningen (en symbol, inte en bild av händelsen)
@@ -958,7 +931,7 @@ export class Panel {
 
   /** Öppna eller stäng listan "Samtidigt i världen". */
   setOpen(open) {
-    if (open && this.waiting) return;
+    if (open && (this.waiting || this.blocked?.())) return; // väntar under en tur; blocked: en modal dialog är öppen (förslagsformuläret, #4336)
     if (open && !this.root.classList.contains('open') && this.handle) { this.root.dataset.size = 'compact'; this.syncSheet(); } // kompakt först (#4202)
     if (!open && this.root.contains(document.activeElement)) this.toggle.focus({ preventScroll: true }); // tillbaka till knappen (#246)
     this.root.classList.toggle('open', open);
@@ -1678,7 +1651,7 @@ export class Panel {
     const isEmpire = kind === 'empire' || kind === 'vanished' || kind === 'area' || kind === 'capitalPoint';
     // Dagens länder (#1955): länder vars kort nämner riket, med årtalen ur landskortet; knappen följer landet, utom i lektionsläget
     const placesHtml = places.length ? `<div class="war-list empire-places" id="empire-places"><h4 tabindex="-1">${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
-      `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">▶ ${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
+      `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">${iconSvg('play')}${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
     const overview = `${lineage ? lineageHtml(lineage, this.onFollowPlace && !this.followLocked?.()) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}${capitalNow.length ? capitalNowHtml(capitalNow) : ''}${capitalUnknown ? capitalUnknownHtml(capitalUnknown) : ''}
       <dl class="religion-facts">${(f.items ?? []).map(it => `<dt>${esc(t(it.label))}</dt><dd>${esc(t(it.text))}</dd>`).join('')}</dl>${placesHtml}`;
     // Ett land med bara gräns och en not (kartan före fakta, #644) har inget att visa under Kortfattat
@@ -1687,7 +1660,7 @@ export class Panel {
       ${f.milestones?.length ? `<div class="war-list"><h4>${esc(milestonesTitle)}</h4><ol>${f.milestones.map(m =>
         `<li><button type="button" class="link-btn" data-year="${Number(m.year)}">${esc(t(m.label) || formatYear(m.year))}</button> ${m.title ? `<b>${esc(t(m.title))}.</b> ` : ''}${esc(t(m.text))}${m.mapNote ? ` <span class="ms-map">${esc(ui('facts.aboutMapInline'))} ${esc(t(m.mapNote))}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
       ${shownWars.length ? `<div class="war-list empire-wars"><h4>${esc(ui('facts.wars'))}</h4><ol>${shownWars.map(w =>
-        `<li><span class="meta">${esc(formatEventTime(w))}</span> <button type="button" class="link-btn" data-follow-war="${esc(w.id)}" title="${esc(ui('facts.followWar'))}">▶ ${esc(t(w.title))}</button></li>`).join('')}</ol></div>` : ''}`;
+        `<li><span class="meta">${esc(formatEventTime(w))}</span> <button type="button" class="link-btn" data-follow-war="${esc(w.id)}" title="${esc(ui('facts.followWar'))}">${iconSvg('play')}${esc(t(w.title))}</button></li>`).join('')}</ol></div>` : ''}`;
     const empireMapKey = empireMap ? [this.empireLegend.softEdge, this.empireLegend.influence].filter(Boolean).map(text => `<p class="map-key">${esc(text)}</p>`).join('') : '';
     const report = opts.report ?? null;
     const sourcesAndMap = `${mapNote ? `<aside class="detail-note"><h4>${esc(ui('facts.aboutMap'))}</h4><p>${esc(mapNote)}</p>${empireMapKey}</aside>` : ''}
@@ -1891,7 +1864,7 @@ export class Panel {
       ${loading ? '' : audioHtml(e, this.srcById, pending)}
       ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
-      ${e.kind === 'war' ? `<button type="button" class="chip-btn focus-btn" data-focus="${esc(e.id)}">▶ ${esc(ui('detail.followWar'))}</button>` : ''}
+      ${e.kind === 'war' ? `<button type="button" class="chip-btn focus-btn" data-focus="${esc(e.id)}">${iconSvg('play')}${esc(ui('detail.followWar'))}</button>` : ''}
       ${e._battles?.length ? `<div class="war-list"><h4>${esc(ui('detail.battles'))}</h4><ol>${e._battles.map(b =>
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}

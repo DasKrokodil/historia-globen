@@ -429,6 +429,7 @@ export function createRegion(app) {
     const card = $('detail');
     if (!matchMedia(LOW_LANDSCAPE).matches || card.hidden || !card.classList.contains('detail-selection')) return false;
     app.select(null);
+    app.landscape?.update(); // panelläget lämnas direkt, så att tidsknapparna har sin plats när kartans yta mäts (#4204)
     chips[w].back.focus({ preventScroll: true });
     folded = true;
     return true;

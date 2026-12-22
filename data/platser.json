@@ -448023,9 +448023,6 @@
       }
      }
     ]
-   },
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 7 händelser (minst 12)."
    }
   },
   {
@@ -462023,9 +462020,6 @@
       }
      }
     ]
-   },
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 9 händelser (minst 12)."
    }
   },
   {
@@ -531872,28 +531866,28 @@
    "id": "swaziland",
    "type": "country",
    "name": {
-    "sv": "Swaziland",
+    "sv": "Eswatini",
     "en": "Eswatini",
     "de": "Eswatini",
     "es": "Suazilandia",
     "fr": "Eswatini"
    },
    "nameIn": {
-    "sv": "i Swaziland",
+    "sv": "i Eswatini",
     "en": "in Eswatini",
     "de": "in Eswatini",
     "es": "en Suazilandia",
     "fr": "en Eswatini"
    },
    "intro": {
-    "sv": "Följ Swaziland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
+    "sv": "Följ Eswatini genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Eswatini through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte Eswatinis: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
     "es": "Siga la historia de Suazilandia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire d’Eswatini : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
-    "sv": "Kortet följer dagens Swaziland: händelserna på globen som ligger inom dagens gräns, i tidsordning. Kortet har inga rikesperioder ännu.",
+    "sv": "Kortet följer dagens Eswatini: händelserna på globen som ligger inom dagens gräns, i tidsordning. Kortet har inga rikesperioder ännu.",
     "en": "The card follows today’s Eswatini: the events on the globe that lie within today’s border, in chronological order. The card has no empire periods yet.",
     "de": "Die Karte folgt dem heutigen Eswatini: den Ereignissen auf dem Globus innerhalb der heutigen Grenze in zeitlicher Reihenfolge. Die Karte hat noch keine Reichsperioden.",
     "es": "La ficha sigue Suazilandia actual: los acontecimientos del globo situados dentro de la frontera actual, en orden cronológico. La ficha aún no tiene períodos de imperios.",
@@ -1070983,7 +1070977,18 @@
     "wikidata",
     "wp-alaska"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "shuka-kaa-i-on-your-knees-cave",
+    "boplatsen-pa-anangula",
+    "sista-mammutarna-pa-saint-paul",
+    "aniakchak-kalderan",
+    "mount-churchill-utbrottet",
+    "alaskakopet-1867",
+    "world-eskimo-olympics-fairbanks-1961",
+    "alaska-native-claims-settlement-act-1971",
+    "marie-smith-jones-dor"
+   ]
   },
   {
    "id": "hawaii",

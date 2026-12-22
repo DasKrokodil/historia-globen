@@ -132,7 +132,7 @@ export class SourcesDialog {
     Object.assign(this, { root, body, data, openBtn });
     this.versionPromise = null;
     this.onSettings = () => {};
-    this.onFeedback = () => {}; // Lämna förslag i raden om projektet (main.js öppnar formuläret)
+    this.onFeedback = () => {}; // Skicka förslag i raden om projektet (main.js öppnar formuläret)
     this.query = '';
     this.group = null;
     this.status = '';   // statusfiltret (#517): '' = alla, annars en nyckel i LEVELS
@@ -500,8 +500,9 @@ export class SourcesDialog {
     target.focus();
   }
 
-  hide() {
+  hide(refocus = true) {
     this.root.hidden = true;
+    if (!refocus) { this.returnTo = null; this.returnHost = null; return; } // en annan dialog har öppnats och behåller fokus (#4336)
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
     const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
     const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;

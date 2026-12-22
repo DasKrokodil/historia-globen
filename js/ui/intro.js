@@ -20,8 +20,8 @@ const focusable = root => [...root.querySelectorAll('button:not([disabled]), [hr
   .filter(el => !el.hidden && el.offsetParent !== null);
 
 export class Intro {
-  constructor({ root, close, progress, title, content, back, next, skip }, data, { events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus }) {
-    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, skip, data, events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus });
+  constructor({ root, close, progress, title, content, back, next }, data, { events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus }) {
+    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, data, events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus });
     this.step = 0;
     this.opener = null;
     this.byId = Object.fromEntries(events.map(event => [event.id, event]));
@@ -30,11 +30,9 @@ export class Intro {
     if (!this.ready) return;
 
     close.setAttribute('aria-label', t(data.labels.close));
-    skip.textContent = t(data.labels.skip);
     back.textContent = t(data.labels.back);
     next.textContent = t(data.labels.next);
     close.addEventListener('click', () => this.close());
-    skip.addEventListener('click', () => this.close());
     back.addEventListener('click', () => this.showStep(this.step - 1));
     next.addEventListener('click', () => this.showStep(this.step + 1));
     // När Nästa döljs på sista kortet kan webbläsaren flytta fokus till sidan. Lyssna därför på
@@ -91,7 +89,6 @@ export class Intro {
     const last = this.step === this.data.steps.length - 1;
     this.back.hidden = this.step === 0;
     this.next.hidden = last;
-    this.skip.hidden = last;
   }
 
   card(step, labels) {

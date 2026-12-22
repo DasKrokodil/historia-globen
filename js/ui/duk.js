@@ -1,7 +1,7 @@
 // Duken (#4223): klassrummets projektorläge för de lektionslänkar som redan finns (#t=<tur>&m=lektion&v=duk). Det är lektionsläget (#795,
 // js/ui/lesson.js) i ett lugnare skick, inte ett eget läge: inga menyer, en sak i taget, stort årtal och stor text, en tidsremsa längst ned,
 // Föregående och Nästa. Fjärrkontrollen (en presentationsklicker) skickar PageDown och PageUp. Lektionsbandet finns kvar som reserv
-// ("Vanlig lektionsvy"). Det finns inget annat klassläge: berättelsens Klassrum och samtidighetens Klassläge byggs inte (beslut 2 och 3,
+// ("Tillbaka till lektionen"). Det finns inget annat klassläge: berättelsens Klassrum och samtidighetens Klassläge byggs inte (beslut 2 och 3,
 // docs/beslut/2026-12-20-stora-grepp-nio-beslut.md).
 //
 // Faserna per steg är Berätta (stegets kort, stort) och Samtal (stegets fråga stort, och ett möjligt svar bakom ett tryck); sist lektionens
@@ -18,7 +18,7 @@ import { moments, firstMoment, stepMoment, ribbonPercents, keyAction, talkOf } f
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
 
 export class Duk {
-  /** els: bar, ribbon, count, prev, next, exit, plain (Vanlig lektionsvy), qr, talk, talkLabel, talkText, answerBtn, answer, answerText. app: { root, tour, lesson, globe, surfaces, showQr }. */
+  /** els: bar, ribbon, count, prev, next, exit, plain (Tillbaka till lektionen), qr, talk, talkLabel, talkText, answerBtn, answer, answerText. app: { root, tour, lesson, globe, surfaces, showQr }. */
   constructor(els, app) {
     Object.assign(this, els, { app });
     this.active = false;
