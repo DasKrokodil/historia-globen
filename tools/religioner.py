@@ -40,8 +40,8 @@ Regler för ett rikes religion ett visst år (religion_at):
 - Rikesdelar som Cliopatria har fel tas bort före allt annat (KLIPP, #2162): USA:s del över södra Vietnam 1967–2005,
   samma ruta som tools/riken.py klipper bort i rikeslagret (#2151).
 
-- Säger faktarutan bara statsateism eller ingen religion, eller att en majoritet över 50 procent saknar religion (först i listan),
-  blir regeln "ingen religion" (#4376): riket får ingen religion och tar bort arvet där det ligger, som en koloni.
+- Säger faktarutan bara statsateism och ingen religion blir regeln "ingen religion" (#4376): riket får ingen religion och tar
+  bort arvet där det ligger, som en koloni. En etapp i stages med "religion": null gör detsamma från sitt år (Nordkorea).
 - Riken med etapper (stages = [{"since": år, "religion": id eller null, "sure": bool, "sources": [källor]}, ...], #4376) har
   etappens religion från dess år, när faktarutan själv anger etapper med årtal (Champa).
 
@@ -178,9 +178,8 @@ RELIGIONS = [
 ]
 COMPILED = [(i, re.compile(p, re.I)) for i, _, _, p in RELIGIONS]
 NONE = re.compile(r'irreligi|no religion|none\b|atheis|secular|unaffiliated', re.I)
-# Ingen religion (#4376): faktarutan säger bara statsateism eller ingen religion ("State atheism (official)", "Secular state
-# (de jure) ; State atheism (de facto)"), eller att den största gruppen, över 50 procent, är utan religion ("72.9% no religion").
-# "Secular state" ensamt räknas inte: det säger bara att staten saknar statsreligion.
+# Ingen religion (#4376): faktarutan säger bara statsateism ("State atheism (official)", "Secular state (de jure) ; State atheism
+# (de facto)") och nämner ingen religion. "Secular state" ensamt räknas inte: det säger bara att staten saknar statsreligion.
 NO_RELIGION = re.compile(r'irreligi|no religion|atheis', re.I)
 MARK = re.compile(r'\bstate\b|official|state religion', re.I)
 PRE = re.compile(r'\bpre-?\s*(islamic|christian|buddhist|hindu|zoroastrian)', re.I)
@@ -211,11 +210,9 @@ def classify(text):
         return None, False, 'saknas'
     segs = [s.strip() for s in SPLIT.split(text) if s.strip()]
     found = [(k, r, s) for k, s in enumerate(segs) for r in [match(s)] if r]
-    # Ingen religion (#4376): statsateism utan någon religion, eller en majoritet utan religion först i listan
-    first_pct = re.match(r'\s*([\d.]+)\s*%', segs[0]) if segs else None
-    if (not found and NO_RELIGION.search(text)) or (
-            first_pct and float(first_pct.group(1)) > 50 and NO_RELIGION.search(segs[0]) and not match(segs[0])
-            and not re.search(r'folk', segs[0], re.I)):  # "73% no religion / folk" säger inte att gruppen saknar religion
+    # Ingen religion (#4376): faktarutan säger bara statsateism (ingen religion nämns). En nutida majoritet utan religion
+    # ("58% no religion") räknas inte: den gäller i dag, inte 1900.
+    if not found and NO_RELIGION.search(text):
         return None, True, 'ingen religion'
     if not found:
         return None, False, 'okänd'
@@ -432,6 +429,8 @@ class Row:
     def none_at(self, y):
         """Säger faktarutan att riket inte har någon religion året y (#4376, regeln "ingen religion")? Då visas inget område,
         och riket tar bort arvet där det ligger, som en koloni. Procentsiffror gäller som vanligt bara från CENSUS_FROM."""
+        if self.stages and y >= self.stages[0][0]:  # en etapp utan religion: källan säger ingen religion från det året (Nordkorea)
+            return [e for e in self.stages if e[0] <= y][-1][1] is None
         return self.rule == 'ingen religion' and ('%' not in (self.text or '') or y >= CENSUS_FROM)
 
     def religion_at(self, y):
@@ -624,7 +623,7 @@ def main():
              'inte säger något om befolkningens tro. Med home gäller det bara delen utanför kolonialmaktens eget land ("europe" = '
              'Europa utan Nordafrika, Cypern och Malta, med Azorerna, Madeira och Kanarieöarna), med until bara till och med det året. '
              'Där visas inget område (uppgift saknas), och arvet tas bort. '
-             'Ingen religion (#4376): säger faktarutan bara statsateism eller att en majoritet saknar religion (regel "ingen religion") '
+             'Ingen religion (#4376): säger faktarutan bara statsateism (regel "ingen religion"), eller har riket en etapp utan religion, '
              'får riket ingen religion och ärver ingen. Etapper (stages, #4376): anger faktarutan religionen i etapper med årtal gäller '
              'varje etapp från sitt år. Samlingsposterna (#4317, beslut 2026-12-22): en tradition får egen post bara där faktarutan '
              'namnger den; afrikansk och folkreligion samlar resten och säger det i namnet. '
