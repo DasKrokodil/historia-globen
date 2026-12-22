@@ -34,7 +34,10 @@ a { color: inherit; }
 /* ---- Bladet på skärm: flytande bredd, fungerar i 400 px ---- */
 .sheet { max-width: 210mm; margin: 8px auto 24px; padding: 16px 14px 14px; background: var(--paper); box-shadow: 0 1px 8px rgb(0 0 0 / 0.18); }
 .head { display: grid; gap: 12px; margin-bottom: 14px; }
-.kicker { margin: 0 0 2px; font: 600 11px/1.2 var(--f-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 600 11px/1.2 var(--f-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+/* Märket (#4357, I-12): img/favicon.svg, samma fil som flikens ikon. Bildens egna färger, inte bakgrund; print-color-adjust gör att de skrivs ut även när bakgrundsgrafik är av. */
+.brand-mark { flex: none; display: block; width: 28px; height: 28px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.foot-address { overflow-wrap: anywhere; }
 h1 { margin: 0 0 6px; font: 400 clamp(24px, 7vw, 34px)/1.05 var(--f-display); }
 .sub { margin: 0 0 6px; font-weight: 500; }
 .nocause { margin: 0; padding-left: 8px; border-left: 3px solid var(--rule); color: var(--muted); font-size: 13px; }
@@ -81,7 +84,8 @@ h1 { margin: 0 0 6px; font: 400 clamp(24px, 7vw, 34px)/1.05 var(--f-display); }
   }
   body[data-size='a3'] .sheet { transform: scale(1.41421); }
   .head { grid-template-columns: 78mm 1fr; gap: 6mm; margin-bottom: 4.5mm; align-items: end; }
-  .kicker { font-size: 8pt; }
+  .kicker { font-size: 8pt; gap: 2.5mm; margin-bottom: 1.5mm; }
+  .brand-mark { width: 8mm; height: 8mm; }
   h1 { font-size: 23pt; margin-bottom: 2mm; }
   .sub { font-size: 9pt; margin-bottom: 2mm; }
   .nocause { font-size: 8pt; border-left-width: 2px; }

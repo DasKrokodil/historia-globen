@@ -63,6 +63,17 @@ Spannet (`from`–`to`) för en regional bildstil ska gå att belägga i en öpp
 - **Sahel (1280–1899):** Siriman och Wang ([källan](https://www.scirp.org/html/6-1150529_107535.htm)) anger Djennés första moské till **1238** på ett ställe och Koi Komboros omvändelse och moské till **1280** på ett annat; källan är alltså oense med sig själv. Vi behåller 1280 eftersom det är det årtal som källan kopplar till moskén och omvändelsen, men 1238 är lika belagt. Källan nämner 1896 (restaurering) och 1906–1907 (dagens moské) men säger inget om hur länge lerarkitekturen varade, och inget "1900". **Slutåret 1899 är en ramavgränsning (som de andra stilarna), inte ett belägg.**
 - **Akan (1500–1899):** The Mets öppna API (`collectionapi.metmuseum.org/public/collection/v1/objects/<id>`; själva museisidorna svarar 429) ger objekt 317676 "16th–17th century" och 317673 "18th–19th century", båda "Akan peoples" (landet står som Côte d'Ivoire). Spannet bärs av de två posterna, men det är bara två föremål; det är en bildstil, inte ett påstående om guldvikternas kronologi.
 
+### Muntlig tradition som källa (#4308, 2026-12-21)
+
+En öppet publicerad muntlig tradition (en utgiven inspelning, en publicerad transkription, ett arkiv eller en bok som återger traditionen med folkets medverkan) redovisas med de fält som redan finns, utan nytt fält:
+
+- **Egen källpost** i `sources.json` för utgåvan själv. `title` börjar med `Muntlig tradition (<folk>):` och säger vem som berättade, när och var den gavs ut. `license` som vanligt (public domain, CC0 eller CC BY; en NC-utgåva bara som länk för år och plats). `note` säger vad som öppnades, vem traditionen tillhör och vilka av folkets egna öppna riktlinjer som kontrollerades (till exempel AIATSIS Code of Ethics eller ett kulturarvsinstituts policy).
+- **Minst en annan källa bredvid** (arkeologi, geologi, Wikidata eller en skriftlig källa) för år och plats.
+- **I texten** står vems tradition det är, med egna ord och bara huvuddragen. Skiljer sig traditionen från den andra källan: `note` med `kind: "disagreement"` ("Källorna skiljer sig"), och nivån stannar på `source-checked`. Stämmer de: `kind: "sources"` med hur traditionen fördes vidare och daterades.
+- Bara öppet publicerat material, ingen text om hemligt eller heligt material, och folkets öppna riktlinjer kontrolleras när de finns. Fältet `sensitivity` finns bara på religionernas kort; för händelser följs principen för hand.
+
+Genomgång och exempel: [granskningar/2026-12-21-faktabalans/muntlig-historia.md](granskningar/2026-12-21-faktabalans/muntlig-historia.md).
+
 ### Källor som går att nå från molnmiljön
 
 Molnmiljöns nätverk släpper bara fram vissa sajter. Läget 2026-10-29 (#143):

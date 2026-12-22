@@ -14,7 +14,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 |---|---|---|
 | Engelska | ingen särskild artighetsform | "Did you know?", "Drag the globe" |
 | Tyska | `Sie` (stor bokstav) | "Wussten Sie?", "Ziehen Sie …" |
-| Spanska | `usted` (verben i tredje person singular, `su`/`sus` för "din") | "¿Sabía que…?", "Arrastre el globo", "Pulse ▶" |
+| Spanska | `usted` (verben i tredje person singular, `su`/`sus` för "din") | "¿Sabía que…?", "Arrastre el globo", "Pulse «Reproducir»" |
 | Franska | `vous` | "Le saviez-vous ?", "Glissez vers le haut" |
 
 - Gäller gränssnittet och alla texter som riktar sig till läsaren (turer, frågor, quiz, uppdrag, lärarfält, hjälptexter).
@@ -73,14 +73,25 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Historiska museet (Statens historiska museum) | Staatliches historisches Museum in Stockholm | Musée historique de Stockholm | de.wikipedia "Staatliches historisches Museum (Schweden)", fr.wikipedia "Musée historique de Stockholm" |
 | Norden (de nordiska länderna) | nordische Länder | – | de.wikipedia "Nordische Länder": "Nordische Länder bzw. der Norden". *Norden* betyder oftast "norr" på tyska, och *Nordeuropa* är inte samma sak (kan omfatta Baltikum och Storbritannien) |
 
+**Eswatini och Kolkata i svensk text (#4328, 2026-12-21).** Principen är densamma som för Kongo ovan: dagens namn på platskortet och i texter om nutiden, det historiska namnet där händelsen hör till den tiden, med dagens namn i parentes.
+
+- **Eswatini** (inte *Swaziland*) för dagens land: kungen Mswati III meddelade den 19 april 2018 att landet skulle heta Eswatini (sv.wikipedia.org/wiki/Eswatini). Utrikesdepartementet skriver *Eswatini (tidigare Swaziland)* på swedenabroad.se, och rikeskortet har sedan tidigare Eswatini. Händelser före 2018 får *Eswatini (då Swaziland)* i `place.sv`; platskortets historietext berättar namnbytet och behåller *Swaziland* för tiden före 2018. Kartans grannetiketter följer samma namn (`LAND_NAMN` i `tools/ortnamn.py`). Spanskan har kvar *Suazilandia* (RAE:s form); *Esuatini* på ett ställe är kvar att avgöra av en språkgranskare.
+- **Kolkata** är stadens officiella namn sedan 2001 (sv.wikipedia.org/wiki/Kolkata: "Stadens officiella namn ändrades dock först 2001"). För händelser före 2001 står *Calcutta (i dag Kolkata)* i `place.sv`; löpande text om den tiden får skriva *Calcutta* (*Calcuttauniversitetet*, *Ramaneffekten upptäcks i Calcutta*). Skriv inte *Calcutta (Kolkata)* utan "i dag". Händelser efter 2001 skriver bara *Kolkata*.
+
+**Landnamn i svensk text (#4327, 2026-12-21).** Två Kongo-länder: skriv **Kongo-Kinshasa** och **Kongo-Brazzaville** i `place.sv` när dagens land avses. Det är namnen på platskorten, rikeskortet och kartans etiketter, och de skiljer länderna åt. Det formella namnet *Demokratiska republiken Kongo* står kvar där själva namnbytet eller det officiella namnet berättas (till exempel platskortets historietext: Zaire 1971–1997, därefter Demokratiska republiken Kongo). Historiska namn står kvar när händelsen hör till den tiden: *Zaire*, *Belgiska Kongo*, *Kongofristaten*, *kungadömet Kongo*, med dagens namn i parentes (*i dag Kongo-Kinshasa*). Förkortningen *DR Kongo* används inte i `place.sv`. Utrikesdepartementet (swedenabroad.se) och Sida skriver *Demokratiska republiken Kongo* (UD även *DR Kongo*, *DRK*) och *Kongo Brazzaville* respektive *Republiken Kongo*; vi har valt de kortare, entydiga namnen som redan används på kartan.
+
 ## 5. Gränssnittets begrepp (finns redan i `data/ui/`, ändras inte)
 
 | Svenska | Engelska | Spanska | Franska |
 |---|---|---|---|
 | Samtidigt (knappen och listan "Samtidigt i världen": pågående händelser; ändrat från "kortet" 2026-11-16, #1867) | Meanwhile | Al mismo tiempo | Au même moment |
 | Visste du? (kortet med fun facts, #1867; samma ord som knappen i kortet och teckenförklaringen) | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
-| Sök och följ (menyn) / följer (läget) | Search and follow / following | Buscar y seguir / siguiendo | Chercher et suivre / vous suivez |
+| Sök (menyn; hette Sök och följ före 2026-12-21, #4261) / följer (läget) | Search (de: *Suchen*) / following | Buscar / siguiendo | Chercher / vous suivez |
 | Fakta | Facts | Datos | Faits |
+| Skicka förslag (menyn, rutans rubrik och knappen i formuläret; hette Lämna förslag till 2026-12-21, #4355; "Lämna" betyder nu bara att ett läge tar slut) | Send a suggestion (knappen: Send suggestion; de: *Vorschlag senden*) | Enviar una sugerencia (knappen: Enviar sugerencia) | Envoyer une suggestion (knappen: Envoyer la suggestion) |
+| Stäng (alla × i rutor, kort och dialoger, #4355; inget "Stäng X": rutan har sitt eget namn) | Close (de: *Schließen*) | Cerrar | Fermer |
+| Nästa kort / Hoppa till {år} (Visste du?-kortet, #4355; Nästa ensamt är turens och Kom igångs steg) | Next card / Jump to {year} (de: *Nächste Karte* / *Zu {year} springen*) | Siguiente tarjeta / Ir a {year} | Carte suivante / Aller à {year} |
+| av (märket på Händelser-knappen när lagret är av, `panel.badgeOff` i `data/vyer.json`, #4345; kort, så att toppraden ryms i 1280 px) | off (de: *aus*) | no (inte *off*; *desactivado* och *apagado* bröt toppraden i 1280 px) | non (inte *off*; *désactivé*, *arrêt* och *éteint* bröt toppraden i 360-400 px) |
 | Spola tiden (växeln i fokusraden i ett tema, #3650; Spela hoppar annars mellan händelserna) | Fast-forward time | Avanzar el tiempo | Avance rapide du temps |
 | Om temat (knappen i fokusraden när ett tema följs, #3648; som Om platsen) | About the theme | Sobre el tema | À propos du thème |
 | Läs mer | Read more | Leer más | Lire la suite |
@@ -92,12 +103,13 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Visste du att …? | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
 | Översikt (förval) | Overview | Resumen | Aperçu |
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
-| Upptäcktsresor (vy och lager; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
+| Upptäcktsresor (lagret; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
+| Gammal karta (kartstilen som hette Upptäcktsresor, #4261) | Old map (de: *Alte Karte*) | Mapa antiguo | Carte ancienne |
 | Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
 | Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
-| Jämför (knappen och läget, #3485; jämförelsen av två tider) | Compare (de: *Vergleichen*) | Comparar | Comparer |
+| Jämför två tider (knappen i Meny, #4261; läget och jämförelsen heter Jämför, #3485) | Compare two points in time (de: *Zwei Zeitpunkte vergleichen*) | Comparar dos momentos | Comparer deux moments |
 | Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
 | Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
 | Dagens fråga (#2666, en fråga per kalenderdag utan poäng) | Question of the day (de: *Frage des Tages*) | Pregunta del día | Question du jour |

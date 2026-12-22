@@ -3,6 +3,7 @@
 import { formatYear, groupDigits, formatDate, isBCE, bce, BCE_TXT, parseYear, parseYearInput, yearParts, edtfSpan, dayParts, formatDay, monthStarts, roundDay, MONTHS_SHORT, CE_TXT, isVisibleReview, t, roundToStep, stepAt, formatDecimal, pluralUi } from './model.js';
 import { selectEventsForDate } from './date-events.js';
 import { say, clearStatus } from './ui/status.js';
+import { ICON_PATHS, setIconLabel } from './ui/icons.js';
 import { LANG, ui } from './i18n.js';
 import { clampYear } from './year-clamp.js';
 import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#1141), så att url-state.js inte behöver importera hela tidsreglaget
@@ -130,10 +131,10 @@ const fmtRate = r => ui('time.rateYears', { rate: fmtNum(r) });
 // I fokusläget för korta krig (#204) räknas farten och stegen i dagar
 const DAYS_PER_YEAR = 365.25;
 const dayUnit = n => ui('time.dayNames')[n === '1' ? 0 : 1];
-// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232)
-const ICON_PLAY = 'M4 2.5v11l9-5.5z';
-const ICON_PAUSE = 'M4 2.5h3v11H4zM9 2.5h3v11H9z';
-const ICON_AGAIN = 'M8 2.5V0L4.2 3.6 8 7.2V4.5a3.5 3.5 0 1 1-3.5 3.5h-2A5.5 5.5 0 1 0 8 2.5z';
+// Spelknappens ikoner: spela, pausa och spela igen (pil runt, #232); banorna delas med alla spelknappar (js/ui/icons.js, #4346)
+const ICON_PLAY = ICON_PATHS.play;
+const ICON_PAUSE = ICON_PATHS.pause;
+const ICON_AGAIN = ICON_PATHS.again;
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
@@ -142,6 +143,18 @@ const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tr
 export function nearestGaps(positions) {
   const xs = [...new Set(positions)].sort((p, q) => p - q);
   return new Map(xs.map((x, i) => [x, Math.min(i ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity)]));
+}
+/**
+ * Närmast pekpunkten (#4348): av punkter `{ x, y, ... }` den som ligger närmast (px, py), eller null när listan är tom. Vid lika avstånd vinner den första.
+ * Används när träffytor under märkena överlappar, så att trycket går till märket närmast fingret och inte till det som råkar ligga överst.
+ */
+export function nearestPoint(px, py, points) {
+  let best = null, bestD = Infinity;
+  for (const p of points) {
+    const d = Math.hypot(px - p.x, py - p.y);
+    if (d < bestD) { best = p; bestD = d; }
+  }
+  return best;
 }
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
@@ -729,21 +742,35 @@ export class Timeline extends EventTarget {
       d.addEventListener('focus', () => show(mark));
       d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
-      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark });
-      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark });
+      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark, btn: d });
+      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark, btn: d });
     }
     this._drawZones(zones, show);
   }
 
   /**
-   * Osynliga träffytor under märkena (#3464): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
-   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort. Ytorna ligger i ett eget
-   * skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett grannmärke, och märkena, spannen, kapitelbanden och reglaget
-   * behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten) och går vidare till reglaget, som hoppar till året vid
-   * fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag), så den följer med när fönstret ändrar storlek.
+   * Osynliga träffytor under märkena (#3464, #4348): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
+   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort; på pekskärm och i smal skärm
+   * är Visste du?-ytan 44 × 44 px (css, `.tz-ff`). Ytorna ligger i ett eget skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett
+   * grannmärke, och märkena, spannen, kapitelbanden och reglaget behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten)
+   * och går vidare till reglaget, som hoppar till året vid fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag),
+   * så den följer med när fönstret ändrar storlek.
+   * Där ytor överlappar (märkena ligger tätt) vinner det märke som ligger närmast pekpunkten, inte det som ritades sist (#4348): ett tryck rakt över
+   * ett märke ger alltså alltid just det märket, hur många grannar ytan än täcker.
    */
   _drawZones(zones, show) {
     if (!this.zonesEl) return;
+    const made = []; // { el, z } för alla ytor, så att trycket kan avgöras mellan dem
+    const nearest = (e, own) => {
+      const hit = [];
+      for (const c of made) {
+        const r = c.el.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue; // bara ytor som träffas av trycket
+        const b = c.z.btn.getBoundingClientRect();
+        hit.push({ x: b.left + b.width / 2, y: b.top + b.height / 2, z: c.z });
+      }
+      return nearestPoint(e.clientX, e.clientY, hit)?.z ?? own;
+    };
     for (const kind of ['dot', 'ff']) {
       const mine = zones.filter(z => z.kind === kind);
       const gap = nearestGaps(mine.map(z => z.at));
@@ -753,7 +780,8 @@ export class Timeline extends EventTarget {
         el.style.left = `${z.at * 100}%`;
         const g = gap.get(z.at);
         if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
-        el.addEventListener('pointerdown', () => show(z.mark));
+        el.addEventListener('pointerdown', e => show(nearest(e, z).mark));
+        made.push({ el, z });
         this.zonesEl.append(el);
       }
     }
@@ -907,7 +935,7 @@ export class Timeline extends EventTarget {
     this.playIcon.setAttribute('d', this.playing ? ICON_PAUSE : again ? ICON_AGAIN : ICON_PLAY);
     this.playBtn.setAttribute('aria-label', t);
     this.playBtn.title = t;
-    if (this.pauseGo) this.pauseGo.textContent = `${again ? '\u21BB' : '\u25B6'} ${ui(again ? 'time.replay' : 'time.resume')}`;
+    if (this.pauseGo) setIconLabel(this.pauseGo, again ? 'again' : 'play', ui(again ? 'time.replay' : 'time.resume'));
     this.dispatchEvent(new CustomEvent('playstate'));
   }
   /** Läs om knappens läge, till exempel när slutkortet har visats utan att året ändrades. */

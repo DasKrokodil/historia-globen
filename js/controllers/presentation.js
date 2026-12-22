@@ -47,7 +47,7 @@ export function createPresentation({ $, flush = () => {}, narrow = matchMedia('(
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     set(false);
-    const next = [$('btn-more'), $('more-toggle')].find(el => el && el.offsetParent !== null);
+    const next = [$('more-toggle')].find(el => el && el.offsetParent !== null);
     next?.focus({ preventScroll: true });
   });
 

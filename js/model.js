@@ -493,6 +493,14 @@ export function formatDate(iso) {
     ? formatCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]), m[1]) : (iso || '');
 }
 
+/**
+ * Ersätter datum på formen ÅÅÅÅ-MM-DD inne i en text (till exempel kreditraden "AI-genererad med ChatGPT, 2026-10-29") med
+ * språkets datumform: "29 oktober 2026". Månadsnamnen kommer ur språkfilen via formatDate; ogiltiga datum lämnas som de är (#4343).
+ */
+export function localizeIsoDates(text) {
+  return String(text ?? '').replace(/(?<![\d-])\d{4}-\d{2}-\d{2}(?![\d-])/g, iso => formatDate(iso));
+}
+
 // EDTF:s årstidskoder (nivå 1): 21 vår, 22 sommar, 23 höst, 24 vinter. Texterna ligger i språkfilerna (time.season.*, #1473).
 const SEASONS = { 21: 'spring', 22: 'summer', 23: 'autumn', 24: 'winter' };
 

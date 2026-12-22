@@ -165,7 +165,7 @@ export class QuoteCard {
     // × som minns valet (#3649); texten på raden tar inte tryck, men knappen gör det
     const close = el('button', 'qs-close');
     close.type = 'button';
-    close.setAttribute('aria-label', ui('quote.strip.close')); close.title = ui('quote.strip.close');
+    close.setAttribute('aria-label', ui('common.close')); close.title = ui('common.close'); // × heter alltid Stäng (#4355)
     const mark = el('span', null, '×'); mark.setAttribute('aria-hidden', 'true');
     close.append(mark);
     close.addEventListener('click', () => {

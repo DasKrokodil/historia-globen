@@ -8,7 +8,7 @@
 #   fonts/                typsnitten (woff2), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
 #   vendor/three/0.160.0/ three.module.min.js och MIT-licensen, three.js från egen domän (#4239)
 #   affisch-a.html, css/affisch-a.css, data/affisch-a.json  prototypen av affisch A, utskriftsvyn (#2582)
-#   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
+#   img/                  sidans ikoner, delningsbilden (img/delningsbild.png, #4358), markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
@@ -28,6 +28,7 @@
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
+#   manifest.webmanifest, favicon.ico, img/icon-*.png  manifestet för hemskärmen och ikonerna (#4359)
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
 #   robots.txt, sitemap.xml indexeringsfiler för startsidan (#467)
@@ -83,6 +84,15 @@ copy _headers
 copy img/favicon.svg
 copy img/favicon-32.png
 copy img/apple-touch-icon.png
+# Manifestet för hemskärmen och ikonerna det pekar på (#4359); tools/ikoner.mjs gör PNG-filerna och favicon.ico ur img/favicon.svg
+copy favicon.ico
+copy manifest.webmanifest
+copy img/icon-192.png
+copy img/icon-512.png
+copy img/icon-maskable-512.png
+
+# Delningsbilden (og:image och twitter:image i index.html, #4358)
+copy img/delningsbild.png
 
 # JavaScript: alla moduler under js/ (validate-site.py kontrollerar att varje import finns)
 [ -f js/main.js ] || fail "obligatorisk fil saknas: js/main.js"

@@ -1,0 +1,329 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "indiska-oceanens-handel",
+  "group": "tid",
+  "title": {
+    "sv": "Guld och porslin: handeln på Indiska oceanen",
+    "en": "Gold and porcelain: trade on the Indian Ocean",
+    "de": "Gold und Porzellan: Handel auf dem Indischen Ozean",
+    "es": "Oro y porcelana: el comercio en el océano Índico",
+    "fr": "Or et porcelaine : le commerce dans l’océan Indien"
+  },
+  "summary": {
+    "sv": "Från Röda havet till Malacka: hamnstäder som växer, guld och elfenben från Afrikas inland och porslin från Asien, 300–1414.",
+    "en": "From the Red Sea to Malacca: growing port cities, gold and ivory from the African interior and porcelain from Asia, 300–1414.",
+    "de": "Vom Roten Meer bis Malakka: wachsende Hafenstädte, Gold und Elfenbein aus dem Inneren Afrikas und Porzellan aus Asien, 300–1414.",
+    "es": "Del mar Rojo a Malaca: ciudades portuarias que crecen, oro y marfil del interior de África y porcelana de Asia, 300–1414.",
+    "fr": "De la mer Rouge à Malacca : des villes portuaires qui grandissent, l’or et l’ivoire de l’intérieur de l’Afrique et la porcelaine d’Asie, 300–1414."
+  },
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "adulis",
+      "at": 300,
+      "camera": {
+        "lat": 15.26,
+        "lon": 39.66,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Adulis, Aksumrikets hamn",
+        "en": "Adulis, the port of the Kingdom of Aksum",
+        "de": "Adulis, der Hafen des Reiches Aksum",
+        "es": "Adulis, el puerto del reino de Aksum",
+        "fr": "Adulis, le port du royaume d’Aksoum"
+      },
+      "text": {
+        "sv": "Vid Röda havet, i dagens Eritrea, låg Adulis, Aksumrikets hamnstad. Från det första till det sjunde århundradet var den ett livligt handelscentrum. En antik handbok för sjöfarare, Periplus Maris Erythraei, nämner elfenben, hudar och slavar bland det som fördes ut härifrån.",
+        "en": "On the Red Sea, in present-day Eritrea, lay Adulis, the port city of the Kingdom of Aksum. From the first to the seventh century it was a busy centre of trade. An ancient handbook for seafarers, the Periplus Maris Erythraei, names ivory, hides and slaves among the goods shipped out from here.",
+        "de": "Am Roten Meer, im heutigen Eritrea, lag Adulis, die Hafenstadt des Reiches Aksum. Vom ersten bis zum siebten Jahrhundert war sie ein lebhaftes Handelszentrum. Ein antikes Handbuch für Seefahrer, der Periplus Maris Erythraei, nennt Elfenbein, Häute und Sklaven unter den Waren, die von hier ausgeführt wurden.",
+        "es": "A orillas del mar Rojo, en la actual Eritrea, estaba Adulis, la ciudad portuaria del reino de Aksum. Del siglo I al VII fue un activo centro comercial. Un antiguo manual para navegantes, el Periplo del mar Eritreo, menciona el marfil, las pieles y los esclavos entre lo que se exportaba desde aquí.",
+        "fr": "Sur la mer Rouge, dans l’actuelle Érythrée, se trouvait Adulis, la ville portuaire du royaume d’Aksoum. Du Ier au VIIe siècle, ce fut un centre commercial animé. Un manuel antique pour les navigateurs, le Périple de la mer Érythrée, cite l’ivoire, les peaux et les esclaves parmi ce qui était exporté d’ici."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "handelshamnen-adulis",
+      "sources": [
+        "wp-adulis",
+        "grathwol-2023-adulis"
+      ]
+    },
+    {
+      "id": "swahilikusten",
+      "at": 1000,
+      "camera": {
+        "lat": -3.95,
+        "lon": 39.74,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Swahilikusten, omkring år 1000",
+        "en": "The Swahili coast, around the year 1000",
+        "de": "Die Swahili-Küste, um das Jahr 1000",
+        "es": "La costa suajili, hacia el año 1000",
+        "fr": "La côte swahilie, vers l’an 1000"
+      },
+      "text": {
+        "sv": "Längre söderut, på Östafrikas kust, visar forntida DNA från 80 personer att människor med afrikanskt och asiatiskt ursprung började bilda familjer omkring år 1000. Samtidigt fick islam stor spridning. Det afrikanska arvet kom främst från kvinnor, och det mesta av det asiatiska från män från Persien.",
+        "en": "Further south, on the coast of East Africa, ancient DNA from 80 people shows that people of African and Asian origin began to form families around the year 1000. At the same time Islam spread widely. The African ancestry came mainly from women, and most of the Asian ancestry from men from Persia.",
+        "de": "Weiter südlich, an der Küste Ostafrikas, zeigt alte DNA von 80 Menschen, dass Menschen afrikanischer und asiatischer Herkunft um das Jahr 1000 begannen, Familien zu gründen. Zur gleichen Zeit verbreitete sich der Islam stark. Das afrikanische Erbe stammte vor allem von Frauen, das asiatische größtenteils von Männern aus Persien.",
+        "es": "Más al sur, en la costa de África oriental, el ADN antiguo de 80 personas muestra que gentes de origen africano y asiático empezaron a formar familias hacia el año 1000. Al mismo tiempo, el islam se difundió ampliamente. La ascendencia africana procedía sobre todo de mujeres, y la mayor parte de la asiática, de hombres de Persia.",
+        "fr": "Plus au sud, sur la côte de l’Afrique de l’Est, l’ADN ancien de 80 personnes montre que des personnes d’origine africaine et asiatique ont commencé à fonder des familles vers l’an 1000. Au même moment, l’islam s’est largement répandu. L’ascendance africaine venait surtout de femmes, et l’essentiel de l’ascendance asiatique d’hommes venus de Perse."
+      },
+      "question": {
+        "sv": "Vad kan gener berätta som skrivna källor inte säger, och vad kan de inte berätta?",
+        "en": "What can genes tell us that written sources do not, and what can they not tell us?",
+        "de": "Was können Gene erzählen, das schriftliche Quellen nicht sagen, und was können sie nicht erzählen?",
+        "es": "¿Qué pueden contar los genes que no dicen las fuentes escritas, y qué no pueden contar?",
+        "fr": "Que peuvent nous apprendre les gènes que les sources écrites ne disent pas, et que ne peuvent-ils pas nous apprendre ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "swahilikustens-afrikanska-och-asiatiska-rotter",
+      "sources": [
+        "brielle-2023-swahili"
+      ]
+    },
+    {
+      "id": "gedi",
+      "at": 1100,
+      "camera": {
+        "lat": -3.31,
+        "lon": 40.02,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Gedi, en swahilistad",
+        "en": "Gedi, a Swahili town",
+        "de": "Gedi, eine Swahili-Stadt",
+        "es": "Gedi, una ciudad suajili",
+        "fr": "Gedi, une ville swahilie"
+      },
+      "text": {
+        "sv": "Gedi i dagens Kenya är en av många medeltida swahilistäder längs kusten. Den grundades på 1000-talet eller tidigt 1100-tal, och invånarna gick över till islam under 1100-talet. Staden levde på handel, och när den var som störst bodde omkring 2 500 människor där.",
+        "en": "Gedi, in present-day Kenya, is one of many medieval Swahili towns along the coast. It was founded in the 11th or early 12th century, and its inhabitants converted to Islam during the 12th century. The town lived from trade, and at its largest about 2,500 people lived there.",
+        "de": "Gedi im heutigen Kenia ist eine von vielen mittelalterlichen Swahili-Städten entlang der Küste. Sie wurde im 11. oder frühen 12. Jahrhundert gegründet, und ihre Bewohner traten im 12. Jahrhundert zum Islam über. Die Stadt lebte vom Handel, und zu ihrer größten Zeit wohnten dort etwa 2.500 Menschen.",
+        "es": "Gedi, en la actual Kenia, es una de las muchas ciudades suajilis medievales de la costa. Se fundó en el siglo XI o a comienzos del XII, y sus habitantes se convirtieron al islam durante el siglo XII. La ciudad vivía del comercio y, en su momento de mayor tamaño, tenía unos 2500 habitantes.",
+        "fr": "Gedi, dans l’actuel Kenya, est l’une des nombreuses villes swahilies médiévales le long de la côte. Elle fut fondée au XIe siècle ou au début du XIIe, et ses habitants se convertirent à l’islam au cours du XIIe siècle. La ville vivait du commerce et comptait environ 2 500 habitants à son apogée."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "gedi-grundas",
+      "sources": [
+        "wp-ruins-of-gedi"
+      ]
+    },
+    {
+      "id": "mapungubwe",
+      "at": 1250,
+      "camera": {
+        "lat": -22.19,
+        "lon": 29.24,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Mapungubwe vid Limpopo",
+        "en": "Mapungubwe on the Limpopo",
+        "de": "Mapungubwe am Limpopo",
+        "es": "Mapungubwe, junto al Limpopo",
+        "fr": "Mapungubwe, sur le Limpopo"
+      },
+      "text": {
+        "sv": "Långt inne i landet, där floderna Shashe och Limpopo möts, växte riket Mapungubwe fram. Folket där odlade, höll boskap och handlade via swahilistäderna vid Indiska oceanen. Från Mapungubwe fördes elfenben och guld till östkusten, och omkring 1250 hade huvudstaden omkring 5 000 invånare.",
+        "en": "Far inland, where the Shashe and Limpopo rivers meet, the kingdom of Mapungubwe grew up. Its people farmed, kept cattle and traded through the Swahili towns on the Indian Ocean. Ivory and gold were taken from Mapungubwe to the east coast, and around 1250 the capital had about 5,000 inhabitants.",
+        "de": "Weit im Landesinneren, wo die Flüsse Shashe und Limpopo zusammenfließen, entstand das Reich Mapungubwe. Die Menschen dort betrieben Ackerbau, hielten Vieh und handelten über die Swahili-Städte am Indischen Ozean. Von Mapungubwe wurden Elfenbein und Gold an die Ostküste gebracht, und um 1250 hatte die Hauptstadt etwa 5.000 Einwohner.",
+        "es": "Muy tierra adentro, donde confluyen los ríos Shashe y Limpopo, surgió el reino de Mapungubwe. Su gente cultivaba, criaba ganado y comerciaba a través de las ciudades suajilis del océano Índico. De Mapungubwe se llevaban marfil y oro a la costa oriental, y hacia 1250 la capital tenía unos 5000 habitantes.",
+        "fr": "Loin à l’intérieur des terres, au confluent du Shashe et du Limpopo, le royaume de Mapungubwe se développa. Ses habitants cultivaient, élevaient du bétail et commerçaient par l’intermédiaire des villes swahilies de l’océan Indien. L’ivoire et l’or partaient de Mapungubwe vers la côte est, et vers 1250 la capitale comptait environ 5 000 habitants."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "mapungubwe-riket",
+      "sources": [
+        "wp-kingdom-of-mapungubwe"
+      ]
+    },
+    {
+      "id": "mogadishu",
+      "at": 1269,
+      "camera": {
+        "lat": 2.03,
+        "lon": 45.34,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Mogadishu, 1269",
+        "en": "Mogadishu, 1269",
+        "de": "Mogadischu, 1269",
+        "es": "Mogadiscio, 1269",
+        "fr": "Mogadiscio, 1269"
+      },
+      "text": {
+        "sv": "I Mogadishu, i dagens Somalia, byggs Fakhr al-Din-moskén. En inskription daterar bygget till 1269. Mihraben i moskén är gjord av marmor från norra Indien, och moskén används fortfarande.",
+        "en": "In Mogadishu, in present-day Somalia, the Fakhr al-Din Mosque is built. An inscription dates the building to 1269. The mosque’s mihrab is made of marble from northern India, and the mosque is still in use.",
+        "de": "In Mogadischu, im heutigen Somalia, wird die Fakhr-al-Din-Moschee gebaut. Eine Inschrift datiert den Bau auf 1269. Der Mihrab der Moschee ist aus Marmor aus Nordindien, und die Moschee wird noch heute genutzt.",
+        "es": "En Mogadiscio, en la actual Somalia, se construye la mezquita de Fakhr al-Din. Una inscripción data la obra en 1269. El mihrab de la mezquita es de mármol del norte de la India, y la mezquita sigue en uso.",
+        "fr": "À Mogadiscio, dans l’actuelle Somalie, la mosquée Fakhr al-Din est construite. Une inscription date sa construction de 1269. Le mihrab de la mosquée est en marbre du nord de l’Inde, et la mosquée est toujours utilisée."
+      },
+      "question": {
+        "sv": "Marmorn kom från norra Indien. Vad säger det om hur långt handeln nådde?",
+        "en": "The marble came from northern India. What does that say about how far trade reached?",
+        "de": "Der Marmor kam aus Nordindien. Was sagt das darüber, wie weit der Handel reichte?",
+        "es": "El mármol venía del norte de la India. ¿Qué dice eso sobre hasta dónde llegaba el comercio?",
+        "fr": "Le marbre venait du nord de l’Inde. Qu’est-ce que cela dit de la portée du commerce ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "fakhr-al-din-moskeen-mogadishu-1269",
+      "sources": [
+        "wp-fakhr-al-din-mosque",
+        "wp-sultanate-of-mogadishu"
+      ]
+    },
+    {
+      "id": "stora-zimbabwe",
+      "at": 1300,
+      "camera": {
+        "lat": -20.27,
+        "lon": 30.93,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Stora Zimbabwe",
+        "en": "Great Zimbabwe",
+        "de": "Groß-Simbabwe",
+        "es": "Gran Zimbabue",
+        "fr": "Grand Zimbabwe"
+      },
+      "text": {
+        "sv": "I dagens Zimbabwe byggde shonafolkets förfäder en stad av sten. Från 1200-talet var den huvudstad i kungariket Stora Zimbabwe. Guld och elfenben fördes via swahilistäder som Sofala ut i handeln på Indiska oceanen, och glaspärlor och porslin från Kina och Persien kom tillbaka.",
+        "en": "In present-day Zimbabwe the ancestors of the Shona people built a city of stone. From the 13th century it was the capital of the Kingdom of Great Zimbabwe. Gold and ivory were sent through Swahili towns such as Sofala into the Indian Ocean trade, and glass beads and porcelain from China and Persia came back.",
+        "de": "Im heutigen Simbabwe bauten die Vorfahren der Shona eine Stadt aus Stein. Ab dem 13. Jahrhundert war sie die Hauptstadt des Königreichs Groß-Simbabwe. Gold und Elfenbein gelangten über Swahili-Städte wie Sofala in den Handel auf dem Indischen Ozean, und Glasperlen und Porzellan aus China und Persien kamen zurück.",
+        "es": "En la actual Zimbabue, los antepasados del pueblo shona construyeron una ciudad de piedra. Desde el siglo XIII fue la capital del reino de Gran Zimbabue. El oro y el marfil pasaban por ciudades suajilis como Sofala al comercio del océano Índico, y de vuelta llegaban cuentas de vidrio y porcelana de China y Persia.",
+        "fr": "Dans l’actuel Zimbabwe, les ancêtres du peuple shona bâtirent une ville de pierre. À partir du XIIIe siècle, elle fut la capitale du royaume du Grand Zimbabwe. L’or et l’ivoire passaient par des villes swahilies comme Sofala vers le commerce de l’océan Indien, et des perles de verre et de la porcelaine de Chine et de Perse revenaient en retour."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "stora-zimbabwe",
+      "sources": [
+        "wp-great-zimbabwe"
+      ]
+    },
+    {
+      "id": "kilwa",
+      "at": 1331,
+      "camera": {
+        "lat": -8.96,
+        "lon": 39.51,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kilwa, 1331",
+        "en": "Kilwa, 1331",
+        "de": "Kilwa, 1331",
+        "es": "Kilwa, 1331",
+        "fr": "Kilwa, 1331"
+      },
+      "text": {
+        "sv": "På 1300-talet var Kilwa, på en ö i dagens Tanzania, den mäktigaste staden på swahilikusten. Här byttes guld, järn och elfenben från inlandet mot pärlor, tyger, porslin och kryddor från Asien. Kilwa präglade egna mynt, och sådana mynt har hittats ända i Stora Zimbabwe. Den marockanske resenären Ibn Battuta kom hit 1331 och beskrev Kilwa som en av världens vackraste städer.",
+        "en": "In the 14th century Kilwa, on an island in present-day Tanzania, was the most powerful city on the Swahili coast. Here gold, iron and ivory from the interior were exchanged for beads, cloth, porcelain and spices from Asia. Kilwa minted its own coins, and such coins have been found as far away as Great Zimbabwe. The Moroccan traveller Ibn Battuta came here in 1331 and described Kilwa as one of the most beautiful cities in the world.",
+        "de": "Im 14. Jahrhundert war Kilwa, auf einer Insel im heutigen Tansania, die mächtigste Stadt an der Swahili-Küste. Hier wurden Gold, Eisen und Elfenbein aus dem Landesinneren gegen Perlen, Stoffe, Porzellan und Gewürze aus Asien getauscht. Kilwa prägte eigene Münzen, und solche Münzen wurden bis nach Groß-Simbabwe gefunden. Der marokkanische Reisende Ibn Battuta kam 1331 hierher und beschrieb Kilwa als eine der schönsten Städte der Welt.",
+        "es": "En el siglo XIV, Kilwa, en una isla de la actual Tanzania, era la ciudad más poderosa de la costa suajili. Aquí se cambiaban oro, hierro y marfil del interior por cuentas, telas, porcelana y especias de Asia. Kilwa acuñaba su propia moneda, y se han encontrado monedas suyas incluso en Gran Zimbabue. El viajero marroquí Ibn Battuta llegó aquí en 1331 y describió Kilwa como una de las ciudades más bellas del mundo.",
+        "fr": "Au XIVe siècle, Kilwa, sur une île de l’actuelle Tanzanie, était la ville la plus puissante de la côte swahilie. On y échangeait l’or, le fer et l’ivoire de l’intérieur contre des perles, des tissus, de la porcelaine et des épices d’Asie. Kilwa frappait sa propre monnaie, et de telles pièces ont été retrouvées jusqu’au Grand Zimbabwe. Le voyageur marocain Ibn Battûta y arriva en 1331 et décrivit Kilwa comme l’une des plus belles villes du monde."
+      },
+      "question": {
+        "sv": "Ibn Battuta berömde stadens sultan. Hur kan det ha påverkat hans beskrivning av Kilwa?",
+        "en": "Ibn Battuta praised the city’s sultan. How might that have affected his description of Kilwa?",
+        "de": "Ibn Battuta lobte den Sultan der Stadt. Wie könnte das seine Beschreibung von Kilwa beeinflusst haben?",
+        "es": "Ibn Battuta elogió al sultán de la ciudad. ¿Cómo pudo influir eso en su descripción de Kilwa?",
+        "fr": "Ibn Battûta a fait l’éloge du sultan de la ville. Comment cela a-t-il pu influencer sa description de Kilwa ?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "kilwa-pa-sin-hojd",
+      "sources": [
+        "wp-kilwa-kisiwani"
+      ]
+    },
+    {
+      "id": "malacka",
+      "at": 1400,
+      "camera": {
+        "lat": 2.2,
+        "lon": 102.25,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Malacka, omkring 1400",
+        "en": "Malacca, around 1400",
+        "de": "Malakka, um 1400",
+        "es": "Malaca, hacia 1400",
+        "fr": "Malacca, vers 1400"
+      },
+      "text": {
+        "sv": "På andra sidan Indiska oceanen grundar Parameswara omkring 1400 ett nytt rike i Malacka, på Malackahalvöns västkust. Under 1400-talet blir staden en av sin tids viktigaste omlastningshamnar och ett centrum för islam och det malajiska språket. Den kinesiske amiralen Zheng He kom dit flera gånger med sina flottor.",
+        "en": "On the other side of the Indian Ocean, around 1400 Parameswara founds a new kingdom in Malacca, on the west coast of the Malay Peninsula. During the 15th century the city becomes one of the most important transshipment ports of its time and a centre of Islam and the Malay language. The Chinese admiral Zheng He came there several times with his fleets.",
+        "de": "Auf der anderen Seite des Indischen Ozeans gründet Parameswara um 1400 ein neues Reich in Malakka an der Westküste der Malaiischen Halbinsel. Im 15. Jahrhundert wird die Stadt zu einem der wichtigsten Umschlaghäfen ihrer Zeit und zu einem Zentrum des Islams und der malaiischen Sprache. Der chinesische Admiral Zheng He kam mehrmals mit seinen Flotten dorthin.",
+        "es": "Al otro lado del océano Índico, hacia 1400, Parameswara funda un nuevo reino en Malaca, en la costa occidental de la península malaya. Durante el siglo XV la ciudad se convierte en uno de los puertos de transbordo más importantes de su tiempo y en un centro del islam y de la lengua malaya. El almirante chino Zheng He llegó allí varias veces con sus flotas.",
+        "fr": "De l’autre côté de l’océan Indien, vers 1400, Parameswara fonde un nouveau royaume à Malacca, sur la côte ouest de la péninsule Malaise. Au XVe siècle, la ville devient l’un des ports de transbordement les plus importants de son temps et un centre de l’islam et de la langue malaise. L’amiral chinois Zheng He y vint plusieurs fois avec ses flottes."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "malacka-grundas",
+      "sources": [
+        "wp-malacca-sultanate"
+      ]
+    },
+    {
+      "id": "malindi",
+      "at": 1414,
+      "camera": {
+        "lat": 5.0,
+        "lon": 70.0,
+        "zoom": 1.0
+      },
+      "title": {
+        "sv": "Zheng He och Malindi, 1414",
+        "en": "Zheng He and Malindi, 1414",
+        "de": "Zheng He und Malindi, 1414",
+        "es": "Zheng He y Malindi, 1414",
+        "fr": "Zheng He et Malindi, 1414"
+      },
+      "text": {
+        "sv": "Mellan 1405 och 1433 ledde Zheng He sju sjöexpeditioner för Kinas kejsare, och den första flottan hade 317 fartyg. Flottorna nådde Arabiska halvön och Afrikas horn. 1414 kom de till Malindi på Östafrikas kust, och stadens härskare skickade med dem ett sändebud med en giraff som gåva till Kina.",
+        "en": "Between 1405 and 1433 Zheng He led seven sea expeditions for the emperors of China, and the first fleet had 317 ships. The fleets reached the Arabian Peninsula and the Horn of Africa. In 1414 they came to Malindi on the coast of East Africa, and the town’s ruler sent an envoy with them, with a giraffe as a gift to China.",
+        "de": "Zwischen 1405 und 1433 leitete Zheng He sieben Seeexpeditionen für die Kaiser Chinas, und die erste Flotte hatte 317 Schiffe. Die Flotten erreichten die Arabische Halbinsel und das Horn von Afrika. 1414 kamen sie nach Malindi an der Küste Ostafrikas, und der Herrscher der Stadt schickte einen Gesandten mit ihnen, mit einer Giraffe als Geschenk für China.",
+        "es": "Entre 1405 y 1433, Zheng He dirigió siete expediciones marítimas para los emperadores de China, y la primera flota tenía 317 barcos. Las flotas llegaron a la península arábiga y al Cuerno de África. En 1414 llegaron a Malindi, en la costa de África oriental, y el soberano de la ciudad envió con ellas a un emisario con una jirafa como regalo para China.",
+        "fr": "Entre 1405 et 1433, Zheng He mena sept expéditions maritimes pour les empereurs de Chine, et la première flotte comptait 317 navires. Les flottes atteignirent la péninsule Arabique et la Corne de l’Afrique. En 1414, elles arrivèrent à Malindi, sur la côte de l’Afrique de l’Est, et le souverain de la ville envoya avec elles un émissaire accompagné d’une girafe offerte à la Chine."
+      },
+      "question": {
+        "sv": "Turen började med elfenben i Adulis och slutar med en giraff från Malindi. Vilka varor, idéer och människor har rest över havet i turen?",
+        "en": "The tour began with ivory in Adulis and ends with a giraffe from Malindi. Which goods, ideas and people have crossed the sea in this tour?",
+        "de": "Die Tour begann mit Elfenbein in Adulis und endet mit einer Giraffe aus Malindi. Welche Waren, Ideen und Menschen sind in dieser Tour über das Meer gereist?",
+        "es": "El recorrido empezó con marfil en Adulis y termina con una jirafa de Malindi. ¿Qué mercancías, ideas y personas han cruzado el mar en este recorrido?",
+        "fr": "La visite a commencé avec l’ivoire d’Adulis et se termine avec une girafe de Malindi. Quelles marchandises, quelles idées et quelles personnes ont traversé la mer au cours de cette visite ?"
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "zheng-hes-resor",
+      "sources": [
+        "wp-zheng-he",
+        "wp-malindi"
+      ]
+    }
+  ]
+}

@@ -8,12 +8,14 @@ import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
+import { applyIcons } from './ui/icons.js';
 import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { LevelSwitch } from './ui/level-switch.js';
+import { LandscapePanel } from './ui/landscape.js';
 import { LAYERS } from './layers/index.js';
 import { hasTag } from './layers/events.js';
 import { Panel } from './ui/panel.js';
@@ -41,7 +43,7 @@ import { FlatMap } from './ui/flatmap.js';
 import { downloadPoster, baseMapNoteText } from './ui/poster.js';
 import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
-import { ViewMenu, ExtraMenu } from './ui/viewmenu.js';
+import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
 import { LayerRegistry } from './layers/registry.js';
@@ -68,8 +70,9 @@ import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
+import { StartHint } from './ui/borjahar.js';
 import { Humor } from './ui/humor.js';
-import { createSurfaces } from './surfaces.js';
+import { createSurfaces, skarmklass } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
@@ -103,6 +106,7 @@ function warCards(events) {
 async function start() {
   // Språket (#63): sidans fasta texter på valt språk innan något annat skriver i dem
   applyStatic();
+  applyIcons(); // spela-ikonen i knapparna (#4346); texten ovan står kvar bredvid
   $('lang-note').hidden = !!LANG_INFO.complete;
   // Presentationsläget (#488): ?presentation=1 i adressen, eller knappen i För lärare (#1315). Det sparar inget val.
   const presentation = createPresentation({ $, flush: () => app.address?.flush() });
@@ -150,6 +154,14 @@ async function start() {
   // Funktionerna fylls i när varje controller skapas längre ner; anropen sker först efter starten.
   const narrow = matchMedia('(max-width: 760px)');
   const app = { $, data, views, state, store, registry, globe, flatMap, narrow, surfaces: createSurfaces() }; // surfaces: stängregistret (#894)
+  app.landscape = new LandscapePanel({ root: $('app'), globe, getElement: $, foldBtn: $('time-fold') }); // liggande telefon: panel till höger, globen till vänster (#4204)
+  // Skärmklassen för regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js): mobil, liggande telefon, surfplatta, dator under och över 1400 px
+  const skarmFraga = {
+    liggande: matchMedia('(max-height: 480px) and (orientation: landscape)'),
+    platta: matchMedia('(min-width: 761px) and (max-width: 1100px), (pointer: coarse) and (min-width: 761px) and (max-width: 1194px)'), // som Visste du?-kortets surfplatteläge (js/ui/funfact.js)
+    trang: matchMedia('(max-width: 1399px)'),
+  };
+  app.surfaces.screen = () => skarmklass({ smal: narrow.matches, liggande: skarmFraga.liggande.matches, platta: skarmFraga.platta.matches, trang: skarmFraga.trang.matches });
   app.bigText = new BigText({ input: $('settings').querySelector('input[data-big-text]'), root: $('app') }); // Stor text och förstoring från 1 600 px (#4205)
   // Listan över en klunga som inte kan delas (#3551): ett tryck på en rad öppnar händelsen, som ett tryck på en enskild markör. Samma ruta på globen och i Platt karta.
   app.clusterList = flatMap.clusterList = new ClusterList($('cluster-list'), {
@@ -217,8 +229,7 @@ async function start() {
   }, { funfacts: [...data.funfacts, ...warCards(data.events), ...perspectiveCards(data.perspektiv, data.byId)], byId: data.byId, srcById: data.srcById, styles: data.styles, surprise: $('ff-surprise') });
   // Smal skärm (#361): faktarutan som ark nedifrån med tre lägen, och mobilmenyn (#530): Samtidigt och Meny i raden överst
   const detailSheet = new Sheet($('detail'));
-  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), keep: $('samtidigt-split'), label: t(views?.menu?.label) });
-  const extraMenu = new ExtraMenu({ toggle: $('btn-more'), menu: $('extra-menu') });
+  const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), label: t(views?.menu?.label) });
   const sources = new SourcesDialog({ root: $('sources-dialog'), body: $('sources-body'), close: $('sources-close'), openBtn: $('btn-sources') }, data);
 
   const timeline = new Timeline({
@@ -266,8 +277,9 @@ async function start() {
   // Startvyn (#2559): ett nytt besök börjar i den vy som datan utser (defaultView, Visste du?-korten utan riken), ett sparat
   // uttryckligt vyval går före den, och en delad adress börjar som förut i linkView. Länkens egna lager, en tur och en lektion
   // ställs in efteråt (adressen) och får alltid företräde. Bara ett tryck på en vy i Lager sparas; Återställ startvyn tar bort valet.
+  const sharedStart = hasSharedAddress({ hash: location.hash, search: location.search }); // läses före att sidan skriver sin egen adress; Börja här! (#4262) visas inte med en delad adress
   const firstView = chooseStartView({
-    shared: hasSharedAddress({ hash: location.hash, search: location.search }), saved: readSavedView(),
+    shared: sharedStart, saved: readSavedView(),
     defaultView: views?.defaultView ?? null, linkView: views?.linkView ?? null, ids: views?.views?.map(v => v.id) ?? [],
   });
   if (firstView) layers.applyView(firstView);
@@ -818,11 +830,11 @@ async function start() {
   // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
   // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
   // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
-  // panelen stänger det bara i smal skärm: i bred skärm delar de läsyta (#998). Kortet anropar inte opened(), så det stänger inget själv.
+  // panelen stänger det också i bred skärm (#4354, S-07: förut bara i smal skärm, och knappen blev mässingsfärgad utan att panelen syntes bakom kortet):
+  // den som öppnas sist vinner. En panel som redan är öppen när kortet öppnas ur dess lista ligger kvar dold under kortet (#2781). Kortet anropar inte opened(), så det stänger inget själv.
   const eventCardOpen = () => !$('detail').hidden && !$('detail').classList.contains('detail-place');
   surfaces.register('event-card', 'kort', (refocus, by) => {
     if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
-    if (by === 'panel' && !narrow.matches) return;
     app.select(null, false);
   }, { isOpen: eventCardOpen, central: false });
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
@@ -835,13 +847,11 @@ async function start() {
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
   surfaces.register('themes', 'meny', () => focusCtl.themeMenu.close(false), { isOpen: () => focusCtl.themeMenu.isOpen, opener: $('btn-themes'), central: true }); // Teman (#3465)
-  // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
+  // Meny (en meny på alla skärmar sedan #4261; förut Meny i mobilen och Mer i datorn) stängs när en annan meny öppnas, till exempel språklistan (#1167)
   menu('viewmenu', () => viewMenu.isOpen, () => viewMenu.set(false), 'more-toggle');
-  menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
   panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
-  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny och Mer anmäler sig som öppnade (#3533): de stänger Hoppa till år och andra menyer också med tangentbord
-  extraMenu.onOpen = () => surfaces.opened('extra');
+  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny anmäler sig som öppnad (#3533): den stänger Hoppa till år och andra menyer också med tangentbord
   // Under en tur väntar Samtidigt (#1865): knappen är inaktiv så länge klassen touring står på sidan (turen, lektionen och slutkortet)
   const syncPanelWait = () => panel.setWaiting($('app').classList.contains('touring'));
   new MutationObserver(syncPanelWait).observe($('app'), { attributes: true, attributeFilter: ['class'] });
@@ -954,14 +964,14 @@ async function start() {
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
-  $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Lämna förslag i Mer (#1575)
+  $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Skicka förslag i Meny, under Dela (#1575, #4261, namnet #4355)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
   // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
   $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
   $('about-sources').addEventListener('click', () => { aboutCard.close(true); sources.open(); });
-  // Om dina uppgifter (#4240): integritetssidan har inget eget menyval. Den öppnas från Om projektet och från förslagsformuläret (som stängs
-  // utan att det skrivna försvinner) och läggs under menyknapparna som Om projektet. Länken till IMY går till myndighetens sida på valt språk.
-  const privacyCard = new Help({ root: $('privacy'), anchor: $('btn-about'), close: $('privacy-close') });
+  // Om dina uppgifter (#4240, menyval under Om sedan #4261): integritetssidan öppnas från menyn, från Om projektet och från förslagsformuläret (som stängs
+  // utan att det skrivna försvinner) och läggs under menyknapparna. Länken till IMY går till myndighetens sida på valt språk.
+  const privacyCard = new Help({ root: $('privacy'), button: $('btn-privacy'), anchor: $('btn-about'), close: $('privacy-close') });
   $('privacy-imy').href = ui('privacy.complain.url');
   $('about-privacy').addEventListener('click', () => { aboutCard.close(false); privacyCard.open(true, $('btn-about')); });
   $('fb-privacy-open').addEventListener('click', () => { const back = feedback.opener; feedback.close(); privacyCard.open(true, back?.isConnected ? back : $('btn-about')); });
@@ -981,6 +991,13 @@ async function start() {
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
   menu('lang', () => !$('lang-menu').hidden, () => langPicker.close(), 'btn-lang');
+  // Upplysningen om en ofärdig översättning (#1308) är ett besked som alla andra: den stängs av varje ruta, meny eller dialog som öppnas och av Escape (#4345),
+  // så att den inte ligger kvar över panelernas rubriker.
+  if (langPicker.notice) {
+    const betaNotice = langPicker.notice;
+    surfaces.register('lang-notice', 'besked', () => betaNotice.remove(), { isOpen: () => betaNotice.isConnected });
+    surfaces.opened('lang-notice');
+  }
   // Startkameran (#1317): på dator börjar globen på lägsta zoom så att kortets händelser ligger fria från Visste du?-kortet; en delad adress anger själv kameran
   const start = startView({ hash: location.hash, search: location.search, wide: matchMedia(WIDE_QUERY).matches });
   globe.flyTo(start.lat, start.lon, 1600);
@@ -991,7 +1008,7 @@ async function start() {
   let introFrom = null;
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
-    back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
+    back: $('intro-back'), next: $('intro-next'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
     onStart: year => {
@@ -1007,13 +1024,19 @@ async function start() {
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),
-    fallbackFocus: () => $('btn-more'),
+    fallbackFocus: () => $('more-toggle'),
   });
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
-  introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
+  const introLabel = introButton.querySelector('.btn-label'); // ikonen står kvar framför texten (#4262)
+  introLabel.textContent = introData?.labels?.start ? t(introData.labels.start) : introLabel.textContent;
   introButton.addEventListener('click', () => intro.open(introButton));
+  // Börja här! (#4262): lappen vid första besöket, över Visste du?-kortet; stänger sig själv när besökaren börjar och visas inte igen (js/ui/borjahar.js)
+  app.startHint = new StartHint({
+    root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
+    anchors: [$('funfact'), $('ff-tab')], app: $('app'), surfaces: app.surfaces, shared: sharedStart,
+  });
 
   // Engångstips vid tidslinjen (#996): visas tills besökaren har rört tidslinjen eller stängt det, sedan aldrig igen
   const yearTip = $('year-tip');
@@ -1043,7 +1066,7 @@ async function start() {
     eventMeta: $('quiz-event-meta'), question: $('quiz-question'), options: $('quiz-options'), result: $('quiz-result'),
     verdict: $('quiz-verdict'), funfact: $('quiz-funfact'), sources: $('quiz-sources'), next: $('quiz-next'),
     title: $('quiz-title'), origin: $('quiz-origin'),
-  }, data, { fallbackFocus: () => $('btn-more') });
+  }, data, { fallbackFocus: () => $('more-toggle') });
 
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.
   const refreshDetail = () => { if (panel.selectedId && !$('detail').hidden) panel.showDetail(data.byId[panel.selectedId]); };
@@ -1051,7 +1074,7 @@ async function start() {
     root: $('hunt'), title: $('hunt-title'), task: $('hunt-task'), years: $('hunt-years'), progress: $('hunt-progress'),
     list: $('hunt-list'), message: $('hunt-message'), done: $('hunt-done'), reflection: $('hunt-reflection'),
     sources: $('hunt-sources'), closeBtn: $('hunt-close'), endBtn: $('hunt-end'),
-  }, await loadMissions(), { timeline, byId: data.byId, srcById: data.srcById, onChange: refreshDetail, fallbackFocus: () => $('btn-more'), store, get lesson() { return app.lesson; }, get tour() { return app.tour; } });
+  }, await loadMissions(), { timeline, byId: data.byId, srcById: data.srcById, onChange: refreshDetail, fallbackFocus: () => $('more-toggle'), store, get lesson() { return app.lesson; }, get tour() { return app.tour; } });
   app.hunt = hunt;
   panel.huntFor = e => hunt.buttonFor(e);
   panel.onHunt = e => hunt.add(e);
@@ -1067,6 +1090,7 @@ async function start() {
     get lesson() { return app.lesson; }, // lektionsläget (#795) skapas efter spelaren
     get duk() { return app.duk; }, // duken (#4223) skapas efter lektionsläget; turen anropar onStep vid varje steg
     get places() { return app.places; }, // turens steg med en plats (#1163)
+    get landscape() { return app.landscape; }, // liggande telefon (#4204): faktarutan öppnas inte av sig själv i en tur
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)
@@ -1124,6 +1148,20 @@ async function start() {
   // till handtaget. Det fälls inte upp igen av sig självt. Kort (platskort, händelsekort) och besked fäller inte ner det.
   surfaces.onSurfaceOpen = (id, group) => { if (group === 'meny' || group === 'sidopanel' || group === 'dialog' || id === 'jump' || id === 'range') ff.yieldToSurface(); };
   surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
+  // Visste du? är en läsruta i regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js): kortet viker sig (fälls ihop till fliken eller
+  // handtaget) när en annan ruta öppnas och skärmen inte rymmer båda, och ett tryck på fliken eller handtaget stänger i sin tur det som annars blir kvar
+  // (surfaces.opened). Öppnandet märks på kortets hidden och klass, så att FunFacts egen kod inte behöver känna till registret.
+  surfaces.register('funfact', 'lasning', () => ff.foldForSurface(), { isOpen: () => ff.shown, central: false });
+  // Besökarens eget tryck (fliken, handtaget, kortet, en dragning) stänger det som annars blir kvar; när kortet visas av sig självt (ett år får nya kort,
+  // Spela öppnar det) vinner de som redan är öppna, och kortet viker sig i stället (surfaces.trim med passive).
+  let ffWasShown = ff.shown, ffByUser = false;
+  const ffUser = () => { ffByUser = true; setTimeout(() => { ffByUser = false; }, 0); };
+  for (const [el, ev] of [[$('ff-tab'), 'click'], [$('funfact'), 'click'], [$('funfact'), 'keydown'], [$('funfact'), 'pointerup']]) el.addEventListener(ev, ffUser, true);
+  new MutationObserver(() => {
+    const nu = ff.shown;
+    if (nu && !ffWasShown) { if (ffByUser) surfaces.opened('funfact'); else surfaces.trim('funfact', { passive: true }); }
+    ffWasShown = ff.shown;
+  }).observe($('funfact'), { attributes: true, attributeFilter: ['hidden', 'class'] });
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
   // Glöm mina inställningar (#4244): bekräftelsen är en egen yta, så att Escape avbryter den före Inställningar
@@ -1133,15 +1171,28 @@ async function start() {
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
-  surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
+  surfaces.watch('sources', $('sources-dialog'), 'dialog', refocus => sources.hide(refocus !== false), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
   // Förvarningen före känsligt innehåll (#4183): Escape, ett tryck utanför och en annan öppnad dialog är Tillbaka; fokus går tillbaka till knappen som startade
   app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
   surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
-  surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });
-  // Källor, Kom igång och Lämna förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
-  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Lämna förslag öppnas också från Hjälp och Om projektet)
+  // Förslagsformuläret är modalt (#4336, S-02): medan det är öppet blockeras toppraden (se surfaces.onStateChange nedan), och fokus går tillbaka
+  // till knappen bara när formuläret stängs av besökaren (refocus), inte när en annan dialog öppnas och tar fokus (S-10)
+  surfaces.watch('feedback', $('feedback'), 'dialog', refocus => feedback.close(refocus !== false), { opener: () => feedback.opener, modal: true });
+  feedback.onToggle = () => surfaces.sync();
+  // Dialog och modal dialog (#4336): klasserna dialog-open (en dialog är öppen: Följ-fältet döljs i smal skärm, css/style.css, S-08) och dialog-modal
+  // (förslagsformuläret) står på #app. Under en modal dialog är toppraden (Samtidigt, Meny, Mer, språk och årtalet som öppnar Hoppa till år)
+  // inert: ingenting i den går att trycka på eller nå med tangentbordet, och Samtidigt-panelen öppnas inte bakom formuläret (S-02).
+  const topBar = [document.querySelector('.top-actions'), document.querySelector('.year-readout')].filter(Boolean);
+  surfaces.onStateChange = ({ dialog, modal }) => {
+    $('app').classList.toggle('dialog-open', dialog);
+    $('app').classList.toggle('dialog-modal', modal);
+    for (const el of topBar) el.inert = modal;
+  };
+  panel.blocked = () => surfaces.modalOpen();
+  // Källor, Kom igång och Skicka förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
+  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Skicka förslag öppnas också från Hjälp och Om projektet)
   for (const [dialog, button] of [['sources-dialog', 'btn-sources'], ['intro', 'btn-intro'], ['feedback', 'btn-feedback']]) {
     const sync = () => $(button).setAttribute('aria-expanded', String(!$(dialog).hidden));
     new MutationObserver(sync).observe($(dialog), { attributes: true, attributeFilter: ['hidden'] });
