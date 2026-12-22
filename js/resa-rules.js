@@ -207,3 +207,23 @@ export function beforeAfter(stops, here, rnd = Math.random) {
   const other = shuffle(stops, rnd).find(e => gapBetween(e, here) > 0 && Math.abs(e.start - here.start) >= 100);
   return other ? { other, before: other.start < here.start } : null;
 }
+
+// ---------- Souvenirer och yrkesintyg: påhittade spelföremål, inga historiska påståenden ----------
+
+/** Resans priser: varje souvenir får ett eget pris (1–6 mynt) i varje världsdel, så att det lönar sig att sälja på rätt plats. */
+export function makePrices(items, regions, rnd = Math.random) {
+  return Object.fromEntries(items.map(item => {
+    const prices = shuffle([1, 2, 3, 4, 5, 6], rnd);
+    return [item, Object.fromEntries(regions.map((r, i) => [r, prices[i % prices.length]]))];
+  }));
+}
+
+/** Dagens vara på marknaden: en av dem som är billiga (högst 3 mynt) här, annars den billigaste. */
+export function offerIn(prices, region, rnd = Math.random) {
+  const items = shuffle(Object.keys(prices), rnd).sort((a, b) => prices[a][region] - prices[b][region]);
+  const cheap = items.filter(i => prices[i][region] <= 3);
+  return cheap.length ? cheap[Math.floor(rnd() * cheap.length)] : items[0];
+}
+
+/** Har man intyg i rollen? wins: antal lyckade småspel per tema. */
+export const hasCertificate = (config, wins, theme) => (wins[theme] ?? 0) >= config.certificateAt;

@@ -2016,5 +2016,18 @@
   "resa.brief.spy": "Un documento debe salir en secreto. Lee antes, puede haber preguntas.",
   "resa.brief.photo": "Hace falta ayuda con las fotos. Lee sobre el lugar.",
   "resa.brief.language": "Vas a interpretar para viajeros. Empieza leyendo sobre el lugar.",
-  "resa.brief.reporter": "El periódico quiere una crónica desde aquí. Infórmate."
+  "resa.brief.reporter": "El periódico quiere una crónica desde aquí. Infórmate.",
+  "resa.certificates": "Certificados",
+  "resa.newCertificate": "Nuevo certificado: {role}. Desde ahora +{n} monedas de sueldo en ese trabajo.",
+  "resa.market": "Mercado · bolsa {n}/{max}",
+  "resa.buy": "Comprar: {item}",
+  "resa.sell": "Vender: {item}",
+  "resa.paid": "Pagaste {n}",
+  "resa.bagFull": "La bolsa está llena",
+  "resa.item.marble": "una canica",
+  "resa.item.button": "un botón de latón",
+  "resa.item.flute": "un silbato de madera",
+  "resa.item.shell": "una concha",
+  "resa.item.crayons": "una caja de ceras",
+  "resa.item.spinner": "una peonza"
 }

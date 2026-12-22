@@ -2016,5 +2016,18 @@
   "resa.brief.spy": "Ein Dokument muss heimlich hinaus. Lies zuerst, es könnten Fragen kommen.",
   "resa.brief.photo": "Beim Fotografieren wird Hilfe gebraucht. Lies über den Ort.",
   "resa.brief.language": "Du sollst für Reisende dolmetschen. Lies zuerst über den Ort.",
-  "resa.brief.reporter": "Die Zeitung will einen Bericht von hier. Lies dich ein."
+  "resa.brief.reporter": "Die Zeitung will einen Bericht von hier. Lies dich ein.",
+  "resa.certificates": "Arbeitszeugnisse",
+  "resa.newCertificate": "Neues Arbeitszeugnis: {role}. Ab jetzt +{n} Münzen Lohn für diese Arbeit.",
+  "resa.market": "Markt · Tasche {n}/{max}",
+  "resa.buy": "Kaufen: {item}",
+  "resa.sell": "Verkaufen: {item}",
+  "resa.paid": "Du hast {n} bezahlt",
+  "resa.bagFull": "Die Tasche ist voll",
+  "resa.item.marble": "eine Glasmurmel",
+  "resa.item.button": "ein Messingknopf",
+  "resa.item.flute": "eine Holzpfeife",
+  "resa.item.shell": "eine Muschel",
+  "resa.item.crayons": "eine Schachtel Kreiden",
+  "resa.item.spinner": "ein Kreisel"
 }

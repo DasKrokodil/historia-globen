@@ -1896,5 +1896,18 @@
   "resa.brief.spy": "Ett dokument måste ut i hemlighet. Läs först, det kan komma frågor.",
   "resa.brief.photo": "Fotografen behöver hjälp med bilderna. Läs om platsen.",
   "resa.brief.language": "Du ska tolka för resande. Börja med att läsa om platsen.",
-  "resa.brief.reporter": "Tidningen vill ha en rapport härifrån. Läs på."
+  "resa.brief.reporter": "Tidningen vill ha en rapport härifrån. Läs på.",
+  "resa.certificates": "Yrkesintyg",
+  "resa.newCertificate": "Nytt yrkesintyg: {role}. +{n} mynt i lön för det jobbet från och med nu.",
+  "resa.market": "Marknaden · väskan {n}/{max}",
+  "resa.buy": "Köp: {item}",
+  "resa.sell": "Sälj: {item}",
+  "resa.paid": "Du betalade {n}",
+  "resa.bagFull": "Väskan är full",
+  "resa.item.marble": "en glaskula",
+  "resa.item.button": "en mässingsknapp",
+  "resa.item.flute": "en vissla av trä",
+  "resa.item.shell": "en snäcka",
+  "resa.item.crayons": "ett paket kritor",
+  "resa.item.spinner": "en snurra"
 }

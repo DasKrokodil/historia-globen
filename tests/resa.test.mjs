@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -115,4 +115,17 @@ test('före eller efter har alltid ett tydligt svar', () => {
     assert.equal(q.before, q.other.start < here.start);
     assert.ok(Math.abs(q.other.start - here.start) >= 100);
   }
+});
+
+test('souvenirerna har olika pris i varje världsdel och marknadens vara är billig när det går', () => {
+  const rnd = seeded(21), regions = ['Europa', 'Asien', 'Afrika', 'Amerika', 'Oceanien'];
+  const prices = makePrices(config.souvenirs, regions, rnd);
+  for (const item of config.souvenirs) assert.equal(new Set(Object.values(prices[item])).size, regions.length);
+  for (const r of regions) {
+    const offer = offerIn(prices, r, rnd);
+    const cheapest = Math.min(...config.souvenirs.map(i => prices[i][r]));
+    assert.ok(prices[offer][r] <= Math.max(3, cheapest));
+  }
+  assert.equal(hasCertificate(config, { spy: 1 }, 'spy'), false);
+  assert.equal(hasCertificate(config, { spy: 2 }, 'spy'), true);
 });

@@ -17,4 +17,6 @@
 
 **Temajobb och mynt (beslut DasKrokodil 2026-12-22):** varje landning lottar en roll (arkivassistent, kurir, budbärare, fotografhjälp, tolk, reporter) med briefing (händelsens sammanfattning), två frågor (när är du, före eller efter) och ett småspel. Tidsenergin är ersatt av mynt: rätt svar och småspel ger lön, biljetter kostar, ledtråd och försäkring kan köpas. Tomt på mynt ger ett extrajobb i stället för att resan tar slut.
 
+**Souvenirhandel och yrkesintyg (beslut DasKrokodil 2026-12-22):** en marknad efter varje jobb, priser per världsdel, väska med tre platser. Två lyckade småspel i samma roll ger intyg och ett mynt extra i lön. Souvenirerna är påhittade spelföremål utan historiska påståenden.
+
 **Inte med än:** ledtrådar som löses i tidslinjen, sparat pass och ljud.

@@ -3,7 +3,7 @@
 import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, canPlay, job, reward, pickJob, beforeAfter } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, job, reward, pickJob, beforeAfter, makePrices, offerIn, hasCertificate } from '../resa-rules.js';
 import { node } from './resa-dom.js';
 import { playGame } from './resa-games.js';
 
@@ -91,6 +91,9 @@ export class TimeTravel {
     this.show(node('p', 'intro-text', ui('resa.intro', goal)), this.button(ui('resa.start'), null, () => {
       this.coins = this.config.startCoins;
       this.themes = [];
+      this.wins = {};
+      this.bag = [];
+      this.prices = makePrices(this.config.souvenirs, REGIONS);
       this.visited = [];
       this.games = [];
       this.arrive(this.stops[Math.floor(Math.random() * this.stops.length)]);
@@ -119,6 +122,8 @@ export class TimeTravel {
       ...row(REGIONS, stamps.regions, r => ui(`region.${r}`), this.config.goal.regions),
       ...row(ages.map(a => a.id), stamps.ages, id => ui(AGE_KEY[id]), this.config.goal.ages));
     this.status.replaceChildren(node('p', 'resa-energy', ui('resa.coins', { n: this.coins })), meter);
+    const certificates = this.config.themes.filter(theme => hasCertificate(this.config, this.wins, theme.id));
+    if (certificates.length) book.append(node('p', 'resa-count', `${ui('resa.certificates')}: ${certificates.map(theme => ui(`resa.theme.${theme.id}`)).join(', ')}`));
     this.book.replaceChildren(book);
   }
 
@@ -241,21 +246,67 @@ export class TimeTravel {
     this.show(...this.heading(ui(`resa.game.${game.kind}`)), game.el);
   }
 
-  /** Efter småspelet: lönen, facit, nästa hopp, bilden och källorna. */
+  /** Efter småspelet: lönen (med påslag för yrkesintyg), facit, marknaden, nästa hopp, bilden och källorna. */
   finish({ points, facit, events }, insured) {
-    const pay = points || (insured ? this.config.insurancePay : 0);
+    const { theme } = this.job;
+    const certified = hasCertificate(this.config, this.wins, theme);
+    const bonus = points && certified ? this.config.certificateBonus : 0;
+    const pay = points ? points + bonus : insured ? this.config.insurancePay : 0;
+    if (points) this.wins[theme] = (this.wins[theme] ?? 0) + 1;
     this.coins += pay;
     this.timeline.year = this.here.start;
     this.drawStatus();
     const verdict = node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: pay })
       : points ? ui('resa.near', { n: pay }) : pay ? ui('resa.insured', { n: pay }) : ui('resa.wrong'));
+    const earned = points && !certified && hasCertificate(this.config, this.wins, theme)
+      ? node('p', 'resa-job', ui('resa.newCertificate', { role: ui(`resa.theme.${theme}`), n: this.config.certificateBonus })) : null;
     const list = node('ul', 'resa-facit');
     for (const line of facit) list.append(node('li', null, line));
     const about = node('div', 'resa-about');
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
     const sources = node('div', 'resa-sources');
     this.drawSources(sources, [this.here, ...events]);
-    this.show(verdict, list, ...this.choices(), about, sources);
+    // Resmålen och marknadens vara lottas en gång per landning, så att ett köp inte byter biljetterna
+    this.stop = {
+      tickets: destinations(this.config, this.stops, this.visited, this.here),
+      offer: offerIn(this.prices, regionOf(this.here)),
+      after: node('div'),
+    };
+    this.drawAfter();
+    this.show(...[verdict, earned, list, this.stop.after, about, sources].filter(Boolean));
+  }
+
+  drawAfter() {
+    this.stop.after.replaceChildren(...this.market(), ...this.choices());
+  }
+
+  /** Marknaden: köp dagens souvenir här och sälj den där den är mer värd. */
+  market() {
+    const place = regionOf(this.here);
+    const { offer } = this.stop;
+    const box = node('div', 'intro-choices resa-market');
+    const trade = (label, meta, stub, disabled, act) => {
+      const b = this.button(label, meta, () => {
+        act();
+        this.drawStatus();
+        this.drawAfter();
+        this.stop.after.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
+      }, stub);
+      b.disabled = disabled;
+      box.append(b);
+    };
+    if (offer) {
+      const price = this.prices[offer][place];
+      const full = this.bag.length >= this.config.bagSize;
+      trade(ui('resa.buy', { item: ui(`resa.item.${offer}`) }), full ? ui('resa.bagFull') : null, `−${price}`,
+        full || this.coins < price, () => { this.coins -= price; this.bag.push({ item: offer, paid: price }); this.stop.offer = null; });
+    }
+    this.bag.forEach((thing, i) => {
+      const price = this.prices[thing.item][place];
+      trade(ui('resa.sell', { item: ui(`resa.item.${thing.item}`) }), ui('resa.paid', { n: thing.paid }), `+${price}`,
+        false, () => { this.coins += price; this.bag.splice(i, 1); });
+    });
+    return box.children.length ? [node('p', 'resa-job', ui('resa.market', { n: this.bag.length, max: this.config.bagSize })), box] : [];
   }
 
   async drawSources(box, events) {
@@ -279,7 +330,7 @@ export class TimeTravel {
   choices() {
     const out = [];
     if (passport(this.config, this.visited).full) out.push(this.button(ui('resa.home'), null, () => this.end('resa.won')));
-    const list = destinations(this.config, this.stops, this.visited, this.here).filter(d => d.cost <= this.coins);
+    const list = this.stop.tickets.filter(d => d.cost <= this.coins);
     if (list.length) {
       out.push(node('p', 'intro-text', ui('resa.next')));
       const box = node('div', 'intro-choices');

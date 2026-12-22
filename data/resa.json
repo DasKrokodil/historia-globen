@@ -117,5 +117,16 @@
     "rumor"
    ]
   }
- ]
+ ],
+ "souvenirs": [
+  "marble",
+  "button",
+  "flute",
+  "shell",
+  "crayons",
+  "spinner"
+ ],
+ "bagSize": 3,
+ "certificateAt": 2,
+ "certificateBonus": 1
 }

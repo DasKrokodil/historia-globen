@@ -2016,5 +2016,18 @@
   "resa.brief.spy": "A document has to get out in secret. Read first, there may be questions.",
   "resa.brief.photo": "The photographer needs help with the pictures. Read about the place.",
   "resa.brief.language": "You will interpret for travellers. Start by reading about the place.",
-  "resa.brief.reporter": "The newspaper wants a report from here. Read up."
+  "resa.brief.reporter": "The newspaper wants a report from here. Read up.",
+  "resa.certificates": "Certificates",
+  "resa.newCertificate": "New certificate: {role}. +{n} coins of pay for that job from now on.",
+  "resa.market": "Market · bag {n}/{max}",
+  "resa.buy": "Buy: {item}",
+  "resa.sell": "Sell: {item}",
+  "resa.paid": "You paid {n}",
+  "resa.bagFull": "Your bag is full",
+  "resa.item.marble": "a glass marble",
+  "resa.item.button": "a brass button",
+  "resa.item.flute": "a wooden whistle",
+  "resa.item.shell": "a seashell",
+  "resa.item.crayons": "a box of crayons",
+  "resa.item.spinner": "a spinning top"
 }
