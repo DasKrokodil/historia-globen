@@ -52,7 +52,65 @@ Anmärkningar:
 
 **Prövade men lämnade ungefärliga (9):** `aksums-mynt`, `kebra-nagast-skrivs`, `smittkoppor-sydney-1789`, `tupaias-karta-over-stilla-havet`, `halley-pa-sankt-helena`, `vai-skriften`, `levande-kvastfening-hittas-1938`, `bodyline-ashes-1932-33` och `fotsparen-i-laetoli-hittas`. Skälen står i tabellen nedan. Övriga med en mening om ungefärlig punkt (till exempel `slaget-vid-ridaniya`, `slaget-vid-tondibi`, `prostatastenar-vid-al-khiday`, `bumerangen-i-wyrie-swamp`, `dingobegravning-i-curracurrang`, `katanda-benharpuner`, `australasian-championships-forsta-1905`, `arl-flight-memory-unit-1956`) gäller ett slag utan koordinat i källorna, eller en plats som Wikidata saknar koordinat för; de lämnas med skälen i tabellen.
 
-**Tillkomna efter omgång 1, inte prövade (29):** `forsta-boplatserna-i-chuuk`, `lapitafolket-i-haapai`, `san-malningar-vid-thune-daterade`, `al-fazari-namner-ghana`, `niue-befolkas-fran-samoa`, `lokal-keramik-pa-mabuyag`, `dugongjakt-vid-goemu`, `fiskkrokar-av-snackskal-i-new-south-wales`, `keonehelelei-kilauea-1790`, `praumalning-i-djulirri`, `radama-oppnar-skolor-i-imerina-1820`, `utendi-wa-mwana-kupona-1858`, `stora-mahele-1848`, `maasai-stammer-kolonialstyret-1913`, `egyptiska-revolutionen-1919`, `etiopiens-forfattning-1931`, `west-african-pilot-1937`, `kvinnokriget-i-aba-1929`, `gordon-memorial-college-1902`, `umm-kulthum-radiokonserter-1934`, `fort-hare-1916`, `egyptiska-universitetet-1908`, `ilanga-lase-natal-1903`, `fuze-abantu-abamnyama-1922`, `abeokutas-kvinnor-mot-skatten-1946`, `flora-nwapa-efuru-1966`, `maasaiolympiaden-2012`, `richtersveld-varldsarv-2007`, `san-forskningsetisk-kod-2017`. De lades in efter 2026-12-21 och ingår inte i listan nedan.
+**Tillkomna efter omgång 1, inte prövade (29):** `forsta-boplatserna-i-chuuk`, `lapitafolket-i-haapai`, `san-malningar-vid-thune-daterade`, `al-fazari-namner-ghana`, `niue-befolkas-fran-samoa`, `lokal-keramik-pa-mabuyag`, `dugongjakt-vid-goemu`, `fiskkrokar-av-snackskal-i-new-south-wales`, `keonehelelei-kilauea-1790`, `praumalning-i-djulirri`, `radama-oppnar-skolor-i-imerina-1820`, `utendi-wa-mwana-kupona-1858`, `stora-mahele-1848`, `maasai-stammer-kolonialstyret-1913`, `egyptiska-revolutionen-1919`, `etiopiens-forfattning-1931`, `west-african-pilot-1937`, `kvinnokriget-i-aba-1929`, `gordon-memorial-college-1902`, `umm-kulthum-radiokonserter-1934`, `fort-hare-1916`, `egyptiska-universitetet-1908`, `ilanga-lase-natal-1903`, `fuze-abantu-abamnyama-1922`, `abeokutas-kvinnor-mot-skatten-1946`, `flora-nwapa-efuru-1966`, `maasaiolympiaden-2012`, `richtersveld-varldsarv-2007`, `san-forskningsetisk-kod-2017`. De lades in efter 2026-12-21 och ingår inte i listan nedan. De är prövade i omgång 3.
+
+## Omgång 3 (2026-12-22)
+
+De 29 händelser som lagts in efter omgång 1 har prövats på samma sätt. Koordinaterna (P625) hämtades ur Wikidata via query.wikidata.org den 2026-12-22, i en enda fråga. Ingen av de ändrade händelserna hade en mening om ungefärlig punkt, så inga texter har ändrats. Inga årtal, sammanfattningar eller granskningsnivåer har ändrats. Ingen händelse bytte land eller platskort (`data/genererat/platser.json` är oförändrad).
+
+**Andel ungefärlig plats** (samma räkning som ovan, på `data/events.json`):
+
+| Världsdel | Före | Efter |
+|---|---|---|
+| Europa | 362 av 1275 (28,4 %) | 362 av 1275 (28,4 %) |
+| Asien | 366 av 920 (39,8 %) | 366 av 920 (39,8 %) |
+| Afrika | 240 av 589 (40,7 %) | 232 av 589 (39,4 %) |
+| Amerika | 221 av 565 (39,1 %) | 221 av 565 (39,1 %) |
+| Oceanien | 139 av 311 (44,7 %) | 139 av 311 (44,7 %) |
+
+**Precisare i omgång 3 (8 händelser):** alla gäller något som hände i en enskild stad som händelsens plats (`place`) namnger. Punkten är nu stadens koordinat enligt Wikidata.
+
+| Världsdel | Händelse | Plats (sv) | Gammal punkt | Ny punkt | Flytt | Källa (öppnad 2026-12-22) |
+|---|---|---|---|---|---|---|
+| Afrika | `maasai-stammer-kolonialstyret-1913` | Mombasa, Kenya (domstolen) | [39.666667, -4.05] region | [39.666666666, -4.05] exakt | 0,0 km | https://www.wikidata.org/wiki/Q225641 |
+| Afrika | `gordon-memorial-college-1902` | Khartoum, Sudan | [32.53, 15.61] region | [32.52654, 15.60308] exakt | 0,9 km | https://www.wikidata.org/wiki/Q1963 |
+| Afrika | `umm-kulthum-radiokonserter-1934` | Kairo, Egypten | [31.236, 30.044] region | [31.235833333, 30.044444444] exakt | 0,05 km | https://www.wikidata.org/wiki/Q85 |
+| Afrika | `egyptiska-universitetet-1908` | Kairo, Egypten | [31.236, 30.044] region | [31.235833333, 30.044444444] exakt | 0,05 km | https://www.wikidata.org/wiki/Q85 |
+| Afrika | `fort-hare-1916` | Alice, Östra Kapprovinsen, Sydafrika | [26.835, -32.78917] region | [26.835, -32.789166666] exakt | 0,0 km | https://www.wikidata.org/wiki/Q2003910 |
+| Afrika | `ilanga-lase-natal-1903` | Durban, Natal (i dag KwaZulu-Natal), Sydafrika | [31.025, -29.858333] region | [31.025, -29.858333333] exakt | 0,0 km | https://www.wikidata.org/wiki/Q5468 |
+| Afrika | `abeokutas-kvinnor-mot-skatten-1946` | Abeokuta, Nigeria | [3.3515, 7.1475] region | [3.35, 7.15] exakt | 0,3 km | https://www.wikidata.org/wiki/Q206484 |
+| Afrika | `san-forskningsetisk-kod-2017` | Kapstaden, Sydafrika | [18.423889, -33.925278] region | [18.423888888, -33.925277777] exakt | 0,0 km | https://www.wikidata.org/wiki/Q5465 |
+
+Anmärkningar:
+- Sex av de åtta punkterna var redan stadens koordinat, bara avrundad. Där ändras bara markeringen "ungefärlig plats".
+- `gordon-memorial-college-1902` och `fort-hare-1916`: punkten är staden (Khartoum, Alice), som platsen säger, inte lärosätets egen post i Wikidata.
+- `egyptiska-universitetet-1908`: föreläsningarna hölls först på flera ställen i staden, och dagens campus ligger i Giza. Därför stadens punkt.
+
+**Prövade men lämnade ungefärliga (21):**
+
+| Världsdel | Händelse | Skäl |
+|---|---|---|
+| Oceanien | `forsta-boplatserna-i-chuuk` | Gäller två öar (Feefen och Wééné) i Chuuklagunen. |
+| Oceanien | `lapitafolket-i-haapai` | Gäller ögruppen Haʻapai. |
+| Afrika | `san-malningar-vid-thune-daterade` | Målningar på flera ställen vid Thunedammen; Wikidata-posten (Q7799188) är dammen, inte målningarna. |
+| Afrika | `al-fazari-namner-ghana` | Gäller Ghanariket; texten säger att markören står vid Koumbi Saleh. |
+| Oceanien | `niue-befolkas-fran-samoa` | Gäller hela ön Niue. |
+| Oceanien | `lokal-keramik-pa-mabuyag` | Fyndplatsen Mui saknar koordinat i Wikidata; texten säger att punkten markerar ön. |
+| Oceanien | `dugongjakt-vid-goemu` | Byn Goemu saknar koordinat i Wikidata; texten säger att punkten markerar ön. |
+| Oceanien | `fiskkrokar-av-snackskal-i-new-south-wales` | Gäller kusten från Port Stephens till Victoria; texten säger att punkten markerar Kurnell. |
+| Oceanien | `keonehelelei-kilauea-1790` | Utbrott över Kīlaueas topp och Kaʻū-öknen. |
+| Oceanien | `praumalning-i-djulirri` | Djulirri saknar koordinat i Wikidata, och Wikipedias API svarade 429. |
+| Afrika | `radama-oppnar-skolor-i-imerina-1820` | Skolor i hela Imerina. |
+| Afrika | `utendi-wa-mwana-kupona-1858` | Ön Pate; källan anger ingen ort. |
+| Oceanien | `stora-mahele-1848` | Gäller konungariket Hawaii. |
+| Afrika | `egyptiska-revolutionen-1919` | Gäller landet; platsen säger att markören står i Kairo. |
+| Afrika | `etiopiens-forfattning-1931` | Gäller landet; platsen säger att markören står i Addis Abeba. |
+| Afrika | `west-african-pilot-1937` | Tidningen spreds i hela landet; platsen säger att markören står i Lagos. |
+| Afrika | `kvinnokriget-i-aba-1929` | Protester på flera orter i två provinser. |
+| Afrika | `fuze-abantu-abamnyama-1922` | Platsen är Natal; boken har ingen tryckort i källan. |
+| Afrika | `flora-nwapa-efuru-1966` | Gäller Nigeria; romanen gavs ut i Storbritannien. |
+| Afrika | `maasaiolympiaden-2012` | Kimanareservatet är ett område; Wikidata-posten (Q35493527) är floden Kimana. |
+| Afrika | `richtersveld-varldsarv-2007` | Världsarvet är ett landskap på 160 000 hektar. |
 
 ## Precisare i omgång 1 (23 händelser)
 
