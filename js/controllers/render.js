@@ -225,7 +225,8 @@ export function createRender(app) {
     // Samma markörer i Platt vy (#313): de som syns på klotet, de i listan får klustras och etikett
     flatMap.setMarkers({ list: layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
       labeled: new Set(visible.map(v => v.e.id)),
-      quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid
+      quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId,
+      equal: state.focus?.type === 'place' }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid
     // Zoomnivån (#358): vilka rikesnamn och medaljer som får plats, och de viktigaste händelserna som ska hållas fria.
     // Rikena har redan valt sina områden i registry.update; namnens platser räknas när de ritas (AreasLayer._layout),
     // så det räcker att sätta vyn här, när händelserna (visible) är kända och innan lagerbilden och markörerna ritas.

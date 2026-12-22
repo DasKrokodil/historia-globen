@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { worldTier, localDemotion, isLocal } from '../js/model.js';
+import { worldTier, localDemotion, isLocal, localLast } from '../js/model.js';
 import { markersToHide } from '../js/date-events.js';
 
 test('worldTier: top, major, vanlig, lokal med major, lokal', () => {
@@ -30,4 +30,12 @@ test('utan fältet reach döljer markörgränsen exakt samma markörer som den t
   const sorted = items.map((it, i) => ({ it, i })).sort((a, b) => before(a.it) - before(b.it) || a.i - b.i);
   for (const limit of [1, 50, 300]) assert.deepEqual([...markersToHide(items, limit)], sorted.slice(limit).map(({ it }) => it.id));
   for (const it of items) assert.equal(localDemotion(it), 0, it.id); // etiketter och Samtidigt sorteras då som förut
+});
+
+test('localLast (platt vy, #4437): lokala sist, lokal med major före övriga lokala; utan reach samma lista', () => {
+  const plain = [{ id: 'a' }, { id: 'b', major: true }, { id: 'c', top: true }];
+  assert.equal(localLast(plain, e => e), plain);
+  const list = [{ id: 'lokal', reach: 'local' }, { id: 'a' }, { id: 'lokal-major', reach: 'local', major: true }, { id: 'b', major: true }];
+  assert.deepEqual(localLast(list, e => e).map(e => e.id), ['a', 'b', 'lokal-major', 'lokal']);
+  assert.deepEqual(localLast(list, e => e, e => e.id === 'lokal').map(e => e.id), ['lokal', 'a', 'b', 'lokal-major'], 'vald eller framlyft flyttas inte');
 });
