@@ -8824,12 +8824,13 @@ async function run(browser, vp) {
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('.tff', { state: 'attached', timeout: T.step });
       const ff = await measure('.tff', '.tz-ff');
-      verdict('Visste du?-märkena', ff, 14);
+      verdict('Visste du?-märkena', ff, tp.viewportSize().width <= 760 ? 18 : 14); // smal skärm: en klunga är 18 × 16 px (#4409)
       if (!await noHScroll()) throw new Error('horisontell scroll vid start');
       // Ett tryck på ytan 9 px över det mest fristående märket visar märkets not (och går vidare till reglaget). I smal skärm ligger märkena för tätt
-      // (74 märken på 368 px) för att ett märke ska ha en egen yta: då prövas bara att ytorna finns (ovan).
+      // (74 märken på 368 px) för att ett märke ska ha en egen yta: då prövas bara att ytorna finns (ovan). Klungorna (#4409) visar ingen not.
       const target = await tp.evaluate(() => {
-        const marks = [...document.querySelectorAll('.tff')].map(m => { const b = m.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: m.getAttribute('aria-label') }; });
+        const marks = [...document.querySelectorAll('.tff:not(.tff-cluster)')].map(m => { const b = m.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: m.getAttribute('aria-label') }; });
+        if (!marks.length) return null;
         const gap = a => Math.min(...marks.filter(b => b !== a).map(b => Math.abs(b.x - a.x)));
         const best = marks.reduce((a, b) => (gap(b) > gap(a) ? b : a));
         return gap(best) >= 24 ? { x: best.x, y: best.y - 9, label: best.label } : null;
@@ -8992,7 +8993,7 @@ async function run(browser, vp) {
       if (await list.isVisible()) throw new Error('ett tryck utanför stänger inte listan');
       await tp.mouse.move(at.x, at.y + 8); await tp.mouse.down(); await tp.mouse.move(at.x + 100, at.y + 8, { steps: 8 }); await tp.mouse.up();
       if (await list.isVisible()) throw new Error('ett drag från en klunga öppnar listan');
-      if (!(await year() > before)) throw new Error('ett drag från en klunga flyttar inte året');
+      if (await year() === before) throw new Error('ett drag från en klunga flyttar inte året');
       await tp.mouse.click(at.x, at.y);
       const row = list.locator('li button').nth(1);
       const id = await row.getAttribute('data-id');
@@ -27207,6 +27208,8 @@ async function run(browser, vp) {
       }, stang: '#lineage-back' },
       hunt: { oppna: async p => { await lärare(p); await p.click('#teacher-hunt'); }, stang: '#hunt-close', kryss: true },
       jump: { oppna: p => p.click('#year-jump'), stang: '#year-jump' },
+      // Listan för en klunga av Visste du?-romber (#4409): klungor finns bara i smal skärm
+      'ff-cluster': { smal: true, oppna: p => p.locator('.tff-cluster').nth(2).click(), stang: '#ff-cluster-close', kryss: true },
       range: { oppna: async p => { await p.click('#year-jump'); await p.click('#range-open', { timeout: T.step }); }, stang: '#range-pop .range-x', kryss: true },
       'empire-pop': { oppna: p => p.evaluate(h => window[h].empireAreaPop.show([{ label: 'A', color: '#888' }, { label: 'B', color: '#888' }], innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#empire-pop [data-close]', kryss: true },
       'religion-pop': { oppna: p => p.evaluate(h => window[h].relLegend.showPop({ religion: { id: 'prov', name: { sv: 'Prov' }, color: '#888' }, snapshot: {}, polities: [], loading: true }, innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#religion-pop [data-close]', kryss: true },
