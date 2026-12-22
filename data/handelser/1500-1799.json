@@ -4057,18 +4057,18 @@
    },
    "image": {
     "file": "images/events/slaget-vid-nuuanu.webp",
-    "kind": "illustration",
+    "kind": "historisk",
     "style": "stilla-havet-gravyr",
     "caption": {
-     "sv": "Illustration i stil med en gravyr från en resa i Stilla havet, inte en historisk bild.",
-     "en": "Illustration in the style of an engraving from a Pacific voyage, not a historical image.",
-     "de": "Illustration im Stil eines Stichs von einer Reise im Pazifik, kein historisches Bild.",
-     "es": "Ilustración al estilo de un grabado de un viaje por el Pacífico, no una imagen histórica.",
-     "fr": "Illustration dans le style d’une gravure de voyage dans le Pacifique, et non une image historique."
+     "sv": "Nutida foto (2005) av utsikten från Pali Lookout vid Nuʻuanu Pali på Oʻahu, inte från händelsens tid. Licens: Public domain.",
+     "en": "Present-day photo (2005) of the view from the Pali Lookout at Nuʻuanu Pali on Oʻahu, not from the time of the event. Licence: Public domain.",
+     "de": "Heutiges Foto (2005) der Aussicht vom Pali Lookout am Nuʻuanu Pali auf Oʻahu, nicht aus der Zeit des Ereignisses. Lizenz: gemeinfrei.",
+     "es": "Foto actual (2005) de la vista desde el Pali Lookout, en el Nuʻuanu Pali de Oʻahu, no de la época del acontecimiento. Licencia: dominio público.",
+     "fr": "Photo actuelle (2005) de la vue depuis le Pali Lookout, au Nuʻuanu Pali sur Oʻahu, et non de l’époque de l’événement. Licence : domaine public."
     },
-    "credit": {"sv": "AI-genererad med ChatGPT, 2026-10-30", "en": "AI-generated with ChatGPT, 2026-10-30", "de": "Mit ChatGPT KI-generiert, 2026-10-30", "es": "Generada por IA con ChatGPT, 2026-10-30", "fr": "Générée par IA avec ChatGPT, 2026-10-30"},
-    "license": "CC BY 4.0",
-    "prompt": "Style: late 18th- or 19th-century engraving from a Pacific voyage account, fine line work, sepia. Subject: Slaget vid Nuʻuanu — Nuʻuanudalen och Nuʻuanu Pali, Oʻahu, 1795 CE. What happened (show only this, do not add details): I maj 1795 landstiger Kamehamehas armé vid Waikīkī och driver Kalanikūpules styrkor uppför Nuʻuanudalen. Vid klippan Nuʻuanu Pali faller eller knuffas över 700 krigare från Oʻahu utför stupet. På hawaiiska kallas slaget Kalelekaʻanae, \"den hoppande multen\". Efter segern kallas Kamehamehas rike för första gången kungariket Hawaiʻi. historical illustration, not a photograph, does not look like a real historical document, no text, no letters, no watermark, highly detailed, rich texture, 4:3 landscape format. Respect: never depict the Prophet Muhammad; no caricatures of peoples; convey mood and setting rather than invented details."
+    "credit": "Jiang / Wikimedia Commons",
+    "license": {"sv": "Public domain", "en": "Public domain", "de": "gemeinfrei", "es": "dominio público", "fr": "domaine public"},
+    "source": "commons-bild-slaget-vid-nuuanu"
    },
    "wikidata": "Q4871927",
    "sources": [

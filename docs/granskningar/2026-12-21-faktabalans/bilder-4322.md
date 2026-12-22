@@ -113,9 +113,14 @@ Gäller `tenochtitlan`, `machu-picchu` och `hijra` i `data/handelser/1-1499.json
 
 Om en reserv väljs i stället skrivs bildtexten om efter den filsidan. Nürnbergkartan blir till exempel "Karta över Tenochtitlan, tryckt 1524 i Nürnberg (Friedrich Peypus), inte ritad på plats", med `passa-in`.
 
-## Vad som återstår
+## Resultat (inläst 2026-12-22)
 
-1. DasKrokodil kör kommandot ovan (8 filer).
-2. En agent läser in grenen: `python3 tools/bild_hamta.py --lista data/utkast/bildbatch/4322-lista.txt --lokal-mapp inkommande/issue-4322`. Agenten ser varje bild med egna ögon, kontrollerar att licensmallen är oförändrad och byter till reserven om motivet inte håller. Sedan byts `image` enligt tabellen ovan (en datauppgift åt gången i `data/handelser/`). Därefter `python3 tools/dela_data.py`, `python3 tools/oversattning.py`, `python3 tools/license_manifests.py` och `node --test 'tests/*.test.mjs'`. Mappen `inkommande/issue-4322/` tas bort i pull requesten.
-3. Granskning i batch före release: `historiker` (licens, motiv, bildtext). Bilden till `hijra` räknas som känslig (religiös plats), så språkgranskningen görs redan i pull requesten (bilder-riktiga.md, "Granskning per pull request").
-4. Illustrationsfilerna och deras promptar försvinner ur `image` när bilderna byts. Ingen ny AI-illustration behövs.
+Grenen `inkommande/issue-4322` kom från arbetsflödet "Hämta allt kvar" med alla 8 filer (`ok`). `bild_hamta.py --lista … --lokal-mapp inkommande/issue-4322` läste registret utan ändring (referenserna i `index.json` är desamma som i listan). Licensmallarna lästes på filsidorna 2026-12-22 och var oförändrade.
+
+- Alla fyra huvudval håller vid ögonkontrollen och används; ingen reserv behövdes.
+- `machu-picchu`: filsidans beskrivning säger bara "Early morning in wonderful Machu Picchu", så bildtexten nämner inte Huayna Picchu.
+- `slaget-vid-nuuanu`: vägtunneln syns till höger men tar inte över bilden.
+- `hijra`: inga människor i bildens fokus, en förbipasserande syns bakifrån i nederkanten och är inte identifierbar. Filsidan har mallen `{{FoP-Saudi Arabia}}` (frihet för panorama för byggnaden); mallens text gick inte att läsa (429) och bedöms av historikern före release. Ombyggnaden 1984–1986 är kontrollerad i Wikipedia, Quba Mosque (öppnad 2026-12-22).
+- Fältet `style` behölls (faktarutans ram följer tidsålder och plats). `prompt` togs bort.
+
+Kvar: granskning i batch före release (`historiker`: licens, motiv, bildtext; språkgranskningen av bildtexten till `hijra` redan nu, eftersom platsen är religiös).
