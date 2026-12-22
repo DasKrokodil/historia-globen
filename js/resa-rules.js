@@ -188,3 +188,22 @@ export function makeVault(rnd = Math.random) {
     if (par >= 7) return { ...vault, par };
   }
 }
+
+// ---------- Temajobben: en roll, en briefing, två frågor och ett småspel ----------
+
+/** Teman som har minst ett spel som går att spela. playable: (spel) => sant eller falskt. */
+export const themesFor = (themes, playable) => themes.filter(theme => theme.games.some(playable));
+
+/** Lottar tema (aldrig något av de två senaste) och ett av temats spel (helst inte det senast spelade). */
+export function pickJob(themes, themeHistory, gameHistory, playable, rnd = Math.random) {
+  const open = themesFor(themes, playable);
+  const id = pickGame(themeHistory, open.map(t => t.id), rnd);
+  const games = open.find(t => t.id === id).games.filter(playable);
+  return { theme: id, game: pickGame(gameHistory, games, rnd) };
+}
+
+/** Fråga två: hände other före eller efter here? Minst 100 år isär, så att svaret inte hänger på osäkra årtal. */
+export function beforeAfter(stops, here, rnd = Math.random) {
+  const other = shuffle(stops, rnd).find(e => gapBetween(e, here) > 0 && Math.abs(e.start - here.start) >= 100);
+  return other ? { other, before: other.start < here.start } : null;
+}

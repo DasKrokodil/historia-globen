@@ -1,9 +1,9 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gör ett jobb, välj nästa hopp.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Inget sparas.
-import { t, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, REGIONS } from '../model.js';
+import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, pickGame, canPlay, GAMES } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, job, reward, pickJob, beforeAfter } from '../resa-rules.js';
 import { node } from './resa-dom.js';
 import { playGame } from './resa-games.js';
 
@@ -89,7 +89,8 @@ export class TimeTravel {
     this.book.replaceChildren();
     const { goal } = this.config;
     this.show(node('p', 'intro-text', ui('resa.intro', goal)), this.button(ui('resa.start'), null, () => {
-      this.energy = this.config.startEnergy;
+      this.coins = this.config.startCoins;
+      this.themes = [];
       this.visited = [];
       this.games = [];
       this.arrive(this.stops[Math.floor(Math.random() * this.stops.length)]);
@@ -112,66 +113,148 @@ export class TimeTravel {
     };
     const meter = node('div', 'resa-meter');
     meter.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < Math.max(this.energy, this.config.startEnergy); i++) meter.append(node('span', i < this.energy ? 'is-full' : ''));
+    for (let i = 0; i < Math.min(this.coins, 30); i++) meter.append(node('span', 'is-full'));
     const book = node('div', 'resa-passport');
     book.append(node('p', 'resa-passport-title', ui('resa.passport')),
       ...row(REGIONS, stamps.regions, r => ui(`region.${r}`), this.config.goal.regions),
       ...row(ages.map(a => a.id), stamps.ages, id => ui(AGE_KEY[id]), this.config.goal.ages));
-    this.status.replaceChildren(node('p', 'resa-energy', ui('resa.energy', { n: this.energy })), meter);
+    this.status.replaceChildren(node('p', 'resa-energy', ui('resa.coins', { n: this.coins })), meter);
     this.book.replaceChildren(book);
   }
 
-  /** Landar vid en händelse: globen vrids dit och ett jobb lottas. Året ställs först efter jobbet så att det inte avslöjas. */
+  /** Landar vid en händelse: globen vrids dit och ett temajobb lottas. */
   async arrive(here) {
     this.here = here;
     this.visited.push(here);
     const [lon, lat] = here.location.coordinates;
     this.globe.flyTo(lat, lon);
+    await this.work();
+  }
+
+  /** Ett temajobb på platsen: briefing, två frågor och ett småspel. Används också för extrajobbet. */
+  async work() {
+    const here = this.here;
+    const turn = this.turn = (this.turn ?? 0) + 1;
+    // Året ställs till i år tills tiden är gissad, så att tidslinjen inte avslöjar svaret
+    this.timeline.year = new Date().getFullYear();
     this.drawStatus();
     this.body.replaceChildren();
     const audio = this.config.audioEvents.map(id => this.data.byId[id]).filter(e => e && isVisibleReview(e.review));
-    try { await needDetails([...this.stops, ...audio]); } catch { /* utan detaljer: inga bilder eller ljud */ }
+    try { await needDetails([...this.stops, ...audio]); } catch { /* utan detaljer: ingen briefing, bild eller ljud */ }
     let quotes = [];
     try { [quotes] = await Promise.all([loadQuotes(), loadMisconceptions()]); } catch { /* utan citaten lottas de inte */ }
-    if (this.here !== here) return;
+    if (this.turn !== turn) return;
     const extra = {
       quotes: quotes.filter(q => isVisibleReview(q.review) && q.original.lang !== 'en'),
       clips: audio.flatMap(e => (e.audio ?? []).filter(c => !c.reconstructed).map(c => ({ ...c, event: e }))),
       myths: this.data.misconceptions ?? [],
     };
     const ready = { quote: extra.quotes.length, ear: extra.clips.length, rumor: extra.myths.length };
-    const kind = pickGame(this.games, GAMES.filter(k => (k in ready ? ready[k] : canPlay(this.config, this.stops, here, k))));
-    this.games.push(kind);
-    // Vid samtidighetsjobbet visas platsens år; annars i år, så att förra platsens år inte ger en ledtråd
-    this.timeline.year = kind === 'meanwhile' ? here.start : new Date().getFullYear();
+    const chosen = pickJob(this.config.themes, this.themes, this.games, k => (k in ready ? ready[k] > 0 : canPlay(this.config, this.stops, here, k)));
+    this.themes.push(chosen.theme);
+    this.games.push(chosen.game);
+    this.job = { ...chosen, extra, turn };
+    this.briefing();
+  }
+
+  heading(extra) {
+    return [node('p', 'resa-place', ui('resa.arrived', { place: t(this.here.place) })),
+      node('p', 'resa-job', [ui(`resa.theme.${this.job.theme}`), extra].filter(Boolean).join(' · '))];
+  }
+
+  briefing() {
+    this.show(...[...this.heading(), node('p', 'intro-text', ui(`resa.brief.${this.job.theme}`)), this.postcard(this.here),
+      node('h3', 'resa-label', t(this.here.title)), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null,
+      this.button(ui('resa.toJob'), null, () => this.askWhen())].filter(Boolean));
+  }
+
+  /** En fråga med valfri ledtråd: den tar bort ett felaktigt svar. */
+  ask(text, choices, onPick) {
+    const options = node('div', 'intro-choices');
+    const buttons = choices.map(c => {
+      const b = this.button(c.label, null, () => onPick(c));
+      b.dataset.right = c.right ? 'yes' : '';
+      options.append(b);
+      return b;
+    });
+    const clue = this.button(ui('resa.clue', { n: this.config.cluePrice }), null, () => {
+      const wrong = buttons.filter(b => !b.dataset.right && !b.disabled);
+      if (wrong.length < 2 || this.coins < this.config.cluePrice) return;
+      this.coins -= this.config.cluePrice;
+      wrong[Math.floor(Math.random() * wrong.length)].disabled = true;
+      clue.disabled = true;
+      this.drawStatus();
+    });
+    clue.disabled = choices.length < 3 || this.coins < this.config.cluePrice;
+    this.show(...this.heading(), node('p', 'intro-text', text), options, ...(choices.length < 3 ? [] : [clue]));
+  }
+
+  /** Facit för en fråga, och vidare. */
+  feedback(pay, facit, onward) {
+    this.coins += pay;
+    this.drawStatus();
+    this.show(...this.heading(), node('p', 'quiz-verdict', pay ? ui('resa.right', { n: pay }) : ui('resa.wrong')),
+      node('p', 'intro-funfact', facit), this.button(ui('resa.continue'), null, onward));
+  }
+
+  askWhen() {
+    const q = job(this.config, this.stops, this.here, 2);
+    this.ask(ui('resa.jobWhen', { title: t(this.here.title) }),
+      q.options.map(e => ({ label: formatEventTime(e), right: e === q.answer, event: e })), c => {
+        this.timeline.year = this.here.start;
+        this.feedback(reward(q, c.event) === 3 ? 1 : 0, `${t(this.here.title)}: ${formatEventTime(this.here)}`, () => this.askOrder());
+      });
+  }
+
+  askOrder() {
+    const q = beforeAfter(this.stops, this.here);
+    if (!q) return this.prepare();
+    this.ask(ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) }),
+      [true, false].map(before => ({ label: ui(before ? 'resa.before' : 'resa.after'), right: before === q.before })),
+      c => this.feedback(c.right ? 1 : 0, `${t(q.other.title)}: ${formatEventTime(q.other)}`, () => this.prepare()));
+  }
+
+  /** Före småspelet: försäkringen ger lön även om det går fel. */
+  prepare() {
+    const { insurancePrice: price, insurancePay: pay } = this.config;
+    const insure = this.button(ui('resa.insure', { n: price, pay }), null, () => { this.coins -= price; this.drawStatus(); this.play(true); });
+    insure.disabled = this.coins < price;
+    this.show(...this.heading(), node('p', 'intro-text', ui('resa.ready', { game: ui(`resa.game.${this.job.game}`) })),
+      this.button(ui('resa.play'), null, () => this.play(false)), insure);
+  }
+
+  play(insured) {
+    const here = this.here;
+    const { game: kind, extra, turn } = this.job;
+    // Vid samtidighetsspelet behövs platsens år
+    this.timeline.year = here.start;
     const game = playGame(kind, {
-      here, stops: this.stops, ...extra, config: this.config, data: this.data, turn: this.visited.length,
+      here, stops: this.stops, ...extra, config: this.config, data: this.data,
       button: (...args) => this.button(...args),
       credit: e => {
         const p = node('p', 'resa-credit');
         p.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
         return p;
       },
-      done: result => { if (this.here === here) this.finish(result); },
+      done: result => { if (this.turn === turn) this.finish(result, insured); },
     });
-    const card = game.postcard ? this.postcard(here) : null;
-    this.show(...[node('p', 'resa-place', ui('resa.arrived', { place: t(here.place) })),
-      node('p', 'resa-job', ui(`resa.game.${game.kind}`)), card, game.el].filter(Boolean));
+    this.show(...this.heading(ui(`resa.game.${game.kind}`)), game.el);
   }
 
-  /** Efter jobbet: energin, facit, nästa hopp, bilden och källorna. */
-  finish({ points, facit, events }) {
-    this.energy += points;
+  /** Efter småspelet: lönen, facit, nästa hopp, bilden och källorna. */
+  finish({ points, facit, events }, insured) {
+    const pay = points || (insured ? this.config.insurancePay : 0);
+    this.coins += pay;
     this.timeline.year = this.here.start;
     this.drawStatus();
-    const verdict = node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: points })
-      : points ? ui('resa.near', { n: points }) : ui('resa.wrong', { answer: '' }).replace(/[\s:]+$/, ''));
+    const verdict = node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: pay })
+      : points ? ui('resa.near', { n: pay }) : pay ? ui('resa.insured', { n: pay }) : ui('resa.wrong'));
     const list = node('ul', 'resa-facit');
     for (const line of facit) list.append(node('li', null, line));
     const about = node('div', 'resa-about');
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
     const sources = node('div', 'resa-sources');
-    this.drawSources(sources, events);
+    this.drawSources(sources, [this.here, ...events]);
     this.show(verdict, list, ...this.choices(), about, sources);
   }
 
@@ -192,29 +275,27 @@ export class TimeTravel {
     box.replaceChildren(node('p', 'quiz-sources-label', ui('resa.sources')), list);
   }
 
-  /** Nästa hopp: hemresan när passet är fullt, annars resmål man har råd med, annars hjälp hem. */
+  /** Nästa hopp: hemresan när passet är fullt, biljetter man har råd med, annars ett extrajobb. */
   choices() {
     const out = [];
-    if (passport(this.config, this.visited).full) {
-      out.push(this.button(ui('resa.home'), null, () => this.end('resa.won')));
-    }
-    const list = destinations(this.config, this.stops, this.visited, this.here).filter(d => d.cost <= this.energy);
+    if (passport(this.config, this.visited).full) out.push(this.button(ui('resa.home'), null, () => this.end('resa.won')));
+    const list = destinations(this.config, this.stops, this.visited, this.here).filter(d => d.cost <= this.coins);
     if (list.length) {
       out.push(node('p', 'intro-text', ui('resa.next')));
       const box = node('div', 'intro-choices');
       for (const d of list) {
         const e = d.event;
         const meta = [ui(`region.${regionOf(e)}`), ui('resa.cost', { n: d.cost }), d.together ? ui('resa.together') : null];
-        box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => { this.energy -= d.cost; this.arrive(e); }, `−${d.cost}`));
+        box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => { this.coins -= d.cost; this.arrive(e); }, `−${d.cost}`));
       }
       out.push(box);
-    } else if (!out.length) {
-      out.push(this.button(ui('resa.again'), ui('resa.lost'), () => this.intro()));
+    } else {
+      out.push(this.button(ui('resa.extraJob'), ui('resa.broke'), () => this.work()));
     }
     return out;
   }
 
   end(key) {
-    this.show(node('p', 'quiz-verdict', ui(key, { n: this.energy })), this.button(ui('resa.again'), null, () => this.intro()));
+    this.show(node('p', 'quiz-verdict', ui(key, { n: this.coins })), this.button(ui('resa.again'), null, () => this.intro()));
   }
 }

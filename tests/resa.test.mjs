@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -40,7 +40,7 @@ test('jobben har ett rätt svar bland tre eller fyra olika, och rätt ger mest e
 test('en resenär som alltid svarar rätt kommer hem', () => {
   for (let seed = 1; seed <= 200; seed++) {
     const rnd = seeded(seed);
-    let here = stops[Math.floor(rnd() * stops.length)], energy = config.startEnergy;
+    let here = stops[Math.floor(rnd() * stops.length)], energy = config.startCoins;
     const visited = [here];
     while (!passport(config, visited).full) {
       energy += 3;
@@ -94,4 +94,25 @@ test('språkfrågan har rätt svar bland fyra olika språk', () => {
 
 test('samtidighetsjobbet lottas bara där det finns något samtidigt', () => {
   for (const here of stops) if (canPlay(config, stops, here, 'meanwhile')) assert.equal(job(config, stops, here, 1).kind, 'meanwhile');
+});
+
+test('temajobben lottas så att spelet går att spela och temat inte upprepas', () => {
+  const rnd = seeded(9), themes = [], games = [];
+  const playable = k => k !== 'puzzle';
+  for (let i = 0; i < 100; i++) {
+    const chosen = pickJob(config.themes, themes, games, playable, rnd);
+    assert.ok(playable(chosen.game));
+    assert.ok(config.themes.find(t => t.id === chosen.theme).games.includes(chosen.game));
+    assert.ok(!themes.slice(-2).includes(chosen.theme));
+    themes.push(chosen.theme); games.push(chosen.game);
+  }
+});
+
+test('före eller efter har alltid ett tydligt svar', () => {
+  const rnd = seeded(13);
+  for (const here of stops) {
+    const q = beforeAfter(stops, here, rnd);
+    assert.equal(q.before, q.other.start < here.start);
+    assert.ok(Math.abs(q.other.start - here.start) >= 100);
+  }
 });

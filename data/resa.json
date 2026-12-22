@@ -1,7 +1,6 @@
 {
  "schema": "historia-globen/resa@1",
  "note": "Prototyp av tidsresenärsspelet (#472, beslut 2026-12-22). Bara regelvärden och händelse-id:n: alla historiska uppgifter räknas fram ur händelserna, så filen påstår inga fakta.",
- "startEnergy": 8,
  "meanwhileWindow": 25,
  "ages": [
   {
@@ -73,5 +72,50 @@
   "es",
   "ro",
   "da"
+ ],
+ "startCoins": 8,
+ "cluePrice": 1,
+ "insurancePrice": 1,
+ "insurancePay": 2,
+ "themes": [
+  {
+   "id": "archive",
+   "games": [
+    "order"
+   ]
+  },
+  {
+   "id": "courier",
+   "games": [
+    "courier"
+   ]
+  },
+  {
+   "id": "spy",
+   "games": [
+    "vault"
+   ]
+  },
+  {
+   "id": "photo",
+   "games": [
+    "puzzle",
+    "memory"
+   ]
+  },
+  {
+   "id": "language",
+   "games": [
+    "ear",
+    "quote"
+   ]
+  },
+  {
+   "id": "reporter",
+   "games": [
+    "meanwhile",
+    "rumor"
+   ]
+  }
  ]
 }
