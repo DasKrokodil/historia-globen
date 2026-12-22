@@ -1822,6 +1822,11 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-more { position: absolute; left: 0; right: 0; bottom: 100%; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 36px; padding: 0 0 5px; border: 0; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--night-2) 92%, transparent) 70%, var(--night-2)); color: var(--brass); font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; cursor: pointer; }
 .tour-more[hidden] { display: none; }
 .tour-more:hover { color: var(--parchment); }
+/* Tonen över kortets nederkant tar inga klick (den täckte uppgiftsknappen, "Visa en ledtråd" och svarsalternativen, fynd A2 före v6.9.0);
+   bara själva raden Fortsätt läsa är en träffyta. */
+.tour-more { pointer-events: none; }
+.tour-more > span:first-child { pointer-events: auto; padding: 8px 14px 0; }
+@media (pointer: coarse) { .tour-more > span:first-child { padding-top: 18px; } }
 .tour-more:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -2px; }
 @media (pointer: coarse) { .tour-more { height: 48px; padding-bottom: 8px; } }
 /* Slutkortet (#1866): Klar i sista steget visar det i turkortet. Stegets delar göms, resten av kortet är detsamma */
@@ -5713,4 +5718,9 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
   .app.touring:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 118px - env(safe-area-inset-top, 0px)); }
   .app.touring.lesson:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring.lesson:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 158px - env(safe-area-inset-top, 0px)); }
   .app.touring.lesson-teacher:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring.lesson-teacher:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 188px - env(safe-area-inset-top, 0px)); }
+}
+/* Liggande telefon (fynd A1 före v6.9.0): med fast maxhöjd lägger flera kolumner de sista grupperna åt höger utanför skärmen utan scrollhint
+   (Hjälp, Om, Källor, Inställningar och Dela syntes aldrig). Utan kolumner (columns: auto; en enda kolumn skulle ändå lägga överskottet åt höger) rullar menyn i höjdled och når alla val. */
+@media (max-height: 480px) and (min-width: 761px) {
+  .more-menu { columns: auto; width: min(340px, calc(100vw - var(--gut) - var(--gut-r))); }
 }
