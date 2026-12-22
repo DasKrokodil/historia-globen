@@ -161,7 +161,10 @@ export function createLabels(app) {
       // Lokala händelser får etikett sist, så att de inte tar plats från de andra bland de 14 (#4315). Sorteringen är stabil.
       // Den valda, den under musen och de framlyfta flyttas inte, och i fokus på en plats väger alla lika.
       const demotion = ({ e }) => (state.focus?.type === 'place' || e.id === state.selectedId || e.id === hoverId || hl.has(e.id) ? 0 : localDemotion(e));
-      const ranked = [...singles].sort((a, b) => demotion(a) - demotion(b));
+      // Markörer utanför skärmen får ingen etikett men räknas bland de 14: de tas bort när något flyttas ner, så att en lokal händelse
+      // bara viker för sådant som syns. Utan lokala händelser är listan orörd.
+      const onScreen = ({ p }) => p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H;
+      const ranked = singles.some(demotion) ? singles.filter(onScreen).sort((a, b) => demotion(a) - demotion(b)) : singles;
       for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
         let el = pool.get(e.id);
         if (!el) {
