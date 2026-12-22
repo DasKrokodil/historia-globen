@@ -1,0 +1,25 @@
+# Indata till python3 tools/bild_hamta.py --lista (#4323, omgång 2, fler riktiga bilder för Afrika).
+# En rad per händelse: referens, tabb, händelse-id (tabb, passa-in för stående bilder, kartor och breda bilder).
+# Licens och motiv är lästa på filsidan (action=raw) 2026-12-22; underlag: docs/granskningar/2026-12-21-faktabalans/bilder-4323.md, "Omgång 2".
+# Raderna är godkända av agenten; bild_hamta.py läser licensen igen och avvisar allt som inte är PD, CC0, CC BY eller CC BY-SA.
+File:Door of the Moristan of Kala'oon (1878) - TIMEA.jpg	qalawuns-komplex-med-sjukhus-1284
+File:Nyos Lake.jpg	nyossjoen-gasutslapp-1986
+File:Debre Damo monastery (2017).jpg	debre-damo-klostret
+File:Papyrus Prisse 187.jpg	ptahhoteps-lardomar	passa-in
+File:Death of General Gordon at Khartoum, by J.L.G. Ferris.jpg	belagringen-av-khartoum-1884	passa-in
+File:Battle of Magersfontein USLoC.jpg	slaget-vid-magersfontein-1899
+File:Cidade Velha Nossa Senhora do Rosário ext 2011.jpg	rosenkyrkan-cidade-velha
+File:Hippodrome, Leptis Magna - panoramio.jpg	cirkusen-i-leptis-magna
+File:Agricultural terraces in the Konso Cultural Landscape.jpg	konsolandskapet-varldsarv-2011
+File:Earth Observations taken during Expedition 69 (iss069e014332).jpg	okavangodeltat-blir-varldsarv-2014
+File:Bandiagara Escarpment Mali.jpg	dogonfolket-vid-bandiagara-1300-talet
+File:Map of the Uganda Railway.png	ugandabanan-byggs-1896	passa-in
+File:ETH-BIB-Kraterring des Kibo aus 6100 m Höhe-Kilimanjaroflug 1929-30-LBS MH02-07-0116.tif	kilimanjaros-topp-nas-1889
+File:Tomb of Hesy Games.webp	senet-i-hesy-res-grav	passa-in
+File:Mutsamudu, capitale d'Anjouan.jpg	staden-mutsamudu
+File:Ta'rikh al-Fattash Mamma Haidara Library 34122 n01.jpg	timbuktus-manuskript-raddas-2012	passa-in
+# Reserver (licensen läst i action=raw 2026-12-22; ta bort # om ett huvudval faller):
+# File:Kurve bei Mombasa.jpg	ugandabanan-byggs-1896	passa-in
+# File:Mutsamudu 2006.jpg	staden-mutsamudu
+# File:General Gordon's Last Stand.jpg	belagringen-av-khartoum-1884	passa-in
+# File:Lake Nyos 1992 001.jpg	nyossjoen-gasutslapp-1986	passa-in
