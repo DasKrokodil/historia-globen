@@ -790,6 +790,7 @@ export class Timeline extends EventTarget {
       // vid fingret och låter en drag fortsätta. Noten visas redan vid trycket, eftersom reglaget fångar pekaren och click då inte når märket.
       if (mark.cluster) {
         d.addEventListener('pointerdown', () => { this._press = { mark }; });
+        d.addEventListener('focus', () => show(mark));
         // Utan pekare (skärmläsarens aktivering, tangentbordet) kommer bara click; pekartrycket öppnar i reglagets pointerup
         d.addEventListener('click', e => { e.stopPropagation(); if (!e.detail) this._openCluster(mark); });
       } else {
