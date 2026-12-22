@@ -1431,6 +1431,21 @@ body {
 .hm-ring { fill: var(--medal); stroke: var(--brass); stroke-width: 2.4; }
 .hm-track { fill: none; stroke: color-mix(in srgb, var(--brass) 28%, transparent); stroke-width: 2.2; }
 .hm-num { font: 600 9.5px var(--f-mono); fill: var(--parchment); }
+/* Teckenförklaring för kategorierna i Hjälp (#4362): en färgprick (eller formen), symbolen i en liten medalj och namnet. Raderna i .help-marks har
+   flex och span som växer; här gäller en egen rutnätsrad per kategori. Pricken är 10 px, en form 13 px (som kategorichipsen), i en kolumn på 14 px. */
+.help-cats-h { margin: 12px 0 2px; font: 600 13px/1.4 var(--f-body); color: var(--parchment); }
+.help-cats-h:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+.help-cats-note { margin: 0 0 4px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
+.help-marks ul.cat-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 0 10px; max-height: none; overflow: visible; }
+.cat-legend li { display: grid; grid-template-columns: 14px 24px minmax(0, 1fr); align-items: center; gap: 6px; padding: 4px 0; }
+.help-marks .cat-legend li > .dot { flex: none; justify-self: center; width: 10px; height: 10px; border-radius: 50%; outline: 2px solid var(--medal); }
+.help-marks .cat-legend li > .dot[data-shape] { width: 13px; height: 13px; }
+.help-marks .cat-legend li > .cat-sym { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--medal); border: 1.5px solid var(--brass); }
+.help-marks .cat-legend li > .cat-sym[data-none] { background: none; border: 0; }
+.cat-sym img { display: block; width: 14px; height: 14px; }
+.help-marks .cat-legend li > .cat-name { overflow-wrap: anywhere; }
+.layer-cat-legend { margin: 0 10px 8px; }
+@media (max-width: 760px) { .layer-cat-legend { min-height: 44px; } .cat-legend li { font-size: var(--fs-2); } }
 
 /* ---------- introduktionen (#363) ---------- */
 .intro-dialog { position: fixed; z-index: var(--z-dialog); inset: 0; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) var(--gut-r) max(16px, env(safe-area-inset-bottom, 0px)) var(--gut); background: rgba(3, 8, 13, .72); }

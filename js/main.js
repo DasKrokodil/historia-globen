@@ -29,6 +29,7 @@ import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
 import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
+import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
@@ -940,6 +941,15 @@ async function start() {
     const glossary = $('help-glossary');
     glossary.open = true;
     glossary.querySelector('summary').focus();
+  };
+  // Teckenförklaringen för kategorierna (#4362): rutnätet i Hjälp byggs ur CATEGORIES, och genvägen under Kategorier i Lager öppnar Hjälp på det.
+  // Hjälp öppnas som en dialog och stänger Lager-menyn via stängregistret (js/surfaces.js), som när en ordförklaring öppnas ur ett landskort.
+  renderCategoryLegend($('help-cats'));
+  layers.onCategorySymbols = opener => {
+    help.open(false, opener);
+    $('help-markers').open = true;
+    $('help-cats-h').focus({ preventScroll: true });
+    $('help-cats-h').scrollIntoView({ block: 'start' }); // rubriken överst i kortet, så att hela rutnätet syns
   };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
