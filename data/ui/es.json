@@ -239,7 +239,7 @@
   "help.m7": "Estados y áreas: una medalla en el centro de un Estado o de un área muestra su símbolo, por ejemplo el águila de Roma. Señálela para ver el nombre y haga clic para leer sobre él. Al acercar el zoom, el nombre aparece bajo el símbolo.",
   "help.m8": "Personas (tema Personas): una medalla ovalada, un camafeo, representa a una persona. Muestra la vida desde el nacimiento hasta la muerte, y el color interior indica la categoría.",
   "help.cats": "Categorías",
-  "help.catsT": "El color indica la categoría. Algunas categorías tienen una forma en lugar de un punto redondo, y algunas tienen un símbolo. Si falta el símbolo, solo se muestran el color y la forma.",
+  "help.catsT": "El color indica la categoría. Algunas categorías tienen una forma en lugar de un punto redondo. El símbolo es una segunda señal junto al color; lo que vale es el nombre.",
   "help.support": "Historia-globen es gratuito. Si desea contribuir a su funcionamiento y desarrollo, puede hacer una donación voluntaria.",
   "help.kofiLabel": "Apoyar a Historia-globen en Ko-fi (se abre en una pestaña nueva)",
   "help.kofi": "Apoyar a Historia-globen",
