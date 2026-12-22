@@ -18,6 +18,11 @@ import { iconSvg } from './icons.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/** Knappen i tillståndsraden i platskortet som hoppar till platsens nästa händelse (#4363, T-16): "Hoppa till cirka 1327" och händelsens namn under. */
+function placeJumpHtml(jump) {
+  return jump ? ` <button type="button" class="btn-tertiary place-jump" data-place-jump><span class="place-jump-label">${esc(ui('place.jumpTo', { time: jump.time }))}</span><span class="place-jump-title">${esc(jump.title)}</span></button>` : '';
+}
+
 /**
  * Texten och tillståndet för knappen Spela ögonblick (#2605) efter ögonblickets läge: 'idle' (Spela ögonblick), 'playing'
  * (Ögonblicket spelas, knappen är inte tryckbar men behåller fokus) och 'still' (Spela om ögonblicket när posten har replay,
@@ -992,9 +997,6 @@ export class Panel {
       this.syncEventsToggle(false, this.count.textContent);
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
-      const help = document.createElement('p');
-      help.className = 'empty-note panel-off-help';
-      help.textContent = t(this.copy.eventsOffHelp);
       // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
       enable.type = 'button';
@@ -1008,7 +1010,7 @@ export class Panel {
         const next = this.tabs?.hidden === false ? this.tabs.querySelector('[role="tab"][aria-selected="true"]') : this.list.querySelector('.event-btn');
         (next ?? this.toggle).focus({ preventScroll: true });
       });
-      this.list.replaceChildren(help, enable);
+      this.list.replaceChildren(enable);
       return;
     }
     const inside = visible.filter(v => v.inside).length;
@@ -1295,6 +1297,7 @@ export class Panel {
    *   sources  källornas id
    *   scope    valfritt, bara temats kort (#3465): { text, start: { text }, lines: { text, note } | null, onStart, onToggleLines }, raderna
    *            "Det här ingår", Börja vid första händelsen och växeln för linjerna; setSelectionScope ritar om dem utan att kortet ritas om
+   *   state, stateJump  tillståndsraden för året (#1260) och valfritt knappen som hoppar till platsens nästa händelse, { year, time, title, run } (#4363)
    *   banner   valfri rad direkt under namnet, synlig utan att rulla (att ett tidsintervall avslutades när platsen började följas, #1163)
    *   focus    false: kortet tar inte tangentbordsfokus (platsens kort i en turs steg, #1163: fokus ska ligga kvar på Nästa)
    *   ariaLabel kortets namn för skärmläsare; utan namn gäller Om händelsen (platsens kort heter Om platsen, #1464)
@@ -1303,7 +1306,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, icon, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null, species = null }) {
+  showSelection({ label, name, icon, lead = '', state = '', stateJump = null, mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null, species = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1417,7 +1420,7 @@ export class Panel {
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}
-      ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
+      ${placeCard ? `<p class="place-state" data-place-state${state || stateJump ? '' : ' hidden'}>${esc(state)}${placeJumpHtml(stateJump)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
       ${scopeMeta}${scopeStart}${bookSwitch}${countryCard ? countryIntro : introHtml}${historyHtml}
@@ -1427,6 +1430,11 @@ export class Panel {
     this.setDetailOpen(true, ariaLabel);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     this.detail.querySelector('[data-end-theme]')?.addEventListener('click', () => this.onEndTheme());
+    const stateRow = this.detail.querySelector('[data-place-state]');
+    if (stateRow) {
+      stateRow._stateKey = `${state}|${stateJump ? `${stateJump.year}|${stateJump.time}|${stateJump.title}` : ''}`; // samma nyckel som setPlaceState, så att knappen inte byts vid första bildrutan
+      stateRow.addEventListener('click', ev => { if (ev.target.closest('[data-place-jump]')) this.placeJump?.run(); });
+    }
     const glossaryButton = this.detail.querySelector('[data-place-glossary]');
     glossaryButton?.addEventListener('click', () => onGlossary(glossaryButton));
     this.detail.querySelector('[data-selection-action]')?.addEventListener('click', () => action.run());
@@ -1555,12 +1563,18 @@ export class Panel {
    * Tillståndsraden i platskortet (#1260): året som visas ändras, och raden följer med utan att kortet ritas om. Texten sparas också på
    * panelen, så att ett kort som öppnas senare börjar med raden för det aktuella året. Tom text döljer raden.
    */
-  setPlaceState(text) {
+  setPlaceState(text, jump = null) {
     this.placeState = text || '';
+    this.placeJump = jump;
     const el = this.detail.querySelector('[data-place-state]');
     if (!el) return;
-    if (el.textContent !== this.placeState) el.textContent = this.placeState;
-    el.hidden = !this.placeState;
+    // Knappen Hoppa till (#4363, T-16) hör till raden och byts bara när målet ändras, så att fokus på den inte tappas vid varje bildruta under uppspelning
+    const key = `${this.placeState}|${jump ? `${jump.year}|${jump.time}|${jump.title}` : ''}`;
+    if (el._stateKey !== key) {
+      el.innerHTML = `${esc(this.placeState)}${placeJumpHtml(jump)}`;
+      el._stateKey = key;
+    }
+    el.hidden = !this.placeState && !jump;
   }
 
   /** Knappen "Rapportera faktafel" skickar bara objektets typ och id till formuläret. */

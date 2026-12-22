@@ -208,7 +208,11 @@ export function createRender(app) {
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd
-    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? themeEmpty : null, data.empireGroups) : '');
+    // Året utan händelser: kortet säger det och har en knapp som hoppar till nästa händelse (#4363, T-16). Listan i Samtidigt har kvar hela meningen med "Nästa: …".
+    const placeNext = focus?.type === 'place' && focus.themeEvents?.length && nextThemeEvent ? nextThemeEvent : null;
+    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? (placeNext ? ui(emptyText.year) : themeEmpty) : null, data.empireGroups) : '',
+      placeNext ? { year: Math.floor(placeNext.start), time: formatEventTime(placeNext), title: t(placeNext.title),
+        run: () => { timeline.pause?.(); timeline.year = Math.floor(placeNext.start); panel.detail.querySelector('h3')?.focus({ preventScroll: true }); } } : null);
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)
@@ -268,7 +272,7 @@ export function createRender(app) {
       : formatWindowYear(year) === timeline.format(year) ? ''
       : formatWindowYear(year);
     // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
-    app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });
+    app.justNu?.update({ fine, window, at: fine ? timeline.format(year) : formatYear(wholeYear), placeMapYear: placeMap ? areaYear : null });
     // Tonade markörer är nära i tid, inte samtida (#1191): förklaringen står i title och som dold text för skärmläsare
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });
