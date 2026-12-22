@@ -871,6 +871,73 @@ async function run(browser, vp) {
     }
   });
 
+  // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
+  // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
+  // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).
+  await check('teckenförklaringen för kategorierna i Hjälp och genvägen i Lager (#4362)', async () => {
+    const tab = await context.newPage();
+    const fel = [];
+    tab.on('pageerror', e => fel.push(`sidfel: ${e.message}`));
+    try {
+      await tab.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await tab.goto(`${BASE}?lang=sv#y=1325`);
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const { CATEGORIES, CAT_ICON, CAT_SHAPE } = await import('../js/model.js');
+      // 1. Hjälp öppnas ur Meny: avsnittet Markörer är hopfällt, och när det fälls ut står alla kategorier i rutnätet
+      await tab.click('#btn-help');
+      await tab.locator('#help').waitFor({ state: 'visible', timeout: T.step });
+      if (await tab.locator('#help-markers').evaluate(el => el.open)) throw new Error('Markörer är utfälld från början');
+      await tab.locator('#help-markers > summary').click();
+      const rutor = await tab.locator('#help-cats li').evaluateAll(lis => lis.map(li => ({
+        id: li.dataset.legendCat, namn: li.querySelector('.cat-name')?.textContent.trim(), form: li.querySelector('.dot')?.dataset.shape ?? null,
+        symbol: li.querySelector('.cat-sym img')?.getAttribute('src') ?? null, prick: li.querySelector('.dot')?.style.getPropertyValue('--dot'),
+        höger: li.getBoundingClientRect().right, textHöger: li.querySelector('.cat-name').getBoundingClientRect().right, texten: li.textContent.trim(),
+      })));
+      if (rutor.map(r => r.id).join() !== CATEGORIES.map(c => c.id).join()) throw new Error(`rutorna är ${rutor.map(r => r.id)}, modellen har ${CATEGORIES.map(c => c.id)}`);
+      for (const [i, r] of rutor.entries()) {
+        const c = CATEGORIES[i];
+        if (!r.namn || r.namn !== c.name.sv || r.texten !== r.namn) throw new Error(`${r.id}: namnet i rutan är "${r.texten}", väntade "${c.name.sv}" som enda text`);
+        if (r.prick !== c.color) throw new Error(`${r.id}: pricken har färgen ${r.prick}, väntade ${c.color}`);
+        if ((r.form ?? null) !== (CAT_SHAPE[r.id] ?? null)) throw new Error(`${r.id}: formen är ${r.form}, väntade ${CAT_SHAPE[r.id] ?? 'ingen'}`);
+        const symbol = CAT_ICON[r.id] ? `img/icons/${CAT_ICON[r.id]}.svg` : null;
+        if (r.symbol !== symbol) throw new Error(`${r.id}: symbolen är ${r.symbol}, väntade ${symbol}`);
+      }
+      const lage = await tab.evaluate(() => {
+        const help = document.getElementById('help'), hr = help.getBoundingClientRect();
+        const alla = [...document.querySelectorAll('#help-cats li')];
+        return { sida: document.documentElement.scrollWidth - document.documentElement.clientWidth, kort: help.scrollWidth - help.clientWidth,
+          utanför: alla.filter(li => li.getBoundingClientRect().right > hr.right + 1 || li.getBoundingClientRect().left < hr.left - 1).length,
+          ovan: alla.filter(li => li.querySelector('.cat-name').scrollWidth > li.querySelector('.cat-name').clientWidth + 1).length };
+      });
+      if (lage.sida > 0 || lage.kort > 0) throw new Error(`sidscroll: sidan ${lage.sida} px, kortet ${lage.kort} px`);
+      if (lage.utanför || lage.ovan) throw new Error(`${lage.utanför} rutor går utanför kortet och ${lage.ovan} namn klipps`);
+      await tab.keyboard.press('Escape');
+      await tab.locator('#help').waitFor({ state: 'hidden', timeout: T.step });
+      // 2. Genvägen under Kategorier i Lager: Hjälp öppnas på rutnätet, Lager stängs, och fokus står på rubriken Kategorierna
+      await tab.click('#btn-layers');
+      await tab.locator('#layer-menu').waitFor({ state: 'visible', timeout: T.step });
+      if (await tab.locator('#layer-custom').isHidden()) await tab.click('#layer-customize');
+      await tab.locator('#layer-menu details.layer-cats > summary').click();
+      const genvag = tab.locator('#layer-menu .layer-cat-legend');
+      await genvag.waitFor({ state: 'visible', timeout: T.step });
+      if ((await genvag.textContent()).trim() !== 'Vad betyder kategorisymbolerna?') throw new Error(`genvägen heter "${await genvag.textContent()}"`);
+      await genvag.click();
+      await tab.locator('#help').waitFor({ state: 'visible', timeout: T.step });
+      await tab.locator('#layer-menu').waitFor({ state: 'hidden', timeout: T.step });
+      const efter = await tab.evaluate(() => {
+        const help = document.getElementById('help').getBoundingClientRect(), h = document.getElementById('help-cats-h').getBoundingClientRect();
+        return { open: document.getElementById('help-markers').open, fokus: document.activeElement?.id, synlig: h.top >= help.top - 1 && h.bottom <= help.bottom + 1 };
+      });
+      if (!efter.open || efter.fokus !== 'help-cats-h' || !efter.synlig) throw new Error(`Hjälp öppnades inte på teckenförklaringen: ${JSON.stringify(efter)}`);
+      await tab.keyboard.press('Escape');
+      await tab.locator('#help').waitFor({ state: 'hidden', timeout: T.step });
+      if (fel.length) throw new Error(fel.join('; '));
+      return `${rutor.length} rutor ur CATEGORIES, ${rutor.filter(r => r.symbol).length} med symbol och ${rutor.filter(r => r.form).length} med form; genvägen i Lager öppnar Hjälp på avsnittet`;
+    } finally {
+      await tab.close();
+    }
+  });
+
   // Hela jorden (#3386, beslut 2026-12-11): en händelse med scope "global" har ingen markör och står i rutan Hela jorden när året stämmer.
   // Året och händelsen tas ur datan (den första globala händelsen som syns), inte hårdkodat. Egen flik med egen konsolbevakning.
   await check('rutan Hela jorden: en global händelse syns sitt år men inte grannåren och öppnar faktarutan (#3386)', async () => {
