@@ -27,7 +27,8 @@ Kontroller:
      skriptet (tools/dela_data.py i repot) och jämför med dem i dist/. Den hittar också händelser som
      ligger i fel periodfil och id som finns två gånger.
  11. Licensmanifesten (#393) stämmer med data/sources.json och bilduppgifterna i data/events.json.
- 12. Mjuka varningar (stoppar inte bygget): teman med få världsdelar och länder som är för tunna enligt
+ 12. Mjuka varningar (stoppar inte bygget): nya landskapshändelser utan reach som inte står i listan för lokal nivå (#4315),
+     teman med få världsdelar och länder som är för tunna enligt
      hållbarhetsriktlinjen (#1269, COUNTRY_* nedan). Ett land märkt thin i data/platser.json (#3424) varnas som
      "känd tunn", ett tunt land utan märkning som "omärkt" och ett märkt land som håller riktlinjen som "föråldrad märkning".
 
@@ -1545,6 +1546,7 @@ if places_doc is not None:
     ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and (e.get('location') or {}).get('type') == 'Point']  # inte globala (#3386)
     seen_places = set()
     scoped_in = set()  # händelser med scope "place" som ligger i någon plats (#1674)
+    place_types_of = {}  # händelse-id -> typerna för de synliga platser den hör till (som placeEvents), för reach (#4315)
 
     def unwrapped(ring):
         """Som unwrapped i js/place-geo.js (#1268): ringen med varje punkt på den längdgrad som är närmast den förra, och dess spann.
@@ -1783,6 +1785,8 @@ if places_doc is not None:
         for e in inside_all if pl.get('review') in VISIBLE else []:  # som loadPlaces i js/model.js: bara platser som får visas
             if e.get('scope') in ('place', 'wide'):
                 scoped_in.add(e['id'])
+        for e in inside if pl.get('review') in VISIBLE else []:
+            place_types_of.setdefault(e['id'], set()).add(pl.get('type'))
         if pl.get('thin') is not None and pl.get('type') != 'country':
             err(f'{where}: thin (känt tunt land, #3424) får bara stå på en plats av typen country')
         if pl.get('type') == 'country':
@@ -1804,6 +1808,28 @@ if places_doc is not None:
     for e in ev_all:
         if e.get('scope') in ('place', 'wide') and e['id'] not in scoped_in:
             err(f"data/events.json ({e['id']}): scope \"{e['scope']}\" men händelsen ligger inte i någon plats i data/platser.json som får visas")
+
+    # Lokal nivå (#4315, beslut 2026-12-22): reach "local" bara på en händelse i ett landskap och inte tillsammans med top eller
+    # significance. Reglerna står i tools/lokal_niva.py (reach_problems), som också skriver fältet ur den godkända listan.
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location('lokal_niva', ROOT / 'tools' / 'lokal_niva.py')
+    lokal_niva = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(lokal_niva)
+    for e in events['events']:
+        if 'reach' not in e:
+            continue
+        # Ett utkast räknas inte till någon plats här (bara synliga händelser med punkt gör det); för det kontrolleras bara top och significance
+        types = place_types_of.get(e['id'], set()) if e.get('review') in VISIBLE else set(lokal_niva.REACH_PLACE_TYPES)
+        for problem in lokal_niva.reach_problems(e, types):
+            err(f"data/events.json ({e['id']}): {problem}")
+    # Mjuk varning: en ny landskapshändelse som varken har reach eller står i listan (bedömd med ja eller nej)
+    _listed = {r.get('id') for r in lokal_niva.read_csv(ROOT / lokal_niva.CSV_PATH)}
+    if _listed:
+        for e in ev_all:
+            if ('landskap' in place_types_of.get(e['id'], ()) and 'reach' not in e and e['id'] not in _listed
+                    and not lokal_niva.excluded(e)):
+                print(f"validate-site: VARNING: data/events.json ({e['id']}): ny landskapshändelse utan reach som inte står i "
+                      f"{lokal_niva.CSV_PATH}; kör python3 tools/lokal_niva.py forslag och bedöm raden (#4315)", file=sys.stderr)
 
 # 8g. Ortnamn för regionvyn (#1643): en fil per plats i data/ortnamn/, skriven av tools/ortnamn.py ur Natural Earth. Schemat (fem språk,
 # id och koordinater), att filen hör till en plats i data/platser.json, att källan finns och att grannländerna är platsens egna.

@@ -80,6 +80,7 @@ EVENTS_NOTES = ('start/end = astronomiska år (ISO 8601): 0 = 1 f.Kr., -1 = 2 f.
                 'händelser i ett krig. top = true för krigets enda viktigaste händelse, som syns även utzoomat; '
                 'major = true för viktiga händelser där uppspelningen pausar i fokusläget: krigets stora händelser, och '
                 'platsens och temats viktiga händelser (#1255, #1620); i fokusläge syns krigets alla händelser. '
+                'reach = "local" (#4315) för en lokal händelse i ett landskap, som väger lägre i världsvyerna. '
                 'icon = namn på en ikon i img/icons/ (valfritt). empires = grupp-id i data/empires/index.json för '
                 'riken som var krigförande part i ett krig (valfritt, #76); slagen ärver dem via partOf.')
 
