@@ -1,4 +1,6 @@
 // Återanvändbart urval för datumvyer (#483, #489 och #485).
+import { worldTier } from './model.js';
+
 // Långvariga öppna intervall hör till bakgrunden, inte till årets korta lista.
 export const isLongRunningBackgroundEvent = (event, year) => /\/\.\.$/.test(event.edtf ?? '') && event.start <= year - 100;
 
@@ -81,13 +83,13 @@ export function selectEventsForRange(events, from, to, options = {}) {
 // samtidigt, och intervallet 1900–1999 ska hållas under cirka 300. Mät om när datan har vuxit (#61, #452).
 export const DEFAULT_RANGE_MARKER_LIMIT = 300;
 
-// Vilka markörer som döljs när fler än `limit` skulle visas. items: [{ id, top, major, partial, pinned }] i den
-// ordning de kom. De viktigaste behålls först: valda och markerade (pinned) alltid, sedan top, major och övriga, och i
-// varje grupp de som ligger helt inom intervallet före de som bara delvis gör det, därefter ursprungsordningen.
+// Vilka markörer som döljs när fler än `limit` skulle visas. items: [{ id, top, major, reach, partial, pinned }] i den
+// ordning de kom. De viktigaste behålls först: valda och markerade (pinned) alltid, sedan top, major, övriga och sist lokala
+// (worldTier, #4315), och i varje grupp de som ligger helt inom intervallet före de som bara delvis gör det, därefter ursprungsordningen.
 // Ger mängden av id som ska döljas. Ingen gräns (Infinity, null eller ett tal under 1) döljer ingenting.
 export function markersToHide(items, limit) {
   if (!Number.isFinite(limit) || limit < 1 || items.length <= limit) return new Set();
-  const rank = it => (it.pinned ? -1 : it.top ? 0 : it.major ? 1 : 2);
+  const rank = it => (it.pinned ? -1 : worldTier(it));
   const sorted = items.map((it, i) => ({ it, i }))
     .sort((a, b) => rank(a.it) - rank(b.it) || Number(!!a.it.partial) - Number(!!b.it.partial) || a.i - b.i);
   const keep = Math.max(limit, items.filter(it => it.pinned).length); // det som är valt döljs aldrig
