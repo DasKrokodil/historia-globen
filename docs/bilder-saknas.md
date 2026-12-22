@@ -2331,3 +2331,6 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `grona-muren-antas-2007` | Bara en modern karta över Sahel. |
 | `montenegros-eu-forhandlingar` | Inga kandidater. |
 | `sn-1006-i-egypten` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
+| `kebra-nagast-skrivs` | #4323: `File:Saba ephiop 02.jpg` (PD-Art) är en målning i kategorin etiopisk-ortodoxa ikoner. Den användes inte, eftersom omgången inte tar med bilder av heligt material. |
+| `stora-mosken-i-touba-invigs-1963` | #4323: `File:Touba 034 (45718877585).jpg` (CC BY 2.0) visar moskén som huvudmotiv. Senegal har ingen panoramafrihet för kommersiellt bruk enligt Commons (Copyright rules by territory/Senegal, läst 2026-12-22), och byggnaden är från 1900-talet. Därför användes den inte. |
+| `basilikan-yamoussoukro-1985-1990` | #4323: `File:Portail de Basilique notre Dame de la Paix de Yamoussoukro.jpg` (CC0) visar basilikan, byggd 1985–1990, som huvudmotiv. Reglerna om panoramafrihet för Elfenbenskusten på Commons gick inte att läsa 2026-12-22 (Commons svarade 429). Därför användes den inte. |

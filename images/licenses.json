@@ -33,6 +33,21 @@
       }
     },
     {
+      "eventId": "abomeys-historiska-museum",
+      "eventTitle": "Ett historiskt museum i Abomeys kungliga palats",
+      "file": "images/events/abomeys-historiska-museum.webp",
+      "kind": "historisk",
+      "credit": "Dominik Schwarz / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-abomeys-historiska-museum",
+        "title": "Abomey-Königspalast3 – Dominik Schwarz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Abomey-K%C3%B6nigspalast3.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "aboriginskt-cricketlag-i-england-1868",
       "eventTitle": "Ett aboriginskt cricketlag på turné i England",
       "file": "images/events/aboriginskt-cricketlag-i-england-1868.webp",
@@ -1026,6 +1041,21 @@
       }
     },
     {
+      "eventId": "askias-grav-gao-slutet-1400",
+      "eventTitle": "Askias grav byggs i Gao",
+      "file": "images/events/askias-grav-gao-slutet-1400.webp",
+      "kind": "historisk",
+      "credit": "Walter Mittelholzer, ETH-Bibliothek Zürich / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-askias-grav-gao-slutet-1400",
+        "title": "ETH-BIB-Grabmal von Askia, Gao-Tschadseeflug 1930-31-LBS MH02-08-0549 – Walter Mittelholzer, ETH-Bibliothek Zürich (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Grabmal_von_Askia,_Gao-Tschadseeflug_1930-31-LBS_MH02-08-0549.tif",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "asokas-inskrifter",
       "eventTitle": "Asokas inskrifter",
       "file": "images/events/asokas-inskrifter.webp",
@@ -1038,6 +1068,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Dhauli_ei02-61.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "assuandammen-1902",
+      "eventTitle": "Gamla Assuandammen invigs",
+      "file": "images/events/assuandammen-1902.webp",
+      "kind": "historisk",
+      "credit": "Rémih / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-assuandammen-1902",
+        "title": "Aswan low dam2 – Rémih (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aswan_low_dam2.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -2679,6 +2724,21 @@
       }
     },
     {
+      "eventId": "bunce-island-fortet-byggs-1670",
+      "eventTitle": "Slavhandelsfortet på Bunce Island byggs",
+      "file": "images/events/bunce-island-fortet-byggs-1670.webp",
+      "kind": "historisk",
+      "credit": "Okänd tecknare / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-bunce-island-fortet-byggs-1670",
+        "title": "Bunce Island north-west – Okänd tecknare (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bunce_Island_north-west.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "burakulturen",
       "eventTitle": "Burakulturen i nedre Nigerdalen",
       "file": "images/events/burakulturen.webp",
@@ -2964,6 +3024,21 @@
       }
     },
     {
+      "eventId": "castle-of-good-hope-byggstart",
+      "eventTitle": "Kastellet vid Godahoppsudden börjar byggas",
+      "file": "images/events/castle-of-good-hope-byggstart.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-castle-of-good-hope-byggstart",
+        "title": "Capeofgoodhopefort – Okänd gravör (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Capeofgoodhopefort.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "catalhoyuk",
       "eventTitle": "Çatalhöyük, en tidig stor boplats",
       "file": "images/events/catalhoyuk.webp",
@@ -3177,10 +3252,16 @@
       "eventId": "cheopspyramiden",
       "eventTitle": "Cheopspyramiden byggs",
       "file": "images/events/cheopspyramiden.webp",
-      "kind": "illustration",
-      "credit": "AI-genererad med ChatGPT, 2026-10-29",
-      "license": "CC BY 4.0",
-      "source": null
+      "kind": "historisk",
+      "credit": "Gary Todd / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-cheopspyramiden",
+        "title": "Giza Great Pyramid of Khufu (9793898043) – Gary Todd (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793898043).jpg",
+        "license": "CC0",
+        "checked": "2026-12-22"
+      }
     },
     {
       "eventId": "cherokeeskriften",
@@ -3519,6 +3600,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Pierre_and_Marie_Curie.jpg",
         "license": "Public domain",
         "checked": "2026-11-13"
+      }
+    },
+    {
+      "eventId": "cyklonen-idai-2019",
+      "eventTitle": "Cyklonen Idai drabbar Moçambique, Zimbabwe och Malawi",
+      "file": "images/events/cyklonen-idai-2019.webp",
+      "kind": "historisk",
+      "credit": "NOAA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-cyklonen-idai-2019",
+        "title": "Tropical Cyclone Idai in the Mozambique Channel (NESDIS 2019-03-11) – NOAA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tropical_Cyclone_Idai_in_the_Mozambique_Channel_(NESDIS_2019-03-11).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -4665,6 +4761,21 @@
       }
     },
     {
+      "eventId": "fakhr-al-din-moskeen-mogadishu-1269",
+      "eventTitle": "Fakhr al-Din-moskén byggs i Mogadishu",
+      "file": "images/events/fakhr-al-din-moskeen-mogadishu-1269.webp",
+      "kind": "historisk",
+      "credit": "Marie-Lan Nguyen / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-fakhr-al-din-moskeen-mogadishu-1269",
+        "title": "Stele with Arabic inscription Branly 71.1886.89.2 – Marie-Lan Nguyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stele_with_Arabic_inscription_Branly_71.1886.89.2.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "falu-gruva-blir-varldsarv",
       "eventTitle": "Falu gruva blir världsarv",
       "file": "images/events/falu-gruva-blir-varldsarv.webp",
@@ -4692,6 +4803,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Faras_Saint_Anne.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "fasil-ghebbi-blir-varldsarv-1979",
+      "eventTitle": "Fasil Ghebbi blir världsarv",
+      "file": "images/events/fasil-ghebbi-blir-varldsarv-1979.webp",
+      "kind": "historisk",
+      "credit": "O.Mustafin / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-fasil-ghebbi-blir-varldsarv-1979",
+        "title": "FasilGhebbi7 – O.Mustafin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:FasilGhebbi7.jpg",
+        "license": "CC0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -6060,6 +6186,21 @@
       }
     },
     {
+      "eventId": "gobarau-minareten-katsina-1400-talet",
+      "eventTitle": "Gobarau-moskén byggs i Katsina",
+      "file": "images/events/gobarau-minareten-katsina-1400-talet.webp",
+      "kind": "historisk",
+      "credit": "WeirdmaskmanNG / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-gobarau-minareten-katsina-1400-talet",
+        "title": "Gobarau Minaret, Katsina city – WeirdmaskmanNG (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gobarau_Minaret,_Katsina_city.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "gobekli-tepe",
       "eventTitle": "Göbekli Tepe",
       "file": "images/events/gobekli-tepe.webp",
@@ -6387,6 +6528,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Issyk_kurgan_(Golden_Man_belt).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "guldnoshorningen-fran-mapungubwe-hittas",
+      "eventTitle": "Guldnoshörningen från Mapungubwe hittas",
+      "file": "images/events/guldnoshorningen-fran-mapungubwe-hittas.webp",
+      "kind": "historisk",
+      "credit": "Sian Tiley-Nel, University of Pretoria Museums / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-guldnoshorningen-fran-mapungubwe-hittas",
+        "title": "UP rhino – Sian Tiley-Nel, University of Pretoria Museums (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:UP_rhino.JPG",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -7209,6 +7365,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Homo_luzonensis_metatarsal.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "homo-naledi",
+      "eventTitle": "Homo naledi i Sydafrika",
+      "file": "images/events/homo-naledi.webp",
+      "kind": "historisk",
+      "credit": "Lee Roger Bergers forskargrupp / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-homo-naledi",
+        "title": "Homo naledi skeletal specimens – Lee Roger Bergers forskargrupp (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Homo_naledi_skeletal_specimens.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
+      "eventId": "homo-naledi-grottan",
+      "eventTitle": "Fossil av Homo naledi grävs fram",
+      "file": "images/events/homo-naledi-grottan.webp",
+      "kind": "historisk",
+      "credit": "Patrick Randolph-Quinney / Wikimedia Commons",
+      "license": "CC BY 2.5 ZA",
+      "source": {
+        "id": "commons-bild-homo-naledi-grottan",
+        "title": "Homo naledi mandible 2 – Patrick Randolph-Quinney (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Homo_naledi_mandible_2.jpg",
+        "license": "CC BY 2.5 ZA",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -8886,6 +9072,21 @@
       }
     },
     {
+      "eventId": "khediveoperan-i-kairo",
+      "eventTitle": "Khediveoperan i Kairo öppnar",
+      "file": "images/events/khediveoperan-i-kairo.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Bibliotheca Alexandrina, Memory of Modern Egypt) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-khediveoperan-i-kairo",
+        "title": "ModernEgypt, Khedivial Opera House, BAP 25803 – Okänd fotograf (Bibliotheca Alexandrina, Memory of Modern Egypt) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ModernEgypt,_Khedivial_Opera_House,_BAP_25803.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "khorramshahr-aterorovras-1982",
       "eventTitle": "Iran tar tillbaka Khorramshahr",
       "file": "images/events/khorramshahr-aterorovras-1982.webp",
@@ -9486,6 +9687,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kot_Diji_Phase_Pottery,_Mature_Harappan_Period_National_Museum_New_Delhi.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "koutammakou-varldsarv",
+      "eventTitle": "Batammaribas landskap blir världsarv",
+      "file": "images/events/koutammakou-varldsarv.webp",
+      "kind": "historisk",
+      "credit": "Erik Kristensen / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-koutammakou-varldsarv",
+        "title": "Togo Taberma house 02 – Erik Kristensen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Togo_Taberma_house_02.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -10857,6 +11073,21 @@
       }
     },
     {
+      "eventId": "mapungubwe-riket",
+      "eventTitle": "Mapungubwe-riket vid Limpopo",
+      "file": "images/events/mapungubwe-riket.webp",
+      "kind": "historisk",
+      "credit": "JJ van Zyl / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-mapungubwe-riket",
+        "title": "MapungubweHill – JJ van Zyl (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MapungubweHill.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "marco-polos-resa",
       "eventTitle": "Marco Polo reser till Kublai khan",
       "file": "images/events/marco-polos-resa.webp",
@@ -11094,6 +11325,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cagsawa_Church_Ruins_Daraga_Albay.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "meerkat-invigs-2018",
+      "eventTitle": "Radioteleskopet MeerKAT invigs",
+      "file": "images/events/meerkat-invigs-2018.webp",
+      "kind": "historisk",
+      "credit": "SKAO / SARAO / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-meerkat-invigs-2018",
+        "title": "2018-MeerKAT-1 – SKAO / SARAO (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2018-MeerKAT-1.png",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -15855,6 +16101,21 @@
       }
     },
     {
+      "eventId": "rova-antananarivo-1610-1625",
+      "eventTitle": "Kungaborgen Rova i Antananarivo börjar byggas",
+      "file": "images/events/rova-antananarivo-1610-1625.webp",
+      "kind": "historisk",
+      "credit": "Pufacz / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-rova-antananarivo-1610-1625",
+        "title": "Rova Antananarivo Madagascar 2015 – Pufacz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rova_Antananarivo_Madagascar_2015.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "royal-national-park",
       "eventTitle": "Australiens första nationalpark",
       "file": "images/events/royal-national-park.webp",
@@ -16077,6 +16338,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B7_%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8_%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9_%D0%BD%D0%B5%D1%80%D0%BF%D1%8B_%D0%B1%D0%BB%D0%B8%D0%B7_%D0%A3%D1%88%D0%BA%D0%B0%D0%BD%D1%8C%D0%B8%D1%85_%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%BE%D0%B2_02.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-27"
+      }
+    },
+    {
+      "eventId": "salt-teleskopet-forsta-ljus-2005",
+      "eventTitle": "Teleskopet SALT får sitt första ljus",
+      "file": "images/events/salt-teleskopet-forsta-ljus-2005.webp",
+      "kind": "historisk",
+      "credit": "Lengau / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-salt-teleskopet-forsta-ljus-2005",
+        "title": "Southern African Large Telescope – Lengau (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Southern_African_Large_Telescope.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -16437,6 +16713,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cimeti%C3%A8re_M%C3%A9morial_de_la_guerre_de_2000.JPG",
         "license": "CC BY 2.5",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "shabakastenen-reses-i-memfis",
+      "eventTitle": "Shabakastenen reses i Ptahs tempel",
+      "file": "images/events/shabakastenen-reses-i-memfis.webp",
+      "kind": "historisk",
+      "credit": "James H. Breasted / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-shabakastenen-reses-i-memfis",
+        "title": "Schabaka-stein – James H. Breasted (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Schabaka-stein.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -18537,6 +18828,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-tel-el-kebir-1882",
+      "eventTitle": "Slaget vid Tel el-Kebir",
+      "file": "images/events/slaget-vid-tel-el-kebir-1882.webp",
+      "kind": "historisk",
+      "credit": "Richard Caton Woodville (1856–1927) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-tel-el-kebir-1882",
+        "title": "Richard Caton Woodville (1856-1927) - The Guards at Tel-el-Kebir, 13 September 1882 - RCIN 407434 - Royal Collection – Richard Caton Woodville (1856–1927) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Richard_Caton_Woodville_(1856-1927)_-_The_Guards_at_Tel-el-Kebir,_13_September_1882_-_RCIN_407434_-_Royal_Collection.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
+    },
+    {
       "eventId": "slaget-vid-thermopyle",
       "eventTitle": "Slaget vid Thermopyle",
       "file": "images/events/slaget-vid-thermopyle.webp",
@@ -19077,6 +19383,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:S%C3%A5nfj%C3%A4llet_Nyvallens_f%C3%A4bodvall.jpg",
         "license": "CC BY 3.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "songo-mnara-stenstaden-1300-1600",
+      "eventTitle": "Swahilistaden Songo Mnara är bebodd",
+      "file": "images/events/songo-mnara-stenstaden-1300-1600.webp",
+      "kind": "historisk",
+      "credit": "Plouf250 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-songo-mnara-stenstaden-1300-1600",
+        "title": "Songo Mnara, main building – Plouf250 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Songo_Mnara,_main_building.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
       }
     },
     {
@@ -22461,6 +22782,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Pir%C3%A1mide_de_Cuicuilco_al_Sur_del_Distrito_Federal.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "yeha-stora-templet",
+      "eventTitle": "Stora templet i Yeha byggs",
+      "file": "images/events/yeha-stora-templet.webp",
+      "kind": "historisk",
+      "credit": "Driss / Wikimedia Commons",
+      "license": "CC BY-SA 2.0 DE",
+      "source": {
+        "id": "commons-bild-yeha-stora-templet",
+        "title": "Yeha 2 – Driss (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yeha_2.jpg",
+        "license": "CC BY-SA 2.0 DE",
+        "checked": "2026-12-22"
       }
     },
     {
