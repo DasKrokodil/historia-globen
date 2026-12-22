@@ -1228,3 +1228,20 @@ Underlag: antropologens punkt K9 i [faktabalansgranskningen 2026-12-21](granskni
 | egen mytologi → *egna berättelser* | *stories* | *Erzählungen* | *relatos* | *récits* | Beslutet [2026-12-03](beslut/2026-12-03-tro-utan-stat-kort-873.md): *berättelse* i stället för *myt*. Gäller `moriori-pa-chathamoarna`. *Grekisk mytologi* (asteroiden Asia) står kvar. |
 
 **"Enligt Wikipedia" i sammanfattningar.** Källan står i händelsens `sources`, inte i texten (alla 142 berörda händelser hade redan Wikipedia-posten i `sources` och i `data/sources.json`). "Enligt Wikipedia", "Wikipedia kallar …", "Artikeln …", "Sidan säger …" och motsvarande på en, de, es och fr har tagits bort ur `summary`. Där påståendet är en bedömning (först, äldst, längst, bäst bevarad, rekord) skrivs det i stället *räknas som*, *beskrivs som* eller *har kallats* (en *is regarded as*, de *gilt als*, es *se considera*, fr *est considéré comme*), så att det inte blir säkrare än källan. Där en annan namngiven källa säger något annat står det kvar öppet: *enligt en källa* / *enligt en annan källa* (en *according to one source / another source*, de *einer (anderen) Quelle zufolge*, es *según una/otra fuente*, fr *selon une/une autre source*). I `note` (rutan "Källorna skiljer sig") får källorna fortfarande nämnas vid namn.
+
+## 25. Kortare texter i rutorna (#4360, #4363, 2026-12-22)
+
+Beslut: [2026-12-22-kortare-texter-och-platskortet-4360](beslut/2026-12-22-kortare-texter-och-platskortet-4360.md). Svenskan skrevs först; översättningarna ändrar inte fakta. Artigt tilltal (*Sie*, *usted*, *vous*) som förut.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Anmärkning |
+|---|---|---|---|---|---|
+| Vad är det här? (knappen som fäller ut en förklaring) | What is this? | Was ist das? | ¿Qué es esto? | Qu’est-ce que c’est ? | Hårt mellanrum före ? på franska |
+| Skämttexter (i stället för "Skämtbilder" i issuet: det är texter som skämtar, inte bilder) | Humorous texts | Scherztexte | Textos de humor | Textes humoristiques | |
+| Stat (kortets och sökningens typ för ett rike; ordlistans *Rike* och "Rikets berättelse" är oförändrade) | State | Staat | Estado | État | Samma ord som i avsnitt 9.1a (stat utan känd gräns) |
+| Hoppa till {time} (platskortets knapp till platsens nästa händelse) | Jump to {time} | Zu {time} springen | Ir a {time} | Aller à {time} | Samma mönster som Hoppa till {year} i Visste du?-kortet |
+| Pausa uppspelningen när … (rubrik; valen fortsätter meningen) | Pause playback when … | Wiedergabe anhalten, wenn … | Pausar la reproducción cuando … | Mettre la lecture en pause quand … | Valen är satsdelar, ingen upprepning av Pausa |
+| Visar ±{n} år runt {at} (märket i Just nu) | Showing ±{n} years around {at} | Zeigt ±{n} Jahre um {at} | Muestra ±{n} años en torno a {at} | Affiche ±{n} ans autour de {at} | |
+| tidsskalan ändras här (teckenförklaringens skarv) | the time scale changes here | hier ändert sich der Zeitmaßstab | aquí cambia la escala de tiempo | l’échelle de temps change ici | |
+| Om citatet (raden som fäller ut källa och regel) | About the quote | Über das Zitat | Sobre la cita | À propos de la citation | |
+
+I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); Källor-sidan följer i #4340.
