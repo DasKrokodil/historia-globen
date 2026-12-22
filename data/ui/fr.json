@@ -239,7 +239,7 @@
   "help.m7": "États et aires : une médaille au milieu d’une zone montre son symbole, par exemple l’aigle pour Rome. Pointez-la pour voir le nom et cliquez pour lire la fiche. En zoomant, le nom s’affiche sous le symbole.",
   "help.m8": "Personnages (thème Personnages) : une médaille ovale, un camée, représente une personne. Elle montre la vie de la naissance à la mort, et la couleur intérieure indique la catégorie.",
   "help.cats": "Catégories",
-  "help.catsT": "La couleur indique la catégorie. Certaines catégories ont une forme au lieu d’un point rond, et certaines un symbole. Si le symbole manque, seuls la couleur et la forme sont affichés.",
+  "help.catsT": "La couleur indique la catégorie. Certaines catégories ont une forme au lieu d’un point rond. Le symbole est un second repère à côté de la couleur ; c’est le nom qui fait foi.",
   "help.support": "Historia-globen est gratuit. Si vous souhaitez contribuer à son fonctionnement et à son développement, vous pouvez faire un don volontaire.",
   "help.kofiLabel": "Soutenir Historia-globen sur Ko-fi (s’ouvre dans un nouvel onglet)",
   "help.kofi": "Soutenir Historia-globen",

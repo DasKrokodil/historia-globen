@@ -77,6 +77,23 @@ test('CAT_ICON och CAT_SHAPE hör till riktiga kategorier och varje symbolfil fi
   for (const icon of new Set(Object.values(CAT_ICON))) assert.ok(existsSync(new URL(`../img/icons/${icon}.svg`, import.meta.url)), `img/icons/${icon}.svg saknas`);
 });
 
+test('alla kategorier har en egen symbol (#4362, steg 2): filen finns, är en ren SVG i ikonstilen, och ingen symbol delas av två kategorier', () => {
+  for (const c of CATEGORIES) assert.ok(CAT_ICON[c.id], `${c.id} saknar symbol i CAT_ICON`);
+  const files = CATEGORIES.map(c => CAT_ICON[c.id]);
+  const delade = files.filter((f, i) => files.indexOf(f) !== i);
+  assert.deepEqual(delade, [], `symbolen delas av flera kategorier: ${delade.join(', ')}`);
+  for (const f of files) {
+    const svg = read(`img/icons/${f}.svg`);
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24"[^>]*>[\s\S]*<\/svg>\s*$/, `${f}.svg är ingen SVG med 24-ruta`);
+    assert.match(svg, /fill="none" stroke="#ecdfc2" stroke-width="1\.6" stroke-linecap="round" stroke-linejoin="round"/, `${f}.svg följer inte ikonstilen (linje 1,6, rundade ändar)`);
+    assert.doesNotMatch(svg, /<script|<image|<use|<style|href=|data:|onload|<!\[CDATA|<foreignObject/i, `${f}.svg har inbäddat eller hämtat innehåll`);
+    const taggar = svg.match(/<(\w+)/g).map(t => t.slice(1));
+    const oppna = svg.match(/<(?!\/)(\w+)[^>]*[^/]>/g) ?? [], stang = svg.match(/<\/\w+>/g) ?? [];
+    assert.ok(taggar.length > 1, `${f}.svg är tom`);
+    assert.equal(oppna.length, stang.length, `${f}.svg har taggar som inte stängs`);
+  }
+});
+
 test('Hjälp har avsnittet och genvägen i Lager är kopplad; texterna finns på alla fem språk', () => {
   const html = read('index.html');
   const markers = html.slice(html.indexOf('<details id="help-markers"'), html.indexOf('</details>', html.indexOf('<details id="help-markers"')));

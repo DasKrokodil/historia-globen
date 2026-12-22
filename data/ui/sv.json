@@ -1341,7 +1341,7 @@
   "help.m7": "Stater och områden: en medalj mitt i en stat eller ett område visar symbolen, till exempel örnen för Rom. Peka på den för att se namnet och klicka för att läsa mer. Zoomar man in står namnet under symbolen.",
   "help.m8": "Personer (temat Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.",
   "help.cats": "Kategorierna",
-  "help.catsT": "Färgen visar kategorin. Vissa kategorier har en form i stället för en rund prick, och vissa en symbol. Saknas symbolen visas bara färgen och formen.",
+  "help.catsT": "Färgen visar kategorin. Vissa kategorier har en form i stället för en rund prick. Symbolen är en andra markering bredvid färgen; namnet är det som gäller.",
   "help.teacherBtn": "Öppna För lärare",
   "help.teacher": "Undervisar du? Öppna För lärare",
   "help.feedback": "Saknar du något eller har du hittat ett fel? Skicka förslag",

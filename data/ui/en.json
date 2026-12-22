@@ -239,7 +239,7 @@
   "help.m7": "States and areas: a medal in the middle of a state or area shows its symbol, for example the eagle for Rome. Point at it to see the name and click it to read about the state or area. When you zoom in, the name stands under the symbol.",
   "help.m8": "People (the People theme): an oval medal, a cameo, stands for a person. It shows the life from birth to death, and the inner colour shows the category.",
   "help.cats": "Categories",
-  "help.catsT": "The colour shows the category. Some categories have a shape instead of a round dot, and some have a symbol. If a symbol is missing, only the colour and shape are shown.",
+  "help.catsT": "The colour shows the category. Some categories have a shape instead of a round dot. The symbol is a second cue next to the colour; the name is what counts.",
   "help.support": "Historia-globen is free to use. If you want to contribute to running and developing it, you can give a voluntary donation.",
   "help.kofiLabel": "Support Historia-globen on Ko-fi (opens in a new tab)",
   "help.kofi": "Support Historia-globen",
