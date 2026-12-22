@@ -2670,6 +2670,7 @@
         "wp-church-of-christ-scientist",
         "wp-church-of-st-panteleimon-gorno-nerezi",
         "wp-chuschi",
+        "wp-chuuk-lagoon",
         "wp-cinchona",
         "wp-cipher",
         "wp-cirta",
@@ -3276,6 +3277,7 @@
         "wp-federal-republic-of-central-america",
         "wp-federated-states-of-micronesia",
         "wp-federation-of-australia",
+        "wp-fefan",
         "wp-fela-kuti",
         "wp-fertile-crescent",
         "wp-fespaco",
@@ -3590,6 +3592,8 @@
         "wp-genghis-khan",
         "wp-genocide-convention",
         "wp-genpei-war",
+        "wp-geography-of-barbados",
+        "wp-geography-of-niue",
         "wp-georg-friedrich-grotefend",
         "wp-george-cross-malta",
         "wp-george-washingtons-teeth",
@@ -4006,6 +4010,7 @@
         "wp-history-of-nicaragua",
         "wp-history-of-niger",
         "wp-history-of-nigeria",
+        "wp-history-of-niue",
         "wp-history-of-north-macedonia",
         "wp-history-of-norway",
         "wp-history-of-pakistan-1947",
@@ -4772,6 +4777,7 @@
         "wp-latvian-declaration-of-independence-1990",
         "wp-latvian-national-theatre",
         "wp-latvian-song-and-dance-festival",
+        "wp-laura-marshall-islands",
         "wp-laveran",
         "wp-lavo-kingdom",
         "wp-law-4-february-1794",
@@ -5027,6 +5033,7 @@
         "wp-maukharis-of-kannauj",
         "wp-mauna-loa-observatory",
         "wp-mauretania",
+        "wp-maurice-bishop-international-airport",
         "wp-mauritania",
         "wp-mauritius",
         "wp-maurya-empire",
@@ -5351,6 +5358,7 @@
         "wp-ninety-five-theses",
         "wp-nintendo",
         "wp-nippur",
+        "wp-niue",
         "wp-niuheliang",
         "wp-niutao",
         "wp-nixtamalization",
@@ -6394,6 +6402,7 @@
         "wp-st-peters-basilica",
         "wp-st-thomas-mount",
         "wp-stalingrad",
+        "wp-stallings-island",
         "wp-stand-watie",
         "wp-star-wars",
         "wp-state-emblem-ussr",
@@ -7170,6 +7179,7 @@
         "wp-venetian-cyprus",
         "wp-venezuela",
         "wp-venice",
+        "wp-ventarron",
         "wp-venus-of-dolni-vestonice",
         "wp-venus-of-moravany",
         "wp-venus-of-willendorf",
@@ -11996,6 +12006,12 @@
       ]
     },
     {
+      "license": "© Arizona Board of Regents (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "fitzpatrick-2011-barbados"
+      ]
+    },
+    {
       "license": "© BBC (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bbc-kiplingcotes-derby-500",
@@ -12243,6 +12259,7 @@
     {
       "license": "© National Academy of Sciences (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "burley-dickinson-2001",
         "pnas-mcgovern-2004-jiahu"
       ]
     },
