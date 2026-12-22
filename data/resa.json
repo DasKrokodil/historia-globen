@@ -1,0 +1,61 @@
+{
+ "schema": "historia-globen/resa@1",
+ "note": "Prototyp av tidsresenärsspelet (#472, beslut 2026-12-22). Bara regelvärden och händelse-id:n: alla historiska uppgifter räknas fram ur händelserna, så filen påstår inga fakta.",
+ "startEnergy": 8,
+ "meanwhileWindow": 25,
+ "ages": [
+  {
+   "id": "early",
+   "until": 499
+  },
+  {
+   "id": "middle",
+   "until": 1499
+  },
+  {
+   "id": "late"
+  }
+ ],
+ "goal": {
+  "regions": 4,
+  "ages": 3
+ },
+ "stops": [
+  "jordbrukets-borjan",
+  "potatisen-tams",
+  "tybrind-vig",
+  "stonehenge",
+  "kilskriften",
+  "caral",
+  "cheopspyramiden",
+  "mohenjo-daro",
+  "kakao-hos-mokaya",
+  "lapitafolket-nar-tonga",
+  "karthago-grundas",
+  "olympiska-spelen",
+  "teotihuacan-solpyramiden",
+  "borobudur-byggs",
+  "al-qarawiyyin-grundas",
+  "polynesier-nar-hawaii",
+  "lanse-aux-meadows",
+  "cahokia",
+  "angkor-wat",
+  "nan-madol-byggs",
+  "stora-zimbabwe",
+  "moai-rapa-nui",
+  "ife-huvudet",
+  "tenochtitlan",
+  "jikji",
+  "machu-picchu",
+  "gutenberg",
+  "taj-mahal",
+  "cherokeeskriften",
+  "telegraflinjen-genom-australien",
+  "wright",
+  "fotbolls-vm-1930",
+  "ghanas-sjalvstandighet",
+  "apollo-11",
+  "www",
+  "sydafrikas-forsta-fria-val"
+ ]
+}

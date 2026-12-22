@@ -155,10 +155,12 @@ js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Viss
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg, från Utforska (#363, #516)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)
+js/ui/resa.js         prototypen Tidsresenären, nås med ?resa=1 (#472)
 js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur turens lärarfält (#738)
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)
 js/quiz-rules.js      quizets regler: frågor och säkert felaktiga svar, delas med testerna (#65)
+js/resa-rules.js      Tidsresenärens regler: hopp, jobb, energi och pass, delas med testerna (#472)
 js/daily-question.js  datumstyrd quizfråga med växling mellan världsdelar, utan poäng (#2666)
 js/samtidighet.js     definitionen av "samtidigt" och "nära i tid" för fun facts, quiz och jakt, delas med testerna (#1311)
 js/layer-coverage.js  var ett lagers data finns i tiden (tidigaste from till senaste to) och när raden i Lager säger att ett påslaget lager saknar data i året, delas med testerna (#1960)
@@ -214,6 +216,7 @@ data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelse
 data/funfacts.json    fun facts, kopplade till händelser
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
+data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth (landskapens ur Lantmäteriets distriktsindelning, #1847); källfilen: sidan läser listan data/genererat/platser.json och gränserna i data/platser/gransen/ (#4255)
 data/platser/gransen/  platsernas gränser, en fil per plats, skrivna av tools/dela_platser.py (genereras, redigeras inte, #4255)
 data/ortnamn/              ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py
