@@ -332,7 +332,7 @@
         <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-share-body"><span data-i18n="menu.share">Dela</span><span class="more-chev" aria-hidden="true"></span></button>
         <div id="mg-share-body" class="menu-group-body" role="group" aria-labelledby="mg-share-l">
           <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dela"/></svg>Dela</button>
-          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-forslag"/></svg>Lämna förslag</button>
+          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-forslag"/></svg>Skicka förslag</button>
           <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="icon support-cup" aria-hidden="true" focusable="false"><use href="#i-kaffe"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><svg class="icon icon-end" aria-hidden="true" focusable="false"><use href="#i-extern"/></svg> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
         </div>
       </div>
@@ -354,7 +354,7 @@
   <aside id="help" class="help-card" aria-labelledby="help-title" hidden>
     <div class="help-head">
       <h2 id="help-title" class="help-title" data-i18n="help.title">Så använder du globen</h2>
-      <button id="help-close" class="panel-x" type="button" aria-label="Stäng hjälpen" data-i18n-aria-label="help.close">×</button>
+      <button id="help-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <p id="lang-note" class="help-lang" data-i18n="lang.beta" hidden>Översättningen pågår. Händelser, berättelser och en del knappar visas än så länge på svenska.</p>
     <ol class="help-steps">
@@ -406,7 +406,7 @@
     </details>
     <details class="help-marks jump-date-result" data-today-history hidden><summary></summary><ol></ol></details>
     <p class="help-teacher" data-i18n="help.teacher">Undervisar du? <button id="help-teacher" class="link-btn" type="button" aria-controls="teacher" data-i18n="help.teacherBtn">Öppna För lärare</button></p>
-    <p class="help-feedback" data-i18n="help.feedback">Saknar du något eller har du hittat ett fel? <button id="help-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button></p>
+    <p class="help-feedback" data-i18n="help.feedback">Saknar du något eller har du hittat ett fel? <button id="help-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Skicka förslag</button></p>
     <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
@@ -417,7 +417,7 @@
   <aside id="quote" class="help-card quote-card" role="dialog" aria-modal="false" aria-labelledby="quote-title" hidden>
     <div class="help-head">
       <h2 id="quote-title" class="help-title" data-i18n="quote.title">Dagens citat</h2>
-      <button id="quote-close" class="panel-x" type="button" aria-label="Stäng Dagens citat" data-i18n-aria-label="quote.close">×</button>
+      <button id="quote-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <div id="quote-body" class="quote-body" aria-live="polite"></div>
   </aside>
@@ -425,7 +425,7 @@
   <aside id="settings" class="help-card settings-card" role="dialog" aria-modal="false" aria-labelledby="settings-title" hidden>
     <div class="help-head">
       <h2 id="settings-title" class="help-title" data-i18n="top.settings">Inställningar</h2>
-      <button id="settings-close" class="panel-x" type="button" aria-label="Stäng Inställningar" data-i18n-aria-label="settings.close">×</button>
+      <button id="settings-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <div class="settings-rows">
       <div class="layer-subheading" data-i18n="layers.motion">Rörelse</div>
@@ -461,7 +461,7 @@
   <aside id="about" class="help-card about-card" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
     <div class="help-head">
       <h2 id="about-title" class="help-title"><img class="brand-mark about-mark" src="img/favicon.svg" alt="" aria-hidden="true" width="28" height="28" decoding="async"><span data-i18n="about.title">Om projektet</span></h2>
-      <button id="about-close" class="panel-x" type="button" aria-label="Stäng Om projektet" data-i18n-aria-label="about.close">×</button>
+      <button id="about-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <p class="teacher-intro" data-i18n="sources.urval.p1">Globen visar ett urval, inte allt som har hänt. Urvalet görs av en person som har skapat sidan som ett hobbyprojekt, utan redaktion.</p>
     <section class="teacher-section" aria-labelledby="about-license-h">
@@ -473,14 +473,14 @@
       <p class="teacher-text" data-i18n="sources.urval.p2">Att något finns med är inget ställningstagande. Sidan tar inte ställning i politiska eller omstridda frågor. Där en gräns eller status är omstridd följer kartan den svenska regeringens officiella hållning, som den står på regeringen.se (Utrikesdepartementet), med en källa för varje fall.</p>
       <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
       <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
-      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i menyn Meny, under Dela. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Skicka förslag i menyn Meny, under Dela. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
     </section>
     <section class="teacher-section" aria-labelledby="about-saved-h">
       <h3 id="about-saved-h" class="teacher-h" data-i18n="about.saved.title">Sparade val</h3>
       <p class="teacher-text" data-i18n="about.saved.text">Sidan sparar dina val, till exempel språk, lugn rörelse och hur långt du kommit i en resa, bara i din egen webbläsare. Inget skickas till oss. Under Inställningar finns knappen Glöm mina inställningar som tar bort allt som sparats. Den är bra på en dator som flera delar.</p>
     </section>
     <p class="teacher-text about-links">
-      <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
+      <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Skicka förslag</button> ·
       <button id="about-sources" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" data-i18n="sources.title">Om källorna</button> ·
       <button id="about-privacy" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="privacy" data-i18n="privacy.link">Om dina uppgifter</button> ·
       <span class="about-support"><a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a> · </span>
@@ -495,7 +495,7 @@
   <aside id="privacy" class="help-card about-card privacy-card" role="dialog" aria-modal="false" aria-labelledby="privacy-title" hidden>
     <div class="help-head">
       <h2 id="privacy-title" class="help-title" data-i18n="privacy.title">Om dina uppgifter</h2>
-      <button id="privacy-close" class="panel-x" type="button" aria-label="Stäng Om dina uppgifter" data-i18n-aria-label="privacy.close">×</button>
+      <button id="privacy-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <!-- Lättläst del (#4361, T-24): högst fyra korta rader som bara säger det den fullständiga texten under "Läs mer" också säger -->
     <section id="privacy-easy" class="teacher-section privacy-easy" aria-labelledby="privacy-easy-h">
@@ -532,7 +532,7 @@
       <h3 id="privacy-contact-h" class="teacher-h" data-i18n="privacy.contact.title">Frågor</h3>
       <p class="teacher-text" data-i18n="privacy.contact.text">Frågor om dina uppgifter kan du ställa i förslagsformuläret med kategorin Övrig feedback eller i ett eget issue i projektets repo på GitHub. Ett issue på GitHub är offentligt och kräver ett konto.</p>
       <p class="teacher-text about-links">
-        <button id="privacy-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
+        <button id="privacy-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Skicka förslag</button> ·
         <a id="privacy-issue" href="https://github.com/DasKrokodil/historia-globen/issues/new/choose" target="_blank" rel="noopener noreferrer"><span data-i18n="privacy.contact.issue">Skriv ett issue på GitHub</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
       </p>
     </section>
@@ -550,7 +550,7 @@
   <aside id="teacher" class="help-card teacher-card" role="dialog" aria-modal="false" aria-labelledby="teacher-title" hidden>
     <div class="help-head">
       <h2 id="teacher-title" class="help-title" data-i18n="top.teacher">För lärare</h2>
-      <button id="teacher-close" class="panel-x" type="button" aria-label="Stäng För lärare" data-i18n-aria-label="teacher.close">×</button>
+      <button id="teacher-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <p class="teacher-intro" data-i18n="teacher.intro">Ingen inloggning och inga elevkonton behövs, och sidan sparar ingenting om eleverna.</p>
     <section class="teacher-section" aria-labelledby="teacher-lessons-h">
@@ -662,13 +662,12 @@
     <div class="intro-box">
       <div class="intro-head">
         <p id="intro-progress" class="intro-progress"></p>
-        <button id="intro-close" class="panel-x" type="button" aria-label="Stäng introduktionen" data-i18n-aria-label="intro.close">×</button>
+        <button id="intro-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       </div>
       <h2 id="intro-title" class="intro-title"></h2>
       <div id="intro-content"></div>
       <div class="intro-actions">
         <button id="intro-back" class="link-btn" type="button"></button>
-        <button id="intro-skip" class="link-btn" type="button"></button>
         <button id="intro-next" class="focus-action" type="button"></button>
       </div>
     </div>
@@ -678,7 +677,7 @@
   <aside id="hunt" class="help-card hunt-card" aria-labelledby="hunt-title" hidden>
     <div class="help-head">
       <h2 id="hunt-title" class="help-title" tabindex="-1"></h2>
-      <button id="hunt-close" class="panel-x" type="button" aria-label="Avsluta jakten" data-i18n-aria-label="hunt.close">×</button>
+      <button id="hunt-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <p id="hunt-task" class="hunt-task"></p>
     <p class="hunt-meta"><span id="hunt-years"></span> · <span id="hunt-progress" aria-live="polite"></span></p>
@@ -710,7 +709,7 @@
     <div class="quiz-box">
       <div class="intro-head">
         <p id="quiz-score" class="intro-progress" aria-live="polite"></p>
-        <button id="quiz-close" class="panel-x" type="button" aria-label="Stäng quizet" data-i18n-aria-label="quiz.close">×</button>
+        <button id="quiz-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       </div>
       <h2 id="quiz-title" class="intro-title" data-i18n="quiz.title">Vad hände samtidigt?</h2>
       <div id="quiz-event" class="intro-event">
@@ -739,13 +738,13 @@
   <aside id="feedback" class="help-card feedback-card" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden
          data-endpoint="/api/feedback" data-sitekey="0x4AAAAAAFs0Q2EHn4NZMjJ5" data-privacy="approved">
     <div class="help-head">
-      <h2 id="fb-title" class="help-title" data-i18n="feedback.title">Lämna förslag</h2>
-      <button id="fb-close" class="panel-x" type="button" aria-label="Stäng formuläret" data-i18n-aria-label="feedback.closeLabel">×</button>
+      <h2 id="fb-title" class="help-title" data-i18n="feedback.title">Skicka förslag</h2>
+      <button id="fb-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <form id="fb-form" class="fb-form" novalidate autocomplete="on">
       <p id="fb-privacy" class="fb-privacy" data-i18n="feedback.privacy">Det du skriver sparas privat. E-post är frivilligt.</p>
       <div id="fb-closed" class="fb-closed" hidden>
-        <p data-i18n="feedback.closedIntro">Formuläret öppnas snart. Tills dess kan du lämna förslag via GitHub:</p>
+        <p data-i18n="feedback.closedIntro">Formuläret öppnas snart. Tills dess kan du skicka förslag via GitHub:</p>
         <ul>
           <li><a href="https://github.com/DasKrokodil/historia-globen/issues/new?template=faktafel.yml" target="_blank" rel="noopener noreferrer"><span data-i18n="feedback.link.correction">Rapportera ett faktafel</span><span class="sr-only" data-i18n="common.opensNewTab"> (öppnas i en ny flik)</span><span aria-hidden="true"> ↗</span></a></li>
           <li><a href="https://github.com/DasKrokodil/historia-globen/issues/new?template=ny-h%C3%A4ndelse.yml" target="_blank" rel="noopener noreferrer"><span data-i18n="feedback.link.event">Föreslå en historisk händelse</span><span class="sr-only" data-i18n="common.opensNewTab"> (öppnas i en ny flik)</span><span aria-hidden="true"> ↗</span></a></li>
@@ -914,7 +913,7 @@
     <div class="ff-foot">
       <span id="ff-review" class="review-badge"></span>
       <button id="ff-sources" class="link-btn" type="button" data-i18n="top.sources">Källor</button>
-      <button id="ff-next" class="link-btn" type="button" hidden data-i18n="common.next">Nästa</button>
+      <button id="ff-next" class="link-btn" type="button" hidden data-i18n="ff.next">Nästa kort</button>
       <button id="ff-surprise" class="link-btn" type="button" data-i18n="ff.surprise">Visste du?</button>
     </div>
   </section>
@@ -1106,7 +1105,7 @@
     </details>
     <p id="timeline-mark-note" class="timeline-mark-note" aria-live="polite" hidden></p>
     <!-- Engångstips (#996): visas vid första besöket, försvinner efter första draget i tidslinjen (js/main.js) -->
-    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra i tidslinjen eller tryck på årtalet för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng tipset" data-i18n-aria-label="tip.yearClose">×</button></p>
+    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra i tidslinjen eller tryck på årtalet för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button></p>
   </footer>
   <p id="screen-reader-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 

@@ -964,7 +964,7 @@ async function start() {
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
-  $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Lämna förslag i Mer (#1575)
+  $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Skicka förslag i Meny, under Dela (#1575, #4261, namnet #4355)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
   // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
   $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
@@ -991,6 +991,13 @@ async function start() {
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
   menu('lang', () => !$('lang-menu').hidden, () => langPicker.close(), 'btn-lang');
+  // Upplysningen om en ofärdig översättning (#1308) är ett besked som alla andra: den stängs av varje ruta, meny eller dialog som öppnas och av Escape (#4345),
+  // så att den inte ligger kvar över panelernas rubriker.
+  if (langPicker.notice) {
+    const betaNotice = langPicker.notice;
+    surfaces.register('lang-notice', 'besked', () => betaNotice.remove(), { isOpen: () => betaNotice.isConnected });
+    surfaces.opened('lang-notice');
+  }
   // Startkameran (#1317): på dator börjar globen på lägsta zoom så att kortets händelser ligger fria från Visste du?-kortet; en delad adress anger själv kameran
   const start = startView({ hash: location.hash, search: location.search, wide: matchMedia(WIDE_QUERY).matches });
   globe.flyTo(start.lat, start.lon, 1600);
@@ -1001,7 +1008,7 @@ async function start() {
   let introFrom = null;
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
-    back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
+    back: $('intro-back'), next: $('intro-next'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
     onStart: year => {
@@ -1184,8 +1191,8 @@ async function start() {
     for (const el of topBar) el.inert = modal;
   };
   panel.blocked = () => surfaces.modalOpen();
-  // Källor, Kom igång och Lämna förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
-  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Lämna förslag öppnas också från Hjälp och Om projektet)
+  // Källor, Kom igång och Skicka förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
+  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Skicka förslag öppnas också från Hjälp och Om projektet)
   for (const [dialog, button] of [['sources-dialog', 'btn-sources'], ['intro', 'btn-intro'], ['feedback', 'btn-feedback']]) {
     const sync = () => $(button).setAttribute('aria-expanded', String(!$(dialog).hidden));
     new MutationObserver(sync).observe($(dialog), { attributes: true, attributeFilter: ['hidden'] });
