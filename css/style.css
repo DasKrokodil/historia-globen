@@ -5793,3 +5793,10 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard { transform: none; }
 .resa-pad { display: grid; grid-template-areas: ". up ." "left wait right" ". down ."; grid-template-columns: repeat(3, 48px); justify-content: center; gap: 4px; }
 .resa-pad button { height: 44px; border: 2px solid var(--focus-ring); border-radius: 8px; background: var(--parchment); color: var(--night); font-size: 20px; cursor: pointer; }
 .resa-up { grid-area: up; } .resa-left { grid-area: left; } .resa-wait { grid-area: wait; } .resa-right { grid-area: right; } .resa-down { grid-area: down; }
+.resa-year { margin: 8px 0 0; text-align: center; font: 500 30px/1.2 var(--f-mono); }
+.resa-slider { width: 100%; min-height: 44px; accent-color: var(--focus-ring); }
+.resa-steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+.resa-steps button { min-width: 56px; min-height: 40px; border: 2px solid var(--focus-ring); border-radius: 8px; background: var(--parchment); color: var(--night); font: 600 13px/1 var(--f-mono); cursor: pointer; }
+.resa-body > .intro-choice { display: flex; width: 100%; margin-top: 8px; }
+.resa-hub { display: grid; gap: 10px; margin-top: 12px; }
+.resa-hub .resa-label { font-size: 18px; }

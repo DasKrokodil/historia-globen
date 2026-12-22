@@ -7,7 +7,7 @@
 - Resmålen är ett urval händelse-id:n i `data/resa.json`. Frågor, priser och stämplar räknas fram ur händelsernas årtal och platser, så inga nya fakta skrivs.
 - Loop: landa, svara på ett jobb (när är du, eller vad hände samtidigt), betala ett hopp. Samtidigt på en annan världsdel är billigast.
 - Målet är stämplar från 4 världsdelar och 3 tidsåldrar och sedan hem. 
-- Inget sparas.
+- Bara topplistan sparas, i webbläsaren.
 
 **Utseende (önskemål DasKrokodil 2026-12-22, ”i stil med Backpacker”):** en resedagbok i pergament med pass och stämplar, vykort med händelsens befintliga bild och resmål som biljetter. Egen grafik och egna färger ur sidans tema; inget kopieras från Backpacker.
 
@@ -19,4 +19,6 @@
 
 **Souvenirhandel och yrkesintyg (beslut DasKrokodil 2026-12-22):** en marknad efter varje jobb, priser per världsdel, väska med tre platser. Två lyckade småspel i samma roll ger intyg och ett mynt extra i lön. Souvenirerna är påhittade spelföremål utan historiska påståenden.
 
-**Inte med än:** ledtrådar som löses i tidslinjen, sparat pass och ljud.
+**Hemresa, poäng och stad (beslut DasKrokodil 2026-12-22):** målet är att samla fem delar till tidsmaskinen och resa hem. Man gissar året själv, väljer på en stadsskärm, sover före hoppet och får poäng och topplista (bara i webbläsaren, `hg-resa-top`). Se förlagan i `docs/forstudier/2026-12-22-tidsresenaren-ideforlaga.md`.
+
+**Inte med än:** ledtrådar som löses i tidslinjen och sparat pass.

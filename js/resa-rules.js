@@ -227,3 +227,37 @@ export function offerIn(prices, region, rnd = Math.random) {
 
 /** Har man intyg i rollen? wins: antal lyckade småspel per tema. */
 export const hasCertificate = (config, wins, theme) => (wins[theme] ?? 0) >= config.certificateAt;
+
+// ---------- Gissa året själv, nattlogi, poäng ----------
+
+const MAX_AGO = 13000; // reglagets vänstra ände: så många år före nu
+
+/** Reglaget 0–1000 till ett år. Logaritmiskt, så att de senaste århundradena går att ställa noga. */
+export const yearFromSlider = (position, now) => now - Math.round(MAX_AGO ** ((1000 - position) / 1000));
+export const sliderFromYear = (year, now) => Math.round(1000 * (1 - Math.log(Math.min(MAX_AGO, Math.max(1, now - year))) / Math.log(MAX_AGO)));
+
+/** 3, 2, 1 eller 0 efter hur nära gissningen ligger. Marginalen växer med åldern, eftersom dateringarna blir grövre. */
+export function guessPoints(e, year, now) {
+  const miss = Math.max(0, e.start - year, year - (e.end ?? e.start));
+  const margin = Math.max(25, (now - e.start) * 0.1);
+  return miss <= margin * 0.4 ? 3 : miss <= margin ? 2 : miss <= margin * 3 ? 1 : 0;
+}
+
+/** Natten i ladan: ibland tar en tidstjuv mynt. Ger antalet tagna mynt. */
+export const barnNight = (coins, config, rnd = Math.random) => (rnd() < config.thiefRisk ? Math.min(coins, config.thiefTakes) : 0);
+
+/** Resans poäng, när man är hemma. */
+export const tripScore = ({ parts, guessed, finale, coins, stamps, hops }) =>
+  Math.max(0, parts * 50 + guessed * 20 + finale * 25 + coins * 5 + stamps * 10 - hops * 5);
+
+/** Topplistan med den nya resan inlagd: högst fem, bäst först. */
+export const addToTop = (top, entry) => [...top, entry].sort((a, b) => b.score - a.score).slice(0, 5);
+
+/** Hemresans sista uppgift: upp till fyra händelser ur resan, minst 100 år isär, blandade och i rätt ordning. */
+export function finaleSet(visited, rnd = Math.random) {
+  const picked = [];
+  for (const e of shuffle(visited, rnd)) {
+    if (picked.length < 4 && picked.every(p => Math.abs(p.start - e.start) >= 100)) picked.push(e);
+  }
+  return picked.length < 2 ? null : { answer: [...picked].sort((a, b) => a.start - b.start), options: shuffle(picked, rnd) };
+}

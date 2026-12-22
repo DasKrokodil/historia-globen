@@ -20,6 +20,19 @@ Skillnaden mot ett reseäventyr är att tiden ska märkas i allt: vad du kan bä
 
 Du väljer själv ordningen. Anslagstavlan visar två jobb, och du vet inte vilket småspel som gömmer sig bakom.
 
+## Bästa idéerna, byggda 2026-12-22
+
+1. Gissa året själv med ett reglage.
+2. Stadsskärm med anslagstavla, marknad och tidsmaskin.
+3. Bättre betalt jobb när du gissar året bra.
+4. Nattlogi: gratis lada med tidstjuv eller värdshus.
+5. Tidskapseln.
+6. Hemresa som mål: fem maskindelar.
+7. Finalen: ordna din egen resa i tid.
+8. Poäng, topplista i webbläsaren och loggbok.
+
+Inte byggt: paradoxmätaren, packa rätt, försäg dig inte, brev genom tiden, tre tidsmaskiner, ring hem, lyckohjul och de nya småspelen i punkt 3.
+
 ## Idéer
 
 Storlek: **S** en kväll, **M** ett större pass, **L** flera pass.

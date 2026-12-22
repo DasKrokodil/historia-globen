@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -128,4 +128,28 @@ test('souvenirerna har olika pris i varje världsdel och marknadens vara är bil
   }
   assert.equal(hasCertificate(config, { spy: 1 }, 'spy'), false);
   assert.equal(hasCertificate(config, { spy: 2 }, 'spy'), true);
+});
+
+test('årtalsreglaget går från förhistorien till i fjol och tillbaka', () => {
+  assert.equal(yearFromSlider(0, 2026), 2026 - 13000);
+  assert.equal(yearFromSlider(1000, 2026), 2025);
+  for (const year of [-10000, -500, 1000, 1969]) assert.ok(Math.abs(yearFromSlider(sliderFromYear(year, 2026), 2026) - year) <= Math.max(3, (2026 - year) * 0.01));
+});
+
+test('en gissning inom händelsens tid ger tre, en helt fel ger noll', () => {
+  for (const here of stops) {
+    assert.equal(guessPoints(here, here.start, 2026), 3);
+    assert.equal(guessPoints(here, here.start - (2026 - here.start) - 500, 2026), 0);
+  }
+});
+
+test('tidstjuven tar aldrig mer än man har, topplistan har högst fem och finalen har ett tydligt svar', () => {
+  assert.equal(barnNight(1, config, () => 0), 1);
+  assert.equal(barnNight(9, config, () => 0.99), 0);
+  let top = [];
+  for (const score of [5, 9, 1, 7, 3, 8]) top = addToTop(top, { score });
+  assert.deepEqual(top.map(x => x.score), [9, 8, 7, 5, 3]);
+  const set = finaleSet(stops.slice(0, 8), seeded(4));
+  assert.deepEqual(set.answer.map(e => e.start), set.options.map(e => e.start).sort((a, b) => a - b));
+  assert.ok(tripScore({ parts: 5, guessed: 10, finale: 4, coins: 3, stamps: 6, hops: 6 }) > 0);
 });

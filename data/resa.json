@@ -128,5 +128,12 @@
  ],
  "bagSize": 3,
  "certificateAt": 2,
- "certificateBonus": 1
+ "certificateBonus": 1,
+ "partsNeeded": 5,
+ "innPrice": 2,
+ "thiefRisk": 0.25,
+ "thiefTakes": 2,
+ "capsuleYears": 100,
+ "capsuleFactor": 3,
+ "knowledgeBonus": 1
 }
