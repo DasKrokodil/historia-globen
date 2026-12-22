@@ -1955,5 +1955,22 @@
   "resa.close": "Schließen",
   "resa.photoAlt": "Postkarte aus {place}",
   "resa.illustration": "Illustration, kein historisches Bild.",
-  "resa.stamped": "(gestempelt)"
+  "resa.stamped": "(gestempelt)",
+  "resa.game.when": "Auftrag: Zeitleser",
+  "resa.game.meanwhile": "Auftrag: Nachrichtenbote",
+  "resa.game.order": "Auftrag: Das Archiv ist eingestürzt",
+  "resa.game.courier": "Auftrag: Zeitkurier",
+  "resa.game.puzzle": "Auftrag: Die zerrissene Postkarte",
+  "resa.game.memory": "Auftrag: Das Fotochaos",
+  "resa.orderTask": "Tippe die Ereignisse in zeitlicher Reihenfolge an, das älteste zuerst.",
+  "resa.courierTask": "Liefere ein Paket ab: {place}. Tippe auf die Karte.",
+  "resa.courierKeys": "Karte. Bewege die Marke mit den Pfeiltasten und liefere mit Enter ab.",
+  "resa.courierFacit": "{place}: Du warst etwa {km} km entfernt.",
+  "resa.continue": "Weiter",
+  "resa.puzzleTask": "Vertausche immer zwei Teile, bis das Bild vollständig ist.",
+  "resa.moves": "Tausche: {n}",
+  "resa.piece": "Teil {n}, Platz {pos}",
+  "resa.giveUp": "Aufgeben",
+  "resa.memoryTask": "Drehe je zwei Karten um und ordne Bild und Ort einander zu.",
+  "resa.hidden": "Verdeckte Karte"
 }

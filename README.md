@@ -156,6 +156,8 @@ js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg,
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)
 js/ui/resa.js         prototypen Tidsresenären, nås med ?resa=1 (#472)
+js/ui/resa-games.js   Tidsresenärens småspel (#472)
+js/ui/resa-dom.js     liten elementhjälp för Tidsresenären (#472)
 js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur turens lärarfält (#738)
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)

@@ -1,18 +1,13 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gör ett jobb, välj nästa hopp.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Inget sparas.
-import { t, formatEventTime, isVisibleReview, needDetails, loadResa, REGIONS } from '../model.js';
+import { t, isVisibleReview, needDetails, loadResa, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, job, reward, passport, regionOf } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, pickGame, GAMES } from '../resa-rules.js';
+import { node } from './resa-dom.js';
+import { playGame } from './resa-games.js';
 
 const AGE_KEY = { early: 'resa.ageEarly', middle: 'resa.ageMiddle', late: 'resa.ageLate' };
-
-const node = (tag, className, text) => {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text != null) el.textContent = text;
-  return el;
-};
 
 export class TimeTravel {
   constructor(parent, data, { globe, timeline }) {
@@ -96,6 +91,7 @@ export class TimeTravel {
     this.show(node('p', 'intro-text', ui('resa.intro', goal)), this.button(ui('resa.start'), null, () => {
       this.energy = this.config.startEnergy;
       this.visited = [];
+      this.games = [];
       this.arrive(this.stops[Math.floor(Math.random() * this.stops.length)]);
     }));
   }
@@ -125,42 +121,49 @@ export class TimeTravel {
     this.book.replaceChildren(book);
   }
 
-  /** Landar vid en händelse: globen vrids dit, men året ställs först efter svaret så att det inte avslöjas. */
+  /** Landar vid en händelse: globen vrids dit och ett jobb lottas. Året ställs först efter jobbet så att det inte avslöjas. */
   async arrive(here) {
     this.here = here;
     this.visited.push(here);
     const [lon, lat] = here.location.coordinates;
     this.globe.flyTo(lat, lon);
-    const q = job(this.config, this.stops, here, this.visited.length);
-    // Vid tidsfrågan ställs årtalet till i år, så att förra platsens år inte ger en ledtråd
-    this.timeline.year = q.kind === 'meanwhile' ? here.start : new Date().getFullYear();
     this.drawStatus();
     this.body.replaceChildren();
-    try { await needDetails([here]); } catch { /* utan detaljer: inget vykort */ }
+    try { await needDetails(this.stops); } catch { /* utan detaljer: inga bilder */ }
     if (this.here !== here) return;
-    const vars = { title: t(here.title), time: formatEventTime(here) };
-    const options = node('div', 'intro-choices');
-    for (const e of q.options) {
-      options.append(this.button(q.kind === 'when' ? formatEventTime(e) : t(e.title), null, () => this.answer(q, e)));
-    }
-    this.show(...[node('p', 'resa-place', ui('resa.arrived', { place: t(here.place) })), this.postcard(here),
-      node('p', 'intro-text', ui(q.kind === 'when' ? 'resa.jobWhen' : 'resa.jobMeanwhile', vars)), options].filter(Boolean));
+    const kind = pickGame(this.games, GAMES.filter(k => (k !== 'puzzle' && k !== 'memory') || here.image));
+    this.games.push(kind);
+    // Vid samtidighetsjobbet visas platsens år; annars i år, så att förra platsens år inte ger en ledtråd
+    this.timeline.year = kind === 'meanwhile' ? here.start : new Date().getFullYear();
+    const game = playGame(kind, {
+      here, stops: this.stops, config: this.config, data: this.data, turn: this.visited.length,
+      button: (...args) => this.button(...args),
+      credit: e => {
+        const p = node('p', 'resa-credit');
+        p.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
+        return p;
+      },
+      done: result => { if (this.here === here) this.finish(result); },
+    });
+    const card = game.postcard ? this.postcard(here) : null;
+    this.show(...[node('p', 'resa-place', ui('resa.arrived', { place: t(here.place) })),
+      node('p', 'resa-job', ui(`resa.game.${game.kind}`)), card, game.el].filter(Boolean));
   }
 
-  answer(q, choice) {
-    const n = reward(q, choice);
-    this.energy += n;
+  /** Efter jobbet: energin, facit, nästa hopp, bilden och källorna. */
+  finish({ points, facit, events }) {
+    this.energy += points;
     this.timeline.year = this.here.start;
     this.drawStatus();
-    const answer = q.kind === 'when' ? formatEventTime(q.answer) : `${t(q.answer.title)} (${formatEventTime(q.answer)})`;
-    const verdict = node('p', 'quiz-verdict', n === 3 ? ui('resa.right', { n }) : n ? ui('resa.near', { n }) : ui('resa.wrong', { answer }));
-    const fact = node('p', 'intro-funfact', `${t(this.here.title)}: ${formatEventTime(this.here)}`
-      + (q.kind === 'meanwhile' ? ` · ${answer}` : ''));
+    const verdict = node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: points })
+      : points ? ui('resa.near', { n: points }) : ui('resa.wrong', { answer: '' }).replace(/[\s:]+$/, ''));
+    const list = node('ul', 'resa-facit');
+    for (const line of facit) list.append(node('li', null, line));
     const about = node('div', 'resa-about');
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
     const sources = node('div', 'resa-sources');
-    this.drawSources(sources, q.kind === 'meanwhile' ? [this.here, q.answer] : [this.here]);
-    this.show(verdict, fact, ...this.choices(), about, sources);
+    this.drawSources(sources, events);
+    this.show(verdict, list, ...this.choices(), about, sources);
   }
 
   async drawSources(box, events) {

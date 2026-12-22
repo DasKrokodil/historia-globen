@@ -5765,3 +5765,21 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard { transform: none; }
 }
 /* Visste du? skulle avslöja svaren medan spelet är öppet */
 .app:has(> #resa:not([hidden])) :is(.funfact, .ff-tab) { display: none; }
+
+/* Tidsresenärens småspel */
+.resa-job { margin: 0 0 8px; font: 600 13px/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--focus-ring); }
+.resa-facit { margin: 6px 0 12px; padding-left: 18px; font: 400 14px/1.45 var(--f-body); }
+.resa .intro-choice:disabled { opacity: .7; cursor: default; }
+.resa-map { display: block; width: 100%; height: auto; margin: 10px 0; background: var(--ocean); border: 2px solid var(--focus-ring); border-radius: 8px; cursor: crosshair; }
+.resa-map path { fill: var(--land); }
+.resa-aim { fill: var(--parchment); stroke: var(--night); stroke-width: 18; }
+.resa-target { fill: var(--danger); stroke: var(--night); stroke-width: 18; }
+.resa-puzzle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 10px; aspect-ratio: 4 / 3; }
+.resa-puzzle button { border: 0; padding: 0; background-size: 300% 300%; cursor: pointer; }
+.resa-puzzle button[aria-pressed="true"] { outline: 4px solid var(--danger); outline-offset: -4px; }
+.resa-memory { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+.resa-memory button { min-height: 92px; padding: 4px; overflow: hidden; border: 2px solid var(--focus-ring); border-radius: 8px; background: var(--brass); color: var(--night); font: 600 13px/1.25 var(--f-body); cursor: pointer; }
+.resa-memory button[data-done] { background: var(--qr-light); cursor: default; }
+.resa-memory img { display: block; width: 100%; height: 84px; object-fit: cover; }
+.resa .link-btn { color: var(--focus-ring); }
+.resa-credit { margin: 4px 0 0; font: 400 11px/1.35 var(--f-body); overflow-wrap: anywhere; }

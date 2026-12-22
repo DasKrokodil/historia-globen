@@ -1955,5 +1955,22 @@
   "resa.close": "Close",
   "resa.photoAlt": "Postcard from {place}",
   "resa.illustration": "Illustration, not a historical image.",
-  "resa.stamped": "(stamped)"
+  "resa.stamped": "(stamped)",
+  "resa.game.when": "Job: Time reader",
+  "resa.game.meanwhile": "Job: News runner",
+  "resa.game.order": "Job: The archive collapsed",
+  "resa.game.courier": "Job: Time courier",
+  "resa.game.puzzle": "Job: The torn postcard",
+  "resa.game.memory": "Job: The photographer’s muddle",
+  "resa.orderTask": "Tap the events in time order, oldest first.",
+  "resa.courierTask": "Deliver a parcel: {place}. Tap the map.",
+  "resa.courierKeys": "Map. Move the marker with the arrow keys and deliver with Enter.",
+  "resa.courierFacit": "{place}: you landed about {km} km away.",
+  "resa.continue": "Continue",
+  "resa.puzzleTask": "Swap two pieces at a time until the picture is whole.",
+  "resa.moves": "Swaps: {n}",
+  "resa.piece": "Piece {n}, position {pos}",
+  "resa.giveUp": "Give up",
+  "resa.memoryTask": "Flip two cards at a time and match picture and place.",
+  "resa.hidden": "Hidden card"
 }

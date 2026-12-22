@@ -1955,5 +1955,22 @@
   "resa.close": "Cerrar",
   "resa.photoAlt": "Postal de {place}",
   "resa.illustration": "Ilustración, no es una imagen histórica.",
-  "resa.stamped": "(sellado)"
+  "resa.stamped": "(sellado)",
+  "resa.game.when": "Encargo: lectura del tiempo",
+  "resa.game.meanwhile": "Encargo: recadero de noticias",
+  "resa.game.order": "Encargo: el archivo se ha derrumbado",
+  "resa.game.courier": "Encargo: mensajería del tiempo",
+  "resa.game.puzzle": "Encargo: la postal rota",
+  "resa.game.memory": "Encargo: el lío de fotos",
+  "resa.orderTask": "Toca los acontecimientos en orden cronológico, del más antiguo al más reciente.",
+  "resa.courierTask": "Entrega un paquete: {place}. Toca el mapa.",
+  "resa.courierKeys": "Mapa. Mueve la marca con las flechas y entrega con Intro.",
+  "resa.courierFacit": "{place}: te quedaste a unos {km} km.",
+  "resa.continue": "Seguir",
+  "resa.puzzleTask": "Intercambia dos piezas cada vez hasta completar la imagen.",
+  "resa.moves": "Cambios: {n}",
+  "resa.piece": "Pieza {n}, posición {pos}",
+  "resa.giveUp": "Rendirse",
+  "resa.memoryTask": "Da la vuelta a dos cartas cada vez y une imagen y lugar.",
+  "resa.hidden": "Carta oculta"
 }

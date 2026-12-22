@@ -1,7 +1,7 @@
 // Tidsresenären (#472): spelreglerna. Alla historiska uppgifter räknas fram ur händelserna; här skrivs inga fakta.
 // Testas i node (tests/resa.test.mjs).
 import { region } from './model.js';
-import { gapBetween, relationToYear } from './samtidighet.js';
+import { gapBetween, relationToYear, haversineKm } from './samtidighet.js';
 
 export const regionOf = e => region(e.location.coordinates[1], e.location.coordinates[0]);
 export const ageOf = (config, e) => config.ages.find(a => a.until == null || e.start <= a.until).id;
@@ -81,4 +81,45 @@ export function reward(q, choice) {
   if (choice.id === q.answer.id) return 3;
   const near = Math.max(200, Math.abs(2000 - q.answer.start) / 4);
   return q.kind === 'when' && Math.abs(choice.start - q.answer.start) <= near ? 1 : 0;
+}
+
+// ---------- Småspelen: man vet inte vilket jobb som väntar förrän man har landat ----------
+
+export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory'];
+
+/** Lottar nästa jobb, aldrig något av de två senaste. allowed: de spel som går att spela här. */
+export function pickGame(history, allowed, rnd = Math.random) {
+  const fresh = allowed.filter(k => !history.slice(-2).includes(k));
+  const pool = fresh.length ? fresh : allowed;
+  return pool[Math.floor(rnd() * pool.length)];
+}
+
+/** Arkivet: platsens händelse och två till, minst 300 år från varandra. options blandade, answer äldst först. */
+export function orderSet(stops, here, rnd = Math.random) {
+  const picked = [here];
+  for (const e of shuffle(stops, rnd)) {
+    if (picked.length === 3) break;
+    if (picked.every(p => gapBetween(p, e) > 0 && Math.abs(p.start - e.start) >= 300)) picked.push(e);
+  }
+  if (picked.length < 3) return null;
+  return { answer: [...picked].sort((a, b) => a.start - b.start), options: shuffle(picked, rnd) };
+}
+
+/** Kuriren: avståndet i km mellan trycket [lon, lat] och målet, och energin för det. */
+export function courierResult(target, guess) {
+  const km = haversineKm(target.location.coordinates, guess);
+  return { km, points: km <= 800 ? 3 : km <= 2500 ? 1 : 0 };
+}
+
+/** Pusslets bitar i blandad ordning, aldrig färdigt från början. */
+export function shuffledTiles(count, rnd = Math.random) {
+  const tiles = shuffle([...Array(count).keys()], rnd);
+  return tiles.every((v, i) => v === i) ? [...tiles.slice(1), tiles[0]] : tiles;
+}
+
+/** Fotografen: två platser till med bild, ur andra världsdelar när det går. */
+export function memorySet(stops, here, rnd = Math.random) {
+  const others = shuffle(stops.filter(e => e.id !== here.id && e.image), rnd);
+  others.sort((a, b) => (regionOf(a) === regionOf(here)) - (regionOf(b) === regionOf(here)));
+  return here.image && others.length >= 2 ? [here, ...others.slice(0, 2)] : null;
 }

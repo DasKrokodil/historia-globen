@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -52,5 +52,28 @@ test('en resenär som alltid svarar rätt kommer hem', () => {
       energy -= d.cost; here = d.event; visited.push(here);
       assert.ok(visited.length <= stops.length);
     }
+  }
+});
+
+test('småspelen lottas utan att upprepa de två senaste', () => {
+  const rnd = seeded(3), history = [];
+  for (let i = 0; i < 100; i++) {
+    const k = pickGame(history, GAMES, rnd);
+    assert.ok(!history.slice(-2).includes(k));
+    history.push(k);
+  }
+  assert.equal(new Set(history).size, GAMES.length);
+});
+
+test('varje resmål ger en tydlig ordningsfråga, kurirpoäng och ett pussel som inte redan är löst', () => {
+  const rnd = seeded(11);
+  for (const here of stops) {
+    const set = orderSet(stops, here, rnd);
+    assert.ok(set, here.id);
+    assert.deepEqual(set.answer.map(e => e.start), set.options.map(e => e.start).sort((a, b) => a - b));
+    assert.equal(courierResult(here, here.location.coordinates).points, 3);
+    const tiles = shuffledTiles(9, rnd);
+    assert.ok(tiles.some((v, i) => v !== i));
+    if (here.image) assert.equal(memorySet(stops, here, rnd).length, 3);
   }
 });

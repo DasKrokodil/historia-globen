@@ -1955,5 +1955,22 @@
   "resa.close": "Fermer",
   "resa.photoAlt": "Carte postale : {place}",
   "resa.illustration": "Illustration, pas une image historique.",
-  "resa.stamped": "(tamponné)"
+  "resa.stamped": "(tamponné)",
+  "resa.game.when": "Mission : lire le temps",
+  "resa.game.meanwhile": "Mission : porter les nouvelles",
+  "resa.game.order": "Mission : les archives se sont écroulées",
+  "resa.game.courier": "Mission : coursier du temps",
+  "resa.game.puzzle": "Mission : la carte postale déchirée",
+  "resa.game.memory": "Mission : les photos mélangées",
+  "resa.orderTask": "Touche les événements dans l’ordre du temps, le plus ancien d’abord.",
+  "resa.courierTask": "Livre un colis : {place}. Touche la carte.",
+  "resa.courierKeys": "Carte. Déplace le repère avec les flèches et livre avec Entrée.",
+  "resa.courierFacit": "{place} : tu étais à environ {km} km.",
+  "resa.continue": "Continuer",
+  "resa.puzzleTask": "Échange deux pièces à la fois jusqu’à reconstituer l’image.",
+  "resa.moves": "Échanges : {n}",
+  "resa.piece": "Pièce {n}, position {pos}",
+  "resa.giveUp": "Abandonner",
+  "resa.memoryTask": "Retourne deux cartes à la fois et associe image et lieu.",
+  "resa.hidden": "Carte cachée"
 }

@@ -11,4 +11,6 @@
 
 **Utseende (önskemål DasKrokodil 2026-12-22, ”i stil med Backpacker”):** en resedagbok i pergament med pass och stämplar, vykort med händelsens befintliga bild och resmål som biljetter. Egen grafik och egna färger ur sidans tema; inget kopieras från Backpacker.
 
+**Småspel (önskemål DasKrokodil 2026-12-22: roliga småspel, och man vet inte vilket uppdrag som väntar):** sex jobb lottas vid landningen (tid, samtidighet, tidsordning, kurir på en karta, vykortspussel och bildmemory), aldrig något av de två senaste. Alla räknas ur befintlig data.
+
 **Inte med än:** ledtrådar som löses i tidslinjen, sparat pass och ljud.

@@ -1835,5 +1835,22 @@
   "resa.close": "Stäng",
   "resa.photoAlt": "Vykort från {place}",
   "resa.illustration": "Illustration, ingen historisk bild.",
-  "resa.stamped": "(stämplad)"
+  "resa.stamped": "(stämplad)",
+  "resa.game.when": "Jobb: Tidsavläsaren",
+  "resa.game.meanwhile": "Jobb: Nyhetsbudet",
+  "resa.game.order": "Jobb: Arkivet har rasat",
+  "resa.game.courier": "Jobb: Tidskuriren",
+  "resa.game.puzzle": "Jobb: Det trasiga vykortet",
+  "resa.game.memory": "Jobb: Fotografens röra",
+  "resa.orderTask": "Tryck på händelserna i tidsordning, äldst först.",
+  "resa.courierTask": "Lämna ett paket: {place}. Tryck på kartan.",
+  "resa.courierKeys": "Karta. Flytta siktet med piltangenterna och lämna paketet med Enter.",
+  "resa.courierFacit": "{place}: du hamnade cirka {km} km därifrån.",
+  "resa.continue": "Fortsätt",
+  "resa.puzzleTask": "Byt plats på två bitar i taget tills bilden är hel.",
+  "resa.moves": "Byten: {n}",
+  "resa.piece": "Bit {n}, plats {pos}",
+  "resa.giveUp": "Ge upp",
+  "resa.memoryTask": "Vänd två kort i taget och para ihop bild och plats.",
+  "resa.hidden": "Dolt kort"
 }
