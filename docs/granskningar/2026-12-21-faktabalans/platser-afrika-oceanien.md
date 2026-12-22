@@ -20,7 +20,99 @@ Andel händelser med `locationPrecision` i `data/events.json` (globala händelse
 
 Skillnaden mot Europa består till stor del, eftersom de flesta ungefärliga händelserna i Afrika och Oceanien gäller riken, kulturer, krig, öar och ögrupper eller fyndområden. Det är ett sant drag i datan, inte ett fel.
 
-## Precisare (23 händelser)
+## Omgång 2 (2026-12-22)
+
+Omgång 1 lämnade 9 händelser oprövade och ett tiotal där händelsens text på fem språk sa att punkten var ungefärlig (pull request #4392). De har nu prövats på samma sätt. Koordinaterna (P625) och posternas typ hämtades ur Wikidata via query.wikidata.org den 2026-12-22. Där punkten blev exakt togs meningen om ungefärlig punkt bort ur `place` eller byttes i `note` mot "Punkten är … koordinat enligt Wikidata", på sv, en, de, es och fr. Inga årtal, sammanfattningar, andra texter eller granskningsnivåer har ändrats.
+
+**Andel ungefärlig plats** (samma räkning som ovan, på `data/events.json` i dag; fler händelser har tillkommit sedan omgång 1, därför andra tal i Före):
+
+| Världsdel | Före | Efter |
+|---|---|---|
+| Europa | 362 av 1275 (28,4 %) | 362 av 1275 (28,4 %) |
+| Asien | 366 av 920 (39,8 %) | 366 av 920 (39,8 %) |
+| Afrika | 245 av 589 (41,6 %) | 240 av 589 (40,7 %) |
+| Amerika | 221 av 565 (39,1 %) | 221 av 565 (39,1 %) |
+| Oceanien | 140 av 311 (45,0 %) | 139 av 311 (44,7 %) |
+
+**Precisare i omgång 2 (6 händelser):**
+
+| Världsdel | Händelse | Gammal punkt | Ny punkt | Flytt | Text som ändrades | Källa (öppnad 2026-12-22) |
+|---|---|---|---|---|---|---|
+| Afrika | `rhind-papyrusen` | [32.61028, 25.72056] region | [32.610277777, 25.720555555] exakt | 0,0 km | ingen | https://www.wikidata.org/wiki/Q101583 (Thebe) |
+| Afrika | `kalambofallen-tra-konstruktion-476000-ar` | [31.2396, -8.5974] region | [31.24027778, -8.59638889] exakt | 0,1 km | `note`: koordinaterna gäller inte längre fallen i stort | https://www.wikidata.org/wiki/Q3812559 (fyndplatsen Kalambo) |
+| Afrika | `kilimanjaros-topp-nas-1889` | [37.3533, -3.0758] region | [37.3535, -3.07613] exakt | 0,04 km | `note`: punkten är Uhuru Point, inte berget | https://www.wikidata.org/wiki/Q20727403 (Uhuru Peak) |
+| Afrika | `lassafeber-beskrivs-1969` | [13.0, 11.5] region | [13.27323, 10.6804165] exakt | 95,9 km | `place`: "(punkten: Borno)" borttaget; `note`: punkten är staden Lassa | https://www.wikidata.org/wiki/Q3218330 (Lassa) |
+| Afrika | `askans-grotta-iho-eleru` | [5.0695, 7.4019] region | [5.069031683, 7.402850463] exakt | 0,1 km | `place`: "markören står vid byn" borttaget | https://www.wikidata.org/wiki/Q108917411 (grottan Iho Eleru, "cave of ashes", i Ifedore) |
+| Oceanien | `aflw-premiarmatch-melbourne-2017` | [144.9631, -37.8142] region | [144.961667, -37.783889] exakt | 3,4 km | `note`: punkten är arenan, inte staden | https://www.wikidata.org/wiki/Q7244470 (Princes Park, i dag Ikon Park) |
+
+Anmärkningar:
+- `rhind-papyrusen`: texten säger att papyrusen kommer från Thebe; punkten var redan stadens koordinat och står kvar.
+- `lassafeber-beskrivs-1969` flyttades från mitten av delstaten Borno till staden Lassa i samma delstat. Ingen händelse bytte land eller platskort (`data/genererat/platser.json` är oförändrad).
+- `aflw-premiarmatch-melbourne-2017`: händelsens `note` säger redan att Ikon Park är Princes Park; Wikidata-posten är Princes Park-arenan (Carlton Recreation Ground).
+
+**Prövade men lämnade ungefärliga (9):** `aksums-mynt`, `kebra-nagast-skrivs`, `smittkoppor-sydney-1789`, `tupaias-karta-over-stilla-havet`, `halley-pa-sankt-helena`, `vai-skriften`, `levande-kvastfening-hittas-1938`, `bodyline-ashes-1932-33` och `fotsparen-i-laetoli-hittas`. Skälen står i tabellen nedan. Övriga med en mening om ungefärlig punkt (till exempel `slaget-vid-ridaniya`, `slaget-vid-tondibi`, `prostatastenar-vid-al-khiday`, `bumerangen-i-wyrie-swamp`, `dingobegravning-i-curracurrang`, `katanda-benharpuner`, `australasian-championships-forsta-1905`, `arl-flight-memory-unit-1956`) gäller ett slag utan koordinat i källorna, eller en plats som Wikidata saknar koordinat för; de lämnas med skälen i tabellen.
+
+**Tillkomna efter omgång 1, inte prövade (29):** `forsta-boplatserna-i-chuuk`, `lapitafolket-i-haapai`, `san-malningar-vid-thune-daterade`, `al-fazari-namner-ghana`, `niue-befolkas-fran-samoa`, `lokal-keramik-pa-mabuyag`, `dugongjakt-vid-goemu`, `fiskkrokar-av-snackskal-i-new-south-wales`, `keonehelelei-kilauea-1790`, `praumalning-i-djulirri`, `radama-oppnar-skolor-i-imerina-1820`, `utendi-wa-mwana-kupona-1858`, `stora-mahele-1848`, `maasai-stammer-kolonialstyret-1913`, `egyptiska-revolutionen-1919`, `etiopiens-forfattning-1931`, `west-african-pilot-1937`, `kvinnokriget-i-aba-1929`, `gordon-memorial-college-1902`, `umm-kulthum-radiokonserter-1934`, `fort-hare-1916`, `egyptiska-universitetet-1908`, `ilanga-lase-natal-1903`, `fuze-abantu-abamnyama-1922`, `abeokutas-kvinnor-mot-skatten-1946`, `flora-nwapa-efuru-1966`, `maasaiolympiaden-2012`, `richtersveld-varldsarv-2007`, `san-forskningsetisk-kod-2017`. De lades in efter 2026-12-21 och ingår inte i listan nedan. De är prövade i omgång 3.
+
+## Omgång 3 (2026-12-22)
+
+De 29 händelser som lagts in efter omgång 1 har prövats på samma sätt. Koordinaterna (P625) hämtades ur Wikidata via query.wikidata.org den 2026-12-22, i en enda fråga. Ingen av de ändrade händelserna hade en mening om ungefärlig punkt, så inga texter har ändrats. Inga årtal, sammanfattningar eller granskningsnivåer har ändrats. Ingen händelse bytte land eller platskort (`data/genererat/platser.json` är oförändrad).
+
+**Andel ungefärlig plats** (samma räkning som ovan, på `data/events.json`):
+
+| Världsdel | Före | Efter |
+|---|---|---|
+| Europa | 362 av 1275 (28,4 %) | 362 av 1275 (28,4 %) |
+| Asien | 366 av 920 (39,8 %) | 366 av 920 (39,8 %) |
+| Afrika | 240 av 589 (40,7 %) | 232 av 589 (39,4 %) |
+| Amerika | 221 av 565 (39,1 %) | 221 av 565 (39,1 %) |
+| Oceanien | 139 av 311 (44,7 %) | 139 av 311 (44,7 %) |
+
+**Precisare i omgång 3 (8 händelser):** alla gäller något som hände i en enskild stad som händelsens plats (`place`) namnger. Punkten är nu stadens koordinat enligt Wikidata.
+
+| Världsdel | Händelse | Plats (sv) | Gammal punkt | Ny punkt | Flytt | Källa (öppnad 2026-12-22) |
+|---|---|---|---|---|---|---|
+| Afrika | `maasai-stammer-kolonialstyret-1913` | Mombasa, Kenya (domstolen) | [39.666667, -4.05] region | [39.666666666, -4.05] exakt | 0,0 km | https://www.wikidata.org/wiki/Q225641 |
+| Afrika | `gordon-memorial-college-1902` | Khartoum, Sudan | [32.53, 15.61] region | [32.52654, 15.60308] exakt | 0,9 km | https://www.wikidata.org/wiki/Q1963 |
+| Afrika | `umm-kulthum-radiokonserter-1934` | Kairo, Egypten | [31.236, 30.044] region | [31.235833333, 30.044444444] exakt | 0,05 km | https://www.wikidata.org/wiki/Q85 |
+| Afrika | `egyptiska-universitetet-1908` | Kairo, Egypten | [31.236, 30.044] region | [31.235833333, 30.044444444] exakt | 0,05 km | https://www.wikidata.org/wiki/Q85 |
+| Afrika | `fort-hare-1916` | Alice, Östra Kapprovinsen, Sydafrika | [26.835, -32.78917] region | [26.835, -32.789166666] exakt | 0,0 km | https://www.wikidata.org/wiki/Q2003910 |
+| Afrika | `ilanga-lase-natal-1903` | Durban, Natal (i dag KwaZulu-Natal), Sydafrika | [31.025, -29.858333] region | [31.025, -29.858333333] exakt | 0,0 km | https://www.wikidata.org/wiki/Q5468 |
+| Afrika | `abeokutas-kvinnor-mot-skatten-1946` | Abeokuta, Nigeria | [3.3515, 7.1475] region | [3.35, 7.15] exakt | 0,3 km | https://www.wikidata.org/wiki/Q206484 |
+| Afrika | `san-forskningsetisk-kod-2017` | Kapstaden, Sydafrika | [18.423889, -33.925278] region | [18.423888888, -33.925277777] exakt | 0,0 km | https://www.wikidata.org/wiki/Q5465 |
+
+Anmärkningar:
+- Sex av de åtta punkterna var redan stadens koordinat, bara avrundad. Där ändras bara markeringen "ungefärlig plats".
+- `gordon-memorial-college-1902` och `fort-hare-1916`: punkten är staden (Khartoum, Alice), som platsen säger, inte lärosätets egen post i Wikidata.
+- `egyptiska-universitetet-1908`: föreläsningarna hölls först på flera ställen i staden, och dagens campus ligger i Giza. Därför stadens punkt.
+
+**Prövade men lämnade ungefärliga (21):**
+
+| Världsdel | Händelse | Skäl |
+|---|---|---|
+| Oceanien | `forsta-boplatserna-i-chuuk` | Gäller två öar (Feefen och Wééné) i Chuuklagunen. |
+| Oceanien | `lapitafolket-i-haapai` | Gäller ögruppen Haʻapai. |
+| Afrika | `san-malningar-vid-thune-daterade` | Målningar på flera ställen vid Thunedammen; Wikidata-posten (Q7799188) är dammen, inte målningarna. |
+| Afrika | `al-fazari-namner-ghana` | Gäller Ghanariket; texten säger att markören står vid Koumbi Saleh. |
+| Oceanien | `niue-befolkas-fran-samoa` | Gäller hela ön Niue. |
+| Oceanien | `lokal-keramik-pa-mabuyag` | Fyndplatsen Mui saknar koordinat i Wikidata; texten säger att punkten markerar ön. |
+| Oceanien | `dugongjakt-vid-goemu` | Byn Goemu saknar koordinat i Wikidata; texten säger att punkten markerar ön. |
+| Oceanien | `fiskkrokar-av-snackskal-i-new-south-wales` | Gäller kusten från Port Stephens till Victoria; texten säger att punkten markerar Kurnell. |
+| Oceanien | `keonehelelei-kilauea-1790` | Utbrott över Kīlaueas topp och Kaʻū-öknen. |
+| Oceanien | `praumalning-i-djulirri` | Djulirri saknar koordinat i Wikidata, och Wikipedias API svarade 429. |
+| Afrika | `radama-oppnar-skolor-i-imerina-1820` | Skolor i hela Imerina. |
+| Afrika | `utendi-wa-mwana-kupona-1858` | Ön Pate; källan anger ingen ort. |
+| Oceanien | `stora-mahele-1848` | Gäller konungariket Hawaii. |
+| Afrika | `egyptiska-revolutionen-1919` | Gäller landet; platsen säger att markören står i Kairo. |
+| Afrika | `etiopiens-forfattning-1931` | Gäller landet; platsen säger att markören står i Addis Abeba. |
+| Afrika | `west-african-pilot-1937` | Tidningen spreds i hela landet; platsen säger att markören står i Lagos. |
+| Afrika | `kvinnokriget-i-aba-1929` | Protester på flera orter i två provinser. |
+| Afrika | `fuze-abantu-abamnyama-1922` | Platsen är Natal; boken har ingen tryckort i källan. |
+| Afrika | `flora-nwapa-efuru-1966` | Gäller Nigeria; romanen gavs ut i Storbritannien. |
+| Afrika | `maasaiolympiaden-2012` | Kimanareservatet är ett område; Wikidata-posten (Q35493527) är floden Kimana. |
+| Afrika | `richtersveld-varldsarv-2007` | Världsarvet är ett landskap på 160 000 hektar. |
+
+## Precisare i omgång 1 (23 händelser)
 
 "exakt" betyder att `locationPrecision` togs bort. Ingen händelse har flyttats till ett annat land eller platskort (`data/genererat/platser.json` är oförändrad efter `tools/dela_data.py`).
 
@@ -56,7 +148,9 @@ Anmärkningar:
 - `observatoriet-i-dusky-sound-1773` flyttades 16,7 km inom Dusky Sound till Pickersgill Harbour, där platsen (sv) säger att observatoriet låg. `observatoriet-i-recherche-bay-1792` flyttades till Bennett's Point, som platsen (sv) nämner.
 - `boskapsskotare-i-kadero` och `os-i-melbourne-1956` hade en källa och har nu två id i `sources`. Det räknas som två källor i `tools/tackning.py`, men `review` är oförändrad: Wikidata-posten är bara källa för platsen.
 
-## Lämnade ungefärliga (356 händelser)
+## Lämnade ungefärliga (350 händelser)
+
+Efter omgång 2: sex händelser har flyttats till tabellen ovan, och skälen för de nio som prövades i omgång 2 har skrivits om.
 
 | Världsdel | Händelse | Precision | Plats (sv) | Skäl |
 |---|---|---|---|---|
@@ -81,7 +175,6 @@ Anmärkningar:
 | Afrika | `lag-nil-och-svalt-2150-fkr` | country | Egypten och Nildalen | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `dhar-tichitt` | region | Klippbranterna vid Dhar Tichitt (i dag Mauretanien) | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `edwin-smith-papyrusen` | region | Thebe, troligen (i dag Luxor, Egypten) | Fyndorten är osäker ("troligen" Thebe). |
-| Afrika | `rhind-papyrusen` | region | Thebe (i dag Luxor, Egypten) | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
 | Afrika | `meroitisk-skrift` | region | Meroë och Kushriket (i dag Sudan) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `omo-kibish` | region | Omo Kibish i Omodalen, södra Etiopien | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `herto` | region | Herto i Mellersta Awash (Afar), Etiopien | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
@@ -130,7 +223,6 @@ Anmärkningar:
 | Oceanien | `maliwawafigurerna` | region | Nordvästra Arnhemland, från Awunbarna (Mount Borradaile) till Wellington Range, … | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `capsiska-kulturen` | region | Algeriet och Tunisien; markören står vid Gafsa, Tunisien | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `sicklecellsanlaget-uppstar` | region | Sahara eller västra Centralafrika (osäkert); markören står vid Tchadsjön | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
-| Afrika | `askans-grotta-iho-eleru` | region | Klipphyllan Iho Eleru vid byn Isarun, Ondo, Nigeria; markören står vid byn | Platsen säger att markören står vid byn; en egen koordinat för klipphyllan finns inte i källorna. |
 | Oceanien | `obsidian-nar-waim` | region | Waim i Jimidalen, Papua Nya Guineas högland; markören står ungefär 54 km norr om… | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `a-gruppen-i-nedre-nubien` | region | Nedre Nubien mellan Nilens första och andra katarakt; markören står vid gravfält… | Rike, kultur eller samhälle över ett område. |
 | Afrika | `isarna-pa-kilimanjaro-vaxer-igen` | region | Kilimanjaro, Tanzania | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
@@ -143,7 +235,6 @@ Anmärkningar:
 | Afrika | `senet-i-hesy-res-grav` | country | Egypten (Hesy-Res mastaba) | Note säger att källan inte anger gravens läge och att platsen är landet; ingen öppnad källa gav gravens koordinat. |
 | Afrika | `sinuhes-historia` | country | Egypten | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `ptahhoteps-lardomar` | country | Egypten | Gäller landet som helhet; källan anger ingen ort. |
-| Afrika | `kalambofallen-tra-konstruktion-476000-ar` | region | Kalambofallen vid gränsen mellan Zambia och Tanzania | Wikidata har fyndplatsen (Q3812559), men händelsens note säger att punkten gäller fallen i stort; en flytt kräver ny text på fem språk. |
 | Afrika | `haya-folkets-kolstal-vid-victoriasjon` | region | Buhaya vid Victoriasjön, Kagera, nordvästra Tanzania (punkten: regionen; ugnen l… | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `forsta-hijra-till-aksum` | region | Kungariket Aksum (markören vid Aksum) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `arabiska-erovringen-av-egypten` | region | Egypten, från Babylonfästningen (dagens Gamla Kairo) till Alexandria | Krig eller fälttåg över ett område; punkten visar var det började eller en central plats. |
@@ -164,7 +255,7 @@ Anmärkningar:
 | Oceanien | `polynesier-nar-sallskapsoarna` | region | Sällskapsöarna, med Tahiti (i dag Franska Polynesien) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Oceanien | `piilani-enar-maui` | region | Maui (i dag Hawaii, USA) | Rike, kultur eller samhälle över ett område. |
 | Afrika | `cyprianus-pest` | region | Romarriket; Karthago, där biskop Cyprianus beskrev pesten (i dag Tunisien) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
-| Afrika | `aksums-mynt` | region | Aksum (i dag Etiopien) | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Afrika | `aksums-mynt` | region | Aksum (i dag Etiopien) | Prövad 2026-12-22: händelsen gäller kungariket Aksums myntning, inte en enskild plats. Punkten är staden Aksums koordinat (Q5832, samma punkt). |
 | Afrika | `lydenburghuvudena` | region | Lydenburg i Mpumalanga, Sydafrika | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `digerdoden-i-egypten` | region | Kairo och Nildalen, Egypten | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `ibn-khalduns-muqaddima` | region | Qalʿat ibn Salama, i dagens Algeriet | Ingen koordinat för Qalʿat ibn Salama hittades i Wikidata. |
@@ -201,7 +292,7 @@ Anmärkningar:
 | Oceanien | `lavlandsskogen-pa-nuku-hiva` | region | Hoʻoumi på Nuku Hiva, Marquesasöarna (i dag Franska Polynesien) | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
 | Afrika | `sn-1006-i-egypten` | region | Egypten (Giza och Kairo; orten anges inte) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `mancalabrade-i-matara-och-yeha` | region | Matara (Eritrea) och Yeha (Etiopien) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
-| Afrika | `kebra-nagast-skrivs` | region | Aksum, Etiopien | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Afrika | `kebra-nagast-skrivs` | region | Aksum, Etiopien | Prövad 2026-12-22: händelsens text säger att författaren var från Aksum, inte var verket skrevs. |
 | Afrika | `ibn-battuta-och-harpan-i-mali` | country | Mali | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `dogonfolket-vid-bandiagara-1300-talet` | region | Bandiagaraklippan, Mopti, Mali | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `kurukan-fuga-1235` | region | Kurukan Fuga, nära Kangaba, Mali | Källorna placerar platsen olika (Kangaba eller Dakajalan). |
@@ -215,7 +306,7 @@ Anmärkningar:
 | Afrika | `slaget-vid-tondibi` | region | Nära Tondibi, norr om Gao vid Niger, Mali | Källorna ger ingen koordinat; punkten är ungefärlig enligt note. |
 | Oceanien | `australiska-granskrigen` | region | Hela Australien (började vid Sydney Cove, Warrane på eora) | Krig eller fälttåg över ett område; punkten visar var det började eller en central plats. |
 | Oceanien | `hawaiis-enande` | region | Hawaiiöarna (började vid Kealakekuabukten på ön Hawaiʻi) | Krig eller fälttåg över ett område; punkten visar var det började eller en central plats. |
-| Oceanien | `smittkoppor-sydney-1789` | region | Port Jackson vid Sydney, eora-folkets land, Australien | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Oceanien | `smittkoppor-sydney-1789` | region | Port Jackson vid Sydney, eora-folkets land, Australien | Prövad 2026-12-22: enligt texten drabbade epidemin urfolken runt Port Jackson; ett område, ingen enskild plats. |
 | Afrika | `atlantiska-slavhandeln` | region | Väst- och Centralafrika till Amerika (Gorée, Senegal, som exempel) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Oceanien | `magellan-nar-guam` | region | Guam i Marianerna, traditionellt vid Umatac (i dag Guam, USA) | Platsen är traditionell (Umatac), inte belagd. |
 | Oceanien | `mendana-nar-salomonoarna` | region | Santa Isabel (i dag Salomonöarna) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
@@ -234,7 +325,7 @@ Anmärkningar:
 | Afrika | `oyoriket` | region | Oyo-Ile (Gamla Oyo), rikets huvudstad, i dagens Nigeria | Rike, kultur eller samhälle över ett område. |
 | Oceanien | `mueller-glaciaren-istidens-max` | region | Muellerglaciären, Aoraki/Mount Cook, Nya Zeeland | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `malawisjon-kallare-1570-1820` | region | Malawisjön, östra Afrika | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
-| Oceanien | `tupaias-karta-over-stilla-havet` | region | Rurutu i Australöarna (i dag Franska Polynesien), som Endeavour lämnade den 15 a… | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Oceanien | `tupaias-karta-over-stilla-havet` | region | Rurutu i Australöarna (i dag Franska Polynesien), som Endeavour lämnade den 15 a… | Prövad 2026-12-22: enligt note började arbetet ombord på Endeavour efter Rurutu och fortsatte till Aotearoa; ingen enskild plats. |
 | Oceanien | `vagridning-pa-tahiti-1769` | region | Tahiti, Franska Polynesien | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `brottning-i-koojar-1795` | region | Koojar, gränsstad i kungadömet Wuli (punkten står i Wuli-distriktet i Gambia; Ko… | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `pedro-paez-vid-blaa-nilens-kalla-1618` | region | Källan till Blå Nilen, Etiopien | Källan nämner ingen plats; note säger att punkten är ungefärlig. |
@@ -242,7 +333,7 @@ Anmärkningar:
 | Oceanien | `makassanernas-tripangfiske-vid-australiens-kust` | region | Kimberley och Arnhem Land, norra Australien | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `torkan-i-vastra-sahel-1700-talet` | region | Walata, Mauretanien (västra Sahel) | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
 | Afrika | `lacaille-kartlagger-sodra-himlen-vid-kap` | region | Taffelbukten, Kapstaden, Sydafrika | Punkten är redan en angiven plats (Strand Street enligt ASSA), men ASSA-sidan gick inte att öppna i dag; lämnas tills den kontrolleras. |
-| Afrika | `halley-pa-sankt-helena` | region | Sankt Helena, Sydatlanten | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Afrika | `halley-pa-sankt-helena` | region | Sankt Helena, Sydatlanten | Prövad 2026-12-22: händelsens text och plats anger bara ön, inte var på ön observatoriet stod. |
 | Afrika | `smittkoppor-pa-ile-de-france-1792` | region | Île de France (Mauritius) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `forsta-vinet-i-kapkolonin-1659` | region | Kapkolonin (i dag Kapstaden, Sydafrika) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Oceanien | `vinrankor-till-australien-1788` | region | Sydney, New South Wales, Australien | Källan anger bara Australien; Sydney är en ställföreträdare enligt note. |
@@ -270,7 +361,7 @@ Anmärkningar:
 | Afrika | `shaka-bygger-zuluriket` | region | Zululand, i dagens KwaZulu-Natal, Sydafrika | Rike, kultur eller samhälle över ett område. |
 | Afrika | `muhammad-ahmad-utropar-sig-till-mahdi` | region | Sudan; hans anhängare samlades på ön Aba i Vita Nilen | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `kvaggan-dor-ut` | region | Oranjefristaten (i dag en del av Sydafrika) | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
-| Afrika | `vai-skriften` | region | Jondu, Grand Cape Mount County, Liberia (markören vid länet) | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Afrika | `vai-skriften` | region | Jondu, Grand Cape Mount County, Liberia (markören vid länet) | Prövad 2026-12-22: ingen koordinat för byn Jondu hittades i Wikidata; markören står kvar vid länet, som platsen säger. |
 | Oceanien | `hawaiianska-forbjuds-som-undervisningssprak` | region | Honolulu, Hawaii (lagen gällde hela Hawaii) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `muhammad-ali-blir-wali-i-egypten-1805` | country | Egypten (källan anger ingen stad) | Gäller hela landet eller platsen (scope "place"). |
 | Oceanien | `aboriginskt-cricketlag-i-england-1868` | region | Lake Wallace vid Edenhope, Victoria, Australien, där laget tränade (turnén gick … | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
@@ -282,7 +373,6 @@ Anmärkningar:
 | Afrika | `kejsarsnitt-i-kahura-1879` | region | Kahura, Uganda | Kahura saknar koordinat i källorna; punkten ligger i Bunyoro. |
 | Afrika | `tetteh-quarshie-planterar-kakao-1879` | region | Akuapim-Mampong, Guldkusten (i dag Ghana) | Källorna är oense om platsen (Akuapim-Mampong eller Cape Coast). |
 | Afrika | `kakao-till-sao-tome-och-principe` | region | São Tomé och Príncipe | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
-| Afrika | `kilimanjaros-topp-nas-1889` | region | Kibo, Kilimanjaro, Tanzania | Note säger att punkten är bergets, inte toppens; en flytt kräver ny text. |
 | Afrika | `mouridorden-grundas-1883` | country | Senegal (ordens huvudort är Touba) | Gäller landet som helhet (självständighet, lag eller styre); huvudstaden är bara markör. |
 | Afrika | `bamumskriften-njoya-1896-1910` | region | Bamumriket, västra Kamerun (gamla huvudstaden Foumban) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `cyanidprocessen-pa-randen-1890` | region | Witwatersrand (Randen), Sydafrika (punkten: Johannesburg) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
@@ -307,7 +397,7 @@ Anmärkningar:
 | Oceanien | `black-friday-skogsbranderna-1939` | region | Delstaten Victoria, Australien | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
 | Afrika | `nag-hammadi-biblioteket-hittas-1945` | region | Nära Nag Hammadi, Övre Egypten (punkten är staden) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `sydafrikanska-unionen-bildas` | country | Sydafrika | Gäller landet som helhet; källan anger ingen ort. |
-| Afrika | `levande-kvastfening-hittas-1938` | region | Vid Chalumnaflodens (Tyolomnqa) mynning, Sydafrika | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Afrika | `levande-kvastfening-hittas-1938` | region | Vid Chalumnaflodens (Tyolomnqa) mynning, Sydafrika | Prövad 2026-12-22: enligt texten kom fisken från en trålares fångst nära mynningen; Wikidatas punkt för Chalumnafloden (Q4787914, 0,8 km bort) är inte fångstplatsen. |
 | Afrika | `eddingtons-formorkelse-pa-principe` | region | Príncipe, São Tomé och Príncipe | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `ugandabanan-nar-kisumu` | region | Mombasa–Kisumu, Brittiska Östafrika (i dag Kenya) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Oceanien | `huian-ses-for-sista-gangen-1907` | region | Tararuabergen, Nordön, Nya Zeeland | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
@@ -315,7 +405,7 @@ Anmärkningar:
 | Afrika | `day-nationalpark` | region | Forêt du Day, Djibouti | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Oceanien | `australasian-championships-forsta-1905` | region | Warehouseman’s Cricket Ground (i dag Albert Reserve), Melbourne, Australien | Note säger att punkten är stadsdelen, inte arenan. |
 | Afrika | `comrades-marathon-forsta-1921` | region | Mellan Pietermaritzburg och Durban, KwaZulu-Natal, Sydafrika | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
-| Oceanien | `bodyline-ashes-1932-33` | region | Adelaide (höjdpunkten), Australien | Kan möjligen bli precisare; inte prövad mot en källa i den här omgången (förslag till nästa omgång). |
+| Oceanien | `bodyline-ashes-1932-33` | region | Adelaide (höjdpunkten), Australien | Prövad 2026-12-22: serien spelades på flera orter. Punkten är redan Adelaide Ovals koordinat (Q2462430, samma punkt), men händelsen gäller hela turnén. |
 | Afrika | `albert-nationalparken-1925` | region | Albert-nationalparken (i dag Virunga), östra Demokratiska republiken Kongo | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
 | Afrika | `somnsjuka-uganda-1901` | country | Ugandas sjöstränder, Uganda | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `natives-land-act-1913` | country | Sydafrika (unionens parlament sitter i Kapstaden) | Gäller landet som helhet; källan anger ingen ort. |
@@ -345,7 +435,7 @@ Anmärkningar:
 | Afrika | `egyptiska-revolutionen-1952` | country | Egypten (källan anger ingen stad) | Gäller hela landet eller platsen (scope "place"). |
 | Afrika | `zinjanthropus-hittas-i-olduvai-1959` | region | Olduvairavinen, Tanzania | Olduvairavinen är cirka 48 km lång; källan ger ingen fyndpunkt. |
 | Afrika | `forsta-filmfestivalen-i-ouagadougou-1969` | region | Ouagadougou, Burkina Faso | Källorna är oense om var festivalen grundades. |
-| Afrika | `fotsparen-i-laetoli-hittas` | region | Laetoli i Enduleni, Ngorongoro-distriktet, Tanzania | Källorna ger Laetoli samma koordinat som Olduvai; note förklarar att punkten är ungefärlig. |
+| Afrika | `fotsparen-i-laetoli-hittas` | region | Laetoli i Enduleni, Ngorongoro-distriktet, Tanzania | Prövad igen 2026-12-22: Wikidata (Q672146) ger nu Laetoli punkten [35.3524, -2.99622], som är Olduvai-museets läge (Q3868097), inte fotspårens cirka 45 km söderut. Note stämmer; lämnas. |
 | Afrika | `tazara-jarnvagen-blir-klar` | region | Dar es Salaam (Tanzania) – Kapiri Mposhi (Zambia) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
 | Afrika | `tchadsjon-krymper` | region | Tchadsjön, där Tchad, Kamerun, Nigeria och Niger möts | Natur-, klimat- eller katastrofhändelse över ett område (sjö, ö, region, utbrott). |
 | Afrika | `abuko-naturreservat` | region | Abuko, Gambia | Fyndområde, formation, nationalpark eller sjö som är större än en fyndplats (regeln i docs/datamodell.md). |
@@ -364,7 +454,6 @@ Anmärkningar:
 | Oceanien | `we-are-going-utkommer` | country | Australien | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `fela-kuti-grundar-kalakuta-republic` | country | Nigeria | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `burkitt-beskriver-lymfom-hos-barn-1958` | region | Kampala, Uganda | Kampala är hans verksamhetsort, inte var fallen fanns (note). |
-| Afrika | `lassafeber-beskrivs-1969` | region | Lassa, delstaten Borno, Nigeria (punkten: Borno) | Note säger att källan saknar koordinat för staden Lassa och att markören visar delstaten; en flytt kräver ny text. |
 | Oceanien | `arl-flight-memory-unit-1956` | region | Aeronautical Research Laboratories, Port Melbourne, Victoria, Australien (punkte… | Platsen säger att punkten är Port Melbourne, inte laboratoriet. |
 | Oceanien | `bringing-them-home-1997` | country | Parlamentet i Canberra (rapport om hela Australien) | Gäller hela landet eller platsen (scope "place"). |
 | Afrika | `konsolandskapet-varldsarv-2011` | region | Konso, i södra Etiopien (markören vid Karat) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
@@ -409,7 +498,6 @@ Anmärkningar:
 | Afrika | `living-in-bondage-hemmavideo` | country | Nigeria | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `m-pesa-lanseras-2007` | country | Kenya | Gäller landet som helhet; källan anger ingen ort. |
 | Oceanien | `cathy-freeman-guld-sydney-2000` | region | Sydney, Australien | Note säger uttryckligen att platsen är staden med region-precision eftersom arenan inte nämns. |
-| Oceanien | `aflw-premiarmatch-melbourne-2017` | region | Ikon Park, Melbourne, Australien | Note säger att punkten är staden med region-precision; arenans koordinat finns inte i källan. |
 | Oceanien | `bangarra-dance-theatre-grundas-1989` | country | Australien | Gäller landet som helhet; källan anger ingen ort. |
 | Oceanien | `treaty-med-yothu-yindi` | country | Australien | Gäller landet som helhet; källan anger ingen ort. |
 | Afrika | `kongolesisk-rumba-pa-unescos-lista` | region | Kinshasa och Brazzaville (DR Kongo och Kongo-Brazzaville) | Gäller ett område, en ö eller ögrupp, eller flera platser; källan ger ingen enskild punkt. |
