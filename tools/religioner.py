@@ -40,6 +40,11 @@ Regler för ett rikes religion ett visst år (religion_at):
 - Rikesdelar som Cliopatria har fel tas bort före allt annat (KLIPP, #2162): USA:s del över södra Vietnam 1967–2005,
   samma ruta som tools/riken.py klipper bort i rikeslagret (#2151).
 
+- Säger faktarutan bara statsateism och ingen religion blir regeln "ingen religion" (#4376): riket får ingen religion och tar
+  bort arvet där det ligger, som en koloni. En etapp i stages med "religion": null gör detsamma från sitt år (Nordkorea).
+- Riken med etapper (stages = [{"since": år, "religion": id eller null, "sure": bool, "sources": [källor]}, ...], #4376) har
+  etappens religion från dess år, när faktarutan själv anger etapper med årtal (Champa).
+
 Arv (#269, gäller alla religioner utom i kolonier, se colonial ovan): ett område som har haft en religion behåller den när rikena
 som följer där saknar religion i faktarutan (eller bara har en religion som enligt reglerna ovan
 inte gäller det året), tills ett rike med en annan angiven religion täcker området. Arvet kräver att
@@ -64,6 +69,7 @@ from pathlib import Path
 
 from shapely.geometry import mapping, shape
 from shapely import STRtree
+from shapely.errors import GEOSException
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -83,7 +89,11 @@ CENSUS_FROM = 1900  # procentsiffror (folkräkningar) och tabellen Religion by c
 # ger någon religion här. (rikets namn, första år, sista år, ruta (väst, syd, öst, nord)). Cliopatrias USA-post 1967–2005
 # har en del över södra Vietnam med Saigon, som annars räknades till kristendomen 1970–2009; rutan är VIETNAM_USA i
 # tools/riken.py (#2151) och tests/religioner-test.py kontrollerar att de är lika när den finns där.
-KLIPP = [('United States of America', 1967, 2005, (103.0, 8.0, 110.5, 17.6))]
+# Golden Horde 1503–1700 (#4376): Gyllene horden upphörde 1502 (*Golden Horde*, Wikipedia: "1242–1502", year_end 1502), men
+# Cliopatrias post med samma namn ritar 1547–1695 ett område i Mongoliet och norra Kina. Det gav tengrism, som sedan ärvdes till
+# Qingdynastin, Kuomintang, Kinas kommunistparti, Mongoliska folkrepubliken och Sovjetunionen. Hela området tas bort de åren.
+KLIPP = [('United States of America', 1967, 2005, (103.0, 8.0, 110.5, 17.6)),
+         ('Golden Horde', 1503, 1700, (-180.0, -90.0, 180.0, 90.0))]
 
 
 def klipp(name, a, b, geometry):
@@ -154,12 +164,23 @@ RELIGIONS = [
     ('keltisk', 'Keltisk religion', '#2f8f7a', r'celtic|druid'),
     ('mesoamerikansk', 'Mesoamerikansk religion', '#9c5b2e', r'aztec|maya|mesoameric|mexica'),
     ('andinsk', 'Andinsk religion', '#6d8a2c', r'inca|andean'),
-    ('afrikansk', 'Traditionell afrikansk religion', '#8f4a2a', r'traditional african|african traditional|akan|yoruba|kushite|vodun|bantu'),
+    # Traditioner som faktarutan namnger (#4317, beslut 2026-12-22): egen post bara där källan säger vilken tradition det är.
+    # De står före afrikansk och folkreligion, så att de vinner över samlingsposternas allmännare ord.
+    ('yoruba', 'Yorubareligion', '#8a3f55', r'yoruba'),
+    ('akan', 'Akanreligion', '#c06a5a', r'\bakan\b'),
+    ('kushitisk', 'Kushitisk religion', '#6b4f8c', r'kushite'),
+    ('georgisk', 'Förkristen georgisk religion', '#3d6e6a', r'georgian pagan'),
+    ('sydarabisk', 'Sydarabisk religion', '#9f6f8f', r'south arabian'),
+    ('koreansk', 'Koreansk schamanism (musok)', '#3a7d5f', r'musok|korean ethnic folk|korean shaman'),
+    ('afrikansk', 'Traditionell afrikansk religion (vilken framgår inte av källan)', '#8f4a2a', r'traditional african|african traditional|vodun|bantu'),
     ('bahai', 'Bahá’í', '#4a7ba8', r'bahá|bahai'),
-    ('folkreligion', 'Annan traditionell religion', '#7f7f6a', r'shaman|musok|animis|pagan|polythe|folk religion|traditional religion|indigenous'),
+    ('folkreligion', 'Övriga traditionella religioner (olika traditioner)', '#7f7f6a', r'shaman|musok|animis|pagan|polythe|folk religion|traditional religion|indigenous'),
 ]
 COMPILED = [(i, re.compile(p, re.I)) for i, _, _, p in RELIGIONS]
 NONE = re.compile(r'irreligi|no religion|none\b|atheis|secular|unaffiliated', re.I)
+# Ingen religion (#4376): faktarutan säger bara statsateism ("State atheism (official)", "Secular state (de jure) ; State atheism
+# (de facto)") och nämner ingen religion. "Secular state" ensamt räknas inte: det säger bara att staten saknar statsreligion.
+NO_RELIGION = re.compile(r'irreligi|no religion|atheis', re.I)
 MARK = re.compile(r'\bstate\b|official|state religion', re.I)
 PRE = re.compile(r'\bpre-?\s*(islamic|christian|buddhist|hindu|zoroastrian)', re.I)
 SPLIT = re.compile(r';|,(?![^()]*\))')
@@ -189,6 +210,10 @@ def classify(text):
         return None, False, 'saknas'
     segs = [s.strip() for s in SPLIT.split(text) if s.strip()]
     found = [(k, r, s) for k, s in enumerate(segs) for r in [match(s)] if r]
+    # Ingen religion (#4376): faktarutan säger bara statsateism (ingen religion nämns). En nutida majoritet utan religion
+    # ("58% no religion") räknas inte: den gäller i dag, inte 1900.
+    if not found and NO_RELIGION.search(text):
+        return None, True, 'ingen religion'
     if not found:
         return None, False, 'okänd'
     # En markerad statsreligion vinner, även om den inte står först
@@ -282,6 +307,29 @@ def before_religion(name, before, conv):
     return rel, until
 
 
+def stages(name, st):
+    """[(år, religion eller None, säker), ...] i ett rikes etapper (stages, #4376), sorterade på år. Varje etapp gäller från sitt år
+    (since) till nästa etapps år; före den första gäller faktarutans text som vanligt. Fältet används när faktarutan själv anger
+    religionen i etapper med årtal ("Before 5th century: …; From 5th century: …; From 16th century: …"), som regeln först nämnd
+    annars läser som en enda religion över hela tiden. Kastar ValueError när en etapp saknar år, säkerhet eller källa, eller har en
+    okänd religion, så att ett trasigt val stoppar bygget."""
+    if not isinstance(st, list) or not st:
+        raise ValueError(f'{name}: stages är ingen lista med etapper')
+    out = []
+    for e in st:
+        rel, since, sure, srcs = e.get('religion'), e.get('since'), e.get('sure'), e.get('sources')
+        if rel is not None and rel not in RELIGION_IDS:
+            raise ValueError(f'{name}: stages.religion {rel!r} är ingen religion i RELIGIONS')
+        if not isinstance(since, int) or isinstance(since, bool):
+            raise ValueError(f'{name}: stages.since {since!r} är inget år (heltal)')
+        if not isinstance(sure, bool):
+            raise ValueError(f'{name}: stages.sure {sure!r} är inte true eller false')
+        if not isinstance(srcs, list) or not srcs or not all(isinstance(x, str) and x for x in srcs):
+            raise ValueError(f'{name}: stages saknar sources (minst en källa i sources.json)')
+        out.append((since, rel, sure))
+    return sorted(out)
+
+
 def steps():
     """Ögonblicksbildernas startår: tätare ju närmare nutiden. Stegen räknas i Cliopatrias år (3400 f.Kr., 3300 f.Kr. …,
     år 0, 50, 100 …) och lämnas som astronomiska år, så att 3400 f.Kr. blir -3399 (#1989)."""
@@ -297,6 +345,14 @@ def rnd(o):
             return [round(o[0], DEC), round(o[1], DEC)]
         return [rnd(x) for x in o]
     return o
+
+
+def overlap(a, b):
+    """Ytan där två områden överlappar. GEOS kan ge upp för vissa ogiltiga geometrier; då lagas de först med buffer(0)."""
+    try:
+        return a.intersection(b).area
+    except GEOSException:
+        return a.buffer(0).intersection(b.buffer(0)).area
 
 
 def polys(g):
@@ -335,7 +391,8 @@ def merge(snaps):
 
 class Row:
     """En period av ett rike i Cliopatria med uppgifterna om religion."""
-    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'before', 'modern', 'since', '_s', 'part', 'col')
+    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'before', 'stages', 'modern', 'since', '_s', 'part',
+                 'col')
 
     def __init__(self, props, geometry, rec, entry, part=None, col=None):
         self.a, self.b, self.name, self.g = props['FromYear'], props['ToYear'], props['Name'], geometry
@@ -343,6 +400,7 @@ class Row:
         self.rel, self.sure, self.rule = classify(self.text)
         self.conv = conversion(entry['name'], entry['conversion']) if 'conversion' in entry else None  # (religion, år)
         self.before = before_religion(entry['name'], entry['before'], self.conv) if 'before' in entry else None  # (religion, år)
+        self.stages = stages(entry['name'], entry['stages']) if 'stages' in entry else None  # [(år, religion, säker)]
         self.modern = rec.get('modern') if self.rule in ('saknas', 'okänd') else None
         self.since = since(self.text, self.rel)
         override = entry.get('religionOverride')
@@ -368,10 +426,20 @@ class Row:
         """Är det här området en koloni året y (#4317)? Då får det ingen religion och ärver ingen."""
         return self.col is not None and (self.col[0] is None or y <= self.col[0])
 
+    def none_at(self, y):
+        """Säger faktarutan att riket inte har någon religion året y (#4376, regeln "ingen religion")? Då visas inget område,
+        och riket tar bort arvet där det ligger, som en koloni. Procentsiffror gäller som vanligt bara från CENSUS_FROM."""
+        if self.stages and y >= self.stages[0][0]:  # en etapp utan religion: källan säger ingen religion från det året (Nordkorea)
+            return [e for e in self.stages if e[0] <= y][-1][1] is None
+        return self.rule == 'ingen religion' and ('%' not in (self.text or '') or y >= CENSUS_FROM)
+
     def religion_at(self, y):
         """(religion, säker) det här året, eller (None, False) om faktarutan inte anger någon som gäller då."""
         if self.modern and y >= CENSUS_FROM:
             return self.modern['religion'], self.modern['majority']
+        if self.stages and y >= self.stages[0][0]:  # etapper ur faktarutan (#4376): den senaste etappen som har börjat
+            _, rel, sure = [e for e in self.stages if e[0] <= y][-1]
+            return rel, sure if rel else False
         if self.before and (self.before[1] is None or y < self.before[1]):
             return self.before[0], False  # religionen före kristnandet (#866): alltid osäker, följer av källorna om kristnandet
         text = self.text or ''
@@ -388,7 +456,7 @@ class Row:
                 return None, False
         if self.since and y < self.since:
             return None, False
-        return self.rel, self.sure
+        return self.rel, (self.sure if self.rel else False)  # "ingen religion" är säker men har ingen religion
 
 
 def main():
@@ -432,7 +500,7 @@ def main():
             info['since'] = r.since
         if r.modern:
             info['modern'] = r.modern
-        for k in ('conversion', 'before', 'religionOverride', 'colonial', 'variants'):
+        for k in ('conversion', 'before', 'stages', 'religionOverride', 'colonial', 'variants'):
             if k in e:
                 info[k] = e[k]
         polities[r.name] = info
@@ -447,7 +515,7 @@ def main():
         live = [r for r in rows if r.a <= y <= r.b and not r.shape().is_empty]
         groups, blank, colonies = {}, [], []
         for r in live:
-            if r.colonial_at(y):  # koloni (#4317): ingen religion och inget arv, men arvet tas bort där
+            if r.colonial_at(y) or r.none_at(y):  # koloni (#4317) eller ingen religion (#4376): inget område, arvet tas bort
                 colonies.append(r)
                 continue
             rel, sure = r.religion_at(y)
@@ -488,17 +556,26 @@ def main():
                 if rest.area >= 0.01 and y - seen <= GAP:
                     new_memory[rel].append((until, name, rest, seen))
             for until, parts in sorted(kept.items()):
-                shown = unary_union([h for _, h in parts]).buffer(-SLIVER).buffer(SLIVER)
-                g = clean(shown, INH_TOL, INH_MIN_AREA)
-                if not g:
-                    continue
-                frm = sorted({n for n, h in parts if h.intersection(shown).area > MIN_AREA / 5} or {n for n, _ in parts})
-                idx = blank_tree.query(shown, predicate='intersects')
-                names = sorted({blank[i].name for i in idx if blank[i].shape().intersection(shown).area > MIN_AREA / 5})
-                if not names:
-                    continue
-                out[rel].append({'start': y, 'end': end, 'sure': False, 'inherited': {'until': until, 'from': frm},
-                                 'polities': names, 'geometry': g})
+                shown_all = unary_union([h for _, h in parts]).buffer(-SLIVER).buffer(SLIVER)
+                # "from" räknas per sammanhängande område (#4376): förut slogs rikena ihop över hela världen när religionen och
+                # året var desamma, så att till exempel Gojoseon och Nabataeerna stod som ursprung för samma område. Områden med
+                # samma ursprung blir en ögonblicksbild.
+                by_from = {}
+                for q in polys(shown_all):
+                    frm = tuple(sorted({n for n, h in parts if overlap(h, q) > MIN_AREA / 5}
+                                       or {n for n, h in parts if h.intersects(q)} or {n for n, _ in parts}))
+                    by_from.setdefault(frm, []).append(q)
+                for frm, qs in sorted(by_from.items()):
+                    shown = unary_union(qs)
+                    g = clean(shown, INH_TOL, INH_MIN_AREA)
+                    if not g:
+                        continue
+                    idx = blank_tree.query(shown, predicate='intersects')
+                    names = sorted({blank[i].name for i in idx if blank[i].shape().intersection(shown).area > MIN_AREA / 5})
+                    if not names:
+                        continue
+                    out[rel].append({'start': y, 'end': end, 'sure': False, 'inherited': {'until': until, 'from': list(frm)},
+                                     'polities': names, 'geometry': g})
         for (rel, sure), rs in groups.items():
             for r in rs:
                 new_memory[rel].append((end, r.name, r.shape(), end))
@@ -546,6 +623,10 @@ def main():
              'inte säger något om befolkningens tro. Med home gäller det bara delen utanför kolonialmaktens eget land ("europe" = '
              'Europa utan Nordafrika, Cypern och Malta, med Azorerna, Madeira och Kanarieöarna), med until bara till och med det året. '
              'Där visas inget område (uppgift saknas), och arvet tas bort. '
+             'Ingen religion (#4376): säger faktarutan bara statsateism (regel "ingen religion"), eller har riket en etapp utan religion, '
+             'får riket ingen religion och ärver ingen. Etapper (stages, #4376): anger faktarutan religionen i etapper med årtal gäller '
+             'varje etapp från sitt år. Samlingsposterna (#4317, beslut 2026-12-22): en tradition får egen post bara där faktarutan '
+             'namnger den; afrikansk och folkreligion samlar resten och säger det i namnet. '
              'Ändring av Cliopatria (#2162): USA-postens del över södra Vietnam 1967–2005 (103,0–110,5 grader öst, 8,0–17,6 nord) '
              'är borttagen, som i rikeslagret (#2151). '
              'Byggt med tools/religioner.py.')

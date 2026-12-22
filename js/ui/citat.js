@@ -4,6 +4,7 @@
 import { formatEventTime, loadSources, region, t } from '../model.js';
 import { LANG, textLang, ui } from '../i18n.js';
 import { dayNumber, quoteForDay } from '../citat-rules.js';
+import { explainEl } from './explain.js';
 
 async function getJSON(path) {
   const res = await fetch(path);
@@ -34,6 +35,11 @@ const stored = () => { try { return localStorage.getItem(SHOW_KEY) === '1'; } ca
 const OPEN_KEY = 'hg-citat-utfallt';
 const openStored = () => { try { return sessionStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } };
 const storeOpen = open => { try { sessionStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* utan lagring: valet gäller tills sidan laddas om */ } };
+
+/** Språket som originalet står på, skrivet på sidans språk ("engelska"), eller '' när webbläsaren inte kan namnet. */
+function languageName(code) {
+  try { return new Intl.DisplayNames([LANG], { type: 'language' }).of(code) ?? ''; } catch { return ''; }
+}
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -227,9 +233,15 @@ export class QuoteCard {
     const fig = el('figure', 'quote-fig');
     const original = el('blockquote', 'quote-original', q.original.text);
     original.lang = q.original.lang;
-    fig.append(original);
     // Översättningen bara när sidans språk inte är originalets (beslut 2026-12-03: originalets språk står inte bland översättningarna)
-    if (q.translation && q.original.lang.split('-')[0] !== LANG) {
+    const translated = !!q.translation && q.original.lang.split('-')[0] !== LANG;
+    // Originalet har en etikett som översättningen (#4360, T-21): "Originalet (engelska):" ovanför texten, när det finns en översättning att skilja det från
+    if (translated) {
+      const language = languageName(q.original.lang);
+      fig.append(el('p', 'quote-label quote-original-label', ui(language ? 'quote.original' : 'quote.originalPlain', { lang: language })));
+    }
+    fig.append(original);
+    if (translated) {
       const tr = el('p', 'quote-translation');
       const text = el('span', null, t(q.translation));
       const lang = textLang(q.translation);
@@ -242,7 +254,6 @@ export class QuoteCard {
     out.push(fig);
     if (q.attributed) out.push(el('p', 'quote-attributed', `${ui('quote.attributed')} ${t(q.attributed.reason)}`));
     if (q.context) out.push(el('p', 'quote-context', t(q.context)));
-    if (q.note) out.push(el('p', 'quote-note', t(q.note)));
     const src = el('p', 'quote-source');
     src.append(el('span', 'quote-label', ui('quote.source')), ' ');
     q.sources.forEach((s, i) => {
@@ -256,7 +267,8 @@ export class QuoteCard {
       src.append(`, ${s.locator}`);
     });
     out.push(src);
-    out.push(el('p', 'quote-rule', ui('quote.rule')));
+    // Källnoten (vilken utgåva, vad som är utelämnat) och regeln om dagens citat ligger bakom en fällbar rad (#4360, T-21): kortet visar citatet, vem och källan
+    out.push(explainEl('quote-explain', [...(q.note ? [el('p', 'quote-note', t(q.note))] : []), el('p', 'quote-rule', ui('quote.rule'))], ui('quote.about')));
     // Osäkert datum (spann eller ~ i edtf): knappen säger "cirka", så att året inte ser exakt ut
     if (this.canGo()) {
       const go = el('button', 'focus-action quote-go', ui(q.event ? 'quote.goEvent' : 'quote.go', { year: formatEventTime({ start: q.year, end: q.year, edtf: /[~/?]/.test(q.edtf ?? '') ? '~' : '' }) }));

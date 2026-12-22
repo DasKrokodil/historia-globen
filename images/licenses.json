@@ -7191,10 +7191,16 @@
       "eventId": "hijra",
       "eventTitle": "Hijra: Muhammed flyttar till Medina",
       "file": "images/events/hijra.webp",
-      "kind": "illustration",
-      "credit": "AI-genererad med ChatGPT, 2026-10-29",
-      "license": "CC BY 4.0",
-      "source": null
+      "kind": "historisk",
+      "credit": "Tubi719 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-hijra",
+        "title": "Quba Mosque – Tubi719 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Quba_Mosque.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
+      }
     },
     {
       "eventId": "historiska-museet-i-chisinau",
@@ -10836,10 +10842,16 @@
       "eventId": "machu-picchu",
       "eventTitle": "Machu Picchu byggs",
       "file": "images/events/machu-picchu.webp",
-      "kind": "illustration",
-      "credit": "AI-genererad med ChatGPT, 2026-10-29",
-      "license": "CC BY 4.0",
-      "source": null
+      "kind": "historisk",
+      "credit": "Pedro Szekely / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-machu-picchu",
+        "title": "Machu Picchu, Peru – Pedro Szekely (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-22"
+      }
     },
     {
       "eventId": "magdalenafloden-1342",
@@ -18414,10 +18426,16 @@
       "eventId": "slaget-vid-nuuanu",
       "eventTitle": "Slaget vid Nuʻuanu",
       "file": "images/events/slaget-vid-nuuanu.webp",
-      "kind": "illustration",
-      "credit": "AI-genererad med ChatGPT, 2026-10-30",
-      "license": "CC BY 4.0",
-      "source": null
+      "kind": "historisk",
+      "credit": "Jiang / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-nuuanu",
+        "title": "Nuuanu Pali (1252) – Jiang (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nuuanu_Pali_(1252).JPG",
+        "license": "Public domain",
+        "checked": "2026-12-22"
+      }
     },
     {
       "eventId": "slaget-vid-ollantaytambo",
@@ -20598,10 +20616,16 @@
       "eventId": "tenochtitlan",
       "eventTitle": "Tenochtitlan",
       "file": "images/events/tenochtitlan.webp",
-      "kind": "illustration",
-      "credit": "AI-genererad med ChatGPT, 2026-10-29",
-      "license": "CC BY 4.0",
-      "source": null
+      "kind": "historisk",
+      "credit": "Juan Carlos Fonseca Mata / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-tenochtitlan",
+        "title": "Ruinas del Templo Mayor - Centro Histórico de Ciudad de México – Juan Carlos Fonseca Mata (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ruinas_del_Templo_Mayor_-_Centro_Hist%C3%B3rico_de_Ciudad_de_M%C3%A9xico.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-22"
+      }
     },
     {
       "eventId": "tenochtitlans-fall",

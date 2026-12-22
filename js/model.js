@@ -49,7 +49,12 @@ for (const c of CATEGORIES) {
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
 // Grafisk symbol när en händelse saknar bild (#237, #3654): händelsens egen ikon, annars kategorins.
-export const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
+// Varje kategori har en egen symbol, och ingen symbol delas av två kategorier (#4362, docs/beslut/2026-12-22-kategorisymboler-4362.md; prov i tests/kategoriforklaring.test.mjs).
+// Symbolen är en andra kodning bredvid färgen och formen (CAT_SHAPE); namnet är fortfarande det som bär betydelsen.
+export const CAT_ICON = {
+  natur: 'leaf', manniskan: 'footprint', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', krig: 'swords',
+  kultur: 'columns', sport: 'trophy', ekonomi: 'scales', halsa: 'heart-pulse', klimat: 'mountain-city', katastrofer: 'flame', rymden: 'rocket',
+};
 
 // Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
 // i kategorins färg. Fem kategorier ersätter pricken med en form, så att alla par som annars blandas ihop vid simulerad

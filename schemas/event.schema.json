@@ -51,6 +51,7 @@
             }
           },
           "significance": { "type": "integer", "enum": [1] },
+          "reach": { "description": "Valfritt (#4315, beslut 2026-12-22): hur långt händelsen når. local = en lokal händelse i ett landskap, som visas i landskapskortet som förut men väger lägre i världsvyerna (till exempel Samtidigt). Saknas fältet gäller händelsen som vanligt. Inte tillsammans med top eller significance; urvalet följer listan docs/granskningar/2026-12-22-lokal-niva.csv (tools/lokal_niva.py). Fler värden (till exempel för delstater och provinser) kan läggas till senare.", "type": "string", "enum": ["local"] },
           "locationPrecision": { "type": "string", "enum": ["region", "country"] },
           "scope": { "description": "Valfritt. place (#1674): händelsen gäller hela platsen punkten ligger i. wide (#1806): ett större område än platsen. global (#3386, beslut 2026-12-11): hela jorden, utan location, place och locationPrecision; visas i rutan Hela jorden och aldrig som markör.", "type": "string", "enum": ["place", "wide", "global"] },
           "tags": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "string", "enum": ["framsteg"] } },

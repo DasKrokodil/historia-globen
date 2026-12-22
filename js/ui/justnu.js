@@ -1,13 +1,11 @@
 // "Just nu"-raden (#3466, del av #3460, etapp 2): ersätter underrubriken under årtalet ("Följer Himlen · visar 83 år före och efter") medan man följer
 // något (Fokus: tema, plats, krig, rike, religion eller resa). Raden visar märken för det som styr kartan just nu och en knapp som återställer allt.
 // Innehållet räknas i js/just-nu-rules.js (rena funktioner, prövade i tests/just-nu-rules.test.mjs); här ritas raden och knapparna kopplas till
-// de kontroller som redan finns. Raden äger inget tillstånd och har ingen egen åtgärd: varje × och Återställ vyn anropar det som kontrollen
-// redan gör (docs/beslut/2026-12-12-just-nu-rad.md).
+// de kontroller som redan finns. Raden äger inget tillstånd och har ingen egen åtgärd: varje × anropar det som kontrollen redan gör
+// (docs/beslut/2026-12-12-just-nu-rad.md). Börja om från början finns bara i Meny sedan #4363 (T-15); knappen i raden är borttagen.
 //   × på det man följer      samma som knappen Tillbaka till hela tiden i fokusraden (#focus-exit)
 //   × på förvalet i Lager    samma som Återställ i Lager: startförvalet (data/vyer.json, defaultView)
 //   × på kategorierna        samma som Visa alla kategorier i Samtidigt (Panel.setFilters)
-//   Återställ vyn            samma som Återställ vyn i Mer: den enda återställningen (js/controllers/restart.js, #3501), som också
-//                            flyttar året (med Tillbaka) och kameran
 // Utan fokus syns underrubriken (#year-segment) som förut och raden är dold. Medan raden syns är underrubriken dold (hidden), men texten sätts
 // som vanligt i js/controllers/render.js, så att allt som läser den fortfarande får samma text.
 import { ui } from '../i18n.js';
@@ -19,7 +17,7 @@ const TEXT = { ui, plural: pluralUi, group: groupDigits };
 
 export function createJustNu(app) {
   const { $, state } = app;
-  const root = $('just-nu'), list = $('just-nu-list'), reset = $('just-nu-reset'), segment = $('year-segment');
+  const root = $('just-nu'), list = $('just-nu-list'), segment = $('year-segment');
   let shownKey = null;
 
   /** Vyn i Lager som stämmer med valen, eller null när Lager saknar vyer. */
@@ -96,20 +94,17 @@ export function createJustNu(app) {
     return li;
   }
 
-  // Återställ vyn är samma funktion som i Mer (#3501): beskedet till skärmläsaren och låset i tur och lektion sköts där
-  reset.addEventListener('click', () => run(() => app.restart?.run(reset)));
-
   /**
-   * Ritar om raden efter varje omritning (render.js). input: { fine, window, placeMapYear }: tidsfönstret (n år eller, för korta krig, dagar åt
-   * vardera hållet) eller året som platsens karta visar händelser till. Raden byggs bara om när texterna ändras, så att tangentbordsfokus
-   * på en knapp inte förloras vid varje bildruta under uppspelning.
+   * Ritar om raden efter varje omritning (render.js). input: { fine, window, at, placeMapYear }: tidsfönstret (n år eller, för korta krig, dagar åt
+   * vardera hållet) runt året eller datumet at, eller året som platsens karta visar händelser till. Raden byggs bara om när märkena ändras, så att
+   * tangentbordsfokus på en knapp inte förloras vid varje bildruta under uppspelning. Året i tidsfönstret ("±360 år runt 1325") byts på plats, utan ombyggnad (#4363, T-15).
    */
-  function update({ fine, window, placeMapYear }) {
+  function update({ fine, window, at, placeMapYear }) {
     const focus = state.focus;
     const model = focus && justNuModel({
       focus: { type: focus.type, name: focus.short },
       view: currentView(),
-      window: placeMapYear != null ? { placeMapYear: formatYear(placeMapYear) } : { fine, n: Math.round(fine ? window * 365.25 : window) },
+      window: placeMapYear != null ? { placeMapYear: formatYear(placeMapYear) } : { fine, n: Math.round(fine ? window * 365.25 : window), at },
       categories: { on: app.panel.filters.size, total: app.panel.allCategories.size },
     }, TEXT);
     root.hidden = !model;
@@ -117,20 +112,17 @@ export function createJustNu(app) {
     // Vad som följs (plats, tema …): i platsens karta på telefon döljs raden för en plats (css/style.css, beslut 2026-12-13, #3563)
     if (focus) root.dataset.focus = focus.type; else delete root.dataset.focus;
     if (!model) { shownKey = null; return; }
-    const key = JSON.stringify(model);
-    if (key === shownKey) return;
-    shownKey = key;
-    list.replaceChildren(...model.chips.map(chipElement));
-    reset.textContent = model.reset.text;
-    reset.title = model.reset.title;
+    // Tidsfönstrets text ändras med året under uppspelning: den byts på plats, och raden byggs om bara när något annat har ändrats
+    const windowChip = model.chips.find(chip => chip.id === 'window');
+    const key = JSON.stringify({ chips: model.chips.map(chip => chip === windowChip ? { ...chip, text: '' } : chip) });
+    if (key !== shownKey) {
+      shownKey = key;
+      list.replaceChildren(...model.chips.map(chipElement));
+      return;
+    }
+    const shown = windowChip && list.querySelector('[data-chip="window"] .just-nu-text');
+    if (shown && shown.textContent !== windowChip.text) shown.textContent = windowChip.text;
   }
-
-  // Bara en Återställ vyn (#3610): medan raden Just nu syns ligger återställningen där, och knappen i Mer döljs (annars finns två lika knappar). Raden
-  // kan döljas av css (liggande telefon, platsens karta), så synligheten mäts när Mer öppnas, inte när raden byggs.
-  const restart = $('btn-restart');
-  const syncRestart = () => { restart.hidden = !root.hidden && root.getClientRects().length > 0; };
-  // Meny (#more-toggle) öppnas på alla skärmar sedan #4261; Börja om ligger sist i den
-  if (restart) $('more-toggle')?.addEventListener('click', syncRestart, true);
 
   return { update };
 }

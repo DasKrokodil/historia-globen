@@ -172,7 +172,7 @@ js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering (knappen Pla
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
 js/ui/global-box.js    rutan "Hela jorden": globala händelser för året eller intervallet, utan markör; en rad öppnar faktarutan (#3386)
-js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier, × och Återställ vyn (#3466)
+js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier och ×, utan egen återställning (#3466, #4363)
 js/just-nu-rules.js   vad märkena i raden Just nu säger (rena funktioner, prövade i tests/just-nu-rules.test.mjs, #3466)
 js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till en stor plats (regionvyn på globen, #1644)
 js/ui/poster.js       A4-affisch som PNG från Platt vy (knappen Affisch)
@@ -185,6 +185,7 @@ js/ui/clusters.js     klustring av händelser som ligger nära varandra
 js/ui/cluster-list.js lista över en klunga som inte kan delas av zoom: ett tryck öppnar händelserna (#3551)
 js/ui/zoomlevels.js   vad som syns på vilken zoomnivå: tre nivåer och tröskelvärden (#358)
 js/ui/focusmenu.js    fokusmenyn: välj ett krig, rike eller en religion att följa
+js/ui/explain.js      raden "Vad är det här?": en fällbar förklaring i en ruta som redan är öppen (#4360)
 js/ui/thememenu.js   knappen Teman: kortlista över temana med namn, antal händelser och tidsspann; ett val startar temafokus (#3465)
 js/ui/routepop.js     klickrutan för vägar och resor
 js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt)
@@ -277,6 +278,7 @@ tools/tackning.py     skriver täckningsrapporten med luckor per period, världs
 tools/befolkning-wdi.json  Världsbankens befolkning per land (CC BY 4.0), underlag för tackning.py --per-invanare; läses inte av appen (#4309)
 tools/tackningsrapport.py  skriver docs/tackningsrapport.md med täckningen per världsdel, århundrade och kategori
 tools/major_balans.py     räknar andelen major och top per världsdel och andelen krig bland dem (#4310); läses inte av appen
+tools/lokal_niva.py      lokal nivå för landskapshändelser (#4315): forslag skriver listan docs/granskningar/2026-12-22-lokal-niva.csv, skriv lägger reach "local" på raderna med lokal = ja; prov i tests/lokal-niva-test.py
 tools/religioner.py   bygger religionslagret (data/religions.json) ur Cliopatria och faktarutornas texter, med arv av religion
 tools/religioner_riken.py  bygger rikenas gränser för religionslagrets klickruta ur Cliopatria
 tools/matning_hopp.mjs mäter hur länge sidan inte svarar vid ett långt hopp i tiden (Playwright, #692)

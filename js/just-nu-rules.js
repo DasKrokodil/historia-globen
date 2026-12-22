@@ -2,7 +2,7 @@
 // innehållet går att pröva i tests/just-nu-rules.test.mjs; js/ui/justnu.js ritar raden och kopplar knapparna.
 //
 // Raden ersätter underrubriken "Följer Himlen · visar 83 år före och efter" i fokusläget. Den visar det som styr kartan just nu som
-// små märken: det man följer, vyn i Lager, tidsfönstret och kategorierna, och en knapp som återställer allt. Märkena som har en
+// små märken: det man följer, vyn i Lager, tidsfönstret och kategorierna. Börja om från början ligger bara i Meny (#4363, T-15), inte i raden. Märkena som har en
 // egen kontroll kan tas bort med ×, och ×:et gör då exakt det som kontrollen redan gör (se `action` nedan). Raden äger inget tillstånd.
 //
 // Ett märke är { id, text, title, srPrefix, remove }:
@@ -30,11 +30,11 @@ export const KIND_KEYS = {
 export const IGNORES_CATEGORIES = { theme: 'theme.filters', place: 'place.filters' };
 
 /**
- * Märkena och återställningsknappen för det man följer.
+ * Märkena för det man följer.
  * input:
  *   focus       { type, name } eller null (utan fokus finns ingen rad)
  *   view        { id, name, isDefault } eller null när vyerna saknas (data/vyer.json)
- *   window      { fine, n } (n år eller dagar åt vardera hållet) eller { placeMapYear } när platsens karta visar händelser till ett år
+ *   window      { fine, n, at } (n år eller dagar åt vardera hållet, runt året eller datumet at) eller { placeMapYear } när platsens karta visar händelser till ett år
  *   categories  { on, total }
  * text: { ui(key, vars), plural(key, n, vars), group(n) } från sidans språk (tests ger egna).
  * Ger null utan fokus.
@@ -64,15 +64,15 @@ export function justNuModel({ focus, view = null, window, categories }, text) {
     title: ignoredKey ? text.ui(ignoredKey) : '',
     remove: all ? null : { action: 'categories', label: text.ui('justnu.removeCategories', { what: categoriesText }) },
   });
-  return { chips, reset: { text: text.ui('restart.button'), title: text.ui('restart.title') } }; // samma knapptext som i Mer (#3501)
+  return { chips };
 }
 
-/** Tidsfönstret i klartext: "Visar 83 år före och efter", med förklaringen som titel och som dold text för skärmläsare. */
+/** Tidsfönstret i klartext: "Visar ±83 år runt 1325" (#4363, T-15), med förklaringen som titel och som dold text för skärmläsare. */
 function windowChip(window, text) {
   if (window.placeMapYear != null) {
     return { id: 'window', text: text.ui('justnu.windowPlaceMap', { year: window.placeMapYear }), title: text.ui('justnu.windowPlaceMapExplain'), srPrefix: '', remove: null };
   }
-  const label = text.plural(window.fine ? 'justnu.windowDays' : 'justnu.windowYears', window.n, { n: text.group(window.n) });
+  const label = text.plural(window.fine ? 'justnu.windowDays' : 'justnu.windowYears', window.n, { n: text.group(window.n), at: window.at ?? '' });
   return { id: 'window', text: label, title: text.ui('justnu.windowExplain'), srPrefix: '', remove: null };
 }
 

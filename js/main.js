@@ -29,6 +29,7 @@ import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
 import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
+import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
@@ -941,6 +942,15 @@ async function start() {
     glossary.open = true;
     glossary.querySelector('summary').focus();
   };
+  // Teckenförklaringen för kategorierna (#4362): rutnätet i Hjälp byggs ur CATEGORIES, och genvägen under Kategorier i Lager öppnar Hjälp på det.
+  // Hjälp öppnas som en dialog och stänger Lager-menyn via stängregistret (js/surfaces.js), som när en ordförklaring öppnas ur ett landskort.
+  renderCategoryLegend($('help-cats'));
+  layers.onCategorySymbols = opener => {
+    help.open(false, opener);
+    $('help-markers').open = true;
+    $('help-cats-h').focus({ preventScroll: true });
+    $('help-cats-h').scrollIntoView({ block: 'start' }); // rubriken överst i kortet, så att hela rutnätet syns
+  };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
   // Om projektet (#3414): samma kort som Inställningar; raderna längst ned öppnar förslagsformuläret och Om källorna
@@ -977,6 +987,8 @@ async function start() {
   $('fb-privacy-open').addEventListener('click', () => { const back = feedback.opener; feedback.close(); privacyCard.open(true, back?.isConnected ? back : $('btn-about')); });
   $('privacy-feedback').addEventListener('click', () => { privacyCard.close(false); feedback.open({ opener: privacyCard.opener ?? $('btn-about') }); });
   $('privacy-settings').addEventListener('click', () => { privacyCard.close(false); settingsCard.open(true); });
+  // Länken Om dina uppgifter under Sparat i webbläsaren (#4360, T-22): Inställningar stängs och Om dina uppgifter öppnas; Stäng där lämnar fokus på Inställningar-knappen
+  $('settings-privacy').addEventListener('click', () => { settingsCard.close(false); privacyCard.open(true, $('btn-settings')); });
   const report = (object, btn) => {
     object.year = Math.round(timeline.year);
     feedback.open({ opener: btn, event: object.type === 'event' ? data.byId[object.id] : null, object });
@@ -1026,7 +1038,7 @@ async function start() {
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('more-toggle'),
   });
-  app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
+  app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Börja om från början i Meny (#3501; knappen i raden Just nu är borttagen, #4363)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   const introLabel = introButton.querySelector('.btn-label'); // ikonen står kvar framför texten (#4262)
