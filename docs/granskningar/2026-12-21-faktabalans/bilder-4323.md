@@ -99,3 +99,17 @@ Läget `--bildbacklogg` hittar också allt som återstår, men det läser alla l
 ## Efter hämtningen (agenten)
 
 `python3 tools/bild_hamta.py --lista data/utkast/bildbatch/4323-lista.txt --lokal-mapp inkommande/issue-4323 --ej-hamtade data/utkast/bildbatch/4323-ej-hamtade.txt`. Därefter bildtexterna på fem språk, källposterna och stegen 7–13 i `docs/bilder-riktiga.md`. Mappen `inkommande/issue-4323/` tas bort i pull requesten. Räkna sedan om andelen med samma `region()`.
+
+## Inläsning (2026-12-22)
+
+Filerna hämtades av arbetsflödet "Hämta allt kvar" till grenen `inkommande/issue-4323` (alla 26 huvudval) och lästes in med `bild_hamta.py --lokal-mapp`. Kön (`data/utkast/hamta-kvar/issue-4323.txt`) har bara adress och filnamn, så tredje kolumnen `passa-in` kom inte med i hämtningen. Det spelar ingen roll: `passa-in` används först när bilden byggs, och `bild_hamta.py` läste den ur `4323-lista.txt`. De fem raderna med `passa-in` (Bunce Island, kastellets karta, SALT, Kebra Nagast och Homo naledi) visas därför hela.
+
+Licens och motiv lästes igen på filsidan (`action=raw`) 2026-12-22. **23 bilder lästes in** (22 nya och Cheopspyramiden, som byter illustrationen mot ett foto). **Tre föll** och står i [bilder-saknas.md](../../bilder-saknas.md):
+
+- `kebra-nagast-skrivs`: målningen ligger i kategorin etiopisk-ortodoxa ikoner, och omgången tar inte med bilder av heligt material.
+- `stora-mosken-i-touba-invigs-1963`: Senegal har ingen panoramafrihet för kommersiellt bruk enligt Commons, och moskén är huvudmotivet.
+- `basilikan-yamoussoukro-1985-1990`: byggnaden är från 1985–1990, och Commons regler för Elfenbenskusten gick inte att läsa (429).
+
+Övrigt: filsidan för `koutammakou-varldsarv` beskriver inga människor, men en person syns på avstånd. Bildtexten nämner det inte, och källposten säger det. För SALT gick Commons regler för Sydafrika inte att läsa (429). Det står i källpostens `note`, och bilden bedöms före release. Stelen från Fakhr ad-Din-moskén används under fotots licens CC BY 4.0, inte föremålets public domain.
+
+**Räkning efter (samma `region()`, utan `draft`):** Afrika har nu 589 händelser, eftersom täckningsomgångarna lagt till fler. Riktig bild: 203 före, 226 efter, alltså 38,4 %. Målet 40 % kräver 236. Det saknas 10, och därför är det här bara en del av #4323.
