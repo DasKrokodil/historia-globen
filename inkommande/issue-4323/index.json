@@ -1,0 +1,292 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Giza Great Pyramid of Khufu (9793898043).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "cheopspyramiden__Giza_Great_Pyramid_of_Khufu_(9793898043).jpg",
+   "bytes": 194897,
+   "sha256": "14a9f5ad7a0ebba6c539619c2bc98f3550c182728fd2d437e4f0d792b98c9a38",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Giza_Great_Pyramid_of_Khufu_%289793898043%29.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Songo Mnara, main building.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "songo-mnara-stenstaden-1300-1600__Songo_Mnara,_main_building.jpg",
+   "bytes": 233269,
+   "sha256": "86f6da44b221afcb2f66bb9e013b299523bccd58025b62ef4b3044419573f37a",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Songo_Mnara%2C_main_building.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Portail de Basilique notre Dame de la Paix de Yamoussoukro.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "basilikan-yamoussoukro-1985-1990__Portail_de_Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro.jpg",
+   "bytes": 134322,
+   "sha256": "55e028398942b17feb1d7b1c1a208e21e5eb4dd0349e8e644efd73112df00f1b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portail_de_Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Touba 034 (45718877585).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "stora-mosken-i-touba-invigs-1963__Touba_034_(45718877585).jpg",
+   "bytes": 147418,
+   "sha256": "73f6f40db54723299d5a529aab5877d518597e4e16d8abf9362b53556ff31359",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Touba_034_%2845718877585%29.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:ETH-BIB-Grabmal von Askia, Gao-Tschadseeflug 1930-31-LBS MH02-08-0549.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "askias-grav-gao-slutet-1400__ETH-BIB-Grabmal_von_Askia,_Gao-Tschadseeflug_1930-31-LBS_MH02-08-0549.jpg",
+   "bytes": 164746,
+   "sha256": "1f329eda214eff1d957fd28b1e166ba7901d40203750e63f5c250194f4c0257b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ETH-BIB-Grabmal_von_Askia%2C_Gao-Tschadseeflug_1930-31-LBS_MH02-08-0549.tif?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Aswan low dam2.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "assuandammen-1902__Aswan_low_dam2.jpg",
+   "bytes": 157858,
+   "sha256": "bef8870317e7327dd8e4b295b33712ae7b7748873e790c6259266c5a3dcaede2",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aswan_low_dam2.JPG?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Rova Antananarivo Madagascar 2015.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "rova-antananarivo-1610-1625__Rova_Antananarivo_Madagascar_2015.jpg",
+   "bytes": 143789,
+   "sha256": "e27690c1f9e87a4e4a44b808c2bea250b12f46d1894d1bdf6b5d5aa6fe842e3c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rova_Antananarivo_Madagascar_2015.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Stele with Arabic inscription Branly 71.1886.89.2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "fakhr-al-din-moskeen-mogadishu-1269__Stele_with_Arabic_inscription_Branly_71.1886.89.2.jpg",
+   "bytes": 189854,
+   "sha256": "87970e368a25e9322f1f70d5e0583dced91e857a1271571ab0e66b9df68c32dd",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Stele_with_Arabic_inscription_Branly_71.1886.89.2.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Bunce Island north-west.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "bunce-island-fortet-byggs-1670__Bunce_Island_north-west.jpg",
+   "bytes": 110326,
+   "sha256": "2a0d9f868e1f9a5e819133945e386da24c31a11b4926fe28ff5e422fa388df33",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bunce_Island_north-west.JPG?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:MapungubweHill.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mapungubwe-riket__MapungubweHill.jpg",
+   "bytes": 153973,
+   "sha256": "7700a0db3b279dc946d5ff63337d69594b90a5270943f5da870dc216a4f924d1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/MapungubweHill.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Capeofgoodhopefort.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "castle-of-good-hope-byggstart__Capeofgoodhopefort.jpg",
+   "bytes": 357387,
+   "sha256": "9233d93ccdfbcbfeb5e922820c87c409a3559337fb28e6548ac9d562dc93e019",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Capeofgoodhopefort.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:FasilGhebbi7.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "fasil-ghebbi-blir-varldsarv-1979__FasilGhebbi7.jpg",
+   "bytes": 317711,
+   "sha256": "6740d01093660743777ce257acb7a40c8d1fdd9474ab029575726adee4307da0",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/FasilGhebbi7.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Schabaka-stein.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "shabakastenen-reses-i-memfis__Schabaka-stein.jpg",
+   "bytes": 180884,
+   "sha256": "2c7a99d464a149b1bae803f970bfc829eda1351b2f29cfec5484f53cf1b24976",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Schabaka-stein.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Southern African Large Telescope.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "salt-teleskopet-forsta-ljus-2005__Southern_African_Large_Telescope.jpg",
+   "bytes": 236888,
+   "sha256": "8affa46c48d5c2be4159049e73b11299b168a61c0678868f5c33eb76140043fe",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Southern_African_Large_Telescope.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Richard Caton Woodville (1856-1927) - The Guards at Tel-el-Kebir, 13 September 1882 - RCIN 407434 - Royal Collection.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slaget-vid-tel-el-kebir-1882__Richard_Caton_Woodville_(1856-1927)_-_The_Guards_at_Tel-el-Kebir,_13_September_1882_-_RCIN.jpg",
+   "bytes": 210800,
+   "sha256": "d94dab5b965b0bb4586627e5638013055fd775970bd59bc4331c7ea3c4b75821",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Richard_Caton_Woodville_%281856-1927%29_-_The_Guards_at_Tel-el-Kebir%2C_13_September_1882_-_RCIN_407434_-_Royal_Collection.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:UP rhino.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "guldnoshorningen-fran-mapungubwe-hittas__UP_rhino.jpg",
+   "bytes": 200402,
+   "sha256": "d67b74140f33dee7c215317b44b2dbfbee2443787b029ab7eb8e273662e78e27",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/UP_rhino.JPG?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Abomey-Königspalast3.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "abomeys-historiska-museum__Abomey-Königspalast3.jpg",
+   "bytes": 165650,
+   "sha256": "91491a9edbba6ffd3d5ea6049a08e54b3287d12d1e757be1d9f6091f55237a90",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Abomey-K%C3%B6nigspalast3.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:ModernEgypt, Khedivial Opera House, BAP 25803.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "khediveoperan-i-kairo__ModernEgypt,_Khedivial_Opera_House,_BAP_25803.jpg",
+   "bytes": 172436,
+   "sha256": "255fb2facf93c708b932656da9b103b599a14f0a7f803dd0fcae5b748eaa7e80",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ModernEgypt%2C_Khedivial_Opera_House%2C_BAP_25803.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Saba ephiop 02.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kebra-nagast-skrivs__Saba_ephiop_02.jpg",
+   "bytes": 237876,
+   "sha256": "a82d370f5dfdbec6347c1e95f625fdb61b14c4d35967963704f5c242050a14d1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saba_ephiop_02.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Gobarau Minaret, Katsina city.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "gobarau-minareten-katsina-1400-talet__Gobarau_Minaret,_Katsina_city.jpg",
+   "bytes": 162440,
+   "sha256": "4b301c3f2c455da603978cfa4583460c9486fc0e028e5f553e9a8ee615fd00ce",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gobarau_Minaret%2C_Katsina_city.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Yeha 2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "yeha-stora-templet__Yeha_2.jpg",
+   "bytes": 211919,
+   "sha256": "3b5cf7ecab62f66bfd4da2db8999e331807984bba2fa2e82c7c3c850e7975285",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeha_2.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Togo Taberma house 02.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "koutammakou-varldsarv__Togo_Taberma_house_02.jpg",
+   "bytes": 232439,
+   "sha256": "ec3dbeb2ec4cdeda54226d0e1f6c534bf46f36bb5d8daa9b08ce07437a485b89",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Togo_Taberma_house_02.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:2018-MeerKAT-1.png",
+   "id": null,
+   "status": "ok",
+   "fil": "meerkat-invigs-2018__2018-MeerKAT-1.png",
+   "bytes": 824638,
+   "sha256": "a4ed51bf34c7798753af905718c7a97007b046c731d11ab60321000754d33bd7",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018-MeerKAT-1.png?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Tropical Cyclone Idai in the Mozambique Channel (NESDIS 2019-03-11).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "cyklonen-idai-2019__Tropical_Cyclone_Idai_in_the_Mozambique_Channel_(NESDIS_2019-03-11).jpg",
+   "bytes": 235515,
+   "sha256": "c6a0abc2830414d89144fb2f9de4eb0c484eb58bd5d1991058da2f43b6bd5f82",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tropical_Cyclone_Idai_in_the_Mozambique_Channel_%28NESDIS_2019-03-11%29.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Homo naledi skeletal specimens.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "homo-naledi__Homo_naledi_skeletal_specimens.jpg",
+   "bytes": 186830,
+   "sha256": "bce3dd9d0bcb904af0f1545fb2c9245e33dfbe59a1e0847e4b5f90fedd78f37a",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_naledi_skeletal_specimens.jpg?width=960",
+   "datum": "2026-12-22"
+  },
+  {
+   "ref": "File:Homo naledi mandible 2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "homo-naledi-grottan__Homo_naledi_mandible_2.jpg",
+   "bytes": 152839,
+   "sha256": "0a683c37bc6f6adaaeee314a9c8c27b514ef73ebed5ef3f5d3625b5a4699836b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_naledi_mandible_2.jpg?width=960",
+   "datum": "2026-12-22"
+  }
+ ],
+ "stoppad": null
+}
