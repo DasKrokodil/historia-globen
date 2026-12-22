@@ -165,16 +165,19 @@ for text, rel in (('Yoruba religion , Islam', 'yoruba'), ('Akan religion', 'akan
                   ('Animism , Islam', 'folkreligion'), ('Tengrism , Buddhism', 'tengrism')):
     check(classify(text)[0] == rel, f'{text!r} gav {classify(text)[0]}, inte {rel}')
 
-# Ingen religion (#4376): statsateism utan religion, eller en majoritet utan religion först; "Secular state" ensamt räknas inte
-for text in ('State atheism (official)', 'Secular state ( de jure ) ; State atheism ( de facto )',
-             '72.9% no religion ; 13% Chondoism ; 12% Shamanism ; 1.5% Buddhism ; 0.5% other'):
+# Ingen religion (#4376): bara statsateism utan religion; en nutida majoritet utan religion räknas inte (den gäller i dag, inte 1900)
+for text in ('State atheism (official)', 'Secular state ( de jure ) ; State atheism ( de facto )'):
     check(classify(text) == (None, True, 'ingen religion'), f'{text!r} gav {classify(text)}')
-for text, want in (('Secular state', (None, False, 'okänd')), ('73% no religion / folk ; 14.3% Buddhism', ('buddhism', True, 'enda')),
+for text, want in (('Secular state', (None, False, 'okänd')),
+                   ('58% no religion ; 28% Christianity 16% Catholicism ; 12% Protestantism ; ; 6% Islam ; 7% other', ('kristendom', False, 'först nämnd')),
                    ('79.6% Christianity ; 18.9% no religion', ('kristendom', True, 'majoritet'))):
     check(classify(text) == want, f'{text!r} gav {classify(text)}, inte {want}')
-nordkorea = rad('72.9% no religion ; 13% Chondoism ; 12% Shamanism')
-check(nordkorea.none_at(1950) and nordkorea.religion_at(1950) == (None, False), 'Nordkorea 1950 har en religion')
-check(not nordkorea.none_at(1850), 'procentsiffror räknas före 1900 (ingen religion)')
+nederlanderna = rad('58% no religion ; 28% Christianity 16% Catholicism ; 12% Protestantism ; ; 6% Islam ; 7% other')
+check(not nederlanderna.none_at(1900) and not nederlanderna.none_at(1950), 'Nederländerna 1900 eller 1950 är "ingen religion"')
+# Nordkorea: en etapp utan religion från 1948 (stages med religion null), inte en regel ur procentsiffran
+nk = religioner.Row({'FromYear': 1948, 'ToYear': 2024, 'Name': 'X'}, None, {'text': '72.9% no religion ; 13% Chondoism ; 12% Shamanism'},
+                    {'name': 'X', 'stages': [{'since': 1948, 'religion': None, 'sure': True, 'sources': ['a']}]})
+check(nk.none_at(1950) and nk.religion_at(1950) == (None, False), f'Nordkorea 1950 gav {nk.religion_at(1950)}')
 
 # Etapper ur faktarutan (stages, #4376): Champa
 champa_stages = [{'since': 401, 'religion': 'hinduism', 'sure': False, 'sources': ['a']},

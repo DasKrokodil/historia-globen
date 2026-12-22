@@ -104,8 +104,9 @@ test('Gyllene horden ritas inte efter 1502 och är muslimsk från ögonblicksbil
 });
 
 test('Nordkorea och Sovjetunionen har ingen religion och ärver ingen (#4376)', () => {
+  assert.deepEqual(register.get("Democratic People's Republic of Korea").stages.map(e => [e.since, e.religion]), [[1948, null]]);
+  for (const name of ['Union of Soviet Socialist Republics', "Mongolian People's Republic"]) assert.equal(register.get(name).rule, 'ingen religion', name);
   for (const name of ["Democratic People's Republic of Korea", 'Union of Soviet Socialist Republics', "Mongolian People's Republic"]) {
-    assert.equal(register.get(name).rule, 'ingen religion', name);
     for (const r of data.religions) {
       for (const s of r.snapshots ?? []) assert.ok(!s.polities.includes(name), `${name} i ${r.id} ${s.start}–${s.end}`);
     }
@@ -149,4 +150,12 @@ test('ett ärvt område har bara de riken som ursprung som låg där (#4376)', (
       assert.ok(hit.length <= 1, `${r.id} ${s.start}: from ${s.inherited.from.join(', ')}`);
     }
   }
+});
+
+test('en nutida majoritet utan religion ger inte "ingen religion": Nederländerna och Tjeckien som förut (#4376)', () => {
+  for (const name of ['Netherlands', '(Netherlands)', 'Czech Republic', 'Estonia', 'Kingdom of Belgium', 'New Zealand', 'Republic of Korea']) {
+    assert.notEqual(register.get(name)?.rule, 'ingen religion', name);
+  }
+  // Amsterdam 1900 och 1950: ett religionsområde, inte tomt
+  for (const y of [1900, 1950]) assert.ok(here(4.9, 52.37, y).length > 0, `Amsterdam ${y} saknar religion`);
 });
