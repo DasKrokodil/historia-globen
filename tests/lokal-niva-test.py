@@ -120,10 +120,8 @@ marked = {e['id'] for f in sorted((ROOT / ln.HANDELSER).glob('*.json'))
           for e in json.load(open(f, encoding='utf-8'))['events'] if 'reach' in e}
 built = {e['id'] for e in json.load(open(ROOT / ln.EVENTS, encoding='utf-8'))['events'] if 'reach' in e}
 check(built == marked, 'data/events.json är inte ombyggd (kör python3 tools/dela_data.py)')
-if marked:
-    check(marked == ja, f'reach ska sitta på exakt raderna med lokal = ja; saknas: {sorted(ja - marked)[:10]}, för mycket: {sorted(marked - ja)[:10]}')
-else:
-    print('lokal nivå: ingen händelse är märkt än (märkningen görs i nästa steg av #4315)')
+check(bool(ja), 'listan har inga rader med lokal = ja')
+check(marked == ja, f'reach ska sitta på exakt raderna med lokal = ja; saknas: {sorted(ja - marked)[:10]}, för mycket: {sorted(marked - ja)[:10]}')
 
 # ---- 6. scripts/validate-site.py stoppar reach utanför landskap och reach med top ----------------------------------------
 DIST = ROOT / 'dist'

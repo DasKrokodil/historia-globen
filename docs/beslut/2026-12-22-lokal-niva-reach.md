@@ -20,3 +20,5 @@ Sverige har fler händelser än Kina och Indien, och Norden fler än Sydasien oc
 ## Genomförande
 
 Tre pull requests: A regler och lista (schema, `docs/datamodell.md`, `scripts/validate-site.py`, `tools/lokal_niva.py`, listan och `tests/lokal-niva-test.py`), B märker datan efter den strukna listan, C ändrar konsumenterna i `js/`. Fältet ändrar inga årtal, platser, texter eller källor. Utan fältet beter sig koden som i dag.
+
+**Granskning 2026-12-22:** historikern har granskat listan och DasKrokodil följer rekommendationen: 81 av 206 händelser är inte lokala. Motiveringarna står i [historikerns granskning](../granskningar/2026-12-22-lokal-niva-historiker.md).
