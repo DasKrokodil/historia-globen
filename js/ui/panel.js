@@ -2,7 +2,7 @@
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
 import { captionLine as captionLineFor } from './bildtext.js';
-import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, isLocal, localDemotion, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
@@ -1090,7 +1090,7 @@ export class Panel {
     // kvar i sidan men är dolda (hidden), så att de inte läses upp och så att listan går att söka igenom som förut.
     const groups = new Map(REGIONS.map(r => [r, []]));
     for (const v of visible) groups.get(v.e._region ??= region(v.e._lat, v.e._lon)).push(v);
-    const rank = (a, b) => (b.e.top - a.e.top) || (b.e.major - a.e.major) || (b.inside - a.inside) || (Math.abs(a.e.start - year) - Math.abs(b.e.start - year)) || t(a.e.title).localeCompare(t(b.e.title), LANG);
+    const rank = (a, b) => (localDemotion(a.e) - localDemotion(b.e)) || (b.e.top - a.e.top) || (b.e.major - a.e.major) || (b.inside - a.inside) || (Math.abs(a.e.start - year) - Math.abs(b.e.start - year)) || t(a.e.title).localeCompare(t(b.e.title), LANG);
     // I intervallet (#755): "delvis inom intervallet" och "osäkert datum" efter tiden och platsen
     const notes = (e, partial) => range ? [partial && ui('range.partial'), uncertainDate(e) && ui('range.uncertain')].filter(Boolean) : [];
     // Det som bara ligger nära året säger hur långt före eller efter det ligger (#995): "om 21 år", "34 år före"
@@ -1115,17 +1115,21 @@ export class Panel {
     const leadOf = vs => vs.reduce((best, v) => (!best || prominent(v, best) < 0 ? v : best), null);
     // Efter ett årshopp väljs fliken där årets mest framträdande händelse finns, inte den som valdes för förra året. Förvalet visas
     // fortfarande som "I bild": globen vänder sig dit (orientToPanelHighlight läser this.lead).
-    if (follow) this.region = leadOf(visible).e._region;
+    // Fliken väljs bara efter de händelser som inte är lokala (#4315); finns inga sådana räknas alla
+    const world = visible.filter(v => !isLocal(v.e)), voters = new Set(world.length ? world : visible);
+    const votes = vs => vs.filter(v => voters.has(v));
+    if (follow) this.region = leadOf([...voters]).e._region;
     // Världsdelen behålls när året ändras, tills den blir tom; då väljs den med flest som pågår. Väljs en händelse i en annan världsdel
     // (på globen) följer fliken med, en gång per val.
     if (!present.some(([name]) => name === this.region)) {
-      this.region = present.length ? present.reduce((best, cur) => cur[1].filter(isInside).length > best[1].filter(isInside).length ? cur : best)[0] : null;
+      this.region = present.length ? present.reduce((best, cur) => votes(cur[1]).filter(isInside).length > votes(best[1]).filter(isInside).length ? cur : best)[0] : null;
       this.regionChosen = false;
     }
     const picked = this.selectedId && present.find(([, vs]) => vs.some(v => v.e.id === this.selectedId));
     if (picked && this.pickedId !== this.selectedId) this.region = picked[0];
     this.pickedId = this.selectedId;
-    this.lead = leadOf(groups.get(this.region) ?? [])?.e ?? null;
+    const shownGroup = groups.get(this.region) ?? [];
+    this.lead = (leadOf(votes(shownGroup)) ?? leadOf(shownGroup))?.e ?? null;
     const focusedTab = this.tabs?.contains(document.activeElement) ? document.activeElement.dataset.tab : null;
     const CAP = 6; // fler än så ligger bakom "Visa N till"
     // Före 10 000 f.Kr. är fönstret tusentals år, och "Strax" kan få en elev att tro att det hände samtidigt: över 1 000 år står talet i rubriken (#2158, beslut 2026-12-03)

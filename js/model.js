@@ -93,6 +93,13 @@ export const OVERVIEW_TAG = 'oversikt';
  */
 export const eventTags = e => [...(Array.isArray(e?.tags) ? e.tags : []), ...(e?.significance === 1 ? [OVERVIEW_TAG] : [])];
 
+// Lokal nivå (#4315, beslut 2026-12-22): landskapshändelser med reach "local" väger lägre i världsvyerna.
+export const isLocal = e => e?.reach === 'local';
+/** Vikt i världsvyerna, lägst först: top 0, major 1, vanlig 2, lokal med major 3, lokal 4. */
+export const worldTier = e => (e.top ? 0 : isLocal(e) ? (e.major ? 3 : 4) : e.major ? 1 : 2);
+/** Sorteringsnyckel som bara flyttar ner lokala händelser: 0 för alla andra, så att deras inbördes ordning är orörd. */
+export const localDemotion = e => (isLocal(e) && !e.top ? worldTier(e) : 0);
+
 export const isVisibleReview = r => settings.showDrafts || r === 'source-checked' || r === 'two-sources';
 /** Personer (#161, #2644, beslut 2026-12-01 punkt 8 och 10): kind "person" syns bara i temat Personer (och när de väljs eller söks fram), inte bland vanliga händelser. */
 export const isPerson = e => e?.kind === 'person';
