@@ -4,9 +4,9 @@
 import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadResaLjud, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, tripScore, addToTop, finaleSet } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, tripScore, addToTop, finaleSet, extraPay } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
-import { playGame } from './resa-games.js';
+import { playGame, yearPicker } from './resa-games.js';
 
 const TOP_KEY = 'hg-resa-top';
 const NOW = new Date().getFullYear();
@@ -84,15 +84,17 @@ export class TimeTravel {
     picture.addEventListener('error', () => card.remove());
     const caption = node('figcaption');
     if (img.kind !== 'historisk') caption.append(node('strong', null, `${ui('resa.illustration')} `));
-    const credit = node('span');
+    const about = node('details', 'resa-about-image');
+    const credit = node('p', 'resa-credit');
     credit.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
-    caption.append(credit);
+    about.append(node('summary', null, ui('detail.imageAbout')), credit);
+    caption.append(about);
     card.append(picture, caption);
     return card;
   }
 
   show(...children) {
-    this.body.replaceChildren(...(this.art?.frame(...this.screen) ?? []), ...children);
+    this.body.replaceChildren(...(this.art?.frame(this.screen[0], { ...this.screen[1], age: this.root.dataset.age }) ?? []), ...children);
     this.screen = ['plain'];
     this.root.scrollTop = 0;
     if (this.art) scrollTo(0, 0); // spelsidan rullar som sida, så bilden överst ska synas
@@ -220,26 +222,8 @@ export class TimeTravel {
   /** Gissa året med reglaget. Ledtråden säger tidsåldern; den är gratis efter en natt på värdshuset. */
   guess() {
     const price = this.rested ? 0 : this.config.cluePrice;
-    const slider = node('input', 'resa-slider');
-    slider.type = 'range';
-    slider.min = 0;
-    slider.max = 1000;
-    slider.value = sliderFromYear(1000, NOW);
-    slider.setAttribute('aria-label', ui('resa.guessLabel'));
-    const value = node('p', 'resa-year');
-    let year = 1000;
-    const draw = () => {
-      value.textContent = formatYear(year);
-      slider.setAttribute('aria-valuetext', formatYear(year));
-    };
-    slider.addEventListener('input', () => { year = yearFromSlider(+slider.value, NOW); draw(); });
-    const steps = node('div', 'resa-steps');
-    for (const step of [-100, -10, 10, 100]) {
-      const b = node('button', null, `${step > 0 ? '+' : '−'}${Math.abs(step)}`);
-      b.type = 'button';
-      b.addEventListener('click', () => { year = Math.min(NOW, year + step); slider.value = sliderFromYear(year, NOW); draw(); });
-      steps.append(b);
-    }
+    const picker = yearPicker();
+    const [value, slider, steps] = picker.parts;
     const hint = node('p', 'resa-count');
     hint.setAttribute('role', 'status');
     const clue = this.button(price ? ui('resa.clue', { n: price }) : ui('resa.freeClue'), null, () => {
@@ -249,8 +233,7 @@ export class TimeTravel {
       this.drawStatus();
     });
     clue.disabled = this.coins < price;
-    const confirm = this.primary(ui('resa.guessConfirm'), () => this.guessDone(year));
-    draw();
+    const confirm = this.primary(ui('resa.guessConfirm'), () => this.guessDone(picker.year));
     this.screen = ['guess'];
     this.show(...[this.place(), this.note ? node('p', 'resa-job', this.note) : null, this.postcard(this.here),
       node('p', 'intro-text', ui('resa.guessTask', { title: t(this.here.title) })), value, slider, steps, confirm, clue, hint].filter(Boolean));
@@ -271,7 +254,7 @@ export class TimeTravel {
     // Anslagstavlan: två olika jobb. Det bättre betalda låses upp av en god gissning.
     const playable = k => {
       const ready = { quote: this.extra.quotes.length, ear: this.extra.clips.length, rumor: this.extra.myths.length };
-      if (k === 'vault' && !this.games.length) return false; // labyrinten är för svår som första jobb
+      if (k === 'vault' && !this.games.length) return false; // smygspelet är för svårt som första jobb
       return k in ready ? ready[k] > 0 : canPlay(this.config, this.stops, this.here, k);
     };
     const first = pickJob(this.config.themes, this.themes, this.games, playable);
@@ -323,7 +306,7 @@ export class TimeTravel {
     this.themes.push(offer.theme);
     this.games.push(offer.game);
     const intro = [...this.heading(), node('p', 'intro-text', ui(`resa.brief.${offer.theme}`)),
-      node('h3', 'resa-label', t(this.here.title)), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null];
+      node('h3', 'resa-label', t(this.here.title)), this.postcard(this.here), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null];
     const q = beforeAfter(this.stops, this.here, this.visited.at(-2));
     this.screen = ['job', { theme: offer.theme }];
     if (!q) return this.show(...intro.filter(Boolean), this.primary(ui('resa.toJob'), () => this.play()));
@@ -338,15 +321,35 @@ export class TimeTravel {
           node('p', 'intro-funfact', `${t(q.other.title)}: ${formatEventTime(q.other)}`), this.primary(ui('resa.toJob'), () => this.play()));
       }));
     }
-    this.show(...intro.filter(Boolean), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options);
+    const hint = node('p', 'resa-count');
+    hint.setAttribute('role', 'status');
+    const price = this.config.cluePrice;
+    const clue = this.button(ui('resa.clue', { n: price }), null, () => {
+      this.coins -= price;
+      clue.disabled = true;
+      // Tidsåldern när den skiljer sig; annars århundradet, så att ledtråden alltid säger något
+      const age = e => this.config.ages.find(a => a.until == null || e.start <= a.until).id;
+      const when = age(q.other) === age(this.here) ? formatYear(q.other.start > 0 ? Math.round(q.other.start / 100) * 100 : 1 - Math.round((1 - q.other.start) / 100) * 100) : ui(AGE_KEY[age(q.other)]);
+      hint.textContent = ui('resa.otherClue', { other: t(q.other.title), when });
+      this.drawStatus();
+    });
+    clue.disabled = this.coins < price;
+    this.show(...intro.filter(Boolean), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options, clue, hint);
     this.root.scrollTop = 0;
   }
 
   play() {
-    const here = this.here;
+    const { kind, el } = this.startGame(this.job.game, result => this.finish(result));
+    this.show(...this.heading(ui(`resa.game.${kind}`)), el);
+    if (kind === 'vault') el.scrollIntoView({ block: 'start' }); // knapparna ska synas
+  }
+
+  /** Startar ett småspel med allt det behöver. onDone anropas bara om man fortfarande är på samma plats. */
+  startGame(name, onDone) {
     const { turn } = this;
-    const game = playGame(this.job.game, {
-      here, stops: this.stops, visited: this.visited, ...this.extra, config: this.config, data: this.data,
+    this.stopGame?.();
+    const game = playGame(name, {
+      here: this.here, stops: this.stops, visited: this.visited, ...this.extra, config: this.config, data: this.data,
       button: (...args) => this.button(...args),
       credit: e => {
         const p = node('p', 'resa-credit');
@@ -354,15 +357,36 @@ export class TimeTravel {
         return p;
       },
       duck: on => this.art?.duck(on),
-      done: result => { if (this.turn === turn) this.finish(result); },
+      fx: id => this.art?.fx(id),
+      done: result => { if (this.turn === turn) onDone(result); },
     });
     this.stopGame = game.stop;
-    this.show(...this.heading(ui(`resa.game.${game.kind}`)), game.el);
-    if (game.kind === 'vault') game.el.scrollIntoView({ block: 'start' }); // knapparna ska synas
+    return game;
+  }
+
+  /** Extrajobbet vid tidsmaskinen när biljetten inte går att betala: mynt men ingen maskindel. */
+  sideJob() {
+    const { el } = this.startGame('extra', ({ points, facit, events }) => {
+      const pay = extraPay(points, this.coins, this.stop.tickets);
+      this.coins += pay;
+      this.hops++;
+      this.drawStatus();
+      this.art?.fx('coin');
+      const list = node('ul', 'resa-facit');
+      for (const line of facit) list.append(node('li', null, line));
+      const sources = node('details', 'resa-sources');
+      const inside = node('div');
+      sources.append(node('summary', null, ui('resa.sources')), inside);
+      this.drawSources(inside, events);
+      this.show(node('p', 'resa-verdict is-right', ui('resa.extraDone', { n: points, goal: 5, pay })),
+        this.primary(ui('resa.backToMachine'), () => this.machine()), list, sources);
+    });
+    this.screen = ['extra'];
+    this.show(this.place(), node('p', 'resa-job', ui('resa.game.extra')), el);
   }
 
   /** Efter småspelet: lönen, en del till tidsmaskinen när det gick bra, facit, bilden och källorna. */
-  finish({ points, facit, events }) {
+  finish({ points, facit, events, correct }) {
     const { theme, bonus: offerBonus } = this.job;
     const certified = hasCertificate(this.config, this.wins, theme);
     const bonus = points ? offerBonus + (certified ? this.config.certificateBonus : 0) : 0;
@@ -373,7 +397,7 @@ export class TimeTravel {
     }
     this.coins += pay;
     this.drawStatus();
-    const verdict = node('p', points ? 'resa-verdict is-right' : 'resa-verdict', points === 3 ? ui('resa.right', { n: pay })
+    const verdict = node('p', points ? 'resa-verdict is-right' : 'resa-verdict', points && (correct || points === 3) ? ui('resa.right', { n: pay })
       : points ? ui('resa.near', { n: pay }) : ui('resa.wrong'));
     const lines = [];
     if (points) lines.push(node('p', 'resa-job', ui('resa.newPart', { n: this.parts, goal: this.config.partsNeeded })));
@@ -384,8 +408,10 @@ export class TimeTravel {
     for (const line of facit) list.append(node('li', null, line));
     const about = node('div', 'resa-about');
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
-    const sources = node('div', 'resa-sources');
-    this.drawSources(sources, [this.here, ...events]);
+    const sources = node('details', 'resa-sources');
+    const inside = node('div');
+    sources.append(node('summary', null, ui('resa.sources')), inside);
+    this.drawSources(inside, [this.here, ...events]);
     const onward = this.back();
     onward.classList.add('is-primary');
     this.art?.fx(points ? 'part' : 'wrong');
@@ -442,18 +468,16 @@ export class TimeTravel {
     else out.push(this.primary(ui('resa.home'), () => this.finale()));
     const list = this.stop.tickets.filter(d => d.cost <= this.coins);
     if (list.length) {
-      out.push(node('p', 'intro-text', ui('resa.next')));
+      out.push(node('p', 'intro-text', ui('resa.next')), node('p', 'resa-count', ui('resa.priceHelp')));
       const box = node('div', 'intro-choices');
       for (const d of list) {
         const e = d.event;
-        const meta = [ui(`region.${regionOf(e)}`), ui('resa.cost', { n: d.cost }), d.together ? ui('resa.together') : null];
+        const meta = [ui(`region.${regionOf(e)}`), d.together ? ui('resa.together') : null];
         box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => this.lodging(d), `−${d.cost}`));
       }
       out.push(box);
-    } else if (this.stop.done) {
-      out.push(this.button(ui('resa.extraJob'), ui('resa.broke'), () => { this.stop.done = false; this.hops++; this.town(); }));
     } else {
-      out.push(node('p', 'intro-text', ui('resa.broke')));
+      out.push(node('p', 'intro-text', ui('resa.broke')), this.primary(ui('resa.extraJob'), () => this.sideJob()));
     }
     out.push(this.back());
     this.screen = ['machine', { parts: this.parts, need: this.config.partsNeeded }];

@@ -46,6 +46,7 @@
   --bio-6: #f0e442;       /* BIOME 6000 (#3803): gräsmark och torr buskmark, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --bio-7: #d55e00;       /* BIOME 6000 (#3803): öken, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --bio-8: #bbbbbb;       /* BIOME 6000 (#3803): tundra, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --lamp: #ffcf6b;          /* Tidsresenären (#472): lampvakternas sken i Ljusarkivet */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -5788,8 +5789,78 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard, html.calm .resa-verd
 .resa .intro-choice:disabled { opacity: .7; cursor: default; }
 .resa-map { display: block; width: 100%; height: auto; margin: 10px 0; background: var(--ocean); border: 2px solid var(--focus-ring); border-radius: 8px; cursor: crosshair; }
 .resa-map path { fill: var(--land); }
-.resa-aim { fill: var(--parchment); stroke: var(--night); stroke-width: 18; }
-.resa-target { fill: var(--danger); stroke: var(--night); stroke-width: 18; }
+.resa-aim { fill: var(--parchment); stroke: var(--night); stroke-width: 4; }
+.resa-target { fill: var(--danger); stroke: var(--night); stroke-width: 4; }
+/* Spåra tidstjuven, Var och när, Tidskontrollen och Extrajobbet */
+.resa .resa-task { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+.resa-cue { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--night); border: 2px solid var(--brass); }
+.resa-cue::before { content: ""; animation: resa-cue 1.3s ease-in-out infinite; }
+.resa-cue.is-steps::before { width: 9px; height: 14px; border-radius: 50%; background: var(--brass); box-shadow: 11px -7px 0 var(--brass); translate: -5px 3px; }
+.resa-cue.is-pin::before { width: 14px; height: 14px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--danger); box-shadow: 0 0 0 2px var(--parchment); }
+.resa-cue.is-glass::before { width: 13px; height: 13px; border: 3px solid var(--brass); border-radius: 50%; box-shadow: 9px 9px 0 -5px var(--brass), 7px 7px 0 -5px var(--brass); translate: -2px -2px; }
+.resa-cue.is-tap::before { width: 14px; height: 14px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 6px color-mix(in srgb, var(--brass) 35%, transparent); }
+.resa-clues { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.resa-clues li { padding: 8px 12px; border: 2px dashed var(--brass-deep); border-radius: 8px; background: var(--qr-light); font: 400 17px/1.4 var(--f-display); overflow-wrap: anywhere; animation: resa-slide .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.resa-worth { margin: 8px 0 0; font: 600 13px/1.3 var(--f-mono); color: var(--focus-ring); }
+.resa .resa-more { width: 100%; margin-top: 6px; }
+.resa .resa-more[hidden] { display: none; }
+.resa-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.resa-card { display: flex; flex-direction: column; min-width: 0; padding: 5px 5px 8px; border: 2px solid var(--focus-ring); border-radius: 6px; background: var(--qr-light); color: var(--night); box-shadow: 0 5px 0 var(--brass-deep); font: 600 12px/1.25 var(--f-body); cursor: pointer; overflow-wrap: anywhere; hyphens: auto; animation: resa-drop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.resa-card:nth-child(2) { animation-delay: .1s; }
+.resa-card:nth-child(3) { animation-delay: .2s; }
+.resa-card:active { translate: 0 3px; box-shadow: 0 2px 0 var(--brass-deep); }
+.resa-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 5px; }
+.resa-clue-picture { margin: 10px 0 0; padding: 6px; background: var(--qr-light); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.resa-clue-picture img { display: block; width: 100%; height: auto; max-height: 26dvh; object-fit: cover; }
+.resa-clue-picture figcaption { padding-top: 5px; font: 400 18px/1.25 var(--f-display); }
+.resa-map.is-pinned .resa-aim { fill: var(--brass); }
+.resa-line { stroke: var(--danger); stroke-width: 34; stroke-linecap: round; stroke-dasharray: 1; fill: none; animation: resa-draw 1.1s ease-out both; }
+.resa-yearbar { position: relative; height: 12px; margin: 18px 9px 8px; border-radius: 6px; background: var(--night); }
+.resa-gap { position: absolute; top: 3px; height: 6px; background: var(--danger); transform-origin: left; animation: resa-grow 1s ease-out .2s both; }
+.resa-mark { position: absolute; top: -4px; width: 16px; height: 16px; margin-left: -10px; border: 2px solid var(--night); border-radius: 50%; }
+.resa-mark.is-guess { background: var(--brass); }
+.resa-mark.is-truth { background: var(--danger); animation: resa-drop .5s ease-out 1s both; }
+.resa-legend { display: grid; gap: 3px; margin: 0; font: 500 13px/1.35 var(--f-mono); }
+.resa-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border: 2px solid var(--night); border-radius: 50%; }
+.resa-legend .is-guess::before { background: var(--brass); }
+.resa-legend .is-truth::before { background: var(--danger); }
+.resa-control { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 3px double var(--brass); border-radius: 12px; background: var(--ocean); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); animation: resa-drop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.resa-control-head { margin: 0; text-align: center; font: 400 20px/1.2 var(--f-display); color: var(--brass); letter-spacing: .08em; }
+.resa-field { position: relative; display: grid; gap: 3px; min-height: 64px; padding: 9px 12px; border: 2px solid var(--brass-deep); border-radius: 8px; background: var(--parchment); color: var(--night); text-align: left; cursor: pointer; }
+.resa-field:disabled { color: var(--night); cursor: default; }
+.resa-field:has(.resa-slam) { padding-top: 24px; }
+.resa-field.is-false { border: 3px solid var(--danger); }
+.resa-field-name { font: 600 11px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--focus-ring); }
+.resa-field-value { font: 400 19px/1.3 var(--f-display); overflow-wrap: anywhere; }
+.resa-slam { position: absolute; right: -4px; top: -10px; rotate: -10deg; padding: 4px 12px; border: 4px double currentColor; border-radius: 8px; background: var(--parchment); font: 700 18px/1.2 var(--f-mono); text-transform: uppercase; animation: resa-slam .45s cubic-bezier(.5, 0, .8, .6) both; }
+.resa-slam.is-wrong { color: var(--focus-ring); border-color: var(--danger); }
+.resa-slam.is-ok { color: var(--night); }
+.resa-control.is-stamped { animation: resa-thud .3s ease-out .4s; }
+.resa-correct { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--brass-deep); background: var(--qr-light); font: 400 15px/1.45 var(--f-body); }
+.resa-reveal .resa-choice { width: 100%; margin-top: 8px; }
+.resa-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
+.resa-progress span { height: 16px; border: 2px solid var(--night); border-radius: 8px; background: var(--qr-light); transition: background .3s; }
+.resa-progress .is-right { background: var(--brass); animation: resa-pop .4s ease-out; }
+.resa-progress .is-wrong { background: repeating-linear-gradient(45deg, var(--danger) 0 4px, var(--night) 4px 8px); }
+.resa-question { margin: 10px 0 0; font: 400 21px/1.3 var(--f-display); animation: resa-slide .35s ease-out both; }
+.resa-quick { margin-top: 10px; }
+.resa .resa-quick .intro-choice { min-height: 56px; align-items: center; animation: resa-slide .35s ease-out both; }
+.resa .resa-quick .intro-choice:disabled { opacity: .55; }
+.resa .resa-quick .intro-choice.is-right { opacity: 1; background: var(--brass); border-width: 3px; }
+.resa .resa-quick .intro-choice.is-right::after { content: "✓"; font: 700 20px/1 var(--f-mono); }
+.resa .resa-quick .intro-choice.is-wrong { opacity: 1; border-color: var(--danger); border-width: 3px; animation: resa-shake .4s; }
+.resa .resa-quick .intro-choice.is-wrong::after { content: "✗"; font: 700 20px/1 var(--f-mono); }
+@keyframes resa-cue { 50% { scale: 1.2; } }
+@keyframes resa-slide { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes resa-drop { from { opacity: 0; transform: translateY(-24px) rotate(-4deg); } }
+@keyframes resa-draw { from { stroke-dashoffset: 1; } }
+@keyframes resa-grow { from { scale: 0 1; } }
+@keyframes resa-slam { from { opacity: 0; scale: 3.5; } }
+@keyframes resa-thud { 30% { translate: 0 5px; } 65% { translate: 0 -3px; } }
+@keyframes resa-pop { 50% { scale: 1.25; } }
+@keyframes resa-shake { 25%, 75% { translate: -6px; } 50% { translate: 6px; } }
+@media (prefers-reduced-motion: reduce) { .resa-cue::before, .resa-clues li, .resa-card, .resa-line, .resa-gap, .resa-mark, .resa-control, .resa-slam, .resa-progress span, .resa-question, .resa .resa-quick .intro-choice { animation: none !important; transition: none !important; } }
+html.calm .resa-cue::before, html.calm .resa-clues li, html.calm .resa-card, html.calm .resa-line, html.calm .resa-gap, html.calm .resa-mark, html.calm .resa-control, html.calm .resa-slam, html.calm .resa-progress span, html.calm .resa-question, html.calm .resa .resa-quick .intro-choice { animation: none; transition: none; }
 .resa-dig { position: relative; margin-top: 10px; aspect-ratio: 4 / 3; }
 .resa-dig img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .resa-soil { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
@@ -5806,16 +5877,62 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard, html.calm .resa-verd
 .resa-credit { margin: 4px 0 0; font: 400 11px/1.35 var(--f-body); overflow-wrap: anywhere; }
 .resa-listen { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 10px; border: 2px solid var(--brass-deep); border-radius: 999px; background: var(--night); color: var(--brass-light); font: 600 16px/1 var(--f-body); cursor: pointer; }
 .resa-listen.is-playing { background: var(--night-3); }
-.resa-legend { margin: 0 0 8px; text-align: center; font: 500 12px/1.4 var(--f-mono); }
 .resa-quote { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--brass-deep); background: var(--qr-light); font: 400 18px/1.45 var(--f-display); overflow-wrap: anywhere; }
-.resa-vault { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 220px; margin: 8px auto; padding: 4px; background: var(--night); border-radius: 8px; }
-.resa-vault span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid transparent; background: var(--night-3); font-size: 22px; }
-.resa-vault .is-wall { background: var(--brass-deep); }
-.resa-vault .is-soon { border: 2px dashed var(--danger); }
-.resa-vault .is-lit { background: var(--danger); }
-.resa-pad { display: grid; grid-template-areas: ". up ." "left wait right" ". down ."; grid-template-columns: repeat(3, 48px); justify-content: center; gap: 4px; }
-.resa-pad button { height: 44px; border: 2px solid var(--focus-ring); border-radius: 8px; background: var(--parchment); color: var(--night); font-size: 20px; cursor: pointer; }
-.resa-up { grid-area: up; } .resa-left { grid-area: left; } .resa-wait { grid-area: wait; } .resa-right { grid-area: right; } .resa-down { grid-area: down; }
+.resa-sneak { display: grid; justify-items: center; gap: 6px; scroll-margin-top: 80px; }
+.resa .resa-vault-goal { margin: 0; text-align: center; font-weight: 600; }
+.resa-vault-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; max-width: 360px; margin: 0; padding: 0; list-style: none; text-align: center; font: 600 12px/1.2 var(--f-body); }
+.resa-vault-legend li { display: grid; justify-items: center; align-content: start; gap: 2px; }
+.resa-vault-key { display: block; width: 36px; height: 36px; border-radius: 8px; background: var(--ocean); }
+.resa-vault-key svg, .resa-vault-piece svg { display: block; width: 100%; height: 100%; }
+.resa-vault-legend .is-next .resa-vault-key { box-sizing: border-box; border: 2px dashed var(--danger); }
+.resa-vault-hearts { display: flex; gap: 6px; margin: 0; }
+.resa-vault-hearts span { width: 24px; height: 24px; }
+.resa-vault-hearts svg { display: block; fill: var(--danger); stroke: var(--focus-ring); stroke-width: 1.5; }
+.resa-vault-hearts .is-empty svg { fill: none; }
+.resa-vault { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 360px; box-sizing: content-box; border: 6px solid var(--brass-deep); outline: 2px solid var(--night); border-radius: 12px; background: var(--night); overflow: hidden; }
+.resa-vault-cell { position: relative; aspect-ratio: 1; min-width: 0; margin: 0; padding: 0; border: 1px solid var(--night); border-radius: 8px; background: var(--ocean); touch-action: manipulation; }
+.resa-vault-cell.is-odd { background: color-mix(in srgb, var(--ocean) 80%, var(--night)); }
+.resa-vault-cell.is-open { cursor: pointer; }
+.resa-vault-cell.is-open::after { content: ""; position: absolute; inset: 39%; border-radius: 50%; background: var(--parchment); box-shadow: 0 0 0 4px color-mix(in srgb, var(--parchment) 30%, transparent); }
+.resa-vault-cell.is-lit { background: radial-gradient(circle, var(--lamp) 25%, color-mix(in srgb, var(--lamp) 55%, var(--ocean)) 100%); }
+.resa-vault-cell.is-next { background: color-mix(in srgb, var(--danger) 45%, var(--ocean)); border: 3px dashed var(--lamp); animation: resa-vault-warn 1.2s ease-in-out infinite; }
+.resa .resa-vault-cell:focus-visible { outline: 3px solid var(--parchment); outline-offset: -5px; }
+.resa-vault-piece { position: absolute; top: 0; left: 0; width: 20%; height: 20%; pointer-events: none; transform: translate(calc(var(--x, 0) * 100%), calc(var(--y, 0) * 100%)); transition: transform .35s ease-in-out; }
+.resa-vault-piece.is-door, .resa-vault-piece.is-ghost { transition: none; }
+.resa-vault-cell.is-next::after { display: none; }
+.resa-vault-piece.is-player { z-index: 2; }
+.resa-vault-piece.is-guard { z-index: 1; filter: drop-shadow(0 0 8px var(--lamp)); }
+.resa-vault-piece.is-left .v-facing { transform: scaleX(-1); transform-origin: 24px 24px; }
+.resa-vault.is-caught { animation: resa-vault-shake .4s ease-in-out 2; border-color: var(--danger); }
+.resa-vault.is-caught .is-player { z-index: 3; filter: drop-shadow(0 0 4px var(--danger)) drop-shadow(0 0 10px var(--danger)); }
+.resa-vault.is-caught .is-player::after { content: "!"; position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border: 2px solid var(--night); border-radius: 50%; background: var(--qr-light); color: var(--night); font: 700 18px/26px var(--f-body); text-align: center; }
+.resa-vault.is-won { border-color: var(--brass-light); }
+.resa-vault.is-won .is-player { animation: resa-vault-win .8s ease-in forwards; }
+.resa-vault-status { min-height: 2.8em; margin: 0; display: grid; place-items: center; text-align: center; font: 600 14px/1.35 var(--f-body); }
+.resa-vault-status[data-tone="bad"] { color: color-mix(in srgb, var(--danger) 45%, var(--night)); }
+.resa-vault-wait { min-width: 180px; min-height: 48px; padding: 0 24px; border: 2px solid var(--brass-deep); border-radius: 999px; background: var(--night); color: var(--brass-light); font: 600 16px/1 var(--f-body); cursor: pointer; touch-action: manipulation; }
+.v-coat { fill: var(--brass); stroke: var(--night); stroke-width: 2; }
+.v-skin { fill: var(--parchment); stroke: var(--night); stroke-width: 2; }
+.v-cap { fill: var(--brass-deep); stroke: var(--night); stroke-width: 2; }
+.v-brim, .v-plank { fill: none; stroke: var(--night); stroke-width: 3; stroke-linecap: round; }
+.v-eye { fill: var(--night); }
+.v-scroll { fill: var(--qr-light); stroke: var(--night); stroke-width: 2; stroke-linejoin: round; }
+.v-seal { fill: var(--danger); }
+.v-metal { fill: var(--brass); stroke: var(--night); stroke-width: 2.5; stroke-linejoin: round; }
+.v-glass { fill: var(--lamp); stroke: var(--night); stroke-width: 2.5; }
+.v-core { fill: var(--qr-light); }
+.v-leg { stroke: var(--brass); stroke-width: 4; stroke-linecap: round; }
+.v-rivet { stroke: var(--night); stroke-width: 3; stroke-linecap: round; }
+.v-arrow { fill: var(--qr-light); stroke: var(--night); stroke-width: 2; stroke-linejoin: round; }
+.v-frame { fill: var(--brass); stroke: var(--night); stroke-width: 2; }
+.v-leaf { fill: var(--brass-deep); stroke: var(--night); stroke-width: 2; }
+.v-knob { fill: var(--brass-light); stroke: var(--night); stroke-width: 1.5; }
+.v-ghost { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-dasharray: 5 4; stroke-linejoin: round; }
+@keyframes resa-vault-warn { 50% { border-color: var(--danger); } }
+@keyframes resa-vault-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes resa-vault-win { to { scale: .3; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .resa-vault, .resa-vault * { animation: none !important; transition: none !important; } }
+html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; transition: none !important; }
 .resa-year { margin: 8px 0 0; text-align: center; font: 500 30px/1.2 var(--f-mono); }
 .resa-slider { width: 100%; min-height: 44px; accent-color: var(--focus-ring); }
 .resa-steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
@@ -5830,7 +5947,6 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard, html.calm .resa-verd
 .resa-verdict { display: table; margin: 8px auto; padding: 4px 14px; border: 3px double var(--focus-ring); border-radius: 8px; font: 600 16px/1.3 var(--f-mono); transform: rotate(-3deg); }
 .resa-verdict.is-right { border-style: solid; background: var(--night); border-color: var(--night); color: var(--brass-light); }
 .resa[data-guessing] .resa-postcard img { max-height: 17dvh; }
-.resa-vault .resa-icon { width: 26px; height: 26px; color: var(--parchment); }
 .resa-body > .intro-choice.is-primary { margin-bottom: 12px; }
 .app:has(> #resa[data-guessing]:not([hidden])) .year-readout { visibility: hidden; }
 /* Varje tidsålder har sin ramfärg och sin kant under mynten */
