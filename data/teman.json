@@ -181,11 +181,11 @@
         "fr": "Personnages"
       },
       "intro": {
-        "sv": "Ett urval av 135 personer ur världshistorien, från Tutankhamon till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
-        "en": "A selection of 135 people from world history, from Tutankhamun to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
-        "de": "Eine Auswahl von 135 Personen der Weltgeschichte, von Tutanchamun bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
-        "es": "Una selección de 135 personas de la historia universal, de Tutankamón a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
-        "fr": "Une sélection de 135 personnages de l’histoire mondiale, de Toutânkhamon à Michael Jackson. Chaque personne est représentée sur la durée de sa vie, de sa naissance à sa mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
+        "sv": "Ett urval av 148 personer ur världshistorien, från Tutankhamon till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
+        "en": "A selection of 148 people from world history, from Tutankhamun to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
+        "de": "Eine Auswahl von 148 Personen der Weltgeschichte, von Tutanchamun bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
+        "es": "Una selección de 148 personas de la historia universal, de Tutankamón a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
+        "fr": "Une sélection de 148 personnages de l’histoire mondiale, de Toutânkhamon à Michael Jackson. Chaque personne est représentée sur la durée de sa vie, de sa naissance à sa mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
       },
       "events": [
         "person-tutankhamon",
@@ -322,7 +322,20 @@
         "person-malintzin",
         "person-kaahumanu",
         "person-salote-tupou-iii",
-        "person-anacaona"
+        "person-anacaona",
+        "person-ban-zhao",
+        "person-suiko",
+        "person-seondeok",
+        "person-arwa-al-sulayhi",
+        "person-li-qingzhao",
+        "person-shajar-al-durr",
+        "person-sor-juana",
+        "person-micaela-bastidas",
+        "person-truganini",
+        "person-taytu-betul",
+        "person-gabriela-mistral",
+        "person-whina-cooper",
+        "person-umm-kulthum"
       ],
       "sources": [],
       "review": "source-checked"
@@ -337,11 +350,11 @@
         "fr": "Histoire des femmes"
       },
       "intro": {
-        "sv": "Ett handplockat urval, inte en heltäckande lista, av kvinnors historia bland globens händelser: drottningar och ledare, författare och konstnärer, forskare, rösträtt och rättigheter, idrott och rymdfärder. Fyrtio avlidna kvinnor ur temat Personer ingår. Urvalet har slagsida mot Europa och 1900-talet, och många kvinnor saknas.",
-        "en": "A hand-picked selection, not a complete list, of women’s history among the events on the globe: queens and leaders, writers and artists, scientists, the vote and rights, sport and spaceflight. Forty deceased women from the theme People are included. The selection leans towards Europe and the 20th century, and many women are missing.",
-        "de": "Eine handverlesene Auswahl (keine vollständige Liste) der Frauengeschichte unter den Ereignissen des Globus: Königinnen und Führungspersönlichkeiten, Schriftstellerinnen und Künstlerinnen, Wissenschaftlerinnen, Wahlrecht und Rechte, Sport und Raumfahrt. Vierzig verstorbene Frauen aus dem Thema Personen sind dabei. Die Auswahl neigt zu Europa und zum 20. Jahrhundert, und viele Frauen fehlen.",
-        "es": "Una selección escogida a mano, no una lista exhaustiva, de la historia de las mujeres entre los acontecimientos del globo: reinas y dirigentes, escritoras y artistas, científicas, el voto y los derechos, el deporte y los vuelos espaciales. Incluye a cuarenta mujeres fallecidas del tema Personas. La selección se inclina hacia Europa y el siglo XX, y faltan muchas mujeres.",
-        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de l’histoire des femmes parmi les événements du globe : reines et dirigeantes, écrivaines et artistes, scientifiques, droit de vote et droits, sport et vols spatiaux. Quarante femmes décédées du thème Personnages y figurent. La sélection penche vers l’Europe et le XXe siècle, et beaucoup de femmes manquent."
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av kvinnors historia bland globens händelser: drottningar och ledare, författare och konstnärer, forskare, rösträtt och rättigheter, idrott och rymdfärder. Femtiotre avlidna kvinnor ur temat Personer ingår. Urvalet har slagsida mot Europa och 1900-talet, och många kvinnor saknas.",
+        "en": "A hand-picked selection, not a complete list, of women’s history among the events on the globe: queens and leaders, writers and artists, scientists, the vote and rights, sport and spaceflight. Fifty-three deceased women from the theme People are included. The selection leans towards Europe and the 20th century, and many women are missing.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) der Frauengeschichte unter den Ereignissen des Globus: Königinnen und Führungspersönlichkeiten, Schriftstellerinnen und Künstlerinnen, Wissenschaftlerinnen, Wahlrecht und Rechte, Sport und Raumfahrt. Dreiundfünfzig verstorbene Frauen aus dem Thema Personen sind dabei. Die Auswahl neigt zu Europa und zum 20. Jahrhundert, und viele Frauen fehlen.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de la historia de las mujeres entre los acontecimientos del globo: reinas y dirigentes, escritoras y artistas, científicas, el voto y los derechos, el deporte y los vuelos espaciales. Incluye a cincuenta y tres mujeres fallecidas del tema Personas. La selección se inclina hacia Europa y el siglo XX, y faltan muchas mujeres.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de l’histoire des femmes parmi les événements du globe : reines et dirigeantes, écrivaines et artistes, scientifiques, droit de vote et droits, sport et vols spatiaux. Cinquante-trois femmes décédées du thème Personnages y figurent. La sélection penche vers l’Europe et le XXe siècle, et beaucoup de femmes manquent."
       },
       "events": [
         "person-elizabeth-ii",
@@ -415,7 +428,20 @@
         "person-malintzin",
         "person-kaahumanu",
         "person-salote-tupou-iii",
-        "person-anacaona"
+        "person-anacaona",
+        "person-ban-zhao",
+        "person-suiko",
+        "person-seondeok",
+        "person-arwa-al-sulayhi",
+        "person-li-qingzhao",
+        "person-shajar-al-durr",
+        "person-sor-juana",
+        "person-micaela-bastidas",
+        "person-truganini",
+        "person-taytu-betul",
+        "person-gabriela-mistral",
+        "person-whina-cooper",
+        "person-umm-kulthum"
       ],
       "sources": [],
       "review": "source-checked"
