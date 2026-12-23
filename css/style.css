@@ -2827,6 +2827,33 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
 @media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
 .app.duk .prova-note { display: none; }
+/* Provläget Tryck var som helst (#4495) */
+.prova-tryck[hidden] { display: none; }
+.prova-tryck { position: fixed; z-index: var(--z-dialog); width: min(300px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.prova-tryck h2 { margin: 0 36px 8px 0; font: 400 var(--fs-3)/1.25 var(--f-display); }
+.prova-tryck ul { margin: 0; padding: 0; list-style: none; }
+.prova-tryck li button { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; text-align: left; font: 600 var(--fs-2)/1.3 var(--f-body); cursor: pointer; }
+.prova-tryck li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-tryck-stang { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+/* Provläget Ditt år (#4496) */
+.prova-dittar { width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-sizing: border-box; padding: 16px; border: 1px solid var(--brass); border-radius: 14px; background: var(--parchment); color: var(--night); }
+.prova-dittar::backdrop { background: rgba(0, 0, 0, .55); }
+.prova-dittar h2 { margin: 0 40px 10px 0; font: 400 var(--fs-4)/1.2 var(--f-display); }
+.prova-dittar h3 { margin: 14px 0 4px; font: 500 var(--fs-3)/1.3 var(--f-mono); }
+.prova-dittar form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prova-dittar label { flex-basis: 100%; font: 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-dittar input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; font: 400 var(--fs-3)/1 var(--f-mono); }
+.prova-dittar form .prova-knapp { min-height: 44px; background: var(--night); border-color: var(--night); color: var(--parchment); }
+.prova-dittar ul { margin: 0; padding: 0; list-style: none; }
+.prova-dittar li { margin-top: 8px; }
+.prova-dittar-region { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); text-transform: uppercase; }
+.prova-dittar li button { display: block; width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; text-align: left; font: 600 var(--fs-2)/1.3 var(--f-body); cursor: pointer; }
+.prova-dittar li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-dittar-tom { display: block; font: italic 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-dittar-stang { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.prova-dittar-dela { min-height: 44px; margin-top: 8px; color: var(--night); }
+.prova-dittar-oppna { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-dittar-oppna { min-height: 44px; } .prova-note { max-width: 260px; } }
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
 #prova-folj { min-height: 32px; font: inherit; }
@@ -4277,7 +4304,7 @@ span.theme-event:hover { background: none; outline: none; }
    Gäller alla höjder (#3407, U-16): förut bara upp till 880 px, och i 1400 × 900 fyllde bilden (294 px) hela rutan så att texten låg gömd under den. */
 @media (min-width: 761px) {
   .detail-card { max-height: max(150px, min(56vh, calc(100dvh - 330px))); scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
-  .detail-fig img { aspect-ratio: auto; height: clamp(110px, 22vh, 220px); }
+  .detail-fig img { aspect-ratio: auto; height: clamp(110px, 21vh, 220px); }
 }
 
 /* Låg yta, alla bredder (200 % zoom och liggande telefon): turkortet tar plats ovanför turraden i stället för att räknas ur ett fast avstånd,
@@ -5243,6 +5270,7 @@ span.theme-event:hover { background: none; outline: none; }
 
 /* Längd och vikt i artjämförelsen (#3725): text i cellen, spann med antal och "uppskattat"; ingen stapel eller kontur */
 .species-size { display: block; font-family: var(--f-mono); font-size: var(--fs-2); }
+.species-shape-interp { margin: 4px 0 0; color: var(--parchment); font-size: var(--fs-2); font-weight: 600; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: var(--fs-2); }
 
 /* Jordens tidsreglage (#3778): syns bara i den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js); människans reglage döljs då */

@@ -292,7 +292,7 @@ export function speciesComparisonHtml(rows, axis, srcById = {}, reference = null
     const m = s.size?.height;
     if (!m) return missing();
     const cm = (m.lo + m.hi) / 2;
-    return `${bodyOutlineSvg(cm, reference?.height?.drawn, s.color)}<p class="species-size-scope">${esc(ui('speciesCompare.shapeCaption', { cm: number(cm) }))}</p>`;
+    return `${bodyOutlineSvg(cm, reference?.height?.drawn, s.color)}<p class="species-shape-interp">${esc(ui('speciesCompare.shapeInterp'))}</p><p class="species-size-scope">${esc(ui('speciesCompare.shapeCaption', { cm: number(cm) }))}</p>`;
   };
   const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
   const sources = s => {
