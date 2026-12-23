@@ -1,0 +1,138 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Museum of Neandertals in Krapina, sculpture of cave cat.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Museum_of_Neandertals_in_Krapina,_sculpture_of_cave_cat.jpg",
+   "bytes": 399257,
+   "sha256": "c203b55d507743b1b7330f4f7517820c31b0d32ac9972f8a0fe4db871a037b64",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_Neandertals_in_Krapina%2C_sculpture_of_cave_cat.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Museum of Neandertals in Krapina, sculpture of cave bear.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Museum_of_Neandertals_in_Krapina,_sculpture_of_cave_bear.jpg",
+   "bytes": 394473,
+   "sha256": "cb1b888f013c6f7fe09b24faf44556d1cec500f2dbc9fc48998acd098a183ee1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_Neandertals_in_Krapina%2C_sculpture_of_cave_bear.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Memoria mundi in the neanderthal.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Memoria_mundi_in_the_neanderthal.jpg",
+   "bytes": 265934,
+   "sha256": "46cdbd4b7549bfebf2110c2d595218e85b6c4d764ce63bfc5f9fc2aac1a7c9e5",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Memoria_mundi_in_the_neanderthal.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Memoria mundi.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Memoria_mundi.jpg",
+   "bytes": 266268,
+   "sha256": "72c57dfb2062394985b1f5306e70082fc1d399a7237a399d6d2efc8bea9a089c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Memoria_mundi.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Mettmann, Eidamshauser Straße, Helmut Büchter (3).jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Mettmann,_Eidamshauser_Straße,_Helmut_Büchter_(3).jpg",
+   "bytes": 516110,
+   "sha256": "b8231389e748fa4914ca622056f668d96984a1c556541ceed434665e909155ac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mettmann%2C_Eidamshauser_Stra%C3%9Fe%2C_Helmut_B%C3%BCchter_%283%29.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Homo sapiens sapiens (Fundort Jebel Irhoud Marokko).jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Homo_sapiens_sapiens_(Fundort_Jebel_Irhoud_Marokko).jpg",
+   "bytes": 403687,
+   "sha256": "9c083c72b31cc7583401d8093d0888199739a1c6cbdb1a662ac16812a24c1d70",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_sapiens_sapiens_%28Fundort_Jebel_Irhoud_Marokko%29.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Modern H. sapiens.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Modern_H._sapiens.jpg",
+   "bytes": 277696,
+   "sha256": "f9ccec787319af246dcbcc5900373781489ae1bd7c064ed90afb747d57983437",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_H._sapiens.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Jebel Irhoud-1 NMNH.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Jebel_Irhoud-1_NMNH.jpg",
+   "bytes": 157504,
+   "sha256": "08f0924dfd8e13ba63dc85e7f05a68def28c69edbcc81d1855c92267f9177cd1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jebel_Irhoud-1_NMNH.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Jebel Irhoud 1. Homo Sapiens.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Jebel_Irhoud_1._Homo_Sapiens.jpg",
+   "bytes": 81758,
+   "sha256": "85a3e32b6076decb52590ce89be17531a29cae2c7d6ee73dadfd8b7afe7e0cfb",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jebel_Irhoud_1._Homo_Sapiens.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Jebel Irhoud 1-Homo Sapiens.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Jebel_Irhoud_1-Homo_Sapiens.jpg",
+   "bytes": 152488,
+   "sha256": "8b96eba1b3334b25c0559f7a5d707e8dce7d2281f1945daf74e9571c3077e440",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jebel_Irhoud_1-Homo_Sapiens.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Jean-Jacques Hublin at Jebel Irhoud.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg",
+   "bytes": 295892,
+   "sha256": "978180021668a2a51389396275decbb3d9e71a8d123545e23f9584053e610bd1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Jacques_Hublin_at_Jebel_Irhoud.jpg?width=960",
+   "datum": "2026-12-23"
+  },
+  {
+   "ref": "File:Homo floresiensis v 2-0.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_v_2-0.jpg",
+   "bytes": 110674,
+   "sha256": "abb58f754c764918d3c3bbbaa0be6889f0995b12e2486f71bdaa6f1f1cc4becc",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_v_2-0.jpg?width=960",
+   "datum": "2026-12-23"
+  }
+ ],
+ "stoppad": null
+}
