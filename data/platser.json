@@ -754175,9 +754175,6 @@
     },
     "neighbourKm": 30,
     "neighbours": []
-   },
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 5 händelser (minst 12)."
    }
   },
   {
@@ -945966,6 +945963,15 @@
      }
     ]
    },
+   "localStops": [
+    "havet-fyller-palksundet",
+    "wootz-stal-kodumanal-ca-500-fkr",
+    "strandtemplet-i-mamallapuram",
+    "brihadisvaratemplet",
+    "tamilska-nya-testamentet-tranquebar-1714",
+    "trigonometriska-kartlaggningen-av-indien-1802",
+    "tsunamin-vid-nagapattinam-2004"
+   ],
    "sources": [
     "natural-earth-admin1",
     "wikidata",
@@ -1080416,6 +1080422,15 @@
      }
     ]
    },
+   "localStops": [
+    "koster-hundgravar",
+    "cahokia",
+    "cahokia-overges-1350",
+    "stora-chicagobranden-1871",
+    "vivekananda-i-chicago-1893",
+    "chicago-pile-1",
+    "obama-valjs-till-president"
+   ],
    "sources": [
     "natural-earth-admin1",
     "wikidata",
@@ -1197338,6 +1197353,15 @@
      }
     ]
    },
+   "localStops": [
+    "torressundsoarna-befolkas",
+    "lokal-keramik-pa-mabuyag",
+    "bananterrasserna-pa-mabuyag",
+    "duyfken-nar-australien",
+    "naturforskning-vid-endeavour-river-1770",
+    "flying-doctor-startar-1928",
+    "hendraviruset-forsta-utbrottet-1994"
+   ],
    "sources": [
     "natural-earth-admin1",
     "wikidata",

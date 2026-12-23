@@ -824,7 +824,8 @@ Etapper får överlappa i tid (till exempel när en flotta delas); varje pågåe
 | `place`, `find`, `dating` | Plats, vad som hittats och vad som faktiskt daterats, på sv, en, de, es och fr. |
 | `note` | Som i händelserna, med `kind`, `title` och `text`. Redovisa skilda dateringar öppet med `disagreement`. |
 | `size` | Valfritt (#3725): `height` och `mass`, vardera `lo`, `hi` (spannets ändar, cm och kg) och `n` (antal individer), `scope` (på fem språk: vad måtten gäller, ofta hela gruppen i studien och inte bara det valda fyndet) och `sources`. Alltid spann och uppskattat, aldrig ett genomsnitt. Saknas fältet visas "ingen uppgift"; inget mått hittas på. Nu: sapiens, neandertalare och *Homo erectus* ur Will m.fl. 2017 (tabell 3 och 4), och *Homo floresiensis* ur Smithsonian Human Origins (106 cm, 30 kg, uppskattning från ett kvinnligt skelett: `lo` = `hi` och `n` = 1, visas som "ett skelett"). |
-| `image` | `null` tills en bild är kontrollerad. Ingen ersättningsbild eller ansiktsrekonstruktion ingår. |
+| `image` | Foto av fossil, avgjutning eller fyndplats: `file`, `width`, `height`, `caption` (fem språk), `credit`, `license` och `source` (id i `sources.json`). `null` tills en bild är kontrollerad. Aldrig en ansiktsrekonstruktion. |
+| `interpretation` | Valfritt (#3728): en tolkning av utseendet, samma fält som `image`. Visas bara bakom "Visa tolkning av utseende", märkt, och kräver att `image` finns. Bildtexten säger vilken skalle den bygger på. Bara enligt [beslutet](beslut/2026-12-15-forstudie-svar-1877.md). |
 | `sources`, `review` | Minst ett id i `sources.json` per post. Granskningen avser det valda fyndet. |
 
 ### Tabellen Arter (#3724)
@@ -855,7 +856,7 @@ Antagna områden och vågor i förhistorien, som lagret Människans spridning (`
 
 ## `data/jordens/`: händelser och släkten i jordens historia (#3773, utkast)
 
-Mappen finns sedan #53 med `handelser.json` (de fem stora massutdöendena; `slakten.json` kommer i #52). Filerna läses inte av appen än och publiceras inte; `scripts/validate-site.py` kontrollerar dem mot schemat, att varje källa finns i `sources.json`, att `span.oldest` inte är yngre än `span.youngest` och att `span.table` är tabellversionen i `data/geologi.json`. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
+Mappen finns sedan #53 med `handelser.json` (de fem stora massutdöendena, #53) och `slakten.json` (36 släkten ur PBDB, byggd av `tools/jordens_slakten.py`, #52). Filerna läses inte av appen än och publiceras inte; `scripts/validate-site.py` kontrollerar dem mot schemat, att varje källa finns i `sources.json`, att `span.oldest` inte är yngre än `span.youngest` och att `span.table` är tabellversionen i `data/geologi.json`. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
 
 ## `rymd-banor.json`: schematiska banor runt jorden (#60, #3742)
 
