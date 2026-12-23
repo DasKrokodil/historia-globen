@@ -928,8 +928,10 @@ export class TourPlayer {
     const bar = document.getElementById('tour-bar');
     // Den fastklistrade raden (Föregående, Nästa, Lämna turen och Fortsätt läsa ovanför) ligger över texten när kortet rullar. Kortets
     // scroll-padding är radens höjd (--tour-bar-h), så att fokus (Tab) och scrollIntoView lägger Läs om händelsen och Källor ovanför raden
-    // i stället för under den (#3522). I låg skärm rullar raden med texten och behövs inte.
-    if (bar) c.style.setProperty('--tour-bar-h', `${this.lowWindow.matches ? 0 : Math.ceil(bar.offsetHeight + (show ? more.offsetHeight : 0))}px`);
+    // i stället för under den (#3522). Rullar raden med texten (låg skärm, duken) behövs det inte. Liggande telefon är låg men har raden
+    // fastklistrad i sidopanelen (#4204), så det är radens egen placering som avgör, inte skärmens höjd (#1861).
+    const pinned = !!bar && getComputedStyle(bar).position === 'sticky';
+    if (bar) c.style.setProperty('--tour-bar-h', `${pinned ? Math.ceil(bar.offsetHeight + (show ? more.offsetHeight : 0)) : 0}px`);
     const below = this.lowWindow.matches && !!this.tour && !c.hidden && !!bar && c.scrollHeight - c.clientHeight - c.scrollTop > 16;
     if (below) {
       const visibleBottom = c.getBoundingClientRect().top + c.clientTop + c.clientHeight;
