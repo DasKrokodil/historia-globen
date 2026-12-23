@@ -1356,6 +1356,11 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
+  // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
+  if (isProva('kallkritik')) {
+    try { (await import('./kallkritik.js')).createKallkritik(app); }
+    catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
+  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
     try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
