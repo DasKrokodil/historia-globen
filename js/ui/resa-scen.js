@@ -1,0 +1,57 @@
+// Spelsidans bilder och guiden Tick (#472): det som visas överst på varje skärm. Bilderna är AI-genererade illustrationer av
+// påhittade platser och figurer (images/resa/, docs/tidsresenaren-bilder.md). Tick säger bara hur spelet går till, aldrig fakta.
+import { ui } from '../i18n.js';
+import { node } from './resa-dom.js';
+
+const img = (name, className, alt = '') => {
+  const el = node('img', className);
+  el.src = `images/resa/${name}.webp`;
+  el.alt = alt;
+  el.decoding = 'async';
+  return el;
+};
+
+/** Maskinen har sex bildsteg (0 trasig, 5 hel); en kort resa har tre delar och hoppar över några steg. */
+export const machineStep = (parts, need) => {
+  const n = Math.min(Math.max(parts, 0), need);
+  return need === 3 ? [0, 2, 3, 5][n] : Math.round((n / need) * 5);
+};
+
+const machine = (parts, need) => img(`maskin-${machineStep(parts, need)}`, 'spel-machine', ui('resa.parts', { n: parts, goal: need }));
+
+function tick(pose, key) {
+  const box = node('div', 'spel-tick');
+  const bubble = node('p', 'spel-bubble');
+  bubble.append(node('strong', null, 'Tick'), node('span', null, ui(key)));
+  box.append(img(`tick-${pose}`, 'spel-guide'), bubble);
+  return box;
+}
+
+const picture = (name, ...over) => {
+  const box = node('div', 'spel-picture');
+  box.append(img(name, 'spel-backdrop'), ...over);
+  return box;
+};
+
+const FRAMES = {
+  intro: () => [picture('titel'), tick('vinkar', 'resa.tick.intro')],
+  guess: () => [tick('funderar', 'resa.tick.guess')],
+  town: ({ parts, need }) => [picture('torg', machine(parts, need)), tick('pekar', 'resa.tick.town')],
+  job: ({ theme }) => [img(`jobb-${theme}`, 'spel-person'), tick('glad', 'resa.tick.job')],
+  result: ({ ok, parts, need }) => ok ? [machine(parts, need), tick('jublar', 'resa.tick.part')] : [tick('forvanad', 'resa.tick.miss')],
+  market: () => [tick('glad', 'resa.tick.market')],
+  machine: ({ parts, need }) => [machine(parts, need), tick('pekar', 'resa.tick.machine')],
+  lodging: () => [tick('funderar', 'resa.tick.lodging')],
+  finale: () => [tick('funderar', 'resa.tick.finale')],
+  home: () => [img('maskin-5', 'spel-machine'), tick('jublar', 'resa.tick.home')],
+  plain: () => [],
+};
+
+export function createScenery(sound) {
+  return {
+    frame: (name = 'plain', info = {}) => FRAMES[name](info),
+    item: id => img(`sak-${id}`, 'spel-item'),
+    fx: id => sound.fx(id),
+    duck: on => sound.duck(on),
+  };
+}

@@ -643,7 +643,7 @@ class Refs(HTMLParser):
 
 
 # Sidor utöver startsidan med egna ingångar: prototypen av affisch A (#2582), som har js/affisch-a.js som ingång
-PAGES = ['index.html', 'affisch-a.html']
+PAGES = ['index.html', 'affisch-a.html', 'spel.html']  # spel.html bara i dev-bygget (#472)
 for page in PAGES:
     if (DIST / page).is_file():
         parser = Refs()
@@ -680,7 +680,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js', 'js/affisch-a.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js']
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
