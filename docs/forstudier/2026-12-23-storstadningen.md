@@ -1,6 +1,6 @@
 # Storstädningen: kritisk genomgång av hela sidan (förslag till plan)
 
-**Datum:** 2026-12-23. **Status:** förslag, väntar på DasKrokodils ja. Inget är byggt.
+**Datum:** 2026-12-23. **Status:** godkänd av DasKrokodil ([beslut](../beslut/2026-12-23-storstadningen.md)), inte startad. Inget är byggt.
 Tar över och breddar #4103 (UX-studie 2) och #4456 (göra sidan mindre tråkig).
 
 ## Varför den fortfarande känns rörig
@@ -118,10 +118,10 @@ Syntesen (högst tre koncept).
 - Agenter är inte människor. Glädje och skönhet bedömer de dåligt. Låt 3 personer i din omgivning prova de två bästa prototyperna.
 - Testet körs i emulerad webbläsare. Prova själv 10 minuter på en riktig iPhone och iPad.
 
-## Beslut som behövs
+## Beslutat 2026-12-23
 
-1. Ja till planen, som ett engångsundantag från beslutet 2026-11-23 om färre granskningar?
-2. Stämmer regel 1 och 2, det vill säga att bara källor, licenser, personuppgifter och grundläggande tillgänglighet är heliga?
+1. Planen gäller, som ett engångsundantag från beslutet 2026-11-23 om färre granskningar.
+2. Regel 1 och 2 gäller: bara källor, licenser, personuppgifter, ingen push till `main` och grundläggande tillgänglighet är heliga.
 
 Vid start: be uttryckligen om ett "workflow", så att alla faser får köras med många agenter. Testare och personor körs på en
 billigare modellnivå, idéer och vägning på den starkaste.
