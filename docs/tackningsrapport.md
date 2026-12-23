@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 3927 av 3928.
+**Händelser med punkt:** 3942 av 3943.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -15,7 +15,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Världsdel | Händelser |
 | --- | ---: |
 | Europa | 1293 |
-| Asien | 1063 |
+| Asien | 1078 |
 | Afrika | 611 |
 | Amerika | 629 |
 | Oceanien | 331 |
@@ -24,20 +24,20 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 
 | Kategori | Händelser |
 | --- | ---: |
-| civilisationer | 781 |
-| ekonomi | 279 |
-| halsa | 145 |
+| civilisationer | 784 |
+| ekonomi | 281 |
+| halsa | 146 |
 | katastrofer | 141 |
 | klimat | 78 |
-| krig | 625 |
-| kultur | 635 |
+| krig | 626 |
+| kultur | 637 |
 | manniskan | 153 |
 | natur | 157 |
-| religion | 274 |
+| religion | 278 |
 | rymden | 110 |
 | sport | 121 |
-| upptackter | 126 |
-| vetenskap | 302 |
+| upptackter | 127 |
+| vetenskap | 303 |
 
 ## Händelser per århundrade och världsdel
 
@@ -248,9 +248,9 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1201–1300 e.Kr. | 39 | 32 | 14 | 7 | 7 | 99 |
 | 1301–1400 e.Kr. | 42 | 31 | 15 | 5 | 7 | 100 |
 | 1401–1500 e.Kr. | 42 | 30 | 15 | 11 | 5 | 103 |
-| 1501–1600 e.Kr. | 68 | 55 | 21 | 39 | 4 | 187 |
-| 1601–1700 e.Kr. | 79 | 59 | 22 | 27 | 9 | 196 |
-| 1701–1800 e.Kr. | 70 | 54 | 15 | 47 | 29 | 215 |
+| 1501–1600 e.Kr. | 68 | 58 | 21 | 39 | 4 | 190 |
+| 1601–1700 e.Kr. | 79 | 62 | 22 | 27 | 9 | 199 |
+| 1701–1800 e.Kr. | 70 | 63 | 15 | 47 | 29 | 224 |
 | 1801–1900 e.Kr. | 178 | 130 | 93 | 104 | 58 | 563 |
 | 1901–2000 e.Kr. | 343 | 222 | 184 | 184 | 94 | 1027 |
 | 2001–2100 e.Kr. | 70 | 51 | 44 | 43 | 20 | 228 |
