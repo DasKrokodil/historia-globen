@@ -54,3 +54,7 @@ html.calm .spel-guide { animation: none; }
 .spel .resa-status { flex-wrap: wrap; }
 .spel .resa-parts { min-width: 0; margin-left: auto; }
 .spel .resa-parts .sr-only { white-space: normal; }
+/* Skolläget */
+.spel .resa-school > summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
+.spel .resa-school > :not(summary) { margin-block: .5rem; }
+.spel .resa-link { box-sizing: border-box; width: 100%; padding: .5rem; font-size: 16px; }

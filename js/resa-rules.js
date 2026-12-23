@@ -313,6 +313,12 @@ export function tripConfig(config, id) {
   return { ...config, partsNeeded: parts, goal: { regions, ages } };
 }
 
+/** Skolläget: reglerna för en epok ur skolans indelning. En resa, inom en enda tidsålder. */
+export function schoolConfig(config, period) {
+  const { parts, regions, periods } = config.school;
+  return { ...config, stops: periods[period], partsNeeded: parts, goal: { regions, ages: 1 } };
+}
+
 // ---------- Spåra tidstjuven, Var och när, Tidskontrollen och Extrajobbet ----------
 
 const STOPWORDS = new Set(['the', 'and', 'for', 'von', 'der', 'die', 'das', 'den', 'des', 'und', 'och', 'det', 'les', 'aux', 'los', 'las', 'del', 'est', 'une', 'una']);

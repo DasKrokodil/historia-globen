@@ -50,7 +50,7 @@ const picture = (name, ...over) => {
 const era = (age, ...over) => picture(age ? `tid-${age}` : 'torg', ...over);
 
 const FRAMES = {
-  intro: () => [picture('titel'), tick('vinkar', 'resa.tick.intro')],
+  intro: ({ school }) => [picture('titel'), tick('vinkar', school ? 'resa.tick.school' : 'resa.tick.intro')],
   guess: () => [img('maskin-0', 'spel-machine spel-landar'), tick('funderar', 'resa.tick.guess')],
   town: ({ parts, need, age }) => [era(age, machine(parts, need)), tick('pekar', 'resa.tick.town')],
   job: ({ theme, age }) => [era(age, img(`jobb-${theme}`, 'spel-person')), tick('glad', 'resa.tick.job')],

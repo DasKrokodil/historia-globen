@@ -1,10 +1,10 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gissa året, gå runt i staden
 // (anslagstavlan, marknaden, tidsmaskinen), sov och hoppa vidare tills tidsmaskinens delar räcker för att resa hem.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Bara topplistan sparas (hg-resa-top).
-import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadResaLjud, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
+import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadPerioder, loadResaLjud, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, tripScore, addToTop, finaleSet, extraPay } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, schoolConfig, tripScore, addToTop, finaleSet, extraPay } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
 import { playGame, yearPicker } from './resa-games.js';
 
@@ -41,6 +41,10 @@ export class TimeTravel {
     this.base ??= await loadResa();
     this.config = this.base;
     this.stops = stopsOf(this.config, this.data.byId, isVisibleReview);
+    this.periods = ((await loadPerioder()).find(d => d.id === 'lgr22')?.periods ?? []).filter(p => this.base.school.periods[p.id]);
+    const wanted = new URLSearchParams(location.search).get('skola');
+    this.school = this.periods.find(p => p.id === wanted) ?? null;
+    if (this.school) this.stops = stopsOf(schoolConfig(this.base, this.school.id), this.data.byId, isVisibleReview);
     this.root.hidden = false;
     this.intro();
   }
@@ -106,15 +110,58 @@ export class TimeTravel {
     delete this.root.dataset.guessing;
     this.status.replaceChildren();
     this.book.replaceChildren();
+    if (this.school) return this.schoolIntro();
     const trips = ['short', 'long'].map(id => this.button(ui(id === 'short' ? 'resa.tripShort' : 'resa.tripLong'),
       ui('resa.tripGoal', this.base.trips[id]), () => this.begin(id)));
     this.screen = ['intro'];
-    this.show(node('p', 'intro-text', ui('resa.intro')), ...trips, ...this.topList());
+    this.show(node('p', 'intro-text', ui('resa.intro')), ...trips, ...this.schoolChoice(), ...this.topList());
+  }
+
+  /** Lärarens val på startskärmen: en epok ur skolans indelning. */
+  schoolChoice() {
+    if (!this.periods.length) return [];
+    const box = node('details', 'resa-school');
+    const list = node('div', 'intro-choices');
+    for (const p of this.periods) list.append(this.button(t(p.name), ui('resa.school.grades', { grades: p.grades }), () => this.setSchool(p)));
+    box.append(node('summary', null, ui('resa.school')), node('p', 'resa-count', ui('resa.school.help')), list);
+    return [box];
+  }
+
+  /** Byter läge och skriver det i adressen, så att länken går att dela till klassen. */
+  setSchool(period) {
+    this.school = period;
+    const url = new URL(location.href);
+    if (period) url.searchParams.set('skola', period.id);
+    else url.searchParams.delete('skola');
+    history.replaceState(null, '', url);
+    this.config = period ? schoolConfig(this.base, period.id) : this.base;
+    this.stops = stopsOf(this.config, this.data.byId, isVisibleReview);
+    this.intro();
+  }
+
+  schoolIntro() {
+    const link = node('input', 'resa-link');
+    link.readOnly = true;
+    link.value = location.href;
+    link.setAttribute('aria-label', ui('resa.school.link'));
+    link.addEventListener('focus', () => link.select());
+    const copy = this.button(ui('resa.school.copy'), null, async () => {
+      try { await navigator.clipboard.writeText(link.value); copy.querySelector('.resa-label').textContent = ui('resa.school.copied'); }
+      catch { link.focus(); } // utan urklipp: länken är markerad och går att kopiera för hand
+    });
+    const teacher = node('details', 'resa-school');
+    const division = node('p', 'resa-count');
+    loadPerioder().then(all => { division.textContent = t(all.find(d => d.id === 'lgr22')?.simplification) ?? ''; });
+    teacher.append(node('summary', null, ui('resa.school.teacher')), node('p', 'resa-count', ui('resa.school.share')), link, copy, division,
+      this.button(ui('resa.school.leave'), null, () => this.setSchool(null)));
+    this.screen = ['intro', { school: true }];
+    this.show(node('p', 'resa-job', t(this.school.name)), node('p', 'intro-text', ui('resa.school.intro')),
+      this.primary(ui('resa.school.start'), () => this.begin('school')), teacher);
   }
 
   begin(trip) {
     this.trip = trip;
-    this.config = tripConfig(this.base, trip);
+    this.config = this.school ? schoolConfig(this.base, this.school.id) : tripConfig(this.base, trip);
     this.coins = this.config.startCoins;
     this.themes = [];
     this.wins = {};
@@ -255,6 +302,7 @@ export class TimeTravel {
     const playable = k => {
       const ready = { quote: this.extra.quotes.length, ear: this.extra.clips.length, rumor: this.extra.myths.length };
       if (k === 'vault' && !this.games.length) return false; // smygspelet är för svårt som första jobb
+      if (this.school && k in ready) return false; // citat, språkklipp och rykten håller sig inte till epoken
       return k in ready ? ready[k] > 0 : canPlay(this.config, this.stops, this.here, k);
     };
     const first = pickJob(this.config.themes, this.themes, this.games, playable);
@@ -526,7 +574,7 @@ export class TimeTravel {
   summary(finale) {
     const stamps = passport(this.config, this.visited);
     const score = tripScore({ parts: this.parts, guessed: this.guessed, finale, coins: this.coins, stamps: stamps.regions.size + stamps.ages.size, hops: this.hops });
-    this.saveTop({ score, trip: this.trip, date: new Date().toISOString().slice(0, 10) });
+    if (!this.school) this.saveTop({ score, trip: this.trip, date: new Date().toISOString().slice(0, 10) });
     this.timeline.year = NOW;
     const log = node('ol', 'resa-facit');
     for (const e of [...new Set(this.visited)].sort((a, b) => a.start - b.start)) log.append(node('li', null, `${formatEventTime(e)}: ${t(e.title)} (${t(e.place)})`));
@@ -534,7 +582,15 @@ export class TimeTravel {
     diploma.append(icon('machine'), node('p', 'resa-place', ui('resa.won', { n: this.coins })), node('p', 'resa-year resa-score', ui('resa.score', { n: score })));
     this.art?.fx('part');
     this.screen = ['home'];
-    this.show(diploma, this.primary(ui('resa.again'), () => this.intro()), ...this.topList(), node('p', 'resa-job', ui('resa.logbook')), log);
+    const after = this.school ? this.discussion() : this.topList();
+    this.show(diploma, this.primary(ui('resa.again'), () => this.intro()), ...after, node('p', 'resa-job', ui('resa.logbook')), log);
+  }
+
+  /** Skolläget: samtalsfrågor efter resan i stället för topplista. Frågorna påstår inga fakta. */
+  discussion() {
+    const list = node('ol', 'resa-facit');
+    for (const n of [1, 2, 3]) list.append(node('li', null, ui(`resa.school.q${n}`)));
+    return [node('p', 'resa-job', ui('resa.school.talk')), list];
   }
 
   readTop() {

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig, VAULT, guardAt, isLit, vaultCaught, vaultStep, summaryClue, secretWords, gives, trackerSet, trackerPoints, whereWhenResult, controlSet, certainlyOther, quickTasks, extraPay, regionOf, ageOf } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig, schoolConfig, VAULT, guardAt, isLit, vaultCaught, vaultStep, summaryClue, secretWords, gives, trackerSet, trackerPoints, whereWhenResult, controlSet, certainlyOther, quickTasks, extraPay, regionOf, ageOf } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -256,4 +256,26 @@ test('Extrajobbet ger alltid råd med den billigaste biljetten, även med noll r
     assert.ok(after > coins && tickets.some(d => d.cost <= after));
   }
   assert.equal(extraPay(5, 0, []), 5);
+});
+
+test('skolläget: varje epoks resmål finns, är kontrollerade, ligger i epoken och räcker för målet', () => {
+  const byId = Object.fromEntries(read('data/events.json').events.map(e => [e.id, e]));
+  const periods = read('data/perioder.json').divisions.find(d => d.id === 'lgr22').periods;
+  for (const [id, stops] of Object.entries(config.school.periods)) {
+    const period = periods.find(p => p.id === id);
+    assert.ok(period, id);
+    assert.equal(new Set(stops).size, stops.length, id);
+    const events = stops.map(x => byId[x]);
+    for (const [i, e] of events.entries()) {
+      assert.ok(e && e.review !== 'draft' && e.location?.type === 'Point' && e.image, stops[i]);
+      assert.ok(e.start >= period.start && e.start <= period.end, `${stops[i]} ligger utanför ${id}`);
+    }
+    assert.ok(new Set(events.map(regionOf)).size > config.school.regions, id);
+  }
+});
+
+test('schoolConfig: epokens resmål och mål inom en tidsålder', () => {
+  const c = schoolConfig(config, 'norden-800-1500');
+  assert.equal(c.goal.ages, 1);
+  assert.deepEqual(c.stops, config.school.periods['norden-800-1500']);
 });
