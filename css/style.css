@@ -6012,3 +6012,11 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .prova-medaljer #detail[data-sheet="half"] .detail-fig { display: block; }
   .prova-medaljer #detail[data-sheet="half"] .detail-fig img { aspect-ratio: auto; height: clamp(90px, 18vh, 160px); }
 }
+/* Medaljer tillsammans med Överraska mig: meningen står kvar i kortet, och årtalen döljs medan man gissar */
+.prova-medaljer-pa #funfact.ff-overraska .ff-text { display: block; }
+.prova-gissar .prova-medalj b { visibility: hidden; }
+@media (max-width: 760px) {
+  .prova-medaljrad { top: 112px; }
+  .app:has(#prova-note) .prova-medaljrad { top: 176px; }
+  .prova-medalj-bild { width: 64px; }
+}

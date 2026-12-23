@@ -1298,7 +1298,7 @@ async function start() {
   await address.start();
   // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
   if (isProva('overraska') || isProva('gissa')) {
-    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa') })).oppnaLank(); }
+    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa'), baraGissa: !isProva('overraska'), iAdressen: new URLSearchParams(location.search).has('prova') })).oppnaLank(); }
     catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
   }
   // Provläget Globen svarar (#4456 paket 3): bara med ?prova=svarar i dev-bygget
