@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Historia-globen: händelser och släkten i jordens historia (#3773, utkast, beslut 2026-12-17)",
-  "description": "Filerna data/jordens/handelser.json (de fem stora massutdöendena, #53) och data/jordens/slakten.json (finns inte än, #52) läses inte av appen än. Tiden är ett spann i miljoner år före nutid (Ma), aldrig år f.Kr. Forntida plats skrivs aldrig för hand: den byggs av tools/forntida_rotation.py per kartsteg.",
+  "description": "Filerna data/jordens/handelser.json (de fem stora massutdöendena, #53) och data/jordens/slakten.json (36 släkten, #52) läses inte av appen än. Tiden är ett spann i miljoner år före nutid (Ma), aldrig år f.Kr. Forntida plats skrivs aldrig för hand: den byggs av tools/forntida_rotation.py per kartsteg.",
   "type": "object",
   "required": ["schema", "kind", "items"],
   "properties": {
