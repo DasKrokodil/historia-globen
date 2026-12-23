@@ -1,0 +1,5 @@
+{
+ "schema": "historia-globen/resa-ljud@1",
+ "note": "Ljudklipp till språkspelet i Tidsresenären (#472). Fylls av tools/ljud_sprak.py; filsida, licens och kontrolldatum finns i data/sources.json.",
+ "klipp": []
+}

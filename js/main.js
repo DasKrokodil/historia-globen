@@ -34,6 +34,7 @@ import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
+import { TimeTravel } from './ui/resa.js';
 import { ContentWarning } from './ui/content-warning.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
@@ -976,6 +977,11 @@ async function start() {
   };
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
+  $('help-symbols').addEventListener('click', () => { // hela symbolförklaringen finns i Lager (#4460)
+    help.close(false); layers.open();
+    const sect = $('layer-symbols'), head = sect.querySelector('summary');
+    sect.open = true; head.focus({ preventScroll: true }); head.scrollIntoView({ block: 'nearest' });
+  });
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
   $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Skicka förslag i Meny, under Dela (#1575, #4261, namnet #4355)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
@@ -1053,20 +1059,6 @@ async function start() {
     anchors: [$('funfact'), $('ff-tab')], app: $('app'), surfaces: app.surfaces, shared: sharedStart,
   });
 
-  // Engångstips vid tidslinjen (#996): visas tills besökaren har rört tidslinjen eller stängt det, sedan aldrig igen
-  const yearTip = $('year-tip');
-  const tipSeen = () => { try { return localStorage.getItem('hg-year-tip') === '1'; } catch { return false; } };
-  const dismissTip = () => {
-    yearTip.hidden = true;
-    try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring: tipset visas igen nästa gång */ }
-  };
-  if (!tipSeen()) {
-    yearTip.hidden = false;
-    $('track').addEventListener('pointerdown', dismissTip, { once: true, capture: true }); // före markeringarnas egen stopPropagation
-    $('track').addEventListener('keydown', dismissTip, { once: true });
-    $('year-tip-close').addEventListener('click', dismissTip);
-  }
-
   // Teckenförklaringen under tidslinjen (#1003): öppen som standard, och valet att fälla ihop den sparas
   const tLegend = $('timeline-legend');
   try { if (localStorage.getItem('hg-teckenforklaring') === 'hopfalld') tLegend.open = false; } catch { /* utan lagring: öppen */ }
@@ -1082,6 +1074,10 @@ async function start() {
     verdict: $('quiz-verdict'), funfact: $('quiz-funfact'), sources: $('quiz-sources'), next: $('quiz-next'),
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
+
+  // Tidsresenären (#472): prototyp i provläget ?prova=resa (#4458), bara på dev, tills den är utvärderad
+  const resa = isProva('resa')
+    ? new TimeTravel($('app'), data, { globe, timeline }) : null;
 
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.
   const refreshDetail = () => { if (panel.selectedId && !$('detail').hidden) panel.showDetail(data.byId[panel.selectedId]); };
@@ -1201,6 +1197,10 @@ async function start() {
   app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
   surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
+  if (resa) {
+    surfaces.watch('resa', resa.root, 'dialog', refocus => resa.close(refocus !== false), { opener: $('more-toggle') });
+    resa.open().catch(err => console.warn(err));
+  }
   // Förslagsformuläret är modalt (#4336, S-02): medan det är öppet blockeras toppraden (se surfaces.onStateChange nedan), och fokus går tillbaka
   // till knappen bara när formuläret stängs av besökaren (refocus), inte när en annan dialog öppnas och tar fokus (S-10)
   surfaces.watch('feedback', $('feedback'), 'dialog', refocus => feedback.close(refocus !== false), { opener: () => feedback.opener, modal: true });

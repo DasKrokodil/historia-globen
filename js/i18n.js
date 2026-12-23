@@ -45,7 +45,7 @@ const known = id => LANGUAGES.some(l => l.id === id);
 function chooseLang() {
   const chosen = storedLang();
   if (chosen && known(chosen)) return chosen;
-  const nav = typeof navigator === 'undefined' ? {} : navigator;
+  const nav = typeof window === 'undefined' ? {} : navigator; // utanför webbläsaren (Node har en egen engelsk navigator) gäller svenska
   for (const tag of nav.languages ?? [nav.language]) {
     const id = String(tag || '').slice(0, 2).toLowerCase();
     if (LANGUAGES.some(l => l.id === id && l.auto)) return id;

@@ -44,6 +44,10 @@ test('sprak.json har svenska som grundspråk och unika språk', () => {
   }
 });
 
+test('färdiga språk väljs efter webbläsarens språk (#4461)', () => {
+  for (const l of meta.languages) assert.equal(l.auto, l.complete, `${l.id}: auto ska följa complete`);
+});
+
 // Översätt samtidigt (beslut 2026-11-06, #669): varje språk ska ha varje nyckel, också ett ofärdigt språk (beta).
 // En ny gränssnittstext läggs alltså i alla språkfiler i samma pull request, och en saknad nyckel stoppar den.
 const ph = s => [...String(s).matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
