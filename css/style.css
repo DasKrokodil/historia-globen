@@ -4993,6 +4993,9 @@ span.theme-event:hover { background: none; outline: none; }
   font: 400 12.5px/1.35 var(--f-body); color: var(--parchment);
 }
 .global-box[hidden], .global-box-body[hidden] { display: none; }
+/* Tidsintervallets rad under årtalet får flera rader för långa intervall: rutan Hela jorden börjar under den, så att Tillbaka till ett år går att trycka på (#755, #4385) */
+.app:has(#range-bar:not([hidden])) .global-box { top: 296px; }
+@media (max-width: 600px) { .app:has(#range-bar:not([hidden])) .global-box { top: 184px; } }
 .global-box.collapsed { width: auto; max-width: min(340px, calc(100% - var(--gut) - var(--gut-r))); }
 .global-box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .global-box-title { display: flex; align-items: center; gap: 6px; margin: 0; font: 400 12px/1.3 var(--f-mono); color: var(--brass); letter-spacing: .04em; text-transform: uppercase; }
@@ -5779,10 +5782,9 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
   .top-actions #btn-lang { min-width: 44px; }
   /* Raden under årtalet ligger under andra radens knappar, också med datum ned till dag (då gäller annars 10 px) och med två rader 44 px-knappar */
   .app.focusing.focusing .masthead .year-readout ~ .just-nu { margin-top: max(46px, calc(var(--tablet-actions-reserve, 0px) - 42px)); }
-  /* Andra raden knappar (#4385): förklaringen bredvid håller sig till vänster om den, och citatraden börjar under den.
-     --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad blir marginalen som förut. */
-  .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); }
-  .app .masthead .quote-strip { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); }
+  /* Andra raden knappar (#4385): århundraderaden håller sig till vänster om den och är minst så hög att allt under (Dagens citat, tidsintervallet,
+     Tillbaka-raden) börjar under knapparna. --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad märks regeln inte. */
+  .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); min-height: calc(var(--tablet-actions-reserve, 0px) - 46px); }
 }
 
 /* Det helt utfällda arket börjar under knapparna (#4261): med två rader knappar överst i telefonbredd är det 46 px mer att hålla undan. */
