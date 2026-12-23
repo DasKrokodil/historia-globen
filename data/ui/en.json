@@ -1929,6 +1929,8 @@
   "quote.originalPlain": "Original:",
   "quote.about": "About the quote",
   "place.jumpTo": "Jump to {time}",
+  "prova.label": "Trial mode: {name}",
+  "prova.off": "Turn off",
   "resa.title": "The Time Traveller",
   "resa.passport": "Passport",
   "resa.ageEarly": "Before 500",

@@ -3096,6 +3096,34 @@ async function run(browser, vp) {
     }
     return { tp, tctx, errs };
   };
+  await check('Provläget ?prova= (#4458): av i standardvyn och i produktionsbygget, märkt och avstängbart i dev', async () => {
+    // Källträdet och det vanliga bygget har PROVLAGE = false (js/prova-bygge.js): precis som produktionen. Dev-bygget stubbas här.
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const lage = () => tp.evaluate(() => ({ note: document.getElementById('prova-note')?.textContent ?? null,
+        rad: document.querySelector('.masthead').childElementCount, lagrat: Object.keys(localStorage).filter(k => k.includes('prova')) }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      const standard = await lage();
+      await ladda(`${BASE}?prova=overraska`);
+      const produktion = await lage();
+      if (standard.note !== null || produktion.note !== null || produktion.rad !== standard.rad) throw new Error(`provläget syns utan byggflaggan: ${JSON.stringify({ standard, produktion })}`);
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await ladda(BASE);
+      const utanParameter = await lage();
+      if (utanParameter.note !== null || utanParameter.rad !== standard.rad) throw new Error(`dev utan parameter skiljer sig från standard: ${JSON.stringify(utanParameter)}`);
+      await ladda(`${BASE}?lang=en&prova=overraska#y=1325`);
+      const pa = await lage();
+      if (!pa.note?.includes('Trial mode: overraska') || pa.lagrat.length) throw new Error(`märkningen saknas eller något sparades: ${JSON.stringify(pa)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-provlage.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      if (!(await tp.evaluate(() => location.search)).includes('prova=overraska')) throw new Error('?prova= försvann ur adressraden');
+      await Promise.all([tp.waitForURL(u => !u.search.includes('prova='), { timeout: T.load }), tp.locator('#prova-note .prova-off').click()]);
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      if ((await lage()).note !== null || !(await tp.evaluate(() => location.search)).includes('lang=en')) throw new Error('Stäng av gav inte standardvyn med språket kvar');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));

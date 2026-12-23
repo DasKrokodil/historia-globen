@@ -78,6 +78,8 @@ js/globe.js           3D-globen (three.js), ekvirektangulär rendering
 js/start-view.js      startbilden: kameran och startzoomen när sidan öppnas utan delad adress, delas med testerna (#1317)
 js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
+js/prova.js             provläget ?prova=<namn> på dev: isProva(), märkningen "Provläge: …" och Stäng av; ignoreras i produktion (#4458)
+js/prova-bygge.js       PROVLAGE = false i källträdet; bygget för dev sätter true i dist/ (scripts/provlage.py)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år
@@ -325,6 +327,7 @@ tests/regionfokus.mjs fristående Playwright-kontroll av fokus från platskort t
 tests/flodesmatning.mjs fristående mätning av flödesmotorn (bilder/s på dator och i mobilprofil, glob och Platt vy, #399); ingen kontroll
 tests/fixtures/flodesprov.json PROVDATA för flödesmotorn (syntetiska värden, läses bara med ?flodesprov=1 som data/prov/flodesprov.json, som bara dev-bygget får, #399, #3868, docs/flodesmotor.md)
 scripts/flodesprov.py     kopierar provdatan till dist/ bara för dev-bygget och kontrollerar att produktion inte får den (#3868)
+scripts/provlage.py       slår på provlägen i dist/ bara för dev-bygget och kontrollerar att produktion inte får dem (#4458)
 .github/workflows/    GitHub Actions: bygger och kontrollerar dist/ vid push till main och PR mot main och production; browser-test.yml öppnar sidan i Chromium; release.yml skapar tagg och GitHub Release; etikettkontroll.yml (logik i .github/scripts/etikettkontroll.cjs) varnar när ett issue har flera ägare (etiketter eller tilldelning) eller både redo och pågår, städar etiketter efter en sammanslagen PR och påminner om ett pågår som legat orört i 7 dagar (#588)
 ```
 

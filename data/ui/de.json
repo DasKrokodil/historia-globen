@@ -1929,6 +1929,8 @@
   "quote.originalPlain": "Original:",
   "quote.about": "Über das Zitat",
   "place.jumpTo": "Zu {time} springen",
+  "prova.label": "Testmodus: {name}",
+  "prova.off": "Ausschalten",
   "resa.title": "Die Zeitreisenden",
   "resa.passport": "Reisepass",
   "resa.ageEarly": "Vor dem Jahr 500",

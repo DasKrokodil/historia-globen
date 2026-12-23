@@ -1929,6 +1929,8 @@
   "quote.originalPlain": "Original:",
   "quote.about": "Sobre la cita",
   "place.jumpTo": "Ir a {time}",
+  "prova.label": "Modo de prueba: {name}",
+  "prova.off": "Desactivar",
   "resa.title": "Viaje en el tiempo",
   "resa.passport": "Pasaporte",
   "resa.ageEarly": "Antes del año 500",
