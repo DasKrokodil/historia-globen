@@ -65,7 +65,7 @@ REGIONS = _tr.REGIONS  # Europa, Asien, Afrika, Amerika, Oceanien
 
 # Samma ordning som CATEGORIES i js/model.js
 CATEGORIES = ['natur', 'manniskan', 'civilisationer', 'religion', 'vetenskap', 'upptackter', 'krig',
-              'kultur', 'sport', 'ekonomi', 'halsa', 'klimat', 'katastrofer', 'rymden']
+              'kultur', 'sport', 'ekonomi', 'halsa', 'klimat', 'katastrofer', 'rymden', 'barn']
 
 # Kategorier som bara gäller en del av tiden. `manniskan` heter "Människans ursprung" (js/model.js) och har därför
 # inget innehåll att fylla efter år 1500 (beslut 2026-11-27, #2349): en tom cell där är inte en lucka. Värdet är sista
