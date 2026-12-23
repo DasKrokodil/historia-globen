@@ -332,8 +332,31 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 - Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
-- **Från telefonen, utan dator:** arbetsflödet `.github/workflows/hamta-kvar.yml` kör samma kommando på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (kryssa i "Bara visa" först om du vill se planen). Det kan bara startas från `main` och pushar bara till `inkommande/<namn>`.
-- Kräver bara Python 3 och git. Skriv sedan till Claude Code: "Grenarna är pushade", så läser en agent in dem enligt beskrivningarna ovan.
+- **Från telefonen, utan dator:** se "Starta en hämtning från GitHub-appen" nedan.
+
+## Starta en hämtning från GitHub-appen (utan dator, #4498)
+
+Arbetsflödet `.github/workflows/hamta-kvar.yml` hämtar på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (grenen ska vara `main`). Kryssa gärna i **torr** först: då visas bara vad som skulle hämtas.
+
+| Fält | Vad du skriver |
+|---|---|
+| `lage` | `allt-kvar` (allt som väntar, förvalt), `artbilder`, `huvudstader`, `bildsok`, `bildkandidater` eller `urls` |
+| `namn` | Omgångens namn, blir grenen `inkommande/<namn>`: små bokstäver, siffror, `-` och `_`. Tomt ger läge och tid. Lämnas tomt för `allt-kvar`. |
+| `urval` | `bildsok`: ett tema, händelse-id med komma emellan, eller `alla` (måste fyllas i). `huvudstader`: `kvar` (förvalt) eller rikenas id. `bildkandidater`: tomt eller en världsdel. Övriga lägen: tomt. |
+| `adresser` | Bara läget `urls`: en adress per fil, med valfritt filnamn efter, åtskilda med mellanslag (appens fält har bara en rad). |
+| `torr` | Visa bara, hämta ingenting. |
+
+Exempel för fältet `adresser`:
+
+```
+https://upload.wikimedia.org/wikipedia/commons/a/ab/Exempel.jpg exempel File:Annan_bild.png
+```
+
+- **Tillåtna adresser** är `https` hos Wikimedia Commons (`commons.wikimedia.org`, `upload.wikimedia.org`), Wikidata (`www.wikidata.org`, `query.wikidata.org`) och Wikipedia. Allt annat avvisas, även en omdirigering dit. Högst 200 per körning. Bara filer (bilder, ljud, SVG, PDF, zip) sparas, inte JSON-svar eller webbsidor. Andra källor lägger du som förut i `data/utkast/hamta-kvar/` eller hämtar hemifrån.
+- **Stora körningar:** `bildsok` med `alla` och `bildkandidater` utan världsdel kan ta längre än körningens gräns (cirka fem och en halv timme), och då sparas ingenting. Välj hellre ett tema eller en världsdel.
+- **Efteråt** står de pushade grenarna och kommandot som läser in dem i körningens sammanfattning. Säg till Claude Code "Grenarna är pushade". Licens och motiv bedöms då av en agent.
+- **Stoppades körningen (429):** det som hann hämtas finns på grenen, och en gren som finns hoppas över. Kör resten under ett nytt namn, eller ta bort grenen först.
+- Flödet kan bara startas för hand från `main`, använder inga hemligheter och pushar aldrig till `main` eller med force.
 
 ## Om något går fel
 
