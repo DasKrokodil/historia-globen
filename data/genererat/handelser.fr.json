@@ -2709,6 +2709,9 @@
 "penn-school-1862":{"place":{"fr":"Île Sainte-Hélène, Caroline du Sud, États-Unis"},"title":{"fr":"La Penn School ouvre pour les Gullahs libérés"}},
 "ismailia-grundas-1863":{"place":{"fr":"Ismaïlia, Égypte"},"title":{"fr":"Ismaïlia est fondée à mi-chemin du canal de Suez"}},
 "baiturrahman-moskeen-1881":{"place":{"fr":"Banda Aceh, Sumatra, Indonésie"},"title":{"fr":"La mosquée de Banda Aceh est reconstruite"}},
+"code-civil-1804":{"place":{"fr":"Paris, France"},"title":{"fr":"La France se dote d’un code civil unique, le Code civil"}},
+"forsta-genevekonventionen-1864":{"place":{"fr":"Genève, Suisse"},"title":{"fr":"La première Convention de Genève protège les blessés de guerre"}},
+"kvinnor-far-rosta-i-wyoming-1869":{"place":{"fr":"Cheyenne, Territoire du Wyoming, États-Unis"},"title":{"fr":"Les femmes obtiennent le droit de vote dans le Territoire du Wyoming"},"note":{"title":{"fr":"Qui pouvait voter ?"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3149,6 +3152,8 @@
 "grand-coulee-dammen-1942":{"place":{"fr":"Grand Coulee, Washington, États-Unis"},"title":{"fr":"Le barrage de Grand Coulee arrête les saumons du Columbia"}},
 "oljan-i-masjed-soleyman-1908":{"place":{"fr":"Masjed Soleiman, Iran"},"title":{"fr":"Le pétrole jaillit en Iran malgré l’ordre d’abandonner"},"note":{"title":{"fr":"Les sources divergent"}}},
 "universitetet-i-dhaka-1921":{"place":{"fr":"Dacca, Bangladesh"},"title":{"fr":"L’université de Dacca ouvre ses portes"}},
+"nationernas-forbund-bildas-1920":{"place":{"fr":"Genève, Suisse (siège à partir de novembre 1920)"},"title":{"fr":"La Société des Nations est fondée pour empêcher de nouvelles guerres"}},
+"kvinnor-far-full-rostratt-i-turkiet-1934":{"place":{"fr":"Ankara, Turquie"},"title":{"fr":"Les femmes obtiennent le plein droit de vote en Turquie"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3509,6 +3514,9 @@
 "mary-jackson-nasa-1958":{"place":{"fr":"Hampton, Virginie, États-Unis"},"title":{"fr":"Mary Jackson devient ingénieure à la NASA"}},
 "panguna-gruvan-oppnar-1972":{"place":{"fr":"Panguna, Bougainville, Papouasie-Nouvelle-Guinée"},"title":{"fr":"La grande mine de cuivre de Panguna ouvre"}},
 "universitetet-i-nsukka-1960":{"place":{"fr":"Nsukka, Nigeria"},"title":{"fr":"Le Nigeria indépendant ouvre sa propre université"}},
+"bandungkonferensen-1955":{"place":{"fr":"Bandung, Indonésie"},"title":{"fr":"Des pays d’Asie et d’Afrique se réunissent à Bandung"}},
+"romfordraget-1957":{"place":{"fr":"Rome, Italie"},"title":{"fr":"Six pays créent la CEE par le traité de Rome"}},
+"asean-bildas-1967":{"place":{"fr":"Bangkok, Thaïlande"},"title":{"fr":"Cinq pays d’Asie du Sud-Est fondent l’ASEAN"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -3926,5 +3934,8 @@
 "grameen-bank-1983":{"place":{"fr":"Dacca, Bangladesh"},"title":{"fr":"La Grameen Bank prête de l’argent aux plus pauvres"}},
 "petronastornen-varldens-hogsta-1998":{"place":{"fr":"Kuala Lumpur, Malaisie"},"title":{"fr":"Les tours Petronas deviennent les plus hautes du monde"}},
 "mount-st-helens-1980":{"place":{"fr":"Mont Saint Helens, Washington, États-Unis"},"title":{"fr":"Éruption du mont Saint Helens"}},
-"fjaderdinosaurien-i-liaoning-1996":{"place":{"fr":"Beipiao, Liaoning, Chine"},"title":{"fr":"Un paysan découvre un dinosaure à plumes"}}
+"fjaderdinosaurien-i-liaoning-1996":{"place":{"fr":"Beipiao, Liaoning, Chine"},"title":{"fr":"Un paysan découvre un dinosaure à plumes"}},
+"rwandatribunalen-inrattas-1994":{"place":{"fr":"Arusha, Tanzanie (siège à partir de 1995)"},"title":{"fr":"L’ONU crée un tribunal pour juger le génocide au Rwanda"}},
+"sydafrikas-grundlag-1996":{"place":{"fr":"Le Cap, Afrique du Sud"},"title":{"fr":"L’Afrique du Sud se dote d’une nouvelle constitution après l’apartheid"},"note":{"title":{"fr":"À propos du lieu"}}},
+"romstadgan-antas-1998":{"place":{"fr":"Rome, Italie"},"title":{"fr":"Le Statut de Rome crée la Cour pénale internationale"},"note":{"title":{"fr":"À propos du crime d’agression"}}}
 }}

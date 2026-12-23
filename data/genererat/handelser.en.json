@@ -2709,6 +2709,9 @@
 "penn-school-1862":{"place":{"en":"Saint Helena Island, South Carolina, USA"},"title":{"en":"Penn School opens for freed Gullah people"}},
 "ismailia-grundas-1863":{"place":{"en":"Ismailia, Egypt"},"title":{"en":"The city of Ismailia is founded halfway along the Suez Canal"}},
 "baiturrahman-moskeen-1881":{"place":{"en":"Banda Aceh, Sumatra, Indonesia"},"title":{"en":"The mosque of Banda Aceh is rebuilt"}},
+"code-civil-1804":{"place":{"en":"Paris, France"},"title":{"en":"France gets a single civil code, the Code civil"}},
+"forsta-genevekonventionen-1864":{"place":{"en":"Geneva, Switzerland"},"title":{"en":"The first Geneva Convention protects the wounded in war"}},
+"kvinnor-far-rosta-i-wyoming-1869":{"place":{"en":"Cheyenne, Wyoming Territory, USA"},"title":{"en":"Women get the vote in Wyoming Territory"},"note":{"title":{"en":"Who could vote?"}}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -3149,6 +3152,8 @@
 "grand-coulee-dammen-1942":{"place":{"en":"Grand Coulee, Washington, USA"},"title":{"en":"The Grand Coulee Dam stops the salmon of the Columbia River"}},
 "oljan-i-masjed-soleyman-1908":{"place":{"en":"Masjed Soleyman, Iran"},"title":{"en":"Oil gushes in Iran despite orders to give up"},"note":{"title":{"en":"The sources differ"}}},
 "universitetet-i-dhaka-1921":{"place":{"en":"Dhaka, Bangladesh"},"title":{"en":"The University of Dhaka opens"}},
+"nationernas-forbund-bildas-1920":{"place":{"en":"Geneva, Switzerland (seat from November 1920)"},"title":{"en":"The League of Nations is founded to prevent new wars"}},
+"kvinnor-far-full-rostratt-i-turkiet-1934":{"place":{"en":"Ankara, Turkey"},"title":{"en":"Women get full voting rights in Turkey"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3509,6 +3514,9 @@
 "mary-jackson-nasa-1958":{"place":{"en":"Hampton, Virginia, USA"},"title":{"en":"Mary Jackson becomes an engineer at NASA"}},
 "panguna-gruvan-oppnar-1972":{"place":{"en":"Panguna, Bougainville, Papua New Guinea"},"title":{"en":"The great copper mine at Panguna opens"}},
 "universitetet-i-nsukka-1960":{"place":{"en":"Nsukka, Nigeria"},"title":{"en":"Independent Nigeria opens a university of its own"}},
+"bandungkonferensen-1955":{"place":{"en":"Bandung, Indonesia"},"title":{"en":"Asian and African countries meet in Bandung"}},
+"romfordraget-1957":{"place":{"en":"Rome, Italy"},"title":{"en":"Six countries create the EEC with the Treaty of Rome"}},
+"asean-bildas-1967":{"place":{"en":"Bangkok, Thailand"},"title":{"en":"Five countries in Southeast Asia found ASEAN"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -3926,5 +3934,8 @@
 "grameen-bank-1983":{"place":{"en":"Dhaka, Bangladesh"},"title":{"en":"Grameen Bank lends money to the poorest"}},
 "petronastornen-varldens-hogsta-1998":{"place":{"en":"Kuala Lumpur, Malaysia"},"title":{"en":"The Petronas Towers become the world’s tallest buildings"}},
 "mount-st-helens-1980":{"place":{"en":"Mount St. Helens, Washington, USA"},"title":{"en":"Mount St. Helens erupts"}},
-"fjaderdinosaurien-i-liaoning-1996":{"place":{"en":"Beipiao, Liaoning, China"},"title":{"en":"A farmer finds a dinosaur with feathers"}}
+"fjaderdinosaurien-i-liaoning-1996":{"place":{"en":"Beipiao, Liaoning, China"},"title":{"en":"A farmer finds a dinosaur with feathers"}},
+"rwandatribunalen-inrattas-1994":{"place":{"en":"Arusha, Tanzania (seat from 1995)"},"title":{"en":"The UN sets up a tribunal for the genocide in Rwanda"}},
+"sydafrikas-grundlag-1996":{"place":{"en":"Cape Town, South Africa"},"title":{"en":"South Africa gets a new constitution after apartheid"},"note":{"title":{"en":"About the place"}}},
+"romstadgan-antas-1998":{"place":{"en":"Rome, Italy"},"title":{"en":"The Rome Statute creates the International Criminal Court"},"note":{"title":{"en":"About the crime of aggression"}}}
 }}
