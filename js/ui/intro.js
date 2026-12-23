@@ -20,8 +20,8 @@ const focusable = root => [...root.querySelectorAll('button:not([disabled]), [hr
   .filter(el => !el.hidden && el.offsetParent !== null);
 
 export class Intro {
-  constructor({ root, close, progress, title, content, back, next }, data, { events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus }) {
-    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, data, events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus });
+  constructor({ root, close, progress, title, content, back, next }, data, { events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus, onSurprise, story }) {
+    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, data, events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus, onSurprise, story });
     this.step = 0;
     this.opener = null;
     this.byId = Object.fromEntries(events.map(event => [event.id, event]));
@@ -107,10 +107,13 @@ export class Intro {
     if (step.kind === 'choices') {
       const choices = document.createElement('div');
       choices.className = 'intro-choices';
-      for (const [id, callback] of [['explore', this.onExplore], ['follow', this.onFollow], ['task', this.onTask]]) {
+      // Välj en väg (#4463, bara med ?prova=overraska): Överraska mig och en riktig berättelse i stället för sökrutan
+      const vagar = [['explore', this.onExplore], ['follow', this.onFollow], ['task', this.onTask]];
+      if (this.onSurprise) vagar.splice(1, 1, ['surprise', this.onSurprise], ...(this.story ? [['story', this.story.start]] : [['follow', this.onFollow]]));
+      for (const [id, callback] of vagar) {
         const button = document.createElement('button');
         button.type = 'button'; button.className = id === 'explore' ? 'intro-choice primary' : 'intro-choice';
-        button.textContent = t(labels[id]);
+        button.textContent = t(labels[id]).replace('{title}', id === 'story' ? t(this.story.title) : '');
         button.addEventListener('click', () => { this.close(false); callback?.(); });
         choices.append(button);
       }

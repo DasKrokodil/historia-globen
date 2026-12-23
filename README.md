@@ -214,6 +214,7 @@ img/delningsbild.png  delningsbilden, 1200×630 (og:image och twitter:image i in
 img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png  manifestets ikoner (den maskbara har rosen skalad till 62 % på fylld bakgrund) och img/apple-touch-icon.png (180×180, heltäckande bakgrund utan rundade hörn); alla görs ur favicon.svg med `node tools/ikoner.mjs` (#4359)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
+images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600, hela bilden inpassad (Wikimedia Commons, märkta rekonstruktioner där det inte är ett fynd; #3776); läses inte av appen än
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan (LROC WAC, 2048 × 1024, #1527) och Mars-kartan (Viking MDIM 2.1, färgsatt, 2048 × 1024, #3738) i rymdvyn
@@ -243,6 +244,7 @@ data/perioder.json         epoker i fyra indelningar: Lgr22 (fem perioder), Nord
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
 data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53, format: beslut 2026-12-17)
+data/jordens/slakten.json  36 släkten ur PBDB: spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
 data/intro.json       introduktionens startår, texter och referenser till befintliga händelser/fun facts (#363, #516)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
@@ -275,6 +277,7 @@ tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild
 tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/filmlankar.py   kontroll för hand av filmtipsens länkar (fältet watch): hittar filmer som tagits bort eller flyttats och gamla kontrolldatum (#2620)
 tools/jordens_urval.py  tar ut urvalet av släkten ur PBDB-hämtningen för version 8 till data/utkast/jordens-historia/urval-arter.json (#3206)
+tools/jordens_slakten.py  bygger data/jordens/slakten.json ur urvalet: öppnar PBDB och Wikidata på nytt per släkte, `source-checked` bara när PBDB:s ålder stämmer, öppen `note` när Wikidata skiljer mer än 10 Ma (#52)
 tools/jordens_arter_underlag.py  samlar per släkte (36 st) PBDB-åldrar, Wikidata-tid och namn, Wikipedias två siffror i fossil range och bildfilerna ur grenen inkommande/jordens-historia-2 till data/utkast/jordens-historia/arter-underlag.json, med flagga där källorna skiljer sig mer än 10 miljoner år (läses inte av appen; #52, #3206)
 tools/geologi_ics.py  bygger data/geologi.json (eon, era och period ur ICS-tabellen) ur ICS:s datafil och kontrollerar den mot den tryckta tabellen och Macrostrat (#1514)
 tools/forntida_kust.mjs  bygger kartskivor med forntida kuster ur PaleoMAP PaleoCoastlines (shapefiler till samma path-form som data/land.json, en fil per tidssteg), körs i förväg (#1515, docs/forntida-kartor.md)
