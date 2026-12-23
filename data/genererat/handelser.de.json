@@ -1991,6 +1991,9 @@
 "liechtenstein-bildas-1719":{"place":{"de":"Vaduz, Liechtenstein"},"title":{"de":"Der Kaiser macht Vaduz und Schellenberg zu Liechtenstein"}},
 "san-marinos-stadgar-1600":{"place":{"de":"San Marino"},"title":{"de":"San Marino nimmt seine Statuten an"}},
 "massakern-pa-kalinago-1626":{"place":{"de":"Bloody Point, St. Kitts"},"title":{"de":"Engländer und Franzosen massakrieren die Kalinago auf St. Kitts"}},
+"prins-klaas-planerade-uppror-1736":{"place":{"de":"St. John’s, Antigua"},"title":{"de":"Auf Antigua wird der Plan eines großen Sklavenaufstands verraten"}},
+"orlogsvarvet-i-english-harbour-1725":{"place":{"de":"English Harbour, Antigua"},"title":{"de":"Die britische Marine baut eine Werft auf Antigua"}},
+"garifunas-krig-pa-saint-vincent-1795":{"place":{"de":"Kingstown, St. Vincent"},"title":{"de":"Die Garifuna kämpfen um St. Vincent und werden deportiert"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -2939,6 +2942,8 @@
 "meiji-jingu-invigs-1920":{"place":{"de":"Tokio, Japan"},"title":{"de":"Der Meiji-Schrein wird in Tokio geweiht"}},
 "ratanakyrkan-grundas-1925":{"place":{"de":"Rātana Pā bei Whanganui, Neuseeland"},"title":{"de":"Die Rātana-Kirche wird gegründet"}},
 "atash-behram-i-yazd-1934":{"place":{"de":"Yazd, Iran"},"title":{"de":"Der zoroastrische Feuertempel in Yazd wird fertiggestellt"}},
+"kalinagofolkets-omrade-dominica-1903":{"place":{"de":"Kalinago-Territorium, Dominica"},"title":{"de":"Die Kalinago erhalten auf Dominica ein eigenes Gebiet"}},
+"soufriere-pa-saint-vincent-1902":{"place":{"de":"La Soufrière, St. Vincent"},"title":{"de":"Der Vulkan La Soufrière verwüstet den Norden von St. Vincent"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3283,6 +3288,7 @@
 "maoriska-landmarschen-1975":{"place":{"de":"Von Te Hāpua zum Parlament in Wellington, Neuseeland (Aotearoa)"},"title":{"de":"Whina Cooper führt den Landmarsch der Māori an"}},
 "flora-nwapa-efuru-1966":{"place":{"de":"Nigeria (Flora Nwapa stammte aus Oguta)"},"title":{"de":"Flora Nwapa veröffentlicht den Roman Efuru"}},
 "kiribati-blir-sjalvstandigt-1979":{"place":{"de":"South Tarawa, Kiribati"},"title":{"de":"Die Gilbertinseln werden zum Staat Kiribati"}},
+"saint-lucia-blir-sjalvstandigt-1979":{"place":{"de":"Castries, St. Lucia"},"title":{"de":"St. Lucia wird unabhängig"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -3691,5 +3697,7 @@
 "neasden-mandir-1995":{"place":{"de":"Neasden, London, England"},"title":{"de":"Der Hindu-Tempel in Neasden wird eingeweiht"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"de":"Haiti (die Markierung steht in der Hauptstadt Port-au-Prince)"},"title":{"de":"Vodou wird in Haiti offiziell anerkannt"}},
 "mae-jemison-sts-47-1992":{"place":{"de":"Kennedy Space Center, Florida, USA"},"title":{"de":"Mae Jemison fliegt mit der Endeavour ins All"}},
-"palaus-karnvapenfria-grundlag-1981":{"place":{"de":"Koror, Palau"},"title":{"de":"Palau erhält die erste atomwaffenfreie Verfassung der Welt"}}
+"palaus-karnvapenfria-grundlag-1981":{"place":{"de":"Koror, Palau"},"title":{"de":"Palau erhält die erste atomwaffenfreie Verfassung der Welt"}},
+"eugenia-charles-blir-premiarminister-1980":{"place":{"de":"Roseau, Dominica"},"title":{"de":"Eugenia Charles wird Premierministerin von Dominica"}},
+"derek-walcott-far-nobelpriset-1992":{"place":{"de":"Castries, St. Lucia (Geburtsort)"},"title":{"de":"Derek Walcott aus St. Lucia erhält den Literaturnobelpreis"}}
 }}
