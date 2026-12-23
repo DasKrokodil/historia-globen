@@ -3078,7 +3078,12 @@ async function run(browser, vp) {
       await tp.locator('#app.prova-svarar[data-epok="samtid"]').waitFor({ timeout: T.step });
       await tp.locator('.steps button[data-step="1"], button[data-step="1"]').first().click();
       await tp.waitForFunction(() => Number(document.getElementById('app').dataset.ringar) > 0, null, { timeout: T.step });
+      // Varje ring har en skylt med årtal och namn, och skylten öppnar händelsen
+      const skyltar = await tp.locator('.prova-namn:visible').allTextContents();
+      if (!skyltar.length || skyltar.length > 4 || !skyltar.every(s => /\d/.test(s))) throw new Error(`fel skyltar: ${JSON.stringify(skyltar)}`);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-svarar.png`) });
+      await tp.locator('.prova-namn:visible').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
       await tp.waitForFunction(() => document.getElementById('app').dataset.ringar === '0', null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }

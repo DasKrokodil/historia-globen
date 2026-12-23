@@ -5976,3 +5976,9 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .app.prova-svarar[data-epok="samtid"] { --prova-sky: var(--sky-samtid); }
 .app.prova-svarar.prova-lugn { transition: none; }
 .prova-svarar #year-big { display: inline-block; }
+.prova-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.prova-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
+.prova-namn[hidden] { display: none; }
+.prova-namn b { flex: none; font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
+.prova-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) .prova-namn-lager, .app:has(#flat-view:not([hidden])) .prova-namn-lager { display: none; }
