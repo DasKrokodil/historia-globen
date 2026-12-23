@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/styles@1",
- "notes": "Bildstilar efter tidsålder och plats (#129). Grundstilar har tom regions och gäller hela världen för sitt tidsspann (from–to, astronomiska år). Regionala varianter går före grundstilen när händelsens år och plats matchar; de har frame = null och använder grundstilens ram för året, utom en regional stil med egen frame (kina-brons, etiopien, yoruba, akan och sahel), som har en egen ram eftersom grundstilen för tiden kommer från en annan del av världen. Den första regionala stilen som träffar går före, så etiopien står före islamisk. exceptIds undantar enstaka händelser från en regional stil (rosettastenen-hittas från islamisk och miniatyr, #2039). regions anger grova rutor i grader: bbox = [västligaste longitud, sydligaste latitud, östligaste longitud, nordligaste latitud]. variants väljs efter händelsens kategori. prompt är en stilbeskrivning på engelska som används när en illustration tas fram (tools/bildpromptar.py).",
+ "notes": "Bildstilar efter tidsålder och plats (#129). Grundstilar har tom regions och gäller hela världen för sitt tidsspann (from–to, astronomiska år). Regionala varianter går före grundstilen när händelsens år och plats matchar; de har frame = null och använder grundstilens ram för året, utom en regional stil med egen frame (egypten, kina-brons, etiopien, yoruba, akan och sahel), som har en egen ram eftersom grundstilen för tiden kommer från en annan del av världen. Den första regionala stilen som träffar går före, så etiopien står före islamisk. exceptIds undantar enstaka händelser från en regional stil (rosettastenen-hittas från islamisk och miniatyr, #2039). regions anger grova rutor i grader: bbox = [västligaste longitud, sydligaste latitud, östligaste longitud, nordligaste latitud]. variants väljs efter händelsens kategori. prompt är en stilbeskrivning på engelska som används när en illustration tas fram (tools/bildpromptar.py).",
  "regions": {
   "ife-oyo": {
    "name": {
@@ -275,6 +275,29 @@
      15
     ]
    ]
+  },
+  "egypten-framre-orienten": {
+   "name": {
+    "sv": "Egypten och Främre Orienten",
+    "en": "Egypt and the Near East",
+    "de": "Ägypten und der Vordere Orient",
+    "fr": "Égypte et Proche-Orient",
+    "es": "Egipto y Oriente Próximo"
+   },
+   "bbox": [
+    [
+     25,
+     22,
+     34,
+     32
+    ],
+    [
+     34,
+     28,
+     48,
+     41
+    ]
+   ]
   }
  },
  "styles": [
@@ -294,19 +317,19 @@
    "prompt": "clearly modern hand-drawn editorial illustration of a prehistoric landscape, animals, tools or a find site, flat gouache and ink shapes with clean outlines on plain off-white paper, limited earth-tone palette, openly contemporary and stylised, no people or faces, must not resemble rock art, a carving or a photograph of a real find"
   },
   {
-   "id": "egypten",
+   "id": "forntid",
    "name": {
-    "sv": "Egyptisk väggmålning och papyrus",
-    "en": "Egyptian wall painting and papyrus",
-    "de": "Ägyptische Wandmalerei und Papyrus",
-    "fr": "Peinture murale et papyrus égyptiens",
-    "es": "Pintura mural y papiro egipcios"
+    "sv": "Modern tecknad illustration av forntida platser och föremål",
+    "en": "Modern drawn illustration of ancient places and objects",
+    "de": "Moderne gezeichnete Illustration alter Orte und Gegenstände",
+    "fr": "Illustration dessinée moderne de lieux et d’objets anciens",
+    "es": "Ilustración dibujada moderna de lugares y objetos antiguos"
    },
    "from": -2999,
    "to": -500,
    "regions": [],
-   "frame": "egypten",
-   "prompt": "ancient Egyptian wall painting and papyrus illustration, flat profile figures, registers, limited palette of ochre, malachite green, Egyptian blue and black outlines; Mesopotamian low relief carving as an alternative"
+   "frame": "forntid",
+   "prompt": "clearly modern hand-drawn editorial illustration of an ancient place, landscape or object, flat gouache and ink shapes with clean outlines on plain off-white paper, limited clay and earth-tone palette, openly contemporary and stylised, no people or faces, must not imitate the art style of any ancient culture or look like a photograph of a real find"
   },
   {
    "id": "antik",
@@ -501,6 +524,23 @@
      "prompt": "muted documentary editorial illustration, gouache and ink, restrained colours, as in a 1970s news magazine"
     }
    }
+  },
+  {
+   "id": "egypten",
+   "name": {
+    "sv": "Egyptisk väggmålning och papyrus",
+    "en": "Egyptian wall painting and papyrus",
+    "de": "Ägyptische Wandmalerei und Papyrus",
+    "fr": "Peinture murale et papyrus égyptiens",
+    "es": "Pintura mural y papiro egipcios"
+   },
+   "from": -2999,
+   "to": -500,
+   "regions": [
+    "egypten-framre-orienten"
+   ],
+   "frame": "egypten",
+   "prompt": "ancient Egyptian wall painting and papyrus illustration, flat profile figures, registers, limited palette of ochre, malachite green, Egyptian blue and black outlines; Mesopotamian low relief carving as an alternative"
   },
   {
    "id": "kina-brons",
