@@ -4589,6 +4589,28 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  await check('linje vald med tangentbordet i Sök och följ: fokus går in i linjens ruta och tillbaka med Escape (#3621)', async () => {
+    const tp = await context.newPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(tp, '#btn-focus');
+      await tp.click('#btn-focus');
+      await tp.locator('.focus-search').fill('linjer');
+      const hit = tp.locator('#focus-menu [data-key^="line:"]').first();
+      await hit.waitFor({ state: 'visible', timeout: T.step });
+      await hit.focus();
+      await tp.keyboard.press('Enter');
+      await tp.locator('#route-pop').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('route-pop').contains(document.activeElement), null, { timeout: T.step });
+      const namn = await tp.locator('#route-pop').getAttribute('aria-label');
+      await tp.keyboard.press('Escape');
+      await tp.locator('#route-pop').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForFunction(() => document.activeElement?.id === 'globe-canvas', null, { timeout: T.step });
+      return `${namn}: fokus in i rutan och tillbaka till kartan`;
+    } finally { await tp.close(); }
+  });
+
   // #4215: etiketten vid handtaget ("Visa mer") ska rymmas på iPhone SE (Playwrights enhet 'iPhone SE', 320 px) i alla fem språk, utan att klippas
   // av kortets kant, och den ska passa både drag och tryck: handtaget är en knapp, så etiketten säger inte "Dra upp". Före ändringen klipptes
   // "Dra upp för m…" (hela texten sträckte sig 16 px förbi kortets kant).
@@ -7705,8 +7727,8 @@ async function run(browser, vp) {
         if (initial.float !== 'none' || parseFloat(initial.marginRight) !== 0 || parseFloat(initial.paddingRight) !== 0 || initial.fontSize !== initial.base) {
           throw new Error(`${lang}: rubrikens första bokstav är en anfang som skiljs från resten (${JSON.stringify(initial)})`);
         }
-        // En illustration med AI-kredit: datumet står på språkets form, inte som ÅÅÅÅ-MM-DD
-        await open(622, 'hijra');
+        // En illustration med AI-kredit: datumet står på språkets form, inte som ÅÅÅÅ-MM-DD (hijra har sedan dess fått ett foto)
+        await open(1492, 'columbus');
         const credit = (await lp.locator('#detail .detail-fig > figcaption > .fig-credit').first().textContent()).replace(/\s+/g, ' ').trim();
         if (/\d{4}-\d{2}-\d{2}/.test(credit)) throw new Error(`${lang}: kreditraden har ISO-datum: ${credit}`);
         if (!credit.includes(dates[lang])) throw new Error(`${lang}: kreditraden saknar "${dates[lang]}": ${credit}`);
@@ -30080,7 +30102,7 @@ async function run(browser, vp) {
       if (!shapes.row || !shapes.key.includes('159 cm') || !shapes.keyLink) throw new Error(`kroppskonturens rad eller teckenförklaring saknas: ${JSON.stringify(shapes)}`);
       for (const c of shapes.cells) {
         const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
-        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
+        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid') || !c.text.includes('Tolkning, inte fynd'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
         if (!has && (c.svgs || !c.text.includes('Ingen uppgift'))) throw new Error(`${c.id} saknar längd och ska inte ha någon kontur: ${JSON.stringify(c)}`);
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');

@@ -271,6 +271,7 @@ test('kroppskonturen skalas efter spannets mitt, har samma form för alla och fi
   assert.equal((html.match(/class="species-shape"/g) ?? []).length, 2, 'bara arter med längd får kontur');
   assert.match(html, /Kontur vid 125 cm \(spannets mitt\)/);
   assert.match(html, /Kontur vid 106 cm/);
+  assert.equal((html.match(/Tolkning, inte fynd/g) ?? []).length, 2, 'varje kontur är märkt som tolkning (#4104)');
   assert.match(html, /106 cm · ett skelett · uppskattat/);
   assert.match(speciesShapeKeyHtml(reference, {}), /Global medel &lt;159&gt;/);
   assert.equal(speciesShapeKeyHtml(null), '');

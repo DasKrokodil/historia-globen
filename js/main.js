@@ -913,7 +913,10 @@ async function start() {
     const path = route.legs.flatMap(leg => leg.path), mid = path[Math.floor(path.length / 2)];
     if (mid) { globe.flyTo(mid[1], mid[0]); flatMap.reveal(mid[1], mid[0]); }
     // Rutan öppnas när linjen har ritats för det nya året; ritas den för tidigt döljer omritningen den, eftersom vägen då inte syns än
-    requestAnimationFrame(() => requestAnimationFrame(() => routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2)));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2);
+      app.routeView.focusPop(); // tangentbord och skärmläsare (#3621)
+    }));
   };
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
