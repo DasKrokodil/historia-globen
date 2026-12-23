@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prov för tools/hamta_lokalt.py och --lokal-mapp i tools/bild_hamta.py. Inget nätverk används: transporten är falsk
 och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova utan väntetid. git-delen provas i en tillfällig kopia."""
+import contextlib
 import importlib.util
 import io
 import json
@@ -9,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1032,9 +1034,103 @@ def prov_allt_kvar():
     check([k[1] for k in korda if k[1] in fasta] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
     check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
 
+    prov_indata()
+
     # ljud_in.py (#2628) provas här, så att det körs i samma CI-steg
     r = subprocess.run([sys.executable, '-I', str(ROOT / 'tests' / 'ljud-in-test.py')], capture_output=True, text=True)
     check(r.returncode == 0, f'ljud-in-test: {r.stdout.strip()} {r.stderr.strip()}')
+
+
+def prov_indata():
+    """Indatakontrollen för arbetsflödet "Hämta allt kvar" (#4498)."""
+    for url in ('https://commons.wikimedia.org/wiki/File:A.jpg', 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg',
+                'https://www.wikidata.org/wiki/Q1', 'https://query.wikidata.org/sparql?query=x', 'https://sv.wikipedia.org/wiki/A',
+                'https://en.m.wikipedia.org/wiki/A', 'https://zh-yue.wikipedia.org/wiki/A', 'https://wikipedia.org/wiki/A'):
+        check(hl.tillaten_adress(url), f'indata: {url} ska tillåtas')
+    for url in ('http://commons.wikimedia.org/a.jpg', 'https://example.com/a.jpg', 'https://commons.wikimedia.org.example.com/a',
+                'https://evilwikipedia.org/a', 'https://user@commons.wikimedia.org/a', 'https://commons.wikimedia.org:8443/a',
+                'https://example.com\\@commons.wikimedia.org/a', 'https://example.com#@commons.wikimedia.org',
+                'https://commons.wikimedia.org\n.example.com/a', 'file:///etc/passwd', 'https://169.254.169.254/x', 'https://[::1/a'):
+        check(not hl.tillaten_adress(url), f'indata: {url!r} ska avvisas')
+
+    u = 'https://upload.wikimedia.org/x/A.jpg'
+    check(hl.tolka_adresser(f'{u} a File:B.jpg\n{u}?2\tc.jpg') == [(u, 'a'), ('File:B.jpg', None), (f'{u}?2', 'c.jpg')],
+          'indata: adresser delas vid blanksteg, med valfritt filnamn')
+    for text in ('namn-utan-adress', f'{u} a b', f'{u} ../a', f'{u} $(id)', f'{u} --push', 'https://example.com/a',
+                 'http://upload.wikimedia.org/a', 'ftp://upload.wikimedia.org/a', ' '.join([u] * 201)):
+        try:
+            hl.tolka_adresser(text)
+        except ValueError:
+            pass
+        else:
+            check(text.startswith(f'{u} --push'), f'indata: adresser {text[:60]!r} ska avvisas')
+
+    def fel(env):
+        try:
+            hl.tolka_indata(env)
+        except ValueError:
+            return True
+        return False
+
+    for env in ({'LAGE': 'x'}, {'LAGE': 'artbilder', 'NAMN': 'a b'}, {'LAGE': 'artbilder', 'NAMN': '../a'},
+                {'LAGE': 'artbilder', 'NAMN': '-a'}, {'LAGE': 'artbilder', 'NAMN': '_cache'}, {'LAGE': 'artbilder', 'NAMN': 'main'},
+                {'LAGE': 'artbilder', 'NAMN': 'a$(id)'}, {'LAGE': 'artbilder', 'URVAL': 'alla'}, {'LAGE': 'allt-kvar', 'NAMN': 'a'},
+                {'LAGE': 'artbilder', 'ADRESSER': u}, {'LAGE': 'urls'}, {'LAGE': 'bildsok'}, {'LAGE': 'bildsok', 'URVAL': '--push'},
+                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'}):
+        check(fel(env), f'indata: {env} ska avvisas')
+    check(hl.tolka_indata({})['torr'] and hl.tolka_indata({'TORR': 'true'})['torr'] and not hl.tolka_indata({'TORR': 'false'})['torr'],
+          'indata: bara TORR=false hämtar')
+
+    def kor_indata(env, finns=()):
+        korda, rader, grenar = [], [], set(finns)
+
+        def kor(argv):
+            korda.append(argv)
+            if '--urls' in argv:
+                korda.append(Path(argv[argv.index('--urls') + 1]).read_text(encoding='utf-8'))
+            if '--push' in argv and '--namn' in argv:
+                grenar.add(argv[argv.index('--namn') + 1])
+            return 0
+        kod = hl.indata_main(env, kor=kor, frag_gren=lambda n: n in grenar, logg=rader.append)
+        return kod, korda, '\n'.join(rader)
+
+    kod, korda, text = kor_indata({'LAGE': 'urls', 'NAMN': 'prov', 'ADRESSER': f'{u} a', 'TORR': 'false'})
+    check(kod == 0 and '--bara-wikimedia' in korda[0] and '--push' in korda[0] and korda[1] == f'{u}\ta\n',
+          f'indata: urls kör --urls med värdkontroll: {korda}')
+    check('Pushade grenar: inkommande/prov' in text and 'git fetch origin inkommande/prov' in text, f'indata: sammanfattningen: {text}')
+    for env in ({'LAGE': 'urls', 'ADRESSER': u}, {'LAGE': 'artbilder'}, {'LAGE': 'huvudstader'},
+                {'LAGE': 'bildsok', 'URVAL': 'alla'}, {'LAGE': 'bildkandidater', 'URVAL': 'Asien'}):
+        kod, korda, text = kor_indata(dict(env, TORR='true'))
+        check(kod == 0 and not korda and 'Torr körning' in text, f'indata: torr körning av {env} hämtar inget: {kod} {text[:200]}')
+    kod, korda, text = kor_indata({'LAGE': 'artbilder', 'NAMN': 'prov', 'TORR': 'false'}, finns=['prov'])
+    check(kod == 0 and not korda and 'hoppas över' in text, 'indata: en gren som finns hoppas över')
+    kod, korda, text = kor_indata({'TORR': 'true'})
+    check(korda == [['--allt-kvar', '--torr']], f'indata: allt-kvar torr: {korda}')
+    kod, korda, text = kor_indata({'LAGE': 'urls', 'ADRESSER': 'https://example.com/a', 'TORR': 'false'})
+    check(kod == 2 and not korda and 'Sammanfattning:' in text, 'indata: fel indata kör ingenting')
+
+    # --bara-wikimedia: en omdirigering utanför listan följs inte, och en lista med andra värdar avvisas
+    omdir = hl._BaraTillatnaOmdirigeringar()
+    req = urllib.request.Request(u)
+    check(omdir.redirect_request(req, None, 302, '', {}, 'https://example.com/a') is None, 'indata: omdirigering utåt följs inte')
+    check(omdir.redirect_request(req, None, 302, '', {}, u + '?x') is not None, 'indata: omdirigering inom listan följs')
+    with tempfile.TemporaryDirectory() as tmp:
+        fil = Path(tmp) / 'u.txt'
+        fil.write_text('https://example.com/a.jpg\n', encoding='utf-8')
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                hl.main(['--namn', 'prov', '--urls', str(fil), '--bara-wikimedia', '--ut', tmp])
+        except SystemExit as e:
+            check(e.code == 2, 'indata: --bara-wikimedia avvisar andra värdar')
+        else:
+            check(False, 'indata: --bara-wikimedia avvisar andra värdar')
+
+    # arbetsflödet: fälten får bara nå skalet som miljövariabler, och bara workflow_dispatch
+    flode = (ROOT / '.github' / 'workflows' / 'hamta-kvar.yml').read_text(encoding='utf-8')
+    kod_ = flode.split('        run: |\n', 1)[1]
+    check('${{' not in kod_, 'indata: ingen ${{ }} i run-blocket')
+    check('pull_request_target:' not in flode and 'schedule:' not in flode and 'secrets.' not in flode,
+          'indata: bara workflow_dispatch, inga hemligheter')
 
 
 if __name__ == '__main__':

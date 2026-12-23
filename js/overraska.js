@@ -13,8 +13,9 @@ const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Med gissa (?prova=gissa, Gissa först): samma knapp, men kortet frågar först vad som kom först och visar svaret efter gissningen.
-export async function createOverraska(app, { gissa = false } = {}) {
-  const NAMN = gissa ? 'gissa' : 'overraska';
+// Är båda på (vanliga dev) slumpas alla kort, och de som går att gissa på frågar först (baraGissa är då falskt).
+export async function createOverraska(app, { gissa = false, baraGissa = gissa, iAdressen = true } = {}) {
+  const NAMN = baraGissa ? 'gissa' : 'overraska';
   const { $, data, globe, timeline, panel, layers, ff } = app;
   const svar = await fetch(new URL('../data/overraska.json', import.meta.url));
   if (!svar.ok) throw new Error(`data/overraska.json: ${svar.status}`);
@@ -148,7 +149,7 @@ export async function createOverraska(app, { gissa = false } = {}) {
 
   function slumpa() {
     const urval = overraskaUrval(data.funfacts, data.byId, { hoppa, filter: panel.filters, synlig: isVisibleReview });
-    const mojliga = gissa ? urval.filter(f => gissaFraga(f, data.byId)) : urval;
+    const mojliga = baraGissa ? urval.filter(f => gissaFraga(f, data.byId)) : urval;
     const vald = pickBalancedFunFact(mojliga.filter(f => f.id !== kort), data.byId, counts, steg++, recent);
     if (!vald) return;
     recent.push(vald.fact.id);
@@ -158,7 +159,7 @@ export async function createOverraska(app, { gissa = false } = {}) {
 
   /** Länken till exakt det här kortet: provläget, kortets id och året. Inget personligt. */
   function kortLank(f) {
-    const q = new URLSearchParams({ [PROVA_PARAM]: NAMN, [KORT_PARAM]: f.id });
+    const q = new URLSearchParams(iAdressen ? { [PROVA_PARAM]: NAMN, [KORT_PARAM]: f.id } : { [KORT_PARAM]: f.id });
     return `${location.origin}${location.pathname}?${q}#y=${f.show[0]}`;
   }
   async function delaKortet(b) {
@@ -184,7 +185,7 @@ export async function createOverraska(app, { gissa = false } = {}) {
       const q = new URLSearchParams(location.search), id = q.get(KORT_PARAM);
       if (!id) return;
       q.delete(KORT_PARAM);
-      history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
+      history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`);
       const f = data.funfacts.find(x => x.id === id && isVisibleReview(x.review));
       if (f) visa(f);
     },
