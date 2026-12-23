@@ -2828,6 +2828,25 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-tryck li button { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; text-align: left; font: 600 var(--fs-2)/1.3 var(--f-body); cursor: pointer; }
 .prova-tryck li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
 .prova-tryck-stang { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+/* Provläget Ditt år (#4496) */
+.prova-dittar { width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-sizing: border-box; padding: 16px; border: 1px solid var(--brass); border-radius: 14px; background: var(--parchment); color: var(--night); }
+.prova-dittar::backdrop { background: rgba(0, 0, 0, .55); }
+.prova-dittar h2 { margin: 0 40px 10px 0; font: 400 var(--fs-4)/1.2 var(--f-display); }
+.prova-dittar h3 { margin: 14px 0 4px; font: 500 var(--fs-3)/1.3 var(--f-mono); }
+.prova-dittar form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prova-dittar label { flex-basis: 100%; font: 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-dittar input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; font: 400 var(--fs-3)/1 var(--f-mono); }
+.prova-dittar form .prova-knapp { min-height: 44px; background: var(--night); border-color: var(--night); color: var(--parchment); }
+.prova-dittar ul { margin: 0; padding: 0; list-style: none; }
+.prova-dittar li { margin-top: 8px; }
+.prova-dittar-region { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); text-transform: uppercase; }
+.prova-dittar li button { display: block; width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--night); border-radius: 8px; background: transparent; color: inherit; text-align: left; font: 600 var(--fs-2)/1.3 var(--f-body); cursor: pointer; }
+.prova-dittar li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-dittar-tom { display: block; font: italic 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-dittar-stang { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.prova-dittar-dela { min-height: 44px; margin-top: 8px; color: var(--night); }
+.prova-dittar-oppna { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-dittar-oppna { min-height: 44px; } .prova-note { max-width: 260px; } }
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
 #prova-folj { min-height: 32px; font: inherit; }

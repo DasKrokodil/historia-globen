@@ -3128,6 +3128,34 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#prova-dittar').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /dittar/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=dittar`);
+      await tp.locator('#prova-dittar[open]').waitFor({ timeout: T.load });
+      const lagrat = () => tp.evaluate(() => JSON.stringify(localStorage));
+      const fore = await lagrat();
+      await tp.locator('#prova-dittar-ar').fill('500 f.Kr.');
+      await tp.locator('#prova-dittar-ar').press('Enter');
+      await tp.locator('.prova-dittar-kort li').nth(4).waitFor({ timeout: T.step });
+      await tp.locator('#prova-dittar-ar').fill('1969');
+      await tp.locator('#prova-dittar-ar').press('Enter');
+      await tp.locator('.prova-dittar-kort li button').first().waitFor({ timeout: T.step });
+      if (await lagrat() !== fore) throw new Error('något sparades');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-dittar.png`) });
+      await ladda(`${BASE}?prova=dittar&ar=1969#y=1969`);
+      await tp.locator('.prova-dittar-kort li').nth(4).waitFor({ timeout: T.load });
+      if ((await tp.evaluate(() => location.search)).includes('ar=')) throw new Error('ar= stod kvar');
+      await tp.locator('.prova-dittar-kort li button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
