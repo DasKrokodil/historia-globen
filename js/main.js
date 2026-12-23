@@ -1036,6 +1036,7 @@ async function start() {
 
   // Frivillig introduktion (#363, #516): startas från Utforska och sätter bara då introduktionens år.
   let introFrom = null;
+  const introStory = [...(toursData.entries ?? []), ...(toursData.tours ?? [])].find(x => x.id === 'tre-platser-1325' && x.title) ?? null; // berättelsen i Välj en väg (#4463)
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
     back: $('intro-back'), next: $('intro-next'),
@@ -1053,6 +1054,11 @@ async function start() {
     },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
+    // Välj en väg (#4463): bara i provläget ?prova=overraska
+    ...(isProva('overraska') && {
+      onSurprise: () => app.overraska?.slumpa(),
+      story: introStory && { title: introStory.title, start: () => app.tour?.open(introStory.id, $('btn-intro')) },
+    }),
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('more-toggle'),
   });
@@ -1148,6 +1154,15 @@ async function start() {
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
     quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'),
   }, { tour, quiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
+  // Förhistorien (#1102): raden om åldrar i faktarutan leder till kortet. I en lektion är För lärare dolt (#885), och då finns ingen knapp
+  panel.canOpenTeacher = () => !app.lesson?.active;
+  panel.onTeacherPrehistory = opener => {
+    teacher.open(false, opener);
+    const box = $('teacher-prehistory');
+    box.open = true;
+    box.querySelector('summary').focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start' });
+  };
   $('help-teacher').addEventListener('click', () => { help.close(false); teacher.open(true); });
   // Berättelseläget (#247): krigets första kort får "Följ berättelsen" när en tur berättar om kriget
   panel.tourFor = id => { const x = tour.forWar(id); return x && { id: x.id, label: tour.storyLabel(x) }; };
@@ -1196,7 +1211,7 @@ async function start() {
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
-  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
+  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: () => (teacher.opener?.isConnected ? teacher.opener : $('btn-teacher')) });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
   surfaces.watch('sources', $('sources-dialog'), 'dialog', refocus => sources.hide(refocus !== false), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
@@ -1308,7 +1323,7 @@ async function start() {
   await address.start();
   // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
   if (isProva('overraska') || isProva('gissa')) {
-    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa'), baraGissa: !isProva('overraska'), iAdressen: new URLSearchParams(location.search).has('prova') })).oppnaLank(); }
+    try { app.overraska = await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa'), baraGissa: !isProva('overraska'), iAdressen: new URLSearchParams(location.search).has('prova') }); app.overraska.oppnaLank(); }
     catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
   }
   // Provläget Globen svarar (#4456 paket 3): bara med ?prova=svarar i dev-bygget
@@ -1335,6 +1350,11 @@ async function start() {
   if (isProva('dittar')) {
     try { (await import('./dittar.js')).createDittAr(app); }
     catch (err) { console.error('Provläget Ditt år kunde inte startas', err); }
+  }
+  // Provläget Spela ett par (#4224): bara med ?prova=par i dev-bygget
+  if (isProva('par')) {
+    try { (await import('./spela-par.js')).createSpelaPar(app); }
+    catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
