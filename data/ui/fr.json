@@ -158,6 +158,7 @@
     "nov.",
     "déc."
   ],
+  "map.gapNote": "Zone vide : souvent faute de sources, non d’habitants",
   "time.error.input": "Saisissez une année ou une date valide.",
   "time.error.date": "Date non valide : cette date n’existe pas.",
   "globe.role": "globe interactif",
