@@ -75,6 +75,11 @@
     "événement spatial",
     "événements spatiaux"
   ],
+  "cat.barn": "Enfance et vie de famille",
+  "cat.barn.count": [
+    "événement sur l’enfance et la famille",
+    "événements sur l’enfance et la famille"
+  ],
   "review.draft": "Brouillon",
   "review.source-checked": "Vérifié à la source",
   "review.two-sources": "Deux sources concordent",
