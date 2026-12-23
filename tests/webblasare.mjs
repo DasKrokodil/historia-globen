@@ -3111,6 +3111,10 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer-paus.png`) });
       await tp.locator('.prova-medalj').first().click({ force: true }); // medaljen svävar
       await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      // Samma bild som i medaljen syns i kortet direkt, också i mobilens halva ark
+      await tp.locator('#detail h3 + .detail-fig img').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForTimeout(800);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer-kort.png`) });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
