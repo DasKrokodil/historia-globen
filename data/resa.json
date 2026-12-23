@@ -150,5 +150,6 @@
    "regions": 4,
    "ages": 3
   }
- }
+ },
+  "school": {"parts": 3, "regions": 3, "periods": {"norden-800-1500": ["osebergskeppet", "jellingestenen", "sigurdsristningen", "lund-grundas", "urnes-stavkyrka", "hansan-pa-bryggen", "vadstena-kloster", "kalmarunionen-bildas", "lanse-aux-meadows", "angkor-wat", "stora-zimbabwe", "moai-rapa-nui", "polynesier-nar-aotearoa", "al-qarawiyyin-grundas", "gutenberg", "machu-picchu", "tenochtitlan", "mansa-musa-kairo"], "norden-1500-1800": ["gustav-vasa", "gripsholms-slott-1537", "vasa-sjunker", "rundetarn-star-klart", "riksbanken-grundas", "linne-fods-i-rashult", "celsius-temperaturskala", "freden-i-roskilde", "taj-mahal", "luthers-teser", "kopernikus-de-revolutionibus", "nattvakten-1642", "quebec-grundas-1608", "sakoku-japan-stanger", "stormningen-av-bastiljen", "sjalvstandighetsforklaringen", "forsta-flottan-sydney", "harvard"], "norden-1800-1900": ["regeringsformen-1809", "norges-grundlag-1814", "gota-kanal-invigs", "jarnvagen-malmo-lund", "emigrationen-fran-sverige", "nodaren-1867-1869", "sundsvallsbranden", "kiruna-grundas-1900", "meijirestaurationen", "kvinnlig-rostratt-nya-zeeland", "suezkanalen-oppnas", "om-arternas-uppkomst", "roda-korset-grundas", "haitis-sjalvstandighet", "telefonen", "waitangifordraget", "lei-aurea-1888", "telegraflinjen-genom-australien"]}}
 }
