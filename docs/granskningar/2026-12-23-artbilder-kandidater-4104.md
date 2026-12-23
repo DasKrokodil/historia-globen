@@ -22,6 +22,19 @@ Två av 18 föreslås. Ingen av de sex träffarna för neandertalare visar en ne
 | Modern H. sapiens | Montage av flera arter | Inte bedömd | Avstå: fel motiv |
 | Sex träffar för "neandertalare" | Affisch, skulpturer, en grind, en björn och ett kattdjur | Inte bedömda | Avstå: fel motiv |
 
+## Tillägg: den andra hämtningen samma dag
+
+Grenen `inkommande/artbilder-20261223-1518` har 14 bilder. Tio av dem fanns redan i den första hämtningen. Bedömt av Claude Code; `forhistoriker` har inte sett de nya bilderna.
+
+| Fil | Visar | Licens och upphov | Råd |
+|---|---|---|---|
+| [Jebel Irhoud-1 NMNH](https://commons.wikimedia.org/wiki/File:Jebel_Irhoud-1_NMNH.jpg) | Avgjutning av skallen Irhoud 1 på Smithsonian. 1453 × 1546 px | CC BY-SA 4.0, eget foto av Jonathan Chen (filsidan öppnad) | **Föreslås** som fossilbild i stället för datorrekonstruktionen, som bara är 307 × 308 px. Bildtexten ska säga avgjutning |
+| [Jebel Irhoud 1. Homo Sapiens](https://commons.wikimedia.org/wiki/File:Jebel_Irhoud_1._Homo_Sapiens.jpg) | Samma avgjutning, rakt framifrån | CC BY-SA 2.0, Ryan Somma (filsidan öppnad) | Reserv: gult ljus. Filens titel anger 160 000 år, en äldre datering än vår källas |
+| Jebel Irhoud 1-Homo Sapiens | Samma avgjutning med skylt | CC BY-SA 2.0 enligt hämtningen | Avstå: skylten tar plats |
+| Jean-Jacques Hublin at Jebel Irhoud | Forskare vid utgrävningen | CC BY-SA 2.0 enligt hämtningen | Avstå: visar inte arten |
+
+Sökningarna efter Harbin, två av neandertalsökningarna och en för LB1 stoppades av Commons även den här gången.
+
 ## Att känna till om LB1-bilden
 
 - Ansiktet är framräknat från nutida människa och schimpans, och saknade delar av skallen är speglade ([Moraes m.fl. 2023](https://doi.org/10.6084/m9.figshare.23304077), CC BY 4.0).
