@@ -30100,7 +30100,7 @@ async function run(browser, vp) {
       if (!shapes.row || !shapes.key.includes('159 cm') || !shapes.keyLink) throw new Error(`kroppskonturens rad eller teckenförklaring saknas: ${JSON.stringify(shapes)}`);
       for (const c of shapes.cells) {
         const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
-        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
+        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid') || !c.text.includes('Tolkning, inte fynd'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
         if (!has && (c.svgs || !c.text.includes('Ingen uppgift'))) throw new Error(`${c.id} saknar längd och ska inte ha någon kontur: ${JSON.stringify(c)}`);
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
