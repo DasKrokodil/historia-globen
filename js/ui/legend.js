@@ -161,7 +161,9 @@ export class ReligionLegend {
       `<li data-religion="${esc(r.id)}" tabindex="0" role="button" aria-pressed="${this.pinned === r.id}" class="${this.highlight === r.id ? 'on' : ''}" title="${esc(ui('legend.highlightReligion', { religion: religionName(r) }))}"><span class="swatch" style="background:${esc(r.color)}"></span>${symbolImg(r)}<span class="rl-name">${esc(t(r.name))}${
         sure ? '' : u ? ` <em>${esc(ui('legend.unsure'))}</em>` : i ? ` <em>${esc(ui('legend.inherited'))}</em>` : ''}</span></li>`).join('')}</ul>${
       unsure ? `<p class="rl-note"><span class="swatch rl-unsure"></span>${esc(ui('legend.unsureNote'))}</p>` : ''}${
-      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}`;
+      inherited ? `<p class="rl-note"><span class="swatch rl-inherited"></span>${esc(ui('legend.inheritedNote'))}</p>` : ''}${
+      // Uppgift saknas (#4317): områden utan färg, också kolonier, där kolonialmaktens religion inte visas
+      `<p class="rl-note rl-missing"><span class="swatch" aria-hidden="true" style="background:transparent;border:1px solid var(--line)"></span>${esc(ui('legend.missingNote'))}</p>`}`;
     // Krigsskådeplatsen: skraffering i krigets färg med hel kantlinje, som på kartan (wars.js)
     const warHtml = !war ? '' : `<div class="rl-war"><p class="rl-note rl-row"><span class="swatch rl-hatch" style="--war:${esc(CAT.krig.color)}"></span>${esc(ui('legend.warNote'))}</p>
       <p class="rl-note">${esc(ui('legend.continentNote'))}</p></div>`;
@@ -196,7 +198,7 @@ export class ReligionLegend {
     // Faktarutan på begäran (#308), när någon religion som syns har en
     const aboutHtml = !items.some(i => i.religion.facts) ? '' : `<button type="button" class="info-btn rl-about" data-about>${esc(ui('legend.aboutReligions'))}</button>`;
     // Tipsraden första gången lagret slås på (#308). Den står utanför den hopfällbara listan, så att den syns även i mobil.
-    const hintHtml = !this.hint || !items.length ? '' : `<p class="rl-hint" role="note"><span>${esc(ui('legend.hint'))}</span><button type="button" class="rl-hint-close" data-hint-close aria-label="${esc(ui('legend.hintClose'))}">×</button></p>`;
+    const hintHtml = !this.hint || !items.length ? '' : `<p class="rl-hint" role="note"><span>${esc(ui('legend.hint'))}</span><button type="button" class="rl-hint-close" data-hint-close aria-label="${esc(ui('common.close'))}">×</button></p>`;
     // Upptäcktsvyn (#375): förklaringen och kartkrediten följer samma hopfällbara kropp,
     // så att den inte täcker kartan i mobil. Den korta rubriken ligger kvar i knappen.
     const coverageHtml = !discovery || discovery.coverage == null ? '' : `<p class="rl-coverage" role="status">${esc(ui('discovery.coverage', { percent: discovery.coverage }))}</p>
@@ -483,9 +485,10 @@ export class EmpireLegend {
     const dots = this.open ? '' : `<span class="rl-dots" aria-hidden="true">${this.items.slice(0, 10).map(({ group }) =>
       `<span class="rl-dot" style="background:${esc(group.color)}" title="${esc(t(group.name))}"></span>`).join('')}${
       this.items.length > 10 ? `<span class="rl-more">+${this.items.length - 10}</span>` : ''}</span>`;
+    // Noten om tomma ytor (#4318): Cliopatria ritar inte gränser för alla stater och samhällen, så tom yta är inte "ingen stat"
     const html = `<button type="button" class="rl-toggle el-toggle" aria-expanded="${this.open}" aria-controls="el-body"><span class="rl-title">${esc(this.text.title ?? ui('legend.empires'))}</span><span class="rl-chev" aria-hidden="true"></span>${dots}</button>
-      <button type="button" class="el-close" data-empire-close aria-label="${esc(ui('legend.closeEmpires'))}">×</button>
-      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${statesHtml}${othersHtml}<p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
+      <button type="button" class="el-close" data-empire-close aria-label="${esc(ui('common.close'))}">×</button>
+      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${statesHtml}${othersHtml}<p class="rl-note el-note el-no-borders">${esc(ui('legend.noBorders'))}</p><p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.empire;
       const scroll = this.legend.querySelector('.rl-body')?.scrollTop ?? 0;

@@ -1,9 +1,9 @@
 // Fokustypen plats (#579): ett urval av händelser, valt med en geometri (dagens gräns i data/platser.json).
 // Draft-platser laddas aldrig.
-import { loadPlaces, loadedPlaces, placesLoadStatus, loadEmpireFacts, t, isVisibleReview, formatYear, rangeText, region, pluralUi } from '../model.js';
+import { loadPlaces, loadedPlaces, placesLoadStatus, loadPlaceBoundary, loadEmpireFacts, t, isVisibleReview, formatYear, rangeText, region, pluralUi } from '../model.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
-import { placeEvents, placeBounds } from '../place-geo.js';
+import { placeEvents, placeBounds, hasBoundary } from '../place-geo.js';
 import { regionButtonKey } from '../region-frame.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { langs, selectionSpan, warnHuntImpossible } from './util.js';
@@ -21,7 +21,7 @@ export function flatAction(place, run, key = placeButtonKey(place)) {
 
 /** Knappens textnyckel när ytan inte är känd: regionvyn för en plats som får den, annars Platt karta. */
 function placeButtonKey(place) {
-  return regionButtonKey(place.boundary?.geometry ? placeBounds(place) : null);
+  return regionButtonKey(hasBoundary(place) ? placeBounds(place) : null);
 }
 
 /** Landet som platsen ingår i (`partOf` är landets id, #1947), ur platserna som har laddats; null om platsen inte ingår i något. */
@@ -63,7 +63,7 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   app.store.setSelected(null);
   // Tillståndsraden gäller året i Fokus. I en tur styr steget året.
   const countryCard = place.type === 'country';
-  panel.showSelection({ label: ui(follow ? 'place.followLabel' : 'place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
+  panel.showSelection({ label: ui(follow ? 'place.followLabel' : 'place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', stateJump: follow ? panel.placeJump ?? null : null, emblems: place.emblems,
     placeId: place.id, countryCard, eventPeriods: countryCard ? app.data?.periods : [], onGlossary: countryCard ? panel.onGlossary : null, capitals: place.capitals ?? [],
     intro: place.intro, introNotes: place.introNotes, history: place.history, mapNote: ui('place.mapContext'),
     // Visa i Platt karta (#1161): byter vy och ramar in platsen; knappen finns när main.js har kopplat återanropet
@@ -189,6 +189,8 @@ export async function warmVisibleEvents(places, events, sliceMs = 40, chunk = 50
   const tick = async () => { if (performance.now() - t0 > sliceMs) { await yieldToBrowser(); t0 = performance.now(); } };
   for (const place of places) {
     if (visibleCache.get(place)?.events === events) continue;
+    // Listan (#4255) har händelserna uträknade (eventIds): ingen gräns att pröva, så ingen anledning att dela upp arbetet
+    if (Array.isArray(place.eventIds)) { visibleEvents(place, events); await tick(); continue; }
     const found = [];
     for (let i = 0; i < events.length; i += chunk) {
       found.push(...placeEvents(place, events.slice(i, i + chunk))); // sorterad per bit; hela listan sorteras nedan, som placeEvents gör
@@ -202,7 +204,7 @@ export async function warmVisibleEvents(places, events, sliceMs = 40, chunk = 50
  * Ett land utan en enda synlig händelse har ändå kort (beslut 2026-12-11, alla-lander-far-kort): flagga, huvudstad och en kort historia.
  * Platsen följs då över hela tidslinjen, och kortet säger att det ännu inte finns några händelser. Gäller bara länder med gräns.
  */
-export const isBareCountry = (place, events) => place?.type === 'country' && !!place.boundary?.geometry && !events.length;
+export const isBareCountry = (place, events) => place?.type === 'country' && hasBoundary(place) && !events.length;
 
 export function entry(app) {
   const { data } = app;
@@ -228,7 +230,8 @@ export function entry(app) {
       const evs = place ? visible(place) : [];
       const bare = isBareCountry(place, evs);
       if (!evs.length && !bare) return { unavailable: 'place.unavailable' };
-      await ensurePlaceFacts(place);
+      // Gränsen (konturen, regionvyn) och, för ett landskap, grannlandskapens (#4255). Gick den inte att ladda följs platsen ändå, utan kontur
+      await Promise.all([ensurePlaceFacts(place), loadPlaceBoundary(place)]);
       const { from, to, lastEnd } = bare ? { from: MIN_YEAR, to: MAX_YEAR, lastEnd: MAX_YEAR } : selectionSpan(evs);
       return { title: bare ? t(place.name) : `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
         center: place.view.center, zoom: place.view.zoom, place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };

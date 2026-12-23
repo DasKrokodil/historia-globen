@@ -29,6 +29,7 @@ import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, deco
 import { ui } from '../i18n.js';
 import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
+import { utanProva } from '../prova.js';
 
 const POLL_MS = 700;
 /** En länk med d=geologic (#3779): jordens läge har varken tur, lektion, uppdrag eller jämförelse, så de fälten i hashen läses inte. */
@@ -272,9 +273,9 @@ export function createAddress(app) {
     return touring || hunting || !!s;
   }
 
-  /** Länken till vyn som den ser ut nu. */
+  /** Länken till vyn som den ser ut nu. ?prova= (#4458) följer inte med i det som delas. */
   function link() {
-    return `${location.origin}${location.pathname}${search()}${hashOf(current(), position())}`;
+    return `${location.origin}${location.pathname}${utanProva(search())}${hashOf(current(), position())}`;
   }
 
   /**
@@ -294,7 +295,7 @@ export function createAddress(app) {
   /** Länken till vyn nu och raden om vart den leder, för QR-rutan i lektionsläget (#4185). Skriver länken i adressen, som Dela. */
   function describe() {
     const url = link();
-    history.replaceState(null, '', url);
+    history.replaceState(null, '', `${location.pathname}${search()}${hashOf(current(), position())}`); // adressraden behåller ?prova=
     settle();
     return { url, opens: opens() };
   }

@@ -91,6 +91,13 @@ test('markörgränsen: de viktigaste behålls först (valda, top, major, övriga
   assert.deepEqual([...markersToHide(items, 5)], ['delvis']);
 });
 
+test('markörgränsen: en lokal händelse döljs före en vanlig, även en lokal med major (#4315)', () => {
+  const items = [m('lokal-major', { major: true, reach: 'local' }), m('lokal', { reach: 'local' }), m('vanlig'), m('major', { major: true })];
+  assert.deepEqual([...markersToHide(items, 3)], ['lokal']);
+  assert.deepEqual([...markersToHide(items, 2)].sort(), ['lokal', 'lokal-major']);
+  assert.deepEqual([...markersToHide([m('lokal-vald', { reach: 'local', pinned: true }), m('vanlig')], 1)], ['vanlig']);
+});
+
 test('markörgränsen: valda och markerade döljs aldrig, även när de är fler än gränsen', () => {
   const items = [m('a', { pinned: true }), m('b', { pinned: true }), m('c', { top: true })];
   assert.deepEqual([...markersToHide(items, 1)], ['c']);

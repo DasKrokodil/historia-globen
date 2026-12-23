@@ -10,6 +10,9 @@ import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../mod
 import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink, gradeText } from './print-sheet.js';
 import { ui } from '../i18n.js';
+
+// Ett år som slutar med punkt ("2600 f.Kr.") före meningens punkt ger annars "f.Kr.." (#1862, som panel.js); tre punkter rörs inte
+const oneStop = text => String(text).replace(/(?<!\.)\.\.(?!\.)/g, '.');
 import { takeawaysHtml } from './panel.js';
 import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
@@ -83,6 +86,12 @@ export function tripProgress(tour, trips) {
 
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
 
+/** Byter knappens text men lämnar ikonen framför den (#4262): den sista textnoden i knappen, eller en ny efter ikonen. */
+function setButtonText(button, text) {
+  const node = [...button.childNodes].reverse().find(n => n.nodeType === Node.TEXT_NODE);
+  if (node) node.textContent = text; else button.append(text);
+}
+
 export class TourPlayer {
   /**
    * els: knappen, menyn, listan och kortets delar (index.html).
@@ -107,7 +116,7 @@ export class TourPlayer {
     if (!this.entries.length) return;
 
     const label = key => t(this.labels[key]) || '';
-    this.button.textContent = label('button') || ui('tour.button');
+    setButtonText(this.button, label('button') || ui('tour.button'));
     this.menuTitle.textContent = label('menuTitle');
     this.back.textContent = `← ${label('back')}`;
     this.closeBtn.setAttribute('aria-label', label('end'));
@@ -146,6 +155,14 @@ export class TourPlayer {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
       if (app.lesson?.active) return;
+      // Ligger ett händelsekort öppnat ur turen (Läs om händelsen) är det den översta ytan: Esc stänger det först (#4336), och turfrågan kommer först när inget kort ligger över (fynd A3 före v6.9.0).
+      // Platskortet som ett steg visar hör till steget och räknas inte.
+      const detail = document.getElementById('detail');
+      if (detail && !detail.hidden && !detail.classList.contains('detail-place')) {
+        app.select(null, false);
+        this.read?.focus?.({ preventScroll: true });
+        return;
+      }
       this.escapeTour();
     });
 
@@ -448,7 +465,7 @@ export class TourPlayer {
     this.card.dataset.line = step.line ? step.line.file : '';
     this.card.dataset.mark = step.mark ? t(step.mark.label) : ''; // för webbläsartestet
     // Lektionsläget (#4180): bara stegkortet syns; händelsens och platsens kort ligger bakom knappen i stegkortet (Visa händelsen), som i smal skärm
-    const inline = !app.narrow.matches && !app.lesson?.active;
+    const inline = !app.narrow.matches && !app.landscape?.on && !app.lesson?.active; // liggande telefon (#4204): panelen till höger rymmer ett kort i taget, så faktarutan öppnas med Läs om händelsen
     if (step.open && inline && !holdOpen) app.select(step.open, false);
     else if (step.open) app.mark(step.open);
     else app.select(null, false);
@@ -737,7 +754,7 @@ export class TourPlayer {
   /** Texten när uppgiften är klar: gjort-raden, och för ett svar förklaringen med källornas namn. */
   doneText(step) {
     const task = step.task;
-    if (task.kind === 'goToYear') return ui('tour.task.doneYear', { year: formatYear(Math.round(step.at)) });
+    if (task.kind === 'goToYear') return oneStop(ui('tour.task.doneYear', { year: formatYear(Math.round(step.at)) }));
     if (task.kind === 'openEvent') return ui('tour.task.doneEvent');
     const src = (task.explain?.sources ?? []).map(id => this.app.srcById?.[id]).filter(Boolean).map(x => (typeof x.title === 'string' ? x.title : t(x.title)));
     return [ui('tour.task.right'), t(task.explain?.text), src.length ? `${ui('tour.task.sources')}: ${src.join('; ')}.` : '', ui('tour.task.goOn')].filter(Boolean).join(' ');
@@ -795,7 +812,7 @@ export class TourPlayer {
     this.card.dataset.ending = '1';
     this.card.scrollTop = 0;
     const year = formatYear(Math.round(app.timeline.year));
-    const lead = ui('tour.left', { year });
+    const lead = oneStop(ui('tour.left', { year }));
     // Krigsturen visar krigets punkter (#500); en annan tur kan ha egna (#1920); annars stegens rubriker
     const takeaways = takeawaysHtml(war ? war.story?.takeaways : tour.takeaways, app.srcById, false, 4) // rubrikerna ligger direkt under kortets titel (H3), den dolda rubriken är H4;
     this.title.textContent = takeaways ? ui('story.takeaways') : ui('tour.recap');
@@ -1010,9 +1027,8 @@ export class TourPlayer {
     this.text.replaceChildren(...nodes);
   }
 
-  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). */
+  /** Knappens text för steget: Läs om händelsen eller Läs om platsen (båda i data/turer/index.json, labels, #1464). Samma text i tur och lektion (#4364); i en lektion ligger kortet bakom knappen (#4180). */
   readLabel(step) {
-    if (this.app.lesson?.active) return ui(step.place ? 'lesson.showPlace' : 'lesson.showEvent'); // i en lektion är kortet bakom knappen (#4180)
     return t(this.labels[step.place ? 'readPlace' : 'read']);
   }
 
@@ -1152,7 +1168,7 @@ export class TourPlayer {
     const opener = this.opener;
     const visible = el => el?.isConnected && el.offsetParent !== null;
     // Är knappen dold (Turer står i Mer i smal skärm och Mer är stängd) tas Mer-knappen, som förvarningen (js/ui/content-warning.js)
-    const back = [opener, this.button, document.getElementById('more-toggle'), document.getElementById('btn-more')].find(visible) ?? null;
+    const back = [opener, this.button, document.getElementById('more-toggle')].find(visible) ?? null;
     (back ?? app.fallbackFocus?.())?.focus({ preventScroll: true });
     // Besked efter utgången (#1572): turen är slut, vilket år man står på, och ett sätt att börja om. Inte när ett annat läge tog över.
     // Efter en lektion och när slutkortet (#1866) redan har sagt det och stängdes med Stäng visas bara vägen tillbaka, om året har flyttats.
@@ -1165,7 +1181,7 @@ export class TourPlayer {
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(ui(wasLesson ? 'lesson.left' : 'tour.left', { year }), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+      app.linkNotice.showText(oneStop(ui(wasLesson ? 'lesson.left' : 'tour.left', { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
     }
     this.opener = null;
   }

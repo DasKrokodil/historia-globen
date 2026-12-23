@@ -1,5 +1,5 @@
 // Små layoutfel från persona-testet (#3407, del av #3394) i en riktig webbläsare:
-//   U-11  bottenremsan på tidslinjen: markeringsnoten, skalraden, engångstipset och teckenförklaringen syns aldrig två åt gången,
+//   U-11  bottenremsan på tidslinjen: markeringsnoten, skalraden och teckenförklaringen syns aldrig två åt gången,
 //         och markeringsnoten försvinner efter ungefär fyra sekunder
 //   U-10  lektionsläget har inga tomma rubriker i Meny (För skolan, och Utforska i mobil)
 //   U-16  faktarutans text syns under bilden även i ett högt datorfönster (1400 × 900), där bilden förut fyllde hela rutan
@@ -48,25 +48,21 @@ const synligaRader = page => page.evaluate(() => {
   return {
     mark: synlig(document.getElementById('timeline-mark-note')),
     scale: synlig(document.getElementById('timeline-scale-note')),
-    tip: synlig(document.getElementById('year-tip')),
     legend: legendText,
   };
 });
 const antalSynliga = r => Object.values(r).filter(Boolean).length;
 
-await check('bottenremsan: markeringsnot, skalrad, tips och teckenförklaring syns aldrig två åt gången (#3407, U-11)', async () => {
+await check('bottenremsan: markeringsnot, skalrad och teckenförklaring syns aldrig två åt gången (#3407, U-11)', async () => {
   const { page, context, errors } = await open({ width: 1400, height: 900, hash: '#y=1889&lang=sv' });
   try {
-    // Första besöket: tipset syns och döljer teckenförklaringen
-    await page.waitForFunction(() => !document.getElementById('year-tip').hidden, null, { timeout: 15000 });
-    let r = await synligaRader(page);
-    if (!r.tip || antalSynliga(r) !== 1) throw new Error(`vid första besöket ska bara tipset synas: ${JSON.stringify(r)}`);
-    // Ett tangenttryck på reglaget som flyttar året över en skarv (Home går till reglagets första år, över alla skarvar) visar skalraden ("Här går tiden snabbare …", #3499), som tar över från tipset
+    let r;
+    // Ett tangenttryck på reglaget som flyttar året över en skarv (Home går till reglagets första år, över alla skarvar) visar skalraden ("Här går tiden snabbare …", #3499), som tar över från teckenförklaringen
     await page.focus('#track');
     await page.keyboard.press('Home');
     await page.waitForFunction(() => !document.getElementById('timeline-scale-note').hidden, null, { timeout: 15000 });
     r = await synligaRader(page);
-    if (!r.scale || antalSynliga(r) !== 1) throw new Error(`skalraden ska synas ensam (tipset och teckenförklaringen döljs): ${JSON.stringify(r)}`);
+    if (!r.scale || antalSynliga(r) !== 1) throw new Error(`skalraden ska synas ensam (teckenförklaringen döljs): ${JSON.stringify(r)}`);
     // Ett tryck på en markering visar noten, som tar över från skalraden
     const mark = page.locator('#track-ff .tff').first();
     if (!(await mark.count())) throw new Error('inga Visste du?-markeringar på tidslinjen');
@@ -93,27 +89,24 @@ for (const [namn, vp] of [['dator', { width: 1400, height: 900 }], ['mobil', { w
     const { page, context, errors } = await open({ ...vp, hash: '#t=andra-varldskriget&m=lektion&s=stalingrad&lang=sv' });
     try {
       await page.waitForFunction(() => document.querySelector('.app')?.classList.contains('lesson'), null, { timeout: 30000 });
-      await page.click(vp.width > 760 ? '#btn-more' : '#more-toggle');
+      await page.click('#more-toggle');
+      await page.evaluate(() => document.querySelectorAll('.menu-group-btn[aria-expanded="false"]').forEach(b => b.click()));
       await page.waitForTimeout(400);
       const tomma = await page.evaluate(() => {
         const synlig = el => { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
-        // En rubrik är tom om ingen annan synlig knapp eller länk hör till den: i en grupp (action-group) alla knappar i gruppen, i Mer-menyn
-        // knapparna fram till nästa rubrik
+        // En rubrik är tom om ingen synlig knapp eller länk hör till den. I smal skärm är rubriken en knapp (.menu-group-btn), i bred en etikett.
         const ut = [];
-        for (const label of document.querySelectorAll('.action-label, .extra-label')) {
-          if (!synlig(label)) continue;
-          let innehall = 0;
-          if (label.classList.contains('action-label')) innehall = [...label.parentElement.querySelectorAll('button, a')].filter(synlig).length;
-          else {
-            for (let el = label.nextElementSibling; el && !el.classList.contains('extra-label'); el = el.nextElementSibling) if (synlig(el)) innehall++;
-          }
+        for (const g of document.querySelectorAll('.menu-group')) {
+          const label = g.querySelector('.menu-label, .menu-group-btn');
+          if (![...g.querySelectorAll('.menu-label, .menu-group-btn')].some(synlig)) continue;
+          const innehall = [...g.querySelectorAll('.menu-group-body button, .menu-group-body a')].filter(synlig).length;
           if (!innehall) ut.push(label.textContent.trim());
         }
         return ut;
       });
       if (tomma.length) throw new Error(`tomma rubriker syns: ${tomma.join(', ')}`);
       // Rubrikerna som har rader kvar ska finnas (så att provet inte godkänner att allt döljs)
-      const rubriker = await page.evaluate(() => [...document.querySelectorAll('.extra-label')].filter(l => getComputedStyle(l).display !== 'none').map(l => l.textContent.trim()));
+      const rubriker = await page.evaluate(() => [...document.querySelectorAll('.menu-group')].filter(g => g.querySelector('.menu-group-body button, .menu-group-body a') && [...g.querySelectorAll('.menu-group-body button, .menu-group-body a')].some(e => e.getClientRects().length)).map(g => g.querySelector('.menu-label')).map(l => l.textContent.trim()));
       if (rubriker.length < 2) throw new Error(`rubrikerna med innehåll ska finnas kvar: ${rubriker.join(', ')}`);
       if (errors.length) throw new Error(`konsolfel: ${errors.join(' | ')}`);
     } finally { await context.close(); }

@@ -5,11 +5,12 @@ import { t, settings, loadReligions, loadForSources, spaceKey } from '../model.j
 import { LANG, ui } from '../i18n.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
-import { FIRST_ROWS, nextLimit, visibleRows, progress } from './sources-batches.js';
+import { FIRST_ROWS, nextLimit, visibleRows, progress, formatCount, totalText } from './sources-batches.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Sökningen bryr sig inte om stora bokstäver eller accenter (å, ä, ö räknas som a, a, o)
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const nf = n => formatCount(n, LANG);
 const short = (s, n = 70) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 const GROUPS = [
@@ -131,7 +132,7 @@ export class SourcesDialog {
     Object.assign(this, { root, body, data, openBtn });
     this.versionPromise = null;
     this.onSettings = () => {};
-    this.onFeedback = () => {}; // Lämna förslag i raden om projektet (main.js öppnar formuläret)
+    this.onFeedback = () => {}; // Skicka förslag i raden om projektet (main.js öppnar formuläret)
     this.query = '';
     this.group = null;
     this.status = '';   // statusfiltret (#517): '' = alla, annars en nyckel i LEVELS
@@ -181,7 +182,7 @@ export class SourcesDialog {
         else if (x.review === 'source-checked') counts.checked++;
         else counts.draft++;
       }
-      return ui('sources.total', { checked: counts.checked + counts.two, two: counts.two, draft: counts.draft });
+      return totalText(counts, ui, LANG);
     };
 
     this.body.innerHTML = `
@@ -208,7 +209,6 @@ export class SourcesDialog {
       <div class="src-list"></div>
       <!-- Registret ritas i omgångar (#3529): första vyn är kort, resten läses in med Visa fler -->
       <div class="src-more" hidden>
-        <p class="src-more-status"></p>
         <button type="button" class="chip-btn src-more-btn"></button>
       </div>
       <div class="check-row">
@@ -216,7 +216,6 @@ export class SourcesDialog {
         <label for="show-drafts">${esc(ui('sources.showDrafts'))}</label>
       </div>
       <details class="src-method src-news" data-news hidden></details>
-      <p class="src-version" hidden></p>
       <details class="src-method">
         <summary>${esc(ui('sources.methods'))}</summary>
         ${this.summaryHtml()}
@@ -230,11 +229,13 @@ export class SourcesDialog {
           <p>${esc(ui('sources.urval.p2'))}</p>
           <p>${esc(ui('sources.urval.p3'))}</p>
           <p>${esc(ui('sources.urval.p4'))}</p>
+          <p class="src-balance">${esc(ui('sources.urval.balance'))}</p>
           <p>${esc(ui('sources.urval.p5'))}</p>
           <!-- Om projektet (#1575): licenser, en ingång för förslag och stöd där tvivlet uppstår, och länken till källkoden -->
           <p class="src-about">${esc(ui('sources.about'))} <button type="button" class="link-btn" data-open-feedback aria-haspopup="dialog" aria-controls="feedback">${esc(ui('help.feedbackBtn'))}</button> · <a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="${esc(ui('help.kofiLabel'))}">${esc(ui('more.support'))}<span aria-hidden="true"> ↗</span></a> · <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer">${esc(ui('sources.sourceCode'))}<span aria-hidden="true"> ↗</span><span class="sr-only"> ${esc(ui('legend.newTab'))}</span></a></p>
         </section>
-      </details>`;
+      </details>
+      <p class="src-version" hidden></p>`;
     this.body.querySelector('[data-all]')?.addEventListener('click', () => this.open());
     this.body.querySelector('[data-open-feedback]')?.addEventListener('click', () => this.onFeedback());
     for (const b of this.body.querySelectorAll('[data-jump]')) b.addEventListener('click', () => this.jumpTo(b.dataset.jump));
@@ -382,7 +383,7 @@ export class SourcesDialog {
     const groups = GROUPS.map(g => this.groups[g.id]).filter(g => g.id !== 'other' || g.uses.size);
     const loadingReligions = !this.data.religionsDoc;
     const pick = this.highlight ? s => this.highlight.includes(s.id) : () => true;
-    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const plural = (n, one, many) => `${nf(n)} ${n === 1 ? one : many}`;
     const status = LEVELS.find(l => l.key === this.status) ?? null;
     const options = this.statusOptions(groups);
     const select = this.body.querySelector('#src-status');
@@ -407,7 +408,7 @@ export class SourcesDialog {
         : g.id === 'other' ? ui('sources.unused')
         : g.items.length ? ui('sources.noReview') : ui('sources.noItems');
       const status = g.reviewed
-        ? LEVELS.filter(l => l.key !== 'draft' || g.counts.draft).map(l => `<span class="lv-txt"><i class="lv-${l.key}"></i>${g.counts[l.key]} ${l.label}</span>`).join('')
+        ? LEVELS.filter(l => l.key !== 'draft' || g.counts.draft).map(l => `<span class="lv-txt"><i class="lv-${l.key}"></i>${nf(g.counts[l.key])} ${l.label}</span>`).join('')
         : `<span class="lv-txt">${note}</span>`;
       return `<button type="button" class="src-group" data-group="${g.id}" aria-pressed="${this.group === g.id}">
         <span class="src-group-name">${esc(g.label)}</span>
@@ -452,7 +453,7 @@ export class SourcesDialog {
     const sections = plan.map(({ g, rows, imgRows }) => {
       const imgHtml = take(imgRows), rowHtml = take(rows);
       if (!imgHtml.length && !rowHtml.length) return '';
-      const imgTable = imgHtml.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${imgRows.length}</span></h5>
+      const imgTable = imgHtml.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${nf(imgRows.length)}</span></h5>
         <div class="src-table-wrap"><table class="src-table src-images">
           <thead><tr><th>${esc(ui('sources.event'))}</th><th>${esc(ui('sources.kind'))}</th><th>${esc(ui('sources.credit'))}</th><th>${esc(ui('sources.license'))}</th></tr></thead>
           <tbody>${imgHtml.join('')}</tbody>
@@ -463,7 +464,7 @@ export class SourcesDialog {
           <tbody>${rowHtml.join('')}</tbody>
         </table></div>` : '';
       return `<section class="src-section" data-group="${g.id}">
-        <h4>${esc(g.label)} <span class="src-n">${g.images ? imgRows.length + rows.length : rows.length}</span></h4>
+        <h4>${esc(g.label)} <span class="src-n">${nf(g.images ? imgRows.length + rows.length : rows.length)}</span></h4>
         ${imgTable}${srcTable}
       </section>`;
     }).filter(Boolean);
@@ -472,7 +473,7 @@ export class SourcesDialog {
       + (status ? ` ${ui('sourcesSummary.filtered', { status: `"${statusLabel}"` })}` : '');
     // En källa kan finnas i flera grupper och bilder har egna rader. Räkna samma rader som Visa fler.
     const listShown = ui(more.total === 1 ? 'sources.listOne' : 'sources.listShown', {
-      shown: more.shown, total: more.total, where,
+      shown: nf(more.shown), total: nf(more.total), where,
     });
     this.body.querySelector('.src-hits').textContent = more.total ? listShown
       : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where });
@@ -480,8 +481,7 @@ export class SourcesDialog {
     const moreRow = this.body.querySelector('.src-more');
     moreRow.hidden = !more.rest;
     if (more.rest) {
-      moreRow.querySelector('.src-more-status').textContent = listShown;
-      moreRow.querySelector('.src-more-btn').textContent = ui(more.next === 1 ? 'sources.moreOne' : 'sources.more', { n: more.next });
+      moreRow.querySelector('.src-more-btn').textContent = ui(more.next === 1 ? 'sources.moreOne' : 'sources.more', { n: nf(more.next) });
     }
   }
 
@@ -500,8 +500,9 @@ export class SourcesDialog {
     target.focus();
   }
 
-  hide() {
+  hide(refocus = true) {
     this.root.hidden = true;
+    if (!refocus) { this.returnTo = null; this.returnHost = null; return; } // en annan dialog har öppnats och behåller fokus (#4336)
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
     const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
     const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;

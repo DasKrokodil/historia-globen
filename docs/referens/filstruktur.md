@@ -8,7 +8,11 @@ CONTENT-LICENSE.md   sammanfattning av licenser för kod, data och bilder
 THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
+manifest.webmanifest manifestet för hemskärmen (name, short_name, start_url, display standalone, nattfärgen som background_color och theme_color, ikoner 192, 512 och maskbar 512; ingen service worker, #4359)
+favicon.ico          sidans ikon i 16, 32 och 48 px, där webbläsare letar utan länk (#4359); görs av tools/ikoner.mjs
 css/style.css
+fonts/               typsnitten som woff2 (IM Fell English, Instrument Sans, IBM Plex Mono, latin och latin-ext), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
+vendor/three/0.160.0/ three.module.min.js (three.js 0.160.0, samma fil som npm-paketet) och MIT-licensen, från egen domän (#4239)
 affisch-a.html       prototyp av affisch A, "Vad hände samtidigt?": HTML-utskriftsvy för A4 och A3 (?year=1000&lang=sv&size=a4), egen sida utan att röra nuvarande affisch (#2582)
 css/affisch-a.css     den ljusa utskriftsvyns stilmall och print-CSS (#2582)
 js/main.js            startar allt och kopplar ihop delarna
@@ -43,6 +47,13 @@ js/globe.js           3D-globen, kamera, styrning, ekvirektangulära canvasar, b
 js/start-view.js      startbilden: kameran och startzoomen utan delad adress (#1317), delas med testerna
 js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning: samma ritning i högre upplösning för det som syns
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
+js/prova.js             provläget ?prova=<namn> på dev: isProva(), märkningen "Provläge: …" och Stäng av; ignoreras i produktion (#4458)
+js/prova-bygge.js       PROVLAGE = false i källträdet; bygget för dev sätter true i dist/ (scripts/provlage.py)
+js/overraska.js         provläget Överraska mig (?prova=overraska): knappen, det korta kortet, Visa mer och Dela, och frågan i Gissa först (?prova=gissa); hämtas bara med provläget (#4459)
+js/overraska-urval.js   vilka fun facts som får överraska, första meningen i kortet och när det går att gissa vad som kom först (rena funktioner)
+js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
+js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
+js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad skala, uppspelning
@@ -77,6 +88,7 @@ js/layers/moments.js  ögonblick: ringen som spelas på lagerbilden vid en händ
 js/ui/clusters.js     klustring av händelser som ligger nära varandra
 js/ui/cluster-list.js lista över en klunga som inte kan delas av zoom: ett tryck öppnar händelserna (#3551)
 js/ui/focusmenu.js    fokusmenyn: välj ett krig, rike eller en religion att följa
+js/ui/explain.js      raden "Vad är det här?": en fällbar förklaring i en ruta som redan är öppen (#4360)
 js/ui/thememenu.js   knappen Teman: kortlista över temana med namn, antal händelser och tidsspann; ett val startar temafokus (#3465)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
@@ -96,10 +108,14 @@ js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsd
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
+js/ui/landscape.js liggande telefon: panelen till höger och globen till vänster (setViewShift, klassen lp-panel och --lp-panel-w på roten) och knappen som fäller ihop tidsknapparna, bred layout under 480 px höjd (#4204)
+js/ui/icons.js        delade spelikoner som SVG (spela, pausa, spela igen) för alla spelknappar, inget textmärke U+25B6 (#4346)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, filter, detaljvy
+js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
 js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
+js/ui/ff-cluster.js   listan för en klunga av Visste du?-märken i smal skärm (#4409)
 js/ui/sources.js      sidan Om källorna
 js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
 js/ui/qr.js           egen QR-kodare (byte-läge, felkorrigering L och M, version 1–40, SVG med tyst zon), ren funktion utan beroenden; prov i tests/qr.test.mjs (#4185)
@@ -110,21 +126,31 @@ js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
 js/ui/global-box.js    rutan "Hela jorden": globala händelser för året eller intervallet, utan markör; en rad öppnar faktarutan (#3386)
-js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier, × och Återställ vyn (#3466)
+js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier och ×, utan egen återställning (#3466, #4363)
 js/just-nu-rules.js   vad märkena i raden Just nu säger (rena funktioner, prövade i tests/just-nu-rules.test.mjs, #3466)
 js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till en stor plats (regionvyn på globen, #1644)
 js/ui/poster.js       A4-affisch som PNG från Platt vy
 js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
 js/poster-a.js       urval (godkänt blad eller spridning över världsdelar), korttexter, källnummer och kartpunkter för affisch A; ren logik som tests/affisch-a.test.mjs prövar (#2582)
 js/ui/routepop.js     klickrutan för vägar och resor
+js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg (#363)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, frågor ur befintliga fun facts (#65)
+js/ui/resa.js         prototypen Tidsresenären på sidan spel.html, bara på dev (#472)
+js/ui/resa-games.js   Tidsresenärens småspel (#472)
+js/ui/resa-dom.js     liten elementhjälp för Tidsresenären (#472)
+js/ui/resa-scen.js    spelsidans bilder och guiden Tick (#472)
+js/ui/resa-ljudfx.js  musik och effekter i spelet, gjorda med WebAudio (#472)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget; kortet är en dialog i stängregistret (#1315)
 js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur turens lärarfält (#738)
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)
 js/quiz-rules.js      quizets regler: frågor och säkert felaktiga svar, delas med testerna (#65)
+js/resa-rules.js      Tidsresenärens regler: hopp, jobb, energi och pass, delas med testerna (#472)
+js/spel.js            startar spel.html (#472)
+spel.html, css/spel.css  Tidsresenärens egna sida, bara i dev-bygget (#472)
+images/resa/          spelets AI-genererade illustrationer (docs/tidsresenaren-bilder.md)
 js/daily-question.js  datumstyrd quizfråga med växling mellan världsdelar, utan poäng (#2666)
 js/samtidighet.js     definitionen av "samtidigt" och "nära i tid" för fun facts, quiz och jakt, delas med testerna (#1311)
 js/paragraphs.js      långa faktatexter i korta stycken, ren presentation: orden är desamma, delas med testerna (#1571)
@@ -143,14 +169,20 @@ tests/regionfokus.mjs fristående Playwright-kontroll av fokus från platskort t
 tests/flodesmatning.mjs fristående mätning av flödesmotorn (bilder/s på dator och i mobilprofil, glob och Platt vy, #399); ingen kontroll
 tests/fixtures/flodesprov.json PROVDATA för flödesmotorn (syntetiska värden, läses bara med ?flodesprov=1 som data/prov/flodesprov.json, som bara dev-bygget får, #399, #3868, docs/flodesmotor.md)
 scripts/flodesprov.py     kopierar provdatan till dist/ bara för dev-bygget och kontrollerar att produktion inte får den (#3868)
+scripts/provlage.py       slår på provlägen i dist/ bara för dev-bygget och kontrollerar att produktion inte får dem (#4458)
 data/LICENSE          licens för data: CC BY 4.0
 data/handelser/       händelserna, en redigeringsfil per period (fkr.json, 1-1499.json … 1946-1979.json, 1980-.json); här redigeras händelser (#394)
 data/events.json      alla händelser i en fil, byggs av tools/dela_data.py ur data/handelser/; redigeras inte
 data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelser (#2619)
 data/funfacts.json    fun facts (kopplade till händelse-id)
+data/overraska.json     fun facts som Överraska mig hoppar över, med skäl (provläge, #4459)
 data/missuppfattningar.json vanliga historiska missuppfattningar: påstående, vad källorna säger och ursprung (#838); visas i faktarutan för händelserna i `events`
-data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth
+data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth; källfilen: sidan läser listan data/genererat/platser.json och data/platser/gransen/ (#4255)
+data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivna av tools/dela_platser.py ur data/platser.json (#4255); redigeras inte
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
+data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
+data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)
+tools/ljud_sprak.py   hämtar språkspelets ljudklipp, körs av arbetsflödet Hämta språkljud (#472)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/perspektiv.json  I perspektiv: jämförelser med två led, värde och källa; kvoten räknas i js/perspektiv.js (#128)
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
@@ -173,7 +205,7 @@ data/land.json        grundkarta: Natural Earth 1:50m, färdigprojicerad SVG-pat
 data/land-10m.json    finare kust: Natural Earth 1:10m, samma format; laddas först när utsnittet vid inzoomning används (tools/land_10m.mjs)
 data/empires/         riken: index.json och en fil per rike, byggs med tools/riken.py ur Cliopatria
 data/routes/          vägar och resor: index.json listar filerna, en fil per resa eller väg (#38)
-data/genererat/       händelser och riken uppdelade i mindre filer som sidan laddar (#337), med en fil per språk ovanpå (#675); skrivs av tools/dela_data.py, redigeras inte
+data/genererat/       händelser och riken uppdelade i mindre filer som sidan laddar (#337), med en fil per språk ovanpå (#675), och platslistan platser.json med härledda fält (#4255); skrivs av tools/dela_data.py, redigeras inte
 data/oversattning.json spärren mot oöversatta texter och registret över översättningar (#675); skrivs av tools/oversattning.py, publiceras inte
 data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och punkt ur Wikidata (CC0), som tools/ortnamn.py lägger till (#1676); publiceras inte
 data/textlangd.json   spärren mot långa faktatexter: sammanfattningar över 300 tecken per fil, som bara får minska (#1599); skrivs av tools/textlangd.py, publiceras inte
@@ -202,9 +234,10 @@ images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kar
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan i månvyn: LROC WAC Global Morphology Mosaic, 2048 × 1024 WebP (#1527)
 images/incoming/      Rikards nya bilder, innan de konverteras
-img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/
+img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/; delningsbilden img/delningsbild.png (og:image, #4358) tas med tools/delningsbild.mjs
+img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png, img/apple-touch-icon.png  manifestets ikoner och hemskärmsikonen, gjorda ur img/favicon.svg av tools/ikoner.mjs (Playwright, `node tools/ikoner.mjs`; `--kontroll` kontrollerar storlekarna); ändras favicon.svg körs skriptet om (#4359)
 schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden, Dagens citat (#2616) och religionerna med tro utan stat (#2615)
-tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/ eller empires/index.json
+tools/                hjälpskript som körs för hand; tools/license_manifests.py genererar licensmanifesten, och dela_data.py körs efter ändring i data/handelser/, empires/index.json eller data/platser.json (den kör också tools/dela_platser.py, #4255)
 docs/                 dokumentation: produkt (vision, användare, användningsfall, UX, granskningslinser i docs/produkt/), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, publicering (DEPLOYMENT.md), besökarnas förslag (feedback.md), externa granskningar (granskningar/)
 scripts/              build-site.sh kopierar webbplatsens filer till dist/ och kör validate-site.py (publicering, ingen kodändring); pages-function-check.sh startar formulärets funktion som Cloudflare (#663); kontrolltackning.mjs bevisar att varje webbläsarkontroll ligger i exakt ett CI-jobb (#864)
 .orchestra/           dirigenten och orkestern: project.md (projektets policy) och shared/ (fäst version, redigeras inte)

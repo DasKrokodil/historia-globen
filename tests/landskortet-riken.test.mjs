@@ -433,7 +433,12 @@ test('de nya texterna för landkortet finns på alla fem språken med samma plat
 test('landkortets inledning är kort och rikesstyckena ligger i introNotes (#2353)', () => {
   for (const pl of places) {
     for (const lang of LANGS) {
-      if (pl.type === 'country') assert.equal(pl.intro[lang].split('\n').filter(Boolean).length, 2, `${pl.id}: två rader i ${lang}`);
+      // Inledningen är en rad (#4363, T-16): "Följ Mali genom tiden: tryck på Spela eller dra i tidslinjen." Tre länder (Moldavien, Malta, Cypern) har en första rad om landets
+      // egen historia före raden om att spela, och behåller två rader
+      if (pl.type === 'country') {
+        const lines = pl.intro[lang].split('\n').filter(Boolean).length;
+        assert.equal(lines, ['moldavien', 'malta', 'cypern'].includes(pl.id) ? 2 : 1, `${pl.id}: ${lines} rader i ${lang}`);
+      }
       assert.ok(pl.intro[lang].length <= 400, `${pl.id}: inledningen (${lang}) är ${pl.intro[lang].length} tecken, högst 400`);
       if (pl.introNotes) assert.ok(pl.introNotes[lang]?.trim(), `${pl.id}: introNotes saknar ${lang}`);
     }

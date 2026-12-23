@@ -73,7 +73,7 @@ export class ContentWarning {
     this.pending = null;
     // Knappen som började kan ha stängts med sin meny (smal skärm): då Mer-knappen, sist tidsreglaget, så att fokus aldrig hamnar på en dold knapp
     if (refocus) {
-      const to = [p.opener, document.getElementById('more-toggle'), document.getElementById('btn-more'), document.getElementById('track')]
+      const to = [p.opener, document.getElementById('more-toggle'), document.getElementById('track')]
         .find(el => el?.isConnected && el.offsetParent !== null);
       to?.focus({ preventScroll: true });
     }

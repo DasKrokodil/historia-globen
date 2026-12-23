@@ -5,7 +5,7 @@
 // Gränssnittets texter hämtas med ui('nyckel') ur data/ui/<språk>.json.
 import { LANG, ui, hasUi } from './i18n.js';
 import { HUMAN_SCALE, HISTORY_FIRST } from './time-scale.js';
-import { linkIncludeEvents } from './place-geo.js';
+import { linkIncludeEvents, hasBoundary } from './place-geo.js';
 import { splitGlobal } from './global-events.js';
 export { LANG, ui };
 const FALLBACK = ['en', 'sv'];
@@ -49,7 +49,12 @@ for (const c of CATEGORIES) {
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
 // Grafisk symbol när en händelse saknar bild (#237, #3654): händelsens egen ikon, annars kategorins.
-export const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
+// Varje kategori har en egen symbol, och ingen symbol delas av två kategorier (#4362, docs/beslut/2026-12-22-kategorisymboler-4362.md; prov i tests/kategoriforklaring.test.mjs).
+// Symbolen är en andra kodning bredvid färgen och formen (CAT_SHAPE); namnet är fortfarande det som bär betydelsen.
+export const CAT_ICON = {
+  natur: 'leaf', manniskan: 'footprint', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', krig: 'swords',
+  kultur: 'columns', sport: 'trophy', ekonomi: 'scales', halsa: 'heart-pulse', klimat: 'mountain-city', katastrofer: 'flame', rymden: 'rocket',
+};
 
 // Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
 // i kategorins färg. Fem kategorier ersätter pricken med en form, så att alla par som annars blandas ihop vid simulerad
@@ -87,6 +92,18 @@ export const OVERVIEW_TAG = 'oversikt';
  * Ligger i model.js och inte i layers/events.js, som drar in three.js och därför inte går att läsa i node-testerna.
  */
 export const eventTags = e => [...(Array.isArray(e?.tags) ? e.tags : []), ...(e?.significance === 1 ? [OVERVIEW_TAG] : [])];
+
+// Lokal nivå (#4315, beslut 2026-12-22): landskapshändelser med reach "local" väger lägre i världsvyerna.
+export const isLocal = e => e?.reach === 'local';
+/** Vikt i världsvyerna, lägst först: top 0, major 1, vanlig 2, lokal med major 3, lokal 4. */
+export const worldTier = e => (e.top ? 0 : isLocal(e) ? (e.major ? 3 : 4) : e.major ? 1 : 2);
+/** Sorteringsnyckel som bara flyttar ner lokala händelser: 0 för alla andra, så att deras inbördes ordning är orörd. */
+export const localDemotion = e => (isLocal(e) && !e.top ? worldTier(e) : 0);
+/** Listan med de lokala händelserna sist (stabil sortering, #4437). exempt(item): väger som vanligt. Utan något att flytta ges samma lista tillbaka. */
+export function localLast(items, eventOf, exempt = () => false) {
+  const demotion = it => (exempt(it) ? 0 : localDemotion(eventOf(it)));
+  return items.some(demotion) ? items.slice().sort((a, b) => demotion(a) - demotion(b)) : items;
+}
 
 export const isVisibleReview = r => settings.showDrafts || r === 'source-checked' || r === 'two-sources';
 /** Personer (#161, #2644, beslut 2026-12-01 punkt 8 och 10): kind "person" syns bara i temat Personer (och när de väljs eller söks fram), inte bland vanliga händelser. */
@@ -493,6 +510,14 @@ export function formatDate(iso) {
     ? formatCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]), m[1]) : (iso || '');
 }
 
+/**
+ * Ersätter datum på formen ÅÅÅÅ-MM-DD inne i en text (till exempel kreditraden "AI-genererad med ChatGPT, 2026-10-29") med
+ * språkets datumform: "29 oktober 2026". Månadsnamnen kommer ur språkfilen via formatDate; ogiltiga datum lämnas som de är (#4343).
+ */
+export function localizeIsoDates(text) {
+  return String(text ?? '').replace(/(?<![\d-])\d{4}-\d{2}-\d{2}(?![\d-])/g, iso => formatDate(iso));
+}
+
 // EDTF:s årstidskoder (nivå 1): 21 vår, 22 sommar, 23 höst, 24 vinter. Texterna ligger i språkfilerna (time.season.*, #1473).
 const SEASONS = { 21: 'spring', 22: 'summer', 23: 'autumn', 24: 'winter' };
 
@@ -713,6 +738,11 @@ export async function loadAll() {
   return DATA;
 }
 
+/** Tidsresenärens regler och resmål (#472), bara när spelet öppnas. */
+export const loadResa = () => getJSON('data/resa.json');
+export const loadResaLjud = () => getJSON('data/resa-ljud.json').then(doc => doc.klipp ?? []);
+export const loadQuotes = () => getJSON('data/citat.json').then(doc => doc.citat ?? []);
+
 /** Källregistret (data/sources.json), första gången en faktaruta, Om källorna eller en källrad behöver det. */
 let sourcesPromise = null;
 export const sourcesReady = () => !!DATA?.sourcesLoaded;
@@ -746,19 +776,23 @@ export function loadPerioder() {
  * fil som saknas eller inte går att läsa ger en tom lista; sidan fungerar ändå.
  */
 /**
- * Platser (data/platser.json, #579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första
- * gången Fokusmenyn öppnas eller en plats i adressen börjar. Bara kontrollerade platser (inte draft) behålls; en
+ * Platser (#579): kurerade kort om platsers historia, med dagens gräns som kontur. Laddas första gången Fokusmenyn öppnas
+ * eller en plats i adressen börjar. Sidan läser listan data/genererat/platser.json (#4255, beslut 2026-12-20), som
+ * tools/dela_platser.py skriver ur källfilen data/platser.json: utan gränsens geometri, men med platsens ruta och händelser
+ * uträknade (js/place-geo.js). Gränsen laddas per plats med loadBoundary. Bara kontrollerade platser (inte draft) behålls; en
  * fil som saknas eller inte går att läsa ger en tom lista.
  */
+/** Platslistan som sidan laddar (#4255); källfilen data/platser.json läses bara av verktygen och proven. */
+export const PLACES_LIST = 'data/genererat/platser.json';
 let placesPromise = null, placesList = [], placesStatus = 'idle';
 export const placesLoadStatus = () => placesStatus;
 export function loadPlaces({ retry = false } = {}) {
   if (retry && placesStatus === 'error') placesPromise = null;
   if (!placesPromise) {
     placesStatus = 'loading';
-    placesPromise = getJSON('data/platser.json').then(doc => {
-      if (!Array.isArray(doc?.places)) throw new Error('Ogiltig lista i data/platser.json');
-      return doc.places.filter(p => p && typeof p.id === 'string' && p.boundary?.geometry && isVisibleReview(p.review));
+    placesPromise = getJSON(PLACES_LIST).then(doc => {
+      if (!Array.isArray(doc?.places)) throw new Error(`Ogiltig lista i ${PLACES_LIST}`);
+      return doc.places.filter(p => p && typeof p.id === 'string' && hasBoundary(p) && isVisibleReview(p.review));
     }).then(linkIncludeEvents).then(list => { // #2333
       placesStatus = 'ready';
       placesList = list;
@@ -773,6 +807,41 @@ export function loadPlaces({ retry = false } = {}) {
 }
 /** Platserna som redan har laddats (tom lista före loadPlaces). Regionvyn öppnas från ett platskort, så då finns de (#1674). */
 export const loadedPlaces = () => placesList;
+
+/**
+ * Platsens gräns (data/platser/gransen/<id>.json, #4255): läggs på platsen som `boundary.geometry` första gången den behövs (platsen
+ * följs, ett turssteg visar den, regionvyn öppnas, konturerna syns inzoomat eller ett tryck på kartan prövas). En gång per plats.
+ * Samma felhantering som loadOrtnamn: en fil som saknas eller inte går att läsa ger null och en varning, och nästa gång försöker
+ * den igen. Ger platsen när gränsen finns, annars null. En plats som redan har sin gräns (källfilen, proven) ges direkt.
+ */
+const boundaryPromises = new Map();
+export function loadBoundary(place) {
+  if (!place) return Promise.resolve(null);
+  if (place.boundary?.geometry) return Promise.resolve(place);
+  const id = place.id;
+  if (!/^[a-z0-9-]+$/.test(String(id)) || !place.bbox) return Promise.resolve(null);
+  if (!boundaryPromises.has(id)) {
+    boundaryPromises.set(id, getJSON(`data/platser/gransen/${id}.json`).then(doc => (doc?.place === id && doc.geometry ? doc.geometry : null)).catch(err => {
+      console.warn('Platsens gräns kunde inte laddas', err);
+      boundaryPromises.delete(id); // ett tillfälligt nätfel: nästa gång försöker den igen
+      return null;
+    }));
+  }
+  return boundaryPromises.get(id).then(geometry => {
+    if (!geometry) return null;
+    if (!place.boundary?.geometry) place.boundary = { ...place.boundary, geometry };
+    return place;
+  });
+}
+/** Gränserna för flera platser; ger dem vars gräns finns. */
+export const loadBoundaries = places => Promise.all(places.map(loadBoundary)).then(list => list.filter(Boolean));
+/**
+ * Platsen och det som ritas med den (#4255): för ett landskap också syskonlandskapens gränser (`_siblings`, grannarnas linjer i platsens
+ * karta, #2698). Ger platsen när dess egen gräns finns, annars null; ett syskon som inte gick att ladda ritas bara inte.
+ */
+export function loadPlaceBoundary(place) {
+  return Promise.all([loadBoundary(place), ...(place?._siblings ?? []).map(loadBoundary)]).then(([own]) => own);
+}
 
 /**
  * Ortnamn för regionvyn (data/ortnamn/<plats>.json, #1643, #1642): orter, grannländer och hav runt en plats, skrivna av

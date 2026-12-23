@@ -47,9 +47,10 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
         legend: element(), visible: true, open: true, text: {}, items: [{ group: { id: 'test', name: 'Test', color: '#fff' }, colonial: true }],
       });
       empire.render();
-      for (const key of ['colonialEmpires', 'highlightEmpire', 'closeEmpires']) {
+      for (const key of ['colonialEmpires', 'highlightEmpire']) {
         assert.ok(empire.legend.innerHTML.includes(ui('legend.' + key)), key);
       }
+      assert.ok(empire.legend.innerHTML.includes('aria-label="' + ui('common.close') + '"'), 'krysset heter Stäng (#4355)');
       const output = html() + inherited + empire.legend.innerHTML;
       assert.ok(!/legend\\.[a-zA-Z]+|\\{(?:religion|empires|empire|reason|year|layers|count|title)\\}/.test(output), 'rå nyckel eller platshållare');
       if ('${lang}' !== 'sv') assert.ok(!/Teckenförklaring|Söker riket|Läs mer om|Ärvt område|Stäng|osäkert/.test(output), 'svensk reservtext');

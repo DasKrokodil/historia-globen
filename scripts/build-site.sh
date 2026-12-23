@@ -5,11 +5,14 @@
 #   index.html            ikoner, stilmall och js/main.js (src/href)
 #   js/                   ES-moduler som importeras från js/main.js
 #   css/style.css         stilmallen (inga url() till lokala filer)
+#   fonts/                typsnitten (woff2), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
+#   vendor/three/0.160.0/ three.module.min.js och MIT-licensen, three.js från egen domän (#4239)
 #   affisch-a.html, css/affisch-a.css, data/affisch-a.json  prototypen av affisch A, utskriftsvyn (#2582)
-#   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
+#   img/                  sidans ikoner, delningsbilden (img/delningsbild.png, #4358), markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
+#   data/platser/gransen/ platsernas gränser, en fil per plats (#4255), som tools/dela_platser.py skriver ur data/platser.json
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
 #                         data/events.json och data/empires/index.json; validate-site.py kontrollerar att de stämmer
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
@@ -21,10 +24,12 @@
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
+#   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
+#   manifest.webmanifest, favicon.ico, img/icon-*.png  manifestet för hemskärmen och ikonerna (#4359)
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
 #   robots.txt, sitemap.xml indexeringsfiler för startsidan (#467)
@@ -66,6 +71,13 @@ copy data/LICENSE
 copy robots.txt
 copy sitemap.xml
 
+# Typsnitten och three.js från egen domän (#4239): inga anrop till Google Fonts eller jsDelivr
+copy fonts/fonts.css
+ls fonts/*.woff2 >/dev/null 2>&1 || fail "inga typsnitt i fonts/"
+for f in fonts/*.woff2 fonts/OFL-*.txt; do copy "$f"; done
+copy vendor/three/0.160.0/three.module.min.js
+copy vendor/three/0.160.0/LICENSE
+
 # Cache-regler för Cloudflare Pages: webbläsaren kontrollerar alltid om sidans filer har ändrats
 copy _headers
 
@@ -73,6 +85,15 @@ copy _headers
 copy img/favicon.svg
 copy img/favicon-32.png
 copy img/apple-touch-icon.png
+# Manifestet för hemskärmen och ikonerna det pekar på (#4359); tools/ikoner.mjs gör PNG-filerna och favicon.ico ur img/favicon.svg
+copy favicon.ico
+copy manifest.webmanifest
+copy img/icon-192.png
+copy img/icon-512.png
+copy img/icon-maskable-512.png
+
+# Delningsbilden (og:image och twitter:image i index.html, #4358)
+copy img/delningsbild.png
 
 # JavaScript: alla moduler under js/ (validate-site.py kontrollerar att varje import finns)
 [ -f js/main.js ] || fail "obligatorisk fil saknas: js/main.js"
@@ -85,11 +106,13 @@ ls img/flags/*.svg >/dev/null 2>&1 || fail "inga flaggor i img/flags/"
 for f in img/flags/*.svg; do copy "$f"; done
 
 # Datafiler som js/model.js och UI-modulerna laddar, inklusive introduktionen (#363), elevuppdragen (#741), människans spridning (#1094) och rymden (#1527)
-for f in events funfacts missuppfattningar quiz perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
+for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
   copy "data/$f.json"
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
 copy data/watch-kanaler.json
+# Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska
+copy data/overraska.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
@@ -113,9 +136,12 @@ for l in json.load(open('data/ui/sprak.json'))['languages']:
 PY
 )
 
-# Uppdelade filer (#337): alla filer som tools/dela_data.py skriver
+# Uppdelade filer (#337): alla filer som tools/dela_data.py skriver (också platslistan data/genererat/platser.json, #4255)
 ls data/genererat/*.json >/dev/null 2>&1 || fail "inga filer i data/genererat/ (kör python3 tools/dela_data.py)"
 for f in data/genererat/*.json; do copy "$f"; done
+# Platsernas gränser (#4255): en fil per plats, som tools/dela_platser.py (via tools/dela_data.py) skriver ur data/platser.json
+ls data/platser/gransen/*.json >/dev/null 2>&1 || fail "inga filer i data/platser/gransen/ (kör python3 tools/dela_data.py)"
+for f in data/platser/gransen/*.json; do copy "$f"; done
 
 # Riken: index.json och filerna den pekar på
 copy data/empires/index.json
@@ -175,6 +201,14 @@ for e in json.load(open('data/events.json'))['events']:
 PY
 )
 
+# Språkspelets ljudklipp (#472): audio/resa/ enligt data/resa-ljud.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for clip in json.load(open('data/resa-ljud.json'))['klipp']:
+    print(clip['file'])
+PY
+)
+
 # Upptäcktsvyns bilder (#101)
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
@@ -223,5 +257,15 @@ echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST
 # Provdata för flödesmotorn (#3868): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_FLODESPROV=1, aldrig i produktion.
 # scripts/flodesprov.py kopierar filen; validate-site.py kör samma skripts kontroll.
 python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
+
+# Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
+python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
+
+# Tidsresenärens egna sida (#472) med sina AI-illustrationer: bara i bygget för dev, aldrig i produktion.
+if grep -q '^export const PROVLAGE = true;' "$DIST/js/prova-bygge.js"; then
+  copy spel.html
+  copy css/spel.css
+  for f in images/resa/*.webp; do copy "$f"; done
+fi
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

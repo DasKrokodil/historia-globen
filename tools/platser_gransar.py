@@ -625,6 +625,7 @@ def main():
         for nb in b['neighbours']:
             print(f"  granne {nb['name']}: {len(nb['geometry']['coordinates'])} delar, {sum(len(p[0]) for p in nb['geometry']['coordinates'])} punkter")
     FILE.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print('Kör nu python3 tools/dela_data.py, så att platslistan och gränsfilerna som sidan läser byggs om (#4255).')
 
 
 if __name__ == '__main__':

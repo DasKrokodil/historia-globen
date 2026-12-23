@@ -1,12 +1,17 @@
 {
  "_text": "Inventering av alla filer som anropar formatYear (#3779). Varje fil är antingen avstängd i jordens läge eller rena funktioner. Provet tests/formatyear-inventering.test.mjs stoppar en ny fil med formatYear som inte står här: skriv då varför anropet inte kan nås i jordens läge (eller gå via formatMa).",
  "filer": {
+    "js/medaljer.js": "Provläget ?prova=medaljer, bara i dev-bygget: medaljerna följer Visste du?-kortet, som inte gäller i jordens läge.",
+  "js/ui/resa-games.js": "Tidsresenären (#472): årtalsreglaget och tidslinjen i småspelen, i människans tid; visar inte jordens läge",
+    "js/svarar.js": "Provläget ?prova=svarar, bara i dev-bygget: skyltarna ritas när människans år byts (timeline change); i jordens läge byts inget människoår.",
+  "js/ui/resa.js": "Tidsresenären (#472): årtalsreglaget i människans tid; spelet nås bara med ?prova=resa och visar inte jordens läge",
   "js/model.js": "definitionen och rena funktioner; anropas inte av sig själv",
   "js/timeline.js": "människans tidsreglage: gömt i jordens läge, som har eget reglage med formatMa (js/ui/jordens-reglage.js)",
   "js/controllers/render.js": "statusraden tystas i jordens läge (announceYear); årtalet i huvudet är gömt (domänvakten)",
   "js/controllers/labels.js": "etiketter på händelsemarkörer; händelselagret ser inget tillstånd i jordens läge (LayerRegistry.stateFor)",
   "js/controllers/facts.js": "Visste du?-kortet: lagret gäller inte i jordens läge och kortet är gömt",
   "js/ui/funfact.js": "Visste du?-kortet: lagret gäller inte i jordens läge och kortet är gömt",
+  "js/ui/ff-cluster.js": "listan för en klunga av Visste du?-märken: öppnas från människans tidsreglage, som är gömt i jordens läge (#4409)",
   "js/controllers/address.js": "raden om vart en delad länk leder (opens, #4185): i jordens läge går den via formatMa, formatYear anropas bara i människans läge",
   "js/controllers/focus.js": "Fokus: läget stoppas i jordens läge (store.canEnter)",
   "js/focus/empire.js": "Fokus: läget stoppas i jordens läge (store.canEnter)",

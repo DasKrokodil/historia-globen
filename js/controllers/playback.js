@@ -12,6 +12,7 @@ import { routeStops as stopsForRoute } from '../layers/lines.js';
 import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
+import { setIconLabel } from '../ui/icons.js';
 import { themeStops, themeSequence, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
 
 export function createPlayback(app) {
@@ -172,6 +173,7 @@ export function createPlayback(app) {
     stopCountdown(); // en Visste du?-nedräkning som pågick hör inte till det här stoppet
     timeline.pause(reason, true, `${reason}. ${waits}`);
     showWait(reason);
+    if (state.focus?.type === 'place') setPauseRing(hit.id, hit.location?.coordinates); // bara Följ plats (#4181): Himlen och andra teman behåller sitt beteende
     stopping = true;
     timeline.year = hit.start;
     stopping = false;
@@ -293,7 +295,8 @@ export function createPlayback(app) {
     const replayPlace = !running && !!activePlaceSequence() && timeline.atEnd;
     const label = ui(running ? 'play.pause' : replayPlace ? 'play.again' : timeline.resumable ? 'play.resume' : timeline.atEnd ? 'play.again' : finish ? 'play.finishLabel' : 'play.play');
     action.dataset.action = running ? 'pause' : finish ? 'finish' : 'play';
-    action.textContent = `${running ? 'Ⅱ' : '▶'} ${label}`;
+    // Samma ikoner som Spela-knappen i tidsraden: pausa, spela igen (pil runt) eller spela (#4346)
+    setIconLabel(action, running ? 'pause' : (replayPlace || (!timeline.resumable && timeline.atEnd)) ? 'again' : 'play', label);
     action.setAttribute('aria-label', ui('play.focusActionLabel', { action: label }));
     $('focus-state').textContent = `${timeline.format(timeline.year)} · ${ui(running ? 'play.playing' : 'play.still')}`;
   }
@@ -565,7 +568,16 @@ export function createPlayback(app) {
   // Den gäller bara så länge pausrutan visar stoppet; en annan paus eller uppspelning tar bort den.
   const waitEl = $('pause-wait');
   let waitText = null;
+  // Ringen på kartan där Spela stannade (#4181): står kvar så länge pausen väntar på Fortsätt, på globen (pulserar inte med Lugn rörelse) och i Platt vy
+  function setPauseRing(id, at = null) {
+    if (state.pauseRing === (id ?? null)) return;
+    app.store.setPauseRing(id);
+    globe.invalidate();
+    app.flatMap?.setPauseRing(id);
+    if (id && at) app.flatMap?.reveal(at[1], at[0]); // Platt vy: kartan flyttas så att ringen syns
+  }
   function showWait(text) {
+    if (!text) setPauseRing(null);
     waitText = text;
     waitEl.hidden = !text;
     waitEl.textContent = text ? ui('play.waitsForContinue') : '';
@@ -574,6 +586,9 @@ export function createPlayback(app) {
     if (text) $('detail').dataset.pauseWait = ui('play.waitsForContinue');
     else delete $('detail').dataset.pauseWait;
   }
+  // Uppspelning eller ett nytt fokus tar bort pausens ring (#4181); den står kvar när kortet stängs
+  timeline.addEventListener('playstate', () => { if (timeline.playing) showWait(null); });
+  app.store.subscribe(({ type }) => { if (state.pauseRing && type === 'focus') showWait(null); });
   timeline.addEventListener('pausenote', e => { if (waitText && e.detail.text !== waitText) showWait(null); });
   // Omritningen efter ett årsbyte kommer i samma change som pausen; bara ett nytt år avbryter
   timeline.addEventListener('change', () => { if (countdown && timeline.year !== countdown.year) stopCountdown(); });

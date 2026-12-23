@@ -63,6 +63,7 @@ export class LayerMenu {
     Object.assign(this, { button, menu, settings });
     this.onChange = () => {};
     this.onTag = () => {};
+    this.onCategorySymbols = () => {}; // genvägen "Vad betyder kategorisymbolerna?" under Kategorier (#4362): anropas med knappen som fokus ska tillbaka till
     this.onChoose = () => {}; // besökaren valde en vy (id), eller återställde startvyn (null) (#2559)
     this.onViewChange = () => {}; // vyn som stämmer med valen bytte (id, eller null för Anpassad)
     this.on = {};
@@ -241,7 +242,10 @@ export class LayerMenu {
     // Stängknappen i mobil (#1309): först i menyn. Den ligger här och inte i index.html, eftersom raderna i menyn flyttas in i "Anpassa själv".
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'menu-x'; close.textContent = '×'; close.setAttribute('aria-label', ui('common.close'));
-    this.menu.prepend(close);
+    // Rubriken Lager (#4210): panelmallen har en rubrik i varje panel; texten är den som står på knappen
+    const title = document.createElement('h2');
+    title.className = 'panel-title'; title.id = 'layer-menu-title'; title.textContent = ui('top.layers');
+    this.menu.prepend(close, title);
     this.setCustomOpen(customOpen, false);
     this.syncView();
   }
@@ -284,7 +288,12 @@ export class LayerMenu {
     summary.append(title, count);
     head.hidden = true;
     filters.before(details);
-    details.append(summary, filters);
+    // Genvägen till teckenförklaringen i Hjälp (#4362): main.js öppnar Hjälp på avsnittet Kategorierna (onCategorySymbols)
+    const legend = document.createElement('button');
+    legend.type = 'button'; legend.className = 'link-btn layer-cat-legend'; legend.setAttribute('aria-controls', 'help');
+    legend.textContent = ui('layers.catLegend');
+    legend.addEventListener('click', () => this.onCategorySymbols(this.button));
+    details.append(summary, filters, legend);
     const sync = () => {
       const pills = [...filters.querySelectorAll('[data-cat]')];
       count.textContent = pills.length ? ui('layers.groupCount', { on: pills.filter(b => b.getAttribute('aria-pressed') === 'true').length, total: pills.length }) : '';

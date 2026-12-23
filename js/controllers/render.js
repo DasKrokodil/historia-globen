@@ -152,7 +152,7 @@ export function createRender(app) {
     // Namn och symboler på lagerbilden efter zoom och vy (#154, #271, #301)
     const [scale, alpha] = nameStyle();
     state.labels = { scale, alpha, religionNames: religionNames(), empireNames: empireNames(), modernFlags: modernFlags(), placeHints: placeHints(), placePx: placePx(), flatPx: flatPx() };
-    if (state.labels.placeHints) app.places.ensure(); // platsernas gränser (165 kB) laddas först när man har zoomat in
+    if (state.labels.placeHints) app.places.ensure().then(() => app.places.loadVisible?.()); // platslistan laddas först när man har zoomat in, och gränserna för platserna i bild (#4255)
     // I fokusläget för korta krig är året ett decimaltal (#204). Händelser och krig får då sina
     // datum ur edtf (span), medan riken, religioner och fun facts får det hela året som förut.
     const year = timeline.year, wholeYear = Math.floor(year), fine = !!focus?.fine;
@@ -208,7 +208,11 @@ export function createRender(app) {
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd
-    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? themeEmpty : null, data.empireGroups) : '');
+    // Året utan händelser: kortet säger det och har en knapp som hoppar till nästa händelse (#4363, T-16). Listan i Samtidigt har kvar hela meningen med "Nästa: …".
+    const placeNext = focus?.type === 'place' && focus.themeEvents?.length && nextThemeEvent ? nextThemeEvent : null;
+    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? (placeNext ? ui(emptyText.year) : themeEmpty) : null, data.empireGroups) : '',
+      placeNext ? { year: Math.floor(placeNext.start), time: formatEventTime(placeNext), title: t(placeNext.title),
+        run: () => { timeline.pause?.(); timeline.year = Math.floor(placeNext.start); panel.detail.querySelector('h3')?.focus({ preventScroll: true }); } } : null);
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)
@@ -221,7 +225,8 @@ export function createRender(app) {
     // Samma markörer i Platt vy (#313): de som syns på klotet, de i listan får klustras och etikett
     flatMap.setMarkers({ list: layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
       labeled: new Set(visible.map(v => v.e.id)),
-      quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid
+      quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId,
+      equal: state.focus?.type === 'place' }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid
     // Zoomnivån (#358): vilka rikesnamn och medaljer som får plats, och de viktigaste händelserna som ska hållas fria.
     // Rikena har redan valt sina områden i registry.update; namnens platser räknas när de ritas (AreasLayer._layout),
     // så det räcker att sätta vyn här, när händelserna (visible) är kända och innan lagerbilden och markörerna ritas.
@@ -264,9 +269,11 @@ export function createRender(app) {
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
       // Raden visar bara perioden (#3558: "även N år före och efter" togs bort för att ge plats åt Dagens citat). Förklaringen av tidsfönstret
       // finns kvar i title på raden och som dold text för skärmläsare (windowNote nedan, #1191, #1307).
+      // I förhistorien var raden samma år en gång till ("3002 F.KR." under "3002 f.Kr.", #4347): året står i huvudet och raden lämnas då tom (den döljs i CSS)
+      : formatWindowYear(year) === timeline.format(year) ? ''
       : formatWindowYear(year);
     // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
-    app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });
+    app.justNu?.update({ fine, window, at: fine ? timeline.format(year) : formatYear(wholeYear), placeMapYear: placeMap ? areaYear : null });
     // Tonade markörer är nära i tid, inte samtida (#1191): förklaringen står i title och som dold text för skärmläsare
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });

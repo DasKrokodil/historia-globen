@@ -37,7 +37,7 @@ import { medalTexture, medalSize, glyph } from '../layers/events.js';
 import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox } from './clusters.js';
 import { markClusterMode } from './cluster-list.js';
 import { empireBlocks } from './zoomlevels.js';
-import { CAT, t } from '../model.js';
+import { CAT, localLast, t } from '../model.js';
 import { ui } from '../i18n.js';
 
 const IMG_W = 4096, IMG_H = 2048;
@@ -68,6 +68,7 @@ export class FlatMap {
     this._arcs = [];     // Samtidigt-kortets bågar, [[lat, lon], [lat, lon]]
     this._hits = [];     // medaljerna på skärmen senast det ritades, för klick och hovring
     this.hoverId = null;
+    this.pauseRingId = null; // Följ plats (#4181): händelsen där Spela stannat
     this._labelPool = new Map();
     this._clusterPool = [];
     this._waitGlyph = new Set();
@@ -194,10 +195,17 @@ export class FlatMap {
    * userData ({ event, color, info, big, activity }), labeled de händelser som får klustras och etikett
    * (samma urval som listan Samtidigt), keep de som aldrig klustras (Samtidigt-kortets händelser).
    */
-  setMarkers({ list, labeled, keep, selectedId, quiet = null }) {
-    this._marks = { list, labeled, keep, selectedId, quiet };
+  setMarkers({ list, labeled, keep, selectedId, quiet = null, equal = false }) {
+    this._marks = { list, labeled, keep, selectedId, quiet, equal };
     // Renderingsstatus: samma urval som faktiskt ritas, även när en medalj blir en klunga eller saknar etikett vid låg zoom.
     this.root.dataset.visibleEvents = list.filter(u => u.activity > 0).map(u => u.event.id).join(' ');
+    this.draw();
+  }
+
+  /** Händelsen där Spela har stannat i Följ plats (#4181), eller null: ringas in på kartan. */
+  setPauseRing(id) {
+    this.pauseRingId = id ?? null;
+    if (this.pauseRingId) this.root.dataset.pauseRing = this.pauseRingId; else delete this.root.dataset.pauseRing; // märke för proven
     this.draw();
   }
 
@@ -293,7 +301,9 @@ export class FlatMap {
     }
     // I jordens läge (#3779) är människans knappar gömda och kartan slutar ovanför jordens tidsreglage
     const below = document.body.dataset.domain === 'geologic' ? document.getElementById('geo-slider') : document.querySelector('.timebar .controls');
-    const bottom = below.getBoundingClientRect().top - 8;
+    // Tidsknapparna är gömda medan en panel står till höger i liggande telefon (#4204): då mäts från tidsraden
+    const edge = below.getClientRects().length ? below : document.querySelector('.timebar');
+    const bottom = edge.getBoundingClientRect().top - 8;
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
 
@@ -740,7 +750,8 @@ export class FlatMap {
     const s = this.scale;
     ctx.save();
     ctx.lineCap = 'round';
-    for (const [[la, lo], [lb, lob]] of this._arcs) {
+    for (const [[la, lo], [lb, lob], dashed] of this._arcs) {
+      ctx.setLineDash(dashed ? [7, 8] : []);
       let dLon = lob - lo;
       if (dLon > 180) dLon -= 360; else if (dLon < -180) dLon += 360;
       const a = this._toScreen(la, lo, this.w);
@@ -763,7 +774,7 @@ export class FlatMap {
 
   /** Medaljer, klungor och etiketter (#313), samma urval och regler som på globen (globe.onFrame i main.js). */
   _renderMarkers(ctx) {
-    const { list, labeled, keep, selectedId, quiet } = this._marks;
+    const { list, labeled, keep, selectedId, quiet, equal = false } = this._marks;
     // Markörerna växer med zoomen som förut, men i regionvyn inte mer än vid Platt vys största zoom (#1641)
     const s = Math.min(this.scale, Math.max(this.w / IMG_W, this.h / IMG_H) * MAX_ZOOM), hl = keep ?? new Set();
     const hoverId = this.hoverId;
@@ -782,7 +793,10 @@ export class FlatMap {
       items.push({ e, u, p, px, full, keep: e.id === selectedId || hl.has(e.id) || !labeled?.has(e.id) });
     }
     // Klustra händelser som ligger nära varandra på skärmen (#26), som på globen
-    const { singles, clusters } = cluster(items);
+    const { singles: apart, clusters } = cluster(items);
+    // Lokala händelser ritas underst och får etikett sist, som etiketterna på globen (#4437). Den valda, den under musen och de
+    // framlyfta flyttas inte, och i fokus på en plats väger alla lika.
+    const singles = localLast(apart, it => it.e, it => equal || it.e.id === selectedId || it.e.id === hoverId || hl.has(it.e.id));
     this._hits = [];
     for (let i = singles.length - 1; i >= 0; i--) { // de viktigaste ritas sist, alltså överst
       const { e, u, p, px, full } = singles[i];
@@ -793,6 +807,12 @@ export class FlatMap {
         glyph(e.icon).waiting.push(() => this.draw());
       }
       ctx.globalAlpha = u.opacity;
+      if (e.id === this.pauseRingId) { // Spela har stannat här (#4181): en tjockare, större ring, stilla också utan Lugn rörelse
+        ctx.lineWidth = 6; ctx.strokeStyle = rgba(cssVar('--night'), 0.9);
+        ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 11, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = cssVar('--brass');
+        ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 11, 0, Math.PI * 2); ctx.stroke();
+      }
       if (e.id === selectedId) { // vald händelse: en mässingsring runt medaljen (på klotet pulserar den)
         ctx.lineWidth = 2; ctx.strokeStyle = cssVar('--brass');
         ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 3, 0, Math.PI * 2); ctx.stroke();
@@ -845,7 +865,10 @@ export class FlatMap {
     const pxOf = new Map(items.map(it => [it.e.id, it.px]));
     const markers = singles.map(it => ({ id: it.e.id, box: dotBox(it.p.x, it.p.y, Math.max(9, it.px / 2)) }));
     const badges = clusters.map(c => dotBox(c.x, c.y, 16));
-    const named = singles.filter(it => labeled?.has(it.e.id) && !quiet?.has(it.e.id));
+    // Markörer strax utanför kanten får ingen etikett men räknas bland de 14: har något flyttats ner tas de bort, så att en lokal
+    // händelse bara viker för sådant som syns (som på globen)
+    const onScreen = ({ p }) => singles === apart || (p.x >= 0 && p.x <= this.w && p.y >= 0 && p.y <= this.h);
+    const named = singles.filter(it => labeled?.has(it.e.id) && !quiet?.has(it.e.id) && onScreen(it));
     const seen = new Set();
     // Rikesnamnen ritas inte i regionvyn (#1641): där finns inget att vika för
     // Rutorna är i kartbildens grundmått; i öst–väst gäller kartans öst–västskala kx (#2573)

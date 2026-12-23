@@ -1023,12 +1023,13 @@ def prov_allt_kvar():
     check(kod == 0 and not korda, f'allt-kvar: --torr kör ingenting: {kod} {korda}')
     check('hoppas över' in text and 'skulle köras' in text, 'allt-kvar: --torr visar både hoppade och väntande omgångar')
     kod, _ = tyst(argv=['--allt-kvar'], frag_gren=lambda n: n == fasta[0])
-    check([k[1] for k in korda] == fasta[1:], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
+    # listorna i data/utkast/hamta-kvar/ får finnas utan att provet faller: bara de fasta omgångarna jämförs
+    check([k[1] for k in korda if k[1] in fasta] == fasta[1:], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
     check(kod == 1, 'allt-kvar: en omgång som inte blev helt klar ger kod 1')
-    check('--push' not in korda[0], 'allt-kvar: utan --push pushas inget')
+    check(all('--push' not in k for k in korda), 'allt-kvar: utan --push pushas inget')
     korda.clear()
     kod, text = tyst(argv=['--allt-kvar'], frag_gren=lambda n: None)
-    check([k[1] for k in korda] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
+    check([k[1] for k in korda if k[1] in fasta] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
     check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
 
     # ljud_in.py (#2628) provas här, så att det körs i samma CI-steg

@@ -54,6 +54,7 @@ export function createState() {
 
     // Det som är valt eller markerat
     selectedId: null, // händelsen i faktarutan
+    pauseRing: null,  // händelsen där Spela har stannat i Följ plats och som ringas in på kartan (#4181), eller null
     highlight: new Set(), // händelserna i det öppna Samtidigt-kortet
     factsGroup: null, // riket vars faktaruta är öppen: dess huvudstad syns (#3076), sätts vid varje omritning
 
@@ -361,6 +362,11 @@ export function createStore(state = createState()) {
     setTag(tag) {
       state.tag = tag ?? null;
       notify('tag');
+    },
+    /** Platsen där Spela har stannat (#4181): ringas in på globen och i Platt vy tills uppspelningen går vidare. */
+    setPauseRing(id) {
+      state.pauseRing = id ?? null;
+      notify('pauseRing');
     },
     setCalm(on) {
       state.calm = !!on;

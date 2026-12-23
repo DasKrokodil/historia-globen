@@ -90,10 +90,14 @@ export class FunFacts {
     this.pre = this.root.querySelector('.ff-pre');
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
+    this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
+    this.quiet = () => false; // provläget Gissa först: kortet läses inte upp före gissningen, svaret står i texten
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
     this.onNew = () => {};
+    this.onShown = () => {}; // efter att kortet ritats, före uppläsningen (provläget Överraska mig, #4459)
+    this.onSynced = () => {}; // efter att fliken och kortet fått sina lägen
     this._announcedKey = '';
     this.announcementsEnabled = true;
     this.surprise = surprise;
@@ -109,6 +113,7 @@ export class FunFacts {
     this.minimized = true; this.chosen = false;
     try { const saved = localStorage.getItem('hg-ff-min'); this.minimized = saved !== '0'; this.chosen = saved === '0' || saved === '1'; } catch { /* utan lagring */ }
     this.peekCount = this.root.querySelector('#ff-peek-count');
+    this.relation = this.root.querySelector('#ff-relation'); // relationen i tid på en egen rad under "Visste du?" (#4342)
     // Panelen i smal skärm (#239): ihopfällt kort (minimized) visas som stängd panel i stället för en flik.
     // autoClosed: stängd av att man drar i globen. Det sparas inte, och nästa nya kort öppnar panelen igen.
     this.sheet = 'half'; this.autoClosed = false;
@@ -125,6 +130,10 @@ export class FunFacts {
     // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
     this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
+    // Klippet vid hel rad (#4342) räknas om när fönstret ändras och när typsnitten har kommit (raderna flyttas då)
+    let fitFrame = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); });
+    document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
@@ -233,6 +242,23 @@ export class FunFacts {
     this._show();
   }
 
+  /** Syns kortet som en öppen läsruta just nu (#4354)? Inte som flik, stängd panel eller dolt under faktarutan. */
+  get shown() { return !this.root.hidden && this.sheetState !== 'closed'; }
+
+  /**
+   * Regeln om rutor som är öppna samtidigt (#4354, RUTREGEL i js/surfaces.js) ber kortet vika sig för en annan ruta. Mobil: arket fälls ner till
+   * handtaget (yieldToSurface). Dator, surfplatta och liggande telefon: kortet fälls ihop till fliken, men valet sparas inte (`hg-ff-min` rörs inte)
+   * och fokus flyttas inte. `chosen` blir sant, så att Spela inte öppnar kortet igen bakom den nya rutan; ett tryck på fliken öppnar det.
+   */
+  foldForSurface() {
+    if (!this.shown) return;
+    if (narrow.matches) return this.yieldToSurface();
+    const hadFocus = this.root.contains(document.activeElement);
+    this.minimized = true; this.chosen = true; this.autoClosed = false;
+    this._show();
+    if (hadFocus) this.tab.focus?.({ preventScroll: true }); // fokus ligger inte kvar i ett dolt kort
+  }
+
   /** Panelens läge i smal skärm: stängd, halv eller hel (#239). */
   get sheetState() { return this.minimized || this.autoClosed ? 'closed' : this.sheet; }
 
@@ -294,7 +320,7 @@ export class FunFacts {
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null;
-      if (!d.moved) return; // ett tryck hanteras av click
+      if (!d.moved) { this._fitRows(); return; } // ett tryck hanteras av click
       const now = this.root.getBoundingClientRect().height;
       this.root.classList.remove('ff-dragging');
       this.root.style.height = '';
@@ -317,6 +343,7 @@ export class FunFacts {
   /** Kortets höjd i de tre lägena, mätt utan att något ritas (klassen byts och återställs i samma steg). */
   _measureSheet() {
     const cls = this.root.classList, cur = `ff-s-${this.sheetState}`, out = {};
+    this.root.style.maxHeight = ''; // klippet vid hel rad (#4342) räknas om efter draget
     cls.remove(cur);
     for (const s of SHEET) { cls.add(`ff-s-${s}`); out[s] = this.root.getBoundingClientRect().height; cls.remove(`ff-s-${s}`); }
     cls.add(cur);
@@ -377,7 +404,7 @@ export class FunFacts {
       return `<button type="button" class="ff-pic frame-${st.frame}${reserve ? ' ff-reserve' : ''}" data-id="${esc(e.id)}" aria-label="${esc(`${reserve ? `${category}, ${year}, ${t(e.title)}` : ui('ff.pictureCard')}: ${ui('ff.readMoreAbout', { title: t(e.title) })}`)}"${reserve ? ` style="--ff-reserve-color:${esc(CAT[e.category]?.color || 'var(--brass)')}"` : ''}>
         ${img ? `<img src="${esc(img.file)}" alt="" width="800" height="600">` : `<span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span><span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>`}
         ${label ? `<span class="ff-badge">${esc(label)}</span>` : ''}
-        <span class="ff-cap">${shown.length > 1 || reserve ? `<span class="ff-name">${esc(t(e.title))}</span>` : ''}<span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+        <span class="ff-cap${shown.length > 1 || reserve ? '' : ' ff-cap-reserve'}"><span class="ff-name">${esc(t(e.title))}</span></span>
       </button>`;
     }).join('');
     for (const b of this.pics.querySelectorAll('.ff-pic')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
@@ -400,7 +427,7 @@ export class FunFacts {
       <span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span>
       <span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>
       <span class="ff-badge">${esc(ui('ff.symbol'))}</span>
-      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span><span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span></span>
     </button>`;
     this.pics.querySelector('.ff-pic').addEventListener('click', ev => this.onSelect(ev.currentTarget.dataset.id));
   }
@@ -416,7 +443,7 @@ export class FunFacts {
   /** Texten som skärmläsaren får när ett nytt Samtidigt-kort visas. */
   announcement() {
     // Hårda mellanrum och radbrytningar blir vanliga mellanrum, så att uppläsningen och kortets text är samma text (jämförelsekortet, #128)
-    return `${this.kind.textContent.trim()}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
+    return `${[this.kind.textContent.trim(), (this.relation?.textContent ?? '').trim()].filter(Boolean).join(' · ')}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
   }
 
   /** Intervallets egen live-rad får tala utan ett konkurrerande Samtidigt-kort (#977). */
@@ -428,7 +455,7 @@ export class FunFacts {
   }
 
   _announce(f) {
-    if (!this.announcementsEnabled) return;
+    if (!this.announcementsEnabled || this.quiet?.(f)) return;
     const text = this.announcement();
     const key = `${f.id}:${this.index}:${text}`;
     if (key === this._announcedKey) return;
@@ -459,7 +486,8 @@ export class FunFacts {
 
   /**
    * Dubbelspåret (#4222, samtidighetslinjalen): en rad per händelse med namn och tid och ett band som visar när den pågick, på en
-   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas. Den stora siffran
+   * gemensam skala. Det gemensamma överlappet är tonat bakom raderna och en tråd står på det år som visas (utan årsetikett: den såg ut som en pin
+   * som pekade på tidslinjen, men skalan här är kortets egen, #4342; året står i sidhuvudet och i raderna). Den stora siffran
    * ("cirka 1 år isär") räknas med regeln i js/samtidighet.js och skrivs med "cirka" när något årtal är ungefärligt. Raderna är
    * knapparna som öppnar händelsen (samma klass som förut, ff-chip). Allt kommer ur händelsernas start och slut.
    */
@@ -479,7 +507,7 @@ export class FunFacts {
     // Avståndet mellan platserna (#4263): bara när regeln i js/samtidighet.js tillåter det. Platstexten visas inte här.
     const dist = distanceFigure(f, this.byId);
     const distance = dist ? `<p class="ff-distance">${esc(ui('ff.distance', { n: dist.km.toLocaleString(LANG) }))}</p>` : '';
-    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>${figure}`;
+    return `${distance}<div class="ff-ruler-rows">${ov ? `<span class="ff-overlap" aria-hidden="true" style="left:${ov.left.toFixed(2)}%;width:${ov.width.toFixed(2)}%"></span>` : ''}${rows}<span class="ff-now" aria-hidden="true"></span></div>${figure}`;
   }
 
   /** Flyttar årstråden i dubbelspåret när året ändras utan att kortet byts. */
@@ -489,7 +517,6 @@ export class FunFacts {
     if (!now || !f || !Number.isFinite(this.year)) return;
     const { now: p } = rulerLayout(f.events.map(id => this.byId[id]), this.year);
     now.style.left = `${p}%`;
-    now.querySelector('.ff-now-label').textContent = formatYear(this.year);
   }
 
   /**
@@ -498,19 +525,51 @@ export class FunFacts {
    */
   _syncArcs(force = false) {
     const f = this.active[this.index];
-    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed');
+    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed' && !this.linkAll(f));
     const [a, ...rest] = hidden ? [] : f.events.map(id => this.byId[id]);
     const lit = rest.filter(b => arcLit(a, b, this.year));
-    const key = lit.map(b => b.id).join('|') + (hidden ? '!' : '');
+    // Provläget Överraska mig binder ihop alla kortets händelser: de som inte pågår samtidigt får ett streckat streck
+    const dashed = rest.length && this.linkAll(f) ? rest.filter(b => !lit.includes(b)) : [];
+    const key = lit.map(b => b.id).join('|') + '/' + dashed.map(b => b.id).join('|') + (hidden ? '!' : '');
     if (!force && key === this._arcKey) return;
     this._arcKey = key;
     this.root.dataset.arcs = String(lit.length); // hur många bågar som lyser nu (för proven och för stilen)
-    this.onArcs(lit.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+    this.root.dataset.dashed = String(dashed.length);
+    const par = b => [[a._lat, a._lon], [b._lat, b._lon]];
+    this.onArcs([...lit.map(par), ...dashed.map(b => [...par(b), true])]);
   }
 
   _syncYear() {
     this._moveRuler();
     this._syncArcs();
+    this.onSynced();
+  }
+
+  /**
+   * Kortet klipps vid hel rad (#4342). Rullar kortet och kanten (kortets nederkant, eller den fasta knappraden i halvt läge på mobil)
+   * går genom en rad i dubbelspåret, sänks kortets högsta höjd så att kanten hamnar ovanför raden: ingen rad syns halv i första
+   * visningen. Kortet rullar som förut. Måttet räknas om när kortet ritas om, när fönstret ändras och när typsnitten har laddats.
+   */
+  _fitRows() {
+    const r = this.root;
+    r.style.maxHeight = '';
+    if (r.hidden || r.classList.contains('ff-dragging')) return;
+    const rows = [...r.querySelectorAll('.ff-ruler .ff-row')];
+    if (!rows.length || r.scrollHeight <= r.clientHeight + 1) return;
+    const saved = r.scrollTop;
+    r.scrollTop = 0;
+    const box = r.getBoundingClientRect();
+    const foot = r.querySelector('.ff-foot');
+    const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + r.clientTop + r.clientHeight;
+    const cut = rows.findIndex(e => { const b = e.getBoundingClientRect(); return b.top < edge - 0.5 && b.bottom > edge + 0.5; });
+    if (cut >= 0) {
+      // Är det första raden som klipps hamnar kanten ovanför hela dubbelspåret (inte en rad eller en tråd som sticker upp)
+      const top = (cut ? rows[cut] : r.querySelector('.ff-ruler-rows')).getBoundingClientRect().top;
+      const cs = getComputedStyle(r);
+      const extra = cs.boxSizing === 'border-box' ? 0 : r.offsetHeight - parseFloat(cs.height);
+      r.style.maxHeight = `${(box.height - (edge - top) - extra).toFixed(2)}px`;
+    }
+    r.scrollTop = saved;
   }
 
   _syncScrollCue() {
@@ -529,6 +588,7 @@ export class FunFacts {
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
+    this.onSynced();
     if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
@@ -536,7 +596,11 @@ export class FunFacts {
     this.root.classList.remove('ff-open');
     // I stängd mobilpanel döljs typen och prefixet bär kortnamnet. På ett öppet vanligt kort finns namnet redan i typen.
     if (this.pre) this.pre.hidden = story || (!f.kind && !(asSheet && this.sheetState === 'closed'));
-    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : [kindLabel('funfact'), relationLabel(f, this.byId)].filter(Boolean).join(' · ');
+    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : kindLabel('funfact');
+    // "Nära i tid: cirka 1 år isär" står på en egen rad i gemener under "Visste du?" (#4342), inte i versaler på samma rad; skärmläsaren får båda (announcement)
+    const relation = story || f.kind ? '' : relationLabel(f, this.byId);
+    this.relation.textContent = relation;
+    this.relation.hidden = !relation;
     const evs = f.events.map(id => this.byId[id]);
     // Bilderna står i händelsernas långa fält, som laddas per period (#337): kortet ritas om när de har kommit
     needDetails(evs, { sources: false })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
@@ -567,10 +631,12 @@ export class FunFacts {
     this.pager.textContent = this.active.length > 1 ? ui('ff.pager', { n: this.index + 1, total: this.active.length }) : '';
     this.next.hidden = this.active.length < 2;
     this.root.hidden = false;
+    this.onShown(f);
     this._announce(f);
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)
     this._syncArcs(true);
+    this._fitRows();
     this._syncScrollCue();
   }
 }

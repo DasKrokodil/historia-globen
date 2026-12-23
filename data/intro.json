@@ -22,8 +22,7 @@
     }
   ],
   "labels": {
-    "close": { "sv": "Stäng introduktionen", "en": "Close the introduction", "fr": "Fermer l’introduction", "de": "Einführung schließen", "es": "Cerrar la introducción" },
-    "skip": { "sv": "Hoppa över", "en": "Skip", "fr": "Passer", "de": "Überspringen", "es": "Omitir" },
+    "close": { "sv": "Stäng", "en": "Close", "fr": "Fermer", "de": "Schließen", "es": "Cerrar" },
     "back": { "sv": "Tillbaka", "en": "Back", "fr": "Retour", "de": "Zurück", "es": "Atrás" },
     "next": { "sv": "Nästa", "en": "Next", "fr": "Suivant", "de": "Weiter", "es": "Siguiente" },
     "step": { "sv": "Steg {current} av {total}", "en": "Step {current} of {total}", "fr": "Étape {current} sur {total}", "de": "Schritt {current} von {total}", "es": "Paso {current} de {total}" },

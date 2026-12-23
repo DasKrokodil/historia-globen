@@ -61,8 +61,8 @@ gemensamma standardvärdena. Arbetssättet är permanent sedan 2026-10-29 (#159)
 - **Kontextgrupper (beslut 2026-11-10, #1119, provregel):** issues som delar kontext (samma filer eller subsystem, samma källor eller region, samma översättningsarbete) görs i samma tråd; ett pass följer en grupp och byter inte domän mitt i. Fakta/data och gränssnitt blandas inte. `/milstolpe` sorterar milstolpens issues i grupper (steg 3) med modellnivå per grupp. Tokenbudgeten räknas per grupp: startkostnad en gång plus marginalkostnad per issue, som **procent av veckoanvändningen** när miljön visar den (annars skrivs "saknas" i rapporten). När en tråd stängs lämnas en överlämningsrad i issuet eller pull requesten (beslut, avvikelser, vad som inte gjordes). Reglerna är provregler tills mätningen är gjord: jämför 2–3 pass med issues som delar kontext mot samma issues i separata trådar, och skriv resultatet som en daterad rapport i `docs/granskningar/`. Taket på fyra pull requests per pass och normalstorleken två till tre ändras inte.
 - **Kapacitet:** en arbetare är standard (resurspolicyn nedan). Högst tre arbetare samtidigt, inklusive hjälpare. Dirigenten får göra ett arbete själv, och det
   räknas då som en plats. Webbläsartester (Playwright) körs av en arbetare i taget, var och en med egen port. Kön
-  hålls med en gemensam låsfil: `flock <scratchpad>/pw.lock node skript.cjs`. I molnmiljön når webbläsaren inte
-  jsdelivr, så three.js routas till en lokal kopia (`three@0.160.0`) och Google Fonts avbryts.
+  hålls med en gemensam låsfil: `flock <scratchpad>/pw.lock node skript.cjs`. three.js och typsnitten ligger på sidans
+  egen domän sedan #4239, så ingen lokal kopia (`THREE_LOCAL`) behövs i molnmiljön.
 - **Isolering:** varje arbetare har en egen arbetskopia (git worktree) och en egen port för
   `python3 -m http.server`: 8001, 8002 och 8003 (dirigenten använder 8000). Kontrollera att servern visar
   arbetarens egen kopia. Arbetskopiorna läggs utanför repot, till exempel `/home/user/orkester/<N>-<namn>`, och tas

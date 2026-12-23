@@ -6,16 +6,18 @@ import { LANG, ui } from '../i18n.js';
 import { fitAboveTimebar } from './timebar-room.js';
 
 export class Help {
-  constructor({ root, button, close, events = [], onHistoryEvent, canShowHistory = () => true }) {
-    Object.assign(this, { root, button, closeBtn: close, events, onHistoryEvent, canShowHistory });
-    button.addEventListener('click', () => (root.hidden ? this.open(true) : this.close()));
+  // button är menyvalet som öppnar och stänger kortet. Ett kort utan eget menyval (Om dina uppgifter, #4240) har button = null och
+  // anchor = menyvalet som kortet läggs under och som fokus går tillbaka till.
+  constructor({ root, button = null, anchor = button, close, events = [], onHistoryEvent, canShowHistory = () => true }) {
+    Object.assign(this, { root, button, anchor, closeBtn: close, events, onHistoryEvent, canShowHistory });
+    button?.addEventListener('click', () => (root.hidden ? this.open(true) : this.close()));
     close.addEventListener('click', () => this.close());
     // Det fasta Stäng längst ned i kortet (mobil, #3518): samma stängning som ×
     for (const foot of root.querySelectorAll('[data-help-foot-close]')) foot.addEventListener('click', () => this.close());
     // Första interaktionen någon annanstans på sidan stänger hjälpen: ett tryck, ett klick, hjulet eller
     // en tangent (utom Tab, så att man kan gå till Stäng med tangentbordet).
     const away = e => {
-      if (root.hidden || root.contains(e.target) || button.contains(e.target)) return;
+      if (root.hidden || root.contains(e.target) || button?.contains(e.target)) return;
       if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return;
       this.close();
     };
@@ -35,16 +37,16 @@ export class Help {
   }
 
   /** Öppna hjälpen. Från knappen flyttas fokus till Stäng, så att tangentbordsanvändare hittar den. */
-  open(fromButton, opener = this.button) {
+  open(fromButton, opener = this.anchor) {
     this.opener = opener;
     this.showHistory();
     // Under knapparna uppe till höger, som kan ligga i flera rader (som menyerna Lager och Fokus)
-    const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
+    const r = (this.anchor.closest('.top-actions') ?? this.anchor).getBoundingClientRect();
     this.root.style.top = `${Math.round(r.bottom + 10)}px`;
     this.root.style.maxHeight = `calc(100dvh - ${Math.round(r.bottom + 18)}px)`;
     this.root.hidden = false;
     fitAboveTimebar(this.root); // slutar ovanför tidsreglaget och rullar internt (#3418)
-    this.button.setAttribute('aria-expanded', 'true');
+    this.button?.setAttribute('aria-expanded', 'true');
     if (fromButton) this.closeBtn.focus({ preventScroll: true });
   }
 
@@ -92,7 +94,7 @@ export class Help {
   close(refocus = this.root.contains(document.activeElement)) {
     if (this.root.hidden) return;
     this.root.hidden = true;
-    this.button.setAttribute('aria-expanded', 'false');
-    if (refocus) (this.opener?.isConnected ? this.opener : this.button).focus({ preventScroll: true });
+    this.button?.setAttribute('aria-expanded', 'false');
+    if (refocus) (this.opener?.isConnected ? this.opener : this.anchor)?.focus({ preventScroll: true });
   }
 }

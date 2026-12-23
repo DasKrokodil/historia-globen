@@ -1,7 +1,7 @@
 // Etiketter och klungor på globen (#26, #142, #242, #243, #313; #402, del av #389): texten för en händelses
 // etikett (samma på globen och i Platt vy), hovring, religionernas lilla ruta före klick (#271) och
 // placeringen i varje bildruta utan överlapp.
-import { CAT, t, formatYear, formatEventTime, formatDirection, edtfSpan, dayParts } from '../model.js';
+import { CAT, localDemotion, t, formatYear, formatEventTime, formatDirection, edtfSpan, dayParts } from '../model.js';
 import { markerInfo, describeMarker } from '../layers/events.js';
 import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
 import { markClusterMode } from '../ui/cluster-list.js';
@@ -9,7 +9,7 @@ import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
-const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, .top-actions > .chip-btn, .action-group, #religion-legend';
+const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, .top-actions > .chip-btn, .menu-group, #religion-legend';
 // Rutan med rubrik, årtal och förklaringen under (#1713): ligger över globen i alla bredder, också i bred skärm där den annars låg över etiketterna
 const UI_MASTHEAD = '.masthead';
 const UI_BOTTOM = '.timebar .controls > *, #war-play, #pause-note, #focus-bar';
@@ -158,7 +158,14 @@ export function createLabels(app) {
       }
       const soft = globeEmpireBlocks(areas, globe); // rikesnamn och medaljer (#358): etiketterna viker, de pågående krigen i nödfall inte (#1022)
       const seen = new Set();
-      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? singles.filter(it => !it.near || it.e.id === state.selectedId) : singles, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
+      // Lokala händelser får etikett sist, så att de inte tar plats från de andra bland de 14 (#4315). Sorteringen är stabil.
+      // Den valda, den under musen och de framlyfta flyttas inte, och i fokus på en plats väger alla lika.
+      const demotion = ({ e }) => (state.focus?.type === 'place' || e.id === state.selectedId || e.id === hoverId || hl.has(e.id) ? 0 : localDemotion(e));
+      // Markörer utanför skärmen får ingen etikett men räknas bland de 14: de tas bort när något flyttas ner, så att en lokal händelse
+      // bara viker för sådant som syns. Utan lokala händelser är listan orörd.
+      const onScreen = ({ p }) => p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H;
+      const ranked = singles.some(demotion) ? singles.filter(onScreen).sort((a, b) => demotion(a) - demotion(b)) : singles;
+      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
         let el = pool.get(e.id);
         if (!el) {
           el = document.createElement('button');

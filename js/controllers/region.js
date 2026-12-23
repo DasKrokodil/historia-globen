@@ -22,7 +22,7 @@
 // får regionvyn på globen i stället: globen flyger in med ett smalt synfält och lägger platsen mitt i den fria ytan (Globe.setRegion),
 // med samma ruta, markörer, bricka, högar, ortnamn, lista och vägar ut som i Platt vy (js/ui/globe-region.js). Sverige väntar på
 // DasKrokodils bedömning och ramas in i Platt vy som förut (beslut 2026-11-15).
-import { placeBounds } from '../place-geo.js';
+import { placeBounds, hasBoundary } from '../place-geo.js';
 import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, MIN_FREE, hasRoom, regionButtonKey, autoOpensRegion } from '../region-frame.js';
 import { GlobeRegion } from '../ui/globe-region.js';
 import { regionItems, startedBy } from '../region-markers.js';
@@ -127,7 +127,7 @@ export function createRegion(app) {
   function free() {
     if (where === 'globe') return globeFree();
     const box = flatMap.canvas.getBoundingClientRect();
-    const shape = place?.boundary?.geometry ? regionSize(placeBounds(place)) : null;
+    const shape = hasBoundary(place) ? regionSize(placeBounds(place)) : null;
     // På dator ligger zoomknapparna till vänster om kortet medan det är öppet (#1660), alltså inne i den fria ytan: platsen ramas
     // då in vid sidan av dem. Annars ligger de vid högerkanten, där de alltid legat. I mobil ligger de uppe till höger inne i kartan,
     // och ramen ovanför arket hamnade under dem (#1863): där räknas de alltid bort, så att ingen markör eller bricka ligger under dem.
@@ -198,7 +198,7 @@ export function createRegion(app) {
       const root = appEl.getBoundingClientRect(), span = flatMap.layoutSpan();
       if (!root.width || !span.height) return null;
       const box = { left: root.left, top: span.top, width: root.width, height: span.height };
-      const shape = p?.boundary?.geometry ? regionSize(placeBounds(p)) : null;
+      const shape = hasBoundary(p) ? regionSize(placeBounds(p)) : null;
       const narrow = !matchMedia('(min-width: 761px)').matches, card = $('detail'), kind = narrow ? 'narrow' : 'wide';
       const cardOpen = !card.hidden && card.getClientRects().length > 0 && !lowLandscape;
       const cardRect = cardOpen ? (narrow ? closedSheetRect(card) : card.getBoundingClientRect()) : null;
@@ -213,7 +213,7 @@ export function createRegion(app) {
   }
   /** Texten på knappen i kortet för platsen p: regionvyn när den ryms, annars Platt karta (region-frame.js, regionButtonKey). */
   function buttonKey(p) {
-    if (!p?.boundary?.geometry) return 'place.flatMap';
+    if (!hasBoundary(p)) return 'place.flatMap';
     const b = placeBounds(p);
     // Föll öppnandet nyss tillbaka i den här storleken är svaret nej, hur det än såg ut i förväg
     if (tooSmall?.id === p.id && tooSmall.size === sizeKey() && regionEligible(b)) return 'place.flatMap';
@@ -236,7 +236,7 @@ export function createRegion(app) {
     document.querySelector('.masthead'), document.querySelector('.top-actions'), $('focus-moved')];
   function globeFree() {
     const box = globe.canvas.getBoundingClientRect();
-    const shape = place?.boundary?.geometry ? regionSize(placeBounds(place)) : null;
+    const shape = hasBoundary(place) ? regionSize(placeBounds(place)) : null;
     return freeArea({ w: box.width, h: box.height }, globeCovering().map(el => rect(el, box)), shape);
   }
   globeView.regionFree = () => globeFree();
@@ -350,8 +350,8 @@ export function createRegion(app) {
   }
 
   /** Får platsen regionvyn? I Platt vy när den är liten nog (högst 15 grader), på globen när den är större (region-frame.js). Bara USA och platser över 60 grader ingen av dem. */
-  const eligible = p => !!p?.boundary?.geometry && (regionEligible(placeBounds(p)) || globeRegionEligible(placeBounds(p)));
-  const onGlobe = p => !!p?.boundary?.geometry && globeRegionEligible(placeBounds(p));
+  const eligible = p => hasBoundary(p) && (regionEligible(placeBounds(p)) || globeRegionEligible(placeBounds(p)));
+  const onGlobe = p => hasBoundary(p) && globeRegionEligible(placeBounds(p));
 
   /** Platt vy som förut: platsen inramad, utan regionvyn (med kortets yta bortdragen i dator). */
   function frameFlat(p) {
@@ -429,6 +429,7 @@ export function createRegion(app) {
     const card = $('detail');
     if (!matchMedia(LOW_LANDSCAPE).matches || card.hidden || !card.classList.contains('detail-selection')) return false;
     app.select(null);
+    app.landscape?.update(); // panelläget lämnas direkt, så att tidsknapparna har sin plats när kartans yta mäts (#4204)
     chips[w].back.focus({ preventScroll: true });
     folded = true;
     return true;
@@ -631,7 +632,7 @@ export function createRegion(app) {
    * för knappen i kortet (fallBack), med samma besked på statusraden. Ger sant när öppnandet försöktes.
    */
   function autoOpen(p) {
-    if (!p?.boundary?.geometry || !autoOpensRegion(p.type, placeBounds(p)) || !app.panel.onPlaceFlat) return false;
+    if (!hasBoundary(p) || !autoOpensRegion(p.type, placeBounds(p)) || !app.panel.onPlaceFlat) return false;
     // Arket i mobil sätter sitt läge till halvt när kortet har ritats (js/ui/sheet.js, MutationObserver, en mikrouppgift senare): vyn
     // öppnas efter det, annars ligger arket kvar över kartan, regionvyn ryms inte och faller tillbaka till Platt vy. Fokus kan hinna ändras.
     setTimeout(() => {

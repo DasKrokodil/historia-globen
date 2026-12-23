@@ -3,7 +3,7 @@
 // platsens kort är öppet i Fokus, och gränsen är dagens, inte den som gällde då (kortet säger det).
 // Utanför Fokus (#1161) visas en tunnare, prickad kontur runt varje plats som har ett kort, men bara inzoomat och i vanligt
 // läge (state.labels.placeHints, som controllers/render.js räknar ut); den visar att ett tryck på platsen öppnar kortet.
-// Vilka platser det gäller ger controllers/places.js i `cards`. I en turs steg med en plats (#1163) ritas den platsens kontur
+// Vilka platser det gäller ger controllers/places.js i `cards`; bara de vars gräns har laddats ritas (#4255, loadVisible). I en turs steg med en plats (#1163) ritas den platsens kontur
 // på samma sätt som i Fokus (`step`), eftersom kortet säger att linjen på kartan är dagens gräns.
 // Alla mått räknas i skärmpixlar (#1641): `px` är bildpunkter på 4096-bilden per skärmpixel (controllers/render.js), så att
 // linjen är lika bred hur stor kartan än visas. I regionvyns skarpa karta (Platt vy, #1641) ger registret måttet direkt
@@ -267,7 +267,7 @@ export class PlacesLayer {
     for (const [color, w] of [['rgba(12,24,44,0.55)', width + 2 * unit], ['rgba(246,230,190,0.95)', width]]) {
       ctx.strokeStyle = color;
       ctx.lineWidth = w;
-      for (const place of this.cards) ctx.stroke(this.path(place, W, H).edge);
+      for (const place of this.cards) if (place.boundary?.geometry) ctx.stroke(this.path(place, W, H).edge); // bara gränser som har laddats (#4255)
     }
     ctx.restore();
     this.drawHintLabels(ctx, W, H, unit);
@@ -298,7 +298,7 @@ export class PlacesLayer {
     ctx.lineWidth = 3.4 * unit;
     ctx.lineJoin = 'round';
     for (const place of this.cards) {
-      if (!this.labelIds.has(place.id)) continue;
+      if (!this.labelIds.has(place.id) || !place.boundary?.geometry) continue;
       const [lon, lat] = this.labelPoint(place);
       const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H, name = t(place.name);
       ctx.save();
