@@ -258,6 +258,12 @@ export function bodyOutlineSvg(cm, referenceCm, color = 'currentColor') {
   return `<svg class="species-shape" viewBox="0 0 130 214" role="presentation" aria-hidden="true" focusable="false">${ticks}${ref}${figure(cm, 98, ` class="species-shape-fig" style="--shape-color:${esc(color)}"`)}</svg>`;
 }
 
+/** En arts bild i artkortet (#3728): fossil eller fyndplats (`image`) eller tolkningen av utseendet (`interpretation`), med bildtext, upphov och licens länkad till källan. `note` är färdig HTML direkt under bilden. */
+export function speciesFigureHtml(img, srcById = {}, note = '') {
+  return `<img class="species-img" src="${esc(img.file)}" alt="${esc(t(img.caption))}" width="${Number(img.width)}" height="${Number(img.height)}" loading="lazy" decoding="async">${note}
+    <p class="species-img-caption"${langAttr(img.caption)}>${esc(t(img.caption))}</p><p class="meta">${imageCredit({ image: img }, srcById)}</p>`;
+}
+
 /** Teckenförklaringen till kroppskonturerna (#3725): ligger under tabellramen och inte i den, så att artnamnen i ramens övre kant ligger kvar när tabellen rullas. */
 export function speciesShapeKeyHtml(reference, srcById = {}) {
   if (!reference) return '';
@@ -292,7 +298,7 @@ export function speciesComparisonHtml(rows, axis, srcById = {}, reference = null
     const m = s.size?.height;
     if (!m) return missing();
     const cm = (m.lo + m.hi) / 2;
-    return `${bodyOutlineSvg(cm, reference?.height?.drawn, s.color)}<p class="species-size-scope">${esc(ui('speciesCompare.shapeCaption', { cm: number(cm) }))}</p>`;
+    return `${bodyOutlineSvg(cm, reference?.height?.drawn, s.color)}<p class="species-shape-interp">${esc(ui('speciesCompare.shapeInterp'))}</p><p class="species-size-scope">${esc(ui('speciesCompare.shapeCaption', { cm: number(cm) }))}</p>`;
   };
   const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
   const sources = s => {
@@ -728,6 +734,8 @@ export class Panel {
     this.onEnableEvents = () => {};
     this.onToggleEvents = null; // (på) => tänder eller släcker lagret Händelser (knappen Händelser bredvid Samtidigt, #4202); main.js kopplar den
     this.onYear = () => {};
+    this.onTeacherPrehistory = null; // (knapp) => öppnar kortet om förhistorien under För lärare (#1102); knappen visas när canOpenTeacher() är sant
+    this.canOpenTeacher = null;
     this.onReport = null; // (objekt, knapp) => öppnar formuläret "Rapportera faktafel" (js/ui/feedback.js)
     this.onShowPlace = null; // (händelse) => platsraden i mobil (#312): fäller ihop rutan och visar markören på globen
     this.routesFor = null;   // (händelse) => linjerna som hör till händelsen via route.event (#3463), för knappen Visa linjen på kartan
@@ -1474,10 +1482,12 @@ export class Panel {
     const srcs = (r.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
     const note = r.note ? `<aside class="species-note"><strong${langAttr(r.note.title)}>${esc(t(r.note.title))}</strong> <span${langAttr(r.note.text)}>${esc(t(r.note.text))}</span></aside>` : '';
     const interpId = `species-interp-${r.id}`;
+    // Standardtexten står direkt under tolkningen, före bildtexten (beslut 2026-12-15)
+    const standard = `<p class="species-interp-caption">${esc(ui('theme.species.interpStandard'))}</p>`;
     // Artkortet (#3723): fossilbild först (platshållare tills en riktig bild finns), sedan fyndplats, fynd och datering, källor, och
     // sist tolkningen av utseendet bakom en knapp (beslut 2026-12-15, punkt 5): etikett, streckad ram och standardtexten direkt under bilden.
     box.innerHTML = `<h4 class="species-card-name"${langAttr(r.name)}>${esc(t(r.name))}</h4>
-      <figure class="species-fossil"><div class="species-fossil-empty">${speciesMark(r.marker, r.color, 28)}<span>${esc(ui('theme.species.fossilEmpty'))}</span></div></figure>
+      <figure class="species-fossil">${r.image?.file ? speciesFigureHtml(r.image, this.srcById) : `<div class="species-fossil-empty">${speciesMark(r.marker, r.color, 28)}<span>${esc(ui('theme.species.fossilEmpty'))}</span></div>`}</figure>
       <p class="species-card-when">${esc(ui('theme.species.when', { span: r.span }))}${r.before ? `<br><span class="scale-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</p>
       <p class="species-card-place"${langAttr(r.place)}>${esc(t(r.place))}</p>
       <dl class="species-facts"><dt>${esc(ui('theme.species.find'))}</dt><dd${langAttr(r.find)}>${esc(t(r.find))}</dd>
@@ -1486,8 +1496,7 @@ export class Panel {
       ${srcLine(srcs, false)}
       <button type="button" class="chip-btn species-interp-btn" data-species-interp aria-expanded="false" aria-controls="${esc(interpId)}">${esc(ui('theme.species.showInterp'))}</button>
       <div class="species-interp" id="${esc(interpId)}" hidden>
-        <div class="species-interp-frame"><span class="species-interp-label">${esc(ui('theme.species.interpLabel'))}</span><p>${esc(ui('theme.species.interpEmpty'))}</p></div>
-        <p class="species-interp-caption">${esc(ui('theme.species.interpStandard'))}</p>
+        <div class="species-interp-frame"><span class="species-interp-label">${esc(ui('theme.species.interpLabel'))}</span>${r.interpretation?.file ? speciesFigureHtml(r.interpretation, this.srcById, standard) : `<p>${esc(ui('theme.species.interpEmpty'))}</p>${standard}`}</div>
       </div>
       <button type="button" class="chip-btn species-go" data-species-year>${esc(ui(r.before ? 'theme.species.goStart' : 'theme.species.goYear', { year: formatYear(r.year) }))}</button>`;
     const interpBtn = box.querySelector('[data-species-interp]'), interp = box.querySelector('.species-interp');
@@ -1891,7 +1900,7 @@ export class Panel {
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
         ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
-        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges', { teacher: ui('top.teacher') }))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges'))}</p>${this.canOpenTeacher?.() ? `<button type="button" class="link-btn" data-deep-ages-more aria-controls="teacher">${esc(ui('detail.deepAgesMore'))}</button>` : ''}` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
@@ -1934,6 +1943,7 @@ export class Panel {
       row?.focus({ preventScroll: true });
     });
     this.detail.querySelector('[data-tour]')?.addEventListener('click', ev => this.onTour?.(ev.currentTarget.dataset.tour, ev.currentTarget));
+    this.detail.querySelector('[data-deep-ages-more]')?.addEventListener('click', ev => this.onTeacherPrehistory?.(ev.currentTarget));
     this.detail.querySelector('[data-citation]')?.addEventListener('click', async () => {
       const status = this.detail.querySelector('[data-citation-status]');
       const citation = eventCitation(e, srcs);

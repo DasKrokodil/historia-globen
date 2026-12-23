@@ -611,6 +611,47 @@
       "es": "Nombre dos cosas del recorrido que ocurrieron el mismo año en distintas partes del mundo. ¿Por qué se llama mundial esta guerra?",
       "fr": "Citez deux choses de la visite qui se sont produites la même année dans différentes parties du monde. Pourquoi appelle-t-on cette guerre une guerre mondiale ?"
     },
+    "glossary": [
+      {
+        "term": {
+          "sv": "skyttegravskrig",
+          "en": "trench warfare",
+          "de": "Grabenkrieg",
+          "es": "guerra de trincheras",
+          "fr": "guerre de tranchées"
+        },
+        "text": {
+          "sv": "Krig där soldaterna ligger i grävda gravar mitt emot varandra och fronten knappt rör sig.",
+          "en": "War in which soldiers lie in dug trenches facing each other and the front hardly moves.",
+          "de": "Krieg, bei dem sich Soldaten in ausgehobenen Gräben gegenüberliegen und die Front sich kaum bewegt.",
+          "es": "Guerra en la que los soldados están en zanjas excavadas frente a frente y el frente apenas se mueve.",
+          "fr": "Guerre où les soldats se font face dans des fossés creusés et où le front ne bouge presque pas."
+        },
+        "sources": [
+          "wp-marne-1914"
+        ]
+      },
+      {
+        "term": {
+          "sv": "centralmakterna",
+          "en": "the Central Powers",
+          "de": "Mittelmächte",
+          "es": "las Potencias Centrales",
+          "fr": "les Empires centraux"
+        },
+        "text": {
+          "sv": "Ena sidan i kriget, bland andra Tyskland och Österrike-Ungern.",
+          "en": "One side in the war, including Germany and Austria-Hungary.",
+          "de": "Die eine Seite im Krieg, darunter Deutschland und Österreich-Ungarn.",
+          "es": "Uno de los bandos de la guerra, entre ellos Alemania y Austria-Hungría.",
+          "fr": "L’un des camps de la guerre, dont l’Allemagne et l’Autriche-Hongrie."
+        },
+        "sources": [
+          "wp-world-war-i",
+          "wp-brest-litovsk"
+        ]
+      }
+    ],
     "exitAnswer": {
       "text": {
         "sv": "Till exempel 1914: slaget vid Marne i Frankrike, belägringen av Qingdao i Kina och slaget vid Tanga i Tyska Östafrika. USA gick in i kriget 1917. Kriget fördes alltså på flera kontinenter: Europa, Asien och Afrika.",

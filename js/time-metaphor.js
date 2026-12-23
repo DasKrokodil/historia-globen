@@ -46,6 +46,10 @@ export function paperFacts(tour, opts = {}) {
   return { ...f, paperMm: Math.round(f.years / 1000), paperRecentMm: Math.round(f.recentYears / 1000), firstCm: first, lastCm: last };
 }
 
+/** Följdfrågan på elevbladet (beslut 2026-12-23): hur långt 100 000 år är på samma linje (1 000 mm, 1 m), så att tidsdjupet blir en sträcka man kan visa med armarna. */
+export const QUESTION_LONG_YEARS = 100000;
+export const longQuestionAnswer = () => { const mm = QUESTION_LONG_YEARS / YEARS_PER_MM; return { years: QUESTION_LONG_YEARS, mm, m: mm / 1000 }; };
+
 /** Mätfrågan på elevbladet: {years} år delat med YEARS_PER_MM, och svaret i mm och cm (3 000 år: 30 mm, 3 cm). */
 export const QUESTION_YEARS = 3000;
 export const questionAnswer = () => { const mm = QUESTION_YEARS / YEARS_PER_MM; return { years: QUESTION_YEARS, mm, cm: mm / 10 }; };
