@@ -5777,7 +5777,8 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
 @media (max-width: 600px) {
   .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 112px); }
   .top-actions #btn-lang { min-width: 44px; }
-  .app.focusing .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar */
+  /* Raden under årtalet ligger under andra radens knappar, också med datum ned till dag (då gäller annars 10 px) och med två rader 44 px-knappar */
+  .app.focusing.focusing .masthead .year-readout ~ .just-nu { margin-top: max(46px, calc(var(--tablet-actions-reserve, 0px) - 42px)); }
   /* Andra raden knappar (#4385): förklaringen bredvid håller sig till vänster om den, och citatraden börjar under den.
      --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad blir marginalen som förut. */
   .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); }
