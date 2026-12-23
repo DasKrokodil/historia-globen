@@ -1,6 +1,6 @@
 // Provläget Medaljer med trådar (?prova=medaljer, #4456 skiss A): Visste du?-kortets händelser svävar som runda mässingsmedaljer över
 // globen, med en tråd ned till platsen. Kortet krymper till tidsstaplarna, och stegknapparna göms. Ingen ny data och ingen ny text.
-// Utan provläget hämtas inte ens modulen. Medaljer och trådar är HTML ovanpå klotet, som etiketterna; klotet ritas som förut.
+// Spela stannar vid varje nytt kort. Utan provläget hämtas inte ens modulen. Medaljer och trådar är HTML ovanpå klotet, som etiketterna; klotet ritas som förut.
 import { latLonToVec3 } from './globe.js';
 import { t, formatYear, CAT, CAT_ICON } from './model.js';
 import { ui } from './i18n.js';
@@ -9,7 +9,7 @@ const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 const SVG = 'http://www.w3.org/2000/svg';
 
 export function createMedaljer(app) {
-  const { $, data, globe, layers, ff } = app;
+  const { $, data, globe, layers, ff, state, timeline } = app;
   const rot = $('app');
   rot.classList.add('prova-medaljer');
   const lager = document.createElement('div');
@@ -101,6 +101,18 @@ export function createMedaljer(app) {
     globe.invalidate();
     requestAnimationFrame(rita);
   }
+
+  // Spela stannar vid varje nytt medaljkort och väntar på Fortsätt, utan nedräkning, också när kortet är ihopfällt i mobilen
+  // (i dag: pausen räknas ned och uteblir med ett stängt kort). Under Fokus gäller de vanliga pauserna.
+  const nytt = ff.onNew;
+  ff.onNew = () => {
+    folj();
+    if (!timeline.playing || state.focus || lager.hidden) { nytt(); return; }
+    app.playback.stopCountdown();
+    // I mobilen hålls kortet hopfällt under pausen, så att medaljerna syns (samma tillfälliga stängning som en meny gör; sparas inte)
+    if (matchMedia('(max-width: 760px)').matches) { ff.autoClosed = true; ff._show(); }
+    timeline.pause(ui('play.pausedFf'), false, `${ui('play.pausedFf')}. ${ff.announcement()}`);
+  };
 
   const shown = ff.onShown, synced = ff.onSynced;
   ff.onShown = f => { shown(f); folj(); };
