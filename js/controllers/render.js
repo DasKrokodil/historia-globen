@@ -2,6 +2,7 @@
 // som syns (beslut 2), ritar lagerbilden (beslut 1) och uppdaterar listan, teckenförklaringarna och årtalet.
 // Sist får uppspelningen (playback.js) se om något ska pausa. Här finns också namnens storlek efter zoom
 // (#154, #271, #301, #358) och rikets berättelse för Samtidigt-kortet (#171).
+import { showsGapNote } from '../map-gap-note.js';
 import { loadEventDetails, formatWindowYear, formatEventTime, formatYear, pluralUi, roundWindow, roundWindowSpan, groupDigits, t, isVisibleReview, eventTags } from '../model.js';
 import { globalEventsFor } from '../global-events.js';
 import { LANG, ui } from '../i18n.js';
@@ -278,6 +279,8 @@ export function createRender(app) {
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });
     $('year-segment').title = windowNote;
+    // Kartnoten (#4493): tom yta på kartan är ofta källbrist
+    $('map-gap-note').hidden = !showsGapNote({ year: wholeYear, areasOn: layers.on.areas, focus, range });
     $('year-window-note').textContent = windowNote;
     // Pauserna i uppspelningen: krigets och resans stopp, grundanden, rikets nyckelår och krig som bryter ut
     app.playback.check({ year, fine, span, playing, eventsOn });
