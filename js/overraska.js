@@ -21,7 +21,7 @@ export async function createOverraska(app, { gissa = false } = {}) {
   const { hoppa } = await svar.json();
   const counts = new Map(), recent = [];
   let steg = Math.floor(Math.random() * 1000);
-  let kort = null, visaAllt = false, gissat = null, ratt = false; // gissat: id på kortet man har gissat på
+  let kort = null, visaAllt = false, gissat = null, ratt = null; // gissat: id på kortet man har gissat på; ratt är null när man har visat svaret utan att gissa
   const root = $('funfact'), tab = $('ff-tab');
   $('app').classList.add('prova-overraska');
 
@@ -48,7 +48,13 @@ export async function createOverraska(app, { gissa = false } = {}) {
   forklaring.id = 'prova-streck'; forklaring.className = 'prova-streck'; forklaring.textContent = ui('prova.overraska.dashed'); forklaring.hidden = true;
   const fot = root.querySelector('.ff-foot');
   fot.before(forklaring);
-  fot.append(mer, dela, iFot);
+  // Gissningen är valfri: i foten, där knappen alltid syns, på Visa mers plats
+  const visaSvar = knapp('prova-visa-svar', 'link-btn', gissa ? ui('prova.gissa.skip') : '', () => {
+    const f = data.funfacts.find(x => x.id === kort);
+    if (f) gissaPa(f, null);
+  });
+  visaSvar.hidden = true;
+  fot.append(mer, visaSvar, dela, iFot);
   // Frågan och svaret i Gissa först. Svaret har role=status, så att skärmläsaren får det när man har gissat.
   const fraga = document.createElement('div');
   fraga.id = 'prova-fraga'; fraga.className = 'prova-fraga'; fraga.hidden = true;
@@ -76,17 +82,19 @@ export async function createOverraska(app, { gissa = false } = {}) {
     root.classList.toggle('ff-gissat', !!q && !gissar);
     $('app').classList.toggle('prova-gissar', gissar); // årtalet i sidhuvudet döljs, det skulle kunna avslöja svaret
     if (gissar) mer.hidden = true;
+    visaSvar.hidden = !gissar;
     fraga.hidden = !q;
     if (!q) return;
     rubrik.hidden = val.hidden = !gissar;
     svarstext.hidden = gissar;
     if (gissar && val.dataset.kort !== f.id) {
       val.dataset.kort = f.id;
-      const par = Math.random() < 0.5 ? [q.forst, q.nasta] : [q.nasta, q.forst];
-      val.replaceChildren(...par.map(e => knapp(`prova-val-${e.id}`, 'prova-valknapp', t(e.title), () => gissaPa(f, e === q.forst))));
+      // Alla händelser som har en bild i kortet ska gå att välja; ordningen lottas
+      const blandade = q.alla.map(e => [Math.random(), e]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      val.replaceChildren(...blandade.map(e => knapp(`prova-val-${e.id}`, 'prova-valknapp', t(e.title), () => gissaPa(f, e === q.forst))));
     } else if (!gissar) {
-      svarstext.textContent = [ui(ratt ? 'prova.gissa.right' : 'prova.gissa.wrong'), ui('prova.gissa.answer', { name: t(q.forst.title) }),
-        ui(q.approx ? 'prova.gissa.gapApprox' : 'prova.gissa.gap', { n: q.years, name: t(q.nasta.title) })].join(' ');
+      svarstext.textContent = [ratt === null ? '' : ui(ratt ? 'prova.gissa.right' : 'prova.gissa.wrong'), ui('prova.gissa.answer', { name: t(q.forst.title) }),
+        ui(q.approx ? 'prova.gissa.gapApprox' : 'prova.gissa.gap', { n: q.years, name: t(q.nasta.title) })].filter(Boolean).join(' ');
     }
   }
   function gissaPa(f, varRatt) {

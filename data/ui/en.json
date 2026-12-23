@@ -1928,6 +1928,7 @@
   "prova.overraska.share": "Share",
   "prova.overraska.dashed": "Dashed line on the map: the events did not happen at the same time.",
   "prova.gissa.question": "What came first?",
+  "prova.gissa.skip": "Show answer",
   "prova.gissa.right": "Correct!",
   "prova.gissa.wrong": "Not this time.",
   "prova.gissa.answer": "First: {name}.",

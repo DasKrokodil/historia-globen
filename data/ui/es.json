@@ -1928,6 +1928,7 @@
   "prova.overraska.share": "Compartir",
   "prova.overraska.dashed": "Línea discontinua en el mapa: los hechos no ocurrieron al mismo tiempo.",
   "prova.gissa.question": "¿Qué fue primero?",
+  "prova.gissa.skip": "Ver respuesta",
   "prova.gissa.right": "¡Correcto!",
   "prova.gissa.wrong": "Esta vez no.",
   "prova.gissa.answer": "Primero: {name}.",

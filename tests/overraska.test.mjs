@@ -56,6 +56,8 @@ test('gissaFraga: bara när det säkert går att säga vad som kom först', () =
   const q = gissaFraga({ events: ['b', 'a'] }, byId);
   assert.deepEqual([q.forst, q.nasta, q.years, q.approx], [byId.a, byId.b, 10, false]);
   assert.equal(gissaFraga({ events: ['lang', 'a'] }, byId), null); // pågår samtidigt
+  assert.deepEqual(gissaFraga({ events: ['b', 'c3', 'a'] }, byId).alla, [byId.c3, byId.a, byId.b]); // alla händelser går att välja
+  assert.equal(gissaFraga({ events: ['c1', 'c3', 'c2'] }, byId), null); // en av de andra ligger för nära
   assert.equal(gissaFraga({ events: ['c1', 'c2'] }, byId), null); // ungefärliga och nära
   assert.equal(gissaFraga({ events: ['c1', 'c3'] }, byId).approx, true);
   assert.equal(gissaFraga({ events: ['p', 'b'] }, byId), null); // en persons start är födelsen

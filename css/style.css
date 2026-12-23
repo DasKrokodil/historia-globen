@@ -2840,7 +2840,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .funfact.ff-overraska .ff-text { display: block; -webkit-line-clamp: unset; }
 /* Gissa först: inget som avslöjar svaret före gissningen; efter den visas tidsstaplarna, som fylls i */
 #funfact.ff-gissar :is(.ff-text, .ff-events, .ff-relation, .ff-reserve-year, .prova-streck) { display: none; }
-#funfact.ff-gissat.ff-overraska .ff-events.ff-ruler { display: block; }
+#funfact.ff-gissat.ff-overraska:not(.ff-s-closed) .ff-events.ff-ruler { display: block; }
+#funfact.ff-s-closed .prova-fraga { display: none; } /* ett stängt ark visar bara rubrikraden */
+.prova-val:has(> :nth-child(3)) { grid-template-columns: 1fr; } /* tre händelser: en per rad */
+.prova-overraska .ff-now { display: none; } /* årtalstråden förstås inte utan etikett i provkorten */
 .ff-gissat .ff-span { transform-origin: left; animation: prova-fyll .9s ease-out; }
 @keyframes prova-fyll { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .ff-gissat .ff-span { animation: none; } }

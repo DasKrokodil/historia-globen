@@ -3050,7 +3050,7 @@ async function run(browser, vp) {
       await tp.locator('.prova-valknapp').first().waitFor({ timeout: T.step });
       const fore = await tp.evaluate(() => ({ text: getComputedStyle(document.getElementById('ff-text')).display, rader: getComputedStyle(document.getElementById('ff-events')).display,
         ar: getComputedStyle(document.getElementById('year-big')).filter, val: document.querySelectorAll('.prova-valknapp').length }));
-      if (fore.text !== 'none' || fore.rader !== 'none' || !fore.ar.includes('blur') || fore.val !== 2) throw new Error(`svaret syns: ${JSON.stringify(fore)}`);
+      if (fore.text !== 'none' || fore.rader !== 'none' || !fore.ar.includes('blur') || fore.val !== 3) throw new Error(`svaret syns: ${JSON.stringify(fore)}`);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-gissa-fraga.png`) });
       await tp.locator('.prova-valknapp', { hasText: 'Cheops' }).click();
       const efter = await tp.evaluate(() => ({ svar: document.getElementById('prova-svar').textContent, rader: document.querySelectorAll('#ff-events .ff-row').length,
@@ -3058,9 +3058,14 @@ async function run(browser, vp) {
       if (!efter.svar.startsWith('Rätt!') || !efter.rader || efter.visade === 'none' || efter.ar !== 'none') throw new Error(`fel facit: ${JSON.stringify(efter)}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-gissa-facit.png`) });
-      // Nästa kort börjar om med en ny fråga
+      // Ett stängt ark visar varken fråga, facit eller tidsstaplar
+      const stangt = await tp.evaluate(() => { const r = document.getElementById('funfact'); r.classList.add('ff-s-closed'); const d = ['prova-fraga', 'ff-events'].map(id => getComputedStyle(document.getElementById(id)).display); r.classList.remove('ff-s-closed'); return d; });
+      if (stangt.some(d => d !== 'none')) throw new Error(`stängt ark: ${stangt}`);
+      // Nästa kort börjar om med en ny fråga, och den går att hoppa över
       await tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first().click();
-      await tp.locator('.prova-valknapp').first().waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#prova-visa-svar').click();
+      const hoppat = await tp.evaluate(() => ({ svar: document.getElementById('prova-svar').textContent, text: getComputedStyle(document.getElementById('ff-text')).display }));
+      if (!hoppat.svar.startsWith('Först:') || hoppat.text === 'none') throw new Error(`fel utan gissning: ${JSON.stringify(hoppat)}`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
