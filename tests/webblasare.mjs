@@ -28512,7 +28512,7 @@ async function run(browser, vp) {
             const lim = limit[fallback ? 'fallback' : 'web'];
             // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056, kalla kriget #3541, välfärd #3554, flykt #3555) och därmed ett blad till, och andra världskriget och
             // vikingatiden har förväntade svar på ett eget svarsblad (#1316); varje blad har en h1
-            const answered = ['andra-varldskriget', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tro-makt-och-fyra-stand', 'tag-kanaler-och-emigranter', 'vasa-och-varlden'].includes(tour);
+            const answered = ['andra-varldskriget', 'inkariket-fall', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tro-makt-och-fyra-stand', 'tag-kanaler-och-emigranter', 'vasa-och-varlden'].includes(tour);
             const sheets = 2 + (['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'kungar-tro-och-riken', 'tro-makt-och-fyra-stand', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
             // Lektionens uppdrag (#3050, kalla kriget #3541): lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
