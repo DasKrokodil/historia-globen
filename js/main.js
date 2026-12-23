@@ -669,12 +669,15 @@ async function start() {
     return { lon: d.lon * px, lat: d.lat * px };
   };
   // Ett tryck som träffar både en händelsemedalj (med fingrets marginal) och en romb går till romben när den ligger närmare
+  // Romben inom sin träffyta vid punkten, annars null. Den går före ett landskort under den (#4129), som den går före en medalj.
+  const nearState = (ll, pointerType) => (ll && areas.enabled && !state.faded.has('areas')
+    ? nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType)) : null);
   flatMap.preferMapClick = (ll, markerPx, pointerType) => {
-    if (!ll || !areas.enabled || state.faded.has('areas')) return false;
-    const near = nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType));
+    const near = nearState(ll, pointerType);
     return !!near && near.px < markerPx;
   };
-  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
+  flatMap.stateAt = ll => !!nearState(ll, 'mouse');
+  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && (flatMap.stateAt(ll) || !app.places.canTapAt(ll)) && app.empireAt(ll, flatTol('mouse'));
   // Över en romb visar tipset statens namn och årtal, som titeln på globen (#2982); annars den vanliga tipsraden
   flatMap.onEmpireHover = (point, ll) => {
     const state = point && ll ? empireChoicesAt(ll, flatTol('mouse')).find(c => c.state) : null;
@@ -714,7 +717,8 @@ async function start() {
     if (rh) { showReligionPop(rh, ll, x, y); return; }
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
-    if (app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
+    // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
+    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
