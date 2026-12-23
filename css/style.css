@@ -2035,6 +2035,11 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   .tz-ff { width: 44px; height: 44px; }
   .track.storied .tz-ff { top: 4px; } /* märket sitter 23 px ner i ett krig: 4–48 px, inom reglagets 48 px */
 }
+/* Klungans yta är liten (#4576, docs/beslut/2026-12-23-klungans-tryckyta-4576.md): med 44 px täckte klungorna nästan hela reglaget, och ett tryck
+   öppnade listan i stället för att hoppa till året (#2854). Ytan går från 4 px över raden, där växlaren slutar (#1959), till linjen 14 px ner: 24 × 18 px. */
+@media (max-width: 760px) and (min-height: 481px) {
+  .track:not(.storied) .tz-ff.tz-cluster { width: 24px; height: 18px; }
+}
 .tdot:focus-visible, .tspan:focus-visible, .tff:focus-visible, .troute:focus-visible { outline: 2px solid var(--parchment); outline-offset: 3px; z-index: 2; }
 /* Teckenförklaring under tidslinjen (#1003): samma tecken som på linjen, hopfällbar */
 /* Raden ligger i tidsradens nedre marginal (12 px) och gör den bara 2 px högre: korten ovanför ligger på fasta avstånd från tidsraden */

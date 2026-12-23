@@ -9080,7 +9080,9 @@ async function run(browser, vp) {
         const [cx, cy, b] = centers[i], z = zones[i]?.getBoundingClientRect();
         out.box = out.box ?? [Math.round(b.width), Math.round(b.height)];
         if (!z) return;
-        if (z.width < 23.5 || z.height < 23.5) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
+        // Klungans yta i smal skärm (#4576) är 24 × 18 px: högre ryms inte mellan växlaren och linjen (docs/beslut/2026-12-23-klungans-tryckyta-4576.md)
+        const minH = zones[i].classList.contains('tz-cluster') ? 17.5 : 23.5;
+        if (z.width < 23.5 || z.height < minH) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
         if (Math.abs(z.left + z.width / 2 - cx) > 2) out.off.push(`${i}: yta ${Math.round(z.left + z.width / 2)} märke ${Math.round(cx)}`);
         // Märket ligger alltid över ytorna: mitten på märket får aldrig tas av en yta
         const top = document.elementFromPoint(cx, cy);
@@ -9287,7 +9289,8 @@ async function run(browser, vp) {
       await tp.mouse.move(at.x, at.y + 8); await tp.mouse.down(); await tp.mouse.move(at.x + 100, at.y + 8, { steps: 8 }); await tp.mouse.up();
       if (await list.isVisible()) throw new Error('ett drag från en klunga öppnar listan');
       if (await year() === before) throw new Error('ett drag från en klunga flyttar inte året');
-      await tp.mouse.click(at.x, at.y);
+      const flyttad = await mark.boundingBox(); // tidsraden kan ha ändrat höjd när draget flyttade året
+      await tp.mouse.click(flyttad.x + flyttad.width / 2, flyttad.y + flyttad.height / 2);
       const row = list.locator('li button').nth(1);
       const id = await row.getAttribute('data-id');
       await row.click();
@@ -17195,6 +17198,8 @@ async function run(browser, vp) {
       const before = await page.getAttribute('#track', 'aria-valuenow');
       const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || String(e.className) || e.tagName) : null; }, [box.x + box.width * f, box.y + box.height * h]);
       if (hit === 'timebar') { skipped++; continue; } // raden bakom reglaget, inte reglaget
+      // En klunga (#4409) öppnar sin lista i stället för att hoppa. Det får den bara göra ovanför linjen (#4576): längre ner ska trycket hoppa.
+      if (/tff-cluster|tz-cluster/.test(hit) && h * box.height < 14) { skipped++; continue; }
       await page.mouse.click(box.x + box.width * f, box.y + box.height * h);
       await page.waitForFunction(v => document.getElementById('track').getAttribute('aria-valuenow') !== v, before, { timeout: 800 }).catch(() => {}); // året skrivs om vid nästa bildruta
       const after = await page.getAttribute('#track', 'aria-valuenow');
