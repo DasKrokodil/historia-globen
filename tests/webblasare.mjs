@@ -3210,6 +3210,7 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-par-steg.png`) });
       for (let i = 0; i < 3 && await tp.locator('#prova-par .prova-knapp').isVisible(); i++) await tp.locator('#prova-par .prova-knapp').click({ timeout: T.step }).catch(() => {});
       await tp.locator('.prova-par-text').waitFor({ state: 'visible', timeout: T.load });
+      if (await tp.locator('.prova-par-spar li').count() < 2) throw new Error('dubbelspåret saknas i poängsteget');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-par-poang.png`) });
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       await tp.locator('.prova-par-slut').click();
