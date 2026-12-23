@@ -1175,6 +1175,8 @@ async function run(browser, vp) {
         }, tour);
         const deep = await run('manniskans-vandring');
         if (!deep.question || !deep.box) throw new Error(`${lang}: lektionen före 3000 f.Kr. saknar mätfrågan eller Tidsbilden`);
+        if (!/100\D?000/.test(deep.question)) throw new Error(`${lang}: följdfrågan om 100 000 år saknas på elevbladet: ${deep.question}`);
+        if (deep.boxPx < 12 - 0.01) throw new Error(`${lang}: Tidsbilden är ${deep.boxPx} px (minst 9 pt = 12 px)`);
         if (deep.barHidden !== 'true') throw new Error(`${lang}: linjen är inte dold för hjälpmedel`);
         if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
         if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
@@ -28656,7 +28658,7 @@ async function run(browser, vp) {
       const A4_WIDTH = 680;
       const A4_HEIGHT = 1039;
       const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
-      const TOURS = ['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'manniskans-vandring', 'stenaldern-i-norden']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
+      const TOURS = ['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tro-makt-och-fyra-stand', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'manniskans-vandring', 'stenaldern-i-norden']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
       // Firefox kan skriva familjenamnet med citattecken i document.fonts (#888): jämför utan dem
       const hasWebFont = fonts => fonts.some(f => f.replace(/"/g, '') === 'Instrument Sans');
       const measure = async (lang, tour, fallback) => {
@@ -28718,11 +28720,11 @@ async function run(browser, vp) {
             const lim = limit[fallback ? 'fallback' : 'web'];
             // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056, kalla kriget #3541, välfärd #3554, flykt #3555) och därmed ett blad till, och andra världskriget och
             // vikingatiden har förväntade svar på ett eget svarsblad (#1316); varje blad har en h1
-            const answered = ['andra-varldskriget', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden'].includes(tour);
-            const sheets = 2 + (['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'kungar-tro-och-riken', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
+            const answered = ['andra-varldskriget', 'kalla-kriget', 'manniskans-vandring', 'stenaldern-i-norden', 'flykt-och-migration', 'valfard-och-demokrati', 'inkariket-fall', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tro-makt-och-fyra-stand', 'tag-kanaler-och-emigranter', 'vasa-och-varlden'].includes(tour);
+            const sheets = 2 + (['andra-varldskriget', 'vikingatiden-och-varlden', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'manniskans-vandring', 'stenaldern-i-norden', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'kungar-tro-och-riken', 'tro-makt-och-fyra-stand', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
             // Lektionens uppdrag (#3050, kalla kriget #3541): lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
-            const missions = ['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'manniskans-vandring'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
+            const missions = ['andra-varldskriget', 'kalla-kriget', 'valfard-och-demokrati', 'flykt-och-migration', 'vikingatiden-och-varlden', 'kungar-tro-och-riken', 'stockholm-hansan-och-varlden', 'tro-makt-och-fyra-stand', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'manniskans-vandring'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
             if (got.missions.some(n => n !== missions)) throw new Error(`${tour} ${lang}: uppdragsraderna på elev- och lärarbladet är ${got.missions.join(' och ')}, väntat ${missions}`);
             // Elevbladet för åk 4–6 har ordförklaringar (#1316) och ska ändå rymmas på ett A4
             if (tour === 'vikingatiden-och-varlden' && got.glossary !== 5) throw new Error(`${tour} ${lang}: ${got.glossary} ordförklaringar i stället för 5`);
@@ -30083,6 +30085,14 @@ async function run(browser, vp) {
       if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
+      // Bilderna (#3728): riktig bild synlig direkt, tolkningen bara bakom knappen och med standardtexten direkt under bilden
+      const flores = page.locator('#detail .species-chip', { hasText: 'Homo floresiensis' });
+      await flores.click();
+      const pics = await page.evaluate(() => { const c = document.querySelector('#detail [data-species-card]'), i = c.querySelector('.species-interp .species-img');
+        return { real: !!c.querySelector('.species-fossil .species-img'), faces: c.querySelectorAll('.species-interp .species-img').length, visible: !!i?.getClientRects().length,
+          next: i?.nextElementSibling?.className, license: c.querySelector('.species-interp .meta a')?.textContent }; });
+      if (!pics.real || pics.faces !== 1 || pics.visible || pics.next !== 'species-interp-caption' || pics.license !== 'CC BY-SA 4.0') throw new Error(`artkortets bilder: ${JSON.stringify(pics)}`);
+      await flores.click();
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
       const sap = await page.evaluate(() => document.querySelector('#detail [data-species-card]').textContent);
       if (!sap.includes('börjar före tidslinjens början')) throw new Error('Homo sapiens (fynd före reglagets början) saknar noten');

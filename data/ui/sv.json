@@ -944,6 +944,8 @@
   "print.timelineLesson": "Lektionens steg ligger cirka {from} till {to} cm från början på en tidslinje på en meter (1 mm = 100 år).",
   "print.timelineAnswer": "Svar på mätfrågan på elevbladet: {mm} millimeter, alltså {cm} centimeter ({years} delat med 100).",
   "print.timeQuestion": "Tänk dig en tidslinje där 1 millimeter är 100 år. Hur många millimeter är {years} år? Räkna: {years} delat med 100.",
+  "print.timeQuestionLong": "Hur lång är linjen för {years} år, i meter?",
+  "print.timelineAnswerLong": "Svar på följdfrågan: {mm} millimeter, alltså {m} meter ({years} delat med 100).",
   "hunt.add": "Lägg till i jakten",
   "hunt.added": "Tillagd i jakten ✓",
   "hunt.years": "År {from}–{to}",

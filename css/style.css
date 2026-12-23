@@ -4103,12 +4103,14 @@ details.used-by summary:hover { color: var(--parchment); }
   .print-detective-teacher h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
   .print-detective-teacher li { margin-bottom: 2pt !important; }
   /* Tidsbilden (#1103, del 4): en linje på 102 mm (1 mm = 1 000 år) med de sista cirka 5 mm svarta, och raderna som text; på lärarbladet ska allt ändå rymmas på ett A4 */
-  .print-time { font-size: 8pt; line-height: 1.2; break-inside: avoid; }
-  .print-time h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
+  .print-time { font-size: 9pt; line-height: 1.2; break-inside: avoid; }
+  .print-time h2 { margin: 3pt 0 2pt; font-size: 10pt; }
   .print-time p { margin: 0 0 2pt; }
   .print-time-bar { position: relative; width: 102mm; max-width: 100%; height: 3mm; margin: 3pt 0; border: .75pt solid var(--print-ink); box-sizing: border-box; }
   .print-time-bar span { position: absolute; top: 0; right: 0; bottom: 0; background: var(--print-ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .print-time-q { margin-top: 4pt; }
+  .print-time-q { margin-top: 0; }
+  .print-time-q h2 { margin: 2pt 0 0; }
+  .print-measure .print-blank { display: inline-block; width: 28mm; height: 11pt; vertical-align: baseline; }
   .print-sources ul, .print-sources-inline { margin: 2pt 0 0; padding-left: 14pt; font-size: 8pt; line-height: 1.1; }
   .print-sources ul { columns: 2; column-gap: 14pt; }
   .print-sources li { break-inside: avoid; }
@@ -5268,6 +5270,8 @@ span.theme-event:hover { background: none; outline: none; }
 /* Artkortet (#3723): fossilplats, fakta, och tolkningen av utseende bakom en knapp med streckad ram (beslut 2026-12-15, punkt 5). */
 .species-fossil { margin: 8px 0; }
 .species-fossil-empty { display: flex; align-items: center; gap: 10px; min-height: 96px; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; background: var(--night); color: var(--parchment-dim); font-size: var(--fs-2); }
+.species-img { display: block; width: auto; max-width: 100%; max-height: 320px; height: auto; margin: 0 auto 6px; border-radius: 6px; }
+.species-img-caption { margin: 0; font-size: var(--fs-2); }
 .species-facts { margin: 8px 0; display: grid; gap: 2px 0; }
 .species-facts dt { margin-top: 6px; font: 600 11.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
 .species-facts dd { margin: 0; }

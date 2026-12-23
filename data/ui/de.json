@@ -1172,6 +1172,8 @@
   "print.timelineLesson": "Die Schritte der Lektion liegen etwa {from} bis {to} cm vom Anfang entfernt auf einer Zeitleiste von einem Meter (1 mm = 100 Jahre).",
   "print.timelineAnswer": "Antwort auf die Messfrage auf dem Schülerblatt: {mm} Millimeter, also {cm} Zentimeter ({years} geteilt durch 100).",
   "print.timeQuestion": "Stell dir eine Zeitleiste vor, bei der 1 Millimeter 100 Jahre sind. Wie viele Millimeter sind {years} Jahre? Rechne: {years} geteilt durch 100.",
+  "print.timeQuestionLong": "Und {years} Jahre? Wie viele Meter sind das?",
+  "print.timelineAnswerLong": "Antwort auf die Folgefrage: {mm} Millimeter, also {m} Meter ({years} geteilt durch 100).",
   "top.hunt": "Gleichzeitigkeitsjagd",
   "top.huntTitle": "Finden Sie Ereignisse auf verschiedenen Kontinenten zur gleichen Zeit",
   "hunt.reflect": "Zum Nachdenken:",
