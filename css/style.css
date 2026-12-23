@@ -5751,6 +5751,10 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
   .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 112px); }
   .top-actions #btn-lang { min-width: 44px; }
   .app.focusing .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar */
+  /* Andra raden knappar (#4385): förklaringen bredvid håller sig till vänster om den, och citatraden börjar under den.
+     --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad blir marginalen som förut. */
+  .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); }
+  .app .masthead .quote-strip { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); }
 }
 
 /* Det helt utfällda arket börjar under knapparna (#4261): med två rader knappar överst i telefonbredd är det 46 px mer att hålla undan. */
