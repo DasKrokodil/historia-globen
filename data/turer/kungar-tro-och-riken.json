@@ -1,0 +1,622 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "kungar-tro-och-riken",
+  "group": "tid",
+  "title": {
+    "sv": "Kungar, tro och riken, 965–1225",
+    "en": "Kings, faith and kingdoms, 965–1225",
+    "de": "Könige, Glaube und Reiche, 965–1225",
+    "es": "Reyes, fe y reinos, 965–1225",
+    "fr": "Rois, foi et royaumes, 965–1225"
+  },
+  "summary": {
+    "sv": "Hur blev Norden kristet, och hur växte rikena fram? Följ kungar, runstenar och lagar, och se vad som hände samtidigt i Afrika, Asien och Sydamerika.",
+    "en": "How did the Nordic region become Christian, and how did the kingdoms take shape? Follow kings, rune stones and laws, and see what happened at the same time in Africa, Asia and South America.",
+    "de": "Wie wurde der Norden christlich, und wie entstanden die Reiche? Folge Königen, Runensteinen und Gesetzen und sieh, was zur gleichen Zeit in Afrika, Asien und Südamerika geschah.",
+    "es": "¿Cómo se hicieron cristianos los países nórdicos y cómo nacieron los reinos? Sigue a reyes, piedras rúnicas y leyes, y mira qué pasaba al mismo tiempo en África, Asia y Sudamérica.",
+    "fr": "Comment le Nord est-il devenu chrétien, et comment les royaumes se sont-ils formés ? Suis des rois, des pierres runiques et des lois, et vois ce qui se passait au même moment en Afrique, en Asie et en Amérique du Sud."
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Kulturmöten och statsbildning i Norden, cirka 800–1500: hur stater bildades och kristendomen etablerades i Norden, vad det ledde till, och levnadsvillkor för kvinnor och män.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, Cultural encounters and state formation in the Nordic region c. 800–1500: how states were formed and Christianity was established in the Nordic region, what it led to, and living conditions for women and men.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Kulturbegegnungen und Staatsbildung im Norden ca. 800–1500: wie sich im Norden Staaten bildeten und das Christentum etablierte, wozu das führte, und die Lebensbedingungen von Frauen und Männern.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Encuentros culturales y formación de estados en los países nórdicos, c. 800–1500: cómo se formaron los estados y se estableció el cristianismo en el Norte, a qué llevó, y las condiciones de vida de mujeres y hombres.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 4 à 6 (numérotation suédoise), Rencontres culturelles et formation des États dans le Nord, v. 800–1500 : comment les États se sont formés et le christianisme s’est établi dans le Nord, ce que cela a entraîné, et les conditions de vie des femmes et des hommes."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6: vad historiska källor är, till exempel arkeologiska fynd och texter, och hur de kan ge kunskap om det förflutna.",
+          "en": "Linked to Lgr22, history in Swedish school years 4–6: what historical sources are, for example archaeological finds and texts, and how they can give knowledge about the past.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 4–6: was historische Quellen sind, zum Beispiel archäologische Funde und Texte, und wie sie Wissen über die Vergangenheit geben können.",
+          "es": "Vinculado a Lgr22, historia en los cursos 4–6: qué son las fuentes históricas, por ejemplo hallazgos arqueológicos y textos, y cómo pueden darnos conocimiento sobre el pasado.",
+          "fr": "En lien avec Lgr22, histoire en classes 4 à 6 : ce que sont les sources historiques, par exemple les découvertes archéologiques et les textes, et comment elles peuvent nous renseigner sur le passé."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna vet ungefär var de nordiska länderna ligger. Det hjälper om de har arbetat med vikingatiden och vet vad en runsten är.",
+      "en": "The students know roughly where the Nordic countries are. It helps if they have worked on the Viking Age and know what a rune stone is.",
+      "de": "Die Schülerinnen und Schüler wissen ungefähr, wo die nordischen Länder liegen. Es hilft, wenn sie die Wikingerzeit behandelt haben und wissen, was ein Runenstein ist.",
+      "es": "El alumnado sabe más o menos dónde están los países nórdicos. Ayuda que haya trabajado la era vikinga y sepa qué es una piedra rúnica.",
+      "fr": "Les élèves savent à peu près où se trouvent les pays nordiques. Il est utile qu’ils aient travaillé sur l’ère viking et sachent ce qu’est une pierre runique."
+    },
+    "teacher": {
+      "sv": "Syfte: eleverna ska kunna ge exempel på hur tro, lagar och kungamakt hängde ihop när rikena i Norden växte fram, och jämföra med andra delar av världen. Öppna För lärare, välj Starta som lektion och välj Kungar, tro och riken, 965–1225. Visa turen med Presentationsläge eller låt eleverna arbeta två och två. Turen har 9 steg i tre kapitel. Fyra steg har en fråga att fundera på (Jelling, Alltinget, Frösön och Västergötland). Ta upp att Norden inte blev kristet på en dag: Danmark, Island, Västergötland och Jämtland gick olika vägar, och vi vet mest om vad kungar och stormän ville. Tala om de olika religionerna med samma respekt, och påpeka att både kristna och muslimska ledare i turen bestämde över andras tro. Källdetektiven handlar om hur man daterar Jellingestenen och att källorna ger olika år. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket). Är tiden knapp, gå snabbt förbi Angkor och Cusco. Källdetektiven kan göras efteråt. Förväntade svar och ordförklaringar står på bladen.",
+      "en": "Aim: the students should be able to give examples of how faith, laws and royal power were linked as the kingdoms of the Nordic region took shape, and compare with other parts of the world. Open “For teachers”, choose “Start as a lesson” and choose “Kings, faith and kingdoms, 965–1225”. Use “Presentation mode” or let the students work in pairs. The tour has 9 steps in three chapters. Four steps have a question to think about (Jelling, the Althing, Frösön and Västergötland). Point out that the Nordic region did not become Christian in a day: Denmark, Iceland, Västergötland and Jämtland took different paths, and we know most about what kings and powerful men wanted. Speak of the different religions with equal respect, and point out that both Christian and Muslim leaders in the tour decided what others should believe. The source detective is about how the Jelling stone is dated and that the sources give different years. Suggested timing: 5 minutes to start, 20 minutes for the tour and questions, and 5 minutes for the last question (exit ticket). If time is short, pass quickly over Angkor and Cusco. The source detective can be done afterwards. Expected answers and word explanations are on the sheets.",
+      "de": "Ziel: Die Schülerinnen und Schüler können an Beispielen zeigen, wie Glaube, Gesetze und Königsmacht zusammenhingen, als die Reiche im Norden entstanden, und mit anderen Teilen der Welt vergleichen. Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Könige, Glaube und Reiche, 965–1225“. Verwenden Sie den „Präsentationsmodus“ oder lassen Sie zu zweit arbeiten. Die Tour hat 9 Schritte in drei Kapiteln. Vier Schritte haben eine Frage zum Nachdenken (Jelling, das Althing, Frösön und Västergötland). Weisen Sie darauf hin, dass der Norden nicht an einem Tag christlich wurde: Dänemark, Island, Västergötland und Jämtland gingen verschiedene Wege, und wir wissen am meisten darüber, was Könige und Mächtige wollten. Sprechen Sie über alle Religionen mit gleichem Respekt und weisen Sie darauf hin, dass in der Tour sowohl christliche als auch muslimische Anführer über den Glauben anderer bestimmten. Beim Quellendetektiv geht es darum, wie man den Jellingstein datiert und dass die Quellen verschiedene Jahre nennen. Zeitvorschlag: 5 Minuten Einstieg, 20 Minuten Tour mit Fragen, 5 Minuten für die letzte Frage (Exit Ticket). Ist die Zeit knapp, gehen Sie schnell über Angkor und Cusco hinweg. Der Quellendetektiv passt danach. Erwartete Antworten und Worterklärungen stehen auf den Blättern.",
+      "es": "Objetivo: que el alumnado pueda dar ejemplos de cómo la fe, las leyes y el poder de los reyes iban unidos cuando nacieron los reinos nórdicos, y comparar con otras partes del mundo. Abra Para docentes, elija Empezar como lección y elija Reyes, fe y reinos, 965–1225. Use el Modo presentación o deje que el alumnado trabaje en parejas. El recorrido tiene 9 pasos en tres capítulos. Cuatro pasos tienen una pregunta para pensar (Jelling, el Althing, Frösön y Västergötland). Señale que los países nórdicos no se hicieron cristianos en un día: Dinamarca, Islandia, Västergötland y Jämtland siguieron caminos distintos, y lo que más conocemos es lo que querían los reyes y los poderosos. Hable de las distintas religiones con el mismo respeto y señale que en el recorrido tanto líderes cristianos como musulmanes decidieron sobre la fe de otros. El detective de fuentes trata de cómo se data la piedra de Jelling y de que las fuentes dan años distintos. Tiempo sugerido: 5 minutos de inicio, 20 minutos de recorrido con preguntas y 5 minutos para la última pregunta. Si falta tiempo, pase rápido por Angkor y Cusco. El detective de fuentes puede hacerse después. Las respuestas esperadas y las explicaciones de palabras están en las hojas.",
+      "fr": "Objectif : les élèves peuvent donner des exemples de la façon dont la foi, les lois et le pouvoir des rois étaient liés quand les royaumes du Nord se sont formés, et comparer avec d’autres parties du monde. Ouvrez Pour les enseignants, choisissez Commencer comme leçon puis Rois, foi et royaumes, 965–1225. Utilisez le Mode présentation ou laissez les élèves travailler en binômes. La visite compte 9 étapes en trois chapitres. Quatre étapes ont une question à méditer (Jelling, l’Althing, Frösön et le Västergötland). Signalez que le Nord n’est pas devenu chrétien en un jour : le Danemark, l’Islande, le Västergötland et le Jämtland ont suivi des chemins différents, et nous connaissons surtout ce que voulaient les rois et les puissants. Parlez des différentes religions avec le même respect, et signalez que dans la visite des chefs chrétiens comme musulmans ont décidé de la foi des autres. Le détective des sources porte sur la datation de la pierre de Jelling et sur les années différentes que donnent les sources. Durée suggérée : 5 minutes de démarrage, 20 minutes de visite avec les questions et 5 minutes pour la dernière question. Si le temps manque, passez vite sur Angkor et Cuzco. Le détective des sources peut se faire ensuite. Les réponses attendues et l’explication des mots figurent sur les fiches."
+    },
+    "exitTicket": {
+      "sv": "Ge ett exempel från turen på en plats där en ny tro kom. Vem bestämde, och vad förändrades för riket eller för människorna?",
+      "en": "Give an example from the tour of a place where a new faith arrived. Who decided, and what changed for the kingdom or for the people?",
+      "de": "Nenne ein Beispiel aus der Tour für einen Ort, an den ein neuer Glaube kam. Wer entschied, und was änderte sich für das Reich oder für die Menschen?",
+      "es": "Da un ejemplo del recorrido de un lugar al que llegó una nueva fe. ¿Quién decidió y qué cambió para el reino o para la gente?",
+      "fr": "Donne un exemple, tiré de la visite, d’un lieu où une nouvelle foi est arrivée. Qui a décidé, et qu’est-ce qui a changé pour le royaume ou pour les gens ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: Olof Skötkonung döptes, och Skara fick en biskop omkring 1014. Eller: War Jabi i Takrur blev muslim och införde islams lagar 1035, och serererna som ville behålla sin tro förföljdes. Eller: Þorgeir på Island bestämde att alla skulle vara kristna, och så höll landet ihop.",
+        "en": "For example: Olof Skötkonung was baptised, and Skara got a bishop around 1014. Or: War Jabi of Takrur became a Muslim and introduced the laws of Islam in 1035, and the Serer who wanted to keep their faith were persecuted. Or: Þorgeir in Iceland decided that everyone should be Christian, and so the country held together.",
+        "de": "Zum Beispiel: Olof Skötkonung ließ sich taufen, und Skara bekam um 1014 einen Bischof. Oder: War Jabi von Takrur wurde Muslim und führte 1035 die Gesetze des Islams ein, und die Serer, die ihren Glauben behalten wollten, wurden verfolgt. Oder: Þorgeir auf Island entschied, dass alle Christen sein sollten, und so hielt das Land zusammen.",
+        "es": "Por ejemplo: Olof Skötkonung se bautizó y Skara tuvo un obispo hacia 1014. O bien: War Jabi de Takrur se hizo musulmán e introdujo las leyes del islam en 1035, y los serer que querían conservar su fe fueron perseguidos. O bien: Þorgeir, en Islandia, decidió que todos fueran cristianos, y así el país se mantuvo unido.",
+        "fr": "Par exemple : Olof Skötkonung s’est fait baptiser, et Skara a eu un évêque vers 1014. Ou : War Jabi du Tékrour est devenu musulman et a introduit les lois de l’islam en 1035, et les Sérères qui voulaient garder leur foi ont été persécutés. Ou : Þorgeir, en Islande, a décidé que tous seraient chrétiens, et le pays est ainsi resté uni."
+      },
+      "sources": [
+        "wp-sv-olof-skotkonung",
+        "svenskakyrkan-skara-stift-grundades",
+        "wp-takrur",
+        "wp-christianization-iceland"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "statsbildning",
+          "en": "state formation",
+          "de": "Staatsbildung",
+          "es": "formación de un estado",
+          "fr": "formation d’un État"
+        },
+        "text": {
+          "sv": "När ett rike växer fram, med en gemensam kung och gemensamma lagar. I Sverige tog kungarna hjälp av kyrkan.",
+          "en": "When a kingdom takes shape, with a shared king and shared laws. In Sweden the kings had help from the Church.",
+          "de": "Wenn ein Reich entsteht, mit einem gemeinsamen König und gemeinsamen Gesetzen. In Schweden half die Kirche den Königen.",
+          "es": "Cuando nace un reino, con un rey común y leyes comunes. En Suecia los reyes tuvieron ayuda de la Iglesia.",
+          "fr": "Quand un royaume se forme, avec un roi commun et des lois communes. En Suède, l’Église a aidé les rois."
+        },
+        "sources": [
+          "svenskakyrkan-skara-stift-grundades"
+        ]
+      },
+      {
+        "term": {
+          "sv": "kristna (ett land)",
+          "en": "to christianise (a country)",
+          "de": "christianisieren",
+          "es": "cristianizar",
+          "fr": "christianiser"
+        },
+        "text": {
+          "sv": "Att göra ett land eller ett folk kristet. I Norden tog det lång tid.",
+          "en": "To make a country or a people Christian. In the Nordic region it took a long time.",
+          "de": "Ein Land oder ein Volk christlich machen. Im Norden dauerte das lange.",
+          "es": "Hacer cristiano a un país o a un pueblo. En los países nórdicos llevó mucho tiempo.",
+          "fr": "Rendre chrétien un pays ou un peuple. Dans le Nord, cela a pris longtemps."
+        },
+        "sources": [
+          "wp-christianization-iceland"
+        ]
+      },
+      {
+        "term": {
+          "sv": "biskop",
+          "en": "bishop",
+          "de": "Bischof",
+          "es": "obispo",
+          "fr": "évêque"
+        },
+        "text": {
+          "sv": "En ledare i kyrkan som bestämmer över ett område, ett stift. En ärkebiskop står över flera biskopar.",
+          "en": "A leader in the Church who is in charge of an area, a diocese. An archbishop is above several bishops.",
+          "de": "Ein Leiter in der Kirche, der für ein Gebiet zuständig ist, das Bistum. Ein Erzbischof steht über mehreren Bischöfen.",
+          "es": "Un dirigente de la Iglesia que está al frente de un territorio, la diócesis. Un arzobispo está por encima de varios obispos.",
+          "fr": "Un chef dans l’Église qui dirige un territoire, le diocèse. Un archevêque est au-dessus de plusieurs évêques."
+        },
+        "sources": [
+          "wp-archdiocese-of-uppsala",
+          "wp-sv-skara-stift"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Alltinget",
+          "en": "the Althing",
+          "de": "Althing",
+          "es": "Althing",
+          "fr": "Althing"
+        },
+        "text": {
+          "sv": "Islands stora ting, där man samlades för att besluta om lagar och lösa tvister.",
+          "en": "Iceland’s great assembly, where people met to decide on laws and settle disputes.",
+          "de": "Islands große Versammlung, auf der man über Gesetze entschied und Streit schlichtete.",
+          "es": "La gran asamblea de Islandia, donde la gente se reunía para decidir leyes y resolver conflictos.",
+          "fr": "La grande assemblée d’Islande, où l’on se réunissait pour décider des lois et régler les conflits."
+        },
+        "sources": [
+          "wp-althing",
+          "wp-christianization-iceland"
+        ]
+      },
+      {
+        "term": {
+          "sv": "landskapslag",
+          "en": "provincial law",
+          "de": "Landschaftsrecht",
+          "es": "ley provincial",
+          "fr": "loi provinciale"
+        },
+        "text": {
+          "sv": "En lag som gällde i ett landskap och inte i hela landet, till exempel Västgötalagen i Västergötland.",
+          "en": "A law that applied in one province and not in the whole country, for example the Västgöta Law in Västergötland.",
+          "de": "Ein Gesetz, das in einer Landschaft galt und nicht im ganzen Land, zum Beispiel das Westgötenrecht in Västergötland.",
+          "es": "Una ley que valía en una provincia y no en todo el país, por ejemplo la ley de Västergötland.",
+          "fr": "Une loi qui valait dans une province et non dans tout le pays, par exemple la loi du Västergötland."
+        },
+        "sources": [
+          "wp-sv-vastgotalagen"
+        ]
+      },
+      {
+        "term": {
+          "sv": "sharia",
+          "en": "sharia",
+          "de": "Scharia",
+          "es": "sharía",
+          "fr": "charia"
+        },
+        "text": {
+          "sv": "Islams lagar och regler. Kung War Jabi införde dem i Takrur 1035.",
+          "en": "The laws and rules of Islam. King War Jabi introduced them in Takrur in 1035.",
+          "de": "Die Gesetze und Regeln des Islams. König War Jabi führte sie 1035 in Takrur ein.",
+          "es": "Las leyes y normas del islam. El rey War Jabi las introdujo en Takrur en 1035.",
+          "fr": "Les lois et les règles de l’islam. Le roi War Jabi les a introduites au Tékrour en 1035."
+        },
+        "sources": [
+          "wp-takrur"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "jellingestenen",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan nämner flera förslag på när stenen restes. Vilka år nämns?",
+            "en": "The extra box in the fact box mentions several suggestions for when the stone was raised. Which years are mentioned?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt mehrere Vorschläge, wann der Stein errichtet wurde. Welche Jahre werden genannt?",
+            "es": "El recuadro adicional de la ficha menciona varias propuestas sobre cuándo se levantó la piedra. ¿Qué años se mencionan?",
+            "fr": "L’encadré supplémentaire de la fiche mentionne plusieurs propositions pour la date de la pierre. Quelles années sont citées ?"
+          },
+          {
+            "sv": "Källan Lex använder två händelser i kung Haralds liv för att räkna ut när stenen restes. Vilka?",
+            "en": "The source Lex uses two events in King Harald’s life to work out when the stone was raised. Which ones?",
+            "de": "Die Quelle Lex nutzt zwei Ereignisse im Leben von König Harald, um zu berechnen, wann der Stein errichtet wurde. Welche?",
+            "es": "La fuente Lex utiliza dos acontecimientos de la vida del rey Harald para calcular cuándo se levantó la piedra. ¿Cuáles?",
+            "fr": "La source Lex utilise deux événements de la vie du roi Harald pour estimer la date de la pierre. Lesquels ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        965,
+        1225
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "jelling",
+      "at": 965,
+      "camera": {
+        "lat": 55.76,
+        "lon": 9.42,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "965–1014: en ny tro i Norden",
+        "en": "965–1014: a new faith in the Nordic region",
+        "de": "965–1014: ein neuer Glaube im Norden",
+        "es": "965–1014: una nueva fe en el Norte",
+        "fr": "965–1014 : une nouvelle foi dans le Nord"
+      },
+      "title": {
+        "sv": "Jelling, omkring 965",
+        "en": "Jelling, around 965",
+        "de": "Jelling, um 965",
+        "es": "Jelling, hacia 965",
+        "fr": "Jelling, vers 965"
+      },
+      "text": {
+        "sv": "Kung Harald Blåtand låter resa en stor runsten till minne av sina föräldrar, Gorm och Tyra. På stenen står att Harald vann hela Danmark och Norge och gjorde danerna kristna. En sida har en bild av Kristus. Runorna berättar alltså om två saker på en gång: ett rike och en ny tro. Stenen kan också vara något yngre.",
+        "en": "King Harald Bluetooth has a great rune stone raised in memory of his parents, Gorm and Thyra. The stone says that Harald won all of Denmark and Norway and made the Danes Christian. One side has a picture of Christ. So the runes tell of two things at once: a kingdom and a new faith. The stone may also be a little younger.",
+        "de": "König Harald Blauzahn lässt einen großen Runenstein zur Erinnerung an seine Eltern Gorm und Thyra errichten. Auf dem Stein steht, dass Harald ganz Dänemark und Norwegen gewann und die Dänen zu Christen machte. Eine Seite zeigt ein Bild von Christus. Die Runen erzählen also von zwei Dingen zugleich: von einem Reich und von einem neuen Glauben. Der Stein kann auch etwas jünger sein.",
+        "es": "El rey Harald Blåtand hace erigir una gran piedra rúnica en memoria de sus padres, Gorm y Thyra. En la piedra dice que Harald ganó toda Dinamarca y Noruega e hizo cristianos a los daneses. Un lado tiene una imagen de Cristo. Así que las runas cuentan dos cosas a la vez: un reino y una nueva fe. La piedra también puede ser un poco más reciente.",
+        "fr": "Le roi Harald à la Dent bleue fait ériger une grande pierre runique en mémoire de ses parents, Gorm et Thyra. La pierre dit que Harald a gagné tout le Danemark et la Norvège et qu’il a rendu les Danois chrétiens. Un côté porte une image du Christ. Les runes racontent donc deux choses à la fois : un royaume et une nouvelle foi. La pierre peut aussi être un peu plus récente."
+      },
+      "question": {
+        "sv": "Det var Harald själv som lät resa stenen. Hur påverkar det vad som står på den?",
+        "en": "Harald himself had the stone raised. How does that affect what it says?",
+        "de": "Harald ließ den Stein selbst errichten. Wie beeinflusst das, was darauf steht?",
+        "es": "Fue el propio Harald quien mandó erigir la piedra. ¿Cómo influye eso en lo que dice?",
+        "fr": "C’est Harald lui-même qui a fait ériger la pierre. Quel effet cela a-t-il sur ce qu’elle dit ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Stenen berättar om det som Harald ville bli ihågkommen för: att han samlade ett rike och gjorde danerna kristna. Den är från hans egen tid, och det är bra för en källa. Men den säger bara vad kungen själv tyckte. Vad folket tyckte om den nya tron står inte där.",
+          "en": "The stone tells of what Harald wanted to be remembered for: that he gathered a kingdom and made the Danes Christian. It is from his own time, which is good for a source. But it only gives the king’s own view. What the people thought of the new faith is not written there.",
+          "de": "Der Stein erzählt, wofür Harald in Erinnerung bleiben wollte: dass er ein Reich vereinte und die Dänen zu Christen machte. Er stammt aus seiner eigenen Zeit, und das ist gut für eine Quelle. Aber er zeigt nur die Sicht des Königs. Was das Volk vom neuen Glauben hielt, steht dort nicht.",
+          "es": "La piedra cuenta aquello por lo que Harald quería ser recordado: que reunió un reino e hizo cristianos a los daneses. Es de su propia época, y eso es bueno en una fuente. Pero solo da la opinión del rey. Lo que pensaba el pueblo de la nueva fe no está escrito ahí.",
+          "fr": "La pierre raconte ce pour quoi Harald voulait qu’on se souvienne de lui : il a réuni un royaume et rendu les Danois chrétiens. Elle date de son époque, ce qui est bien pour une source. Mais elle ne donne que le point de vue du roi. Ce que le peuple pensait de la nouvelle foi n’y est pas écrit."
+        },
+        "sources": [
+          "lex-jellingstenene",
+          "wp-sv-jellingestenarna"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "jellingestenen",
+      "sources": [
+        "lex-jellingstenene",
+        "wp-sv-jellingestenarna"
+      ]
+    },
+    {
+      "id": "alltinget",
+      "at": 1000,
+      "camera": {
+        "lat": 64.26,
+        "lon": -21.13,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Alltinget på Island, 999 eller 1000",
+        "en": "The Althing in Iceland, 999 or 1000",
+        "de": "Das Althing auf Island, 999 oder 1000",
+        "es": "El Althing de Islandia, 999 o 1000",
+        "fr": "L’Althing en Islande, 999 ou 1000"
+      },
+      "text": {
+        "sv": "Island har ingen kung. Här bestäms viktiga saker på Alltinget, en stor samling där lagarna avgörs. Kristna och de som tror på de gamla gudarna är nära att börja slåss. Då får lagsagomannen Þorgeir avgöra. Han ligger under en fäll, en filt av skinn, i ett dygn och tänker. Sedan säger han att alla ska ha samma lag och samma tro: Island blir kristet. De som vill får dyrka de gamla gudarna hemma, men senare förbjuder kyrkan det.",
+        "en": "Iceland has no king. Here important things are decided at the Althing, a great assembly where the laws are settled. Christians and those who believe in the old gods are close to fighting. Then the law speaker Þorgeir is asked to decide. He lies under a fur blanket for a day and a night and thinks. Then he says that everyone shall have the same law and the same faith: Iceland becomes Christian. Those who want to may worship the old gods at home, but later the Church bans it.",
+        "de": "Island hat keinen König. Wichtige Dinge werden hier auf dem Althing entschieden, einer großen Versammlung, die über die Gesetze bestimmt. Christen und Anhänger der alten Götter sind kurz davor, gegeneinander zu kämpfen. Da soll der Gesetzessprecher Þorgeir entscheiden. Er liegt einen Tag und eine Nacht unter einem Fell und denkt nach. Dann sagt er, dass alle dasselbe Gesetz und denselben Glauben haben sollen: Island wird christlich. Wer will, darf zu Hause die alten Götter verehren, aber später verbietet die Kirche das.",
+        "es": "Islandia no tiene rey. Aquí las cosas importantes se deciden en el Althing, una gran asamblea donde se fijan las leyes. Los cristianos y quienes creen en los antiguos dioses están a punto de luchar. Entonces piden al portavoz de la ley, Þorgeir, que decida. Pasa un día y una noche pensando bajo una manta de piel. Después dice que todos tendrán la misma ley y la misma fe: Islandia se hace cristiana. Quien quiera puede adorar a los antiguos dioses en casa, pero más tarde la Iglesia lo prohíbe.",
+        "fr": "L’Islande n’a pas de roi. Ici, les choses importantes se décident à l’Althing, une grande assemblée où l’on fixe les lois. Les chrétiens et ceux qui croient aux anciens dieux sont près de se battre. On demande alors au récitateur de la loi, Þorgeir, de trancher. Il reste un jour et une nuit sous une couverture de fourrure et réfléchit. Puis il dit que tous auront la même loi et la même foi : l’Islande devient chrétienne. Ceux qui le veulent peuvent honorer les anciens dieux chez eux, mais plus tard l’Église l’interdit."
+      },
+      "question": {
+        "sv": "Varför ville Þorgeir att alla skulle ha samma lag och samma tro?",
+        "en": "Why did Þorgeir want everyone to have the same law and the same faith?",
+        "de": "Warum wollte Þorgeir, dass alle dasselbe Gesetz und denselben Glauben haben?",
+        "es": "¿Por qué quería Þorgeir que todos tuvieran la misma ley y la misma fe?",
+        "fr": "Pourquoi Þorgeir voulait-il que tous aient la même loi et la même foi ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Landet höll på att delas i två läger, och det kunde ha blivit krig. Med en lag och en tro höll landet ihop. Norges kung pressade också islänningarna att bli kristna. Þorgeir gav något till dem som förlorade: de fick äta hästkött och dyrka de gamla gudarna hemma.",
+          "en": "The country was splitting into two camps, and there could have been a war. With one law and one faith the country held together. The king of Norway was also pressing the Icelanders to become Christian. Þorgeir gave something to those who lost: they were allowed to eat horsemeat and worship the old gods at home.",
+          "de": "Das Land spaltete sich in zwei Lager, und es hätte Krieg geben können. Mit einem Gesetz und einem Glauben hielt das Land zusammen. Auch der König von Norwegen drängte die Isländer, Christen zu werden. Þorgeir gab denen etwas, die verloren hatten: Sie durften Pferdefleisch essen und zu Hause die alten Götter verehren.",
+          "es": "El país se estaba dividiendo en dos bandos y podría haber habido una guerra. Con una sola ley y una sola fe, el país se mantuvo unido. El rey de Noruega también presionaba a los islandeses para que se hicieran cristianos. Þorgeir dio algo a los que perdieron: podían comer carne de caballo y adorar a los antiguos dioses en casa.",
+          "fr": "Le pays se divisait en deux camps, et il aurait pu y avoir une guerre. Avec une seule loi et une seule foi, le pays est resté uni. Le roi de Norvège poussait aussi les Islandais à devenir chrétiens. Þorgeir a donné quelque chose aux perdants : ils pouvaient manger de la viande de cheval et honorer les anciens dieux chez eux."
+        },
+        "sources": [
+          "wp-christianization-iceland"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "island-blir-kristet",
+      "sources": [
+        "wp-christianization-iceland",
+        "wp-althing"
+      ]
+    },
+    {
+      "id": "skara",
+      "at": 1014,
+      "camera": {
+        "lat": 58.38,
+        "lon": 13.44,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Skara, omkring 1014",
+        "en": "Skara, around 1014",
+        "de": "Skara, um 1014",
+        "es": "Skara, hacia 1014",
+        "fr": "Skara, vers 1014"
+      },
+      "text": {
+        "sv": "Olof Skötkonung är den första kungen som vi säkert vet styrde över stora delar av både Svealand och Götaland. Han har låtit döpa sig, och han låter göra Sveriges första mynt. Kungarna tog hjälp av kyrkan när riket växte fram. I Västergötland har den kristna tron redan spritt sig under 900-talet. Omkring 1014 får Skara en biskop, Thurgot. Det är den första orten i landet där biskopen bor hela tiden, i stället för att resa runt.",
+        "en": "Olof Skötkonung is the first king we know for certain ruled over large parts of both Svealand and Götaland. He has been baptised, and he has Sweden’s first coins made. The kings had help from the Church as the kingdom took shape. In Västergötland the Christian faith has already spread during the 10th century. Around 1014 Skara gets a bishop, Thurgot. It is the first place in the country where the bishop lives all the time, instead of travelling around.",
+        "de": "Olof Skötkonung ist der erste König, von dem wir sicher wissen, dass er über große Teile von Svealand und Götaland herrschte. Er hat sich taufen lassen, und er lässt Schwedens erste Münzen herstellen. Die Kirche half den Königen, als das Reich entstand. In Västergötland hat sich der christliche Glaube schon im 10. Jahrhundert ausgebreitet. Um 1014 bekommt Skara einen Bischof, Thurgot. Es ist der erste Ort im Land, an dem der Bischof fest wohnt, statt umherzureisen.",
+        "es": "Olof Skötkonung es el primer rey del que sabemos con seguridad que gobernó grandes partes de Svealand y de Götaland. Se ha bautizado y manda hacer las primeras monedas de Suecia. Los reyes tuvieron ayuda de la Iglesia cuando nació el reino. En Västergötland la fe cristiana ya se ha extendido durante el siglo X. Hacia 1014 Skara recibe un obispo, Thurgot. Es el primer lugar del país donde el obispo vive siempre, en vez de viajar de un sitio a otro.",
+        "fr": "Olof Skötkonung est le premier roi dont on sait avec certitude qu’il a régné sur de grandes parties du Svealand et du Götaland. Il s’est fait baptiser et fait fabriquer les premières monnaies de Suède. L’Église a aidé les rois quand le royaume s’est formé. Dans le Västergötland, la foi chrétienne s’est déjà répandue au cours du Xe siècle. Vers 1014, Skara reçoit un évêque, Thurgot. C’est le premier lieu du pays où l’évêque habite en permanence, au lieu de voyager."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "skara-stift-bildas",
+      "sources": [
+        "svenskakyrkan-skara-stift-grundades",
+        "wp-sv-skara-stift",
+        "wp-sv-olof-skotkonung"
+      ]
+    },
+    {
+      "id": "takrur",
+      "at": 1035,
+      "camera": {
+        "lat": 16.58,
+        "lon": -14.58,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1035–1113: runor, lagar och tempel",
+        "en": "1035–1113: runes, laws and temples",
+        "de": "1035–1113: Runen, Gesetze und Tempel",
+        "es": "1035–1113: runas, leyes y templos",
+        "fr": "1035–1113 : runes, lois et temples"
+      },
+      "title": {
+        "sv": "Takrur vid Senegalfloden, 1035",
+        "en": "Takrur on the Senegal River, 1035",
+        "de": "Takrur am Fluss Senegal, 1035",
+        "es": "Takrur, junto al río Senegal, 1035",
+        "fr": "Tékrour, sur le fleuve Sénégal, 1035"
+      },
+      "text": {
+        "sv": "Också i Västafrika byter en kung tro. Kung War Jabi i Takrur blir muslim och inför islams lagar, sharia. Han är den första härskaren i Sahel, området söder om Sahara, som gör det. Alla vill inte byta tro. Folket sererer har en egen tro och vill behålla den. De blir förföljda, och många flyttar söderut.",
+        "en": "In West Africa, too, a king changes his faith. King War Jabi of Takrur becomes a Muslim and introduces the laws of Islam, sharia. He is the first ruler in the Sahel, the region south of the Sahara, to do so. Not everyone wants to change faith. The Serer people have their own faith and want to keep it. They are persecuted, and many move south.",
+        "de": "Auch in Westafrika wechselt ein König den Glauben. König War Jabi von Takrur wird Muslim und führt die Gesetze des Islams ein, die Scharia. Er ist der erste Herrscher in der Sahelzone, dem Gebiet südlich der Sahara, der das tut. Nicht alle wollen den Glauben wechseln. Das Volk der Serer hat einen eigenen Glauben und will ihn behalten. Die Serer werden verfolgt, und viele ziehen nach Süden.",
+        "es": "También en África Occidental un rey cambia de fe. El rey War Jabi de Takrur se hace musulmán e introduce las leyes del islam, la sharía. Es el primer gobernante del Sahel, la región al sur del Sáhara, que lo hace. No todos quieren cambiar de fe. El pueblo serer tiene su propia fe y quiere conservarla. Los serer son perseguidos, y muchos se marchan hacia el sur.",
+        "fr": "En Afrique de l’Ouest aussi, un roi change de foi. Le roi War Jabi du Tékrour devient musulman et introduit les lois de l’islam, la charia. Il est le premier souverain du Sahel, la région au sud du Sahara, à le faire. Tout le monde ne veut pas changer de foi. Le peuple sérère a sa propre foi et veut la garder. Les Sérères sont persécutés, et beaucoup partent vers le sud."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "war-jabi-infor-sharia-i-takrur",
+      "sources": [
+        "wp-takrur"
+      ]
+    },
+    {
+      "id": "froson",
+      "at": 1050,
+      "camera": {
+        "lat": 63.18,
+        "lon": 14.62,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Frösön i Jämtland, omkring 1050",
+        "en": "Frösön in Jämtland, around 1050",
+        "de": "Frösön in Jämtland, um 1050",
+        "es": "Frösön, en Jämtland, hacia 1050",
+        "fr": "Frösön, dans le Jämtland, vers 1050"
+      },
+      "text": {
+        "sv": "Vid stranden på Frösön reses en runsten. Där står att Östman, Gudfasts son, lät resa stenen, bygga en bro och kristna Jämtland. Vi får också veta vilka som gjorde jobbet: Åsbjörn byggde bron, och Tryn och Sten ristade runorna. Det är den äldsta text vi känner till där namnet Jämtland står.",
+        "en": "A rune stone is raised by the shore on the island of Frösön. It says that Östman, Gudfast’s son, had the stone raised, a bridge built and Jämtland made Christian. We also learn who did the work: Åsbjörn built the bridge, and Tryn and Sten carved the runes. It is the oldest text we know of where the name Jämtland appears.",
+        "de": "Am Ufer der Insel Frösön wird ein Runenstein errichtet. Darauf steht, dass Östman, Gudfasts Sohn, den Stein errichten, eine Brücke bauen und Jämtland christlich machen ließ. Wir erfahren auch, wer die Arbeit machte: Åsbjörn baute die Brücke, und Tryn und Sten ritzten die Runen. Es ist der älteste bekannte Text, in dem der Name Jämtland steht.",
+        "es": "En la orilla de la isla de Frösön se levanta una piedra rúnica. Dice que Östman, hijo de Gudfast, mandó levantar la piedra, construir un puente y hacer cristiana a Jämtland. También sabemos quiénes hicieron el trabajo: Åsbjörn construyó el puente, y Tryn y Sten grabaron las runas. Es el texto más antiguo que conocemos donde aparece el nombre de Jämtland.",
+        "fr": "Une pierre runique est dressée au bord de l’eau, sur l’île de Frösön. Elle dit qu’Östman, fils de Gudfast, a fait dresser la pierre, construire un pont et christianiser le Jämtland. On apprend aussi qui a fait le travail : Åsbjörn a construit le pont, et Tryn et Sten ont gravé les runes. C’est le plus ancien texte connu où figure le nom du Jämtland."
+      },
+      "question": {
+        "sv": "Vad kan du få veta av runstenen, och vad säger den inte?",
+        "en": "What can you learn from the rune stone, and what does it not tell you?",
+        "de": "Was kannst du aus dem Runenstein erfahren, und was sagt er nicht?",
+        "es": "¿Qué puedes saber por la piedra rúnica y qué no dice?",
+        "fr": "Que peux-tu apprendre grâce à la pierre runique, et que ne dit-elle pas ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Den säger vem som lät resa stenen och vem som byggde bron. Den säger också att Östman kristnade Jämtland, men det är hans egen sten som säger det. Den säger inte hur det gick till eller vad människorna tyckte. Den säger inte heller vilket år det var. Källorna skiljer sig: en säger omkring 1050, en annan mellan 1030 och 1050.",
+          "en": "It says who had the stone raised and who built the bridge. It also says that Östman made Jämtland Christian, but it is his own stone that says so. It does not say how it happened or what people thought. Nor does it say which year it was. The sources differ: one says around 1050, another between 1030 and 1050.",
+          "de": "Er sagt, wer den Stein errichten ließ und wer die Brücke baute. Er sagt auch, dass Östman Jämtland christlich machte, aber das steht auf seinem eigenen Stein. Er sagt nicht, wie das geschah oder was die Menschen darüber dachten. Er nennt auch kein Jahr. Die Quellen unterscheiden sich: Eine sagt um 1050, eine andere zwischen 1030 und 1050.",
+          "es": "Dice quién mandó levantar la piedra y quién construyó el puente. También dice que Östman hizo cristiana a Jämtland, pero eso lo dice su propia piedra. No dice cómo ocurrió ni qué pensaba la gente. Tampoco dice en qué año fue. Las fuentes no coinciden: una dice que hacia 1050 y otra que entre 1030 y 1050.",
+          "fr": "Elle dit qui a fait dresser la pierre et qui a construit le pont. Elle dit aussi qu’Östman a christianisé le Jämtland, mais c’est sa propre pierre qui le dit. Elle ne dit pas comment cela s’est passé ni ce que les gens en pensaient. Elle ne donne pas non plus l’année. Les sources diffèrent : l’une dit vers 1050, une autre entre 1030 et 1050."
+        },
+        "sources": [
+          "wp-sv-frosostenen",
+          "wp-froso-runestone"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "frosostenen",
+      "sources": [
+        "wp-sv-frosostenen",
+        "wp-froso-runestone"
+      ]
+    },
+    {
+      "id": "angkor",
+      "at": 1113,
+      "camera": {
+        "lat": 13.41,
+        "lon": 103.87,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Angkor, omkring 1113–1150",
+        "en": "Angkor, around 1113–1150",
+        "de": "Angkor, um 1113–1150",
+        "es": "Angkor, hacia 1113–1150",
+        "fr": "Angkor, vers 1113–1150"
+      },
+      "text": {
+        "sv": "I Khmerriket i Sydostasien bygger kung Suryavarman II ett enormt tempel i sin huvudstad. Angkor Wat är till för den hinduiska guden Vishnu. Senare blir det steg för steg ett buddhistiskt tempel, när kungarna har blivit buddhister. Också här hänger kungens makt och tron ihop.",
+        "en": "In the Khmer Empire in Southeast Asia, King Suryavarman II builds an enormous temple in his capital. Angkor Wat is made for the Hindu god Vishnu. Later it becomes a Buddhist temple step by step, when the kings have become Buddhists. Here too, the king’s power and faith belong together.",
+        "de": "Im Khmer-Reich in Südostasien baut König Suryavarman II. in seiner Hauptstadt einen riesigen Tempel. Angkor Wat ist für den Hindu-Gott Vishnu gedacht. Später wird daraus nach und nach ein buddhistischer Tempel, als die Könige Buddhisten geworden sind. Auch hier gehören die Macht des Königs und der Glaube zusammen.",
+        "es": "En el Imperio jemer, en el Sudeste Asiático, el rey Suryavarman II construye un templo enorme en su capital. Angkor Wat está dedicado al dios hindú Visnú. Más tarde se convierte poco a poco en un templo budista, cuando los reyes se han hecho budistas. También aquí van unidos el poder del rey y la fe.",
+        "fr": "Dans l’Empire khmer, en Asie du Sud-Est, le roi Suryavarman II construit un immense temple dans sa capitale. Angkor Vat est consacré au dieu hindou Vishnou. Plus tard, il devient peu à peu un temple bouddhiste, quand les rois sont devenus bouddhistes. Ici aussi, le pouvoir du roi et la foi vont ensemble."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "angkor-wat",
+      "sources": [
+        "wp-angkor-wat"
+      ]
+    },
+    {
+      "id": "uppsala",
+      "at": 1164,
+      "camera": {
+        "lat": 59.9,
+        "lon": 17.63,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1164–1225: riken växer fram",
+        "en": "1164–1225: kingdoms take shape",
+        "de": "1164–1225: Reiche entstehen",
+        "es": "1164–1225: nacen los reinos",
+        "fr": "1164–1225 : des royaumes se forment"
+      },
+      "title": {
+        "sv": "Gamla Uppsala, 1164",
+        "en": "Old Uppsala, 1164",
+        "de": "Alt-Uppsala, 1164",
+        "es": "Gamla Uppsala, 1164",
+        "fr": "Gamla Uppsala, 1164"
+      },
+      "text": {
+        "sv": "Påven Alexander III, kyrkans högste ledare, bestämmer att Sverige ska få en egen ärkebiskop, i Uppsala. Den förste heter Stefan och är munk. Under honom finns biskopar i Skara, Linköping, Strängnäs och Västerås. Tidigare lydde de svenska biskoparna under ärkebiskopen i Lund, som då låg i Danmark. Nu blir Sverige ett eget område i kyrkan.",
+        "en": "Pope Alexander III, the highest leader of the Church, decides that Sweden shall have its own archbishop, in Uppsala. The first is called Stefan and is a monk. Under him there are bishops in Skara, Linköping, Strängnäs and Västerås. Before this, the Swedish bishops came under the archbishop in Lund, which was then in Denmark. Now Sweden becomes a region of its own in the Church.",
+        "de": "Papst Alexander III., der oberste Leiter der Kirche, bestimmt, dass Schweden einen eigenen Erzbischof bekommt, in Uppsala. Der erste heißt Stefan und ist Mönch. Unter ihm stehen Bischöfe in Skara, Linköping, Strängnäs und Västerås. Vorher unterstanden die schwedischen Bischöfe dem Erzbischof in Lund, das damals zu Dänemark gehörte. Jetzt wird Schweden ein eigenes Gebiet in der Kirche.",
+        "es": "El papa Alejandro III, el jefe máximo de la Iglesia, decide que Suecia tenga su propio arzobispo, en Upsala. El primero se llama Stefan y es monje. Por debajo de él hay obispos en Skara, Linköping, Strängnäs y Västerås. Antes, los obispos suecos dependían del arzobispo de Lund, que entonces estaba en Dinamarca. Ahora Suecia pasa a ser un territorio propio dentro de la Iglesia.",
+        "fr": "Le pape Alexandre III, le chef suprême de l’Église, décide que la Suède aura son propre archevêque, à Uppsala. Le premier s’appelle Stefan et il est moine. Sous lui, il y a des évêques à Skara, Linköping, Strängnäs et Västerås. Avant, les évêques suédois dépendaient de l’archevêque de Lund, qui se trouvait alors au Danemark. La Suède devient maintenant un territoire à part dans l’Église."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "uppsala-blir-arkebiskopssate",
+      "sources": [
+        "wp-archdiocese-of-uppsala",
+        "lex-skane"
+      ]
+    },
+    {
+      "id": "cusco",
+      "at": 1200,
+      "camera": {
+        "lat": -13.52,
+        "lon": -71.98,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Cusco i Anderna, omkring 1200",
+        "en": "Cusco in the Andes, around 1200",
+        "de": "Cusco in den Anden, um 1200",
+        "es": "Cusco, en los Andes, hacia 1200",
+        "fr": "Cuzco, dans les Andes, vers 1200"
+      },
+      "text": {
+        "sv": "Högt uppe i Anderna i Sydamerika grundar inkafolket en liten stadsstat, alltså en stad som är ett eget litet rike. Enligt inkafolkets berättelser hette den förste härskaren Manco Capac. Riket växte, ibland genom krig och ibland i fred. År 1438 började det stora Inkariket.",
+        "en": "High up in the Andes in South America the Inca people found a small city-state, that is, a city that is a little kingdom of its own. According to the Incas’ stories the first ruler was called Manco Capac. The kingdom grew, sometimes through war and sometimes in peace. In 1438 the great Inca Empire began.",
+        "de": "Hoch oben in den Anden in Südamerika gründen die Inka einen kleinen Stadtstaat, also eine Stadt, die ein eigenes kleines Reich ist. Nach den Erzählungen der Inka hieß der erste Herrscher Manco Cápac. Das Reich wuchs, manchmal durch Krieg und manchmal im Frieden. 1438 begann das große Inkareich.",
+        "es": "En lo alto de los Andes, en Sudamérica, los incas fundan una pequeña ciudad-estado, es decir, una ciudad que es un pequeño reino propio. Según los relatos de los incas, el primer gobernante se llamaba Manco Cápac. El reino creció, a veces con guerras y a veces en paz. En 1438 comenzó el gran Imperio inca.",
+        "fr": "Tout en haut des Andes, en Amérique du Sud, les Incas fondent une petite cité-État, c’est-à-dire une ville qui est un petit royaume à elle seule. Selon les récits des Incas, le premier souverain s’appelait Manco Cápac. Le royaume grandit, parfois par la guerre et parfois en paix. En 1438 a commencé le grand Empire inca."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "stadsstaten-cusco-grundas",
+      "sources": [
+        "wp-kingdom-of-cusco"
+      ]
+    },
+    {
+      "id": "vastgotalagen",
+      "at": 1219,
+      "camera": {
+        "lat": 58.1,
+        "lon": 13.2,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Västergötland, omkring 1219–1225",
+        "en": "Västergötland, around 1219–1225",
+        "de": "Västergötland, um 1219–1225",
+        "es": "Västergötland, hacia 1219–1225",
+        "fr": "Västergötland, vers 1219–1225"
+      },
+      "text": {
+        "sv": "Lagen i Västergötland samlas i en text, troligen av lagmannen Eskil Magnusson. Den handlar om kyrkan, men också om arv, giftermål, slagsmål och tjuvar. Senare styr Eskils halvbror Birger jarl Sverige. Han får igenom lagar för hela landet. Förut fick en dotter ärva sina föräldrar bara om det inte fanns någon son. Med Birger jarls lag, i mitten av 1200-talet, får en syster ärva hälften så mycket som sin bror.",
+        "en": "The law of Västergötland is gathered in one text, probably by the lawspeaker Eskil Magnusson. It is about the Church, but also about inheritance, marriage, fights and thieves. Later Eskil’s half-brother Birger Jarl rules Sweden. He brings in laws for the whole country. Before, a daughter could inherit from her parents only if there was no son. With Birger Jarl’s law, in the middle of the 13th century, a sister may inherit half as much as her brother.",
+        "de": "Das Recht von Västergötland wird in einem Text gesammelt, wahrscheinlich vom Gesetzessprecher Eskil Magnusson. Es handelt von der Kirche, aber auch von Erbe, Heirat, Schlägereien und Dieben. Später regiert Eskils Halbbruder Birger Jarl Schweden. Er führt Gesetze für das ganze Land ein. Vorher durfte eine Tochter ihre Eltern nur beerben, wenn es keinen Sohn gab. Mit Birger Jarls Gesetz, Mitte des 13. Jahrhunderts, darf eine Schwester halb so viel erben wie ihr Bruder.",
+        "es": "La ley de Västergötland se reúne en un texto, probablemente por el portavoz de la ley Eskil Magnusson. Trata de la Iglesia, pero también de herencias, matrimonios, peleas y ladrones. Más tarde gobierna Suecia el medio hermano de Eskil, Birger Jarl. Introduce leyes para todo el país. Antes, una hija solo podía heredar de sus padres si no había ningún hijo varón. Con la ley de Birger Jarl, a mediados del siglo XIII, una hermana puede heredar la mitad que su hermano.",
+        "fr": "La loi du Västergötland est rassemblée dans un texte, probablement par le récitateur de la loi Eskil Magnusson. Elle parle de l’Église, mais aussi d’héritage, de mariage, de bagarres et de voleurs. Plus tard, le demi-frère d’Eskil, Birger Jarl, gouverne la Suède. Il introduit des lois pour tout le pays. Avant, une fille n’héritait de ses parents que s’il n’y avait pas de fils. Avec la loi de Birger Jarl, au milieu du XIIIe siècle, une sœur peut hériter de la moitié de ce que reçoit son frère."
+      },
+      "question": {
+        "sv": "Vad blev bättre för systrar med Birger jarls lag, och vad var fortfarande inte lika?",
+        "en": "What got better for sisters with Birger Jarl’s law, and what was still not equal?",
+        "de": "Was wurde für Schwestern mit Birger Jarls Gesetz besser, und was war immer noch nicht gleich?",
+        "es": "¿Qué mejoró para las hermanas con la ley de Birger Jarl y qué seguía sin ser igual?",
+        "fr": "Qu’est-ce qui s’est amélioré pour les sœurs avec la loi de Birger Jarl, et qu’est-ce qui n’était toujours pas égal ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Bättre än förut: nu fick en syster ärva även om hon hade en bror. Men hon fick bara hälften så mycket. I städerna fick döttrar och söner ärva lika mycket enligt en lag från omkring 1350. Först 1845 gällde det i hela landet.",
+          "en": "Better than before: now a sister could inherit even if she had a brother. But she got only half as much. In the towns, daughters and sons could inherit equally under a law from around 1350. Only in 1845 did this apply in the whole country.",
+          "de": "Besser als vorher: Jetzt durfte eine Schwester auch dann erben, wenn sie einen Bruder hatte. Aber sie bekam nur halb so viel. In den Städten durften Töchter und Söhne nach einem Gesetz von etwa 1350 gleich viel erben. Erst 1845 galt das im ganzen Land.",
+          "es": "Mejor que antes: ahora una hermana podía heredar aunque tuviera un hermano. Pero solo recibía la mitad. En las ciudades, hijas e hijos podían heredar lo mismo según una ley de hacia 1350. Solo en 1845 valió en todo el país.",
+          "fr": "Mieux qu’avant : une sœur pouvait désormais hériter même si elle avait un frère. Mais elle ne recevait que la moitié. Dans les villes, filles et fils pouvaient hériter à parts égales selon une loi d’environ 1350. Ce n’est qu’en 1845 que cela a valu dans tout le pays."
+        },
+        "sources": [
+          "wp-sv-birger-jarl",
+          "wp-women-in-sweden"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "vastgotalagen-sammanstalls",
+      "sources": [
+        "wp-sv-vastgotalagen",
+        "wp-en-vastgotalagen",
+        "wp-sv-birger-jarl",
+        "wp-women-in-sweden"
+      ]
+    }
+  ]
+}
