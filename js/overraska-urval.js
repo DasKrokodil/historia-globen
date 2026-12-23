@@ -1,5 +1,6 @@
 // Urvalet och den korta texten i provläget Överraska mig (#4459). Rena funktioner utan DOM, så att de går att prova i node.
 // Slumpen väljer bara bland befintliga, källkontrollerade fun facts; här skrivs inga uppgifter.
+import { isApprox, roundGap, spanOf } from './samtidighet.js';
 
 /** Wikidatas precision: 6 är årtusende. Så grov datering (djup förhistoria) räknas som osäkert spann. */
 const GROV_PRECISION = 6;
@@ -13,6 +14,20 @@ export function overraskaUrval(funfacts, byId, { hoppa = {}, filter = null, synl
     if (!evs.some(e => e.image)) return false;
     return !evs.some(e => (e.precision ?? 9) <= GROV_PRECISION || String(e.edtf ?? '').includes('?'));
   });
+}
+
+/**
+ * Gissningen i provläget Gissa först: { forst, nasta, years, approx } när det går att säga säkert vad som kom först, annars null.
+ * Den första händelsen ska vara slut innan nästa börjar; är något årtal ungefärligt krävs ett större avstånd.
+ */
+export function gissaFraga(f, byId) {
+  const evs = (f.events ?? []).map(id => byId[id]);
+  if (evs.length < 2 || evs.some(e => !e || e.kind === 'person')) return null;
+  const [forst, nasta] = [...evs].sort((a, b) => a.start - b.start);
+  const gap = nasta.start - spanOf(forst).end;
+  const approx = isApprox(forst) || isApprox(nasta);
+  const minst = [forst, nasta].some(e => !(e.precision >= 8)) ? 200 : approx ? 100 : 2;
+  return gap >= minst ? { forst, nasta, years: roundGap(gap, approx), approx } : null;
 }
 
 // Förkortningar som slutar med punkt utan att meningen gör det (sv, en, de, es, fr)

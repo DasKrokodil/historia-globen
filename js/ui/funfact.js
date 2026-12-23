@@ -91,6 +91,7 @@ export class FunFacts {
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
     this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
+    this.quiet = () => false; // provläget Gissa först: kortet läses inte upp före gissningen, svaret står i texten
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
@@ -454,7 +455,7 @@ export class FunFacts {
   }
 
   _announce(f) {
-    if (!this.announcementsEnabled) return;
+    if (!this.announcementsEnabled || this.quiet?.(f)) return;
     const text = this.announcement();
     const key = `${f.id}:${this.index}:${text}`;
     if (key === this._announcedKey) return;

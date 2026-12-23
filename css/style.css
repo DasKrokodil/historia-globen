@@ -2822,6 +2822,11 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-overraska #ff-surprise { display: none; }
 .prova-overraska .ff-foot .prova-knapp { margin-left: auto; }
 .prova-streck { margin: 8px 0 0; font-size: var(--fs-1); }
+.prova-fraga { margin: 8px 0; }
+.prova-fraga p { margin: 0 0 8px; font-weight: 600; }
+.prova-val { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prova-valknapp { min-height: 44px; padding: 6px 10px; border: 2px solid var(--night); border-radius: 12px; background: transparent; color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
+.prova-gissar :is(.year-big, .year-era, #year-segment) { filter: blur(10px); }
 #funfact.ff-s-closed .prova-streck { display: none; }
 /* Bred skärm: kortet rullar, så knappraden står fast längst ned och Överraska mig syns direkt (i smal skärm gör halvt läge redan det) */
 @media (min-width: 761px) { .prova-overraska .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
@@ -2833,6 +2838,12 @@ details.used-by summary:hover { color: var(--parchment); }
 .funfact.ff-overraska :is(.ff-events, .ff-start, #ff-pager, #ff-next, #ff-sources) { display: none; }
 .funfact.ff-overraska .ff-pics .ff-pic.ff-pic { height: 210px; }
 .funfact.ff-overraska .ff-text { display: block; -webkit-line-clamp: unset; }
+/* Gissa först: inget som avslöjar svaret före gissningen; efter den visas tidsstaplarna, som fylls i */
+#funfact.ff-gissar :is(.ff-text, .ff-events, .ff-relation, .ff-reserve-year, .prova-streck) { display: none; }
+#funfact.ff-gissat.ff-overraska .ff-events.ff-ruler { display: block; }
+.ff-gissat .ff-span { transform-origin: left; animation: prova-fyll .9s ease-out; }
+@keyframes prova-fyll { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .ff-gissat .ff-span { animation: none; } }
 /* Låg skärm: lägre bilder, så att meningen syns ovanför den fasta knappraden */
 @media (min-width: 761px) and (max-height: 860px) { .funfact.ff-overraska .ff-pics .ff-pic.ff-pic { height: 100px; } }
 @media (max-width: 760px) {

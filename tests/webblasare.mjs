@@ -3041,6 +3041,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Gissa först (?prova=gissa): svaret göms tills man har gissat, sedan visas facit och tidsstaplarna', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=gissa&kort=kleopatra-manen`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-valknapp').first().waitFor({ timeout: T.step });
+      const fore = await tp.evaluate(() => ({ text: getComputedStyle(document.getElementById('ff-text')).display, rader: getComputedStyle(document.getElementById('ff-events')).display,
+        ar: getComputedStyle(document.getElementById('year-big')).filter, val: document.querySelectorAll('.prova-valknapp').length }));
+      if (fore.text !== 'none' || fore.rader !== 'none' || !fore.ar.includes('blur') || fore.val !== 2) throw new Error(`svaret syns: ${JSON.stringify(fore)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-gissa-fraga.png`) });
+      await tp.locator('.prova-valknapp', { hasText: 'Cheops' }).click();
+      const efter = await tp.evaluate(() => ({ svar: document.getElementById('prova-svar').textContent, rader: document.querySelectorAll('#ff-events .ff-row').length,
+        visade: getComputedStyle(document.getElementById('ff-events')).display, ar: getComputedStyle(document.getElementById('year-big')).filter }));
+      if (!efter.svar.startsWith('Rätt!') || !efter.rader || efter.visade === 'none' || efter.ar !== 'none') throw new Error(`fel facit: ${JSON.stringify(efter)}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-gissa-facit.png`) });
+      // Nästa kort börjar om med en ny fråga
+      await tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first().click();
+      await tp.locator('.prova-valknapp').first().waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));
