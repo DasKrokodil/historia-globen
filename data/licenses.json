@@ -503,6 +503,7 @@
         "allen-2022-nuku-hiva",
         "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
+        "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
         "bebber-2022-copper",
         "beck-2023-koppen",
@@ -648,6 +649,7 @@
         "guillet-2020-1108-1110",
         "hallmann-2018-franska-polynesien",
         "harney-2019-roopkund",
+        "hart-2020-iroquoian-maize",
         "hawkins-2016-skoldpaddor",
         "heraclides-2024-tidiga-bonder",
         "herrscher-2024-sigatoka",
@@ -1961,6 +1963,7 @@
         "wp-ahmad-baba-al-timbukti",
         "wp-ahmadnagar-sultanate",
         "wp-ahu-ula",
+        "wp-aida-opera",
         "wp-ain-jalut",
         "wp-ainu-people",
         "wp-aira-caldera",
@@ -1973,6 +1976,7 @@
         "wp-aksum",
         "wp-aksumite-currency",
         "wp-aktion-t4",
+        "wp-al-amin",
         "wp-al-askari-2006",
         "wp-al-azhar-mosque",
         "wp-al-khiday",
@@ -2150,8 +2154,10 @@
         "wp-arrest-of-prince-diponegoro",
         "wp-arsaces-i",
         "wp-arslantepe",
+        "wp-arsphenamine",
         "wp-art-institute-of-chicago-building",
         "wp-art-nouveau-architecture-in-riga",
+        "wp-artemisinin",
         "wp-artis-zoo",
         "wp-arusha",
         "wp-arusha-declaration",
@@ -2505,6 +2511,7 @@
         "wp-bogd-khanate",
         "wp-bogor",
         "wp-bogor-botanical-gardens",
+        "wp-bogota",
         "wp-bois-caiman",
         "wp-bolivia",
         "wp-bombardment-of-brussels",
@@ -2521,6 +2528,7 @@
         "wp-borom-sarret",
         "wp-boron-mali",
         "wp-borsippa",
+        "wp-borugak-jagyeongnu",
         "wp-bose-einstein-statistics",
         "wp-bosnia-and-herzegovina",
         "wp-bosnian-war",
@@ -3462,6 +3470,7 @@
         "wp-fifth-buddhist-council",
         "wp-fiji",
         "wp-finland",
+        "wp-finlay-institute",
         "wp-finnish-declaration-of-independence",
         "wp-finnish-famine-1866-1868",
         "wp-finnish-war",
@@ -3747,6 +3756,7 @@
         "wp-ganj-dareh",
         "wp-ganzhou-uyghur-kingdom",
         "wp-gao-saney",
+        "wp-gaocheng-observatory",
         "wp-garamantes",
         "wp-garcilaso",
         "wp-gardar-greenland",
@@ -3968,6 +3978,7 @@
         "wp-guyana",
         "wp-gwalior",
         "wp-gwanggaeto-stele",
+        "wp-gyeongbokgung",
         "wp-gyeongju",
         "wp-gyeongsan",
         "wp-h3-kuwait",
@@ -4578,6 +4589,7 @@
         "wp-jonas-salk",
         "wp-jorasanko-thakur-bari",
         "wp-jordan",
+        "wp-jorge-reynolds-pombo",
         "wp-jorullo",
         "wp-jose-de-san-martin",
         "wp-joseon",
@@ -4728,6 +4740,7 @@
         "wp-kharkiv-counteroffensive-2022",
         "wp-khe-sanh",
         "wp-khedivate-of-egypt",
+        "wp-khedivial-opera-house",
         "wp-kherson",
         "wp-khirokitia",
         "wp-khiva",
@@ -5229,6 +5242,7 @@
         "wp-manovo-gounda-st-floris-national-park",
         "wp-mansa-musa",
         "wp-mansura-sindh",
+        "wp-manuel-elkin-patarroyo",
         "wp-manx-language",
         "wp-maori-king-movement",
         "wp-maori-land-march",
@@ -5759,6 +5773,7 @@
         "wp-on-your-knees-cave",
         "wp-one-child-policy",
         "wp-one-hundred-years-of-solitude",
+        "wp-onondaga-nation",
         "wp-ontario",
         "wp-opec",
         "wp-operation-anaconda",
@@ -5806,6 +5821,7 @@
         "wp-oswaldo-cruz",
         "wp-ottoman",
         "wp-ottoman-decline-thesis",
+        "wp-ottoman-entry-ww1",
         "wp-ottoman-mamluk-war",
         "wp-ottoman-tripolitania",
         "wp-otumba",
@@ -6098,6 +6114,7 @@
         "wp-qi-state",
         "wp-qianling",
         "wp-qin-dynasty",
+        "wp-qin-jiushao",
         "wp-qin-liangyu",
         "wp-qin-state",
         "wp-qin-unification",
@@ -6317,6 +6334,7 @@
         "wp-safavid-iran",
         "wp-safavid-shia",
         "wp-saffarid-dynasty",
+        "wp-sahachiro-hata",
         "wp-sahelanthropus",
         "wp-sahul",
         "wp-said-bin-sultan",
@@ -6493,6 +6511,7 @@
         "wp-shanxi",
         "wp-shaoxing",
         "wp-sharpeville-massacre",
+        "wp-she-county-anhui",
         "wp-sheba",
         "wp-shefa-province",
         "wp-sheffield-fc",
@@ -7208,6 +7227,7 @@
         "wp-theodor-bilharz",
         "wp-theresienstadt-ghetto",
         "wp-thespis",
+        "wp-thiamine",
         "wp-thimphu",
         "wp-things-fall-apart",
         "wp-third-battle-seoul",
@@ -7437,6 +7457,7 @@
         "wp-umayyad-caliphate",
         "wp-umayyad-mosque",
         "wp-umayyad-state-of-cordoba",
+        "wp-umetaro-suzuki",
         "wp-umgungundlovu",
         "wp-umm-kulthum",
         "wp-un-conference-human-environment",
@@ -7477,6 +7498,7 @@
         "wp-university-of-tartu",
         "wp-university-of-the-comoros",
         "wp-university-of-the-philippines",
+        "wp-university-of-tokyo",
         "wp-university-of-vienna",
         "wp-unsc-242",
         "wp-unsc-338",
@@ -8895,6 +8917,7 @@
         "wd-q466006",
         "wd-q47434",
         "wd-q47525672",
+        "wd-q482485",
         "wd-q4866817",
         "wd-q48838712",
         "wd-q49325",
@@ -8973,6 +8996,7 @@
         "wd-q712226",
         "wd-q71355",
         "wd-q714320",
+        "wd-q714557",
         "wd-q717461",
         "wd-q719422",
         "wd-q7244470",
@@ -9642,10 +9666,33 @@
       ]
     },
     {
+      "license": "Länkad källa: bara läst, ingen text kopierad",
+      "sourceIds": [
+        "bbcmundo-marcapasos",
+        "elheraldo-jorge-reynolds",
+        "mactutor-guo-shoujing",
+        "mactutor-qin-jiushao",
+        "nobel-tu-youyou-biografi",
+        "onondaga-nation-food"
+      ]
+    },
+    {
+      "license": "Länkad källa: bara läst, ingen text kopierad (artikeln är CC BY-NC 4.0)",
+      "sourceIds": [
+        "schmidt-2023-amazon-dark-earth"
+      ]
+    },
+    {
       "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
         "berger-hawks-2023-florisbad",
-        "sutikna-2016-liang-bua"
+        "de-moraes-1992-meningokock-b",
+        "denham-2003-kuk",
+        "graves-2006-spf66",
+        "patarroyo-1988-spf66",
+        "sierra-1991-meningokock-b",
+        "sutikna-2016-liang-bua",
+        "weisler-2016-mangaia"
       ]
     },
     {
@@ -10713,6 +10760,12 @@
       "license": "Public domain (Maltas regering enligt filsidan; CC Public Domain Mark 1.0)",
       "sourceIds": [
         "commons-flagga-malta"
+      ]
+    },
+    {
+      "license": "Public domain (NASA)",
+      "sourceIds": [
+        "nasa-sts-47"
       ]
     },
     {
@@ -12078,6 +12131,12 @@
       "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bressani-new-france-1657"
+      ]
+    },
+    {
+      "license": "Public domain (karta från 1600-talet; Library of Congress: free to use and reuse)",
+      "sourceIds": [
+        "loc-blaeu-visscher-africa-1657"
       ]
     },
     {
