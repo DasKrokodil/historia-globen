@@ -224,6 +224,13 @@
       ]
     },
     {
+      "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "snl-runebomme",
+        "snl-samisk-religion"
+      ]
+    },
+    {
       "license": "CC BY",
       "sourceIds": [
         "dirks-2017-dinaledi",
@@ -1391,6 +1398,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 IGO (beskrivningen; bara länkad som källa)",
+      "sourceIds": [
+        "unesco-osun-osogbo"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 PL",
       "sourceIds": [
         "commons-bild-solidaritet-bildas"
@@ -2189,6 +2202,7 @@
         "wp-asaba-massacre",
         "wp-asante-empire",
         "wp-asaph-hall",
+        "wp-asatruarfelagid",
         "wp-ashikaga-shogunate",
         "wp-ashoka",
         "wp-asian-financial-crisis-1997",
@@ -5386,6 +5400,7 @@
         "wp-maori-king-movement",
         "wp-maori-land-march",
         "wp-maori-language-act-1987",
+        "wp-maori-religion",
         "wp-mapungubwe",
         "wp-maqamat-al-hariri",
         "wp-mar-mattai-monastery",
@@ -6358,6 +6373,7 @@
         "wp-ramesses-ii",
         "wp-rampjaar",
         "wp-ramsar-convention",
+        "wp-rangi-and-papa",
         "wp-rangiriri",
         "wp-rangiriri-place",
         "wp-rangitoto-island",
@@ -7405,6 +7421,7 @@
         "wp-tbilisi",
         "wp-te-kooti-war",
         "wp-te-puea-herangi",
+        "wp-te-rangikaheke",
         "wp-tegucigalpa",
         "wp-tehran",
         "wp-tehran-conference",
@@ -10923,6 +10940,7 @@
         "frus-kisinjov-1903",
         "gao-kosovo-unmik",
         "gebco-2026",
+        "grey-1855-polynesian-mythology",
         "groeneveldt-1876-mingshi",
         "herodotos-historier-bok-9",
         "hsg-cypern",
@@ -12817,6 +12835,12 @@
       ]
     },
     {
+      "license": "© Commonwealth of Australia (bara länkad som källa, ingen text eller bild kopierad)",
+      "sourceIds": [
+        "parksaustralia-tjukurpa"
+      ]
+    },
+    {
       "license": "© Deutschlandmuseum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "deutschlandmuseum-kartoffelbefehl-1756"
@@ -13355,6 +13379,12 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© UNESCO (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "unesco-ifa-divination"
       ]
     },
     {
