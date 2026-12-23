@@ -17,6 +17,63 @@
     "es": "De la cerámica del pueblo lapita al mapa de Tupaia: cómo la gente se hizo a la mar y pobló las islas del Pacífico, hacia 1500 a. C.–1769.",
     "fr": "De la céramique du peuple Lapita à la carte de Tupaia : comment des humains ont pris la mer et peuplé les îles du Pacifique, vers 1500 av. J.-C.–1769."
   },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Lapitafolket är förfäder till folken i Polynesien. Fynd av deras keramik visar att de spred sig över mer än 4 000 kilometer, ända till Fiji, Tonga och Samoa.",
+        "en": "The Lapita people are ancestors of the peoples of Polynesia. Finds of their pottery show that they spread across more than 4,000 kilometres, all the way to Fiji, Tonga and Samoa.",
+        "de": "Die Lapita sind Vorfahren der Völker Polynesiens. Funde ihrer Keramik zeigen, dass sie sich über mehr als 4.000 Kilometer ausbreiteten, bis nach Fidschi, Tonga und Samoa.",
+        "es": "El pueblo lapita es antepasado de los pueblos de Polinesia. Los hallazgos de su cerámica muestran que se extendió a lo largo de más de 4000 kilómetros, hasta Fiyi, Tonga y Samoa.",
+        "fr": "Le peuple Lapita est l’ancêtre des peuples de Polynésie. Les découvertes de sa céramique montrent qu’il s’est répandu sur plus de 4 000 kilomètres, jusqu’aux Fidji, aux Tonga et aux Samoa."
+      },
+      "sources": ["wp-lapita-culture"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "När kom människor till Hawaii? En studie från 2011 säger omkring 1190–1290. En annan genomgång av kol-14-dateringar ger omkring 940–1130, och äldre böcker säger omkring år 300.",
+        "en": "When did people reach Hawaii? A study from 2011 says around 1190–1290. Another review of radiocarbon dates gives around 940–1130, and older books say around the year 300.",
+        "de": "Wann kamen Menschen nach Hawaii? Eine Studie von 2011 nennt etwa 1190–1290. Eine andere Auswertung von Radiokarbondatierungen ergibt etwa 940–1130, und ältere Bücher nennen etwa das Jahr 300.",
+        "es": "¿Cuándo llegó el ser humano a Hawái? Un estudio de 2011 habla de hacia 1190–1290. Otra revisión de las dataciones por radiocarbono da hacia 940–1130, y los libros más antiguos hablan de hacia el año 300.",
+        "fr": "Quand les humains sont-ils arrivés à Hawaï ? Une étude de 2011 indique environ 1190–1290. Un autre examen des datations au radiocarbone donne environ 940–1130, et des livres plus anciens parlent d’environ l’an 300."
+      },
+      "sources": ["wilmshurst-2011-ostpolynesien", "wp-history-of-hawaii"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vad hände på Rapa Nui? Jared Diamond menar att invånarna högg ner skogen så att samhället föll samman. Andra forskare ser få spår av det och pekar på sjukdomar och slavräder efter att européerna kom.",
+        "en": "What happened on Rapa Nui? Jared Diamond argues that the islanders cut down the forest and that society collapsed as a result. Other scholars see little evidence of this and point to diseases and slave raids after the Europeans came.",
+        "de": "Was geschah auf Rapa Nui? Jared Diamond meint, die Bewohner hätten den Wald abgeholzt und die Gesellschaft sei daran zerbrochen. Andere Forschende sehen dafür wenig Belege und verweisen auf Krankheiten und Sklavenjagden nach der Ankunft der Europäer.",
+        "es": "¿Qué ocurrió en Rapa Nui? Jared Diamond sostiene que los habitantes talaron el bosque y que por eso la sociedad se derrumbó. Otros investigadores ven pocos indicios de ello y señalan las enfermedades y las incursiones esclavistas tras la llegada de los europeos.",
+        "fr": "Que s’est-il passé à Rapa Nui ? Pour Jared Diamond, les habitants ont abattu la forêt et la société s’est effondrée. D’autres chercheurs en voient peu de traces et mettent en avant les maladies et les raids esclavagistes après l’arrivée des Européens."
+      },
+      "sources": ["wp-easter-island"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur kom sötpotatisen från Sydamerika till Polynesien? Kanske möttes människor från de båda områdena. En annan studie säger att växten kan ha spridit sig utan människors hjälp.",
+        "en": "How did the sweet potato get from South America to Polynesia? Perhaps people from the two areas met. Another study says that the plant may have spread without human help.",
+        "de": "Wie kam die Süßkartoffel von Südamerika nach Polynesien? Vielleicht trafen sich Menschen aus beiden Gebieten. Eine andere Studie sagt, die Pflanze könnte sich ohne menschliche Hilfe verbreitet haben.",
+        "es": "¿Cómo llegó la batata de Sudamérica a Polinesia? Quizá se encontraron personas de las dos regiones. Otro estudio dice que la planta pudo extenderse sin ayuda humana.",
+        "fr": "Comment la patate douce est-elle passée d’Amérique du Sud en Polynésie ? Des habitants des deux régions se sont peut-être rencontrés. Une autre étude dit que la plante a pu se répandre sans l’aide des humains."
+      },
+      "sources": ["wp-easter-island"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Ingen kan i dag läsa rongorongo, tecknen som är ristade i trä på Rapa Nui. Vi vet inte ens säkert om det är ett skriftspråk.",
+        "en": "Today no one can read rongorongo, the signs carved in wood on Rapa Nui. We do not even know for certain whether it is a form of writing.",
+        "de": "Heute kann niemand Rongorongo lesen, die auf Rapa Nui in Holz geritzten Zeichen. Wir wissen nicht einmal sicher, ob es eine Schrift ist.",
+        "es": "Hoy nadie sabe leer el rongorongo, los signos tallados en madera en Rapa Nui. Ni siquiera sabemos con certeza si es una escritura.",
+        "fr": "Aujourd’hui, personne ne sait lire le rongorongo, les signes gravés dans le bois à Rapa Nui. Nous ne savons même pas avec certitude s’il s’agit d’une écriture."
+      },
+      "sources": ["wp-easter-island"]
+    }
+  ],
   "review": "source-checked",
   "steps": [
     {
