@@ -22,8 +22,31 @@ body.spel { min-height: 100dvh; overflow: auto; background: var(--night) radial-
 .spel-item { width: 44px; height: 44px; flex: none; object-fit: contain; align-self: center; }
 .spel-foot { max-width: 736px; margin: 0 auto; padding: 4px 12px 24px; font: 400 12px/1.4 var(--f-body); opacity: .8; }
 .spel .resa-place, .spel .resa-year { animation: spel-in .45s ease-out; }
+/* Upphov, licens och källor finns kvar men hopfällda (CC BY kräver att de går att se) */
+.spel .resa-about figcaption > .fig-credit { display: none; }
+.spel .resa-about-image summary, .spel .resa-sources > summary { min-height: 32px; cursor: pointer; font: 500 12px/2.6 var(--f-mono); }
+.spel .resa-sources { margin-top: 12px; }
+.spel-picture .spel-backdrop { animation: spel-zoom 14s ease-out both; }
+.spel-picture .spel-person { position: absolute; left: 4%; bottom: 0; width: 38%; margin: 0; animation: spel-in .6s ease-out; }
+.spel-picture .spel-machine { animation: spel-rulla 1s cubic-bezier(.2, .8, .3, 1) both; }
+.spel-landar { animation: spel-landa .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+.resa-postcard img { animation: spel-zoom 12s ease-out both; }
+.resa-postcard { overflow: hidden; }
+.spel-fest { position: relative; }
+.spel-fest .spel-machine { animation: spel-landa .8s cubic-bezier(.3, 1.4, .5, 1) both; }
+.spel-mynt, .spel-gnista { position: absolute; left: 50%; top: 45%; width: 16px; height: 16px; border-radius: 50%; background: var(--brass); border: 2px solid var(--brass-deep); opacity: 0; animation: spel-flyg 1.2s ease-out calc(.25s + var(--i) * 40ms) both; }
+.spel-gnista { width: 10px; height: 10px; border: 0; border-radius: 0; background: var(--brass-light); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+@keyframes spel-zoom { from { transform: scale(1.12); } }
+@keyframes spel-rulla { from { transform: translateX(-180%) rotate(-6deg); } to { transform: translateX(-50%); } }
+@keyframes spel-landa { from { opacity: 0; transform: translateY(-60px) rotate(8deg); } }
+@keyframes spel-flyg { 15% { opacity: 1; } to { opacity: 0; transform: translate(calc((var(--i) - 4.5) * 34px), calc(-70px - (var(--i) * 13px))) rotate(220deg); } }
 @keyframes spel-bob { 50% { transform: translateY(-5px); } }
 @keyframes spel-in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 500px) { .spel .resa { margin: 8px; max-height: none; } }
-@media (prefers-reduced-motion: reduce) { .spel-guide, .spel .resa-place, .spel .resa-year { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spel *, .spel *::before { animation: none !important; } .spel-mynt, .spel-gnista { display: none; } }
 html.calm .spel-guide { animation: none; }
+.spel .resa-verdict { animation: spel-stampel .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.spel .resa-verdict:not(.is-right) { animation: spel-skak .45s ease-in-out; }
+@keyframes spel-stampel { from { opacity: 0; scale: 2.4; } }
+@keyframes spel-skak { 20%, 60% { translate: -6px; } 40%, 80% { translate: 6px; } }
+@media (prefers-reduced-motion: reduce) { .spel .resa-verdict { animation: none !important; } }

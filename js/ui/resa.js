@@ -84,15 +84,17 @@ export class TimeTravel {
     picture.addEventListener('error', () => card.remove());
     const caption = node('figcaption');
     if (img.kind !== 'historisk') caption.append(node('strong', null, `${ui('resa.illustration')} `));
-    const credit = node('span');
+    const about = node('details', 'resa-about-image');
+    const credit = node('p', 'resa-credit');
     credit.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
-    caption.append(credit);
+    about.append(node('summary', null, ui('detail.imageAbout')), credit);
+    caption.append(about);
     card.append(picture, caption);
     return card;
   }
 
   show(...children) {
-    this.body.replaceChildren(...(this.art?.frame(...this.screen) ?? []), ...children);
+    this.body.replaceChildren(...(this.art?.frame(this.screen[0], { ...this.screen[1], age: this.root.dataset.age }) ?? []), ...children);
     this.screen = ['plain'];
     this.root.scrollTop = 0;
     if (this.art) scrollTo(0, 0); // spelsidan rullar som sida, så bilden överst ska synas
@@ -323,7 +325,7 @@ export class TimeTravel {
     this.themes.push(offer.theme);
     this.games.push(offer.game);
     const intro = [...this.heading(), node('p', 'intro-text', ui(`resa.brief.${offer.theme}`)),
-      node('h3', 'resa-label', t(this.here.title)), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null];
+      node('h3', 'resa-label', t(this.here.title)), this.postcard(this.here), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null];
     const q = beforeAfter(this.stops, this.here, this.visited.at(-2));
     this.screen = ['job', { theme: offer.theme }];
     if (!q) return this.show(...intro.filter(Boolean), this.primary(ui('resa.toJob'), () => this.play()));
@@ -338,7 +340,20 @@ export class TimeTravel {
           node('p', 'intro-funfact', `${t(q.other.title)}: ${formatEventTime(q.other)}`), this.primary(ui('resa.toJob'), () => this.play()));
       }));
     }
-    this.show(...intro.filter(Boolean), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options);
+    const hint = node('p', 'resa-count');
+    hint.setAttribute('role', 'status');
+    const price = this.config.cluePrice;
+    const clue = this.button(ui('resa.clue', { n: price }), null, () => {
+      this.coins -= price;
+      clue.disabled = true;
+      // Tidsåldern när den skiljer sig; annars århundradet, så att ledtråden alltid säger något
+      const age = e => this.config.ages.find(a => a.until == null || e.start <= a.until).id;
+      const when = age(q.other) === age(this.here) ? formatYear(q.other.start > 0 ? Math.round(q.other.start / 100) * 100 : 1 - Math.round((1 - q.other.start) / 100) * 100) : ui(AGE_KEY[age(q.other)]);
+      hint.textContent = ui('resa.otherClue', { other: t(q.other.title), when });
+      this.drawStatus();
+    });
+    clue.disabled = this.coins < price;
+    this.show(...intro.filter(Boolean), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options, clue, hint);
     this.root.scrollTop = 0;
   }
 
@@ -384,8 +399,10 @@ export class TimeTravel {
     for (const line of facit) list.append(node('li', null, line));
     const about = node('div', 'resa-about');
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
-    const sources = node('div', 'resa-sources');
-    this.drawSources(sources, [this.here, ...events]);
+    const sources = node('details', 'resa-sources');
+    const inside = node('div');
+    sources.append(node('summary', null, ui('resa.sources')), inside);
+    this.drawSources(inside, [this.here, ...events]);
     const onward = this.back();
     onward.classList.add('is-primary');
     this.art?.fx(points ? 'part' : 'wrong');
@@ -442,11 +459,11 @@ export class TimeTravel {
     else out.push(this.primary(ui('resa.home'), () => this.finale()));
     const list = this.stop.tickets.filter(d => d.cost <= this.coins);
     if (list.length) {
-      out.push(node('p', 'intro-text', ui('resa.next')));
+      out.push(node('p', 'intro-text', ui('resa.next')), node('p', 'resa-count', ui('resa.priceHelp')));
       const box = node('div', 'intro-choices');
       for (const d of list) {
         const e = d.event;
-        const meta = [ui(`region.${regionOf(e)}`), ui('resa.cost', { n: d.cost }), d.together ? ui('resa.together') : null];
+        const meta = [ui(`region.${regionOf(e)}`), d.together ? ui('resa.together') : null];
         box.append(this.button(t(e.place), meta.filter(Boolean).join(' · '), () => this.lodging(d), `−${d.cost}`));
       }
       out.push(box);
