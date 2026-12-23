@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 3801 av 3802.
+**Händelser med punkt:** 3812 av 3813.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -14,11 +14,11 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 
 | Världsdel | Händelser |
 | --- | ---: |
-| Europa | 1280 |
-| Asien | 1009 |
-| Afrika | 595 |
-| Amerika | 596 |
-| Oceanien | 321 |
+| Europa | 1281 |
+| Asien | 1014 |
+| Afrika | 594 |
+| Amerika | 601 |
+| Oceanien | 322 |
 
 ## Händelser per kategori
 
@@ -26,18 +26,18 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | --- | ---: |
 | civilisationer | 760 |
 | ekonomi | 269 |
-| halsa | 136 |
+| halsa | 142 |
 | katastrofer | 140 |
 | klimat | 74 |
 | krig | 619 |
 | kultur | 613 |
 | manniskan | 149 |
-| natur | 155 |
+| natur | 154 |
 | religion | 254 |
 | rymden | 110 |
 | sport | 119 |
-| upptackter | 122 |
-| vetenskap | 281 |
+| upptackter | 123 |
+| vetenskap | 286 |
 
 ## Händelser per århundrade och världsdel
 
@@ -242,15 +242,15 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 601–700 e.Kr. | 3 | 25 | 11 | 2 | 1 | 42 |
 | 701–800 e.Kr. | 10 | 22 | 2 | 6 | 3 | 43 |
 | 801–900 e.Kr. | 14 | 11 | 2 | 6 | 2 | 35 |
-| 901–1000 e.Kr. | 16 | 7 | 5 | 2 | 6 | 36 |
+| 901–1000 e.Kr. | 16 | 7 | 5 | 3 | 6 | 37 |
 | 1001–1100 e.Kr. | 21 | 16 | 10 | 8 | 7 | 62 |
 | 1101–1200 e.Kr. | 26 | 21 | 7 | 10 | 5 | 69 |
-| 1201–1300 e.Kr. | 38 | 30 | 14 | 7 | 6 | 95 |
+| 1201–1300 e.Kr. | 38 | 32 | 14 | 7 | 7 | 98 |
 | 1301–1400 e.Kr. | 40 | 31 | 15 | 5 | 7 | 98 |
-| 1401–1500 e.Kr. | 41 | 28 | 15 | 10 | 5 | 99 |
+| 1401–1500 e.Kr. | 41 | 29 | 15 | 11 | 5 | 101 |
 | 1501–1600 e.Kr. | 68 | 53 | 20 | 39 | 4 | 184 |
 | 1601–1700 e.Kr. | 79 | 54 | 22 | 26 | 9 | 190 |
 | 1701–1800 e.Kr. | 69 | 52 | 15 | 42 | 28 | 206 |
 | 1801–1900 e.Kr. | 178 | 125 | 89 | 97 | 57 | 546 |
-| 1901–2000 e.Kr. | 336 | 206 | 176 | 169 | 88 | 975 |
+| 1901–2000 e.Kr. | 337 | 208 | 175 | 172 | 88 | 980 |
 | 2001–2100 e.Kr. | 70 | 49 | 44 | 40 | 19 | 222 |
