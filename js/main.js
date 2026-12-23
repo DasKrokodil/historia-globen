@@ -49,7 +49,7 @@ import { Sheet } from './ui/sheet.js';
 import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
-import { visaProvMarkning } from './prova.js';
+import { visaProvMarkning, isProva } from './prova.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -1084,8 +1084,8 @@ async function start() {
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
 
-  // Tidsresenären (#472): prototyp som bara nås med ?resa=1, tills den är utvärderad
-  const resa = new URLSearchParams(location.search).get('resa') === '1'
+  // Tidsresenären (#472): prototyp i provläget ?prova=resa (#4458), bara på dev, tills den är utvärderad
+  const resa = isProva('resa')
     ? new TimeTravel($('app'), data, { globe, timeline }) : null;
 
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.

@@ -132,7 +132,7 @@ js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Viss
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg (#363)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, frågor ur befintliga fun facts (#65)
-js/ui/resa.js         prototypen Tidsresenären, nås med ?resa=1 (#472)
+js/ui/resa.js         prototypen Tidsresenären, nås med ?prova=resa (#472)
 js/ui/resa-games.js   Tidsresenärens småspel (#472)
 js/ui/resa-dom.js     liten elementhjälp för Tidsresenären (#472)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget; kortet är en dialog i stängregistret (#1315)

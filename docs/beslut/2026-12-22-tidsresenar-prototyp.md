@@ -3,7 +3,7 @@
 **Beslut (DasKrokodil):** bygg en liten prototyp, en resa på 10–15 minuter, för cirka 10 år och uppåt. Resespelet för 7–8 år (beslut 2026-11-02) står kvar vid sidan av. Underlag och jämförelse med andra spel: #472.
 
 **Så byggs den:**
-- Nås bara med adressen `?resa=1`, inte från menyn, tills den är utvärderad.
+- Nås bara med adressen `?prova=resa`, inte från menyn, tills den är utvärderad. Den fungerar bara på dev och aldrig i produktion ([provläget](2026-12-23-provlage-pa-dev-aldrig-i-produktion.md)).
 - Resmålen är ett urval händelse-id:n i `data/resa.json`. Frågor, priser och stämplar räknas fram ur händelsernas årtal och platser, så inga nya fakta skrivs.
 - Loop: landa, svara på ett jobb (när är du, eller vad hände samtidigt), betala ett hopp. Samtidigt på en annan världsdel är billigast.
 - Målet är stämplar från 4 världsdelar och 3 tidsåldrar och sedan hem. 
