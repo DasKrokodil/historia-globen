@@ -5647,8 +5647,10 @@ async function run(browser, vp) {
       // Adressen skrivs av en avläsning med fast takt (POLL_MS i js/controllers/address.js), inte i samma bildruta som kortet stängs:
       // vänta in att turen försvunnit ur adressen innan den läses, så att kravet (ingen t= efter Stäng) prövas på riktigt (WebKit, #2171)
       await lp.waitForFunction(() => !/t=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
-      const after = await lp.evaluate(() => ({ touring: document.getElementById('app').classList.contains('touring'), ending: document.getElementById('tour-card').classList.contains('is-ending'), notice: !!document.getElementById('link-notice-card') && document.getElementById('link-notice-card').getClientRects().length > 0, hash: location.hash }));
-      if (after.touring || after.ending || after.notice || /t=/.test(after.hash)) throw new Error(`efter Stäng: touring ${after.touring}, slutkort ${after.ending}, rad ${after.notice}, adress ${after.hash}`);
+      const after = await lp.evaluate(() => ({ touring: document.getElementById('app').classList.contains('touring'), ending: document.getElementById('tour-card').classList.contains('is-ending'), notice: !!document.getElementById('link-notice-card') && document.getElementById('link-notice-card').getClientRects().length > 0,
+        restart: !document.getElementById('link-notice-action').hidden, back: document.getElementById('link-notice-back').hidden ? '' : document.getElementById('link-notice-back').textContent.trim(), hash: location.hash }));
+      // Raden efter Stäng ger bara vägen tillbaka till året man stod på (#4208, ID-06): inget erbjudande om att starta om turen, slutkortet har redan sagt att den är slut
+      if (after.touring || after.ending || after.restart || (after.notice && !after.back) || /t=/.test(after.hash)) throw new Error(`efter Stäng: touring ${after.touring}, slutkort ${after.ending}, rad ${after.notice}, starta om ${after.restart}, tillbaka "${after.back}", adress ${after.hash}`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
       return 'Klar på samma rad som Föregående; slutkortet har sex rubriker, Samtidigt och raden väntar, fokus på rubriken; Föregående, Starta om turen och Stäng fungerar';
     } finally {
