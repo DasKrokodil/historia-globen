@@ -2821,6 +2821,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-knapp { min-height: 36px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 999px; background: var(--brass); color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
 .prova-overraska #ff-surprise { display: none; }
 .prova-overraska .ff-foot .prova-knapp { margin-left: auto; }
+.prova-streck { margin: 8px 0 0; font-size: var(--fs-1); }
+#funfact.ff-s-closed .prova-streck { display: none; }
 /* Bred skärm: kortet rullar, så knappraden står fast längst ned och Överraska mig syns direkt (i smal skärm gör halvt läge redan det) */
 @media (min-width: 761px) { .prova-overraska .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
 #prova-slumpa-rubrik { display: none; }
@@ -2831,6 +2833,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .funfact.ff-overraska :is(.ff-events, .ff-start, #ff-pager, #ff-next, #ff-sources) { display: none; }
 .funfact.ff-overraska .ff-pics .ff-pic.ff-pic { height: 210px; }
 .funfact.ff-overraska .ff-text { display: block; -webkit-line-clamp: unset; }
+/* Låg skärm: lägre bilder, så att meningen syns ovanför den fasta knappraden */
+@media (min-width: 761px) and (max-height: 860px) { .funfact.ff-overraska .ff-pics .ff-pic.ff-pic { height: 100px; } }
 @media (max-width: 760px) {
   .prova-knapp { min-height: 44px; }
   #funfact.ff-s-closed #prova-slumpa-rubrik { display: inline-block; }

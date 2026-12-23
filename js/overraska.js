@@ -42,7 +42,11 @@ export async function createOverraska(app) {
     $('ff-sources').focus({ preventScroll: true });
   });
   const dela = knapp('prova-dela', 'link-btn', ui('prova.overraska.share'), b => delaKortet(b));
+  // Förklaringen till de streckade strecken, bara när kortet har sådana
+  const forklaring = document.createElement('p');
+  forklaring.id = 'prova-streck'; forklaring.className = 'prova-streck'; forklaring.textContent = ui('prova.overraska.dashed'); forklaring.hidden = true;
   const fot = root.querySelector('.ff-foot');
+  fot.before(forklaring);
   fot.append(mer, dela, iFot);
   root.querySelector('.ff-right').append(iRubrik);
   tab.after(vidFlik);
@@ -61,7 +65,18 @@ export async function createOverraska(app) {
     if (!tab.hidden) vidFlik.style.setProperty('--prova-flik', `${tab.offsetWidth}px`);
   }
   ff.onShown = rita;
-  ff.onSynced = placeraVidFlik;
+  ff.onSynced = () => { forklaring.hidden = !Number(root.dataset.dashed); placeraVidFlik(); };
+  ff.linkAll = f => f.id === kort;
+
+  /** Mitt emellan kortets platser, så att strecken syns. Ligger de för långt isär gäller den visade händelsen. */
+  function siktpunkt(evs, e) {
+    const rad = Math.PI / 180;
+    const v = evs.map(x => [Math.cos(x._lat * rad) * Math.cos(x._lon * rad), Math.cos(x._lat * rad) * Math.sin(x._lon * rad), Math.sin(x._lat * rad)]);
+    const s = v.reduce((a, b) => a.map((n, i) => n + b[i]), [0, 0, 0]), len = Math.hypot(...s);
+    // cos 70°: längre bort än så ligger platsen nära klotets kant eller på baksidan
+    if (len < 1e-6 || v.some(p => (p[0] * s[0] + p[1] * s[1] + p[2] * s[2]) / len < 0.34)) return e;
+    return { _lat: Math.asin(s[2] / len) / rad, _lon: Math.atan2(s[1], s[0]) / rad };
+  }
 
   /** Flyger dit. I smal skärm täcker arket nedre halvan: sikta söder om platsen, så att den hamnar ovanför arket. */
   function flyg(e) {
@@ -80,7 +95,8 @@ export async function createOverraska(app) {
     app.jumpBack.run(() => {
       timeline.year = fact.show[0];
       app.refresh();
-      flyg(data.byId[fact.events.find(id => data.byId[id].image) ?? fact.events[0]]);
+      const evs = fact.events.map(id => data.byId[id]);
+      flyg(siktpunkt(evs, evs.find(e => e.image) ?? evs[0]));
     }, iFot);
     root.scrollTop = 0;
     ff._show();

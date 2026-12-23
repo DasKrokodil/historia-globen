@@ -750,7 +750,8 @@ export class FlatMap {
     const s = this.scale;
     ctx.save();
     ctx.lineCap = 'round';
-    for (const [[la, lo], [lb, lob]] of this._arcs) {
+    for (const [[la, lo], [lb, lob], dashed] of this._arcs) {
+      ctx.setLineDash(dashed ? [7, 8] : []);
       let dLon = lob - lo;
       if (dLon > 180) dLon -= 360; else if (dLon < -180) dLon += 360;
       const a = this._toScreen(la, lo, this.w);
