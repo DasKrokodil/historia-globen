@@ -3003,8 +3003,14 @@ async function run(browser, vp) {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const knapp = tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first();
+      // ?prova=av stänger också de godkända proven, som annars är på i dev-bygget
+      await ladda(`${BASE}?prova=av`);
+      if (await tp.locator('[id^="prova-slumpa"]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /overraska/.test(e.name)))) throw new Error('provläget syns eller hämtas med ?prova=av');
+      // Utan parameter i dev-bygget: knappen och medaljerna finns, ingen rad om provläge
       await ladda(BASE);
-      if (await tp.locator('[id^="prova-"]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /overraska/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await knapp.waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#prova-medaljer').waitFor({ state: 'attached', timeout: T.step }); // medaljerna startar efter knappen
+      if (await tp.locator('#prova-note').count()) throw new Error('godkända prov är inte på, eller märkta, utan parametern');
       await ladda(`${BASE}?prova=overraska`);
       await knapp.waitFor({ timeout: T.load });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-overraska-start.png`) });
