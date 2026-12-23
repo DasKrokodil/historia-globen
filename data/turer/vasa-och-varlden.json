@@ -68,6 +68,27 @@
       "es": "Elige dos cosas del recorrido que ocurrieron casi al mismo tiempo en continentes distintos. ¿Qué se construyó o empezó, y quién lo decidió?",
       "fr": "Choisis deux choses de la visite qui se sont produites presque au même moment sur des continents différents. Qu’est-ce qui a été construit ou commencé, et qui l’a décidé ?"
     },
+    "sourceDetective": [
+      {
+        "event": "taj-mahal",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan nämner två källor. Vilket år blev Taj Mahal klart enligt var och en?",
+            "en": "The extra box in the fact box mentions two sources. In which year was the Taj Mahal finished according to each of them?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt zwei Quellen. In welchem Jahr war das Taj Mahal nach jeder Quelle fertig?",
+            "es": "El recuadro adicional de la ficha menciona dos fuentes. ¿En qué año se terminó el Taj Mahal según cada una?",
+            "fr": "L’encadré supplémentaire de la fiche mentionne deux sources. En quelle année le Taj Mahal a-t-il été terminé selon chacune ?"
+          },
+          {
+            "sv": "Vilket årtal är källorna överens om?",
+            "en": "Which year do the sources agree on?",
+            "de": "Bei welcher Jahreszahl sind sich die Quellen einig?",
+            "es": "¿En qué año coinciden las fuentes?",
+            "fr": "Sur quelle année les sources sont-elles d’accord ?"
+          }
+        ]
+      }
+    ],
     "exitAnswer": {
       "text": {
         "sv": "Till exempel: kung Gustav II Adolf beställde regalskeppet Vasa, som sjönk i Stockholm 1628 (Europa), och 1632 började bygget av Taj Mahal i Agra, som stormogulen Shah Jahan lät bygga som grav åt sin fru Mumtaz Mahal (Asien). Eller: 1636 gjorde kejsar Fasilides Gondar till Etiopiens huvudstad (Afrika), och samma år röstade kolonin Massachusetts Bays lagstiftande församling för att starta den skola som blev Harvard (Nordamerika).",
