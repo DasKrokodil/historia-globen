@@ -1837,6 +1837,7 @@
   "speciesCompare.sizeSpanOne": "{lo}–{hi} {unit} · un esqueleto, varias estimaciones · estimado",
   "speciesCompare.shape": "Silueta corporal",
   "speciesCompare.shapeCaption": "Silueta a {cm} cm (mitad del intervalo)",
+  "speciesCompare.shapeInterp": "Interpretación, no un hallazgo",
   "speciesCompare.shapeKey": "Siluetas esquemáticas con la misma forma corporal para todas las especies, en la misma escala de estatura (0–200 cm). Silueta gris: {label}. Silueta de color: la especie, a escala de la mitad de su intervalo. El texto de la tabla prevalece sobre la imagen.",
   "layers.domainOff": "No se aplica a la historia de la Tierra",
   "route.mode.ship": "Medio de transporte: barco (documentado en las fuentes)",

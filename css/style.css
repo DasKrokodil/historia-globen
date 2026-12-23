@@ -5229,6 +5229,7 @@ span.theme-event:hover { background: none; outline: none; }
 
 /* Längd och vikt i artjämförelsen (#3725): text i cellen, spann med antal och "uppskattat"; ingen stapel eller kontur */
 .species-size { display: block; font-family: var(--f-mono); font-size: var(--fs-2); }
+.species-shape-interp { margin: 4px 0 0; color: var(--parchment); font-size: var(--fs-2); font-weight: 600; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: var(--fs-2); }
 
 /* Jordens tidsreglage (#3778): syns bara i den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js); människans reglage döljs då */
