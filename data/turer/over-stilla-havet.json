@@ -167,18 +167,19 @@
         "fr": "Les îles de la Société, vers 1025–1120"
       },
       "text": {
-        "sv": "De första polynesierna kom till Sällskapsöarna, där Tahiti är den största ön, omkring år 1000. Enligt en studie från 2010 skedde det mellan ungefär 1025 och 1120, flera hundra år senare än man tidigare trott. Härifrån fortsatte bosättningen av östra Polynesien.",
-        "en": "The first Polynesians came to the Society Islands, where Tahiti is the largest island, around the year 1000. According to a study from 2010 this happened between about 1025 and 1120, several hundred years later than previously thought. From here the settlement of eastern Polynesia continued.",
-        "de": "Die ersten Polynesier kamen um das Jahr 1000 auf die Gesellschaftsinseln, deren größte Insel Tahiti ist. Laut einer Studie von 2010 geschah das zwischen etwa 1025 und 1120, mehrere Hundert Jahre später als früher angenommen. Von hier aus ging die Besiedlung Ostpolynesiens weiter.",
-        "es": "Los primeros polinesios llegaron a las islas de la Sociedad, cuya isla mayor es Tahití, hacia el año 1000. Según un estudio de 2010, ocurrió entre aproximadamente 1025 y 1120, varios siglos más tarde de lo que se creía. Desde aquí continuó el poblamiento de la Polinesia oriental.",
-        "fr": "Les premiers Polynésiens arrivèrent aux îles de la Société, dont Tahiti est la plus grande île, vers l’an 1000. Selon une étude de 2010, cela se produisit entre 1025 et 1120 environ, plusieurs siècles plus tard qu’on ne le pensait. C’est d’ici que se poursuivit le peuplement de la Polynésie orientale."
+        "sv": "De första polynesierna kom till Sällskapsöarna, där Tahiti är den största ön, omkring år 1000. Enligt en studie från 2011 skedde det mellan ungefär 1025 och 1120, flera hundra år senare än man tidigare trott. Härifrån fortsatte bosättningen av östra Polynesien.",
+        "en": "The first Polynesians came to the Society Islands, where Tahiti is the largest island, around the year 1000. According to a study from 2011 this happened between about 1025 and 1120, several hundred years later than previously thought. From here the settlement of eastern Polynesia continued.",
+        "de": "Die ersten Polynesier kamen um das Jahr 1000 auf die Gesellschaftsinseln, deren größte Insel Tahiti ist. Laut einer Studie von 2011 geschah das zwischen etwa 1025 und 1120, mehrere Hundert Jahre später als früher angenommen. Von hier aus ging die Besiedlung Ostpolynesiens weiter.",
+        "es": "Los primeros polinesios llegaron a las islas de la Sociedad, cuya isla mayor es Tahití, hacia el año 1000. Según un estudio de 2011, ocurrió entre aproximadamente 1025 y 1120, varios siglos más tarde de lo que se creía. Desde aquí continuó el poblamiento de la Polinesia oriental.",
+        "fr": "Les premiers Polynésiens arrivèrent aux îles de la Société, dont Tahiti est la plus grande île, vers l’an 1000. Selon une étude de 2011, cela se produisit entre 1025 et 1120 environ, plusieurs siècles plus tard qu’on ne le pensait. C’est d’ici que se poursuivit le peuplement de la Polynésie orientale."
       },
       "layers": [
         "events"
       ],
       "open": "polynesier-nar-sallskapsoarna",
       "sources": [
-        "wp-society-islands"
+        "wp-society-islands",
+        "wilmshurst-2011-ostpolynesien"
       ]
     },
     {

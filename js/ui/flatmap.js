@@ -640,7 +640,7 @@ export class FlatMap {
     const ll = this._lonLat(at);
     this._setHover(hit?.id ?? null);
     // Handen över en plats med kort (#1161), när ingen markör ligger under pekaren
-    const place = !hit && !!this.placeAt?.(ll);
+    const place = !hit && !this.stateAt?.(ll) && !!this.placeAt?.(ll); // romben går före landet (#4129)
     const empire = !hit && !place && !!this.empireAt?.(ll);
     this.canvas.classList.toggle('on-place', place);
     this.canvas.classList.toggle('on-empire', empire);
