@@ -57,6 +57,7 @@ const FRAMES = {
   result: ({ ok, parts, need }) => ok ? [celebrate(machine(parts, need)), tick('jublar', 'resa.tick.part')] : [tick('forvanad', 'resa.tick.miss')],
   market: () => [picture('torg'), tick('glad', 'resa.tick.market')],
   machine: ({ parts, need }) => [machine(parts, need), tick('pekar', 'resa.tick.machine')],
+  extra: () => [tick('pekar', 'resa.tick.extra')],
   lodging: () => [tick('funderar', 'resa.tick.lodging')],
   finale: () => [tick('funderar', 'resa.tick.finale')],
   home: () => [img('maskin-5', 'spel-machine'), tick('jublar', 'resa.tick.home')],

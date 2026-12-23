@@ -1,6 +1,7 @@
 {
  "_text": "Inventering av alla filer som anropar formatYear (#3779). Varje fil är antingen avstängd i jordens läge eller rena funktioner. Provet tests/formatyear-inventering.test.mjs stoppar en ny fil med formatYear som inte står här: skriv då varför anropet inte kan nås i jordens läge (eller gå via formatMa).",
  "filer": {
+  "js/ui/resa-games.js": "Tidsresenären (#472): årtalsreglaget och tidslinjen i småspelen, i människans tid; visar inte jordens läge",
   "js/ui/resa.js": "Tidsresenären (#472): årtalsreglaget i människans tid; spelet nås bara med ?prova=resa och visar inte jordens läge",
   "js/model.js": "definitionen och rena funktioner; anropas inte av sig själv",
   "js/timeline.js": "människans tidsreglage: gömt i jordens läge, som har eget reglage med formatMa (js/ui/jordens-reglage.js)",

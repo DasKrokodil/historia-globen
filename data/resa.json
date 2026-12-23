@@ -80,7 +80,8 @@
    "id": "archive",
    "games": [
     "order",
-    "oldest"
+    "oldest",
+    "control"
    ]
   },
   {
@@ -92,7 +93,8 @@
   {
    "id": "spy",
    "games": [
-    "vault"
+    "vault",
+    "tracker"
    ]
   },
   {
@@ -100,7 +102,8 @@
    "games": [
     "puzzle",
     "memory",
-    "dig"
+    "dig",
+    "wherewhen"
    ]
   },
   {

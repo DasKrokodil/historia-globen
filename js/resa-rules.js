@@ -85,7 +85,8 @@ export function reward(q, choice) {
 
 // ---------- Småspelen: man vet inte vilket jobb som väntar förrän man har landat ----------
 
-export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory', 'oldest', 'dig', 'vault', 'ear', 'quote', 'rumor'];
+export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory', 'oldest', 'dig', 'vault', 'ear', 'quote', 'rumor',
+  'tracker', 'wherewhen', 'control'];
 
 /** Lottar nästa jobb, aldrig något av de två senaste. allowed: de spel som går att spela här. */
 export function pickGame(history, allowed, rnd = Math.random) {
@@ -130,6 +131,9 @@ export function canPlay(config, stops, here, kind) {
   if (kind === 'puzzle') return !!here.image;
   if (kind === 'dig') return stops.some(e => e.id !== here.id && e.image);
   if (kind === 'memory') return !!memorySet(stops, here);
+  if (kind === 'wherewhen') return stops.some(e => e.id !== here.id && e.image);
+  if (kind === 'tracker') return stops.filter(e => e.id !== here.id && e.image).length >= 3;
+  if (kind === 'control') return stops.some(e => certainlyOther(here, e));
   return true;
 }
 
@@ -308,3 +312,110 @@ export function tripConfig(config, id) {
   const { parts, regions, ages } = config.trips[id];
   return { ...config, partsNeeded: parts, goal: { regions, ages } };
 }
+
+// ---------- Spåra tidstjuven, Var och när, Tidskontrollen och Extrajobbet ----------
+
+const STOPWORDS = new Set(['the', 'and', 'for', 'von', 'der', 'die', 'das', 'den', 'des', 'und', 'och', 'det', 'les', 'aux', 'los', 'las', 'del', 'est', 'une', 'una']);
+const wordsOf = text => text.toLocaleLowerCase().match(/\p{L}+/gu) ?? [];
+/** Delar orden minst sex bokstäver i följd (pyramiderna – Cheopspyramiden)? */
+const shareRun = (a, b) => {
+  for (let i = 0; i + 6 <= a.length; i++) if (b.includes(a.slice(i, i + 6))) return true;
+  return false;
+};
+
+/** Orden ur rubriken och platsnamnet, som en ledtråd aldrig får innehålla. */
+export const secretWords = (...texts) => [...new Set(texts.flatMap(wordsOf))].filter(w => w.length >= 3 && !STOPWORDS.has(w));
+
+/** Skulle ordet avslöja något av de hemliga orden? */
+export const gives = (word, secrets) => {
+  const w = word.toLocaleLowerCase();
+  return secrets.some(k => w === k || (k.length >= 4 && w.includes(k)) || (w.length >= 4 && k.includes(w)) || shareRun(w, k));
+};
+
+/**
+ * En mening ur sammanfattningen som ledtråd: den som kräver minst döljande, med rubrikens och platsens ord och alla
+ * siffror utbytta mot ___. Inget nytt skrivs, texten är händelsens egen. null om inget går att använda.
+ */
+export function summaryClue(summary, title, place) {
+  const secrets = secretWords(title, place);
+  const hide = sentence => {
+    let hidden = 0;
+    const text = sentence.replace(/\p{L}+|\p{N}+/gu, w => (/\p{N}/u.test(w) || gives(w, secrets) ? (hidden++, '___') : w));
+    return { text: text.replace(/___(?:[\s,.\u00a0’'-]*___)+/g, '___'), hidden, share: hidden / Math.max(1, wordsOf(sentence).length) };
+  };
+  // Hellre en mening med få luckor än en full av dem
+  const all = (summary ?? '').split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(s => s.length >= 30).map(hide)
+    .filter(c => (c.text.match(/___/g)?.length ?? 0) <= 2 && wordsOf(c.text).filter(w => w.length > 1).length >= 6);
+  const short = all.filter(c => c.text.length <= 220);
+  const best = (short.length ? short : all).sort((a, b) => a.hidden - b.hidden || a.share - b.share)[0];
+  return best ? best.text : null;
+}
+
+/** Målet (helst obesökt) och två andra platser: en från samma tid och en från samma världsdel, så att ledtrådarna behövs. */
+export function trackerSet(config, stops, visited, here, rnd = Math.random) {
+  const others = shuffle(stops.filter(e => e.id !== here.id && e.image), rnd);
+  const target = others.find(e => !visited.includes(e)) ?? others[0];
+  // Aldrig samma både tidsålder och världsdel som målet: de två första ledtrådarna räcker alltid för att veta
+  const rest = others.filter(e => e !== target && (ageOf(config, e) !== ageOf(config, target) || regionOf(e) !== regionOf(target)));
+  const picked = [target];
+  const add = fits => {
+    const e = rest.find(x => !picked.includes(x) && fits(x));
+    if (e) picked.push(e);
+  };
+  add(e => ageOf(config, e) === ageOf(config, target) && regionOf(e) !== regionOf(target));
+  add(e => regionOf(e) === regionOf(target) && ageOf(config, e) !== ageOf(config, target));
+  while (picked.length < 3) add(() => true);
+  return { target, options: shuffle(picked, rnd) };
+}
+
+/** Lönen efter antalet visade ledtrådar: 3, 2 eller 1. */
+export const trackerPoints = clues => Math.max(1, 4 - clues);
+
+/** Var och när: kartan ger 0–2 och året 0–2. Tillsammans 3 (nästan allt rätt), 2, 1 eller 0 mynt. */
+export function whereWhenResult(target, guess, year, now) {
+  const km = haversineKm(target.location.coordinates, guess);
+  const where = km <= 800 ? 2 : km <= 2500 ? 1 : 0;
+  const when = guessPoints(target, year, now);
+  const total = where + (when >= 2 ? 2 : when);
+  return { km, miss: guessMiss(target, year), points: total >= 3 ? 3 : total };
+}
+
+/** Säkert fel att byta mot: en annan världsdel och mer än 500 år emellan. */
+export const certainlyOther = (a, b) => regionOf(a) !== regionOf(b) && gapBetween(a, b) > 500;
+
+/**
+ * Tidskontrollens pass: en besökt händelse där ett fält (title, year eller place) har bytts mot värdet ur en händelse
+ * som säkert är en annan. shown säger vilken händelse varje fält kommer ifrån.
+ */
+export function controlSet(stops, visited, here, rnd = Math.random) {
+  for (const target of shuffle([...new Set([here, ...visited])], rnd)) {
+    const other = shuffle(stops, rnd).find(e => certainlyOther(target, e));
+    if (!other) continue;
+    const field = ['title', 'year', 'place'][Math.floor(rnd() * 3)];
+    return { target, other, field, shown: { title: target, year: target, place: target, [field]: other } };
+  }
+  return null;
+}
+
+/** Extrajobbets uppgifter: vad hände först, vilken världsdel och vilken tidsålder, om vartannat. */
+export function quickTasks(config, stops, count = 5, rnd = Math.random) {
+  const pool = shuffle(stops, rnd);
+  const oneAge = e => ageOf(config, e) === ageOf(config, { start: e.end ?? e.start });
+  const kinds = shuffle(['first', 'region', 'age'], rnd);
+  return [...Array(count).keys()].map(i => {
+    const type = kinds[i % kinds.length];
+    if (type === 'first') {
+      const a = pool.shift();
+      const b = pool.splice(pool.findIndex(x => gapBetween(a, x) > 0 && Math.abs(a.start - x.start) >= 500), 1)[0];
+      return { type, options: [a, b], answer: a.start < b.start ? a : b, events: [a, b] };
+    }
+    const event = pool.splice(type === 'age' ? pool.findIndex(oneAge) : 0, 1)[0];
+    if (type === 'age') return { type, event, options: config.ages.map(a => a.id), answer: ageOf(config, event), events: [event] };
+    const answer = regionOf(event);
+    const wrong = shuffle(['Europa', 'Asien', 'Afrika', 'Amerika', 'Oceanien'].filter(r => r !== answer), rnd).slice(0, 2);
+    return { type, event, options: shuffle([answer, ...wrong], rnd), answer, events: [event] };
+  });
+}
+
+/** Extrajobbets lön: ett mynt per rätt, och alltid minst så att den billigaste biljetten går att köpa. */
+export const extraPay = (right, coins, tickets) => Math.max(1, right, tickets.length ? Math.min(...tickets.map(d => d.cost)) - coins : 0);

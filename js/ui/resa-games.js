@@ -1,13 +1,46 @@
 // Tidsresenären (#472): småspelen. Vilket jobb det blir lottas vid landningen. Allt räknas ur händelsernas år, platser
 // och bilder; här skrivs inga fakta. Varje spel ger { kind, el, postcard } och anropar done({ points, facit, events }) en gång.
-import { t, formatEventTime } from '../model.js';
+import { t, formatEventTime, formatYear } from '../model.js';
 import { LANG } from '../i18n.js';
 import { ui } from '../i18n.js';
-import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, vaultCaught, guardAt, isLit, VAULT, duelSet, digSet } from '../resa-rules.js';
+import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, vaultCaught, guardAt, isLit, VAULT, duelSet, digSet, yearFromSlider, sliderFromYear, ageOf, regionOf, trackerSet, trackerPoints, summaryClue, whereWhenResult, controlSet, quickTasks } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
 
 const line = e => `${t(e.title)}: ${formatEventTime(e)}`;
 const SVG = 'http://www.w3.org/2000/svg';
+const NOW = new Date().getFullYear();
+const AGE_KEY = { early: 'resa.ageEarly', middle: 'resa.ageMiddle', late: 'resa.ageLate' };
+const svg = (tag, attrs) => {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+/** Årsreglaget med stegknappar. Delas av gissningen vid landningen och Var och när. */
+export function yearPicker() {
+  const slider = node('input', 'resa-slider');
+  slider.type = 'range';
+  slider.min = 0;
+  slider.max = 1000;
+  slider.value = sliderFromYear(1000, NOW);
+  slider.setAttribute('aria-label', ui('resa.guessLabel'));
+  const value = node('p', 'resa-year');
+  let year = 1000;
+  const draw = () => {
+    value.textContent = formatYear(year);
+    slider.setAttribute('aria-valuetext', formatYear(year));
+  };
+  slider.addEventListener('input', () => { year = yearFromSlider(+slider.value, NOW); draw(); });
+  const steps = node('div', 'resa-steps');
+  for (const step of [-100, -10, 10, 100]) {
+    const b = node('button', null, `${step > 0 ? '+' : '−'}${Math.abs(step)}`);
+    b.type = 'button';
+    b.addEventListener('click', () => { year = Math.min(NOW, year + step); slider.value = sliderFromYear(year, NOW); draw(); });
+    steps.append(b);
+  }
+  draw();
+  return { parts: [value, slider, steps], slider, get year() { return year; } };
+}
 
 /** När är du? och Vad hände samtidigt? */
 function choice({ here, stops, config, button, done }, kind) {
@@ -52,57 +85,17 @@ function order(ctx) {
 function courier({ here, stops, data, done }) {
   const others = stops.filter(e => e.id !== here.id);
   const target = others[Math.floor(Math.random() * others.length)];
-  const { width: W, height: H, path } = data.land;
   const el = node('div');
   el.append(node('p', 'intro-text', ui('resa.courierTask', { place: t(target.place) })));
-  const map = document.createElementNS(SVG, 'svg');
-  map.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  map.setAttribute('class', 'resa-map');
-  map.setAttribute('tabindex', '0');
-  map.setAttribute('role', 'button');
-  map.setAttribute('aria-label', ui('resa.courierKeys'));
-  const land = document.createElementNS(SVG, 'path');
-  land.setAttribute('d', path);
-  const dot = (cls, x, y) => {
-    const c = document.createElementNS(SVG, 'circle');
-    c.setAttribute('class', cls);
-    c.setAttribute('cx', x);
-    c.setAttribute('cy', y);
-    c.setAttribute('r', 55);
-    c.setAttribute('vector-effect', 'non-scaling-stroke');
-    map.append(c);
-    return c;
-  };
-  map.append(land);
-  const aim = dot('resa-aim', W / 2, H / 2);
   const result = node('div');
-  const ZOOM = 4;
-  let over = false, view = null; // view: det inzoomade fönstret
-  const zoomOut = node('button', 'link-btn', ui('resa.zoomOut'));
-  zoomOut.type = 'button';
-  zoomOut.hidden = true;
-  const look = (next) => {
-    view = next;
-    map.setAttribute('viewBox', view ? `${view.x} ${view.y} ${W / ZOOM} ${H / ZOOM}` : `0 0 ${W} ${H}`);
-    aim.setAttribute('r', view ? 55 / ZOOM : 55);
-    zoomOut.hidden = !view;
-  };
-  const zoomIn = (x, y) => {
-    aim.setAttribute('cx', x);
-    aim.setAttribute('cy', y);
-    look({ x: Math.max(0, Math.min(W - W / ZOOM, x - W / ZOOM / 2)), y: Math.max(0, Math.min(H - H / ZOOM, y - H / ZOOM / 2)) });
-  };
-  zoomOut.addEventListener('click', () => { look(null); map.focus({ preventScroll: true }); });
-  const deliver = (x, y) => {
+  let over = false;
+  const world = worldMap(data, (x, y) => {
     if (over) return;
-    if (!view) return zoomIn(x, y);
     over = true;
-    look(null);
-    aim.setAttribute('cx', x);
-    aim.setAttribute('cy', y);
-    const [lon, lat] = target.location.coordinates;
-    dot('resa-target', (lon + 180) / 360 * W, (90 - lat) / 180 * H);
-    const { km, points } = courierResult(target, [x / W * 360 - 180, 90 - y / H * 180]);
+    world.look(null);
+    world.setAim(x, y);
+    world.target(target);
+    const { km, points } = courierResult(target, world.lonLat(x, y));
     const next = node('button', 'intro-choice resa-choice', ui('resa.continue'));
     next.type = 'button';
     next.addEventListener('click', () => done({
@@ -110,11 +103,43 @@ function courier({ here, stops, data, done }) {
     }));
     result.replaceChildren(next);
     next.focus({ preventScroll: true });
+  });
+  el.append(world.map, world.zoomOut, result);
+  return { kind: 'courier', el, postcard: false }; // kartan ska synas utan att rulla
+}
+
+/** Kartan som kan zoomas: första trycket zoomar in, nästa sätter punkten. Med tangentbord: pilar och Enter. */
+function worldMap(data, onPlace) {
+  const { width: W, height: H, path } = data.land;
+  const map = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'resa-map', tabindex: '0', role: 'button', 'aria-label': ui('resa.courierKeys') });
+  const dot = (cls, x, y) => map.appendChild(svg('circle', { class: cls, cx: x, cy: y, r: 55, 'vector-effect': 'non-scaling-stroke' }));
+  map.append(svg('path', { d: path }));
+  const aim = dot('resa-aim', W / 2, H / 2);
+  const ZOOM = 4;
+  let view = null; // view: det inzoomade fönstret
+  const zoomOut = node('button', 'link-btn', ui('resa.zoomOut'));
+  zoomOut.type = 'button';
+  zoomOut.hidden = true;
+  const setAim = (x, y) => {
+    aim.setAttribute('cx', x);
+    aim.setAttribute('cy', y);
   };
+  const look = next => {
+    view = next;
+    map.setAttribute('viewBox', view ? `${view.x} ${view.y} ${W / ZOOM} ${H / ZOOM}` : `0 0 ${W} ${H}`);
+    for (const c of map.querySelectorAll('circle')) c.setAttribute('r', view ? 55 / ZOOM : 55);
+    zoomOut.hidden = !view;
+  };
+  const zoomIn = (x, y) => {
+    setAim(x, y);
+    look({ x: Math.max(0, Math.min(W - W / ZOOM, x - W / ZOOM / 2)), y: Math.max(0, Math.min(H - H / ZOOM, y - H / ZOOM / 2)) });
+  };
+  zoomOut.addEventListener('click', () => { look(null); map.focus({ preventScroll: true }); });
+  const press = (x, y) => (view ? onPlace(x, y) : zoomIn(x, y));
   map.addEventListener('click', e => {
     const box = map.getBoundingClientRect();
     const fx = (e.clientX - box.left) / box.width, fy = (e.clientY - box.top) / box.height;
-    deliver(view ? view.x + fx * W / ZOOM : fx * W, view ? view.y + fy * H / ZOOM : fy * H);
+    press(view ? view.x + fx * W / ZOOM : fx * W, view ? view.y + fy * H / ZOOM : fy * H);
   });
   map.addEventListener('keydown', e => {
     const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -123,14 +148,21 @@ function courier({ here, stops, data, done }) {
       e.preventDefault();
       const scale = view ? ZOOM : 1;
       const nx = Math.max(0, Math.min(W, x + step[0] * W / 72 / scale)), ny = Math.max(0, Math.min(H, y + step[1] * H / 36 / scale));
-      if (view) zoomIn(nx, ny); else { aim.setAttribute('cx', nx); aim.setAttribute('cy', ny); }
+      if (view) zoomIn(nx, ny); else setAim(nx, ny);
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      deliver(x, y);
+      press(x, y);
     }
   });
-  el.append(map, zoomOut, result);
-  return { kind: 'courier', el, postcard: false }; // kartan ska synas utan att rulla
+  const point = e => {
+    const [lon, lat] = e.location.coordinates;
+    return [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
+  };
+  return {
+    map, zoomOut, look, setAim, W, H, point,
+    lonLat: (x, y) => [x / W * 360 - 180, 90 - y / H * 180],
+    target: e => { const [x, y] = point(e); dot('resa-target', x, y); },
+  };
 }
 
 /** Vykortet har gått sönder: byt plats på bitarna två och två tills bilden är hel. */
@@ -474,7 +506,240 @@ function dig(ctx) {
   return { kind: 'dig', el, postcard: false };
 }
 
+/** En rad instruktion med en liten teckning som visar vad man gör. */
+function task(key, cue, vars) {
+  const p = node('p', 'intro-text resa-task');
+  const sign = node('span', `resa-cue is-${cue}`);
+  sign.setAttribute('aria-hidden', 'true');
+  p.append(sign, node('span', null, ui(key, vars)));
+  return p;
+}
+
+/** Upphovet till bilderna finns kvar men hopfällt. */
+function aboutImages(ctx, events) {
+  const box = node('details', 'resa-about-image');
+  box.append(node('summary', null, ui('detail.imageAbout')), ...events.map(ctx.credit));
+  return box;
+}
+
+function nextButton(label, onClick) {
+  const b = node('button', 'intro-choice resa-choice is-primary', label);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+const picture = e => {
+  const img = node('img');
+  img.src = e.image.file;
+  img.alt = ui('resa.photoAlt', { place: t(e.place) });
+  return img;
+};
+
+/** Spåra tidstjuven: tre ledtrådar en i taget och tre platser att välja mellan. Färre ledtrådar, mer lön. */
+function tracker(ctx) {
+  const { target, options } = trackerSet(ctx.config, ctx.stops, ctx.visited, ctx.here);
+  const summary = summaryClue(t(target.summary), t(target.title), t(target.place));
+  const clues = [ui('resa.trackClueAge', { x: ui(AGE_KEY[ageOf(ctx.config, target)]) }),
+    ui('resa.trackClueRegion', { x: ui(`region.${regionOf(target)}`) }),
+    summary ? ui('resa.trackClueText', { x: summary }) : null].filter(Boolean);
+  const el = node('div');
+  const trail = node('ol', 'resa-clues');
+  trail.setAttribute('aria-live', 'polite');
+  const worth = node('p', 'resa-worth');
+  worth.setAttribute('role', 'status');
+  let shown = 0;
+  const more = node('button', 'intro-choice resa-choice resa-more', ui('resa.trackMore'));
+  more.type = 'button';
+  const reveal = () => {
+    trail.append(node('li', null, clues[shown++]));
+    worth.textContent = ui('resa.trackWorth', { n: trackerPoints(shown) });
+    more.hidden = shown === clues.length;
+  };
+  more.addEventListener('click', reveal);
+  const cards = node('div', 'resa-cards');
+  for (const e of options) {
+    const b = node('button', 'resa-card');
+    b.type = 'button';
+    b.append(picture(e), node('span', null, t(e.place).split(';')[0].replace(/\s*\([^)]*\)/g, ''))); // kort namn på kortet
+    b.addEventListener('click', () => {
+      const right = e === target;
+      ctx.done({
+        points: right ? trackerPoints(shown) : 0, correct: right,
+        facit: [ui('resa.trackFacit', { place: t(target.place) }), line(target)], events: [ctx.here, target],
+      });
+    });
+    cards.append(b);
+  }
+  reveal();
+  el.append(task('resa.trackTask', 'steps'), trail, worth, more, cards, aboutImages(ctx, options));
+  return { kind: 'tracker', el, postcard: false };
+}
+
+/** Var och när: se bilden, sätt nålen på kartan och ställ året. Linjen visar hur nära man var. */
+function wherewhen(ctx) {
+  const { target } = digSet(ctx.stops, ctx.visited, ctx.here);
+  const el = node('div');
+  const card = node('figure', 'resa-clue-picture');
+  card.append(picture(target), node('figcaption', null, t(target.title)));
+  const status = node('p', 'resa-worth', ui('resa.whereTap'));
+  status.setAttribute('role', 'status');
+  const picker = yearPicker();
+  const result = node('div', 'resa-reveal');
+  let pin = null, over = false;
+  const world = worldMap(ctx.data, (x, y) => {
+    if (over) return;
+    pin = [x, y];
+    world.setAim(x, y);
+    world.map.classList.add('is-pinned');
+    status.textContent = ui('resa.wherePinned');
+    confirm.disabled = false;
+  });
+  const confirm = nextButton(ui('resa.whereConfirm'), () => {
+    over = true;
+    const { km, miss, points } = whereWhenResult(target, world.lonLat(...pin), picker.year, NOW);
+    world.look(null);
+    world.setAim(...pin);
+    world.target(target);
+    // Linjen ritas den kortaste vägen, också över datumlinjen
+    const [x, y] = world.point(target);
+    const wrap = Math.abs(x - pin[0]) > world.W / 2 ? Math.sign(pin[0] - x) * world.W : 0;
+    for (const shift of wrap ? [0, -wrap] : [0]) {
+      world.map.append(svg('line', { class: 'resa-line', pathLength: 1, x1: pin[0] + shift, y1: pin[1], x2: x + wrap + shift, y2: y }));
+    }
+    const rounded = Math.round(km / 100) * 100;
+    result.append(node('p', 'resa-verdict is-right', km < 100 ? ui('resa.spotOn') : ui('resa.whereKm', { km: rounded })),
+      yearBar(picker.year, target), node('p', 'resa-count', miss ? ui('resa.off', { n: miss }) : ui('resa.spotOn')),
+      nextButton(ui('resa.continue'), () => ctx.done({
+        points, correct: points === 3,
+        facit: [line(target), ui('resa.whereFacit', { place: t(target.place), km: rounded })], events: [ctx.here, target],
+      })));
+    for (const part of [status, confirm, ...picker.parts]) part.remove();
+    result.lastChild.focus({ preventScroll: true });
+    world.map.scrollIntoView({ block: 'center' });
+  });
+  confirm.disabled = true;
+  el.append(task('resa.whereTask', 'pin'), card, aboutImages(ctx, [target]), world.map, world.zoomOut, status, ...picker.parts, confirm, result);
+  return { kind: 'wherewhen', el, postcard: false };
+}
+
+/** En tidslinje med gissningen och svaret, med en linje emellan. */
+function yearBar(guess, target) {
+  const at = year => `${sliderFromYear(year, NOW) / 10}%`;
+  const truth = Math.max(target.start, Math.min(target.end ?? target.start, guess));
+  const bar = node('div', 'resa-yearbar');
+  const [from, to] = [sliderFromYear(guess, NOW), sliderFromYear(truth, NOW)].sort((a, b) => a - b);
+  const gap = node('span', 'resa-gap');
+  gap.style.left = `${from / 10}%`;
+  gap.style.width = `${(to - from) / 10}%`;
+  bar.append(gap);
+  for (const [cls, year] of [['is-guess', guess], ['is-truth', truth]]) {
+    const mark = node('span', `resa-mark ${cls}`);
+    mark.style.left = at(year);
+    bar.append(mark);
+  }
+  const box = node('div');
+  const legend = node('p', 'resa-legend');
+  legend.append(node('span', 'is-guess', ui('resa.yourGuess', { x: formatYear(guess) })),
+    node('span', 'is-truth', ui('resa.rightAnswer', { x: formatEventTime(target) })));
+  box.append(bar, legend);
+  return box;
+}
+
+const FIELDS = {
+  title: ['resa.fieldTitle', e => t(e.title), 'resa.correctTitle'],
+  year: ['resa.fieldYear', formatEventTime, 'resa.correctYear'],
+  place: ['resa.fieldPlace', e => t(e.place), 'resa.correctPlace'],
+};
+
+/** Tidskontrollen: ett pass där ett fält är utbytt. Tryck på felet och stämpeln smäller ned. */
+function control(ctx) {
+  const set = controlSet(ctx.stops, ctx.visited, ctx.here);
+  const el = node('div');
+  const pass = node('div', 'resa-control');
+  pass.append(node('p', 'resa-control-head', ui('resa.controlPassport')));
+  const after = node('div', 'resa-reveal');
+  let over = false;
+  const rows = Object.fromEntries(Object.entries(FIELDS).map(([id, [label, value]]) => {
+    const row = node('button', 'resa-field');
+    row.type = 'button';
+    row.append(node('span', 'resa-field-name', ui(label)), node('span', 'resa-field-value', value(set.shown[id])));
+    row.addEventListener('click', () => {
+      if (over) return;
+      over = true;
+      const right = id === set.field;
+      row.append(node('span', right ? 'resa-slam is-wrong' : 'resa-slam is-ok', ui(right ? 'resa.stampWrong' : 'resa.stampOk')));
+      if (!right) rows[set.field].append(node('span', 'resa-slam is-wrong', ui('resa.stampWrong')));
+      pass.classList.add('is-stamped');
+      for (const [key, other] of Object.entries(rows)) {
+        other.disabled = true;
+        other.classList.toggle('is-false', key === set.field);
+      }
+      const correct = node('p', 'resa-correct');
+      correct.append(node('strong', null, `${ui('resa.controlCorrect')} `), node('span', null, ui(FIELDS[set.field][2], { x: FIELDS[set.field][1](set.target) })));
+      after.append(node('p', right ? 'resa-verdict is-right' : 'resa-verdict', right ? ui('resa.controlRight') : ui('resa.controlMiss', { field: ui(FIELDS[set.field][0]) })),
+        correct, nextButton(ui('resa.continue'), () => ctx.done({
+          points: right ? 3 : 0,
+          facit: [`${line(set.target)} (${t(set.target.place)})`], events: [set.target, set.other],
+        })));
+      after.lastChild.focus({ preventScroll: true });
+      after.scrollIntoView({ block: 'nearest' });
+    });
+    pass.append(row);
+    return [id, row];
+  }));
+  el.append(task('resa.controlTask', 'glass'), pass, after);
+  return { kind: 'control', el, postcard: false };
+}
+
+/** Extrajobbet: fem snabba tryck i rad. done får antalet rätt som points. */
+function extra(ctx) {
+  const tasks = quickTasks(ctx.config, ctx.stops);
+  const el = node('div');
+  const bar = node('div', 'resa-progress');
+  bar.setAttribute('role', 'progressbar');
+  bar.setAttribute('aria-valuemin', '0');
+  bar.setAttribute('aria-valuemax', String(tasks.length));
+  bar.append(...tasks.map(() => node('span')));
+  const count = node('p', 'resa-count');
+  const box = node('div');
+  box.setAttribute('aria-live', 'polite');
+  let round = 0, right = 0, timer = null;
+  const draw = () => {
+    const q = tasks[round];
+    count.textContent = ui('resa.extraProgress', { n: round + 1, goal: tasks.length });
+    bar.setAttribute('aria-valuenow', String(round));
+    const question = q.type === 'first' ? ui('resa.extraFirst') : q.type === 'region' ? ui('resa.extraRegion', { place: t(q.event.place) }) : ui('resa.extraAge', { title: t(q.event.title) });
+    const label = o => (q.type === 'first' ? t(o.title) : q.type === 'region' ? ui(`region.${o}`) : ui(AGE_KEY[o]));
+    const options = node('div', 'intro-choices resa-quick');
+    const buttons = q.options.map(o => {
+      const b = ctx.button(label(o), null, () => {
+        const ok = o === q.answer;
+        if (ok) right++;
+        for (const [i, other] of buttons.entries()) {
+          other.disabled = true;
+          if (q.options[i] === q.answer) other.classList.add('is-right');
+        }
+        if (!ok) b.classList.add('is-wrong');
+        bar.children[round].className = ok ? 'is-right' : 'is-wrong';
+        ctx.fx?.(ok ? 'correct' : 'wrong');
+        timer = setTimeout(() => {
+          if (++round < tasks.length) { draw(); box.querySelector('button').focus({ preventScroll: true }); return; }
+          ctx.done({ points: right, facit: tasks.flatMap(x => x.events.map(line)), events: tasks.flatMap(x => x.events) });
+        }, ok ? 800 : 1600);
+      });
+      return b;
+    });
+    options.append(...buttons);
+    box.replaceChildren(node('p', 'resa-question', question), options);
+  };
+  draw();
+  el.append(task('resa.extraTask', 'tap'), bar, count, box);
+  return { kind: 'extra', el, postcard: false, stop: () => clearTimeout(timer) };
+}
+
 const GAMES = {
+  tracker, wherewhen, control, extra,
   oldest, dig, vault, ear, quote, rumor,
   when: ctx => choice(ctx, 'when'),
   meanwhile: ctx => choice(ctx, 'meanwhile'),
