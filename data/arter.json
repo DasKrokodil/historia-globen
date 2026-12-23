@@ -223,12 +223,42 @@
           "fr": "Les vestiges de Liang Bua ne permettent pas de dater l’extinction de l’espèce."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/events/homo-floresiensis.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Fyndplatsen: grottan Liang Bua på Flores i Indonesien. Foto från 2007.",
+          "en": "The find site: Liang Bua Cave on Flores, Indonesia. Photo from 2007.",
+          "de": "Der Fundort: die Höhle Liang Bua auf Flores in Indonesien. Foto von 2007.",
+          "es": "El lugar del hallazgo: la cueva de Liang Bua, en Flores (Indonesia). Foto de 2007.",
+          "fr": "Le lieu de la découverte : la grotte de Liang Bua, sur Flores, en Indonésie. Photo de 2007."
+        },
+        "credit": "Rosino / Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-bild-homo-floresiensis"
+      },
+      "interpretation": {
+        "file": "images/arter/homo-floresiensis-tolkning.webp",
+        "width": 640,
+        "height": 640,
+        "caption": {
+          "sv": "Bygger på en datortomografi av skallen LB1 från Liang Bua. Saknade delar av skallen är kompletterade. Mjukdelarna är beräknade utifrån nutida människa och schimpans; näsa, läppar, öron, ögon och uttryck är tolkning. Hudfärg och hår är okända och visas inte.",
+          "en": "Based on a CT scan of the LB1 skull from Liang Bua. Missing parts of the skull have been filled in. The soft tissue was calculated from modern humans and chimpanzees; nose, lips, ears, eyes and expression are interpretation. Skin colour and hair are unknown and not shown.",
+          "de": "Beruht auf einer Computertomografie des Schädels LB1 aus Liang Bua. Fehlende Teile des Schädels sind ergänzt. Die Weichteile wurden anhand heutiger Menschen und Schimpansen berechnet; Nase, Lippen, Ohren, Augen und Ausdruck sind Deutung. Hautfarbe und Haare sind unbekannt und werden nicht gezeigt.",
+          "es": "Se basa en una tomografía computarizada del cráneo LB1 de Liang Bua. Las partes que faltan del cráneo se han completado. Los tejidos blandos se calcularon a partir de humanos actuales y chimpancés; la nariz, los labios, las orejas, los ojos y la expresión son interpretación. El color de la piel y el pelo se desconocen y no se muestran.",
+          "fr": "D’après une tomodensitométrie du crâne LB1 de Liang Bua. Les parties manquantes du crâne ont été complétées. Les tissus mous ont été calculés à partir de l’être humain actuel et du chimpanzé ; le nez, les lèvres, les oreilles, les yeux et l’expression sont une interprétation. La couleur de la peau et les cheveux sont inconnus et ne sont pas montrés."
+        },
+        "credit": "Cicero Moraes / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-lb1-moraes-gra"
+      },
       "sources": [
         "kaifu-2024-mata-menge",
         "curnoe-2025-gua-dagang",
         "jungers-2016-body-size",
-        "baab-2016-lb1"
+        "baab-2016-lb1",
+        "moraes-2023-floresiensis"
       ],
       "review": "source-checked",
       "size": {
@@ -456,7 +486,21 @@
           "fr": "La boîte crânienne n’a pas la forme arrondie typique des humains actuels. Les traits sont apparus à des moments différents."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/sapiens-fossil.webp",
+        "width": 752,
+        "height": 800,
+        "caption": {
+          "sv": "Avgjutning av skallen Irhoud 1 från Jebel Irhoud, utställd på Smithsonians naturhistoriska museum i Washington. Tänderna och underkäken saknas.",
+          "en": "Cast of the Irhoud 1 skull from Jebel Irhoud, on display at the Smithsonian’s National Museum of Natural History in Washington. The teeth and lower jaw are missing.",
+          "de": "Abguss des Schädels Irhoud 1 aus Jebel Irhoud, ausgestellt im Nationalen Naturkundemuseum der Smithsonian Institution in Washington. Zähne und Unterkiefer fehlen.",
+          "es": "Réplica del cráneo Irhoud 1 de Jebel Irhoud, expuesta en el Museo Nacional de Historia Natural del Smithsonian, en Washington. Faltan los dientes y la mandíbula.",
+          "fr": "Moulage du crâne Irhoud 1 de Jebel Irhoud, exposé au Musée national d’histoire naturelle de la Smithsonian Institution, à Washington. Les dents et la mandibule manquent."
+        },
+        "credit": "Jonathan Chen / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-irhoud-1-nmnh"
+      },
       "sources": [
         "harvati-2022-homo-mlp"
       ],
