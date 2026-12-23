@@ -368,7 +368,7 @@ export class Globe {
   _buildArcs() {
     for (const ch of [...this.arcGroup.children]) { ch.geometry.dispose(); ch.material.dispose(); this.arcGroup.remove(ch); }
     const px = this._arcPx = this._pxWorld();
-    for (const [a, b] of this._arcPairs ?? []) {
+    for (const [a, b, dashed] of this._arcPairs ?? []) {
       const va = latLonToVec3(a[0], a[1]).normalize(), vb = latLonToVec3(b[0], b[1]).normalize();
       const ang = va.angleTo(vb);
       const pts = [];
@@ -378,15 +378,18 @@ export class Globe {
         v.multiplyScalar(R * (1.006 + Math.sin(Math.PI * t) * Math.min(0.16, ang * 0.1)));
         pts.push(v);
       }
-      const curve = new THREE.CatmullRomCurve3(pts);
+      // Heldraget: hela bågen. Streckat: korta bitar av samma båge med luckor emellan.
+      const curves = (dashed ? Array.from({ length: 12 }, (_, k) => pts.slice(k * 8, k * 8 + 6)) : [pts]).map(p => new THREE.CatmullRomCurve3(p));
       // [bredd i px, färg, täckning, ritordning]: kanten först, den ljusa linjen ovanpå
       for (const [width, color, opacity, order] of [[4, 0x0b1219, 0.55, 1], [1.6, 0xecdfc2, 0.9, 2]]) {
-        const mesh = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 96, width * px / 2, 6, false),
-          new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }),
-        );
-        mesh.renderOrder = order;
-        this.arcGroup.add(mesh);
+        for (const curve of curves) {
+          const mesh = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, dashed ? 8 : 96, width * px / 2, 6, false),
+            new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }),
+          );
+          mesh.renderOrder = order;
+          this.arcGroup.add(mesh);
+        }
       }
     }
     this.invalidate();

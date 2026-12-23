@@ -3143,6 +3143,13 @@ async function run(browser, vp) {
           handelser: getComputedStyle(document.getElementById('ff-events')).display, y: Number(location.hash.match(/y=(-?\d+)/)?.[1]) }));
         if (!kort.klass.includes('ff-overraska') || kort.bild < 100 || kort.handelser !== 'none' || !kort.text) throw new Error(`fel kortvy: ${JSON.stringify(kort)}`);
         sett.push(kort.id);
+        // Alla kortets händelser är bundna till den första: heldraget eller streckat, och förklaringen finns när något är streckat
+        const streck = await tp.evaluate(async () => {
+          const ff = document.getElementById('funfact'), alla = await (await fetch('data/funfacts.json')).json();
+          const f = (alla.funfacts ?? alla).find(x => x.id === ff.dataset.funfactId);
+          return { antal: Number(ff.dataset.arcs) + Number(ff.dataset.dashed), vantat: f.events.length - 1, streckade: Number(ff.dataset.dashed), dold: document.getElementById('prova-streck').hidden };
+        });
+        if (streck.antal !== streck.vantat || streck.dold !== !streck.streckade) throw new Error(`fel streck: ${JSON.stringify(streck)}`);
       }
       if (new Set(sett).size !== 3) throw new Error(`samma kort igen: ${sett}`);
       if (await tp.locator('#layer-menu input[data-layer="events"]').isChecked()) throw new Error('Händelser slogs på');

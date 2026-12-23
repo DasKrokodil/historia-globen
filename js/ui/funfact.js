@@ -90,6 +90,7 @@ export class FunFacts {
     this.pre = this.root.querySelector('.ff-pre');
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
+    this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
@@ -523,19 +524,24 @@ export class FunFacts {
    */
   _syncArcs(force = false) {
     const f = this.active[this.index];
-    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed');
+    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed' && !this.linkAll(f));
     const [a, ...rest] = hidden ? [] : f.events.map(id => this.byId[id]);
     const lit = rest.filter(b => arcLit(a, b, this.year));
-    const key = lit.map(b => b.id).join('|') + (hidden ? '!' : '');
+    // Provläget Överraska mig binder ihop alla kortets händelser: de som inte pågår samtidigt får ett streckat streck
+    const dashed = rest.length && this.linkAll(f) ? rest.filter(b => !lit.includes(b)) : [];
+    const key = lit.map(b => b.id).join('|') + '/' + dashed.map(b => b.id).join('|') + (hidden ? '!' : '');
     if (!force && key === this._arcKey) return;
     this._arcKey = key;
     this.root.dataset.arcs = String(lit.length); // hur många bågar som lyser nu (för proven och för stilen)
-    this.onArcs(lit.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+    this.root.dataset.dashed = String(dashed.length);
+    const par = b => [[a._lat, a._lon], [b._lat, b._lon]];
+    this.onArcs([...lit.map(par), ...dashed.map(b => [...par(b), true])]);
   }
 
   _syncYear() {
     this._moveRuler();
     this._syncArcs();
+    this.onSynced();
   }
 
   /**

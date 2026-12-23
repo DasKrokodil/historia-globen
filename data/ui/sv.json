@@ -1813,5 +1813,6 @@
   "prova.off": "Stäng av",
   "prova.overraska.button": "Överraska mig",
   "prova.overraska.more": "Visa mer",
-  "prova.overraska.share": "Dela"
+  "prova.overraska.share": "Dela",
+  "prova.overraska.dashed": "Streckat streck på kartan: händelserna pågick inte samtidigt."
 }

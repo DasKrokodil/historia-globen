@@ -1933,5 +1933,6 @@
   "prova.off": "Désactiver",
   "prova.overraska.button": "Surprenez-moi",
   "prova.overraska.more": "Voir plus",
-  "prova.overraska.share": "Partager"
+  "prova.overraska.share": "Partager",
+  "prova.overraska.dashed": "Ligne en pointillés sur la carte : les événements n’ont pas eu lieu en même temps."
 }

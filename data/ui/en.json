@@ -1933,5 +1933,6 @@
   "prova.off": "Turn off",
   "prova.overraska.button": "Surprise me",
   "prova.overraska.more": "Show more",
-  "prova.overraska.share": "Share"
+  "prova.overraska.share": "Share",
+  "prova.overraska.dashed": "Dashed line on the map: the events did not happen at the same time."
 }
