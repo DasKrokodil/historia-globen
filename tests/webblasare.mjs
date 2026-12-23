@@ -3802,16 +3802,33 @@ async function run(browser, vp) {
     await visible('#tour-menu');
     await startFromMenu(page, 'tre-platser-1325');
     await visible('#tour-card');
-    const card = await page.evaluate(() => { const c = document.getElementById('tour-card'); return { role: c.getAttribute('role'), name: document.getElementById(c.getAttribute('aria-labelledby'))?.textContent.trim() }; });
-    if (card.role !== 'region' || !card.name) throw new Error(`turkortet saknar roll eller namn: ${JSON.stringify(card)}`);
-    await page.focus('#tour-next');
-    await page.keyboard.press('Escape');
-    await page.waitForSelector('#tour-esc-hint:not([hidden])', { timeout: T.step });
-    if (!(await page.isVisible('#tour-card'))) throw new Error('första Esc avslutade turen');
-    if (!(await page.textContent('#tour-esc-hint')).trim()) throw new Error('frågan om att avsluta är tom');
-    await page.keyboard.press('Escape');
-    await hidden('#tour-card');
-    return 'första Esc frågar (status), andra avslutar; kortet har role=region och namn';
+    try {
+      const card = await page.evaluate(() => { const c = document.getElementById('tour-card'); return { role: c.getAttribute('role'), name: document.getElementById(c.getAttribute('aria-labelledby'))?.textContent.trim() }; });
+      if (card.role !== 'region' || !card.name) throw new Error(`turkortet saknar roll eller namn: ${JSON.stringify(card)}`);
+      // I bred skärm öppnar steget händelsekortet. Det är då den översta ytan: Esc stänger det först, utan att fråga om turen (#4336, fynd A3
+      // före v6.9.0). I smal skärm öppnas inget kort, och det första trycket går direkt till frågan.
+      const wide = await page.evaluate(() => innerWidth > 1100 && innerHeight > 480);
+      if (wide) await visible('#detail');
+      await page.focus('#tour-next');
+      if (await page.isVisible('#detail')) {
+        await page.keyboard.press('Escape');
+        await hidden('#detail');
+        if (!(await page.isVisible('#tour-card'))) throw new Error('Esc med händelsekortet öppet avslutade turen');
+        if (await page.isVisible('#tour-esc-hint')) throw new Error('Esc med händelsekortet öppet frågade om turen i samma tryck');
+        const focus = await page.evaluate(() => document.activeElement?.id);
+        if (focus !== 'tour-read') throw new Error(`fokus gick till ${focus} i stället för Läs om händelsen när kortet stängdes`);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#tour-esc-hint:not([hidden])', { timeout: T.step });
+      if (!(await page.isVisible('#tour-card'))) throw new Error('första Esc avslutade turen');
+      if (!(await page.textContent('#tour-esc-hint')).trim()) throw new Error('frågan om att avsluta är tom');
+      await page.keyboard.press('Escape');
+      await hidden('#tour-card');
+    } finally {
+      // Ett fel får inte lämna turen igång: då mäter nästa kontroll turens lager som "före turen" (#47)
+      if (await page.isVisible('#tour-card')) await page.click('#tour-end');
+    }
+    return 'händelsekortet stängs först, sedan frågar Esc (status) och nästa Esc avslutar; kortet har role=region och namn';
   });
 
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {
