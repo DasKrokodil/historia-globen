@@ -27995,6 +27995,8 @@ async function run(browser, vp) {
         await tp.waitForSelector('#detail:not([hidden]):not(.detail-place)', { timeout: T.step });
         await tp.waitForTimeout(400);
       };
+      // Den första turen i menyn, via radens Starta turen: menyn har andra knappar före turerna (Vad är det här?, #4360)
+      const startaForstaTuren = async () => startFromMenu(tp, await tp.getAttribute('#tour-menu details.tour-row', 'data-tour'));
       const registret = () => tp.evaluate(() => window.__stang3.app.surfaces.list().filter(y => y.open).map(y => y.id));
       await ladda();
       if (!(await tp.evaluate(() => window.__stang3.app.surfaces.list().some(y => y.id === 'event-card' && y.group === 'kort')))) fel.push('händelsekortet är inte anmält i stängregistret (event-card, gruppen kort)');
@@ -28030,7 +28032,7 @@ async function run(browser, vp) {
       // 3. Turkortet och Lager: turen fortsätter och Lämna turen är nåbar
       await ladda();
       await klick('#btn-tour');
-      await tp.evaluate(() => [...document.querySelectorAll('#tour-menu button')].find(b => b.getClientRects().length && !b.classList.contains('menu-x')).click());
+      await startaForstaTuren();
       await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
       await tp.waitForTimeout(600);
       await klick('#btn-layers');
@@ -28049,7 +28051,7 @@ async function run(browser, vp) {
       if (smal) {
         await ladda();
         await klick('#btn-tour');
-        await tp.evaluate(() => [...document.querySelectorAll('#tour-menu button')].find(b => b.getClientRects().length && !b.classList.contains('menu-x')).click());
+        await startaForstaTuren();
         await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
         await tp.waitForTimeout(600);
         if (await tp.isVisible('#tour-read')) {
