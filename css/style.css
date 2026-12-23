@@ -323,7 +323,7 @@ body {
   position: absolute; top: 100%; left: 0; z-index: var(--z-poppa); margin-top: 10px; pointer-events: auto;
   width: min(360px, calc(100vw - 2 * var(--gut)));
   padding: 12px; border-radius: var(--r);
-  background: var(--panel-bg);
+  background: var(--night-2); /* täckande (#4337): --panel-bg är 97 % och text bakom lyste igenom */
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
