@@ -674,6 +674,37 @@
       "review": "source-checked"
     },
     {
+      "id": "spel",
+      "name": {
+        "sv": "Spelens historia",
+        "en": "The history of games",
+        "de": "Geschichte der Spiele",
+        "es": "Historia de los juegos",
+        "fr": "Histoire des jeux"
+      },
+      "intro": {
+        "sv": "Från brädspel i det gamla Egypten och Mesopotamien till arkadspel och Tetris. Urvalet är litet och börjar med de gamla brädspelen; bara några få digitala milstolpar är med. Äldre spel är kända genom gravfynd, bilder och texter, så året visar ett fynd eller ett omnämnande och inte när spelet uppfanns.",
+        "en": "From board games in ancient Egypt and Mesopotamia to arcade games and Tetris. The selection is small and starts with the old board games; only a few digital milestones are included. Older games are known from grave finds, images and texts, so the year shows a find or a mention, not when the game was invented.",
+        "de": "Von Brettspielen im alten Ägypten und Mesopotamien bis zu Arcade-Spielen und Tetris. Die Auswahl ist klein und beginnt mit den alten Brettspielen; nur wenige digitale Meilensteine sind dabei. Ältere Spiele kennt man aus Grabfunden, Bildern und Texten. Das Jahr zeigt daher einen Fund oder eine Erwähnung, nicht die Erfindung.",
+        "es": "De los juegos de mesa del antiguo Egipto y Mesopotamia a los juegos arcade y Tetris. La selección es pequeña y empieza por los juegos de mesa antiguos; solo incluye unos pocos hitos digitales. Los juegos antiguos se conocen por tumbas, imágenes y textos: el año indica un hallazgo o una mención, no cuándo se inventó el juego.",
+        "fr": "Des jeux de plateau de l’Égypte et de la Mésopotamie antiques aux jeux d’arcade et à Tetris. La sélection est petite et commence par les anciens jeux de plateau ; seuls quelques jalons numériques y figurent. Les jeux anciens sont connus par des tombes, des images et des textes : l’année indique une découverte ou une mention, non l’invention du jeu."
+      },
+      "events": [
+        "senet-i-hesy-res-grav",
+        "kungliga-spelet-fran-ur",
+        "go-namns-i-zuo-zhuan",
+        "patolli-i-mesoamerika",
+        "mancalabrade-i-matara-och-yeha",
+        "lewispjaserna",
+        "nintendo",
+        "pong-atari",
+        "space-invaders-taito",
+        "tetris-moskva"
+      ],
+      "sources": [],
+      "review": "source-checked"
+    },
+    {
       "id": "miljo",
       "icon": "mountain-city",
       "name": {
