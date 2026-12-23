@@ -25,3 +25,6 @@
 
 ## Uppföljning 2026-12-20: text i utskrift minst 8 pt
 `ux-tillganglighet` mätte utskriftstexten i Affisch A till 6,8–7,6 pt (kartbildtext, "inget orsakssamband", källor, kicker, metarad, fot). DasKrokodil sa ja till 8 pt (#2582). All utskriftstext under 8 pt är nu 8 pt i `css/affisch-a.css`; A3 skalas med samma faktor och blir därmed större. Allt ryms fortfarande på en sida (riktig PDF, A4 och A3, fem språk, tre år) och ett nytt prov i `tests/affisch-a.webblasare.mjs` kräver minst 8 pt på alla fem språk. Skärmens 11 px och verktygsfältens 36 px är oförändrade (inte beställt).
+
+## Uppföljning 2026-12-23: verktygsfältet på skärm är minst 44 px
+DasKrokodil sa ja till rekommendationerna 2026-12-23. Fälten, knappen Skriv ut och länken tillbaka är nu minst 44 px höga (36 px förut), och ett nytt prov i `tests/affisch-a.webblasare.mjs` kräver det på alla fem språk i 400 px bredd. Utskriften är oförändrad. De två öppna frågorna till DasKrokodil har ingen rekommendation och står kvar.
