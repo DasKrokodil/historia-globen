@@ -5447,7 +5447,8 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
 
 /* Följarket (#4181): hjälptexten före start står där pausrutan står, på en egen rad över knapparna */
 @media (max-width: 760px) {
-  .app:is(.folj-plats, .region-view) .focus-bar > .focus-play-hint { grid-column: 1 / -1; grid-row: 2; text-align: left; padding: 0 4px 0 10px; border-left: 2px solid var(--brass); }
+  /* Raden får inte göra arket högre än 118 px (#3345, #4227): tät rad utan eget radmellanrum under */
+  .app:is(.folj-plats, .region-view) .focus-bar > .focus-play-hint { grid-column: 1 / -1; grid-row: 2; text-align: left; line-height: 1.15; margin-bottom: -2px; padding: 0 4px 0 10px; border-left: 2px solid var(--brass); }
 }
 /* Liggande telefon (#4181): raden ryms inte (platsens karta behöver ytan, #1692); där säger pausens egen text att Spela står still tills Fortsätt */
 @media (max-height: 480px) and (orientation: landscape) { .focus-play-hint { display: none; } }
