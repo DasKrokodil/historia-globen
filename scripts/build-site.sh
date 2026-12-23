@@ -24,6 +24,7 @@
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
+#   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
@@ -246,5 +247,8 @@ echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST
 # Provdata för flödesmotorn (#3868): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_FLODESPROV=1, aldrig i produktion.
 # scripts/flodesprov.py kopierar filen; validate-site.py kör samma skripts kontroll.
 python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
+
+# Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
+python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"
