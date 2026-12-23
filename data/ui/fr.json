@@ -1290,6 +1290,7 @@
   "time.year1": "1 apr. J.-C.",
   "start.here": "Commencez ici !",
   "start.line": "Lisez la carte ci-dessous.",
+  "start.lineTap": "Touchez la carte ci-dessous.",
   "ff.surpriseTarget": "Aller à {year}",
   "ff.next": "Carte suivante",
   "jumpBack.from": "De {year}",

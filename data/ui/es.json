@@ -1290,6 +1290,7 @@
   "time.year1": "1 d. C.",
   "start.here": "¡Empiece aquí!",
   "start.line": "Lea la tarjeta de abajo.",
+  "start.lineTap": "Toque la tarjeta de abajo.",
   "ff.surpriseTarget": "Ir a {year}",
   "ff.next": "Siguiente tarjeta",
   "jumpBack.from": "Desde {year}",

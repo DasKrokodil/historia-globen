@@ -1290,6 +1290,7 @@
   "time.year1": "1 n. Chr.",
   "start.here": "Hier beginnen!",
   "start.line": "Lesen Sie die Karte darunter.",
+  "start.lineTap": "Tippen Sie auf die Karte darunter.",
   "ff.surpriseTarget": "Zu {year} springen",
   "ff.next": "Nächste Karte",
   "jumpBack.from": "Aus dem Jahr {year}",
