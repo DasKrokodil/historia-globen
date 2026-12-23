@@ -167,6 +167,8 @@ data/platser.json          platser: kort om platsers historia med dagens gräns 
 data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivna av tools/dela_platser.py ur data/platser.json (#4255); redigeras inte
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
+data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)
+tools/ljud_sprak.py   hämtar språkspelets ljudklipp, körs av arbetsflödet Hämta språkljud (#472)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/perspektiv.json  I perspektiv: jämförelser med två led, värde och källa; kvoten räknas i js/perspektiv.js (#128)
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)

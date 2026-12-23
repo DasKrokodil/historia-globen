@@ -240,7 +240,12 @@ function languageButtons(ctx, answer, list, onPick) {
 
 /** Språkörat: lyssna på ett klipp ur en händelse och gissa språket. */
 function ear(ctx) {
-  const clip = pick(ctx.clips);
+  // Helst ett klipp man inte har hört, och ett språk i taget lika ofta oavsett hur många klipp det har
+  const fresh = ctx.clips.filter(c => !ctx.heard.has(c.file));
+  const pool = fresh.length ? fresh : ctx.clips;
+  const lang = pick([...new Set(pool.map(c => c.lang))]);
+  const clip = pick(pool.filter(c => c.lang === lang));
+  ctx.heard.add(clip.file);
   const el = node('div');
   const audio = new Audio(clip.file);
   audio.preload = 'none';
@@ -255,7 +260,7 @@ function ear(ctx) {
   playing(false);
   const source = ctx.data.srcById[clip.source];
   const stop = () => audio.pause();
-  el.append(node('p', 'intro-text', ui('resa.earTask')), play, languageButtons(ctx, clip.lang, ctx.config.languages, right => stop() || ctx.done({
+  el.append(node('p', 'intro-text', ui('resa.earTask')), play, languageButtons(ctx, clip.lang, [...ctx.config.languages, ...ctx.clips.map(c => c.lang)], right => stop() || ctx.done({
     points: right ? 3 : 0,
     // Upphovet visas efter svaret, eftersom det kan avslöja språket
     facit: [`”${clip.text}” – ${languageName(clip.lang)}`, [clip.speaker, t(source?.license)].filter(Boolean).join(' · ')],

@@ -91,6 +91,7 @@ jobs:
         run: |
           python3 -m pip install pillow
           python3 -I tests/bild-hamta-test.py
+          python3 -I tests/ljud-sprak-test.py
           python3 -I tests/hamta-lokalt-test.py
           python3 -I tests/naturdata-test.py
           python3 -I tests/jordens-urval-test.py

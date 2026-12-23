@@ -1,7 +1,7 @@
 // Tidsresenären (#472): prototypen av tidsresenärsspelet. En ruta ovanpå globen: landa, gissa året, gå runt i staden
 // (anslagstavlan, marknaden, tidsmaskinen), sov och hoppa vidare tills tidsmaskinens delar räcker för att resa hem.
 // Reglerna finns i js/resa-rules.js, värdena och resmålen i data/resa.json. Bara topplistan sparas (hg-resa-top).
-import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
+import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadResaLjud, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
 import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, tripScore, addToTop, finaleSet } from '../resa-rules.js';
@@ -196,9 +196,13 @@ export class TimeTravel {
     try { [quotes] = await Promise.all([loadQuotes(), loadMisconceptions()]); } catch { /* utan citaten lottas de inte */ }
     await jumped;
     if (this.turn !== turn) return;
+    let samples = [];
+    try { samples = await loadResaLjud(); } catch { /* utan filen: bara händelsernas klipp */ }
+    if (this.turn !== turn) return;
     this.extra = {
       quotes: quotes.filter(q => isVisibleReview(q.review) && q.original.lang !== 'en'),
-      clips: audio.flatMap(e => (e.audio ?? []).filter(c => !c.reconstructed).map(c => ({ ...c, event: e }))),
+      clips: [...samples, ...audio.flatMap(e => (e.audio ?? []).filter(c => !c.reconstructed))],
+      heard: this.heard ??= new Set(),
       myths: this.data.misconceptions ?? [],
     };
     this.guess();

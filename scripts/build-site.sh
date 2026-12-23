@@ -105,7 +105,7 @@ ls img/flags/*.svg >/dev/null 2>&1 || fail "inga flaggor i img/flags/"
 for f in img/flags/*.svg; do copy "$f"; done
 
 # Datafiler som js/model.js och UI-modulerna laddar, inklusive introduktionen (#363), elevuppdragen (#741), människans spridning (#1094) och rymden (#1527)
-for f in events funfacts missuppfattningar quiz resa perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
+for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
   copy "data/$f.json"
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
@@ -195,6 +195,14 @@ import json
 for e in json.load(open('data/events.json'))['events']:
     for clip in e.get('audio') or []:
         print(clip['file'])
+PY
+)
+
+# Språkspelets ljudklipp (#472): audio/resa/ enligt data/resa-ljud.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for clip in json.load(open('data/resa-ljud.json'))['klipp']:
+    print(clip['file'])
 PY
 )
 
