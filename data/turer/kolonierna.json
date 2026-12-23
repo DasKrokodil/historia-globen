@@ -67,7 +67,113 @@
    "de": "Wählen Sie einen Schritt, in dem eine Kolonialmacht die Herrschaft übernahm, und einen, in dem Menschen Widerstand leisteten. Schreiben Sie, aus wessen Sicht jeder Schritt erzählt wird und welche Art von Quelle eine andere Sicht liefern könnte.",
    "es": "Elija un paso en el que una potencia colonial tomó el poder y otro en el que la gente resistió. Escriba desde qué perspectiva se cuenta cada paso y qué tipo de fuente podría dar otra perspectiva.",
    "fr": "Choisissez une étape où une puissance coloniale prit le pouvoir et une étape où des personnes résistèrent. Écrivez de quel point de vue chaque étape est racontée et quel type de source pourrait donner un autre point de vue."
-  }
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "Till exempel: Batavia 1619, där Ostindiska kompaniet drev bort invånarna i Jayakarta, och Maji Maji-upproret 1905 mot det tyska styret. Steget om Batavia följer mest kompaniet; berättelser eller fynd från invånarna i Jayakarta skulle kunna ge ett annat perspektiv. Alla val som motiveras med stegets text är rätt.",
+    "en": "For example: Batavia in 1619, where the East India Company drove out the inhabitants of Jayakarta, and the Maji Maji Rebellion of 1905 against German rule. The step on Batavia mostly follows the company; stories or finds from the people of Jayakarta could give another perspective. Any choice that is backed up with the text of the step is right.",
+    "de": "Zum Beispiel: Batavia 1619, wo die Ostindien-Kompanie die Einwohner Jayakartas vertrieb, und der Maji-Maji-Aufstand 1905 gegen die deutsche Herrschaft. Der Schritt zu Batavia folgt vor allem der Kompanie; Erzählungen oder Funde der Menschen aus Jayakarta könnten eine andere Sicht geben. Jede Wahl, die mit dem Text des Schritts begründet wird, ist richtig.",
+    "es": "Por ejemplo: Batavia en 1619, donde la Compañía de las Indias Orientales expulsó a los habitantes de Jayakarta, y la rebelión Maji Maji de 1905 contra el dominio alemán. El paso sobre Batavia sigue sobre todo a la compañía; los relatos o hallazgos de la gente de Jayakarta podrían dar otra perspectiva. Vale cualquier elección que se justifique con el texto del paso.",
+    "fr": "Par exemple : Batavia en 1619, où la Compagnie des Indes orientales chassa les habitants de Jayakarta, et la révolte des Maji-Maji de 1905 contre la domination allemande. L’étape sur Batavia suit surtout la compagnie ; des récits ou des objets des habitants de Jayakarta pourraient donner un autre point de vue. Tout choix justifié par le texte de l’étape est bon."
+   },
+   "sources": [
+    "wp-batavia",
+    "wp-maji-maji-rebellion"
+   ]
+  },
+  "glossary": [
+   {
+    "term": {
+     "sv": "koloni",
+     "en": "colony",
+     "de": "Kolonie",
+     "es": "colonia",
+     "fr": "colonie"
+    },
+    "text": {
+     "sv": "Ett område som styrs av ett annat land, ofta långt bort.",
+     "en": "A territory ruled by another country, often far away.",
+     "de": "Ein Gebiet, das von einem anderen, oft weit entfernten Land beherrscht wird.",
+     "es": "Un territorio gobernado por otro país, a menudo lejano.",
+     "fr": "Un territoire dirigé par un autre pays, souvent lointain."
+    },
+    "sources": [
+     "wp-dutch-cape-colony",
+     "wp-gold-coast-colony"
+    ]
+   },
+   {
+    "term": {
+     "sv": "förslavad",
+     "en": "enslaved",
+     "de": "versklavt",
+     "es": "esclavizado",
+     "fr": "réduit en esclavage"
+    },
+    "text": {
+     "sv": "Någon som andra har berövat friheten och tvingar att arbeta.",
+     "en": "Someone whose freedom others have taken away and who is forced to work.",
+     "de": "Jemand, dem andere die Freiheit genommen haben und der zur Arbeit gezwungen wird.",
+     "es": "Alguien a quien otros han quitado la libertad y obligan a trabajar.",
+     "fr": "Quelqu’un que d’autres ont privé de liberté et forcent à travailler."
+    },
+    "sources": [
+     "wp-atlantic-slave-trade"
+    ]
+   },
+   {
+    "term": {
+     "sv": "suveränitet",
+     "en": "sovereignty",
+     "de": "Souveränität",
+     "es": "soberanía",
+     "fr": "souveraineté"
+    },
+    "text": {
+     "sv": "Rätten att själv bestämma över sitt land.",
+     "en": "The right to decide over one’s own country.",
+     "de": "Das Recht, über das eigene Land selbst zu bestimmen.",
+     "es": "El derecho a decidir sobre el propio país.",
+     "fr": "Le droit de décider soi-même pour son pays."
+    },
+    "sources": [
+     "wp-treaty-of-waitangi"
+    ]
+   },
+   {
+    "term": {
+     "sv": "civil olydnad",
+     "en": "civil disobedience",
+     "de": "ziviler Ungehorsam",
+     "es": "desobediencia civil",
+     "fr": "désobéissance civile"
+    },
+    "text": {
+     "sv": "Att öppet och utan våld bryta mot en lag som man tycker är fel, som Gandhi gjorde 1930.",
+     "en": "To break a law that one thinks is wrong, openly and without violence, as Gandhi did in 1930.",
+     "de": "Offen und ohne Gewalt gegen ein Gesetz verstoßen, das man falsch findet, wie Gandhi 1930.",
+     "es": "Incumplir abiertamente y sin violencia una ley que se considera injusta, como hizo Gandhi en 1930.",
+     "fr": "Enfreindre ouvertement et sans violence une loi que l’on trouve injuste, comme Gandhi en 1930."
+    },
+    "sources": [
+     "wp-salt-march"
+    ]
+   }
+  ],
+  "sourceDetective": [
+   {
+    "event": "kongofristaten",
+    "questions": [
+     {
+      "sv": "Den extra rutan i faktarutan säger hur många människor befolkningen kan ha minskat med. Vilket spann anges, och vad är forskarna oense om?",
+      "en": "The extra box in the fact box says by how many people the population may have fallen. What range is given, and what do researchers disagree about?",
+      "de": "Der zusätzliche Kasten im Faktenfeld sagt, um wie viele Menschen die Bevölkerung abgenommen haben könnte. Welche Spanne wird genannt, und worüber ist sich die Forschung uneinig?",
+      "es": "El recuadro adicional de la ficha dice en cuántas personas pudo disminuir la población. ¿Qué intervalo se da y en qué no están de acuerdo los investigadores?",
+      "fr": "L’encadré supplémentaire de la fiche dit de combien de personnes la population a pu diminuer. Quelle fourchette est donnée, et sur quoi les chercheurs sont-ils en désaccord ?"
+     }
+    ]
+   }
+  ]
  },
  "steps": [
   {
