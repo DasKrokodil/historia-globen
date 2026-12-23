@@ -16673,6 +16673,9 @@ async function run(browser, vp) {
     let mixedYear = null;
     for (const y of MIXED_YEARS) {
       await jumpTo(y); await visible('#funfact');
+      // I mobil kan en tidigare kontroll (en tur, en meny) ha fällt ner arket till handtaget (#4203). Då har korten ingen storlek och
+      // mätningarna nedan säger ingenting: fäll upp det först.
+      if (await page.locator('#funfact.ff-s-closed').count() && await page.isVisible('#ff-handle')) await page.click('#ff-handle');
       const mixed = await page.waitForFunction(() => {
         const pics = document.querySelectorAll('#ff-pics .ff-pic');
         return pics.length >= 2 && document.querySelector('#ff-pics .ff-pic.ff-reserve') && document.querySelector('#ff-pics .ff-pic img:not(.ff-reserve-icon)');
