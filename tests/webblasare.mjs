@@ -14536,7 +14536,7 @@ async function run(browser, vp) {
           const back = document.getElementById('globe-region-back').getBoundingClientRect(), chip = document.getElementById('globe-region-chip').getBoundingClientRect();
           const top = document.elementFromPoint(back.left + back.width / 2, back.top + back.height / 2);
           const masthead = document.querySelector('.masthead').getBoundingClientRect();
-          return { hit: top?.id ?? `${top?.tagName}.${top?.className}`, back: { w: back.width, h: back.height, top: back.top, bottom: back.bottom }, chipTop: chip.top, chipBottom: chip.bottom, chipLeft: chip.left, chipRight: chip.right, mastheadBottom: masthead.bottom, mastheadTop: masthead.top, mastheadLeft: masthead.left, mastheadRight: masthead.right, vh: innerHeight, coarse: matchMedia('(pointer: coarse)').matches };
+          return { hit: top?.id ?? `${top?.tagName}.${top?.className}`, back: { w: back.width, h: back.height, top: back.top, bottom: back.bottom }, chipTop: chip.top, chipBottom: chip.bottom, chipLeft: chip.left, chipRight: chip.right, mastheadBottom: masthead.bottom, mastheadTop: masthead.top, mastheadLeft: masthead.left, mastheadRight: masthead.right, buttonsInWay: Math.max(0, ...[...document.querySelectorAll('.top-actions .chip-btn')].map(b => b.getBoundingClientRect()).filter(r => r.width && r.left < chip.right && r.right > chip.left).map(r => r.bottom)), vh: innerHeight, coarse: matchMedia('(pointer: coarse)').matches };
         });
         if (!m.coarse) throw new Error(`${name}: sidan har inte pointer: coarse, så provet prövar inte en telefon`);
         if (m.hit !== 'globe-region-back') throw new Error(`${name}: det som tar emot trycket mitt på "Lämna platsens karta" är ${m.hit}`);
@@ -14544,7 +14544,9 @@ async function run(browser, vp) {
         if ((height < 700 || width <= 760) && m.back.h < 44 - 0.5) throw new Error(`${name}: knappen är ${m.back.h} px hög på pekskärm i låg eller smal yta, minst 44 px`);
         if (height >= 700) {
           // Normal höjd: rutan står under årtalets ruta, som förut
-          if (Math.abs(m.chipTop - (m.mastheadBottom + 8)) > 2) throw new Error(`${name}: rutan står på ${Math.round(m.chipTop)}, förut direkt under årtalets ruta (${Math.round(m.mastheadBottom + 8)})`);
+          // I smal skärm går knapparna i två rader (#4261, #4262): en knapp som rutan annars hade hamnat bakom får skjuta ner den
+          const under = Math.max(m.mastheadBottom, m.buttonsInWay) + 8;
+          if (Math.abs(m.chipTop - under) > 2) throw new Error(`${name}: rutan står på ${Math.round(m.chipTop)}, förut direkt under årtalets ruta eller knappen i vägen (${Math.round(under)})`);
         } else if (m.chipTop < m.mastheadBottom && m.chipBottom > m.mastheadTop && m.chipLeft < m.mastheadRight && m.chipRight > m.mastheadLeft) {
           // Rutorna täcker varandra bara om de överlappar både på höjden och i sidled: i låg liggande yta medan man följer ligger årtalets ruta
           // ovanför fokusraden (#3562), alltså lägre än förut, och rutan i platsens karta står till höger om den (#1900).
