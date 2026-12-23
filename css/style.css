@@ -4370,6 +4370,7 @@ span.theme-event:hover { background: none; outline: none; }
   .focus-menu { display: block; top: 8px !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto; overscroll-behavior: contain; z-index: var(--z-meny); backdrop-filter: none; background: var(--night-2); }
   .focus-menu .focus-head { max-height: none; overflow: visible; padding-right: 54px; }
   .focus-menu .focus-body { min-height: 0; overflow: visible; padding-right: 54px; }
+  .focus-menu .focus-active { padding-block: 4px; } /* tätare filterrad, så att första träffen syns hel (#1947) */
   .focus-menu .menu-x {
     display: grid; place-items: center; position: fixed; top: 14px; right: calc(var(--gut-r) + 6px); margin: 0; padding: 0; z-index: 1;
     width: 44px; height: 44px; font: 500 24px/1 var(--f-body); color: var(--parchment); /* 44 px också när menyn inte är "låg" (#2491): förut 24 × 21 px */
