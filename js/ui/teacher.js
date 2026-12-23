@@ -90,10 +90,10 @@ export class TeacherGuide extends Help {
     return li;
   }
 
-  open(fromButton) {
+  open(fromButton, opener) {
     // I en lektion är kortet dolt: en elev som öppnat elevlänken ska inte kunna starta en annan lektion som lärare (#885)
     if (this.app.lesson?.active) return;
     this.build();
-    super.open(fromButton);
+    super.open(fromButton, opener);
   }
 }
