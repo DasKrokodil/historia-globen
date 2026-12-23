@@ -1192,7 +1192,7 @@ async function run(browser, vp) {
   });
 
   // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
-  await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
+  await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med sex stycken, sex begrepp, tre samtalsfrågor och källänkar utan råa nycklar (#1102)', async () => {
     await clickView('#btn-teacher');
     await visible('#teacher');
     const box = page.locator('#teacher-prehistory');
@@ -1201,11 +1201,13 @@ async function run(browser, vp) {
     const r = await page.evaluate(() => {
       const el = document.getElementById('teacher-prehistory');
       const links = [...el.querySelectorAll('.teacher-prehist-sources a')].map(a => { const b = a.getBoundingClientRect(); return { h: b.height, rel: a.rel, target: a.target }; });
-      return { text: el.innerText, terms: el.querySelectorAll('.teacher-term').length, paras: el.querySelectorAll('p.teacher-text:not(.teacher-term)').length,
+      return { text: el.innerText, terms: el.querySelectorAll('.teacher-term').length, questions: el.querySelectorAll('.teacher-young-list li').length, paras: el.querySelectorAll('p.teacher-text:not(.teacher-term)').length,
         links, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
     });
     if (r.terms !== 6) throw new Error(`${r.terms} begrepp, väntade 6`);
-    if (r.paras !== 4) throw new Error(`${r.paras} stycken, väntade 4`);
+    if (r.paras !== 6) throw new Error(`${r.paras} stycken, väntade 6 (fyra om säkert och tolkning, reglagen vid 3000 f.Kr. och Lgr22)`);
+    if (r.questions !== 3) throw new Error(`${r.questions} samtalsfrågor, väntade 3`);
+    if (!/Lgr22/.test(r.text)) throw new Error('raden om Lgr22 saknas');
     if (/teacher\.prehist|undefined|\bnull\b/.test(r.text)) throw new Error(`rå nyckel i kortet: ${r.text.slice(0, 200)}`);
     if (!/Schöningen/.test(r.text)) throw new Error('exemplet om Schöningen saknas');
     if (r.links.length < 10 || r.links.some(l => l.h < 24 || !/noopener/.test(l.rel) || l.target !== '_blank')) throw new Error(`källänkarna är för få, för små eller saknar rel: ${JSON.stringify(r.links.slice(0, 3))}`);
@@ -8133,6 +8135,7 @@ async function run(browser, vp) {
         if (await deepAges.count() !== 1) throw new Error(`${lang}: raden om åldrar som kan ändras saknas i Källor och osäkerhet`);
         const deepText = norm(await deepAges.textContent());
         if (/^detail\./.test(deepText) || /\{|undefined/.test(deepText) || deepText.length < 40) throw new Error(`${lang}: raden om åldrar är trasig: ${deepText}`);
+        if (await lp.locator('#detail details.detail-about button[data-deep-ages-more]').count() !== 1) throw new Error(`${lang}: knappen till För lärare saknas i raden om åldrar`);
         // Platsen på rad 2 klipps aldrig med "…" (#4423); hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
         if (await lp.locator('#detail .meta-place').evaluate(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) throw new Error(`${lang}: platsraden klipps`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);

@@ -1402,6 +1402,7 @@ body {
 .teacher-term { margin-top: 6px; }
 .teacher-prehist-sources { margin: 4px 0 0; padding-left: 20px; }
 .teacher-prehist-sources a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--brass); }
+@media (pointer: coarse) { .teacher-prehist-sources a { min-height: 44px; line-height: 44px; } .detail [data-deep-ages-more] { min-height: 44px; } }
 .teacher-prehist-sources a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .teacher-lessons, .teacher-actions { list-style: none; margin: 8px 0 0; padding: 0; }
 .teacher-lessons[hidden], .teacher-empty[hidden] { display: none; }
