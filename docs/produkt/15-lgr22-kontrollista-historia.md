@@ -54,8 +54,8 @@ Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "fe
 | # | Punkten med egna ord | Händelser | Turer, lektioner, uppdrag, quiz | Bedömning |
 |---|---|---|---|---|
 | 4–6 A1 | Nordens möten med omvärlden genom vikingars resor och medeltidens handel | `lindisfarne`, `ansgar-i-birka`, `hansan-vaxer-fram`, `hansan-pa-bryggen`, `reval-blir-hansastad`, `riga-blir-hansastad` | Lektionen `vikingatiden-och-varlden` (åk 4–6, 9 steg, 793–1068, kopplad till punkten i `lesson.curriculum`); uppdraget `samtidighetsjakten-ar-1000`; quizparet `lindisfarne-diamantsutran` | **Täcks** |
-| 4–6 A2 | Hur stater bildades och kristendomen kom till Norden, och vad det ledde till | `jellingestenen`, `slaget-vid-stiklestad`, `lund-blir-arkebiskopssate`, `uppsala-blir-arkebiskopssate`, `lunds-domkyrka-invigs`, `kalmarunionen-bildas`, `abo-domkyrka-invigs` | Ingen tur eller lektion om statsbildning; lektionen om vikingatiden slutar 1068 | **Delvis** (bara händelser) |
-| 4–6 A3 | Likheter och skillnader i levnadsvillkor för barn, kvinnor och män under perioden | Närmast: `osebergskeppet`, `digerdoden-nar-norge`. Ingen händelse som handlar om barns, kvinnors eller mäns villkor hittades i titlarna | Inget | **Lucka** |
+| 4–6 A2 | Hur stater bildades och kristendomen kom till Norden, och vad det ledde till | `jellingestenen`, `slaget-vid-stiklestad`, `lund-blir-arkebiskopssate`, `uppsala-blir-arkebiskopssate`, `lunds-domkyrka-invigs`, `kalmarunionen-bildas`, `abo-domkyrka-invigs` | Lektionen `kungar-tro-och-riken` (åk 4–6, 9 steg, 965–1225, #4489); uppdraget `samtidighetsjakten-1200` | **Täcks** (sedan 2026-12-23; Norge och Finland har inga egna steg) |
+| 4–6 A3 | Likheter och skillnader i levnadsvillkor för barn, kvinnor och män under perioden | Närmast: `osebergskeppet`, `digerdoden-nar-norge`. Ingen händelse som handlar om barns, kvinnors eller mäns villkor hittades i titlarna | Lektionen `kungar-tro-och-riken` har ett steg om döttrars och söners arvsrätt (#4489) | **Delvis** (inget om barns vardag) |
 | 4–6 A4 | Vad historiska källor är (fynd, texter, muntliga berättelser, digitalt) och hur de används | Lektionen om vikingatiden tar upp källor i `lesson.curriculum` | Källkritiska turerna `hur-vet-vi-det-har` (inkl. steget `vikingahjalmar`), `vad-vet-vi-egentligen`, `det-har-har-du-hort` (ingen kopplad lektion eller årskurs) | **Delvis** (turer utan lektion) |
 | 4–6 A5 | Historiebruk i perioden, till exempel vikingar i populärkulturen | – | Missuppfattningen `vikingar-hade-horn-pa-hjalmen`; steget `vikingahjalmar` i `hur-vet-vi-det-har`. Ingen lektion tar upp historiebruk som begrepp | **Delvis** |
 
@@ -63,10 +63,10 @@ Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "fe
 
 | # | Punkten med egna ord | Händelser | Turer, lektioner, uppdrag, quiz | Bedömning |
 |---|---|---|---|---|
-| 4–6 B1 | Kampen om makten: reformationen, en stark kungamakt i Sverige, uppror och motstånd | `gustav-vasa`, `reformationen-i-skane`, `reformationen-i-danmark`, `friskyttar-och-snapphanar`. Inget hittat om Dackefejden eller Stockholms blodbad (sökt på "dacke" och "blodbad" i titlar och sammanfattningar) | Ingen tur eller lektion | **Delvis** |
+| 4–6 B1 | Kampen om makten: reformationen, en stark kungamakt i Sverige, uppror och motstånd | `gustav-vasa`, `reformationen-i-skane`, `reformationen-i-danmark`, `friskyttar-och-snapphanar`. Inget hittat om Dackefejden eller Stockholms blodbad (sökt på "dacke" och "blodbad" i titlar och sammanfattningar). Tillagt senare: `dackefejden` och `riksdagen-i-vasteras-1527`. | Lektionsturen `tro-makt-och-fyra-stand` (nio steg, 30 min, #4490, 2026-12-23): Västerås 1527 och Dackefejden | **Täcks** |
 | 4–6 B2 | Östersjöväldet: varför det uppstod och föll, och följderna för människor runt Östersjön | `stora-nordiska-kriget`, `slaget-vid-narva-1700`, `slaget-vid-poltava`, `freden-i-nystad`, `trettioariga-kriget`, `slaget-vid-lutzen-1632`, `westfaliska-freden`, `karl-xii-stupar-1718`; baltiska händelser som `hertigdomet-kurland-bildas` och `dagosvenskarna-flyttar` | Steget `karl-xii` i `vad-vet-vi-egentligen`. Ingen lektion | **Delvis** |
-| 4–6 B3 | Likheter och skillnader i levnadsvillkor mellan grupper i ståndssamhället | Närmast: `stavnsbandet-upphavs` (Danmark). Inget hittat om det svenska ståndssamhället eller om häxprocesser (sökt på "häx", "stånd") | Inget | **Lucka** |
-| 4–6 B4 | Vad källor från perioden (brev, dagböcker, kartor) kan berätta | Närmast: `riccis-varldskarta-1602`. Inget hittat om brev eller dagböcker som svenska källor | Inget | **Lucka** (kartkälla finns, inte kopplad) |
+| 4–6 B3 | Likheter och skillnader i levnadsvillkor mellan grupper i ståndssamhället | Närmast: `stavnsbandet-upphavs` (Danmark). Inget hittat om det svenska ståndssamhället eller om häxprocesser (sökt på "häx", "stånd"). Tillagt 2026-12-23: `riksdagsordningen-1617` och `kyrkolagen-1686`. | Lektionsturen `tro-makt-och-fyra-stand` (nio steg, 30 min, #4490, 2026-12-23): de fyra stånden, husförhören, samerna vid Nasafjäll. Adelns och borgarnas vardag saknas | **Delvis** |
+| 4–6 B4 | Vad källor från perioden (brev, dagböcker, kartor) kan berätta | Närmast: `riccis-varldskarta-1602`. Inget hittat om brev eller dagböcker som svenska källor. Tillagt 2026-12-23: Gustav Vasas brev till Sko kloster och kyrkböckerna är med i lektionen. | Lektionsturen `tro-makt-och-fyra-stand` (nio steg, 30 min, #4490, 2026-12-23) (brev och kyrkböcker). Dagböcker saknas | **Delvis** |
 | 4–6 B5 | Historiebruk kopplat till perioden (gatunamn, minnesmärken, reklam) | – | Inget | **Lucka** |
 
 ### "Folkökning, ändrade maktförhållanden och emigration, cirka 1800–1900"
@@ -159,14 +159,14 @@ Den som träffar globen mest är nivå 1b (och 1a1/1a2). Det centrala innehålle
 
 ## Sammanfattning
 
-Av 30 punkter: **5 täcks** (4–6 A1; 7–9 A1, A5, B2, B3), **15 delvis** (4–6: A2, A4, A5, B1, B2, C1, C2, C3; 7–9: A2, A4, B1, C1, C2, C3, C4) och **10 är luckor** (4–6: A3, B3, B4, B5, C4, C5; 7–9: A3, A6, B4, C5). Räkna om om en rad ändras.
+Av 30 punkter: **6 täcks** (4–6 A1, A2; 7–9 A1, A5, B2, B3), **15 delvis** (4–6: A3, A4, A5, B1, B2, C1, C2, C3; 7–9: A2, A4, B1, C1, C2, C3, C4) och **9 är luckor** (4–6: B3, B4, B5, C4, C5; 7–9: A3, A6, B4, C5). Räkna om om en rad ändras.
 
 Tydligaste luckor, i den ordning de syns:
 
 1. **Historiebruk** saknas som tur, lektion och händelseurval i alla sex kunskapsområden: fem luckor (4–6 B5, C5; 7–9 A6, B4, C5) och en delvis (4–6 A5, vikingar i populärkulturen). Punkten finns i varje kunskapsområde i kursplanen.
 2. **Källor i svensk kontext** (brev, dagböcker, kyrkböcker, fotografier, domstolsprotokoll; 4–6 B4 och C4) saknar koppling; de källkritiska turerna handlar om kända myter från hela världen.
 3. **Industrialiseringen** (7–9 A3) har bara tre händelser, trots att epoken finns i perioderna.
-4. **Levnadsvillkor för barn, kvinnor och män** (4–6 A3, B3, C2) saknar händelser som svarar mot formuleringarna; **migration och flykt** (7–9 C3) täcks sedan 2026-12-13 av lektionen `flykt-och-migration`, men levnadsvillkor och makt saknas.
+4. **Levnadsvillkor för barn, kvinnor och män** (4–6 A3, B3, C2) saknar händelser som svarar mot formuleringarna (A3 berörs av ett steg i lektionen `kungar-tro-och-riken`); **migration och flykt** (7–9 C3) täcks sedan 2026-12-13 av lektionen `flykt-och-migration`, men levnadsvillkor och makt saknas.
 5. **Folkrörelser** (7–9 C1) saknar händelser; välfärd och demokratisering täcks sedan 2026-12-13 av lektionen `valfard-och-demokrati`.
 6. **Lektioner:** bara en lektion för åk 4–6 och fyra för åk 7–9; åk 4–6 har ingen lektion för 1500–1800 och 1800–1900.
 
