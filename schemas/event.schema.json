@@ -24,7 +24,7 @@
               "license": { "$ref": "#/$defs/imageText" }
             }
           },
-          "category": { "type": "string", "enum": ["natur", "manniskan", "civilisationer", "religion", "vetenskap", "upptackter", "krig", "kultur", "sport", "ekonomi", "halsa", "klimat", "katastrofer", "rymden"] },
+          "category": { "type": "string", "enum": ["natur", "manniskan", "civilisationer", "religion", "vetenskap", "upptackter", "krig", "kultur", "sport", "ekonomi", "halsa", "klimat", "katastrofer", "rymden", "barn"] },
           "start": { "type": "integer" },
           "end": { "type": "integer" },
           "precision": { "type": "integer", "minimum": 0, "maximum": 11 },

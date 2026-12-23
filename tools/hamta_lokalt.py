@@ -7,6 +7,9 @@ fil (inte ett felmeddelande), sparar den under ett eget filnamn i en mapp och sk
 Det kontrollerar INTE licensen och det väljer ingenting: licens, bildtext och källpost görs efteråt av en agent med
 tools/bild_hamta.py --lokal-mapp (bilder) eller för hand (vapen, flaggor).
 
+Arbetsflödet "Hämta allt kvar" i GitHub Actions kör --fran-indata, som läser LAGE, NAMN, URVAL, ADRESSER och TORR ur
+miljön (#4498; se docs/hamta-lokalt.md). Utan TORR=false hämtas ingenting.
+
 Bara standardbiblioteket (Python 3.7 eller nyare) och git för --push. Ingen installation.
 
 Tre sätt att ange vad som ska hämtas (kan kombineras):
@@ -160,6 +163,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -179,6 +183,7 @@ PAUS = 3.0               # sekunder mellan två filer (vänligt mot Wikimedia)
 MAX_MB = 50              # större filer hämtas inte
 STOPPA_EFTER = 3         # så många filer i rad som nekas med 429/503: stanna och be om en paus
 COMMONS_FILEPATH = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
+TILLATNA_VARDAR = re.compile(r'(?:commons|upload)\.wikimedia\.org|(?:www|query)\.wikidata\.org|(?:[a-z]{2,3}(?:-[a-z]+)*\.)?(?:m\.)?wikipedia\.org')
 SAKRA_TECKEN = re.compile(r'[^\w.\-()+,À-ɏ]+', re.UNICODE)
 
 
@@ -252,11 +257,36 @@ def jsontyp(data):
 
 
 # ---------------------------------------------------------------- nätet
-def urllib_transport(url, headers, timeout, max_bytes):
+def tillaten_adress(url):
+    """Sant bara för en https-adress hos Wikimedia Commons, Wikidata eller Wikipedia, utan användarnamn, port eller
+    konstiga tecken. Används för adresser som skrivs in i arbetsflödet "Hämta allt kvar" (#4498)."""
+    if not url.isascii() or any(c <= ' ' or c in '\\\x7f' for c in url) or not url.startswith('https://'):
+        return False
+    try:
+        netloc = urllib.parse.urlsplit(url).netloc
+    except ValueError:
+        return False
+    return bool(TILLATNA_VARDAR.fullmatch(netloc.lower()))
+
+
+class _BaraTillatnaOmdirigeringar(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not tillaten_adress(newurl):
+            return None  # omdirigeringen följs inte: svaret blir ett HTTP-fel och filen hämtas inte
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def wikimedia_transport(url, headers, timeout, max_bytes):
+    """Som urllib_transport, men en omdirigering till en annan värd än de tillåtna följs inte."""
+    return urllib_transport(url, headers, timeout, max_bytes,
+                            oppna=urllib.request.build_opener(_BaraTillatnaOmdirigeringar).open)
+
+
+def urllib_transport(url, headers, timeout, max_bytes, oppna=None):
     """(status, huvud med små bokstäver, kropp). Omdirigeringar följs. Nätfel kastas som OSError."""
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with (oppna or urllib.request.urlopen)(req, timeout=timeout) as r:
             return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(max_bytes + 1)
     except urllib.error.HTTPError as e:
         return e.code, {k.lower(): v for k, v in (e.headers or {}).items()}, b''
@@ -2415,7 +2445,168 @@ def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
     return 0 if all(st in ('klar',) or st.startswith(('hoppas', 'skulle')) for _, st in resultat) else 1
 
 
+# ---------------------------------------------------------------- indata från arbetsflödet "Hämta allt kvar" (#4498)
+# Värdena kommer bara som miljövariabler (aldrig inklistrade i skalkod) och kontrolleras strikt innan något körs.
+INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'urls')
+INDATA_NAMN = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]{0,59}')
+INDATA_IDLISTA = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]*(?:,[a-z0-9åäö][a-z0-9åäö_\-]*)*')
+INDATA_REGIONER = ('Afrika', 'Amerika', 'Asien', 'Europa', 'Oceanien')
+INDATA_MAX_ADRESSER = 200
+
+
+def tolka_adresser(text):
+    """[(adress, filnamn eller None)] ur fältet adresser. GitHubs inmatningsfält har bara en rad, så texten delas vid
+    blanksteg (tabb och radbrytning går också): varje adress (https://… eller File:Namn.ext) kan följas av ett filnamn.
+    ValueError för allt annat: en annan värd, http, ett konstigt filnamn eller för många adresser."""
+    poster = []
+    for ord_ in (text or '').split():
+        if '://' in ord_ or re.match(r'(?i)(file|fil|bild):', ord_):
+            if '://' in ord_:
+                if not tillaten_adress(ord_):
+                    raise ValueError(f'adressen {ord_[:200]!r} är inte tillåten: bara https-adresser hos Wikimedia Commons '
+                                     f'(commons/upload.wikimedia.org), Wikidata och Wikipedia')
+            elif not commons_titel(ord_):
+                raise ValueError(f'{ord_[:200]!r} går inte att tolka som en Commons-fil')
+            poster.append((ord_, None))
+        else:
+            if not poster or poster[-1][1]:
+                raise ValueError(f'{ord_[:200]!r} är ingen adress (varje adress får följas av högst ett filnamn utan blanksteg)')
+            if ord_ != sakert_filnamn(ord_) or not ord_.strip('._'):
+                raise ValueError(f'filnamnet {ord_[:200]!r} får bara ha bokstäver, siffror och _ . - ( ) + ,')
+            poster.append((poster.pop()[0], ord_))
+    if len(poster) > INDATA_MAX_ADRESSER:
+        raise ValueError(f'högst {INDATA_MAX_ADRESSER} adresser per körning (här: {len(poster)})')
+    return poster
+
+
+def tolka_indata(env, idag=None):
+    """Kontrollerar LAGE, NAMN, URVAL, ADRESSER och TORR. Returnerar en dict, eller kastar ValueError."""
+    lage = (env.get('LAGE') or '').strip() or 'allt-kvar'
+    if lage not in INDATA_LAGEN:
+        raise ValueError(f'okänt läge {lage[:60]!r}: välj ett av {", ".join(INDATA_LAGEN)}')
+    namn = (env.get('NAMN') or '').strip()
+    urval = (env.get('URVAL') or '').strip()
+    adresser_text = (env.get('ADRESSER') or '').strip()
+    torr = (env.get('TORR') or '').strip().lower() != 'false'  # saknas värdet hämtas ingenting
+    if lage == 'allt-kvar' and namn:
+        raise ValueError('namn används inte med läget allt-kvar (varje omgång har redan ett namn): lämna fältet tomt')
+    if adresser_text and lage != 'urls':
+        raise ValueError('adresser används bara med läget urls')
+    adresser_lista = tolka_adresser(adresser_text)
+    if lage == 'urls' and not adresser_lista:
+        raise ValueError('läget urls behöver minst en adress i fältet adresser')
+    if lage != 'allt-kvar':
+        namn = namn or f'{lage}-{(idag or datetime.now()).strftime("%Y%m%d-%H%M")}'
+        if not INDATA_NAMN.fullmatch(namn) or sakert_filnamn(namn) != namn or namn in ('main', 'production'):
+            raise ValueError(f'namnet {namn[:80]!r} går inte att använda: små bokstäver, siffror, - och _, högst 60 tecken, '
+                             f'och inte main eller production')
+    if urval and lage in ('allt-kvar', 'artbilder', 'urls'):
+        raise ValueError(f'urval används inte med läget {lage}: lämna fältet tomt')
+    if lage == 'bildsok' and not INDATA_IDLISTA.fullmatch(urval):
+        raise ValueError('läget bildsok behöver urval: ett tema, händelse-id åtskilda med komma (utan blanksteg) eller alla')
+    if lage == 'huvudstader':
+        urval = urval or KVAR
+        if not INDATA_IDLISTA.fullmatch(urval):
+            raise ValueError('urval för huvudstader är kvar eller rikenas id åtskilda med komma (utan blanksteg)')
+    if lage == 'bildkandidater' and urval and urval not in INDATA_REGIONER:
+        raise ValueError(f'urval för bildkandidater är tomt eller en världsdel: {", ".join(INDATA_REGIONER)}')
+    return {'lage': lage, 'namn': namn, 'urval': urval, 'adresser': adresser_lista, 'torr': torr}
+
+
+def indata_argv(i, urls_fil=None):
+    """Argumenten till main() för ett annat läge än allt-kvar."""
+    argv = ['--namn', i['namn']]
+    if i['lage'] == 'artbilder':
+        argv += ['--artbilder']
+    elif i['lage'] == 'huvudstader':
+        argv += ['--huvudstader', i['urval'], '--stader', '--hela']
+    elif i['lage'] == 'bildsok':
+        argv += ['--bildsok', i['urval']]
+    elif i['lage'] == 'bildkandidater':
+        argv += ['--bildkandidater'] + (['--region', i['urval']] if i['urval'] else [])
+    else:
+        argv += ['--urls', str(urls_fil), '--original', '--bara-wikimedia']
+    return argv
+
+
+def indata_visa(i, logg=print):
+    """Torr körning: vad som skulle hämtas, utan att något hämtas (allt läses ur repot)."""
+    if i['lage'] == 'urls':
+        for adress, filnamn in i['adresser']:
+            logg(f'  {adress}' + (f'  →  {filnamn}' if filnamn else ''))
+        logg(f'{len(i["adresser"])} filer skulle hämtas.')
+    elif i['lage'] == 'artbilder':
+        for art, texter in ARTBILDER_SOK:
+            logg(f'  {art}: söker {"; ".join(texter)} (högst {ARTBILDER_PER_ART} bilder)')
+    elif i['lage'] == 'huvudstader':
+        ids = las_rikesid([i['urval']])
+        rike_kallor(ids)  # ValueError för ett rike som inte finns
+        logg(f'{len(ids)} riken: {", ".join(ids) or "inga kvar"}')
+    elif i['lage'] == 'bildsok':
+        handelser = bildsok_handelser(i['urval'])
+        logg(f'{len(handelser)} händelser saknar bild och skulle sökas: {", ".join(h["id"] for h in handelser)}')
+    else:
+        poster = bildkandidater(region=i['urval'] or None)
+        for p in poster:
+            logg(f'  {p["ref"]} ({p["id"]})')
+        logg(f'{len(poster)} filer skulle hämtas.')
+
+
+def indata_las_in(gren, lage):
+    rader = [f'  git fetch origin {gren}', f'  git checkout FETCH_HEAD -- {gren}']
+    if lage != 'huvudstader':
+        rader.append(f'  python3 tools/bild_hamta.py … --lokal-mapp {gren}   (bilder; licens och motiv bedöms av en agent)')
+    return rader
+
+
+def indata_main(env=None, kor=None, frag_gren=None, idag=None, logg=print):
+    """--fran-indata: kör det läge som arbetsflödets fält anger och skriver en sammanfattning med pushade grenar."""
+    env = os.environ if env is None else env
+    kor = kor or main
+    frag_gren = frag_gren or gren_finns_pa_github
+    try:
+        i = tolka_indata(env, idag=idag)
+    except ValueError as e:
+        logg(f'Sammanfattning:\n  Fel i indata, ingenting hämtades: {e}')
+        return 2
+    push_ = [] if i['torr'] else ['--push']
+    if i['lage'] == 'allt-kvar':
+        nya = [n for n, _, _ in allt_kvar_steg() if not frag_gren(n)]
+        kod = kor(['--allt-kvar'] + (['--torr'] if i['torr'] else push_))
+    else:
+        nya = [i['namn']]
+        if frag_gren(i['namn']):
+            logg(f'Sammanfattning:\n  Grenen inkommande/{i["namn"]} finns redan på GitHub: omgången hoppas över. Välj ett annat namn.')
+            return 0
+        if i['torr']:
+            logg(f'Sammanfattning:\n  Torr körning av läget {i["lage"]} (omgång {i["namn"]}); ingenting hämtas eller pushas.')
+            try:
+                indata_visa(i, logg=logg)
+            except ValueError as e:
+                logg(f'  Fel: {e}')
+                return 2
+            return 0
+        with tempfile.TemporaryDirectory() as tmp:  # utanför repot: listan ska inte följa med i någon commit
+            fil = Path(tmp) / 'adresser.txt'
+            fil.write_text(''.join(f'{a}\t{f or ""}\n' for a, f in i['adresser']), encoding='utf-8')
+            try:
+                kod = kor(indata_argv(i, fil) + push_)
+            except SystemExit as e:
+                kod = e.code if isinstance(e.code, int) else 2
+    if not i['torr']:
+        pushade = [f'inkommande/{n}' for n in nya if frag_gren(n)]
+        logg('' if i['lage'] == 'allt-kvar' else 'Sammanfattning:')
+        logg(f'Pushade grenar: {", ".join(pushade) or "inga"}')
+        for gren in pushade:
+            logg(f'Läs in {gren} med:')
+            for rad in indata_las_in(gren, i['lage']):
+                logg(rad)
+    return kod
+
+
 def main(argv=None):
+    if '--fran-indata' in (sys.argv[1:] if argv is None else argv):
+        return indata_main()
     if '--allt-kvar' in (sys.argv[1:] if argv is None else argv):
         return allt_kvar_main(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(description='Hämtar filer lokalt (Commons och andra adresser) och kan lägga upp dem på en gren.')
@@ -2469,6 +2660,8 @@ def main(argv=None):
     ap.add_argument('--max-vanta', type=int, default=MAX_VANTA, help='längsta väntan på Retry-After i sekunder')
     ap.add_argument('--paus', type=float, default=PAUS, help='sekunder mellan filerna')
     ap.add_argument('--push', action='store_true', help='lägg mappen på grenen inkommande/<namn> och pusha den')
+    ap.add_argument('--bara-wikimedia', action='store_true',
+                    help='med --urls: bara Wikimedia-, Wikidata- och Wikipedia-adresser, även efter omdirigering (arbetsflödet, #4498)')
     a = ap.parse_args(argv)
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
@@ -2483,6 +2676,10 @@ def main(argv=None):
         poster += las_lista(f)
     for f in a.urls:
         poster += las_urls(f)
+    if a.bara_wikimedia:
+        for p in poster:
+            if not (commons_titel(p['ref']) if '://' not in p['ref'] else tillaten_adress(p['ref'])):
+                ap.error(f'--bara-wikimedia: {p["ref"]!r} är inte en tillåten adress')
     for r in a.fil:
         poster.append({'ref': r, 'id': None, 'passa': False, 'filnamn': None})
     if a.bildbacklogg:
@@ -2618,7 +2815,8 @@ def main(argv=None):
         except RuntimeError as e:
             print(f'\nKan inte använda --push än: {e}')
             return 2
-    hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
+    hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb,
+                      **({'transport': wikimedia_transport} if a.bara_wikimedia else {}))
     try:
         index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
         if riken and any(not r['qid'] for r in riken) and not index.get('stoppad'):

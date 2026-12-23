@@ -75,6 +75,11 @@
     "acontecimiento espacial",
     "acontecimientos espaciales"
   ],
+  "cat.barn": "Infancia y vida familiar",
+  "cat.barn.count": [
+    "acontecimiento sobre la infancia y la familia",
+    "acontecimientos sobre la infancia y la familia"
+  ],
   "review.draft": "Borrador",
   "review.source-checked": "Comprobado en la fuente",
   "review.two-sources": "Dos fuentes coinciden",
@@ -153,6 +158,7 @@
     "nov",
     "dic"
   ],
+  "map.gapNote": "Zona en blanco: suelen faltar fuentes, no gente",
   "time.error.input": "Escriba un año o una fecha válida.",
   "time.error.date": "Fecha no válida: esa fecha no existe.",
   "globe.role": "globo interactivo",
@@ -178,6 +184,7 @@
   "menu.share": "Compartir",
   "top.panel": "Al mismo tiempo",
   "top.events": "Acontecimientos",
+  "top.eventsShort": "Hechos",
   "top.layers": "Capas",
   "top.compare": "Comparar dos momentos",
   "top.compareTitle": "Ver dos años en el mismo globo con un control deslizante en medio",
@@ -1923,6 +1930,8 @@
   "place.jumpTo": "Ir a {time}",
   "prova.label": "Modo de prueba: {name}",
   "prova.off": "Desactivar",
+  "prova.figurer.note": "Los barcos son ilustraciones",
+  "prova.figurer.follow": "Seguir el barco",
   "prova.overraska.button": "Sorpréndame",
   "prova.overraska.more": "Ver más",
   "prova.overraska.share": "Compartir",
