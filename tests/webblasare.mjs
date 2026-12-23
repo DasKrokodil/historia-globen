@@ -20716,12 +20716,23 @@ async function run(browser, vp) {
       // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
       await shows(95);
+      // Mätpunkten (#1521): ett kartbyte är en omritning, och mätraden i Om kartan räknar den
+      const byte = await cp.evaluate(() => new Promise(done => {
+        const m = [], c = document.getElementById('globe-canvas');
+        // Händelsen för 95 kommer två bildrutor efter märkningen: vänta ut den, så att bara nästa byte räknas
+        setTimeout(() => {
+          c.addEventListener('hg:base', e => m.push(e.detail));
+          location.hash = '#d=geologic&ma=90';
+          setTimeout(() => done({ m, rad: document.querySelector('.geo-measure')?.textContent ?? '' }), 3000);
+        }, 1500);
+      }));
+      if (byte.m.length !== 1 || !(byte.m[0].frame >= byte.m[0].draw) || !byte.rad.includes(String(byte.m[0].count))) throw new Error(`mätpunkten: ${JSON.stringify(byte)}`);
       // Äldre än kartorna: dagens kust och en märkning som säger det
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
       await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('.geo-mark')?.textContent ?? ''), null, { timeout: T.step });
-      if (kartor.size > 6) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
+      if (kartor.size > 8) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade`;
+      return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade; kartbyte ${Math.round(byte.m[0].frame)} ms`;
     } finally { await cp.close(); }
   });
 

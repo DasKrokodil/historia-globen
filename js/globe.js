@@ -189,9 +189,13 @@ export class Globe {
    * byts aldrig mot dagens vid inzoomning. Den som byter ritar först när den nya kartan är laddad, så den gamla står kvar tills dess.
    */
   setBase(land, today = false) {
+    const t0 = performance.now();
     this.baseIsToday = !!today;
     this.drawBase(land);
     this.detail?.reset(); // utsnittet som redan syns ritas om med det nya landet
+    // Mätpunkten (#1521): händelsen hg:base på canvasen, med tiden för ritningen (draw) och tiden tills bilden efter bytet är ritad (frame), i ms
+    const draw = performance.now() - t0, count = this.baseSwaps = (this.baseSwaps ?? 0) + 1;
+    requestAnimationFrame(() => requestAnimationFrame(() => this.canvas.dispatchEvent(new CustomEvent('hg:base', { detail: { count, draw, frame: performance.now() - t0 } }))));
   }
 
   /** Landet som alla ritningar av grundkartan ska använda: dagens finare 1:10m-kust när den har laddats, annars grundkartans eget land. */
