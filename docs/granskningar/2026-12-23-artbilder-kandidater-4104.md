@@ -58,9 +58,11 @@ Bedömning av `forhistoriker`. "Kontur" är kroppskonturen i jämförelsen (#372
 
 ## Nästa sökning
 
+Sökningen på Commons (punkt 2–4 för neandertalare och Harbin) är förberedd i `--artbilder`, omgång `artbilder-2` (#3728).
+
 Bilderna i punkt 1 och 2 har ingen av oss sett ännu.
 
 1. **Jebel Irhoud, grått ansikte:** [Heritage 2026](https://www.mdpi.com/2571-9408/9/9/369), figur 3. Licens uppgiven som CC BY.
-2. **Harbin, grått ansikte:** [Moraes 2023](https://doi.org/10.6084/m9.figshare.24648591), figur 2.8–2.12. Licens uppgiven som CC BY 4.0. Underkäke och tänder är rekonstruerade.
+2. **Harbin, grått ansikte:** [Moraes 2023](https://doi.org/10.6084/m9.figshare.24648591), figur 2.8–2.12. **Licensen är inte bekräftad:** figshares API anger ingen licens för posten (öppnat 2026-12-23), så bilderna får inte användas förrän licensen är läst på själva sidan eller i PDF:en. Underkäke och tänder är rekonstruerade.
 3. **Neandertalare:** grå approximation av en namngiven skalle, annars foto av en originalskalle.
 4. **Fossilfoton** för de andra arterna. De ska visas före tolkningarna.
