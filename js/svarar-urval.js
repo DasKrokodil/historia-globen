@@ -1,7 +1,7 @@
 // Vilka händelser Globen svarar (?prova=svarar, #4456 paket 3) ringar in när året byts. Rena funktioner; allt kommer ur start och plats.
 
 export const FONSTER = 25; // år: efter ett stort hopp visas bara det som nyss börjat
-export const MAX_RINGAR = 12;
+export const MAX_RINGAR = 4; // varje ring har en namnskylt: fler går inte att läsa
 
 /** Händelser med säkert år och plats. Ungefärliga år ('?', grövre än ett år) och personer (födelseår) ringas inte in. */
 export function kanRingas(e, { filter, synlig }) {
