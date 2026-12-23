@@ -153,6 +153,7 @@
     "nov",
     "dic"
   ],
+  "map.gapNote": "Zona en blanco: suelen faltar fuentes, no gente",
   "time.error.input": "Escriba un año o una fecha válida.",
   "time.error.date": "Fecha no válida: esa fecha no existe.",
   "globe.role": "globo interactivo",

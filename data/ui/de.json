@@ -153,6 +153,7 @@
     "Nov.",
     "Dez."
   ],
+  "map.gapNote": "Leere Flächen: oft fehlen Quellen, nicht Menschen",
   "time.error.input": "Geben Sie ein Jahr oder ein gültiges Datum ein.",
   "time.error.date": "Ungültiges Datum: Dieses Datum gibt es nicht.",
   "globe.role": "interaktiver Globus",
