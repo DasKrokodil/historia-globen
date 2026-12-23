@@ -3182,6 +3182,27 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Spela ett par (?prova=par): platserna i tur och ordning, poängen och källorna, inget utan parametern', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#prova-par').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /spela-par/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=par`);
+      await tp.locator('#prova-par-start').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('prova-par-start').click());
+      await tp.locator('#prova-par').waitFor({ state: 'visible', timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-par-steg.png`) });
+      for (let i = 0; i < 3 && await tp.locator('#prova-par .prova-knapp').isVisible(); i++) await tp.locator('#prova-par .prova-knapp').click({ timeout: T.step }).catch(() => {});
+      await tp.locator('.prova-par-text').waitFor({ state: 'visible', timeout: T.load });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-par-poang.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.locator('.prova-par-slut').click();
+      if (await tp.locator('#prova-par').isVisible()) throw new Error('rutan stod kvar');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
