@@ -5734,12 +5734,15 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
 .resa .panel-x { flex: none; background: transparent; color: var(--night); border-color: var(--focus-ring); }
 .resa .intro-text, .resa .intro-funfact, .resa .quiz-verdict, .resa .quiz-sources, .resa .quiz-sources a { color: var(--night); }
 .resa .quiz-sources-label { color: var(--focus-ring); }
-.resa-energy { margin: 8px 0 4px; font: 600 14px/1.3 var(--f-mono); }
-.resa-meter { display: flex; flex-wrap: wrap; gap: 4px; }
-.resa-meter span { width: 14px; height: 14px; border: 2px solid var(--focus-ring); border-radius: 50%; }
-.resa-meter .is-full { background: var(--brass-deep); }
+.resa-icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.resa-status { position: sticky; top: -18px; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px -18px 0; padding: 6px 18px; background: var(--parchment); border-bottom: 2px solid var(--brass); }
+.resa-status:empty { display: none; }
+.resa-coins { display: flex; align-items: center; gap: 6px; margin: 0; font: 600 16px/1.2 var(--f-mono); }
+.resa-parts { display: flex; gap: 4px; margin: 0; }
+.resa-parts .resa-icon { opacity: .35; }
+.resa-parts .resa-icon.is-full { opacity: 1; padding: 1px; border-radius: 50%; background: var(--night); color: var(--brass); }
 .resa-passport { margin-top: 16px; padding: 10px 12px; border: 2px solid var(--night); border-radius: 10px; }
-.resa-passport-title { margin: 0; font: 400 18px/1.2 var(--f-display); }
+.resa-passport-title { min-height: 28px; cursor: pointer; margin: 0; font: 400 18px/1.2 var(--f-display); }
 .resa-count { margin: 6px 0 4px; font: 500 12px/1.3 var(--f-mono); }
 .resa-stamps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .resa-stamp { padding: 4px 9px; border: 2px dashed var(--focus-ring); border-radius: 999px; font: 500 12px/1.2 var(--f-mono); color: var(--focus-ring); }
@@ -5758,8 +5761,8 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
 .resa-about .detail-fig { margin: 14px 0 0; }
 .resa-about img { max-width: 100%; height: auto; }
 .resa-about figcaption, .resa-about a, .resa-about summary { font: 400 12.5px/1.45 var(--f-body); color: var(--night); }
-@media (prefers-reduced-motion: reduce) { .resa-stamp.is-stamped, .resa-postcard { transform: none; } }
-html.calm .resa-stamp.is-stamped, html.calm .resa-postcard { transform: none; }
+@media (prefers-reduced-motion: reduce) { .resa-stamp.is-stamped, .resa-postcard, .resa-verdict { transform: none; } }
+html.calm .resa-stamp.is-stamped, html.calm .resa-postcard, html.calm .resa-verdict { transform: none; }
 @media (max-width: 760px) {
   .resa { left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: auto; max-height: 76dvh; }
 }
@@ -5783,9 +5786,11 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard { transform: none; }
 .resa-memory img { display: block; width: 100%; height: 84px; object-fit: cover; }
 .resa .link-btn { color: var(--focus-ring); }
 .resa-credit { margin: 4px 0 0; font: 400 11px/1.35 var(--f-body); overflow-wrap: anywhere; }
-.resa-audio { display: block; width: 100%; margin-top: 10px; }
+.resa-listen { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 10px; border: 2px solid var(--brass-deep); border-radius: 999px; background: var(--night); color: var(--brass-light); font: 600 16px/1 var(--f-body); cursor: pointer; }
+.resa-listen.is-playing { background: var(--night-3); }
+.resa-legend { margin: 0 0 8px; text-align: center; font: 500 12px/1.4 var(--f-mono); }
 .resa-quote { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--brass-deep); background: var(--qr-light); font: 400 18px/1.45 var(--f-display); overflow-wrap: anywhere; }
-.resa-vault { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 260px; margin: 10px auto; padding: 4px; background: var(--night); border-radius: 8px; }
+.resa-vault { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 220px; margin: 8px auto; padding: 4px; background: var(--night); border-radius: 8px; }
 .resa-vault span { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid transparent; background: var(--night-3); font-size: 22px; }
 .resa-vault .is-wall { background: var(--brass-deep); }
 .resa-vault .is-soon { border: 2px dashed var(--danger); }
@@ -5798,5 +5803,31 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard { transform: none; }
 .resa-steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
 .resa-steps button { min-width: 56px; min-height: 40px; border: 2px solid var(--focus-ring); border-radius: 8px; background: var(--parchment); color: var(--night); font: 600 13px/1 var(--f-mono); cursor: pointer; }
 .resa-body > .intro-choice { display: flex; width: 100%; margin-top: 8px; }
-.resa-hub { display: grid; gap: 10px; margin-top: 12px; }
-.resa-hub .resa-label { font-size: 18px; }
+.resa-hub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.resa-hub .intro-choice { flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.resa-hub .resa-icon { width: 34px; height: 34px; }
+.resa-job .resa-icon { vertical-align: -5px; margin-right: 6px; }
+.resa .intro-choice.is-primary { justify-content: center; text-align: center; background: var(--night); border-color: var(--night); color: var(--parchment); }
+.resa .intro-choice.is-primary:hover { background: var(--night-3); }
+.resa-verdict { display: table; margin: 8px auto; padding: 4px 14px; border: 3px double var(--focus-ring); border-radius: 8px; font: 600 16px/1.3 var(--f-mono); transform: rotate(-3deg); }
+.resa-verdict.is-right { border-style: solid; background: var(--night); border-color: var(--night); color: var(--brass-light); }
+.resa[data-guessing] .resa-postcard img { max-height: 17dvh; }
+.resa-vault .resa-icon { width: 26px; height: 26px; color: var(--parchment); }
+.resa-body > .intro-choice.is-primary { margin-bottom: 12px; }
+.app:has(> #resa[data-guessing]:not([hidden])) .year-readout { visibility: hidden; }
+/* Varje tidsålder har sin ramfärg och sin kant under mynten */
+.resa[data-age="early"] { --resa-age: var(--danger); }
+.resa[data-age="middle"] { --resa-age: var(--ocean); }
+.resa[data-age="late"] { --resa-age: var(--odling-2); }
+.resa[data-age] { border-color: var(--resa-age); border-width: 4px; }
+.resa[data-age] .resa-status { border-bottom: 4px double var(--resa-age); }
+.resa-jump { position: relative; display: grid; place-items: center; height: 240px; margin-top: 12px; overflow: hidden; border-radius: var(--r); background: var(--night); color: var(--brass-light); }
+.resa-jump .resa-year { position: relative; }
+.resa-ring { position: absolute; width: 60px; height: 60px; border: 3px solid var(--brass); border-radius: 50%; animation: resa-warp 1.1s ease-out infinite; }
+.resa-ring:nth-child(2) { animation-delay: .27s; }
+.resa-ring:nth-child(3) { animation-delay: .54s; }
+.resa-ring:nth-child(4) { animation-delay: .81s; }
+@keyframes resa-warp { from { transform: scale(.2); opacity: 1; } to { transform: scale(6); opacity: 0; } }
+.resa-diploma { display: grid; justify-items: center; margin-top: 12px; padding: 14px; border: 6px double var(--brass-deep); text-align: center; }
+.resa-diploma .resa-icon { width: 56px; height: 56px; }
+.resa-memory button:not([data-done]):empty, .resa-memory button[aria-label] { background: repeating-linear-gradient(45deg, var(--brass) 0 6px, var(--brass-deep) 6px 12px); }

@@ -143,7 +143,7 @@ export function languageOptions(answer, list, rnd = Math.random) {
 
 // ---------- Ljusarkivet: smuggla ut dokumentet förbi strålarna. Turordning, inga reflexer. ----------
 
-export const VAULT = { cols: 5, rows: 6, start: 27, goal: 2, walls: 5, beams: 5 };
+export const VAULT = { cols: 5, rows: 6, start: 27, goal: 2, walls: 4, beams: 4 };
 const MOVES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
 /** Lyser rutan efter drag nummer t? */
@@ -185,7 +185,7 @@ export function makeVault(rnd = Math.random) {
     });
     const vault = { walls, beams };
     const par = vaultPar(vault);
-    if (par >= 7) return { ...vault, par };
+    if (par >= 6) return { ...vault, par };
   }
 }
 
@@ -203,8 +203,9 @@ export function pickJob(themes, themeHistory, gameHistory, playable, rnd = Math.
 }
 
 /** Fråga två: hände other före eller efter here? Minst 100 år isär, så att svaret inte hänger på osäkra årtal. */
-export function beforeAfter(stops, here, rnd = Math.random) {
-  const other = shuffle(stops, rnd).find(e => gapBetween(e, here) > 0 && Math.abs(e.start - here.start) >= 100);
+export function beforeAfter(stops, here, previous, rnd = Math.random) {
+  const apart = e => e && gapBetween(e, here) > 0 && Math.abs(e.start - here.start) >= 100;
+  const other = apart(previous) ? previous : shuffle(stops, rnd).find(apart); // helst förra stoppet, så att resan hänger ihop
   return other ? { other, before: other.start < here.start } : null;
 }
 
@@ -236,9 +237,12 @@ const MAX_AGO = 13000; // reglagets vänstra ände: så många år före nu
 export const yearFromSlider = (position, now) => now - Math.round(MAX_AGO ** ((1000 - position) / 1000));
 export const sliderFromYear = (year, now) => Math.round(1000 * (1 - Math.log(Math.min(MAX_AGO, Math.max(1, now - year))) / Math.log(MAX_AGO)));
 
+/** Hur många år fel gissningen är: 0 inom händelsens tid. */
+export const guessMiss = (e, year) => Math.max(0, e.start - year, year - (e.end ?? e.start));
+
 /** 3, 2, 1 eller 0 efter hur nära gissningen ligger. Marginalen växer med åldern, eftersom dateringarna blir grövre. */
 export function guessPoints(e, year, now) {
-  const miss = Math.max(0, e.start - year, year - (e.end ?? e.start));
+  const miss = guessMiss(e, year);
   const margin = Math.max(25, (now - e.start) * 0.1);
   return miss <= margin * 0.4 ? 3 : miss <= margin ? 2 : miss <= margin * 3 ? 1 : 0;
 }
@@ -261,3 +265,16 @@ export function finaleSet(visited, rnd = Math.random) {
   }
   return picked.length < 2 ? null : { answer: [...picked].sort((a, b) => a.start - b.start), options: shuffle(picked, rnd) };
 }
+
+/** Vad som saknas för hemresan: maskindelar, världsdelar och tidsåldrar (0 = klart). */
+export function missingForHome(config, visited, parts) {
+  const { regions, ages } = passport(config, visited);
+  return { parts: Math.max(0, config.partsNeeded - parts), regions: Math.max(0, config.goal.regions - regions.size), ages: Math.max(0, config.goal.ages - ages.size) };
+}
+
+/** Världsdelen där souveniren säljs dyrast. */
+export const bestRegion = (prices, item) => Object.keys(prices[item]).reduce((a, b) => (prices[item][b] > prices[item][a] ? b : a));
+
+/** Går en nedgrävd sak att hämta? Kräver ett obesökt resmål i samma världsdel tillräckligt mycket senare. */
+export const canBury = (config, stops, visited, here) => stops.some(e => !visited.includes(e)
+  && regionOf(e) === regionOf(here) && e.start >= here.start + config.capsuleYears);

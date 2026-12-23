@@ -21,4 +21,6 @@
 
 **Hemresa, poäng och stad (beslut DasKrokodil 2026-12-22):** målet är att samla fem delar till tidsmaskinen och resa hem. Man gissar året själv, väljer på en stadsskärm, sover före hoppet och får poäng och topplista (bara i webbläsaren, `hg-resa-top`). Se förlagan i `docs/forstudier/2026-12-22-tidsresenaren-ideforlaga.md`.
 
+**Efter provspelet (beslut DasKrokodil 2026-12-23):** hemresan kräver både maskindelar och passets stämplar, försäkringen är borttagen, pussel och memory kan misslyckas, och spelet har fått tidshopp, egna ikoner, färg per tidsålder och egen ljudknapp.
+
 **Inte med än:** ledtrådar som löses i tidslinjen och sparat pass.

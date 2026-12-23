@@ -14,6 +14,10 @@ Fyra agenter: simulerad 11-åring (400 px), simulerad vuxen Backpacker-kännare 
 - Det ser ut som ett formulär: alla knappar lika, epokerna ser likadana ut, mynt och maskindelar syns dåligt.
 - En resa tar uppskattningsvis 20–30 minuter.
 
+## Byggt 2026-12-23
+
+Paket 1–3 är byggda. Kvar: kurirkartan på mobil (liten), ljudklipp på fler språk och det som kräver illustratör. Balansen och längden på en resa behöver provas igen, helst med riktiga barn.
+
 ## Förslag i ordning
 
 ### Paket 1: rätta och städa (S)

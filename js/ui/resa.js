@@ -4,8 +4,8 @@
 import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, tripScore, addToTop, finaleSet } from '../resa-rules.js';
-import { node } from './resa-dom.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripScore, addToTop, finaleSet } from '../resa-rules.js';
+import { node, icon } from './resa-dom.js';
 import { playGame } from './resa-games.js';
 
 const TOP_KEY = 'hg-resa-top';
@@ -45,8 +45,16 @@ export class TimeTravel {
 
   close(refocus = true) {
     if (this.root.hidden) return;
+    this.stopGame?.();
     this.root.hidden = true;
     if (refocus) document.getElementById('more-toggle')?.focus({ preventScroll: true });
+  }
+
+  /** Huvudknappen på en skärm: den man oftast ska trycka på. */
+  primary(label, onClick) {
+    const b = this.button(label, null, onClick);
+    b.classList.add('is-primary');
+    return b;
   }
 
   button(label, meta, onClick, stub) {
@@ -88,10 +96,12 @@ export class TimeTravel {
   }
 
   intro() {
+    delete this.root.dataset.age;
+    delete this.root.dataset.guessing;
     this.status.replaceChildren();
     this.book.replaceChildren();
     const { goal } = this.config;
-    this.show(node('p', 'intro-text', ui('resa.intro', goal)), this.button(ui('resa.start'), null, () => {
+    this.show(node('p', 'intro-text', ui('resa.intro', { ...goal, parts: this.config.partsNeeded })), this.primary(ui('resa.start'), () => {
       this.coins = this.config.startCoins;
       this.themes = [];
       this.wins = {};
@@ -108,30 +118,55 @@ export class TimeTravel {
     }), ...this.topList());
   }
 
+  /** Överst: mynt och maskindelar. Passet ligger hopfällt under scenen och stämplas först när året är gissat. */
   drawStatus() {
-    const { ages } = this.config;
-    const stamps = passport(this.config, this.visited);
-    const row = (ids, got, label, goal) => {
+    const { ages, goal, partsNeeded } = this.config;
+    const stamps = passport(this.config, this.root.dataset.guessing ? this.visited.slice(0, -1) : this.visited);
+    const row = (ids, got, label, need) => {
       const list = node('ul', 'resa-stamps');
-      list.setAttribute('aria-label', ui('resa.stampNeeded', { n: got.size, goal }));
+      list.setAttribute('aria-label', ui('resa.stampNeeded', { n: got.size, goal: need }));
       for (const id of ids) {
         const li = node('li', got.has(id) ? 'resa-stamp is-stamped' : 'resa-stamp', label(id));
         if (got.has(id)) li.append(node('span', 'sr-only', ` ${ui('resa.stamped')}`));
         list.append(li);
       }
-      return [list];
+      return list;
     };
-    const meter = node('div', 'resa-meter');
-    meter.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < Math.min(this.coins, 30); i++) meter.append(node('span', 'is-full'));
-    const book = node('div', 'resa-passport');
-    book.append(node('p', 'resa-passport-title', ui('resa.passport')),
-      ...row(REGIONS, stamps.regions, r => ui(`region.${r}`), this.config.goal.regions),
-      ...row(ages.map(a => a.id), stamps.ages, id => ui(AGE_KEY[id]), this.config.goal.ages));
-    this.status.replaceChildren(node('p', 'resa-energy', `${ui('resa.coins', { n: this.coins })} · ${ui('resa.parts', { n: this.parts, goal: this.config.partsNeeded })}`), meter);
+    const coins = node('p', 'resa-coins');
+    coins.append(icon('coin'), node('span', null, ui('resa.coins', { n: this.coins })));
+    const parts = node('p', 'resa-parts');
+    for (let i = 0; i < partsNeeded; i++) {
+      const gear = icon('gear');
+      if (i < this.parts) gear.classList.add('is-full');
+      parts.append(gear);
+    }
+    parts.append(node('span', 'sr-only', ui('resa.parts', { n: this.parts, goal: partsNeeded })));
+    this.status.replaceChildren(coins, parts);
+
+    const book = node('details', 'resa-passport');
+    book.open = !!this.bookOpen;
+    book.addEventListener('toggle', () => { this.bookOpen = book.open; });
+    const count = Math.min(stamps.regions.size, goal.regions) + Math.min(stamps.ages.size, goal.ages);
+    book.append(node('summary', 'resa-passport-title', `${ui('resa.passport')} ${ui('resa.stampNeeded', { n: count, goal: goal.regions + goal.ages })}`),
+      row(REGIONS, stamps.regions, r => ui(`region.${r}`), goal.regions),
+      row(ages.map(a => a.id), stamps.ages, id => ui(AGE_KEY[id]), goal.ages));
     const certificates = this.config.themes.filter(theme => hasCertificate(this.config, this.wins, theme.id));
     if (certificates.length) book.append(node('p', 'resa-count', `${ui('resa.certificates')}: ${certificates.map(theme => ui(`resa.theme.${theme.id}`)).join(', ')}`));
     this.book.replaceChildren(book);
+  }
+
+  /** Tidshoppet: ringar och rusande årtal medan data hämtas. Visar aldrig årtalet man ska till. Utan rörelse vid lugnt läge. */
+  async jump() {
+    if (document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = node('div', 'resa-jump');
+    box.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 4; i++) box.append(node('span', 'resa-ring'));
+    const year = node('p', 'resa-year');
+    box.append(year);
+    this.body.replaceChildren(box);
+    const spin = setInterval(() => { year.textContent = formatYear(yearFromSlider(Math.random() * 1000, NOW)); }, 70);
+    await new Promise(done => setTimeout(done, 1100));
+    clearInterval(spin);
   }
 
   /** Landar vid en händelse: globen vrids dit, och först ska året gissas. */
@@ -143,12 +178,17 @@ export class TimeTravel {
     this.globe.flyTo(lat, lon);
     // Året ställs till i år tills tiden är gissad, så att tidslinjen inte avslöjar svaret
     this.timeline.year = NOW;
+    this.stopGame?.();
+    delete this.root.dataset.age;
+    this.root.dataset.guessing = 'true';
     this.drawStatus();
     this.body.replaceChildren();
+    const jumped = this.visited.length > 1 ? this.jump() : null;
     const audio = this.config.audioEvents.map(id => this.data.byId[id]).filter(e => e && isVisibleReview(e.review));
     try { await needDetails([...this.stops, ...audio]); } catch { /* utan detaljer: ingen briefing, bild eller ljud */ }
     let quotes = [];
     try { [quotes] = await Promise.all([loadQuotes(), loadMisconceptions()]); } catch { /* utan citaten lottas de inte */ }
+    await jumped;
     if (this.turn !== turn) return;
     this.extra = {
       quotes: quotes.filter(q => isVisibleReview(q.review) && q.original.lang !== 'en'),
@@ -187,14 +227,14 @@ export class TimeTravel {
     }
     const hint = node('p', 'resa-count');
     hint.setAttribute('role', 'status');
-    const clue = this.button(ui('resa.clue', { n: price }), null, () => {
+    const clue = this.button(price ? ui('resa.clue', { n: price }) : ui('resa.freeClue'), null, () => {
       this.coins -= price;
       clue.disabled = true;
       hint.textContent = ui(AGE_KEY[this.config.ages.find(a => a.until == null || this.here.start <= a.until).id]);
       this.drawStatus();
     });
     clue.disabled = this.coins < price;
-    const confirm = this.button(ui('resa.guessConfirm'), null, () => this.guessDone(year));
+    const confirm = this.primary(ui('resa.guessConfirm'), () => this.guessDone(year));
     draw();
     this.show(...[this.place(), this.note ? node('p', 'resa-job', this.note) : null, this.postcard(this.here),
       node('p', 'intro-text', ui('resa.guessTask', { title: t(this.here.title) })), value, slider, steps, confirm, clue, hint].filter(Boolean));
@@ -205,12 +245,16 @@ export class TimeTravel {
 
   guessDone(year) {
     const points = guessPoints(this.here, year, NOW);
+    const miss = guessMiss(this.here, year);
     this.coins += points;
     this.guessed += points;
     this.timeline.year = this.here.start;
+    delete this.root.dataset.guessing;
+    this.root.dataset.age = this.config.ages.find(a => a.until == null || this.here.start <= a.until).id;
     // Anslagstavlan: två olika jobb. Det bättre betalda låses upp av en god gissning.
     const playable = k => {
       const ready = { quote: this.extra.quotes.length, ear: this.extra.clips.length, rumor: this.extra.myths.length };
+      if (k === 'vault' && !this.games.length) return false; // labyrinten är för svår som första jobb
       return k in ready ? ready[k] > 0 : canPlay(this.config, this.stops, this.here, k);
     };
     const first = pickJob(this.config.themes, this.themes, this.games, playable);
@@ -221,37 +265,34 @@ export class TimeTravel {
       offer: offerIn(this.prices, regionOf(this.here)),
       tickets: destinations(this.config, this.stops, this.visited, this.here),
     };
-    this.drawStatus();
-    this.show(this.place(), node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: points }) : points ? ui('resa.near', { n: points }) : ui('resa.wrong')),
-      node('p', 'intro-funfact', `${t(this.here.title)}: ${formatEventTime(this.here)}`),
-      this.button(ui('resa.intoTown'), null, () => this.town()));
+    const stamp = node('p', points >= 2 ? 'resa-verdict is-right' : 'resa-verdict', miss ? ui('resa.off', { n: miss }) : ui('resa.spotOn'));
+    this.town([node('p', 'resa-year', formatEventTime(this.here)), stamp,
+      node('p', 'intro-funfact', [t(this.here.title), points ? ui('resa.plusCoins', { n: points }) : null].filter(Boolean).join(' · '))]);
   }
 
-  /** Stadsskärmen: man väljer själv vart man går. */
-  town() {
+  /** Staden: anslagstavlans två jobb (vilket småspel som gömmer sig bakom får man inte veta), marknaden och tidsmaskinen. */
+  town(news = []) {
     this.drawStatus();
+    const jobs = node('div', 'intro-choices');
+    for (const offer of this.stop.jobs) {
+      const b = this.button(ui(`resa.theme.${offer.theme}`), offer.locked ? ui('resa.locked') : offer.bonus ? ui('resa.betterPay', { n: offer.bonus }) : null,
+        () => this.briefing(offer));
+      b.disabled = !!offer.locked;
+      jobs.append(b);
+    }
     const hub = node('div', 'resa-hub');
-    for (const [icon, key, open] of [['📰', 'resa.board', () => this.board()], ['🛒', 'resa.bazaar', () => this.bazaar()], ['⏳', 'resa.machine', () => this.machine()]]) {
-      const b = this.button(`${icon} ${ui(key)}`, null, open);
+    for (const [name, key, open] of [['market', 'resa.bazaar', () => this.bazaar()], ['machine', 'resa.machine', () => this.machine()]]) {
+      const b = this.button(ui(key), null, open);
+      b.prepend(icon(name));
       hub.append(b);
     }
-    this.show(this.place(), node('p', 'intro-text', ui('resa.townText')), hub);
+    const title = node('p', 'resa-job', ui('resa.board'));
+    title.prepend(icon('board'));
+    this.show(this.place(), ...news, title, this.stop.done ? node('p', 'intro-text', ui('resa.boardDone')) : jobs, hub);
   }
 
   back() {
     return this.button(ui('resa.backToTown'), null, () => this.town());
-  }
-
-  /** Anslagstavlan: två jobb, men vilket småspel som gömmer sig bakom får man inte veta. */
-  board() {
-    const list = node('div', 'intro-choices');
-    for (const offer of this.stop.jobs) {
-      const b = this.button(ui(`resa.theme.${offer.theme}`), offer.locked ? ui('resa.locked') : offer.bonus ? ui('resa.betterPay', { n: offer.bonus }) : ui(`resa.brief.${offer.theme}`),
-        () => this.briefing(offer));
-      b.disabled = !!offer.locked || this.stop.done;
-      list.append(b);
-    }
-    this.show(...[this.place(), node('p', 'resa-job', ui('resa.board')), this.stop.done ? node('p', 'intro-text', ui('resa.boardDone')) : null, list, this.back()].filter(Boolean));
   }
 
   heading(extra) {
@@ -263,37 +304,25 @@ export class TimeTravel {
     this.stop.done = true;
     this.themes.push(offer.theme);
     this.games.push(offer.game);
-    this.show(...[...this.heading(), node('p', 'intro-text', ui(`resa.brief.${offer.theme}`)),
-      node('h3', 'resa-label', t(this.here.title)), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null,
-      this.button(ui('resa.toJob'), null, () => this.askOrder())].filter(Boolean));
-  }
-
-  askOrder() {
-    const q = beforeAfter(this.stops, this.here);
-    if (!q) return this.prepare();
+    const intro = [...this.heading(), node('p', 'intro-text', ui(`resa.brief.${offer.theme}`)),
+      node('h3', 'resa-label', t(this.here.title)), this.here.summary ? node('p', 'intro-funfact', t(this.here.summary)) : null];
+    const q = beforeAfter(this.stops, this.here, this.visited.at(-2));
+    if (!q) return this.show(...intro.filter(Boolean), this.primary(ui('resa.toJob'), () => this.play()));
     const options = node('div', 'intro-choices');
     for (const before of [true, false]) {
       options.append(this.button(ui(before ? 'resa.before' : 'resa.after'), null, () => {
         const right = before === q.before;
         if (right) this.coins++;
         this.drawStatus();
-        this.show(...this.heading(), node('p', 'quiz-verdict', right ? ui('resa.right', { n: 1 }) : ui('resa.wrong')),
-          node('p', 'intro-funfact', `${t(q.other.title)}: ${formatEventTime(q.other)}`), this.button(ui('resa.continue'), null, () => this.prepare()));
+        this.show(...this.heading(), node('p', right ? 'resa-verdict is-right' : 'resa-verdict', right ? ui('resa.right', { n: 1 }) : ui('resa.wrong')),
+          node('p', 'intro-funfact', `${t(q.other.title)}: ${formatEventTime(q.other)}`), this.primary(ui('resa.toJob'), () => this.play()));
       }));
     }
-    this.show(...this.heading(), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options);
+    this.show(...intro.filter(Boolean), node('p', 'intro-text', ui('resa.beforeAfter', { other: t(q.other.title), title: t(this.here.title) })), options);
+    this.root.scrollTop = 0;
   }
 
-  /** Före småspelet: försäkringen ger lön även om det går fel. */
-  prepare() {
-    const { insurancePrice: price, insurancePay: pay } = this.config;
-    const insure = this.button(ui('resa.insure', { n: price, pay }), null, () => { this.coins -= price; this.drawStatus(); this.play(true); });
-    insure.disabled = this.coins < price;
-    this.show(...this.heading(), node('p', 'intro-text', ui('resa.ready', { game: ui(`resa.game.${this.job.game}`) })),
-      this.button(ui('resa.play'), null, () => this.play(false)), insure);
-  }
-
-  play(insured) {
+  play() {
     const here = this.here;
     const { turn } = this;
     const game = playGame(this.job.game, {
@@ -304,25 +333,27 @@ export class TimeTravel {
         p.innerHTML = imageCredit(e, this.data.srcById, false); // imageCredit escapar texten
         return p;
       },
-      done: result => { if (this.turn === turn) this.finish(result, insured); },
+      done: result => { if (this.turn === turn) this.finish(result); },
     });
+    this.stopGame = game.stop;
     this.show(...this.heading(ui(`resa.game.${game.kind}`)), game.el);
+    if (game.kind === 'vault') game.el.scrollIntoView({ block: 'start' }); // knapparna ska synas
   }
 
   /** Efter småspelet: lönen, en del till tidsmaskinen när det gick bra, facit, bilden och källorna. */
-  finish({ points, facit, events }, insured) {
+  finish({ points, facit, events }) {
     const { theme, bonus: offerBonus } = this.job;
     const certified = hasCertificate(this.config, this.wins, theme);
     const bonus = points ? offerBonus + (certified ? this.config.certificateBonus : 0) : 0;
-    const pay = points ? points + bonus : insured ? this.config.insurancePay : 0;
+    const pay = points ? points + bonus : 0;
     if (points) {
       this.wins[theme] = (this.wins[theme] ?? 0) + 1;
       this.parts++;
     }
     this.coins += pay;
     this.drawStatus();
-    const verdict = node('p', 'quiz-verdict', points === 3 ? ui('resa.right', { n: pay })
-      : points ? ui('resa.near', { n: pay }) : pay ? ui('resa.insured', { n: pay }) : ui('resa.wrong'));
+    const verdict = node('p', points ? 'resa-verdict is-right' : 'resa-verdict', points === 3 ? ui('resa.right', { n: pay })
+      : points ? ui('resa.near', { n: pay }) : ui('resa.wrong'));
     const lines = [];
     if (points) lines.push(node('p', 'resa-job', ui('resa.newPart', { n: this.parts, goal: this.config.partsNeeded })));
     if (points && !certified && hasCertificate(this.config, this.wins, theme)) {
@@ -334,7 +365,10 @@ export class TimeTravel {
     about.innerHTML = figure(this.here, this.data.srcById); // samma bild, bildtext och kredit som i faktarutan
     const sources = node('div', 'resa-sources');
     this.drawSources(sources, [this.here, ...events]);
-    this.show(verdict, ...lines, list, this.back(), about, sources);
+    const onward = this.back();
+    onward.classList.add('is-primary');
+    this.show(verdict, ...lines, list, about, onward, sources);
+    this.root.scrollTop = 0;
   }
 
   /** Marknaden: köp, sälj, gräv ned en tidskapsel och gräv upp den i en senare tid. */
@@ -355,14 +389,15 @@ export class TimeTravel {
     if (offer) {
       const price = this.prices[offer][place];
       const full = this.bag.length >= this.config.bagSize;
-      trade(ui('resa.buy', { item: ui(`resa.item.${offer}`) }), full ? ui('resa.bagFull') : null, `−${price}`,
+      trade(ui('resa.buy', { item: ui(`resa.item.${offer}`) }), full ? ui('resa.bagFull') : ui('resa.bestIn', { region: ui(`region.${bestRegion(this.prices, offer)}`) }), `−${price}`,
         full || this.coins < price, () => { this.coins -= price; this.bag.push({ item: offer, paid: price }); this.stop.offer = null; });
     }
     this.bag.forEach((thing, i) => {
       const price = this.prices[thing.item][place];
-      trade(ui('resa.sell', { item: ui(`resa.item.${thing.item}`) }), ui('resa.paid', { n: thing.paid }), `+${price}`,
+      const tip = ui('resa.bestIn', { region: ui(`region.${bestRegion(this.prices, thing.item)}`) });
+      trade(ui('resa.sell', { item: ui(`resa.item.${thing.item}`) }), `${ui('resa.paid', { n: thing.paid })} · ${tip}`, `+${price}`,
         false, () => { this.coins += price; this.bag.splice(i, 1); });
-      if (!this.capsule) {
+      if (!this.capsule && canBury(this.config, this.stops, this.visited, this.here)) {
         trade(ui('resa.bury', { item: ui(`resa.item.${thing.item}`) }), ui('resa.buryHint'), '⛏', false,
           () => { this.capsule = { ...thing, region: place, year: this.here.start }; this.bag.splice(i, 1); });
       }
@@ -374,7 +409,11 @@ export class TimeTravel {
   /** Tidsmaskinen: biljetter, hemresan när delarna räcker, annars ett extrajobb om mynten är slut. */
   machine() {
     const out = [this.place(), node('p', 'resa-job', ui('resa.machine'))];
-    if (this.parts >= this.config.partsNeeded) out.push(this.button(ui('resa.home'), null, () => this.finale()));
+    const missing = missingForHome(this.config, this.visited, this.parts);
+    const left = [['parts', 'resa.needParts'], ['regions', 'resa.needRegions'], ['ages', 'resa.needAges']]
+      .filter(([k]) => missing[k]).map(([k, key]) => ui(key, { n: missing[k] }));
+    if (left.length) out.push(node('p', 'resa-count', `${ui('resa.need')} ${left.join(', ')}`));
+    else out.push(this.primary(ui('resa.home'), () => this.finale()));
     const list = this.stop.tickets.filter(d => d.cost <= this.coins);
     if (list.length) {
       out.push(node('p', 'intro-text', ui('resa.next')));
@@ -386,7 +425,7 @@ export class TimeTravel {
       }
       out.push(box);
     } else if (this.stop.done) {
-      out.push(this.button(ui('resa.extraJob'), ui('resa.broke'), () => { this.stop.done = false; this.hops++; this.board(); }));
+      out.push(this.button(ui('resa.extraJob'), ui('resa.broke'), () => { this.stop.done = false; this.hops++; this.town(); }));
     } else {
       out.push(node('p', 'intro-text', ui('resa.broke')));
     }
@@ -438,8 +477,9 @@ export class TimeTravel {
     this.timeline.year = NOW;
     const log = node('ol', 'resa-facit');
     for (const e of [...new Set(this.visited)].sort((a, b) => a.start - b.start)) log.append(node('li', null, `${formatEventTime(e)}: ${t(e.title)} (${t(e.place)})`));
-    this.show(node('p', 'quiz-verdict', ui('resa.won', { n: this.coins })), node('p', 'resa-year', ui('resa.score', { n: score })),
-      this.button(ui('resa.again'), null, () => this.intro()), ...this.topList(), node('p', 'resa-job', ui('resa.logbook')), log);
+    const diploma = node('div', 'resa-diploma');
+    diploma.append(icon('machine'), node('p', 'resa-place', ui('resa.won', { n: this.coins })), node('p', 'resa-year resa-score', ui('resa.score', { n: score })));
+    this.show(diploma, this.primary(ui('resa.again'), () => this.intro()), ...this.topList(), node('p', 'resa-job', ui('resa.logbook')), log);
   }
 
   readTop() {

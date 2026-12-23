@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -82,7 +82,7 @@ test('Ljusarkivet går alltid att lösa och kräver minst sju drag', () => {
   const rnd = seeded(5);
   for (let i = 0; i < 300; i++) {
     const vault = makeVault(rnd);
-    assert.ok(vault.par >= 7 && vault.par === vaultPar(vault));
+    assert.ok(vault.par >= 6 && vault.par === vaultPar(vault));
   }
 });
 
@@ -111,7 +111,7 @@ test('temajobben lottas så att spelet går att spela och temat inte upprepas', 
 test('före eller efter har alltid ett tydligt svar', () => {
   const rnd = seeded(13);
   for (const here of stops) {
-    const q = beforeAfter(stops, here, rnd);
+    const q = beforeAfter(stops, here, undefined, rnd);
     assert.equal(q.before, q.other.start < here.start);
     assert.ok(Math.abs(q.other.start - here.start) >= 100);
   }
@@ -152,4 +152,16 @@ test('tidstjuven tar aldrig mer än man har, topplistan har högst fem och final
   const set = finaleSet(stops.slice(0, 8), seeded(4));
   assert.deepEqual(set.answer.map(e => e.start), set.options.map(e => e.start).sort((a, b) => a - b));
   assert.ok(tripScore({ parts: 5, guessed: 10, finale: 4, coins: 3, stamps: 6, hops: 6 }) > 0);
+});
+
+test('hemresan kräver delar och pass, och förra stoppet används i jämförelsen', () => {
+  assert.deepEqual(missingForHome(config, stops.slice(0, 1), 0), { parts: config.partsNeeded, regions: config.goal.regions - 1, ages: config.goal.ages - 1 });
+  assert.deepEqual(missingForHome(config, stops, config.partsNeeded), { parts: 0, regions: 0, ages: 0 });
+  const here = stops[0];
+  const pyramid = byId.cheopspyramiden;
+  const previous = stops.find(e => e.start > 1900);
+  assert.equal(beforeAfter(stops, pyramid, previous).other, previous);
+  assert.equal(bestRegion({ flute: { europe: 2, asia: 6 } }, 'flute'), 'asia');
+  assert.equal(canBury(config, stops, stops, here), false);
+  assert.equal(guessMiss(here, here.start), 0);
 });

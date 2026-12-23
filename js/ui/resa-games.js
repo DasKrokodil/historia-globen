@@ -4,7 +4,7 @@ import { t, formatEventTime } from '../model.js';
 import { LANG } from '../i18n.js';
 import { ui } from '../i18n.js';
 import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, isLit, VAULT } from '../resa-rules.js';
-import { node } from './resa-dom.js';
+import { node, icon } from './resa-dom.js';
 
 const line = e => `${t(e.title)}: ${formatEventTime(e)}`;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -40,7 +40,7 @@ function order(ctx) {
       b.querySelector('.resa-label').prepend(`${picked.length}. `);
       if (picked.length < set.answer.length) { options.querySelector('button:not([disabled])')?.focus(); return; }
       const right = picked.filter((p, i) => p === set.answer[i]).length;
-      ctx.done({ points: right === set.answer.length ? 3 : picked[0] === set.answer[0] ? 1 : 0, facit: set.answer.map(line), events: set.answer });
+      ctx.done({ points: right === set.answer.length ? 3 : 0, facit: set.answer.map(line), events: set.answer });
     });
     options.append(b);
   }
@@ -114,7 +114,7 @@ function courier({ here, stops, data, done }) {
 
 /** Vykortet har gått sönder: byt plats på bitarna två och två tills bilden är hel. */
 function puzzle({ here, done, credit }) {
-  const SIZE = 3;
+  const SIZE = 3, MAX_MOVES = 14;
   const tiles = shuffledTiles(SIZE * SIZE);
   const el = node('div');
   el.append(node('p', 'intro-text', ui('resa.puzzleTask')));
@@ -123,7 +123,7 @@ function puzzle({ here, done, credit }) {
   let first = null, moves = 0, over = false;
   const finish = points => { over = true; done({ points, facit: [line(here)], events: [here] }); };
   const draw = () => {
-    count.textContent = ui('resa.moves', { n: moves });
+    count.textContent = ui('resa.moves', { n: moves, max: MAX_MOVES });
     [...board.children].forEach((b, i) => {
       const v = tiles[i];
       b.style.backgroundPosition = `${(v % SIZE) * 50}% ${Math.floor(v / SIZE) * 50}%`;
@@ -142,6 +142,7 @@ function puzzle({ here, done, credit }) {
       first = null;
       draw();
       if (tiles.every((v, j) => v === j)) finish(moves <= 8 ? 3 : 1);
+      else if (moves >= MAX_MOVES) finish(0);
     });
     board.append(b);
   }
@@ -162,7 +163,9 @@ function memory(ctx) {
   const board = node('div', 'resa-memory');
   const cards = set.flatMap(e => [{ e, photo: true }, { e, photo: false }]);
   const order = shuffledTiles(cards.length);
+  const MAX_MISSES = 6;
   let open = [], misses = 0, pairs = 0;
+  const count = node('p', 'resa-count', ui('resa.misses', { n: 0, max: MAX_MISSES }));
   for (const i of order) {
     const card = cards[i];
     const b = node('button', null, '?');
@@ -189,7 +192,8 @@ function memory(ctx) {
         if (++pairs === set.length) ctx.done({ points: misses <= 3 ? 3 : 1, facit: set.map(line), events: set });
         return;
       }
-      misses++;
+      count.textContent = ui('resa.misses', { n: ++misses, max: MAX_MISSES });
+      if (misses >= MAX_MISSES) { ctx.done({ points: 0, facit: set.map(line), events: set }); return; }
       setTimeout(() => {
         for (const o of [x, y]) { o.b.textContent = '?'; o.b.setAttribute('aria-label', ui('resa.hidden')); }
         open = [];
@@ -197,7 +201,7 @@ function memory(ctx) {
     });
     board.append(b);
   }
-  el.append(board, ...set.map(ctx.credit)); // bildernas upphov ska synas medan de visas
+  el.append(board, count, ...set.map(ctx.credit)); // bildernas upphov ska synas medan de visas
   return { kind: 'memory', el, postcard: false };
 }
 
@@ -217,18 +221,26 @@ function languageButtons(ctx, answer, list, onPick) {
 function ear(ctx) {
   const clip = pick(ctx.clips);
   const el = node('div');
-  const audio = node('audio', 'resa-audio');
-  audio.controls = true;
+  const audio = new Audio(clip.file);
   audio.preload = 'none';
-  audio.src = clip.file;
+  const play = node('button', 'resa-listen');
+  play.type = 'button';
+  play.append(icon('play'), node('span', null, ui('resa.listen')));
+  const playing = on => { play.classList.toggle('is-playing', on); play.setAttribute('aria-pressed', String(on)); };
+  for (const [event, on] of [['play', true], ['pause', false], ['ended', false]]) audio.addEventListener(event, () => playing(on));
+  play.addEventListener('click', () => {
+    if (audio.paused) { audio.currentTime = 0; audio.play().catch(() => playing(false)); } else audio.pause();
+  });
+  playing(false);
   const source = ctx.data.srcById[clip.source];
-  el.append(node('p', 'intro-text', ui('resa.earTask')), audio, languageButtons(ctx, clip.lang, ctx.config.languages, right => ctx.done({
+  const stop = () => audio.pause();
+  el.append(node('p', 'intro-text', ui('resa.earTask')), play, languageButtons(ctx, clip.lang, ctx.config.languages, right => stop() || ctx.done({
     points: right ? 3 : 0,
     // Upphovet visas efter svaret, eftersom det kan avslöja språket
     facit: [`”${clip.text}” – ${languageName(clip.lang)}`, [clip.speaker, t(source?.license)].filter(Boolean).join(' · ')],
     events: [{ sources: [clip.source] }],
   })));
-  return { kind: 'ear', el, postcard: false };
+  return { kind: 'ear', el, postcard: false, stop };
 }
 
 /** Den okända skriften: vilket språk är citatet skrivet på? */
@@ -277,7 +289,7 @@ function vault({ done }) {
     cells.forEach((cell, i) => {
       const lit = isLit(maze, i, turn), soon = isLit(maze, i, turn + 1);
       cell.className = maze.walls.includes(i) ? 'is-wall' : [lit ? 'is-lit' : '', soon ? 'is-soon' : ''].join(' ');
-      cell.textContent = i === at ? '🕵' : i === VAULT.goal ? '🚪' : '';
+      cell.replaceChildren(...(i === at ? [icon('agent')] : i === VAULT.goal ? [icon('door')] : []));
     });
     const near = [['dirUp', [0, -1]], ['dirLeft', [-1, 0]], ['dirRight', [1, 0]], ['dirDown', [0, 1]]].map(([dir, move]) => {
       const to = vaultStep(maze, at, move);
@@ -316,7 +328,7 @@ function vault({ done }) {
     move(step);
   });
   draw();
-  el.append(board, pad, status);
+  el.append(board, node('p', 'resa-legend', ui('resa.vaultLegend')), pad, status);
   return { kind: 'vault', el, postcard: false };
 }
 

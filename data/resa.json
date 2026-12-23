@@ -75,8 +75,6 @@
  ],
  "startCoins": 8,
  "cluePrice": 1,
- "insurancePrice": 1,
- "insurancePay": 2,
  "themes": [
   {
    "id": "archive",
@@ -130,7 +128,7 @@
  "certificateAt": 2,
  "certificateBonus": 1,
  "partsNeeded": 5,
- "innPrice": 2,
+ "innPrice": 1,
  "thiefRisk": 0.25,
  "thiefTakes": 2,
  "capsuleYears": 100,
