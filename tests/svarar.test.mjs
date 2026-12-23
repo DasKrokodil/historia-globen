@@ -16,9 +16,9 @@ test('nyaHandelser: det som börjar mellan förra och nya året, åt båda håll
   assert.deepEqual(ids([e('gammal', 900), e('c', 1005)], 0, 1005), ['c']); // stort hopp: bara det som nyss börjat
 });
 
-test('nyaHandelser: utan säkert år, plats eller källkontroll ringas inget in, och högst tolv', () => {
+test('nyaHandelser: utan säkert år, plats eller källkontroll ringas inget in, och högst fyra', () => {
   const ev = [e('p', 10, { kind: 'person' }), e('grov', 10, { precision: 7 }), e('fraga', 10, { edtf: '0010?' }),
     e('utkast', 10, { review: 'draft' }), e('utanplats', 10, { _lat: undefined }), e('annan', 10, { category: 'y' })];
   assert.deepEqual(ids(ev, 9, 10, { ...val, filter: new Set(['x']) }), []);
-  assert.equal(nyaHandelser(Array.from({ length: 20 }, (_, i) => e(`n${i}`, 10)), 9, 10, val).length, 12);
+  assert.equal(nyaHandelser(Array.from({ length: 20 }, (_, i) => e(`n${i}`, 10)), 9, 10, val).length, 4);
 });
