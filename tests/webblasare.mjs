@@ -20689,6 +20689,42 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Provläget Jordens historia (#397, #51): ?prova=jorden öppnar jordens läge vid 250 miljoner år med den forntida kartan, som följer tiden. Ett produktionsbygge har inte läget.
+  await check('jordens läge: ?prova=jorden visar den forntida kartan, som följer tiden och är märkt Rekonstruktion (#51)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    const kartor = new Set();
+    cp.on('request', r => { const m = /forntida-kust\/(\d+)Ma\.json/.exec(r.url()); if (m) kartor.add(Number(m[1])); });
+    try {
+      const base = BASE.replace(/#.*$/, '');
+      await cpAw.goto(`${base}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) {
+        if (await cp.locator('#geo-slider').count()) throw new Error('jordens läge finns i ett bygge utan provlägen');
+        return 'bygget har inte provlägen: ?prova=jorden gör ingenting';
+      }
+      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark summary strong')?.textContent ?? ''), ma, { timeout: T.step });
+      await shows(250);
+      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); return { text: e.querySelector('summary').innerText, all: e.textContent, border: getComputedStyle(e).borderTopStyle, open: e.querySelector('details').open }; });
+      if (!/Rekonstruktion/.test(mark.text) || mark.border !== 'dashed' || mark.open) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      for (const w of ['Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
+      // Globen syns: reglagets panel tar högst halva höjden, och inget går ur sidled
+      const ytor = await cp.evaluate(() => ({ top: document.getElementById('geo-slider').getBoundingClientRect().top, h: innerHeight, over: document.documentElement.scrollWidth - innerWidth }));
+      if (ytor.top < ytor.h / 2 || ytor.over > 0) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
+      await shows(95);
+      // Äldre än kartorna: dagens kust och en märkning som säger det
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('.geo-mark')?.textContent ?? ''), null, { timeout: T.step });
+      if (kartor.size > 6) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade`;
+    } finally { await cp.close(); }
+  });
+
   // Jordens läge, översiktsraden (#1519): hela jordens historia på en rad i ärlig skala; ett drag flyttar tiden också före fanerozoikum, där en förklaring
   // om att kartan saknas står synlig; människans historia ritas inte som ett streck utan förklaras i text.
   await check('jordens läge: översiktsraden visar hela jordens historia, flyttar tiden före fanerozoikum med förklaring och säger att människans historia inte ryms (#1519)', async () => {

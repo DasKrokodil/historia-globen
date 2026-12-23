@@ -182,6 +182,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
+    earthMap: isProva('jorden'),
+    onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -1262,7 +1265,7 @@ async function start() {
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
-  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr.close(refocus !== false), { opener: () => app.qr.opener });
+  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr?.close(refocus !== false), { opener: () => app.qr?.opener });
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
   // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
@@ -1356,9 +1359,10 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
-  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
-  if (geologicPreview(location.search)) {
-    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
+  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
+  if (geologicPreview(location.search) || isProva('jorden')) {
+    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
