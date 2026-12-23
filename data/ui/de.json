@@ -2192,5 +2192,8 @@
   "resa.extraAge": "Wann war das? {title}",
   "resa.extraDone": "{n} von {goal} richtig! +{pay} Münzen",
   "resa.backToMachine": "Zur Zeitmaschine",
-  "resa.tick.extra": "Keine Münzen für Treibstoff? Hier gibt es einen Nebenjob. Lohn bekommst du immer!"
+  "resa.tick.extra": "Keine Münzen für Treibstoff? Hier gibt es einen Nebenjob. Lohn bekommst du immer!",
+  "prova.rymden.note": "Schematische Bahnen, keine echten Positionen oder Höhen",
+  "prova.rymden.stop": "Bahnen anhalten",
+  "prova.rymden.start": "Bahnen starten"
 }

@@ -2067,5 +2067,8 @@
   "resa.extraAge": "När var det här? {title}",
   "resa.extraDone": "{n} av {goal} rätt! +{pay} mynt",
   "resa.backToMachine": "Till tidsmaskinen",
-  "resa.tick.extra": "Inga mynt till bränsle? Här finns ett extrajobb. Lön får du alltid!"
+  "resa.tick.extra": "Inga mynt till bränsle? Här finns ett extrajobb. Lön får du alltid!",
+  "prova.rymden.note": "Schematiska banor, inte verkliga positioner eller höjder",
+  "prova.rymden.stop": "Stanna banorna",
+  "prova.rymden.start": "Starta banorna"
 }

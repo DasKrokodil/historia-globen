@@ -2192,5 +2192,8 @@
   "resa.extraAge": "¿Cuándo fue esto? {title}",
   "resa.extraDone": "¡{n} de {goal} bien! +{pay} monedas",
   "resa.backToMachine": "A la máquina del tiempo",
-  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!"
+  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!",
+  "prova.rymden.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
+  "prova.rymden.stop": "Detener las órbitas",
+  "prova.rymden.start": "Iniciar las órbitas"
 }

@@ -3137,6 +3137,32 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Rymden (?prova=rymden): objekten i bana följer året, rör sig, går att stanna och öppnar händelsen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1995`);
+      if (await tp.locator('#prova-rymden').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /js\/rymden/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=rymden#y=1995`);
+      const objekt = () => tp.locator('#prova-rymden .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      await tp.locator('#prova-rymden .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      if (await objekt() !== 'hubble,mir') throw new Error(`1995: ${await objekt()}`);
+      const lage = () => tp.locator('#prova-rymden').evaluate(e => [...e.children].map(c => c.style.transform).join());
+      const fore = await lage();
+      await tp.waitForFunction(f => [...document.getElementById('prova-rymden').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-rymden.png`) });
+      await tp.locator('#prova-banor-stopp').click();
+      await tp.waitForTimeout(1200); // klotet kan glida klart
+      const still = await lage();
+      await tp.waitForTimeout(600);
+      if (await lage() !== still) throw new Error('banorna rör sig efter Stanna banorna');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.locator('#prova-rymden [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
+      await tp.locator('#detail[data-event-id="hubble-skjuts-upp-1990"]').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

@@ -2192,5 +2192,8 @@
   "resa.extraAge": "C’était quand ? {title}",
   "resa.extraDone": "{n} bonnes réponses sur {goal} ! +{pay} pièces",
   "resa.backToMachine": "Vers la machine à remonter le temps",
-  "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !"
+  "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !",
+  "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
+  "prova.rymden.stop": "Arrêter les orbites",
+  "prova.rymden.start": "Relancer les orbites"
 }
