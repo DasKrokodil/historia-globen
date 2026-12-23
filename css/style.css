@@ -205,6 +205,7 @@ body {
   line-height: 22px;
   pointer-events: auto;
   cursor: zoom-in;
+  z-index: 1; /* över rikenas och religionernas osynliga symbolknappar (.gorigin): ett tryck på ringen ska gå till klungan */
 }
 .gcluster:hover { background: linear-gradient(var(--night-3), var(--night-3)) padding-box, var(--ring, var(--brass)) border-box; }
 /* Vad klungan innehåller, vid hovring och tangentbordsfokus (#243): texten står i data-contents */
