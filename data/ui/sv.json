@@ -1808,5 +1808,7 @@
   "quote.original": "Originalet ({lang}):",
   "quote.originalPlain": "Originalet:",
   "quote.about": "Om citatet",
-  "place.jumpTo": "Hoppa till {time}"
+  "place.jumpTo": "Hoppa till {time}",
+  "prova.label": "Provläge: {name}",
+  "prova.off": "Stäng av"
 }

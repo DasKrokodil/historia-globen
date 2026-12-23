@@ -618,6 +618,13 @@ if _prov.returncode != 0:
     for _rad in _prov.stderr.strip().splitlines():
         err(_rad)
 
+# 2c. Provläget ?prova= (#4458): får bara vara påslaget i bygget för dev
+_prova = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'provlage.py'), 'kontrollera', str(DIST)],
+                        capture_output=True, text=True)
+if _prova.returncode != 0:
+    for _rad in _prova.stderr.strip().splitlines():
+        err(_rad)
+
 # 3. JSON-syntax
 for p in sorted(DIST.rglob('*.json')):
     load(rel(p))

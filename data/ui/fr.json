@@ -1928,5 +1928,7 @@
   "quote.original": "Original ({lang}) :",
   "quote.originalPlain": "Original :",
   "quote.about": "À propos de la citation",
-  "place.jumpTo": "Aller à {time}"
+  "place.jumpTo": "Aller à {time}",
+  "prova.label": "Mode essai : {name}",
+  "prova.off": "Désactiver"
 }

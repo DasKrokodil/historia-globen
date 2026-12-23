@@ -2830,6 +2830,11 @@ details.used-by summary:hover { color: var(--parchment); }
 /* "Nästa paus: …" står i stegradens plats i bred skärm (absolut placerad): raden behåller sin höjd, så att texten inte hamnar på tidsreglaget */
 @media (min-width: 1100px) { .app.focusing.place-sequence .controls:has(#next-pause:not([hidden])) { min-height: 32px; } }
 
+/* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
+.prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
+.prova-note .prova-off { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
+.app.duk .prova-note { display: none; }
 .jump-back { display: flex; align-items: center; gap: 6px; margin-top: 4px; pointer-events: auto; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .jump-back[hidden] { display: none; }
 .jump-back .link-btn { min-height: 32px; font: inherit; }
