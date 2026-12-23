@@ -10737,6 +10737,32 @@ async function run(browser, vp) {
       await tp.mouse.move(now.x, now.y, { steps: 4 });
       await tp.waitForFunction(() => { const t = document.getElementById('empire-area-tip'); return t && !t.hidden && /Kaffa/.test(t.textContent) && /1390/.test(t.textContent); }, null, { timeout: T.step });
 
+      // 4. #4129: inzoomad ligger landskortet Nigeria under Benins romb. Trycket på romben öppnar ändå staten, och tipset visas; 30 px bredvid öppnas landet
+      const zoomBenin = async zoom => {
+        await fresh();
+        await tp.waitForFunction(() => window.__stateTest.flatMap.placeAt, null, { timeout: T.step });
+        await tp.evaluate(z => { const T = window.__stateTest, g = T.areas.activeStates.find(x => x.id === 'kungariket-benin'), [lon, lat] = g.capitalPoint.point.coordinates; T.flatMap.setView(lat, lon, z); }, zoom);
+        await tp.waitForFunction(() => window.__stateTest.flatMap.placeAt({ lat: 6.3, lon: 5.6 }), null, { timeout: T.load }); // landskorten och deras gränser har laddats
+        return where('kungariket-benin');
+      };
+      for (const zoom of [1.25, 2]) {
+        let at = await zoomBenin(zoom);
+        await tp.touchscreen.tap(at.x, at.y);
+        await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        if (!(await detailTitle()).includes('Benin')) throw new Error(`zoom ${zoom}: trycket på Benins romb öppnade "${await detailTitle()}"`);
+        await closeDetail();
+        at = await zoomBenin(zoom);
+        await tp.mouse.move(at.x - 20, at.y - 20);
+        await tp.mouse.move(at.x, at.y, { steps: 4 });
+        await tp.waitForFunction(() => { const t = document.getElementById('empire-area-tip'); return t && !t.hidden && /Benin/.test(t.textContent); }, null, { timeout: T.step });
+        at = await zoomBenin(zoom);
+        await tp.touchscreen.tap(at.x + 30, at.y - 30);
+        await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        const beside = await detailTitle(); // Nigeria är smalare än 30 px här, så det blir grannlandets kort
+        if (/Benin|Dahomey/.test(beside)) throw new Error(`zoom ${zoom}: ett tryck bredvid romben öppnade "${beside}" i stället för ett landskort`);
+        await closeDetail();
+      }
+
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll i 400 px');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `Dahomey och Benin (${Math.round(apart)} px isär) väljs direkt, Kaffas romb ligger ovanför kortet (y ${Math.round(after.y)} mot kortets ${Math.round(sheetTop)}) och tipset säger namn och årtal`;
