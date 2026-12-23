@@ -31,7 +31,7 @@
     "explore": { "sv": "Utforska fritt", "en": "Explore freely", "fr": "Explorer librement", "de": "Frei erkunden", "es": "Explorar libremente" },
     "follow": { "sv": "Följ en berättelse", "en": "Follow a story", "fr": "Suivre un récit", "de": "Einer Geschichte folgen", "es": "Seguir una historia" },
     "surprise": { "sv": "Överraska mig", "en": "Surprise me", "fr": "Surprenez-moi", "de": "Überraschen Sie mich", "es": "Sorpréndame" },
-    "story": { "sv": "Följ berättelsen: {title}", "en": "Follow the story: {title}", "fr": "Suivre le récit : {title}", "de": "Der Geschichte folgen: {title}", "es": "Seguir la historia: {title}" },
+    "story": { "sv": "Följ berättelsen: {title}", "en": "Follow the story: {title}", "fr": "Suivre le récit : {title}", "de": "Der Geschichte folgen: {title}", "es": "Seguir la historia: {title}" },
     "task": { "sv": "Gör ett uppdrag", "en": "Do a task", "fr": "Faire une mission", "de": "Eine Aufgabe lösen", "es": "Hacer una misión" },
     "start": { "sv": "Kom igång", "en": "Get started", "fr": "Commencer", "de": "Los geht's", "es": "Empezar" }
   }
