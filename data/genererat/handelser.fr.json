@@ -2914,6 +2914,7 @@
 "ratanakyrkan-grundas-1925":{"place":{"fr":"Rātana Pā, près de Whanganui, Nouvelle-Zélande"},"title":{"fr":"Fondation de l’Église Rātana"}},
 "atash-behram-i-yazd-1934":{"place":{"fr":"Yazd, Iran"},"title":{"fr":"Achèvement du temple du feu zoroastrien de Yazd"}},
 "suzuki-och-riskliet-1910":{"place":{"fr":"Université impériale de Tokyo, Tokyo, Japon"},"title":{"fr":"Suzuki trouve une substance vitale dans le son de riz"},"note":{"title":{"fr":"À savoir"}}},
+"salvarsan-mot-syfilis-1909":{"place":{"fr":"Institut de Paul Ehrlich, Francfort-sur-le-Main, Allemagne"},"title":{"fr":"Hata et Ehrlich trouvent un remède contre la syphilis"},"note":{"title":{"fr":"À propos de la datation"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3667,5 +3668,6 @@
 "neasden-mandir-1995":{"place":{"fr":"Neasden, Londres, Angleterre"},"title":{"fr":"Inauguration du temple hindou de Neasden"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"fr":"Haïti (le marqueur est dans la capitale, Port-au-Prince)"},"title":{"fr":"Le vodou est officiellement reconnu en Haïti"}},
 "mae-jemison-sts-47-1992":{"place":{"fr":"Centre spatial Kennedy, Floride, États-Unis"},"title":{"fr":"Mae Jemison part dans l’espace à bord d’Endeavour"},"note":{"title":{"fr":"Les sources divergent"}}},
-"malariavaccinet-spf66-1988":{"place":{"fr":"Instituto de Inmunología, hôpital San Juan de Dios, Bogotá, Colombie"},"title":{"fr":"Le vaccin antipaludique SPf66 est testé sur des humains"},"note":{"title":{"fr":"Un vaccin contesté"}}}
+"malariavaccinet-spf66-1988":{"place":{"fr":"Instituto de Inmunología, hôpital San Juan de Dios, Bogotá, Colombie"},"title":{"fr":"Le vaccin antipaludique SPf66 est testé sur des humains"},"note":{"title":{"fr":"Un vaccin contesté"}}},
+"kubas-vaccin-mot-meningokocker-b":{"place":{"fr":"Institut Finlay, La Havane, Cuba ; les écoles de l’essai se trouvaient dans sept provinces"},"title":{"fr":"Cuba teste un vaccin contre le méningocoque B"},"note":{"title":{"fr":"Les sources divergent"}}}
 }}

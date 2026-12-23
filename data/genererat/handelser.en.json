@@ -2914,6 +2914,7 @@
 "ratanakyrkan-grundas-1925":{"place":{"en":"Rātana Pā near Whanganui, New Zealand"},"title":{"en":"The Rātana Church is founded"}},
 "atash-behram-i-yazd-1934":{"place":{"en":"Yazd, Iran"},"title":{"en":"The Zoroastrian fire temple in Yazd is completed"}},
 "suzuki-och-riskliet-1910":{"place":{"en":"Tokyo Imperial University, Tokyo, Japan"},"title":{"en":"Suzuki finds a vital substance in rice bran"},"note":{"title":{"en":"Good to know"}}},
+"salvarsan-mot-syfilis-1909":{"place":{"en":"Paul Ehrlich’s institute, Frankfurt am Main, Germany"},"title":{"en":"Hata and Ehrlich find a treatment for syphilis"},"note":{"title":{"en":"About the dating"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3667,5 +3668,6 @@
 "neasden-mandir-1995":{"place":{"en":"Neasden, London, England"},"title":{"en":"The Hindu temple in Neasden is inaugurated"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"en":"Haiti (the marker is in the capital, Port-au-Prince)"},"title":{"en":"Vodou is officially recognised in Haiti"}},
 "mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"},"note":{"title":{"en":"The sources differ"}}},
-"malariavaccinet-spf66-1988":{"place":{"en":"Instituto de Inmunología, San Juan de Dios Hospital, Bogotá, Colombia"},"title":{"en":"The malaria vaccine SPf66 is tested on people"},"note":{"title":{"en":"A disputed vaccine"}}}
+"malariavaccinet-spf66-1988":{"place":{"en":"Instituto de Inmunología, San Juan de Dios Hospital, Bogotá, Colombia"},"title":{"en":"The malaria vaccine SPf66 is tested on people"},"note":{"title":{"en":"A disputed vaccine"}}},
+"kubas-vaccin-mot-meningokocker-b":{"place":{"en":"Finlay Institute, Havana, Cuba; the schools in the trial were in seven provinces"},"title":{"en":"Cuba tests a vaccine against meningococcus B"},"note":{"title":{"en":"The sources differ"}}}
 }}

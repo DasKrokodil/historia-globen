@@ -2914,6 +2914,7 @@
 "ratanakyrkan-grundas-1925":{"place":{"de":"Rātana Pā bei Whanganui, Neuseeland"},"title":{"de":"Die Rātana-Kirche wird gegründet"}},
 "atash-behram-i-yazd-1934":{"place":{"de":"Yazd, Iran"},"title":{"de":"Der zoroastrische Feuertempel in Yazd wird fertiggestellt"}},
 "suzuki-och-riskliet-1910":{"place":{"de":"Kaiserliche Universität Tokio, Tokio, Japan"},"title":{"de":"Suzuki findet einen lebenswichtigen Stoff in Reiskleie"},"note":{"title":{"de":"Zu wissen"}}},
+"salvarsan-mot-syfilis-1909":{"place":{"de":"Paul Ehrlichs Institut, Frankfurt am Main, Deutschland"},"title":{"de":"Hata und Ehrlich finden ein Mittel gegen Syphilis"},"note":{"title":{"de":"Zur Datierung"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3667,5 +3668,6 @@
 "neasden-mandir-1995":{"place":{"de":"Neasden, London, England"},"title":{"de":"Der Hindu-Tempel in Neasden wird eingeweiht"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"de":"Haiti (die Markierung steht in der Hauptstadt Port-au-Prince)"},"title":{"de":"Vodou wird in Haiti offiziell anerkannt"}},
 "mae-jemison-sts-47-1992":{"place":{"de":"Kennedy Space Center, Florida, USA"},"title":{"de":"Mae Jemison fliegt mit der Endeavour ins All"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
-"malariavaccinet-spf66-1988":{"place":{"de":"Instituto de Inmunología, Krankenhaus San Juan de Dios, Bogotá, Kolumbien"},"title":{"de":"Der Malariaimpfstoff SPf66 wird an Menschen erprobt"},"note":{"title":{"de":"Ein umstrittener Impfstoff"}}}
+"malariavaccinet-spf66-1988":{"place":{"de":"Instituto de Inmunología, Krankenhaus San Juan de Dios, Bogotá, Kolumbien"},"title":{"de":"Der Malariaimpfstoff SPf66 wird an Menschen erprobt"},"note":{"title":{"de":"Ein umstrittener Impfstoff"}}},
+"kubas-vaccin-mot-meningokocker-b":{"place":{"de":"Finlay-Institut, Havanna, Kuba; die Schulen der Studie lagen in sieben Provinzen"},"title":{"de":"Kuba erprobt einen Impfstoff gegen Meningokokken B"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
 }}
