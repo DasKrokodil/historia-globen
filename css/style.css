@@ -4301,7 +4301,7 @@ span.theme-event:hover { background: none; outline: none; }
    Gäller alla höjder (#3407, U-16): förut bara upp till 880 px, och i 1400 × 900 fyllde bilden (294 px) hela rutan så att texten låg gömd under den. */
 @media (min-width: 761px) {
   .detail-card { max-height: max(150px, min(56vh, calc(100dvh - 330px))); scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
-  .detail-fig img { aspect-ratio: auto; height: clamp(110px, 22vh, 220px); }
+  .detail-fig img { aspect-ratio: auto; height: clamp(110px, 21vh, 220px); }
 }
 
 /* Låg yta, alla bredder (200 % zoom och liggande telefon): turkortet tar plats ovanför turraden i stället för att räknas ur ett fast avstånd,
