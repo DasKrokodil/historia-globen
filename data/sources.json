@@ -10786,6 +10786,17 @@
     {"id": "commons-ll-hat-db76a57ef6", "title": "LL-Q33491 (hat)-Jnermano-Gwo dekouvèt.wav (Lingua Libre på Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:LL-Q33491_(hat)-Jnermano-Gwo_dekouv%C3%A8t.wav", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "commons-ll-atj-8b178639b6", "title": "LL-Q56590 (atj)-Bilbo40-Manawan.wav (Lingua Libre på Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:LL-Q56590_(atj)-Bilbo40-Manawan.wav", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "commons-ll-atj-138ab868e7", "title": "LL-Q56590 (atj)-Missatikamekw-Opictikweak.wav (Lingua Libre på Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:LL-Q56590_(atj)-Missatikamekw-Opictikweak.wav", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
-    {"id": "commons-ll-atj-680fb74a86", "title": "LL-Q56590 (atj)-Missatikamekw-Moriak.wav (Lingua Libre på Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:LL-Q56590_(atj)-Missatikamekw-Moriak.wav", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
+    {"id": "commons-ll-atj-680fb74a86", "title": "LL-Q56590 (atj)-Missatikamekw-Moriak.wav (Lingua Libre på Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:LL-Q56590_(atj)-Missatikamekw-Moriak.wav", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-factory-acts", "title": "Factory Acts – Wikipedia", "url": "https://en.wikipedia.org/wiki/Factory_Acts", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-de-bad-blankenburg", "title": "Bad Blankenburg – Wikipedia (tyska)", "url": "https://de.wikipedia.org/wiki/Bad_Blankenburg", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-froebel", "title": "Friedrich Fröbel – Wikipedia", "url": "https://en.wikipedia.org/wiki/Friedrich_Fr%C3%B6bel", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-sv-folkskola", "title": "Folkskola – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Folkskola", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-education-empire-japan", "title": "Education in the Empire of Japan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Education_in_the_Empire_of_Japan", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-maria-montessori", "title": "Maria Montessori – Wikipedia", "url": "https://en.wikipedia.org/wiki/Maria_Montessori", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-save-the-children", "title": "Save the Children – Wikipedia", "url": "https://en.wikipedia.org/wiki/Save_the_Children", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-declaration-rights-child", "title": "Declaration of the Rights of the Child – Wikipedia", "url": "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_the_Child", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-unicef", "title": "UNICEF – Wikipedia", "url": "https://en.wikipedia.org/wiki/UNICEF", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-sv-barnaga", "title": "Barnaga – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Barnaga", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-crc", "title": "Convention on the Rights of the Child – Wikipedia", "url": "https://en.wikipedia.org/wiki/Convention_on_the_Rights_of_the_Child", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
   ]
 }

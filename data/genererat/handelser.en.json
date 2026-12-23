@@ -2495,6 +2495,10 @@
 "shah-jahan-mosken-woking-1889":{"place":{"en":"Woking, England"},"title":{"en":"The Shah Jahan Mosque is built in Woking"}},
 "maha-bodhi-sallskapet-grundas-1891":{"place":{"en":"Colombo, Sri Lanka (the marker is in the city centre)"},"title":{"en":"The Maha Bodhi Society is founded in Colombo"}},
 "vivekananda-i-chicago-1893":{"place":{"en":"Chicago, Illinois, USA"},"title":{"en":"Vivekananda speaks at the Parliament of the World’s Religions in Chicago"}},
+"barnarbete-i-fabrikerna-begransas-1833":{"place":{"en":"London"},"title":{"en":"Child labour in factories is limited"}},
+"frobels-kindergarten-1840":{"place":{"en":"Bad Blankenburg, Thuringia"},"title":{"en":"Fröbel opens his kindergarten"}},
+"folkskolestadgan-1842":{"place":{"en":"Sweden"},"title":{"en":"Sweden orders elementary schools"}},
+"skolplikt-i-japan-1872":{"place":{"en":"Japan"},"title":{"en":"Japan makes elementary school compulsory"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -2911,6 +2915,9 @@
 "meiji-jingu-invigs-1920":{"place":{"en":"Tokyo, Japan"},"title":{"en":"The Meiji Shrine is dedicated in Tokyo"}},
 "ratanakyrkan-grundas-1925":{"place":{"en":"Rātana Pā near Whanganui, New Zealand"},"title":{"en":"The Rātana Church is founded"}},
 "atash-behram-i-yazd-1934":{"place":{"en":"Yazd, Iran"},"title":{"en":"The Zoroastrian fire temple in Yazd is completed"}},
+"montessoris-barnhus-i-rom-1907":{"place":{"en":"Rome"},"title":{"en":"Montessori opens the Children’s House"}},
+"radda-barnen-grundas-i-london-1919":{"place":{"en":"London"},"title":{"en":"Save the Children is founded"}},
+"genevedeklarationen-om-barnets-rattigheter-1924":{"place":{"en":"Geneva"},"title":{"en":"A first declaration of children’s rights"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3254,6 +3261,8 @@
 "masp-lina-bo-bardi-1968":{"place":{"en":"Avenida Paulista, São Paulo, Brazil"},"title":{"en":"Lina Bo Bardi’s MASP art museum opens in São Paulo"}},
 "maoriska-landmarschen-1975":{"place":{"en":"From Te Hāpua to Parliament in Wellington, New Zealand (Aotearoa)"},"title":{"en":"Whina Cooper leads the Māori land march"}},
 "flora-nwapa-efuru-1966":{"place":{"en":"Nigeria (Flora Nwapa came from Oguta)"},"title":{"en":"Flora Nwapa publishes the novel Efuru"}},
+"unicef-grundas-1946":{"place":{"en":"New York"},"title":{"en":"UNICEF is founded"}},
+"barnaga-forbjuds-i-sverige-1979":{"place":{"en":"Sweden"},"title":{"en":"Sweden bans corporal punishment of children"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -3661,5 +3670,6 @@
 "casa-branca-kulturarv-1986":{"place":{"en":"Engenho Velho, Salvador, Bahia, Brazil"},"title":{"en":"The Candomblé temple Casa Branca becomes national heritage"}},
 "neasden-mandir-1995":{"place":{"en":"Neasden, London, England"},"title":{"en":"The Hindu temple in Neasden is inaugurated"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"en":"Haiti (the marker is in the capital, Port-au-Prince)"},"title":{"en":"Vodou is officially recognised in Haiti"}},
-"mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"}}
+"mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"}},
+"barnkonventionen-antas-1989":{"place":{"en":"New York"},"title":{"en":"The UN adopts the Convention on the Rights of the Child"}}
 }}

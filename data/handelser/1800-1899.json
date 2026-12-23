@@ -1159,6 +1159,173 @@
     {"id": "hamburgtemplet-invigs-1818", "category": "religion", "start": 1818, "end": 1818, "precision": 11, "edtf": "1818-10-18", "location": {"type": "Point", "coordinates": [9.9942, 53.5503]}, "locationPrecision": "region", "place": {"sv": "Neustadt i Hamburg, Tyskland (punkten i stadsdelen Hamburg-Mitte)", "en": "Neustadt, Hamburg, Germany (the marker is in the Hamburg-Mitte district)", "de": "Neustadt, Hamburg, Deutschland (die Markierung steht im Bezirk Hamburg-Mitte)", "es": "Neustadt, Hamburgo, Alemania (el marcador está en el distrito de Hamburg-Mitte)", "fr": "Neustadt, Hambourg, Allemagne (le marqueur est dans l’arrondissement de Hamburg-Mitte)"}, "title": {"sv": "Hamburgtemplet invigs", "en": "The Hamburg Temple is inaugurated", "de": "Der Hamburger Tempel wird eingeweiht", "es": "Se inaugura el Templo de Hamburgo", "fr": "Inauguration du Temple de Hambourg"}, "summary": {"sv": "Den 11 december 1817 bildade 65 familjeöverhuvuden Nya israelitiska tempelföreningen i Hamburg, och den 18 oktober 1818 invigdes dess första synagoga i en hyrd gårdsbyggnad i Neustadt. Församlingen räknas som den första bestående reformjudiska, med en egen bönbok och predikan på tyska.", "en": "On 11 December 1817, 65 heads of families formed the New Israelite Temple Society in Hamburg, and on 18 October 1818 its first synagogue was inaugurated in a rented courtyard building in the Neustadt. The congregation is regarded as the first permanent Reform Jewish community, with its own prayer book and sermons in German.", "de": "Am 11. Dezember 1817 gründeten 65 Familienoberhäupter in Hamburg den Neuen Israelitischen Tempelverein, und am 18. Oktober 1818 wurde seine erste Synagoge in einem gemieteten Hofgebäude in der Neustadt eingeweiht. Die Gemeinde gilt als erste dauerhafte jüdische Reformgemeinde, mit eigenem Gebetbuch und Predigten auf Deutsch.", "es": "El 11 de diciembre de 1817, 65 cabezas de familia fundaron en Hamburgo la Nueva Asociación del Templo Israelita, y el 18 de octubre de 1818 se inauguró su primera sinagoga en un edificio de patio alquilado en la Neustadt. La congregación se considera la primera comunidad judía reformista permanente, con su propio libro de oraciones y sermones en alemán.", "fr": "Le 11 décembre 1817, 65 chefs de famille fondèrent à Hambourg la Nouvelle Association du Temple israélite, et le 18 octobre 1818 sa première synagogue fut inaugurée dans un bâtiment de cour loué de la Neustadt. La communauté est considérée comme la première communauté juive réformée permanente, avec son propre livre de prières et des sermons en allemand."}, "sources": ["wp-hamburg-temple", "wd-q1626"], "review": "source-checked"},
     {"id": "shah-jahan-mosken-woking-1889", "category": "religion", "start": 1889, "end": 1889, "precision": 9, "edtf": "1889", "location": {"type": "Point", "coordinates": [-0.5446, 51.3227]}, "place": {"sv": "Woking, England", "en": "Woking, England", "de": "Woking, England", "es": "Woking, Inglaterra", "fr": "Woking, Angleterre"}, "title": {"sv": "Shah Jahan-moskén byggs i Woking", "en": "The Shah Jahan Mosque is built in Woking", "de": "Die Shah-Jahan-Moschee wird in Woking gebaut", "es": "Se construye la mezquita Shah Jahan en Woking", "fr": "La mosquée Shah Jahan est construite à Woking"}, "summary": {"sv": "År 1889 byggdes Shah Jahan-moskén i Woking i England, den första moskén i Storbritannien som uppfördes just som moské. Orientalisten Gottlieb Wilhelm Leitner lät bygga den för studenterna vid sitt orientaliska institut, delvis bekostad av Shah Jahan Begum, nawab av Bhopal.", "en": "In 1889 the Shah Jahan Mosque was built in Woking, England, the first purpose-built mosque in the United Kingdom. The orientalist Gottlieb Wilhelm Leitner had it built for the students of his Oriental Institute, partly paid for by Shah Jahan Begum, Nawab of Bhopal.", "de": "1889 wurde im englischen Woking die Shah-Jahan-Moschee gebaut, die erste eigens als Moschee errichtete im Vereinigten Königreich. Der Orientalist Gottlieb Wilhelm Leitner ließ sie für die Studenten seines Orientalischen Instituts bauen, teils bezahlt von Shah Jahan Begum, Nawab von Bhopal.", "es": "En 1889 se construyó en Woking (Inglaterra) la mezquita Shah Jahan, la primera del Reino Unido levantada expresamente como mezquita. El orientalista Gottlieb Wilhelm Leitner la mandó construir para los estudiantes de su Instituto Oriental, en parte pagada por Shah Jahan Begum, nawab de Bhopal.", "fr": "En 1889, la mosquée Shah Jahan fut construite à Woking, en Angleterre : c’est la première mosquée du Royaume-Uni bâtie spécialement à cet effet. L’orientaliste Gottlieb Wilhelm Leitner la fit construire pour les étudiants de son Institut oriental, en partie aux frais de Shah Jahan Begum, nawab de Bhopal."}, "sources": ["wp-shah-jahan-mosque-woking"], "review": "source-checked"},
     {"id": "maha-bodhi-sallskapet-grundas-1891", "category": "religion", "start": 1891, "end": 1891, "precision": 9, "edtf": "1891", "location": {"type": "Point", "coordinates": [79.8606, 6.9267]}, "locationPrecision": "region", "place": {"sv": "Colombo, Sri Lanka (punkten i stadens mitt)", "en": "Colombo, Sri Lanka (the marker is in the city centre)", "de": "Colombo, Sri Lanka (die Markierung steht im Stadtzentrum)", "es": "Colombo, Sri Lanka (el marcador está en el centro de la ciudad)", "fr": "Colombo, Sri Lanka (le marqueur est au centre de la ville)"}, "title": {"sv": "Maha Bodhi-sällskapet grundas i Colombo", "en": "The Maha Bodhi Society is founded in Colombo", "de": "Die Maha-Bodhi-Gesellschaft wird in Colombo gegründet", "es": "Se funda en Colombo la Sociedad Maha Bodhi", "fr": "Fondation de la Société Maha Bodhi à Colombo"}, "summary": {"sv": "År 1891 grundade den lankesiske buddhistledaren Anagarika Dharmapala Maha Bodhi-sällskapet i Colombo. Ett av huvudmålen var att Mahabodhitemplet i Bodh Gaya i Indien åter skulle förvaltas av buddhister. Redan året därpå flyttade kontoret till Calcutta.", "en": "In 1891 the Sri Lankan Buddhist leader Anagarika Dharmapala founded the Maha Bodhi Society in Colombo. One of its main aims was to return the Mahabodhi Temple at Bodh Gaya in India to Buddhist control. The following year its office moved to Calcutta.", "de": "1891 gründete der sri-lankische buddhistische Anführer Anagarika Dharmapala in Colombo die Maha-Bodhi-Gesellschaft. Eines ihrer Hauptziele war, den Mahabodhi-Tempel in Bodh Gaya in Indien wieder unter buddhistische Verwaltung zu bringen. Schon im Jahr darauf zog das Büro nach Kalkutta.", "es": "En 1891 el líder budista esrilanqués Anagarika Dharmapala fundó en Colombo la Sociedad Maha Bodhi. Uno de sus objetivos principales era que el templo de Mahabodhi, en Bodh Gaya (India), volviera a estar bajo control budista. Al año siguiente la oficina se trasladó a Calcuta.", "fr": "En 1891, le dirigeant bouddhiste srilankais Anagarika Dharmapala fonda à Colombo la Société Maha Bodhi. L’un de ses buts principaux était de rendre aux bouddhistes la gestion du temple de la Mahabodhi à Bodh-Gaya, en Inde. Dès l’année suivante, son bureau fut transféré à Calcutta."}, "sources": ["wp-maha-bodhi-society", "wp-anagarika-dharmapala", "wd-q35381"], "review": "source-checked"},
-    {"id": "vivekananda-i-chicago-1893", "category": "religion", "start": 1893, "end": 1893, "precision": 11, "edtf": "1893-09-11", "location": {"type": "Point", "coordinates": [-87.6237, 41.8796]}, "place": {"sv": "Chicago, Illinois, USA", "en": "Chicago, Illinois, USA", "de": "Chicago, Illinois, USA", "es": "Chicago, Illinois, EE. UU.", "fr": "Chicago, Illinois, États-Unis"}, "title": {"sv": "Vivekananda talar vid religionsparlamentet i Chicago", "en": "Vivekananda speaks at the Parliament of the World’s Religions in Chicago", "de": "Vivekananda spricht beim Weltparlament der Religionen in Chicago", "es": "Vivekananda habla en el Parlamento de las Religiones del Mundo en Chicago", "fr": "Vivekananda prend la parole au Parlement des religions du monde à Chicago"}, "summary": {"sv": "Den 11 september 1893 höll Swami Vivekananda sitt första tal vid världens religionsparlament i Chicago. Han företrädde Indien och hinduismen och inledde med orden ”Sisters and brothers of America!”. Mötet hölls i den byggnad som i dag är Art Institute of Chicago.", "en": "On 11 September 1893 Swami Vivekananda gave his first speech at the World’s Parliament of Religions in Chicago. He represented India and Hinduism and opened with the words “Sisters and brothers of America!”. The meeting was held in the building that is today the Art Institute of Chicago.", "de": "Am 11. September 1893 hielt Swami Vivekananda seine erste Rede beim Weltparlament der Religionen in Chicago. Er vertrat Indien und den Hinduismus und begann mit den Worten „Sisters and brothers of America!“. Die Versammlung fand in dem Gebäude statt, das heute das Art Institute of Chicago ist.", "es": "El 11 de septiembre de 1893 Swami Vivekananda pronunció su primer discurso en el Parlamento Mundial de las Religiones de Chicago. Representaba a la India y al hinduismo y empezó con las palabras «Sisters and brothers of America!». La reunión se celebró en el edificio que hoy es el Art Institute of Chicago.", "fr": "Le 11 septembre 1893, Swami Vivekananda prononça son premier discours au Parlement mondial des religions de Chicago. Il représentait l’Inde et l’hindouisme et commença par les mots « Sisters and brothers of America! ». La réunion se tenait dans le bâtiment qui abrite aujourd’hui l’Art Institute of Chicago."}, "sources": ["wp-vivekananda-at-parliament", "wp-art-institute-of-chicago-building"], "review": "source-checked"}
+    {"id": "vivekananda-i-chicago-1893", "category": "religion", "start": 1893, "end": 1893, "precision": 11, "edtf": "1893-09-11", "location": {"type": "Point", "coordinates": [-87.6237, 41.8796]}, "place": {"sv": "Chicago, Illinois, USA", "en": "Chicago, Illinois, USA", "de": "Chicago, Illinois, USA", "es": "Chicago, Illinois, EE. UU.", "fr": "Chicago, Illinois, États-Unis"}, "title": {"sv": "Vivekananda talar vid religionsparlamentet i Chicago", "en": "Vivekananda speaks at the Parliament of the World’s Religions in Chicago", "de": "Vivekananda spricht beim Weltparlament der Religionen in Chicago", "es": "Vivekananda habla en el Parlamento de las Religiones del Mundo en Chicago", "fr": "Vivekananda prend la parole au Parlement des religions du monde à Chicago"}, "summary": {"sv": "Den 11 september 1893 höll Swami Vivekananda sitt första tal vid världens religionsparlament i Chicago. Han företrädde Indien och hinduismen och inledde med orden ”Sisters and brothers of America!”. Mötet hölls i den byggnad som i dag är Art Institute of Chicago.", "en": "On 11 September 1893 Swami Vivekananda gave his first speech at the World’s Parliament of Religions in Chicago. He represented India and Hinduism and opened with the words “Sisters and brothers of America!”. The meeting was held in the building that is today the Art Institute of Chicago.", "de": "Am 11. September 1893 hielt Swami Vivekananda seine erste Rede beim Weltparlament der Religionen in Chicago. Er vertrat Indien und den Hinduismus und begann mit den Worten „Sisters and brothers of America!“. Die Versammlung fand in dem Gebäude statt, das heute das Art Institute of Chicago ist.", "es": "El 11 de septiembre de 1893 Swami Vivekananda pronunció su primer discurso en el Parlamento Mundial de las Religiones de Chicago. Representaba a la India y al hinduismo y empezó con las palabras «Sisters and brothers of America!». La reunión se celebró en el edificio que hoy es el Art Institute of Chicago.", "fr": "Le 11 septembre 1893, Swami Vivekananda prononça son premier discours au Parlement mondial des religions de Chicago. Il représentait l’Inde et l’hindouisme et commença par les mots « Sisters and brothers of America! ». La réunion se tenait dans le bâtiment qui abrite aujourd’hui l’Art Institute of Chicago."}, "sources": ["wp-vivekananda-at-parliament", "wp-art-institute-of-chicago-building"], "review": "source-checked"},
+    {
+      "id": "barnarbete-i-fabrikerna-begransas-1833",
+      "category": "barn",
+      "start": 1833,
+      "end": 1833,
+      "precision": 9,
+      "edtf": "1833",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -0.1275,
+          51.50722
+        ]
+      },
+      "locationPrecision": "region",
+      "place": {
+        "sv": "London",
+        "en": "London",
+        "de": "London",
+        "es": "Londres",
+        "fr": "Londres"
+      },
+      "title": {
+        "sv": "Barnarbetet i fabrikerna begränsas",
+        "en": "Child labour in factories is limited",
+        "de": "Kinderarbeit in Fabriken wird begrenzt",
+        "es": "Se limita el trabajo infantil en las fábricas",
+        "fr": "Le travail des enfants en usine est limité"
+      },
+      "summary": {
+        "sv": "En brittisk lag förbjöd barn under 9 år att arbeta i textilfabriker, utom sidenfabriker. Barn mellan 9 och 13 år fick arbeta högst 8 timmar om dagen och skulle få undervisning. Inspektörer skulle kontrollera fabrikerna.",
+        "en": "A British law banned children under 9 from working in textile factories, except silk mills. Children aged 9 to 13 could work at most 8 hours a day and had to receive some schooling. Inspectors were to check the factories.",
+        "de": "Ein britisches Gesetz verbot Kindern unter 9 Jahren die Arbeit in Textilfabriken, außer in Seidenfabriken. Kinder von 9 bis 13 Jahren durften höchstens 8 Stunden am Tag arbeiten und mussten Unterricht bekommen. Inspektoren sollten die Fabriken kontrollieren.",
+        "es": "Una ley británica prohibió trabajar en las fábricas textiles a los menores de 9 años, salvo en las de seda. Los niños de 9 a 13 años podían trabajar como máximo 8 horas al día y debían recibir enseñanza. Unos inspectores debían controlar las fábricas.",
+        "fr": "Une loi britannique interdit aux enfants de moins de 9 ans de travailler dans les usines textiles, sauf dans la soie. Les enfants de 9 à 13 ans pouvaient travailler au plus 8 heures par jour et devaient recevoir un enseignement. Des inspecteurs devaient contrôler les usines."
+      },
+      "sources": [
+        "wp-factory-acts",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "frobels-kindergarten-1840",
+      "category": "barn",
+      "start": 1840,
+      "end": 1840,
+      "precision": 9,
+      "edtf": "1840",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          11.2636,
+          50.6844
+        ]
+      },
+      "place": {
+        "sv": "Bad Blankenburg, Thüringen",
+        "en": "Bad Blankenburg, Thuringia",
+        "de": "Bad Blankenburg, Thüringen",
+        "es": "Bad Blankenburg, Turingia",
+        "fr": "Bad Blankenburg, Thuringe"
+      },
+      "title": {
+        "sv": "Fröbel öppnar sin kindergarten",
+        "en": "Fröbel opens his kindergarten",
+        "de": "Fröbel gründet seinen Kindergarten",
+        "es": "Fröbel abre su kindergarten",
+        "fr": "Fröbel ouvre son jardin d’enfants"
+      },
+      "summary": {
+        "sv": "Pedagogen Friedrich Fröbel gav år 1840 sin lek- och sysselsättningsanstalt för små barn namnet Kindergarten, barnträdgård. Ordet och idén spreds till många länder och språk.",
+        "en": "In 1840 the educator Friedrich Fröbel gave his play and activity institute for young children the name kindergarten, “children’s garden”. The word and the idea spread to many countries and languages.",
+        "de": "Der Pädagoge Friedrich Fröbel gab 1840 seiner Spiel- und Beschäftigungsanstalt für kleine Kinder den Namen Kindergarten. Wort und Idee verbreiteten sich in viele Länder und Sprachen.",
+        "es": "En 1840 el pedagogo Friedrich Fröbel dio a su instituto de juego y actividades para niños pequeños el nombre de kindergarten, «jardín de niños». La palabra y la idea se extendieron a muchos países e idiomas.",
+        "fr": "En 1840, le pédagogue Friedrich Fröbel donna à son institut de jeux et d’activités pour jeunes enfants le nom de Kindergarten, « jardin d’enfants ». Le mot et l’idée se répandirent dans de nombreux pays et langues."
+      },
+      "sources": [
+        "wp-froebel",
+        "wp-de-bad-blankenburg"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "folkskolestadgan-1842",
+      "category": "barn",
+      "start": 1842,
+      "end": 1842,
+      "precision": 9,
+      "edtf": "1842",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          18.07,
+          59.3297
+        ]
+      },
+      "locationPrecision": "country",
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden",
+        "de": "Schweden",
+        "es": "Suecia",
+        "fr": "Suède"
+      },
+      "title": {
+        "sv": "Sverige beslutar om folkskola",
+        "en": "Sweden orders elementary schools",
+        "de": "Schweden führt die Volksschule ein",
+        "es": "Suecia ordena crear la escuela primaria",
+        "fr": "La Suède impose l’école primaire"
+      },
+      "summary": {
+        "sv": "Folkskolestadgan 1842 krävde att socknarna på landet och städernas församlingar inom fem år skulle ordna skollokaler och anställa lärare.",
+        "en": "The elementary school statute of 1842 required rural parishes and town congregations to provide school premises and employ teachers within five years.",
+        "de": "Die Volksschulordnung von 1842 verlangte, dass die Landgemeinden und die städtischen Kirchengemeinden innerhalb von fünf Jahren Schulräume bereitstellten und Lehrer anstellten.",
+        "es": "El estatuto de la escuela primaria de 1842 exigió que las parroquias rurales y las urbanas dispusieran locales escolares y contrataran maestros en un plazo de cinco años.",
+        "fr": "Le règlement de 1842 sur l’école primaire exigea des paroisses rurales et urbaines qu’elles fournissent des locaux et engagent des instituteurs dans les cinq ans."
+      },
+      "sources": [
+        "wp-sv-folkskola",
+        "wd-riksbanken"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "skolplikt-i-japan-1872",
+      "category": "barn",
+      "start": 1872,
+      "end": 1872,
+      "precision": 9,
+      "edtf": "1872",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          139.767,
+          35.683
+        ]
+      },
+      "locationPrecision": "country",
+      "place": {
+        "sv": "Japan",
+        "en": "Japan",
+        "de": "Japan",
+        "es": "Japón",
+        "fr": "Japon"
+      },
+      "title": {
+        "sv": "Japan gör grundskolan obligatorisk",
+        "en": "Japan makes elementary school compulsory",
+        "de": "Japan macht die Grundschule zur Pflicht",
+        "es": "Japón hace obligatoria la escuela primaria",
+        "fr": "Le Japon rend l’école primaire obligatoire"
+      },
+      "summary": {
+        "sv": "Från 1872 blev det obligatoriskt för barn i Japan att gå i grundskola. Skolan skulle också fostra lojala undersåtar till kejsaren.",
+        "en": "From 1872 elementary school was compulsory for children in Japan. The schools were also meant to raise loyal subjects of the emperor.",
+        "de": "Ab 1872 war der Besuch der Grundschule für Kinder in Japan Pflicht. Die Schule sollte auch treue Untertanen des Kaisers heranziehen.",
+        "es": "Desde 1872 la escuela primaria fue obligatoria para los niños de Japón. La escuela también debía formar súbditos leales al emperador.",
+        "fr": "À partir de 1872, l’école primaire fut obligatoire pour les enfants au Japon. L’école devait aussi former de loyaux sujets de l’empereur."
+      },
+      "sources": [
+        "wp-education-empire-japan",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    }
   ]
 }
