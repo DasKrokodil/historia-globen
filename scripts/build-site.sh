@@ -209,6 +209,16 @@ for clip in json.load(open('data/resa-ljud.json'))['klipp']:
 PY
 )
 
+# Människoarternas bilder i artkorten (#3728): image.file (fossil eller fyndplats) och interpretation.file (tolkning)
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for a in json.load(open('data/arter.json'))['species']:
+    for key in ('image', 'interpretation'):
+        if (a.get(key) or {}).get('file'):
+            print(a[key]['file'])
+PY
+)
+
 # Upptäcktsvyns bilder (#101)
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
