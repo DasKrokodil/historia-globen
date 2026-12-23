@@ -6008,3 +6008,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-medaljer .step, .prova-medaljer #speed-btn, .prova-medaljer .borja-har { display: none; }
 .prova-medaljer .ff-now { display: none; } /* årtalstråden förstås inte utan etikett */
 .app.prova-medaljer:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view, .has-detail) .prova-medaljer-lager, .app.prova-medaljer:has(#flat-view:not([hidden])) .prova-medaljer-lager { display: none; }
+@media (max-width: 760px) {
+  .prova-medaljer #detail[data-sheet="half"] .detail-fig { display: block; }
+  .prova-medaljer #detail[data-sheet="half"] .detail-fig img { aspect-ratio: auto; height: clamp(90px, 18vh, 160px); }
+}

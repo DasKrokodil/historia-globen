@@ -114,6 +114,13 @@ export function createMedaljer(app) {
     timeline.pause(ui('play.pausedFf'), false, `${ui('play.pausedFf')}. ${ff.announcement()}`);
   };
 
+  // Ett tryck på en medalj ska visa samma bild i kortet: bilden flyttas upp under rubriken, så att den syns också i mobilens halva ark
+  const detalj = $('detail');
+  new MutationObserver(() => {
+    const fig = detalj.querySelector('.detail-fig'), rubrik = detalj.querySelector('h3');
+    if (fig && rubrik && rubrik.nextElementSibling !== fig) rubrik.after(fig);
+  }).observe(detalj, { childList: true, subtree: true });
+
   const shown = ff.onShown, synced = ff.onSynced;
   ff.onShown = f => { shown(f); folj(); };
   ff.onSynced = () => { synced(); queueMicrotask(folj); };
