@@ -5785,6 +5785,11 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
   .app .masthead .quote-strip { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); }
 }
 
+/* I platsens karta står rutan (och i Platt vy kartan) till vänster om andra radens knappar (js/ui/flatmap.js, js/controllers/region.js): radens tomma
+   yta får inte ta emot trycken, bara knapparna och deras menyer. */
+.app.region-view .top-actions { pointer-events: none; }
+.app.region-view .top-actions > * { pointer-events: auto; }
+
 /* Det helt utfällda arket börjar under knapparna (#4261): med två rader knappar överst i telefonbredd är det 46 px mer att hålla undan. */
 @media (max-width: 600px) {
   #detail[data-sheet="full"], #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 118px - env(safe-area-inset-top, 0px)); }
