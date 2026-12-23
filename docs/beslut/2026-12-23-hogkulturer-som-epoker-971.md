@@ -14,7 +14,7 @@ Skälen att vänta gäller inte längre. Tidslinjen börjar nu 100 000 f.Kr., s�
 
 ## Källor och osäkerhet
 
-Årtalen kommer från engelska Wikipedia, öppnad 2026-12-23. Nivån är `source-checked`. Där sidorna anger flera årtal står det i periodens not: början för Uruk, Shang och olmekerna, och slutet för Uruk, Egypten och Indusdalen.
+Årtalen kommer från engelska Wikipedia, öppnad 2026-12-23. Nivån är `source-checked`. Där sidorna anger flera årtal står det i periodens not: början för Uruk, Shang och olmekerna, och slutet för Uruk och Egypten.
 
 ## Inte med
 

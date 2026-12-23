@@ -210,5 +210,5 @@ test('varje högkultur har region, not, källa och EDTF, och ingen är two-sourc
     assert.ok(p.sources.length && p.sources.every(s => srcIds.has(s)), p.id);
     assert.equal(p.review, 'source-checked', p.id);
   }
-  assert.match(hogkulturer.periods.find(p => p.id === 'hogkultur-indusdalen').note.sv, /Källorna skiljer sig/);
+  assert.match(hogkulturer.periods.find(p => p.id === 'hogkultur-indusdalen').note.sv, /1700/);
 });

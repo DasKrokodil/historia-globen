@@ -722,11 +722,11 @@
         "fr": "Premières civilisations (en Asie, en Afrique et en Amérique)"
       },
       "simplification": {
-        "sv": "Städer och stater växte fram på flera håll i världen, vid olika tider. Varje knapp gäller bara regionen som står där. Årtalen är ungefärliga och beror på vad man räknar: städer, stat eller skrift. Urvalet är sju exempel, inte en fullständig lista, och indelningen är en förenkling.",
-        "en": "Cities and states emerged in several parts of the world, at different times. Each button applies only to the region named on it. The years are approximate and depend on what is counted: cities, a state or writing. The selection is seven examples, not a complete list, and the division is a simplification.",
-        "de": "Städte und Staaten entstanden in mehreren Teilen der Welt, zu verschiedenen Zeiten. Jede Schaltfläche gilt nur für die dort genannte Region. Die Jahreszahlen sind ungefähr und hängen davon ab, was gezählt wird: Städte, Staat oder Schrift. Die Auswahl umfasst sieben Beispiele und ist keine vollständige Liste; die Einteilung ist eine Vereinfachung.",
-        "es": "Las ciudades y los estados surgieron en varias partes del mundo y en momentos distintos. Cada botón vale solo para la región que figura en él. Los años son aproximados y dependen de lo que se cuente: ciudades, estado o escritura. La selección son siete ejemplos, no una lista completa, y la división es una simplificación.",
-        "fr": "Des villes et des États sont apparus dans plusieurs parties du monde, à des moments différents. Chaque bouton ne vaut que pour la région qui y figure. Les années sont approximatives et dépendent de ce que l’on compte : villes, État ou écriture. La sélection compte sept exemples, ce n’est pas une liste complète, et la division est une simplification."
+        "sv": "Städer och stater växte fram på flera håll i världen, vid olika tider. Varje knapp gäller bara regionen som står där. Årtalen är ungefärliga och beror på vad man räknar: städer, stat eller skrift. En del knappar visar bara början, andra hela kulturens tid. Urvalet är sju exempel, inte en fullständig lista, och indelningen är en förenkling.",
+        "en": "Cities and states emerged in several parts of the world, at different times. Each button applies only to the region named on it. The years are approximate and depend on what is counted: cities, a state or writing. Some buttons show only the beginning, others the whole span of the culture. The selection is seven examples, not a complete list, and the division is a simplification.",
+        "de": "Städte und Staaten entstanden in mehreren Teilen der Welt, zu verschiedenen Zeiten. Jede Schaltfläche gilt nur für die dort genannte Region. Die Jahreszahlen sind ungefähr und hängen davon ab, was gezählt wird: Städte, Staat oder Schrift. Manche Schaltflächen zeigen nur den Anfang, andere die gesamte Dauer der Kultur. Die Auswahl umfasst sieben Beispiele und ist keine vollständige Liste; die Einteilung ist eine Vereinfachung.",
+        "es": "Las ciudades y los Estados surgieron en varias partes del mundo y en momentos distintos. Cada botón vale solo para la región que figura en él. Los años son aproximados y dependen de lo que se cuente: ciudades, Estado o escritura. Algunos botones muestran solo el comienzo; otros, toda la duración de la cultura. La selección son siete ejemplos, no una lista completa, y la división es una simplificación.",
+        "fr": "Des villes et des États sont apparus dans plusieurs parties du monde, à des moments différents. Chaque bouton ne vaut que pour la région qui y figure. Les années sont approximatives et dépendent de ce que l’on compte : villes, État ou écriture. Certains boutons ne montrent que le début, d’autres toute la durée de la culture. La sélection compte sept exemples, ce n’est pas une liste complète, et la division est une simplification."
       },
       "periods": [
         {
@@ -752,7 +752,7 @@
             "sv": "Wikipedia (Uruk period) anger början till 4000 eller 3900 f.Kr. och slutet till 3300 eller 3100 f.Kr.; här används de yttre gränserna. Det är tiden då städer och stat växte fram i södra Mesopotamien. Perioden är alltså början på områdets högkultur, inte hela dess tid.",
             "en": "Wikipedia (Uruk period) puts the start at 4000 or 3900 BC and the end at 3300 or 3100 BC; the outer limits are used here. This is when cities and the state emerged in southern Mesopotamia. The period is therefore the beginning of civilisation in the area, not its whole span.",
             "de": "Wikipedia (Uruk period) setzt den Beginn auf 4000 oder 3900 v. Chr. und das Ende auf 3300 oder 3100 v. Chr.; hier werden die äußeren Grenzen verwendet. In dieser Zeit entstanden in Südmesopotamien Städte und Staat. Die Periode ist also der Anfang der dortigen Hochkultur, nicht ihre gesamte Dauer.",
-            "es": "Wikipedia (Uruk period) sitúa el comienzo en 4000 o 3900 a. C. y el final en 3300 o 3100 a. C.; aquí se usan los límites exteriores. Es la época en que surgieron las ciudades y el estado en el sur de Mesopotamia. El período es, por tanto, el comienzo de la civilización de la zona, no toda su duración.",
+            "es": "Wikipedia (Uruk period) sitúa el comienzo en 4000 o 3900 a. C. y el final en 3300 o 3100 a. C.; aquí se usan los límites exteriores. Es la época en que surgieron las ciudades y el Estado en el sur de Mesopotamia. El período es, por tanto, el comienzo de la civilización de la zona, no toda su duración.",
             "fr": "Wikipédia (Uruk period) place le début en 4000 ou 3900 av. J.-C. et la fin en 3300 ou 3100 av. J.-C. ; on retient ici les limites extérieures. C’est l’époque où les villes et l’État apparaissent en Basse-Mésopotamie. La période est donc le début de la civilisation de la région, et non toute sa durée."
           },
           "sources": [
@@ -812,11 +812,11 @@
             "fr": "Vallée de l’Indus (Pakistan, nord-ouest de l’Inde et nord-est de l’Afghanistan)"
           },
           "note": {
-            "sv": "Wikipedia (Indus Valley Civilisation) anger 3300–1300 f.Kr. för hela kulturen och 2600–1900 f.Kr. för den mogna fasen med de stora städerna. Här används hela spannet. En annan artikel (Cradle of civilization) säger att de flesta städerna var övergivna omkring 1700 f.Kr. Källorna skiljer sig alltså om slutet.",
-            "en": "Wikipedia (Indus Valley Civilisation) gives 3300–1300 BC for the whole culture and 2600–1900 BC for the mature phase with the large cities. The whole span is used here. Another article (Cradle of civilization) says that most of the cities had been abandoned by around 1700 BC. The sources therefore differ about the end.",
-            "de": "Wikipedia (Indus Valley Civilisation) nennt 3300–1300 v. Chr. für die gesamte Kultur und 2600–1900 v. Chr. für die reife Phase mit den großen Städten. Hier wird die gesamte Spanne verwendet. Ein anderer Artikel (Cradle of civilization) sagt, die meisten Städte seien um 1700 v. Chr. verlassen gewesen. Die Quellen weichen beim Ende also voneinander ab.",
-            "es": "Wikipedia (Indus Valley Civilisation) da 3300–1300 a. C. para toda la cultura y 2600–1900 a. C. para la fase madura, la de las grandes ciudades. Aquí se usa todo el intervalo. Otro artículo (Cradle of civilization) dice que la mayoría de las ciudades estaban abandonadas hacia 1700 a. C. Las fuentes, por tanto, difieren sobre el final.",
-            "fr": "Wikipédia (Indus Valley Civilisation) donne 3300–1300 av. J.-C. pour l’ensemble de la culture et 2600–1900 av. J.-C. pour la phase mature, celle des grandes villes. On retient ici toute la durée. Un autre article (Cradle of civilization) dit que la plupart des villes étaient abandonnées vers 1700 av. J.-C. Les sources divergent donc sur la fin."
+            "sv": "Wikipedia (Indus Valley Civilisation) anger 3300–1300 f.Kr. för hela kulturen och 2600–1900 f.Kr. för den mogna fasen med de stora städerna. Här används hela spannet. De flesta städerna var övergivna redan omkring 1700 f.Kr.; tiden därefter hör till en sen fas med få och mindre städer.",
+            "en": "Wikipedia (Indus Valley Civilisation) gives 3300–1300 BC for the whole culture and 2600–1900 BC for the mature phase with the large cities. The whole span is used here. Most of the cities had already been abandoned by around 1700 BC; the time after that belongs to a late phase with few and smaller cities.",
+            "de": "Wikipedia (Indus Valley Civilisation) nennt 3300–1300 v. Chr. für die gesamte Kultur und 2600–1900 v. Chr. für die reife Phase mit den großen Städten. Hier wird die gesamte Spanne verwendet. Die meisten Städte waren schon um 1700 v. Chr. verlassen; die Zeit danach gehört zu einer Spätphase mit wenigen und kleineren Städten.",
+            "es": "Wikipedia (Indus Valley Civilisation) da 3300–1300 a. C. para toda la cultura y 2600–1900 a. C. para la fase madura, la de las grandes ciudades. Aquí se usa todo el intervalo. La mayoría de las ciudades ya estaban abandonadas hacia 1700 a. C.; el tiempo posterior pertenece a una fase tardía con pocas ciudades y más pequeñas.",
+            "fr": "Wikipédia (Indus Valley Civilisation) donne 3300–1300 av. J.-C. pour l’ensemble de la culture et 2600–1900 av. J.-C. pour la phase mature, celle des grandes villes. On retient ici toute la durée. La plupart des villes étaient déjà abandonnées vers 1700 av. J.-C. ; la période qui suit appartient à une phase tardive, aux villes peu nombreuses et plus petites."
           },
           "sources": [
             "wp-indus-valley-civilisation",
@@ -868,18 +868,18 @@
             "fr": "Kerma en Nubie"
           },
           "region": {
-            "sv": "Nubien (dagens Sudan)",
-            "en": "Nubia (present-day Sudan)",
-            "de": "Nubien (heutiger Sudan)",
-            "es": "Nubia (actual Sudán)",
-            "fr": "Nubie (Soudan actuel)"
+            "sv": "Övre Nubien (i dagens Sudan)",
+            "en": "Upper Nubia (in present-day Sudan)",
+            "de": "Obernubien (im heutigen Sudan)",
+            "es": "Alta Nubia (en el actual Sudán)",
+            "fr": "Haute-Nubie (dans le Soudan actuel)"
           },
           "note": {
-            "sv": "Wikipedia (Kerma culture) anger att kulturen växte fram från cirka 2500 f.Kr. och stod på sin höjd 1750–1500 f.Kr., då staden Kerma var som störst. Efter 1500 f.Kr. räknas en sen fas (Post-Kerma), som inte är med här.",
-            "en": "Wikipedia (Kerma culture) says the culture developed from around 2500 BC and peaked in 1750–1500 BC, when the city of Kerma was at its largest. A late phase (Post-Kerma) is counted after 1500 BC and is not included here.",
-            "de": "Wikipedia (Kerma culture) sagt, die Kultur habe sich ab etwa 2500 v. Chr. entwickelt und 1750–1500 v. Chr. ihren Höhepunkt erreicht, als die Stadt Kerma am größten war. Nach 1500 v. Chr. wird eine Spätphase (Post-Kerma) gezählt, die hier nicht enthalten ist.",
-            "es": "Wikipedia (Kerma culture) dice que la cultura se desarrolló desde hacia 2500 a. C. y alcanzó su apogeo en 1750–1500 a. C., cuando la ciudad de Kerma era más grande. Después de 1500 a. C. se cuenta una fase tardía (Post-Kerma), que no se incluye aquí.",
-            "fr": "Wikipédia (Kerma culture) dit que la culture s’est développée à partir de 2500 av. J.-C. environ et a atteint son apogée en 1750–1500 av. J.-C., quand la ville de Kerma était la plus étendue. Après 1500 av. J.-C., on compte une phase tardive (Post-Kerma), qui n’est pas incluse ici."
+            "sv": "Wikipedia (Kerma culture) anger att kulturen växte fram från cirka 2500 f.Kr. och stod på sin höjd 1750–1500 f.Kr., då staden Kerma var som störst. Omkring 1500 f.Kr. införlivades Kerma med Egypten (Nya riket); den sena fasen därefter (Post-Kerma) är inte med här.",
+            "en": "Wikipedia (Kerma culture) says the culture developed from around 2500 BC and peaked in 1750–1500 BC, when the city of Kerma was at its largest. Around 1500 BC Kerma was absorbed into Egypt (the New Kingdom); the late phase after that (Post-Kerma) is not included here.",
+            "de": "Wikipedia (Kerma culture) sagt, die Kultur habe sich ab etwa 2500 v. Chr. entwickelt und 1750–1500 v. Chr. ihren Höhepunkt erreicht, als die Stadt Kerma am größten war. Um 1500 v. Chr. wurde Kerma in Ägypten (Neues Reich) eingegliedert; die Spätphase danach (Post-Kerma) ist hier nicht enthalten.",
+            "es": "Wikipedia (Kerma culture) dice que la cultura se desarrolló desde hacia 2500 a. C. y alcanzó su apogeo en 1750–1500 a. C., cuando la ciudad de Kerma alcanzó su mayor extensión. Hacia 1500 a. C. Kerma fue incorporada a Egipto (Reino Nuevo); la fase tardía posterior (Post-Kerma) no se incluye aquí.",
+            "fr": "Wikipédia (Kerma culture) dit que la culture s’est développée à partir de 2500 av. J.-C. environ et a atteint son apogée en 1750–1500 av. J.-C., quand la ville de Kerma était la plus étendue. Vers 1500 av. J.-C., Kerma fut intégrée à l’Égypte (Nouvel Empire) ; la phase tardive qui suit (Post-Kerma) n’est pas incluse ici."
           },
           "sources": [
             "wp-kerma-culture"
@@ -906,11 +906,11 @@
             "fr": "Vallée du fleuve Jaune"
           },
           "note": {
-            "sv": "Wikipedia (Shang dynasty) anger cirka 1600 till cirka 1046 f.Kr.; forskarna är mer eniga om slutet än om början. Den äldre Erlitoukulturen i samma område dateras till cirka 1900–1500 f.Kr. eller, enligt nyare mätningar, cirka 1750–1530 f.Kr. Räknas den in börjar perioden tidigare.",
-            "en": "Wikipedia (Shang dynasty) gives c. 1600 to c. 1046 BC; scholars agree more about the end than about the start. The older Erlitou culture in the same area is dated to c. 1900–1500 BC or, by newer measurements, c. 1750–1530 BC. If it is counted, the period starts earlier.",
-            "de": "Wikipedia (Shang dynasty) nennt etwa 1600 bis etwa 1046 v. Chr.; über das Ende ist sich die Forschung einiger als über den Beginn. Die ältere Erlitou-Kultur im selben Gebiet wird auf etwa 1900–1500 v. Chr. oder, nach neueren Messungen, auf etwa 1750–1530 v. Chr. datiert. Zählt man sie mit, beginnt die Periode früher.",
-            "es": "Wikipedia (Shang dynasty) da de hacia 1600 a hacia 1046 a. C.; los investigadores coinciden más en el final que en el comienzo. La cultura Erlitou, más antigua y en la misma zona, se fecha hacia 1900–1500 a. C. o, según mediciones más recientes, hacia 1750–1530 a. C. Si se incluye, el período empieza antes.",
-            "fr": "Wikipédia (Shang dynasty) donne d’environ 1600 à environ 1046 av. J.-C. ; les chercheurs s’accordent davantage sur la fin que sur le début. La culture d’Erlitou, plus ancienne et dans la même région, est datée d’environ 1900–1500 av. J.-C. ou, selon des mesures plus récentes, d’environ 1750–1530 av. J.-C. Si on la compte, la période commence plus tôt."
+            "sv": "Wikipedia (Shang dynasty) anger cirka 1600 till cirka 1046 f.Kr.; forskarna är mer eniga om slutet än om början. Den äldre Erlitoukulturen i samma område dateras till cirka 1900–1500 f.Kr. eller, enligt nyare mätningar, cirka 1750–1530 f.Kr. (sidans löptext säger 1750–1500). Räknas den in börjar perioden tidigare.",
+            "en": "Wikipedia (Shang dynasty) gives c. 1600 to c. 1046 BC; scholars agree more about the end than about the start. The older Erlitou culture in the same area is dated to c. 1900–1500 BC or, by newer measurements, c. 1750–1530 BC (the running text says 1750–1500). If it is counted, the period starts earlier.",
+            "de": "Wikipedia (Shang dynasty) nennt etwa 1600 bis etwa 1046 v. Chr.; über das Ende ist sich die Forschung einiger als über den Beginn. Die ältere Erlitou-Kultur im selben Gebiet wird auf etwa 1900–1500 v. Chr. oder, nach neueren Messungen, auf etwa 1750–1530 v. Chr. (im Fließtext steht 1750–1500) datiert. Zählt man sie mit, beginnt die Periode früher.",
+            "es": "Wikipedia (Shang dynasty) da de hacia 1600 a hacia 1046 a. C.; los investigadores coinciden más en el final que en el comienzo. La cultura Erlitou, más antigua y en la misma zona, se fecha hacia 1900–1500 a. C. o, según mediciones más recientes, hacia 1750–1530 a. C. (el texto de la página dice 1750–1500). Si se incluye, el período empieza antes.",
+            "fr": "Wikipédia (Shang dynasty) donne d’environ 1600 à environ 1046 av. J.-C. ; les chercheurs s’accordent davantage sur la fin que sur le début. La culture d’Erlitou, plus ancienne et dans la même région, est datée d’environ 1900–1500 av. J.-C. ou, selon des mesures plus récentes, d’environ 1750–1530 av. J.-C. (le texte de la page dit 1750–1500). Si on la compte, la période commence plus tôt."
           },
           "sources": [
             "wp-shang-dynasty",
@@ -941,7 +941,7 @@
             "sv": "Wikipedia (Olmecs) anger cirka 1200–400 f.Kr. Samma sida säger att början brukar läggas mellan 1400 och 1200 f.Kr., och att fynd vid El Manatí har flyttat den till åtminstone 1600–1500 f.Kr. Början är alltså omdiskuterad.",
             "en": "Wikipedia (Olmecs) gives c. 1200–400 BC. The same page says the beginning is traditionally placed between 1400 and 1200 BC, and that finds at El Manatí have moved it back to at least 1600–1500 BC. The start is therefore debated.",
             "de": "Wikipedia (Olmecs) nennt etwa 1200–400 v. Chr. Dieselbe Seite sagt, der Beginn werde üblicherweise zwischen 1400 und 1200 v. Chr. angesetzt und Funde bei El Manatí hätten ihn auf mindestens 1600–1500 v. Chr. zurückverlegt. Der Beginn ist also umstritten.",
-            "es": "Wikipedia (Olmecs) da hacia 1200–400 a. C. La misma página dice que el comienzo suele situarse entre 1400 y 1200 a. C. y que los hallazgos de El Manatí lo han retrasado al menos hasta 1600–1500 a. C. El comienzo es, por tanto, discutido.",
+            "es": "Wikipedia (Olmecs) da hacia 1200–400 a. C. La misma página dice que el comienzo suele situarse entre 1400 y 1200 a. C. y que los hallazgos de El Manatí lo sitúan antes, al menos hacia 1600–1500 a. C. El comienzo es, por tanto, discutido.",
             "fr": "Wikipédia (Olmecs) donne environ 1200–400 av. J.-C. La même page dit que le début est traditionnellement placé entre 1400 et 1200 av. J.-C. et que les découvertes d’El Manatí l’ont fait reculer jusqu’à 1600–1500 av. J.-C. au moins. Le début est donc débattu."
           },
           "sources": [
