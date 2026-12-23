@@ -1301,6 +1301,11 @@ async function start() {
     try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa') })).oppnaLank(); }
     catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
   }
+  // Provläget Globen svarar (#4456 paket 3): bara med ?prova=svarar i dev-bygget
+  if (isProva('svarar')) {
+    try { (await import('./svarar.js')).createSvarar(app); }
+    catch (err) { console.error('Provläget Globen svarar kunde inte startas', err); }
+  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
     try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }

@@ -139,6 +139,8 @@
   --bronze-ground: #14221f; --bronze: #b0803a; --bronze-light: #e0bf7a; --bronze-patina: #4f8f7d; --bronze-deep: #6a4a1e;
   --ethio-ground: #1f1511; --ethio-red: #c23b2a; --ethio-gold: #e9b94b; --ethio-green: #3f7d4e;
   --space-ink: #10202e; --space-orange: #e46a2e; --space-teal: #2aa198; --space-cream: #f3e6c8;
+  /* Himlens ton per epok i provläget Globen svarar (#4456) */
+  --sky-forntid: #2b2418; --sky-medeltid: #221d38; --sky-tidigmodern: #10303a; --sky-industri: #27252a; --sky-samtid: #152a48;
 }
 
 html, body { height: 100%; }
@@ -5893,3 +5895,14 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .resa-diploma { display: grid; justify-items: center; margin-top: 12px; padding: 14px; border: 6px double var(--brass-deep); text-align: center; }
 .resa-diploma .resa-icon { width: 56px; height: 56px; }
 .resa-memory button:not([data-done]):empty, .resa-memory button[aria-label] { background: repeating-linear-gradient(45deg, var(--brass) 0 6px, var(--brass-deep) 6px 12px); }
+
+/* Provläget Globen svarar (#4456): allt här finns bara när js/svarar.js har startat (#app.prova-svarar). */
+@property --prova-sky { syntax: '<color>'; inherits: false; initial-value: #16263a; }
+.app.prova-svarar { background: radial-gradient(ellipse at 45% 42%, var(--prova-sky) 0%, var(--night) 70%); transition: --prova-sky 1.2s; }
+.app.prova-svarar[data-epok="forntid"] { --prova-sky: var(--sky-forntid); }
+.app.prova-svarar[data-epok="medeltid"] { --prova-sky: var(--sky-medeltid); }
+.app.prova-svarar[data-epok="tidigmodern"] { --prova-sky: var(--sky-tidigmodern); }
+.app.prova-svarar[data-epok="industri"] { --prova-sky: var(--sky-industri); }
+.app.prova-svarar[data-epok="samtid"] { --prova-sky: var(--sky-samtid); }
+.app.prova-svarar.prova-lugn { transition: none; }
+.prova-svarar #year-big { display: inline-block; }

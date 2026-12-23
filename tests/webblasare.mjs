@@ -3069,6 +3069,20 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Globen svarar (?prova=svarar): ringar när året byts, som sedan försvinner, och himmel per epok', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=svarar#y=1968`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#app.prova-svarar[data-epok="samtid"]').waitFor({ timeout: T.step });
+      await tp.locator('.steps button[data-step="1"], button[data-step="1"]').first().click();
+      await tp.waitForFunction(() => Number(document.getElementById('app').dataset.ringar) > 0, null, { timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-svarar.png`) });
+      await tp.waitForFunction(() => document.getElementById('app').dataset.ringar === '0', null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));
