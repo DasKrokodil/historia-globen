@@ -75,6 +75,11 @@
     "acontecimiento espacial",
     "acontecimientos espaciales"
   ],
+  "cat.barn": "Infancia y vida familiar",
+  "cat.barn.count": [
+    "acontecimiento sobre la infancia y la familia",
+    "acontecimientos sobre la infancia y la familia"
+  ],
   "review.draft": "Borrador",
   "review.source-checked": "Comprobado en la fuente",
   "review.two-sources": "Dos fuentes coinciden",

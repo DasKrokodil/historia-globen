@@ -75,6 +75,11 @@
     "space event",
     "space events"
   ],
+  "cat.barn": "Children and family life",
+  "cat.barn.count": [
+    "event about children and family",
+    "events about children and family"
+  ],
   "review.draft": "Draft",
   "review.source-checked": "Source-checked",
   "review.two-sources": "Two sources agree",

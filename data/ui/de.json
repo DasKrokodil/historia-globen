@@ -75,6 +75,11 @@
     "Weltraumereignis",
     "Weltraumereignisse"
   ],
+  "cat.barn": "Kinder und Familienleben",
+  "cat.barn.count": [
+    "Ereignis über Kinder und Familie",
+    "Ereignisse über Kinder und Familie"
+  ],
   "review.draft": "Entwurf",
   "review.source-checked": "Quellengeprüft",
   "review.two-sources": "Zwei Quellen stimmen überein",
