@@ -14,30 +14,32 @@
       },
       "span": {
         "oldest": 445.2,
-        "youngest": 443.1,
+        "youngest": 442.36,
         "table": "2026-06"
       },
       "marking": "find",
       "summary": {
-        "sv": "Ett av de fem stora massutdöendena, vid slutet av ordovicium, för cirka 445–443 miljoner år sedan (hirnantium). Källorna skiljer sig om gränsens exakta ålder, så tiden anges som ett spann. Ingen orsak är kontrollerad mot en öppen källa än.",
-        "en": "One of the “Big Five” mass extinctions, at the end of the Ordovician, about 445–443 million years ago (the Hirnantian). The sources differ on the exact age of the boundary, so the time is given as a span. No cause has been checked against an open source yet.",
-        "de": "Eines der „Big Five“, der fünf großen Massenaussterben, am Ende des Ordoviziums vor etwa 445 bis 443 Millionen Jahren (Hirnantium). Die Quellen weichen beim genauen Alter der Grenze voneinander ab, daher wird die Zeit als Zeitspanne angegeben. Eine Ursache ist noch nicht anhand einer offenen Quelle geprüft.",
-        "es": "Una de las cinco grandes extinciones masivas, a finales del Ordovícico, hace unos 445–443 millones de años (Hirnantiense). Las fuentes discrepan sobre la edad exacta del límite, por lo que el tiempo se indica como un intervalo. Todavía no se ha comprobado ninguna causa con una fuente abierta.",
-        "fr": "L’une des cinq grandes extinctions massives, à la fin de l’Ordovicien, il y a environ 445 à 443 millions d’années (Hirnantien). Les sources divergent sur l’âge exact de la limite ; la date est donc donnée sous forme d’intervalle. Aucune cause n’a encore été vérifiée dans une source ouverte."
+        "sv": "Ett av de fem stora massutdöendena, i två skeden i slutet av ordovicium, för cirka 445–442 miljoner år sedan. Källorna skiljer sig om åldern, så tiden anges som ett spann. Hypotes: det första skedet hänger ihop med en stor nedisning, det andra med den snabba uppvärmningen efteråt.",
+        "en": "One of the “Big Five” mass extinctions, in two stages at the end of the Ordovician, about 445–442 million years ago. The sources differ on the age, so the time is given as a span. Hypothesis: the first stage is linked to a major glaciation, the second to the rapid warming that followed.",
+        "de": "Eines der „Big Five“, der fünf großen Massenaussterben, in zwei Phasen am Ende des Ordoviziums vor etwa 445 bis 442 Millionen Jahren. Die Quellen weichen beim Alter voneinander ab, daher wird die Zeit als Zeitspanne angegeben. Hypothese: Die erste Phase hängt mit einer großen Vereisung zusammen, die zweite mit der raschen Erwärmung danach.",
+        "es": "Una de las cinco grandes extinciones masivas, en dos fases a finales del Ordovícico, hace unos 445–442 millones de años. Las fuentes discrepan sobre la edad, por lo que el tiempo se indica como un intervalo. Hipótesis: la primera fase está relacionada con una gran glaciación y la segunda con el rápido calentamiento posterior.",
+        "fr": "L’une des cinq grandes extinctions massives, en deux phases à la fin de l’Ordovicien, il y a environ 445 à 442 millions d’années. Les sources divergent sur l’âge ; la date est donc donnée sous forme d’intervalle. Hypothèse : la première phase est liée à une grande glaciation, la seconde au réchauffement rapide qui a suivi."
       },
       "note": {
-        "sv": "Källorna skiljer sig: ICS anger 443,1 ± 0,9 Ma för gränsen ordovicium–silur, kalibreringen av gränsstratotypen 443,8 ± 1,5 Ma och Garza m.fl. 2023 en ny ålder på 440,44 ± 0,55 Ma för en zon strax över gränsen. Alla gäller gränsen, inte utdöendets egna pulser.",
-        "en": "The sources differ: ICS gives 443.1 ± 0.9 Ma for the Ordovician–Silurian boundary, the calibration of the boundary stratotype gives 443.8 ± 1.5 Ma, and Garza et al. 2023 give a new age of 440.44 ± 0.55 Ma for a zone just above the boundary. All of them concern the boundary, not the extinction’s own pulses.",
-        "de": "Die Quellen weichen voneinander ab: Die ICS nennt 443,1 ± 0,9 Ma für die Grenze Ordovizium–Silur, die Kalibrierung des Grenzstratotyps 443,8 ± 1,5 Ma, und Garza u. a. 2023 geben ein neues Alter von 440,44 ± 0,55 Ma für eine Zone knapp über der Grenze an. Alle Angaben betreffen die Grenze, nicht die einzelnen Phasen des Aussterbens.",
-        "es": "Las fuentes discrepan: la ICS da 443,1 ± 0,9 Ma para el límite Ordovícico–Silúrico, la calibración del estratotipo del límite 443,8 ± 1,5 Ma y Garza y otros (2023) una nueva edad de 440,44 ± 0,55 Ma para una zona justo por encima del límite. Todas se refieren al límite, no a los pulsos de la propia extinción.",
-        "fr": "Les sources divergent : l’ICS donne 443,1 ± 0,9 Ma pour la limite Ordovicien–Silurien, la calibration du stratotype de limite 443,8 ± 1,5 Ma, et Garza et al. (2023) un nouvel âge de 440,44 ± 0,55 Ma pour une zone située juste au-dessus de la limite. Tous concernent la limite, pas les pulsations de l’extinction elle-même."
+        "sv": "Källorna skiljer sig: en översikt från 2024 anger cirka 445–443 Ma, och ICS sätter gränsen ordovicium–silur vid 443,1 ± 0,9 Ma. Nya dateringar från Sydkina (2025) ger cirka 442,8–442,4 Ma för det första skedet och cirka 442,4 Ma för det andra; en annan sektion ger 443,4 Ma för början. Garza m.fl. 2023 ger 440,44 ± 0,55 Ma för en zon strax över gränsen.",
+        "en": "The sources differ: a 2024 review gives about 445–443 Ma, and ICS places the Ordovician–Silurian boundary at 443.1 ± 0.9 Ma. New dates from South China (2025) give about 442.8–442.4 Ma for the first stage and about 442.4 Ma for the second; another section gives 443.4 Ma for the onset. Garza et al. 2023 give 440.44 ± 0.55 Ma for a zone just above the boundary.",
+        "de": "Die Quellen weichen voneinander ab: Eine Übersicht von 2024 nennt etwa 445–443 Ma, und die ICS setzt die Grenze Ordovizium–Silur bei 443,1 ± 0,9 Ma an. Neue Datierungen aus Südchina (2025) ergeben etwa 442,8–442,4 Ma für die erste und etwa 442,4 Ma für die zweite Phase; ein anderes Profil ergibt 443,4 Ma für den Beginn. Garza u. a. 2023 geben 440,44 ± 0,55 Ma für eine Zone knapp über der Grenze an.",
+        "es": "Las fuentes discrepan: una revisión de 2024 da unos 445–443 Ma y la ICS sitúa el límite Ordovícico–Silúrico en 443,1 ± 0,9 Ma. Nuevas dataciones del sur de China (2025) dan unos 442,8–442,4 Ma para la primera fase y unos 442,4 Ma para la segunda; otra sección da 443,4 Ma para el inicio. Garza y otros (2023) dan 440,44 ± 0,55 Ma para una zona justo por encima del límite.",
+        "fr": "Les sources divergent : une synthèse de 2024 donne environ 445 à 443 Ma, et l’ICS place la limite Ordovicien–Silurien à 443,1 ± 0,9 Ma. De nouvelles datations de Chine du Sud (2025) donnent environ 442,8 à 442,4 Ma pour la première phase et environ 442,4 Ma pour la seconde ; une autre coupe donne 443,4 Ma pour le début. Garza et al. (2023) donnent 440,44 ± 0,55 Ma pour une zone située juste au-dessus de la limite."
       },
       "sources": [
         "ics-chart-2026-06",
         "marshall-2023-big-five",
-        "garza-2023-dobs-linn"
+        "garza-2023-dobs-linn",
+        "zhang-2025-lome-tempo",
+        "harper-2024-lome-earth-fire-ice"
       ],
-      "review": "draft"
+      "review": "source-checked"
     },
     {
       "id": "sen-devonskt-utdoende",
