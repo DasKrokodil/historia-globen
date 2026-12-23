@@ -16646,7 +16646,8 @@ async function run(browser, vp) {
 
   await check('en händelse öppnas från Samtidigt', async () => {
     const event = page.locator('#ff-events .ff-chip').first();
-    const title = (await event.textContent()).replace(/\s+/g, ' ').trim();
+    // I dubbelspåret (#4222) ligger titel och årtal i var sitt element i knappen: jämför bara titeln (#4454). Äldre kort har titeln direkt i knappen.
+    const title = (await event.evaluate(el => (el.querySelector('.ff-row-title') || el).textContent)).replace(/\s+/g, ' ').trim();
     if (vp.width > 760) {
       await page.click('#btn-panel');
       await visible('#panel');
