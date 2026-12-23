@@ -1164,6 +1164,8 @@
   "print.timelineLesson": "Los pasos de la lección están entre {from} y {to} cm del principio en una línea del tiempo de un metro (1 mm = 100 años).",
   "print.timelineAnswer": "Respuesta a la pregunta de medida de la hoja del alumnado: {mm} milímetros, es decir, {cm} centímetros ({years} dividido entre 100).",
   "print.timeQuestion": "Imagina una línea del tiempo en la que 1 milímetro son 100 años. ¿Cuántos milímetros son {years} años? Calcula: {years} dividido entre 100.",
+  "print.timeQuestionLong": "¿Y {years} años? ¿Cuántos metros son?",
+  "print.timelineAnswerLong": "Respuesta a la pregunta siguiente: {mm} milímetros, es decir, {m} metro ({years} dividido entre 100).",
   "top.hunt": "Caza de la simultaneidad",
   "top.huntTitle": "Encuentra acontecimientos en distintos continentes al mismo tiempo",
   "hunt.reflect": "Para pensar:",

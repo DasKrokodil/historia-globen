@@ -1164,6 +1164,8 @@
   "print.timelineLesson": "The steps of the lesson lie about {from} to {to} cm from the start on a one-metre timeline (1 mm = 100 years).",
   "print.timelineAnswer": "Answer to the measuring question on the student sheet: {mm} millimetres, that is {cm} centimetres ({years} divided by 100).",
   "print.timeQuestion": "Imagine a timeline where 1 millimetre is 100 years. How many millimetres do {years} years come to? Work it out: {years} divided by 100.",
+  "print.timeQuestionLong": "How long is the line for {years} years, in metres?",
+  "print.timelineAnswerLong": "Answer to the follow-up question: {mm} millimetres, that is {m} metre ({years} divided by 100).",
   "top.hunt": "Same-time hunt",
   "top.huntTitle": "Find events on different continents at the same time",
   "hunt.reflect": "Something to think about:",

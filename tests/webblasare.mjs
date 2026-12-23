@@ -1174,6 +1174,8 @@ async function run(browser, vp) {
         }, tour);
         const deep = await run('manniskans-vandring');
         if (!deep.question || !deep.box) throw new Error(`${lang}: lektionen före 3000 f.Kr. saknar mätfrågan eller Tidsbilden`);
+        if (!/100\D?000/.test(deep.question)) throw new Error(`${lang}: följdfrågan om 100 000 år saknas på elevbladet: ${deep.question}`);
+        if (deep.boxPx < 12 - 0.01) throw new Error(`${lang}: Tidsbilden är ${deep.boxPx} px (minst 9 pt = 12 px)`);
         if (deep.barHidden !== 'true') throw new Error(`${lang}: linjen är inte dold för hjälpmedel`);
         if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
         if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
