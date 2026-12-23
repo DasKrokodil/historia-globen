@@ -2473,7 +2473,8 @@ async function run(browser, vp) {
       });
       if (d.headH > utan + 1) throw new Error(`märket höjer sidhuvudet från ${utan} till ${d.headH} px`);
       // Om projektet: märket i rubriken, samma fil, och rubrikens namn är oförändrat
-      await fresh.click('#btn-more');
+      await fresh.click('#more-toggle'); // Om projektet ligger i Meny (#4261)
+      await oppnaMenyval(fresh, '#btn-about');
       await fresh.click('#btn-about');
       await fresh.waitForSelector('#about:not([hidden])', { timeout: T.step });
       const om = await fresh.evaluate(() => {
@@ -3975,8 +3976,14 @@ async function run(browser, vp) {
     const rows = await page.evaluate(() => [...document.querySelectorAll('#tour-list > li')].map(li => (
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
-    const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'stockholm-hansan-och-varlden', 'tag-kanaler-och-emigranter', 'vasa-och-varlden', 'indiska-oceanens-handel', 'over-stilla-havet', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
+    // Ordningen inom en grupp är registrets (data/turer/index.json): väntelistan räknas ur registret och turfilerna, så att en ny tur inte kräver ändring här
+    const turer = JSON.parse(fs.readFileSync('data/turer/index.json', 'utf8')).tours.map(id => ({ id, ...JSON.parse(fs.readFileSync(`data/turer/${id}.json`, 'utf8')) }));
+    const grupp = tur => tur.group ?? (tur.empire ? 'fall' : tur.war ? 'krig' : null);
+    const want = [['kallkritik', 'Källkritik'], ['krig', 'Krig'], ['tid', 'Samtidigt i världen'], ['fall', 'Hur föll det?'], ['resa', 'Resor genom tiden']]
+      .flatMap(([g, titel]) => { const i = turer.filter(tur => grupp(tur) === g).map(tur => tur.id); return i.length ? [`#${titel}`, ...i] : []; });
+    for (const [titel, ids] of [['#Källkritik', ['hur-vet-vi-det-har']], ['#Krig', ['andra-varldskriget']], ['#Samtidigt i världen', ['vikingatiden-och-varlden']], ['#Hur föll det?', ['hanrikets-fall']], ['#Resor genom tiden', ['mammuten-och-pyramiden']]]) {
+      if (ids.some(id => !want.slice(want.indexOf(titel)).includes(id))) throw new Error(`turfilerna lägger ${ids} utanför ${titel}`);
+    }
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 5) throw new Error('rubrikraderna ska vara role=presentation (fem)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
