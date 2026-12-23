@@ -94,6 +94,8 @@ export class FunFacts {
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
     this.onNew = () => {};
+    this.onShown = () => {}; // efter att kortet ritats, före uppläsningen (provläget Överraska mig, #4459)
+    this.onSynced = () => {}; // efter att fliken och kortet fått sina lägen
     this._announcedKey = '';
     this.announcementsEnabled = true;
     this.surprise = surprise;
@@ -579,6 +581,7 @@ export class FunFacts {
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
+    this.onSynced();
     if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
@@ -621,6 +624,7 @@ export class FunFacts {
     this.pager.textContent = this.active.length > 1 ? ui('ff.pager', { n: this.index + 1, total: this.active.length }) : '';
     this.next.hidden = this.active.length < 2;
     this.root.hidden = false;
+    this.onShown(f);
     this._announce(f);
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)

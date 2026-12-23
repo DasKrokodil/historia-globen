@@ -3124,6 +3124,43 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Överraska mig (#4459): bara med ?prova=overraska, kort med en mening, Visa mer och Dela', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const knapp = tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first();
+      await ladda(BASE);
+      if (await tp.locator('[id^="prova-"]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /overraska/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=overraska`);
+      await knapp.waitFor({ timeout: T.load });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-overraska-start.png`) });
+      const sett = [];
+      for (let i = 0; i < 3; i++) {
+        await knapp.click();
+        const kort = await tp.evaluate(() => ({ id: document.getElementById('funfact').dataset.funfactId, klass: document.getElementById('funfact').className,
+          text: document.getElementById('ff-text').textContent, bild: document.querySelector('#ff-pics img')?.getBoundingClientRect().height ?? 0,
+          handelser: getComputedStyle(document.getElementById('ff-events')).display, y: Number(location.hash.match(/y=(-?\d+)/)?.[1]) }));
+        if (!kort.klass.includes('ff-overraska') || kort.bild < 100 || kort.handelser !== 'none' || !kort.text) throw new Error(`fel kortvy: ${JSON.stringify(kort)}`);
+        sett.push(kort.id);
+      }
+      if (new Set(sett).size !== 3) throw new Error(`samma kort igen: ${sett}`);
+      if (await tp.locator('#layer-menu input[data-layer="events"]').isChecked()) throw new Error('Händelser slogs på');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-overraska-kort.png`) });
+      await tp.evaluate(() => { window.__delat = null; Object.defineProperty(navigator, 'share', { configurable: true, value: async d => { window.__delat = d.url; } });
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async u => { window.__delat = u; } } }); });
+      await tp.locator('#prova-dela').click();
+      const url = new URL(await tp.evaluate(() => window.__delat));
+      const id = sett.at(-1);
+      if (url.searchParams.get('prova') !== 'overraska' || url.searchParams.get('kort') !== id || !/^#y=-?\d+$/.test(url.hash)) throw new Error(`fel länk: ${url}`);
+      await tp.locator('#prova-mer').click();
+      if (await tp.evaluate(() => document.getElementById('funfact').classList.contains('ff-overraska'))) throw new Error('Visa mer visar inte resten');
+      await ladda(url.href);
+      await tp.waitForFunction(k => { const c = document.getElementById('funfact'); return c.dataset.funfactId === k && c.classList.contains('ff-overraska') && !location.search.includes('kort='); }, id, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));

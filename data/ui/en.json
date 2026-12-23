@@ -1930,5 +1930,8 @@
   "quote.about": "About the quote",
   "place.jumpTo": "Jump to {time}",
   "prova.label": "Trial mode: {name}",
-  "prova.off": "Turn off"
+  "prova.off": "Turn off",
+  "prova.overraska.button": "Surprise me",
+  "prova.overraska.more": "Show more",
+  "prova.overraska.share": "Share"
 }

@@ -48,7 +48,7 @@ import { Sheet } from './ui/sheet.js';
 import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
-import { visaProvMarkning } from './prova.js';
+import { visaProvMarkning, isProva } from './prova.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -1302,6 +1302,11 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
+  if (isProva('overraska')) {
+    try { (await (await import('./overraska.js')).createOverraska(app)).oppnaLank(); }
+    catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
+  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
     try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }

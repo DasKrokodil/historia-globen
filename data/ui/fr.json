@@ -1930,5 +1930,8 @@
   "quote.about": "À propos de la citation",
   "place.jumpTo": "Aller à {time}",
   "prova.label": "Mode essai : {name}",
-  "prova.off": "Désactiver"
+  "prova.off": "Désactiver",
+  "prova.overraska.button": "Surprenez-moi",
+  "prova.overraska.more": "Voir plus",
+  "prova.overraska.share": "Partager"
 }
