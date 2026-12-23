@@ -1147,6 +1147,7 @@ body {
 }
 .funfact .ff-ruler .ff-row { min-height: 0; } /* raden är cirka 36 px hög; tryckytan blir 44 px med ::after, så att dubbelspåret inte tar mer plats än knapparna gjorde */
 .ff-ruler .ff-row::after { inset: -4px -3px; }
+@media (pointer: coarse) { .funfact .ff-ruler .ff-row { min-height: 44px; } } /* på pekskärm är själva raden 44 px (#2272, #4385): med bara ::after blev tryckytan 42 px */
 .ff-ruler .ff-row:hover .ff-row-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .ff-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .ff-row-title { font: 400 16px/1.2 var(--f-display); color: #22190c; }
@@ -1223,7 +1224,7 @@ body {
 .ff-reserve-top { display: flex; align-items: center; gap: 6px; }
 .ff-pic .ff-reserve-icon { width: 30px; height: 30px; object-fit: contain; background: none; opacity: .88; }
 .ff-reserve-year { font: 600 13px/1 var(--f-mono); color: var(--card-ink); }
-.ff-reserve-category { font: 600 12px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
+.ff-reserve-category { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; text-align: center; font: 600 12px/1.1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
 .ff-pic.ff-reserve .ff-cap { position: static; align-items: center; gap: 4px; padding: 0; background: none; }
 .ff-pic.ff-reserve .ff-name { align-self: center; text-align: center; color: var(--card-ink); text-shadow: none; font-family: var(--f-display); font-size: var(--fs-2); }
 .ff-symbol.ff-pic { height: 96px; }
