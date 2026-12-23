@@ -1463,6 +1463,9 @@
 "lokal-keramik-pa-mabuyag":{"place":{"en":"Mui on Mabuyag (Mabuiag), western Torres Strait, Australia (the point marks the island)"},"title":{"en":"Pottery making on Mabuyag in the Torres Strait"},"note":{"title":{"en":"Only one source"}}},
 "dugongjakt-vid-goemu":{"place":{"en":"Goemu village in the south-east of Mabuyag, western Torres Strait, Australia (the point marks the island)"},"title":{"en":"Dugong and turtle hunting at Goemu on Mabuyag"},"note":{"title":{"en":"Only one source"}}},
 "fiskkrokar-av-snackskal-i-new-south-wales":{"place":{"en":"Botany Bay near Sydney and the coast from Port Stephens to the Victorian border, New South Wales, Australia (the point marks Kurnell)"},"title":{"en":"Shell fish-hooks on Australia’s south-east coast"},"note":{"title":{"en":"About the dating"}}},
+"qin-jiushaos-matematik-1247":{"place":{"en":"Huizhou, now She County in Anhui, China"},"title":{"en":"Qin Jiushao’s mathematical treatise in nine sections"},"note":{"title":{"en":"About the place"}}},
+"gaocheng-observatoriet-1276":{"place":{"en":"Gaocheng, Dengfeng, Henan, China"},"title":{"en":"The Gaocheng observatory is built"},"note":{"title":{"en":"Good to know"}}},
+"sjalvslaende-vattenuret-1434":{"place":{"en":"Gyeongbokgung Palace, Seoul, Korea"},"title":{"en":"The self-striking water clock in Seoul"},"note":{"title":{"en":"Good to know"}}},
 "jokkmokks-marknad-1605":{"place":{"en":"Jokkmokk, Sweden"},"title":{"en":"The Jokkmokk winter market begins"},"note":{"title":{"en":"About the year"}}},
 "nasafjall-silvergruva-1635":{"place":{"en":"Nasafjäll, Arjeplog Municipality, Sweden"},"title":{"en":"The Nasafjäll silver mine is in operation"},"note":{"title":{"en":"Only one article"}}},
 "boras-far-stadsprivilegier":{"place":{"en":"Borås, Västergötland, Sweden"},"title":{"en":"Borås receives town privileges"},"note":{"title":{"en":"The sources differ"}}},
@@ -2910,6 +2913,7 @@
 "meiji-jingu-invigs-1920":{"place":{"en":"Tokyo, Japan"},"title":{"en":"The Meiji Shrine is dedicated in Tokyo"}},
 "ratanakyrkan-grundas-1925":{"place":{"en":"Rātana Pā near Whanganui, New Zealand"},"title":{"en":"The Rātana Church is founded"}},
 "atash-behram-i-yazd-1934":{"place":{"en":"Yazd, Iran"},"title":{"en":"The Zoroastrian fire temple in Yazd is completed"}},
+"suzuki-och-riskliet-1910":{"place":{"en":"Tokyo Imperial University, Tokyo, Japan"},"title":{"en":"Suzuki finds a vital substance in rice bran"},"note":{"title":{"en":"Good to know"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3253,6 +3257,8 @@
 "masp-lina-bo-bardi-1968":{"place":{"en":"Avenida Paulista, São Paulo, Brazil"},"title":{"en":"Lina Bo Bardi’s MASP art museum opens in São Paulo"}},
 "maoriska-landmarschen-1975":{"place":{"en":"From Te Hāpua to Parliament in Wellington, New Zealand (Aotearoa)"},"title":{"en":"Whina Cooper leads the Māori land march"}},
 "flora-nwapa-efuru-1966":{"place":{"en":"Nigeria (Flora Nwapa came from Oguta)"},"title":{"en":"Flora Nwapa publishes the novel Efuru"}},
+"extern-pacemaker-i-bogota-1958":{"place":{"en":"Clínica Shaio, Bogotá, Colombia"},"title":{"en":"A pacemaker saves a priest in Bogotá"},"note":{"title":{"en":"The sources differ"}}},
+"artemisinin-prov-191-1971":{"place":{"en":"Academy of Traditional Chinese Medicine, Beijing, China"},"title":{"en":"Sample 191: a malaria remedy from sweet wormwood"},"note":{"title":{"en":"The sources differ"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -3660,5 +3666,6 @@
 "casa-branca-kulturarv-1986":{"place":{"en":"Engenho Velho, Salvador, Bahia, Brazil"},"title":{"en":"The Candomblé temple Casa Branca becomes national heritage"}},
 "neasden-mandir-1995":{"place":{"en":"Neasden, London, England"},"title":{"en":"The Hindu temple in Neasden is inaugurated"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"en":"Haiti (the marker is in the capital, Port-au-Prince)"},"title":{"en":"Vodou is officially recognised in Haiti"}},
-"mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"},"note":{"title":{"en":"The sources differ"}}}
+"mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"},"note":{"title":{"en":"The sources differ"}}},
+"malariavaccinet-spf66-1988":{"place":{"en":"Instituto de Inmunología, San Juan de Dios Hospital, Bogotá, Colombia"},"title":{"en":"The malaria vaccine SPf66 is tested on people"},"note":{"title":{"en":"A disputed vaccine"}}}
 }}

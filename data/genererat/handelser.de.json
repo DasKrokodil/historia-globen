@@ -1463,6 +1463,9 @@
 "lokal-keramik-pa-mabuyag":{"place":{"de":"Mui auf Mabuyag (Mabuiag), westliche Torres-Straße, Australien (der Punkt markiert die Insel)"},"title":{"de":"Töpferei auf Mabuyag in der Torres-Straße"},"note":{"title":{"de":"Nur eine Quelle"}}},
 "dugongjakt-vid-goemu":{"place":{"de":"Das Dorf Goemu im Südosten von Mabuyag, westliche Torres-Straße, Australien (der Punkt markiert die Insel)"},"title":{"de":"Dugong- und Schildkrötenjagd in Goemu auf Mabuyag"},"note":{"title":{"de":"Nur eine Quelle"}}},
 "fiskkrokar-av-snackskal-i-new-south-wales":{"place":{"de":"Botany Bay bei Sydney und die Küste von Port Stephens bis zur Grenze nach Victoria, New South Wales, Australien (der Punkt markiert Kurnell)"},"title":{"de":"Angelhaken aus Muschelschale an der Südostküste Australiens"},"note":{"title":{"de":"Zur Datierung"}}},
+"qin-jiushaos-matematik-1247":{"place":{"de":"Huizhou, heute Kreis She in Anhui, China"},"title":{"de":"Qin Jiushaos Mathematikbuch in neun Teilen"},"note":{"title":{"de":"Zum Ort"}}},
+"gaocheng-observatoriet-1276":{"place":{"de":"Gaocheng, Dengfeng, Henan, China"},"title":{"de":"Das Observatorium von Gaocheng wird gebaut"},"note":{"title":{"de":"Zu wissen"}}},
+"sjalvslaende-vattenuret-1434":{"place":{"de":"Palast Gyeongbokgung, Seoul, Korea"},"title":{"de":"Die selbstschlagende Wasseruhr in Seoul"},"note":{"title":{"de":"Zu wissen"}}},
 "jokkmokks-marknad-1605":{"place":{"de":"Jokkmokk, Schweden"},"title":{"de":"Der Wintermarkt von Jokkmokk beginnt"},"note":{"title":{"de":"Zum Jahr"}}},
 "nasafjall-silvergruva-1635":{"place":{"de":"Nasafjäll, Gemeinde Arjeplog, Schweden"},"title":{"de":"Die Silbergrube am Nasafjäll ist in Betrieb"},"note":{"title":{"de":"Nur ein Artikel"}}},
 "boras-far-stadsprivilegier":{"place":{"de":"Borås, Västergötland, Schweden"},"title":{"de":"Borås erhält Stadtrechte"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -2910,6 +2913,7 @@
 "meiji-jingu-invigs-1920":{"place":{"de":"Tokio, Japan"},"title":{"de":"Der Meiji-Schrein wird in Tokio geweiht"}},
 "ratanakyrkan-grundas-1925":{"place":{"de":"Rātana Pā bei Whanganui, Neuseeland"},"title":{"de":"Die Rātana-Kirche wird gegründet"}},
 "atash-behram-i-yazd-1934":{"place":{"de":"Yazd, Iran"},"title":{"de":"Der zoroastrische Feuertempel in Yazd wird fertiggestellt"}},
+"suzuki-och-riskliet-1910":{"place":{"de":"Kaiserliche Universität Tokio, Tokio, Japan"},"title":{"de":"Suzuki findet einen lebenswichtigen Stoff in Reiskleie"},"note":{"title":{"de":"Zu wissen"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3253,6 +3257,8 @@
 "masp-lina-bo-bardi-1968":{"place":{"de":"Avenida Paulista, São Paulo, Brasilien"},"title":{"de":"Lina Bo Bardis Kunstmuseum MASP wird in São Paulo eröffnet"}},
 "maoriska-landmarschen-1975":{"place":{"de":"Von Te Hāpua zum Parlament in Wellington, Neuseeland (Aotearoa)"},"title":{"de":"Whina Cooper führt den Landmarsch der Māori an"}},
 "flora-nwapa-efuru-1966":{"place":{"de":"Nigeria (Flora Nwapa stammte aus Oguta)"},"title":{"de":"Flora Nwapa veröffentlicht den Roman Efuru"}},
+"extern-pacemaker-i-bogota-1958":{"place":{"de":"Clínica Shaio, Bogotá, Kolumbien"},"title":{"de":"Ein Herzschrittmacher rettet einen Priester in Bogotá"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"artemisinin-prov-191-1971":{"place":{"de":"Akademie für Traditionelle Chinesische Medizin, Peking, China"},"title":{"de":"Probe 191: ein Mittel gegen Malaria aus Beifuß"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -3660,5 +3666,6 @@
 "casa-branca-kulturarv-1986":{"place":{"de":"Engenho Velho, Salvador, Bahia, Brasilien"},"title":{"de":"Der Candomblé-Tempel Casa Branca wird nationales Kulturerbe"}},
 "neasden-mandir-1995":{"place":{"de":"Neasden, London, England"},"title":{"de":"Der Hindu-Tempel in Neasden wird eingeweiht"}},
 "vodou-erkanns-i-haiti-2003":{"place":{"de":"Haiti (die Markierung steht in der Hauptstadt Port-au-Prince)"},"title":{"de":"Vodou wird in Haiti offiziell anerkannt"}},
-"mae-jemison-sts-47-1992":{"place":{"de":"Kennedy Space Center, Florida, USA"},"title":{"de":"Mae Jemison fliegt mit der Endeavour ins All"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
+"mae-jemison-sts-47-1992":{"place":{"de":"Kennedy Space Center, Florida, USA"},"title":{"de":"Mae Jemison fliegt mit der Endeavour ins All"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"malariavaccinet-spf66-1988":{"place":{"de":"Instituto de Inmunología, Krankenhaus San Juan de Dios, Bogotá, Kolumbien"},"title":{"de":"Der Malariaimpfstoff SPf66 wird an Menschen erprobt"},"note":{"title":{"de":"Ein umstrittener Impfstoff"}}}
 }}

@@ -10793,6 +10793,26 @@
     {"id": "barham-2023-kalambo", "title": "Barham m.fl. 2023: Evidence for the earliest structural use of wood at least 476,000 years ago, Nature 622:107–111", "url": "https://www.nature.com/articles/s41586-023-06557-9", "license": "CC BY 4.0", "checked": "2026-12-23"},
     {"id": "wp-khedivial-opera-house", "title": "Khedivial Opera House – Wikipedia", "url": "https://en.wikipedia.org/wiki/Khedivial_Opera_House", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "wp-aida-opera", "title": "Aida – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aida", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
-    {"id": "wd-q714557", "title": "Kalinga War (Q714557) – Wikidata", "url": "https://www.wikidata.org/wiki/Q714557", "license": "CC0", "checked": "2026-12-23"}
+    {"id": "wd-q714557", "title": "Kalinga War (Q714557) – Wikidata", "url": "https://www.wikidata.org/wiki/Q714557", "license": "CC0", "checked": "2026-12-23"},
+    {"id": "mactutor-qin-jiushao", "title": "Qin Jiushao – MacTutor, University of St Andrews", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/", "license": "Länkad källa: bara läst, ingen text kopierad", "checked": "2026-12-23"},
+    {"id": "wp-qin-jiushao", "title": "Qin Jiushao – Wikipedia", "url": "https://en.wikipedia.org/wiki/Qin_Jiushao", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-she-county-anhui", "title": "She County, Anhui – Wikipedia", "url": "https://en.wikipedia.org/wiki/She_County,_Anhui", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-gaocheng-observatory", "title": "Gaocheng Astronomical Observatory – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gaocheng_Astronomical_Observatory", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "mactutor-guo-shoujing", "title": "Guo Shoujing – MacTutor, University of St Andrews", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Guo_Shoujing/", "license": "Länkad källa: bara läst, ingen text kopierad", "checked": "2026-12-23"},
+    {"id": "wp-borugak-jagyeongnu", "title": "Borugak Jagyeongnu – Wikipedia", "url": "https://en.wikipedia.org/wiki/Borugak_Jagyeongnu", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-gyeongbokgung", "title": "Gyeongbokgung – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gyeongbokgung", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wd-q482485", "title": "Gyeongbokgung (Q482485) – Wikidata", "url": "https://www.wikidata.org/wiki/Q482485", "license": "CC0", "checked": "2026-12-23"},
+    {"id": "wp-umetaro-suzuki", "title": "Umetaro Suzuki – Wikipedia", "url": "https://en.wikipedia.org/wiki/Umetaro_Suzuki", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-thiamine", "title": "Thiamine – Wikipedia", "url": "https://en.wikipedia.org/wiki/Thiamine", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-university-of-tokyo", "title": "University of Tokyo – Wikipedia", "url": "https://en.wikipedia.org/wiki/University_of_Tokyo", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "nobel-tu-youyou-biografi", "title": "Tu Youyou – Biographical (NobelPrize.org)", "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/", "license": "Länkad källa: bara läst, ingen text kopierad", "checked": "2026-12-23"},
+    {"id": "wp-artemisinin", "title": "Artemisinin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Artemisinin", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "elheraldo-jorge-reynolds", "title": "”Mi vida ha sido el corazón”: Jorge Reynolds Pombo – El Heraldo", "url": "https://www.elheraldo.co/salud/mi-vida-ha-sido-el-corazon-jorge-reynolds-pombo-466078", "license": "Länkad källa: bara läst, ingen text kopierad", "checked": "2026-12-23"},
+    {"id": "wp-jorge-reynolds-pombo", "title": "Jorge Reynolds Pombo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jorge_Reynolds_Pombo", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "bbcmundo-marcapasos", "title": "Los marcapasos, las máquinas que han hecho revivir y latir los corazones – BBC Mundo (via 24horas.cl)", "url": "https://www.24horas.cl/noticiasbbc/los-marcapasos-las-maquinas-que-han-hecho-revivir-y-latir-los-corazones-2109901", "license": "Länkad källa: bara läst, ingen text kopierad", "checked": "2026-12-23"},
+    {"id": "wp-bogota", "title": "Bogotá – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bogot%C3%A1", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "patarroyo-1988-spf66", "title": "Patarroyo m.fl. 1988: A synthetic vaccine protects humans against challenge with asexual blood stages of Plasmodium falciparum malaria (Nature, PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/2450281/", "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)", "checked": "2026-12-23"},
+    {"id": "graves-2006-spf66", "title": "Graves och Gelband 2006: Vaccines for preventing malaria (SPf66), Cochrane (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/16625647/", "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)", "checked": "2026-12-23"},
+    {"id": "wp-manuel-elkin-patarroyo", "title": "Manuel Elkin Patarroyo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Manuel_Elkin_Patarroyo", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
   ]
 }
