@@ -1846,7 +1846,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-endcard[hidden] { display: none; }
 .tour-endcard-lead { margin: 0 0 8px; color: var(--parchment-dim); }
 .tour-endcard .takeaway-box { margin: 6px 0 8px; padding: 0; border: 0; }
-.tour-endcard .takeaway-box > h4 { display: none; } /* kortets rubrik säger redan Det viktigaste att ta med sig */
+.tour-endcard .takeaway-box > h4:not(.takeaway-head) { display: none; } /* bara rutans egen rubrik, inte statusrubrikerna (också H4): kortets rubrik säger redan Det viktigaste att ta med sig */
 .tour-endcard .takeaway-src { font-size: var(--fs-2); }
 .tour-recap { margin: 0 0 6px; padding-left: 22px; }
 .tour-recap li { margin: 0 0 6px; }
