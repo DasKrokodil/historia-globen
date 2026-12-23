@@ -4647,6 +4647,23 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  await check('Jämför säger att temat stängdes och öppnar det igen (#3641)', async () => {
+    const tp = await context.newPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1440&f=theme:teknik`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => location.hash.includes('f=theme:') && !document.getElementById('focus-bar')?.hidden, null, { timeout: T.load });
+      await oppnaMenyval(tp, '#btn-compare');
+      await tp.click('#btn-compare');
+      await tp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
+      await tp.click('#compare-exit');
+      await tp.locator('#link-notice-card').filter({ hasText: 'stängdes för jämförelsen' }).waitFor({ state: 'visible', timeout: T.step });
+      await tp.click('#link-notice-action');
+      await tp.waitForFunction(() => location.hash.includes('f=theme:teknik'), null, { timeout: T.load });
+      return 'temat öppnades igen';
+    } finally { await tp.close(); }
+  });
+
   await check('linje vald med tangentbordet i Sök och följ: fokus går in i linjens ruta och tillbaka med Escape (#3621)', async () => {
     const tp = await context.newPage();
     try {

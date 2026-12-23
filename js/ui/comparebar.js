@@ -38,6 +38,7 @@ export function createCompareBar(app) {
   const yearText = y => timeline.format(y);
   const say2 = text => say(text, 'jamfor', { priority: 1 });
   let announceTimer = 0;
+  let closedTheme = null; // temat som stängdes när jämförelsen började
 
   /** Skiljelinjens plats ur reglaget: andel av bredden, med knoppens mitt som mått (splitFraction). */
   function fractionOf() {
@@ -101,6 +102,10 @@ export function createCompareBar(app) {
     if (!compare.active) return;
     compare.stop();
     say2(ui('compare.stopped'));
+    // Ett tema stängs när jämförelsen börjar (MODE_RULES). Det tas inte bort utan att säga det: en rad med knappen som öppnar det igen (#3641)
+    const theme = closedTheme;
+    closedTheme = null;
+    if (theme) app.linkNotice?.showText(ui('compare.themeClosed', { name: theme.name }), { action: { label: ui('compare.themeReopen'), run: () => app.startFocus(theme.key) } });
     if (focus) (el.button.offsetParent ? el.button : $('year-jump')).focus({ preventScroll: true });
   }
   el.exit.addEventListener('click', () => leave());
@@ -128,7 +133,9 @@ export function createCompareBar(app) {
       app.linkNotice?.showText(text, { ms: NOTICE_MS, announce: false });
       return false;
     }
+    const f = app.state.focus, theme = f?.type === 'theme' ? { key: `theme:${f.id}`, name: f.short } : null;
     if (!compare.start({ year })) return false;
+    closedTheme = theme;
     say2(ui('compare.started', { before: yearText(timeline.year), after: yearText(compare.year) }));
     el.split.focus({ preventScroll: true });
     return true;

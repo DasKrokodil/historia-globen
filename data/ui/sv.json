@@ -588,6 +588,8 @@
   "compare.started": "Jämförelsen är på. Före: {before} till vänster, efter: {after} till höger. Flytta reglaget mellan tiderna med piltangenterna; ändra tiderna med tidsreglaget och raden Efter.",
   "compare.afterNow": "Efter: {after}",
   "compare.stopped": "Jämförelsen är avslutad.",
+  "compare.themeClosed": "Temat {name} stängdes för jämförelsen.",
+  "compare.themeReopen": "Öppna temat igen",
   "compare.lost": "Jämförelsen stängdes eftersom enheten fick slut på grafikminne. Prova igen, eller använd en dator.",
   "compare.blocked.narrow": "Jämförelsen av två tider behöver ett högre fönster. Vrid telefonen stående eller gör fönstret högre.",
   "compare.blocked.flat": "Jämförelsen finns på globen. Välj Glob först.",
