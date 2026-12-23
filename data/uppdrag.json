@@ -319,6 +319,35 @@
         "es": "Tus tres acontecimientos tuvieron lugar en 1200, en tres continentes distintos. ¿Tenían algo que ver con la fe, el poder o las leyes? ¿Cómo sabemos cuándo ocurrieron? Mira la ficha y las fuentes de abajo.",
         "fr": "Tes trois événements ont eu lieu en 1200, sur trois continents différents. Avaient-ils un rapport avec la foi, le pouvoir ou les lois ? Comment savons-nous quand ils se sont produits ? Regarde la fiche et les sources ci-dessous."
       }
+    },
+    {
+      "id": "samtidighetsjakten-1620",
+      "kind": "hunt",
+      "lesson": "tro-makt-och-fyra-stand",
+      "year": 1620,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1620",
+        "en": "The same-time hunt: the year 1620",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1620",
+        "es": "La caza de la simultaneidad: el año 1620",
+        "fr": "La chasse au même moment : l’année 1620"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1620. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1620. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finde drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1620 stattfanden. Öffne ein Ereignis auf dem Globus oder unter Gleichzeitig und drücke auf Zur Jagd hinzufügen.",
+        "es": "Encuentra tres acontecimientos en tres continentes distintos que tuvieron lugar en 1620. Abre un acontecimiento en el globo o en Al mismo tiempo y pulsa Añadir a la caza.",
+        "fr": "Trouve trois événements sur trois continents différents qui ont eu lieu en 1620. Ouvre un événement sur le globe ou dans Au même moment et appuie sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1620, i tre olika världsdelar. Vem hade makt där, och vem fick lyda? Hur vet vi när de hände? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1620, on three different continents. Who had power there, and who had to obey? How do we know when they happened? Look at the fact box and the sources below.",
+        "de": "Deine drei Ereignisse fanden im Jahr 1620 auf drei verschiedenen Kontinenten statt. Wer hatte dort Macht, und wer musste gehorchen? Woher wissen wir, wann sie geschahen? Sieh dir das Faktenfeld und die Quellen unten an.",
+        "es": "Tus tres acontecimientos tuvieron lugar en 1620, en tres continentes distintos. ¿Quién tenía allí el poder y quién debía obedecer? ¿Cómo sabemos cuándo ocurrieron? Mira la ficha y las fuentes de abajo.",
+        "fr": "Tes trois événements ont eu lieu en 1620, sur trois continents différents. Qui y avait le pouvoir, et qui devait obéir ? Comment savons-nous quand ils se sont produits ? Regarde la fiche et les sources ci-dessous."
+      }
     }
   ]
 }
