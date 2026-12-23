@@ -3100,6 +3100,15 @@ async function run(browser, vp) {
       if (s.medaljer < 2 || s.medaljer > 3 || s.bilder !== 'none' || s.steg !== 'none' || s.sid) throw new Error(JSON.stringify(s));
       await tp.waitForTimeout(1600);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer.png`) });
+      // Spela stannar vid nästa medaljkort och står kvar (ingen nedräkning som fortsätter själv)
+      const forst = await tp.locator('#funfact').getAttribute('data-funfact-id');
+      await tp.locator('#btn-play').click();
+      await tp.locator('#pause-go').waitFor({ state: 'visible', timeout: T.load });
+      const p1 = await tp.evaluate(() => ({ kort: document.querySelector('#funfact').dataset.funfactId, ar: document.querySelector('#pause-text').textContent, ned: !document.querySelector('#pause-countdown').hidden }));
+      await tp.waitForTimeout(4000);
+      const still = await tp.locator('#btn-play').getAttribute('aria-pressed');
+      if (p1.kort === forst || p1.ned || still !== 'false') throw new Error(JSON.stringify({ forst, ...p1, still }));
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer-paus.png`) });
       await tp.locator('.prova-medalj').first().click({ force: true }); // medaljen svävar
       await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
