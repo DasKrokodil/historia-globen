@@ -9,7 +9,7 @@ import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
-const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, .top-actions > .chip-btn, .menu-group, #religion-legend';
+const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, #map-gap-note, .top-actions > .chip-btn, .menu-group, #religion-legend';
 // Rutan med rubrik, årtal och förklaringen under (#1713): ligger över globen i alla bredder, också i bred skärm där den annars låg över etiketterna
 const UI_MASTHEAD = '.masthead';
 const UI_BOTTOM = '.timebar .controls > *, #war-play, #pause-note, #focus-bar';

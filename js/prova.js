@@ -1,6 +1,6 @@
 // Provläge på dev (#4458, beslut 2026-12-23): nya idéer byggs på main men ligger bakom ?prova=<namn> (flera: ?prova=a,b). Av som
 // standard, fungerar bara i bygget för dev och ignoreras helt i produktion (js/prova-bygge.js). Inget sparas i localStorage, och
-// utan parametern görs ingenting alls. Ett provläge frågar isProva('namn') och gör inget annat när svaret är nej.
+// utan parametern gäller bara de prov som står i PA_PA_DEV nedan. Ett provläge frågar isProva('namn') och gör inget annat när svaret är nej.
 import { PROVLAGE } from './prova-bygge.js';
 import { ui } from './i18n.js';
 
@@ -14,12 +14,23 @@ export function provaNamn(search, byggt) {
   return new Set(raw.split(',').map(s => s.trim()).filter(s => NAMN.test(s)));
 }
 
-const aktiva = provaNamn(typeof location === 'undefined' ? '' : location.search, PROVLAGE);
+/** Prov som DasKrokodil har godkänt för vanliga dev: på utan parameter i dev-bygget, fortfarande aldrig i produktion. */
+export const PA_PA_DEV = ['overraska', 'gissa', 'svarar', 'medaljer'];
+
+/** Påslagna namn. Med ?prova= gäller exakt det som står där (?prova=av stänger allt); utan parametern de godkända. */
+export function aktivaNamn(search, byggt) {
+  const valt = new URLSearchParams(String(search ?? '')).has(PROVA_PARAM);
+  return valt ? provaNamn(search, byggt) : new Set(byggt ? PA_PA_DEV : []);
+}
+
+const sok = typeof location === 'undefined' ? '' : location.search;
+const aktiva = aktivaNamn(sok, PROVLAGE);
+const valda = new Set([...provaNamn(sok, PROVLAGE)].filter(n => n !== 'av')); // bara de man själv har skrivit i adressen märks på sidan
 
 export const isProva = namn => aktiva.has(namn);
 
 /** Frågesträngen utan ?prova= (för länkar som delas och för Stäng av). Utan påslaget provläge lämnas den orörd. */
-export function utanProva(search, pa = aktiva.size > 0) {
+export function utanProva(search, pa = valda.size > 0) {
   if (!pa) return search;
   const q = new URLSearchParams(search);
   q.delete(PROVA_PARAM);
@@ -29,12 +40,12 @@ export function utanProva(search, pa = aktiva.size > 0) {
 
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
-  if (!aktiva.size || !efter) return;
+  if (!valda.size || !efter) return;
   const rad = document.createElement('p');
   rad.id = 'prova-note';
   rad.className = 'prova-note';
   const text = document.createElement('span');
-  text.textContent = ui('prova.label', { name: [...aktiva].join(', ') });
+  text.textContent = ui('prova.label', { name: [...valda].join(', ') });
   const av = document.createElement('button');
   av.type = 'button';
   av.className = 'link-btn prova-off';
