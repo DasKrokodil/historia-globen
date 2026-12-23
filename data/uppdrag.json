@@ -290,6 +290,35 @@
         "es": "Tus tres acontecimientos tuvieron lugar en 1350, en tres continentes distintos. ¿Tenían algo que ver con el comercio o los viajes? ¿Cómo sabemos cuándo ocurrieron? Mira la ficha y las fuentes de abajo.",
         "fr": "Tes trois événements ont eu lieu en 1350, sur trois continents différents. Avaient-ils un rapport avec le commerce ou les voyages ? Comment savons-nous quand ils se sont produits ? Regarde la fiche et les sources ci-dessous."
       }
+    },
+    {
+      "id": "samtidighetsjakten-1200",
+      "kind": "hunt",
+      "lesson": "kungar-tro-och-riken",
+      "year": 1200,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1200",
+        "en": "The same-time hunt: the year 1200",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1200",
+        "es": "La caza de la simultaneidad: el año 1200",
+        "fr": "La chasse au même moment : l’année 1200"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1200. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1200. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finde drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1200 stattfanden. Öffne ein Ereignis auf dem Globus oder unter Gleichzeitig und drücke auf Zur Jagd hinzufügen.",
+        "es": "Encuentra tres acontecimientos en tres continentes distintos que tuvieron lugar en 1200. Abre un acontecimiento en el globo o en Al mismo tiempo y pulsa Añadir a la caza.",
+        "fr": "Trouve trois événements sur trois continents différents qui ont eu lieu en 1200. Ouvre un événement sur le globe ou dans Au même moment et appuie sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1200, i tre olika världsdelar. Hade de något med tro, makt eller lagar att göra? Hur vet vi när de hände? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1200, on three different continents. Did they have anything to do with faith, power or laws? How do we know when they happened? Look at the fact box and the sources below.",
+        "de": "Deine drei Ereignisse fanden im Jahr 1200 auf drei verschiedenen Kontinenten statt. Hatten sie etwas mit Glauben, Macht oder Gesetzen zu tun? Woher wissen wir, wann sie geschahen? Sieh dir das Faktenfeld und die Quellen unten an.",
+        "es": "Tus tres acontecimientos tuvieron lugar en 1200, en tres continentes distintos. ¿Tenían algo que ver con la fe, el poder o las leyes? ¿Cómo sabemos cuándo ocurrieron? Mira la ficha y las fuentes de abajo.",
+        "fr": "Tes trois événements ont eu lieu en 1200, sur trois continents différents. Avaient-ils un rapport avec la foi, le pouvoir ou les lois ? Comment savons-nous quand ils se sont produits ? Regarde la fiche et les sources ci-dessous."
+      }
     }
   ]
 }
