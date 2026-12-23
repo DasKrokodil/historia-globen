@@ -252,7 +252,7 @@ function ear(ctx) {
   const play = node('button', 'resa-listen');
   play.type = 'button';
   play.append(icon('play'), node('span', null, ui('resa.listen')));
-  const playing = on => { play.classList.toggle('is-playing', on); play.setAttribute('aria-pressed', String(on)); };
+  const playing = on => { ctx.duck?.(on); play.classList.toggle('is-playing', on); play.setAttribute('aria-pressed', String(on)); };
   for (const [event, on] of [['play', true], ['pause', false], ['ended', false]]) audio.addEventListener(event, () => playing(on));
   play.addEventListener('click', () => {
     if (audio.paused) { audio.currentTime = 0; audio.play().catch(() => playing(false)); } else audio.pause();
