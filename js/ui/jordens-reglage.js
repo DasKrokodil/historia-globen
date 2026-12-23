@@ -74,7 +74,7 @@ export class GeologicSlider {
       this.player.toggle();
       this._sync();
     });
-    const controls = el('div', 'geo-controls');
+    const controls = this.controls = el('div', 'geo-controls');
     controls.append(...this.back, this.playBtn, ...this.fwd);
 
     this.speedLabel = el('label', 'geo-speed');
