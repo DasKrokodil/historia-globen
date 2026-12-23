@@ -23871,7 +23871,7 @@ async function run(browser, vp) {
       await tpAw.goto(`${BASE}?ny=92#y=1400`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await openForm();
-      // En grupp per indelning i data/perioder.json (i dag fyra), med rubrik och förenklingstext, och en knapp per epok.
+      // En grupp per indelning i data/perioder.json (i dag sju), med rubrik och förenklingstext, och en knapp per epok.
       // Antalet läses ur datan, så att en ny indelning inte gör testet rött (granskningen 2026-11-08).
       const wanted = await tp.evaluate(() => fetch('data/perioder.json').then(r => r.json()).then(d => d.divisions.map(x => [true, true, x.periods.length])));
       const groups = await tp.evaluate(() => [...document.querySelectorAll('.range-preset-group')].map(g => [g.querySelector('.range-preset-head').textContent.length > 3, g.querySelector('.range-preset-note').textContent.length > 20, g.querySelectorAll('button.range-preset').length]));

@@ -20,7 +20,7 @@ Läs detta först och sök sedan upp det avsnitt du behöver.
 - `funfacts.json` – fun facts kopplade till händelser.
 - `missuppfattningar.json` (#838) – vanliga historiska missuppfattningar.
 - `quiz.json` (#846) – quizets tidsfrågor, som bara pekar på händelser.
-- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `manniskans-forhistoria` (först, #1343), `lgr22`, `norden-forntid`, `antiken`, `industrialiseringen` och `jordbrukets-borjan`.
+- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `manniskans-forhistoria` (först, #1343), `lgr22`, `norden-forntid`, `antiken`, `industrialiseringen`, `jordbrukets-borjan` och `hogkulturer`.
 - `teman.json` (#398) – teman som namngivna urval av befintliga händelser; filen finns sedan bygget (#962), innehåller första temat, teknik (#105, 2026-11-11).
 - `sources.json` – källregistret.
 - `empires/` – riken: registret, faktarutor och rikenas fält.
@@ -222,7 +222,9 @@ Namngivna epoker som data, så att tidsålderstext, bildstilar och snabbknappar 
 
 **`antiken` (Del 2b, första delen):** antiken som egen indelning med en period, cirka 800 f.Kr.–500 e.Kr. (`-799`/`500`, `-0799~/0500~`). Källor: svenska Wikipedia (som hänvisar till Nationalencyklopedin), engelska Wikipedia och Wikidata (CC0), öppnade 2026-11-08. Källorna är oense om slutet (cirka 300, 476, 500 eller 600), och det står i periodens `note`; nivån är `source-checked`, inte `two-sources`. Indelningen märks som ett europeiskt begrepp om Medelhavsvärlden.
 
-**`industrialiseringen` (Del 2b, andra delen):** den brittiska industriella revolutionen (id `industrialiseringen`; döpt om 2026-11-09, #978) som egen indelning med en period, cirka 1760–1840 (`1760`/`1840`, `1760~/1840~`). Källa: engelska Wikipedia (Industrial Revolution, CC BY-SA 4.0), öppnad 2026-11-08, som anger cirka 1760–cirka 1840 och säger att början och slutet är omdiskuterade; det står i periodens `note`, och nivån är `source-checked`. Indelningen märks som den brittiska revolutionen och inte Sveriges industrialisering, som Lgr22 tar upp senare (granskningen 2026-11-08, #978). **Högkulturer** läggs inte in än: tidslinjen börjar 3000 f.Kr., så Uruk-perioden (4000–3100 f.Kr.) ligger helt utanför och Egypten har bara ett startår (enandet cirka 3150 f.Kr.); bara Indusdalen (cirka 3300–1700 f.Kr.) skulle få en knapp. Revolutioner och kolonisation blir teman eller turer (#398), inte epoker.
+**`industrialiseringen` (Del 2b, andra delen):** den brittiska industriella revolutionen (id `industrialiseringen`; döpt om 2026-11-09, #978) som egen indelning med en period, cirka 1760–1840 (`1760`/`1840`, `1760~/1840~`). Källa: engelska Wikipedia (Industrial Revolution, CC BY-SA 4.0), öppnad 2026-11-08, som anger cirka 1760–cirka 1840 och säger att början och slutet är omdiskuterade; det står i periodens `note`, och nivån är `source-checked`. Indelningen märks som den brittiska revolutionen och inte Sveriges industrialisering, som Lgr22 tar upp senare (granskningen 2026-11-08, #978). Revolutioner och kolonisation blir teman eller turer (#398), inte epoker.
+
+**`hogkulturer` (#971, [beslut 2026-12-23](beslut/2026-12-23-hogkulturer-som-epoker-971.md)):** sju regionala exempel på tidiga högkulturer: Urukperioden i Mesopotamien (4000–3100 f.Kr.), Egyptens tidiga dynastier och Gamla riket (3150–2181), Induskulturen (3300–1300), Caral–Supe (3500–1800), Kerma (2500–1500), Shang (1600–1046) och olmekerna (1200–400). Varje period har `region` och `note` på fem språk, och oenigheter står öppet. Årtalen kommer från engelska Wikipedia (öppnad 2026-12-23), och nivån är `source-checked`. Platsen är bara text; en knapp väljer bara tid.
 
 ## `platser.json`: platser (#579)
 
