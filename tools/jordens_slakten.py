@@ -82,7 +82,7 @@ def anmarkning(aldst, yngst, wd_start, wd_slut):
             'en': f'The sources differ: PBDB gives about {a}–{y} million years ago, Wikidata {ws}–{wl}. The PBDB span is used.',
             'de': f'Die Quellen weichen voneinander ab: Die PBDB nennt etwa {a}–{y} Millionen Jahre, Wikidata {ws}–{wl}. Verwendet wird die PBDB-Zeitspanne.',
             'es': f'Las fuentes discrepan: la PBDB indica unos {a}–{y} millones de años, Wikidata {ws}–{wl}. Se usa el intervalo de la PBDB.',
-            'fr': f'Les sources divergent : la PBDB indique environ {a} à {y} millions d’années, Wikidata {ws} à {wl}. L’intervalle de la PBDB est utilisé.',
+            'fr': f'Les sources divergent : la PBDB indique environ {a} à {y} millions d’années, Wikidata {ws} à {wl}. L’intervalle de la PBDB est utilisé.',
         }[s]
     return t
 
