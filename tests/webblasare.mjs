@@ -654,12 +654,13 @@ async function run(browser, vp) {
     if (await page.evaluate(() => ['btn-panel', 'btn-events', 'btn-tour'].some(id => document.getElementById(id).closest('#more-menu')))) throw new Error('Samtidigt, Händelser eller Turer ligger i menyn');
     if (await page.locator('#btn-more, #extra-menu, .action-group').count()) throw new Error('Mer och grupperna Vy, Stil och Utforska ska vara borta');
     for (const id of inMenu) if (await page.isVisible(`#${id}`)) throw new Error(`#${id} syns fast menyn är stängd`);
-    // Toppraden är en rad: alla fem står på samma höjd och täcker inte årtalet
+    // Toppraden är en rad, och får upp till 600 px bredd bryta till två (beslut #4261 och #4262, docs/beslut/2026-12-21-stora-knappar-borja-har-4262.md, punkt 4); den täcker aldrig årtalet
     const row = await page.evaluate(ids => {
       const r = ids.map(id => document.getElementById(id).getBoundingClientRect()), y = document.getElementById('year-jump').getBoundingClientRect();
       return { tops: r.map(b => Math.round(b.top)), year: r.some(b => b.left < y.right && y.left < b.right && b.top < y.bottom && y.top < b.bottom) };
     }, upper);
-    if (Math.max(...row.tops) - Math.min(...row.tops) > 12) throw new Error(`toppraden är inte en rad: ${row.tops.join(', ')}`);
+    const rader = row.tops.filter((top, i) => !row.tops.slice(0, i).some(other => Math.abs(other - top) <= 12)).length;
+    if (rader > (vp.width <= 600 ? 2 : 1)) throw new Error(`toppraden har ${rader} rader: ${row.tops.join(', ')}`);
     if (row.year) throw new Error('knapparna uppe täcker årtalet');
     // Tangentbord: Enter öppnar, Escape stänger och fokus tillbaka till Meny, mellanslag öppnar
     await toggle.focus();
@@ -1456,7 +1457,7 @@ async function run(browser, vp) {
           await pp.screenshot({ path: path.join(OUT, `1190-1500x900-${lang}.png`) });
         }
         const before = (await layout()).actions.height;
-        const font = await pp.addStyleTag({ content: '.top-actions .chip-btn { font-size: 18px !important; }' });
+        const font = await pp.addStyleTag({ content: '.top-actions .chip-btn { font-size: 18px !important; min-height: 60px !important; }' }); // knapparna är minst 44 px sedan #4262, så bara större text höjer inte raden
         await pp.waitForFunction(height => document.querySelector('.top-actions').getBoundingClientRect().height > height, before, { timeout: T.step });
         await layout();
         await font.evaluate(node => node.remove());
@@ -6504,7 +6505,7 @@ async function run(browser, vp) {
       const x = lp.locator('#quote-strip .qs-close');
       const box = await x.boundingBox();
       if (!box || box.width < 24 || box.height < 24) throw new Error(`×:et är ${box?.width} × ${box?.height} px, under 24 × 24`);
-      if (!/Dagens citat/.test(await x.getAttribute('aria-label'))) throw new Error('×:et saknar namn');
+      if ((await x.getAttribute('aria-label')) !== 'Stäng') throw new Error('×:et saknar namn'); // × heter alltid Stäng (#4355)
       await x.click();
       if (await visible()) throw new Error('raden ligger kvar efter ×');
       await lp.reload();
