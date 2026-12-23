@@ -5784,7 +5784,7 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
   /* Andra raden knappar (#4385): förklaringen bredvid håller sig till vänster om den, och citatraden börjar under den.
      --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad blir marginalen som förut. */
   .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); }
-  .app .masthead :is(.quote-strip, .range-bar) { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); } /* också intervallraden (#755) */
+  .app .masthead :is(.quote-strip, .range-bar, .jump-back) { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); } /* också intervallraden (#755) och Tillbaka-raden (#1959) */
 }
 
 /* I platsens karta står rutan (och i Platt vy kartan) till vänster om andra radens knappar (js/ui/flatmap.js, js/controllers/region.js): radens tomma
