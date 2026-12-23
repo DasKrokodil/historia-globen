@@ -227,10 +227,19 @@ export function createRouteView(app) {
     } else requestAnimationFrame(open);
   }
 
+  /**
+   * Linjen som valts i sökningen (#3621): fokus går in i klickrutan, så att den som använder tangentbord eller skärmläsare får veta att den
+   * har öppnats. Vid Escape går fokus till kartan (js/surfaces.js, opener).
+   */
+  function focusPop() {
+    if (routePop.pop.hidden) return;
+    routePop.pop.querySelector('[data-close]')?.focus({ preventScroll: true });
+  }
+
   panel.routesFor = e => routes.routesFor(e.id);
   panel.onShowRoute = (route, button) => showOnMap(route, button);
   // Linjerna laddas efter starten: knappen i ett redan öppet kort fylls i när de har kommit
   loadRoutes().then(() => requestAnimationFrame(() => panel.fillRoutes())).catch(() => {});
 
-  return { pick, tol, hitAt, showOnMap, update, liftPx, get selected() { return selected; } };
+  return { pick, tol, hitAt, showOnMap, focusPop, update, liftPx, get selected() { return selected; } };
 }
