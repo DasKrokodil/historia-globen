@@ -68,6 +68,99 @@
       "de": "Nennen Sie zwei Dinge, die das Inkareich schwächten, bevor die Spanier kamen, und eine Sache, über die die Quellen uneins sind.",
       "es": "Dé dos cosas que debilitaron el Imperio inca antes de que llegaran los españoles y una cosa en la que no coinciden las fuentes."
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Svagare före spanjorerna: en epidemi på 1520-talet, som bland andra inkan Huayna Capac dog i, och inbördeskriget mellan bröderna Huáscar och Atahualpa. Oense: till exempel vilken sjukdom epidemin var, eller om Atahualpa avrättades den 26 juli eller den 29 augusti 1533.",
+        "en": "Weaker before the Spaniards: an epidemic in the 1520s, in which the Inca Huayna Capac died, among others, and the civil war between the brothers Huáscar and Atahualpa. Disagreement: for example which disease the epidemic was, or whether Atahualpa was executed on 26 July or 29 August 1533.",
+        "de": "Schwächer vor den Spaniern: eine Epidemie in den 1520er-Jahren, an der unter anderen der Inka Huayna Cápac starb, und der Bürgerkrieg zwischen den Brüdern Huáscar und Atahualpa. Uneinig: zum Beispiel, welche Krankheit die Epidemie war oder ob Atahualpa am 26. Juli oder am 29. August 1533 hingerichtet wurde.",
+        "es": "Más débil antes de los españoles: una epidemia en la década de 1520, en la que murió, entre otros, el inca Huayna Cápac, y la guerra civil entre los hermanos Huáscar y Atahualpa. Sin acuerdo: por ejemplo, qué enfermedad fue la epidemia, o si Atahualpa fue ejecutado el 26 de julio o el 29 de agosto de 1533.",
+        "fr": "Affaibli avant les Espagnols : une épidémie dans les années 1520, dont mourut entre autres l’Inca Huayna Capac, et la guerre civile entre les frères Huáscar et Atahualpa. Désaccord : par exemple, quelle maladie était l’épidémie, ou si Atahualpa fut exécuté le 26 juillet ou le 29 août 1533."
+      },
+      "sources": [
+        "wp-huayna-capac",
+        "wp-inca-civil-war",
+        "wp-conquest-inca",
+        "wp-atahualpa"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "inka",
+          "en": "Inca (ruler)",
+          "de": "Inka (Herrscher)",
+          "es": "inca (gobernante)",
+          "fr": "Inca (souverain)"
+        },
+        "text": {
+          "sv": "Titeln på härskaren i Inkariket. Ordet används också om folket.",
+          "en": "The title of the ruler of the Inca Empire. The word is also used for the people.",
+          "de": "Der Titel des Herrschers im Inkareich. Das Wort bezeichnet auch das Volk.",
+          "es": "El título del gobernante del Imperio inca. La palabra se usa también para el pueblo.",
+          "fr": "Le titre du souverain de l’Empire inca. Le mot désigne aussi le peuple."
+        },
+        "sources": [
+          "wp-conquest-inca"
+        ]
+      },
+      {
+        "term": {
+          "sv": "epidemi",
+          "en": "epidemic",
+          "de": "Epidemie",
+          "es": "epidemia",
+          "fr": "épidémie"
+        },
+        "text": {
+          "sv": "När en smittsam sjukdom sprids till många människor på kort tid.",
+          "en": "When an infectious disease spreads to many people in a short time.",
+          "de": "Wenn sich eine ansteckende Krankheit in kurzer Zeit auf viele Menschen ausbreitet.",
+          "es": "Cuando una enfermedad contagiosa se extiende a mucha gente en poco tiempo.",
+          "fr": "Quand une maladie contagieuse touche beaucoup de gens en peu de temps."
+        },
+        "sources": [
+          "wp-huayna-capac"
+        ]
+      },
+      {
+        "term": {
+          "sv": "inbördeskrig",
+          "en": "civil war",
+          "de": "Bürgerkrieg",
+          "es": "guerra civil",
+          "fr": "guerre civile"
+        },
+        "text": {
+          "sv": "Ett krig mellan grupper i samma land, här mellan två bröder som båda ville ha tronen.",
+          "en": "A war between groups in the same country, here between two brothers who both wanted the throne.",
+          "de": "Ein Krieg zwischen Gruppen im selben Land, hier zwischen zwei Brüdern, die beide den Thron wollten.",
+          "es": "Una guerra entre grupos de un mismo país, aquí entre dos hermanos que querían el trono.",
+          "fr": "Une guerre entre groupes d’un même pays, ici entre deux frères qui voulaient tous deux le trône."
+        },
+        "sources": [
+          "wp-inca-civil-war"
+        ]
+      },
+      {
+        "term": {
+          "sv": "vicekung",
+          "en": "viceroy",
+          "de": "Vizekönig",
+          "es": "virrey",
+          "fr": "vice-roi"
+        },
+        "text": {
+          "sv": "Den som styr ett område i kungens ställe, här för Spaniens kung.",
+          "en": "A person who governs a territory in the king’s place, here for the king of Spain.",
+          "de": "Wer ein Gebiet an Stelle des Königs regiert, hier für den König von Spanien.",
+          "es": "Quien gobierna un territorio en lugar del rey, aquí en nombre del rey de España.",
+          "fr": "Celui qui gouverne un territoire à la place du roi, ici pour le roi d’Espagne."
+        },
+        "sources": [
+          "wp-neo-inca-state"
+        ]
+      }
+    ],
     "sourceDetective": [
       {
         "event": "atahualpa-avrattas",
