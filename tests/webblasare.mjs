@@ -1198,9 +1198,12 @@ async function run(browser, vp) {
         if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
         if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
         await tp.emulateMedia({ media: 'print' });
-        const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
-        const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-        if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        // Sidantalet räknas i PDF:en bara i Chromium: Firefox och WebKit kan inte skriva PDF (#2178)
+        if (BROWSER === 'chromium') {
+          const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
+          const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+          if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        }
         await tp.emulateMedia({ media: 'screen' });
         const plain = await run('vikingatiden-och-varlden');
         if (plain.question || plain.box) throw new Error(`${lang}: en lektion efter 3000 f.Kr. fick Tidsbild`);
@@ -20486,7 +20489,7 @@ async function run(browser, vp) {
       if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
       errs.push(...cpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
-      return `${cp.viewportSize().width} px: rubriken "${want.y1975.title}" (${legend.titleSize} px), ${legend.keys.length} grupper med ord, kredit och ${legend.links} källa, rätt period för 1975 och 2000, ingen före 1901`;
+      return `${cp.viewportSize().width} px: rubriken "${want.y1975.title}" (${legend.titleSize} px), ${legend.keys.length} grupper med ord, kredit och ${legend.links} källor, rätt period för 1975 och 2000, ingen före 1901`;
     } finally { await cp.close(); }
   });
 
@@ -20793,7 +20796,7 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
-  // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
+  // Skog förr (#3798, #3799): pollenskogen i Europa och Nordamerika, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
   await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
     const cp = await context.newPage();
     const cpAw = abortWatch(cp);
@@ -20840,7 +20843,7 @@ async function run(browser, vp) {
       });
       if (!legend.note.includes(want.y1500.caveat)) throw new Error(`teckenförklaringen saknar osäkerhetstexten: "${legend.note.slice(0, 120)}"`);
       if (legend.credit !== want.y1500.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
-      if (legend.links !== 1) throw new Error(`${legend.links} källänkar, väntade 1 (LandClimII)`);
+      if (legend.links !== 2) throw new Error(`${legend.links} källänkar, väntade 2 (LandClimII och LegacyVegetation, #3799)`);
       if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`klasserna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
       if (legend.keys.some(k => k.fontSize < 12 || k.w < 10)) throw new Error(`en klass har text under 12 px eller en för smal färgruta: ${JSON.stringify(legend.keys.map(k => [k.fontSize, k.w]))}`);
       if (new Set(legend.keys.map(k => k.bg)).size !== 5) throw new Error('färgrutorna är inte fem olika (fyra klasser och randig ruta)');
@@ -20860,7 +20863,7 @@ async function run(browser, vp) {
       if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
       errs.push(...cpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
-      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källa, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
+      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källor, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
     } finally { await cp.close(); }
   });
 
