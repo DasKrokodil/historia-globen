@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 3822 av 3823.
+**Händelser med punkt:** 3837 av 3838.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -15,7 +15,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Världsdel | Händelser |
 | --- | ---: |
 | Europa | 1290 |
-| Asien | 952 |
+| Asien | 967 |
 | Afrika | 617 |
 | Amerika | 630 |
 | Oceanien | 333 |
@@ -25,20 +25,20 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Kategori | Händelser |
 | --- | ---: |
 | barn | 14 |
-| civilisationer | 753 |
-| ekonomi | 268 |
+| civilisationer | 756 |
+| ekonomi | 269 |
 | halsa | 145 |
 | katastrofer | 137 |
 | klimat | 75 |
-| krig | 628 |
-| kultur | 603 |
+| krig | 632 |
+| kultur | 605 |
 | manniskan | 160 |
 | natur | 153 |
-| religion | 252 |
-| rymden | 108 |
+| religion | 253 |
+| rymden | 109 |
 | sport | 119 |
-| upptackter | 119 |
-| vetenskap | 288 |
+| upptackter | 120 |
+| vetenskap | 290 |
 
 ## Händelser per århundrade och världsdel
 
@@ -249,9 +249,9 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1201–1300 e.Kr. | 38 | 32 | 14 | 7 | 7 | 98 |
 | 1301–1400 e.Kr. | 40 | 31 | 16 | 10 | 8 | 105 |
 | 1401–1500 e.Kr. | 41 | 26 | 16 | 13 | 5 | 101 |
-| 1501–1600 e.Kr. | 68 | 43 | 20 | 38 | 4 | 173 |
-| 1601–1700 e.Kr. | 81 | 43 | 22 | 25 | 9 | 180 |
-| 1701–1800 e.Kr. | 69 | 33 | 15 | 40 | 27 | 184 |
+| 1501–1600 e.Kr. | 68 | 46 | 20 | 38 | 4 | 176 |
+| 1601–1700 e.Kr. | 81 | 47 | 22 | 25 | 9 | 184 |
+| 1701–1800 e.Kr. | 69 | 41 | 15 | 40 | 27 | 192 |
 | 1801–1900 e.Kr. | 181 | 123 | 89 | 93 | 58 | 544 |
 | 1901–2000 e.Kr. | 341 | 199 | 172 | 165 | 87 | 964 |
 | 2001–2100 e.Kr. | 70 | 49 | 44 | 40 | 19 | 222 |
