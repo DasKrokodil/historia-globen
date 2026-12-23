@@ -1086367,6 +1086367,10 @@
      }
     ]
    },
+   "localStops": [
+    "pakal-i-palenque",
+    "zapatistupproret-1994"
+   ],
    "sources": [
     "natural-earth-admin1",
     "wikidata",
