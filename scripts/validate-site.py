@@ -300,6 +300,24 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+def led_to_problems(event, src_ids, starts):
+    """Följder (#927): den senare händelsen finns och börjar inte före den här, och varje källa står också i händelsens sources."""
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, ledTo)"
+    for item in event.get('ledTo') or []:
+        if not isinstance(item, dict):
+            continue
+        target = item.get('event')
+        if target not in starts:
+            found.append(f"{where}: händelsen {target} finns inte")
+        elif starts[target] < event.get('start', 0):
+            found.append(f"{where}: händelsen {target} börjar före den här")
+        for s in item.get('sources') or []:
+            if s not in src_ids or s not in (event.get('sources') or []):
+                found.append(f"{where}: källan {s} saknas i sources.json eller i händelsens sources")
+    return found
+
+
 AUDIO_MAX_BYTES = 110 * 1024  # "under cirka 100 kB per klipp" (beslut 2026-12-19, #2627)
 AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY(?:-SA)? \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)
 
@@ -808,8 +826,10 @@ for row, part in image_slices:
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
 src_ids = {s['id'] for s in sources['sources']}
+
 sources_by_id = {s['id']: s for s in sources['sources']}
 ev_ids = {e['id'] for e in events['events']}
+event_starts = {e['id']: e.get('start', 0) for e in events['events']}
 evidence_fields = {'summary', 'date', 'location', 'image', 'uncertainty'}
 for e in events['events']:
     # Hela platsen (#1674): scope "place" betyder att händelsen gäller hela den minsta platsen i data/platser.json som den ligger i,
@@ -830,6 +850,8 @@ for e in events['events']:
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
+        err(problem)
+    for problem in led_to_problems(e, src_ids, event_starts):
         err(problem)
     for problem in turning_point_problems(e, src_ids):
         err(problem)
