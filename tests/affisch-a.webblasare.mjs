@@ -140,6 +140,18 @@ await check('märket med vindrosen: före raden HISTORIA-GLOBEN, samma fil som f
     await context.close();
   }
 });
+await check('verktygsraden på skärm: fält, knapp och länk är minst 44 px höga på alla fem språk, utan horisontell scroll i 400 px (#2582)', async () => {
+  for (const lang of LANGS) {
+    const { context, page } = await open(`?year=1000&lang=${lang}`, { width: 400 });
+    const r = await page.evaluate(() => ({ low: [...document.querySelectorAll('.tools input, .tools select, .tools button, .tools-back')].map(e => [e.className || e.tagName, e.getBoundingClientRect().height]).filter(x => x[1] < 44),
+      n: document.querySelectorAll('.tools input, .tools select, .tools button, .tools-back').length, scroll: document.scrollingElement.scrollWidth - innerWidth }));
+    await context.close();
+    assert.ok(r.n >= 5, `${lang}: ${r.n} kontroller`);
+    assert.deepEqual(r.low, [], `${lang}: för låga kontroller`);
+    assert.ok(r.scroll <= 0, `${lang}: horisontell scroll`);
+  }
+});
+
 await check('verktygsraden är nåbar med tangentbordet och göms i utskrift', async () => {
   const { page, context } = await open('?year=1000&lang=sv');
   await page.keyboard.press('Tab');
