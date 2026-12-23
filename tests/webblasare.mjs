@@ -1198,9 +1198,12 @@ async function run(browser, vp) {
         if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
         if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
         await tp.emulateMedia({ media: 'print' });
-        const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
-        const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-        if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        // Sidantalet räknas i PDF:en bara i Chromium: Firefox och WebKit kan inte skriva PDF (#2178)
+        if (BROWSER === 'chromium') {
+          const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
+          const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+          if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        }
         await tp.emulateMedia({ media: 'screen' });
         const plain = await run('vikingatiden-och-varlden');
         if (plain.question || plain.box) throw new Error(`${lang}: en lektion efter 3000 f.Kr. fick Tidsbild`);
