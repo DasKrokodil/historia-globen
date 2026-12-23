@@ -281,6 +281,7 @@
     {
       "license": "CC BY (enligt OpenAlex)",
       "sourceIds": [
+        "deblasis-2021-sambaquis",
         "kennett-2017-chaco-matrilinje",
         "marsh-2023-tiwanaku",
         "nondedeo-2019-entrada",
@@ -526,6 +527,7 @@
         "brown-2022-mortensnes",
         "burgess-2017-siberian-traps",
         "camperio-2024-efate-taro",
+        "chinique-2017-canimar-abajo",
         "cintas-pena-2023-valencina",
         "cliopatria",
         "cochrane-2024-falefa",
@@ -847,6 +849,7 @@
     {
       "license": "CC BY-NC (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "chatters-2024-anzick-mammut",
         "haas-2020-wilamaya-patjxa",
         "salazar-2022-atacama-tsunami"
       ]
@@ -2108,6 +2111,7 @@
         "wp-antrea-net",
         "wp-antukyah",
         "wp-anuradhapura-kingdom",
+        "wp-anzick-1",
         "wp-aokigahara",
         "wp-apia",
         "wp-apollo-11",
@@ -4021,6 +4025,7 @@
         "wp-haydarpasa-terminal",
         "wp-hayonim-cave",
         "wp-he-whakaputanga",
+        "wp-head-smashed-in",
         "wp-health-care-in-germany",
         "wp-hebrew-university-of-jerusalem",
         "wp-heian-kyo",
@@ -6411,6 +6416,7 @@
         "wp-shuowen-jiezi",
         "wp-shwezigon-pagoda",
         "wp-sibudu-cave",
+        "wp-sican-culture",
         "wp-sickle-cell-disease",
         "wp-sidereus-nuncius",
         "wp-sidi-bouzid",
@@ -7141,6 +7147,7 @@
         "wp-tiwanaku",
         "wp-tiwi-islands",
         "wp-tlacopan",
+        "wp-tlatelolco-altepetl",
         "wp-tlaxcala-city",
         "wp-tlaxcala-nahua",
         "wp-tobacco-protest",
@@ -7566,6 +7573,7 @@
         "wp-wittstock",
         "wp-wittstock-battle",
         "wp-witwatersrand-gold-rush",
+        "wp-witzna",
         "wp-wofla",
         "wp-wolfsburg",
         "wp-womens-march-south-africa",
@@ -8433,6 +8441,7 @@
         "wd-q1135256",
         "wd-q1136188",
         "wd-q114",
+        "wd-q1141700",
         "wd-q1148613",
         "wd-q115",
         "wd-q1151535",
@@ -8510,12 +8519,14 @@
         "wd-q1605555",
         "wd-q16056284",
         "wd-q160819",
+        "wd-q1615291",
         "wd-q1626",
         "wd-q1638914",
         "wd-q1639868",
         "wd-q16507143",
         "wd-q1665221",
         "wd-q167551",
+        "wd-q1677131",
         "wd-q168782",
         "wd-q16899337",
         "wd-q17",
@@ -8641,6 +8652,7 @@
         "wd-q265",
         "wd-q26576",
         "wd-q2662180",
+        "wd-q2662467",
         "wd-q2665045",
         "wd-q2686462",
         "wd-q2688645",
@@ -8897,6 +8909,7 @@
         "wd-q830054",
         "wd-q831218",
         "wd-q833",
+        "wd-q8344227",
         "wd-q836",
         "wd-q837",
         "wd-q83821",
@@ -8957,6 +8970,7 @@
         "wd-q963",
         "wd-q965",
         "wd-q965672",
+        "wd-q966673",
         "wd-q967",
         "wd-q970",
         "wd-q970799",
@@ -8967,6 +8981,7 @@
         "wd-q986",
         "wd-q987",
         "wd-q9884947",
+        "wd-q990685",
         "wd-q99298664",
         "wd-qarnawu",
         "wd-qataban",
@@ -9518,13 +9533,29 @@
       "sourceIds": [
         "aldenderfer-2008-jiskairumoko",
         "berger-hawks-2023-florisbad",
+        "crown-2009-kakao-chaco",
         "flannery-2003-origin-of-war",
+        "haas-2013-majs-norte-chico",
         "inomata-2020-aguada-fenix",
         "miller-2019-rituell-packning",
+        "moseley-2005-cerro-baul",
+        "munoz-2015-cahokia",
+        "rasmussen-2014-anzick",
         "rostain-2024-upano",
         "stanish-2011-taraco",
+        "stanish-2014-chincha",
+        "stuart-2022-san-bartolo",
         "sutikna-2016-liang-bua",
+        "wahl-2019-witzna",
+        "watson-2015-aror-chaco",
+        "white-2019-cahokia",
         "willey-1993-crow-creek"
+      ]
+    },
+    {
+      "license": "Länkad källa: läst för kontroll, ingen text kopierad",
+      "sourceIds": [
+        "schroeder-2018-taino"
       ]
     },
     {
