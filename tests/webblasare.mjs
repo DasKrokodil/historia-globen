@@ -5819,8 +5819,8 @@ async function run(browser, vp) {
         return {
           title: document.getElementById('tour-title').textContent.trim(), n: body.querySelectorAll('.takeaways li').length,
           withSource: [...body.querySelectorAll('.takeaways li')].filter(li => li.querySelector('.takeaway-src a')).length,
-          srcLabel: body.querySelector('.takeaway-src')?.textContent.trim().split(' ')[0], head: !!body.querySelector('.takeaway-head'),
-          boxHeading: body.querySelector('.takeaway-box > h4')?.getClientRects().length ?? 0, list: !!body.querySelector('.tour-recap'),
+          srcLabel: body.querySelector('.takeaway-src')?.textContent.trim().split(' ')[0], head: !!body.querySelector('.takeaway-head') && [...body.querySelectorAll('.takeaway-head')].every(h => h.getClientRects().length > 0),
+          boxHeading: body.querySelector('.takeaway-box > h4:not(.takeaway-head)')?.getClientRects().length ?? 0, list: !!body.querySelector('.tour-recap'),
           next: document.getElementById('tour-next').textContent.trim(),
         };
       });
@@ -5880,8 +5880,10 @@ async function run(browser, vp) {
           raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText),
           badge: !!body.querySelector('.tour-badge') && body.querySelector('.tour-badge').getClientRects().length > 0,
           headTags: [...body.querySelectorAll('.takeaway-head')].map(h => h.tagName),
+          headsVisible: [...body.querySelectorAll('.takeaway-head')].every(h => h.getClientRects().length > 0),
         };
       });
+      if (!w.headsVisible) throw new Error('statusrubrikerna är dolda på slutkortet');
       if (w.headTags.some(x => x !== 'H4')) throw new Error(`statusrubrikerna är ${w.headTags} (ska vara H4, direkt under kortets H3)`);
       if (w.title !== 'Det viktigaste att ta med sig' || w.list) throw new Error(`rubrik "${w.title}", stegens lista ${w.list}`);
       if (w.n < 3 || w.withSource !== w.n) throw new Error(`${w.n} punkter, ${w.withSource} med källa`);
@@ -5889,6 +5891,41 @@ async function run(browser, vp) {
       if (w.heads.length < 2 || w.raw) throw new Error(`statusrubriker ${JSON.stringify(w.heads)}, rå nyckel ${w.raw}`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
       return `${w.n} punkter, alla med källa, under ${w.heads.join(' / ')}`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #1920: en vanlig tur (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
+  await check('turkortet: slutkortet för Tre platser visar turens egna punkter under alla tre rubrikerna (#1920)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await lp.setViewportSize(page.viewportSize().width <= 760 ? { width: 400, height: 800 } : { width: 1280, height: 800 });
+      await lp.goto(`${BASE}?ny=1920b#t=tre-platser-1325&s=tenochtitlan`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForFunction(() => /^Steg 3 av 3/.test(document.getElementById('tour-progress').textContent.trim()), null, { timeout: T.step });
+      await lp.click('#tour-next');
+      await lp.waitForSelector('#tour-endcard:not([hidden]) .takeaway-box', { timeout: T.step });
+      const w = await lp.evaluate(() => {
+        const body = document.getElementById('tour-endcard-body');
+        const items = [...body.querySelectorAll('.takeaways li')];
+        return {
+          n: items.length, withSource: items.filter(li => li.querySelector('.takeaway-src a')).length,
+          heads: [...body.querySelectorAll('.takeaway-head')].filter(h => h.getClientRects().length > 0).length, list: !!body.querySelector('.tour-recap'),
+          raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText), wide: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      const want = JSON.parse(fs.readFileSync('data/turer/tre-platser-1325.json', 'utf8')).takeaways.length;
+      if (w.n !== want || w.withSource !== w.n) throw new Error(`${w.n} punkter av ${want}, ${w.withSource} med källa`);
+      if (w.heads !== 3 || w.list || w.raw || w.wide) throw new Error(`synliga statusrubriker ${w.heads}, stegens lista ${w.list}, rå nyckel ${w.raw}, rullning i sidled ${w.wide}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${w.n} punkter med källa under tre rubriker`;
     } finally {
       await lp.close();
     }
