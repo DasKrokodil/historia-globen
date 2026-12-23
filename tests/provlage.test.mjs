@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { provaNamn, utanProva, isProva } from '../js/prova.js';
+import { provaNamn, utanProva, isProva, aktivaNamn, PA_PA_DEV } from '../js/prova.js';
 import { PROVLAGE } from '../js/prova-bygge.js';
 
 const SKRIPT = new URL('../scripts/provlage.py', import.meta.url).pathname;
@@ -70,4 +70,11 @@ test('produktionsbygget med växeln avbryter, och ett påslaget bygge underkänn
   }
   fs.appendFileSync(path.join(dist, 'js', 'prova-bygge.js'), 'window.x = 1;\n');
   assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'main' }, dist).status, 1);
+});
+
+test('godkända prov är på utan parameter bara i dev-bygget, och ?prova= går före', () => {
+  assert.deepEqual([...aktivaNamn('', true)], PA_PA_DEV);
+  assert.equal(aktivaNamn('', false).size, 0);
+  assert.equal(aktivaNamn('?prova=medaljer', false).size, 0);
+  assert.deepEqual([...aktivaNamn('?prova=av', true)], ['av']);
 });
