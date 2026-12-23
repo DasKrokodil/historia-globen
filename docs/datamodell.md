@@ -824,7 +824,8 @@ Etapper får överlappa i tid (till exempel när en flotta delas); varje pågåe
 | `place`, `find`, `dating` | Plats, vad som hittats och vad som faktiskt daterats, på sv, en, de, es och fr. |
 | `note` | Som i händelserna, med `kind`, `title` och `text`. Redovisa skilda dateringar öppet med `disagreement`. |
 | `size` | Valfritt (#3725): `height` och `mass`, vardera `lo`, `hi` (spannets ändar, cm och kg) och `n` (antal individer), `scope` (på fem språk: vad måtten gäller, ofta hela gruppen i studien och inte bara det valda fyndet) och `sources`. Alltid spann och uppskattat, aldrig ett genomsnitt. Saknas fältet visas "ingen uppgift"; inget mått hittas på. Nu: sapiens, neandertalare och *Homo erectus* ur Will m.fl. 2017 (tabell 3 och 4), och *Homo floresiensis* ur Smithsonian Human Origins (106 cm, 30 kg, uppskattning från ett kvinnligt skelett: `lo` = `hi` och `n` = 1, visas som "ett skelett"). |
-| `image` | `null` tills en bild är kontrollerad. Ingen ersättningsbild eller ansiktsrekonstruktion ingår. |
+| `image` | Foto av fossil, avgjutning eller fyndplats: `file`, `width`, `height`, `caption` (fem språk), `credit`, `license` och `source` (id i `sources.json`). `null` tills en bild är kontrollerad. Aldrig en ansiktsrekonstruktion. |
+| `interpretation` | Valfritt (#3728): en tolkning av utseendet, samma fält som `image`. Visas bara bakom "Visa tolkning av utseende", märkt, och kräver att `image` finns. Bildtexten säger vilken skalle den bygger på. Bara enligt [beslutet](beslut/2026-12-15-forstudie-svar-1877.md). |
 | `sources`, `review` | Minst ett id i `sources.json` per post. Granskningen avser det valda fyndet. |
 
 ### Tabellen Arter (#3724)
