@@ -30083,6 +30083,14 @@ async function run(browser, vp) {
       if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
+      // Bilderna (#3728): riktig bild synlig direkt, tolkningen bara bakom knappen och med standardtexten direkt under bilden
+      const flores = page.locator('#detail .species-chip', { hasText: 'Homo floresiensis' });
+      await flores.click();
+      const pics = await page.evaluate(() => { const c = document.querySelector('#detail [data-species-card]'), i = c.querySelector('.species-interp .species-img');
+        return { real: !!c.querySelector('.species-fossil .species-img'), faces: c.querySelectorAll('.species-interp .species-img').length, visible: !!i?.getClientRects().length,
+          next: i?.nextElementSibling?.className, license: c.querySelector('.species-interp .meta a')?.textContent }; });
+      if (!pics.real || pics.faces !== 1 || pics.visible || pics.next !== 'species-interp-caption' || pics.license !== 'CC BY-SA 4.0') throw new Error(`artkortets bilder: ${JSON.stringify(pics)}`);
+      await flores.click();
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
       const sap = await page.evaluate(() => document.querySelector('#detail [data-species-card]').textContent);
       if (!sap.includes('börjar före tidslinjens början')) throw new Error('Homo sapiens (fynd före reglagets början) saknar noten');
