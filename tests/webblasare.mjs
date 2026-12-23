@@ -3115,6 +3115,56 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1521`);
+      if (await tp.locator('#prova-tryck').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /tryck\.js/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=tryck#y=1521&c=48,10,1`);
+      await tp.locator('#prova-tryck').waitFor({ state: 'attached', timeout: T.load });
+      await tp.locator('#globe-canvas').focus();
+      await tp.keyboard.press('Enter');
+      await tp.locator('#prova-tryck li button').first().waitFor({ state: 'visible', timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-tryck.png`) });
+      const s = await tp.evaluate(() => ({ n: document.querySelectorAll('#prova-tryck li').length, sid: document.documentElement.scrollWidth > innerWidth,
+        inne: (r => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight)(document.getElementById('prova-tryck').getBoundingClientRect()) }));
+      if (s.n < 1 || s.n > 3 || s.sid || !s.inne) throw new Error(JSON.stringify(s));
+      await tp.locator('#prova-tryck li button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#prova-tryck').isVisible()) throw new Error('bubblan stod kvar');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#prova-dittar').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /dittar/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=dittar`);
+      await tp.locator('#prova-dittar[open]').waitFor({ timeout: T.load });
+      const lagrat = () => tp.evaluate(() => JSON.stringify(localStorage));
+      const fore = await lagrat();
+      await tp.locator('#prova-dittar-ar').fill('500 f.Kr.');
+      await tp.locator('#prova-dittar-ar').press('Enter');
+      await tp.locator('.prova-dittar-kort li').nth(4).waitFor({ timeout: T.step });
+      await tp.locator('#prova-dittar-ar').fill('1969');
+      await tp.locator('#prova-dittar-ar').press('Enter');
+      await tp.locator('.prova-dittar-kort li button').first().waitFor({ timeout: T.step });
+      if (await lagrat() !== fore) throw new Error('något sparades');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-dittar.png`) });
+      await ladda(`${BASE}?prova=dittar&ar=1969#y=1969`);
+      await tp.locator('.prova-dittar-kort li').nth(4).waitFor({ timeout: T.load });
+      if ((await tp.evaluate(() => location.search)).includes('ar=')) throw new Error('ar= stod kvar');
+      await tp.locator('.prova-dittar-kort li button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -4537,6 +4587,28 @@ async function run(browser, vp) {
       if (efter.kort !== fore.kort || efter.flik !== fore.flik) throw new Error(`Visste du?-kortet kom inte tillbaka oförändrat: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
       return `kort ${fore.kort ? 'öppet' : 'som flik'} före, dolt under jämförelsen, tillbaka efteråt`;
     } finally { await fp.close(); }
+  });
+
+  await check('linje vald med tangentbordet i Sök och följ: fokus går in i linjens ruta och tillbaka med Escape (#3621)', async () => {
+    const tp = await context.newPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(tp, '#btn-focus');
+      await tp.click('#btn-focus');
+      await tp.locator('.focus-search').fill('linjer');
+      const hit = tp.locator('#focus-menu [data-key^="line:"]').first();
+      await hit.waitFor({ state: 'visible', timeout: T.step });
+      await hit.focus();
+      await tp.keyboard.press('Enter');
+      await tp.locator('#route-pop').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('route-pop').contains(document.activeElement), null, { timeout: T.step });
+      const namn = await tp.locator('#route-pop').getAttribute('aria-label');
+      await tp.keyboard.press('Escape');
+      await tp.locator('#route-pop').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForFunction(() => document.activeElement?.id === 'globe-canvas', null, { timeout: T.step });
+      return `${namn}: fokus in i rutan och tillbaka till kartan`;
+    } finally { await tp.close(); }
   });
 
   // #4215: etiketten vid handtaget ("Visa mer") ska rymmas på iPhone SE (Playwrights enhet 'iPhone SE', 320 px) i alla fem språk, utan att klippas
@@ -7655,8 +7727,8 @@ async function run(browser, vp) {
         if (initial.float !== 'none' || parseFloat(initial.marginRight) !== 0 || parseFloat(initial.paddingRight) !== 0 || initial.fontSize !== initial.base) {
           throw new Error(`${lang}: rubrikens första bokstav är en anfang som skiljs från resten (${JSON.stringify(initial)})`);
         }
-        // En illustration med AI-kredit: datumet står på språkets form, inte som ÅÅÅÅ-MM-DD
-        await open(622, 'hijra');
+        // En illustration med AI-kredit: datumet står på språkets form, inte som ÅÅÅÅ-MM-DD (hijra har sedan dess fått ett foto)
+        await open(1492, 'columbus');
         const credit = (await lp.locator('#detail .detail-fig > figcaption > .fig-credit').first().textContent()).replace(/\s+/g, ' ').trim();
         if (/\d{4}-\d{2}-\d{2}/.test(credit)) throw new Error(`${lang}: kreditraden har ISO-datum: ${credit}`);
         if (!credit.includes(dates[lang])) throw new Error(`${lang}: kreditraden saknar "${dates[lang]}": ${credit}`);
@@ -30028,7 +30100,7 @@ async function run(browser, vp) {
       if (!shapes.row || !shapes.key.includes('159 cm') || !shapes.keyLink) throw new Error(`kroppskonturens rad eller teckenförklaring saknas: ${JSON.stringify(shapes)}`);
       for (const c of shapes.cells) {
         const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
-        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
+        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid') || !c.text.includes('Tolkning, inte fynd'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
         if (!has && (c.svgs || !c.text.includes('Ingen uppgift'))) throw new Error(`${c.id} saknar längd och ska inte ha någon kontur: ${JSON.stringify(c)}`);
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
