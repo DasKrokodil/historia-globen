@@ -974,6 +974,11 @@ async function start() {
   };
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
+  $('help-symbols').addEventListener('click', () => { // hela symbolförklaringen finns i Lager (#4460)
+    help.close(false); layers.open();
+    const sect = $('layer-symbols'), head = sect.querySelector('summary');
+    sect.open = true; head.focus({ preventScroll: true }); head.scrollIntoView({ block: 'nearest' });
+  });
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
   $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Skicka förslag i Meny, under Dela (#1575, #4261, namnet #4355)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
@@ -1050,20 +1055,6 @@ async function start() {
     root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
     anchors: [$('funfact'), $('ff-tab')], app: $('app'), surfaces: app.surfaces, shared: sharedStart,
   });
-
-  // Engångstips vid tidslinjen (#996): visas tills besökaren har rört tidslinjen eller stängt det, sedan aldrig igen
-  const yearTip = $('year-tip');
-  const tipSeen = () => { try { return localStorage.getItem('hg-year-tip') === '1'; } catch { return false; } };
-  const dismissTip = () => {
-    yearTip.hidden = true;
-    try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring: tipset visas igen nästa gång */ }
-  };
-  if (!tipSeen()) {
-    yearTip.hidden = false;
-    $('track').addEventListener('pointerdown', dismissTip, { once: true, capture: true }); // före markeringarnas egen stopPropagation
-    $('track').addEventListener('keydown', dismissTip, { once: true });
-    $('year-tip-close').addEventListener('click', dismissTip);
-  }
 
   // Teckenförklaringen under tidslinjen (#1003): öppen som standard, och valet att fälla ihop den sparas
   const tLegend = $('timeline-legend');
