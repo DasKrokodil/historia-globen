@@ -2862,6 +2862,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-par-ar { font: 500 var(--fs-5)/1.1 var(--f-mono); }
 .prova-par-titel { font: 600 var(--fs-3)/1.3 var(--f-body); }
 .prova-par-text { font: 400 var(--fs-3)/1.4 var(--f-body); }
+.prova-par-spar { margin: 6px 0; padding: 0; list-style: none; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-par-spar li { margin-top: 6px; }
+.prova-par-bana { position: relative; display: block; height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .12); }
+.prova-par-bana i { position: absolute; top: 0; bottom: 0; min-width: 4px; border-radius: 4px; background: var(--night); }
 .prova-par-fot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .prova-par-fot button { min-height: 44px; color: var(--night); }
 .prova-par-fot .prova-knapp { background: var(--night); border-color: var(--night); color: var(--parchment); }
