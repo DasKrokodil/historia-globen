@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig, VAULT, guardAt, isLit, vaultCaught, vaultStep, summaryClue, secretWords, gives, trackerSet, trackerPoints, whereWhenResult, controlSet, certainlyOther, quickTasks, extraPay, regionOf, ageOf } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -78,12 +78,22 @@ test('varje resmål ger en tydlig ordningsfråga, kurirpoäng och ett pussel som
   }
 });
 
-test('Ljusarkivet går alltid att lösa och kräver minst sju drag', () => {
+test('Ljusarkivet går alltid att lösa, men inte genom att gå rakt upp', () => {
   const rnd = seeded(5);
   for (let i = 0; i < 300; i++) {
     const vault = makeVault(rnd);
-    assert.ok(vault.par >= 6 && vault.par === vaultPar(vault));
+    assert.ok(vault.par >= VAULT.rows && vault.par === vaultPar(vault));
   }
+});
+
+test('lampvakten går ett steg i taget och ljuset räknas både nu och i nästa läge', () => {
+  const guard = { row: 1, phase: 0 };
+  assert.deepEqual([0, 1, 4, 5, 8].map(t => guardAt(guard, t)), [5, 6, 9, 8, 5]);
+  const vault = { guards: [guard] };
+  assert.ok(isLit(vault, 5, 0) && vaultCaught(vault, 5, 0) && vaultCaught(vault, 6, 0));
+  assert.ok(!vaultCaught(vault, 7, 0) && !vaultCaught(vault, VAULT.start, 3));
+  assert.equal(vaultStep(0, [-1, 0]), null);
+  assert.equal(vaultStep(VAULT.start, [0, -1]), VAULT.start - VAULT.cols);
 });
 
 test('språkfrågan har rätt svar bland fyra olika språk', () => {
@@ -176,4 +186,74 @@ test('nya spelen har tydliga svar och kort resa har lägre mål', () => {
   assert.ok(set.target !== here && set.options.includes(set.target) && set.options.length === 4);
   assert.equal(tripConfig(config, 'short').partsNeeded, 3);
   assert.ok(tripConfig(config, 'short').goal.regions < tripConfig(config, 'long').goal.regions);
+});
+
+test('tidstjuvens ledtråd ur sammanfattningen avslöjar aldrig rubriken eller platsen', () => {
+  let found = 0;
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) for (const e of stops) {
+    const clue = summaryClue(e.summary?.[lang], e.title[lang], e.place[lang]);
+    if (!clue) continue;
+    found++;
+    const secrets = secretWords(e.title[lang], e.place[lang]);
+    assert.deepEqual((clue.match(/\p{L}+/gu) ?? []).filter(w => gives(w, secrets)), [], `${e.id} ${lang}: ${clue}`);
+    assert.doesNotMatch(clue, /\p{N}/u);
+  }
+  assert.ok(found > stops.length * 3); // de flesta har en tredje ledtråd; utan den räcker tidsålder och världsdel
+});
+
+test('tidstjuven har tre olika platser och fler ledtrådar ger mindre lön', () => {
+  const rnd = seeded(31);
+  for (const here of stops) {
+    const { target, options } = trackerSet(config, stops, [here], here, rnd);
+    assert.equal(new Set(options).size, 3);
+    assert.ok(options.includes(target) && !options.includes(here));
+    assert.ok(options.every(e => e.image));
+    assert.equal(options.filter(e => ageOf(config, e) === ageOf(config, target) && regionOf(e) === regionOf(target)).length, 1);
+  }
+  assert.deepEqual([1, 2, 3].map(trackerPoints), [3, 2, 1]);
+});
+
+test('Var och när ger tre för nästan rätt och noll för helt fel', () => {
+  const e = byId.cheopspyramiden;
+  assert.equal(whereWhenResult(e, e.location.coordinates, e.start, 2026).points, 3);
+  assert.equal(whereWhenResult(e, [-150, -40], 2000, 2026).points, 0);
+  assert.equal(whereWhenResult(e, e.location.coordinates, 2000, 2026).points, 2);
+});
+
+test('Tidskontrollen byter exakt ett fält mot något som säkert är fel', () => {
+  const rnd = seeded(17), fields = new Set();
+  for (const here of stops) for (let i = 0; i < 5; i++) {
+    const set = controlSet(stops, [here], here, rnd);
+    assert.ok(set, here.id);
+    fields.add(set.field);
+    assert.ok(certainlyOther(set.target, set.other));
+    assert.ok(Math.abs(set.other.start - set.target.start) > 500);
+    assert.notEqual(regionOf(set.other), regionOf(set.target));
+    assert.deepEqual(Object.keys(set.shown).filter(k => set.shown[k] !== set.target), [set.field]);
+  }
+  assert.equal(fields.size, 3);
+});
+
+test('Extrajobbet har fem tydliga uppgifter', () => {
+  const rnd = seeded(41);
+  for (let i = 0; i < 300; i++) {
+    const tasks = quickTasks(config, stops, 5, rnd);
+    assert.equal(tasks.length, 5);
+    for (const q of tasks) {
+      assert.ok(q.options.includes(q.answer));
+      assert.equal(new Set(q.options).size, q.options.length);
+      if (q.type === 'first') assert.ok(Math.abs(q.options[0].start - q.options[1].start) >= 500);
+      if (q.type === 'age') assert.equal(ageOf(config, { start: q.event.end ?? q.event.start }), q.answer);
+    }
+  }
+});
+
+test('Extrajobbet ger alltid råd med den billigaste biljetten, även med noll rätt', () => {
+  const rnd = seeded(43);
+  for (const here of stops) for (const coins of [0, 1, 2]) {
+    const tickets = destinations(config, stops, [here], here, rnd);
+    const after = coins + extraPay(0, coins, tickets);
+    assert.ok(after > coins && tickets.some(d => d.cost <= after));
+  }
+  assert.equal(extraPay(5, 0, []), 5);
 });
