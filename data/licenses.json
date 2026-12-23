@@ -286,6 +286,15 @@
       ]
     },
     {
+      "license": "CC BY (enligt OpenAlex)",
+      "sourceIds": [
+        "kennett-2017-chaco-matrilinje",
+        "marsh-2023-tiwanaku",
+        "nondedeo-2019-entrada",
+        "quilter-2024-senora-de-cao"
+      ]
+    },
+    {
       "license": "CC BY (enligt artikeln och Europe PMC)",
       "sourceIds": [
         "indriati-2011-solo-terrace"
@@ -809,6 +818,7 @@
         "pmc-wang-2022-yingpan",
         "pmc-zaki-2025-rub-al-khali",
         "polo-llaiko-vima",
+        "prieto-2019-huanchaquito",
         "rifkin-2023-ballito",
         "roberts-2022-oceanien",
         "rozhdestvenskikh-2026-tjerniachov",
@@ -816,6 +826,7 @@
         "schmieder-kring-2020-kratrar",
         "sirak-2021-kulubnarti",
         "siriman-wang-jordarkitektur",
+        "smith-2019-musseltradgardar",
         "stamov-2026-goter-bulgarien",
         "sutton-2020-smong-simeulue",
         "swali-2023-pest-britannien",
@@ -855,6 +866,13 @@
       "license": "CC BY 4.0 (enligt artikelsidan i PMC)",
       "sourceIds": [
         "will-2017-body-size"
+      ]
+    },
+    {
+      "license": "CC BY-NC (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "haas-2020-wilamaya-patjxa",
+        "salazar-2022-atacama-tsunami"
       ]
     },
     {
@@ -2999,6 +3017,7 @@
         "wp-croatia",
         "wp-croatian-war-of-independence",
         "wp-crotone",
+        "wp-crow-creek-massacre",
         "wp-crown-of-aragon",
         "wp-crown-of-castile",
         "wp-crown-of-the-kingdom-of-poland",
@@ -4331,6 +4350,7 @@
         "wp-huaca-prieta",
         "wp-huaca-rajada",
         "wp-huamanga-province",
+        "wp-huanchaco",
         "wp-huaricanga",
         "wp-huarochiri-manuscript",
         "wp-huarochiri-province",
@@ -6321,6 +6341,7 @@
         "wp-san-bartolo-maya-site",
         "wp-san-cristobal-de-las-casas",
         "wp-san-jose-costa-rica",
+        "wp-san-jose-mogote",
         "wp-san-juan-earthquake-1944",
         "wp-san-lorenzo-tenochtitlan",
         "wp-san-marcos",
@@ -6563,6 +6584,7 @@
         "wp-six-day-war",
         "wp-six-day-war-2000",
         "wp-sixteenth-dynasty-of-egypt",
+        "wp-siyaj-kak",
         "wp-skalholt",
         "wp-skara-brae",
         "wp-skibbereen",
@@ -7429,6 +7451,7 @@
         "wp-unsc-662",
         "wp-uoleva",
         "wp-upanishads",
+        "wp-upano-valley-sites",
         "wp-upemba-depression",
         "wp-uppakra",
         "wp-upper-hungary",
@@ -8455,6 +8478,7 @@
         "wd-pushyabhuti-dynasty",
         "wd-pyu-city-states",
         "wd-q1000",
+        "wd-q1001995",
         "wd-q1005",
         "wd-q1006",
         "wd-q1007",
@@ -8490,6 +8514,8 @@
         "wd-q1050",
         "wd-q1050497",
         "wd-q1050999",
+        "wd-q105487704",
+        "wd-q1060888",
         "wd-q1062422",
         "wd-q1064331",
         "wd-q107216207",
@@ -8559,6 +8585,7 @@
         "wd-q146597",
         "wd-q1486",
         "wd-q1490",
+        "wd-q1496143",
         "wd-q1503441",
         "wd-q1506926",
         "wd-q150981",
@@ -8663,7 +8690,9 @@
         "wd-q220",
         "wd-q221",
         "wd-q224",
+        "wd-q22461977",
         "wd-q225",
+        "wd-q22529668",
         "wd-q225641",
         "wd-q2257830",
         "wd-q227",
@@ -8704,6 +8733,7 @@
         "wd-q25343",
         "wd-q258",
         "wd-q2595661",
+        "wd-q2603112",
         "wd-q262",
         "wd-q263883",
         "wd-q26472",
@@ -8782,6 +8812,7 @@
         "wd-q3695993",
         "wd-q37",
         "wd-q3708094",
+        "wd-q371259",
         "wd-q3718",
         "wd-q3726",
         "wd-q3733",
@@ -8791,6 +8822,7 @@
         "wd-q3792",
         "wd-q3812559",
         "wd-q3818",
+        "wd-q3824514",
         "wd-q3825",
         "wd-q3832",
         "wd-q3844",
@@ -8868,6 +8900,7 @@
         "wd-q58732",
         "wd-q596",
         "wd-q6115585",
+        "wd-q61750",
         "wd-q622884",
         "wd-q62456",
         "wd-q625814",
@@ -9021,6 +9054,7 @@
         "wd-q956",
         "wd-q958",
         "wd-q9583",
+        "wd-q96059496",
         "wd-q962",
         "wd-q963",
         "wd-q965",
@@ -9601,14 +9635,21 @@
     {
       "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
+        "aldenderfer-2008-jiskairumoko",
         "berger-hawks-2023-florisbad",
         "de-moraes-1992-meningokock-b",
         "denham-2003-kuk",
+        "flannery-2003-origin-of-war",
         "graves-2006-spf66",
+        "inomata-2020-aguada-fenix",
+        "miller-2019-rituell-packning",
         "patarroyo-1988-spf66",
+        "rostain-2024-upano",
         "sierra-1991-meningokock-b",
+        "stanish-2011-taraco",
         "sutikna-2016-liang-bua",
-        "weisler-2016-mangaia"
+        "weisler-2016-mangaia",
+        "willey-1993-crow-creek"
       ]
     },
     {
