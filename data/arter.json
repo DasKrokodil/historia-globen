@@ -224,6 +224,21 @@
         }
       },
       "image": null,
+      "interpretation": {
+        "file": "images/arter/homo-floresiensis-tolkning.webp",
+        "width": 640,
+        "height": 640,
+        "caption": {
+          "sv": "Bygger på en datortomografi av skallen LB1 från Liang Bua. Huden, ögonen och uttrycket är konstnärens tolkning.",
+          "en": "Based on a CT scan of the LB1 skull from Liang Bua. The skin, eyes and expression are the artist’s interpretation.",
+          "de": "Beruht auf einer Computertomografie des Schädels LB1 aus Liang Bua. Haut, Augen und Ausdruck sind die Deutung des Künstlers.",
+          "es": "Se basa en una tomografía computarizada del cráneo LB1 de Liang Bua. La piel, los ojos y la expresión son interpretación del artista.",
+          "fr": "D’après une tomodensitométrie du crâne LB1 de Liang Bua. La peau, les yeux et l’expression relèvent de l’interprétation de l’artiste."
+        },
+        "credit": "Cicero Moraes / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-lb1-moraes-gra"
+      },
       "sources": [
         "kaifu-2024-mata-menge",
         "curnoe-2025-gua-dagang",
@@ -456,7 +471,21 @@
           "fr": "La boîte crânienne n’a pas la forme arrondie typique des humains actuels. Les traits sont apparus à des moments différents."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/sapiens-fossil.webp",
+        "width": 307,
+        "height": 308,
+        "caption": {
+          "sv": "Datorrekonstruktion av skallen från Jebel Irhoud, sammansatt av skanningar av flera originalfossil.",
+          "en": "Computer reconstruction of the skull from Jebel Irhoud, assembled from scans of several original fossils.",
+          "de": "Computerrekonstruktion des Schädels aus Jebel Irhoud, zusammengesetzt aus Scans mehrerer Originalfossilien.",
+          "es": "Reconstrucción por ordenador del cráneo de Jebel Irhoud, compuesta a partir de escaneos de varios fósiles originales.",
+          "fr": "Reconstitution par ordinateur du crâne de Jebel Irhoud, assemblée à partir de scans de plusieurs fossiles originaux."
+        },
+        "credit": "Philipp Gunz, MPI EVA Leipzig",
+        "license": "CC BY-SA 2.0",
+        "source": "mpg-2017-jebel-irhoud-skalle"
+      },
       "sources": [
         "harvati-2022-homo-mlp"
       ],

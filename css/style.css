@@ -5215,6 +5215,8 @@ span.theme-event:hover { background: none; outline: none; }
 /* Artkortet (#3723): fossilplats, fakta, och tolkningen av utseende bakom en knapp med streckad ram (beslut 2026-12-15, punkt 5). */
 .species-fossil { margin: 8px 0; }
 .species-fossil-empty { display: flex; align-items: center; gap: 10px; min-height: 96px; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; background: var(--night); color: var(--parchment-dim); font-size: var(--fs-2); }
+.species-img { display: block; width: auto; max-width: 100%; max-height: 320px; height: auto; margin: 0 auto 6px; border-radius: 6px; }
+.species-img-caption { margin: 0; font-size: var(--fs-2); }
 .species-facts { margin: 8px 0; display: grid; gap: 2px 0; }
 .species-facts dt { margin-top: 6px; font: 600 11.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
 .species-facts dd { margin: 0; }
