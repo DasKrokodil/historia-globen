@@ -16218,7 +16218,7 @@ async function run(browser, vp) {
             const title = document.getElementById('tour-title'), r = title.getBoundingClientRect();
             const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
             const bar = document.getElementById('tour-bar'), more = document.getElementById('tour-more');
-            return { lines: lines.slice(0, 2).filter(free).length, title: title.contains(hit) && r.top >= c.top && r.bottom <= c.bottom,
+            return { lines: lines.slice(0, 2).filter(free).length, need: Math.max(1, Math.min(2, lines.length)), title: title.contains(hit) && r.top >= c.top && r.bottom <= c.bottom,
               bar: getComputedStyle(bar).position, more: getComputedStyle(more).display !== 'none' && !more.hidden,
               scrollTop: card.scrollTop, wide: document.documentElement.scrollWidth > innerWidth };
           });
@@ -16227,8 +16227,10 @@ async function run(browser, vp) {
           // #4204 (DasKrokodils beslut 2026-12-20): i liggande telefon (bred layout under 480 px höjd) är kortet en panel till höger med Nästa och Lämna fast i foten.
           // Där ska foten alltså vara fastklistrad (sticky) i stället för att följa texten; rubriken och två textrader ska fortfarande vara fria och ingen läsknapp ska ta plats.
           const sidoPanel = size.width > 760 && size.height <= 480;
-          if (low && (!seen.title || seen.lines < 2 || seen.more || (sidoPanel ? seen.bar !== 'sticky' : seen.bar === 'sticky'))) {
-            faults.push(`${label}: rubrik fri ${seen.title}, textrader fria ${seen.lines}/2, läsknapp ${seen.more}, fot ${seen.bar}`);
+          // Två rader ska vara fria, eller hela texten när den ryms på en rad: hur en mening bryts beror på typsnittets ritning, som skiljer
+          // några procent mellan datorer (i CI ryms lektionens första mening på en rad i 667 px, lokalt blir det två)
+          if (low && (!seen.title || seen.lines < seen.need || seen.more || (sidoPanel ? seen.bar !== 'sticky' : seen.bar === 'sticky'))) {
+            faults.push(`${label}: rubrik fri ${seen.title}, textrader fria ${seen.lines}/${seen.need}, läsknapp ${seen.more}, fot ${seen.bar}`);
             continue;
           }
           if (!low && seen.bar !== 'sticky') faults.push(`${label}: den fasta foten ändrades`);
