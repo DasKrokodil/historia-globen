@@ -55,6 +55,7 @@ js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med nam
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
+js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad skala, uppspelning

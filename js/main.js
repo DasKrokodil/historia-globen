@@ -715,6 +715,7 @@ async function start() {
     if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
     if (rh) { showReligionPop(rh, ll, x, y); return; }
+    if (app.tryck) { app.tryck(ll, x, y, pointerType); return; } // ?prova=tryck (#4495)
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
     // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
@@ -739,6 +740,8 @@ async function start() {
       rh = ll && religions.hitTest(ll.lon, ll.lat);
       if (rh) showReligionPop(rh, ll, x, y);
     }
+    // Provläget ?prova=tryck (#4495) tar platsens och rikets plats: närmaste händelser i en bubbla
+    if (!hit && !rh && app.tryck) { app.tryck(ll, x, y, pointerType); return; }
     // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
     if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) pickEmpireArea(ll, x, y);
   };
@@ -1319,6 +1322,11 @@ async function start() {
   if (isProva('figurer')) {
     try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+  }
+  // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
+  if (isProva('tryck')) {
+    try { (await import('./tryck.js')).createTryck(app); }
+    catch (err) { console.error('Provläget Tryck var som helst kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
