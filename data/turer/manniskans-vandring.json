@@ -56,6 +56,75 @@
       "es": "Elige un lugar del globo que hayas visitado en el recorrido. ¿Qué han encontrado allí los investigadores y qué antigüedad tiene según las fuentes?",
       "fr": "Choisis un lieu du globe que tu as visité pendant la visite. Qu’ont trouvé les chercheurs à cet endroit, et quel âge cela a-t-il selon les sources ?"
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: I Blombosgrottan i Sydafrika hittade forskarna ristade ockrabitar och pärlor av snäckor, cirka 75 000–72 000 år gamla. Eller: Vid White Sands finns fotspår som är cirka 23 500–21 700 år gamla. Om forskarna är oense om åldern, som vid Monte Verde, är det bra att säga det.",
+        "en": "For example: In Blombos Cave in South Africa researchers found engraved pieces of ochre and shell beads, about 75,000–72,000 years old. Or: At White Sands there are footprints that are about 23,500–21,700 years old. If researchers disagree about the age, as at Monte Verde, it is good to say so.",
+        "de": "Zum Beispiel: In der Blombos-Höhle in Südafrika fanden Forschende geritzte Ockerstücke und Muschelperlen, etwa 75.000–72.000 Jahre alt. Oder: In White Sands gibt es Fußspuren, die etwa 23.500–21.700 Jahre alt sind. Wenn sich Forschende über das Alter uneinig sind, wie bei Monte Verde, ist es gut, das zu sagen.",
+        "es": "Por ejemplo: En la cueva de Blombos, en Sudáfrica, los investigadores encontraron trozos de ocre grabados y cuentas de conchas, de unos 75 000–72 000 años. O bien: En White Sands hay huellas de pies de unos 23 500–21 700 años. Si los investigadores no están de acuerdo sobre la edad, como en Monte Verde, está bien decirlo.",
+        "fr": "Par exemple : Dans la grotte de Blombos, en Afrique du Sud, les chercheurs ont trouvé des morceaux d’ocre gravés et des perles de coquillage, vieux d’environ 75 000–72 000 ans. Ou : À White Sands, il y a des empreintes de pas vieilles d’environ 23 500–21 700 ans. Si les chercheurs ne sont pas d’accord sur l’âge, comme à Monte Verde, c’est bien de le dire."
+      },
+      "sources": [
+        "wp-blombos-cave",
+        "springer-2026-white-sands",
+        "dillehay-2015-monte-verde",
+        "surovell-2026-monte-verde"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Homo sapiens",
+          "en": "Homo sapiens",
+          "de": "Homo sapiens",
+          "es": "Homo sapiens",
+          "fr": "Homo sapiens"
+        },
+        "text": {
+          "sv": "Vår egen art, alla människor som lever i dag.",
+          "en": "Our own species, all people alive today.",
+          "de": "Unsere eigene Art, alle heutigen Menschen.",
+          "es": "Nuestra propia especie, todas las personas de hoy.",
+          "fr": "Notre propre espèce, tous les humains d’aujourd’hui."
+        },
+        "sources": [
+          "harvati-2022-homo-mlp"
+        ]
+      },
+      {
+        "term": {
+          "sv": "ockra",
+          "en": "ochre",
+          "de": "Ocker",
+          "es": "ocre",
+          "fr": "ocre"
+        },
+        "text": {
+          "sv": "Färgad jord eller sten, ofta röd eller gul.",
+          "en": "Coloured earth or stone, often red or yellow.",
+          "de": "Farbige Erde oder farbiger Stein, oft rot oder gelb.",
+          "es": "Tierra o piedra de color, a menudo roja o amarilla.",
+          "fr": "Terre ou pierre colorée, souvent rouge ou jaune."
+        },
+        "sources": [
+          "wp-blombos-cave"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "monte-verde",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan säger att två forskargrupper inte är överens. Hur gammal är boplatsen enligt var och en?",
+            "en": "The extra box in the fact box says that two groups of researchers do not agree. How old is the settlement according to each of them?",
+            "de": "Der zusätzliche Kasten im Faktenfeld sagt, dass sich zwei Forschungsgruppen nicht einig sind. Wie alt ist der Wohnplatz nach jeder Gruppe?",
+            "es": "El recuadro adicional de la ficha dice que dos grupos de investigadores no están de acuerdo. ¿Qué edad tiene el lugar según cada uno?",
+            "fr": "L’encadré supplémentaire de la fiche dit que deux groupes de chercheurs ne sont pas d’accord. Quel âge a le site selon chacun ?"
+          }
+        ]
+      }
+    ],
     "lock": {
       "years": [
         -99999,
