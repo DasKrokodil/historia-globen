@@ -1138,6 +1138,15 @@ async function start() {
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
     quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'),
   }, { tour, quiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
+  // Förhistorien (#1102): raden om åldrar i faktarutan leder till kortet. I en lektion är För lärare dolt (#885), och då finns ingen knapp
+  panel.canOpenTeacher = () => !app.lesson?.active;
+  panel.onTeacherPrehistory = opener => {
+    teacher.open(false, opener);
+    const box = $('teacher-prehistory');
+    box.open = true;
+    box.querySelector('summary').focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start' });
+  };
   $('help-teacher').addEventListener('click', () => { help.close(false); teacher.open(true); });
   // Berättelseläget (#247): krigets första kort får "Följ berättelsen" när en tur berättar om kriget
   panel.tourFor = id => { const x = tour.forWar(id); return x && { id: x.id, label: tour.storyLabel(x) }; };
@@ -1186,7 +1195,7 @@ async function start() {
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
-  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
+  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: () => (teacher.opener?.isConnected ? teacher.opener : $('btn-teacher')) });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
   surfaces.watch('sources', $('sources-dialog'), 'dialog', refocus => sources.hide(refocus !== false), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
