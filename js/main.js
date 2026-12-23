@@ -1359,6 +1359,11 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
+  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
+  if (isProva('perspektiv')) {
+    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
+    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
+  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
   // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
   if (geologicPreview(location.search) || isProva('jorden')) {
