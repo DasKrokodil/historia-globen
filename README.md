@@ -80,8 +80,8 @@ js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/prova.js             provläget ?prova=<namn> på dev: isProva(), märkningen "Provläge: …" och Stäng av; ignoreras i produktion (#4458)
 js/prova-bygge.js       PROVLAGE = false i källträdet; bygget för dev sätter true i dist/ (scripts/provlage.py)
-js/overraska.js         provläget Överraska mig (?prova=overraska): knappen, det korta kortet, Visa mer och Dela; hämtas bara med provläget (#4459)
-js/overraska-urval.js   vilka fun facts som får överraska och första meningen i kortet (rena funktioner)
+js/overraska.js         provläget Överraska mig (?prova=overraska): knappen, det korta kortet, Visa mer och Dela, och frågan i Gissa först (?prova=gissa); hämtas bara med provläget (#4459)
+js/overraska-urval.js   vilka fun facts som får överraska, första meningen i kortet och när det går att gissa vad som kom först (rena funktioner)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { overraskaUrval, forstaMeningen } from '../js/overraska-urval.js';
+import { overraskaUrval, forstaMeningen, gissaFraga } from '../js/overraska-urval.js';
 
 const las = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const funfacts = las('data/funfacts.json').funfacts;
@@ -45,4 +45,18 @@ test('alla kort ger en första mening på alla fem språk', () => {
     const m = forstaMeningen(text);
     assert.ok(m.length > 30 && text.startsWith(m), `${f.id} ${lang}: ${m}`);
   }
+});
+
+test('gissaFraga: bara när det säkert går att säga vad som kom först', () => {
+  const byId = {
+    a: { start: 1800, end: 1800, precision: 9 }, b: { start: 1810, end: 1810, precision: 9 },
+    lang: { start: 1700, end: 1850, precision: 9 }, c1: { start: -900, edtf: '-0899~', precision: 9 }, c2: { start: -830, edtf: '-0829~', precision: 9 },
+    c3: { start: -500, edtf: '-0499~', precision: 9 }, p: { start: 1500, end: 1560, precision: 9, kind: 'person' },
+  };
+  const q = gissaFraga({ events: ['b', 'a'] }, byId);
+  assert.deepEqual([q.forst, q.nasta, q.years, q.approx], [byId.a, byId.b, 10, false]);
+  assert.equal(gissaFraga({ events: ['lang', 'a'] }, byId), null); // pågår samtidigt
+  assert.equal(gissaFraga({ events: ['c1', 'c2'] }, byId), null); // ungefärliga och nära
+  assert.equal(gissaFraga({ events: ['c1', 'c3'] }, byId).approx, true);
+  assert.equal(gissaFraga({ events: ['p', 'b'] }, byId), null); // en persons start är födelsen
 });

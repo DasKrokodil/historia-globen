@@ -2,25 +2,26 @@
 // först, en mening och Dela; resten ligger bakom Visa mer. Utan provläget skapas ingenting (main.js hämtar inte ens modulen).
 // Slumpen går genom pickBalancedFunFact, så att världsdelarna blandas och de fem senaste korten inte kommer igen.
 import { pickBalancedFunFact } from './ui/funfact.js';
-import { overraskaUrval, forstaMeningen } from './overraska-urval.js';
+import { overraskaUrval, forstaMeningen, gissaFraga } from './overraska-urval.js';
 import { t, isVisibleReview } from './model.js';
 import { ui } from './i18n.js';
 import { say } from './ui/status.js';
 import { PROVA_PARAM } from './prova.js';
 
-const NAMN = 'overraska';
 export const KORT_PARAM = 'kort';
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 
-export async function createOverraska(app) {
+// Med gissa (?prova=gissa, Gissa först): samma knapp, men kortet frågar först vad som kom först och visar svaret efter gissningen.
+export async function createOverraska(app, { gissa = false } = {}) {
+  const NAMN = gissa ? 'gissa' : 'overraska';
   const { $, data, globe, timeline, panel, layers, ff } = app;
   const svar = await fetch(new URL('../data/overraska.json', import.meta.url));
   if (!svar.ok) throw new Error(`data/overraska.json: ${svar.status}`);
   const { hoppa } = await svar.json();
   const counts = new Map(), recent = [];
   let steg = Math.floor(Math.random() * 1000);
-  let kort = null, visaAllt = false;
+  let kort = null, visaAllt = false, gissat = null, ratt = false; // gissat: id på kortet man har gissat på
   const root = $('funfact'), tab = $('ff-tab');
   $('app').classList.add('prova-overraska');
 
@@ -48,6 +49,14 @@ export async function createOverraska(app) {
   const fot = root.querySelector('.ff-foot');
   fot.before(forklaring);
   fot.append(mer, dela, iFot);
+  // Frågan och svaret i Gissa först. Svaret har role=status, så att skärmläsaren får det när man har gissat.
+  const fraga = document.createElement('div');
+  fraga.id = 'prova-fraga'; fraga.className = 'prova-fraga'; fraga.hidden = true;
+  const rubrik = document.createElement('p'), val = document.createElement('div'), svarstext = document.createElement('p');
+  val.className = 'prova-val'; svarstext.id = 'prova-svar'; svarstext.setAttribute('role', 'status');
+  if (gissa) rubrik.textContent = ui('prova.gissa.question');
+  fraga.append(rubrik, val, svarstext);
+  if (gissa) { ff.text.before(fraga); $('app').classList.add('prova-gissa'); ff.quiet = f => f.id === kort && gissat !== kort; }
   root.querySelector('.ff-right').append(iRubrik);
   tab.after(vidFlik);
 
@@ -58,6 +67,33 @@ export async function createOverraska(app) {
     mer.hidden = !eget || visaAllt;
     dela.hidden = !eget;
     if (eget && !visaAllt) ff.text.textContent = forstaMeningen(t(f.text));
+    if (gissa) ritaFraga(f, eget);
+  }
+  function ritaFraga(f, eget) {
+    const q = eget ? gissaFraga(f, data.byId) : null;
+    const gissar = !!q && gissat !== f.id;
+    root.classList.toggle('ff-gissar', gissar);
+    root.classList.toggle('ff-gissat', !!q && !gissar);
+    $('app').classList.toggle('prova-gissar', gissar); // årtalet i sidhuvudet döljs, det skulle kunna avslöja svaret
+    if (gissar) mer.hidden = true;
+    fraga.hidden = !q;
+    if (!q) return;
+    rubrik.hidden = val.hidden = !gissar;
+    svarstext.hidden = gissar;
+    if (gissar && val.dataset.kort !== f.id) {
+      val.dataset.kort = f.id;
+      const par = Math.random() < 0.5 ? [q.forst, q.nasta] : [q.nasta, q.forst];
+      val.replaceChildren(...par.map(e => knapp(`prova-val-${e.id}`, 'prova-valknapp', t(e.title), () => gissaPa(f, e === q.forst))));
+    } else if (!gissar) {
+      svarstext.textContent = [ui(ratt ? 'prova.gissa.right' : 'prova.gissa.wrong'), ui('prova.gissa.answer', { name: t(q.forst.title) }),
+        ui(q.approx ? 'prova.gissa.gapApprox' : 'prova.gissa.gap', { n: q.years, name: t(q.nasta.title) })].join(' ');
+    }
+  }
+  function gissaPa(f, varRatt) {
+    gissat = f.id; ratt = varRatt;
+    if (narrow.matches) ff.sheet = 'full'; // så att tidsstaplarna syns när de fylls i
+    ff._show();
+    fraga.tabIndex = -1; fraga.focus({ preventScroll: true }); // knappen man tryckte på försvinner
   }
   /** Knappen bredvid fliken följer flikens läge. */
   function placeraVidFlik() {
@@ -87,7 +123,7 @@ export async function createOverraska(app) {
   }
 
   function visa(fact) {
-    kort = fact.id; visaAllt = false;
+    kort = fact.id; visaAllt = false; gissat = null; delete val.dataset.kort;
     timeline.pause();
     if (!layers.on.funfacts) { layers.set('funfacts', true); layers.onChange('funfacts', true); }
     // Öppnas utan att valet sparas (hg-ff-min rörs inte), som när Spela öppnar kortet
@@ -104,7 +140,8 @@ export async function createOverraska(app) {
 
   function slumpa() {
     const urval = overraskaUrval(data.funfacts, data.byId, { hoppa, filter: panel.filters, synlig: isVisibleReview });
-    const vald = pickBalancedFunFact(urval.filter(f => f.id !== kort), data.byId, counts, steg++, recent);
+    const mojliga = gissa ? urval.filter(f => gissaFraga(f, data.byId)) : urval;
+    const vald = pickBalancedFunFact(mojliga.filter(f => f.id !== kort), data.byId, counts, steg++, recent);
     if (!vald) return;
     recent.push(vald.fact.id);
     if (recent.length > 5) recent.shift();

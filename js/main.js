@@ -1303,8 +1303,8 @@ async function start() {
   app.address = address;
   await address.start();
   // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
-  if (isProva('overraska')) {
-    try { (await (await import('./overraska.js')).createOverraska(app)).oppnaLank(); }
+  if (isProva('overraska') || isProva('gissa')) {
+    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa') })).oppnaLank(); }
     catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
