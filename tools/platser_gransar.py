@@ -32,8 +32,8 @@ URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json'
 # Reserv: ett land som saknas i 50m-filen (hittills bara Tuvalu, ISO 798) läses ur samma paket i 1:10m. Ingen ny datakälla.
 URL_10M = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json'
 # Länder vars 50m-polygoner saknar öar som har händelser, och därför läses ur 1:10m: Tonga, där 50m saknar Haʻapai (#4448), och
-# Seychellerna (Aldabra), Marshallöarna (Bikini), Kiribati (Phoenixöarna), Belize (revet) och Palau (Eil Malk) (#4574).
-BARA_10M = {'776', '690', '584', '296', '084', '585'}
+# Kiribati (Phoenixöarna), Belize (revet) och Palau (Eil Malk) (#4574). Seychellerna och Marshallöarna väntar på ett beslut om platskartans ram (#4574).
+BARA_10M = {'776', '296', '084', '585'}
 # Län och delstater (boundary.admin1 = adm1_code): Natural Earth 1:10m admin 1, version 5.1.2, public domain.
 # Skåne finns bara i 1:10m. Koordinaterna avrundas till tre decimaler (cirka 100 m).
 ADMIN1_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson'
