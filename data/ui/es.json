@@ -1906,6 +1906,7 @@
   "humor.locked": "Los textos de humor están desactivados en las lecciones y en la Caza de la simultaneidad.",
   "humor.langOnly": "Las versiones con humor solo existen en sueco e inglés.",
   "humor.badge": "SÁTIRA – no es texto de la fuente",
+  "humor.draftBadge": "SÁTIRA, borrador: sin aprobar y no es un texto de fuente",
   "humor.statusOn": "Textos de humor activados",
   "humor.statusOff": "Textos de humor desactivados",
   "detail.perspectives.title": "La misma guerra, otros nombres",

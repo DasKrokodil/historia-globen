@@ -1906,6 +1906,7 @@
   "humor.locked": "Humorous texts are off in lessons and the Same-time Hunt.",
   "humor.langOnly": "Humour versions exist only in Swedish and English.",
   "humor.badge": "SATIRE – not source text",
+  "humor.draftBadge": "SATIRE, draft – not approved and not a source text",
   "humor.statusOn": "Humorous texts on",
   "humor.statusOff": "Humorous texts off",
   "detail.perspectives.title": "The same war, other names",

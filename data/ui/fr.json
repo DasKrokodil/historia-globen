@@ -1906,6 +1906,7 @@
   "humor.locked": "Les textes humoristiques sont désactivés dans les leçons et dans la Chasse au même moment.",
   "humor.langOnly": "Les versions humoristiques n’existent qu’en suédois et en anglais.",
   "humor.badge": "SATIRE – pas un texte source",
+  "humor.draftBadge": "SATIRE, brouillon : non approuvé et pas un texte de source",
   "humor.statusOn": "Textes humoristiques activés",
   "humor.statusOff": "Textes humoristiques désactivés",
   "detail.perspectives.title": "La même guerre, d’autres noms",

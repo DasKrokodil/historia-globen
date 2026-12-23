@@ -1906,6 +1906,7 @@
   "humor.locked": "Scherztexte sind in Unterrichtsstunden und in der Gleichzeitigkeitsjagd ausgeschaltet.",
   "humor.langOnly": "Humorvarianten gibt es nur auf Schwedisch und Englisch.",
   "humor.badge": "SATIRE – kein Quellentext",
+  "humor.draftBadge": "SATIRE, Entwurf – nicht freigegeben und kein Quellentext",
   "humor.statusOn": "Scherztexte an",
   "humor.statusOff": "Scherztexte aus",
   "detail.perspectives.title": "Derselbe Krieg, andere Namen",
