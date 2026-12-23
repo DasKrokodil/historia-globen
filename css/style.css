@@ -6123,3 +6123,6 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-perspektiv-nu:empty { display: none; }
 @media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
 .app.duk .prova-perspektiv { display: none; }
+/* Provläget Skojspråk (#1166) */
+.prova-latin-note { flex-basis: 100%; max-width: 300px; }
+@media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
