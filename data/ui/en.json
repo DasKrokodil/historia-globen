@@ -75,6 +75,11 @@
     "space event",
     "space events"
   ],
+  "cat.barn": "Children and family life",
+  "cat.barn.count": [
+    "event about children and family",
+    "events about children and family"
+  ],
   "review.draft": "Draft",
   "review.source-checked": "Source-checked",
   "review.two-sources": "Two sources agree",
@@ -1923,6 +1928,8 @@
   "place.jumpTo": "Jump to {time}",
   "prova.label": "Trial mode: {name}",
   "prova.off": "Turn off",
+  "prova.figurer.note": "The ships are illustrations",
+  "prova.figurer.follow": "Follow the ship",
   "prova.overraska.button": "Surprise me",
   "prova.overraska.more": "Show more",
   "prova.overraska.share": "Share",

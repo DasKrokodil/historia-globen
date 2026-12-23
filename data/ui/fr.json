@@ -75,6 +75,11 @@
     "événement spatial",
     "événements spatiaux"
   ],
+  "cat.barn": "Enfance et vie de famille",
+  "cat.barn.count": [
+    "événement sur l’enfance et la famille",
+    "événements sur l’enfance et la famille"
+  ],
   "review.draft": "Brouillon",
   "review.source-checked": "Vérifié à la source",
   "review.two-sources": "Deux sources concordent",
@@ -1923,6 +1928,8 @@
   "place.jumpTo": "Aller à {time}",
   "prova.label": "Mode essai : {name}",
   "prova.off": "Désactiver",
+  "prova.figurer.note": "Les navires sont des illustrations",
+  "prova.figurer.follow": "Suivre le navire",
   "prova.overraska.button": "Surprenez-moi",
   "prova.overraska.more": "Voir plus",
   "prova.overraska.share": "Partager",
