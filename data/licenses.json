@@ -224,6 +224,13 @@
       ]
     },
     {
+      "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "snl-runebomme",
+        "snl-samisk-religion"
+      ]
+    },
+    {
       "license": "CC BY",
       "sourceIds": [
         "dirks-2017-dinaledi",
@@ -503,6 +510,7 @@
         "allen-2022-nuku-hiva",
         "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
+        "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
         "bebber-2022-copper",
         "beck-2023-koppen",
@@ -652,6 +660,7 @@
         "hallmann-2018-franska-polynesien",
         "harney-2019-roopkund",
         "harper-2024-lome-earth-fire-ice",
+        "hart-2020-iroquoian-maize",
         "hawkins-2016-skoldpaddor",
         "heraclides-2024-tidiga-bonder",
         "herrscher-2024-sigatoka",
@@ -1394,6 +1403,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 IGO (beskrivningen; bara länkad som källa)",
+      "sourceIds": [
+        "unesco-osun-osogbo"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 PL",
       "sourceIds": [
         "commons-bild-solidaritet-bildas"
@@ -1960,6 +1975,7 @@
         "wp-ahmad-baba-al-timbukti",
         "wp-ahmadnagar-sultanate",
         "wp-ahu-ula",
+        "wp-aida-opera",
         "wp-ain-jalut",
         "wp-ainu-people",
         "wp-aira-caldera",
@@ -1972,6 +1988,7 @@
         "wp-aksum",
         "wp-aksumite-currency",
         "wp-aktion-t4",
+        "wp-al-amin",
         "wp-al-askari-2006",
         "wp-al-azhar-mosque",
         "wp-al-khiday",
@@ -2146,8 +2163,10 @@
         "wp-arrest-of-prince-diponegoro",
         "wp-arsaces-i",
         "wp-arslantepe",
+        "wp-arsphenamine",
         "wp-art-institute-of-chicago-building",
         "wp-art-nouveau-architecture-in-riga",
+        "wp-artemisinin",
         "wp-artis-zoo",
         "wp-arusha",
         "wp-arusha-declaration",
@@ -2157,6 +2176,7 @@
         "wp-asaba-massacre",
         "wp-asante-empire",
         "wp-asaph-hall",
+        "wp-asatruarfelagid",
         "wp-ashikaga-shogunate",
         "wp-ashoka",
         "wp-asian-financial-crisis-1997",
@@ -2214,6 +2234,7 @@
         "wp-axe",
         "wp-axum",
         "wp-ayacucho",
+        "wp-ayodhya",
         "wp-ayutthaya-historical-park",
         "wp-ayutthaya-kingdom",
         "wp-ayyubid-dynasty",
@@ -2396,6 +2417,7 @@
         "wp-baumettes",
         "wp-bavaria",
         "wp-baxian-caves",
+        "wp-bay-of-islands",
         "wp-bayeux-tapestry",
         "wp-baysamun",
         "wp-before-present",
@@ -2488,6 +2510,7 @@
         "wp-bogd-khanate",
         "wp-bogor",
         "wp-bogor-botanical-gardens",
+        "wp-bogota",
         "wp-bois-caiman",
         "wp-bolivia",
         "wp-bombardment-of-brussels",
@@ -2504,6 +2527,7 @@
         "wp-borom-sarret",
         "wp-boron-mali",
         "wp-borsippa",
+        "wp-borugak-jagyeongnu",
         "wp-bose-einstein-statistics",
         "wp-bosnia-and-herzegovina",
         "wp-bosnian-war",
@@ -2632,6 +2656,7 @@
         "wp-cape-canaveral-space-force-station",
         "wp-cape-canaveral-space-launch-complex-40",
         "wp-cape-canaveral-space-launch-complex-41",
+        "wp-cape-dezhnev",
         "wp-cape-guardafui",
         "wp-cape-route",
         "wp-cape-town",
@@ -3112,6 +3137,7 @@
         "wp-dreyfus-affair",
         "wp-droughts-in-the-sahel",
         "wp-drumanagh",
+        "wp-drummonds-island-battle",
         "wp-dublin",
         "wp-duchy-of-bohemia",
         "wp-duchy-of-brittany",
@@ -3337,6 +3363,7 @@
         "wp-epic-of-gilgamesh",
         "wp-equatorial-guinea",
         "wp-eratosthenes",
+        "wp-erdene-zuu-monastery",
         "wp-eridu",
         "wp-erik-the-red",
         "wp-eritrea",
@@ -3404,6 +3431,7 @@
         "wp-farim",
         "wp-fasil-ghebbi",
         "wp-fasilides",
+        "wp-fatehpur-sikri",
         "wp-fatimid-caliphate",
         "wp-fax",
         "wp-faxian",
@@ -3428,6 +3456,7 @@
         "wp-fifth-buddhist-council",
         "wp-fiji",
         "wp-finland",
+        "wp-finlay-institute",
         "wp-finnish-declaration-of-independence",
         "wp-finnish-famine-1866-1868",
         "wp-finnish-war",
@@ -3710,6 +3739,7 @@
         "wp-ganj-dareh",
         "wp-ganzhou-uyghur-kingdom",
         "wp-gao-saney",
+        "wp-gaocheng-observatory",
         "wp-garamantes",
         "wp-garcilaso",
         "wp-gardar-greenland",
@@ -3832,6 +3862,7 @@
         "wp-great-famine-1315-1317",
         "wp-great-famine-ireland",
         "wp-great-fire-of-london",
+        "wp-great-fire-of-meireki",
         "wp-great-fire-of-turku",
         "wp-great-frost-of-1709",
         "wp-great-gobi-b",
@@ -3921,6 +3952,7 @@
         "wp-guyana",
         "wp-gwalior",
         "wp-gwanggaeto-stele",
+        "wp-gyeongbokgung",
         "wp-gyeongju",
         "wp-gyeongsan",
         "wp-h3-kuwait",
@@ -4251,6 +4283,8 @@
         "wp-honduras",
         "wp-hong-kong-government-stadium",
         "wp-hong-xiuquan",
+        "wp-hongi-hika",
+        "wp-hongo-tokyo",
         "wp-honolulu",
         "wp-hopewell-ceremonial-earthworks",
         "wp-hopewell-tradition",
@@ -4520,6 +4554,7 @@
         "wp-jonas-salk",
         "wp-jorasanko-thakur-bari",
         "wp-jordan",
+        "wp-jorge-reynolds-pombo",
         "wp-jorullo",
         "wp-jose-de-san-martin",
         "wp-joseon",
@@ -4585,6 +4620,7 @@
         "wp-kampala-bahai-temple",
         "wp-kana",
         "wp-kanagawa-ku-yokohama",
+        "wp-kandahar",
         "wp-kandy",
         "wp-kanem-bornu",
         "wp-kanem-historical-region",
@@ -4656,6 +4692,7 @@
         "wp-kharkiv-counteroffensive-2022",
         "wp-khe-sanh",
         "wp-khedivate-of-egypt",
+        "wp-khedivial-opera-house",
         "wp-kherson",
         "wp-khirokitia",
         "wp-khiva",
@@ -5136,16 +5173,20 @@
         "wp-mancala",
         "wp-mangaia",
         "wp-mangareva",
+        "wp-mangazeya",
         "wp-manila",
         "wp-manila-galleon",
         "wp-manora-island",
         "wp-manovo-gounda-st-floris-national-park",
         "wp-mansa-musa",
         "wp-mansura-sindh",
+        "wp-manuel-elkin-patarroyo",
         "wp-manx-language",
+        "wp-maori-battalion",
         "wp-maori-king-movement",
         "wp-maori-land-march",
         "wp-maori-language-act-1987",
+        "wp-maori-religion",
         "wp-mapungubwe",
         "wp-maragheh-observatory",
         "wp-maratha-empire",
@@ -5413,6 +5454,7 @@
         "wp-nabataean-kingdom",
         "wp-nabataeans",
         "wp-nabta-playa",
+        "wp-nader-shah",
         "wp-nader-shahs-invasion-of-india",
         "wp-nadia-comaneci",
         "wp-nag-hammadi",
@@ -5658,6 +5700,7 @@
         "wp-on-your-knees-cave",
         "wp-one-child-policy",
         "wp-one-hundred-years-of-solitude",
+        "wp-onondaga-nation",
         "wp-ontario",
         "wp-opec",
         "wp-operation-anaconda",
@@ -5705,6 +5748,7 @@
         "wp-oswaldo-cruz",
         "wp-ottoman",
         "wp-ottoman-decline-thesis",
+        "wp-ottoman-entry-ww1",
         "wp-ottoman-mamluk-war",
         "wp-ottoman-tripolitania",
         "wp-otumba",
@@ -5742,6 +5786,7 @@
         "wp-palio-di-siena",
         "wp-pallava-dynasty",
         "wp-palmares",
+        "wp-palmerston-north",
         "wp-palmyra-tariff",
         "wp-paloma-peru",
         "wp-pan-european-picnic",
@@ -5875,6 +5920,7 @@
         "wp-plus-ultra",
         "wp-plymouth-colony",
         "wp-pnyx",
+        "wp-po-i-kalyan",
         "wp-podpec-brezovica",
         "wp-point-venus",
         "wp-poland",
@@ -5908,6 +5954,7 @@
         "wp-portuguese-india-armadas",
         "wp-portuguese-synagogue-amsterdam",
         "wp-postage-stamps-afghanistan",
+        "wp-potala-palace",
         "wp-potato",
         "wp-potato-edict",
         "wp-potosi",
@@ -5984,6 +6031,7 @@
         "wp-qi-state",
         "wp-qianling",
         "wp-qin-dynasty",
+        "wp-qin-jiushao",
         "wp-qin-state",
         "wp-qin-unification",
         "wp-qing-dynasty",
@@ -6021,9 +6069,11 @@
         "wp-raipon",
         "wp-raja-harishchandra",
         "wp-rajasthan",
+        "wp-ramcharitmanas",
         "wp-ramesses-ii",
         "wp-rampjaar",
         "wp-ramsar-convention",
+        "wp-rangi-and-papa",
         "wp-rangiriri",
         "wp-rangiriri-place",
         "wp-rangitoto-island",
@@ -6200,6 +6250,7 @@
         "wp-safavid-iran",
         "wp-safavid-shia",
         "wp-saffarid-dynasty",
+        "wp-sahachiro-hata",
         "wp-sahelanthropus",
         "wp-sahul",
         "wp-said-bin-sultan",
@@ -6320,6 +6371,7 @@
         "wp-semliki-harpoon",
         "wp-semliki-river",
         "wp-semnan-space-center",
+        "wp-semyon-dezhnev",
         "wp-sena-dynasty",
         "wp-senate-energy-committee",
         "wp-senegal",
@@ -6358,6 +6410,7 @@
         "wp-shaishunaga-dynasty",
         "wp-shakespeare",
         "wp-shakori-people",
+        "wp-shakushains-revolt",
         "wp-shan-states",
         "wp-shang-dynasty",
         "wp-shanga-pate",
@@ -6369,6 +6422,7 @@
         "wp-shanxi",
         "wp-shaoxing",
         "wp-sharpeville-massacre",
+        "wp-she-county-anhui",
         "wp-sheba",
         "wp-shefa-province",
         "wp-sheffield-fc",
@@ -6381,6 +6435,7 @@
         "wp-shigir-idol",
         "wp-shimbra-kure",
         "wp-shin-sawbu",
+        "wp-shinhidaka-hokkaido",
         "wp-shipibo-conibo",
         "wp-shiraz",
         "wp-shore-temple",
@@ -6949,6 +7004,8 @@
         "wp-szekesfehervar",
         "wp-szentendre",
         "wp-ta-national-park",
+        "wp-taal-volcano",
+        "wp-tabiteuea",
         "wp-tabon-caves",
         "wp-tabriz",
         "wp-taforalt",
@@ -6957,6 +7014,7 @@
         "wp-tahirid-sultanate",
         "wp-tahiti",
         "wp-tahrir-square",
+        "wp-taiaha",
         "wp-taifa-of-badajoz",
         "wp-taifa-of-toledo",
         "wp-taiping-heavenly-kingdom",
@@ -7013,6 +7071,7 @@
         "wp-tazara-railway",
         "wp-tbilisi",
         "wp-te-kooti-war",
+        "wp-te-rangikaheke",
         "wp-tegucigalpa",
         "wp-tehran",
         "wp-tehran-conference",
@@ -7068,6 +7127,7 @@
         "wp-theodor-bilharz",
         "wp-theresienstadt-ghetto",
         "wp-thespis",
+        "wp-thiamine",
         "wp-thimphu",
         "wp-things-fall-apart",
         "wp-third-battle-seoul",
@@ -7149,6 +7209,7 @@
         "wp-tonsberg",
         "wp-topkapi-palace",
         "wp-tora-bora",
+        "wp-torghut",
         "wp-toronto",
         "wp-toronto-general-hospital",
         "wp-torres-strait",
@@ -7236,6 +7297,7 @@
         "wp-tui-haatakalaua",
         "wp-tui-tonga-empire",
         "wp-tula",
+        "wp-tulsidas",
         "wp-tulunids",
         "wp-tumaco-la-tolita-culture",
         "wp-tumed",
@@ -7290,6 +7352,7 @@
         "wp-umayyad-caliphate",
         "wp-umayyad-mosque",
         "wp-umayyad-state-of-cordoba",
+        "wp-umetaro-suzuki",
         "wp-umgungundlovu",
         "wp-umm-kulthum",
         "wp-un-conference-human-environment",
@@ -7330,6 +7393,7 @@
         "wp-university-of-tartu",
         "wp-university-of-the-comoros",
         "wp-university-of-the-philippines",
+        "wp-university-of-tokyo",
         "wp-university-of-vienna",
         "wp-unsc-242",
         "wp-unsc-338",
@@ -7357,6 +7421,7 @@
         "wp-us-invasion-afghanistan",
         "wp-us-withdrawal-iraq",
         "wp-usamgik",
+        "wp-utiroa",
         "wp-uusikaupunki",
         "wp-uusimaa",
         "wp-uyghur-khaganate",
@@ -8739,6 +8804,7 @@
         "wd-q466006",
         "wd-q47434",
         "wd-q47525672",
+        "wd-q482485",
         "wd-q4866817",
         "wd-q48838712",
         "wd-q49325",
@@ -8777,6 +8843,7 @@
         "wd-q62456",
         "wd-q625814",
         "wd-q63149558",
+        "wd-q633798",
         "wd-q6351689",
         "wd-q635394",
         "wd-q643783",
@@ -8816,6 +8883,7 @@
         "wd-q712226",
         "wd-q71355",
         "wd-q714320",
+        "wd-q714557",
         "wd-q717461",
         "wd-q719422",
         "wd-q7244470",
@@ -9485,10 +9553,33 @@
       ]
     },
     {
+      "license": "Länkad källa: bara läst, ingen text kopierad",
+      "sourceIds": [
+        "bbcmundo-marcapasos",
+        "elheraldo-jorge-reynolds",
+        "mactutor-guo-shoujing",
+        "mactutor-qin-jiushao",
+        "nobel-tu-youyou-biografi",
+        "onondaga-nation-food"
+      ]
+    },
+    {
+      "license": "Länkad källa: bara läst, ingen text kopierad (artikeln är CC BY-NC 4.0)",
+      "sourceIds": [
+        "schmidt-2023-amazon-dark-earth"
+      ]
+    },
+    {
       "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
         "berger-hawks-2023-florisbad",
-        "sutikna-2016-liang-bua"
+        "de-moraes-1992-meningokock-b",
+        "denham-2003-kuk",
+        "graves-2006-spf66",
+        "patarroyo-1988-spf66",
+        "sierra-1991-meningokock-b",
+        "sutikna-2016-liang-bua",
+        "weisler-2016-mangaia"
       ]
     },
     {
@@ -10463,6 +10554,7 @@
         "frus-kisinjov-1903",
         "gao-kosovo-unmik",
         "gebco-2026",
+        "grey-1855-polynesian-mythology",
         "groeneveldt-1876-mingshi",
         "herodotos-historier-bok-9",
         "hsg-cypern",
@@ -10556,6 +10648,12 @@
       "license": "Public domain (Maltas regering enligt filsidan; CC Public Domain Mark 1.0)",
       "sourceIds": [
         "commons-flagga-malta"
+      ]
+    },
+    {
+      "license": "Public domain (NASA)",
+      "sourceIds": [
+        "nasa-sts-47"
       ]
     },
     {
@@ -11924,6 +12022,12 @@
       ]
     },
     {
+      "license": "Public domain (karta från 1600-talet; Library of Congress: free to use and reuse)",
+      "sourceIds": [
+        "loc-blaeu-visscher-africa-1657"
+      ]
+    },
+    {
       "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bellin-arabia-1745",
@@ -12345,6 +12449,12 @@
       ]
     },
     {
+      "license": "© Commonwealth of Australia (bara länkad som källa, ingen text eller bild kopierad)",
+      "sourceIds": [
+        "parksaustralia-tjukurpa"
+      ]
+    },
+    {
       "license": "© Deutschlandmuseum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "deutschlandmuseum-kartoffelbefehl-1756"
@@ -12360,6 +12470,16 @@
       "license": "© ESPNcricinfo (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "cricinfo-barbados-british-guiana-1865"
+      ]
+    },
+    {
+      "license": "© Encyclopaedia Iranica (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "iranica-abul-gazi",
+        "iranica-afghanistan-x",
+        "iranica-bukhara-v",
+        "iranica-chorasmia-ii",
+        "iranica-nader-shah"
       ]
     },
     {
@@ -12869,6 +12989,12 @@
       ]
     },
     {
+      "license": "© UNESCO (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "unesco-ifa-divination"
+      ]
+    },
+    {
       "license": "© UNESCO (bara länkad)",
       "sourceIds": [
         "unesco-ich-silbo-gomero"
@@ -12877,6 +13003,9 @@
     {
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "unesco-1081",
+        "unesco-255",
+        "unesco-707",
         "unesco-ich-gada",
         "unesco-ich-meskel",
         "unesco-ich-olonkho",
