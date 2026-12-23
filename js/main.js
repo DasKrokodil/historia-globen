@@ -1356,6 +1356,11 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
+  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
+  if (isProva('perspektiv')) {
+    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
+    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
+  }
   // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
   if (isProva('kallkritik')) {
     try { (await import('./kallkritik.js')).createKallkritik(app); }
