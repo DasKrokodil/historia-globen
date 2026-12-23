@@ -1923,6 +1923,8 @@
   "place.jumpTo": "Zu {time} springen",
   "prova.label": "Testmodus: {name}",
   "prova.off": "Ausschalten",
+  "prova.figurer.note": "Die Schiffe sind Illustrationen",
+  "prova.figurer.follow": "Dem Schiff folgen",
   "prova.overraska.button": "Überrasch mich",
   "prova.overraska.more": "Mehr anzeigen",
   "prova.overraska.share": "Teilen",

@@ -1923,6 +1923,8 @@
   "place.jumpTo": "Jump to {time}",
   "prova.label": "Trial mode: {name}",
   "prova.off": "Turn off",
+  "prova.figurer.note": "The ships are illustrations",
+  "prova.figurer.follow": "Follow the ship",
   "prova.overraska.button": "Surprise me",
   "prova.overraska.more": "Show more",
   "prova.overraska.share": "Share",

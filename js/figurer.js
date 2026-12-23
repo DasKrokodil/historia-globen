@@ -1,0 +1,225 @@
+// Provläget 3D-figurer (#4494, ?prova=figurer): figurer som objekt ovanpå klotet. Kartbilden är oförändrad (beslut 1 och 4).
+// (1) små skepp på resor vars etapp har ett källbelagt färdsätt mode "ship" (#2598, #2600), (2) en puls där en etapp slutar,
+// (3) knappen Följ skeppet, (4) en pärla som glider längs Samtidigt-bågarna en gång när de tänds. Skeppen är egna enkla former
+// byggda i koden, alltså illustrationer och inga rekonstruktioner. Utan provläget hämtas inte ens modulen.
+// Läget räknas ur vägen och året (linjelagret), inte ur en egen klocka. Lugn rörelse och prefers-reduced-motion: skeppet står
+// stilla, ingen puls och ingen pärla, och kameran hoppar direkt.
+import { THREE, R, latLonToVec3 } from './globe.js';
+import { CAT } from './model.js';
+import { ui } from './i18n.js';
+
+const SHIP_PX = 42;        // skeppets längd på skärmen
+const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
+const PULSE_MS = 1400, BEAD_MS = 1800;
+const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
+const narrow = matchMedia('(max-width: 760px)');
+const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
+const UP = new THREE.Vector3(0, 1, 0);
+
+/** Skeppets delar. +z är fören, +y masterna, längden är 1. */
+function byggSkepp(farg) {
+  const skepp = new THREE.Group();
+  const lambert = (color, extra) => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...extra });
+  const del = (geo, mat, x = 0, y = 0, z = 0) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    skepp.add(m);
+    return m;
+  };
+  const skrov = new THREE.Shape();
+  skrov.moveTo(-0.16, -0.46); skrov.lineTo(0.16, -0.46); skrov.quadraticCurveTo(0.24, 0.1, 0, 0.54); skrov.quadraticCurveTo(-0.24, 0.1, -0.16, -0.46);
+  const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.16, bevelEnabled: false });
+  geo.rotateX(Math.PI / 2); // formens y blir z (framåt) och djupet går nedåt
+  del(geo, lambert(0x5a3b1e), 0, 0.16, 0);
+  del(new THREE.BoxGeometry(0.3, 0.09, 0.2), lambert(0x6e4a26), 0, 0.2, -0.34); // akterkastellet
+  const mastMat = lambert(0x3b2813), segelMat = lambert(0xf1e3c0, { emissive: 0x3a3426 });
+  for (const [z, hojd, bredd] of [[0.1, 0.78, 0.5], [-0.24, 0.6, 0.36]]) {
+    del(new THREE.CylinderGeometry(0.018, 0.022, hojd, 6), mastMat, 0, 0.16 + hojd / 2, z);
+    const segel = new THREE.PlaneGeometry(bredd, hojd * 0.55, 8, 1);
+    const p = segel.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, 0.11 * (1 - (2 * p.getX(i) / bredd) ** 2)); // seglet buktar framåt
+    segel.computeVertexNormals();
+    del(segel, segelMat, 0, 0.16 + hojd * 0.62, z);
+  }
+  const vimpel = new THREE.BufferGeometry();
+  vimpel.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.96, 0.1, 0, 0.87, 0.1, 0, 0.915, -0.18], 3));
+  vimpel.computeVertexNormals();
+  del(vimpel, lambert(farg));
+  // Kölvattnet: två tunna streck bakåt, bara medan uppspelningen går
+  const vatten = new THREE.BufferGeometry();
+  vatten.setAttribute('position', new THREE.Float32BufferAttribute([-0.1, 0.02, -0.46, -0.34, 0.02, -1.05, -0.06, 0.02, -0.5, 0.1, 0.02, -0.46, 0.34, 0.02, -1.05, 0.06, 0.02, -0.5], 3));
+  const kol = del(vatten, new THREE.MeshBasicMaterial({ color: 0xecdfc2, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+  skepp.userData.kol = kol;
+  return skepp;
+}
+
+function slang(objekt) {
+  objekt.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+  objekt.removeFromParent();
+}
+
+export function createFigurer(app) {
+  const { globe, registry, layers, timeline } = app;
+  const linjer = registry.get('routes');
+  const grupp = new THREE.Group();
+  globe.group.add(grupp);
+  const lugn = () => layers.calm || reducerad.matches;
+  let skepp = [];          // [{ mesh, lat, lon, pos, riktning }]
+  let senast = null;       // linjer.active som skeppen byggdes ur
+  let klara = new Map();   // ruttens id → antal färdiga sjöetapper, för ankomstpulsen
+  let klaraAr = null;
+  const pulser = [], parlor = [];
+  let foljer = false, foljd = '', bagar = '';
+
+  // ---------- Raden i provmärkningen: Illustration och Följ skeppet ----------
+  const rad = document.getElementById('prova-note');
+  const info = document.createElement('span');
+  info.className = 'prova-figur-info';
+  info.textContent = ui('prova.figurer.note');
+  const folj = document.createElement('button');
+  folj.type = 'button';
+  folj.id = 'prova-folj';
+  folj.className = 'link-btn';
+  folj.textContent = ui('prova.figurer.follow');
+  folj.setAttribute('aria-pressed', 'false');
+  info.hidden = folj.hidden = true;
+  rad?.append(info, folj);
+  const sattFolj = pa => {
+    foljer = pa; foljd = '';
+    folj.setAttribute('aria-pressed', String(pa));
+    globe.invalidate();
+  };
+  folj.addEventListener('click', () => sattFolj(!foljer));
+  // Den som själv vrider på klotet tar över kameran
+  for (const typ of ['pointerdown', 'keydown']) globe.canvas.addEventListener(typ, () => { if (foljer) sattFolj(false); });
+
+  /** Alla skepp med belagd sjöfärd i linjelagrets nuvarande bild, med färdriktningen ur etappens sista bit. */
+  function lasSkepp() {
+    const ut = [];
+    if (!linjer.enabled) return ut;
+    for (const { route, legs, ships } of linjer.active) {
+      for (const [lon, lat, , mode] of ships) {
+        if (mode !== 'ship') continue;
+        const etapp = [...legs].reverse().find(l => l.pts.at(-1)[0] === lon && l.pts.at(-1)[1] === lat);
+        if (etapp) ut.push({ lat, lon, fran: etapp.pts.at(-2), farg: CAT[route.category]?.color ?? '#d6b06a' });
+      }
+    }
+    return ut.slice(0, narrow.matches ? MAX_SHIPS_NARROW : MAX_SHIPS);
+  }
+
+  function byggOm() {
+    senast = linjer.active;
+    const nya = lasSkepp();
+    while (skepp.length > nya.length) slang(skepp.pop().mesh);
+    skepp = nya.map((n, i) => {
+      let mesh = skepp[i]?.mesh;
+      if (mesh && skepp[i].farg !== n.farg) { slang(mesh); mesh = null; }
+      if (!mesh) grupp.add(mesh = byggSkepp(n.farg));
+      const pos = latLonToVec3(n.lat, n.lon, R * 1.006);
+      let riktning = pos.clone().sub(latLonToVec3(n.fran[1], n.fran[0], R * 1.006));
+      if (riktning.lengthSq() < 1e-12) riktning = skepp[i]?.riktning ?? new THREE.Vector3(1, 0, 0);
+      return { ...n, mesh, pos, riktning: riktning.normalize() };
+    });
+    ankomster();
+    info.hidden = folj.hidden = !skepp.length;
+    if (!skepp.length && foljer) sattFolj(false);
+    globe.canvas.dataset.figurer = String(skepp.length);
+  }
+
+  /** En puls där en sjöetapp just har blivit klar, när tiden går framåt i små steg (inte vid tidshopp). */
+  function ankomster() {
+    const ar = timeline.year, nu = new Map();
+    for (const { route, legs } of linjer.active) {
+      const fardiga = legs.filter(l => !l.current && l.leg.mode === 'ship');
+      nu.set(route.id, fardiga.length);
+      const forut = klara.get(route.id);
+      if (forut !== undefined && fardiga.length > forut && klaraAr !== null && ar - klaraAr > 0 && ar - klaraAr <= 2 && !lugn()) {
+        const mal = fardiga.reduce((a, b) => (b.leg.to >= a.leg.to ? b : a)).pts.at(-1);
+        puls(mal[1], mal[0]);
+      }
+    }
+    klara = nu; klaraAr = ar;
+  }
+
+  function puls(lat, lon) {
+    if (pulser.length > 4) slang(pulser.shift().mesh);
+    const mesh = new THREE.Mesh(new THREE.RingGeometry(0.72, 1, 40), new THREE.MeshBasicMaterial({ color: 0xd6b06a, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    mesh.position.copy(latLonToVec3(lat, lon, R * 1.008));
+    mesh.lookAt(mesh.position.clone().multiplyScalar(2)); // ringen ligger längs klotets yta (gruppens egna koordinater)
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), mesh.position.clone().normalize());
+    grupp.add(mesh);
+    pulser.push({ mesh, t0: performance.now() });
+    globe.invalidate();
+  }
+
+  /** En pärla per båge, en gång när nya bågar tänds. */
+  function glid(pairs) {
+    const sig = JSON.stringify(pairs ?? []);
+    if (sig === bagar) return;
+    bagar = sig;
+    while (parlor.length) slang(parlor.pop().mesh);
+    if (lugn()) return;
+    for (const [a, b] of pairs ?? []) {
+      const va = latLonToVec3(a[0], a[1]).normalize(), vb = latLonToVec3(b[0], b[1]).normalize();
+      const vinkel = va.angleTo(vb);
+      if (vinkel < 1e-3) continue;
+      const axel = va.clone().cross(vb).normalize();
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff1c9 }));
+      mesh.renderOrder = 3;
+      grupp.add(mesh);
+      parlor.push({ mesh, va, axel, vinkel, t0: performance.now() });
+    }
+    globe.invalidate();
+  }
+  const setArcs = globe.setArcs.bind(globe);
+  globe.setArcs = pairs => { setArcs(pairs); glid(pairs); };
+
+  /** En pixel på skärmen vid klotets yta, i världsenheter. */
+  const pxVidYtan = () => 2 * Math.tan(globe.camera.fov * Math.PI / 360) * Math.max(0.3, globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
+
+  function rita(tid) {
+    if (senast !== linjer.active || (!linjer.enabled && skepp.length)) byggOm();
+    const px = pxVidYtan(), nu = performance.now();
+    const gunga = timeline.playing && !lugn();
+    // Skärmens uppåt i klotets koordinater: masterna lutas dit, så att skeppet ses snett och inte rakt uppifrån
+    const skarmUpp = UP.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert());
+    for (const [i, s] of skepp.entries()) {
+      const normal = s.pos.clone().normalize();
+      const upp = normal.clone().multiplyScalar(0.6).add(skarmUpp.clone().multiplyScalar(0.8)).normalize();
+      const fram = s.riktning.clone().addScaledVector(upp, -s.riktning.dot(upp));
+      if (fram.lengthSq() < 1e-9) fram.copy(normal).addScaledVector(upp, -normal.dot(upp));
+      fram.normalize();
+      const sida = upp.clone().cross(fram);
+      s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
+      if (gunga) s.mesh.rotateZ(0.09 * Math.sin(tid / 420 + i * 2));
+      s.mesh.position.copy(s.pos);
+      s.mesh.scale.setScalar(px * SHIP_PX);
+      s.mesh.userData.kol.visible = gunga;
+    }
+    for (let i = pulser.length - 1; i >= 0; i--) {
+      const p = pulser[i], f = (nu - p.t0) / PULSE_MS;
+      if (f >= 1 || lugn()) { slang(p.mesh); pulser.splice(i, 1); continue; }
+      p.mesh.scale.setScalar(px * (8 + 30 * f));
+      p.mesh.material.opacity = 1 - f;
+    }
+    for (let i = parlor.length - 1; i >= 0; i--) {
+      const p = parlor[i], f = (nu - p.t0) / BEAD_MS;
+      if (f >= 1 || lugn()) { slang(p.mesh); parlor.splice(i, 1); continue; }
+      const e = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+      const hojd = R * (1.008 + Math.sin(Math.PI * e) * Math.min(0.16, p.vinkel * 0.1)); // samma höjd som bågen (globe.js)
+      p.mesh.position.copy(p.va).applyAxisAngle(p.axel, p.vinkel * e).multiplyScalar(hojd);
+      p.mesh.scale.setScalar(px * 4.5);
+    }
+    globe.canvas.dataset.parlor = String(parlor.length);
+    if (foljer && skepp.length && !globe.regionOpen) {
+      const s = skepp[0], nyckel = `${s.lat.toFixed(2)},${s.lon.toFixed(2)}`;
+      if (nyckel !== foljd) {
+        foljd = nyckel;
+        globe.flyTo(Math.max(-70, s.lat - TILT_DEG), s.lon, lugn() ? 1 : 500);
+      }
+    }
+  }
+  // Fler bilder behövs så länge något rör sig av sig självt
+  globe.onFrame(rita, () => pulser.length > 0 || parlor.length > 0 || (skepp.length > 0 && timeline.playing && !lugn()));
+  globe.invalidate();
+}

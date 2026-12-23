@@ -1311,6 +1311,11 @@ async function start() {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
   }
+  // Provläget 3D-figurer (#4494): bara med ?prova=figurer i dev-bygget
+  if (isProva('figurer')) {
+    try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
+    catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
     try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
