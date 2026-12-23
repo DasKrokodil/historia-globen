@@ -55,7 +55,115 @@
       "de": "Wähle einen Ort aus der Tour. Was haben Forschende dort gefunden, und wie alt ist es laut den Quellen?",
       "es": "Elige un lugar del recorrido. ¿Qué han encontrado allí los investigadores y qué antigüedad tiene según las fuentes?",
       "fr": "Choisis un lieu de la visite. Qu’ont trouvé les chercheurs à cet endroit, et quel âge cela a-t-il selon les sources ?"
-    }
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: I Alta finns bilder i berget av ren, älg och björn, gjorda från omkring 4200 till 500 f.Kr. Eller: Vid Kalvträsk hittades en skida av tallved. Den är från omkring 3200 f.Kr., alltså ungefär 5 200 år gammal.",
+        "en": "For example: At Alta there are pictures in the rock of reindeer, elk and bears, made from around 4200 to 500 BC. Or: A ski of pine wood was found near Kalvträsk. It is from around 3200 BC, so about 5,200 years old.",
+        "de": "Zum Beispiel: In Alta gibt es Bilder von Rentieren, Elchen und Bären im Fels, entstanden von etwa 4200 bis 500 v. Chr. Oder: Bei Kalvträsk fand man einen Ski aus Kiefernholz. Er stammt aus der Zeit um 3200 v. Chr., ist also ungefähr 5200 Jahre alt.",
+        "es": "Por ejemplo: En Alta hay imágenes en la roca de renos, alces y osos, hechas desde alrededor de 4200 hasta 500 a. C. O bien: Cerca de Kalvträsk se encontró un esquí de madera de pino. Es de alrededor de 3200 a. C., es decir, tiene unos 5200 años.",
+        "fr": "Par exemple : À Alta, il y a des images de rennes, d’élans et d’ours dans la roche, faites d’environ 4200 à 500 av. J.-C. Ou : Près de Kalvträsk, on a trouvé un ski en bois de pin. Il date d’environ 3200 av. J.-C., il a donc à peu près 5 200 ans."
+      },
+      "sources": [
+        "snl-alta-ristningene",
+        "wp-en-rock-art-of-alta",
+        "wp-sv-kalvtraskskidan",
+        "wp-kalvtraskskidan"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "hällristning",
+          "en": "rock carving",
+          "de": "Felszeichnung",
+          "es": "grabado rupestre",
+          "fr": "gravure rupestre"
+        },
+        "text": {
+          "sv": "En bild som någon har huggit in i berget.",
+          "en": "A picture that someone has carved into the rock.",
+          "de": "Ein Bild, das jemand in den Fels gehauen hat.",
+          "es": "Una imagen que alguien ha grabado en la roca.",
+          "fr": "Une image que quelqu’un a taillée dans la roche."
+        },
+        "sources": [
+          "wp-en-rock-art-of-alta"
+        ]
+      },
+      {
+        "term": {
+          "sv": "boplats",
+          "en": "settlement",
+          "de": "Wohnplatz",
+          "es": "lugar de habitación",
+          "fr": "lieu d’habitation"
+        },
+        "text": {
+          "sv": "En plats där människor har bott för länge sedan.",
+          "en": "A place where people lived long ago.",
+          "de": "Ein Ort, an dem vor langer Zeit Menschen wohnten.",
+          "es": "Un lugar donde vivió gente hace mucho tiempo.",
+          "fr": "Un endroit où des gens ont vécu il y a longtemps."
+        },
+        "sources": [
+          "lex-tybrind-vig-boplads"
+        ]
+      },
+      {
+        "term": {
+          "sv": "stockbåt",
+          "en": "logboat",
+          "de": "Einbaum",
+          "es": "canoa de tronco",
+          "fr": "pirogue"
+        },
+        "text": {
+          "sv": "En båt som är gjord av en enda trädstam.",
+          "en": "A boat made from a single tree trunk.",
+          "de": "Ein Boot aus einem einzigen Baumstamm.",
+          "es": "Una barca hecha de un solo tronco.",
+          "fr": "Un bateau fait d’un seul tronc d’arbre."
+        },
+        "sources": [
+          "lex-tybrind-vig-boplads"
+        ]
+      },
+      {
+        "term": {
+          "sv": "årsringar",
+          "en": "tree rings",
+          "de": "Jahresringe",
+          "es": "anillos de los árboles",
+          "fr": "cernes"
+        },
+        "text": {
+          "sv": "Ringarna inne i ett träd. De kan visa vilket år trädet fälldes.",
+          "en": "The rings inside a tree. They can show which year the tree was cut down.",
+          "de": "Die Ringe in einem Baum. Sie können zeigen, in welchem Jahr der Baum gefällt wurde.",
+          "es": "Los anillos del interior de un árbol. Pueden mostrar en qué año se cortó.",
+          "fr": "Les anneaux à l’intérieur d’un arbre. Ils peuvent montrer l’année où l’arbre a été coupé."
+        },
+        "sources": [
+          "lex-egtvedpigen",
+          "natmus-egtvedpigen"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "skidan-fran-kalvtrask",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan berättar hur forskarna räknade ut skidans ålder. Fick de samma svar varje gång?",
+            "en": "The extra box in the fact box tells how researchers worked out the age of the ski. Did they get the same answer every time?",
+            "de": "Der zusätzliche Kasten im Faktenfeld erzählt, wie Forschende das Alter des Skis bestimmten. Bekamen sie jedes Mal dieselbe Antwort?",
+            "es": "El recuadro adicional de la ficha cuenta cómo calcularon los investigadores la edad del esquí. ¿Obtuvieron siempre la misma respuesta?",
+            "fr": "L’encadré supplémentaire de la fiche raconte comment les chercheurs ont calculé l’âge du ski. Ont-ils trouvé chaque fois la même réponse ?"
+          }
+        ]
+      }
+    ]
   },
   "steps": [
     {
@@ -293,11 +401,11 @@
         "fr": "Le ski de Kalvträsk"
       },
       "text": {
-        "sv": "Två skidor och en skovelformad stav hamnar i en myr nära Kalvträsk och bevaras i den syrefattiga marken. Den hela skidan är 204 cm lång och gjord av tät tallved. Dikesgrävare hittade fynden 1924. Källorna anger olika ålder, från cirka 3200 f.Kr. till cirka 5 200 år.",
-        "en": "Two skis and a shovel-shaped pole end up in a mire near Kalvträsk and are preserved in the oxygen-poor ground. The intact ski is 204 cm long and made of dense pine wood. Men digging ditches found them in 1924. The sources give different ages, from about 3200 BC to about 5,200 years.",
-        "de": "Zwei Ski und ein schaufelförmiger Stock geraten in ein Moor bei Kalvträsk und bleiben im sauerstoffarmen Boden erhalten. Der ganze Ski ist 204 cm lang und aus dichtem Kiefernholz. Grabenbauer fanden die Stücke 1924. Die Quellen nennen unterschiedliche Alter, von etwa 3200 v. Chr. bis etwa 5200 Jahre.",
-        "es": "Dos esquís y un bastón en forma de pala acaban en una turbera cerca de Kalvträsk y se conservan en el suelo pobre en oxígeno. El esquí entero mide 204 cm y es de madera densa de pino. Unos hombres que cavaban zanjas lo encontraron en 1924. Las fuentes dan edades distintas, desde aproximadamente 3200 a. C. hasta unos 5200 años.",
-        "fr": "Deux skis et un bâton en forme de pelle finissent dans une tourbière près de Kalvträsk et se conservent dans le sol pauvre en oxygène. Le ski entier mesure 204 cm et est en pin dense. Des hommes qui creusaient des fossés les ont trouvés en 1924. Les sources donnent des âges différents, d’environ 3200 av. J.-C. à environ 5200 ans."
+        "sv": "Två skidor och en skovelformad stav hamnar i en myr nära Kalvträsk och bevaras i den syrefattiga marken. Den hela skidan är 204 cm lång och gjord av tät tallved. Dikesgrävare hittade fynden 1924. En första mätning gav 4 000 år, men senare mätningar säger omkring 5 200 år.",
+        "en": "Two skis and a shovel-shaped pole end up in a mire near Kalvträsk and are preserved in the oxygen-poor ground. The intact ski is 204 cm long and made of dense pine wood. Men digging ditches found them in 1924. A first measurement gave 4,000 years, but later ones say about 5,200 years.",
+        "de": "Zwei Ski und ein schaufelförmiger Stock geraten in ein Moor bei Kalvträsk und bleiben im sauerstoffarmen Boden erhalten. Der ganze Ski ist 204 cm lang und aus dichtem Kiefernholz. Grabenbauer fanden die Stücke 1924. Eine erste Messung ergab 4000 Jahre, spätere Messungen etwa 5200 Jahre.",
+        "es": "Dos esquís y un bastón en forma de pala acaban en una turbera cerca de Kalvträsk y se conservan en el suelo pobre en oxígeno. El esquí entero mide 204 cm y es de madera densa de pino. Unos hombres que cavaban zanjas lo encontraron en 1924. Una primera medición dio 4000 años, pero otras posteriores dan unos 5200 años.",
+        "fr": "Deux skis et un bâton en forme de pelle finissent dans une tourbière près de Kalvträsk et se conservent dans le sol pauvre en oxygène. Le ski entier mesure 204 cm et est en pin dense. Des hommes qui creusaient des fossés les ont trouvés en 1924. Une première mesure a donné 4 000 ans, mais les suivantes indiquent environ 5 200 ans."
       },
       "layers": [
         "events"

@@ -68,6 +68,27 @@
       "es": "Elige dos cosas del recorrido que ocurrieron casi al mismo tiempo en continentes distintos. ¿Cómo hicieron más fácil viajar o enviar mensajes?",
       "fr": "Choisis deux choses de la visite qui se sont produites presque au même moment sur des continents différents. Comment ont-elles rendu plus facile de voyager ou d’envoyer des messages ?"
     },
+    "sourceDetective": [
+      {
+        "event": "emigrationen-fran-sverige",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan ger två siffror för hur många som lämnade Sverige. Vilka är de?",
+            "en": "The extra box in the fact box gives two figures for how many people left Sweden. What are they?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt zwei Zahlen dafür, wie viele Menschen Schweden verließen. Welche?",
+            "es": "El recuadro adicional de la ficha da dos cifras de cuánta gente dejó Suecia. ¿Cuáles son?",
+            "fr": "L’encadré supplémentaire de la fiche donne deux chiffres pour le nombre de personnes qui ont quitté la Suède. Lesquels ?"
+          },
+          {
+            "sv": "Gäller siffrorna samma tid?",
+            "en": "Do the figures cover the same period?",
+            "de": "Gelten die Zahlen für dieselbe Zeit?",
+            "es": "¿Se refieren las cifras a la misma época?",
+            "fr": "Ces chiffres portent-ils sur la même période ?"
+          }
+        ]
+      }
+    ],
     "exitAnswer": {
       "text": {
         "sv": "Till exempel: Förstlingen kör sin första tur i Sverige den 2 juni 1853 (Europa), och samma år går Indiens första persontåg 34 kilometer mellan Bombay och Thane med omkring 400 passagerare (Asien). Eller: järnvägen över Nordamerika blir klar i maj 1869, och resan tar dagar i stället för månader. I november samma år öppnar Suezkanalen i Egypten (Afrika), och fartyg mellan Europa och Asien behöver inte längre segla runt Afrika. Eller: telegraflinjen genom Australien blir klar 1872 (Oceanien), och ett meddelande till Europa tar timmar i stället för månader.",
