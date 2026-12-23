@@ -10554,6 +10554,12 @@
       ]
     },
     {
+      "license": "Public domain (NASA)",
+      "sourceIds": [
+        "nasa-sts-47"
+      ]
+    },
+    {
       "license": "Public domain (NOAA)",
       "sourceIds": [
         "noaa-deepwater-horizon"
