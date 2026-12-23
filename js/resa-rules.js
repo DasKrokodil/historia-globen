@@ -142,32 +142,42 @@ export function languageOptions(answer, list, rnd = Math.random) {
   return shuffle([baseLang(answer), ...wrong], rnd);
 }
 
-// ---------- Ljusarkivet: smuggla ut dokumentet förbi strålarna. Turordning, inga reflexer. ----------
+// ---------- Ljusarkivet: smyg förbi lampvakterna. Turordning, inga reflexer. ----------
 
-export const VAULT = { cols: 5, rows: 6, start: 27, goal: 2, walls: 4, beams: 4 };
+// Fem gånger fem rutor: start nederst, dörren överst och en lampvakt i var och en av de tre raderna emellan.
+export const VAULT = { cols: 5, rows: 5, start: 22, goal: 2, guardRows: [1, 2, 3] };
 const MOVES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+const CYCLE = 2 * (VAULT.cols - 1); // vakten går fram och tillbaka: så många drag tills den är tillbaka
 
-/** Lyser rutan efter drag nummer t? */
-export const isLit = (vault, cell, t) => vault.beams.some(b => b.cells.includes(cell) && (t + b.offset) % b.period === 0);
-
-/** Rutan man hamnar i med steget [dx, dy], eller null vid vägg eller kant. */
-export function vaultStep(vault, cell, [dx, dy]) {
-  const x = cell % VAULT.cols + dx, y = Math.floor(cell / VAULT.cols) + dy;
-  const next = y * VAULT.cols + x;
-  return x >= 0 && x < VAULT.cols && y >= 0 && y < VAULT.rows && !vault.walls.includes(next) ? next : null;
+/** Vaktens ruta efter drag nummer t. */
+export function guardAt(guard, t) {
+  const p = (guard.phase + t) % CYCLE;
+  return guard.row * VAULT.cols + (p < VAULT.cols ? p : CYCLE - p);
 }
 
-/** Minsta antalet drag (att stå kvar räknas) till målet utan att träffas, eller null. Perioderna 2 och 3 går jämnt upp i 6. */
+/** Lyser rutan efter drag nummer t? */
+export const isLit = (vault, cell, t) => vault.guards.some(g => guardAt(g, t) === cell);
+
+/** Blir man sedd om man går till rutan i draget efter nummer t? Ljus både nu och i nästa läge gäller. */
+export const vaultCaught = (vault, cell, t) => isLit(vault, cell, t) || isLit(vault, cell, t + 1);
+
+/** Rutan man hamnar i med steget [dx, dy], eller null utanför brädet. */
+export function vaultStep(cell, [dx, dy]) {
+  const x = cell % VAULT.cols + dx, y = Math.floor(cell / VAULT.cols) + dy;
+  return x >= 0 && x < VAULT.cols && y >= 0 && y < VAULT.rows ? y * VAULT.cols + x : null;
+}
+
+/** Minsta antalet drag (att stå kvar räknas) till dörren utan att bli sedd, eller null. */
 export function vaultPar(vault) {
   let front = [VAULT.start];
   const seen = new Set([`${VAULT.start}:0`]);
-  for (let t = 1; front.length; t++) {
+  for (let t = 0; front.length; t++) {
     const next = [];
     for (const cell of front) for (const move of MOVES) {
-      const to = vaultStep(vault, cell, move);
-      if (to == null || isLit(vault, to, t) || seen.has(`${to}:${t % 6}`)) continue;
-      if (to === VAULT.goal) return t;
-      seen.add(`${to}:${t % 6}`);
+      const to = vaultStep(cell, move);
+      if (to == null || vaultCaught(vault, to, t) || seen.has(`${to}:${(t + 1) % CYCLE}`)) continue;
+      if (to === VAULT.goal) return t + 1;
+      seen.add(`${to}:${(t + 1) % CYCLE}`);
       next.push(to);
     }
     front = next;
@@ -175,18 +185,12 @@ export function vaultPar(vault) {
   return null;
 }
 
-/** En lottad, lösbar labyrint. */
+/** Lottade vakter. Går alltid att klara, men inte genom att bara gå rakt upp. */
 export function makeVault(rnd = Math.random) {
-  const { cols, rows, start, goal } = VAULT;
   for (;;) {
-    const walls = shuffle([...Array(cols * rows).keys()].filter(c => c !== start && c !== goal), rnd).slice(0, VAULT.walls);
-    const beams = shuffle([...Array(rows - 2).keys()].map(y => y + 1), rnd).concat(2).slice(0, VAULT.beams).map(y => {
-      const from = Math.floor(rnd() * 2);
-      return { cells: [0, 1, 2, 3].map(i => y * cols + from + i).filter(c => !walls.includes(c)), period: 2 + Math.floor(rnd() * 2), offset: Math.floor(rnd() * 3) };
-    });
-    const vault = { walls, beams };
+    const vault = { guards: VAULT.guardRows.map(row => ({ row, phase: Math.floor(rnd() * CYCLE) })) };
     const par = vaultPar(vault);
-    if (par >= 6) return { ...vault, par };
+    if (par > VAULT.rows - 1) return { ...vault, par };
   }
 }
 

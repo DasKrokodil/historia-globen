@@ -273,7 +273,7 @@ export class TimeTravel {
     // Anslagstavlan: två olika jobb. Det bättre betalda låses upp av en god gissning.
     const playable = k => {
       const ready = { quote: this.extra.quotes.length, ear: this.extra.clips.length, rumor: this.extra.myths.length };
-      if (k === 'vault' && !this.games.length) return false; // labyrinten är för svår som första jobb
+      if (k === 'vault' && !this.games.length) return false; // smygspelet är för svårt som första jobb
       return k in ready ? ready[k] > 0 : canPlay(this.config, this.stops, this.here, k);
     };
     const first = pickJob(this.config.themes, this.themes, this.games, playable);

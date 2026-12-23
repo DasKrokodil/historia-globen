@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig, VAULT, guardAt, isLit, vaultCaught, vaultStep } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -78,12 +78,22 @@ test('varje resmål ger en tydlig ordningsfråga, kurirpoäng och ett pussel som
   }
 });
 
-test('Ljusarkivet går alltid att lösa och kräver minst sju drag', () => {
+test('Ljusarkivet går alltid att lösa, men inte genom att gå rakt upp', () => {
   const rnd = seeded(5);
   for (let i = 0; i < 300; i++) {
     const vault = makeVault(rnd);
-    assert.ok(vault.par >= 6 && vault.par === vaultPar(vault));
+    assert.ok(vault.par >= VAULT.rows && vault.par === vaultPar(vault));
   }
+});
+
+test('lampvakten går ett steg i taget och ljuset räknas både nu och i nästa läge', () => {
+  const guard = { row: 1, phase: 0 };
+  assert.deepEqual([0, 1, 4, 5, 8].map(t => guardAt(guard, t)), [5, 6, 9, 8, 5]);
+  const vault = { guards: [guard] };
+  assert.ok(isLit(vault, 5, 0) && vaultCaught(vault, 5, 0) && vaultCaught(vault, 6, 0));
+  assert.ok(!vaultCaught(vault, 7, 0) && !vaultCaught(vault, VAULT.start, 3));
+  assert.equal(vaultStep(0, [-1, 0]), null);
+  assert.equal(vaultStep(VAULT.start, [0, -1]), VAULT.start - VAULT.cols);
 });
 
 test('språkfrågan har rätt svar bland fyra olika språk', () => {

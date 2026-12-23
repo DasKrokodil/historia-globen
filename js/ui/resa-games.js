@@ -3,7 +3,7 @@
 import { t, formatEventTime } from '../model.js';
 import { LANG } from '../i18n.js';
 import { ui } from '../i18n.js';
-import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, isLit, VAULT, duelSet, digSet } from '../resa-rules.js';
+import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, vaultCaught, guardAt, isLit, VAULT, duelSet, digSet } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
 
 const line = e => `${t(e.title)}: ${formatEventTime(e)}`;
@@ -298,63 +298,128 @@ function rumor(ctx) {
   return { kind: 'rumor', el, postcard: false };
 }
 
-/** Ljusarkivet: smuggla ut dokumentet. Ett drag i taget; strålarna byter för varje drag. */
+// Ljusarkivets figurer, ritade i kod. Färgerna sätts i css/style.css.
+const ART = {
+  player: '<svg viewBox="0 0 48 48"><path class="v-coat" d="M11 43c1-13 6-19 13-19s12 6 13 19z"/><circle class="v-skin" cx="24" cy="18" r="9"/><path class="v-cap" d="M13 16c0-13 22-13 22 0z"/><path class="v-brim" d="M12 16h27"/><circle class="v-eye" cx="21" cy="19" r="1.4"/><circle class="v-eye" cx="27" cy="19" r="1.4"/><path class="v-scroll" d="M15 31l17-5 3 8-17 5z"/><path class="v-seal" d="M24 30l4-1 1 4-4 1z"/></svg>',
+  guard: '<svg viewBox="0 0 48 48"><g class="v-facing"><path class="v-arrow" d="M38 16l9 8-9 8z"/></g><path class="v-leg" d="M18 36l-3 8M30 36l3 8"/><path class="v-metal" d="M17 9h14l-2-5H19z"/><path class="v-metal" d="M12 12h24l-2 25H14z"/><circle class="v-glass" cx="24" cy="24" r="8.5"/><circle class="v-core" cx="24" cy="24" r="3.5"/><path class="v-rivet" d="M16 16h.1M32 16h.1M17 33h.1M31 33h.1"/></svg>',
+  door: '<svg viewBox="0 0 48 48"><path class="v-frame" d="M7 46V20C7 9 14 3 24 3s17 6 17 17v26z"/><path class="v-leaf" d="M12 46V21c0-8 5-13 12-13s12 5 12 13v25z"/><path class="v-plank" d="M24 8v38M13 27h22"/><circle class="v-knob" cx="30" cy="33" r="2.6"/></svg>',
+  ghost: '<svg viewBox="0 0 48 48"><path class="v-ghost" d="M17 9h14l-2-5H19zM12 12h24l-2 25H14z"/><circle class="v-ghost" cx="24" cy="24" r="8"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg>',
+};
+const art = (name, className) => {
+  const el = node('span', className);
+  el.innerHTML = ART[name]; // fast teckning ur listan ovan, ingen data
+  el.setAttribute('aria-hidden', 'true');
+  return el;
+};
+
+/** Ljusarkivet: smyg dokumentet till dörren. Ett tryck är ett drag; lampvakterna går ett steg för varje drag. */
 function vault({ done }) {
   const maze = makeVault();
-  const el = node('div');
-  el.append(node('p', 'intro-text', ui('resa.vaultTask')));
-  const board = node('div', 'resa-vault');
-  board.tabIndex = 0;
-  board.setAttribute('role', 'application');
-  board.setAttribute('aria-label', ui('resa.vaultKeys'));
-  const status = node('p', 'resa-count');
+  const { cols, rows, start, goal } = VAULT;
+  const el = node('div', 'resa-sneak');
+  const legend = node('ul', 'resa-vault-legend');
+  for (const [name, key] of [['player', 'vaultYou'], ['guard', 'vaultLamp'], ['ghost', 'vaultNext'], ['door', 'vaultDoor']]) {
+    const item = node('li', name === 'ghost' ? 'is-next' : null);
+    item.append(art(name, 'resa-vault-key'), node('span', null, ui(`resa.${key}`)));
+    legend.append(item);
+  }
+  const hearts = node('p', 'resa-vault-hearts');
+  hearts.setAttribute('role', 'img');
+  const status = node('p', 'resa-vault-status', ui('resa.vaultStart'));
   status.setAttribute('role', 'status');
-  const cells = [...Array(VAULT.cols * VAULT.rows)].map(() => board.appendChild(node('span')));
-  let at = VAULT.start, turn = 0, moves = 0, lives = 3, over = false;
-  const draw = message => {
-    cells.forEach((cell, i) => {
-      const lit = isLit(maze, i, turn), soon = isLit(maze, i, turn + 1);
-      cell.className = maze.walls.includes(i) ? 'is-wall' : [lit ? 'is-lit' : '', soon ? 'is-soon' : ''].join(' ');
-      cell.replaceChildren(...(i === at ? [icon('agent')] : i === VAULT.goal ? [icon('door')] : []));
-    });
-    const near = [['dirUp', [0, -1]], ['dirLeft', [-1, 0]], ['dirRight', [1, 0]], ['dirDown', [0, 1]]].map(([dir, move]) => {
-      const to = vaultStep(maze, at, move);
-      return `${ui(`resa.${dir}`)}: ${ui(to == null ? 'resa.wall' : isLit(maze, to, turn + 1) ? 'resa.danger' : 'resa.clear')}`;
-    });
-    status.textContent = [message, ui('resa.vaultStatus', { n: lives, moves }), near.join(', ')].filter(Boolean).join(' · ');
+  const board = node('div', 'resa-vault');
+  board.setAttribute('role', 'group');
+  board.setAttribute('aria-label', ui('resa.vaultKeys'));
+  const place = (piece, cell) => {
+    piece.style.setProperty('--x', cell % cols);
+    piece.style.setProperty('--y', Math.floor(cell / cols));
   };
-  const finish = points => { over = true; done({ points, facit: [ui(points ? 'resa.vaultOut' : 'resa.vaultCaught')], events: [] }); };
-  const move = step => {
-    if (over) return;
-    const to = vaultStep(maze, at, step);
-    if (to == null) return;
+  let at = start, turn = 0, moves = 0, lives = 3, busy = false;
+  const cells = [...Array(cols * rows)].map((_, i) => {
+    const b = node('button', 'resa-vault-cell');
+    b.type = 'button';
+    b.addEventListener('click', () => move(i));
+    board.append(b);
+    return b;
+  });
+  const door = art('door', 'resa-vault-piece is-door');
+  place(door, goal);
+  const ghosts = maze.guards.map(() => art('ghost', 'resa-vault-piece is-ghost'));
+  const guards = maze.guards.map(() => art('guard', 'resa-vault-piece is-guard'));
+  const player = art('player', 'resa-vault-piece is-player');
+  board.append(door, ...ghosts, ...guards, player);
+  const near = i => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(step => vaultStep(at, step) === i);
+
+  const draw = () => {
+    const next = maze.guards.map(g => guardAt(g, turn + 1));
+    maze.guards.forEach((g, n) => {
+      const now = guardAt(g, turn);
+      place(guards[n], now);
+      place(ghosts[n], next[n]);
+      guards[n].classList.toggle('is-left', next[n] < now);
+    });
+    place(player, at);
+    cells.forEach((cell, i) => {
+      const lit = isLit(maze, i, turn), soon = next.includes(i), open = !busy && near(i);
+      cell.className = ['resa-vault-cell', (i % cols + Math.floor(i / cols)) % 2 ? 'is-odd' : '', lit ? 'is-lit' : '', soon ? 'is-next' : '', open && i !== at ? 'is-open' : ''].filter(Boolean).join(' ');
+      cell.tabIndex = open ? 0 : -1;
+      cell.setAttribute('aria-disabled', String(!open));
+      const what = [i === at ? 'vaultYou' : null, lit ? 'vaultLamp' : null, soon ? 'vaultNext' : null, i === goal ? 'vaultDoor' : null].filter(Boolean);
+      cell.setAttribute('aria-label', ui('resa.vaultSquare', { row: Math.floor(i / cols) + 1, col: i % cols + 1, what: (what.length ? what : ['vaultFree']).map(k => ui(`resa.${k}`)).join(', ') }));
+    });
+    hearts.replaceChildren(...[0, 1, 2].map(n => art('heart', n < lives ? 'is-full' : 'is-empty')));
+    hearts.setAttribute('aria-label', ui('resa.vaultHearts', { n: lives }));
+  };
+  const say = (key, tone) => { status.textContent = ui(`resa.${key}`); status.dataset.tone = tone ?? ''; };
+  const finish = points => done({ points, facit: [ui(points ? 'resa.vaultOut' : 'resa.vaultCaught')], events: [] });
+  const move = to => {
+    if (busy || !near(to)) return;
+    const seen = vaultCaught(maze, to, turn);
+    const focused = board.contains(document.activeElement);
+    at = to;
     turn++;
     moves++;
-    if (isLit(maze, to, turn)) {
-      if (--lives === 0) return finish(0);
-      at = VAULT.start;
-      return draw(ui('resa.vaultHit'));
+    if (seen) {
+      lives--;
+      busy = true;
+      draw();
+      board.classList.add('is-caught');
+      say(lives ? 'vaultHit' : 'vaultCaught', 'bad');
+      setTimeout(() => {
+        if (!lives) return finish(0);
+        board.classList.remove('is-caught');
+        at = start;
+        busy = false;
+        draw();
+        if (focused) cells[at].focus({ preventScroll: true });
+      }, 1100);
+      return;
     }
-    at = to;
-    if (at === VAULT.goal) return finish(moves <= maze.par + 3 ? 3 : 1);
+    if (at === goal) {
+      busy = true;
+      draw();
+      board.classList.add('is-won');
+      say('vaultOut', 'good');
+      setTimeout(() => finish(moves <= maze.par + 3 ? 3 : 1), 900);
+      return;
+    }
+    say('vaultMoved');
     draw();
+    if (focused) cells[at].focus({ preventScroll: true });
   };
-  const pad = node('div', 'resa-pad');
-  for (const [key, area, label, step] of [['dirUp', 'up', '↑', [0, -1]], ['dirLeft', 'left', '←', [-1, 0]], ['wait', 'wait', '⏳', [0, 0]], ['dirRight', 'right', '→', [1, 0]], ['dirDown', 'down', '↓', [0, 1]]]) {
-    const b = node('button', `resa-${area}`, label);
-    b.type = 'button';
-    b.setAttribute('aria-label', ui(`resa.${key}`));
-    b.addEventListener('click', () => move(step));
-    pad.append(b);
-  }
-  board.addEventListener('keydown', e => {
-    const step = { ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, 1], ' ': [0, 0] }[e.key];
+  const wait = node('button', 'resa-vault-wait', ui('resa.wait'));
+  wait.type = 'button';
+  wait.addEventListener('click', () => move(at));
+  el.addEventListener('keydown', e => {
+    const step = { ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, 1] }[e.key];
     if (!step) return;
     e.preventDefault();
-    move(step);
+    const to = vaultStep(at, step);
+    if (to != null) move(to);
   });
   draw();
-  el.append(board, node('p', 'resa-legend', ui('resa.vaultLegend')), pad, status);
+  el.append(node('p', 'intro-text resa-vault-goal', ui('resa.vaultTask')), legend, hearts, board, status, wait);
   return { kind: 'vault', el, postcard: false };
 }
 
