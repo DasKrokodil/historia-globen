@@ -3118,6 +3118,27 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  // #4337 (granskningen 2026-12-21, S-09): Hoppa till års ruta är täckande, så att text bakom den inte lyser igenom. Att rutan stänger panel och
+  // kort på smal skärm prövas av kontrollerna för rutor som är öppna samtidigt (#4354).
+  await check('Hoppa till år: rutan har en täckande bakgrund (#4337)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1100`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.click('#year-jump', { timeout: T.step });
+      await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+      // alpha ur den beräknade färgen, i vilket färgformat den än ges
+      const { bg, alpha } = await tp.evaluate(() => {
+        const bg = getComputedStyle(document.getElementById('jump-pop')).backgroundColor;
+        const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+        const g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = bg; g.fillRect(0, 0, 1, 1);
+        return { bg, alpha: g.getImageData(0, 0, 1, 1).data[3] };
+      });
+      if (alpha !== 255) throw new Error(`bakgrunden är inte täckande (${bg}, alpha ${alpha}/255)`);
+      if (errs.length) throw new Error(`sidfel ${errs[0]}`);
+      return 'bakgrunden täckande';
+    } finally { await stangSida(tctx); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));
