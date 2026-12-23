@@ -9,7 +9,7 @@ const screenshots = process.env.SKARMBILDER || '/tmp/kartovergang-3817';
 await mkdir(screenshots, { recursive: true });
 try {
   for (const width of [1280, 400]) {
-    const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'no-preference' });
+    const context = await browser.newContext({ locale: 'sv-SE', viewport: { width, height: 800 }, reducedMotion: 'no-preference' });
     const page = await context.newPage(), errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
