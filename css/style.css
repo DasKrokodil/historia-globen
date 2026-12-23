@@ -6110,3 +6110,6 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
+
+/* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
+.platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
