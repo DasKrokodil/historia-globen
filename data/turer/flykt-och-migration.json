@@ -63,6 +63,19 @@
       "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿a quién se acogió o se dejó fuera y quién lo decidió? Después, si da tiempo: ¿qué dicen las fuentes con certeza y qué es incierto o se indica de forma distinta (véase la nota de Évian o de Muchos piden asilo en 2015)?",
       "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qui fut accueilli ou écarté, et qui en décida ? Puis, si le temps le permet : que disent les sources avec certitude, et qu’est-ce qui est incertain ou indiqué différemment (voir la note d’Évian ou de Beaucoup demandent l’asile en 2015) ?"
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel USA 1924: länder i Väst- och Nordeuropa gynnades, medan invandrare från Asien stängdes ute. Det bestämdes genom en lag. Osäkert är till exempel hur många Sverige tog emot 2015: samma källa anger 156 000 på ett ställe och över 160 000 på ett annat.",
+        "en": "For example the United States in 1924: countries in Western and Northern Europe were favoured, while immigrants from Asia were shut out. This was decided by law. Uncertain, for example, is how many people Sweden received in 2015: the same source gives 156,000 in one place and over 160,000 in another.",
+        "de": "Zum Beispiel die USA 1924: Länder in West- und Nordeuropa wurden bevorzugt, während Einwanderer aus Asien ausgeschlossen wurden. Das bestimmte ein Gesetz. Unsicher ist zum Beispiel, wie viele Menschen Schweden 2015 aufnahm: Dieselbe Quelle nennt an einer Stelle 156.000 und an einer anderen über 160.000.",
+        "es": "Por ejemplo, Estados Unidos en 1924: se favoreció a países de Europa Occidental y del Norte, mientras que se excluyó a los inmigrantes de Asia. Lo decidió una ley. No es seguro, por ejemplo, cuántas personas acogió Suecia en 2015: la misma fuente da 156 000 en un lugar y más de 160 000 en otro.",
+        "fr": "Par exemple les États-Unis en 1924 : les pays d’Europe de l’Ouest et du Nord furent favorisés, tandis que les immigrants d’Asie furent exclus. C’est une loi qui en a décidé. Ce qui est incertain, par exemple, c’est le nombre de personnes accueillies par la Suède en 2015 : la même source donne 156 000 à un endroit et plus de 160 000 à un autre."
+      },
+      "sources": [
+        "history-state-gov-immigration-act-1924",
+        "wp-2015-european-migrant-crisis"
+      ]
+    },
     "glossary": [
       {
         "term": {

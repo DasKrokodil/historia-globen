@@ -79,7 +79,81 @@
       "de": "Der Kaiser dankte 220 ab. Wer hatte schon vorher die Macht, und wie zeigt die Tour das? Nennen Sie auch ein Beispiel für eine Angabe in der Tour, bei der die Quellen oder Zahlen voneinander abweichen.",
       "es": "El emperador abdicó en 220. ¿Quién tenía ya el poder antes, y cómo lo muestra el recorrido? Dé también un ejemplo de un dato del recorrido en el que las fuentes o las cifras difieren.",
       "fr": "L’empereur a abdiqué en 220. Qui détenait déjà le pouvoir avant, et comment la visite le montre-t-elle ? Donnez aussi un exemple d’une information de la visite pour laquelle les sources ou les chiffres divergent."
-    }
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Cao Cao hade makten från 196. Han styrde till synes under kejsar Xian, men i själva verket var kejsaren hans gisslan. Exempel på uppgifter som skiljer sig: Cao Cao påstod att han hade 800 000 man vid Röda klipporna, medan motståndaren uppskattade hären till 220 000–240 000. Eller året då hovet flyttades från Luoyang: 190 eller 191.",
+        "en": "Cao Cao held power from 196. He appeared to govern under Emperor Xian, but in reality the emperor was his hostage. Examples of details that differ: Cao Cao claimed to have 800,000 men at the Red Cliffs, while his opponent estimated the army at 220,000–240,000. Or the year the court was moved from Luoyang: 190 or 191.",
+        "de": "Cao Cao hatte ab 196 die Macht. Er regierte scheinbar unter Kaiser Xian, doch in Wirklichkeit war der Kaiser seine Geisel. Beispiele für abweichende Angaben: Cao Cao behauptete, an der Roten Klippe 800.000 Mann zu haben, während sein Gegner das Heer auf 220.000–240.000 schätzte. Oder das Jahr, in dem der Hof aus Luoyang verlegt wurde: 190 oder 191.",
+        "es": "Cao Cao tuvo el poder desde 196. En apariencia gobernaba bajo el emperador Xian, pero en realidad el emperador era su rehén. Ejemplos de datos que difieren: Cao Cao afirmó tener 800 000 hombres en los Acantilados Rojos, mientras que su adversario calculó entre 220 000 y 240 000. O el año en que la corte fue trasladada desde Luoyang: 190 o 191.",
+        "fr": "Cao Cao détenait le pouvoir dès 196. Il gouvernait en apparence sous l’empereur Xian, mais en réalité l’empereur était son otage. Exemples de données qui diffèrent : Cao Cao affirmait avoir 800 000 hommes à la Falaise rouge, alors que son adversaire estimait l’armée à 220 000–240 000. Ou l’année où la cour fut déplacée de Luoyang : 190 ou 191."
+      },
+      "sources": [
+        "wp-end-of-han",
+        "wp-han-dynasty",
+        "wp-emperor-xian-of-han",
+        "wp-red-cliffs"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "abdikera",
+          "en": "abdicate",
+          "de": "abdanken",
+          "es": "abdicar",
+          "fr": "abdiquer"
+        },
+        "text": {
+          "sv": "När en härskare lämnar tronen, frivilligt eller för att någon tvingar fram det.",
+          "en": "When a ruler gives up the throne, by choice or because someone forces it.",
+          "de": "Wenn ein Herrscher auf den Thron verzichtet, freiwillig oder unter Zwang.",
+          "es": "Cuando un gobernante deja el trono, por voluntad propia o porque alguien lo obliga.",
+          "fr": "Quand un souverain quitte le trône, de son plein gré ou sous la contrainte."
+        },
+        "sources": [
+          "wp-emperor-xian-of-han"
+        ]
+      },
+      {
+        "term": {
+          "sv": "dynasti",
+          "en": "dynasty",
+          "de": "Dynastie",
+          "es": "dinastía",
+          "fr": "dynastie"
+        },
+        "text": {
+          "sv": "En rad härskare ur samma släkt. Handynastin följdes av Cao Wei 220.",
+          "en": "A line of rulers from the same family. The Han dynasty was followed by Cao Wei in 220.",
+          "de": "Eine Reihe von Herrschern aus derselben Familie. Auf die Han-Dynastie folgte 220 Cao Wei.",
+          "es": "Una serie de gobernantes de la misma familia. A la dinastía Han la siguió Cao Wei en 220.",
+          "fr": "Une suite de souverains de la même famille. À la dynastie Han succéda Cao Wei en 220."
+        },
+        "sources": [
+          "wp-han-dynasty"
+        ]
+      },
+      {
+        "term": {
+          "sv": "de tre kungadömena",
+          "en": "the Three Kingdoms",
+          "de": "die Drei Reiche",
+          "es": "los Tres Reinos",
+          "fr": "les Trois Royaumes"
+        },
+        "text": {
+          "sv": "Tiden efter Hanriket, fram till 280, när Kina var delat i flera riken, bland dem Cao Wei och Shu Han.",
+          "en": "The time after the Han Empire, until 280, when China was divided into several states, among them Cao Wei and Shu Han.",
+          "de": "Die Zeit nach dem Han-Reich bis 280, als China in mehrere Reiche geteilt war, darunter Cao Wei und Shu Han.",
+          "es": "La época posterior al Imperio Han, hasta 280, cuando China estaba dividida en varios reinos, entre ellos Cao Wei y Shu Han.",
+          "fr": "La période qui suit l’Empire han, jusqu’en 280, quand la Chine était divisée en plusieurs royaumes, dont Cao Wei et Shu Han."
+        },
+        "sources": [
+          "wp-end-of-han"
+        ]
+      }
+    ]
   },
   "steps": [
     {
