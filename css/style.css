@@ -6110,3 +6110,10 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
+/* Provläget Perspektiv (#558) */
+.prova-perspektiv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 320px; margin: 4px 0 0; padding: 4px 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
+.prova-perspektiv select { min-height: 32px; max-width: 100%; font: inherit; color: var(--night); background: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; }
+.prova-perspektiv-nu { flex-basis: 100%; margin: 0; }
+.prova-perspektiv-nu:empty { display: none; }
+@media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
+.app.duk .prova-perspektiv { display: none; }
