@@ -158,6 +158,7 @@
     "Nov",
     "Dec"
   ],
+  "map.gapNote": "Blank areas often mean missing sources, not empty land",
   "time.error.input": "Enter a year or a valid date.",
   "time.error.date": "Invalid date: that date does not exist.",
   "globe.role": "interactive globe",
@@ -183,6 +184,7 @@
   "menu.share": "Share",
   "top.panel": "Meanwhile",
   "top.events": "Events",
+  "top.eventsShort": "Events",
   "top.layers": "Layers",
   "top.compare": "Compare two points in time",
   "top.compareTitle": "See two years on the same globe with a slider between them",

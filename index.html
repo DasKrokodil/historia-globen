@@ -219,6 +219,8 @@
       </button>
     </div>
     <p id="year-segment" class="segment-note"></p>
+    <!-- Kartnot (#4493): en rad, inte en ruta. Visas när stora delar av kartan saknar gränser för året (js/map-gap-note.js) -->
+    <p id="map-gap-note" class="map-gap-note" data-i18n="map.gapNote" hidden>Tom yta är ofta källbrist, inte tomt land</p>
     <!-- Förklaringen av tidsfönstret för skärmläsare (#1191): tonade markörer är nära i tid, inte samtida -->
     <span id="year-window-note" class="sr-only"></span>
     <!-- "Just nu"-raden (#3466): ersätter underrubriken ovan medan man följer något (js/ui/justnu.js); märkena och knapparna byggs där -->
@@ -268,10 +270,10 @@
       <ul id="lang-menu" class="lang-menu" aria-label="Språk" hidden></ul>
     </div>
     <!-- Samtidigt är två knappar i en pillerform (#4202, beslut 1 i designgranskningen 2026-12-20): Samtidigt öppnar listan, Händelser tänder och släcker markörerna.
-         Siffran (eller "av") hör till Händelser: den säger hur många som pågår, eller att lagret är av. Texten Händelser syns i datorbredd; i mobil står bara siffran. -->
+         Siffran (eller "av") hör till Händelser: den säger hur många som pågår, eller att lagret är av. Ordet Händelser syns alltid; i mobil står det litet ovanför siffran (#4452). -->
     <span id="samtidigt-split" class="split-btn">
       <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-samtidigt"/></svg>Samtidigt</button>
-      <button id="btn-events" data-human-only class="chip-btn events-toggle" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-handelser"/></svg><span class="ev-word" data-i18n="top.events">Händelser</span> <span id="panel-count" class="count">0</span></button>
+      <button id="btn-events" data-human-only class="chip-btn events-toggle" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-handelser"/></svg><span class="ev-word" data-i18n="top.events">Händelser</span><span class="ev-short" data-i18n="top.eventsShort">Händelser</span> <span id="panel-count" class="count">0</span></button>
     </span>
     <button id="btn-tour" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-turer"/></svg>Turer</button>
     <button id="more-toggle" class="chip-btn more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-meny"/></svg><span id="more-label" data-i18n="top.menu">Meny</span><span class="more-chev" aria-hidden="true"></span></button>

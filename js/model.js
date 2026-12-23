@@ -102,6 +102,8 @@ export const isLocal = e => e?.reach === 'local';
 export const worldTier = e => (e.top ? 0 : isLocal(e) ? (e.major ? 3 : 4) : e.major ? 1 : 2);
 /** Sorteringsnyckel som bara flyttar ner lokala händelser: 0 för alla andra, så att deras inbördes ordning är orörd. */
 export const localDemotion = e => (isLocal(e) && !e.top ? worldTier(e) : 0);
+/** Världshändelser (top) före viktiga (major) före övriga (#4435). Fälten saknas oftast, därför jämförs de som ja eller nej, aldrig som tal. */
+export const importanceOrder = (a, b) => (Number(!!b.top) - Number(!!a.top)) || (Number(!!b.major) - Number(!!a.major));
 /** Listan med de lokala händelserna sist (stabil sortering, #4437). exempt(item): väger som vanligt. Utan något att flytta ges samma lista tillbaka. */
 export function localLast(items, eventOf, exempt = () => false) {
   const demotion = it => (exempt(it) ? 0 : localDemotion(eventOf(it)));

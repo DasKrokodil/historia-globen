@@ -70,6 +70,7 @@
     "nov",
     "dec"
   ],
+  "map.gapNote": "Tom yta är ofta källbrist, inte tomt land",
   "time.error.input": "Skriv ett år eller ett giltigt datum.",
   "time.error.date": "Ogiltigt datum: datumet finns inte.",
   "share.button": "Dela",
@@ -1294,6 +1295,7 @@
   "top.discovery": "Gammal karta",
   "top.panel": "Samtidigt",
   "top.events": "Händelser",
+  "top.eventsShort": "Händelser",
   "top.tours": "Turer",
   "top.themes": "Teman",
   "top.layers": "Lager",
