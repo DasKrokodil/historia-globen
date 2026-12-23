@@ -258,6 +258,12 @@ export function bodyOutlineSvg(cm, referenceCm, color = 'currentColor') {
   return `<svg class="species-shape" viewBox="0 0 130 214" role="presentation" aria-hidden="true" focusable="false">${ticks}${ref}${figure(cm, 98, ` class="species-shape-fig" style="--shape-color:${esc(color)}"`)}</svg>`;
 }
 
+/** En arts bild i artkortet (#3728): fossil eller fyndplats (`image`) eller tolkningen av utseendet (`interpretation`), med bildtext, upphov och licens länkad till källan. `note` är färdig HTML direkt under bilden. */
+export function speciesFigureHtml(img, srcById = {}, note = '') {
+  return `<img class="species-img" src="${esc(img.file)}" alt="${esc(t(img.caption))}" width="${Number(img.width)}" height="${Number(img.height)}" loading="lazy" decoding="async">${note}
+    <p class="species-img-caption"${langAttr(img.caption)}>${esc(t(img.caption))}</p><p class="meta">${imageCredit({ image: img }, srcById)}</p>`;
+}
+
 /** Teckenförklaringen till kroppskonturerna (#3725): ligger under tabellramen och inte i den, så att artnamnen i ramens övre kant ligger kvar när tabellen rullas. */
 export function speciesShapeKeyHtml(reference, srcById = {}) {
   if (!reference) return '';
@@ -1476,10 +1482,12 @@ export class Panel {
     const srcs = (r.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
     const note = r.note ? `<aside class="species-note"><strong${langAttr(r.note.title)}>${esc(t(r.note.title))}</strong> <span${langAttr(r.note.text)}>${esc(t(r.note.text))}</span></aside>` : '';
     const interpId = `species-interp-${r.id}`;
+    // Standardtexten står direkt under tolkningen, före bildtexten (beslut 2026-12-15)
+    const standard = `<p class="species-interp-caption">${esc(ui('theme.species.interpStandard'))}</p>`;
     // Artkortet (#3723): fossilbild först (platshållare tills en riktig bild finns), sedan fyndplats, fynd och datering, källor, och
     // sist tolkningen av utseendet bakom en knapp (beslut 2026-12-15, punkt 5): etikett, streckad ram och standardtexten direkt under bilden.
     box.innerHTML = `<h4 class="species-card-name"${langAttr(r.name)}>${esc(t(r.name))}</h4>
-      <figure class="species-fossil"><div class="species-fossil-empty">${speciesMark(r.marker, r.color, 28)}<span>${esc(ui('theme.species.fossilEmpty'))}</span></div></figure>
+      <figure class="species-fossil">${r.image?.file ? speciesFigureHtml(r.image, this.srcById) : `<div class="species-fossil-empty">${speciesMark(r.marker, r.color, 28)}<span>${esc(ui('theme.species.fossilEmpty'))}</span></div>`}</figure>
       <p class="species-card-when">${esc(ui('theme.species.when', { span: r.span }))}${r.before ? `<br><span class="scale-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</p>
       <p class="species-card-place"${langAttr(r.place)}>${esc(t(r.place))}</p>
       <dl class="species-facts"><dt>${esc(ui('theme.species.find'))}</dt><dd${langAttr(r.find)}>${esc(t(r.find))}</dd>
@@ -1488,8 +1496,7 @@ export class Panel {
       ${srcLine(srcs, false)}
       <button type="button" class="chip-btn species-interp-btn" data-species-interp aria-expanded="false" aria-controls="${esc(interpId)}">${esc(ui('theme.species.showInterp'))}</button>
       <div class="species-interp" id="${esc(interpId)}" hidden>
-        <div class="species-interp-frame"><span class="species-interp-label">${esc(ui('theme.species.interpLabel'))}</span><p>${esc(ui('theme.species.interpEmpty'))}</p></div>
-        <p class="species-interp-caption">${esc(ui('theme.species.interpStandard'))}</p>
+        <div class="species-interp-frame"><span class="species-interp-label">${esc(ui('theme.species.interpLabel'))}</span>${r.interpretation?.file ? speciesFigureHtml(r.interpretation, this.srcById, standard) : `<p>${esc(ui('theme.species.interpEmpty'))}</p>${standard}`}</div>
       </div>
       <button type="button" class="chip-btn species-go" data-species-year>${esc(ui(r.before ? 'theme.species.goStart' : 'theme.species.goYear', { year: formatYear(r.year) }))}</button>`;
     const interpBtn = box.querySelector('[data-species-interp]'), interp = box.querySelector('.species-interp');
