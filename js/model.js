@@ -40,6 +40,8 @@ export const CATEGORIES = [
   // Violett, eftersom den skiljer sig från krig och de andra färgerna även vid simulerad färgblindhet.
   { id: 'katastrofer',    name: { sv: 'Katastrofer' },                    color: '#c256f5', count: { sv: ['katastrof', 'katastrofer'] } },
   { id: 'rymden',         name: { sv: 'Rymden' },                         color: '#cfcbff', count: { sv: ['rymdhändelse', 'rymdhändelser'] } },
+  // Barn och familjeliv (#4492, beslut 2026-12-23): barns och familjers vardag, skola, lek, barnarbete och barns rättigheter. Inte krig där barn drabbas.
+  { id: 'barn',           name: { sv: 'Barn och familjeliv' },            color: '#bc6c94', count: { sv: ['händelse om barn och familj', 'händelser om barn och familj'] } },
 ];
 // Kategorierna på andra språk (#63): svenskan står ovan, övriga språk i data/ui/<språk>.json (cat.<id> och cat.<id>.count)
 for (const c of CATEGORIES) {
@@ -54,6 +56,7 @@ export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 export const CAT_ICON = {
   natur: 'leaf', manniskan: 'footprint', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', krig: 'swords',
   kultur: 'columns', sport: 'trophy', ekonomi: 'scales', halsa: 'heart-pulse', klimat: 'mountain-city', katastrofer: 'flame', rymden: 'rocket',
+  barn: 'family',
 };
 
 // Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick

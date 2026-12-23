@@ -1298,7 +1298,7 @@ async function start() {
   await address.start();
   // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
   if (isProva('overraska') || isProva('gissa')) {
-    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa') })).oppnaLank(); }
+    try { (await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa'), baraGissa: !isProva('overraska'), iAdressen: new URLSearchParams(location.search).has('prova') })).oppnaLank(); }
     catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
   }
   // Provläget Globen svarar (#4456 paket 3): bara med ?prova=svarar i dev-bygget
@@ -1310,6 +1310,11 @@ async function start() {
   if (isProva('medaljer')) {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
+  }
+  // Provläget 3D-figurer (#4494): bara med ?prova=figurer i dev-bygget
+  if (isProva('figurer')) {
+    try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
+    catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {

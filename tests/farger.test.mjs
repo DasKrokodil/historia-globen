@@ -29,8 +29,8 @@ const PAR = CATEGORIES.flatMap((a, i) => CATEGORIES.slice(i + 1).map(b => [a, b]
 // kategorier är en prick i kategorins färg på markören, och i etiketten och brickorna, så där är färgen det enda som skiljer dem åt.
 const FORM = new Set(['krig', 'rymden']);
 
-test('de 14 kategorifärgerna: inga två utan egen form går att blanda ihop vid färgblindhet (ΔE00 minst 5)', () => {
-  assert.equal(CATEGORIES.length, 14);
+test('de 15 kategorifärgerna: inga två utan egen form går att blanda ihop vid färgblindhet (ΔE00 minst 5)', () => {
+  assert.equal(CATEGORIES.length, 15);
   const svaga = PAR.filter(([a, b]) => !FORM.has(a.id) && !FORM.has(b.id) && skillnadFargblind(a.color, b.color) < 5)
     .map(([a, b]) => `${a.id}/${b.id} ${skillnadFargblind(a.color, b.color).toFixed(1)}`);
   assert.deepEqual(svaga, [], 'par som blir för lika vid deuteranopi, protanopi eller tritanopi');
@@ -53,7 +53,7 @@ test('kategorifärgerna syns mot natthimlen (minst 4,5:1) och mot havet (minst 3
 test('de rättade färgerna är fortfarande samma färgfamilj: ingen kategori har flyttat mer än ΔE00 6 från de ursprungliga', () => {
   // Färgerna före #1318, så att en framtida ändring av tonen märks här och inte bara i en skärmbild.
   const FORE = { natur: '#8cc084', manniskan: '#c99263', civilisationer: '#e3a33f', religion: '#b892dc', vetenskap: '#5fb6dd', upptackter: '#4fc6b2',
-    krig: '#e5675a', kultur: '#ec98bd', sport: '#f28c45', ekonomi: '#a9bd5e', halsa: '#d8d46e', klimat: '#7aa4e6', katastrofer: '#c256f5', rymden: '#cfcbff' };
+    krig: '#e5675a', kultur: '#ec98bd', sport: '#f28c45', ekonomi: '#a9bd5e', halsa: '#d8d46e', klimat: '#7aa4e6', katastrofer: '#c256f5', rymden: '#cfcbff', barn: '#bc6c94' };
   for (const c of CATEGORIES) assert.ok(skillnad(FORE[c.id], c.color) <= 6, `${c.id}: ${skillnad(FORE[c.id], c.color).toFixed(1)}`);
   assert.equal(CATEGORIES.find(c => c.id === 'krig').color, FORE.krig, 'krigsfärgen står också i Hjälp (index.html) och är oförändrad');
 });
