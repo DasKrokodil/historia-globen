@@ -1156,7 +1156,7 @@ body {
 .ff-ruler .ff-row:hover .ff-row-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .ff-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .ff-row-title { font: 400 16px/1.2 var(--f-display); color: #22190c; }
-.ff-row-when { flex: none; font: 500 11.5px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
+.ff-row-when { flex: none; font: 500 12px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
 .ff-row-bar { position: relative; display: block; height: 5px; margin-top: 2px; border-radius: 3px; background: var(--ff-track); }
 .ff-span { position: absolute; top: 0; bottom: 0; min-width: 5px; border-radius: 3px; background: var(--ff-brass); box-shadow: inset 0 0 0 1px rgba(34,25,12,.25); }
 .ff-overlap { position: absolute; top: 4px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
@@ -4767,7 +4767,7 @@ span.theme-event:hover { background: none; outline: none; }
      skärmläsare: årtalet står överst och knappen visar läget. Ordningen för tangentbord och skärmläsare är densamma som förut (DOM:en). */
   .app:is(.folj-plats, .region-view) .focus-bar {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 2px 4px;
-    padding: 4px 6px 4px 12px;
+    padding: 2px 6px 2px 12px;
   }
   .app:is(.folj-plats, .region-view) .focus-bar > * { min-width: 0; }
   .app:is(.folj-plats, .region-view) .focus-bar .focus-title { grid-column: 1 / 6; grid-row: 1; flex: none; }
