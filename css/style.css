@@ -5866,3 +5866,29 @@ html.calm .resa-stamp.is-stamped, html.calm .resa-postcard, html.calm .resa-verd
 .prova-namn b { flex: none; font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
 .prova-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) .prova-namn-lager, .app:has(#flat-view:not([hidden])) .prova-namn-lager { display: none; }
+
+/* Provläget Medaljer med trådar (#4456): allt här finns bara när js/medaljer.js har startat (#app.prova-medaljer). */
+.prova-medaljer-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.prova-medaljer-lager[hidden] { display: none; }
+.prova-tradar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.prova-tradar path { fill: none; stroke: var(--brass-light); stroke-width: 2; stroke-dasharray: 1; animation: prova-trad .9s ease-out both; filter: drop-shadow(0 0 2px var(--night)); }
+.prova-tradar circle { fill: var(--brass-light); stroke: var(--night); stroke-width: 2; }
+@keyframes prova-trad { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.prova-medaljrad { position: absolute; left: 0; right: 0; top: 84px; display: flex; justify-content: center; gap: clamp(8px, 4vw, 56px); padding: 0 8px; }
+.prova-medalj { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; width: min(150px, 30vw); padding: 0; border: 0; background: none; color: var(--parchment); cursor: pointer; text-shadow: 0 0 4px var(--night), 0 0 8px var(--night); animation: prova-svav 4s ease-in-out calc(var(--i, 0) * -1.3s) infinite alternate; }
+@keyframes prova-svav { from { translate: 0 -3px; } to { translate: 0 5px; } }
+.prova-medalj-bild { width: clamp(72px, 9vw, 112px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--brass); box-shadow: 0 0 0 2px var(--night), 0 6px 18px rgba(0,0,0,.55); background: var(--night-3); display: grid; place-items: center; }
+.prova-medalj-bild img { width: 100%; height: 100%; object-fit: cover; }
+.prova-medalj-ikon img { width: 50%; height: 50%; }
+.prova-medalj b { padding: 0 6px; border-radius: 6px; background: var(--night); font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
+.prova-medalj-namn { padding: 1px 6px; border-radius: 6px; background: var(--night); text-shadow: none; font: 400 var(--fs-2)/1.2 var(--f-display); text-align: center; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.prova-medalj i { font: 500 10px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.prova-medalj.prova-bakom { opacity: .55; }
+.prova-medaljer-lager.prova-lugn .prova-medalj, .prova-medaljer-lager.prova-lugn path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .prova-medalj, .prova-tradar path { animation: none; } }
+@media (max-width: 760px) { .prova-medaljrad { top: 176px; } .prova-medalj-namn { font-size: var(--fs-1); } }
+/* Kortet blir tidsstaplarna; bilderna är medaljerna och meningen ersätts av staplarna. Stegknapparna göms (spela och tidslinjen finns kvar). */
+.prova-medaljer-pa #funfact :is(.ff-pics, .ff-text) { display: none; }
+.prova-medaljer .step, .prova-medaljer #speed-btn, .prova-medaljer .borja-har { display: none; }
+.prova-medaljer .ff-now { display: none; } /* årtalstråden förstås inte utan etikett */
+.app.prova-medaljer:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view, .has-detail) .prova-medaljer-lager, .app.prova-medaljer:has(#flat-view:not([hidden])) .prova-medaljer-lager { display: none; }

@@ -3088,6 +3088,23 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=medaljer`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-medalj').first().waitFor({ state: 'visible', timeout: T.step });
+      const s = await tp.evaluate(() => ({ medaljer: document.querySelectorAll('.prova-medalj').length, bilder: getComputedStyle(document.querySelector('#funfact .ff-pics')).display,
+        steg: getComputedStyle(document.querySelector('.step')).display, sid: document.documentElement.scrollWidth > innerWidth }));
+      if (s.medaljer < 2 || s.medaljer > 3 || s.bilder !== 'none' || s.steg !== 'none' || s.sid) throw new Error(JSON.stringify(s));
+      await tp.waitForTimeout(1600);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer.png`) });
+      await tp.locator('.prova-medalj').first().click({ force: true }); // medaljen svävar
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));
