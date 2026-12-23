@@ -916,7 +916,6 @@ export class FlatMap {
   }
 }
 
-// Färgerna hämtas ur CSS-variablerna i :root (en gång per namn)
 /**
  * Rutorna för knapparna överst som syns. I telefonbredd står de på två rader (#4261): första raden bredvid årtalet, andra raden
  * (Meny, på några språk också Turer) längst till höger.
@@ -933,6 +932,7 @@ function firstButtonRowBottom() {
   return Math.max(0, ...rects.filter(r => r.top < top + r.height / 2).map(r => r.bottom));
 }
 
+// Färgerna hämtas ur CSS-variablerna i :root (en gång per namn)
 const cssCache = new Map();
 function cssVar(name) {
   if (!cssCache.has(name)) cssCache.set(name, getComputedStyle(document.documentElement).getPropertyValue(name).trim());

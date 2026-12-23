@@ -54,12 +54,12 @@ const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
  * och smal layout. Smal layout hade en kolumn (66 × 188 px) som nådde under Följ-raden efter #3564 (beslut 2026-12-13).
  */
 const ZOOM_LOW = { narrow: { w: 92, h: 140 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+/** Smalaste bredd (px) där globens ruta får plats bredvid en knapp på andra raden (#4261): smalare än så ställs den under i stället. */
+const CHIP_MIN = 240;
 /**
  * Hjälpraderna i rutan (hur man trycker, vad den streckade ringen är) i stående mobil (#3345): öppna första gången platsens karta visas, sedan bakom
  * ?-knappen. Att de har setts sparas i localStorage (som tipset i legend.js); utan lagring visas de varje gång.
  */
-/** Smalaste bredd (px) där globens ruta får plats bredvid en knapp på andra raden (#4261): smalare än så ställs den under i stället. */
-const CHIP_MIN = 240;
 const HINT_KEY = 'hg-region-hint';
 const hintSeen = () => { try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; } };
 
