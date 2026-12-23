@@ -3007,8 +3007,14 @@ async function run(browser, vp) {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const knapp = tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first();
+      // ?prova=av stänger också de godkända proven, som annars är på i dev-bygget
+      await ladda(`${BASE}?prova=av`);
+      if (await tp.locator('[id^="prova-slumpa"]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /overraska/.test(e.name)))) throw new Error('provläget syns eller hämtas med ?prova=av');
+      // Utan parameter i dev-bygget: knappen och medaljerna finns, ingen rad om provläge
       await ladda(BASE);
-      if (await tp.locator('[id^="prova-"]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /overraska/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await knapp.waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#prova-medaljer').waitFor({ state: 'attached', timeout: T.step }); // medaljerna startar efter knappen
+      if (await tp.locator('#prova-note').count()) throw new Error('godkända prov är inte på, eller märkta, utan parametern');
       await ladda(`${BASE}?prova=overraska`);
       await knapp.waitFor({ timeout: T.load });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-overraska-start.png`) });
@@ -3092,6 +3098,24 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1521&l=routes`);
+      if (await tp.locator('#prova-folj').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /figurer/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=figurer#y=1521&l=routes`);
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.figurer) >= 1, null, { timeout: T.load });
+      const fore = await tp.locator('#globe-canvas').getAttribute('data-camera');
+      await tp.locator('#prova-folj').click();
+      if (await tp.locator('#prova-folj').getAttribute('aria-pressed') !== 'true') throw new Error('Följ skeppet slogs inte på');
+      await tp.waitForTimeout(1000);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-figurer.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3121,6 +3145,27 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-medaljer-kort.png`) });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
+  });
+  // #4337 (granskningen 2026-12-21, S-09): Hoppa till års ruta är täckande, så att text bakom den inte lyser igenom. Att rutan stänger panel och
+  // kort på smal skärm prövas av kontrollerna för rutor som är öppna samtidigt (#4354).
+  await check('Hoppa till år: rutan har en täckande bakgrund (#4337)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1100`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.click('#year-jump', { timeout: T.step });
+      await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+      // alpha ur den beräknade färgen, i vilket färgformat den än ges
+      const { bg, alpha } = await tp.evaluate(() => {
+        const bg = getComputedStyle(document.getElementById('jump-pop')).backgroundColor;
+        const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+        const g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = bg; g.fillRect(0, 0, 1, 1);
+        return { bg, alpha: g.getImageData(0, 0, 1, 1).data[3] };
+      });
+      if (alpha !== 255) throw new Error(`bakgrunden är inte täckande (${bg}, alpha ${alpha}/255)`);
+      if (errs.length) throw new Error(`sidfel ${errs[0]}`);
+      return 'bakgrunden täckande';
+    } finally { await stangSida(tctx); }
   });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
@@ -7971,8 +8016,8 @@ async function run(browser, vp) {
         const deepText = norm(await deepAges.textContent());
         if (/^detail\./.test(deepText) || /\{|undefined/.test(deepText) || deepText.length < 40) throw new Error(`${lang}: raden om åldrar är trasig: ${deepText}`);
         if (await lp.locator('#detail details.detail-about button[data-deep-ages-more]').count() !== 1) throw new Error(`${lang}: knappen till För lärare saknas i raden om åldrar`);
-        // Platsen på rad 2 är klippt till två rader; hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
-        if (await lp.locator('#detail .meta-place').evaluate(el => getComputedStyle(el).webkitLineClamp) !== '2') throw new Error(`${lang}: platsen är inte klippt till två rader`);
+        // Platsen på rad 2 klipps aldrig med "…" (#4423); hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
+        if (await lp.locator('#detail .meta-place').evaluate(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) throw new Error(`${lang}: platsraden klipps`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);
         const sum = norm(await about.locator(':scope > summary').textContent());
         if (!/\b2\b/.test(sum) || sum.split('·').length < 3) throw new Error(`${lang}: raden saknar antal källor och status: ${sum}`);
@@ -10741,6 +10786,32 @@ async function run(browser, vp) {
       await tp.mouse.move(now.x - 20, now.y - 20);
       await tp.mouse.move(now.x, now.y, { steps: 4 });
       await tp.waitForFunction(() => { const t = document.getElementById('empire-area-tip'); return t && !t.hidden && /Kaffa/.test(t.textContent) && /1390/.test(t.textContent); }, null, { timeout: T.step });
+
+      // 4. #4129: inzoomad ligger landskortet Nigeria under Benins romb. Trycket på romben öppnar ändå staten, och tipset visas; 30 px bredvid öppnas landet
+      const zoomBenin = async zoom => {
+        await fresh();
+        await tp.waitForFunction(() => window.__stateTest.flatMap.placeAt, null, { timeout: T.step });
+        await tp.evaluate(z => { const T = window.__stateTest, g = T.areas.activeStates.find(x => x.id === 'kungariket-benin'), [lon, lat] = g.capitalPoint.point.coordinates; T.flatMap.setView(lat, lon, z); }, zoom);
+        await tp.waitForFunction(() => window.__stateTest.flatMap.placeAt({ lat: 6.3, lon: 5.6 }), null, { timeout: T.load }); // landskorten och deras gränser har laddats
+        return where('kungariket-benin');
+      };
+      for (const zoom of [1.25, 2]) {
+        let at = await zoomBenin(zoom);
+        await tp.touchscreen.tap(at.x, at.y);
+        await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        if (!(await detailTitle()).includes('Benin')) throw new Error(`zoom ${zoom}: trycket på Benins romb öppnade "${await detailTitle()}"`);
+        await closeDetail();
+        at = await zoomBenin(zoom);
+        await tp.mouse.move(at.x - 20, at.y - 20);
+        await tp.mouse.move(at.x, at.y, { steps: 4 });
+        await tp.waitForFunction(() => { const t = document.getElementById('empire-area-tip'); return t && !t.hidden && /Benin/.test(t.textContent); }, null, { timeout: T.step });
+        at = await zoomBenin(zoom);
+        await tp.touchscreen.tap(at.x + 30, at.y - 30);
+        await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        const beside = await detailTitle(); // Nigeria är smalare än 30 px här, så det blir grannlandets kort
+        if (/Benin|Dahomey/.test(beside)) throw new Error(`zoom ${zoom}: ett tryck bredvid romben öppnade "${beside}" i stället för ett landskort`);
+        await closeDetail();
+      }
 
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll i 400 px');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
@@ -25431,7 +25502,7 @@ async function run(browser, vp) {
           const horisontell = await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
           if (horisontell) throw new Error(`${label}: sidan scrollar i sidled`);
         } else {
-          const hojda = m.ut.filter(k => /^(#btn-panel|#btn-events|#more-toggle|\.controls \.step|#btn-play)$/.test(k.s) && k.h >= 44);
+          const hojda = m.ut.filter(k => /^(\.controls \.step|#btn-play)$/.test(k.s) && k.h >= 44); // toppraden är 44 px också med mus sedan #4262 (beslut 2026-12-21)
           if (hojda.length) throw new Error(`${label}: med mus ska knapparna vara oförändrade men ${hojda.map(k => `${k.s} är ${Math.round(k.h)} px`).join(', ')}`);
         }
         if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);

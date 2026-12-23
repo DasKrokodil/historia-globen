@@ -75,6 +75,11 @@
     "Weltraumereignis",
     "Weltraumereignisse"
   ],
+  "cat.barn": "Kinder und Familienleben",
+  "cat.barn.count": [
+    "Ereignis über Kinder und Familie",
+    "Ereignisse über Kinder und Familie"
+  ],
   "review.draft": "Entwurf",
   "review.source-checked": "Quellengeprüft",
   "review.two-sources": "Zwei Quellen stimmen überein",
@@ -1932,6 +1937,8 @@
   "place.jumpTo": "Zu {time} springen",
   "prova.label": "Testmodus: {name}",
   "prova.off": "Ausschalten",
+  "prova.figurer.note": "Die Schiffe sind Illustrationen",
+  "prova.figurer.follow": "Dem Schiff folgen",
   "prova.overraska.button": "Überrasch mich",
   "prova.overraska.more": "Mehr anzeigen",
   "prova.overraska.share": "Teilen",
