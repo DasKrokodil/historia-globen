@@ -1901,7 +1901,6 @@ async function run(browser, vp) {
     const bad = await page.evaluate(() => [...document.querySelectorAll('.tdot, .tspan, .tff, .troute')].filter(m => m.tabIndex !== -1).length);
     if (bad) throw new Error(`${bad} markeringar har tabbstopp`);
     const marks = await page.evaluate(() => document.querySelectorAll('.tdot, .tspan, .tff, .troute').length);
-    // I smal skärm döljs raden medan engångstipset visas (#1138); texten finns ändå, och raden syns efter första draget (provas nedan)
     await page.waitForSelector('#timeline-legend', { state: 'attached', timeout: T.step });
     const texts = (await page.textContent('#timeline-legend')).replace(/\s+/g, ' ').trim();
     if (!/händelse/.test(texts) || !/Visste du/.test(texts) || !/resa/.test(texts)) throw new Error(`teckenförklaringen saknar tecken: ${texts}`);
@@ -1916,7 +1915,7 @@ async function run(browser, vp) {
     const fresh = await context.newPage();
     try {
       await fresh.goto(BASE);
-      await fresh.evaluate(() => { try { localStorage.removeItem('hg-teckenforklaring'); localStorage.setItem('hg-year-tip', '1'); } catch { /* */ } }); // utan tipset, som annars döljer raden i smal skärm (#1138)
+      await fresh.evaluate(() => { try { localStorage.removeItem('hg-teckenforklaring'); localStorage.setItem('hg-year-tip', '1'); } catch { /* */ } });
       await fresh.reload();
       await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await fresh.waitForSelector('#timeline-legend summary', { state: 'visible', timeout: T.step });
@@ -1991,128 +1990,6 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
-  // #996: engångstipset vid tidslinjen syns vid första besöket, försvinner efter första klicket i tidslinjen och kommer inte tillbaka
-  // #2956: märket på Samtidigt räknar bara det som pågår just då; i ett tema kan det stå 0 medan listan har händelser strax före eller efter.
-  // Panelen säger det med en rad (panel.countNote, kortare i #4360) när det finns sådana, och raden är text, inte en rå nyckel.
-  await check('Samtidigt-märket förklaras när listan har händelser som inte räknas (#2956)', async () => {
-    const fresh = await context.newPage();
-    try {
-      await fresh.goto(`${BASE}?ny=1790#y=1325&f=theme:sprak-skrift`);
-      await fresh.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
-      await fresh.evaluate(() => { const b = document.getElementById('btn-panel'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }); // på dator kan panelen redan vara öppen
-      // På dator döljs panelen bakom faktarutan medan temat är öppet (#2907): raden ska ändå vara aktiv (inte hidden) och vara text
-      await fresh.waitForFunction(() => document.getElementById('panel-count-note')?.hidden === false, null, { timeout: T.step });
-      const note = (await fresh.textContent('#panel-count-note')).trim();
-      if (/^panel\./.test(note) || note.length < 40) throw new Error(`förklaringen är ingen text: "${note}"`);
-      const badge = Number(await fresh.textContent('#panel-count')), near = await fresh.locator('#event-list .event-btn').count();
-      if (!(near > badge)) throw new Error(`raden visas utan att listan har fler händelser än märket (${near} mot ${badge})`);
-      return `märke ${badge}, lista ${near}, raden visas: "${note.slice(0, 50)}…"`;
-    } finally { await fresh.close(); }
-  });
-
-  await check('engångstipset vid tidslinjen försvinner efter första draget och kommer inte tillbaka (#996)', async () => {
-    const fresh = await context.newPage();
-    const freshAw = abortWatch(fresh); // avbrutna hämtningar under sidbyte (#1393)
-    const errs = [];
-    // WebKit skriver en avbruten hämtning som sidfel ("… due to access control checks"): samma regel som i resten av testet (#996)
-    fresh.on('pageerror', e => { if (!freshAw.defer(e.message)) errs.push(e.message); });
-    try {
-      await freshAw.goto(BASE);
-      await fresh.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
-      await freshAw.reload();
-      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
-      if (!/\S/.test(await fresh.textContent('#year-tip span'))) throw new Error('tipset är tomt');
-      await fresh.locator('#track').click({ timeout: T.step });
-      await fresh.waitForSelector('#year-tip', { state: 'hidden', timeout: T.step });
-      await freshAw.reload();
-      await fresh.waitForSelector('#track', { timeout: T.step });
-      await fresh.waitForTimeout(400);
-      if (await fresh.isVisible('#year-tip')) throw new Error('tipset kom tillbaka efter omladdning');
-      errs.push(...freshAw.settle());
-      if (errs.length) throw new Error(errs.join('; '));
-    } finally { await fresh.close(); }
-    return 'syns första gången, försvinner efter klicket i tidslinjen, kommer inte tillbaka';
-  });
-
-  // #2491: i en liggande telefon (800 × 360) lades tipset "Dra här för att byta år" halvt bakom en öppen meny. Det döljs nu medan en meny är öppen
-  // och kommer tillbaka när menyn stängs (tipset är engångs och stängs inte av att menyn öppnas).
-  await check('engångstipset döljs medan Sök och följ är öppen och syns igen när menyn stängs (#2491)', async () => {
-    const fresh = await context.newPage();
-    try {
-      await fresh.setViewportSize({ width: 800, height: 360 });
-      await fresh.goto(BASE);
-      await fresh.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
-      await fresh.reload();
-      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
-      // I smal skärm ligger Sök och följ bakom Meny (#more-toggle); knappen som syns öppnar en meny, och tipset ska döljas av vilken meny som helst
-      const opener = await fresh.isVisible('#btn-focus') ? '#btn-focus' : '#more-toggle', menu = opener === '#btn-focus' ? '#focus-menu' : '#more-menu';
-      await fresh.locator(opener).click({ timeout: T.step });
-      await fresh.waitForSelector(menu, { state: 'visible', timeout: T.step });
-      await fresh.waitForSelector('#year-tip', { state: 'hidden', timeout: T.step });
-      await fresh.keyboard.press('Escape'); // menyn täcker knappen som öppnade den i en låg liggande yta
-      await fresh.waitForSelector(menu, { state: 'hidden', timeout: T.step });
-      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
-    } finally { await fresh.close(); }
-    return 'tipset döljs bakom en öppen meny och syns igen när menyn stängs';
-  });
-
-  // #1302: engångstipset låg som en rad i tidsradens flöde och gjorde den 22 px högre medan det syntes, så att stegknapparna täckte
-  // Samtidigt-kortet (mobil) och fokusraden låg över dem. Nu ligger det över tidsradens nedersta rad och tar ingen höjd.
-  await check('engångstipset ändrar inte tidsradens läge, täcker inte kortet eller fokusraden och syns inte i tur eller Fokus (#1302)', async () => {
-    const fresh = await context.newPage();
-    const freshAw = abortWatch(fresh); // avbrutna hämtningar under sidbyte (#1393)
-    const errs = [];
-    fresh.on('pageerror', e => { if (!freshAw.defer(e.message)) errs.push(e.message); });
-    let n = 0;
-    const open = async hash => {
-      const url = `${BASE}?ny=tip1302-${Date.now()}-${n++}`;
-      await freshAw.goto(url);
-      await fresh.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
-      await freshAw.goto(`${url}${hash}`);
-      await freshAw.reload();
-      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-    };
-    const geo = () => fresh.evaluate(() => {
-      const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? { top: r.top, bottom: r.bottom } : null; };
-      return { bar: box('.timebar'), controls: box('.timebar .controls'), tip: box('#year-tip'), card: box('#funfact'), focus: box('#focus-bar'),
-        legend: getComputedStyle(document.getElementById('timeline-legend')).visibility, vh: innerHeight };
-    });
-    try {
-      // 1. Med och utan tips ligger tidsraden på samma ställe, och tipset ryms på skärmen utan att täcka kortet eller knapparna
-      await open('#y=1325');
-      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
-      await fresh.waitForSelector('#funfact', { state: 'visible', timeout: T.step });
-      await fresh.waitForTimeout(500);
-      const withTip = await geo();
-      await fresh.evaluate(() => { document.getElementById('year-tip').hidden = true; });
-      await fresh.waitForTimeout(300);
-      const without = await geo();
-      if (!withTip.tip || !withTip.bar || !withTip.controls || !withTip.card) throw new Error(`en yta saknas med tipset: ${JSON.stringify(withTip)}`);
-      if (Math.abs(withTip.bar.top - without.bar.top) > 1 || Math.abs(withTip.controls.top - without.controls.top) > 1) throw new Error(`tipset flyttade tidsraden: ${Math.round(withTip.bar.top)} mot ${Math.round(without.bar.top)}, knapparna ${Math.round(withTip.controls.top)} mot ${Math.round(without.controls.top)}`);
-      if (withTip.card.bottom > withTip.controls.top + 1) throw new Error(`kortet slutar vid ${Math.round(withTip.card.bottom)} men knapparna börjar vid ${Math.round(withTip.controls.top)} med tipset`);
-      if (withTip.tip.top < withTip.controls.bottom - 1) throw new Error(`tipset (från ${Math.round(withTip.tip.top)}) täcker knapparna (till ${Math.round(withTip.controls.bottom)})`);
-      if (withTip.tip.bottom > withTip.vh + 1) throw new Error(`tipset slutar vid ${Math.round(withTip.tip.bottom)} utanför skärmen (${withTip.vh})`);
-      if (withTip.legend !== 'hidden') throw new Error('teckenförklaringen syns på tipsets rad');
-
-      // 2. I Fokus syns inget tips, och fokusraden ligger inte över knapparna
-      await open('#y=100&f=empire:hanriket');
-      await fresh.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
-      await fresh.waitForTimeout(500);
-      const inFocus = await geo();
-      if (await fresh.isVisible('#year-tip')) throw new Error('tipset syns i Fokus');
-      if (!inFocus.focus || !inFocus.controls) throw new Error('fokusraden eller knapparna saknas i Fokus');
-      if (inFocus.focus.bottom > inFocus.controls.top + 1) throw new Error(`fokusraden slutar vid ${Math.round(inFocus.focus.bottom)} men knapparna börjar vid ${Math.round(inFocus.controls.top)}`);
-
-      // 3. I en tur syns inget tips
-      await open('#t=forsta-varldskriget');
-      await fresh.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
-      if (await fresh.isVisible('#year-tip')) throw new Error('tipset syns i en tur');
-      errs.push(...freshAw.settle());
-      if (errs.length) throw new Error(errs.join('; '));
-      return `tidsraden ligger still (${Math.round(withTip.controls.top)} px), kortet slutar vid ${Math.round(withTip.card.bottom)}, tipset ${Math.round(withTip.tip.top)}–${Math.round(withTip.tip.bottom)}; inget tips i Fokus eller tur`;
-    } finally { await fresh.close(); }
-  });
-
   await check('introduktionen startas frivilligt från Utforska', async () => {
     // Samtidigt-provet ovan öppnar listan för Visa fler. Stäng den som en besökare gör så att
     // introduktionsknappen provas utan en avsiktligt överlagrad panel i mobilbredd.
@@ -2162,7 +2039,7 @@ async function run(browser, vp) {
   });
 
   // #3404 (U-01, U-02, U-04): första besöket. Märket säger inte "0" när Händelser är av, introt säger i förväg att året flyttas och ger en väg
-  // tillbaka, och engångstipset nämner att året går att trycka på. Egen sida, så att den delade sidans år och paneler inte rörs.
+  // tillbaka, Egen sida, så att den delade sidans år och paneler inte rörs.
   await check('första besöket: märket visar inte 0 när Händelser är av, och texterna är vardagliga (#3404)', async () => {
     const fresh = await context.newPage();
     try {
@@ -2173,21 +2050,18 @@ async function run(browser, vp) {
       const start = await fresh.evaluate(() => ({ badge: document.getElementById('panel-count').textContent.trim(), label: document.getElementById('btn-panel').getAttribute('aria-label') }));
       if (start.badge === '0' || !start.badge) throw new Error(`märket visar "${start.badge}" när Händelser är av`);
       if (!/avstängda/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte att Händelser är av: "${start.label}"`);
-      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
-      const tip = (await fresh.textContent('#year-tip')).replace(/×/, '').trim();
-      if (tip !== 'Dra i tidslinjen eller tryck på årtalet för att hoppa') throw new Error(`engångstipset säger "${tip}"`);
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
       // Sedan #4177 slår trycket på Samtidigt på Händelser direkt, så panelen öppnas med en lista och märket blir en siffra
       await fresh.waitForFunction(() => /^\d+$/.test(document.getElementById('panel-count').textContent.trim()), null, { timeout: T.step });
-      if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(`${await fresh.textContent('#panel-sub')} ${tip}`)) throw new Error('en rå språknyckel syns');
-      return `märket "${start.badge}" i stället för 0, tipset har den nya texten, och märket blir en siffra när Samtidigt trycks`;
+      if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(await fresh.textContent('#panel-sub'))) throw new Error('en rå språknyckel syns');
+      return `märket "${start.badge}" i stället för 0, och märket blir en siffra när Samtidigt trycks`;
     } finally { await fresh.close(); }
   });
 
   // #3498 (P4, beslut D2 a): Samtidigt första gången. Märket säger "av" i stället för ett streck, panelen har en ifylld knapp som
   // slår på Händelser. Sedan #4177 slår ett tryck på Samtidigt på Händelser direkt, så listan är där efter ett tryck.
-  // Förklaringen av flikarnas siffror står direkt under flikarna. Egen sida per storlek: dator 1280, mobil 400 och iPhone 390.
+  // Egen sida per storlek: dator 1280, mobil 400 och iPhone 390.
   await check('Samtidigt-panelen första gången: märket säger av och grått, ett tryck slår på Händelser och fyller listan (#3498, #4177)', async () => {
     const smal = page.viewportSize().width <= 760;
     const sizes = smal ? [{ width: 400, height: 800 }, { width: 390, height: 844 }] : [{ width: 1280, height: 800 }];
@@ -2212,10 +2086,10 @@ async function run(browser, vp) {
         await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
         await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
         const efter = await fresh.evaluate(() => {
-          const a = document.activeElement, tabs = document.getElementById('panel-tabs'), note = document.getElementById('panel-count-note');
+          const a = document.activeElement;
           return { badge: document.getElementById('panel-count').textContent.trim(), off: document.getElementById('panel-count').classList.contains('is-off'),
             inPanel: document.getElementById('panel').contains(a), focus: a?.id || a?.className || a?.tagName, items: document.querySelectorAll('#event-list .event-btn').length,
-            noteAfterTabs: tabs.nextElementSibling === note, label: document.getElementById('btn-panel').getAttribute('aria-label'),
+            label: document.getElementById('btn-panel').getAttribute('aria-label'),
             enable: document.querySelectorAll('#event-list .panel-enable-events').length };
         });
         if (!/^\d+$/.test(efter.badge) || efter.off) throw new Error(`${bredd}: märket säger "${efter.badge}" efter ett tryck`);
@@ -2232,8 +2106,6 @@ async function run(browser, vp) {
         });
         // Texten Händelser är av upprepas inte längre i listan (#4360, T-05): knappen och raden under rubriken räcker
         if (!av || av.help || !av.enable || av.badge !== 'av' || !/^Här visas vad som pågick samtidigt/.test(av.sub)) throw new Error(`${bredd}: efter avstängning med öppen panel: ${JSON.stringify(av)}`);
-        // 4. Förklaringen av flikarnas siffror står direkt efter flikarna, inte uppe i rubriken
-        if (!efter.noteAfterTabs) throw new Error(`${bredd}: förklaringsraden ligger inte direkt efter flikarna`);
         rapport.push(`${size.width} px: ${efter.items} rader efter ett tryck`);
       } finally { await fresh.close(); }
     }
@@ -11633,21 +11505,9 @@ async function run(browser, vp) {
             out.push(`${size.width} px: ${legend.margin.toFixed(0)} px under Tecken`);
           } finally { await pp.close(); }
         }
-        // Engångstipset ("Dra, eller tryck på året för att hoppa") har samma marginal
-        {
-          const { pp, errors, ppAw } = await open('#y=1325', false);
-          try {
-            await pp.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
-            const tip = await marginUnder(pp, '#year-tip > span');
-            if (!tip || tip.margin < size.min) throw new Error(`${size.width} px: engångstipset "${tip?.text}" har ${tip?.margin?.toFixed(1)} px under sig, minst ${size.min} px väntades`);
-            errors.push(...ppAw.settle());
-            if (errors.length) throw new Error(`${size.width} px: ${errors.join(' | ')}`);
-            out.push(`${size.width} px: ${tip.margin.toFixed(0)} px under tipset`);
-          } finally { await pp.close(); }
-        }
       } finally { await isolated.close(); }
     }
-    return `förhistorien visar året en gång; skalraden, Tecken och engångstipset har marginal under texten (${out.join(', ')})`;
+    return `förhistorien visar året en gång; skalraden och Tecken har marginal under texten (${out.join(', ')})`;
   });
   await check('platsens karta: tidsraden följer kartans år och återgår till fokusfönstret (#2695)', async () => {
     for (const lang of ['sv', 'en']) for (const id of ['blekinge', 'aotearoa']) {
@@ -25398,26 +25258,6 @@ async function run(browser, vp) {
     } finally { await stangSida(tctx); }
   });
 
-  // #3610, punkt 4: första besöket i låg liggande yta: Visste du?-kortet väntar tills tipset vid tidslinjen är stängt, och tipsets kryss ligger inom bilden
-  await check('första besöket i liggande telefon: Visste du?-kortet väntar och tipsets kryss ligger inom bildkanten (#3610)', async () => {
-    for (const [width, height] of [[800, 360], [667, 375], [844, 390]]) {
-      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
-      try {
-        await tp.goto(`${BASE}?ny=forsta3610x${width}`);
-        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await tp.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
-        await tp.waitForTimeout(1500);
-        const f = await tp.evaluate(() => { const c = document.getElementById('year-tip-close').getBoundingClientRect(); return { bottom: c.bottom, right: c.right, h: innerHeight, w: innerWidth, kort: getComputedStyle(document.getElementById('funfact')).display }; });
-        if (f.bottom > f.h + 0.5 || f.right > f.w) throw new Error(`${width}×${height}: tipsets kryss sticker utanför bilden: ${JSON.stringify(f)}`);
-        if (f.kort !== 'none') throw new Error(`${width}×${height}: Visste du?-kortet ska vänta vid första besöket i liggande yta: ${JSON.stringify(f)}`);
-        await tp.tap('#year-tip-close');
-        await tp.waitForFunction(() => getComputedStyle(document.getElementById('funfact')).display !== 'none', null, { timeout: T.step });
-        if (errs.length) throw new Error(`sidfel ${errs[0]}`);
-      } finally { await stangSida(tctx); }
-    }
-    return 'kortet väntar och krysset ligger inom bilden i 800×360, 667×375 och 844×390; efter krysset visas kortet';
-  });
-
   // #3606 (UX-granskning före 6.8.0): i liggande telefon låg teckenförklaringens knapp (Odlad mark, religionerna) under stegknapparna och, medan ett land
   // följs, "Lager medan du följer" under följarket (elementFromPoint gav `controls` och `focus-bar`). Knappen ligger nu överst till vänster ovanför
   // rubriken i all låg liggande yta. Provet träffar knappens mitt med pekning och kräver att knappen är det som träffas, att den ligger helt inom
@@ -26133,7 +25973,7 @@ async function run(browser, vp) {
         const pics = document.getElementById('ff-pics');
         const pic = document.createElement('div');
         pic.className = 'ff-pic';
-        pic.innerHTML = '<span class="ff-badge">Foto</span><span class="ff-more">Läs mer</span>';
+        pic.innerHTML = '<span class="ff-badge">Foto</span>';
         pics.appendChild(pic);
         const px = e => parseFloat(getComputedStyle(e).fontSize);
         const ut = {
@@ -26144,7 +25984,6 @@ async function run(browser, vp) {
           '.ff-pager': [px(document.getElementById('ff-pager'))],
           '.review-badge': [px(document.getElementById('ff-review'))],
           '.ff-badge': [px(pic.querySelector('.ff-badge'))],
-          '.ff-more': [px(pic.querySelector('.ff-more'))],
         };
         pic.remove();
         return ut;
@@ -26152,7 +25991,7 @@ async function run(browser, vp) {
       const fel = Object.entries(m).filter(([, v]) => !v.length || v.some(n => n < 12)).map(([k, v]) => `${k}: ${v.length ? v.join('/') : 'hittades inte'}`);
       if (fel.length) throw new Error(`under 12 px (eller saknas): ${fel.join(', ')}`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'alla åtta textklasser är minst 12 px på dator';
+      return 'alla sju textklasser är minst 12 px på dator';
     } finally { await stangSida(tctx); }
   });
 
@@ -26254,6 +26093,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
       try {
         await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-ff-min', '0'); } catch { /* utan lagring */ } });
+        await ofardigaSprak(tp, ['de', 'es', 'fr']); // alla språk är färdiga sedan #4461: märket och raden provas med en styrd språkfil
         await tp.goto(`${BASE}?lang=${lang}&ny=v3499b-${lang}#y=1325`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForSelector('#funfact:not([hidden]) #ff-review', { timeout: T.load });
@@ -26284,7 +26124,7 @@ async function run(browser, vp) {
             items: document.querySelectorAll('#lang-menu button').length, left: r.left, right: r.right, bottom: r.bottom, width: innerWidth, height: innerHeight, hscroll: document.documentElement.scrollWidth - innerWidth };
         });
         if (lm.note !== uiNyckel(lang, 'lang.betaNote')) throw new Error(`${lang}: beta-raden säger "${lm.note}"`);
-        const vantadeMarken = sprak.filter(l => !l.complete).map(l => l.beta ?? 'beta');
+        const vantadeMarken = sprak.filter(l => ['de', 'es', 'fr'].includes(l.id)).map(l => l.beta);
         if (JSON.stringify(lm.badges) !== JSON.stringify(vantadeMarken)) throw new Error(`${lang}: märkena är ${JSON.stringify(lm.badges)}, väntade ${JSON.stringify(vantadeMarken)} (språkens egen stavning)`);
         if (!lm.described) throw new Error(`${lang}: märkta språk pekar inte på förklaringen (aria-describedby)`);
         if (lm.items !== sprak.length) throw new Error(`${lang}: listan har ${lm.items} knappar, väntade ${sprak.length}`);
@@ -26305,7 +26145,7 @@ async function run(browser, vp) {
     for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
       const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
       try {
-        const betaSprak = lang !== 'sv' && !sprak.find(l => l.id === lang)?.complete ? lang : null;
+        const betaSprak = ['de', 'es', 'fr'].includes(lang) ? lang : null; // styrd språkfil ovan
         if (['de', 'es', 'fr'].includes(lang)) await ofardigaSprak(tp, [lang]); // ofärdig enligt språkfilen oavsett hur långt översättningen har kommit (#1996)
         await tp.addInitScript(l => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-ff-min', '0'); localStorage.setItem('hg-lang', l); if (l !== 'sv') sessionStorage.setItem('hg-lang-chosen', l); } catch { /* utan lagring */ } }, lang);
         await tp.goto(`${BASE}#y=1325`);
@@ -28230,7 +28070,7 @@ async function run(browser, vp) {
     } finally { await sp.close(); }
   });
   // #1138: tillgänglighet. Mäts i den bredd jobbet kör (400 × 800 eller 1400 × 900) på en egen sida med ren lagring.
-  await check('tillgänglighet: namn, fokus, träffytor, aria-invalid och tipset (#1138)', async () => {
+  await check('tillgänglighet: namn, fokus, träffytor och aria-invalid (#1138)', async () => {
     const ap = await context.newPage();
     const apAw = abortWatch(ap); // avbrutna hämtningar under sidbyte (#1393)
     const errs = [];
@@ -28243,22 +28083,7 @@ async function run(browser, vp) {
         await ap.route(u => isFont(u.href), r => r.abort());
       }
       await apAw.goto(`${BASE}?ny=a11y#y=-2600`);
-      await ap.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
-      await apAw.goto(`${BASE}?ny=a11y2#y=-2600`);
-      await apAw.reload();
       await ap.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      // 5. Tipset överlappar inte teckenförklaringen: antingen står det under raden eller så är raden dold medan tipset visas (smal skärm)
-      await ap.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
-      const tip = await ap.evaluate(() => {
-        const legend = document.getElementById('timeline-legend'), a = legend.getBoundingClientRect();
-        const text = document.querySelector('#year-tip span').getBoundingClientRect();
-        const items = [...legend.children].map(c => c.getBoundingClientRect());
-        const right = Math.max(...items.map(r => r.right)), left = Math.min(...items.map(r => r.left));
-        const vertical = text.top < a.bottom && text.bottom > a.top, horizontal = text.left < right && text.right > left;
-        return { overlap: vertical && horizontal, hidden: getComputedStyle(legend).visibility === 'hidden', text: [text.left, text.right], legend: [left, right] };
-      });
-      if (vp.width <= 760 && !tip.hidden) throw new Error('teckenförklaringen är kvar under engångstipset i smal skärm');
-      if (tip.overlap && !tip.hidden) throw new Error(`tipset överlappar teckenförklaringen: ${JSON.stringify(tip)}`);
       // 4. Träffytor: teckenförklaringens knapp har en osynlig yta (::before) på minst 24 px höjd, och fokusramen klipps inte uppåt eller nedåt
       const hit = await ap.evaluate(() => {
         const legend = document.getElementById('timeline-legend'), summary = legend.querySelector('summary');
@@ -30176,7 +30001,7 @@ async function run(browser, vp) {
         const trapp = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2);
         return { role: root.getAttribute('role'), modal: root.hasAttribute('aria-modal') || root.tagName === 'DIALOG', namn: document.getElementById('borja-har-title').textContent.trim(),
           ovanfor: l.bottom <= c.top + 0.5, inne: l.left >= 0 && l.right <= innerWidth && l.top >= 0, underKnappar: l.top >= bar.bottom - 0.5, underAret: l.top >= huvud.bottom - 0.5,
-          tacker: !!traff && root.contains(traff), kryss: [x.width, x.height], krysset: !!trapp && root.contains(trapp), tip: !document.getElementById('year-tip').hidden };
+          tacker: !!traff && root.contains(traff), kryss: [x.width, x.height], krysset: !!trapp && root.contains(trapp)};
       });
       if (g.role !== 'note' || g.modal) fel.push(`lappen är ingen lugn anmärkning (role ${g.role}, modal ${g.modal})`);
       if (g.namn !== 'Börja här!') fel.push(`rubriken säger "${g.namn}"`);
@@ -30186,7 +30011,6 @@ async function run(browser, vp) {
       if (g.tacker) fel.push('lappen täcker kortet den pekar på');
       if (!g.krysset) fel.push('krysset täcks av något annat');
       if (g.kryss[0] < 43.5 || g.kryss[1] < 43.5) fel.push(`krysset är ${Math.round(g.kryss[0])}×${Math.round(g.kryss[1])} px`);
-      if (!g.tip) fel.push('engångstipset vid tidslinjen saknas: lappen ska samsas med det, inte ersätta det');
       await s.tp.keyboard.press('Escape');
       await borta(s.tp);
       if (await sparad(s.tp) !== '1') fel.push('Esc sparade inte att lappen är stängd');

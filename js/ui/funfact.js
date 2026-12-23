@@ -402,7 +402,7 @@ export class FunFacts {
       return `<button type="button" class="ff-pic frame-${st.frame}${reserve ? ' ff-reserve' : ''}" data-id="${esc(e.id)}" aria-label="${esc(`${reserve ? `${category}, ${year}, ${t(e.title)}` : ui('ff.pictureCard')}: ${ui('ff.readMoreAbout', { title: t(e.title) })}`)}"${reserve ? ` style="--ff-reserve-color:${esc(CAT[e.category]?.color || 'var(--brass)')}"` : ''}>
         ${img ? `<img src="${esc(img.file)}" alt="" width="800" height="600">` : `<span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span><span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>`}
         ${label ? `<span class="ff-badge">${esc(label)}</span>` : ''}
-        <span class="ff-cap">${shown.length > 1 || reserve ? `<span class="ff-name">${esc(t(e.title))}</span>` : ''}<span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+        <span class="ff-cap${shown.length > 1 || reserve ? '' : ' ff-cap-reserve'}"><span class="ff-name">${esc(t(e.title))}</span></span>
       </button>`;
     }).join('');
     for (const b of this.pics.querySelectorAll('.ff-pic')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
@@ -425,7 +425,7 @@ export class FunFacts {
       <span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span>
       <span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>
       <span class="ff-badge">${esc(ui('ff.symbol'))}</span>
-      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span><span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span></span>
     </button>`;
     this.pics.querySelector('.ff-pic').addEventListener('click', ev => this.onSelect(ev.currentTarget.dataset.id));
   }
