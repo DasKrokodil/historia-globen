@@ -2012,6 +2012,9 @@
 "liechtenstein-bildas-1719":{"place":{"fr":"Vaduz, Liechtenstein"},"title":{"fr":"L’empereur fait de Vaduz et Schellenberg le Liechtenstein"}},
 "san-marinos-stadgar-1600":{"place":{"fr":"Saint-Marin"},"title":{"fr":"Saint-Marin adopte ses statuts"}},
 "massakern-pa-kalinago-1626":{"place":{"fr":"Bloody Point, Saint-Christophe"},"title":{"fr":"Anglais et Français massacrent les Kalinagos à Saint-Christophe"}},
+"prins-klaas-planerade-uppror-1736":{"place":{"fr":"Saint John’s, Antigua"},"title":{"fr":"Un projet de grande révolte d’esclaves est découvert à Antigua"}},
+"orlogsvarvet-i-english-harbour-1725":{"place":{"fr":"English Harbour, Antigua"},"title":{"fr":"La marine britannique construit un arsenal à Antigua"}},
+"garifunas-krig-pa-saint-vincent-1795":{"place":{"fr":"Kingstown, Saint-Vincent"},"title":{"fr":"Les Garifunas se battent pour Saint-Vincent et sont déportés"},"note":{"title":{"fr":"Les sources divergent"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -2964,6 +2967,8 @@
 "maoribataljonen-bildas-1940":{"place":{"fr":"Palmerston North, Nouvelle-Zélande"},"title":{"fr":"Le bataillon maori se rassemble"},"note":{"title":{"fr":"Les pertes"}}},
 "suzuki-och-riskliet-1910":{"place":{"fr":"Université impériale de Tokyo, Tokyo, Japon"},"title":{"fr":"Suzuki trouve une substance vitale dans le son de riz"},"note":{"title":{"fr":"À savoir"}}},
 "salvarsan-mot-syfilis-1909":{"place":{"fr":"Institut de Paul Ehrlich, Francfort-sur-le-Main, Allemagne"},"title":{"fr":"Hata et Ehrlich trouvent un remède contre la syphilis"},"note":{"title":{"fr":"À propos de la datation"}}},
+"kalinagofolkets-omrade-dominica-1903":{"place":{"fr":"Territoire kalinago, Dominique"},"title":{"fr":"Le peuple kalinago obtient un territoire à lui en Dominique"}},
+"soufriere-pa-saint-vincent-1902":{"place":{"fr":"La Soufrière, Saint-Vincent"},"title":{"fr":"Le volcan La Soufrière dévaste le nord de Saint-Vincent"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3310,6 +3315,7 @@
 "extern-pacemaker-i-bogota-1958":{"place":{"fr":"Clínica Shaio, Bogotá, Colombie"},"title":{"fr":"Un stimulateur cardiaque sauve un prêtre à Bogotá"},"note":{"title":{"fr":"Les sources divergent"}}},
 "artemisinin-prov-191-1971":{"place":{"fr":"Académie de médecine traditionnelle chinoise, Pékin, Chine"},"title":{"fr":"Échantillon 191 : un remède contre le paludisme tiré de l’armoise annuelle"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kiribati-blir-sjalvstandigt-1979":{"place":{"fr":"Tarawa-Sud, Kiribati"},"title":{"fr":"Les îles Gilbert deviennent le Kiribati"}},
+"saint-lucia-blir-sjalvstandigt-1979":{"place":{"fr":"Castries, Sainte-Lucie"},"title":{"fr":"Sainte-Lucie devient indépendante"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -3720,5 +3726,7 @@
 "mae-jemison-sts-47-1992":{"place":{"fr":"Centre spatial Kennedy, Floride, États-Unis"},"title":{"fr":"Mae Jemison part dans l’espace à bord d’Endeavour"},"note":{"title":{"fr":"Les sources divergent"}}},
 "malariavaccinet-spf66-1988":{"place":{"fr":"Instituto de Inmunología, hôpital San Juan de Dios, Bogotá, Colombie"},"title":{"fr":"Le vaccin antipaludique SPf66 est testé sur des humains"},"note":{"title":{"fr":"Un vaccin contesté"}}},
 "kubas-vaccin-mot-meningokocker-b":{"place":{"fr":"Institut Finlay, La Havane, Cuba ; les écoles de l’essai se trouvaient dans sept provinces"},"title":{"fr":"Cuba teste un vaccin contre le méningocoque B"},"note":{"title":{"fr":"Les sources divergent"}}},
-"palaus-karnvapenfria-grundlag-1981":{"place":{"fr":"Koror, Palaos"},"title":{"fr":"Les Palaos ont la première constitution dénucléarisée du monde"}}
+"palaus-karnvapenfria-grundlag-1981":{"place":{"fr":"Koror, Palaos"},"title":{"fr":"Les Palaos ont la première constitution dénucléarisée du monde"}},
+"eugenia-charles-blir-premiarminister-1980":{"place":{"fr":"Roseau, Dominique"},"title":{"fr":"Eugenia Charles devient Première ministre de la Dominique"}},
+"derek-walcott-far-nobelpriset-1992":{"place":{"fr":"Castries, Sainte-Lucie (lieu de naissance)"},"title":{"fr":"Derek Walcott, de Sainte-Lucie, reçoit le prix Nobel de littérature"}}
 }}

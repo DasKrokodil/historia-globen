@@ -2012,6 +2012,9 @@
 "liechtenstein-bildas-1719":{"place":{"en":"Vaduz, Liechtenstein"},"title":{"en":"The emperor turns Vaduz and Schellenberg into Liechtenstein"}},
 "san-marinos-stadgar-1600":{"place":{"en":"San Marino"},"title":{"en":"San Marino adopts its statutes"}},
 "massakern-pa-kalinago-1626":{"place":{"en":"Bloody Point, Saint Kitts"},"title":{"en":"English and French settlers massacre the Kalinago on Saint Kitts"}},
+"prins-klaas-planerade-uppror-1736":{"place":{"en":"St John’s, Antigua"},"title":{"en":"A plan for a great slave revolt is uncovered on Antigua"}},
+"orlogsvarvet-i-english-harbour-1725":{"place":{"en":"English Harbour, Antigua"},"title":{"en":"The British navy builds a dockyard on Antigua"}},
+"garifunas-krig-pa-saint-vincent-1795":{"place":{"en":"Kingstown, Saint Vincent"},"title":{"en":"The Garifuna fight for Saint Vincent and are deported"},"note":{"title":{"en":"The sources differ"}}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -2964,6 +2967,8 @@
 "maoribataljonen-bildas-1940":{"place":{"en":"Palmerston North, New Zealand"},"title":{"en":"The Māori Battalion assembles"},"note":{"title":{"en":"The losses"}}},
 "suzuki-och-riskliet-1910":{"place":{"en":"Tokyo Imperial University, Tokyo, Japan"},"title":{"en":"Suzuki finds a vital substance in rice bran"},"note":{"title":{"en":"Good to know"}}},
 "salvarsan-mot-syfilis-1909":{"place":{"en":"Paul Ehrlich’s institute, Frankfurt am Main, Germany"},"title":{"en":"Hata and Ehrlich find a treatment for syphilis"},"note":{"title":{"en":"About the dating"}}},
+"kalinagofolkets-omrade-dominica-1903":{"place":{"en":"Kalinago Territory, Dominica"},"title":{"en":"The Kalinago people are given a territory of their own on Dominica"}},
+"soufriere-pa-saint-vincent-1902":{"place":{"en":"La Soufrière, Saint Vincent"},"title":{"en":"La Soufrière volcano devastates northern Saint Vincent"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3310,6 +3315,7 @@
 "extern-pacemaker-i-bogota-1958":{"place":{"en":"Clínica Shaio, Bogotá, Colombia"},"title":{"en":"A pacemaker saves a priest in Bogotá"},"note":{"title":{"en":"The sources differ"}}},
 "artemisinin-prov-191-1971":{"place":{"en":"Academy of Traditional Chinese Medicine, Beijing, China"},"title":{"en":"Sample 191: a malaria remedy from sweet wormwood"},"note":{"title":{"en":"The sources differ"}}},
 "kiribati-blir-sjalvstandigt-1979":{"place":{"en":"South Tarawa, Kiribati"},"title":{"en":"The Gilbert Islands become the country of Kiribati"}},
+"saint-lucia-blir-sjalvstandigt-1979":{"place":{"en":"Castries, Saint Lucia"},"title":{"en":"Saint Lucia becomes independent"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -3720,5 +3726,7 @@
 "mae-jemison-sts-47-1992":{"place":{"en":"Kennedy Space Center, Florida, USA"},"title":{"en":"Mae Jemison flies into space aboard Endeavour"},"note":{"title":{"en":"The sources differ"}}},
 "malariavaccinet-spf66-1988":{"place":{"en":"Instituto de Inmunología, San Juan de Dios Hospital, Bogotá, Colombia"},"title":{"en":"The malaria vaccine SPf66 is tested on people"},"note":{"title":{"en":"A disputed vaccine"}}},
 "kubas-vaccin-mot-meningokocker-b":{"place":{"en":"Finlay Institute, Havana, Cuba; the schools in the trial were in seven provinces"},"title":{"en":"Cuba tests a vaccine against meningococcus B"},"note":{"title":{"en":"The sources differ"}}},
-"palaus-karnvapenfria-grundlag-1981":{"place":{"en":"Koror, Palau"},"title":{"en":"Palau gets the world’s first nuclear-free constitution"}}
+"palaus-karnvapenfria-grundlag-1981":{"place":{"en":"Koror, Palau"},"title":{"en":"Palau gets the world’s first nuclear-free constitution"}},
+"eugenia-charles-blir-premiarminister-1980":{"place":{"en":"Roseau, Dominica"},"title":{"en":"Eugenia Charles becomes prime minister of Dominica"}},
+"derek-walcott-far-nobelpriset-1992":{"place":{"en":"Castries, Saint Lucia (birthplace)"},"title":{"en":"Derek Walcott of Saint Lucia wins the Nobel Prize in Literature"}}
 }}
