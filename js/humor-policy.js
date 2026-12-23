@@ -35,11 +35,12 @@ export function parsePref(raw) {
 
 /**
  * Humortexten för en händelse på språket, eller null. En variant visas bara när en människa har godkänt den (approved: true),
- * den finns på just det språket och texten inte är tom. Ingen reservtext från ett annat språk.
+ * den finns på just det språket och texten inte är tom. Ingen reservtext från ett annat språk. drafts (bara provläget
+ * ?prova=humor på dev, #924) visar även ogodkända utkast, så att de kan läsas innan någon godkänner dem.
  */
-export function humorText(doc, eventId, lang) {
+export function humorText(doc, eventId, lang, { drafts = false } = {}) {
   const v = doc?.humor?.[eventId];
-  if (!v || v.approved !== true) return null;
+  if (!v || (v.approved !== true && !drafts)) return null;
   const text = v.text?.[lang];
   return typeof text === 'string' && text.trim() ? text.trim() : null;
 }

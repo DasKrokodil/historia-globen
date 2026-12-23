@@ -1781,6 +1781,7 @@
   "humor.locked": "Skämttexter är av i lektioner och Samtidighetsjakten.",
   "humor.langOnly": "Humorvarianter finns bara på svenska och engelska.",
   "humor.badge": "SATIR – inte källtext",
+  "humor.draftBadge": "SATIR, utkast – inte godkänd och inte källtext",
   "humor.statusOn": "Skämttexter på",
   "humor.statusOff": "Skämttexter av",
   "detail.perspectives.title": "Samma krig, andra namn",
