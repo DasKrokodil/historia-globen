@@ -728,6 +728,8 @@ export class Panel {
     this.onEnableEvents = () => {};
     this.onToggleEvents = null; // (på) => tänder eller släcker lagret Händelser (knappen Händelser bredvid Samtidigt, #4202); main.js kopplar den
     this.onYear = () => {};
+    this.onTeacherPrehistory = null; // (knapp) => öppnar kortet om förhistorien under För lärare (#1102); knappen visas när canOpenTeacher() är sant
+    this.canOpenTeacher = null;
     this.onReport = null; // (objekt, knapp) => öppnar formuläret "Rapportera faktafel" (js/ui/feedback.js)
     this.onShowPlace = null; // (händelse) => platsraden i mobil (#312): fäller ihop rutan och visar markören på globen
     this.routesFor = null;   // (händelse) => linjerna som hör till händelsen via route.event (#3463), för knappen Visa linjen på kartan
@@ -1889,7 +1891,7 @@ export class Panel {
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
         ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
-        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges', { teacher: ui('top.teacher') }))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges'))}</p>${this.canOpenTeacher?.() ? `<button type="button" class="link-btn" data-deep-ages-more aria-controls="teacher">${esc(ui('detail.deepAgesMore'))}</button>` : ''}` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
@@ -1932,6 +1934,7 @@ export class Panel {
       row?.focus({ preventScroll: true });
     });
     this.detail.querySelector('[data-tour]')?.addEventListener('click', ev => this.onTour?.(ev.currentTarget.dataset.tour, ev.currentTarget));
+    this.detail.querySelector('[data-deep-ages-more]')?.addEventListener('click', ev => this.onTeacherPrehistory?.(ev.currentTarget));
     this.detail.querySelector('[data-citation]')?.addEventListener('click', async () => {
       const status = this.detail.querySelector('[data-citation-status]');
       const citation = eventCitation(e, srcs);
