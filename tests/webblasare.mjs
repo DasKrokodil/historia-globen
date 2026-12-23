@@ -318,7 +318,8 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 // Chromium redan ger. Det gäller varje kontext, också de egna för pekning (touchPage), språk och låg höjd, annars filtrerar
 // m.text() på "JSHandle@object" och ABORTED_FETCH och tidslinjen aktiveras aldrig. Strängar och andra argument passerar oförändrade.
 async function newTestContext(browser, opts) {
-  const c = await browser.newContext(opts);
+  // Språket väljs efter webbläsaren (#4461) och Playwright är engelskt som standard: proven är skrivna på svenska om de inte anger annat
+  const c = await browser.newContext({ locale: 'sv-SE', ...opts });
   // #4239: räkna förfrågningar till andra domäner. En besökare som själv följer en länk till en annan sida (till exempel Ko-fi) räknas inte,
   // bara det som sidan hämtar: skript, stilmallar, typsnitt, bilder, fetch och inbäddade ramar.
   c.on('request', r => {

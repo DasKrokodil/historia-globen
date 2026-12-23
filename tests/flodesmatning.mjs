@@ -39,7 +39,7 @@ function provMed(n) {
 }
 
 async function measure(browser, profile, view, mode) {
-  const context = await browser.newContext(profile.context);
+  const context = await browser.newContext({ locale: 'sv-SE', ...profile.context });
   await context.addInitScript(() => {
     localStorage.setItem('hg-speed-ars', '1');
     localStorage.setItem('hg-ff-min', '1');
