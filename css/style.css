@@ -2835,6 +2835,26 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
 @media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
 .app.duk .prova-note { display: none; }
+/* Provläget Överraska mig (#4459): allt här finns bara när js/overraska.js har startat (#app.prova-overraska). */
+.prova-knapp { min-height: 36px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 999px; background: var(--brass); color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
+.prova-overraska #ff-surprise { display: none; }
+.prova-overraska .ff-foot .prova-knapp { margin-left: auto; }
+/* Bred skärm: kortet rullar, så knappraden står fast längst ned och Överraska mig syns direkt (i smal skärm gör halvt läge redan det) */
+@media (min-width: 761px) { .prova-overraska .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
+#prova-slumpa-rubrik { display: none; }
+#prova-slumpa-flik[hidden] { display: none; }
+.app.prova-overraska #prova-slumpa-flik { position: fixed; z-index: 4; left: calc(var(--gut) + var(--prova-flik, 130px) + 10px); bottom: 182px; min-height: 44px; }
+.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view, .has-detail) :is(#prova-slumpa-flik, #prova-slumpa, #prova-slumpa-rubrik) { display: none; }
+/* Det slumpade kortet: bilden störst och en mening; resten bakom Visa mer */
+.funfact.ff-overraska :is(.ff-events, .ff-start, #ff-pager, #ff-next, #ff-sources) { display: none; }
+.funfact.ff-overraska .ff-pics .ff-pic.ff-pic { height: 210px; }
+.funfact.ff-overraska .ff-text { display: block; -webkit-line-clamp: unset; }
+@media (max-width: 760px) {
+  .prova-knapp { min-height: 44px; }
+  #funfact.ff-s-closed #prova-slumpa-rubrik { display: inline-block; }
+  #funfact.ff-overraska.ff-s-half { max-height: min(64dvh, calc(100dvh - var(--ff-b) - 120px)); }
+  #funfact.ff-overraska.ff-s-half .ff-pics .ff-pic.ff-pic { height: 120px; }
+}
 .jump-back { display: flex; align-items: center; gap: 6px; margin-top: 4px; pointer-events: auto; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .jump-back[hidden] { display: none; }
 .jump-back .link-btn { min-height: 32px; font: inherit; }

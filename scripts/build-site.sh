@@ -111,6 +111,8 @@ for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman ar
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
 copy data/watch-kanaler.json
+# Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska
+copy data/overraska.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
