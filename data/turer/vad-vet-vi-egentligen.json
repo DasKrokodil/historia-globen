@@ -17,6 +17,74 @@
     "es": "Pompeya, los 300 espartanos, el dodo, la peste negra, la gripe española y Carlos XII: seis historias que seguro que ha oído, y dónde está la incertidumbre.",
     "fr": "Pompéi, les 300 Spartiates, le dodo, la peste noire, la grippe espagnole et Charles XII : six histoires que vous connaissez sûrement, et où se cache l’incertitude."
   },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "De 300 spartanerna var inte ensamma vid Thermopyle. Den grekiska styrkan var omkring 7 000 man.",
+        "en": "The 300 Spartans were not alone at Thermopylae. The Greek force numbered about 7,000 men.",
+        "de": "Die 300 Spartaner waren bei den Thermopylen nicht allein. Die griechische Streitmacht zählte etwa 7.000 Mann.",
+        "es": "Los 300 espartanos no estaban solos en las Termópilas. La fuerza griega era de unos 7000 hombres.",
+        "fr": "Les 300 Spartiates n’étaient pas seuls aux Thermopyles. Les forces grecques comptaient environ 7 000 hommes."
+      },
+      "sources": ["wp-battle-of-thermopylae"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Karl XII dog den 30 november 1718 enligt den gamla kalendern och den 11 december enligt den nya. Det är samma dag.",
+        "en": "Charles XII died on 30 November 1718 by the old calendar and on 11 December by the new one. It is the same day.",
+        "de": "Karl XII. starb am 30. November 1718 nach dem alten Kalender und am 11. Dezember nach dem neuen. Es ist derselbe Tag.",
+        "es": "Carlos XII murió el 30 de noviembre de 1718 según el calendario antiguo y el 11 de diciembre según el nuevo. Es el mismo día.",
+        "fr": "Charles XII est mort le 30 novembre 1718 selon l’ancien calendrier et le 11 décembre selon le nouveau. C’est le même jour."
+      },
+      "sources": ["wp-charles-xii", "wp-old-new-style"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vilken dag bröt Vesuvius ut år 79? Länge angavs den 24 augusti, ur avskrifter av ett brev. Fynd av bland annat höstfrukter tyder på hösten, men en analys från 2022 finner bara stöd för den 24 augusti i brevet.",
+        "en": "On which day did Vesuvius erupt in 79? For a long time the day was given as 24 August, from copies of a letter. Finds such as autumn fruit suggest the autumn, but an analysis from 2022 finds support only for 24 August in the letter.",
+        "de": "An welchem Tag brach der Vesuv im Jahr 79 aus? Lange galt der 24. August, nach Abschriften eines Briefes. Funde, unter anderem von Herbstfrüchten, deuten auf den Herbst hin, doch eine Analyse von 2022 sieht im Brief nur den 24. August belegt.",
+        "es": "¿Qué día entró en erupción el Vesubio en el año 79? Durante mucho tiempo se dio el 24 de agosto, a partir de copias de una carta. Hallazgos como frutas de otoño apuntan al otoño, pero un análisis de 2022 solo encuentra apoyo en la carta para el 24 de agosto.",
+        "fr": "Quel jour le Vésuve est-il entré en éruption en 79 ? On a longtemps donné le 24 août, d’après des copies d’une lettre. Des découvertes, notamment de fruits d’automne, font penser à l’automne, mais une analyse de 2022 ne trouve dans la lettre d’appui que pour le 24 août."
+      },
+      "sources": ["wp-vesuvius-79"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "När dog dronten ut? Den sista iakttagelsen som de flesta godtar är från 1662. En beräkning från 2003 pekar i stället på omkring 1693.",
+        "en": "When did the dodo die out? The last sighting that most people accept is from 1662. A calculation from 2003 points instead to around 1693.",
+        "de": "Wann starb der Dodo aus? Die letzte Sichtung, die die meisten anerkennen, stammt von 1662. Eine Berechnung von 2003 weist dagegen auf etwa 1693 hin.",
+        "es": "¿Cuándo se extinguió el dodo? El último avistamiento que acepta la mayoría es de 1662. Un cálculo de 2003 apunta, en cambio, a hacia 1693.",
+        "fr": "Quand le dodo a-t-il disparu ? La dernière observation admise par la plupart date de 1662. Un calcul de 2003 indique plutôt 1693 environ."
+      },
+      "sources": ["wp-dodo"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur många som dog i digerdöden vet vi inte. Uppskattningarna för Europa går från omkring 30 till 60 procent av befolkningen, och det saknas pålitlig statistik från tiden.",
+        "en": "We do not know how many people died in the Black Death. Estimates for Europe range from about 30 to 60 per cent of the population, and reliable statistics from the period are lacking.",
+        "de": "Wie viele Menschen am Schwarzen Tod starben, wissen wir nicht. Die Schätzungen für Europa reichen von etwa 30 bis 60 Prozent der Bevölkerung, und verlässliche Statistiken aus der Zeit fehlen.",
+        "es": "No sabemos cuántas personas murieron por la peste negra. Las estimaciones para Europa van de alrededor del 30 al 60 % de la población, y faltan estadísticas fiables de la época.",
+        "fr": "Nous ne savons pas combien de personnes sont mortes de la peste noire. Les estimations pour l’Europe vont d’environ 30 à 60 % de la population, et les statistiques fiables de l’époque font défaut."
+      },
+      "sources": ["wp-black-death"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Var spanska sjukan började vet vi inte. Den fick sitt namn för att tidningarna i det neutrala Spanien kunde skriva fritt om den.",
+        "en": "We do not know where the Spanish flu began. It got its name because newspapers in neutral Spain could write freely about it.",
+        "de": "Wo die Spanische Grippe begann, wissen wir nicht. Ihren Namen bekam sie, weil die Zeitungen im neutralen Spanien frei über sie schreiben konnten.",
+        "es": "No sabemos dónde empezó la gripe española. Recibió ese nombre porque los periódicos de la España neutral podían escribir libremente sobre ella.",
+        "fr": "Nous ne savons pas où la grippe espagnole a commencé. Elle doit son nom au fait que les journaux de l’Espagne neutre pouvaient en parler librement."
+      },
+      "sources": ["wp-spanish-flu"]
+    }
+  ],
   "review": "source-checked",
   "audience": {"sv":"Vuxna","en":"Adults","de":"Erwachsene","es":"Personas adultas","fr":"Adultes"},
   "steps": [

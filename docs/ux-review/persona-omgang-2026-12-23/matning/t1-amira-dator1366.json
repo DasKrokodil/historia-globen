@@ -1,0 +1,36 @@
+{
+ "enhet": "dator1366",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 28,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 207,
+ "sista_mått": {
+  "vyn": "1366×768",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 26,
+  "tidslinjemarkeringar": {
+   "antal": 97,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "header.masthead \"Historia-globen Dra i tiden och se vad s\"",
+    "b": "span.ff-cap \"Ibn Battuta ger sig av\"",
+    "yta": 1449
+   }
+  ],
+  "fri_glob_procent": 67
+ }
+}

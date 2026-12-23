@@ -127,6 +127,7 @@
   --duk-card-w: clamp(420px, 44vw, 1000px); --duk-talk-w: clamp(420px, 62vw, 1500px);
 
   /* Ramar efter tidsålder i faktarutan (#129) */
+  --clay: #e3dccf; --clay-ink: #2f2a22; --clay-edge: #857963;
   --stone: #2b2620; --stone-edge: #6e5c48; --ochre: #b5651d;
   --papyrus: #e8d6a4; --papyrus-fiber: rgba(140, 105, 50, .13); --papyrus-ink: #3a2a12; --papyrus-edge: #a88a4c;
   --tile-red: #a9432f; --tile-cream: #e6d8b4; --tile-blue: #2f5f7a; --tile-black: #1b1a17;
@@ -369,7 +370,7 @@ body {
 .help-history-date input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; color: var(--parchment); background: var(--night); color-scheme: dark; font: inherit; }
 .help-history-date input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 /* Ljusa ytor (#4212): mässing på pergament är cirka 1,5:1, men fokusringen ska vara minst 3:1 (WCAG 2.2). Bilderna i kortet (.ff-pic) är mörka och behåller mässingen. */
-:is(.funfact, .frame-egypten, .frame-medeltid, .frame-renassans, .frame-1800-tal) :focus-visible:not(.ff-pic), .ff-tab:focus-visible { outline-color: var(--focus-ring); }
+:is(.funfact, .frame-forntid, .frame-egypten, .frame-medeltid, .frame-renassans, .frame-1800-tal) :focus-visible:not(.ff-pic), .ff-tab:focus-visible { outline-color: var(--focus-ring); }
 .jump-date-event::after { content: "›"; flex: none; color: var(--brass); font-size: var(--fs-3); }
 .jump-date-event:hover { border-color: var(--brass-deep); }
 @media (max-width: 760px) { .jump-pop.has-date-result .jump-epochs { display: none; } }
@@ -3061,6 +3062,11 @@ details.used-by summary:hover { color: var(--parchment); }
   --card-line: var(--stone-edge); --card-accent: #d58c4e; /* läsbar även över stenens ljusa ton (#2153) */
   border-width: 3px; border-radius: 18px 8px 22px 10px;
 }
+/* Grundramen 3000–501 f.Kr. (#4516): samma form som den egyptiska, men slät lera utan papyrusfiber, eftersom den gäller hela världen */
+.frame-forntid {
+  --card-bg: var(--clay); --card-ink: var(--clay-ink); --card-dim: #5b5243; --card-accent: #6b4420; --card-line: var(--clay-edge);
+  border-width: 1px 6px; border-style: solid; border-radius: 3px;
+}
 .frame-egypten {
   --card-bg: repeating-linear-gradient(0deg, var(--papyrus-fiber) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, var(--papyrus-fiber) 0 1px, transparent 1px 9px), var(--papyrus);
   --card-ink: var(--papyrus-ink); --card-dim: #6b5530; --card-accent: #7a3f12; --card-line: var(--papyrus-edge);
@@ -3135,7 +3141,7 @@ details.used-by summary:hover { color: var(--parchment); }
   box-shadow: 0 0 0 3px var(--space-orange), 0 10px 30px rgba(0,0,0,.35);
 }
 /* Ramar med ljus botten: bilden får en mörk kant så att den inte flyter ut */
-.frame-egypten .detail-fig img, .frame-medeltid .detail-fig img, .frame-renassans .detail-fig img, .frame-1800-tal .detail-fig img { border-bottom: 1px solid var(--card-line); }
+.frame-forntid .detail-fig img, .frame-egypten .detail-fig img, .frame-medeltid .detail-fig img, .frame-renassans .detail-fig img, .frame-1800-tal .detail-fig img { border-bottom: 1px solid var(--card-line); }
 /* ---------- krigets berättelse i fokusläget (#122) ---------- */
 .story-label { font: 600 10.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--card-accent); margin-bottom: 6px; }
 .story h4 { margin: 12px 0 2px; font: 600 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--card-accent); }
@@ -6110,6 +6116,13 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
+/* Provläget Perspektiv (#558) */
+.prova-perspektiv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 320px; margin: 4px 0 0; padding: 4px 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
+.prova-perspektiv select { min-height: 32px; max-width: 100%; font: inherit; color: var(--night); background: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; }
+.prova-perspektiv-nu { flex-basis: 100%; margin: 0; }
+.prova-perspektiv-nu:empty { display: none; }
+@media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
+.app.duk .prova-perspektiv { display: none; }
 
 /* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
