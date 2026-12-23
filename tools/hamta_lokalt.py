@@ -29,8 +29,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
                  redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
                  Verktyget godkänner ingen bild och väljer inget motiv
-  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare, tidig
-                 sapiens (Jebel Irhoud), Harbin och LB1 söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
+  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare och
+                 Harbin (de arter som saknar bild) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
                  --per-art främsta träffarna per art. Licens, upphovsperson, kredit och beskrivning sparas i artbilder.json.
                  Verktyget godkänner ingen bild: skulptörens rätt (uppladdad av skulptören, VRTS-bekräftelse eller fritt av
                  ålder) och fotografens licens bedöms av en agent som öppnar filsidan (beslut 2026-12-15-ansiktsrekonstruktioner-1877)
@@ -134,7 +134,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
     python3 tools/hamta_lokalt.py --namn ljud --original --lista data/utkast/ljud/hamta.txt --push   (ljudklipp, #2628)
     python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
-    python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
+    python3 tools/hamta_lokalt.py --namn artbilder-2 --artbilder --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
@@ -509,11 +509,12 @@ def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None
 # ---------------------------------------------------------------- kandidater till artkortens utseendebilder (#3728, del av #1877)
 ARTBILDER_MANIFEST = 'artbilder.json'
 # Söktexterna per art. Bara sökord: verktyget väljer ingen bild och påstår inget om arten. Ordningen är träffarnas rangordning.
+# Tidig sapiens och LB1 fick bilder i #4580 och söks inte mer. Första omgångarnas texter gav fel motiv för neandertalare (affisch,
+# grind, björn) och stoppades för Harbin; därför söks namngivna skallar (fossilfoto) före ansikten.
 ARTBILDER_SOK = (
-    ('neandertalare', ('Neanderthal facial reconstruction', 'Homo neanderthalensis reconstruction bust', 'Neanderthal sculpture museum')),
-    ('tidig-sapiens', ('Jebel Irhoud reconstruction', 'Jebel Irhoud skull', 'early Homo sapiens facial reconstruction')),
-    ('harbin', ('Harbin cranium reconstruction', 'Harbin skull Homo longi', 'Homo longi reconstruction')),
-    ('lb1', ('Homo floresiensis facial reconstruction', 'Homo floresiensis LB1 reconstruction', 'Homo floresiensis sculpture')),
+    ('neandertalare', ('La Ferrassie 1 skull Neanderthal', 'La Chapelle-aux-Saints skull Neanderthal', 'Gibraltar 1 Neanderthal skull',
+                       'Homo neanderthalensis cranium', 'Neanderthal facial approximation', 'Homo neanderthalensis facial approximation grey')),
+    ('harbin', ('Homo longi', 'Harbin cranium', 'Homo longi facial approximation', 'Dragon Man skull Harbin')),
 )
 ARTBILDER_PER_ART = 6
 
@@ -2367,7 +2368,7 @@ def naturdata_main(a, logg=print):
 ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
 # (omgångens namn, argument till läget, vad det är). Ta bort en rad när omgången är inläst och inte behövs mer.
 ALLT_KVAR = [
-    ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
+    ('artbilder-2', ['--artbilder'], 'artbilder: neandertalare och Harbin, de två arter som saknar bild (#3728, del av #1877)'),
     ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
     ('bilder-kvar-4', ['--bildsok', 'slaget-vid-maling-342-fkr,tionde-kavalleriet-bildas-1866', '--sok-om', '--per-handelse', '14'],
      'fjärde bildsökningen för de två händelser som fortfarande saknar bild (Maling och tionde kavalleriet), med kategorier och handskrivna söktermer ur data/utkast/bildsok-termer.json och fler kandidater per händelse (#2655, #436)'),
