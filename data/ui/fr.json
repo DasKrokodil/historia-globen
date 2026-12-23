@@ -809,6 +809,8 @@
   "compare.started": "La comparaison est activée. Avant : {before} à gauche, après : {after} à droite. Déplacez le curseur entre les deux époques avec les touches fléchées ; modifiez les époques avec le curseur du temps et la ligne « Après ».",
   "compare.afterNow": "Après : {after}",
   "compare.stopped": "La comparaison est terminée.",
+  "compare.themeClosed": "Le thème {name} a été fermé pour la comparaison.",
+  "compare.themeReopen": "Rouvrir le thème",
   "compare.lost": "La comparaison a été fermée car l’appareil a manqué de mémoire graphique. Réessayez ou utilisez un ordinateur.",
   "compare.blocked.narrow": "La comparaison de deux époques nécessite une fenêtre plus haute. Tenez le téléphone à la verticale ou agrandissez la hauteur de la fenêtre.",
   "compare.blocked.flat": "La comparaison est disponible sur le globe. Choisissez d’abord « Globe ».",

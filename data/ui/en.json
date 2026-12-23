@@ -809,6 +809,8 @@
   "compare.started": "The comparison is on. Before: {before} on the left, after: {after} on the right. Move the slider between them with the arrow keys; change the years with the time slider and the After row.",
   "compare.afterNow": "After: {after}",
   "compare.stopped": "The comparison has ended.",
+  "compare.themeClosed": "The theme {name} was closed for the comparison.",
+  "compare.themeReopen": "Open the theme again",
   "compare.lost": "The comparison was closed because the device ran out of graphics memory. Try again, or use a computer.",
   "compare.blocked.narrow": "Comparing two years needs a taller window. Turn the phone upright or make the window taller.",
   "compare.blocked.flat": "The comparison is available on the globe. Choose Globe first.",

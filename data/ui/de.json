@@ -809,6 +809,8 @@
   "compare.started": "Der Vergleich ist an. Vorher: {before} links, nachher: {after} rechts. Verschieben Sie den Regler zwischen den Zeiten mit den Pfeiltasten; ändern Sie die Zeiten mit dem Zeitregler und der Zeile „Nachher“.",
   "compare.afterNow": "Nachher: {after}",
   "compare.stopped": "Der Vergleich ist beendet.",
+  "compare.themeClosed": "Das Thema {name} wurde für den Vergleich geschlossen.",
+  "compare.themeReopen": "Thema wieder öffnen",
   "compare.lost": "Der Vergleich wurde beendet, weil dem Gerät der Grafikspeicher ausging. Versuchen Sie es erneut oder nutzen Sie einen Computer.",
   "compare.blocked.narrow": "Der Vergleich zweier Zeiten braucht ein höheres Fenster. Halten Sie das Telefon aufrecht oder vergrößern Sie die Fensterhöhe.",
   "compare.blocked.flat": "Der Vergleich ist auf dem Globus möglich. Wählen Sie zuerst „Globus“.",

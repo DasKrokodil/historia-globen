@@ -4491,6 +4491,23 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  await check('Jämför säger att temat stängdes och öppnar det igen (#3641)', async () => {
+    const tp = await context.newPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1440&f=theme:teknik`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => location.hash.includes('f=theme:') && !document.getElementById('focus-bar')?.hidden, null, { timeout: T.load });
+      await oppnaMenyval(tp, '#btn-compare');
+      await tp.click('#btn-compare');
+      await tp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
+      await tp.click('#compare-exit');
+      await tp.locator('#link-notice-card').filter({ hasText: 'stängdes för jämförelsen' }).waitFor({ state: 'visible', timeout: T.step });
+      await tp.click('#link-notice-action');
+      await tp.waitForFunction(() => location.hash.includes('f=theme:teknik'), null, { timeout: T.load });
+      return 'temat öppnades igen';
+    } finally { await tp.close(); }
+  });
+
   // #4215: etiketten vid handtaget ("Visa mer") ska rymmas på iPhone SE (Playwrights enhet 'iPhone SE', 320 px) i alla fem språk, utan att klippas
   // av kortets kant, och den ska passa både drag och tryck: handtaget är en knapp, så etiketten säger inte "Dra upp". Före ändringen klipptes
   // "Dra upp för m…" (hela texten sträckte sig 16 px förbi kortets kant).
