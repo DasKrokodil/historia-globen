@@ -1810,5 +1810,8 @@
   "quote.about": "Om citatet",
   "place.jumpTo": "Hoppa till {time}",
   "prova.label": "Provläge: {name}",
-  "prova.off": "Stäng av"
+  "prova.off": "Stäng av",
+  "prova.overraska.button": "Överraska mig",
+  "prova.overraska.more": "Visa mer",
+  "prova.overraska.share": "Dela"
 }
