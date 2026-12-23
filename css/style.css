@@ -1156,7 +1156,7 @@ body {
 .ff-ruler .ff-row:hover .ff-row-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .ff-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .ff-row-title { font: 400 16px/1.2 var(--f-display); color: #22190c; }
-.ff-row-when { flex: none; font: 500 11.5px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
+.ff-row-when { flex: none; font: 500 12px/1.4 var(--f-mono); color: var(--ff-brass-deep); white-space: nowrap; }
 .ff-row-bar { position: relative; display: block; height: 5px; margin-top: 2px; border-radius: 3px; background: var(--ff-track); }
 .ff-span { position: absolute; top: 0; bottom: 0; min-width: 5px; border-radius: 3px; background: var(--ff-brass); box-shadow: inset 0 0 0 1px rgba(34,25,12,.25); }
 .ff-overlap { position: absolute; top: 4px; bottom: 0; min-width: 4px; background: var(--ff-overlap); border-left: 1px dashed var(--ff-brass); border-right: 1px dashed var(--ff-brass); pointer-events: none; }
@@ -4387,6 +4387,7 @@ span.theme-event:hover { background: none; outline: none; }
   .focus-menu { display: block; top: 8px !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto; overscroll-behavior: contain; z-index: var(--z-meny); backdrop-filter: none; background: var(--night-2); }
   .focus-menu .focus-head { max-height: none; overflow: visible; padding-right: 54px; }
   .focus-menu .focus-body { min-height: 0; overflow: visible; padding-right: 54px; }
+  .focus-menu .focus-active { padding-block: 4px; } /* tätare filterrad, så att första träffen syns hel (#1947) */
   .focus-menu .menu-x {
     display: grid; place-items: center; position: fixed; top: 14px; right: calc(var(--gut-r) + 6px); margin: 0; padding: 0; z-index: 1;
     width: 44px; height: 44px; font: 500 24px/1 var(--f-body); color: var(--parchment); /* 44 px också när menyn inte är "låg" (#2491): förut 24 × 21 px */
@@ -5466,7 +5467,8 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
 
 /* Följarket (#4181): hjälptexten före start står där pausrutan står, på en egen rad över knapparna */
 @media (max-width: 760px) {
-  .app:is(.folj-plats, .region-view) .focus-bar > .focus-play-hint { grid-column: 1 / -1; grid-row: 2; text-align: left; padding: 0 4px 0 10px; border-left: 2px solid var(--brass); }
+  /* Raden får inte göra arket högre än 118 px (#3345, #4227): tät rad utan eget radmellanrum under */
+  .app:is(.folj-plats, .region-view) .focus-bar > .focus-play-hint { grid-column: 1 / -1; grid-row: 2; text-align: left; line-height: 1.15; margin-bottom: -2px; padding: 0 4px 0 10px; border-left: 2px solid var(--brass); }
 }
 /* Liggande telefon (#4181): raden ryms inte (platsens karta behöver ytan, #1692); där säger pausens egen text att Spela står still tills Fortsätt */
 @media (max-height: 480px) and (orientation: landscape) { .focus-play-hint { display: none; } }
@@ -5797,12 +5799,17 @@ html.calm .borja-har, html.calm .borja-har::after { animation: none; }
 @media (max-width: 600px) {
   .top-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; max-width: calc(100% - 112px); }
   .top-actions #btn-lang { min-width: 44px; }
-  .app.focusing .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar */
+  .app.focusing .just-nu, .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 46px; } /* raden under årtalet ligger under andra radens knappar, också vid finare år (#1932) */
   /* Andra raden knappar (#4385): förklaringen bredvid håller sig till vänster om den, och citatraden börjar under den.
      --tablet-actions-reserve är knappradens verkliga höjd (js/ui/viewmenu.js); med en rad blir marginalen som förut. */
   .app:not(.touring):not(.focusing) .masthead .segment-note { width: fit-content; max-width: calc(100% - 164px); }
-  .app .masthead .quote-strip { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); }
+  .app .masthead :is(.quote-strip, .range-bar, .jump-back) { margin-top: max(4px, calc(var(--tablet-actions-reserve, 0px) - 62px)); } /* också intervallraden (#755) och Tillbaka-raden (#1959) */
 }
+
+/* I platsens karta står rutan (och i Platt vy kartan) till vänster om andra radens knappar (js/ui/flatmap.js, js/controllers/region.js): radens tomma
+   yta får inte ta emot trycken, bara knapparna och deras menyer. */
+.app.region-view .top-actions { pointer-events: none; }
+.app.region-view .top-actions > * { pointer-events: auto; }
 
 /* Det helt utfällda arket börjar under knapparna (#4261): med två rader knappar överst i telefonbredd är det 46 px mer att hålla undan. */
 @media (max-width: 600px) {
