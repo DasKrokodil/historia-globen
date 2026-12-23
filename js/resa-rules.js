@@ -85,7 +85,7 @@ export function reward(q, choice) {
 
 // ---------- Småspelen: man vet inte vilket jobb som väntar förrän man har landat ----------
 
-export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory', 'vault', 'ear', 'quote', 'rumor'];
+export const GAMES = ['when', 'meanwhile', 'order', 'courier', 'puzzle', 'memory', 'oldest', 'dig', 'vault', 'ear', 'quote', 'rumor'];
 
 /** Lottar nästa jobb, aldrig något av de två senaste. allowed: de spel som går att spela här. */
 export function pickGame(history, allowed, rnd = Math.random) {
@@ -128,6 +128,7 @@ export function memorySet(stops, here, rnd = Math.random) {
 export function canPlay(config, stops, here, kind) {
   if (kind === 'meanwhile') return job(config, stops, here, 1).kind === 'meanwhile';
   if (kind === 'puzzle') return !!here.image;
+  if (kind === 'dig') return stops.some(e => e.id !== here.id && e.image);
   if (kind === 'memory') return !!memorySet(stops, here);
   return true;
 }
@@ -278,3 +279,28 @@ export const bestRegion = (prices, item) => Object.keys(prices[item]).reduce((a,
 /** Går en nedgrävd sak att hämta? Kräver ett obesökt resmål i samma världsdel tillräckligt mycket senare. */
 export const canBury = (config, stops, visited, here) => stops.some(e => !visited.includes(e)
   && regionOf(e) === regionOf(here) && e.start >= here.start + config.capsuleYears);
+
+/** Vem är äldst: upp till tre par händelser, minst 200 år isär, ingen händelse två gånger. */
+export function duelSet(stops, rounds = 3, rnd = Math.random) {
+  const pool = shuffle(stops, rnd);
+  const pairs = [];
+  while (pairs.length < rounds && pool.length > 1) {
+    const a = pool.shift();
+    const i = pool.findIndex(b => gapBetween(a, b) > 0 && Math.abs(a.start - b.start) >= 200);
+    if (i >= 0) pairs.push([a, ...pool.splice(i, 1)]);
+  }
+  return pairs;
+}
+
+/** Utgrävningen: bilden av en annan plats (helst obesökt), med fyra händelser att välja mellan. */
+export function digSet(stops, visited, here, rnd = Math.random) {
+  const others = shuffle(stops.filter(e => e.id !== here.id && e.image), rnd);
+  const target = others.find(e => !visited.includes(e)) ?? others[0];
+  return target ? { target, options: shuffle([target, ...others.filter(e => e !== target).slice(0, 3)], rnd) } : null;
+}
+
+/** Resans mål: kort eller lång, ur config.trips. */
+export function tripConfig(config, id) {
+  const { parts, regions, ages } = config.trips[id];
+  return { ...config, partsNeeded: parts, goal: { regions, ages } };
+}

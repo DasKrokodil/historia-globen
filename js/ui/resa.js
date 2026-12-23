@@ -4,7 +4,7 @@
 import { t, formatEventTime, isVisibleReview, needDetails, loadResa, loadMisconceptions, loadQuotes, formatYear, REGIONS } from '../model.js';
 import { ui } from '../i18n.js';
 import { figure, imageCredit } from './panel.js';
-import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripScore, addToTop, finaleSet } from '../resa-rules.js';
+import { stopsOf, destinations, passport, regionOf, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, guessMiss, missingForHome, bestRegion, canBury, barnNight, tripConfig, tripScore, addToTop, finaleSet } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
 import { playGame } from './resa-games.js';
 
@@ -37,7 +37,8 @@ export class TimeTravel {
   }
 
   async open() {
-    this.config ??= await loadResa();
+    this.base ??= await loadResa();
+    this.config = this.base;
     this.stops = stopsOf(this.config, this.data.byId, isVisibleReview);
     this.root.hidden = false;
     this.intro();
@@ -100,22 +101,27 @@ export class TimeTravel {
     delete this.root.dataset.guessing;
     this.status.replaceChildren();
     this.book.replaceChildren();
-    const { goal } = this.config;
-    this.show(node('p', 'intro-text', ui('resa.intro', { ...goal, parts: this.config.partsNeeded })), this.primary(ui('resa.start'), () => {
-      this.coins = this.config.startCoins;
-      this.themes = [];
-      this.wins = {};
-      this.bag = [];
-      this.prices = makePrices(this.config.souvenirs, REGIONS);
-      this.visited = [];
-      this.games = [];
-      this.parts = 0;
-      this.hops = 0;
-      this.guessed = 0;
-      this.capsule = null;
-      this.rested = false;
-      this.arrive(this.stops[Math.floor(Math.random() * this.stops.length)]);
-    }), ...this.topList());
+    const trips = ['short', 'long'].map(id => this.button(ui(id === 'short' ? 'resa.tripShort' : 'resa.tripLong'),
+      ui('resa.tripGoal', this.base.trips[id]), () => this.begin(id)));
+    this.show(node('p', 'intro-text', ui('resa.intro')), ...trips, ...this.topList());
+  }
+
+  begin(trip) {
+    this.trip = trip;
+    this.config = tripConfig(this.base, trip);
+    this.coins = this.config.startCoins;
+    this.themes = [];
+    this.wins = {};
+    this.bag = [];
+    this.prices = makePrices(this.config.souvenirs, REGIONS);
+    this.visited = [];
+    this.games = [];
+    this.parts = 0;
+    this.hops = 0;
+    this.guessed = 0;
+    this.capsule = null;
+    this.rested = false;
+    this.arrive(this.stops[Math.floor(Math.random() * this.stops.length)]);
   }
 
   /** Överst: mynt och maskindelar. Passet ligger hopfällt under scenen och stämplas först när året är gissat. */
@@ -326,7 +332,7 @@ export class TimeTravel {
     const here = this.here;
     const { turn } = this;
     const game = playGame(this.job.game, {
-      here, stops: this.stops, ...this.extra, config: this.config, data: this.data,
+      here, stops: this.stops, visited: this.visited, ...this.extra, config: this.config, data: this.data,
       button: (...args) => this.button(...args),
       credit: e => {
         const p = node('p', 'resa-credit');
@@ -473,7 +479,7 @@ export class TimeTravel {
   summary(finale) {
     const stamps = passport(this.config, this.visited);
     const score = tripScore({ parts: this.parts, guessed: this.guessed, finale, coins: this.coins, stamps: stamps.regions.size + stamps.ages.size, hops: this.hops });
-    this.saveTop({ score, date: new Date().toISOString().slice(0, 10) });
+    this.saveTop({ score, trip: this.trip, date: new Date().toISOString().slice(0, 10) });
     this.timeline.year = NOW;
     const log = node('ol', 'resa-facit');
     for (const e of [...new Set(this.visited)].sort((a, b) => a.start - b.start)) log.append(node('li', null, `${formatEventTime(e)}: ${t(e.title)} (${t(e.place)})`));
@@ -497,7 +503,7 @@ export class TimeTravel {
     const top = this.readTop();
     if (!top.length) return [];
     const list = node('ol', 'resa-facit');
-    for (const x of top) list.append(node('li', null, `${x.score} · ${x.date}`));
+    for (const x of top) list.append(node('li', null, [x.score, x.trip ? ui(x.trip === 'short' ? 'resa.tripShort' : 'resa.tripLong') : null, x.date].filter(Boolean).join(' · ')));
     return [node('p', 'resa-job', ui('resa.top')), list];
   }
 

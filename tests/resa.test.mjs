@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss } from '../js/resa-rules.js';
+import { stopsOf, cost, passport, destinations, job, reward, isMeanwhile, pickGame, GAMES, orderSet, courierResult, shuffledTiles, memorySet, makeVault, vaultPar, languageOptions, canPlay, pickJob, beforeAfter, makePrices, offerIn, hasCertificate, yearFromSlider, sliderFromYear, guessPoints, barnNight, addToTop, finaleSet, tripScore, missingForHome, bestRegion, canBury, guessMiss, duelSet, digSet, tripConfig } from '../js/resa-rules.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const config = read('data/resa.json');
@@ -164,4 +164,16 @@ test('hemresan kräver delar och pass, och förra stoppet används i jämförels
   assert.equal(bestRegion({ flute: { europe: 2, asia: 6 } }, 'flute'), 'asia');
   assert.equal(canBury(config, stops, stops, here), false);
   assert.equal(guessMiss(here, here.start), 0);
+});
+
+test('nya spelen har tydliga svar och kort resa har lägre mål', () => {
+  const pairs = duelSet(stops, 3, seeded(5));
+  assert.equal(pairs.length, 3);
+  assert.equal(new Set(pairs.flat()).size, 6);
+  for (const [a, b] of pairs) assert.ok(Math.abs(a.start - b.start) >= 200);
+  const here = stops[0];
+  const set = digSet(stops, [here], here, seeded(9));
+  assert.ok(set.target !== here && set.options.includes(set.target) && set.options.length === 4);
+  assert.equal(tripConfig(config, 'short').partsNeeded, 3);
+  assert.ok(tripConfig(config, 'short').goal.regions < tripConfig(config, 'long').goal.regions);
 });

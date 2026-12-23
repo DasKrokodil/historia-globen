@@ -3,7 +3,7 @@
 import { t, formatEventTime } from '../model.js';
 import { LANG } from '../i18n.js';
 import { ui } from '../i18n.js';
-import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, isLit, VAULT } from '../resa-rules.js';
+import { job, reward, orderSet, courierResult, shuffledTiles, memorySet, baseLang, languageOptions, makeVault, vaultStep, isLit, VAULT, duelSet, digSet } from '../resa-rules.js';
 import { node, icon } from './resa-dom.js';
 
 const line = e => `${t(e.title)}: ${formatEventTime(e)}`;
@@ -69,16 +69,35 @@ function courier({ here, stops, data, done }) {
     c.setAttribute('cx', x);
     c.setAttribute('cy', y);
     c.setAttribute('r', 55);
+    c.setAttribute('vector-effect', 'non-scaling-stroke');
     map.append(c);
     return c;
   };
   map.append(land);
   const aim = dot('resa-aim', W / 2, H / 2);
   const result = node('div');
-  let over = false;
+  const ZOOM = 4;
+  let over = false, view = null; // view: det inzoomade fönstret
+  const zoomOut = node('button', 'link-btn', ui('resa.zoomOut'));
+  zoomOut.type = 'button';
+  zoomOut.hidden = true;
+  const look = (next) => {
+    view = next;
+    map.setAttribute('viewBox', view ? `${view.x} ${view.y} ${W / ZOOM} ${H / ZOOM}` : `0 0 ${W} ${H}`);
+    aim.setAttribute('r', view ? 55 / ZOOM : 55);
+    zoomOut.hidden = !view;
+  };
+  const zoomIn = (x, y) => {
+    aim.setAttribute('cx', x);
+    aim.setAttribute('cy', y);
+    look({ x: Math.max(0, Math.min(W - W / ZOOM, x - W / ZOOM / 2)), y: Math.max(0, Math.min(H - H / ZOOM, y - H / ZOOM / 2)) });
+  };
+  zoomOut.addEventListener('click', () => { look(null); map.focus({ preventScroll: true }); });
   const deliver = (x, y) => {
     if (over) return;
+    if (!view) return zoomIn(x, y);
     over = true;
+    look(null);
     aim.setAttribute('cx', x);
     aim.setAttribute('cy', y);
     const [lon, lat] = target.location.coordinates;
@@ -94,21 +113,23 @@ function courier({ here, stops, data, done }) {
   };
   map.addEventListener('click', e => {
     const box = map.getBoundingClientRect();
-    deliver((e.clientX - box.left) / box.width * W, (e.clientY - box.top) / box.height * H);
+    const fx = (e.clientX - box.left) / box.width, fy = (e.clientY - box.top) / box.height;
+    deliver(view ? view.x + fx * W / ZOOM : fx * W, view ? view.y + fy * H / ZOOM : fy * H);
   });
   map.addEventListener('keydown', e => {
     const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     const x = +aim.getAttribute('cx'), y = +aim.getAttribute('cy');
     if (step) {
       e.preventDefault();
-      aim.setAttribute('cx', Math.max(0, Math.min(W, x + step[0] * W / 72)));
-      aim.setAttribute('cy', Math.max(0, Math.min(H, y + step[1] * H / 36)));
+      const scale = view ? ZOOM : 1;
+      const nx = Math.max(0, Math.min(W, x + step[0] * W / 72 / scale)), ny = Math.max(0, Math.min(H, y + step[1] * H / 36 / scale));
+      if (view) zoomIn(nx, ny); else { aim.setAttribute('cx', nx); aim.setAttribute('cy', ny); }
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       deliver(x, y);
     }
   });
-  el.append(map, result);
+  el.append(map, zoomOut, result);
   return { kind: 'courier', el, postcard: false }; // kartan ska synas utan att rulla
 }
 
@@ -332,8 +353,59 @@ function vault({ done }) {
   return { kind: 'vault', el, postcard: false };
 }
 
+/** Vem är äldst? Tre snabba dueller. */
+function oldest(ctx) {
+  const pairs = duelSet(ctx.stops);
+  const el = node('div');
+  const count = node('p', 'resa-count');
+  count.setAttribute('role', 'status');
+  const options = node('div', 'intro-choices');
+  let round = 0, right = 0;
+  const draw = () => {
+    count.textContent = ui('resa.round', { n: round + 1, goal: pairs.length });
+    options.replaceChildren(...pairs[round].map(e => ctx.button(t(e.title), t(e.place), () => {
+      if (e.start === Math.min(...pairs[round].map(x => x.start))) right++;
+      if (++round < pairs.length) { draw(); options.querySelector('button').focus({ preventScroll: true }); return; }
+      ctx.done({ points: right === pairs.length ? 3 : right === pairs.length - 1 ? 1 : 0, facit: pairs.flat().map(line), events: pairs.flat() });
+    })));
+  };
+  draw();
+  el.append(node('p', 'intro-text', ui('resa.oldestTask')), count, options);
+  return { kind: 'oldest', el, postcard: false };
+}
+
+/** Utgrävningen: borsta fram bilden ruta för ruta och säg vad det är. Färre rutor ger mer lön. */
+function dig(ctx) {
+  const set = digSet(ctx.stops, ctx.visited, ctx.here);
+  const el = node('div');
+  const frame = node('div', 'resa-dig');
+  const picture = node('img');
+  picture.src = set.target.image.file;
+  picture.alt = ui('resa.coveredPicture');
+  const soil = node('div', 'resa-soil');
+  const count = node('p', 'resa-count', ui('resa.dug', { n: 0 }));
+  count.setAttribute('role', 'status');
+  let dug = 0;
+  for (let i = 0; i < 16; i++) {
+    const tile = node('button');
+    tile.type = 'button';
+    tile.setAttribute('aria-label', ui('resa.brush', { n: i + 1 }));
+    tile.addEventListener('click', () => { tile.disabled = true; count.textContent = ui('resa.dug', { n: ++dug }); });
+    soil.append(tile);
+  }
+  frame.append(picture, soil);
+  const options = node('div', 'intro-choices');
+  for (const e of set.options) {
+    options.append(ctx.button(t(e.title), null, () => ctx.done({
+      points: e !== set.target ? 0 : dug <= 5 ? 3 : 1, facit: [line(set.target)], events: [set.target],
+    })));
+  }
+  el.append(node('p', 'intro-text', ui('resa.digTask')), frame, ctx.credit(set.target), count, options);
+  return { kind: 'dig', el, postcard: false };
+}
+
 const GAMES = {
-  vault, ear, quote, rumor,
+  oldest, dig, vault, ear, quote, rumor,
   when: ctx => choice(ctx, 'when'),
   meanwhile: ctx => choice(ctx, 'meanwhile'),
   order, courier, puzzle, memory,

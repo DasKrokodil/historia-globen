@@ -79,7 +79,8 @@
   {
    "id": "archive",
    "games": [
-    "order"
+    "order",
+    "oldest"
    ]
   },
   {
@@ -98,7 +99,8 @@
    "id": "photo",
    "games": [
     "puzzle",
-    "memory"
+    "memory",
+    "dig"
    ]
   },
   {
@@ -133,5 +135,17 @@
  "thiefTakes": 2,
  "capsuleYears": 100,
  "capsuleFactor": 3,
- "knowledgeBonus": 1
+ "knowledgeBonus": 1,
+ "trips": {
+  "short": {
+   "parts": 3,
+   "regions": 3,
+   "ages": 2
+  },
+  "long": {
+   "parts": 5,
+   "regions": 4,
+   "ages": 3
+  }
+ }
 }
