@@ -857,7 +857,9 @@ export class Panel {
     if (!b) return;
     b.setAttribute('aria-pressed', String(!!eventsOn));
     if (this.waiting) return; // väntetexten står kvar under en tur (setWaiting)
-    b.setAttribute('aria-label', (t(this.copy.eventsToggleLabel) || 'Händelser {badge}').replace('{badge}', badge));
+    // I smal skärm står ett kortare ord på knappen i några språk (#4452); då finns det också i namnet (WCAG 2.5.3)
+    const short = ui('top.eventsShort'), label = (t(this.copy.eventsToggleLabel) || 'Händelser {badge}').replace('{badge}', badge);
+    b.setAttribute('aria-label', short && short !== ui('top.events') ? `${label} · ${short}` : label);
     b.setAttribute('title', t(this.copy.eventsToggleTitle) || '');
   }
 
