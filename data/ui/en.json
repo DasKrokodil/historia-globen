@@ -183,6 +183,7 @@
   "menu.share": "Share",
   "top.panel": "Meanwhile",
   "top.events": "Events",
+  "top.eventsShort": "Events",
   "top.layers": "Layers",
   "top.compare": "Compare two points in time",
   "top.compareTitle": "See two years on the same globe with a slider between them",

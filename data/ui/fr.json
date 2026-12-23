@@ -183,6 +183,7 @@
   "menu.share": "Partager",
   "top.panel": "Au même moment",
   "top.events": "Événements",
+  "top.eventsShort": "Faits",
   "top.layers": "Calques",
   "top.compare": "Comparer deux moments",
   "top.compareTitle": "Voir deux années sur le même globe avec un curseur entre elles",

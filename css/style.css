@@ -5422,7 +5422,7 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 /* ---------- Samtidigt: en växel och en lista (#4202, beslut 1 i designgranskningen 2026-12-20, ID-01, ID-02, ID-09, MD-05, MD-11, MD-16, TG-13) ----------
    Samtidigt öppnar listan, Händelser tänder och släcker markörerna. De står ihop som en pillerform med en tunn skiljelinje. Händelser är fylld
    (det vanliga aria-pressed-utseendet) och har siffran i en mörk bricka när den är på; av är den en vanlig knapp med "av" i en grå ram (#3498).
-   Ordet Händelser syns i bred skärm; i mobil och på surfplatta står bara siffran, och det tillgängliga namnet börjar ändå med ordet. */
+   Ordet Händelser syns alltid (#4452): i bred skärm och på surfplatta bredvid siffran, i mobil och på surfplatta litet ovanför siffran så att knappen inte blir så bred. */
 .split-btn { display: inline-flex; align-items: stretch; gap: 2px; }
 .split-btn > .chip-btn:first-child { border-radius: 999px 4px 4px 999px; }
 .split-btn > .chip-btn:last-child { border-radius: 4px 999px 999px 4px; }
@@ -5432,7 +5432,13 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 .events-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; }
 .events-toggle.is-waiting:hover { border-color: var(--line); }
 .events-toggle.is-waiting .count { background: var(--parchment-dim); }
-@media (max-width: 1000px) { .events-toggle .ev-word { display: none; } }
+.events-toggle .ev-short { display: none; }
+@media (max-width: 1000px) {
+  .top-actions .split-btn > .events-toggle { flex-direction: column; justify-content: center; gap: 1px; min-width: 44px; padding: 0 6px; }
+  .events-toggle .ev-word, .events-toggle .ev-short { font-size: 12px; line-height: 1.1; }
+  .top-actions .events-toggle .count { font-size: 12px; line-height: 1.15; }
+  .top-actions .events-toggle > .icon { display: none; }
+}
 @media (max-width: 760px) { .split-btn { flex: none; gap: 1px; } .top-actions .split-btn > .chip-btn { padding: 0 8px; } }
 
 /* Förvalet "I bild" i världsdelsflikarna: en tunn ram och en liten etikett i stället för en fylld knapp, så att det inte läses som ett filter (ID-09).
@@ -5678,10 +5684,21 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
   .top-actions { --icon-size: 17px; }
   .top-actions .chip-btn:has(> .icon) { gap: 5px; }
 }
-/* Telefonbredd: de längsta orden (franska och spanska) fyller första raden. Märket för Händelser är bara siffran eller "av" (som förut) och på de smalaste telefonerna
+/* Telefonbredd: de längsta orden (franska och spanska) fyller första raden. På de smalaste telefonerna
    (högst 370 px) har Samtidigt bara ordet, så att raden inte bryts i tre. Turer och Meny står på rad två och har ikon på alla bredder. */
-@media (max-width: 430px) { .top-actions .events-toggle > .icon { display: none; } }
-@media (max-width: 370px) { .top-actions #btn-panel > .icon { display: none; } }
+@media (max-width: 370px) {
+  .top-actions #btn-panel > .icon { display: none; }
+  .top-actions .split-btn > #btn-panel { padding: 0 6px; }
+  .top-actions .split-btn > .events-toggle { padding: 0 4px; }
+}
+/* Franska och spanska (#4452): kortare ord på knappen och ingen ikon för Samtidigt, så att raderna överst inte blir tre */
+@media (max-width: 1000px) {
+  .events-toggle .ev-word:lang(es), .events-toggle .ev-word:lang(fr) { display: none; }
+  .events-toggle .ev-short:lang(es), .events-toggle .ev-short:lang(fr) { display: inline; }
+}
+@media (max-width: 430px) {
+  .top-actions #btn-panel:lang(es) > .icon, .top-actions #btn-panel:lang(fr) > .icon { display: none; }
+}
 
 /* Lappen Börja här!: en liten lapp i mässing som står över Visste du?-kortet med en pil mot det. Ingen modal ruta: den täcker ingen knapp, tar inget tryck från globen
    och går att stänga. js/ui/borjahar.js lägger den (--bh-left, --bh-top, --bh-arrow) och döljer den när den inte ska visas. Med Lugn rörelse och prefers-reduced-motion står den still. */

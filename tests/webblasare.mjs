@@ -2141,6 +2141,8 @@ async function run(browser, vp) {
         const start = await nu();
         if (start.pressed !== 'false' || start.badge !== 'av' || start.open || start.expanded !== 'false') throw new Error(`${bredd}: starten ändrades: ${JSON.stringify(start)}`);
         if (!/^Händelser /.test(start.name ?? '')) throw new Error(`${bredd}: knappens namn börjar inte med ordet: "${start.name}"`);
+        // #4452: ordet Händelser syns på knappen också i mobil, inte bara "av"
+        if (!await fresh.locator('#btn-events .ev-word').isVisible()) throw new Error(`${bredd}: ordet Händelser syns inte på knappen`);
         // 2. Ett tryck på Händelser tänder markörerna utan att öppna listan, och är fylld med aria-pressed
         await fresh.click('#btn-events');
         await fresh.waitForFunction(() => document.getElementById('btn-events').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
