@@ -73,7 +73,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/eoraptor.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Eoraptor. Foto: Kentaro Ohno. Licens: CC BY 2.0.",
+          "en": "Mounted skeleton of Eoraptor. Photo: Kentaro Ohno. Licence: CC BY 2.0.",
+          "de": "Skelettmontage von Eoraptor. Foto: Kentaro Ohno. Lizenz: CC BY 2.0.",
+          "es": "Esqueleto montado de Eoraptor. Foto: Kentaro Ohno. Licencia: CC BY 2.0.",
+          "fr": "Squelette monté d’Eoraptor. Photo : Kentaro Ohno. Licence : CC BY 2.0."
+        },
+        "credit": "Kentaro Ohno / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-eoraptor"
+      }
     },
     {
       "id": "coelophysis",
@@ -116,6 +131,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 227,3–192,9 Millionen Jahre, Wikidata 216–196. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 227,3–192,9 millones de años, Wikidata 216–196. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 227,3 à 192,9 millions d’années, Wikidata 216 à 196. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/coelophysis.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Fossilt skelett av Coelophysis i sin sten. Foto: Gary Todd from Xinzheng, China. Licens: CC0.",
+          "en": "Fossil skeleton of Coelophysis in its rock matrix. Photo: Gary Todd from Xinzheng, China. Licence: CC0.",
+          "de": "Fossiles Skelett von Coelophysis im Gestein. Foto: Gary Todd from Xinzheng, China. Lizenz: CC0.",
+          "es": "Esqueleto fósil de Coelophysis en su roca. Foto: Gary Todd from Xinzheng, China. Licencia: CC0.",
+          "fr": "Squelette fossile de Coelophysis dans sa roche. Photo : Gary Todd from Xinzheng, China. Licence : CC0."
+        },
+        "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-bild-coelophysis"
       }
     },
     {
@@ -175,6 +205,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 227,3–199,5 Millionen Jahre, Wikidata 214–204. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 227,3–199,5 millones de años, Wikidata 214–204. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 227,3 à 199,5 millions d’années, Wikidata 214 à 204. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/plateosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Plateosaurus. Foto: Eduard Solà. Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Plateosaurus. Photo: Eduard Solà. Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Plateosaurus. Foto: Eduard Solà. Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Plateosaurus. Foto: Eduard Solà. Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Plateosaurus. Photo : Eduard Solà. Licence : CC BY-SA 3.0."
+        },
+        "credit": "Eduard Solà / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-plateosaurus"
       }
     },
     {
@@ -230,6 +275,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 237–174,7 Millionen Jahre, Wikidata 200–183. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 237–174,7 millones de años, Wikidata 200–183. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 237 à 174,7 millions d’années, Wikidata 200 à 183. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/massospondylus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Massospondylus. Foto: User:Ballista (foto), User:Firsfron (bildredigering). Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Massospondylus. Photo: User:Ballista (photo), User:Firsfron (image editing). Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Massospondylus. Foto: User:Ballista (Foto), User:Firsfron (Bildbearbeitung). Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Massospondylus. Foto: User:Ballista (foto), User:Firsfron (edición de imagen). Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Massospondylus. Photo : User:Ballista (photo), User:Firsfron (retouche). Licence : CC BY-SA 3.0."
+        },
+        "credit": "User:Ballista (foto), User:Firsfron (bildredigering) / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-massospondylus"
       }
     },
     {
@@ -269,7 +329,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/dilophosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skalle av Dilophosaurus. Foto: Sebastian Bergmann from Siegburg, Germany. Licens: CC BY-SA 2.0.",
+          "en": "Skull of Dilophosaurus. Photo: Sebastian Bergmann from Siegburg, Germany. Licence: CC BY-SA 2.0.",
+          "de": "Schädel von Dilophosaurus. Foto: Sebastian Bergmann from Siegburg, Germany. Lizenz: CC BY-SA 2.0.",
+          "es": "Cráneo de Dilophosaurus. Foto: Sebastian Bergmann from Siegburg, Germany. Licencia: CC BY-SA 2.0.",
+          "fr": "Crâne de Dilophosaurus. Photo : Sebastian Bergmann from Siegburg, Germany. Licence : CC BY-SA 2.0."
+        },
+        "credit": "Sebastian Bergmann from Siegburg, Germany / Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-bild-dilophosaurus"
+      }
     },
     {
       "id": "cryolophosaurus",
@@ -305,7 +380,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/cryolophosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Avgjutning: skelettuppställning av Cryolophosaurus. Foto: WehaveaTrex. Licens: CC BY-SA 4.0.",
+          "en": "Cast: mounted skeleton of Cryolophosaurus. Photo: WehaveaTrex. Licence: CC BY-SA 4.0.",
+          "de": "Abguss: Skelettmontage von Cryolophosaurus. Foto: WehaveaTrex. Lizenz: CC BY-SA 4.0.",
+          "es": "Molde: esqueleto montado de Cryolophosaurus. Foto: WehaveaTrex. Licencia: CC BY-SA 4.0.",
+          "fr": "Moulage : squelette monté de Cryolophosaurus. Photo : WehaveaTrex. Licence : CC BY-SA 4.0."
+        },
+        "credit": "WehaveaTrex / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-bild-cryolophosaurus"
+      }
     },
     {
       "id": "allosaurus",
@@ -353,7 +443,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/allosaurus.webp",
+        "kind": "illustration",
+        "style": "grotta",
+        "caption": {
+          "sv": "Rekonstruktion: skelettteckning av Allosaurus, inte ett fynd. Bild: Scott Hartman (publicerad av Daniel J. Chure och Mark A. Loewen). Licens: CC BY 4.0.",
+          "en": "Reconstruction: skeletal drawing of Allosaurus, not a find. Image: Scott Hartman (published by Daniel J. Chure and Mark A. Loewen). Licence: CC BY 4.0.",
+          "de": "Rekonstruktion: Skelettzeichnung von Allosaurus, kein Fund. Bild: Scott Hartman (veröffentlicht von Daniel J. Chure und Mark A. Loewen). Lizenz: CC BY 4.0.",
+          "es": "Reconstrucción: dibujo del esqueleto de Allosaurus, no un hallazgo. Imagen: Scott Hartman (publicado por Daniel J. Chure y Mark A. Loewen). Licencia: CC BY 4.0.",
+          "fr": "Reconstitution : dessin du squelette d’Allosaurus, pas une découverte. Image : Scott Hartman (publié par Daniel J. Chure et Mark A. Loewen). Licence : CC BY 4.0."
+        },
+        "credit": "Scott Hartman (publicerad av Daniel J. Chure och Mark A. Loewen) / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-bild-allosaurus"
+      }
     },
     {
       "id": "diplodocus",
@@ -440,6 +545,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 161,5–93,9 Millionen Jahre, Wikidata 155–150. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 161,5–93,9 millones de años, Wikidata 155–150. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 161,5 à 93,9 millions d’années, Wikidata 155 à 150. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/stegosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Licens: CC BY 4.0.",
+          "en": "Mounted skeleton of Stegosaurus. Photo: Susannah Maidment et al. & Natural History Museum, London. Licence: CC BY 4.0.",
+          "de": "Skelettmontage von Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Lizenz: CC BY 4.0.",
+          "es": "Esqueleto montado de Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Licencia: CC BY 4.0.",
+          "fr": "Squelette monté de Stegosaurus. Photo : Susannah Maidment et al. & Natural History Museum, London. Licence : CC BY 4.0."
+        },
+        "credit": "Susannah Maidment et al. & Natural History Museum, London / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-bild-stegosaurus"
       }
     },
     {
@@ -483,6 +603,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 161,5–143,1 Millionen Jahre, Wikidata 150–145. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 161,5–143,1 millones de años, Wikidata 150–145. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 161,5 à 143,1 millions d’années, Wikidata 150 à 145. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/giraffatitan.webp",
+        "kind": "illustration",
+        "style": "grotta",
+        "caption": {
+          "sv": "Rekonstruktion: konstnärlig bild av Giraffatitan i livet, inte ett fynd. Bild: Dmitry Bogdanov. Licens: Public domain.",
+          "en": "Reconstruction: artist’s image of Giraffatitan in life, not a find. Image: Dmitry Bogdanov. Licence: Public domain.",
+          "de": "Rekonstruktion: künstlerische Darstellung von Giraffatitan zu Lebzeiten, kein Fund. Bild: Dmitry Bogdanov. Lizenz: Public domain.",
+          "es": "Reconstrucción: imagen artística de Giraffatitan en vida, no un hallazgo. Imagen: Dmitry Bogdanov. Licencia: Public domain.",
+          "fr": "Reconstitution : image d’artiste de Giraffatitan de son vivant, pas une découverte. Image : Dmitry Bogdanov. Licence : Public domain."
+        },
+        "credit": "Dmitry Bogdanov / Wikimedia Commons",
+        "license": "Public domain",
+        "source": "commons-bild-giraffatitan"
       }
     },
     {
@@ -519,7 +654,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/kentrosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Kentrosaurus. Foto: H. Zell. Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Kentrosaurus. Photo: H. Zell. Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Kentrosaurus. Foto: H. Zell. Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Kentrosaurus. Foto: H. Zell. Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Kentrosaurus. Photo : H. Zell. Licence : CC BY-SA 3.0."
+        },
+        "credit": "H. Zell / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-kentrosaurus"
+      }
     },
     {
       "id": "mamenchisaurus",
@@ -563,7 +713,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/mamenchisaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Avgjutning: skelettuppställning av Mamenchisaurus. Foto: James St. John. Licens: CC BY 2.0.",
+          "en": "Cast: mounted skeleton of Mamenchisaurus. Photo: James St. John. Licence: CC BY 2.0.",
+          "de": "Abguss: Skelettmontage von Mamenchisaurus. Foto: James St. John. Lizenz: CC BY 2.0.",
+          "es": "Molde: esqueleto montado de Mamenchisaurus. Foto: James St. John. Licencia: CC BY 2.0.",
+          "fr": "Moulage : squelette monté de Mamenchisaurus. Photo : James St. John. Licence : CC BY 2.0."
+        },
+        "credit": "James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-mamenchisaurus"
+      }
     },
     {
       "id": "archaeopteryx",
@@ -610,6 +775,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 149,2–121,4 Millionen Jahre, Wikidata 150,8–148,5. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 149,2–121,4 millones de años, Wikidata 150,8–148,5. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 149,2 à 121,4 millions d’années, Wikidata 150,8 à 148,5. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/archaeopteryx.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Fossil av Archaeopteryx. Foto: Emily Willoughby. Licens: CC BY-SA 4.0.",
+          "en": "Fossil of Archaeopteryx. Photo: Emily Willoughby. Licence: CC BY-SA 4.0.",
+          "de": "Fossil von Archaeopteryx. Foto: Emily Willoughby. Lizenz: CC BY-SA 4.0.",
+          "es": "Fósil de Archaeopteryx. Foto: Emily Willoughby. Licencia: CC BY-SA 4.0.",
+          "fr": "Fossile d’Archaeopteryx. Photo : Emily Willoughby. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Emily Willoughby / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-bild-archaeopteryx"
       }
     },
     {
@@ -653,7 +833,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/compsognathus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Avgjutning av ett fossil av Compsognathus. Foto: H. Zell. Licens: CC BY-SA 3.0.",
+          "en": "Cast of a fossil of Compsognathus. Photo: H. Zell. Licence: CC BY-SA 3.0.",
+          "de": "Abguss eines Fossils von Compsognathus. Foto: H. Zell. Lizenz: CC BY-SA 3.0.",
+          "es": "Molde de un fósil de Compsognathus. Foto: H. Zell. Licencia: CC BY-SA 3.0.",
+          "fr": "Moulage d’un fossile de Compsognathus. Photo : H. Zell. Licence : CC BY-SA 3.0."
+        },
+        "credit": "H. Zell / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-compsognathus"
+      }
     },
     {
       "id": "rhamphorhynchus",
@@ -701,7 +896,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/rhamphorhynchus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Avgjutning av ett fossil av Rhamphorhynchus, huvudet är rekonstruerat. Foto: User:Ballista. Licens: CC BY-SA 3.0.",
+          "en": "Cast of a fossil of Rhamphorhynchus, the head is reconstructed. Photo: User:Ballista. Licence: CC BY-SA 3.0.",
+          "de": "Abguss eines Fossils von Rhamphorhynchus, der Kopf ist rekonstruiert. Foto: User:Ballista. Lizenz: CC BY-SA 3.0.",
+          "es": "Molde de un fósil de Rhamphorhynchus, con la cabeza reconstruida. Foto: User:Ballista. Licencia: CC BY-SA 3.0.",
+          "fr": "Moulage d’un fossile de Rhamphorhynchus, dont la tête est reconstituée. Photo : User:Ballista. Licence : CC BY-SA 3.0."
+        },
+        "credit": "User:Ballista / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-rhamphorhynchus"
+      }
     },
     {
       "id": "ichthyosaurus",
@@ -752,7 +962,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/ichthyosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skalle av Ichthyosaurus. Foto: Emőke Dénes. Licens: CC BY-SA 2.5.",
+          "en": "Skull of Ichthyosaurus. Photo: Emőke Dénes. Licence: CC BY-SA 2.5.",
+          "de": "Schädel von Ichthyosaurus. Foto: Emőke Dénes. Lizenz: CC BY-SA 2.5.",
+          "es": "Cráneo de Ichthyosaurus. Foto: Emőke Dénes. Licencia: CC BY-SA 2.5.",
+          "fr": "Crâne d’Ichthyosaurus. Photo : Emőke Dénes. Licence : CC BY-SA 2.5."
+        },
+        "credit": "Emőke Dénes / Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source": "commons-bild-ichthyosaurus"
+      }
     },
     {
       "id": "yutyrannus",
@@ -787,7 +1012,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/yutyrannus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Fossil av Yutyrannus (figur ur en vetenskaplig artikel). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licens: CC BY 4.0.",
+          "en": "Fossil of Yutyrannus (figure from a scientific article). Photo: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licence: CC BY 4.0.",
+          "de": "Fossil von Yutyrannus (Abbildung aus einem Fachartikel). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Lizenz: CC BY 4.0.",
+          "es": "Fósil de Yutyrannus (figura de un artículo científico). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licencia: CC BY 4.0.",
+          "fr": "Fossile de Yutyrannus (figure tirée d’un article scientifique). Photo : Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licence : CC BY 4.0."
+        },
+        "credit": "Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-bild-yutyrannus"
+      }
     },
     {
       "id": "psittacosaurus",
@@ -842,6 +1082,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 137,05–100,5 Millionen Jahre, Wikidata 126–101. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 137,05–100,5 millones de años, Wikidata 126–101. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 137,05 à 100,5 millions d’années, Wikidata 126 à 101. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/psittacosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Psittacosaurus. Foto: Rauantiques. Licens: CC BY-SA 4.0.",
+          "en": "Mounted skeleton of Psittacosaurus. Photo: Rauantiques. Licence: CC BY-SA 4.0.",
+          "de": "Skelettmontage von Psittacosaurus. Foto: Rauantiques. Lizenz: CC BY-SA 4.0.",
+          "es": "Esqueleto montado de Psittacosaurus. Foto: Rauantiques. Licencia: CC BY-SA 4.0.",
+          "fr": "Squelette monté de Psittacosaurus. Photo : Rauantiques. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Rauantiques / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-bild-psittacosaurus"
       }
     },
     {
@@ -901,6 +1156,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 154,8–66 Millionen Jahre, Wikidata 126–122. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 154,8–66 millones de años, Wikidata 126–122. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 154,8 à 66 millions d’années, Wikidata 126 à 122. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/iguanodon.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Iguanodon. Foto: Ben2. Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Iguanodon. Photo: Ben2. Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Iguanodon. Foto: Ben2. Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Iguanodon. Foto: Ben2. Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté d’Iguanodon. Photo : Ben2. Licence : CC BY-SA 3.0."
+        },
+        "credit": "Ben2 / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-iguanodon"
       }
     },
     {
@@ -960,6 +1230,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 125,77–72,2 Millionen Jahre, Wikidata 130,03–93,5. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 125,77–72,2 millones de años, Wikidata 130,03–93,5. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 125,77 à 72,2 millions d’années, Wikidata 130,03 à 93,5. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/spinosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skalle av Spinosaurus. Foto: Mike Bowler from Canada. Licens: CC BY 2.0.",
+          "en": "Skull of Spinosaurus. Photo: Mike Bowler from Canada. Licence: CC BY 2.0.",
+          "de": "Schädel von Spinosaurus. Foto: Mike Bowler from Canada. Lizenz: CC BY 2.0.",
+          "es": "Cráneo de Spinosaurus. Foto: Mike Bowler from Canada. Licencia: CC BY 2.0.",
+          "fr": "Crâne de Spinosaurus. Photo : Mike Bowler from Canada. Licence : CC BY 2.0."
+        },
+        "credit": "Mike Bowler from Canada / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-spinosaurus"
       }
     },
     {
@@ -1003,6 +1288,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 113,2–106,3 Millionen Jahre, Wikidata 98–97. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 113,2–106,3 millones de años, Wikidata 98–97. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 113,2 à 106,3 millions d’années, Wikidata 98 à 97. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/giganotosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skalle av Giganotosaurus. Foto: Barracuda1983 (antagen upphovsperson enligt Commons). Licens: Public domain.",
+          "en": "Skull of Giganotosaurus. Photo: Barracuda1983 (assumed author according to Commons). Licence: Public domain.",
+          "de": "Schädel von Giganotosaurus. Foto: Barracuda1983 (laut Commons vermuteter Urheber). Lizenz: Public domain.",
+          "es": "Cráneo de Giganotosaurus. Foto: Barracuda1983 (autor supuesto según Commons). Licencia: Public domain.",
+          "fr": "Crâne de Giganotosaurus. Photo : Barracuda1983 (auteur présumé selon Commons). Licence : Public domain."
+        },
+        "credit": "Barracuda1983 (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+        "license": "Public domain",
+        "source": "commons-bild-giganotosaurus"
       }
     },
     {
@@ -1046,6 +1346,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 110,1–106,3 Millionen Jahre, Wikidata 9,6–9,2. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 110,1–106,3 millones de años, Wikidata 9,6–9,2. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 110,1 à 106,3 millions d’années, Wikidata 9,6 à 9,2. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/argentinosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Ofullständigt lårben (femur) av Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Licens: CC BY 2.0.",
+          "en": "Incomplete thigh bone (femur) of Argentinosaurus. Photo: Beatrice Murch from Buenos Aires, Argentina. Licence: CC BY 2.0.",
+          "de": "Unvollständiger Oberschenkelknochen (Femur) von Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Lizenz: CC BY 2.0.",
+          "es": "Fémur incompleto de Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Licencia: CC BY 2.0.",
+          "fr": "Fémur incomplet d’Argentinosaurus. Photo : Beatrice Murch from Buenos Aires, Argentina. Licence : CC BY 2.0."
+        },
+        "credit": "Beatrice Murch from Buenos Aires, Argentina / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-argentinosaurus"
       }
     },
     {
@@ -1082,7 +1397,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/muttaburrasaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Muttaburrasaurus. Foto: Casliber (antagen upphovsperson enligt Commons). Licens: Public domain.",
+          "en": "Mounted skeleton of Muttaburrasaurus. Photo: Casliber (assumed author according to Commons). Licence: Public domain.",
+          "de": "Skelettmontage von Muttaburrasaurus. Foto: Casliber (laut Commons vermuteter Urheber). Lizenz: Public domain.",
+          "es": "Esqueleto montado de Muttaburrasaurus. Foto: Casliber (autor supuesto según Commons). Licencia: Public domain.",
+          "fr": "Squelette monté de Muttaburrasaurus. Photo : Casliber (auteur présumé selon Commons). Licence : Public domain."
+        },
+        "credit": "Casliber (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+        "license": "Public domain",
+        "source": "commons-bild-muttaburrasaurus"
+      }
     },
     {
       "id": "leaellynasaura",
@@ -1118,7 +1448,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/leaellynasaura.webp",
+        "kind": "illustration",
+        "style": "grotta",
+        "caption": {
+          "sv": "Rekonstruktion: konstnärlig bild av Leaellynasaura i livet, inte ett fynd. Bild: Danny Cicchetti. Licens: CC BY-SA 3.0.",
+          "en": "Reconstruction: artist’s image of Leaellynasaura in life, not a find. Image: Danny Cicchetti. Licence: CC BY-SA 3.0.",
+          "de": "Rekonstruktion: künstlerische Darstellung von Leaellynasaura zu Lebzeiten, kein Fund. Bild: Danny Cicchetti. Lizenz: CC BY-SA 3.0.",
+          "es": "Reconstrucción: imagen artística de Leaellynasaura en vida, no un hallazgo. Imagen: Danny Cicchetti. Licencia: CC BY-SA 3.0.",
+          "fr": "Reconstitution : image d’artiste de Leaellynasaura de son vivant, pas une découverte. Image : Danny Cicchetti. Licence : CC BY-SA 3.0."
+        },
+        "credit": "Danny Cicchetti / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-leaellynasaura"
+      }
     },
     {
       "id": "deinonychus",
@@ -1165,6 +1510,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 143,1–93,9 Millionen Jahre, Wikidata 115–108. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 143,1–93,9 millones de años, Wikidata 115–108. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 143,1 à 93,9 millions d’années, Wikidata 115 à 108. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/deinonychus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skalle av Deinonychus. Foto: Rob Hurson. Licens: CC BY-SA 2.0.",
+          "en": "Skull of Deinonychus. Photo: Rob Hurson. Licence: CC BY-SA 2.0.",
+          "de": "Schädel von Deinonychus. Foto: Rob Hurson. Lizenz: CC BY-SA 2.0.",
+          "es": "Cráneo de Deinonychus. Foto: Rob Hurson. Licencia: CC BY-SA 2.0.",
+          "fr": "Crâne de Deinonychus. Photo : Rob Hurson. Licence : CC BY-SA 2.0."
+        },
+        "credit": "Rob Hurson / Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-bild-deinonychus"
       }
     },
     {
@@ -1220,6 +1580,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 89,8–66 Millionen Jahre, Wikidata 75–71. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 89,8–66 millones de años, Wikidata 75–71. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 89,8 à 66 millions d’années, Wikidata 75 à 71. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/velociraptor.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Velociraptor. Foto: Eduard Solà Vázquez. Licens: CC BY 3.0.",
+          "en": "Mounted skeleton of Velociraptor. Photo: Eduard Solà Vázquez. Licence: CC BY 3.0.",
+          "de": "Skelettmontage von Velociraptor. Foto: Eduard Solà Vázquez. Lizenz: CC BY 3.0.",
+          "es": "Esqueleto montado de Velociraptor. Foto: Eduard Solà Vázquez. Licencia: CC BY 3.0.",
+          "fr": "Squelette monté de Velociraptor. Photo : Eduard Solà Vázquez. Licence : CC BY 3.0."
+        },
+        "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source": "commons-bild-velociraptor"
       }
     },
     {
@@ -1271,6 +1646,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/tyrannosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Tyrannosaurus. Foto: ScottRobertAnselmo. Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Tyrannosaurus. Photo: ScottRobertAnselmo. Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Tyrannosaurus. Foto: ScottRobertAnselmo. Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Tyrannosaurus. Foto: ScottRobertAnselmo. Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Tyrannosaurus. Photo : ScottRobertAnselmo. Licence : CC BY-SA 3.0."
+        },
+        "credit": "ScottRobertAnselmo / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-tyrannosaurus"
       }
     },
     {
@@ -1318,6 +1708,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–65. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–65. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 65. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/triceratops.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Triceratops. Foto: Allie Caulfield (original), User:MathKnight (bearbetning). Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Triceratops. Photo: Allie Caulfield (original), User:MathKnight (adaptation). Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Triceratops. Foto: Allie Caulfield (original), User:MathKnight (Bearbeitung). Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Triceratops. Foto: Allie Caulfield (original), User:MathKnight (adaptación). Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Triceratops. Photo : Allie Caulfield (original), User:MathKnight (adaptation). Licence : CC BY-SA 3.0."
+        },
+        "credit": "Allie Caulfield (original), User:MathKnight (bearbetning) / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-triceratops"
       }
     },
     {
@@ -1354,7 +1759,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/majungasaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Avgjutning av en skalle av Majungasaurus. Foto: James St. John. Licens: CC BY 2.0.",
+          "en": "Cast of a skull of Majungasaurus. Photo: James St. John. Licence: CC BY 2.0.",
+          "de": "Abguss eines Schädels von Majungasaurus. Foto: James St. John. Lizenz: CC BY 2.0.",
+          "es": "Molde de un cráneo de Majungasaurus. Foto: James St. John. Licencia: CC BY 2.0.",
+          "fr": "Moulage d’un crâne de Majungasaurus. Photo : James St. John. Licence : CC BY 2.0."
+        },
+        "credit": "James St. John / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-majungasaurus"
+      }
     },
     {
       "id": "therizinosaurus",
@@ -1389,7 +1809,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/therizinosaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Framben av Therizinosaurus. Foto: Yuya Tamai from Gifu, Japan. Licens: CC BY 2.0.",
+          "en": "Forelimbs of Therizinosaurus. Photo: Yuya Tamai from Gifu, Japan. Licence: CC BY 2.0.",
+          "de": "Vordergliedmaßen von Therizinosaurus. Foto: Yuya Tamai from Gifu, Japan. Lizenz: CC BY 2.0.",
+          "es": "Miembros anteriores de Therizinosaurus. Foto: Yuya Tamai from Gifu, Japan. Licencia: CC BY 2.0.",
+          "fr": "Membres antérieurs de Therizinosaurus. Photo : Yuya Tamai from Gifu, Japan. Licence : CC BY 2.0."
+        },
+        "credit": "Yuya Tamai from Gifu, Japan / Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bild-therizinosaurus"
+      }
     },
     {
       "id": "pteranodon",
@@ -1425,7 +1860,22 @@
         "pbdb",
         "wikidata"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/pteranodon.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Pteranodon. Foto: JJonahJackalope. Licens: CC BY-SA 4.0.",
+          "en": "Mounted skeleton of Pteranodon. Photo: JJonahJackalope. Licence: CC BY-SA 4.0.",
+          "de": "Skelettmontage von Pteranodon. Foto: JJonahJackalope. Lizenz: CC BY-SA 4.0.",
+          "es": "Esqueleto montado de Pteranodon. Foto: JJonahJackalope. Licencia: CC BY-SA 4.0.",
+          "fr": "Squelette monté de Pteranodon. Photo : JJonahJackalope. Licence : CC BY-SA 4.0."
+        },
+        "credit": "JJonahJackalope / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-bild-pteranodon"
+      }
     },
     {
       "id": "elasmosaurus",
@@ -1472,6 +1922,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 93,9–72,2 Millionen Jahre, Wikidata 80,5–72,1. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 93,9–72,2 millones de años, Wikidata 80,5–72,1. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 93,9 à 72,2 millions d’années, Wikidata 80,5 à 72,1. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/elasmosaurus.webp",
+        "kind": "illustration",
+        "style": "grotta",
+        "caption": {
+          "sv": "Rekonstruktion: konstnärlig bild av Elasmosaurus i livet, inte ett fynd. Bild: Dmitry Bogdanov. Licens: CC BY-SA 4.0.",
+          "en": "Reconstruction: artist’s image of Elasmosaurus in life, not a find. Image: Dmitry Bogdanov. Licence: CC BY-SA 4.0.",
+          "de": "Rekonstruktion: künstlerische Darstellung von Elasmosaurus zu Lebzeiten, kein Fund. Bild: Dmitry Bogdanov. Lizenz: CC BY-SA 4.0.",
+          "es": "Reconstrucción: imagen artística de Elasmosaurus en vida, no un hallazgo. Imagen: Dmitry Bogdanov. Licencia: CC BY-SA 4.0.",
+          "fr": "Reconstitution : image d’artiste d’Elasmosaurus de son vivant, pas une découverte. Image : Dmitry Bogdanov. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Dmitry Bogdanov / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-bild-elasmosaurus"
       }
     },
     {
@@ -1531,6 +1996,21 @@
         "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 100,5–61,66 Millionen Jahre, Wikidata 82–65. Verwendet wird die PBDB-Zeitspanne.",
         "es": "Las fuentes discrepan: la PBDB indica unos 100,5–61,66 millones de años, Wikidata 82–65. Se usa el intervalo de la PBDB.",
         "fr": "Les sources divergent : la PBDB indique environ 100,5 à 61,66 millions d’années, Wikidata 82 à 65. L’intervalle de la PBDB est utilisé."
+      },
+      "image": {
+        "file": "images/jordens/mosasaurus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Skelettuppställning av Mosasaurus. Foto: Ghedoghedo. Licens: CC BY-SA 3.0.",
+          "en": "Mounted skeleton of Mosasaurus. Photo: Ghedoghedo. Licence: CC BY-SA 3.0.",
+          "de": "Skelettmontage von Mosasaurus. Foto: Ghedoghedo. Lizenz: CC BY-SA 3.0.",
+          "es": "Esqueleto montado de Mosasaurus. Foto: Ghedoghedo. Licencia: CC BY-SA 3.0.",
+          "fr": "Squelette monté de Mosasaurus. Photo : Ghedoghedo. Licence : CC BY-SA 3.0."
+        },
+        "credit": "Ghedoghedo / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-bild-mosasaurus"
       }
     },
     {
@@ -1633,7 +2113,22 @@
       "sources": [
         "pbdb"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/olenellus.webp",
+        "kind": "historisk",
+        "style": "grotta",
+        "caption": {
+          "sv": "Fossil av Olenellus. Foto: TheoricienQuantique. Licens: Public domain.",
+          "en": "Fossil of Olenellus. Photo: TheoricienQuantique. Licence: Public domain.",
+          "de": "Fossil von Olenellus. Foto: TheoricienQuantique. Lizenz: Public domain.",
+          "es": "Fósil de Olenellus. Foto: TheoricienQuantique. Licencia: Public domain.",
+          "fr": "Fossile d’Olenellus. Photo : TheoricienQuantique. Licence : Public domain."
+        },
+        "credit": "TheoricienQuantique / Wikimedia Commons",
+        "license": "Public domain",
+        "source": "commons-bild-olenellus"
+      }
     }
   ]
 }
