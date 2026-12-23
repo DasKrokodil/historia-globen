@@ -1,17 +1,48 @@
-# Hämta allt kvar: kör `python3 tools/hamta_lokalt.py --allt-kvar --push` på GitHubs egna servrar, på begäran.
+# Hämta allt kvar: kör `python3 tools/hamta_lokalt.py --fran-indata` på GitHubs egna servrar, på begäran.
 # Gör att nedladdningar som annars görs hemifrån (docs/hamta-lokalt.md, beslut 2026-12-09 och 2026-12-10) kan startas
 # från telefonen: GitHub-appen, Actions, "Hämta allt kvar", "Run workflow". Ingen dator behövs.
 # Bara workflow_dispatch: ingen schedule och ingen push- eller pull_request-trigger, och bara från main.
-# Varje väntande omgång (tools/hamta_lokalt.py, ALLT_KVAR, och listorna i data/utkast/hamta-kvar/) läggs på sin egen
+# Läget allt-kvar (förvalt) tar varje väntande omgång (tools/hamta_lokalt.py, ALLT_KVAR, och listorna i
+# data/utkast/hamta-kvar/); de andra lägena tar en omgång enligt fälten (#4498). Varje omgång läggs på sin egen
 # gren inkommande/<namn>. Grenen rör aldrig main, skickas aldrig med force, och en omgång vars gren redan finns hoppas över.
 # Flödet hämtar bara filer och ändrar inga fakta; licens, motiv och källor bedöms efteråt av en agent (källpolicyn).
+# SÄKERHET: fälten går bara in som miljövariabler och får aldrig skrivas som ${{ … }} i ett run-block
+# (skriptinjektion). De kontrolleras i tools/hamta_lokalt.py (tolka_indata) innan något körs: fast lista av lägen,
+# säkra namn och adresser bara hos Wikimedia, Wikidata och Wikipedia.
 # Inga hemligheter används; skriptet anropar bara öppna tjänster (Wikimedia, Wikidata, Wikipedia) med en generisk User-Agent.
-# Stoppar en tjänst oss (429) tar nästa körning vid där den slutade.
+# Stoppar en tjänst oss (429) pushas det som hann hämtas; resten tas i en ny körning (nytt namn, eller ta bort grenen).
 name: Hämta allt kvar
 
 on:
   workflow_dispatch:
     inputs:
+      lage:
+        description: Vad ska hämtas?
+        required: false
+        default: allt-kvar
+        type: choice
+        options:
+          - allt-kvar
+          - artbilder
+          - huvudstader
+          - bildsok
+          - bildkandidater
+          - urls
+      namn:
+        description: Omgångens namn, blir grenen inkommande/<namn> (tomt = läge och tid; inte för allt-kvar)
+        required: false
+        default: ''
+        type: string
+      urval:
+        description: 'bildsok: tema, händelse-id (komma) eller alla. huvudstader: kvar eller riken. bildkandidater: världsdel'
+        required: false
+        default: ''
+        type: string
+      adresser:
+        description: 'Bara urls: adresser hos Wikimedia/Wikidata/Wikipedia med mellanslag, var och en med ev. filnamn efter'
+        required: false
+        default: ''
+        type: string
       torr:
         description: Bara visa vad som skulle hämtas (ingenting hämtas eller pushas)
         required: false
@@ -34,6 +65,10 @@ jobs:
     permissions:
       contents: write
     env:
+      LAGE: ${{ inputs.lage }}
+      NAMN: ${{ inputs.namn }}
+      URVAL: ${{ inputs.urval }}
+      ADRESSER: ${{ inputs.adresser }}
       TORR: ${{ inputs.torr }}
     steps:
       - uses: actions/checkout@v4
@@ -42,14 +77,10 @@ jobs:
           python-version: '3.12'
       - name: Hämta
         run: |
-          set -uo pipefail
+          set +e -uo pipefail   # +e: GitHub kör annars med -e, och sammanfattningen skrivs aldrig när hämtningen misslyckas
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$TORR" = "true" ]; then
-            python3 tools/hamta_lokalt.py --allt-kvar --torr 2>&1 | tee "$RUNNER_TEMP/hamta.log"
-          else
-            python3 tools/hamta_lokalt.py --allt-kvar --push 2>&1 | tee "$RUNNER_TEMP/hamta.log"
-          fi
+          python3 tools/hamta_lokalt.py --fran-indata 2>&1 | tee "$RUNNER_TEMP/hamta.log"
           kod=${PIPESTATUS[0]}
           {
             echo "### Hämta allt kvar"
@@ -58,6 +89,6 @@ jobs:
             sed -n '/^Sammanfattning:/,$p' "$RUNNER_TEMP/hamta.log"
             echo '```'
             echo
-            echo "Grenar som pushades heter inkommande/<namn>. Säg till Claude Code: \"Grenarna är pushade\"."
+            echo "Om grenar pushades: säg till Claude Code \"Grenarna är pushade\"."
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$kod"
