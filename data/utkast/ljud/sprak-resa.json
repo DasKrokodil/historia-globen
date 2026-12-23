@@ -1,0 +1,938 @@
+{
+ "anmarkning": "Utkast till ljudspelet (gissa språket), 2026-12-23. Läses inte av appen. Commons sök-API svarade 429, så ordens filer är funna via Wikidata (P443) och inga filsidor är öppnade: licens, talare, ljudkvalitet och betydelse ska kontrolleras per fil före användning. kontrollerad=true betyder att Q-id, ISO 639-3 och minst tre filnamn är sedda. Extra fält: filer (filnamn på Commons, samma ordning som ord).",
+ "sprak": [
+  {
+   "lang": "sv",
+   "qid": "Q9027",
+   "iso3": "swe",
+   "namn": "svenska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, germanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "sjuksköterska",
+    "fredag",
+    "sover",
+    "världar"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9027 (swe)-Salgo60-sjuksköterska.wav",
+    "LL-Q9027 (swe)-Moonhouse-fredag.wav",
+    "LL-Q9027 (swe)-Ainali-sover.wav",
+    "LL-Q9027 (swe)-Ainali-världar.wav"
+   ],
+   "not": "Spelarnas trygga start. Sj-ljud och tonaccent. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "en",
+   "qid": "Q1860",
+   "iso3": "eng",
+   "namn": "engelska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, germanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "dog",
+    "science",
+    "unicorn",
+    "grateful"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q1860 (eng)-Back ache-dog.wav",
+    "LL-Q1860 (eng)-Nattes à chat-science.wav",
+    "LL-Q1860 (eng)-Wodencafe-unicorn.wav",
+    "LL-Q1860 (eng)-Wodencafe-grateful.wav"
+   ],
+   "not": "Nybörjarspråk. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "de",
+   "qid": "Q188",
+   "iso3": "deu",
+   "namn": "tyska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, germanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "Wasser",
+    "Sonne",
+    "Brot",
+    "Katze",
+    "Hund"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q188 (deu)-Sebastian Wallroth-Wasser.wav",
+    "LL-Q188 (deu)-Sebastian Wallroth-Sonne.wav",
+    "LL-Q188 (deu)-Sebastian Wallroth-Brot.wav",
+    "LL-Q188 (deu)-Sebastian Wallroth-Katze.wav",
+    "LL-Q188 (deu)-Sebastian Wallroth-Hund.wav"
+   ],
+   "not": "Nybörjarspråk. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "es",
+   "qid": "Q1321",
+   "iso3": "spa",
+   "namn": "spanska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, romanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "hola",
+    "agua",
+    "pan",
+    "perro",
+    "libro"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q1321 (spa)-Nicolas Lopez de Silanes WMFr-hola.wav",
+    "LL-Q1321 (spa)-Eavqwiki-agua.wav",
+    "LL-Q1321 (spa)-Eavqwiki-pan.wav",
+    "LL-Q1321 (spa)-Eavqwiki-perro.wav",
+    "LL-Q1321 (spa)-Eavqwiki-libro.wav"
+   ],
+   "not": "Nybörjarspråk; rolig förväxling med portugisiska och italienska. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "fr",
+   "qid": "Q150",
+   "iso3": "fra",
+   "namn": "franska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, romanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "bonjour",
+    "eau",
+    "maison",
+    "soleil",
+    "chien"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q150 (fra)-LoquaxFR-bonjour.wav",
+    "LL-Q150 (fra)-0x010C-eau.wav",
+    "LL-Q150 (fra)-0x010C-maison.wav",
+    "LL-Q150 (fra)-Roptat-soleil.wav",
+    "LL-Q150 (fra)-0x010C-chien.wav"
+   ],
+   "not": "Nybörjarspråk; nasalvokaler. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "it",
+   "qid": "Q652",
+   "iso3": "ita",
+   "namn": "italienska",
+   "niva": 1,
+   "familj": "Indoeuropeiska, romanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "casa",
+    "sole",
+    "gatto",
+    "mare",
+    "neve"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q652 (ita)-Ciampix-casa.wav",
+    "LL-Q652 (ita)-LangPao-sole.wav",
+    "LL-Q652 (ita)-Brian (Sciking)-gatto.wav",
+    "LL-Q652 (ita)-LangPao-mare.wav",
+    "LL-Q652 (ita)-LangPao-neve.wav"
+   ],
+   "not": "Lätt melodi, förväxlas med spanska. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "pt",
+   "qid": "Q5146",
+   "iso3": "por",
+   "namn": "portugisiska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, romanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "casa",
+    "sol",
+    "gato",
+    "cão",
+    "amigo"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q5146 (por)-Santamarcanda-casa.wav",
+    "LL-Q5146 (por)-Santamarcanda-sol.wav",
+    "LL-Q5146 (por)-Santamarcanda-gato.wav",
+    "LL-Q5146 (por)-Santamarcanda-cão.wav",
+    "LL-Q5146 (por)-Polomo-amigo.wav"
+   ],
+   "not": "Förväxling med spanska. Kontrollera talarens variant (Brasilien/Portugal) på filsidan. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "nl",
+   "qid": "Q7411",
+   "iso3": "nld",
+   "namn": "nederländska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, germanska",
+   "varldsdel": "Europa",
+   "ord": [
+    "hond",
+    "Marathontoren",
+    "Langgerekt dwarshuis"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q7411 (nld)-Robin van der Vliet-hond.wav",
+    "LL-Q7411 (nld)-Procrastineur49-Marathontoren.wav",
+    "LL-Q7411 (nld)-Frank Geerlings-Langgerekt dwarshuis.wav"
+   ],
+   "not": "Förväxling med tyska och engelska. Bara hond är ett vardagsord; de andra är ett torn- och husnamn, byt om filsökning på Commons ger bättre. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "pl",
+   "qid": "Q809",
+   "iso3": "pol",
+   "namn": "polska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, slaviska",
+   "varldsdel": "Europa",
+   "ord": [
+    "dom",
+    "kot",
+    "pies",
+    "książka"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q809 (pol)-Gower-dom.wav",
+    "LL-Q809 (pol)-Gower-kot.wav",
+    "LL-Q809 (pol)-Gower-pies.wav",
+    "LL-Q809 (pol)-Gower-książka.wav"
+   ],
+   "not": "Förväxling med ryska. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ru",
+   "qid": "Q7737",
+   "iso3": "rus",
+   "namn": "ryska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, slaviska",
+   "varldsdel": "Europa",
+   "ord": [
+    "вода",
+    "дом",
+    "кот",
+    "государство"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q7737 (rus)-Lvova-вода.wav",
+    "LL-Q7737 (rus)-Infovarius-дом.wav",
+    "LL-Q7737 (rus)-Lvova-кот.wav",
+    "LL-Q7737 (rus)-Lvova-государство.wav"
+   ],
+   "not": "Stort slaviskt språk. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "eu",
+   "qid": "Q8752",
+   "iso3": "eus",
+   "namn": "baskiska",
+   "niva": 3,
+   "familj": "Isolat",
+   "varldsdel": "Europa",
+   "ord": [
+    "etxe",
+    "katu",
+    "txakur",
+    "liburu",
+    "esne"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q8752 (eus)-Xabier Cañas-etxe.wav",
+    "LL-Q8752 (eus)-Xabier Cañas-katu.wav",
+    "LL-Q8752 (eus)-Xabier Cañas-txakur.wav",
+    "LL-Q8752 (eus)-Xabier Cañas-liburu.wav",
+    "LL-Q8752 (eus)-Xabier Cañas-esne.wav"
+   ],
+   "not": "Minoritetsspråk utan kända släktingar. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "br",
+   "qid": "Q12107",
+   "iso3": "bre",
+   "namn": "bretonska",
+   "niva": 3,
+   "familj": "Indoeuropeiska, keltiska",
+   "varldsdel": "Europa",
+   "ord": [
+    "dour",
+    "heol",
+    "kazh",
+    "ki"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q12107 (bre)-ThonyVezbe-dour.wav",
+    "LL-Q12107 (bre)-ThonyVezbe-heol.wav",
+    "LL-Q12107 (bre)-Nadej Roudour-kazh.wav",
+    "LL-Q12107 (bre)-Nadej Roudour-ki.wav"
+   ],
+   "not": "Hotat minoritetsspråk i Frankrike. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "cy",
+   "qid": "Q9309",
+   "iso3": "cym",
+   "namn": "kymriska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, keltiska",
+   "varldsdel": "Europa",
+   "ord": [
+    "Ewenni",
+    "Ceinewydd",
+    "Crymlyn"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9309 (cym)-Jason.nlw-Ewenni.wav",
+    "LL-Q9309 (cym)-Jason.nlw-Ceinewydd.wav",
+    "LL-Q9309 (cym)-Jason.nlw-Crymlyn.wav"
+   ],
+   "not": "Minoritetsspråk med det tonlösa ll-ljudet. OBS: ortnamn, inga vardagsord hittades i Wikidata. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ar",
+   "qid": "Q13955",
+   "iso3": "ara",
+   "namn": "arabiska",
+   "niva": 1,
+   "familj": "Afroasiatiska, semitiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "سلام",
+    "سحر"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q13955 (ara)-Spotless Mind1988-سلام.wav",
+    "LL-Q13955 (ara)-Spotless Mind1988-سحر.wav"
+   ],
+   "not": "Lätt att känna igen. غزة (Gaza) är en ortnamnsfil och bör bytas ut. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "he",
+   "qid": "Q9288",
+   "iso3": "heb",
+   "namn": "hebreiska",
+   "niva": 2,
+   "familj": "Afroasiatiska, semitiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "שלום",
+    "אוקיינוס",
+    "סיפור",
+    "טלפון"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9288 (heb)-YaronSh-שלום.wav",
+    "LL-Q9288 (heb)-Ijon-אוקיינוס.wav",
+    "LL-Q9288 (heb)-Ijon-סיפור.wav",
+    "LL-Q9288 (heb)-Ijon-טלפון.wav"
+   ],
+   "not": "Förväxling med arabiska. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "fa",
+   "qid": "Q9168",
+   "iso3": "fas",
+   "namn": "persiska",
+   "niva": 2,
+   "familj": "Indoeuropeiska, iranska",
+   "varldsdel": "Asien",
+   "ord": [
+    "آب",
+    "خانه",
+    "نان",
+    "گربه",
+    "کتاب"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9168 (fas)-Darafsh-آب.wav",
+    "LL-Q9168 (fas)-Darafsh-خانه.wav",
+    "LL-Q9168 (fas)-Darafsh-نان.wav",
+    "LL-Q9168 (fas)-Mazanin (مازنین)-گربه.wav",
+    "LL-Q9168 (fas)-Darafsh-کتاب.wav"
+   ],
+   "not": "Arabisk skrift men helt annan släkt. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "tr",
+   "qid": "Q256",
+   "iso3": "tur",
+   "namn": "turkiska",
+   "niva": 2,
+   "familj": "Turkiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "kedi",
+    "anne",
+    "kuş",
+    "anahtar",
+    "karpuz"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q256 (tur)-Basak-kedi.wav",
+    "LL-Q256 (tur)-ToprakM-anne.wav",
+    "LL-Q256 (tur)-Basak-kuş.wav",
+    "LL-Q256 (tur)-Basak-anahtar.wav",
+    "LL-Q256 (tur)-ToprakM-karpuz.wav"
+   ],
+   "not": "Vokalharmoni. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "hi",
+   "qid": "Q1568",
+   "iso3": "hin",
+   "namn": "hindi",
+   "niva": 2,
+   "familj": "Indoeuropeiska, indoariska",
+   "varldsdel": "Asien",
+   "ord": [
+    "पानी",
+    "कुत्ता",
+    "हवा",
+    "जंगल",
+    "आसमान"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q1568 (hin)-AryamanA-पानी.wav",
+    "LL-Q1568 (hin)-AryamanA-कुत्ता.wav",
+    "LL-Q1568 (hin)-AryamanA-हवा.wav",
+    "LL-Q1568 (hin)-AryamanA-जंगल.wav",
+    "LL-Q1568 (hin)-AryamanA-आसमान.wav"
+   ],
+   "not": "Stort språk; förväxling med bengali. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "bn",
+   "qid": "Q9610",
+   "iso3": "ben",
+   "namn": "bengali",
+   "niva": 2,
+   "familj": "Indoeuropeiska, indoariska",
+   "varldsdel": "Asien",
+   "ord": [
+    "নমস্কার",
+    "ধন্যবাদ",
+    "জল",
+    "বাড়ি",
+    "কুকুর"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9610 (ben)-Titodutta-নমস্কার.wav",
+    "LL-Q9610 (ben)-Titodutta-ধন্যবাদ.wav",
+    "LL-Q9610 (ben)-Titodutta-জল.wav",
+    "LL-Q9610 (ben)-Titodutta-বাড়ি.wav",
+    "LL-Q9610 (ben)-Titodutta-কুকুর.wav"
+   ],
+   "not": "Störst filmängd. Hälsningsord skiljer mellan grupper; variera. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ta",
+   "qid": "Q5885",
+   "iso3": "tam",
+   "namn": "tamil",
+   "niva": 3,
+   "familj": "Dravidiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "பூனை",
+    "தீவு",
+    "தாத்தா",
+    "கதவே"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q5885 (tam)-Sriveenkat-பூனை.wav",
+    "LL-Q5885 (tam)-Sriveenkat-தீவு.wav",
+    "LL-Q5885 (tam)-Sriveenkat-தாத்தா.wav",
+    "LL-Q5885 (tam)-Sriveenkat-கதவே.wav"
+   ],
+   "not": "Dravidiskt; förväxling med malayalam. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ml",
+   "qid": "Q36236",
+   "iso3": "mal",
+   "namn": "malayalam",
+   "niva": 3,
+   "familj": "Dravidiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "നമസ്കാരം",
+    "നന്ദി",
+    "വെള്ളം",
+    "വീട്",
+    "പൂച്ച"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q36236 (mal)-Netha Hussain-നമസ്കാരം.wav",
+    "LL-Q36236 (mal)-Vis M-നന്ദി.wav",
+    "LL-Q36236 (mal)-Vis M-വെള്ളം.wav",
+    "LL-Q36236 (mal)-Vis M-വീട്.wav",
+    "LL-Q36236 (mal)-Vis M-പൂച്ച.wav"
+   ],
+   "not": "Förväxling med tamil. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "sat",
+   "qid": "Q33965",
+   "iso3": "sat",
+   "namn": "santali",
+   "niva": 3,
+   "familj": "Austroasiatiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "ᱚᱲᱟᱜ",
+    "ᱯᱩᱥᱤ",
+    "ᱥᱮᱛᱟ",
+    "ᱢᱮᱨᱚᱢ"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q33965 (sat)-R Ashwani Banjan Murmu-ᱚᱲᱟᱜ.wav",
+    "LL-Q33965 (sat)-Ramjit Tudu-ᱯᱩᱥᱤ.wav",
+    "LL-Q33965 (sat)-Joy sagar Murmu-ᱥᱮᱛᱟ.wav",
+    "LL-Q33965 (sat)-Joy sagar Murmu-ᱢᱮᱨᱚᱢ.wav"
+   ],
+   "not": "Ursprungsfolksspråk (santalerna) i Indien med egen skrift. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ja",
+   "qid": "Q5287",
+   "iso3": "jpn",
+   "namn": "japanska",
+   "niva": 1,
+   "familj": "Japanska språk",
+   "varldsdel": "Asien",
+   "ord": [
+    "家",
+    "太陽",
+    "犬",
+    "友達",
+    "山",
+    "雨"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q5287 (jpn)-葵心-家.wav",
+    "LL-Q5287 (jpn)-葵心-太陽.wav",
+    "LL-Q5287 (jpn)-葵心-犬.wav",
+    "LL-Q5287 (jpn)-葵心-友達.wav",
+    "LL-Q5287 (jpn)-Higa4-山.wav",
+    "LL-Q5287 (jpn)-葵心-雨.wav"
+   ],
+   "not": "Lätt att känna igen på rytmen. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "cmn",
+   "qid": "Q9192",
+   "iso3": "cmn",
+   "namn": "mandarin (kinesiska)",
+   "niva": 1,
+   "familj": "Sinotibetanska",
+   "varldsdel": "Asien",
+   "ord": [
+    "耕者有其田",
+    "中央广场",
+    "土地改革紀念館"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9192 (cmn)-Levi Highway (列维劳德)-耕者有其田.wav",
+    "LL-Q9192 (cmn)-Jouketou-中央广场.wav",
+    "LL-Q9192 (cmn)-Levi Highway (列维劳德)-土地改革紀念館.wav"
+   ],
+   "not": "Tonspråk. Bara namn och fraser fanns i Wikidata, sök vardagsord på Commons. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "th",
+   "qid": "Q9217",
+   "iso3": "tha",
+   "namn": "thailändska",
+   "niva": 2,
+   "familj": "Tai-kadai",
+   "varldsdel": "Asien",
+   "ord": [
+    "หมู",
+    "ควัน",
+    "สมมาตร",
+    "ระบบนิเวศ"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9217 (tha)-Lim Natee-หมู.wav",
+    "LL-Q9217 (tha)-Patsagorn Y.-ควัน.wav",
+    "LL-Q9217 (tha)-Patsagorn Y.-สมมาตร.wav",
+    "LL-Q9217 (tha)-Patsagorn Y.-ระบบนิเวศ.wav"
+   ],
+   "not": "Tonspråk; förväxling med vietnamesiska. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "vi",
+   "qid": "Q9199",
+   "iso3": "vie",
+   "namn": "vietnamesiska",
+   "niva": 2,
+   "familj": "Austroasiatiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "nhảy",
+    "xanh",
+    "gặp"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q9199 (vie)-Jessica Nguyen (Pamputt)-nhảy.wav",
+    "LL-Q9199 (vie)-Jessica Nguyen (Pamputt)-xanh.wav",
+    "LL-Q9199 (vie)-Jessica Nguyen (Pamputt)-gặp.wav"
+   ],
+   "not": "Tonspråk. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "tl",
+   "qid": "Q34057",
+   "iso3": "tgl",
+   "namn": "tagalog",
+   "niva": 3,
+   "familj": "Austronesiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "Oo",
+    "Pansit",
+    "Kaugalian",
+    "Panunumpa"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q34057 (tgl)-Kunokuno-Oo.wav",
+    "LL-Q34057 (tgl)-Mateo Ferranco (Matthew Relucio)-Pansit.wav",
+    "LL-Q34057 (tgl)-Kunokuno-Kaugalian.wav",
+    "LL-Q34057 (tgl)-Kunokuno-Panunumpa.wav"
+   ],
+   "not": "Förväxling med indonesiska och spanska lånord. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ban",
+   "qid": "Q33070",
+   "iso3": "ban",
+   "namn": "balinesiska",
+   "niva": 3,
+   "familj": "Austronesiska",
+   "varldsdel": "Asien",
+   "ord": [
+    "céléng",
+    "Semut",
+    "Kambing",
+    "Macan"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q33070 (ban)-Bayu Gita-céléng.wav",
+    "LL-Q33070 (ban)-Bayu Gita-Semut.wav",
+    "LL-Q33070 (ban)-Carma citrawati-Kambing.wav",
+    "LL-Q33070 (ban)-Carma citrawati-Macan.wav"
+   ],
+   "not": "Regionalt språk i Indonesien. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ig",
+   "qid": "Q33578",
+   "iso3": "ibo",
+   "namn": "igbo",
+   "niva": 3,
+   "familj": "Niger-Kongo",
+   "varldsdel": "Afrika",
+   "ord": [
+    "ụlọ",
+    "ewu",
+    "akwa"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q33578 (ibo)-Iwuala chisom-ụlọ.wav",
+    "LL-Q33578 (ibo)-Iwuala chisom-ewu.wav",
+    "LL-Q33578 (ibo)-Sayvhior-akwa.wav"
+   ],
+   "not": "Tonspråk i Nigeria. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "yo",
+   "qid": "Q34311",
+   "iso3": "yor",
+   "namn": "yoruba",
+   "niva": 3,
+   "familj": "Niger-Kongo",
+   "varldsdel": "Afrika",
+   "ord": [
+    "Òṣogbo",
+    "Sápẹ́lẹ́",
+    "Ìlá-Ọ̀ràngún"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q34311 (yor)-Pet002-Òṣogbo.wav",
+    "LL-Q34311 (yor)-Olaturn123-Sápẹ́lẹ́.wav",
+    "LL-Q34311 (yor)-Olaturn123-Ìlá-Ọ̀ràngún.wav"
+   ],
+   "not": "Tonspråk. OBS: ortnamn, inga vardagsord hittades i Wikidata. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ha",
+   "qid": "Q56475",
+   "iso3": "hau",
+   "namn": "hausa",
+   "niva": 3,
+   "familj": "Afroasiatiska, tchadiska",
+   "varldsdel": "Afrika",
+   "ord": [
+    "kai",
+    "wannan",
+    "shi"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q56475 (hau)-HausaDictionary-kai.wav",
+    "LL-Q56475 (hau)-HausaDictionary-wannan.wav",
+    "LL-Q56475 (hau)-HausaDictionary-shi.wav"
+   ],
+   "not": "Stort språk i Västafrika; korta ord, byt gärna mot längre. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "sw",
+   "qid": "Q7838",
+   "iso3": "swa",
+   "namn": "swahili",
+   "niva": 2,
+   "familj": "Niger-Kongo, bantu",
+   "varldsdel": "Afrika",
+   "ord": [
+    "Pikipiki",
+    "Morogoro",
+    "Singida"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q7838 (swa)-Byera04-Pikipiki.wav",
+    "LL-Q7838 (swa)-Byera04-Morogoro.wav",
+    "LL-Q7838 (swa)-Byera04-Singida.wav"
+   ],
+   "not": "Stort lingua franca. OBS: mest ortnamn i Wikidata. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "rw",
+   "qid": "Q33573",
+   "iso3": "kin",
+   "namn": "kinyarwanda",
+   "niva": 3,
+   "familj": "Niger-Kongo, bantu",
+   "varldsdel": "Afrika",
+   "ord": [
+    "imbwa",
+    "Inzovu",
+    "Ingagi",
+    "Ihene",
+    "Isazi"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q33573 (kin)-Adygrafix250-imbwa.wav",
+    "LL-Q33573 (kin)-Adygrafix250-Inzovu.wav",
+    "LL-Q33573 (kin)-Adygrafix250-Ingagi.wav",
+    "LL-Q33573 (kin)-Adygrafix250-Ihene.wav",
+    "LL-Q33573 (kin)-Adygrafix250-Isazi.wav"
+   ],
+   "not": "Bantuspråk; djurord som barn gillar. Förväxling med swahili. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "bci",
+   "qid": "Q35107",
+   "iso3": "bci",
+   "namn": "baoulé",
+   "niva": 3,
+   "familj": "Niger-Kongo",
+   "varldsdel": "Afrika",
+   "ord": [
+    "sua",
+    "fluwa",
+    "jaba",
+    "kakao"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q35107 (bci)-Franckk1-sua.wav",
+    "LL-Q35107 (bci)-N'guess ange-fluwa.wav",
+    "LL-Q35107 (bci)-N'guess ange-jaba.wav",
+    "LL-Q35107 (bci)-Koffi.noel-kakao.wav"
+   ],
+   "not": "Språk i Elfenbenskusten. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "qu",
+   "qid": "Q5218",
+   "iso3": "que",
+   "namn": "quechua",
+   "niva": 3,
+   "familj": "Quechua",
+   "varldsdel": "Sydamerika",
+   "ord": [
+    "allqu",
+    "sisay",
+    "usay"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q5218 (que)-Eavq-allqu.wav",
+    "LL-Q5218 (que)-Elwinlhq-sisay.wav",
+    "LL-Q5218 (que)-Elwinlhq-usay.wav"
+   ],
+   "not": "Ursprungsfolksspråk i Anderna. Makrospråk: ange talarens variant. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "ht",
+   "qid": "Q33491",
+   "iso3": "hat",
+   "namn": "haitisk kreol",
+   "niva": 3,
+   "familj": "Franskbaserad kreol",
+   "varldsdel": "Nordamerika",
+   "ord": [
+    "Istwa",
+    "Lavalas",
+    "Gwo dekouvèt"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q33491 (hat)-Jnermano-Istwa.wav",
+    "LL-Q33491 (hat)-Jnermano-Lavalas.wav",
+    "LL-Q33491 (hat)-Jnermano-Gwo dekouvèt.wav"
+   ],
+   "not": "Förväxling med franska. Få filer. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "atj",
+   "qid": "Q56590",
+   "iso3": "atj",
+   "namn": "atikamekw",
+   "niva": 3,
+   "familj": "Algiska",
+   "varldsdel": "Nordamerika",
+   "ord": [
+    "Manawan",
+    "Opictikweak",
+    "Moriak",
+    "Katino"
+   ],
+   "kontrollerad": true,
+   "filer": [
+    "LL-Q56590 (atj)-Bilbo40-Manawan.wav",
+    "LL-Q56590 (atj)-Missatikamekw-Opictikweak.wav",
+    "LL-Q56590 (atj)-Missatikamekw-Moriak.wav",
+    "LL-Q56590 (atj)-Missatikamekw-Katino.wav"
+   ],
+   "not": "Ursprungsfolksspråk i Québec. Bara 8 filer, främst namn; betydelsen är inte kontrollerad. Fråga helst talargruppen innan det används. Q-id och ISO-kod kontrollerade i Wikidata; filnamnen är länkade från Wikidata (P443)."
+  },
+  {
+   "lang": "mi",
+   "qid": "Q36451",
+   "iso3": "mri",
+   "namn": "maori",
+   "niva": 2,
+   "familj": "Austronesiska, polynesiska",
+   "varldsdel": "Oceanien",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  },
+  {
+   "lang": "sm",
+   "qid": "Q34011",
+   "iso3": "smo",
+   "namn": "samoanska",
+   "niva": 3,
+   "familj": "Austronesiska, polynesiska",
+   "varldsdel": "Oceanien",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  },
+  {
+   "lang": "haw",
+   "qid": "Q33569",
+   "iso3": "haw",
+   "namn": "hawaiiska",
+   "niva": 3,
+   "familj": "Austronesiska, polynesiska",
+   "varldsdel": "Oceanien",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  },
+  {
+   "lang": "gn",
+   "qid": "Q35876",
+   "iso3": "grn",
+   "namn": "guaraní",
+   "niva": 3,
+   "familj": "Tupí",
+   "varldsdel": "Sydamerika",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  },
+  {
+   "lang": "nv",
+   "qid": "Q13310",
+   "iso3": "nav",
+   "namn": "navajo",
+   "niva": 3,
+   "familj": "Na-dene",
+   "varldsdel": "Nordamerika",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  },
+  {
+   "lang": "kl",
+   "qid": "Q25355",
+   "iso3": "kal",
+   "namn": "grönländska",
+   "niva": 3,
+   "familj": "Eskaleutiska",
+   "varldsdel": "Nordamerika",
+   "ord": [],
+   "kontrollerad": false,
+   "filer": [],
+   "not": "Valt för spridningen. Q-id och ISO-kod kontrollerade i Wikidata. Inga Lingua Libre-filer sedda; måste sökas på Commons."
+  }
+ ]
+}

@@ -34,6 +34,7 @@ import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
+import { TimeTravel } from './ui/resa.js';
 import { ContentWarning } from './ui/content-warning.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
@@ -1083,6 +1084,10 @@ async function start() {
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
 
+  // Tidsresenären (#472): prototyp i provläget ?prova=resa (#4458), bara på dev, tills den är utvärderad
+  const resa = isProva('resa')
+    ? new TimeTravel($('app'), data, { globe, timeline }) : null;
+
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.
   const refreshDetail = () => { if (panel.selectedId && !$('detail').hidden) panel.showDetail(data.byId[panel.selectedId]); };
   const hunt = new Hunt({
@@ -1201,6 +1206,10 @@ async function start() {
   app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
   surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
+  if (resa) {
+    surfaces.watch('resa', resa.root, 'dialog', refocus => resa.close(refocus !== false), { opener: $('more-toggle') });
+    resa.open().catch(err => console.warn(err));
+  }
   // Förslagsformuläret är modalt (#4336, S-02): medan det är öppet blockeras toppraden (se surfaces.onStateChange nedan), och fokus går tillbaka
   // till knappen bara när formuläret stängs av besökaren (refocus), inte när en annan dialog öppnas och tar fokus (S-10)
   surfaces.watch('feedback', $('feedback'), 'dialog', refocus => feedback.close(refocus !== false), { opener: () => feedback.opener, modal: true });

@@ -1,0 +1,66 @@
+# Hämta språkljud (#472): ljudklippen till språkspelet, ur listan data/utkast/ljud/sprak-resa.json, på GitHubs servrar.
+# Startas för hand: Actions, "Hämta språkljud", "Run workflow". Bara från main, ingen schedule och ingen push-trigger.
+# Allt läggs på en ny gren sprakljud/<körning> med en pull request; main rörs aldrig. Licens (PD, CC0, CC BY, CC BY-SA)
+# läses ur filsidans uppgifter av tools/ljud_sprak.py. Inga hemligheter används. Stoppar Wikimedia (429) sparas det som
+# hann hämtas, och nästa körning efter sammanslagning fortsätter där den slutade.
+name: Hämta språkljud
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_sprak:
+        description: Antal klipp per språk
+        required: false
+        default: '3'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hamta-sprakljud
+  cancel-in-progress: false
+
+jobs:
+  hamta:
+    name: Hämta språkljud
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PER_SPRAK: ${{ inputs.per_sprak }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installera ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Hämta
+        run: |
+          set -euo pipefail
+          [[ "$PER_SPRAK" =~ ^[1-9]$ ]] || { echo "::error::per_sprak ska vara 1-9"; exit 1; }
+          python3 tools/ljud_sprak.py --per-sprak "$PER_SPRAK" 2>&1 | tee "$RUNNER_TEMP/hamta.log"
+          { echo "### Hämta språkljud"; echo '```'; sed -n '/^Sammanfattning:/,$p' "$RUNNER_TEMP/hamta.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Lägg klippen på en gren och öppna en pull request
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- audio/resa data/resa-ljud.json data/sources.json)" ]; then
+            echo "Inga nya klipp; ingen gren eller pull request." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gren="sprakljud/${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$gren"
+          git add audio/resa data/resa-ljud.json data/sources.json
+          git commit -m "Språkljud till Tidsresenären (#472)"
+          git push origin "$gren"
+          tekst="Klipp hämtade av arbetsflödet Hämta språkljud (del av #472). Licens och talare är lästa ur filsidornas uppgifter; stickprova några filsidor (länkarna finns i data/sources.json) och lyssna på klippen före sammanslagning."
+          gh pr create --base main --head "$gren" --title "Språkljud till Tidsresenären" --body "$tekst" \
+            || echo "Grenen ligger kvar: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${gren}?expand=1" >> "$GITHUB_STEP_SUMMARY"

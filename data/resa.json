@@ -1,0 +1,151 @@
+{
+ "schema": "historia-globen/resa@1",
+ "note": "Prototyp av tidsresenärsspelet (#472, beslut 2026-12-22). Bara regelvärden och händelse-id:n: alla historiska uppgifter räknas fram ur händelserna, så filen påstår inga fakta.",
+ "meanwhileWindow": 25,
+ "ages": [
+  {
+   "id": "early",
+   "until": 499
+  },
+  {
+   "id": "middle",
+   "until": 1499
+  },
+  {
+   "id": "late"
+  }
+ ],
+ "goal": {
+  "regions": 4,
+  "ages": 3
+ },
+ "stops": [
+  "jordbrukets-borjan",
+  "potatisen-tams",
+  "tybrind-vig",
+  "stonehenge",
+  "kilskriften",
+  "caral",
+  "cheopspyramiden",
+  "mohenjo-daro",
+  "kakao-hos-mokaya",
+  "lapitafolket-nar-tonga",
+  "karthago-grundas",
+  "olympiska-spelen",
+  "teotihuacan-solpyramiden",
+  "borobudur-byggs",
+  "al-qarawiyyin-grundas",
+  "polynesier-nar-hawaii",
+  "lanse-aux-meadows",
+  "cahokia",
+  "angkor-wat",
+  "nan-madol-byggs",
+  "stora-zimbabwe",
+  "moai-rapa-nui",
+  "ife-huvudet",
+  "tenochtitlan",
+  "jikji",
+  "machu-picchu",
+  "gutenberg",
+  "taj-mahal",
+  "cherokeeskriften",
+  "telegraflinjen-genom-australien",
+  "wright",
+  "fotbolls-vm-1930",
+  "ghanas-sjalvstandighet",
+  "apollo-11",
+  "www",
+  "sydafrikas-forsta-fria-val"
+ ],
+ "audioEvents": [
+  "luxemburgska-blir-nationalsprak",
+  "retoromanska-blir-nationalsprak"
+ ],
+ "languages": [
+  "lb",
+  "rm",
+  "nl",
+  "de",
+  "fr",
+  "it",
+  "pt",
+  "es",
+  "ro",
+  "da"
+ ],
+ "startCoins": 8,
+ "cluePrice": 1,
+ "themes": [
+  {
+   "id": "archive",
+   "games": [
+    "order",
+    "oldest"
+   ]
+  },
+  {
+   "id": "courier",
+   "games": [
+    "courier"
+   ]
+  },
+  {
+   "id": "spy",
+   "games": [
+    "vault"
+   ]
+  },
+  {
+   "id": "photo",
+   "games": [
+    "puzzle",
+    "memory",
+    "dig"
+   ]
+  },
+  {
+   "id": "language",
+   "games": [
+    "ear",
+    "quote"
+   ]
+  },
+  {
+   "id": "reporter",
+   "games": [
+    "meanwhile",
+    "rumor"
+   ]
+  }
+ ],
+ "souvenirs": [
+  "marble",
+  "button",
+  "flute",
+  "shell",
+  "crayons",
+  "spinner"
+ ],
+ "bagSize": 3,
+ "certificateAt": 2,
+ "certificateBonus": 1,
+ "partsNeeded": 5,
+ "innPrice": 1,
+ "thiefRisk": 0.25,
+ "thiefTakes": 2,
+ "capsuleYears": 100,
+ "capsuleFactor": 3,
+ "knowledgeBonus": 1,
+ "trips": {
+  "short": {
+   "parts": 3,
+   "regions": 3,
+   "ages": 2
+  },
+  "long": {
+   "parts": 5,
+   "regions": 4,
+   "ages": 3
+  }
+ }
+}
