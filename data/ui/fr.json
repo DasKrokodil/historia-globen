@@ -1928,6 +1928,7 @@
   "prova.overraska.share": "Partager",
   "prova.overraska.dashed": "Ligne en pointillés sur la carte : les événements n’ont pas eu lieu en même temps.",
   "prova.gissa.question": "Qu’est-ce qui est arrivé en premier ?",
+  "prova.gissa.skip": "Voir la réponse",
   "prova.gissa.right": "Exact !",
   "prova.gissa.wrong": "Pas cette fois.",
   "prova.gissa.answer": "En premier : {name}.",

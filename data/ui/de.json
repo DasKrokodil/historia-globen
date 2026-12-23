@@ -1928,6 +1928,7 @@
   "prova.overraska.share": "Teilen",
   "prova.overraska.dashed": "Gestrichelte Linie auf der Karte: Die Ereignisse fanden nicht gleichzeitig statt.",
   "prova.gissa.question": "Was war zuerst?",
+  "prova.gissa.skip": "Antwort zeigen",
   "prova.gissa.right": "Richtig!",
   "prova.gissa.wrong": "Diesmal nicht.",
   "prova.gissa.answer": "Zuerst: {name}.",

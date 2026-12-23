@@ -1808,6 +1808,7 @@
   "prova.overraska.share": "Dela",
   "prova.overraska.dashed": "Streckat streck på kartan: händelserna pågick inte samtidigt.",
   "prova.gissa.question": "Vad kom först?",
+  "prova.gissa.skip": "Visa svaret",
   "prova.gissa.right": "Rätt!",
   "prova.gissa.wrong": "Inte den här gången.",
   "prova.gissa.answer": "Först: {name}.",

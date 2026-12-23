@@ -17,17 +17,19 @@ export function overraskaUrval(funfacts, byId, { hoppa = {}, filter = null, synl
 }
 
 /**
- * Gissningen i provläget Gissa först: { forst, nasta, years, approx } när det går att säga säkert vad som kom först, annars null.
- * Den första händelsen ska vara slut innan nästa börjar; är något årtal ungefärligt krävs ett större avstånd.
+ * Gissningen i provläget Gissa först: { forst, nasta, alla, years, approx } när det går att säga säkert vad som kom först, annars null.
+ * Den första händelsen ska vara slut innan var och en av de andra börjar; är något årtal ungefärligt krävs ett större avstånd.
  */
 export function gissaFraga(f, byId) {
   const evs = (f.events ?? []).map(id => byId[id]);
   if (evs.length < 2 || evs.some(e => !e || e.kind === 'person')) return null;
-  const [forst, nasta] = [...evs].sort((a, b) => a.start - b.start);
-  const gap = nasta.start - spanOf(forst).end;
-  const approx = isApprox(forst) || isApprox(nasta);
-  const minst = [forst, nasta].some(e => !(e.precision >= 8)) ? 200 : approx ? 100 : 2;
-  return gap >= minst ? { forst, nasta, years: roundGap(gap, approx), approx } : null;
+  const alla = [...evs].sort((a, b) => a.start - b.start);
+  const [forst, nasta] = alla;
+  const slut = spanOf(forst).end;
+  const ungefar = e => isApprox(forst) || isApprox(e);
+  const saker = e => e.start - slut >= ([forst, e].some(x => !(x.precision >= 8)) ? 200 : ungefar(e) ? 100 : 2);
+  if (!alla.slice(1).every(saker)) return null;
+  return { forst, nasta, alla, years: roundGap(nasta.start - slut, ungefar(nasta)), approx: ungefar(nasta) };
 }
 
 // Förkortningar som slutar med punkt utan att meningen gör det (sv, en, de, es, fr)
