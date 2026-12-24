@@ -210,6 +210,7 @@ data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal vär
 data/turer/           guidade turer: index.json (id, etiketter och en kort post per tur i meta, skriven av tools/tur_index.mjs; det enda som hämtas vid start) och en fil per tur, som hämtas när Turer-menyn öppnas eller en tur startar via länk (#47, #4247)
 data/sources.json     källregister
 data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
+data/ord.json         språklabbets ord på fem språk, grupperade efter ursprung med källa (provläge, #4200)
 data/humor/           humor.json: satirvarianter per händelse, bara sv och en, approved: true sätts av en människa (#924, #2623)
 data/version.json     versionsnummer och länk till releaserna
 data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)
