@@ -3416,7 +3416,7 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språklabbet (?prova=sprakbord): orden grupperas efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Provläget Språklabbet (?prova=sprakbord): orden trycks fram i rotspetsarna och binds ihop efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -3432,16 +3432,29 @@ async function run(browser, vp) {
       await tp.locator('#theme-menu .prova-ord-oppna').click();
       await tp.locator('#prova-ord[open]').waitFor({ timeout: T.step });
       if (await tp.locator('#theme-menu').isVisible()) throw new Error('Teman stod kvar');
-      const ord = await tp.locator('.prova-ord-ord').count();
-      for (let i = 0; i < ord; i++) {
-        await tp.locator('.prova-ord-ord').nth(i).click();
-        const s = await tp.evaluate(() => ({ former: document.querySelectorAll('.prova-ord-grupp li').length,
-          utanKalla: [...document.querySelectorAll('.prova-ord-grupp')].filter(g => !g.querySelector('.prova-ord-kalla a')).length,
-          bred: document.querySelector('#prova-ord').scrollWidth > document.querySelector('#prova-ord').clientWidth }));
-        if (s.former !== 5 || s.utanKalla || s.bred) throw new Error(`ord ${i}: ${JSON.stringify(s)}`);
+      // Orden trycks fram ett och ett i rotspetsarna (#4697); prickarna räknar dem och ligger kvar när man byter ord
+      const val = tp.locator('.prova-ord-val label');
+      for (let i = 0; i < await val.count(); i++) {
+        await val.nth(i).click();
+        const dolda = tp.locator('button.prova-ord-spets:not([aria-pressed])');
+        if (await dolda.count() !== 4 || await tp.locator('.prova-ord-spets .ord').count() !== 1) throw new Error(`ord ${i}: börjar inte med ett ord framme och fyra knoppar`);
+        while (await dolda.count()) await dolda.first().click();
+        const s = await tp.evaluate(() => { const d = document.querySelector('#prova-ord'); return { former: d.querySelectorAll('.prova-ord-spets .ord').length, prickar: d.querySelectorAll('label:has(:checked) .prickar .pa').length,
+          linjer: d.querySelectorAll('.prova-ord-jord .band').length, kalla: !!d.querySelector('.prova-ord-under .prova-ord-kalla a'),
+          utanKalla: [...d.querySelectorAll('.prova-ord-grupp')].filter(g => !g.querySelector('.prova-ord-kalla a')).length,
+          nycklar: (d.textContent.match(/prova\.ord\.\w+|\{\w+\}/g) ?? []).join(), bred: d.scrollWidth > d.clientWidth }; });
+        if (s.former !== 5 || s.prickar !== 5 || !s.linjer || !s.kalla || s.utanKalla || s.nycklar || s.bred) throw new Error(`ord ${i}: ${JSON.stringify(s)}`);
       }
       await tp.locator('[data-ord="hund"]').click();
-      if (await tp.locator('.prova-ord-grupp.is-lan').count() !== 1) throw new Error('lånet är inte märkt');
+      if (await tp.locator('.prova-ord-grupp.is-lan').count() !== 1 || await tp.locator('.prova-ord-jord .band.lan').count() !== 1) throw new Error('lånet är inte märkt');
+      // Börja om: förklaringen till hund nämner chien och väntar tills man vill läsa den
+      await tp.locator('.prova-ord-gor button').nth(1).click();
+      const fork = tp.locator('.prova-ord-under .forklaring');
+      if (/chien/.test(await fork.textContent())) throw new Error('förklaringen avslöjar ett ord som inte är framme');
+      await fork.locator('button').click();
+      if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
+      await tp.locator('.prova-ord-gor button').first().click();
+      if (await tp.locator('.prova-ord-spets .ord').count() !== 5) throw new Error('Visa alla visade inte alla ord');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord.png`) });
       await tp.keyboard.press('Escape');
       await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });
@@ -21176,11 +21189,58 @@ async function run(browser, vp) {
         }
         if (i < steps.length - 1) await card.locator('.geo-play').click({ timeout: T.step });
       }
+      // Nedslaget (#4719): Spela igen startar om förloppet, och med minskad rörelse visas slutbilden direkt, utan knappen
+      const nedslag = () => cp.evaluate(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag);
+      await cp.emulateMedia({ reducedMotion: 'no-preference' });
+      await card.locator('.geo-step').first().click({ timeout: T.step }); // Föregående, och tillbaka: kortet ritas om
+      await card.locator('.geo-play').click({ timeout: T.step });
+      await card.locator('.geo-tour-replay').click({ timeout: T.step });
+      if (await nedslag() === 'klart') throw new Error('Spela igen startade inte om nedslaget');
+      await cp.emulateMedia({ reducedMotion: 'reduce' });
+      await cp.waitForFunction(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag === 'klart', null, { timeout: T.step });
+      await card.locator('.geo-step').first().click({ timeout: T.step });
+      await card.locator('.geo-play').click({ timeout: T.step });
+      await cp.waitForFunction(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag === 'klart', null, { timeout: T.step });
+      if (await card.locator('.geo-tour-replay').count()) throw new Error('Spela igen visas trots minskad rörelse');
       await card.locator('.geo-play').click({ timeout: T.step }); // Klar
       const slut = await cp.evaluate(() => ({ dolda: [...document.querySelectorAll('.geo-tour')].every(k => k.hidden), fokus: document.activeElement?.dataset.tour, reglage: document.querySelector('.geo-track').offsetParent !== null }));
       if (!slut.dolda || slut.fokus !== 'dinosaurernas-tid' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${steps.length} steg, tiden följer och reglaget kommer tillbaka`;
+    } finally { await cp.close(); }
+  });
+
+  // Turen Bergskedjorna (#4720): bergen finns i stegen, växer mellan två steg och försvinner när turen slutar
+  await check('jordens läge: turen Bergskedjorna reser bergen med tiden och zoomar tillbaka efteråt (#4720)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/bergskedjorna.json')).json()).steps.map(s => ({ title: s.title.sv, ranges: s.ranges })));
+      const card = cp.locator('.geo-tour[data-tour="bergskedjorna"]'), start = cp.locator('.geo-tour-start[data-tour="bergskedjorna"]');
+      await start.waitFor({ state: 'attached', timeout: T.load });
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) await mer.click();
+      await start.click({ timeout: T.step });
+      const lage = () => cp.evaluate(() => Object.fromEntries((document.querySelector('canvas[data-bergskedjor]')?.dataset.bergskedjor ?? '').split(' ').filter(Boolean).map(x => x.split(':')).map(([id, h]) => [id, Number(h)])));
+      const hojder = [];
+      for (const [i, s] of steps.entries()) {
+        await cp.waitForFunction(([title, ids]) => document.querySelector('.geo-tour[data-tour="bergskedjorna"] .geo-tour-title')?.textContent === title
+          && (document.querySelector('canvas[data-bergskedjor]')?.dataset.bergskedjor ?? '').split(' ').map(x => x.split(':')[0]).join() === ids, [s.title, s.ranges.join()], { timeout: T.step });
+        if (i === 1) await cp.waitForFunction(() => document.querySelector('canvas[data-bergskedjor]').dataset.bergskedjor === 'appalacherna:1.00', null, { timeout: T.step });
+        hojder.push(await lage());
+        const v = await cp.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, not: document.querySelector('.geo-tour[data-tour="bergskedjorna"] .geo-tour-note')?.textContent ?? '' }));
+        if (v.over > 0 || !/inte skalenlig/.test(v.not)) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        await card.locator('.geo-play').click({ timeout: T.step }); // Nästa, och Klar i sista steget
+      }
+      if (!(hojder[0].appalacherna < hojder[1].appalacherna)) throw new Error(`bergen växte inte: ${JSON.stringify(hojder)}`);
+      await cp.waitForFunction(() => document.querySelector('canvas[data-bergskedjor]').dataset.bergskedjor === '', null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${steps.length} steg, Appalacherna ${hojder[0].appalacherna} till ${hojder[1].appalacherna}`;
     } finally { await cp.close(); }
   });
 

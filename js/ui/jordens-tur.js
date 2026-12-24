@@ -11,8 +11,8 @@ export function maBetween(from, to, k) {
   return k >= 1 ? to : Math.round(from + (to - from) * Math.max(0, k));
 }
 
-/** Problem i en jordtur, som text (tom lista när turen är hel). known.sources: mängden id i data/sources.json. */
-export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', 'de', 'es', 'fr'] } = {}) {
+/** Problem i en jordtur, som text (tom lista när turen är hel). known.sources: mängden id i data/sources.json, known.ranges: id i data/jordens-bergskedjor.json. */
+export function earthTourProblems(tour, { sources = null, ranges = null, langs = ['sv', 'en', 'de', 'es', 'fr'] } = {}) {
   const out = [];
   const full = (v, where) => { for (const l of langs) if (!v?.[l]?.trim()) out.push(`${where}: text saknas på ${l}`); };
   const src = (list, where) => {
@@ -39,7 +39,10 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
       if (!m.file || !m.credit || !m.license || !['illustration', 'historisk'].includes(m.kind)) out.push(`${where}: bilden ${m.file} saknar fil, upphov, licens eller sort`);
     }
     for (const f of s.figures ?? []) if (!f.form || !(Math.abs(f.lat) <= 90) || !(Math.abs(f.lon) <= 180)) out.push(`${where}: figuren ${f.form}`);
-    if (s.figures?.length) full(tour.figureNote, 'figureNote');
+    for (const id of s.ranges ?? []) if (ranges && !ranges.has(id)) out.push(`${where}: bergskedjan ${id} finns inte`);
+    if (s.ranges?.length) full(tour.figureMark, 'figureMark');
+    if (s.figures?.length || s.ranges?.length) full(tour.figureNote, 'figureNote');
+    if (s.figureNote) full(s.figureNote, `${where} figureNote`);
   });
   if (!tour.steps?.length) out.push('turen har inga steg');
   const { lesson } = tour;
@@ -53,10 +56,10 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
 export class EarthTour {
   /**
    * @param {{ tour: object, labels: object, root: HTMLElement, host: HTMLElement, player: object, store: object, globe?: object,
-   *   figures?: { visa: (figures: object[], wait?: number) => void }, openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
+   *   figures?: { visa: (figures: object[], wait?: number) => void, igen: () => void, vyLutning: (figures?: object[]) => number }, ranges?: { visa: (ids: string[]) => void }, openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
    */
-  constructor({ tour, labels, root, host, player, store, globe = null, figures = null, openSources = null, onShow = null }) {
-    Object.assign(this, { tour, labels, root, player, store, globe, figures, openSources, onShow, i: -1, _raf: 0 });
+  constructor({ tour, labels, root, host, player, store, globe = null, figures = null, ranges = null, openSources = null, onShow = null }) {
+    Object.assign(this, { tour, labels, root, player, store, globe, figures, ranges, openSources, onShow, i: -1, _raf: 0 });
     this.startBtn = button('geo-tour-start', t(tour.start), () => this.start());
     this.startBtn.dataset.tour = tour.id;
     host.append(this.startBtn);
@@ -83,19 +86,24 @@ export class EarthTour {
     this.root.classList.add('geo-touring');
     this.card.hidden = false;
     this._draw(step);
-    if (opened) this.onShow?.();
-    this.globe?.flyTo(step.camera.lat, step.camera.lon, jump ? 0 : MOVE_MS);
+    if (opened) { this.onShow?.(); this._zoom = this.globe?.zoom ?? null; }
+    this.globe?.flyTo(step.camera.lat - (this.figures?.vyLutning(step.figures) ?? 0), step.camera.lon, jump ? 0 : MOVE_MS);
     this.figures?.visa(step.figures ?? [], jump ? 0 : MOVE_MS); // figuren reser sig när kartan är framme (#4709)
-    this._move(step.ma, jump);
+    this.ranges?.visa(step.ranges ?? []); // bergskedjorna följer tiden medan den går (#4720)
+    this._move(step.ma, jump, this._zoom && this._zoom * (step.camera.zoom ?? 1));
   }
 
-  _move(to, jump) {
+  /** Tiden går till steget, och kameran till stegets zoom (camera.zoom gånger den zoom då hela klotet ryms). */
+  _move(to, jump, zoom = null) {
     cancelAnimationFrame(this._raf);
-    if (jump) { this.player.setMa(to); return; }
+    const fromZoom = this.globe?.zoom;
+    const zoomTo = k => { if (zoom && fromZoom !== zoom) this.globe.setZoom(fromZoom * (zoom / fromZoom) ** k); };
+    if (jump) { this.player.setMa(to); zoomTo(1); return; }
     const from = this.player.ma, t0 = performance.now();
     const tick = now => {
       const k = (now - t0) / MOVE_MS;
       this.player.setMa(maBetween(from, to, k));
+      zoomTo(Math.max(0, Math.min(1, k)));
       if (k < 1) this._raf = requestAnimationFrame(tick);
     };
     this._raf = requestAnimationFrame(tick);
@@ -105,6 +113,9 @@ export class EarthTour {
     cancelAnimationFrame(this._raf);
     this.i = -1;
     this.figures?.visa([]);
+    this.ranges?.visa([]);
+    if (this._zoom) this.globe.setZoom(this._zoom);
+    this._zoom = null;
     this.dialog?.close();
     this.card.hidden = true;
     this.root.classList.remove('geo-touring');
@@ -119,7 +130,7 @@ export class EarthTour {
     const parts = [
       el('p', 'geo-tour-step', word('step').replace('{current}', i + 1).replace('{total}', tour.steps.length)),
       head,
-      el('p', 'geo-tour-status', word(`status-${step.status}`)),
+      el('p', 'geo-tour-status', [word(`status-${step.status}`), this.ranges && step.ranges?.length ? t(tour.figureMark) : null].filter(Boolean).join(' · ')),
       el('p', 'geo-tour-text', t(step.text)),
     ];
     if (step.fact) {
@@ -130,13 +141,15 @@ export class EarthTour {
     if (step.question) parts.push(ask(word('question'), step.question, step.answer.text));
     if (last) parts.push(ask(`${ui('duk.exitTicket')}:`, tour.lesson.exitTicket, tour.lesson.exitAnswer.text));
     const text = el('div', 'geo-tour-body');
-    if (this.figures && step.figures?.length) parts.push(el('p', 'geo-tour-note', t(tour.figureNote)));
+    if ((this.figures && step.figures?.length) || (this.ranges && step.ranges?.length)) parts.push(el('p', 'geo-tour-note', t(step.figureNote ?? tour.figureNote)));
     text.append(...parts, this._teacher());
     const nav = el('div', 'geo-tour-nav');
     const back = button('geo-step', word('back'), () => this.go(this.i - 1));
     back.disabled = i === 0;
     nav.append(back, button('geo-play', word(last ? 'done' : 'next'), () => (last ? this.end() : this.go(this.i + 1))));
     if (this.openSources) nav.append(button('geo-step', word('sources'), () => this.openSources(this._sources(step, last))));
+    // Nedslaget (#4719) går att spela om; i lugnt läge och med minskad rörelse visas bara slutbilden, och då finns inget att spela
+    if (this.figures && step.figures?.some(f => f.form === 'asteroid') && !this.globe?.calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) nav.append(button('geo-step geo-tour-replay', ui('time.replay'), () => this.figures.igen()));
     if (!last) nav.append(button('geo-step', word('end'), () => this.end()));
     const main = el('div', 'geo-tour-main');
     main.append(text);

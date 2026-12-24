@@ -2,15 +2,19 @@
 // Formerna är egna, skulpterade i kod (js/jordens-skulptur.js) med bilderna i images/jordens/ som förlaga: illustrationer, inga
 // vetenskapliga rekonstruktioner. Färgerna är en tolkning och figurerna är inte skalenliga mot varandra (alla är ungefär lika långa på
 // skärmen). Turfilen väljer form och plats (steps[].figures); inga fakta står här.
+// Figuren står med fötterna på ytan och lutar som marken gör. Turen vänder klotet så att fyndplatsen ligger en bit ovanför mitten
+// (vyLutning), så att djuret ses snett från sidan och inte uppifrån (#4719). Formen "asteroid" är nedslaget (js/jordens-nedslag.js).
 // Figuren tonar upp och vrider sig till profil en gång. Lugnt läge och prefers-reduced-motion: den står direkt.
 import { THREE, R, latLonToVec3 } from './globe.js';
+import { createNedslag } from './jordens-nedslag.js';
 import { kedja, kropp, skulptera, traff, brus, bland, mjuk } from './jordens-skulptur.js';
 
 const RISE_MS = 1600;
 const ANDEL = 0.8;             // figurens längd som andel av klotets radie på skärmen
 const MIN_PX = 80, MAX_PX = 260;
 const PROFIL = 1.2;            // vridningen (radianer) från "nosen mot betraktaren" till nästan profil
-const UP = new THREE.Vector3(0, 1, 0);
+const LUTNING = 18;            // så många grader söder om fyndplatsen vänds klotet mot betraktaren
+const NEDSLAG = 'asteroid';
 
 const hex = h => [(h >> 16) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const KLO = hex(0x2a2520), HORN = hex(0xb9a888), MUN = hex(0x6b2f2a);
@@ -426,7 +430,6 @@ function* bygg(form) {
   bitar(b, f, m);
   const hudmaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, metalness: 0 });
   fig.add(new THREE.Mesh(yta, hudmaterial), new THREE.Mesh(b.geometri(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0, side: THREE.DoubleSide })));
-  fig.add(skugga());
   return fig;
 }
 
@@ -436,10 +439,15 @@ export function byggFigur(form) {
   for (;;) { const { done, value } = g.next(); if (done) return value; }
 }
 
-/** Skuggan under djuret: en oval som tonar ut mot kanten. */
+/** Skuggan under djuret: en oval som tonar ut mot kanten och böjer sig med klotet (y skalas med figurens längd mot radien). */
 function skugga() {
-  const pos = [0, 0.001, -0.02], alfa = [0, 0, 0, 0.42], index = [], n = 28;
-  for (let i = 0; i < n; i++) { const v = i / n * Math.PI * 2; pos.push(Math.sin(v) * 0.15, 0.001, -0.02 + Math.cos(v) * 0.34); alfa.push(0, 0, 0, 0); index.push(0, 1 + i, 1 + (i + 1) % n); }
+  const pos = [0, 0, 0], alfa = [0, 0, 0, 0.45], index = [], n = 28, ringar = 5;
+  for (let k = 1; k <= ringar; k++) for (let i = 0; i < n; i++) {
+    const v = i / n * Math.PI * 2, x = Math.sin(v) * 0.15 * k / ringar, z = Math.cos(v) * 0.34 * k / ringar;
+    pos.push(x, -(x * x + z * z) / 2, z); alfa.push(0, 0, 0, 0.45 * (1 - k / ringar));
+    const a = 1 + (k - 1) * n + i, b = 1 + (k - 1) * n + (i + 1) % n;
+    if (k === 1) index.push(0, a, b); else index.push(a - n, a, b, a - n, b, b - n);
+  }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(alfa, 4));
@@ -448,19 +456,35 @@ function skugga() {
 }
 
 /**
+ * Figurens uppåt på en plats med normalen normal, sedd från mot (enhetsvektorer; skarmUpp är skärmens uppåt). Uppåt är rakt ut från klotet.
+ * Bara när man ser platsen nästan rakt uppifrån lutas figuren lite mot skärmens uppåt, så att den inte bara visar ryggen.
+ */
+export function figurUpp(normal, mot, skarmUpp) {
+  const snett = Math.sqrt(Math.max(0, 1 - normal.dot(mot) ** 2)), t = Math.max(0, Math.min(1, (snett - 0.2) / 0.5));
+  return normal.clone().addScaledVector(skarmUpp, 0.65 * (1 - t * t * (3 - 2 * t))).normalize();
+}
+
+/** Så många grader söder om kamerans plats klotet ska vändas för stegets figurer. */
+export const vyLutning = figures => (figures?.some(f => f.form !== NEDSLAG) ? LUTNING : 0);
+
+/**
  * Figurerna på klotet. visa(figures, vanta) byter till ett stegs figurer [{ form, lat, lon }]; vanta är tiden i ms tills de reser sig
- * (medan kartan rör sig dit). visa([]) tar bort dem.
+ * (medan kartan rör sig dit). visa([]) tar bort dem. Formen "asteroid" spelar upp nedslaget; igen() spelar det en gång till.
  */
 export function createJordensFigurer(globe, lugn) {
   const grupp = new THREE.Group();
   globe.group.add(grupp);
-  let nu = [], t0 = 0, omgang = 0;
+  const nedslag = createNedslag(globe);
+  let nu = [], t0 = 0, omgang = 0, kratern = null;
   const andel = () => (lugn() ? 1 : Math.max(0, Math.min(1, (performance.now() - t0) / RISE_MS)));
 
   function visa(figures, vanta = 0) {
     const min = ++omgang; // ett nytt steg avbryter ett bygge som pågår
-    for (const { fig } of nu) { fig.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); fig.removeFromParent(); }
+    for (const { fig, mark } of nu) for (const g of [fig, mark]) { g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); g.removeFromParent(); }
     nu = [];
+    nedslag.ta();
+    kratern = figures?.find(f => f.form === NEDSLAG) ?? null;
+    if (kratern) nedslag.visa(kratern, performance.now() + vanta);
     globe.invalidate();
     const onskade = (figures ?? []).filter(f => FORM[f.form]), klara = [], start = performance.now() + vanta;
     if (!onskade.length) return;
@@ -472,8 +496,8 @@ export function createJordensFigurer(globe, lugn) {
         if (!done) continue;
         klara.push(value);
         if (klara.length < onskade.length) { g = bygg(onskade[klara.length].form); continue; }
-        nu = onskade.map((f, i) => ({ fig: klara[i], form: f.form, pos: latLonToVec3(f.lat, f.lon, R * 1.004) }));
-        for (const { fig } of nu) { fig.visible = false; grupp.add(fig); }
+        nu = onskade.map((f, i) => ({ fig: klara[i], mark: skugga(), form: f.form, pos: latLonToVec3(f.lat, f.lon, R * 1.004) }));
+        for (const { fig, mark } of nu) { fig.visible = mark.visible = false; grupp.add(fig, mark); }
         t0 = Math.max(start, performance.now());
         globe.invalidate();
         return;
@@ -484,30 +508,38 @@ export function createJordensFigurer(globe, lugn) {
   }
 
   globe.onFrame(() => {
-    if (!nu.length) { globe.canvas.dataset.dinosaurier = ''; return; }
+    nedslag.bild(lugn());
+    if (!nu.length) { globe.canvas.dataset.dinosaurier = kratern ? NEDSLAG : ''; return; }
     const tan = Math.tan(globe.camera.fov * Math.PI / 360), hojd = globe.canvas.clientHeight || 1;
     const px = 2 * tan * Math.max(0.3, globe.camera.position.z - R) / hojd;           // en pixel vid klotets yta
     const radie = R * hojd / (2 * tan * globe.camera.position.z);                     // klotets radie i pixlar
     const langd = px * Math.max(MIN_PX, Math.min(MAX_PX, ANDEL * radie)) * (nu.length > 1 ? 0.72 : 1);
     const k = 1 - (1 - andel()) ** 3;
-    const skarmUpp = UP.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert());
+    const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
     const syns = [];
-    for (const { fig, form, pos } of nu) {
-      fig.visible = k > 0 && globe.project(pos).facing > 0.05;
+    for (const { fig, mark, form, pos } of nu) {
+      fig.visible = mark.visible = k > 0; // bakom klotet döljs den av klotet självt
       if (!fig.visible) continue;
-      // Samma lutning som de stilla figurerna (js/figurer.js): mellan ytans normal och skärmens uppåt, så att den ses lite uppifrån
-      const normal = pos.clone().normalize();
-      const upp = normal.clone().multiplyScalar(0.4).add(skarmUpp.clone().multiplyScalar(0.92)).normalize();
-      const fram = normal.clone().addScaledVector(upp, -normal.dot(upp));
-      if (fram.lengthSq() < 1e-9) fram.set(1, 0, 0).addScaledVector(upp, -upp.x);
-      fram.normalize();
-      fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram));
+      const normal = pos.clone().normalize(), mot = kamera.clone().sub(pos).normalize(), upp = figurUpp(normal, mot, skarmUpp);
+      const bas = u => { // nosen mot betraktaren, sedd längs marken
+        const fram = mot.clone().addScaledVector(u, -mot.dot(u));
+        if (fram.lengthSq() < 1e-6) fram.copy(skarmUpp).addScaledVector(u, -skarmUpp.dot(u));
+        fram.normalize();
+        return new THREE.Matrix4().makeBasis(u.clone().cross(fram), u, fram);
+      };
+      fig.quaternion.setFromRotationMatrix(bas(upp));
       fig.rotateY(PROFIL * k);
-      fig.position.copy(pos).addScaledVector(normal, langd * 0.3); // hela figuren framför klotets yta
+      // Fötterna på ytan: lutas figuren lyfts den bara så mycket att den nedre foten inte hamnar i marken
+      fig.position.copy(pos).addScaledVector(normal, langd * 0.05 * Math.sqrt(Math.max(0, 1 - upp.dot(normal) ** 2)));
       fig.scale.setScalar(langd * Math.max(0.02, k));
-      syns.push(form);
+      mark.quaternion.setFromRotationMatrix(bas(normal));
+      mark.rotateY(PROFIL * k);
+      mark.position.copy(pos);
+      mark.scale.set(langd * k, langd * langd * k / R, langd * k);
+      if (globe.project(pos).facing > 0.05) syns.push(form);
     }
     globe.canvas.dataset.dinosaurier = syns.join(' '); // för webbläsarprovet
-  }, () => nu.length > 0 && andel() < 1);
-  return { visa };
+  }, () => nedslag.rorlig || (nu.length > 0 && andel() < 1));
+  return { visa, vyLutning, igen: () => { if (kratern) nedslag.visa(kratern, performance.now()); } };
 }

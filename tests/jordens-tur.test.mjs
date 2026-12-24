@@ -3,17 +3,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { earthTourProblems, maBetween } from '../js/ui/jordens-tur.js';
+import { glesa, hojdVid, linjeVid, spridToppar } from '../js/jordens-bergskedjor.js';
+import { THREE } from '../js/globe.js';
+import { figurUpp, vyLutning } from '../js/jordens-figurer.js';
+import { TIDER, lage } from '../js/jordens-nedslag.js';
 import { kedja, kropp, skulptera } from '../js/jordens-skulptur.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const src = json('data/sources.json');
 const sources = new Set((Array.isArray(src) ? src : Array.isArray(src.sources) ? src.sources : Object.values(src.sources)).map(s => s.id));
+const bergskedjor = json('data/jordens-bergskedjor.json').items;
+const ranges = new Set(bergskedjor.map(b => b.id));
 const dir = new URL('../data/turer/jordens/', import.meta.url);
 
 for (const f of fs.readdirSync(dir)) {
   const tour = json(`data/turer/jordens/${f}`);
   test(`${f}: hel på fem språk, med källor som finns`, () => {
-    assert.deepEqual(earthTourProblems(tour, { sources }), []);
+    assert.deepEqual(earthTourProblems(tour, { sources, ranges }), []);
     assert.equal(`${tour.id}.json`, f);
   });
   test(`${f}: förbjudna formuleringar (#1518) och fast mellanslag på franska`, () => {
@@ -90,6 +96,39 @@ test('Dinosaurernas tid (#4702): tiderna, spannen, källorna och kameran är dat
   assert.ok(genera.every(g => g.span.youngest >= 66));
 });
 
+test('nedslaget (#4719): sista steget har asteroiden på kraterns plats, sin egen märkning och bara uppgifter ur handelser.json', () => {
+  const end = json('data/turer/jordens/dinosaurernas-tid.json').steps.at(-1);
+  const ids = ['chicxulubkratern', 'krita-paleogen-utdoendet'], events = json('data/jordens/handelser.json').items.filter(h => ids.includes(h.id));
+  assert.equal(events.length, 2);
+  assert.ok(events.every(h => h.review === 'source-checked'));
+  for (const h of events) for (const s of h.sources) assert.ok(end.sources.includes(s), s);
+  // Borrplats M0077 i kratern (21,45° N, 89,95° V, Pickersgill m.fl. 2026) vriden till kartsteget 65 med tools/forntida_rotation.py
+  assert.deepEqual(end.figures, [{ form: 'asteroid', lat: 26.59, lon: -70.47 }]);
+  assert.match(end.figureNote.sv, /^Illustration, inte skalenlig/);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(end.text[l].match(/\d+/g), ['66', '200', '29'], l);
+});
+
+test('nedslagets förlopp (#4719): ljuset tonar upp och ned en enda gång, och slutläget är stilla damm utan explosion', () => {
+  assert.equal(lage(0).vag, 0);
+  assert.equal(lage(TIDER.nedslag).vag, 1);
+  let toppar = 0, forra = 0, upp = true;
+  for (let t = 0; t <= TIDER.slut; t += 0.02) { const { ljus } = lage(t); if (upp && ljus < forra) { toppar++; upp = false; } else if (ljus > forra) upp = true; forra = ljus; }
+  assert.equal(toppar, 1);
+  const slut = lage(TIDER.slut);
+  assert.deepEqual([slut.ljus, slut.ring, slut.molnljus], [0, 0, 0]);
+  assert.ok(slut.damm > Math.PI, 'dammet når hela klotet');
+});
+
+test('figurerna står på klotet (#4719): rakt ut från ytan, och lutade bara när platsen ses nästan rakt uppifrån', () => {
+  const mot = new THREE.Vector3(0, 0, 1), skarm = new THREE.Vector3(0, 1, 0), grader = v => new THREE.Vector3(0, Math.sin(v * Math.PI / 180), Math.cos(v * Math.PI / 180));
+  for (const v of [-90, -60, -45, 45, 60, 90]) assert.ok(figurUpp(grader(v), mot, skarm).angleTo(grader(v)) < 1e-6, `${v} grader`);
+  for (let v = -90; v <= 90; v += 5) assert.ok(figurUpp(grader(v), mot, skarm).angleTo(grader(v)) < 41 * Math.PI / 180, `${v} grader: figuren lutar för mycket mot marken`);
+  assert.ok(figurUpp(grader(18), mot, skarm).angleTo(mot) > 35 * Math.PI / 180, 'i turens vy ses djuret från sidan, inte uppifrån');
+  assert.ok(vyLutning([{ form: 'stegosaurus' }]) > 0);
+  assert.equal(vyLutning([{ form: 'asteroid' }]), 0);
+  assert.equal(vyLutning(undefined), 0);
+});
+
 test('Visste du? om Stegosaurus och Tyrannosaurus (#4709): siffrorna går att räkna fram ur spannen', () => {
   const step = json('data/turer/jordens/dinosaurernas-tid.json').steps.find(s => s.fact);
   assert.equal(step.id, 'tyrannosaurus-triceratops');
@@ -114,4 +153,47 @@ test('skulpturen (#4709): en sluten yta med normaler utåt, färg per punkt och 
   for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3]; kanter.set(`${a},${b}`, (kanter.get(`${a},${b}`) ?? 0) + 1); }
   for (const [k, n] of kanter) { const [a, b] = k.split(','); assert.equal(kanter.get(`${b},${a}`), n, 'ytan har ett hål'); }
   for (let i = 0; i < pos.length; i += 3) assert.ok(f(pos[i] + norm[i] * 0.01, pos[i + 1] + norm[i + 1] * 0.01, pos[i + 2] + norm[i + 2] * 0.01) > 0, 'normalen pekar inåt');
+});
+
+test('Bergskedjorna (#4720): spannet, källorna och läget är datans, och varje kedja syns i sitt steg', () => {
+  const tour = json('data/turer/jordens/bergskedjorna.json');
+  const underlag = json('data/utkast/jordens-historia/urval-bergskedjor.json').bergskedjor;
+  const kartsteg = json('data/forntida-kartsteg.json').steps;
+  assert.deepEqual([...ranges], ['appalacherna', 'himalaya', 'alperna']);
+  for (const b of bergskedjor) {
+    const u = underlag.find(x => x.id === b.id);
+    assert.deepEqual(b.span, u.spann);
+    assert.equal(b.review, 'source-checked');
+    for (const id of b.sources) assert.ok(sources.has(id), id);
+    assert.deepEqual(Object.keys(b.lines).map(Number), kartsteg.filter(m => m <= b.span.oldest), `${b.id}: ett läge per kartsteg`);
+    for (const l of Object.values(b.lines)) for (const [lon, lat, halv] of l) assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 90 && halv > 0 && halv < 5, b.id);
+  }
+  for (const s of tour.steps) for (const id of s.ranges) {
+    const b = bergskedjor.find(x => x.id === id);
+    assert.ok(s.ma <= b.span.oldest, `${s.id}: ${id} finns inte än`);
+    assert.ok(b.lines[s.ma], `${s.id}: tiden är ett kartsteg`);
+  }
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.match(tour.figureNote[l], /^Illustration, |^Ilustración, /);
+  assert.match(tour.figureNote.sv, /inte skalenlig/);
+});
+
+test('bergskedjornas höjd (#4720): inget före spannet, växer genom det och är lägre i dag när kollisionen är slut', () => {
+  const span = { oldest: 325, youngest: 260 };
+  assert.equal(hojdVid(span, 330), 0);
+  const upp = [325, 310, 290, 270, 260].map(ma => hojdVid(span, ma));
+  assert.ok(upp[0] > 0 && upp.every((h, i) => !i || h > upp[i - 1]));
+  assert.equal(upp.at(-1), 1);
+  assert.ok(hojdVid(span, 0) < 0.6 && hojdVid(span, 0) > 0);
+  assert.equal(hojdVid({ oldest: 50, youngest: 0 }, 0), 1);
+  assert.equal(linjeVid({ 10: 'a', 20: 'b' }, 15), 'a');
+  assert.equal(linjeVid({ 10: 'a', 20: 'b' }, 16), 'b');
+});
+
+test('bergskedjornas toppar (#4720): samma varje gång, inom bredden, med olika former; för tätt på skärmen visas bara de största', () => {
+  const t = spridToppar(0.4, () => 0.04, 23);
+  assert.deepEqual(t, spridToppar(0.4, () => 0.04, 23));
+  assert.ok(t.length > 15 && t.every(p => p.u >= 0 && p.u < 1 && Math.abs(p.v) <= 1));
+  assert.ok(new Set(t.map(p => p.sort)).size >= 5);
+  const p = [{ x: 0, y: 0, w: 20, syns: true }, { x: 5, y: 0, w: 30, syns: true }, { x: 100, y: 0, w: 10, syns: true }, { x: 200, y: 0, w: 30, syns: false }];
+  assert.deepEqual(glesa(p), [false, true, true, false]);
 });
