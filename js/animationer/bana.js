@@ -156,3 +156,10 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
 }
+
+// ---------- Meteorskurar (js/animationer/stjarnfall.js) ----------
+/** Minuten då andelen u av en skurs meteorer har fallit, när tätheten ökar jämnt från första till tätaste minuten och minskar jämnt till sista. */
+export function skurtid([forsta, topp, sista], u) {
+  const hela = sista - forsta, fore = (topp - forsta) / hela;
+  return u < fore ? forsta + Math.sqrt(u * hela * (topp - forsta)) : sista - Math.sqrt((1 - u) * hela * (sista - topp));
+}

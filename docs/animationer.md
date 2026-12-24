@@ -30,7 +30,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln` och `balte` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte` och `stjarnfall` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -38,6 +38,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Tebbutts komet 1861 (`komet`: raderna kan vara utvalda dagar, och `camera` kan följa med: radens nummer, latitud, longitud, zoom), Sputnik 1 |
+| Meteorskur sedd från rymden (byggd) | `stjarnfall` | minut i världstid, punkten under radianten (latitud, longitud), punkten under solen (latitud, longitud) | radiantens läge och tiderna; `peak` är första, tätaste och sista minuten | Leoniderna 1833 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats, eller avståndet till fyndplatserna när dagen är okänd | Tjernobyl 1986, askan från Campi Flegrei |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |

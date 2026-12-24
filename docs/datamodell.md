@@ -947,7 +947,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
-  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard`, `askmoln` och `balte`).
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard`, `askmoln`, `balte` och `stjarnfall`).
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).

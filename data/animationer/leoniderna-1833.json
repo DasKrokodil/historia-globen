@@ -1,0 +1,29 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Punkten på jorden som hade Leonidernas utstrålningspunkt (radianten) i zenit (lat, lon) och punkten som hade solen där (sunLat, sunLon), var trettionde minut klockan 7–11 världstid den 13 november 1833. Minuterna räknas från midnatt världstid. Radianten: rektascension 150 grader och deklination omkring 21 grader, Olmsteds egen avläsning på en himmelsglob i New Haven (American Journal of Science 25, s. 366); en annan observatör, i Worthington i Ohio, fick 149–151 grader och 21,5–21,75 grader. Longituden är rektascensionen minus stjärntiden i Greenwich, som tillsammans med solens läge är hämtad ur NASA/JPL Horizons 2026-12-24. peak: Brown anger första spåren till omkring 13,3 november (cirka 7.12), det tätaste till 13,4 (cirka 9.36) och skuren in i dagsljuset till minst 13,5 (cirka 12), alla på en tiondels dygn när. Olmsted anger klockan 4 lokal tid i New Haven, cirka 8.52 världstid, för det tätaste. Animationen slutar klockan 11, i gryningen i Boston. Platsernas lägen är Olmsteds egna uppgifter. Minuterna i places: New Haven klockan 4 (cirka 8.52), Bowling Green i Missouri klockan 4 (cirka 10.04) och Boston 5.45 (cirka 10.29) lokal soltid, räknade ur longituden.",
+  "source": "olmsted-1834-meteorer-25",
+  "play": [1500, 17000],
+  "peak": [432, 576, 720],
+  "camera": [
+    [420, 24, -64, 1.05],
+    [540, 30, -76, 1.2],
+    [660, 32, -80, 1.2]
+  ],
+  "places": [
+    {"point": [41.3, -72.967, 532], "name": {"sv": "New Haven", "en": "New Haven", "de": "New Haven", "es": "New Haven", "fr": "New Haven"}, "dy": 18},
+    {"point": [42.35, -71.067, 629], "name": {"sv": "Boston", "en": "Boston", "de": "Boston", "es": "Boston", "fr": "Boston"}, "dy": -24},
+    {"point": [39.333, -91, 604], "name": {"sv": "Bowling Green", "en": "Bowling Green", "de": "Bowling Green", "es": "Bowling Green", "fr": "Bowling Green"}, "side": "west", "dy": 22}
+  ],
+  "columns": ["minute", "lat", "lon", "sunLat", "sunLon"],
+  "rows": [
+    [420, 21, -7.16, -17.95, 71.12],
+    [450, 21, -14.68, -17.95, 63.62],
+    [480, 21, -22.2, -17.96, 56.12],
+    [510, 21, -29.72, -17.96, 48.62],
+    [540, 21, -37.24, -17.97, 41.12],
+    [570, 21, -44.76, -17.97, 33.62],
+    [600, 21, -52.28, -17.98, 26.12],
+    [630, 21, -59.8, -17.99, 18.62],
+    [660, 21, -67.32, -17.99, 11.12]
+  ]
+}
