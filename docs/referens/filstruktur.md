@@ -255,6 +255,7 @@ data/hyde/            odlad mark över tid ur HYDE 3.2.1 (#3451): odling-<steg>.
 data/utkast/          utkast från massimport (draft), läses inte av appen; data/utkast/minne/ är utkast ur minnet som ska jämföras med källa med tools/kalla_hamta.py innan de flyttas (beslut 2026-12-01); hced.json byggs med tools/hced.py, bildkandidater/ med tools/bildkandidater.py och bildbatch/ med tools/bildbatch.py (granskningslistor, #2183) och fakta/ med tools/faktakandidater.py (#2583); program skriver bara hit (beslut 2026-11-22)
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3, mono, under cirka 100 kB (#2407, beslut 2026-12-19)
+audio/ord/            uttal till språklabbets ord, <ord>-<språk>.mp3, bara public domain, CC0 och CC BY (#4666)
 images/arter/         bilder till artkorten: <id>-fossil.webp och <id>-tolkning.webp (märkt rekonstruktion) (#3728)
 images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600 (#3776); läses inte av appen än
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
