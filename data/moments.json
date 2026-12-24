@@ -561,6 +561,62 @@
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
     },
     {
+      "event": "sydafrikas-forsta-fria-val",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-s-1994-717-valet-i-sydafrika",
+        "ipu-1994-sydafrika",
+        "nmf-biografi",
+        "wp-ohlange-high-school",
+        "wp-1994-south-african-election",
+        "wp-union-buildings"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara datum och plats. Valet hölls i hela landet, i över 8 000 vallokaler. Det fanns ingen röstlängd, så valdeltagandet är uppskattat.",
+        "en": "The dots show only date and place. The election was held across the whole country, at more than 8,000 polling stations. There was no voters’ roll, so the turnout is an estimate.",
+        "de": "Die Punkte zeigen nur Datum und Ort. Gewählt wurde im ganzen Land, in über 8.000 Wahllokalen. Es gab kein Wählerverzeichnis, daher ist die Wahlbeteiligung geschätzt.",
+        "es": "Los puntos muestran solo la fecha y el lugar. Se votó en todo el país, en más de 8000 colegios electorales. No había censo electoral, por lo que la participación es una estimación.",
+        "fr": "Les points montrent seulement la date et le lieu. On vota dans tout le pays, dans plus de 8 000 bureaux de vote. Il n’y avait pas de liste électorale : la participation est donc estimée."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I april 1994 håller Sydafrika sitt första val där alla folkgrupper får rösta. Den 27 april röstar Nelson Mandela i Inanda.",
+            "en": "In April 1994 South Africa holds its first election in which all population groups may vote. On 27 April Nelson Mandela votes in Inanda.",
+            "de": "Im April 1994 hält Südafrika die erste Wahl ab, bei der alle Bevölkerungsgruppen wählen dürfen. Am 27. April wählt Nelson Mandela in Inanda.",
+            "es": "En abril de 1994, Sudáfrica celebra las primeras elecciones en las que pueden votar todos los grupos de población. El 27 de abril, Nelson Mandela vota en Inanda.",
+            "fr": "En avril 1994, l’Afrique du Sud tient les premières élections où tous les groupes de population peuvent voter. Le 27 avril, Nelson Mandela vote à Inanda."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "Den 10 maj installeras Mandela som president i Pretoria.",
+            "en": "On 10 May Mandela is inaugurated as president in Pretoria.",
+            "de": "Am 10. Mai wird Mandela in Pretoria als Präsident vereidigt.",
+            "es": "El 10 de mayo Mandela toma posesión como presidente en Pretoria.",
+            "fr": "Le 10 mai, Mandela est investi président à Pretoria."
+          }
+        },
+        {
+          "at": 12000,
+          "text": {
+            "sv": "Valet hölls den 26–29 april. Omkring 19,7 miljoner röstade, cirka 87 procent. Det avslutade den process som gjorde slut på apartheid.",
+            "en": "The election was held on 26–29 April. About 19.7 million people voted, some 87 per cent. It concluded the process that ended apartheid.",
+            "de": "Die Wahl fand vom 26. bis 29. April statt. Rund 19,7 Millionen stimmten ab, etwa 87 Prozent. Sie schloss den Prozess ab, der die Apartheid beendete.",
+            "es": "Se votó del 26 al 29 de abril. Votaron unos 19,7 millones de personas, cerca del 87 %. Así culminó el proceso que puso fin al apartheid.",
+            "fr": "Les élections eurent lieu du 26 au 29 avril. Environ 19,7 millions de personnes votèrent (87 % environ). Ce fut l’issue du processus qui mit fin à l’apartheid."
+          }
+        }
+      ],
+      "track": "data/animationer/sydafrikas-forsta-fria-val.json"
+    },
+    {
       "event": "auschwitz-befrias",
       "type": "animation",
       "tragedy": true,
@@ -606,6 +662,49 @@
           }
         }
       ]
+    },
+    {
+      "event": "herero-och-nama-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "bundesregierung-herero-nama",
+        "wp-herero-nama-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet, inte en enskild plats. 100 000 är siffran som den tyska regeringen anger. Andra räknar med 40 000–80 000 herero och omkring 10 000 nama. Tysklands regering erkände folkmordet 2021. En gemensam förklaring med Namibia är inte färdig, och många herero- och namaorganisationer avvisar den.",
+        "en": "The dot shows only the country, not a particular place. 100,000 is the figure given by the German government. Others count 40,000–80,000 Herero and about 10,000 Nama. Germany’s government recognised the genocide in 2021. A joint declaration with Namibia is not finished, and many Herero and Nama organisations reject it.",
+        "de": "Der Punkt zeigt nur das Land, keinen einzelnen Ort. 100.000 ist die Zahl, die die deutsche Regierung angibt. Andere nennen 40.000–80.000 Herero und rund 10.000 Nama. Die deutsche Regierung erkannte den Völkermord 2021 an. Eine Gemeinsame Erklärung mit Namibia ist nicht fertig, und viele Organisationen der Herero und Nama lehnen sie ab.",
+        "es": "El punto muestra solo el país, no un lugar concreto. 100 000 es la cifra que da el Gobierno alemán. Otros calculan entre 40 000 y 80 000 herero y unos 10 000 nama. El Gobierno alemán reconoció el genocidio en 2021. Una declaración conjunta con Namibia no está terminada, y muchas organizaciones de los herero y los nama la rechazan.",
+        "fr": "Le point montre seulement le pays, pas un lieu précis. 100 000 est le chiffre donné par le gouvernement allemand. D’autres comptent 40 000 à 80 000 Héréros et environ 10 000 Namas. Le gouvernement allemand a reconnu le génocide en 2021. Une déclaration commune avec la Namibie n’est pas achevée, et de nombreuses organisations de Héréros et de Namas la rejettent."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I oktober 1904 beordrar den tyske generalen Lothar von Trotha att hererofolket ska förintas. I april 1905 ger han en liknande order om namafolket. Landet, i dag Namibia, är en tysk koloni.",
+            "en": "In October 1904 the German general Lothar von Trotha orders the destruction of the Herero people. In April 1905 he gives a similar order about the Nama. Today’s Namibia is a German colony.",
+            "de": "Im Oktober 1904 befiehlt der deutsche General Lothar von Trotha die Vernichtung der Herero, im April 1905 die der Nama. Das Land, heute Namibia, ist eine deutsche Kolonie.",
+            "es": "En octubre de 1904 el general alemán Lothar von Trotha ordena exterminar al pueblo herero, y en abril de 1905, al pueblo nama. El país, hoy Namibia, es una colonia alemana.",
+            "fr": "En octobre 1904, le général allemand Lothar von Trotha ordonne l’anéantissement des Héréros, puis, en avril 1905, celui des Namas. Le pays, aujourd’hui la Namibie, est une colonie allemande."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 100 000 herero och nama dog 1904–1908. De dödades av tyska soldater, dog av törst eller dog i koncentrationsläger. Namibia minns dem den 28 maj.",
+            "en": "About 100,000 Herero and Nama died in 1904–1908. They were killed by German soldiers, died of thirst or died in concentration camps. Namibia remembers them on 28 May.",
+            "de": "Rund 100.000 Herero und Nama starben 1904–1908. Sie wurden von deutschen Soldaten getötet, verdursteten oder starben in Konzentrationslagern. Namibia gedenkt ihrer am 28. Mai.",
+            "es": "Unos 100 000 herero y nama murieron entre 1904 y 1908. Los mataron soldados alemanes, murieron de sed o murieron en campos de concentración. Namibia los recuerda el 28 de mayo.",
+            "fr": "Environ 100 000 Héréros et Namas sont morts de 1904 à 1908. Ils ont été tués par des soldats allemands, sont morts de soif ou dans des camps de concentration. La Namibie leur rend hommage le 28 mai."
+          }
+        }
+      ],
+      "track": "data/animationer/herero-och-nama-folkmordet.json"
     },
     {
       "event": "armeniska-folkmordet",
@@ -1233,6 +1332,235 @@
         }
       ],
       "track": "data/animationer/kvinnlig-rostratt-nya-zeeland.json"
+    },
+    {
+      "event": "angkor-wat",
+      "type": "animation",
+      "scene": "samtidighet",
+      "duration": 27000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "carter-2019-angkor-wat",
+        "munoz-2015-cahokia",
+        "bita-forsythe-2023-gedi",
+        "uct-timbuktu-historia",
+        "chirikure-2013-stora-zimbabwe",
+        "dinapoli-2020-rapa-nui",
+        "covey-quave-2025-cuzco"
+      ],
+      "events": [
+        "gedi-grundas",
+        "cahokia",
+        "timbuktu-blir-fast-bosattning",
+        "angkor-wat",
+        "stadsstaten-cusco-grundas",
+        "stora-zimbabwe",
+        "moai-rapa-nui"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval. En punkt lyser under händelsens tid och står sedan kvar svagare. Alla år är ungefärliga, och källorna skiljer sig. Enligt en studie från 2020 började plattformarna för moai på Rapa Nui byggas först på 1300-talet eller i början av 1400-talet. Inkafolkets Cusco växte fram gradvis och går inte att datera till ett visst år. Tiden går lika fort hela vägen.",
+        "en": "The dots are a selection. A dot shines during the event’s time and then stays, fainter. All years are approximate, and the sources differ. On Rapa Nui, a 2020 study puts the first moai platforms no earlier than the 14th or early 15th century. Inca Cusco emerged gradually and cannot be dated to one year. Time passes at an even speed.",
+        "de": "Die Punkte sind eine Auswahl. Ein Punkt leuchtet während der Zeit des Ereignisses und bleibt danach schwächer stehen. Alle Jahre sind ungefähr, und die Quellen weichen voneinander ab. Auf Rapa Nui begann der Bau der Moai-Plattformen laut einer Studie von 2020 erst im 14. oder frühen 15. Jahrhundert. Das Cusco der Inka entstand allmählich und lässt sich keinem bestimmten Jahr zuordnen. Die Zeit vergeht gleichmäßig.",
+        "es": "Los puntos son una selección. Un punto brilla durante el tiempo del acontecimiento y luego queda más tenue. Todos los años son aproximados y las fuentes difieren. En Rapa Nui, un estudio de 2020 sitúa las primeras plataformas de los moáis no antes del siglo XIV o principios del XV. El Cuzco inca surgió poco a poco y no puede fecharse en un año concreto. El tiempo pasa a velocidad constante.",
+        "fr": "Les points sont une sélection. Un point brille pendant la durée de l’événement, puis reste visible, plus pâle. Toutes les dates sont approximatives et les sources divergent. À Rapa Nui, une étude de 2020 ne fait commencer les plateformes des moaï qu’au XIVe siècle ou au début du XVe. Le Cuzco des Incas s’est formé peu à peu et ne peut être daté d’une année précise. Le temps passe à vitesse constante."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Åren 1000–1300 på olika håll i världen. Swahilistaden Gedi grundas i dagens Kenya.",
+            "en": "The years 1000–1300 around the world. The Swahili town of Gedi is founded in what is now Kenya.",
+            "de": "Die Jahre 1000–1300 in aller Welt. Die Swahili-Stadt Gedi entsteht im heutigen Kenia.",
+            "es": "Años 1000–1300 en el mundo. Nace la ciudad suajili de Gede, en la actual Kenia.",
+            "fr": "Les années 1000–1300 à travers le monde. La ville swahilie de Gedi naît dans l’actuel Kenya."
+          }
+        },
+        {
+          "at": 4800,
+          "text": {
+            "sv": "Staden Cahokia växer vid Mississippi.",
+            "en": "The city of Cahokia grows by the Mississippi.",
+            "de": "Die Stadt Cahokia wächst am Mississippi.",
+            "es": "La ciudad de Cahokia crece junto al Misisipi.",
+            "fr": "La ville de Cahokia grandit près du Mississippi."
+          }
+        },
+        {
+          "at": 8300,
+          "text": {
+            "sv": "På 1100-talet blir Timbuktu en fast ort, och Khmerriket bygger Angkor Wat.",
+            "en": "In the 12th century Timbuktu becomes a permanent town, and the Khmer Empire builds Angkor Wat.",
+            "de": "Im 12. Jahrhundert wird Timbuktu ein fester Ort, und das Khmer-Reich baut Angkor Wat.",
+            "es": "En el siglo XII Tombuctú se convierte en población fija y el Imperio jemer construye Angkor Wat.",
+            "fr": "Au XIIe siècle, Tombouctou devient une localité permanente et l’Empire khmer construit Angkor Vat."
+          }
+        },
+        {
+          "at": 15200,
+          "text": {
+            "sv": "Omkring 1200 växer Cusco i Anderna och Stora Zimbabwe.",
+            "en": "Around 1200, Cusco in the Andes and Great Zimbabwe are growing.",
+            "de": "Um 1200 wachsen Cusco in den Anden und Groß-Simbabwe.",
+            "es": "Hacia 1200 crecen Cuzco, en los Andes, y Gran Zimbabue.",
+            "fr": "Vers 1200, Cuzco dans les Andes et Grand Zimbabwe se développent."
+          }
+        },
+        {
+          "at": 18800,
+          "text": {
+            "sv": "På Rapa Nui reses stenstatyer, moai. När det började är omdiskuterat.",
+            "en": "On Rapa Nui, stone statues, moai, are raised. When this began is debated.",
+            "de": "Auf Rapa Nui entstehen Steinstatuen, die Moai. Der Beginn ist umstritten.",
+            "es": "En Rapa Nui se levantan estatuas de piedra, los moáis. Se debate cuándo empezó.",
+            "fr": "À Rapa Nui, on dresse des statues de pierre, les moaï. Leur début est débattu."
+          }
+        },
+        {
+          "at": 22800,
+          "text": {
+            "sv": "Sju platser i Nordamerika, Sydamerika, Afrika, Asien och Oceanien. Åren är ungefärliga.",
+            "en": "Seven places in North America, South America, Africa, Asia and Oceania. The years are approximate.",
+            "de": "Sieben Orte in Nordamerika, Südamerika, Afrika, Asien und Ozeanien. Die Jahre sind ungefähr.",
+            "es": "Siete lugares en América del Norte, América del Sur, África, Asia y Oceanía. Los años son aproximados.",
+            "fr": "Sept lieux en Amérique du Nord, en Amérique du Sud, en Afrique, en Asie et en Océanie. Les dates sont approximatives."
+          }
+        }
+      ],
+      "track": "data/animationer/angkor-wat.json"
+    },
+    {
+      "event": "la-cumparsita-1916",
+      "type": "animation",
+      "scene": "samtidighet",
+      "duration": 21000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "montevideo-100-ar-la-cumparsita",
+        "agencia-brasil-pelo-telefone-100-ar",
+        "snl-original-dixieland-jazz-band",
+        "wp-original-dixieland-jass-band"
+      ],
+      "events": [
+        "la-cumparsita-1916",
+        "pelo-telefone-registreras",
+        "forsta-utgivna-jazzskivan"
+      ],
+      "caption": {
+        "sv": "Tre kända låtar, ett urval. Källorna skiljer sig om La cumparsita: händelsen på Historia-globen anger 1916, men Montevideos stad lägger uruppförandet till den 19 april 1917. Pelo telefone tändes här när noterna registrerades och jazzlåten när den spelades in. Tiden går lika fort hela vägen.",
+        "en": "Three well-known tunes, a selection. Sources differ on La cumparsita: the event on Historia-globen gives 1916, but the City of Montevideo dates the premiere to 19 April 1917. Pelo telefone lights up when the score was registered, the jazz tune when it was recorded. Time passes at an even speed.",
+        "de": "Drei bekannte Stücke, eine Auswahl. Zu La cumparsita weichen die Quellen voneinander ab: Das Ereignis auf Historia-globen nennt 1916, die Stadt Montevideo datiert die Uraufführung auf den 19. April 1917. Pelo telefone leuchtet auf, als die Noten registriert wurden, das Jazzstück bei der Aufnahme. Die Zeit vergeht gleichmäßig.",
+        "es": "Tres piezas conocidas, una selección. Las fuentes difieren sobre La cumparsita: el acontecimiento de Historia-globen indica 1916, pero la Intendencia de Montevideo fecha el estreno el 19 de abril de 1917. Pelo telefone se enciende cuando se registró la partitura y la pieza de jazz cuando se grabó. El tiempo pasa a velocidad constante.",
+        "fr": "Trois morceaux connus, une sélection. Les sources divergent sur La cumparsita : l’événement de Historia-globen indique 1916, mais la ville de Montevideo date la création du 19 avril 1917. Pelo telefone s’allume à la date du dépôt de la partition, le morceau de jazz à la date de son enregistrement sur disque. Le temps passe à vitesse constante."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1916 och 1917 i Amerika. I Montevideo får tangon La cumparsita sin melodi, 1916 eller 1917 enligt olika källor.",
+            "en": "1916 and 1917 in the Americas. In Montevideo, the tango La cumparsita gets its melody, in 1916 or 1917 depending on the source.",
+            "de": "1916 und 1917 in Amerika. In Montevideo entsteht die Melodie des Tangos La cumparsita, je nach Quelle 1916 oder 1917.",
+            "es": "1916 y 1917 en América. En Montevideo nace la melodía del tango La cumparsita, en 1916 o 1917 según la fuente.",
+            "fr": "1916 et 1917 en Amérique. À Montevideo naît la mélodie du tango La cumparsita, en 1916 ou 1917 selon les sources."
+          }
+        },
+        {
+          "at": 8800,
+          "text": {
+            "sv": "I november 1916 registreras samban Pelo telefone i Rio de Janeiro. I februari 1917 spelas jazzlåten Livery Stable Blues in i New York.",
+            "en": "In November 1916 the samba Pelo telefone is registered in Rio de Janeiro. In February 1917 the jazz tune Livery Stable Blues is recorded in New York.",
+            "de": "Im November 1916 wird der Samba Pelo telefone in Rio de Janeiro registriert. Im Februar 1917 wird das Jazzstück Livery Stable Blues in New York aufgenommen.",
+            "es": "En noviembre de 1916 se registra en Río de Janeiro la samba Pelo telefone. En febrero de 1917 se graba en Nueva York la pieza de jazz Livery Stable Blues.",
+            "fr": "En novembre 1916, la partition de la samba Pelo telefone est déposée à Rio. En février 1917, le morceau de jazz Livery Stable Blues est gravé à New York."
+          }
+        },
+        {
+          "at": 17200,
+          "text": {
+            "sv": "Tango, samba och jazz, under samma två år. Låtarna är exempel, inte stilarnas början.",
+            "en": "Tango, samba and jazz, within the same two years. The tunes are examples, not the beginning of the styles.",
+            "de": "Tango, Samba und Jazz in denselben zwei Jahren. Die Stücke sind Beispiele, nicht der Beginn der Stile.",
+            "es": "Tango, samba y jazz, en los mismos dos años. Las piezas son ejemplos, no el comienzo de los estilos.",
+            "fr": "Tango, samba et jazz, au cours des deux mêmes années. Ces morceaux sont des exemples, pas le début des styles."
+          }
+        }
+      ],
+      "track": "data/animationer/la-cumparsita-1916.json"
+    },
+    {
+      "event": "mohenjo-daro",
+      "type": "animation",
+      "scene": "samtidighet",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "english-heritage-building-stonehenge",
+        "shady-2001-caral",
+        "wp-great-pyramid",
+        "snl-kheopspyramiden",
+        "lex-mohenjo-daro",
+        "lex-saqqaq-kulturen",
+        "lex-gronlands-forhistorie"
+      ],
+      "events": [
+        "stonehenge",
+        "caral",
+        "cheopspyramiden",
+        "mohenjo-daro",
+        "saqqaqkulturen"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval, och alla år är ungefärliga. Källorna skiljer sig om Cheopspyramiden: prov av murbruket ger 2620–2484 f.Kr., medan Store norske leksikon låter Cheops regera cirka 2509–2483 f.Kr. För Saqqaqkulturen anges både 2500 och 2400 f.Kr. som början. En punkt lyser under händelsens tid. Tiden går lika fort hela vägen.",
+        "en": "The dots are a selection, and all years are approximate. Sources differ on the Great Pyramid: mortar samples give 2620–2484 BC, while Store norske leksikon has Khufu reigning about 2509–2483 BC. Both 2500 and 2400 BC are given as the start of the Saqqaq culture. A dot shines during the event’s time. Time passes at an even speed.",
+        "de": "Die Punkte sind eine Auswahl, und alle Jahre sind ungefähr. Zur Cheops-Pyramide weichen die Quellen voneinander ab: Mörtelproben ergeben 2620–2484 v. Chr., laut Store norske leksikon regierte Cheops etwa 2509–2483 v. Chr. Als Beginn der Saqqaq-Kultur werden 2500 und 2400 v. Chr. genannt. Ein Punkt leuchtet während der Zeit des Ereignisses. Die Zeit vergeht gleichmäßig.",
+        "es": "Los puntos son una selección y todos los años son aproximados. Las fuentes difieren sobre la Gran Pirámide: las muestras de mortero dan 2620–2484 a. C., mientras que Store norske leksikon sitúa el reinado de Keops hacia 2509–2483 a. C. Para el inicio de la cultura Saqqaq se indican 2500 y 2400 a. C. Un punto brilla durante el tiempo del acontecimiento. El tiempo pasa a velocidad constante.",
+        "fr": "Les points sont une sélection, et toutes les dates sont approximatives. Les sources divergent sur la Grande Pyramide : des échantillons de mortier donnent 2620–2484 av. J.-C., tandis que Store norske leksikon situe le règne de Khéops vers 2509–2483 av. J.-C. Le début de la culture de Saqqaq est daté de 2500 ou de 2400 av. J.-C. Un point brille pendant la durée de l’événement. Le temps passe à vitesse constante."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "2700–2300 f.Kr. på olika håll i världen. Stonehenge i England har redan börjat byggas.",
+            "en": "2700–2300 BC around the world. In England, work on Stonehenge has already begun.",
+            "de": "2700–2300 v. Chr. in aller Welt. In England hat der Bau von Stonehenge schon begonnen.",
+            "es": "2700–2300 a. C. en distintas partes del mundo. En Inglaterra, Stonehenge ya está en construcción.",
+            "fr": "2700–2300 av. J.-C. à travers le monde. En Angleterre, la construction de Stonehenge a déjà commencé."
+          }
+        },
+        {
+          "at": 4900,
+          "text": {
+            "sv": "Omkring 2600 f.Kr. är Caral i Peru en stad, och i Egypten byggs Cheopspyramiden.",
+            "en": "Around 2600 BC, Caral in Peru is a city, and Egypt builds the Great Pyramid.",
+            "de": "Um 2600 v. Chr. ist Caral in Peru eine Stadt; Ägypten baut die Cheops-Pyramide.",
+            "es": "Hacia 2600 a. C., Caral, en Perú, es una ciudad y Egipto construye la Gran Pirámide.",
+            "fr": "Vers 2600 av. J.-C., Caral, au Pérou, est une ville ; l’Égypte bâtit la Grande Pyramide."
+          }
+        },
+        {
+          "at": 9200,
+          "text": {
+            "sv": "Omkring 2500 f.Kr.: staden Mohenjo-daro vid Indus, Saqqaqkulturen på Grönland och de stora stenarna i Stonehenge.",
+            "en": "Around 2500 BC: the city of Mohenjo-daro by the Indus, the Saqqaq culture in Greenland and the great stones of Stonehenge.",
+            "de": "Um 2500 v. Chr.: die Stadt Mohenjo-daro am Indus, die Saqqaq-Kultur auf Grönland und die großen Steine von Stonehenge.",
+            "es": "Hacia 2500 a. C.: la ciudad de Mohenjo-daro junto al Indo, la cultura Saqqaq en Groenlandia y las grandes piedras de Stonehenge.",
+            "fr": "Vers 2500 av. J.-C. : la ville de Mohenjo-daro près de l’Indus, la culture de Saqqaq au Groenland et les grandes pierres de Stonehenge."
+          }
+        },
+        {
+          "at": 17000,
+          "text": {
+            "sv": "Fem platser i Europa, Sydamerika, Afrika, Asien och Nordamerika, under samma fyra århundraden.",
+            "en": "Five places in Europe, South America, Africa, Asia and North America, within the same four centuries.",
+            "de": "Fünf Orte in Europa, Südamerika, Afrika, Asien und Nordamerika, in denselben vier Jahrhunderten.",
+            "es": "Cinco lugares en Europa, América del Sur, África, Asia y América del Norte, en los mismos cuatro siglos.",
+            "fr": "Cinq lieux en Europe, en Amérique du Sud, en Afrique, en Asie et en Amérique du Nord, au cours des quatre mêmes siècles."
+          }
+        }
+      ],
+      "track": "data/animationer/mohenjo-daro.json"
     }
   ],
   "journeys": [
