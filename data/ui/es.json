@@ -1987,10 +1987,13 @@
   "prova.gissa.gap": "{n} años después: {name}.",
   "prova.gissa.gapApprox": "Unos {n} años después: {name}.",
   "prova.lander.button": "Países",
+  "prova.lander.search": "Buscar un país o una región",
+  "prova.platsruta.title": "Aquí en {year}",
+  "prova.platsruta.hereKey": "{place}: pulse Intro para ver lo que hay aquí.",
   "prova.platsruta.read": "Leer sobre {name}",
   "prova.platsruta.open": "Abrir {place}",
   "prova.platsruta.today": "Hoy",
-  "prova.platsruta.noEmpire": "No hay ningún Estado en nuestros datos aquí este año.",
+  "prova.platsruta.noEmpire": "Nuestros datos no tienen ningún Estado aquí en este año.",
   "prova.tryck.title": "Cerca de aquí, hacia {year}",
   "prova.tryck.none": "Ahora mismo no hay nada en nuestros datos aquí ({year})",
   "prova.tryck.close": "Cerrar",
@@ -2366,5 +2369,7 @@
   "animation.clock": "{time} hora universal",
   "animation.about": "hacia las {time}",
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
-  "animation.sayDone": "El instante ha terminado. {text}"
+  "animation.sayDone": "El instante ha terminado. {text}",
+  "animation.open": "Reproducir la animación: {year}",
+  "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final."
 }
