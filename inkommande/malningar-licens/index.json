@@ -1,0 +1,113 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&iiurlwidth=960&titles=File%3AMona+Lisa%2C+by+Leonardo+da+Vinci%2C+from+C2RMF+retouched.jpg%7CFile%3AThe+Last+Supper+-+Leonardo+Da+Vinci+-+High+Resolution+32x16.jpg%7CFile%3AVanGogh-starry+night+ballance1.jpg%7CFile%3ASandro+Botticelli+-+La+nascita+di+Venere+-+Google+Art+Project+-+edited.jpg%7CFile%3AEdvard+Munch%2C+1893%2C+The+Scream%2C+oil%2C+tempera+and+pastel+on+cardboard%2C+91+x+73+cm%2C+National+Gallery+of+Norway.jpg%7CFile%3A1665+Girl+with+a+Pearl+Earring.jpg%7CFile%3ALas+Meninas%2C+by+Diego+Vel%C3%A1zquez%2C+from+Prado+in+Google+Earth.jpg%7CFile%3ALa+Libert%C3%A9+guidant+le+peuple+-+Eug%C3%A8ne+Delacroix+-+Mus%C3%A9e+du+Louvre+Peintures+RF+129+-+apr%C3%A8s+restauration+2024.jpg%7CFile%3AEl+Tres+de+Mayo%2C+by+Francisco+de+Goya%2C+from+Prado+thin+black+margin.jpg%7CFile%3AEl+jard%C3%ADn+de+las+Delicias%2C+de+El+Bosco.jpg%7CFile%3AThe+Kiss+-+Gustav+Klimt+-+Google+Cultural+Institute.jpg%7CFile%3AMonet+-+Impression%2C+Sunrise.jpg%7CFile%3AThe+Arnolfini+portrait+%281434%29.jpg%7CFile%3AThe+Wounded+Angel+-+Hugo+Simberg.jpg%7CFile%3AMidsommardans.jpg%7CFile%3AMidvinterblot+%28Carl+Larsson%29+-+Nationalmuseum+-+32534.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "api.json",
+   "bytes": 140541,
+   "sha256": "58972f389f4d72fded971f0e2ddcd63958aa8ea117610733c4569642a931511b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&iiurlwidth=960&titles=File%3AMona+Lisa%2C+by+Leonardo+da+Vinci%2C+from+C2RMF+retouched.jpg%7CFile%3AThe+Last+Supper+-+Leonardo+Da+Vinci+-+High+Resolution+32x16.jpg%7CFile%3AVanGogh-starry+night+ballance1.jpg%7CFile%3ASandro+Botticelli+-+La+nascita+di+Venere+-+Google+Art+Project+-+edited.jpg%7CFile%3AEdvard+Munch%2C+1893%2C+The+Scream%2C+oil%2C+tempera+and+pastel+on+cardboard%2C+91+x+73+cm%2C+National+Gallery+of+Norway.jpg%7CFile%3A1665+Girl+with+a+Pearl+Earring.jpg%7CFile%3ALas+Meninas%2C+by+Diego+Vel%C3%A1zquez%2C+from+Prado+in+Google+Earth.jpg%7CFile%3ALa+Libert%C3%A9+guidant+le+peuple+-+Eug%C3%A8ne+Delacroix+-+Mus%C3%A9e+du+Louvre+Peintures+RF+129+-+apr%C3%A8s+restauration+2024.jpg%7CFile%3AEl+Tres+de+Mayo%2C+by+Francisco+de+Goya%2C+from+Prado+thin+black+margin.jpg%7CFile%3AEl+jard%C3%ADn+de+las+Delicias%2C+de+El+Bosco.jpg%7CFile%3AThe+Kiss+-+Gustav+Klimt+-+Google+Cultural+Institute.jpg%7CFile%3AMonet+-+Impression%2C+Sunrise.jpg%7CFile%3AThe+Arnolfini+portrait+%281434%29.jpg%7CFile%3AThe+Wounded+Angel+-+Hugo+Simberg.jpg%7CFile%3AMidsommardans.jpg%7CFile%3AMidvinterblot+%28Carl+Larsson%29+-+Nationalmuseum+-+32534.tif",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AMona+Lisa%2C+by+Leonardo+da+Vinci%2C+from+C2RMF+retouched.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'== {{int:filedesc}} ==\\n{{LargeImage}}\\n{{')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AThe+Last+Supper+-+Leonardo+Da+Vinci+-+High+Resolution+32x16.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{int:filedesc}}==\\n{{Artwork\\n|wikidata')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AVanGogh-starry+night+ballance1.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'== {{int:filedesc}} ==\\n{{Artwork\\n| wikid')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3ASandro+Botticelli+-+La+nascita+di+Venere+-+Google+Art+Project+-+edited.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{{Tile set available}}\\n{{Tile set/The Bi')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AEdvard+Munch%2C+1893%2C+The+Scream%2C+oil%2C+tempera+and+pastel+on+cardboard%2C+91+x+73+cm%2C+National+Gallery+of+Norway.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'== {{int:filedesc}} ==\\n{{Artwork\\n |artis')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3A1665+Girl+with+a+Pearl+Earring.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'\\n\\n=={{int:filedesc}}==\\n{{largeImage}}\\n{{')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3ALas+Meninas%2C+by+Diego+Vel%C3%A1zquez%2C+from+Prado+in+Google+Earth.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{{Assessments|featured=1|enwiki=1|enwiki')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3ALa+Libert%C3%A9+guidant+le+peuple+-+Eug%C3%A8ne+Delacroix+-+Mus%C3%A9e+du+Louvre+Peintures+RF+129+-+apr%C3%A8s+restauration+2024.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{int:filedesc}}==\\n{{LargeImage}}\\n{{Ar')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AEl+Tres+de+Mayo%2C+by+Francisco+de+Goya%2C+from+Prado+thin+black+margin.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{{Assessments|featured=1|enwiki=1|eswiki')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AEl+jard%C3%ADn+de+las+Delicias%2C+de+El+Bosco.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{int:filedesc}}==\\n{{Artwork\\n| wikidat')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AThe+Kiss+-+Gustav+Klimt+-+Google+Cultural+Institute.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{Assessment}}==\\n{{Assessments|fawiki=')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AMonet+-+Impression%2C+Sunrise.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'== {{int:filedesc}} ==\\n{{Artwork\\n| wikid')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AThe+Arnolfini+portrait+%281434%29.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{int:filedesc}}==\\n{{LargeImage}}\\n{{Ar')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AThe+Wounded+Angel+-+Hugo+Simberg.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{{Assessments|enwiki=1|enwiki-nom=The Wo')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AMidsommardans.jpg&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'=={{int:filedesc}}==\\n{{Artwork\\n | wikida')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File%3AMidvinterblot+%28Carl+Larsson%29+-+Nationalmuseum+-+32534.tif&action=raw",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{{Artwork\\n |other_fields_1       = \\n |ar')"
+  }
+ ],
+ "stoppad": null
+}

@@ -1,0 +1,17 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-24; kör igen med --lista
+https://commons.wikimedia.org/w/index.php?title=File%3AMona+Lisa%2C+by+Leonardo+da+Vinci%2C+from+C2RMF+retouched.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AThe+Last+Supper+-+Leonardo+Da+Vinci+-+High+Resolution+32x16.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AVanGogh-starry+night+ballance1.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3ASandro+Botticelli+-+La+nascita+di+Venere+-+Google+Art+Project+-+edited.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AEdvard+Munch%2C+1893%2C+The+Scream%2C+oil%2C+tempera+and+pastel+on+cardboard%2C+91+x+73+cm%2C+National+Gallery+of+Norway.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3A1665+Girl+with+a+Pearl+Earring.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3ALas+Meninas%2C+by+Diego+Vel%C3%A1zquez%2C+from+Prado+in+Google+Earth.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3ALa+Libert%C3%A9+guidant+le+peuple+-+Eug%C3%A8ne+Delacroix+-+Mus%C3%A9e+du+Louvre+Peintures+RF+129+-+apr%C3%A8s+restauration+2024.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AEl+Tres+de+Mayo%2C+by+Francisco+de+Goya%2C+from+Prado+thin+black+margin.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AEl+jard%C3%ADn+de+las+Delicias%2C+de+El+Bosco.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AThe+Kiss+-+Gustav+Klimt+-+Google+Cultural+Institute.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AMonet+-+Impression%2C+Sunrise.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AThe+Arnolfini+portrait+%281434%29.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AThe+Wounded+Angel+-+Hugo+Simberg.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AMidsommardans.jpg&action=raw
+https://commons.wikimedia.org/w/index.php?title=File%3AMidvinterblot+%28Carl+Larsson%29+-+Nationalmuseum+-+32534.tif&action=raw
