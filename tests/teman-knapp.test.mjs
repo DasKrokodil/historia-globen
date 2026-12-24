@@ -138,7 +138,7 @@ test('knappen Teman står mellan Lager och Sök i gruppen Visa i Meny, och menyn
 test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
   const { themes } = JSON.parse(read('data/teman.json'));
   const icons = themes.filter(th => th.icon);
-  assert.equal(icons.length, 8); // sju händelseteman och artstemat (#3722)
+  assert.equal(icons.length, 9); // åtta händelseteman (det åttonde: politisk historia, #4798) och artstemat (#3722)
   assert.equal(themes.find(th => th.id === 'forintelsen').icon, undefined);
   assert.equal(themes.find(th => th.id === 'teknik').icon, 'press');
   for (const { icon } of icons) {

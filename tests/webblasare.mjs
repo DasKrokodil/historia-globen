@@ -4074,6 +4074,7 @@ async function run(browser, vp) {
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
     ];

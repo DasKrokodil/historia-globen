@@ -225,7 +225,7 @@ export function createRender(app) {
     // Etiketten "Områden visas för år N" (#756) när riken eller religioner syns, och hur många markörer gränsen döljer
     app.range?.render(visible.filter(v => v.inside).length, { areasYear: areas.enabled || religions.enabled ? areaYear : null, capped: layer.capped });
     // Samma markörer i Platt vy (#313): de som syns på klotet, de i listan får klustras och etikett
-    flatMap.setMarkers({ list: layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
+    flatMap.setMarkers({ list: layer.utanSken ? [] : layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
       labeled: new Set(visible.map(v => v.e.id)),
       quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId,
       equal: state.focus?.type === 'place' }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid

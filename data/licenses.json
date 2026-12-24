@@ -15,11 +15,17 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "bulletin-2020-dodstal",
+        "hiroshima-prefektur-atombomben",
+        "hiroshima-stad-dodstal",
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
+        "nagasaki-stad-atombomben",
+        "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
+        "rerf-faq-dodstal",
         "wang-2021-dickinsonia",
         "who-2005-tjernobyl"
       ]
