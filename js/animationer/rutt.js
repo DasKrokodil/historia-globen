@@ -29,10 +29,12 @@ const SILUETTER = {
     [[-0.24, 0.02], [-0.25, 0.3], [0.17, 0.3], [0.17, -0.02]], [[-0.25, 0.35], [-0.24, 0.62], [0.12, 0.76], [0.17, 0.35]],
     [[0.28, -0.03], [0.28, 0.2], [0.58, 0.18], [0.56, -0.04]], [[0.28, 0.25], [0.3, 0.42], [0.52, 0.5], [0.58, 0.23]],
   ],
-  plane: [
-    [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
-    [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
-    [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
+  walker: [ // vandrare med stav och knyte
+    [[-0.13, 0.5], [-0.17, 0.62], [-0.11, 0.74], [0.02, 0.78], [0.14, 0.72], [0.18, 0.6], [0.12, 0.5]],
+    [[-0.16, 0.44], [0.12, 0.44], [0.24, 0.1], [0.3, -0.34], [-0.32, -0.34], [-0.24, 0.1]],
+    [[-0.2, -0.36], [-0.02, -0.36], [-0.26, -0.72], [-0.42, -0.72]], [[0.04, -0.36], [0.22, -0.36], [0.34, -0.72], [0.16, -0.72]],
+    [[0.1, 0.36], [0.44, 0.1], [0.4, 0.02], [0.06, 0.2]], [[0.42, 0.56], [0.48, 0.56], [0.56, -0.72], [0.5, -0.72]],
+    [[-0.2, 0.42], [-0.44, 0.38], [-0.5, 0.16], [-0.36, 0.04], [-0.24, 0.12]],
   ],
   rider: [
     [[-0.52, -0.2], [0.3, -0.2], [0.44, 0.06], [0.3, 0.14], [-0.46, 0.14]], [[0.18, 0.06], [0.44, 0], [0.62, 0.32], [0.82, 0.22], [0.86, 0.36], [0.62, 0.56], [0.48, 0.52]], // hästen
@@ -41,28 +43,43 @@ const SILUETTER = {
     [[-0.5, 0.1], [-0.46, -0.02], [-0.68, -0.4], [-0.75, -0.34]], // svansen
     [[-0.2, 0.1], [0.08, 0.1], [0.05, 0.52], [-0.14, 0.52]], [[-0.15, 0.62], [-0.05, 0.54], [0.06, 0.62], [0.06, 0.74], [-0.05, 0.82], [-0.15, 0.74]], // ryttaren
   ],
+  plane: [
+    [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
+    [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
+    [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
+  ],
 };
-const VRIDS = new Set(['plane']);
+const VRIDS = new Set(['plane']), TILL_LANDS = new Set(['walker', 'rider']);
+const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
-  const { rows, figures, places = [], start, startYear, uncertain, pace, dates, camera } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
+  const { rows, figures, places = [], start, startYear, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
+  // Delar av vägen som forskare tvivlar på (doubt: första och sista raden) ritas streckade. Strecken räknas från närmaste ände, så att en resa
+  // fram och tillbaka samma väg får strecken på varandra och inte fyller sina egna luckor
+  const spann = (doubt ?? []).map(([a, b]) => [a, b].map(i => ruttLangd(rows.slice(0, i + 1)))), lucka = l => spann.some(([a, b]) => l >= a && l <= b && Math.min(l - a, b - l) % STRECK > STRECK * 0.55);
+  const streckad = (geo, antal, langd) => {
+    const index = geo.index.array, per = index.length / antal;
+    for (let i = 0; i < antal; i++) if (lucka(langd * (i + 0.5) / antal)) index.fill(0, i * per, (i + 1) * per);
+    return geo;
+  };
   const rutter = figures.map((sort, nr) => {
     const rader = rows.filter(r => r[FIGUR] === nr), langd = ruttLangd(rader);
     const framme = rader.findLast((r, i) => i && (r[LAT] !== rader[i - 1][LAT] || r[LON] !== rader[i - 1][LON]))[TIMME];
     const antal = Math.max(160, Math.ceil(langd * 64)); // högst cirka 100 km mellan punkterna, så att en lång linje följer kusten
     const punkter = Array.from({ length: antal + 1 }, (_, i) => ruttVid(rader, null, langd * i / antal));
     const kurva = new THREE.CatmullRomCurve3(punkter.map(p => latLonToVec3(p.lat, p.lon, HOJD)));
-    const linje = new THREE.Mesh(new THREE.TubeGeometry(kurva, antal * 2, 0.0026, 6), material(farger.linje.clone(), { opacity: 0.95 }));
-    if (uncertain) { // en ungefärlig väg ritas streckad: varannan bit av röret tas bort
-      const alla = linje.geometry.index.array;
-      linje.geometry.setIndex([...alla].filter((_, i) => (Math.floor(i / 36) + 1) % 4 < 2));
-    }
+    const ror = radie => streckad(new THREE.TubeGeometry(kurva, antal * 2, radie, 6), antal * 2, langd);
+    const linje = new THREE.Mesh(ror(0.0026), material(farger.linje.clone(), { opacity: 0.95 }));
     linje.renderOrder = 3;
+    if (TILL_LANDS.has(sort)) { // till lands syns den ljusa linjen dåligt: en mörk kant runt den
+      linje.kant = new THREE.Mesh(ror(0.0055), material(farg('--night'), { opacity: 0.6 }));
+      linje.kant.renderOrder = 2.5; grupp.add(linje.kant);
+    }
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
     const siluett = new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
@@ -99,6 +116,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       for (const r of rutter) {
         const lage = ruttVid(r.rader, timme);
         r.linje.geometry.setDrawRange(0, Math.floor(r.linje.geometry.index.count * lage.langd / r.langd / 36) * 36);
+        r.linje.kant?.geometry.setDrawRange(0, r.linje.geometry.drawRange.count);
         // Linjen bleknar när förbindelsen gör det (kolumnen signal: 1 fungerar, 0 tyst)
         r.linje.material.color.copy(farger.tyst).lerp(farger.linje, lage.rad[SIGNAL] ?? 1);
         // Figurer som startar på samma plats ritas intill varandra, så att båda syns
@@ -123,6 +141,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       }
       if (startYear !== undefined) return formatYear(startYear + Math.floor(timme));
       if (!start) return ui('animation.elapsed', { time: formatDecimal(timme >= sist ? sist : Math.floor(timme)) });
+      if (dates === 'year') return ui('animation.about', { time: new Date(Date.parse(start) + timme * 3600e3).getUTCFullYear() });
       if (dates === 'month') return manad.format(new Date(Date.parse(start) + timme * 3600e3));
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
@@ -137,18 +156,21 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const v = vy(timmeVid(takt, ms)), { mitt } = v, bredd = Math.max(MINST, v.bredd) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
       const { aspect, fov } = globe.camera, fri = smal() ? (vag ? 0.85 : 0.95) : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
+      const min = vag ? 0.7 : 0.8; // en resa över en halv jordglob ryms bara om klotet är lite mindre än annars
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
-      const zoom = Math.max(0.8, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
-      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
+      const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
+      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom, min };
     },
-    /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst eller vägen är ungefärlig, och en ring vid varje plats. */
+    /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
     platt(ctx, W, H, u) {
       const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H, timme = timmeVid(takt, slut);
       for (const r of rutter) {
-        const tyst = uncertain || r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
+        const tyst = r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
         ctx.setLineDash(tyst ? [7 * u, 5 * u] : []);
         ctx.beginPath();
-        for (const bit of bitarUtanDatumlinje(Array.from({ length: r.antal + 1 }, (_, i) => ruttVid(r.rader, null, hit * i / r.antal)))) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
+        const { antal } = r, delar = [[]]; // en ny del efter varje lucka i en omstridd väg
+        for (let i = 0; i <= antal; i++) { const l = hit * i / antal; if (lucka(l)) { if (delar.at(-1).length) delar.push([]); } else delar.at(-1).push(ruttVid(r.rader, null, l)); }
+        for (const del of delar) for (const bit of bitarUtanDatumlinje(del)) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
         ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
         ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2.5 * u; ctx.stroke();
       }

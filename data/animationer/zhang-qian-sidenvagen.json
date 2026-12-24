@@ -12,7 +12,7 @@
     "rider"
   ],
   "startYear": -137,
-  "uncertain": true,
+  "doubt": [[0, 33]],
   "places": [
     {
       "row": 0,

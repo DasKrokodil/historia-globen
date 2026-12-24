@@ -191,49 +191,6 @@
       "track": "data/animationer/atlantkabeln-1858.json"
     },
     {
-      "event": "zheng-hes-resor",
-      "type": "animation",
-      "scene": "rutt",
-      "duration": 20000,
-      "replay": true,
-      "review": "source-checked",
-      "sources": ["wp-ming-treasure-voyages"],
-      "caption": {"sv": "Årtalet 1405 gäller den första resan. Bara den sjunde av de sju resorna visas: för den finns en färdbeskrivning, nedtecknad omkring 1526, med datum för hamnarna. Vägen till havs är ritad förenklat. Ett skepp står för hela flottan. Mindre eskadrar till bland annat Bengalen är inte ritade.", "en": "The year 1405 is that of the first voyage. Only the seventh of the seven voyages is shown: for this one, an itinerary written down around 1526 gives dates for the ports. The route at sea is simplified. One ship stands for the whole fleet. Smaller squadrons, to Bengal among other places, are not drawn.", "de": "Das Jahr 1405 ist das der ersten Reise. Gezeigt wird nur die siebte der sieben Reisen: Für sie nennt eine um 1526 aufgezeichnete Reiseroute Daten für die Häfen. Der Weg auf See ist vereinfacht. Ein Schiff steht für die ganze Flotte. Kleinere Geschwader, etwa nach Bengalen, sind nicht gezeichnet.", "es": "El año 1405 es el del primer viaje. Solo se muestra el séptimo de los siete viajes: para este, un itinerario recogido hacia 1526 da fechas de los puertos. La ruta por mar está simplificada. Un barco representa a toda la flota. No se dibujan escuadras menores, como la que fue a Bengala.", "fr": "L’année 1405 est celle du premier voyage. Seul le septième des sept voyages est montré : pour celui-ci, un itinéraire consigné vers 1526 donne des dates pour les ports. Le trajet en mer est simplifié. Un navire représente toute la flotte. Les escadres plus petites, vers le Bengale par exemple, ne sont pas dessinées."},
-      "steps": [
-        {"at": 0, "text": {"sv": "Den 19 januari 1431 lämnar Zheng Hes flotta Nanjing. Det är den sjunde resan.", "en": "On 19 January 1431 Zheng He’s fleet leaves Nanjing. It is the seventh voyage.", "de": "Am 19. Januar 1431 verlässt Zheng Hes Flotte Nanjing. Es ist die siebte Reise.", "es": "El 19 de enero de 1431, la flota de Zheng He sale de Nankín. Es el séptimo viaje.", "fr": "Le 19 janvier 1431, la flotte de Zheng He quitte Nankin. C’est le septième voyage."}},
-        {"at": 3800, "text": {"sv": "Kejsaren vill att länder långt borta ska ge tribut. Det gäller diplomati, makt och handel.", "en": "The emperor wants distant lands to pay tribute. It is about diplomacy, power and trade.", "de": "Der Kaiser will Tribut von fernen Ländern. Es geht um Diplomatie, Macht und Handel.", "es": "El emperador quiere tributo de tierras lejanas. Se trata de diplomacia, poder y comercio.", "fr": "L’empereur veut le tribut de pays lointains : diplomatie, puissance et commerce."}},
-        {"at": 8800, "text": {"sv": "På Java ligger flottan i fyra månader. Monsunvindarna styr när den kan segla.", "en": "On Java the fleet stays four months. Monsoon winds decide when it sails.", "de": "Auf Java liegt die Flotte vier Monate. Der Monsun bestimmt die Abfahrt.", "es": "En Java, la flota pasa cuatro meses. Los monzones deciden cuándo zarpa.", "fr": "À Java, la flotte reste quatre mois. La mousson décide du moment du départ."}},
-        {"at": 12200, "text": {"sv": "Från Sumatra går färden över Indiska oceanen till Ceylon och Calicut.", "en": "From Sumatra they cross the Indian Ocean to Ceylon and Calicut.", "de": "Von Sumatra geht es über den Indischen Ozean nach Ceylon und Calicut.", "es": "Desde Sumatra cruzan el océano Índico hasta Ceilán y Calicut.", "fr": "De Sumatra, elle traverse l’océan Indien vers Ceylan et Calicut."}},
-        {"at": 15600, "text": {"sv": "Den 17 januari 1433 når flottan Hormuz, nästan två år efter starten.", "en": "On 17 January 1433 the fleet reaches Hormuz, almost two years on.", "de": "Am 17. Januar 1433 erreicht die Flotte Hormus, nach fast zwei Jahren.", "es": "El 17 de enero de 1433 la flota llega a Ormuz, tras casi dos años.", "fr": "Le 17 janvier 1433, la flotte atteint Ormuz, après presque deux ans."}},
-        {"at": 18800, "text": {"sv": "I juli 1433 är flottan hemma. Det blev den sista resan. Källorna säger att Zheng He dog 1433 eller 1435.", "en": "In July 1433 the fleet is home. It was the last voyage. Sources say Zheng He died in 1433 or 1435.", "de": "Im Juli 1433 ist die Flotte zurück. Es war die letzte Reise. Laut Quellen starb Zheng He 1433 oder 1435.", "es": "En julio de 1433, la flota está de vuelta. Fue el último viaje. Según las fuentes, Zheng He murió en 1433 o 1435.", "fr": "En juillet 1433, la flotte est rentrée. Ce fut le dernier voyage. Selon les sources, Zheng He mourut en 1433 ou 1435."}}
-      ],
-      "track": "data/animationer/zheng-hes-resor.json"
-    },
-    {
-      "event": "lindberghs-flygning-new-york-paris-1927",
-      "type": "animation",
-      "scene": "rutt",
-      "duration": 19800,
-      "replay": true,
-      "review": "source-checked",
-      "sources": ["charleslindbergh-tidslinje", "charleslindbergh-flygningen", "time-lindbergh-1927"],
-      "caption": {
-        "sv": "Färden ritas i jämn fart längs kortaste vägen mellan belagda platser. Flygplanet är förstorat.",
-        "en": "The flight is drawn at a steady speed along the shortest route between documented places. The plane is enlarged.",
-        "de": "Der Flug ist gleichmäßig auf dem kürzesten Weg zwischen belegten Orten gezeichnet. Das Flugzeug ist vergrößert.",
-        "es": "El vuelo se dibuja a velocidad constante por la ruta más corta entre lugares documentados. El avión está ampliado.",
-        "fr": "Le vol est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. L’avion est agrandi."
-      },
-      "steps": [
-        {"at": 0, "hour": 0, "text": {"sv": "Den 20 maj 1927 kl. 7.52 startar Charles Lindbergh ensam från New York.", "en": "On 20 May 1927 at 7.52 a.m., Charles Lindbergh takes off alone from New York.", "de": "Am 20. Mai 1927 um 7.52 Uhr startet Charles Lindbergh allein in New York.", "es": "El 20 de mayo de 1927, a las 7.52, Charles Lindbergh despega solo de Nueva York.", "fr": "Le 20 mai 1927 à 7 h 52, Charles Lindbergh décolle seul de New York."}},
-        {"at": 4000, "hour": 0, "text": {"sv": "Han följer den kortaste vägen till Paris, längs Nordamerikas kust och ut över havet.", "en": "He follows the shortest route to Paris, along North America’s coast and out to sea.", "de": "Er folgt dem kürzesten Weg nach Paris, erst an Nordamerikas Küste, dann übers Meer.", "es": "Sigue la ruta más corta a París, por la costa de América del Norte y mar adentro.", "fr": "Il suit la route la plus courte vers Paris : la côte nord-américaine, puis la mer."}},
-        {"at": 8800, "text": {"sv": "Under natten flyger han på cirka 3 000 meters höjd, och is fastnar på flygplanet.", "en": "During the night he flies at about 3,000 metres, and ice forms on the plane.", "de": "In der Nacht fliegt er in etwa 3000 Metern Höhe, und am Flugzeug setzt sich Eis an.", "es": "Durante la noche vuela a unos 3000 metros de altura y se forma hielo en el avión.", "fr": "La nuit, il vole à environ 3 000 mètres et du givre se forme sur l’avion."}},
-        {"at": 13700, "hour": 27, "text": {"sv": "Efter cirka 27 timmar ser han Irlands kust.", "en": "After about 27 hours he sights the coast of Ireland.", "de": "Nach etwa 27 Stunden sieht er die Küste Irlands.", "es": "Tras unas 27 horas divisa la costa de Irlanda.", "fr": "Après environ 27 heures, il aperçoit la côte irlandaise."}},
-        {"at": 16500, "hour": 33.5, "text": {"sv": "Han landar på Le Bourget vid Paris efter 33 timmar och 30 minuter.", "en": "He lands at Le Bourget near Paris after 33 hours and 30 minutes.", "de": "Nach 33 Stunden und 30 Minuten landet er in Le Bourget bei Paris.", "es": "Aterriza en Le Bourget, cerca de París, tras 33 horas y 30 minutos.", "fr": "Il se pose au Bourget, près de Paris, après 33 heures et 30 minutes."}}
-      ],
-      "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
-    },
-    {
       "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
       "caption": {
@@ -302,6 +259,70 @@
         } }
       ],
       "track": "data/animationer/zhang-qian-sidenvagen.json"
+    },
+    {
+      "event": "zheng-hes-resor",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-ming-treasure-voyages"],
+      "caption": {"sv": "Årtalet 1405 gäller den första resan. Bara den sjunde av de sju resorna visas: för den finns en färdbeskrivning, nedtecknad omkring 1526, med datum för hamnarna. Vägen till havs är ritad förenklat. Ett skepp står för hela flottan. Mindre eskadrar till bland annat Bengalen är inte ritade.", "en": "The year 1405 is that of the first voyage. Only the seventh of the seven voyages is shown: for this one, an itinerary written down around 1526 gives dates for the ports. The route at sea is simplified. One ship stands for the whole fleet. Smaller squadrons, to Bengal among other places, are not drawn.", "de": "Das Jahr 1405 ist das der ersten Reise. Gezeigt wird nur die siebte der sieben Reisen: Für sie nennt eine um 1526 aufgezeichnete Reiseroute Daten für die Häfen. Der Weg auf See ist vereinfacht. Ein Schiff steht für die ganze Flotte. Kleinere Geschwader, etwa nach Bengalen, sind nicht gezeichnet.", "es": "El año 1405 es el del primer viaje. Solo se muestra el séptimo de los siete viajes: para este, un itinerario recogido hacia 1526 da fechas de los puertos. La ruta por mar está simplificada. Un barco representa a toda la flota. No se dibujan escuadras menores, como la que fue a Bengala.", "fr": "L’année 1405 est celle du premier voyage. Seul le septième des sept voyages est montré : pour celui-ci, un itinéraire consigné vers 1526 donne des dates pour les ports. Le trajet en mer est simplifié. Un navire représente toute la flotte. Les escadres plus petites, vers le Bengale par exemple, ne sont pas dessinées."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Den 19 januari 1431 lämnar Zheng Hes flotta Nanjing. Det är den sjunde resan.", "en": "On 19 January 1431 Zheng He’s fleet leaves Nanjing. It is the seventh voyage.", "de": "Am 19. Januar 1431 verlässt Zheng Hes Flotte Nanjing. Es ist die siebte Reise.", "es": "El 19 de enero de 1431, la flota de Zheng He sale de Nankín. Es el séptimo viaje.", "fr": "Le 19 janvier 1431, la flotte de Zheng He quitte Nankin. C’est le septième voyage."}},
+        {"at": 3800, "text": {"sv": "Kejsaren vill att länder långt borta ska ge tribut. Det gäller diplomati, makt och handel.", "en": "The emperor wants distant lands to pay tribute. It is about diplomacy, power and trade.", "de": "Der Kaiser will Tribut von fernen Ländern. Es geht um Diplomatie, Macht und Handel.", "es": "El emperador quiere tributo de tierras lejanas. Se trata de diplomacia, poder y comercio.", "fr": "L’empereur veut le tribut de pays lointains : diplomatie, puissance et commerce."}},
+        {"at": 8800, "text": {"sv": "På Java ligger flottan i fyra månader. Monsunvindarna styr när den kan segla.", "en": "On Java the fleet stays four months. Monsoon winds decide when it sails.", "de": "Auf Java liegt die Flotte vier Monate. Der Monsun bestimmt die Abfahrt.", "es": "En Java, la flota pasa cuatro meses. Los monzones deciden cuándo zarpa.", "fr": "À Java, la flotte reste quatre mois. La mousson décide du moment du départ."}},
+        {"at": 12200, "text": {"sv": "Från Sumatra går färden över Indiska oceanen till Ceylon och Calicut.", "en": "From Sumatra they cross the Indian Ocean to Ceylon and Calicut.", "de": "Von Sumatra geht es über den Indischen Ozean nach Ceylon und Calicut.", "es": "Desde Sumatra cruzan el océano Índico hasta Ceilán y Calicut.", "fr": "De Sumatra, elle traverse l’océan Indien vers Ceylan et Calicut."}},
+        {"at": 15600, "text": {"sv": "Den 17 januari 1433 når flottan Hormuz, nästan två år efter starten.", "en": "On 17 January 1433 the fleet reaches Hormuz, almost two years on.", "de": "Am 17. Januar 1433 erreicht die Flotte Hormus, nach fast zwei Jahren.", "es": "El 17 de enero de 1433 la flota llega a Ormuz, tras casi dos años.", "fr": "Le 17 janvier 1433, la flotte atteint Ormuz, après presque deux ans."}},
+        {"at": 18800, "text": {"sv": "I juli 1433 är flottan hemma. Det blev den sista resan. Källorna säger att Zheng He dog 1433 eller 1435.", "en": "In July 1433 the fleet is home. It was the last voyage. Sources say Zheng He died in 1433 or 1435.", "de": "Im Juli 1433 ist die Flotte zurück. Es war die letzte Reise. Laut Quellen starb Zheng He 1433 oder 1435.", "es": "En julio de 1433, la flota está de vuelta. Fue el último viaje. Según las fuentes, Zheng He murió en 1433 o 1435.", "fr": "En juillet 1433, la flotte est rentrée. Ce fut le dernier voyage. Selon les sources, Zheng He mourut en 1433 ou 1435."}}
+      ],
+      "track": "data/animationer/zheng-hes-resor.json"
+    },
+    {
+      "event": "lindberghs-flygning-new-york-paris-1927",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 19800,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["charleslindbergh-tidslinje", "charleslindbergh-flygningen", "time-lindbergh-1927"],
+      "caption": {
+        "sv": "Färden ritas i jämn fart längs kortaste vägen mellan belagda platser. Flygplanet är förstorat.",
+        "en": "The flight is drawn at a steady speed along the shortest route between documented places. The plane is enlarged.",
+        "de": "Der Flug ist gleichmäßig auf dem kürzesten Weg zwischen belegten Orten gezeichnet. Das Flugzeug ist vergrößert.",
+        "es": "El vuelo se dibuja a velocidad constante por la ruta más corta entre lugares documentados. El avión está ampliado.",
+        "fr": "Le vol est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. L’avion est agrandi."
+      },
+      "steps": [
+        {"at": 0, "hour": 0, "text": {"sv": "Den 20 maj 1927 kl. 7.52 startar Charles Lindbergh ensam från New York.", "en": "On 20 May 1927 at 7.52 a.m., Charles Lindbergh takes off alone from New York.", "de": "Am 20. Mai 1927 um 7.52 Uhr startet Charles Lindbergh allein in New York.", "es": "El 20 de mayo de 1927, a las 7.52, Charles Lindbergh despega solo de Nueva York.", "fr": "Le 20 mai 1927 à 7 h 52, Charles Lindbergh décolle seul de New York."}},
+        {"at": 4000, "hour": 0, "text": {"sv": "Han följer den kortaste vägen till Paris, längs Nordamerikas kust och ut över havet.", "en": "He follows the shortest route to Paris, along North America’s coast and out to sea.", "de": "Er folgt dem kürzesten Weg nach Paris, erst an Nordamerikas Küste, dann übers Meer.", "es": "Sigue la ruta más corta a París, por la costa de América del Norte y mar adentro.", "fr": "Il suit la route la plus courte vers Paris : la côte nord-américaine, puis la mer."}},
+        {"at": 8800, "text": {"sv": "Under natten flyger han på cirka 3 000 meters höjd, och is fastnar på flygplanet.", "en": "During the night he flies at about 3,000 metres, and ice forms on the plane.", "de": "In der Nacht fliegt er in etwa 3000 Metern Höhe, und am Flugzeug setzt sich Eis an.", "es": "Durante la noche vuela a unos 3000 metros de altura y se forma hielo en el avión.", "fr": "La nuit, il vole à environ 3 000 mètres et du givre se forme sur l’avion."}},
+        {"at": 13700, "hour": 27, "text": {"sv": "Efter cirka 27 timmar ser han Irlands kust.", "en": "After about 27 hours he sights the coast of Ireland.", "de": "Nach etwa 27 Stunden sieht er die Küste Irlands.", "es": "Tras unas 27 horas divisa la costa de Irlanda.", "fr": "Après environ 27 heures, il aperçoit la côte irlandaise."}},
+        {"at": 16500, "hour": 33.5, "text": {"sv": "Han landar på Le Bourget vid Paris efter 33 timmar och 30 minuter.", "en": "He lands at Le Bourget near Paris after 33 hours and 30 minutes.", "de": "Nach 33 Stunden und 30 Minuten landet er in Le Bourget bei Paris.", "es": "Aterriza en Le Bourget, cerca de París, tras 33 horas y 30 minutos.", "fr": "Il se pose au Bourget, près de Paris, après 33 heures et 30 minutes."}}
+      ],
+      "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
+    },
+    {
+      "event": "ibn-battuta-resa",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-ibn-battuta", "wp-rihla"],
+      "caption": {"sv": "Linjen följer hans egen berättelse, dikterad ur minnet efter resorna. Forskare tror inte att han såg alla platser, och en del är lånat från andra författare. Streckat: resan till Kina, som vissa forskare ifrågasätter. De tvivelaktiga besöken i Sanaa och Bolghar är utelämnade. Åren är ungefärliga och vägen är förenklad.", "en": "The line follows his own account, dictated from memory after his travels. Scholars do not believe he saw every place, and parts are borrowed from other writers. Dashed: the journey to China, which some scholars question. The doubtful visits to Sana’a and Bolghar are left out. The years are approximate and the route is simplified.", "de": "Die Linie folgt seinem eigenen Bericht, nach den Reisen aus dem Gedächtnis diktiert. Forscher glauben nicht, dass er alle Orte sah, und manches ist von anderen Autoren übernommen. Gestrichelt: die Reise nach China, die manche Forscher anzweifeln. Die zweifelhaften Besuche in Sanaa und Bolghar fehlen. Die Jahre sind ungefähr, der Weg ist vereinfacht.", "es": "La línea sigue su propio relato, dictado de memoria tras los viajes. Los investigadores no creen que viera todos los lugares, y una parte procede de otros autores. En trazos: el viaje a China, que algunos investigadores ponen en duda. Se omiten las visitas dudosas a Saná y Bolghar. Los años son aproximados y la ruta está simplificada.", "fr": "La ligne suit son propre récit, dicté de mémoire après ses voyages. Les chercheurs ne croient pas qu’il ait vu tous les lieux, et une partie est empruntée à d’autres auteurs. En tirets : le voyage en Chine, que certains chercheurs mettent en doute. Les visites douteuses à Sanaa et à Bolghar sont omises. Les années sont approximatives et le trajet est simplifié."},
+      "steps": [
+        {"at": 0, "text": {"sv": "14 juni 1325: Ibn Battuta, 21 år, lämnar Tanger och ska till Mecka.", "en": "14 June 1325: Ibn Battuta, 21, leaves Tangier, bound for Mecca.", "de": "14. Juni 1325: Ibn Battuta, 21, verlässt Tanger, Ziel ist Mekka.", "es": "14 de junio de 1325: Ibn Battuta, de 21 años, sale hacia La Meca.", "fr": "14 juin 1325 : Ibn Battûta, 21 ans, quitte Tanger pour La Mecque."}},
+        {"at": 3214, "text": {"sv": "Efter Mecka reser han vidare, år efter år.", "en": "After Mecca he travels on, year after year.", "de": "Nach Mekka reist er weiter, Jahr um Jahr.", "es": "Tras La Meca sigue viajando, año tras año.", "fr": "Après La Mecque, il repart, année après année."}},
+        {"at": 5628, "text": {"sv": "Han berättar ur minnet långt senare, och årtalen går inte ihop.", "en": "He tells it from memory much later, and the years do not fit.", "de": "Er erzählt viel später aus dem Gedächtnis. Die Jahre passen nicht.", "es": "Lo cuenta de memoria mucho después, y los años no cuadran.", "fr": "Il raconte de mémoire, bien plus tard. Les années se contredisent."}},
+        {"at": 9086, "text": {"sv": "I Delhi stannar han i flera år.", "en": "In Delhi he stays for several years.", "de": "In Delhi bleibt er mehrere Jahre.", "es": "En Delhi se queda varios años.", "fr": "À Delhi, il reste plusieurs années."}},
+        {"at": 11014, "text": {"sv": "Kom han till Kina? Vissa forskare tvivlar.", "en": "Did he reach China? Some scholars doubt it.", "de": "Kam er bis China? Manche Forscher zweifeln.", "es": "¿Llegó a China? Algunos estudiosos lo dudan.", "fr": "A-t-il vu la Chine ? Des chercheurs en doutent."}},
+        {"at": 13441, "text": {"sv": "På hemvägen är han i Damaskus 1348, när pesten härjar.", "en": "On his way home he is in Damascus in 1348, amid the plague.", "de": "Auf dem Heimweg ist er 1348 in Damaskus, als die Pest wütet.", "es": "De regreso está en Damasco en 1348, durante la peste.", "fr": "Au retour, il est à Damas en 1348, en pleine peste."}},
+        {"at": 16143, "text": {"sv": "1349 är han hemma igen. 1352 korsar han Sahara.", "en": "Home in 1349. In 1352 he crosses the Sahara.", "de": "1349 ist er zurück, 1352 quert er die Sahara.", "es": "En 1349 vuelve. En 1352 cruza el Sahara.", "fr": "Retour en 1349. Traversée du Sahara en 1352."}},
+        {"at": 18300, "text": {"sv": "Hemma dikterar han sin bok, Rihla. Den är en viktig källa, men inte allt i den är självupplevt.", "en": "Back home he dictates his book, the Rihla. It is a key source, but not all of it is first-hand.", "de": "Zu Hause diktiert er sein Buch, die Rihla. Sie ist eine wichtige Quelle, aber nicht alles darin hat er selbst erlebt.", "es": "En casa dicta su libro, la Rihla. Es una fuente clave, pero no todo lo vivió él mismo.", "fr": "De retour, il dicte son livre, la Rihla. C’est une source majeure, mais il n’a pas tout vécu lui-même."}}
+      ],
+      "track": "data/animationer/ibn-battuta-resa.json"
     },
     {
       "event": "tjernobylkatastrofen",
