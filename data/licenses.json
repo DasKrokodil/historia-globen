@@ -15,6 +15,8 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "auschwitz-museet-antalet-offer",
+        "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
         "de-jong-boers-1995-tambora",
@@ -32,7 +34,8 @@
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
         "wang-2021-dickinsonia",
-        "who-2005-tjernobyl"
+        "who-2005-tjernobyl",
+        "yad-vashem-fragor"
       ]
     },
     {
@@ -11045,6 +11048,7 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "un-a-res-60-7",
         "un-news-eccc-2018"
       ]
     },
