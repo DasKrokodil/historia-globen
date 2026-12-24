@@ -4082,6 +4082,7 @@ async function run(browser, vp) {
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
+      { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },

@@ -609,6 +609,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'pinatubos-utbrott-1991',
     'storeggaskredet',
     'tambora-1815',
+    'titanic-sjunker',
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',

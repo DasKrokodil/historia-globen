@@ -1,6 +1,7 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
 // storcirkeln. En ny rutt behöver bara en post och en fil med lägen; händelserna som använder scenen står i docs/animationer.md.
+// För katastrofer: quiet döljer faktarutan, händelsernas märken och deras sken, och gone är timmen då figuren stilla tonas bort.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui, LANG } from '../i18n.js';
@@ -22,6 +23,11 @@ const SILUETTER = {
     [[-0.05, -0.14], [0, -0.14], [0, 0.74], [-0.05, 0.74]], [[0.4, -0.14], [0.45, -0.14], [0.45, 0.56], [0.4, 0.56]], [[-0.5, 0.02], [-0.46, 0.02], [-0.46, 0.5], [-0.5, 0.5]],
     [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
     [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
+  ],
+  liner: [ // fyra skorstenar och två master, för en stor ångare
+    [[-0.82, -0.14], [0.86, -0.14], [0.76, -0.4], [-0.72, -0.4]], [[-0.56, -0.12], [0.5, -0.12], [0.44, 0.04], [-0.5, 0.04]], // skrovet och däcken
+    ...[-0.4, -0.16, 0.08, 0.32].map(x => [[x - 0.05, 0.02], [x + 0.05, 0.02], [x + 0.02, 0.36], [x - 0.08, 0.36]]),
+    [[-0.67, -0.12], [-0.63, -0.12], [-0.63, 0.46], [-0.67, 0.46]], [[0.63, -0.12], [0.67, -0.12], [0.67, 0.46], [0.63, 0.46]],
   ],
   junk: [ // kinesisk djonk: högt akterskepp och tre segel med lattor
     [[-0.8, 0.06], [-0.56, 0], [0.5, -0.1], [0.78, 0.02], [0.56, -0.46], [-0.52, -0.46]],
@@ -56,6 +62,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const { rows, figures, places = [], start, startYear, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const { gone, quiet } = post.track;
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
@@ -87,11 +94,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(takt, framme) : Infinity };
+    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: gone != null ? tidForTimme(takt, gone) : kvar ? tidForTimme(takt, framme) : Infinity };
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
-    return { ms: tidForTimme(takt, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
+    return { ms: tidForTimme(takt, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: (vast ? -1 : 1) * (quiet ? 24 : 12), dy: p.dy ?? -18 }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -110,7 +117,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   };
 
   return {
-    egenKlocka: true, langKlocka: !start && startYear === undefined,
+    egenKlocka: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
       const timme = timmeVid(takt, ms), px = globe._pxWorld(), radie = 17 * px;
       for (const r of rutter) {
@@ -130,6 +137,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
           const kurs = punkt(ruttVid(r.rader, null, Math.min(r.langd, ritad.langd + 0.01))).sub(punkt(ruttVid(r.rader, null, Math.max(0, ritad.langd - 0.01))));
           r.delar[2].rotation.z = Math.atan2(kurs.dot(norr), kurs.dot(ost));
         } else r.delar[2].scale.x = ritad.ostut ? 1 : -1;
+        if (quiet && !r.vrids) { // vågrätt i bilden: nära klotets kant skulle fartyget annars luta, och se ut att sjunka
+          const y = v => globe.group.localToWorld(p.clone().addScaledVector(v, radie)).project(globe.camera).y, y0 = globe.group.localToWorld(p.clone()).project(globe.camera).y;
+          r.delar[2].rotation.z = Math.atan2(y0 - y(ost), y(norr) - y0);
+        }
         const syns = r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms);
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
@@ -159,7 +170,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const min = vag ? 0.7 : 0.8; // en resa över en halv jordglob ryms bara om klotet är lite mindre än annars
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
       const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
-      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom, min };
+      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom, min, utanMarkorer: !!quiet };
     },
     /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
     platt(ctx, W, H, u) {
