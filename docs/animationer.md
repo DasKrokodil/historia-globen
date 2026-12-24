@@ -3,7 +3,7 @@
 Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Knappens text vid katastrofer
-En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
+En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, Pinatubo 1991, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
 
 ## Delarna
 
@@ -30,16 +30,17 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln` och `strid` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte` och `strid` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
 | Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919, Sobral 1919 |
-| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Hunga Tonga 2022, Krakatau 1883 |
+| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Hunga Tonga 2022, Krakatau 1883, Kaskadiazonen 1700 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
-| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492, Vasco da Gama 1498 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
+| Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
@@ -105,6 +106,7 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - `columns`: `["lat", "lon", "minutes"]`, en rad per uppmätt plats. `minutes` räknas från `start` (UTC).
 - `hours` är hur många timmar som visas och `play` mellan vilka millisekunder. En plats som nås efter *h* timmar tänds vid `play[0] + (play[1] − play[0]) · h / hours`; använd samma tal i `steps`.
 - `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `point` är en plats vars tid inte räknas in i farten (motpunkten, eller explosionen vid Krakatau, som kom 36 minuter före den del av vågen som mättes), `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
+- `clock` (valfri): en text på fem språk med `{time}`. Då visar rutan hela timmar efter starten i stället för världstid. `time` på en plats är skyltens egen tidstext. Använd dem när starten inte har ett säkert klockslag. Kaskadiazonen 1700 är förlagan: där är raderna avlästa ur timlinjerna i en publicerad simulering, och det står i `caption`.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - Valfritt: `iso` är timmar mellan de svaga linjerna (5 om den saknas). `stop` är håll där vågen inte ska ritas förbi ett smalt land, till exempel Malackahalvön: `[från, till, km]`, riktningar i grader från norr medsols och km från startplatsen. `quiet: true` är för katastrofer: faktarutan med sin bild och händelsernas färgade sken döljs medan animationen visas.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
@@ -126,6 +128,13 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
 
+## Bältet: `balte`
+Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.
+
+- `columns`: `["day", "front", "tail", "south", "north"]`. `day` är dagar efter `start`. `front` och `tail` är molnets västra och östra ände. Longituderna räknas västerut utan hopp vid datumlinjen: −240 är samma plats som 120. Därför kan `front` gå ett helt varv. Bara rörelse västerut är byggd.
+- `hours`, `play` och `camera` som för vågen; kamerans longituder räknas som i raderna. `places`: alla har `point` (latitud, longitud, minuter från `start`), och den första är platsen där det började. En skylt syns bara medan platsen är mitt i bild (`FRITT` i scenen), så att inget kort täcker den: lägg kameran så att varje plats passerar mitten efter sin dag.
+- Slöjan är lika tät överallt: den visar när och var, inte hur mycket. Det ska stå i `caption`.
+
 ## Stillheten: `minne`
 För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag tänds när texten kommer dit, och kameran står stilla. Hiroshima och Nagasaki 1945 är förlagan.
 
@@ -141,6 +150,8 @@ Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syn
 
 ## Rutten ur en skeppsdagbok
 En skeppsdagbok från 1400- eller 1500-talet ger ofta kurs och distans per dygn men inga lägen. Då läggs dygnens sträckor efter varandra från den sista kända hamnen, och hela vägen skalas och vrids så att den slutar vid nästa kända plats (Columbus 1492 är förlagan). Skriv skalan och vridningen i `notes`, räkna om dem i ett prov och säg i `caption` att vägen är beräknad och anpassad.
+
+**Kameran** räknas ur startplatsen och figuren. Det räcker för en rutt som går ungefär rakt. Svänger den långt ut åt sidan, som runt Afrika, ges lägena i `camera`.
 
 ## Skissen: `raket`
 En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.
