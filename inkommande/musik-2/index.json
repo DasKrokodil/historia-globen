@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Chopin - Nocturne No. 2 in E-flat major, Op. 9 No. 2 (Frank Levy).flac",
+   "id": null,
+   "status": "ok",
+   "fil": "chopin-nocturne-op9-nr2-frank-levy.mp3",
+   "bytes": 5995963,
+   "sha256": "fec1bfae26be64b9d0fcd158fc97aaaf947c7e3eccd9b87ae050de52aef349d3",
+   "hamtad_som": "mp3-version från Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/89/Chopin_-_Nocturne_No._2_in_E-flat_major%2C_Op._9_No._2_%28Frank_Levy%29.flac/Chopin_-_Nocturne_No._2_in_E-flat_major%2C_Op._9_No._2_%28Frank_Levy%29.flac.mp3",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
