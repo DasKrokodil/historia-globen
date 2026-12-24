@@ -129,6 +129,21 @@ export async function createAnimationer(app) {
       .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
     return freeArea({ w: yta.width, h: yta.height }, rutor);
   }
+  /**
+   * Samma sak i Platt karta, som andelar av kartbilden (left, top, width, height) och hur stor en skärmpixel är där (px, py). Räknas en gång per
+   * visning, så att en skiss som ritas där ligger still på kartan när man drar i den.
+   */
+  function friKarta(former) {
+    const f = app.flatMap;
+    if (f.hidden || f.region || !f.w || ruta.hidden) return null;
+    if (nu.karta?.for !== innerWidth * 1e4 + innerHeight) {
+      const yta = f.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), ...document.querySelectorAll('.timebar, .masthead, .top-actions, .flat-zoom')]
+        .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
+      const a = freeArea({ w: f.w, h: f.h }, rutor, former), grad = f.degPerPx(), px = grad.lon / 360, py = grad.lat / 180, mitt = f.center;
+      nu.karta = { for: innerWidth * 1e4 + innerHeight, px, py, left: mitt.x + (a.x - f.w / 2) * px, top: mitt.y + (a.y - f.h / 2) * py, width: a.w * px, height: a.h * py };
+    }
+    return nu.karta;
+  }
   function visaRam(k) {
     globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
     if (harRam()) return;
@@ -191,7 +206,7 @@ export async function createAnimationer(app) {
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
-    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser.replace(/\.$/, '')}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
     const antal = {};
@@ -219,7 +234,7 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
+    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -236,6 +251,7 @@ export async function createAnimationer(app) {
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
+    if (!$('flat-view').hidden) { nu.karta = null; app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
     // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
     if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
@@ -304,7 +320,7 @@ export async function createAnimationer(app) {
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
-  new MutationObserver(() => { if (!nu) return; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!nu) return; nu.karta = null; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
   for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
 
