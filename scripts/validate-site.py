@@ -1142,8 +1142,10 @@ if moments:
             err(f'data/moments.json: animationen {mid}: stegens at ska börja på 0, stiga och rymmas i duration')
         # Scenerna serie och samtidighet: händelserna finns, står i årsordning, har varsin skylt och tänds medan klockan går
         serie = m.get('events', [])
-        if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie) or (m.get('duration', 0) > 20000 and not serie):
-            err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet, och bara de får vara längre än 20 000 millisekunder')
+        if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie):
+            err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet')
+        if m.get('duration', 0) > 20000 and not (serie or m.get('scene') == 'minne' or m.get('tragedy')):
+            err(f'data/moments.json: animationen {mid}: bara en serie eller samtidighet, en stilla scen eller en katastrof får vara längre än 20 000 millisekunder')
         if serie:
             starts = [(events_by_id.get(i) or {}).get('start') for i in serie]
             if None in starts or any(not isinstance((events_by_id.get(i) or {}).get('location', {}).get('coordinates'), list) for i in serie):
