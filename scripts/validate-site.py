@@ -471,6 +471,58 @@ def citat_problems(doc, src_ids, event_ids):
     return found
 
 
+ORD_AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)  # snävare än händelsernas ljud: inte CC BY-SA
+
+
+def ord_problems(doc, sources_by_id, audio_root=None):
+    """Språklabbet (#4200): det som den lilla schemakontrollen inte kan uttrycka i data/ord.json. Grupperna finns och används,
+    ett lån pekar på en annan grupp, källorna finns, inget ord är ett utkast, och ljudet har tillåten licens och en fil."""
+    found = []
+    seen = set()
+    for index, w in enumerate((doc or {}).get('words') or []):
+        if not isinstance(w, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/ord.json ({w.get('id', f'[{index}]')})"
+        if w.get('id') in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(w.get('id'))
+        if w.get('review') == 'draft':
+            found.append(f'{where}: draft får inte visas; lägg utkast i data/utkast/')
+        groups = [g for g in w.get('groups') or [] if isinstance(g, dict)]
+        forms = [f for f in w.get('forms') or [] if isinstance(f, dict)]
+        ids = [g.get('id') for g in groups]
+        if len(ids) != len(set(ids)):
+            found.append(f'{where}: samma grupp-id finns flera gånger')
+        langs = [f.get('lang') for f in forms]
+        if len(langs) != len(set(langs)):
+            found.append(f'{where}: samma språk finns flera gånger')
+        for g in groups:
+            if g.get('id') not in {f.get('group') for f in forms}:
+                found.append(f"{where}: gruppen {g.get('id')} används inte av någon ordform")
+            if 'loanFrom' in g and (g['loanFrom'] not in ids or g['loanFrom'] == g.get('id')):
+                found.append(f"{where}: loanFrom {g['loanFrom']} ska vara en annan grupp i samma ord")
+            for s in g.get('sources') or []:
+                if s not in sources_by_id:
+                    found.append(f'{where}: källan {s} finns inte i sources.json')
+        for f in forms:
+            if f.get('group') not in ids:
+                found.append(f"{where}: gruppen {f.get('group')} finns inte")
+            audio = f.get('audio')
+            if not isinstance(audio, dict):
+                continue
+            record = sources_by_id.get(audio.get('source'))
+            if record is None:
+                found.append(f"{where}: ljudkällan {audio.get('source')} finns inte i sources.json")
+            elif not ORD_AUDIO_LICENSE_OK.match(str(record.get('license', '')).strip()):
+                found.append(f"{where}: licensen {record.get('license')!r} är inte tillåten för ordens uttal (public domain, CC0, CC BY)")
+            path = audio_root / str(audio.get('file')) if audio_root is not None else None
+            if path is not None and not path.is_file():
+                found.append(f"{where}: {audio.get('file')} saknas i dist/")
+            elif path is not None and path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f"{where}: {audio.get('file')} är över gränsen på cirka 100 kB")
+    return found
+
+
 # Stat utan känd gräns (#2930, capitalPoint): fält som hör till en stat med gräns, ett försvunnet land eller ett område
 CAPITAL_POINT_FORBIDDEN = ('file', 'vanished', 'areaKind', 'symbol', 'flags', 'capitals', 'modernState', 'polityFacts',
                            'lineage', 'labelAt', 'uncertainBorder', 'homeland', 'influence')
@@ -1111,6 +1163,12 @@ quotes = load('data/citat.json')
 if quotes is not None:
     validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
     for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
+# Språklabbet (#4200): data/ord.json läses av js/sprakbord.js i provläget ?prova=sprakbord
+words_doc = load('data/ord.json')
+if words_doc is not None:
+    validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
+    for problem in ord_problems(words_doc, sources_by_id, DIST):
         err(problem)
 # Humorläget (#924, #2623): data/humor/humor.json läses av js/ui/humor.js bara när besökaren har slagit på humor
 humor_doc = load('data/humor/humor.json')
