@@ -2,7 +2,7 @@
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
 // storcirkeln. Används för Atlantkabeln 1858 och Lindbergh 1927; en ny rutt behöver bara en post och en fil med lägen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
-import { t as text, formatDate, formatDecimal } from '../model.js';
+import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui } from '../i18n.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje } from './bana.js';
 
@@ -22,11 +22,18 @@ const SILUETTER = {
     [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
     [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
   ],
+  rider: [
+    [[-0.52, -0.2], [0.3, -0.2], [0.44, 0.06], [0.3, 0.14], [-0.46, 0.14]], [[0.18, 0.06], [0.44, 0], [0.62, 0.32], [0.82, 0.22], [0.86, 0.36], [0.62, 0.56], [0.48, 0.52]], // hästen
+    [[-0.5, -0.15], [-0.36, -0.15], [-0.44, -0.7], [-0.54, -0.7]], [[-0.34, -0.15], [-0.22, -0.15], [-0.2, -0.7], [-0.3, -0.7]], // bakbenen
+    [[0.08, -0.15], [0.2, -0.15], [0.16, -0.7], [0.06, -0.7]], [[0.2, -0.15], [0.36, -0.08], [0.54, -0.6], [0.44, -0.65]], // frambenen
+    [[-0.5, 0.1], [-0.46, -0.02], [-0.68, -0.4], [-0.75, -0.34]], // svansen
+    [[-0.2, 0.1], [0.08, 0.1], [0.05, 0.52], [-0.14, 0.52]], [[-0.15, 0.62], [-0.05, 0.54], [0.06, 0.62], [0.06, 0.74], [-0.05, 0.82], [-0.15, 0.74]], // ryttaren
+  ],
 };
 const VRIDS = new Set(['plane']);
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
-  const { rows, figures, places = [], start } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
+  const { rows, figures, places = [], start, startYear, uncertain } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
@@ -36,6 +43,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     const punkter = Array.from({ length: 161 }, (_, i) => ruttVid(rader, null, langd * i / 160));
     const kurva = new THREE.CatmullRomCurve3(punkter.map(p => latLonToVec3(p.lat, p.lon, HOJD)));
     const linje = new THREE.Mesh(new THREE.TubeGeometry(kurva, 320, 0.0026, 6), material(farger.linje.clone(), { opacity: 0.95 }));
+    if (uncertain) { // en ungefärlig väg ritas streckad: varannan bit av röret tas bort
+      const alla = linje.geometry.index.array;
+      linje.geometry.setIndex([...alla].filter((_, i) => (Math.floor(i / 36) + 1) % 4 < 2));
+    }
     linje.renderOrder = 3;
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
@@ -52,14 +63,17 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
-  /** De två ändarna av det som är ritat: två figurer, eller startplatsen och den enda figuren. */
+  /** De två ändarna av det som är ritat: två figurer, eller startplatsen och det läge längst bort som den enda figuren har nått. */
   const andar = timme => {
     const lagen = rutter.map(r => punkt(ruttVid(r.rader, timme)));
-    return lagen.length > 1 ? lagen : [punkt(ruttVid(rutter[0].rader, 0)), lagen[0]];
+    if (lagen.length > 1) return lagen;
+    const { rader } = rutter[0], hem = punkt(ruttVid(rader, 0));
+    const natt = [lagen[0], ...rader.filter(r => r[TIMME] <= timme).map(r => punkt({ lat: r[LAT], lon: r[LON] }))];
+    return [hem, natt.reduce((a, b) => (hem.angleTo(b) > hem.angleTo(a) ? b : a))];
   };
 
   return {
-    egenKlocka: true, langKlocka: !start,
+    egenKlocka: true, langKlocka: !start && startYear === undefined,
     rita(ms) {
       const timme = timmeVid(post.steps, ms), px = globe._pxWorld(), radie = 17 * px;
       for (const r of rutter) {
@@ -87,6 +101,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         s.lapp.tack(rutter.some(r => r.bricka.visible && r.mitt.distanceTo(s.lage) < 20 * px));
         s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
       }
+      if (startYear !== undefined) return formatYear(startYear + Math.floor(timme));
       if (!start) return ui('animation.elapsed', { time: formatDecimal(timme >= sist ? sist : Math.floor(timme)) });
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
@@ -101,11 +116,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const zoom = Math.max(0.8, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
       return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
     },
-    /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
+    /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst eller vägen är ungefärlig, och en ring vid varje plats. */
     platt(ctx, W, H, u) {
       const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H, timme = timmeVid(post.steps, slut);
       for (const r of rutter) {
-        const tyst = r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
+        const tyst = uncertain || r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
         ctx.setLineDash(tyst ? [7 * u, 5 * u] : []);
         ctx.beginPath();
         for (const bit of bitarUtanDatumlinje(Array.from({ length: 81 }, (_, i) => ruttVid(r.rader, null, hit * i / 80)))) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
