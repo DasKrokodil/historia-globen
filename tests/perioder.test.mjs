@@ -187,3 +187,28 @@ test('jordbrukets början (#3479) är en egen indelning, cirka 10 000–2500 f.K
   for (const l of LANGS) { assert.ok(p.name[l].length > 5, `name.${l}`); assert.match(p.note[l], /1800/, `note.${l}`); }
   assert.match(p.note.sv, /Källorna skiljer sig/);
 });
+
+const hogkulturer = doc.divisions.find(d => d.id === 'hogkulturer');
+
+test('högkulturerna (#971) är en egen regional indelning från minst tre världsdelar, med källans årtal (astronomiska år)', () => {
+  // en.wikipedia, öppnade 2026-12-23. N f.Kr. = 1 − N, till exempel 4000 f.Kr. = −3999.
+  assert.ok(hogkulturer);
+  for (const key of ['name', 'simplification']) for (const l of LANGS) assert.ok(hogkulturer[key][l]?.length > 10, `${key}.${l}`);
+  assert.match(hogkulturer.simplification.sv, /förenkling/);
+  assert.match(hogkulturer.simplification.sv, /inte en fullständig lista/);
+  assert.deepEqual(hogkulturer.periods.map(p => [p.id, 1 - p.start, 1 - p.end]), [
+    ['hogkultur-mesopotamien-uruk', 4000, 3100], ['hogkultur-egypten', 3150, 2181], ['hogkultur-indusdalen', 3300, 1300],
+    ['hogkultur-caral-supe', 3500, 1800], ['hogkultur-kerma', 2500, 1500], ['hogkultur-shang', 1600, 1046], ['hogkultur-olmeker', 1200, 400],
+  ]);
+});
+
+test('varje högkultur har region, not, källa och EDTF, och ingen är two-sources', () => {
+  const srcIds = new Set(sources.map(s => s.id));
+  for (const p of hogkulturer.periods) {
+    for (const l of LANGS) for (const key of ['name', 'region', 'note']) assert.ok(p[key][l]?.length > 4, `${p.id}.${key}.${l}`);
+    assert.equal(p.edtf, `${edtfYear(p.start)}~/${edtfYear(p.end)}~`, p.id);
+    assert.ok(p.sources.length && p.sources.every(s => srcIds.has(s)), p.id);
+    assert.equal(p.review, 'source-checked', p.id);
+  }
+  assert.match(hogkulturer.periods.find(p => p.id === 'hogkultur-indusdalen').note.sv, /1700/);
+});

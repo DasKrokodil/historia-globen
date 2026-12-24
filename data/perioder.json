@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/perioder@1",
-  "note": "Epoker enligt den svenska kursplanen i historia (Lgr22, gäller från 2022-07-01), beslut DasKrokodil 2026-11-08 (#845, #476). Bara de ungefärliga årtalen och stadiet (årskurserna) är hämtade ur Skolverkets centrala innehåll; periodnamnen är våra egna korta formuleringar, och ingen text är kopierad (beslut 2026-11-08, docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md). Perioderna överlappar eftersom de hör till olika stadier. Epoknamn som läroplanen nämner utan årtal (stenålder, antiken m.fl.) ligger inte i lgr22. Del 2a (2026-11-08) är de tre nordiska åldrarna i en egen indelning, norden-forntid, med Historiska museets årtal; Del 2b börjar med antiken i en egen indelning, antiken (källorna är oense om slutet); industrialiseringen (2026-11-08) är en egen indelning, döpt om 2026-11-09 till den brittiska industriella revolutionen (#978) med källorna oense om början och slut; jordbrukets början (2026-12-13, #3479) är en egen indelning, jordbrukets-borjan, med källorna oense om början och slut; högkulturer väntar (Egypten har bara ett startår; Uruk-perioden ryms sedan tidslinjen började gå tillbaka till 100 000 f.Kr., #1088). Appen läser filen för epokknapparna i intervallformuläret (#965).",
+  "note": "Epoker enligt den svenska kursplanen i historia (Lgr22, gäller från 2022-07-01), beslut DasKrokodil 2026-11-08 (#845, #476). Bara de ungefärliga årtalen och stadiet (årskurserna) är hämtade ur Skolverkets centrala innehåll; periodnamnen är våra egna korta formuleringar, och ingen text är kopierad (beslut 2026-11-08, docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md). Perioderna överlappar eftersom de hör till olika stadier. Epoknamn som läroplanen nämner utan årtal (stenålder, antiken m.fl.) ligger inte i lgr22. Del 2a (2026-11-08) är de tre nordiska åldrarna i en egen indelning, norden-forntid, med Historiska museets årtal; Del 2b börjar med antiken i en egen indelning, antiken (källorna är oense om slutet); industrialiseringen (2026-11-08) är en egen indelning, döpt om 2026-11-09 till den brittiska industriella revolutionen (#978) med källorna oense om början och slut; jordbrukets början (2026-12-13, #3479) är en egen indelning, jordbrukets-borjan, med källorna oense om början och slut; tidiga högkulturer (2026-12-23, #971) är en egen indelning, hogkulturer, med sju regionala exempel och oenigheterna öppet i note. Appen läser filen för epokknapparna i intervallformuläret (#965).",
   "divisions": [
     {
       "id": "manniskans-forhistoria",
@@ -707,6 +707,245 @@
           "sources": [
             "wp-neolithic-revolution",
             "wp-eastern-agricultural-complex"
+          ],
+          "review": "source-checked"
+        }
+      ]
+    },
+    {
+      "id": "hogkulturer",
+      "name": {
+        "sv": "Tidiga högkulturer (i Asien, Afrika och Amerika)",
+        "en": "Early civilisations (in Asia, Africa and the Americas)",
+        "de": "Frühe Hochkulturen (in Asien, Afrika und Amerika)",
+        "es": "Primeras civilizaciones (en Asia, África y América)",
+        "fr": "Premières civilisations (en Asie, en Afrique et en Amérique)"
+      },
+      "simplification": {
+        "sv": "Städer och stater växte fram på flera håll i världen, vid olika tider. Varje knapp gäller bara regionen som står där. Årtalen är ungefärliga och beror på vad man räknar: städer, stat eller skrift. En del knappar visar bara början, andra hela kulturens tid. Urvalet är sju exempel, inte en fullständig lista, och indelningen är en förenkling.",
+        "en": "Cities and states emerged in several parts of the world, at different times. Each button applies only to the region named on it. The years are approximate and depend on what is counted: cities, a state or writing. Some buttons show only the beginning, others the whole span of the culture. The selection is seven examples, not a complete list, and the division is a simplification.",
+        "de": "Städte und Staaten entstanden in mehreren Teilen der Welt, zu verschiedenen Zeiten. Jede Schaltfläche gilt nur für die dort genannte Region. Die Jahreszahlen sind ungefähr und hängen davon ab, was gezählt wird: Städte, Staat oder Schrift. Manche Schaltflächen zeigen nur den Anfang, andere die gesamte Dauer der Kultur. Die Auswahl umfasst sieben Beispiele und ist keine vollständige Liste; die Einteilung ist eine Vereinfachung.",
+        "es": "Las ciudades y los Estados surgieron en varias partes del mundo y en momentos distintos. Cada botón vale solo para la región que figura en él. Los años son aproximados y dependen de lo que se cuente: ciudades, Estado o escritura. Algunos botones muestran solo el comienzo; otros, toda la duración de la cultura. La selección son siete ejemplos, no una lista completa, y la división es una simplificación.",
+        "fr": "Des villes et des États sont apparus dans plusieurs parties du monde, à des moments différents. Chaque bouton ne vaut que pour la région qui y figure. Les années sont approximatives et dépendent de ce que l’on compte : villes, État ou écriture. Certains boutons ne montrent que le début, d’autres toute la durée de la culture. La sélection compte sept exemples, ce n’est pas une liste complète, et la division est une simplification."
+      },
+      "periods": [
+        {
+          "id": "hogkultur-mesopotamien-uruk",
+          "start": -3999,
+          "end": -3099,
+          "edtf": "-3999~/-3099~",
+          "name": {
+            "sv": "Urukperioden i Mesopotamien",
+            "en": "Uruk period in Mesopotamia",
+            "de": "Uruk-Zeit in Mesopotamien",
+            "es": "Período de Uruk en Mesopotamia",
+            "fr": "Période d’Uruk en Mésopotamie"
+          },
+          "region": {
+            "sv": "Mesopotamien",
+            "en": "Mesopotamia",
+            "de": "Mesopotamien",
+            "es": "Mesopotamia",
+            "fr": "Mésopotamie"
+          },
+          "note": {
+            "sv": "Wikipedia (Uruk period) anger början till 4000 eller 3900 f.Kr. och slutet till 3300 eller 3100 f.Kr.; här används de yttre gränserna. Det är tiden då städer och stat växte fram i södra Mesopotamien. Perioden är alltså början på områdets högkultur, inte hela dess tid.",
+            "en": "Wikipedia (Uruk period) puts the start at 4000 or 3900 BC and the end at 3300 or 3100 BC; the outer limits are used here. This is when cities and the state emerged in southern Mesopotamia. The period is therefore the beginning of civilisation in the area, not its whole span.",
+            "de": "Wikipedia (Uruk period) setzt den Beginn auf 4000 oder 3900 v. Chr. und das Ende auf 3300 oder 3100 v. Chr.; hier werden die äußeren Grenzen verwendet. In dieser Zeit entstanden in Südmesopotamien Städte und Staat. Die Periode ist also der Anfang der dortigen Hochkultur, nicht ihre gesamte Dauer.",
+            "es": "Wikipedia (Uruk period) sitúa el comienzo en 4000 o 3900 a. C. y el final en 3300 o 3100 a. C.; aquí se usan los límites exteriores. Es la época en que surgieron las ciudades y el Estado en el sur de Mesopotamia. El período es, por tanto, el comienzo de la civilización de la zona, no toda su duración.",
+            "fr": "Wikipédia (Uruk period) place le début en 4000 ou 3900 av. J.-C. et la fin en 3300 ou 3100 av. J.-C. ; on retient ici les limites extérieures. C’est l’époque où les villes et l’État apparaissent en Basse-Mésopotamie. La période est donc le début de la civilisation de la région, et non toute sa durée."
+          },
+          "sources": [
+            "wp-uruk-period"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-egypten",
+          "start": -3149,
+          "end": -2180,
+          "edtf": "-3149~/-2180~",
+          "name": {
+            "sv": "Egyptens tidiga dynastier och Gamla riket",
+            "en": "Egypt’s early dynasties and Old Kingdom",
+            "de": "Ägyptens frühe Dynastien und Altes Reich",
+            "es": "Primeras dinastías y Reino Antiguo de Egipto",
+            "fr": "Premières dynasties et Ancien Empire d’Égypte"
+          },
+          "region": {
+            "sv": "Egypten",
+            "en": "Egypt",
+            "de": "Ägypten",
+            "es": "Egipto",
+            "fr": "Égypte"
+          },
+          "note": {
+            "sv": "Början är enandet av Övre och Nedre Egypten, cirka 3150 f.Kr. Slutet är Gamla rikets slut, 2181 f.Kr. i tidstabellen på Wikipedia (Old Kingdom of Egypt); samma sidas löptext säger cirka 2200 f.Kr. Det gamla Egypten fortsatte långt efter det här slutåret.",
+            "en": "The start is the unification of Upper and Lower Egypt, c. 3150 BC. The end is the end of the Old Kingdom, 2181 BC in the timeline on Wikipedia (Old Kingdom of Egypt); the running text on the same page says c. 2200 BC. Ancient Egypt continued long after this end year.",
+            "de": "Der Beginn ist die Vereinigung von Ober- und Unterägypten, etwa 3150 v. Chr. Das Ende ist das Ende des Alten Reichs, 2181 v. Chr. in der Zeittafel auf Wikipedia (Old Kingdom of Egypt); im Fließtext derselben Seite steht etwa 2200 v. Chr. Das alte Ägypten bestand noch lange nach diesem Endjahr.",
+            "es": "El comienzo es la unificación del Alto y el Bajo Egipto, hacia 3150 a. C. El final es el del Reino Antiguo, 2181 a. C. en la cronología de Wikipedia (Old Kingdom of Egypt); el texto de la misma página dice hacia 2200 a. C. El antiguo Egipto continuó mucho después de este año final.",
+            "fr": "Le début est l’unification de la Haute et de la Basse-Égypte, vers 3150 av. J.-C. La fin est celle de l’Ancien Empire, 2181 av. J.-C. dans la chronologie de Wikipédia (Old Kingdom of Egypt) ; le texte de la même page dit vers 2200 av. J.-C. L’Égypte antique a continué longtemps après cette date."
+          },
+          "sources": [
+            "wp-early-dynastic-period-of-egypt",
+            "wp-old-kingdom-egypt"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-indusdalen",
+          "start": -3299,
+          "end": -1299,
+          "edtf": "-3299~/-1299~",
+          "name": {
+            "sv": "Induskulturen",
+            "en": "Indus Valley Civilisation",
+            "de": "Indus-Kultur",
+            "es": "Civilización del valle del Indo",
+            "fr": "Civilisation de la vallée de l’Indus"
+          },
+          "region": {
+            "sv": "Indusdalen (Pakistan, nordvästra Indien och nordöstra Afghanistan)",
+            "en": "The Indus Valley (Pakistan, north-western India and north-eastern Afghanistan)",
+            "de": "Industal (Pakistan, Nordwestindien und Nordostafghanistan)",
+            "es": "Valle del Indo (Pakistán, noroeste de la India y noreste de Afganistán)",
+            "fr": "Vallée de l’Indus (Pakistan, nord-ouest de l’Inde et nord-est de l’Afghanistan)"
+          },
+          "note": {
+            "sv": "Wikipedia (Indus Valley Civilisation) anger 3300–1300 f.Kr. för hela kulturen och 2600–1900 f.Kr. för den mogna fasen med de stora städerna. Här används hela spannet. De flesta städerna var övergivna redan omkring 1700 f.Kr.; tiden därefter hör till en sen fas med få och mindre städer.",
+            "en": "Wikipedia (Indus Valley Civilisation) gives 3300–1300 BC for the whole culture and 2600–1900 BC for the mature phase with the large cities. The whole span is used here. Most of the cities had already been abandoned by around 1700 BC; the time after that belongs to a late phase with few and smaller cities.",
+            "de": "Wikipedia (Indus Valley Civilisation) nennt 3300–1300 v. Chr. für die gesamte Kultur und 2600–1900 v. Chr. für die reife Phase mit den großen Städten. Hier wird die gesamte Spanne verwendet. Die meisten Städte waren schon um 1700 v. Chr. verlassen; die Zeit danach gehört zu einer Spätphase mit wenigen und kleineren Städten.",
+            "es": "Wikipedia (Indus Valley Civilisation) da 3300–1300 a. C. para toda la cultura y 2600–1900 a. C. para la fase madura, la de las grandes ciudades. Aquí se usa todo el intervalo. La mayoría de las ciudades ya estaban abandonadas hacia 1700 a. C.; el tiempo posterior pertenece a una fase tardía con pocas ciudades y más pequeñas.",
+            "fr": "Wikipédia (Indus Valley Civilisation) donne 3300–1300 av. J.-C. pour l’ensemble de la culture et 2600–1900 av. J.-C. pour la phase mature, celle des grandes villes. On retient ici toute la durée. La plupart des villes étaient déjà abandonnées vers 1700 av. J.-C. ; la période qui suit appartient à une phase tardive, aux villes peu nombreuses et plus petites."
+          },
+          "sources": [
+            "wp-indus-valley-civilisation",
+            "wp-cradle-of-civilization"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-caral-supe",
+          "start": -3499,
+          "end": -1799,
+          "edtf": "-3499~/-1799~",
+          "name": {
+            "sv": "Caral–Supe i Peru",
+            "en": "Caral–Supe in Peru",
+            "de": "Caral-Supe in Peru",
+            "es": "Caral-Supe en Perú",
+            "fr": "Caral-Supe au Pérou"
+          },
+          "region": {
+            "sv": "Perus kust",
+            "en": "The coast of Peru",
+            "de": "Küste Perus",
+            "es": "Costa del Perú",
+            "fr": "Côte du Pérou"
+          },
+          "note": {
+            "sv": "Wikipedia (Caral–Supe civilization) anger 3500–1800 f.Kr. Tydliga spår av storskalig bosättning och gemensamma byggen finns från 3200 eller 3100 f.Kr. enligt samma sida. Kulturen kallas också Norte Chico.",
+            "en": "Wikipedia (Caral–Supe civilization) gives 3500–1800 BC. According to the same page, clear traces of large-scale settlement and communal construction date from 3200 or 3100 BC onwards. The culture is also called Norte Chico.",
+            "de": "Wikipedia (Caral–Supe civilization) nennt 3500–1800 v. Chr. Deutliche Spuren großer Siedlungen und gemeinschaftlicher Bauten gibt es laut derselben Seite ab 3200 oder 3100 v. Chr. Die Kultur wird auch Norte Chico genannt.",
+            "es": "Wikipedia (Caral–Supe civilization) da 3500–1800 a. C. Según la misma página, hay huellas claras de asentamiento a gran escala y de construcciones comunales desde 3200 o 3100 a. C. La cultura también se llama Norte Chico.",
+            "fr": "Wikipédia (Caral–Supe civilization) donne 3500–1800 av. J.-C. D’après la même page, les traces nettes d’un habitat à grande échelle et de constructions collectives datent de 3200 ou 3100 av. J.-C. et après. La culture est aussi appelée Norte Chico."
+          },
+          "sources": [
+            "wp-caral-supe-civilization"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-kerma",
+          "start": -2499,
+          "end": -1499,
+          "edtf": "-2499~/-1499~",
+          "name": {
+            "sv": "Kerma i Nubien",
+            "en": "Kerma in Nubia",
+            "de": "Kerma in Nubien",
+            "es": "Kerma en Nubia",
+            "fr": "Kerma en Nubie"
+          },
+          "region": {
+            "sv": "Övre Nubien (i dagens Sudan)",
+            "en": "Upper Nubia (in present-day Sudan)",
+            "de": "Obernubien (im heutigen Sudan)",
+            "es": "Alta Nubia (en el actual Sudán)",
+            "fr": "Haute-Nubie (dans le Soudan actuel)"
+          },
+          "note": {
+            "sv": "Wikipedia (Kerma culture) anger att kulturen växte fram från cirka 2500 f.Kr. och stod på sin höjd 1750–1500 f.Kr., då staden Kerma var som störst. Omkring 1500 f.Kr. införlivades Kerma med Egypten (Nya riket); den sena fasen därefter (Post-Kerma) är inte med här.",
+            "en": "Wikipedia (Kerma culture) says the culture developed from around 2500 BC and peaked in 1750–1500 BC, when the city of Kerma was at its largest. Around 1500 BC Kerma was absorbed into Egypt (the New Kingdom); the late phase after that (Post-Kerma) is not included here.",
+            "de": "Wikipedia (Kerma culture) sagt, die Kultur habe sich ab etwa 2500 v. Chr. entwickelt und 1750–1500 v. Chr. ihren Höhepunkt erreicht, als die Stadt Kerma am größten war. Um 1500 v. Chr. wurde Kerma in Ägypten (Neues Reich) eingegliedert; die Spätphase danach (Post-Kerma) ist hier nicht enthalten.",
+            "es": "Wikipedia (Kerma culture) dice que la cultura se desarrolló desde hacia 2500 a. C. y alcanzó su apogeo en 1750–1500 a. C., cuando la ciudad de Kerma alcanzó su mayor extensión. Hacia 1500 a. C. Kerma fue incorporada a Egipto (Reino Nuevo); la fase tardía posterior (Post-Kerma) no se incluye aquí.",
+            "fr": "Wikipédia (Kerma culture) dit que la culture s’est développée à partir de 2500 av. J.-C. environ et a atteint son apogée en 1750–1500 av. J.-C., quand la ville de Kerma était la plus étendue. Vers 1500 av. J.-C., Kerma fut intégrée à l’Égypte (Nouvel Empire) ; la phase tardive qui suit (Post-Kerma) n’est pas incluse ici."
+          },
+          "sources": [
+            "wp-kerma-culture"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-shang",
+          "start": -1599,
+          "end": -1045,
+          "edtf": "-1599~/-1045~",
+          "name": {
+            "sv": "Shangdynastin i Kina",
+            "en": "Shang dynasty in China",
+            "de": "Shang-Dynastie in China",
+            "es": "Dinastía Shang en China",
+            "fr": "Dynastie Shang en Chine"
+          },
+          "region": {
+            "sv": "Gula flodens dal",
+            "en": "The Yellow River valley",
+            "de": "Tal des Gelben Flusses",
+            "es": "Valle del río Amarillo",
+            "fr": "Vallée du fleuve Jaune"
+          },
+          "note": {
+            "sv": "Wikipedia (Shang dynasty) anger cirka 1600 till cirka 1046 f.Kr.; forskarna är mer eniga om slutet än om början. Den äldre Erlitoukulturen i samma område dateras till cirka 1900–1500 f.Kr. eller, enligt nyare mätningar, cirka 1750–1530 f.Kr. (sidans löptext säger 1750–1500). Räknas den in börjar perioden tidigare.",
+            "en": "Wikipedia (Shang dynasty) gives c. 1600 to c. 1046 BC; scholars agree more about the end than about the start. The older Erlitou culture in the same area is dated to c. 1900–1500 BC or, by newer measurements, c. 1750–1530 BC (the running text says 1750–1500). If it is counted, the period starts earlier.",
+            "de": "Wikipedia (Shang dynasty) nennt etwa 1600 bis etwa 1046 v. Chr.; über das Ende ist sich die Forschung einiger als über den Beginn. Die ältere Erlitou-Kultur im selben Gebiet wird auf etwa 1900–1500 v. Chr. oder, nach neueren Messungen, auf etwa 1750–1530 v. Chr. (im Fließtext steht 1750–1500) datiert. Zählt man sie mit, beginnt die Periode früher.",
+            "es": "Wikipedia (Shang dynasty) da de hacia 1600 a hacia 1046 a. C.; los investigadores coinciden más en el final que en el comienzo. La cultura Erlitou, más antigua y en la misma zona, se fecha hacia 1900–1500 a. C. o, según mediciones más recientes, hacia 1750–1530 a. C. (el texto de la página dice 1750–1500). Si se incluye, el período empieza antes.",
+            "fr": "Wikipédia (Shang dynasty) donne d’environ 1600 à environ 1046 av. J.-C. ; les chercheurs s’accordent davantage sur la fin que sur le début. La culture d’Erlitou, plus ancienne et dans la même région, est datée d’environ 1900–1500 av. J.-C. ou, selon des mesures plus récentes, d’environ 1750–1530 av. J.-C. (le texte de la page dit 1750–1500). Si on la compte, la période commence plus tôt."
+          },
+          "sources": [
+            "wp-shang-dynasty",
+            "wp-erlitou-culture"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "hogkultur-olmeker",
+          "start": -1199,
+          "end": -399,
+          "edtf": "-1199~/-0399~",
+          "name": {
+            "sv": "Olmekerna i Mexiko",
+            "en": "The Olmecs in Mexico",
+            "de": "Die Olmeken in Mexiko",
+            "es": "Los olmecas en México",
+            "fr": "Les Olmèques au Mexique"
+          },
+          "region": {
+            "sv": "Mexikanska golfens kust (Veracruz och Tabasco)",
+            "en": "The Gulf Coast of Mexico (Veracruz and Tabasco)",
+            "de": "Mexikanische Golfküste (Veracruz und Tabasco)",
+            "es": "Costa del Golfo de México (Veracruz y Tabasco)",
+            "fr": "Côte mexicaine du golfe (Veracruz et Tabasco)"
+          },
+          "note": {
+            "sv": "Wikipedia (Olmecs) anger cirka 1200–400 f.Kr. Samma sida säger att början brukar läggas mellan 1400 och 1200 f.Kr., och att fynd vid El Manatí har flyttat den till åtminstone 1600–1500 f.Kr. Början är alltså omdiskuterad.",
+            "en": "Wikipedia (Olmecs) gives c. 1200–400 BC. The same page says the beginning is traditionally placed between 1400 and 1200 BC, and that finds at El Manatí have moved it back to at least 1600–1500 BC. The start is therefore debated.",
+            "de": "Wikipedia (Olmecs) nennt etwa 1200–400 v. Chr. Dieselbe Seite sagt, der Beginn werde üblicherweise zwischen 1400 und 1200 v. Chr. angesetzt und Funde bei El Manatí hätten ihn auf mindestens 1600–1500 v. Chr. zurückverlegt. Der Beginn ist also umstritten.",
+            "es": "Wikipedia (Olmecs) da hacia 1200–400 a. C. La misma página dice que el comienzo suele situarse entre 1400 y 1200 a. C. y que los hallazgos de El Manatí lo sitúan antes, al menos hacia 1600–1500 a. C. El comienzo es, por tanto, discutido.",
+            "fr": "Wikipédia (Olmecs) donne environ 1200–400 av. J.-C. La même page dit que le début est traditionnellement placé entre 1400 et 1200 av. J.-C. et que les découvertes d’El Manatí l’ont fait reculer jusqu’à 1600–1500 av. J.-C. au moins. Le début est donc débattu."
+          },
+          "sources": [
+            "wp-olmecs"
           ],
           "review": "source-checked"
         }
