@@ -49,7 +49,7 @@ export function flytta([lon, lat], az, d) {
 /** Vågens fart (radianer per timme) i varje hel riktning 0–359, vägd ur platserna { az, fart, vikt }: de som ligger åt samma håll väger mest. */
 export const fartRunt = platser => Array.from({ length: 360 }, (_, az) => {
   let summa = 0, vikt = 0;
-  for (const p of platser) { const d = Math.abs((p.az - az + 540) % 360 - 180), v = (p.vikt ?? 1) / (1 + (d / 6) ** 3); summa += p.fart * v; vikt += v; }
+  for (const p of platser) { const d = Math.abs((p.az - az + 540) % 360 - 180), v = (p.vikt ?? 1) / (1 + (d / 3) ** 2); summa += p.fart * v; vikt += v; }
   return summa / vikt;
 });
 /** En våg som har gått sträckan s (radianer) runt klotet är s, 2π − s … från platsen: den samlas i motpunkten och kommer tillbaka. */

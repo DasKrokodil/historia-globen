@@ -13,7 +13,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
   const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play;
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
-  const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 16 : 1 }; });
+  const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
   const fart = fartRunt(rader), timme = ms => kl((ms - START) / (STOPP - START)) * tr.hours;
 
   // Land som en liten bild: 1 grad är 4 bildpunkter. Den stoppar havsvågen och döljer den på öarna

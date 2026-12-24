@@ -105,7 +105,7 @@ test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme fr�
   const { tr, fran } = vagor.find(v => v.m.event === 'jordbavningen-i-valdivia-1960');
   const namn = i => tr.places.some(p => p.row === i);
   const platser = tr.rows.map(([lat, lon, min]) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60 }));
-  const fart = fartRunt(platser.map(p => ({ az: p.az, fart: p.d / p.h, vikt: namn(platser.indexOf(p)) ? 16 : 1 })));
+  const fart = fartRunt(platser.map(p => ({ az: p.az, fart: p.d / p.h, vikt: namn(platser.indexOf(p)) ? 6 : 1 })));
   for (const [i, p] of platser.entries()) {
     assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (namn(i) ? 0.5 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(1)} mot ${p.h.toFixed(1)} h`);
     const km = p.d * 6371 / p.h;
