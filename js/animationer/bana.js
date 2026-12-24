@@ -149,12 +149,25 @@ export function bage({ hojd, avstand, vag }) {
 
 // ---------- En låg bana runt jorden, sedd på kartan (js/animationer/manfard.js) ----------
 const DYGN = 1436.07; // minuter för ett varv av jorden mot stjärnorna
-/** Platsen [lon, lat] rakt under farkosten t minuter efter start [lon, lat]. lutning: banans, i grader; varv: minuter per varv; norrut: farkosten är på väg norrut vid starten. */
-export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
+/** Platsen [lon, lat] rakt under farkosten t minuter efter start [lon, lat]. lutning: banans, i grader; varv: minuter per varv; norrut: farkosten är på väg norrut vid starten. vinkeln: hur långt den har gått i banan, om farten inte är jämn. */
+export function underBanan([lon, lat], lutning, varv, t, norrut = true, vinkeln = 2 * Math.PI * t / varv) {
   const i = lutning * RAD, bagen = Math.asin(kl(Math.sin(lat * RAD) / Math.sin(i), -1, 1)), u0 = norrut ? bagen : Math.PI - bagen;
-  const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + 2 * Math.PI * t / varv;
+  const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + vinkeln;
   const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
+}
+
+/** Hur många grader jorden vrider sig åt öster på t minuter, mot stjärnorna. */
+export const jordvridning = t => 360 * t / DYGN;
+/** En satellits plats [lon, lat, km över ytan] t minuter efter starten över [lon, lat], sedd utan jordens vridning (js/animationer/satellit.js). Banan är en
+ *  ellips med lägsta och högsta höjden i km; den lägsta punkten läggs vid starten, och satelliten går fortast där (Keplers andra lag). */
+export function satellitVid({ lon, lat, lagst, hogst, lutning, varv, norrut = true }, t) {
+  const a = 6378 + (lagst + hogst) / 2, e = (hogst - lagst) / 2 / a, m = 2 * Math.PI * t / varv;
+  let ex = m;
+  for (let k = 0; k < 8; k++) ex -= (ex - e * Math.sin(ex) - m) / (1 - e * Math.cos(ex));
+  const vid = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(ex / 2), Math.sqrt(1 - e) * Math.cos(ex / 2)); // vinkeln från den lägsta punkten
+  const [lo, la] = underBanan([lon, lat], lutning, Infinity, 0, norrut, vid);
+  return [lo, la, a * (1 - e * Math.cos(ex)) - 6378];
 }
 
 // ---------- Skuggan under en solförmörkelse (manskugga.js). En rad i track: minut, latitud, longitud, solens höjd och riktning, bandets bredd ----------

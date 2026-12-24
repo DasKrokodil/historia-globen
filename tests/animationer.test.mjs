@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid, satellitVid, jordvridning } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -400,4 +400,22 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
     ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+});
+
+test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans mått, och Early Bird står stilla över Atlanten', () => {
+  const m = animationer.find(x => x.event === 'sputnik'), { rows, places } = las(m.track);
+  const banor = rows.map(([, , , lat, lon, lagst, hogst, lutning, varv]) => ({ lat, lon, lagst, hogst, lutning, varv }));
+  assert.equal(m.steps.filter(s => s.event).length, rows.length);
+  assert.deepEqual(places.map(p => p.row), rows.map((_, i) => i));
+  for (const b of banor) {
+    const prov = Array.from({ length: 721 }, (_, i) => satellitVid(b, b.varv * i / 720)), hojd = prov.map(p => p[2]), bredd = prov.map(p => Math.abs(p[1]));
+    assert.ok(Math.abs(Math.min(...hojd) - b.lagst) < 1 && Math.abs(Math.max(...hojd) - b.hogst) < 1);
+    assert.ok(Math.abs(Math.max(...bredd) - b.lutning) < 0.02);
+    assert.ok(vinkel(prov[0], [b.lon, b.lat]) < 1e-6 && vinkel(prov[720], [b.lon, b.lat]) < 1e-4); // sluten bana från startplatsen
+    const kepler = 2 * Math.PI * Math.sqrt((6378.1 + (b.lagst + b.hogst) / 2) ** 3 / 398600.4) / 60; // minuter, med jordens gravitation
+    assert.ok(Math.abs(kepler / b.varv - 1) < 0.002, `${kepler} mot ${b.varv}`);
+  }
+  const eb = banor[2];
+  for (let t = 0; t < eb.varv; t += 60) { const [lon, lat] = satellitVid(eb, t); assert.ok(vinkel([lon - jordvridning(t), lat], [-28, 0]) * 180 / Math.PI < 2, `${t}`); }
+  assert.deepEqual(m.steps.filter(s => s.event).map(s => byId[s.event].start), rows.map(r => r[0]));
 });

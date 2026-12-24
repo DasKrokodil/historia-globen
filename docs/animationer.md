@@ -30,14 +30,15 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard` och `askmoln` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln` och `satellit` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
 | Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919, Sobral 1919 |
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
-| Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
+| Bana i rymden | `komet` | tid och läge på banan | lägen per datum | Halleys komet 1066 |
+| Satelliter i bana runt jorden (byggd) | `satellit` | datum, startplats, lägsta och högsta höjd, lutning, minuter per varv | banans mått och omloppstiden | Sputnik 1, Explorer 1 och Early Bird |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |
@@ -146,3 +147,13 @@ En flykt som är för liten för att synas på en jordglob ritas som en förstor
 
 ## Resan till månen: `manfard`
 Tre delar: varven runt jorden på klotet, resan i en skiss där jorden, månen och avståndet har samma skala, och månen förstorad med månkartan ur `data/rymd.json`. `rows` har `hour`, `km` (från jorden), `lat` och `lon`. De tre första raderna är uppskjutningen, punkten där banan runt jorden börjar och punkten där farkosten lämnar den; de övriga har bara avstånd (`lat` och `lon` är 0). `start` är uppskjutningen, `hours` landningen och `places[0].point` landningsplatsen på månen. Banans lutning och omloppstid för Apollo 11 står i scenen. En annan månfärd (Apollo 12-17) behöver få dem ur `track`.
+
+## Satelliterna: `satellit`
+Satelliter i bana, en i taget, med banor i samma skala som jorden. Sputnik 1 är förlagan (`data/animationer/sputnik.json`).
+
+- `columns`: `["year", "month", "day", "lat", "lon", "lowest", "highest", "inclination", "minutes"]`, en rad per satellit. `lowest` och `highest` är höjder i km och `minutes` minuter per varv. `lat` och `lon` är platsen banan börjar över. Är `day` 0 visar klockan bara året.
+- Den första satelliten börjar vid det första steget som har `event`, den andra vid det andra, och så vidare. Antalet sådana steg måste vara lika många som raderna.
+- `places` har en post per rad. `dy` under 0 sätter skylten ovanför banan, annars under.
+- Banan ligger stilla i rymden och jorden vrider sig under den. Banor med kortare varv än tio timmar har samma tidsskala (`FART`). En bana som tar ett dygn ska vara sist: då backar kameran, och varvet tar den tid som är kvar.
+- Källorna anger sällan banans läge i rymden. Scenen låter den gå mot nordost från startplatsen med lägsta punkten där; skriv i `caption` att det är antaget.
+- En scen kan be om en mindre zoom än den vanliga med `min` i `kamera`, och `rymd: true` i `etikett` ger en skylt vid en punkt ovanför klotet, som flyttas med `flytta(punkt)`.
