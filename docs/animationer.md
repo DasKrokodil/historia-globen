@@ -158,6 +158,16 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
 - Ge varje plats minst cirka 1,1 sekund i `years`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
 
+**Så gör du en ny serie, steg för steg:**
+1. Välj händelser som redan finns i `data/events.json` och bestäm en definition som gäller alla (till exempel "när rätten beslutades"). Minst 3, högst 30. Saknade händelser blir ett issue, inte en rad i serien.
+2. Öppna källan till varje årtal. Wikipedia och Wikidata räcker inte ensamma. Svarar en sida 403: välj en annan källa, eller lämna ur händelsen.
+3. Skriv banfilen `data/animationer/<id>.json` och posten i `data/moments.json`. Posten ligger på den händelse som bäst representerar serien. Lägg den bredvid de andra serierna och inte sist i filen, så krockar inte öppna pull requests.
+4. `events` och `labels` ska ha samma ordning, efter händelsernas `start`. Har två händelser samma startår tänds de samtidigt.
+5. Ligger platserna i en del av världen: sätt `frame`, så blir kartan större. Välj högst fem skyltar med `keep`, för franska och tyska är längre än svenska.
+6. Skriv i `caption`: att det är ett urval, vad året betyder, var källorna är oense och att åren går olika fort. Stegtexterna ska gå att läsa i högst cirka 20 tecken per sekund på alla fem språk.
+7. Titta på bilder mitt i spelningen och i slutbilden, i 1280 och 400 px, på svenska och franska. Leta efter skyltar som täcker varandra, en punkt eller sidhuvudet.
+8. Kör `python3 tools/license_manifests.py`, `python3 tools/oversattning.py` och proven i [testa.md](referens/testa.md). Scenen finns redan i `synliga`, så en ny serie behöver ingen egen rad där.
+
 ## Samtidigheten: `samtidighet`
 Ett kort tidsfönster där kameran står still och händelser lyser upp på flera håll i världen. Åren 1000–1300 (`angkor-wat`) är förlagan. Den delar kod med `serie`, och posten har samma fält. Skillnaderna:
 
