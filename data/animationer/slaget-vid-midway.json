@@ -1,0 +1,104 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss av den 4 juni 1942. Händelsens plats är nollpunkten, norr är uppåt och en enhet är cirka 4 distansminuter. Antalet tecken säger inget om antalet fartyg eller plan utom för hangarfartygen: fyra japanska (Akagi, Kaga, Soryu och för sig Hiryu) och tre amerikanska (Enterprise och Hornet, och för sig Yorktown); kryssare, jagare, slagskepp och ubåtar visas inte. rows: förband, vad det gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ungefärliga lägen är räknade ur US Navys rapport: de japanska hangarfartygen i bäring 320 grader, 180 distansminuter från Midway kl. 5.52; de amerikanska omkring 200 distansminuter norr om Midway i gryningen och 155 distansminuter från de japanska i bäring 239 grader kl. 7.00; Hiryu på 31°15′ N 179°05′ V omkring kl. 14.30. Vägarna mellan dem är förenklade, de japanska hangarfartygens gir norrut på morgonen och flygplanens återfärder visas inte. Ordningen: bomber på Midway 6.30; planen från Midway anföll fartygen 7.05-8.20; torpedplanen från Hornet 9.20 och från de två andra 10.20; störtbombarna 10.22-10.25; Yorktown anfölls 12.08 och 14.41; Hiryu anfölls 17.05 (rapporten; engelska Wikipedia har nära samma tider). Klockslagen är Midways tid. Flera anfall visas som ett. Rapporten skrevs under kriget och uppger fler träffar på de japanska fartygen än senare forskning; träffarna anges därför inte. Yorktown sänktes först den 7 juni av en ubåt, och slaget slutade samma dag. Döda enligt engelska Wikipedia: 3 057 japaner och 307 amerikaner.",
+  "source": "usn-combat-narrative-midway",
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "frame": [-50, -32, 50, 32],
+  "era": "modern",
+  "sides": [
+    {"name": {"sv": "USA", "en": "United States", "de": "USA", "es": "Estados Unidos", "fr": "États-Unis"}, "at": [14, -15]},
+    {"name": {"sv": "Japan", "en": "Japan", "de": "Japan", "es": "Japón", "fr": "Japon"}, "at": [-46, -15]}
+  ],
+  "terrain": [
+    {"kind": "area", "points": [[-50, -32], [50, -32], [50, 32], [-50, 32]]},
+    {"kind": "place", "points": [[8.5, -27]], "name": {"sv": "Midway", "en": "Midway", "de": "Midway", "es": "Midway", "fr": "Midway"}}
+  ],
+  "units": [
+    {"side": 1, "kind": "ship", "at": [-36, 22], "facing": 135, "size": [3, 1], "gap": 4.5},
+    {"side": 1, "kind": "ship", "at": [-27, 28], "facing": 135, "size": [1, 1]},
+    {"side": 0, "kind": "ship", "at": [21, 15], "facing": 240, "size": [2, 1], "gap": 4.5},
+    {"side": 0, "kind": "ship", "at": [30, 22], "facing": 240, "size": [1, 1]},
+    {
+      "side": 1,
+      "kind": "plane",
+      "at": [-18, 3],
+      "facing": 139,
+      "size": [4, 2],
+      "gap": 3.2,
+      "show": [2900, 5900]
+    },
+    {
+      "side": 0,
+      "kind": "plane",
+      "at": [3, -22],
+      "facing": 325,
+      "size": [4, 1],
+      "gap": 3.2,
+      "show": [4300, 8400]
+    },
+    {
+      "side": 0,
+      "kind": "plane",
+      "at": [14, 18],
+      "facing": 255,
+      "size": [4, 1],
+      "gap": 3.2,
+      "show": [7800, 11200]
+    },
+    {
+      "side": 0,
+      "kind": "plane",
+      "at": [14, 9],
+      "facing": 265,
+      "size": [4, 2],
+      "gap": 3.2,
+      "show": [8500, 12000]
+    },
+    {
+      "side": 1,
+      "kind": "plane",
+      "at": [-9, 23],
+      "facing": 90,
+      "size": [3, 1],
+      "gap": 3.2,
+      "show": [12000, 14400]
+    },
+    {
+      "side": 0,
+      "kind": "plane",
+      "at": [14, 14],
+      "facing": 280,
+      "size": [3, 1],
+      "gap": 3.2,
+      "show": [13400, 16400]
+    }
+  ],
+  "rows": [
+    [0, 0, 600, 3300, -24, 9, 135],
+    [1, 0, 600, 3300, -16, 19, 135],
+    [4, 0, 3000, 4900, 2, -19, 139],
+    [4, 1, 4400, 5500, 8, -27, 139],
+    [5, 0, 5000, 6900, -14, 1, 320],
+    [5, 1, 6300, 7100, -23, 8, 320],
+    [5, 3, 6900, 7800, -14, 1, 320],
+    [6, 0, 7900, 9400, -12, 13, 255],
+    [7, 0, 8700, 10500, -14, 6, 275],
+    [0, 1, 8800, 9800, -12, 13, 135],
+    [6, 3, 9400, 10300, -12, 13, 255],
+    [7, 1, 10100, 11100, -24, 9, 275],
+    [0, 3, 10700, 11700, -24, 9, 135],
+    [8, 0, 12100, 13400, 22, 23, 90],
+    [8, 1, 12900, 13900, 30, 22, 95],
+    [3, 3, 13400, 14300, 30, 22, 240],
+    [9, 0, 13700, 15100, -8, 18, 280],
+    [9, 1, 14700, 15600, -16, 19, 280],
+    [1, 3, 15200, 16000, -16, 19, 135]
+  ],
+  "clock": [
+    {"at": 0, "text": {"sv": "Midway, 4 juni 1942", "en": "Midway, 4 June 1942", "de": "Midway, 4. Juni 1942", "es": "Midway, 4 de junio de 1942", "fr": "Midway, 4 juin 1942"}},
+    {"at": 3600, "text": {"sv": "Klockan 6.30–8.20", "en": "6.30–8.20 a.m.", "de": "6.30–8.20 Uhr", "es": "6:30–8:20", "fr": "6 h 30 – 8 h 20"}},
+    {"at": 7800, "text": {"sv": "Klockan 9.20–10.25", "en": "9.20–10.25 a.m.", "de": "9.20–10.25 Uhr", "es": "9:20–10:25", "fr": "9 h 20 – 10 h 25"}},
+    {"at": 12000, "text": {"sv": "Klockan 12–17", "en": "12 noon–5 p.m.", "de": "12–17 Uhr", "es": "12:00–17:00", "fr": "12 h – 17 h"}},
+    {"at": 15800, "text": {"sv": "Efter slaget", "en": "After the battle", "de": "Nach der Schlacht", "es": "Después de la batalla", "fr": "Après la bataille"}}
+  ]
+}

@@ -4081,6 +4081,7 @@ async function run(browser, vp) {
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
       { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
+      { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
