@@ -112,3 +112,10 @@ export function bitarUtanDatumlinje(punkter) {
   punkter.forEach((p, i) => { if (i && Math.abs(p.lon - punkter[i - 1].lon) > 180) bitar.push([]); bitar.at(-1).push(p); });
   return bitar;
 }
+
+/** Askmoln och strömmar (askmoln.js): räckvidden i km åt hållet az (grader). km är den längsta, åt hållet riktning; bak är räckvidden åt motsatt håll.
+ *  Med bak 0 blir det en smal tunga, annars en jämn, sned rundel. */
+export function raknaUt(km, riktning, bak, az) {
+  const mot = (1 + Math.cos((az - riktning) * RAD)) / 2;
+  return bak + (km - bak) * (bak > 0 ? mot : mot ** 8);
+}

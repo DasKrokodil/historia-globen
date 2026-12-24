@@ -2378,6 +2378,7 @@
   "animation.illustration": "Illustration, nicht maßstabsgetreu.",
   "animation.clock": "{time} Weltzeit",
   "animation.after": "{time} nach dem Leuchten",
+  "animation.day": "Tag {day}, {time} Uhr",
   "animation.about": "ca. {time}",
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
   "animation.sayDone": "Der Augenblick ist vorbei. {text}",

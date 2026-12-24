@@ -26,13 +26,13 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga` och `rutt` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor` och `askmoln` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
 | Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919 |
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
-| Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
+| Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
@@ -98,6 +98,16 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `point` är en plats vars tid inte räknas in i farten (motpunkten, eller explosionen vid Krakatau, som kom 36 minuter före den del av vågen som mättes), `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
+
+## Utbrottet: `askmoln`
+Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas och aska går ut längs marken. Askan ligger kvar där strömmarna har gått fram, med en linje längst ut. Vesuvius 79 är förlagan.
+
+- `columns`: `["kind", "from", "to", "reach", "bearing", "back"]`. `kind` 0 är molnet, 1 en ström. `from` och `to` är timmar från midnatt dag 1 (lokal tid, 24 och uppåt är dag 2). `reach` är längsta räckvidden i km, `bearing` hållet i grader från norr och `back` räckvidden åt motsatt håll (0 ger en smal tunga). Formen däremellan är en förenkling, och det ska stå i `caption`.
+- `hours` och `play` som för vågen; timme 0 är första radens `from`.
+- `places`: alla har `point` med latitud, longitud och minuter från midnatt dag 1. Den första är vulkanen.
+- `frame`: området som visas, `[väst, syd, öst, nord]`.
+
+**Ett litet område.** Den vanliga kameran kommer inte närmare än att 25 km blir ett trettiotal pixlar. Ger scenens `kamera` i stället `{ ram, ruta }` (en GeoJSON-polygon och dess gränser) flyger globen dit med regionvyns smala synfält (`Globe.setRegion`) och lägger området i den fria ytan. Händelsernas märken och rikenas ytor döljs så länge. Det går att använda i andra scener.
 
 ## Prov att den syns
 

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, raknaUt, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -241,4 +241,22 @@ test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => 
 test('Lindbergh: det är natt när texten säger det', () => {
   const natt = timmeVid(flygning.steps, flygning.steps[2].at);
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});
+
+test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
+  const m = doc.moments.find(x => x.event === 'vesuvius-79'), t = JSON.parse(fs.readFileSync(new URL(`../${m.track}`, import.meta.url)));
+  const strommar = t.rows.filter(r => r[0] === 1), [vulkan, ...orter] = t.places, ut = p => [vinkel([vulkan.point[1], vulkan.point[0]], [p.point[1], p.point[0]]) * 6371, riktning([vulkan.point[1], vulkan.point[0]], [p.point[1], p.point[0]])];
+  const nar = p => { const [km, az] = ut(p); return strommar.find(r => raknaUt(r[3], r[4], r[5], az) >= km)?.[1]; };
+  const ort = namn => orter.find(p => p.name.en === namn);
+  assert.equal(t.rows[0][1], 13); assert.ok(Math.abs(t.rows[0][1] + t.hours - (44 + 5 / 60)) < 0.01, 'slut 20.05 dag 2');
+  assert.ok(strommar.every((r, i) => !i || r[1] >= strommar[i - 1][1]));
+  const storst = strommar.reduce((a, b) => (b[3] > a[3] ? b : a));
+  assert.deepEqual(storst.slice(1, 4), [31.12, 40.1, 25]); // 07.07, cirka nio timmar, 25 km
+  assert.equal(nar(ort('Herculaneum')), 19.1); // kvällen dag 1
+  for (const n of ['Pompeii', 'Stabiae']) assert.equal(nar(ort(n)), storst[1], n); // den största strömmen
+  assert.equal(nar(ort('Misenum')), undefined, 'bara molnet nådde Misenum');
+  for (const p of orter) { const h = p.point[2] / 60, r = nar(p); if (r) assert.ok(h >= r && h <= r + 1.8, `${p.name.en} ${h} mot ${r}`); }
+  const timme = ms => t.rows[0][1] + (ms - t.play[0]) / (t.play[1] - t.play[0]) * t.hours;
+  assert.ok(Math.abs(timme(m.steps[1].at) - 18.75) < 0.1); assert.ok(Math.abs(timme(m.steps[2].at) - 30.12) < 0.1);
+  assert.equal(raknaUt(10, 90, 4, 90), 10); assert.ok(Math.abs(raknaUt(10, 90, 4, 270) - 4) < 1e-9);
 });

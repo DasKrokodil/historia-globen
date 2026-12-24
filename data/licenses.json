@@ -699,7 +699,8 @@
         "ia-warren-field-2013",
         "klein-goldewijk-2017-essd",
         "mdpi-kusters-adamorobe",
-        "pleiades-ulpiana"
+        "pleiades-ulpiana",
+        "pleiades-vesuvius-79"
       ]
     },
     {
@@ -1347,6 +1348,7 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
+        "doronzo-2022-vesuvius",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
@@ -11192,6 +11194,12 @@
       ]
     },
     {
+      "license": "Länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "plinius-brev-vesuvius"
+      ]
+    },
+    {
       "license": "Länkad källa: bara läst, ingen text kopierad",
       "sourceIds": [
         "bbcmundo-marcapasos",
@@ -14951,6 +14959,12 @@
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författarna och Geological Society of London (bara länkad, ingen text kopierad; läst som accepterat manuskript på figshare.le.ac.uk)",
+      "sourceIds": [
+        "scarpati-2025-vesuvius"
       ]
     },
     {

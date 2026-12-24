@@ -3911,6 +3911,40 @@ async function run(browser, vp) {
       return syns;
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: utbrottet vid Vesuvius visar Neapelbukten nära, når Pompeji dag 2 och lämnar tillbaka globen (#4739)', async () => {
+    const id = 'vesuvius-79', { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await kort.click();
+      const pompeji = tp.locator('.animation-etikett', { hasText: 'Pompeji' });
+      await pompeji.waitFor({ timeout: T.load });
+      if (await pompeji.evaluate(e => e.classList.contains('tand'))) throw new Error('Pompeji är nått redan från början');
+      await tp.waitForFunction(() => [...document.querySelectorAll('.animation-etikett.tand')].some(e => e.textContent.includes('Pompeji')), null, { timeout: T.load });
+      const klocka = await tp.locator('.animation-klocka').innerText();
+      if (!klocka.startsWith('Dag 2')) throw new Error(`klockan när Pompeji nås: ${klocka}`);
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'askmoln:still', null, { timeout: T.load });
+      if (await tp.locator('.animation-klocka').innerText() !== 'Dag 2, kl. 20:05') throw new Error(`slutbildens klocka: ${await tp.locator('.animation-klocka').innerText()}`);
+      await tp.waitForTimeout(500);
+      // Nära: Misenum och Pompeji ligger 35 km isär och ska ha minst 80 pixlar mellan sig, och ingen skylt ligger under rutan
+      const lage = await tp.evaluate(() => {
+        const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n)).getBoundingClientRect(), ruta = document.getElementById('animation').getBoundingClientRect();
+        const under = ['Misenum', 'Pompeji', 'Stabiae', 'Herculaneum', 'Vesuvius'].filter(n => { const b = r(n); return b.right > ruta.left && b.left < ruta.right && b.bottom > ruta.top && b.top < ruta.bottom; });
+        return { avstand: r('Pompeji').left - r('Misenum').left, under, bred: document.documentElement.scrollWidth > innerWidth };
+      });
+      if (lage.avstand < 80 || lage.under.length || lage.bred) throw new Error(JSON.stringify(lage));
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-vesuvius.png`) });
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${Math.round(lage.avstand)} px mellan Misenum och Pompeji`;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
     const steg = await animSteg(), matt = [];
     // #4772: med lagret Händelser av, som i startvyn, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget
@@ -4031,6 +4065,7 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'vesuvius-79', scen: 'askmoln' },
     ];
     for (const { id, scen } of synliga) {
       const { tp, tctx, errs } = await touchPage();
