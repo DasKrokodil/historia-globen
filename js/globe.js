@@ -476,9 +476,9 @@ export class Globe {
    * Zoomen på den vanliga globen. I regionvyn (#1644) sätter den bara zoomen som globen får tillbaka när vyn lämnas (en tur, en adress
    * eller Fokus anger den absolut); hjulet, + och −, dubbeltrycket och nypningen zoomar regionvyn med zoomBy.
    */
-  setZoom(z) {
+  setZoom(z, max = MAX_ZOOM) { // max: en animation får gå närmare (#4739)
     if (this.region) { this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
-    this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z));
+    this.zoom = Math.min(max, Math.max(0.8, z));
     this.camera.position.z = this.baseDist / this.zoom;
     this._refreshArcs();
     this.onZoom?.(this.zoom);

@@ -32,6 +32,26 @@
       "track": "data/animationer/halleys-komet-over-england-1066.json"
     },
     {
+      "event": "tjeljabinskmeteoren-2013", "type": "animation", "scene": "meteor", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["cbet-3423-chelyabinsk", "esa-shrbeny-chelyabinsk-catalog", "unoosa-borovicka-chelyabinsk-2014", "wp-chelyabinsk-meteor"],
+      "caption": {
+        "sv": "Banan är beräknad ur filmer (IAU:s telegram 3423). Senare mätningar gav lite andra värden: 95 till 13 km höjd. Ringen är tryckvågen, räknad från det starkaste skenet. Den är förenklad: vågen kom från en sträcka av banan, inte från en punkt. Meteoren och spåret är förstorade.",
+        "en": "The path was calculated from videos (IAU telegram 3423). Later measurements gave slightly different values: heights from 95 to 13 km. The ring is the shock wave, timed from the brightest flash. It is simplified: the wave came from a stretch of the path, not from a single point. The meteor and its trail are enlarged.",
+        "de": "Die Bahn wurde aus Videos berechnet (IAU-Telegramm 3423). Spätere Messungen ergaben etwas andere Werte: 95 bis 13 km Höhe. Der Ring ist die Druckwelle, gezählt ab dem hellsten Aufleuchten. Er ist vereinfacht: Die Welle ging von einem Abschnitt der Bahn aus, nicht von einem Punkt. Meteor und Spur sind vergrößert.",
+        "es": "La trayectoria se calculó a partir de vídeos (telegrama 3423 de la UAI). Mediciones posteriores dieron valores algo distintos: de 95 a 13 km de altura. El anillo es la onda expansiva, contada desde el destello más intenso. Está simplificado: la onda partió de un tramo de la trayectoria, no de un solo punto. El meteoro y su estela están ampliados.",
+        "fr": "La trajectoire a été calculée à partir de vidéos (télégramme 3423 de l’UAI). Des mesures ultérieures ont donné des valeurs un peu différentes : de 95 à 13 km d’altitude. L’anneau est l’onde de choc, comptée à partir de l’éclat le plus vif. Il est simplifié : l’onde est partie d’une portion de la trajectoire, et non d’un seul point. Le météore et sa traînée sont agrandis."
+      },
+      "steps": [
+        {"at": 0, "text": {"sv": "En asteroid, cirka 19 meter stor, närmar sig södra Ural.", "en": "An asteroid about 19 metres across approaches the southern Urals.", "de": "Ein etwa 19 Meter großer Asteroid nähert sich dem südlichen Ural.", "es": "Un asteroide de unos 19 metros se acerca al sur de los Urales.", "fr": "Un astéroïde d’environ 19 mètres approche du sud de l’Oural."}},
+        {"at": 3400, "text": {"sv": "Den börjar lysa mer än 90 km upp.", "en": "It begins to glow more than 90 km up.", "de": "In mehr als 90 km Höhe beginnt er zu leuchten.", "es": "Empieza a brillar a más de 90 km de altura.", "fr": "Il commence à briller à plus de 90 km d’altitude."}},
+        {"at": 7600, "text": {"sv": "Drygt 30 km upp bryts den sönder och lyser starkare än solen.", "en": "Just over 30 km up it breaks apart, brighter than the Sun.", "de": "In gut 30 km Höhe zerbricht er und leuchtet heller als die Sonne.", "es": "A algo más de 30 km se rompe y brilla más que el Sol.", "fr": "À un peu plus de 30 km, il se brise, plus brillant que le Soleil."}},
+        {"at": 10600, "text": {"sv": "En bit slår hål i isen på en sjö. Tryckvågen är på väg ner.", "en": "One piece punches through the ice of a lake. The shock wave is on its way down.", "de": "Ein Stück durchschlägt das Eis eines Sees. Die Druckwelle ist auf dem Weg nach unten.", "es": "Un fragmento atraviesa el hielo de un lago. La onda expansiva va bajando.", "fr": "Un morceau perce la glace d’un lac. L’onde de choc descend vers le sol."}},
+        {"at": 13600, "event": "tjeljabinskmeteoren-2013", "text": {"sv": "Efter två till tre minuter når tryckvågen staden och krossar fönster.", "en": "After two to three minutes the shock wave reaches the city and shatters windows.", "de": "Nach zwei bis drei Minuten erreicht die Druckwelle die Stadt und zerbricht Fenster.", "es": "Tras dos o tres minutos, la onda expansiva llega a la ciudad y rompe ventanas.", "fr": "Après deux à trois minutes, l’onde de choc atteint la ville et brise des vitres."}},
+        {"at": 17200, "text": {"sv": "Cirka 1 500–1 600 människor sökte vård, de flesta för skador av glas. Ingen dog.", "en": "Some 1,500–1,600 people sought medical care, mostly for injuries from glass. No one died.", "de": "Etwa 1500 bis 1600 Menschen suchten ärztliche Hilfe, meist wegen Glassplittern. Niemand starb.", "es": "Entre 1500 y 1600 personas buscaron atención médica, casi todas por cristales rotos. Nadie murió.", "fr": "Entre 1 500 et 1 600 personnes se firent soigner, surtout pour des éclats de verre. Personne ne mourut."}}
+      ],
+      "track": "data/animationer/tjeljabinskmeteoren-2013.json"
+    },
+    {
       "event": "eddingtons-formorkelse-pa-principe",
       "type": "animation",
       "scene": "manskugga",

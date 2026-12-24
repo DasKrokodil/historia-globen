@@ -15,10 +15,11 @@ const SCENER = {
   vag: () => import('./animationer/vag.js'),
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
+  meteor: () => import('./animationer/meteor.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
-const smalt = matchMedia('(max-width: 760px)');
+const smalt = matchMedia('(max-width: 760px)'), utanKort = matchMedia('(max-width: 1200px)'); // utanKort: faktarutan är dold bakom, som i css/style.css
 
 const provyta = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 /** En CSS-variabel ur css/style.css som färg i three.js (webbläsaren räknar ut color-mix). */
@@ -74,10 +75,12 @@ export async function createAnimationer(app) {
     return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
-    const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
+    const vy = globe.camera, bredd = globe.canvas.clientWidth, varld = new THREE.Vector3();
+    // En pixel vid prickens avstånd, inte vid klotets mitt: annars växer prickarna när kameran går nära (1,3 håller storleken i den vanliga vyn)
+    const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     for (const l of nu.lappar) {
-      const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
       l.el.style.visibility = fram ? '' : 'hidden';
@@ -97,7 +100,8 @@ export async function createAnimationer(app) {
     const k = nu.scen.kamera(ms), del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom);
+    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom, k.max);
+    globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   function synkaKnappar() {
     const spelar = ogonblick.state === 'playing';
@@ -121,6 +125,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    globe.markerGroup.visible = true;
     etiketter.replaceChildren();
     nu = null;
   }
@@ -167,7 +172,7 @@ export async function createAnimationer(app) {
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (forstaGang && fokusIKort && smalt.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+    if (forstaGang && fokusIKort && utanKort.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
   const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
@@ -201,7 +206,7 @@ export async function createAnimationer(app) {
     if (lage === 'still') {
       rita(nu.post.duration);
       lyft(); // knappen Spela om kan vara högre än Stoppa
-      say(ui('animation.sayDone', { text: rubrik.textContent }), 'ogonblick', { priority: 1, immediate: true });
+      say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
       if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);

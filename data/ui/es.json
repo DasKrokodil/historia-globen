@@ -2377,6 +2377,7 @@
   "animation.label": "El instante en el globo: {title}",
   "animation.illustration": "Ilustración, no a escala.",
   "animation.clock": "{time} hora universal",
+  "animation.after": "{time} tras el destello",
   "animation.about": "hacia las {time}",
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
   "animation.sayDone": "El instante ha terminado. {text}",

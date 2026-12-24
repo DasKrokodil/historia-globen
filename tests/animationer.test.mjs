@@ -95,6 +95,20 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
   assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
+test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {
+  const post = animationer.find(m => m.event === 'tjeljabinskmeteoren-2013'), { rows } = las(post.track), a = rows[0], b = rows.at(-1);
+  assert.equal(rows.length, 6);
+  // Telegrammet säger 254 km och 16,5 graders lutning mot horisonten vid slutpunkten: samma tal ur radernas platser och höjder
+  const marken = vinkel([a[1], a[2]], [b[1], b[2]]), r1 = 6371 + a[3], r2 = 6371 + b[3];
+  assert.ok(Math.abs(Math.sqrt(r1 * r1 + r2 * r2 - 2 * r1 * r2 * Math.cos(marken)) - 254) < 3);
+  const sken = rows.find(r => r[5] > 0);
+  assert.deepEqual(sken, [11.2, 61.455, 54.836, 31.73, 17.5, 86, 113, 174]);
+  // START, NERE, MARK och SLUT i meteor.js
+  const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 12200 + 4800 * (sken[6] - sken[5]) / (sken[7] - sken[5]), steg = post.steps.map(s => s.at);
+  assert.ok(steg[2] <= skenMs && skenMs < steg[3]);
+  assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
+});
+
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
   assert.deepEqual(radVid([[0, 350], [2, 10]], 0.5, [1]), [1, 360]);
   assert.deepEqual(radVid([[0], [2]], 5), [2]);
