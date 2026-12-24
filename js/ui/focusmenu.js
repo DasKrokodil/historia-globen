@@ -60,6 +60,8 @@ export class FocusMenu {
     this.showAll = false;
     this.showAllGroups = new Set();
     this.openGroup = null;
+    this.opener = button; // knappen som öppnade menyn: Sök, eller Länder (js/lander.js, #4767); fokus går tillbaka dit
+    this.regionsClosed = false; // världsdelarna i trädet hopfällda från början (Länder)
     this.nodes = new Map(); // nivåerna i trädet Länder och landskap (#1947) som besökaren har fällt ut eller ihop: nod → öppen
     this.groupByAge = false;
     this.query = '';
@@ -444,7 +446,7 @@ export class FocusMenu {
           return `<div class="focus-node">${toggle(node, label, list.length, expanded, 'kids')}${body(node, expanded, rows(list))}</div>`;
         }).join('');
       }).join('');
-      const node = `r:${r}`, expanded = open(node, true);
+      const node = `r:${r}`, expanded = open(node, !this.regionsClosed);
       return `<div class="focus-node">${toggle(node, ui(`region.${r}`), inRegion.length, expanded, 'region')}${body(node, expanded, html)}</div>`;
     }).join('');
   }
@@ -486,7 +488,21 @@ export class FocusMenu {
     }
   }
 
-  open() {
+  /** Listan Länder och landskap från en egen knapp (#4767): fliken vald, tom sökning och världsdelarna hopfällda. */
+  openPlaces(opener) {
+    this.query = this.input.value = '';
+    this.tab = PLACES;
+    this.nodes.clear();
+    this.regionsClosed = true;
+    for (const b of this.menu.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === PLACES));
+    this.opener = opener;
+    this.render();
+    this.open(opener);
+    this.menu.querySelector(`[data-tab="${PLACES}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
+
+  open(opener = this.button) {
+    this.opener = opener;
     const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
     // Låg skärm (liggande telefon, 800 × 360, #1947, #1951): under knapparna rymdes bara huvudet, och ingen rad syntes. Där läggs menyn
     // över knapparna i stället; den stängs med ×, Escape eller ett tryck utanför som förut.
@@ -498,7 +514,7 @@ export class FocusMenu {
     this.menu.scrollTop = 0; // i liggande telefon rullar hela menyn; en ny öppning börjar vid sökrutan (#1951)
     this.menu.hidden = false;
     if (!low) { fitAboveTimebar(this.menu); fitAboveTourExit(this.menu); } // slutar ovanför tidsreglaget och rullar internt (#3418), under en tur ovanför Lämna turen (#3522)
-    this.button.setAttribute('aria-expanded', 'true');
+    opener.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Fokus in i menyn (#246). På dator i sökrutan, så att man kan skriva direkt. Med pekskärm menyn själv,
     // så att tangentbordet på skärmen inte fälls upp och täcker listan.
@@ -508,7 +524,15 @@ export class FocusMenu {
   close() {
     const had = this.menu.contains(document.activeElement);
     this.menu.hidden = true;
-    if (had) this.button.focus(); // tillbaka till knappen (#246)
-    this.button.setAttribute('aria-expanded', 'false');
+    if (had) this.opener.focus(); // tillbaka till knappen (#246)
+    this.opener.setAttribute('aria-expanded', 'false');
+    if (this.opener !== this.button) { // efter Länder öppnar Sök med Alla, som vanligt
+      this.opener = this.button;
+      this.regionsClosed = false;
+      this.query = this.input.value = '';
+      this.tab = 'Alla';
+      for (const b of this.menu.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === 'Alla'));
+      this.render();
+    }
   }
 }

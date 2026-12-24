@@ -3497,6 +3497,8 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
 .empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
 .empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
+.platsruta .detail-close { min-width: 44px; min-height: 44px; }
+.platsruta .platsruta-idag { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad

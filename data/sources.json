@@ -12268,9 +12268,6 @@
     {"id": "pg-noli-me-tangere", "title": "José Rizal, Noli me tángere (spanska, Project Gutenberg)", "url": "https://www.gutenberg.org/cache/epub/47584/pg47584.txt", "license": "Public domain", "checked": "2026-12-24"},
     {"id": "wp-noli-me-tangere", "title": "Noli Me Tángere (novel) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Noli_Me_T%C3%A1ngere_(novel)", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "aozora-yosano-shihen-zenshu", "title": "Aozora Bunko: Yosano Akiko, 晶子詩篇全集", "url": "https://www.aozora.gr.jp/cards/000885/files/2557_15784.html", "license": "Public domain (verket)", "checked": "2026-12-24"},
-    {"id": "wp-yosano-akiko", "title": "Yosano Akiko – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yosano_Akiko", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-fr-hiroshima-mon-amour", "title": "Hiroshima mon amour – Wikipedia (franska)", "url": "https://fr.wikipedia.org/wiki/Hiroshima_mon_amour", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-go-down-moses", "title": "Go Down Moses – Wikipedia", "url": "https://en.wikipedia.org/wiki/Go_Down_Moses", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-seikilos-epitaph", "title": "Seikilos epitaph – Wikipedia", "url": "https://en.wikipedia.org/wiki/Seikilos_epitaph", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "ws-preacher-and-slave", "title": "Wikisource: Songs of the Workers, 15:e upplagan (1919), The Preacher and the Slave", "url": "https://en.wikisource.org/wiki/The_Preacher_and_the_Slave", "license": "Public domain", "checked": "2026-12-24"},
     {"id": "wp-preacher-and-slave", "title": "The Preacher and the Slave – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Preacher_and_the_Slave", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
@@ -12306,6 +12303,20 @@
     {"id": "wp-the-pillow-book", "title": "The Pillow Book – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Pillow_Book", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "stust-wulingchun", "title": "Södra Taiwans universitet för vetenskap och teknik (STUST): om Li Qingzhaos 武陵春 (kinesiska, pdf)", "url": "https://genedu.stust.edu.tw/Sysid/genedu/621GEP/GEP04/gep0440_05.pdf", "license": "Ingen licens angiven; bara länkad", "checked": "2026-12-24"},
     {"id": "humanities-institute-hirak", "title": "Humanities Institute: Kingdom of Diamonds (genomgång av filmens handling, pdf)", "url": "https://humanitiesinstitute.org/__static/fab169c117475e2f450105aa21b772df/kingdom-of-diamonds(6).pdf?dl=1", "license": "Ingen licens angiven; bara länkad", "checked": "2026-12-24"},
-    {"id": "nps-new-colossus", "title": "National Park Service, Statue of Liberty: The New Colossus", "url": "https://www.nps.gov/stli/learn/historyculture/colossus.htm", "license": "Public domain", "checked": "2026-12-24"}
+    {"id": "nps-new-colossus", "title": "National Park Service, Statue of Liberty: The New Colossus", "url": "https://www.nps.gov/stli/learn/historyculture/colossus.htm", "license": "Public domain", "checked": "2026-12-24"},
+    {"id": "wp-yosano-akiko", "title": "Yosano Akiko – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yosano_Akiko", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-fr-hiroshima-mon-amour", "title": "Hiroshima mon amour – Wikipedia (franska)", "url": "https://fr.wikipedia.org/wiki/Hiroshima_mon_amour", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-go-down-moses", "title": "Go Down Moses – Wikipedia", "url": "https://en.wikipedia.org/wiki/Go_Down_Moses", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-ile-de-france", "title": "Île-de-France – Wikipedia", "url": "https://en.wikipedia.org/wiki/%C3%8Ele-de-France", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-auvergne-rhone-alpes", "title": "Auvergne-Rhône-Alpes – Wikipedia", "url": "https://en.wikipedia.org/wiki/Auvergne-Rh%C3%B4ne-Alpes", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-hauts-de-france", "title": "Hauts-de-France – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hauts-de-France", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-grand-est", "title": "Grand Est – Wikipedia", "url": "https://en.wikipedia.org/wiki/Grand_Est", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-provence-alpes-cote-dazur", "title": "Provence-Alpes-Côte d'Azur – Wikipedia", "url": "https://en.wikipedia.org/wiki/Provence-Alpes-C%C3%B4te_d%27Azur", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-lazio", "title": "Lazio – Wikipedia", "url": "https://en.wikipedia.org/wiki/Lazio", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-tuscany", "title": "Tuscany – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tuscany", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-sicily", "title": "Sicily – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sicily", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-veneto", "title": "Veneto – Wikipedia", "url": "https://en.wikipedia.org/wiki/Veneto", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-campania", "title": "Campania – Wikipedia", "url": "https://en.wikipedia.org/wiki/Campania", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-andalusia", "title": "Andalusia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Andalusia", "license": "CC BY-SA 4.0", "checked": "2026-12-15"}
   ]
 }

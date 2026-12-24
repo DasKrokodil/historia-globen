@@ -353,6 +353,20 @@ test('includeEvents (#2333): en händelse som ett land listar räknas inte till 
   assert.ok(idsIn('danmark').has('stormningen-av-dybbol') && idsIn('skane').has('slaget-vid-helsingborg'));
 });
 
+test('en region räknas som sitt land: det ett annat land listar hör inte dit (#4768)', () => {
+  const ev = (id, start, lon, lat) => ({ id, start, _lon: lon, _lat: lat });
+  const sq = (id, type, w, s, e, n, extra = {}) => ({ ...square(id, w, s, e, n), type, ...extra });
+  const liten = sq('liten', 'country', 4, 4, 5, 5, { includeEvents: ['i-liten'] }), land = sq('land', 'country', 0, 0, 10, 10, { includeEvents: ['egen'] });
+  const region = sq('region', 'region', 3, 3, 8, 8, { partOf: 'land' });
+  linkIncludeEvents([liten, land, region]);
+  const list = [ev('i-liten', 1, 5.01, 4.5), ev('egen', 2, 7, 7), ev('annan', 3, 6, 6)];
+  assert.deepEqual(placeEvents(region, list).map(e => e.id), ['egen', 'annan']);
+  for (const [id, not] of [['lazio', 'pavevalet-2013'], ['provence-alpes-cote-dazur', 'monacos-forsta-grand-prix-1929'], ['frankrike', 'monacos-forsta-grand-prix-1929']]) {
+    assert.equal(idsIn(id).has(not), false, `${not} räknas till ${id}`);
+  }
+  assert.ok(idsIn('monaco').has('monacos-forsta-grand-prix-1929') && idsIn('lazio').has('caesar-mordas'));
+});
+
 test('Donausträckan på Serbiens kort och Kroatiens grannpolygon delar Cliopatrias linje (#1836)', () => {
   const serbien = place('serbien');
   const kroatien = serbien.boundary.neighbours.find(n => n.ne === '191');
