@@ -1,7 +1,7 @@
 # Månen och Mars som små klot i rymddialogen: beslut 1 per himlakropp (#4685, #3743, #59, #83)
 
 **Datum:** 2026-12-24
-**Status:** på prov på dev (`?prova=rymden`). Av som standard och aldrig i produktion. DasKrokodil sa ja 2026-12-24: "Lägg till månen och mars som klot". Det är alternativ B i [förstudien](../forstudier/2026-12-15-rymden.md) och etapp 2 i [2026-11-14](2026-11-14-rymden-forsta-steget.md). Månen byggs först, Mars i en egen pull request.
+**Status:** standard sedan 2026-12-24 (#4692): DasKrokodil provade kloten på telefon och sa ja ("Lägg in dem som standard"). Klotet visas utan `?prova=`, och översikterna Månen som klot och Mars som klot ligger i Lager. Först byggt som prov på dev ("Lägg till månen och mars som klot"). Det är alternativ B i [förstudien](../forstudier/2026-12-15-rymden.md) och etapp 2 i [2026-11-14](2026-11-14-rymden-forsta-steget.md).
 
 ## Beslut
 1. **Ett eget litet klot i dialogen**, en egen liten three.js-scen (`js/himlaklot.js`). Jordklotet byter aldrig himlakropp.
@@ -14,7 +14,7 @@
 8. **Går klotet inte att visa** (ingen WebGL, förlorad kontext, bilden saknas) visas en lugn text, och listan fungerar ändå.
 
 ## Inte med
-Inga nya fakta, händelser eller koordinater: allt kommer ur de källkontrollerade posterna i `data/rymd.json`. Himlakroppen skrivs inte i adressen. Inget blir standard förrän DasKrokodil har provat på sin telefon.
+Inga nya fakta, händelser eller koordinater: allt kommer ur de källkontrollerade posterna i `data/rymd.json`. Himlakroppen skrivs inte i adressen.
 
 ## Berör
 `js/himlaklot.js` (ny), `js/ui/moon.js` (`openPlain`, `onOpen`, `onClose`), `js/globe.js` (`setPaused`), `js/main.js`, `css/style.css`, `data/ui/*.json`, `tests/webblasare.mjs`.
