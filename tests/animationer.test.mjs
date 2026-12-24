@@ -324,3 +324,22 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   const kod = fs.readFileSync(new URL('../js/animationer/minne.js', import.meta.url), 'utf8');
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
+
+test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
+  const post = animationer.find(m => m.event === 'pinatubos-utbrott-1991'), tr = las(post.track);
+  assert.deepEqual(tr.columns, ['day', 'front', 'tail', 'south', 'north']);
+  assert.ok(tr.rows.every((r, i) => r[1] < r[2] && r[3] < r[4] && (!i || (r[0] > tr.rows[i - 1][0] && r[1] < tr.rows[i - 1][1]))));
+  assert.deepEqual(tr.rows.map(r => r[0]), [0, 1, 2, 3, 4, 8, 15, 22]); // 15, 16, 17, 18, 19, 23 och 30 juni samt 7 juli
+  const [lon, lat] = byId[post.event].location.coordinates, slut = tr.rows.at(-1);
+  assert.ok(Math.abs(slut[1] - (lon - 360)) < 1e-6 && slut[0] * 24 === tr.hours);
+  assert.deepEqual(tr.places[0].point, [lat, lon, 0]);
+  for (const p of tr.places.slice(1)) { // fronten är vid platsen den dagen, och platsen ligger i bältet
+    const r = tr.rows.find(x => x[0] === p.point[2] / 1440);
+    assert.ok(Math.abs(r[1] - p.point[1]) < 0.2 && p.point[0] > r[3] && p.point[0] < r[4], p.name.sv);
+  }
+  const at = d => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * d * 24 / tr.hours);
+  assert.equal(post.steps[1].at, at(3)); assert.equal(post.steps.at(-1).at, at(22));
+  assert.ok(post.steps[2].at > at(110 / 24)); // askan var borta efter 110 timmar
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(post.steps.at(-1).text[l].includes(ord), l);
+  assert.match(post.steps.at(-1).text.sv, /200–300.*USGS.*847.*Wikipedia/);
+});

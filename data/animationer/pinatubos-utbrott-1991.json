@@ -1,0 +1,33 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Svaveldioxidmolnet från Pinatubo dag för dag. day är dagar efter start; start är huvudutbrottets början 15 juni 1991 kl. 05.41 UTC (Guo m.fl. 2004, partiklar, tabell 5–7). front och tail är molnets västra och östra ände i grader longitud, räknade västerut utan hopp vid datumlinjen (-240 är 120 grader öst); south och north är bältets kanter. Ur Bluth m.fl. 1992, tabell 1 och s. 152, öppnad 2026-12-24: 17 juni framkanten vid Indiens spets, molnet 4 400 km långt, huvudmolnet vid 10°N; 18 juni från Malaysia till Adenviken, 6 500–7 000 km; 19 juni framkanten över Sudan; 23 juni framkanten över Mali, svansen kvar vid Sumatra, molnet når 10°S; 30 juni framkanten på Kaliforniens longitud, 10°S–20°N, svansen vid Indonesien; ett helt varv på 22 dagar. Den 16 juni: framkanten 2 100 km bort (Guo m.fl. 2004, tabell 7, 22 timmar) och 200 km öster om vulkanen (Bluth, tabell 1). Vårt eget arbete: longituderna för de nämnda platserna; bältets bredd 16–19 juni är molnets yta delad med dess längd, runt den angivna latituden; norra kanten den 23 juni (17°N) är avläst i Bluths figur 1c; svansen den 17 och 18 juni är framkanten plus molnets längd. Den 7 juli har källan bara att varvet är slutet: där ritas bältet helt (svansen är satt till 134 så att ändarna går ihop), med samma bredd som den 30 juni. Guo m.fl. anger cirka 21 dagar för varvet. Skyltarnas punkter i Sudan och Mali är valda här för att stå för landet. Askan rörde sig långsammare och lägre än gasen (Guo, tabell 7) och ritas inte.",
+  "source": "bluth-1992-pinatubo-toms",
+  "start": "1991-06-15T05:41Z",
+  "hours": 528,
+  "play": [3000, 18000],
+  "camera": [
+    [0, 13, 112, 1.5],
+    [72, 12, 72, 1.35],
+    [192, 12, 20, 1.2],
+    [360, 10, -85, 1.1],
+    [528, 10, -228, 1.1]
+  ],
+  "places": [
+    {"point": [15.141667, 120.35, 0], "name": {"sv": "Pinatubo", "en": "Pinatubo", "de": "Pinatubo", "es": "Pinatubo", "fr": "Pinatubo"}, "dy": 22},
+    {"point": [8.08, 77.55, 2880], "name": {"sv": "Indiens sydspets", "en": "Southern tip of India", "de": "Südspitze Indiens", "es": "Extremo sur de la India", "fr": "Pointe sud de l’Inde"}, "dy": 24},
+    {"point": [12, 48, 4320], "name": {"sv": "Adenviken", "en": "Gulf of Aden", "de": "Golf von Aden", "es": "Golfo de Adén", "fr": "Golfe d’Aden"}},
+    {"point": [13, 30, 5760], "name": {"sv": "Sudan", "en": "Sudan", "de": "Sudan", "es": "Sudán", "fr": "Soudan"}, "side": "west"},
+    {"point": [14.5, -4, 11520], "name": {"sv": "Mali", "en": "Mali", "de": "Mali", "es": "Malí", "fr": "Mali"}, "side": "west"}
+  ],
+  "columns": ["day", "front", "tail", "south", "north"],
+  "rows": [
+    [0, 118.4, 122.2, 13.2, 17.1],
+    [1, 100.8, 122.2, 8.8, 21.2],
+    [2, 77.5, 117.8, 5, 15],
+    [3, 48, 110, 5, 15],
+    [4, 30, 106, 5, 15],
+    [8, -4, 102, -10, 17],
+    [15, -120, 102, -10, 20],
+    [22, -239.65, 134, -10, 20]
+  ]
+}

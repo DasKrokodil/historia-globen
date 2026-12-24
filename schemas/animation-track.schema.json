@@ -11,7 +11,7 @@
     "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
     "source": { "type": "string", "pattern": ".+" },
     "medium": { "enum": ["sea", "air"], "description": "Bara scenen vag: en havsvåg stannar vid land, en luftvåg går runt jorden." },
-    "hours": { "type": "number", "minimum": 1, "maximum": 400, "description": "Hur många timmar som visas (manfard: landningen)." },
+    "hours": { "type": "number", "minimum": 1, "maximum": 600, "description": "Hur många timmar som visas (manfard: landningen)." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas." },
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom." },
     "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } },
@@ -25,7 +25,7 @@
         "type": "object", "required": ["name"], "additionalProperties": false,
         "properties": {
           "row": { "type": "integer", "minimum": 0 },
-          "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen." },
+          "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east"] },
           "reveal": { "enum": ["reached"] },
