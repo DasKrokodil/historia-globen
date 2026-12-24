@@ -18,6 +18,8 @@ const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetap
 const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
+const KLUSTER_LYFT = 24;   // px: så långt ovanför ett kluster en stilla figur ställs
+const FIGUR_ANDEL = 0.12;  // en stilla figurs bredd som andel av klotets radie på skärmen
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 const UP = new THREE.Vector3(0, 1, 0);
@@ -62,7 +64,8 @@ function byggSkepp(farg) {
 /** Stilla figurer (#4681): händelsens fält figure väljer formen. +y är upp, basen ligger i y = 0 och bredden är 1. */
 const STILLA = {
   pyramid: {
-    px: 54,
+    px: 54,      // störst, inzoomat
+    minPx: 30,   // minst, utzoomat: ungefär halva storleken, så att den syns bredvid händelsemarkörerna
     bygg() {
       const fig = new THREE.Group();
       const geo = new THREE.ConeGeometry(Math.SQRT1_2, 0.64, 4, 1);
@@ -254,6 +257,8 @@ export function createFigurer(app) {
   const stilla = app.data.events.filter(e => STILLA[e.figure]).map(e => ({ e, typ: STILLA[e.figure], mesh: null, t0: 0 }));
   const reser = () => stilla.some(s => s.mesh?.visible && performance.now() - s.t0 < RISE_MS);
 
+  const radiePaSkarmen = () => R * (globe.canvas.clientHeight || 1) / (2 * Math.tan(globe.camera.fov * Math.PI / 360) * globe.camera.position.z);
+
   /** Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. */
   function ritaStilla(px, skarmUpp) {
     const nu = performance.now();
@@ -275,10 +280,14 @@ export function createFigurer(app) {
       s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
       s.mesh.rotateY(0.5); // två sidor syns, så att den läses som en pyramid
       s.mesh.position.copy(s.e._pos);
-      const bredd = px * s.typ.px, f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
+      // Hopslagen med grannar: klustrets ring ligger över platsen, så figuren ställs strax ovanför den
+      if (!markor.visible) s.mesh.position.addScaledVector(skarmUpp.clone().addScaledVector(normal, -skarmUpp.dot(normal)), px * KLUSTER_LYFT).setLength(s.e._pos.length());
+      // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
+      const bredd = px * Math.max(s.typ.minPx, Math.min(s.typ.px, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
-      const p = globe.project(s.e._pos);
+      const p = globe.project(s.mesh.position);
       globe.canvas.dataset.stillaPunkt = `${p.x.toFixed(0)},${p.y.toFixed(0)}`; // för webbläsarprovet: var figuren står
+      globe.canvas.dataset.stillaBredd = (bredd / px).toFixed(0);
     }
     pyramidInfo.hidden = !stilla.some(s => s.e.figure === 'pyramid' && s.mesh?.visible);
     globe.canvas.dataset.stilla = String(stilla.filter(s => s.mesh?.visible).length);
