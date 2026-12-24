@@ -1,0 +1,24 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tsunamin från skalvet i Kaskadiazonen 1700. Alla rader utom den sista är avlästa ur kartan på omslaget till USGS Professional Paper 1707 (Atwater m.fl. 2015, öppnad 2026-12-24): en datorsimulering av skalvet (magnitud 9,0, brott 1 100 km; Satake m.fl. 2003; skalvets verkliga magnitud var troligen 8,7–9,2, s. 98) med en linje för varje timme till och med timme 10. minutes är minuter efter skalvet. Punkterna är valda på linjerna för timme 4 till 10, spridda över havet. Kartans projektion är bestämd ur tio kända uddar, och felet i läge är cirka en halv grad, alltså omkring fem minuter. Linjerna för timme 1 till 3 är utelämnade: så nära märks det att skalvet var en 1 100 km lång spricka och inte en punkt. Den sista raden är Kuwagasaki (läget ur NOAA NCEI:s tsunamidatabas, händelse 361): vågen kom dit vid midnatt natten mellan den 27 och 28 januari 1700 enligt Morioka-hans dagbok, och simuleringen ger cirka tio timmar (s. 43 och 75). Skalvets klockslag, omkring kl. 21 den 26 januari lokal tid, är räknat bakåt ur de tio timmarna. Skalvet kan ha kommit några timmar tidigare om det var senare vågor i samma tsunami som översvämmade byarna (s. 43). Därför visar klockan timmar efter skalvet (clock) och inte världstid; start är kl. 21 lokal tid räknat om till världstid.",
+  "source": "usgs-pp1707-orphan-tsunami",
+  "medium": "sea",
+  "start": "1700-01-27T05:00Z",
+  "clock": {"sv": "{time} tim efter skalvet", "en": "{time} h after the quake", "de": "{time} Std. nach dem Beben", "es": "{time} h tras el terremoto", "fr": "{time} h après le séisme"},
+  "hours": 10.5,
+  "play": [3800, 14300],
+  "camera": [[0, 42, -144, 1.25], [2, 40, -152, 1.15], [6, 34, -170, 1.0], [10.5, 34, -176, 0.98]],
+  "places": [
+    {"name": {"sv": "Kaskadiazonen", "en": "Cascadia", "de": "Cascadia", "es": "Cascadia", "fr": "Cascadia"}, "time": {"sv": "26 jan., ca kl. 21", "en": "26 Jan., about 9 pm", "de": "26. Jan., ca. 21 Uhr", "es": "26 ene., hacia las 21 h", "fr": "26 janv., vers 21 h"}, "side": "west"},
+    {"row": 32, "name": {"sv": "Kuwagasaki", "en": "Kuwagasaki", "de": "Kuwagasaki", "es": "Kuwagasaki", "fr": "Kuwagasaki"}, "time": {"sv": "midnatt 27–28 jan.", "en": "midnight, 27–28 Jan.", "de": "Mitternacht, 27./28. Jan.", "es": "medianoche, 27-28 ene.", "fr": "minuit, 27-28 janv."}, "dy": 58}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [18.5, -104.1, 360], [1.5, -102.1, 480], [23.7, -111.3, 240], [-14.7, -101.7, 600], [-11.6, -110.1, 540], [-22.4, -120.3, 600],
+    [9.4, -123.3, 300], [-4.5, -123.3, 420], [2.3, -123.5, 360], [-23.9, -132.5, 600], [-18.3, -132.5, 540], [-10.2, -142.5, 480],
+    [-15.6, -149.1, 540], [-19.1, -161.2, 600], [-7.6, -163.7, 540], [18.0, -155.1, 300], [-9.8, -175.0, 600], [3.6, -169.4, 480],
+    [23.3, -160.9, 300], [18.9, -172.7, 420], [13.8, 161.9, 600], [37.3, 176.7, 360], [35.4, 157.9, 480], [31.1, 151.5, 540],
+    [39.6, 164.2, 420], [29.4, 144.3, 600], [52.5, -170.6, 240], [51.9, 178.0, 300], [44.8, 148.6, 480], [42.2, 142.2, 540],
+    [50.0, 156.5, 420], [54.9, 166.9, 360], [39.65, 141.967, 600]
+  ]
+}

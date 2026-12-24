@@ -195,6 +195,32 @@ test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme fr�
   }
 });
 
+/** Hur väl den utjämnade fronten följer mätarna: inom en timme överallt, inom en halvtimme på de namngivna platserna. */
+function frontenFoljer({ tr, fran }) {
+  const namn = i => tr.places.some(p => p.row === i);
+  const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: namn(i) ? 6 : 1 }));
+  const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })));
+  for (const [i, p] of platser.entries()) {
+    const h = p.d / fart[Math.round(p.az) % 360];
+    assert.ok(Math.abs(h - p.h) < (namn(i) ? 0.5 : 1), `rad ${i}: ${h.toFixed(1)} mot ${p.h.toFixed(1)} h`);
+  }
+}
+/** Millisekunden i animationen då vågen är framme efter min minuter. */
+const framme = (tr, min) => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
+
+test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten når mätarna i tid', () => {
+  const v = vagor.find(x => x.m.event === 'tsunamin-i-indiska-oceanen-2004'), { m, tr } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row];
+  assert.equal(tr.start, '2004-12-26T00:58Z');
+  assert.deepEqual(rad('Phuket'), [7.83, 98.42, 60 + 56]);
+  assert.deepEqual(rad('Chennai'), [13.083, 80.3, 2 * 60 + 34]);
+  assert.deepEqual(rad('Seychellerna'), [-4.676, 55.529, 7 * 60 + 17]);
+  assert.deepEqual(rad('Richards Bay'), [-28.8, 32.083, 11 * 60 + 7]);
+  assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
+  frontenFoljer(v);
+  assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
 test('vågens räkning: riktning och avstånd går ihop, vågen fortsätter förbi motpunkten, och brett land stoppar men öar inte', () => {
   const a = [-73.4, -38.1], b = [141.9, 39.3], c = flytta(a, riktning(a, b), vinkel(a, b));
   assert.ok(vinkel(b, c) < 1e-6);
@@ -235,6 +261,21 @@ test('Krakatau 1883: Stracheys klockslag, stegen följer dem, och den utjämnade
   for (const [i, p] of platser.entries()) assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (p.vikt > 1 ? 0.25 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(2)} mot ${p.h.toFixed(2)} h`);
   const mitt = fart.map(f => Math.PI / f), steg = (m.steps[2].at - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours; // "ungefär 18 timmar" till motpunkten
   assert.ok(Math.abs(mitt.reduce((a, b) => a + b) / 360 - steg) < 0.25, `${mitt.reduce((a, b) => a + b) / 360}`);
+});
+
+test('Kaskadiazonen 1700: simuleringens timlinjer, tio timmar till Kuwagasaki, och klockan visar timmar efter skalvet', () => {
+  const { m, tr, fran } = vagor.find(v => v.m.event === 'jordbavningen-i-kaskadiazonen-1700'), japan = tr.places.find(p => p.row != null), sista = tr.rows.length - 1;
+  assert.equal(japan.row, sista);
+  assert.deepEqual(tr.rows[sista], [39.65, 141.967, 600]);
+  assert.ok(tr.rows.slice(0, sista).every(r => r[2] % 60 === 0 && r[2] >= 240 && r[2] <= 600)); // hela timmar, linje 4 till 10
+  const at = h => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * h / tr.hours);
+  assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), [at(0), at(5), at(10)]);
+  assert.ok(Object.values(tr.clock).every(x => x.includes('{time}')));
+  const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: i === sista ? 6 : 1 }));
+  const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })));
+  for (const [i, p] of platser.entries()) assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (i === sista ? 0.5 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(2)} mot ${p.h} h`);
+  const hawaii = [-157, 20.5], h = vinkel(fran, hawaii) / fart[Math.round(riktning(fran, hawaii)) % 360];
+  assert.ok(Math.abs(h - 5) < 0.5, `Hawaii efter ${h.toFixed(1)} h`);
 });
 
 const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
@@ -285,6 +326,24 @@ test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => 
 test('Lindbergh: det är natt när texten säger det', () => {
   const natt = timmeVid(flygning.steps, flygning.steps[2].at);
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});
+
+const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
+
+test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, och sluttiden är landstigningen', () => {
+  const { rows, start } = colTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
+  // Dygnets distans i leguas (Bournes utgåva 1906) för dygn med en enda kurs. Raden gäller kl. 6 dagen efter
+  const dagbok = { '1492-09-11': 60, '1492-09-12': 40, '1492-09-17': 39, '1492-09-18': 50, '1492-09-19': 55, '1492-09-20': 25, '1492-10-02': 25, '1492-10-03': 39, '1492-10-04': 47, '1492-10-05': 63, '1492-10-06': 57, '1492-10-07': 40, '1492-10-11': 59 };
+  for (const [dag, leguas] of Object.entries(dagbok)) {
+    const i = rows.findIndex(r => datum(r[1]) === dag);
+    assert.ok(i > 0, dag);
+    const km = vinkel([rows[i - 1][3], rows[i - 1][2]], [rows[i][3], rows[i][2]]) * 6371;
+    assert.ok(Math.abs(km / leguas - 5.29) < 0.08, `${dag}: ${(km / leguas).toFixed(2)} km per legua`);
+  }
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]));
+  const steg = columbus.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour));
+  assert.deepEqual(steg, ['1492-08-03', '1492-08-09', '1492-09-08', '1492-10-07', '1492-10-12']);
+  assert.equal(columbus.steps.findLast(s => s.hour !== undefined).hour, rows.at(-1)[1]);
 });
 
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
@@ -355,7 +414,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de belagda länderna', () => {
