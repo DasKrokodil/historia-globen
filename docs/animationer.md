@@ -124,6 +124,7 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - `columns`: `["lat", "lon", "from", "to"]`. `from` och `to` är dagar efter `start` (0 = samma dag); två olika tal är ett spann i källan. Rad 0 är platsen där det började. `hours`, `play`, `camera` och `places` betyder samma sak som i `vag`, men varje plats har `row`.
 - Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
+- `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
 
 ## Stillheten: `minne`
 För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag tänds när texten kommer dit, och kameran står stilla. Hiroshima och Nagasaki 1945 är förlagan.
