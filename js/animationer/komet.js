@@ -21,7 +21,7 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
   const solar = kurva(rader.map(r => latLonToVec3(r[SOLLAT], r[SOLLON], R)));
   const dag = r => datum.format(new Date(Date.UTC(2000, r[MANAD] - 1, r[DAG])));
 
-  const vag = spar(himmel, { color: farg('--lamp'), radie: 0.0022, opacity: 0.7 });
+  const vag = spar(himmel, { color: farg('--lamp'), radie: smal() ? 0.0045 : 0.0022, opacity: smal() ? 0.9 : 0.7 });
   const komet = kropp({ karna: farg('--parchment'), glod: farg('--brass-light'), svans: farg('--parchment'), radie: smal() ? 0.026 : 0.019, langd: 0.55, bredd: smal() ? 0.13 : 0.1 });
   // Lodlinjen från kometen ner till punkten på jorden som har den i zenit
   const lod = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, R * (HOJD - 1.004), 6), new THREE.MeshBasicMaterial({ color: farg('--brass-light'), transparent: true, opacity: 0.5, depthWrite: false }));
@@ -29,7 +29,7 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
   grupp.add(vag, lod, komet);
   // En liten kula för varje kväll på kometens väg
   const kvallar = rader.map((_, i) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 12, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp') }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(smal() ? 0.011 : 0.0065, 12, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp') }));
     m.position.copy(himmel.vid(i)); m.renderOrder = 4; grupp.add(m);
     return m;
   });
@@ -64,10 +64,11 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
     },
     /** Kameran följer kometen och drar sig mot platsen, så att båda syns när händelsen börjar. */
     egenKlocka: true, // ett datum, inte ett klockslag
+    /** Smal skärm: ytan mellan sidhuvudet och rutan är låg, så klotet är mindre och vänt mer mot norr; annars hamnar England bakom sidhuvudet. */
     kamera(ms) {
       const f = kl((ms - START) / (STOPP - START)) * sista, n = Math.min(sista - 1, Math.floor(f)), k = mjuk(START, STOPP * 0.55, ms);
       const kometLon = rader[n][LON] + (rader[n + 1][LON] - rader[n][LON]) * (f - n);
-      return { lat: 16, lon: at[0] + (kometLon - at[0]) * (0.88 - 0.14 * k), zoom: smal() ? 0.8 : 0.92 };
+      return { lat: smal() ? 24 : 16, lon: at[0] + (kometLon - at[0]) * (0.88 - 0.14 * k), zoom: smal() ? 0.68 : 0.92 };
     },
     /** Slutbilden i Platt karta: vägen, en prick per kväll, svansens riktning och platsen. */
     platt(ctx, W, H, u) {
