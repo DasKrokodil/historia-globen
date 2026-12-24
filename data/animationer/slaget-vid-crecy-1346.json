@@ -1,0 +1,57 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss, inga uppmätta lägen. Enheterna är skissens egna och säger inget om avstånd, och antalet tecken säger inget om antalet soldater. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ur källorna: hären stod på en sluttning vänd mot sydost mellan Crécy med ån Maye (höger flank) och Wadicourt (vänster flank), i tre delar med prinsen av Wales längst fram till höger, Arundel och Northampton till vänster något bakom och kungen i reserv bakom båda, vid en väderkvarn; avsuttna rustade ryttare i mitten och bågskyttar på båda sidor om dem (engelska Wikipedia, Battle of Crécy, avsnitten Initial deployments, Archery duel, Cavalry charges och Casualties; Faulkner i Military History Matters). Genuesiska armborstskyttar gick fram först och drog sig tillbaka, sedan anföll ryttarna (alla tre källorna), gång på gång in i natten (Faulkner och Wikipedia). Alla tre skriver att franska ryttare högg ned flyende armborstskyttar; det visas inte. Faulkner räknar 15 eller 16 anfall, Wikipedia säger att antalet är omstritt: tre visas. Ordningen är källornas, men takten, vägarna, avstånden och var de slagna trupperna tog vägen är våra förenklingar. Oenigt: om Northampton stod hos Arundel (Faulkner och Froissart) eller hos prinsen (Wikipedia), om ryttarna nådde fram till linjen (få enligt Faulkner, hård närstrid enligt Wikipedia; skissen låter dem vända strax före), var bågskyttarna stod (Froissart skriver en herse, som tolkas olika) och om armborstskyttarna hann skjuta alls. Pilarnas antal och takt är illustration.",
+  "source": "faulkner-mhm-crecy",
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "frame": [-50, -32, 50, 32],
+  "era": "medieval",
+  "sides": [
+    {"name": {"sv": "Engelsk här", "en": "English army", "de": "Englisches Heer", "es": "Ejército inglés", "fr": "Armée anglaise"}, "at": [-46, 28]},
+    {"name": {"sv": "Fransk här", "en": "French army", "de": "Französisches Heer", "es": "Ejército francés", "fr": "Armée française"}, "at": [-2, 28]}
+  ],
+  "terrain": [
+    {"kind": "slope", "points": [[-29.4, -26.7], [9.5, 12.1]]},
+    {"kind": "place", "points": [[-40.7, -18.3]], "name": {"sv": "Crécy", "en": "Crécy", "de": "Crécy", "es": "Crécy", "fr": "Crécy"}, "wide": true, "side": "west"},
+    {"kind": "place", "points": [[8.7, 19.9]], "name": {"sv": "Wadicourt", "en": "Wadicourt", "de": "Wadicourt", "es": "Wadicourt", "fr": "Wadicourt"}, "wide": true}
+  ],
+  "units": [
+    {"side": 0, "kind": "foot", "at": [-24.5, -10.5], "facing": 135, "size": [4, 2]},
+    {"side": 0, "kind": "bow", "at": [-29.1, -17.2], "facing": 135, "size": [2, 3]},
+    {"side": 0, "kind": "bow", "at": [-17.8, -5.9], "facing": 135, "size": [2, 3]},
+    {"side": 0, "kind": "foot", "at": [-9.6, 11.4], "facing": 135, "size": [4, 2]},
+    {"side": 0, "kind": "bow", "at": [-14.2, 4.7], "facing": 135, "size": [2, 3]},
+    {"side": 0, "kind": "bow", "at": [-2.9, 16.0], "facing": 135, "size": [2, 3]},
+    {"side": 0, "kind": "foot", "at": [-30.1, 13.6], "facing": 135, "size": [5, 2]},
+    {"side": 0, "kind": "bow", "at": [-35.8, 6.5], "facing": 135, "size": [2, 2]},
+    {"side": 0, "kind": "bow", "at": [-23.1, 19.2], "facing": 135, "size": [2, 2]},
+    {"side": 1, "kind": "bow", "at": [11, -14], "facing": 315, "size": [7, 2]},
+    {"side": 1, "kind": "horse", "at": [25, -17], "facing": 315, "size": [5, 2]},
+    {"side": 1, "kind": "horse", "at": [14, -26], "facing": 315, "size": [5, 2]},
+    {"side": 1, "kind": "horse", "at": [36, -7], "facing": 315, "size": [5, 2]}
+  ],
+  "rows": [
+    [9, 0, 4600, 6200, 0, -4.5, 315],
+    [9, 1, 6300, 6900, -7.5, -3.4, 315],
+    [1, 1, 6200, 8700, -11.8, -19.0, 135],
+    [2, 1, 6200, 8700, -5.0, -12.2, 135],
+    [4, 1, 6200, 8700, -0.7, -7.9, 135],
+    [5, 1, 6200, 8700, 6.1, -1.2, 135],
+    [9, 2, 7400, 9000, 15, 1, 120],
+    [1, 1, 9900, 14300, -16.7, -23.9, 135],
+    [2, 1, 9900, 14300, -7.7, -14.9, 135],
+    [4, 1, 9900, 14300, -2.0, -9.2, 135],
+    [5, 1, 9900, 14300, 7.1, -0.2, 135],
+    [10, 0, 9600, 11000, -7.5, -6.2, 315],
+    [10, 2, 11100, 12400, 33, -24, 135],
+    [11, 0, 10700, 12000, -17.4, -16.1, 315],
+    [11, 2, 12100, 13300, 21, -28, 135],
+    [12, 0, 11900, 13100, 1.7, 4.4, 315],
+    [12, 2, 13200, 14500, 43, -13, 135]
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "Crécy, 26 augusti 1346", "en": "Crécy, 26 August 1346", "de": "Crécy, 26. August 1346", "es": "Crécy, 26 de agosto de 1346", "fr": "Crécy, 26 août 1346"}},
+    {"at": 4600, "text": {"sv": "Sen eftermiddag", "en": "Late afternoon", "de": "Später Nachmittag", "es": "Última hora de la tarde", "fr": "Fin d’après-midi"}},
+    {"at": 9600, "text": {"sv": "Kväll och natt", "en": "Evening and night", "de": "Abend und Nacht", "es": "Anochecer y noche", "fr": "Soir et nuit"}},
+    {"at": 14600, "text": {"sv": "Efter slaget", "en": "After the battle", "de": "Nach der Schlacht", "es": "Después de la batalla", "fr": "Après la bataille"}}
+  ]
+}

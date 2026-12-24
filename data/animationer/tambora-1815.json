@@ -1,0 +1,31 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "När askan från Tambora gjorde det mörkt på olika orter i april 1815, ur brev och rapporter som Stamford Raffles samlade in (Memoir 1830, s. 267–285), öppnad 2026-12-24. from och to är dygn efter start, den 10 april kl. 12 i orternas egen tid (skriven som Z, tidszoner räknas inte); två olika tal är ett spann. Rad 0 är vulkanen: den våldsamma fasen började omkring kl. 19 den 10 april (rajan av Sanggar). Raderna i ordning: Tambora; Banyuwangi (11 april, ljus behövdes kl. 13 och det var kolsvart kl. 16); Sumenep (11 april, ljus behövdes kl. 16); Gresik, ritad vid grannstaden Surabaya (från natten till den 12 april till kl. 8.30, då brevskrivaren vaknade i mörker); Makassar (askan började falla kl. 11 och det var helt mörkt kl. 12); Bima (mörkret började omkring kl. 7). Dagen i Makassar är vår tolkning: rapporten skriver den 12 april, men den säger också att mörkret höll i sig till nästa morgon och att solen syntes igen vid middagstid den 12, vilket bara går ihop om det mörknade den 11. Så läser även Klingaman och Klingaman 2013 rapporten. Dagen i Bima är också vår tolkning: källan ger bara klockslaget och jämför med Makassar. Sumenep och Surabaya styr slöjan men har ingen skylt. Solo (i dag Surakarta) är inte med: källan säger bara att sikten var dålig kl. 16 den 12 april, inte när det började. Aska föll i liten mängd på Java redan tidigare, från den 6 april enligt Raffles och från den 3 april enligt brevet från Banyuwangi, vars första datum inte stämmer med de andra breven; det visas inte. Väster om Semarang skymdes solen inte enligt Raffles, och därför tar slöjan slut tidigare än i Tjernobylscenen (reach). Dödstalet 60 000 i texten är vår avrundade summa av 11 000 direkt döda och 49 000 senare av svält och sjukdomar (Tanguy m.fl. 1998, via engelska Wikipedia); minst 117 000 är de Jong Boers uppskattning med Bali inräknat. Utelämnat: Bengkulu på Sumatra, där aska föll utan att dagen anges. Molnets spridning över resten av jorden är inte med, eftersom ingen källa med tider plats för plats är öppnad. Orternas lägen är Natural Earths (public domain), Bima är orten Raba i Bima; vulkanens läge är händelsens.",
+  "source": "raffles-1830-tambora",
+  "start": "1815-04-10T12:00Z",
+  "hours": 60,
+  "play": [3600, 15500],
+  "dark": true,
+  "fade": 0.12,
+  "reach": [150, 320],
+  "reached": { "sv": "Mörkt av aska:", "en": "Dark with ash:", "de": "Dunkel durch Asche:", "es": "A oscuras por la ceniza:", "fr": "Dans le noir à cause de la cendre :" },
+  "camera": [
+    [0, -8.8, 118.6, 2.5],
+    [60, -8.8, 118, 2.5]
+  ],
+  "places": [
+    { "row": 0, "name": { "sv": "Tambora", "en": "Tambora", "de": "Tambora", "es": "Tambora", "fr": "Tambora" }, "dySmall": 26 },
+    { "row": 1, "name": { "sv": "Banyuwangi", "en": "Banyuwangi", "de": "Banyuwangi", "es": "Banyuwangi", "fr": "Banyuwangi" }, "side": "west", "dy": -30 },
+    { "row": 4, "name": { "sv": "Makassar", "en": "Makassar", "de": "Makassar", "es": "Macasar", "fr": "Makassar" } },
+    { "row": 5, "name": { "sv": "Bima", "en": "Bima", "de": "Bima", "es": "Bima", "fr": "Bima" }, "dy": 26, "wide": true }
+  ],
+  "columns": ["lat", "lon", "from", "to"],
+  "rows": [
+    [-8.25, 118, 0.29, 0.29],
+    [-8.195, 114.37, 1.04, 1.17],
+    [-7.005, 113.85, 1.17, 1.17],
+    [-7.247, 112.749, 1.25, 1.85],
+    [-5.138, 119.43, 0.96, 1],
+    [-8.45, 118.767, 0.79, 0.79]
+  ]
+}
