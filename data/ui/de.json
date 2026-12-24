@@ -1841,7 +1841,7 @@
   "geo.crumbs.root": "Erdgeschichte",
   "geo.crumbs.show": "{name} anzeigen",
   "geo.span": "Zeitspanne: {from} → {to}",
-  "geo.mark.today": "Der Globus zeigt die heutige Küste, nicht die Erde, wie sie damals aussah. Die Kontinente lagen an anderen Stellen. Karten für die Erdgeschichte sind in Arbeit.",
+  "geo.mark.today": "Der Globus zeigt die heutige Küste, nicht die Erde, wie sie damals aussah. Die Kontinente lagen an anderen Stellen.",
   "geo.about.find": "Fund: etwas, das tatsächlich gefunden wurde. Er wird als volle Markierung mit dem Text „Hier wurden Fossilien gefunden“ gezeigt, nie als „hier lebte“, und das Alter wird als Spanne angegeben.",
   "geo.about.recon": "Rekonstruktion: die Schätzung eines Modells, nicht etwas, das man gesehen hat. Sie wird gestrichelt oder abgeblasst gezeigt, mit Name und Version des Modells.",
   "geo.about.disputed": "Umstritten: Die Quellen weichen voneinander ab. Die Detailansicht sagt „Die Quellen weichen voneinander ab“ und zeigt, was jede einzelne sagt.",

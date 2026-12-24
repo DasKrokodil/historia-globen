@@ -50,6 +50,14 @@ ROW = {
         'es': 'costas y continentes de hace 0–535 millones de años en los 81 pasos de tiempo de la fuente, solo en el modo de la Tierra',
         'fr': 'côtes et continents d’il y a 0 à 535 millions d’années, dans les 81 pas de temps de la source, seulement dans le mode Terre',
     },
+    # Den korta etiketten som alltid syns i jordens läge; hela märkningen (label) fälls ut ur den (#51, provläget ?prova=jorden)
+    'badge': {
+        'sv': 'Rekonstruktion (PaleoMAP v7.3)',
+        'en': 'Reconstruction (PaleoMAP v7.3)',
+        'de': 'Rekonstruktion (PaleoMAP v7.3)',
+        'es': 'Reconstrucción (PaleoMAP v7.3)',
+        'fr': 'Reconstitution (PaleoMAP v7.3)',
+    },
     # Märkningens text är beslutad i #1518 (docs/beslut/2026-12-19-jordens-lage-markning-1518.md, punkt 2)
     'label': {
         'sv': 'Rekonstruktion. Kust enligt Kocsis & Scotese, PaleoMAP PaleoCoastlines v7.3, CC BY 4.0. Visar högsta havsnivå under skedet; läget i öst–väst är osäkrare än i nord–syd; andra modeller ger andra lägen.',

@@ -1841,7 +1841,7 @@
   "geo.crumbs.root": "Earth’s history",
   "geo.crumbs.show": "Show {name}",
   "geo.span": "Time span: {from} → {to}",
-  "geo.mark.today": "The globe shows today’s coastline, not how the Earth looked then. The continents lay in other places. Maps for Earth’s past are in progress.",
+  "geo.mark.today": "The globe shows today’s coastline, not how the Earth looked then. The continents lay in other places.",
   "geo.about.find": "Find: something that has actually been found. It is shown as a solid marker with the text “fossils have been found here”, never “lived here”, and its age is given as a range.",
   "geo.about.recon": "Reconstruction: a model’s estimate, not something that has been seen. It is shown dashed or faded, with the model’s name and version.",
   "geo.about.disputed": "Disputed: the sources differ. The card says “The sources differ” and shows what each one says.",

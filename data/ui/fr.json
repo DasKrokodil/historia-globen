@@ -1841,7 +1841,7 @@
   "geo.crumbs.root": "Histoire de la Terre",
   "geo.crumbs.show": "Afficher {name}",
   "geo.span": "Intervalle de temps : {from} → {to}",
-  "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs. Les cartes de l’histoire de la Terre sont en préparation.",
+  "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs.",
   "geo.about.find": "Découverte : quelque chose qui a réellement été trouvé. Elle est montrée par un repère plein avec le texte « des fossiles ont été trouvés ici », jamais « ici vivait », et l’âge est donné sous forme de fourchette.",
   "geo.about.recon": "Reconstitution : l’estimation d’un modèle, pas quelque chose qu’on a vu. Elle est montrée en pointillés ou estompée, avec le nom et la version du modèle.",
   "geo.about.disputed": "Contesté : les sources divergent. La fiche indique « Les sources divergent » et montre ce que dit chacune.",
