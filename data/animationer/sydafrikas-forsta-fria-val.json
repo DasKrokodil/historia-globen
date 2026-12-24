@@ -1,0 +1,47 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Två platser med datum, utan klockslag: Ohlange-skolan i Inanda, där Nelson Mandela röstade den 27 april 1994 (dagen: Nelson Mandela Foundation; skolan och läget 29°41′54,63″S 30°57′26,21″Ö: Wikipedia, Ohlange High School), och Unionsbyggnaderna i Pretoria, där han installerades den 10 maj (dagen: Nelson Mandela Foundation; läget är händelsens egen plats). Valets dagar är 26–29 april: den 26 april röstade bland andra äldre och sjuka, den 27 och 28 var allmänna valdagar, och på några håll förlängdes röstningen till den 29 (FN:s rapport S/1994/717, som räknar 8 478 vallokaler). En bildtext hos Google Arts & Culture anger den 28 april för Mandelas röst; stiftelsen och Wikipedia anger den 27. Antalet röster är 19 726 610 enligt IPU och 19 726 579 enligt Wikipedia, därför omkring 19,7 miljoner. IPU:s 86,9 procent räknas på cirka 22,7 miljoner röstberättigade, en uppskattning, eftersom väljarna inte behövde stå i någon röstlängd (FN-rapporten, punkt 41). Alla sidor öppnade 2026-12-24. Inget annat ritas: animationen har med avsikt ingen rörelse.",
+  "source": "un-s-1994-717-valet-i-sydafrika",
+  "camera": [
+    [
+      0,
+      -28,
+      29,
+      2.3
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Inanda",
+        "en": "Inanda",
+        "de": "Inanda",
+        "es": "Inanda",
+        "fr": "Inanda"
+      },
+      "dy": 14
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Pretoria",
+        "en": "Pretoria",
+        "de": "Pretoria",
+        "es": "Pretoria",
+        "fr": "Pretoria"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day"
+  ],
+  "rows": [
+    [-29.6985, 30.9573, 1994, 4, 27],
+    [-25.7405, 28.212, 1994, 5, 10]
+  ]
+}

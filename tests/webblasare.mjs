@@ -4084,6 +4084,7 @@ async function run(browser, vp) {
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
+      { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
       { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
