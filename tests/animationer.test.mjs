@@ -489,6 +489,17 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte tiden, och texten säger det', () => {
+  const post = animationer.find(m => m.event === 'askan-fran-campi-flegrei-nar-don'), tr = las(post.track);
+  assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram, så filen får inte ge en dag
+  assert.ok(tr.rows.every((r, i) => r[2] === r[3] && (!i || r[2] >= tr.rows[i - 1][2])));
+  const [vulkan, ...fynd] = tr.rows;
+  for (const r of fynd) { const km = vinkel([vulkan[1], vulkan[0]], [r[1], r[0]]) * 6371; assert.ok(Math.abs(km - r[2]) < 40, `${r}: ${Math.round(km)} km`); } // källans avstånd stämmer med läget
+  assert.equal(tr.rows.at(-1)[2], tr.distance);
+  assert.deepEqual([tr.rows.at(-1)[1], tr.rows.at(-1)[0]], byId[post.event].location.coordinates);
+  assert.match(post.caption.sv, /efter avståndet/); assert.match(post.caption.sv, /39.300.*39.850/);
+});
+
 test('katastroferna: sista steget säger att det var en tragedi, och ett spann av dödsoffer har sin källa', () => {
   const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), slut = post.steps.at(-1).text;
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(slut[l].includes(ord), l);
@@ -532,6 +543,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'jordbavningen-i-lissabon-1755',
