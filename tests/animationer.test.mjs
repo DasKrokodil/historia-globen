@@ -325,6 +325,11 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'vesuvius-79']);
+});
+
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
   const post = animationer.find(m => m.event === 'pinatubos-utbrott-1991'), tr = las(post.track);
   assert.deepEqual(tr.columns, ['day', 'front', 'tail', 'south', 'north']);
