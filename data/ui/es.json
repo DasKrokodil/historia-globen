@@ -1962,6 +1962,12 @@
   "prova.figurer.follow": "Seguir el barco",
   "prova.figurer.play": "Reproducir el viaje",
   "prova.figurer.still": "Las figuras son ilustraciones, no están a escala",
+  "prova.musik.heading": "Música del compositor",
+  "prova.musik.performer": "Interpretación: {performer}",
+  "prova.musik.excerpt": "fragmento, {n} segundos",
+  "prova.musik.source": "Fuente y licencia",
+  "prova.musik.license": "Licencia de la grabación: {license}",
+  "prova.musik.edited": "recortada y convertida a MP3",
   "prova.overraska.button": "Sorpréndame",
   "prova.overraska.more": "Ver más",
   "prova.overraska.share": "Compartir",
@@ -2346,11 +2352,5 @@
   "animation.clock": "{time} hora universal",
   "animation.about": "hacia las {time}",
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
-  "animation.sayDone": "El instante ha terminado. {text}",
-  "prova.musik.heading": "Música del compositor",
-  "prova.musik.performer": "Interpretación: {performer}",
-  "prova.musik.excerpt": "fragmento, {n} segundos",
-  "prova.musik.source": "Fuente y licencia",
-  "prova.musik.license": "Licencia de la grabación: {license}",
-  "prova.musik.edited": "recortada y convertida a MP3"
+  "animation.sayDone": "El instante ha terminado. {text}"
 }

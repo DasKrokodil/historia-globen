@@ -1837,6 +1837,12 @@
   "prova.figurer.follow": "Följ skeppet",
   "prova.figurer.play": "Spela resan",
   "prova.figurer.still": "Figurerna är illustrationer, inte skalenliga",
+  "prova.musik.heading": "Musik av tonsättaren",
+  "prova.musik.performer": "Spelas av {performer}",
+  "prova.musik.excerpt": "utdrag, {n} sekunder",
+  "prova.musik.source": "Källa och licens",
+  "prova.musik.license": "Inspelningens licens: {license}",
+  "prova.musik.edited": "klippt och omkodad till mp3",
   "prova.overraska.button": "Överraska mig",
   "prova.overraska.more": "Visa mer",
   "prova.overraska.share": "Dela",
@@ -2221,11 +2227,5 @@
   "animation.clock": "{time} världstid",
   "animation.about": "ca {time}",
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
-  "animation.sayDone": "Ögonblicket är klart. {text}",
-  "prova.musik.heading": "Musik av tonsättaren",
-  "prova.musik.performer": "Spelas av {performer}",
-  "prova.musik.excerpt": "utdrag, {n} sekunder",
-  "prova.musik.source": "Källa och licens",
-  "prova.musik.license": "Inspelningens licens: {license}",
-  "prova.musik.edited": "klippt och omkodad till mp3"
+  "animation.sayDone": "Ögonblicket är klart. {text}"
 }

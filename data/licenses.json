@@ -2388,6 +2388,7 @@
         "wp-869-sanriku-earthquake",
         "wp-946-paektu-eruption",
         "wp-a-dictionary-of-the-english-language",
+        "wp-a-dolls-house",
         "wp-a-group-culture",
         "wp-aachen",
         "wp-aachen-cathedral",
@@ -2612,6 +2613,7 @@
         "wp-ansgar",
         "wp-antananarivo",
         "wp-antietam",
+        "wp-antigone-sophocles",
         "wp-antigonid-dynasty",
         "wp-antigua-and-barbuda",
         "wp-antikythera-mechanism",
@@ -4046,6 +4048,7 @@
         "wp-es-bloque-de-cascajal",
         "wp-es-camarones-chile",
         "wp-es-distrito-de-chilca",
+        "wp-es-gracias-a-la-vida",
         "wp-es-kanato-de-jiva",
         "wp-esa",
         "wp-esagil-kin-apli",
@@ -4365,6 +4368,7 @@
         "wp-foxtail-millet",
         "wp-fr-emirat-de-hail",
         "wp-fr-fespaco",
+        "wp-fr-hiroshima-mon-amour",
         "wp-fr-horde-nogai",
         "wp-fr-mosaique-cirque-gafsa",
         "wp-france",
@@ -4375,6 +4379,7 @@
         "wp-francis-xavier",
         "wp-francisco-dagohoy",
         "wp-francisco-de-avila",
+        "wp-frankenstein",
         "wp-frankfurt",
         "wp-frankfurt-auschwitz-trials",
         "wp-frankfurt-parliament",
@@ -4517,6 +4522,7 @@
         "wp-globe-of-gottorf",
         "wp-gniezno-cathedral",
         "wp-gns-science",
+        "wp-go-down-moses",
         "wp-go-game",
         "wp-goa",
         "wp-gobarau-minaret",
@@ -4725,6 +4731,7 @@
         "wp-hamdullahi",
         "wp-hameenlinna",
         "wp-hamida-djandoubi",
+        "wp-hamlet",
         "wp-hammadid-dynasty",
         "wp-hammer-and-sickle",
         "wp-hampi",
@@ -5278,6 +5285,7 @@
         "wp-january-events",
         "wp-japan",
         "wp-japanese-surrender",
+        "wp-japji-sahib",
         "wp-jasenovac-concentration-camp",
         "wp-jasna-gora-monastery",
         "wp-jaunpur-sultanate",
@@ -6562,6 +6570,7 @@
         "wp-noh",
         "wp-nojpeten",
         "wp-nok-culture",
+        "wp-noli-me-tangere",
         "wp-nong-het-district",
         "wp-nong-shu",
         "wp-nongqawuse",
@@ -6779,6 +6788,7 @@
         "wp-paleozoic",
         "wp-palermo",
         "wp-palestine",
+        "wp-pali-canon",
         "wp-palio-di-siena",
         "wp-pallava-dynasty",
         "wp-palmar-sur",
@@ -7039,6 +7049,7 @@
         "wp-punjab-pakistan",
         "wp-puquios",
         "wp-pura-taman-ayun",
+        "wp-purananuru",
         "wp-purea",
         "wp-purepecha-empire",
         "wp-puri-city",
@@ -8277,6 +8288,8 @@
         "wp-the-communist-manifesto",
         "wp-the-gambia",
         "wp-the-general-crisis",
+        "wp-the-great-dictator",
+        "wp-the-jazz-singer",
         "wp-the-night-watch",
         "wp-the-peony-pavilion",
         "wp-the-potato-eaters",
@@ -8926,6 +8939,7 @@
         "wp-yokohama-country-athletic-club",
         "wp-yom-kippur-war",
         "wp-york",
+        "wp-yosano-akiko",
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
         "wp-youth-pledge",
@@ -11912,6 +11926,8 @@
         "herodotos-historier-bok-9",
         "hsg-cypern",
         "hsg-malta",
+        "ia-bushman-folklore-1911",
+        "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
         "ks-lag-nationalparken-bjeshket-e-nemuna",
         "la-loubere-1693-siam",
@@ -11961,6 +11977,10 @@
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
         "park-1799-travels",
+        "pg-don-quijote",
+        "pg-frankenstein",
+        "pg-hamlet",
+        "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
         "rink-1875-tales-eskimo",
@@ -13428,6 +13448,12 @@
       ]
     },
     {
+      "license": "Public domain (sångens text); webbplatsens licens ej granskad, bara länkad",
+      "sourceIds": [
+        "gov-za-national-anthem"
+      ]
+    },
+    {
       "license": "Public domain (talet enligt sidan); sidan © Abraham Lincoln Online, bara länkad",
       "sourceIds": [
         "alo-gettysburg-address"
@@ -13478,7 +13504,10 @@
     {
       "license": "Public domain (verket)",
       "sourceIds": [
-        "ganjoor-saadi-golestan-1-10"
+        "aozora-yosano-shihen-zenshu",
+        "ganjoor-saadi-golestan-1-10",
+        "perseus-antigone",
+        "suttacentral-dhp-1-20"
       ]
     },
     {
@@ -13507,9 +13536,18 @@
         "ws-ja-oku-no-hosomichi",
         "ws-la-de-revolutionibus-1",
         "ws-la-magna-carta-bemont",
+        "ws-no-et-dukkehjem-3",
         "ws-te-tiriti-o-waitangi",
         "ws-zh-daodejing-wangbi",
+        "ws-zh-guxiang",
         "ws-zh-lunyu-weizheng"
+      ]
+    },
+    {
+      "license": "Public domain (verket); e-textens licens ej granskad, bara länkad",
+      "sourceIds": [
+        "gretil-rigveda-aufrecht",
+        "pm-purananuru"
       ]
     },
     {
@@ -13522,6 +13560,12 @@
       "license": "Public domain (verket); skanningen bara länkad",
       "sourceIds": [
         "ia-wollstonecraft-vindication-1792"
+      ]
+    },
+    {
+      "license": "Public domain (verket); webbplatsens licens ej granskad, bara länkad",
+      "sourceIds": [
+        "srigranth-ang-6"
       ]
     },
     {
@@ -14185,6 +14229,12 @@
       "license": "© Riksantikvarieämbetet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-bjorketorp"
+      ]
+    },
+    {
+      "license": "© Roy Export S.A.S. (bara kort citat enligt citaträtten och länk)",
+      "sourceIds": [
+        "chaplin-great-dictator-speech"
       ]
     },
     {
