@@ -4,7 +4,7 @@
 import { THREE, R } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kameraVid, kl, mjuk, radVid } from './bana.js';
+import { kameraKurva, kl, mjuk, radVid } from './bana.js';
 
 const MJUK = 5, SPETS = 14, TAT = 0.7, FRITT = [26, 8]; // kanternas tonade bredd, molnets avsmalnande spets (grader), slöjans täthet och hur långt från bildens mitt en skylt får stå (grader, åt motsatt håll mot texten och åt textens håll)
 
@@ -41,7 +41,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       const d = dagFor(ms), r = vid(d), u = skal.material.uniforms;
       u.b.value.set(r[FRONT], r[SVANS], r[SYD], r[NORR]); u.styrka.value = mjuk(0, 0.4, d);
       // En skylt syns bara medan platsen är mitt i bild, där inget kort täcker den: klotet snurrar ett varv, så de andra skulle samlas på hög i kanten
-      const mitt = kameraVid(tr.camera, d * 24)[2];
+      const mitt = kameraKurva(tr.camera, d * 24)[2];
       for (const q of skyltar) {
         const bort = ((q.at[0] - mitt + 180) % 360 + 360) % 360 - 180, utrymme = q.p.side === 'west' ? -bort : bort, natt = d >= q.dag;
         q.etikett.visa(natt && utrymme > -FRITT[0] && utrymme < FRITT[1]); q.etikett.tand(natt);
@@ -50,7 +50,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     },
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom], longituden räknad som i raderna. */
     kamera(ms) {
-      const [, lat, lon, zoom] = kameraVid(tr.camera, dagFor(ms) * 24);
+      const [, lat, lon, zoom] = kameraKurva(tr.camera, dagFor(ms) * 24);
       return { lat, lon: ((lon + 180) % 360 + 360) % 360 - 180, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
     egenKlocka: true,

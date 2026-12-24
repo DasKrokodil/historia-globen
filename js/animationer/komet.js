@@ -4,7 +4,7 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, radVid, kameraVid, bortFran } from './bana.js';
+import { kl, mjuk, radVid, kameraKurva, bortFran } from './bana.js';
 import { kurva, spar, kropp } from './kropp.js';
 
 const [MANAD, DAG, LAT, LON, SOLLAT, SOLLON] = [0, 1, 3, 4, 5, 6]; // kolumnerna i track
@@ -70,7 +70,7 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
       const f = kl((ms - START) / (STOPP - START)) * sista, n = Math.min(sista - 1, Math.floor(f)), k = mjuk(START, STOPP * 0.55, ms);
       const fasta = post.track.camera; // [rad, latitud, longitud, zoom]: när kometen far över stora delar av himlen
       if (fasta) {
-        const [, lat, lon, zoom] = kameraVid(fasta, f);
+        const [, lat, lon, zoom] = kameraKurva(fasta, f);
         return { lat: smal() ? lat + (radVid(rader, f, [LON])[LAT] - lat) * 0.6 : lat, lon, zoom: zoom * (smal() ? 0.74 : 1) }; // smal skärm: den fria ytan är låg, så kameran går närmare kometen
       }
       const kometLon = rader[n][LON] + (rader[n + 1][LON] - rader[n][LON]) * (f - n);

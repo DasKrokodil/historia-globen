@@ -4084,6 +4084,7 @@ async function run(browser, vp) {
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tebbutts-komet-1861', scen: 'komet' },
       { id: 'leoniderna-1833', scen: 'stjarnfall' },
+      { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

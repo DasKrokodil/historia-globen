@@ -4,7 +4,7 @@
 // illustration; hur tätt de kommer följer peak i track: första, tätaste och sista minuten. Inget blinkar: varje streck glider och tonar ut.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
-import { kameraVid, kl, klockslag, mjuk, radVid, skurtid } from './bana.js';
+import { kameraKurva, kl, klockslag, mjuk, radVid, skurtid } from './bana.js';
 
 const [MINUT, LAT, LON, SOLLAT, SOLLON] = [0, 1, 2, 3, 4]; // kolumnerna i track
 const ANTAL = 1000, KVAR = 60, FALL = 700, YTA = R * 1.008; // strecken under skuren, de som står kvar i slutbilden, ett strecks tid (ms) och höjden där de slocknar
@@ -81,7 +81,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     platser: tr.places.map(p => text(p.name)).join(', '),
     /** Kameran glider mellan lägena i track.camera: [minut, latitud, longitud, zoom]. */
     kamera(ms) {
-      const [, lat, lon, zoom] = kameraVid(tr.camera, minutVid(ms));
+      const [, lat, lon, zoom] = kameraKurva(tr.camera, minutVid(ms));
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true };
     },
     /** Slutbilden i Platt karta: strecken som punkter med en kort svans mot radianten. */
