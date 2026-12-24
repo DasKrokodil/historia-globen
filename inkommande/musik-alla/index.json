@@ -1,0 +1,182 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Ludwig van Beethoven - symphony no. 5 in c minor, op. 67 - i. allegro con brio.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "beethoven-symfoni-5.ogg",
+   "bytes": 8824613,
+   "sha256": "663cfa62707be850a51ec8cd7b51b95595a9ee010f3eefea16e1dd46d54a9d95",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor%2C_op._67_-_i._allegro_con_brio.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Anthem of Europe (US Navy instrumental long version).ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "beethoven-an-die-freude.ogg",
+   "bytes": 2179566,
+   "sha256": "9373f32496ad4e15a37f29e666d4a634d9f24b4fa3e9ecf6f51b557d7d487cd3",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anthem_of_Europe_%28US_Navy_instrumental_long_version%29.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ludwig van Beethoven - sonata no. 14 in c sharp minor 'moonlight', op. 27 no. 2 - i. adagio sostenuto.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "beethoven-manskenssonaten.ogg",
+   "bytes": 10863043,
+   "sha256": "035a31b8d67de4b0574110592a6f8ce2f6e51dfc7f884e16f918e47e327d7d66",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Toccata and Fugue in D Minor (ISRC USUAN1100350).mp3",
+   "id": null,
+   "status": "ok",
+   "fil": "bach-toccata.mp3",
+   "bytes": 20999527,
+   "sha256": "2d694d9439c779744172fff94bb15d5e4e747a6afafeb935e6b895e0ebdc16f9",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Toccata_and_Fugue_in_D_Minor_%28ISRC_USUAN1100350%29.mp3",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:\"La donna è mobile\" - Rigoletto (2016-17).webm",
+   "id": null,
+   "status": "ok",
+   "fil": "verdi-la-donna-e-mobile.jpg",
+   "bytes": 31995,
+   "sha256": "5ca0be92cee4c2a67ec7fc72d9803c94664c5868378a46f593808695d6434c8e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22La_donna_%C3%A8_mobile%22_-_Rigoletto_%282016-17%29.webm?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:\"An der schönen, blauen Donau\" performed by the U.S. Marine Band.mp3",
+   "id": null,
+   "status": "ok",
+   "fil": "strauss-donau.mp3",
+   "bytes": 13183232,
+   "sha256": "dbc16afed9d50389190fc8e922d13ccc56e461e8ac4463cadad80e0194105dcd",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22An_der_sch%C3%B6nen%2C_blauen_Donau%22_performed_by_the_U.S._Marine_Band.mp3",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Dance Of The Sugar Plum Fairy.oga",
+   "id": null,
+   "status": "ok",
+   "fil": "tjajkovskij-sockerplommonfen.ogg",
+   "bytes": 1894439,
+   "sha256": "33e8942f39405c2d34d02d8cc520bdc2f8992b5da8f539b16522cc0e7cca5c9d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dance_Of_The_Sugar_Plum_Fairy.oga",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Kevin MacLeod - Canon in D Major.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "pachelbel-kanon.ogg",
+   "bytes": 5592927,
+   "sha256": "e69936e8cdb1b3e115e4d6a0501b03b732dcf55619b427e9813336200969afb0",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kevin_MacLeod_-_Canon_in_D_Major.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Handel - messiah - 44 hallelujah.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "handel-halleluja.ogg",
+   "bytes": 3388072,
+   "sha256": "5e784d79e140a102bb4ac268ed37a56168545a51bc2901306312e007c4e7ad6d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Handel_-_messiah_-_44_hallelujah.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Clair de lune (Claude Debussy) Suite bergamasque.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "debussy-clair-de-lune.ogg",
+   "bytes": 15740765,
+   "sha256": "2f7a1e833f4e2408d9d1b893131863d790ba75cd5fbcf81292dc5ed6f25918fe",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:\"Goin' Home\", performed by the United States Air Force Band.oga",
+   "id": null,
+   "status": "ok",
+   "fil": "dvorak-largo.ogg",
+   "bytes": 9047463,
+   "sha256": "49ff23c35ed662bd1a22e3fb6f0933b139a097e07a1514953d7dcf888c12cecf",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Goin%27_Home%22%2C_performed_by_the_United_States_Air_Force_Band.oga",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Maple Leaf Rag by Kevin MacLeod.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "joplin-maple-leaf-rag.ogg",
+   "bytes": 4044518,
+   "sha256": "440681aadf661a33c40ef1c750a000fa5d4b5d8385b37f8e05ab4f2040ba2ee9",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Maple_Leaf_Rag_by_Kevin_MacLeod.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Thumari By Gauhar Jaan Recorded in 1905.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "gauhar-jaan-thumri.ogg",
+   "bytes": 1736525,
+   "sha256": "63607574d2b87b44855861093979e3b2e47cdc98abb59171ed57fc8452893f2f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thumari_By_Gauhar_Jaan_Recorded_in_1905.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:\"Nkosi Sikelel' iAfrika\" sung by Sol T. Plaatje in October 1923.mp3",
+   "id": null,
+   "status": "ok",
+   "fil": "nkosi-plaatje.mp3",
+   "bytes": 1030686,
+   "sha256": "194f2c2b7c3349f40b9984316b36dbeb1d4a9901cabde9aa0f22d8a5bab95a7d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Nkosi_Sikelel%27_iAfrika%22_sung_by_Sol_T._Plaatje_in_October_1923.mp3",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:La Cumparsita (Tango).ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "cumparsita-moazen.ogg",
+   "bytes": 2641107,
+   "sha256": "9899f78ee33ce5cbe3f80c7231e96c0129aa1f299d95c1122b646be6e997063f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Cumparsita_%28Tango%29.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Guqin-Yangguan Sandie.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "guqin-yangguan.ogg",
+   "bytes": 5390794,
+   "sha256": "a8ba709b4f2642a9acb6db355896657bf03cbd441832828d84a8477198188d4d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guqin-Yangguan_Sandie.ogg",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
