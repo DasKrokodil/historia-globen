@@ -680,21 +680,21 @@
         "wp-365-crete-earthquake"
       ],
       "caption": {
-        "sv": "Ingen mätte vågen. Tiderna är beräknade i nutida modeller, och jordbävningens läge är ungefärligt. Mellan Sicilien och Alexandria är fronten förenklad. Det är osäkert hur svårt själva Alexandria skadades.",
-        "en": "No one measured the wave. The times are calculated in present-day models, and the position of the earthquake is approximate. Between Sicily and Alexandria the front is simplified. How badly Alexandria itself was damaged is uncertain.",
-        "de": "Niemand hat die Welle gemessen. Die Zeiten stammen aus heutigen Modellrechnungen, und die Lage des Bebens ist ungefähr. Zwischen Sizilien und Alexandria ist die Front vereinfacht. Wie schwer Alexandria selbst beschädigt wurde, ist unsicher.",
-        "es": "Nadie midió la ola. Los tiempos están calculados con modelos actuales, y la posición del terremoto es aproximada. Entre Sicilia y Alejandría el frente está simplificado. No se sabe con certeza cuánto daño sufrió la propia Alejandría.",
-        "fr": "Personne n’a mesuré la vague. Les temps sont calculés par des modèles actuels, et la position du séisme est approximative. Entre la Sicile et Alexandrie, le front est simplifié. On ignore à quel point Alexandrie elle-même fut endommagée."
+        "sv": "Ingen mätte vågen. Tiderna är beräknade i nutida modeller, som skiljer sig åt: cirka 80 till 95 minuter till Alexandria. Jordbävningens läge är ungefärligt. Mellan Sicilien och Alexandria är fronten förenklad. Det är osäkert hur svårt själva Alexandria skadades.",
+        "en": "No one measured the wave. The times are calculated in present-day models, which differ: about 80 to 95 minutes to Alexandria. The position of the earthquake is approximate. Between Sicily and Alexandria the front is simplified. How badly Alexandria itself was damaged is uncertain.",
+        "de": "Niemand hat die Welle gemessen. Die Zeiten stammen aus heutigen Modellrechnungen, die voneinander abweichen: etwa 80 bis 95 Minuten bis Alexandria. Die Lage des Bebens ist nur ungefähr bekannt. Zwischen Sizilien und Alexandria ist die Front vereinfacht. Wie schwer Alexandria selbst beschädigt wurde, ist unsicher.",
+        "es": "Nadie midió la ola. Los tiempos están calculados con modelos actuales, que difieren entre sí: entre unos 80 y 95 minutos hasta Alejandría. La posición del terremoto es aproximada. Entre Sicilia y Alejandría el frente está simplificado. No se sabe con certeza cuánto daño sufrió la propia Alejandría.",
+        "fr": "Personne n’a mesuré la vague. Les temps sont calculés par des modèles actuels, qui diffèrent : environ 80 à 95 minutes jusqu’à Alexandrie. La position du séisme est approximative. Entre la Sicile et Alexandrie, le front est simplifié. On ignore à quel point Alexandrie elle-même fut endommagée."
       },
       "steps": [
         {
           "at": 0,
           "text": {
-            "sv": "Den 21 juli 365, strax före soluppgången, skakar en stor jordbävning östra Medelhavet.",
-            "en": "On 21 July 365, a little before sunrise, a great earthquake shakes the eastern Mediterranean.",
-            "de": "Am 21. Juli 365, kurz vor Sonnenaufgang, erschüttert ein schweres Erdbeben das östliche Mittelmeer.",
-            "es": "El 21 de julio de 365, poco antes del amanecer, un gran terremoto sacude el Mediterráneo oriental.",
-            "fr": "Le 21 juillet 365, peu avant le lever du soleil, un grand séisme secoue la Méditerranée orientale."
+            "sv": "Den 21 juli 365, i gryningen, skakar en stor jordbävning östra Medelhavet.",
+            "en": "At dawn on 21 July 365, a great earthquake shakes the eastern Mediterranean.",
+            "de": "Am 21. Juli 365, in der Morgendämmerung, erschüttert ein schweres Erdbeben das östliche Mittelmeer.",
+            "es": "Al alba del 21 de julio de 365, un gran terremoto sacude el Mediterráneo oriental.",
+            "fr": "Le 21 juillet 365, à l’aube, un grand séisme secoue la Méditerranée orientale."
           }
         },
         {
@@ -702,29 +702,29 @@
           "text": {
             "sv": "Havet drar sig tillbaka, skriver historikern Ammianus Marcellinus. Folk går ut och plockar fisk på bottnen.",
             "en": "The sea draws back, writes the historian Ammianus Marcellinus. People walk out and gather fish on the seabed.",
-            "de": "Das Meer zieht sich zurück, schreibt der Historiker Ammianus Marcellinus. Menschen sammeln Fische auf dem Meeresgrund.",
-            "es": "El mar se retira, escribe el historiador Amiano Marcelino. La gente sale a recoger peces en el fondo.",
-            "fr": "La mer se retire, écrit l’historien Ammien Marcellin. Des gens vont ramasser des poissons sur le fond."
+            "de": "Das Meer zieht sich zurück, schreibt der Historiker Ammianus Marcellinus. Menschen gehen hinaus und sammeln dort Fische.",
+            "es": "El mar se retira, escribe el historiador Amiano Marcelino. La gente sale a recoger peces en el fondo del mar.",
+            "fr": "La mer se retire, écrit l’historien Ammien Marcellin. Des gens vont ramasser des poissons sur le fond marin."
           }
         },
         {
-          "at": 11800,
+          "at": 12000,
           "text": {
-            "sv": "Sedan kommer vågorna. I Alexandria hamnar stora fartyg på hustaken.",
-            "en": "Then the waves come. In Alexandria large ships end up on the rooftops.",
-            "de": "Dann kommen die Wellen. In Alexandria landen große Schiffe auf den Hausdächern.",
-            "es": "Luego llegan las olas. En Alejandría, grandes barcos acaban sobre los tejados.",
-            "fr": "Puis viennent les vagues. À Alexandrie, de grands navires échouent sur les toits."
+            "sv": "Sedan kommer vågorna. I Alexandria hamnar stora fartyg på hustaken, skriver Ammianus.",
+            "en": "Then the waves come. In Alexandria large ships end up on rooftops, Ammianus writes.",
+            "de": "Dann kommen die Wellen. In Alexandria landen Schiffe auf den Hausdächern, schreibt Ammianus.",
+            "es": "Luego llegan las olas. En Alejandría, grandes barcos acaban en los tejados, escribe Amiano.",
+            "fr": "Puis viennent les vagues. À Alexandrie, des navires échouent sur les toits, écrit Ammien."
           }
         },
         {
-          "at": 15800,
+          "at": 16500,
           "text": {
             "sv": "Det var en tragedi. Många tusen människor drunknade, enligt Ammianus.",
             "en": "It was a tragedy. Many thousands of people drowned, according to Ammianus.",
-            "de": "Es war eine Tragödie. Viele Tausend Menschen ertranken, laut Ammianus.",
+            "de": "Es war eine Tragödie. Laut Ammianus ertranken viele Tausend Menschen.",
             "es": "Fue una tragedia. Muchos miles de personas se ahogaron, según Amiano.",
-            "fr": "Ce fut une tragédie. Des milliers de personnes se noyèrent, selon Ammien."
+            "fr": "Ce fut une tragédie. Plusieurs milliers de personnes se noyèrent, selon Ammien."
           }
         }
       ],
