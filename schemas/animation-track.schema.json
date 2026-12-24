@@ -24,6 +24,48 @@
     "distance": { "type": "number", "minimum": 1, "maximum": 20000, "description": "Bara scenen nedfall, i stället för hours: hur långt från rad 0 som visas, i km. Då är from och to i rows och första talet i camera avstånd i km, och klockan visar avståndet. För ämnen där ingen källa säger när de kom fram till platserna." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas (manskugga: första och sista raden)." },
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat." },
+    "era": { "enum": ["medieval", "gunpowder", "industrial", "modern"], "description": "Scenen strid: tidsåldern, som ger skottens utseende (pilar, salvor, tät eld). I strid är frame skissens kanter i egna enheter, med händelsens plats i nollpunkten." },
+    "sides": {
+      "description": "Scenen strid: de två sidorna, med namnet i teckenförklaringen och dess plats i skissen. Ingen sida är den egna eller fienden.",
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "object", "required": ["name", "at"], "additionalProperties": false, "properties": { "name": { "$ref": "#/$defs/text" }, "at": { "$ref": "#/$defs/point" } } }
+    },
+    "terrain": {
+      "description": "Scenen strid: schematisk terräng. slope är en sluttning med streck nedför (åt höger om linjen), area en vattenyta (konvex), place en ort. at: skyltens plats, annars första punkten. wide: visas bara på bred skärm.",
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object", "required": ["kind", "points"], "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["river", "line", "fence", "slope", "area", "place"] },
+          "points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } },
+          "name": { "$ref": "#/$defs/text" },
+          "at": { "$ref": "#/$defs/point" },
+          "side": { "enum": ["west", "east"] },
+          "wide": { "type": "boolean" },
+          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }
+        }
+      }
+    },
+    "units": {
+      "description": "Scenen strid: trupperna, i nummerordning (kolumnen unit). size: tecken i bredd och djup; de säger inget om antalet. facing: grader från norr.",
+      "type": "array", "minItems": 2, "maxItems": 24,
+      "items": {
+        "type": "object", "required": ["side", "kind", "at", "facing", "size"], "additionalProperties": false,
+        "properties": {
+          "side": { "enum": [0, 1] },
+          "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
+          "at": { "$ref": "#/$defs/point" },
+          "facing": { "type": "number", "minimum": 0, "maximum": 360 },
+          "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 14 } },
+          "gap": { "type": "number", "minimum": 1, "maximum": 12 }
+        }
+      }
+    },
+    "times": {
+      "description": "Scenen strid: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": { "type": "object", "required": ["at", "text"], "additionalProperties": false, "properties": { "at": { "type": "integer", "minimum": 0, "maximum": 20000 }, "text": { "$ref": "#/$defs/text" } } }
+    },
     "view": { "enum": ["world", "globe"], "description": "Scenen serie: en platt världskarta framför jordgloben, eller jordgloben själv (kräver camera, där första talet är millisekunder)." },
     "years": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }, "description": "Scenen serie: hur fort åren går, som [millisekund, år]. Rät linje mellan hållpunkterna. Åren är inga fakta om händelserna, de kommer ur events.json." },
     "labels": {
@@ -40,7 +82,7 @@
         }
       }
     },
-    "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } },
+    "rows": { "type": "array", "minItems": 1, "items": { "type": "array", "items": { "type": "number" } } },
     "frame": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "Scenerna askmoln och manskugga: området som visas: väst, syd, öst och nord i grader. Utan frame visar manskugga hela banan." },
     "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$", "description": "Scenerna rutt, vag och manfard: tidpunkten (UTC) för timme 0, för klockan i rutan. minutes i rows räknas härifrån. Saknas start i rutt visar rutan timmar efter starten, och i vag tiden efter skalvet." },
     "clock": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": "\\{time\\}" } }, "description": "Scenen vag: rutan visar hela timmar efter starten med den här texten i stället för världstid, för en händelse utan säkert klockslag." },
@@ -50,16 +92,18 @@
     "pace": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }, "description": "Scenen rutt: hur fort tiden går, som par av millisekund i animationen och timme från start. Används i stället för hour i stegen när texterna inte byts samtidigt som farten." },
     "doubt": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }, "description": "Scenen rutt med en figur: delar av vägen som forskare tvivlar på eller som bara är ungefärligt kända, som första och sista rad i rows. De ritas streckade." },
     "dates": { "enum": ["month", "year"], "description": "Scenen rutt: klockan visar bara månad och år (month) eller ett ungefärligt år (year), när källans datum är för glesa för dagar. Kräver start." },
+    "period": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" }, "description": "Bara scenen minne: första och sista året som sluttexten handlar om. Står i rubriken under den, så att antalet offer inte läses som om alla dog samma dag. Saknas den står året i den sista raden." },
     "places": {
-      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
+      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken (over: mitt över den, bara minne). dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 8,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
         "properties": {
           "row": { "type": "integer", "minimum": 0 },
+          "step": { "type": "integer", "minimum": 0, "description": "Bara scenen minne: steget då punkten tänds, om det inte är samma nummer som raden." },
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
-          "side": { "enum": ["west", "east"] },
+          "side": { "enum": ["west", "east", "over"], "description": "over (minne): mitt över pricken, för en lång skylt på smal skärm." },
           "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
           "time": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } },
@@ -68,5 +112,9 @@
         }
       }
     }
+  },
+  "$defs": {
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "text": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
   }
 }

@@ -4071,6 +4071,7 @@ async function run(browser, vp) {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
     const synliga = [
+      { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
@@ -4078,6 +4079,7 @@ async function run(browser, vp) {
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
+      { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
@@ -4133,6 +4135,9 @@ async function run(browser, vp) {
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        await tp.locator('#animation-stang').click();
+        await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
+        if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
         if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
