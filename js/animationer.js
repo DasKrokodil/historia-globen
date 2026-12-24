@@ -183,8 +183,9 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
-    const lag = smalt.matches && (innerHeight < 720 || !$('flat-view').hidden), resten = document.createElement(lag ? 'details' : 'span');
+    // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid.
+    // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
+    const lag = smalt.matches && (innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
