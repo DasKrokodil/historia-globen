@@ -29749,14 +29749,23 @@ async function run(browser, vp) {
       if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('vändpunkten ska stå i egen ruta, inte under Om uppgifterna');
       const w = await tpPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      // Randnoten (beslut 2026-12-24): raden om källans bedömning, asterisken, och knappen högt upp som leder dit med tangentbordet
+      if (!/Källans bedömning, inte en del av förloppet/.test(text)) throw new Error(`raden om källans bedömning saknas: ${text.slice(0, 160)}`);
+      const jump = tpPage.locator('#detail [data-turning-jump]');
+      if (await jump.getAttribute('aria-controls') !== await box.getAttribute('id')) throw new Error('knappen pekar inte på noten');
+      if ((await jump.boundingBox()).height < 43.5) throw new Error('hoppknappen är lägre än 44 px');
+      const before = await tpPage.locator('#detail').evaluate(el => el.scrollTop);
+      await jump.focus();
+      await tpPage.keyboard.press('Enter');
+      await tpPage.waitForFunction(b => document.activeElement?.id === 'detail-turning-title' && document.querySelector('#detail').scrollTop > b, before, { timeout: T.step });
       await tpPage.keyboard.press('Escape');
       await open('pompeji');
-      if (await tpPage.locator('#detail .detail-turning').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta');
+      if (await tpPage.locator('#detail .detail-turning, #detail [data-turning-jump]').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta eller knapp');
       if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
     } finally {
       await stangSida(tpPage);
     }
-    return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
+    return 'provfältet på Machu Picchu ger randnoten med rubrik, text, källa och hoppknapp; Pompeji får varken';
   });
 
   // Ljudklipp (#2407, #2628, beslut 2026-12-19): en händelse med fältet audio får en ruta med webbläsarens spelare (ingen

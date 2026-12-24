@@ -887,6 +887,7 @@
   "detail.fromYear": "From {when} · you are now at {now}",
   "detail.ledTo.title": "What followed",
   "detail.turningPoint.title": "Turning point according to the source",
+  "detail.turningPoint.basis": "The source's assessment, not part of the course of events.",
   "detail.myth.title": "Common misconception",
   "detail.myth.claim": "Many believe:",
   "detail.myth.truth": "What the sources say:",

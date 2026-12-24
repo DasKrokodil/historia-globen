@@ -887,6 +887,7 @@
   "detail.fromYear": "De {when} · vous êtes maintenant en {now}",
   "detail.ledTo.title": "Ce qui s’ensuivit",
   "detail.turningPoint.title": "Tournant selon la source",
+  "detail.turningPoint.basis": "Appréciation de la source, pas un élément du déroulement.",
   "detail.myth.title": "Idée fausse courante",
   "detail.myth.claim": "Beaucoup croient :",
   "detail.myth.truth": "Ce que disent les sources :",
