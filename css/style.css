@@ -6159,12 +6159,12 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .app.prova-svarar[data-epok="samtid"] { --prova-sky: var(--sky-samtid); }
 .app.prova-svarar.prova-lugn { transition: none; }
 .prova-svarar #year-big { display: inline-block; }
-.prova-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.prova-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
-.prova-namn[hidden] { display: none; }
+.prova-namn-lager, .rymd-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.prova-namn, .rymd-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
+.prova-namn[hidden], .rymd-namn-lager[hidden] { display: none; }
 .prova-namn b { flex: none; font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
-.prova-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) .prova-namn-lager, .app:has(#flat-view:not([hidden])) .prova-namn-lager { display: none; }
+.prova-namn span, .rymd-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) :is(.prova-namn-lager, .rymd-namn-lager), .app:has(#flat-view:not([hidden])) :is(.prova-namn-lager, .rymd-namn-lager) { display: none; }
 
 /* Provläget Medaljer med trådar (#4456): allt här finns bara när js/medaljer.js har startat (#app.prova-medaljer). */
 .prova-medaljer-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -6249,6 +6249,13 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-ord-tema { min-height: 44px; }
 .prova-ord-oppna { min-height: 32px; font: inherit; }
 @media (max-width: 760px) { .prova-ord-oppna { min-height: 44px; } }
+
+/* Rymdobjekt i rörelse (#4670): raden under årtalet med bildtexten och Stanna banorna */
+.rymd-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; max-width: 340px; margin: 4px 0 0; pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+.rymd-note[hidden], .app.duk .rymd-note { display: none; }
+.rymd-note .link-btn { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .rymd-note { max-width: min(210px, calc(100vw - 190px)); } .rymd-note .link-btn { min-height: 44px; } }
+@media print { .rymd-note, #rymd-skyltar { display: none; } }
 
 /* Provläget teman (#4611): en enda ruta när temat börjar; resten ligger hopfällt eller döljs så länge rutan är öppen. */
 .app:has(#detail.theme-start:not([hidden])) :is(#focus-bar, .religion-legend, #jump-back, .just-nu, #next-pause) { display: none !important; }
