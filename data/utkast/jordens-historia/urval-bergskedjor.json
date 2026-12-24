@@ -69,7 +69,8 @@
    },
    "kallor": [
     "usgs-himalaya",
-    "zhu-2015-india-asia"
+    "zhu-2015-india-asia",
+    "nps-collisional-ranges"
    ],
    "varden": [
     {
@@ -81,6 +82,11 @@
      "kalla": "zhu-2015-india-asia",
      "oppnad": "2026-12-24",
      "varde": "kollisionens början är osäker, förslagen går från 70 till 34 Ma; artikelns eget värde är cirka 55 Ma"
+    },
+    {
+     "kalla": "nps-collisional-ranges",
+     "oppnad": "2026-12-24",
+     "varde": "jordens högsta berg i dag; så höga därför att hela den indiska kontinentens tjocklek skjuts in under Asien. Ingen uppgift om höjden vid 5 Ma"
     }
    ],
    "skiljer": "Kollisionens början: 40–50 Ma (USGS), cirka 55 Ma (Zhu m.fl. 2015); förslag i forskningen 70–34 Ma. Figuren börjar vid kartsteget 50 Ma.",
@@ -105,10 +111,6 @@
    "kallor": [
     "valla-2021-alps",
     "schlunegger-2015-alps",
-    "ics-chart-2026-06",
-    "ics-chart-2026-06",
-    "ics-chart-2026-06",
-    "ics-chart-2026-06",
     "ics-chart-2026-06"
    ],
    "varden": [
@@ -121,26 +123,6 @@
      "kalla": "schlunegger-2015-alps",
      "oppnad": "2026-12-24",
      "varde": "terrängens höjd har enligt uppskattningar inte ökat sedan 20 Ma"
-    },
-    {
-     "kalla": "ics-chart-2026-06",
-     "oppnad": "2026-12-24",
-     "varde": "mellersta miocen: Langhian börjar 15,98 Ma och Tortonian (sen miocen) 11,63 Ma, alltså cirka 16–12 Ma"
-    },
-    {
-     "kalla": "ics-chart-2026-06",
-     "oppnad": "2026-12-24",
-     "varde": "mellersta miocen: Langhian börjar 15,98 Ma och Tortonian (sen miocen) 11,63 Ma, alltså cirka 16–12 Ma"
-    },
-    {
-     "kalla": "ics-chart-2026-06",
-     "oppnad": "2026-12-24",
-     "varde": "mellersta miocen: Langhian börjar 15,98 Ma och Tortonian (sen miocen) 11,63 Ma, alltså cirka 16–12 Ma"
-    },
-    {
-     "kalla": "ics-chart-2026-06",
-     "oppnad": "2026-12-24",
-     "varde": "mellersta miocen: Langhian börjar 15,98 Ma och Tortonian (sen miocen) 11,63 Ma, alltså cirka 16–12 Ma"
     },
     {
      "kalla": "ics-chart-2026-06",

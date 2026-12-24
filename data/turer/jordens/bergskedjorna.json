@@ -18,11 +18,11 @@
   "fr": "Visite : les montagnes"
  },
  "summary": {
-  "sv": "Sex steg från 325 miljoner år sedan till i dag: Appalacherna, Himalaya och Alperna reser sig när kontinenter kolliderar.",
-  "en": "Six steps from 325 million years ago to today: the Appalachians, the Himalayas and the Alps rise when continents collide.",
-  "de": "Sechs Schritte von vor 325 Millionen Jahren bis heute: Die Appalachen, der Himalaya und die Alpen erheben sich, wenn Kontinente zusammenstoßen.",
-  "es": "Seis pasos desde hace 325 millones de años hasta hoy: los Apalaches, el Himalaya y los Alpes se elevan cuando chocan los continentes.",
-  "fr": "Six étapes, d’il y a 325 millions d’années à aujourd’hui : les Appalaches, l’Himalaya et les Alpes s’élèvent quand des continents entrent en collision."
+  "sv": "Sju steg från 325 miljoner år sedan till i dag: Appalacherna, Himalaya och Alperna reser sig när kontinenter kolliderar.",
+  "en": "Seven steps from 325 million years ago to today: the Appalachians, the Himalayas and the Alps rise when continents collide.",
+  "de": "Sieben Schritte von vor 325 Millionen Jahren bis heute: Die Appalachen, der Himalaya und die Alpen erheben sich, wenn Kontinente zusammenstoßen.",
+  "es": "Siete pasos desde hace 325 millones de años hasta hoy: los Apalaches, el Himalaya y los Alpes se elevan cuando chocan los continentes.",
+  "fr": "Sept étapes, d’il y a 325 millions d’années à aujourd’hui : les Appalaches, l’Himalaya et les Alpes s’élèvent quand des continents entrent en collision."
  },
  "audience": {
   "sv": "Årskurs 7–9",
@@ -143,6 +143,7 @@
    "sources": [
     "usgs-himalaya",
     "zhu-2015-india-asia",
+    "nps-collisional-ranges",
     "paleocoastlines-v7-3"
    ]
   },
@@ -209,6 +210,38 @@
     "schlunegger-2015-alps",
     "valla-2021-alps",
     "ics-chart-2026-06",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "himalaya-hogt",
+   "ma": 5,
+   "camera": {
+    "lat": 19,
+    "lon": 82,
+    "zoom": 1.9
+   },
+   "status": "belagt",
+   "ranges": [
+    "himalaya"
+   ],
+   "title": {
+    "sv": "Himalaya fortsätter att växa",
+    "en": "The Himalayas keep growing",
+    "de": "Der Himalaya wächst weiter",
+    "es": "El Himalaya sigue creciendo",
+    "fr": "L’Himalaya continue de grandir"
+   },
+   "text": {
+    "sv": "Himalaya har rest sig snabbt sedan kollisionen, enligt USGS. Här ligger jordens högsta berg i dag. Förklaringen är att hela Indiens tjocka jordskorpa trycks in under Asien och lyfter landet. Hur höga bergen var just för 5 miljoner år sedan säger våra källor inte.",
+    "en": "The Himalayas have risen rapidly since the collision, according to the USGS. The highest mountains on Earth today are here. The explanation is that the full thickness of India’s crust is being pushed beneath Asia, lifting the land. Our sources do not say how high the mountains were 5 million years ago.",
+    "de": "Der Himalaya hat sich laut USGS seit der Kollision schnell gehoben. Hier liegen heute die höchsten Berge der Erde. Die Erklärung ist, dass die gesamte dicke Erdkruste Indiens unter Asien geschoben wird und das Land anhebt. Wie hoch die Berge vor genau 5 Millionen Jahren waren, sagen unsere Quellen nicht.",
+    "es": "Según el USGS, el Himalaya se ha elevado con rapidez desde la colisión. Aquí están hoy las montañas más altas de la Tierra. La explicación es que todo el grosor de la corteza de la India es empujado bajo Asia y levanta el terreno. Nuestras fuentes no dicen qué altura tenían las montañas hace 5 millones de años.",
+    "fr": "Selon l’USGS, l’Himalaya s’est élevé rapidement depuis la collision. C’est ici que se trouvent aujourd’hui les plus hautes montagnes de la Terre. L’explication est que toute l’épaisseur de la croûte de l’Inde est poussée sous l’Asie et soulève le terrain. Nos sources ne disent pas quelle était la hauteur des montagnes il y a 5 millions d’années."
+   },
+   "sources": [
+    "usgs-himalaya",
+    "nps-collisional-ranges",
     "paleocoastlines-v7-3"
    ]
   },

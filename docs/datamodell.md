@@ -916,6 +916,7 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
 
 Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24](beslut/2026-12-24-sprakbord-ord-json.md)). Läses bara i provläget `?prova=sprakbord`. Schema: `schemas/ord.schema.json`; `ord_problems` i `scripts/validate-site.py` kontrollerar resten.
 
+- `tree[]` ([beslut 2026-12-24](beslut/2026-12-24-sprakbord-rotterna-4697.md)): språkens släktträd, förenklat till familj och en gren: `{ id, name, branches[] }`, `branches[]`: `{ id, name, languages[] }`, `languages[]`: `{ lang, source }` där `source` är språkets sida i Glottolog. Varje språk står på en gren och varje språk i orden finns med. Ordningen betyder inget. Trädet säger vilka språk som är släkt, inte hur de växte fram. Ett nytt språk behöver också en plats i `js/sprakbord-rot.js`.
 - `words[]`: `id`, `review` (aldrig `draft`), `meaning` (betydelsen per språk), `forms[]` och `groups[]`.
 - `forms[]`: `lang` (BCP 47), `word` (språkets egen skrift), `translit` (omskrift, valfri), `group` och `audio` (valfritt: `{ file, source, speaker }`, bara public domain, CC0 eller CC BY).
 - `groups[]`: `id`, `note` (kort förklaring på fem språk), `sources` (minst en öppnad källa) och `loanFrom` (valfri: gruppen är ett lån ur en annan grupps ordfamilj). Samma grupp = samma ursprung enligt källan.

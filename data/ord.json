@@ -1,6 +1,17 @@
 {
  "schema": "historia-globen/ord@1",
  "notes": "Språklabbet (#4200), bara provläget ?prova=sprakbord. Källsidorna öppnades 2026-12-24.",
+ "tree": [
+  {"id": "indo-european", "name": {"sv": "indoeuropeiska", "en": "Indo-European", "de": "Indogermanisch", "es": "indoeuropeas", "fr": "indo-européennes"}, "branches": [
+   {"id": "germanic", "name": {"sv": "germanska", "en": "Germanic", "de": "Germanisch", "es": "germánicas", "fr": "germaniques"}, "languages": [{"lang": "en", "source": "glottolog-stan1293"}, {"lang": "sv", "source": "glottolog-swed1254"}]},
+   {"id": "romance", "name": {"sv": "romanska", "en": "Romance", "de": "Romanisch", "es": "romances", "fr": "romanes"}, "languages": [{"lang": "fr", "source": "glottolog-stan1290"}, {"lang": "es", "source": "glottolog-stan1288"}]},
+   {"id": "slavic", "name": {"sv": "slaviska", "en": "Slavic", "de": "Slawisch", "es": "eslavas", "fr": "slaves"}, "languages": [{"lang": "ru", "source": "glottolog-russ1263"}]},
+   {"id": "indo-aryan", "name": {"sv": "indoariska", "en": "Indo-Aryan", "de": "Indoarisch", "es": "indoarias", "fr": "indo-aryennes"}, "languages": [{"lang": "hi", "source": "glottolog-hind1269"}]}
+  ]},
+  {"id": "uralic", "name": {"sv": "uraliska", "en": "Uralic", "de": "Uralisch", "es": "urálicas", "fr": "ouraliennes"}, "branches": [
+   {"id": "finnic", "name": {"sv": "östersjöfinska", "en": "Finnic", "de": "Ostseefinnisch", "es": "baltofínicas", "fr": "fenniques"}, "languages": [{"lang": "fi", "source": "glottolog-finn1318"}]}
+  ]}
+ ],
  "words": [
   {
    "id": "bjorn", "review": "source-checked",
