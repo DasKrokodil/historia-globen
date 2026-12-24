@@ -441,8 +441,20 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "europaradet-romer-valakiet-moldavien",
+        "fn-obokata-mauretanien-2023",
+        "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
-        "johns-2014-anaweka-waka"
+        "jenne-china-slavery",
+        "johns-2014-anaweka-waka",
+        "mjp-dekretet-1848",
+        "mjp-sonthonax-1793",
+        "nationaal-archief-slavenregisters",
+        "planalto-lei-3353-1888",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet"
       ]
     },
     {
@@ -458,12 +470,16 @@
         "snl-empire-state-building",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
+        "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
         "snl-samojediske-sprak",
+        "snl-slaveri",
+        "snl-surinams-historie",
+        "snl-thailands-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -12489,6 +12505,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-13th-amendment",
         "nara-declaration-transcript",
         "nasa-apollo-jordbana",
         "nasa-apollo-tli",

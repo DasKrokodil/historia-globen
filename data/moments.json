@@ -1700,6 +1700,120 @@
       "track": "data/animationer/ghanas-sjalvstandighet.json"
     },
     {
+      "event": "lei-aurea-1888",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "mjp-sonthonax-1793",
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet",
+        "mjp-dekretet-1848",
+        "europaradet-romer-valakiet-moldavien",
+        "nationaal-archief-slavenregisters",
+        "snl-surinams-historie",
+        "nara-13th-amendment",
+        "galvan-patronato-kuba",
+        "planalto-lei-3353-1888",
+        "snl-thailands-historie",
+        "jenne-china-slavery",
+        "fn-obokata-mauretanien-2023",
+        "snl-mauritanias-historie",
+        "hansard-1942-abolition-of-slavery",
+        "snl-slaveri"
+      ],
+      "events": [
+        "slaveriet-avskaffas-1793",
+        "mexiko-bekraftar-slaveriets-avskaffande-1829",
+        "slaveriet-avskaffas-i-brittiska-imperiet-1834",
+        "tunisien-avskaffar-slaveriet-1846",
+        "slaveriet-avskaffas-1848",
+        "romernas-slaveri-avskaffas-1856",
+        "slaveriet-avskaffas-i-surinam-1863",
+        "slaveriet-avskaffas-i-usa",
+        "slaveriet-avskaffas-pa-kuba-1886",
+        "lei-aurea-1888",
+        "siam-slutlag-mot-slaveriet-1905",
+        "kina-avskaffar-slaveriet-1910",
+        "slaveriet-forbjuds-i-etiopien-1942",
+        "mauretanien-avskaffar-slaveriet-1981"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla stater. Året är när ett förbud mot slaveriet började gälla. I London och Paris fattades besluten, men de gällde kolonierna, och den brittiska lagen undantog bland annat Ostindiska kompaniets områden. Frankrike beslutade 1802 att återinföra slaveriet. Förbuden kom ofta stegvis, så källorna räknar olika: Store norske leksikon anger 1804 för Haiti och 1980 för Mauretanien. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every state. The year is when a ban on slavery took effect. The decisions were made in London and Paris but applied to the colonies, and the British act exempted the East India Company’s territories, among others. In 1802 France decided to restore slavery. Bans often came in stages, so sources count differently: Store norske leksikon gives 1804 for Haiti and 1980 for Mauritania. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Staaten. Das Jahr nennt, wann ein Verbot der Sklaverei in Kraft trat. In London und Paris fielen die Beschlüsse, sie galten aber den Kolonien, und das britische Gesetz nahm unter anderem die Gebiete der Ostindien-Kompanie aus. 1802 beschloss Frankreich, die Sklaverei wieder einzuführen. Verbote kamen oft in Schritten, daher zählen Quellen verschieden: Store norske leksikon nennt 1804 für Haiti und 1980 für Mauretanien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los Estados. El año es cuando entró en vigor una prohibición de la esclavitud. En Londres y París se tomaron las decisiones, pero se aplicaban a las colonias, y la ley británica excluía, entre otros, los territorios de la Compañía de las Indias Orientales. En 1802 Francia decidió restablecer la esclavitud. Las prohibiciones llegaron a menudo por etapas y las fuentes difieren: Store norske leksikon da 1804 para Haití y 1980 para Mauritania. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les États. L’année est celle où une interdiction de l’esclavage est entrée en vigueur. Les décisions ont été prises à Londres et à Paris, mais visaient les colonies, et la loi britannique excluait notamment les territoires de la Compagnie des Indes orientales. En 1802, la France décida de rétablir l’esclavage. Les interdictions sont souvent venues par étapes, et les sources divergent : Store norske leksikon donne 1804 pour Haïti et 1980 pour la Mauritanie. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1793: efter de förslavades uppror utropas frihet i Saint-Domingue (Haiti).",
+            "en": "1793: after a revolt by the enslaved, freedom is proclaimed in Saint-Domingue.",
+            "de": "1793: Nach dem Aufstand Versklavter wird in Saint-Domingue Freiheit verkündet.",
+            "es": "1793: tras la rebelión de los esclavizados, libertad en Saint-Domingue (Haití).",
+            "fr": "1793 : après la révolte des personnes asservies, liberté à Saint-Domingue."
+          }
+        },
+        {
+          "at": 3900,
+          "text": {
+            "sv": "1834: brittisk lag gäller, men många är ofria till 1838–1840. Bara ägarna får ersättning.",
+            "en": "1834: British law applies, but many stay unfree until 1838–1840. Only owners are paid.",
+            "de": "1834 gilt das britische Gesetz, viele bleiben bis 1838–1840 unfrei. Geld nur für Besitzer.",
+            "es": "1834: rige la ley británica; muchos no son libres hasta 1838-1840. Solo cobran los dueños.",
+            "fr": "1834 : la loi britannique vaut, la liberté attend 1838-1840. Seuls les maîtres sont payés."
+          }
+        },
+        {
+          "at": 8400,
+          "text": {
+            "sv": "1855–1856 blir de sista förslavade romerna fria. Surinam: förbud 1863, full frihet 1873.",
+            "en": "1855–1856: the last enslaved Roma are freed. Suriname: ban in 1863, full freedom in 1873.",
+            "de": "1855–1856: Die letzten versklavten Roma werden frei. Suriname: Verbot 1863, frei ab 1873.",
+            "es": "1855-1856: libres los últimos romaníes esclavizados. Surinam: ley 1863, libertad 1873.",
+            "fr": "1855-1856 : les derniers Roms asservis sont libres. Suriname : loi 1863, liberté 1873."
+          }
+        },
+        {
+          "at": 12900,
+          "text": {
+            "sv": "Kuba: lag 1880, men ofrihet kvar till 1886. Brasilien förbjuder slaveriet 1888.",
+            "en": "Cuba: a law in 1880, but unfreedom lasts until 1886. Brazil bans slavery in 1888.",
+            "de": "Kuba: Gesetz 1880, doch Unfreiheit bis 1886. Brasilien verbietet die Sklaverei 1888.",
+            "es": "Cuba: ley en 1880, pero sin libertad plena hasta 1886. Brasil prohíbe la esclavitud en 1888.",
+            "fr": "Cuba : loi en 1880, mais pleine liberté en 1886. Le Brésil interdit l’esclavage en 1888."
+          }
+        },
+        {
+          "at": 17400,
+          "text": {
+            "sv": "Kinas förbud 1910 möter motstånd. Etiopien förbjuder slaveriet 1942 och Mauretanien 1981.",
+            "en": "China’s ban of 1910 meets resistance. Ethiopia bans slavery in 1942 and Mauritania in 1981.",
+            "de": "Chinas Verbot von 1910 stößt auf Widerstand. Äthiopien folgt 1942, Mauretanien 1981.",
+            "es": "China prohíbe la esclavitud en 1910, con resistencia. Etiopía, en 1942, y Mauritania, en 1981.",
+            "fr": "L’interdiction chinoise de 1910 rencontre des résistances. Éthiopie : 1942, Mauritanie : 1981."
+          }
+        },
+        {
+          "at": 22300,
+          "text": {
+            "sv": "Förbud och verklig frihet föll inte alltid samman. I Mauretanien blev slaveri ett brott i lagen först 2007, och slaveri finns kvar i världen.",
+            "en": "A ban did not always mean real freedom. In Mauritania slavery became a crime in law only in 2007, and slavery still exists in the world.",
+            "de": "Verbot und wirkliche Freiheit fielen nicht immer zusammen. In Mauretanien ist Sklaverei erst seit 2007 strafbar, und es gibt sie weiterhin.",
+            "es": "Prohibición y libertad real no siempre coincidieron. En Mauritania la esclavitud no fue delito hasta 2007, y aún existe en el mundo.",
+            "fr": "Interdiction et liberté réelle n’ont pas toujours coïncidé. En Mauritanie, l’esclavage n’est puni que depuis 2007, et il existe encore dans le monde."
+          }
+        }
+      ],
+      "track": "data/animationer/lei-aurea-1888.json"
+    },
+    {
       "event": "kvinnlig-rostratt-nya-zeeland",
       "type": "animation",
       "scene": "serie",
