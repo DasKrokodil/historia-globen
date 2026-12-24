@@ -4789,6 +4789,7 @@
         "wp-guam-national-wildlife-refuge",
         "wp-guaman-poma",
         "wp-guanabara-bay",
+        "wp-guanahani",
         "wp-guangdong",
         "wp-guangsheng-temple",
         "wp-guano-era",
@@ -7617,6 +7618,7 @@
         "wp-san-marcos",
         "wp-san-marino",
         "wp-san-salvador",
+        "wp-san-salvador-island",
         "wp-sanaa-manuscript",
         "wp-sandawe-language",
         "wp-sandline-affair",
@@ -12432,7 +12434,9 @@
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
-        "noaa-sos-chile-1960"
+        "noaa-ncei-tsunami-2004",
+        "noaa-sos-chile-1960",
+        "noaa-sos-sumatra-2004"
       ]
     },
     {
