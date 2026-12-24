@@ -49,7 +49,7 @@
         "en": "The voyage is drawn at a steady speed along the shortest route between documented places. The ships are enlarged. Sources disagree on when the cable fell silent: 1 September or 20 October.",
         "de": "Die Fahrt ist gleichmäßig auf dem kürzesten Weg zwischen belegten Orten gezeichnet. Die Schiffe sind vergrößert. Die Quellen nennen für das Verstummen des Kabels den 1. September oder den 20. Oktober.",
         "es": "El viaje se dibuja a velocidad constante por la ruta más corta entre lugares documentados. Los barcos están ampliados. Las fuentes discrepan sobre cuándo enmudeció el cable: 1 de septiembre o 20 de octubre.",
-        "fr": "Le trajet est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. Les navires sont agrandis. Les sources divergent sur la fin des signaux : 1er septembre ou 20 octobre."
+        "fr": "Le trajet est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. Les navires sont agrandis. Les sources divergent sur la fin des signaux : 1er septembre ou 20 octobre."
       },
       "steps": [
         {"at": 0, "hour": 0, "text": {"sv": "Den 29 juli skarvar två fartyg ihop var sin halva av kabeln, mitt på Atlanten.", "en": "On 29 July, in mid-Atlantic, two ships splice together their two halves of the cable.", "de": "Am 29. Juli verbinden zwei Schiffe mitten auf dem Atlantik ihre beiden Kabelhälften.", "es": "El 29 de julio, en medio del Atlántico, dos barcos empalman sus dos mitades del cable.", "fr": "Le 29 juillet, au milieu de l’Atlantique, deux navires raccordent leurs deux moitiés du câble."}},
