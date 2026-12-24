@@ -360,6 +360,9 @@ export class FlatMap {
   /** Grader per skärmpixel ({ lon, lat }), för träffytor som räknas i skärmpixlar, till exempel stater utan känd gräns (#2930). */
   degPerPx() { return { lon: 360 / (IMG_W * this.sx), lat: 180 / (IMG_H * this.scale) }; }
 
+  /** Kartans mitt i ytan, som andelar av kartbilden (0–1), för det som ska ritas där inget täcker (#4739). */
+  get center() { return { x: this.cx / IMG_W, y: this.cy / IMG_H }; }
+
   /** Markörens storlek på skärmen i Platt vy (px), som när den ritas (#616: huvudstädernas namn viker för den). */
   markerPx(u) { return medalSize(u, u.baseScale * WORLD * this.scale).px; }
 
