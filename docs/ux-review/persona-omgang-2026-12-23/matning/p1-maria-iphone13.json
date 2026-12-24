@@ -1,0 +1,296 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 41,
+ "möjliga_döda_klick": 3,
+ "konsolfel": 0,
+ "tid_s": 224,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 52,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 3 riken och c\"",
+    "tacks_av": "button.menu-group-btn \"Karta\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "button.menu-group-btn \"Visa\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"11 händelser nära varandra: 9 riken och \"",
+    "tacks_av": "button#btn-tour.chip-btn \"Turer\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "button#btn-feedback.chip-btn \"Skicka förslag\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 vetenskapli\"",
+    "tacks_av": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div#more-menu.more-menu \"Karta Karta Glob Platt karta Gammal kart\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"9 händelser nära varandra: 2 vetenskapli\"",
+    "tacks_av": "button.menu-group-btn \"Karta\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "button.menu-group-btn \"Visa\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div.top-actions.more-open \"Avsluta presentationsläge SV SvenskaEngl\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 kulturhände\"",
+    "tacks_av": "button.menu-group-btn \"Visa\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 4 riken och c\"",
+    "tacks_av": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "tacks_av": "button#btn-share.chip-btn \"Dela\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "button#btn-tour.chip-btn \"Turer\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 5 riken och c\"",
+    "tacks_av": "button.menu-group-btn \"Karta\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 naturhändel\"",
+    "tacks_av": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "button.menu-group-btn \"Karta\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "button.menu-group-btn \"Hjälp\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "tacks_av": "button.menu-group-btn \"Visa\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "tacks_av": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "tacks_av": "button.menu-group-btn \"Om\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button#tour-read.link-btn \"Läs om händelsen\"",
+    "tacks_av": "div#mg-share-body.menu-group-body \"Dela Skicka förslag Bjud på en kaffe (öp\"",
+    "rutor": "105×44"
+   },
+   {
+    "knapp": "button#tour-sources.link-btn \"Källor\"",
+    "tacks_av": "div#mg-share-body.menu-group-body \"Dela Skicka förslag Bjud på en kaffe (öp\"",
+    "rutor": "34×44"
+   },
+   {
+    "knapp": "button#tour-back.chip-btn \"← Föregående\"",
+    "tacks_av": "a#btn-support.chip-btn \"Bjud på en kaffe (öppnas i en ny flik)\"",
+    "rutor": "114×44"
+   },
+   {
+    "knapp": "button#tour-next.tour-next \"Nästa →\"",
+    "tacks_av": "a#btn-support.chip-btn \"Bjud på en kaffe (öppnas i en ny flik)\"",
+    "rutor": "84×44"
+   },
+   {
+    "knapp": "button#tour-end.tour-end \"Lämna turen\"",
+    "tacks_av": "div#mg-share-body.menu-group-body \"Dela Skicka förslag Bjud på en kaffe (öp\"",
+    "rutor": "86×44"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 3 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"11 händelser nära varandra: 9 riken och \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 händelse i \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"9 händelser nära varandra: 2 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 4 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 5 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 naturhändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Osmanska riket: rikets flagga. Öppnar fa\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button#tour-sources.link-btn \"Källor\"",
+    "storlek": "34×44"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Spela upp tiden\"",
+    "storlek": "45×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "storlek": "50×34"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "div#more-menu.more-menu \"Karta Karta Glob Platt karta Gammal kart\"",
+    "b": "section#tour-card.tour-card \"Steg 4 av 14 Lyssna × Första världskrige\"",
+    "yta": 120819
+   },
+   {
+    "a": "div#more-menu.more-menu \"Karta Karta Glob Platt karta Gammal kart\"",
+    "b": "div#tour-bar.tour-bar \"Fortsätt läsa ↓ Fortsätt med ett uppdrag\"",
+    "yta": 35096
+   },
+   {
+    "a": "div#more-menu.more-menu \"Karta Karta Glob Platt karta Gammal kart\"",
+    "b": "footer.timebar \"Turen: Första världskriget på fyra konti\"",
+    "yta": 4296
+   }
+  ],
+  "fri_glob_procent": 9
+ }
+}

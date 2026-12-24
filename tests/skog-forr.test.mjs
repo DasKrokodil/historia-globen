@@ -1,4 +1,4 @@
-// Skog förr (#3798, del av #3667): raden skog-forr i data/bildlager.json, 25 tidsfönster ur LandClimII (Fyfe, Githumbi m.fl. 2021). Provet gäller fönstrens
+// Skog förr (#3798, del av #3667): raden skog-forr i data/bildlager.json, 25 tidsfönster ur LandClimII (Europa) och LegacyVegetation (Nordamerika, #3799). Provet gäller fönstrens
 // gränser mot data/utkast/skog-forr/fonster.json, att ingen skiva gäller före 9751 f.Kr. eller efter 1949, texterna och krediten på fem språk, att märket
 // "uppskattning ur pollen, inte en karta från tiden" står i varje rubrik, och färgerna (samma i bilden, i CSS och i teckenförklaringen).
 // Körs med node --test 'tests/*.test.mjs'.
@@ -33,8 +33,8 @@ test('raden finns som lager i gruppen perspektiv med namn och anmärkning på fe
     assert.equal(x.file, `images/lager/${w.bild}`);
     assert.deepEqual([x.from, x.to], [w.from, w.to], `${x.id}: åren ur fonster.json`);
     assert.deepEqual(x.bounds, fonster.ruta, `${x.id}: kartans ruta`);
-    assert.equal(x.width, 85 * fonster.faktor);
-    assert.equal(x.height, 45 * fonster.faktor);
+    assert.equal(x.width, 225 * fonster.faktor);
+    assert.equal(x.height, 70 * fonster.faktor);
   }
   // Fönstren ansluter, nyaste först i filen; 1850–1949 är det yngsta och 9751–9252 f.Kr. det äldsta
   for (let i = 0; i < 24; i++) assert.equal(row.slices[i + 1].to + 1, row.slices[i].from, `fönster ${i + 1} och ${i + 2} ansluter`);
@@ -62,14 +62,15 @@ test('varje skiva har rubrik med märket, osäkerhetstext, kredit och källa på
     for (const f of ['title', 'caveat', 'credit']) for (const l of LANG) assert.ok(x[f]?.[l]?.length > 10, `${x.id}.${f}.${l}`);
     assert.match(x.title.sv, /uppskattning ur pollen, inte en karta från tiden/, `${x.id}: märket i rubriken`);
     assert.match(x.title.en, /estimate from pollen, not a map from the time/);
-    assert.deepEqual(x.sources, ['landclim2-reveals-europa']);
+    assert.deepEqual(x.sources, ['landclim2-reveals-europa', 'legacyvegetation-nordamerika']);
     assert.equal(x.review, 'source-checked');
     assert.match(x.license, /CC BY 4\.0/);
     assert.match(x.credit.sv, /CC BY 4\.0/, 'kreditraden anger licensen');
     assert.match(x.credit.sv, /Earth System Science Data 14:1581–1619/);
+    assert.match(x.credit.sv, /PANGAEA\.963612, CC BY 4\.0/, 'krediten för Nordamerika (#3799)');
     assert.match(x.caveat.sv, /hela tidsfönstret/);
     assert.match(x.caveat.sv, /Randiga rutor är osäkrare/);
-    assert.match(x.caveat.sv, /bara Europa/);
+    assert.match(x.caveat.sv, /bara Europa och Nordamerika/);
     assert.ok(x.opacity > 0 && x.opacity <= 1);
   }
   assert.match(row.slices[0].title.sv, /1850–1949/);
@@ -84,10 +85,10 @@ test('teckenförklaringen: fyra klasser och randiga rutor med ord, och krediten 
   for (const k of row.keys) for (const l of LANG) assert.ok(k.text[l]?.length > 6, `${k.swatch}.${l}`);
   assert.deepEqual(row.keys.map(k => k.text.sv).slice(0, 4), ['Under 20 % träd', '20–40 % träd', '40–60 % träd', 'Minst 60 % träd']);
   const built = imageRows(doc).filter(r => r.id === 'skog-forr').map(r => ({ row: r, layer: { active: sliceAt(r.slices, 1500) } }));
-  const [note] = imageNotes(built, { 'landclim2-reveals-europa': { title: 'LandClimII', url: 'https://doi.org/10.1594/PANGAEA.937075' } });
+  const [note] = imageNotes(built, { 'landclim2-reveals-europa': { title: 'LandClimII', url: 'https://doi.org/10.1594/PANGAEA.937075' }, 'legacyvegetation-nordamerika': { title: 'LegacyVegetation', url: 'https://doi.org/10.1594/PANGAEA.963612' } });
   assert.match(note.title, /^Skog förr, 1250–1599: uppskattning ur pollen/);
   assert.equal(note.keys.length, 5);
-  assert.equal(note.sources.length, 1);
+  assert.equal(note.sources.length, 2);
   assert.deepEqual(imageNotes([{ row, layer: { active: sliceAt(row.slices, 1960) } }]), [], 'efter 1949 finns ingen anteckning');
 });
 
@@ -119,6 +120,6 @@ test('färgerna: samma i bilden, i CSS och i teckenförklaringen; lätta att ski
   assert.match(css, /\.religion-legend \.rl-skog-osaker \{ background: repeating-linear-gradient\(-45deg, var\(--skog-3\)/, 'randig ruta i teckenförklaringen');
 });
 
-test('bilderna är små: högst 10 KB per fönster', () => {
-  for (const x of row.slices) assert.ok(read(x.file).length <= 10 * 1024, `${x.file}: ${read(x.file).length} byte`);
+test('bilderna är små: högst 16 KB per fönster (två världsdelar sedan #3799)', () => {
+  for (const x of row.slices) assert.ok(read(x.file).length <= 16 * 1024, `${x.file}: ${read(x.file).length} byte`);
 });

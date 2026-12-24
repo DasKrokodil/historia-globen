@@ -6,6 +6,7 @@ import { baseRows, baseSliceAt, baseNote } from '../js/base-map.js';
 import { entry } from '../js/layers/basemap.js';
 import { baseMapNoteText } from '../js/ui/poster.js';
 import { LayerRegistry } from '../js/layers/registry.js';
+import { readFileSync, existsSync } from 'node:fs';
 
 const slice = (id, from, to, extra = {}) => ({ id, format: 'vektor', file: `data/${id}.json`, from, ...(to == null ? {} : { to }), sources: ['k'], review: 'source-checked', license: 'CC BY 4.0', ...extra });
 const row = (id, slices, extra = {}) => ({ id, kind: 'grund', name: { sv: id }, label: { sv: `Rekonstruktion: ${id}` }, domains: ['human'], slices, ...extra });
@@ -114,4 +115,23 @@ test('posten: domänen styr — en rad för geologic byter inte kartan i männis
   assert.deepEqual(globe.calls, []);
   made.update({ year: 150, domain: 'geologic' }); await settle();
   assert.deepEqual(globe.calls, [['g', false]]);
+});
+
+test('den riktiga raden forntida-kust (#51): osynlig, bara i jordens läge, en skiva per kartsteg i källans egna steg', () => {
+  const bildlager = JSON.parse(readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8'));
+  const steg = JSON.parse(readFileSync(new URL('../data/forntida-kartsteg.json', import.meta.url), 'utf8')).steps;
+  const rows = baseRows(bildlager);
+  const r = rows.find(x => x.id === 'forntida-kust');
+  assert.ok(r, 'raden finns och räknas som en hel grundkarta');
+  assert.deepEqual(r.domains, ['geologic']);
+  assert.deepEqual(r.slices.map(x => x.from), steg, 'samma steg som data/forntida-kartsteg.json');
+  for (const x of r.slices) {
+    assert.equal(x.from, x.to);
+    assert.ok(existsSync(new URL(`../${x.file}`, import.meta.url)), x.file);
+    assert.deepEqual(x.sources, ['paleocoastlines-v7-3']);
+  }
+  // Aldrig i människans historia, hur året än är; i jordens läge bara vid ett kartsteg
+  for (const year of [-100000, -3000, 0, 1500, 2025]) assert.equal(baseSliceAt(rows, year, 'human'), null);
+  assert.equal(baseSliceAt(rows, 65, 'geologic')?.slice.id, 'forntida-kust-65ma');
+  assert.equal(baseSliceAt(rows, 100, 'geologic'), null, 'källan har inget steg för 100 Ma');
 });

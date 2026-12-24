@@ -7,7 +7,8 @@
 // Fortsätt och spelknappen går till nästa steg. Ligger nästa steg nära i tiden spelas tiden fram dit och pausar;
 // annars hoppar tidslinjen. Avsluta återställer besökarens lager, fokus och kamera och lämnar året där turen var.
 import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../model.js';
-import { tourProblems, LOW_WINDOW } from '../tour-format.js';
+import { tourProblems, playedTour, LOW_WINDOW } from '../tour-format.js';
+import { isProva } from '../prova.js';
 import { teacherLink, gradeText } from './print-sheet.js';
 import { ui } from '../i18n.js';
 
@@ -35,7 +36,7 @@ async function readTours(ids) {
     failed = true;
     return null;
   })));
-  return { tours: tours.filter(Boolean), failed };
+  return { tours: tours.filter(Boolean).map(tour => playedTour(tour, isProva)), failed };
 }
 
 /**
