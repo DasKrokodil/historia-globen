@@ -54,6 +54,8 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
+js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
+js/uppskjutning.js        uppskjutningar i provläget Rymden: raket med ljusspår när ett ögonblick av typen launch spelas (#454)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
@@ -65,10 +67,11 @@ js/timeline.js        tidsreglage, segmenterad skala, uppspelning
 js/time-scale.js      människans två skalposter, Före 3000 f.Kr. och 3000 f.Kr.–i dag: segment, skalstreck, skarvar, minsta fönster, upplösning, steg, fart och gränser, och `scaleForYear` som väljer post ur året (#1511, #1958)
 js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
 js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, ur data/geologi.json och data/forntida-kartsteg.json; läses inte av appen än
-js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting
+js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting; provläget ?prova=jorden (#397, bara i dev-bygget) visar dessutom de forntida kartorna, med start vid 250 miljoner år (#51)
 js/jordens-spelare.js jordens spelare (#3778): sätta, stega och spela upp `ma` i jordens läge; utan DOM och egen klocka; läses inte av appen än
 js/ui/jordens-reglage.js jordens tidsreglage (#3778, #1517): segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
 js/ui/jordens-oversikt.js översiktsraden i jordens läge (#1519): hela jordens historia på en rad i ärlig skala
+js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
@@ -196,9 +199,10 @@ data/teman.json        teman: namngivna urval av händelser som följs i Fokus (
 data/perioder.json    epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än
-data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; osynliga tills jordens läge byggs (#51)
+data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns bara i provläget ?prova=jorden (#51)
+data/turer/jordens/pangea.json  turen om Pangea i jordens läge: steg med ma, källor, frågor och lärarfält (#1520)
 data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
-data/jordens/slakten.json  36 släkten ur PBDB: spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
+data/jordens/slakten.json  54 släkten ur PBDB (36 från trias till krita och kambrium, 18 tidiga djur från ediacara till perm): spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json (id, etiketter och en kort post per tur i meta, skriven av tools/tur_index.mjs; det enda som hämtas vid start) och en fil per tur, som hämtas när Turer-menyn öppnas eller en tur startar via länk (#47, #4247)
