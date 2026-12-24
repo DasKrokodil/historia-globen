@@ -3577,21 +3577,21 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språkens historia (?prova=sprakhistoria): fyra lägen på ett mörkt klot, kort med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
-      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=sprakhistoria`);
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('läget hämtas innan någon har tryckt');
+      await tp.locator('#sprak-oppna').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click());
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
       for (const lage of ['roster', 'slakt', 'moten', 'ensamma']) {
         await d.locator(`input[value="${lage}"]`).check({ force: true });
         const rader = d.locator('.prova-sprak-lista button');
         if (await rader.count() < 3) throw new Error(`${lage}: färre än tre poster`);
-        for (let i = 0; i < await rader.count(); i++) {
+        for (let i = 0; i < await rader.count(); i += 4) { // var fjärde: att alla poster har källa kontrollerar scripts/validate-site.py
           await rader.nth(i).click();
           const m = await d.evaluate(x => ({ kalla: !!x.querySelector('.prova-sprak-kort .prova-sprak-kalla a'), vald: x.querySelectorAll('.prova-sprak-lista [aria-pressed="true"]').length,
             nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
@@ -3599,6 +3599,10 @@ async function run(browser, vp) {
         }
         if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
       }
+      // Var är svenskan? leder till släktingen
+      await d.locator('.prova-sprak-svenskan summary').click();
+      await d.locator('.prova-sprak-svenskan button').click();
+      if (!await d.locator('input[value="slakt"]').isChecked() || !/Svenska/.test(await d.locator('.prova-sprak-kort h3').first().textContent())) throw new Error('svenskan leder inte till sin släkting');
       // Tiden ändrar vad som lyser: vid tidens början går inget att läsa, senare gör det det
       await d.locator('input[value="roster"]').check({ force: true });
       const tid = d.locator('#prova-sprak-tid');
@@ -3609,7 +3613,8 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakhistoria.png`) });
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
-      await tp.locator('#prova-sprak-oppna').click(); // en ny WebGL-yta varje gång
+      if (!await tp.evaluate(() => ['btn-layers', 'more-toggle'].includes(document.activeElement.id))) throw new Error('fokus hamnar fel när läget stängs');
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click()); // en ny WebGL-yta varje gång
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
@@ -21358,6 +21363,38 @@ async function run(browser, vp) {
       if (!slut.dolda || slut.fokus !== 'dinosaurernas-tid' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${steps.length} steg, tiden följer och reglaget kommer tillbaka`;
+    } finally { await cp.close(); }
+  });
+
+  // Fjäderdinosaurierna och Rekordjättarna (#4732): samma kort som Dinosaurernas tid; varje steg har sin figur, sina bilder och ryms på skärmen
+  await check('jordens läge: turerna Fjäderdinosaurierna och Rekordjättarna visar figur, bilder och text i varje steg (#4732)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      let antal = 0;
+      for (const id of ['fjaderdinosaurierna', 'rekordjattarna']) {
+        const steps = await cp.evaluate(async t => (await (await fetch(`data/turer/jordens/${t}.json`)).json()).steps.map(s => ({ title: s.title.sv, text: s.text.sv, figures: s.figures.map(f => f.form).join(' '), images: s.images.length, fact: !!s.fact })), id);
+        const card = cp.locator(`.geo-tour[data-tour="${id}"]`), start = cp.locator(`.geo-tour-start[data-tour="${id}"]`), mer = cp.locator('.geo-more-btn');
+        await start.waitFor({ state: 'attached', timeout: T.load });
+        if (await mer.isVisible() && !(await start.isVisible())) await mer.click();
+        await start.click({ timeout: T.step });
+        for (const [i, s] of steps.entries()) {
+          await cp.waitForFunction(([t, title, f, n]) => { const k = document.querySelector(`.geo-tour[data-tour="${t}"]`), b = [...k.querySelectorAll('.geo-tour-pic img')];
+            return k.querySelector('.geo-tour-title')?.textContent === title && document.querySelector('canvas[data-dinosaurier]')?.dataset.dinosaurier === f && b.length === n && b.every(x => x.complete && x.naturalWidth > 0); }, [id, s.title, s.figures, s.images], { timeout: T.step });
+          const v = await card.evaluate(k => ({ text: k.querySelector('.geo-tour-text').textContent, fact: k.querySelectorAll('.geo-tour-fact').length, inom: k.querySelector('.geo-tour-nav').getBoundingClientRect().bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth }));
+          if (v.text !== s.text || v.fact !== (s.fact ? 1 : 0) || !v.inom || v.over > 0) throw new Error(`${id}, steg ${i + 1}: ${JSON.stringify(v)}`);
+          await card.locator('.geo-play').click({ timeout: T.step }); // Nästa, och Klar i sista steget
+          antal++;
+        }
+        if (await card.isVisible()) throw new Error(`${id}: kortet står kvar efter Klar`);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${antal} steg i två turer`;
     } finally { await cp.close(); }
   });
 
