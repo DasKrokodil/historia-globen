@@ -163,7 +163,7 @@ test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg v
 });
 
 // ---------- Vågen (js/animationer/vag.js) ----------
-const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(m.track), fran: byId[m.event].location.coordinates }));
+const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = las(m.track); return { m, tr, fran: tr.origin ? [tr.origin[1], tr.origin[0]] : byId[m.event].location.coordinates }; });
 
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
@@ -218,6 +218,19 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(rad('Seychellerna'), [-4.676, 55.529, 7 * 60 + 17]);
   assert.deepEqual(rad('Richards Bay'), [-28.8, 32.083, 11 * 60 + 7]);
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
+  frontenFoljer(v);
+  assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('Tōhoku 2011: vågen börjar vid epicentrum, stegen följer källans restider, och fronten når mätarna i tid', () => {
+  const v = vagor.find(x => x.m.event === 'jordbavningen-och-tsunamin-i-tohoku-2011'), { m, tr, fran } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row];
+  assert.equal(tr.start, '2011-03-11T05:46Z');
+  assert.deepEqual(fran, [142.373, 38.297]);
+  assert.deepEqual(rad('Hilo, Hawaii'), [19.73, -155.055, 7 * 60 + 56]);
+  assert.deepEqual(rad('Crescent City'), [41.746, -124.184, 9 * 60 + 47]);
+  assert.deepEqual(rad('Coquimbo, Chile'), [-29.95, -71.335, 22 * 60 + 4]);
+  assert.deepEqual([m.steps[1].at, m.steps[3].at], ['Hilo, Hawaii', 'Coquimbo, Chile'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
 });
@@ -304,6 +317,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
   assert.equal(ruttVid(agamemnon, 10).ostut, true);
@@ -371,6 +399,20 @@ test('Vasco da Gama 1498: journalens dagar, lotsens väg över Arabiska havet oc
   assert.deepEqual(gama.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour)), ['1497-07-08', '1497-08-03', '1497-11-22', '1498-03-02', '1498-04-24', '1498-05-20']);
   assert.ok(camera.every((k, i) => !i || k[0] > camera[i - 1][0]));
   assert.deepEqual(kameraVid([[0, 0, 170, 1], [10, 10, -170, 2]], 5), { lat: 5, lon: 180, zoom: 1.5 });
+});
+
+test('Magellan–Elcano 1519–1522: resan jorden runt västerut har samma lägen och datum som data/routes/magellan.json', () => {
+  const m = doc.moments.find(x => x.event === 'magellans-jordenruntsegling' && x.scene === 'rutt'), { rows, start, camera } = JSON.parse(fs.readFileSync(new URL(`../${m.track}`, import.meta.url)));
+  const { legs } = JSON.parse(fs.readFileSync(new URL('../data/routes/magellan.json', import.meta.url))).routes[0], timme = dag => (Date.parse(`${dag}T12:00Z`) - Date.parse(start)) / 3600e3;
+  for (const l of legs) { // varje sträcka börjar och slutar vid resans plats den dag resan säger (Brunei och Teneriffa är flyttade ut i havet)
+    const dagar = l.edtf.split('/');
+    [l.path[0], l.path.at(-1)].forEach((at, i) => { const p = ruttVid(rows, timme(dagar[i])); assert.ok(vinkel([p.lon, p.lat], at) * 6371 < 100, `${dagar[i]}: ${p.lat}, ${p.lon}`); });
+  }
+  const varv = rows.slice(1).reduce((sum, r, i) => sum + (r[3] - rows[i][3] + 540) % 360 - 180, 0);
+  assert.ok(Math.abs(varv + 360) < 1, `ett varv västerut: ${varv}`);
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]) && camera.every((k, i) => !i || k[0] > camera[i - 1][0]));
+  const datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(m.steps.filter(s => s.at !== 3300).map(s => datum(s.hour)), ['1519-08-10', '1520-11-28', '1521-03-06', '1521-04-27', '1521-12-21', '1522-09-06']);
 });
 
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
@@ -441,7 +483,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
