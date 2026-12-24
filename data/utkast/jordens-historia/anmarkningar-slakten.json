@@ -1,0 +1,80 @@
+{
+ "schema": "historia-globen/jordens-historia-anmarkningar@1",
+ "om": "Anmärkningar per släkte ur granskningen av forhistoriker 2026-12-23 (#52), kontrollerade mot PBDB:s enskilda fynd och de angivna källorna. tools/jordens_slakten.py lägger dem i `note`. Fynden: Eurypterus occ:1635360, Lystrosaurus occ:1433563, Arthropleura occ:363882, Helicoprion occ:820602, Ichthyostega occ:1495979.",
+ "slakten": {
+  "Dickinsonia": {
+   "sources": [
+    "wang-2021-dickinsonia"
+   ],
+   "text": {
+    "sv": "PBDB anger bara perioden ediacara för fynden, så spannet är hela periodens längd. Ediacarabiotan, som Dickinsonia hör till, dateras i en studie från 2021 till cirka 575–539 miljoner år sedan.",
+    "en": "PBDB gives only the Ediacaran Period for the finds, so the span is the full length of that period. A 2021 study dates the Ediacara biota, to which Dickinsonia belongs, to about 575–539 million years ago.",
+    "de": "Die PBDB nennt für die Funde nur die Periode Ediacarium, die Zeitspanne umfasst daher die ganze Periode. Eine Studie von 2021 datiert die Ediacara-Biota, zu der Dickinsonia gehört, auf vor etwa 575–539 Millionen Jahren.",
+    "es": "La PBDB solo indica el período Ediacárico para los hallazgos, por lo que el intervalo abarca todo el período. Un estudio de 2021 data la biota de Ediacara, a la que pertenece Dickinsonia, hace unos 575–539 millones de años.",
+    "fr": "La PBDB n’indique que la période de l’Édiacarien pour les découvertes, l’intervalle couvre donc toute la période. Une étude de 2021 date la faune d’Ediacara, à laquelle appartient Dickinsonia, d’il y a environ 575 à 539 millions d’années."
+   }
+  },
+  "Hallucigenia": {
+   "sources": [
+    "caron-aria-2017-lobopodian"
+   ],
+   "text": {
+    "sv": "Källorna skiljer sig om släktskapet: PBDB för Hallucigenia till Onychophora (klomaskar), medan en studie från 2017 placerar den utanför den gruppen.",
+    "en": "The sources differ on its relationships: PBDB places Hallucigenia in Onychophora (velvet worms), while a 2017 study places it outside that group.",
+    "de": "Die Quellen weichen bei der Verwandtschaft voneinander ab: Die PBDB stellt Hallucigenia zu den Onychophora (Stummelfüßer), eine Studie von 2017 dagegen außerhalb dieser Gruppe.",
+    "es": "Las fuentes discrepan sobre su parentesco: la PBDB incluye Hallucigenia en Onychophora (gusanos aterciopelados), mientras que un estudio de 2017 la sitúa fuera de ese grupo.",
+    "fr": "Les sources divergent sur sa parenté : la PBDB place Hallucigenia dans les Onychophora (vers de velours), tandis qu’une étude de 2017 la situe en dehors de ce groupe."
+   }
+  },
+  "Eurypterus": {
+   "sources": [],
+   "text": {
+    "sv": "Den yngre gränsen i PBDB bygger på ett enda fynd från Tyskland. Utan det slutar spannet för cirka 413 miljoner år sedan.",
+    "en": "The younger limit in PBDB rests on a single find from Germany. Without it, the span ends about 413 million years ago.",
+    "de": "Die jüngere Grenze in der PBDB beruht auf einem einzigen Fund aus Deutschland. Ohne ihn endet die Zeitspanne vor etwa 413 Millionen Jahren.",
+    "es": "El límite más reciente en la PBDB se basa en un único hallazgo de Alemania. Sin él, el intervalo termina hace unos 413 millones de años.",
+    "fr": "La limite la plus récente dans la PBDB repose sur une seule découverte en Allemagne. Sans elle, l’intervalle se termine il y a environ 413 millions d’années."
+   }
+  },
+  "Lystrosaurus": {
+   "sources": [],
+   "text": {
+    "sv": "Den äldre gränsen i PBDB bygger på ett enda fynd från Sydafrika, publicerat 1907. Utan det börjar spannet för cirka 260 miljoner år sedan.",
+    "en": "The older limit in PBDB rests on a single find from South Africa, published in 1907. Without it, the span begins about 260 million years ago.",
+    "de": "Die ältere Grenze in der PBDB beruht auf einem einzigen Fund aus Südafrika, der 1907 veröffentlicht wurde. Ohne ihn beginnt die Zeitspanne vor etwa 260 Millionen Jahren.",
+    "es": "El límite más antiguo en la PBDB se basa en un único hallazgo de Sudáfrica, publicado en 1907. Sin él, el intervalo empieza hace unos 260 millones de años.",
+    "fr": "La limite la plus ancienne dans la PBDB repose sur une seule découverte en Afrique du Sud, publiée en 1907. Sans elle, l’intervalle commence il y a environ 260 millions d’années."
+   }
+  },
+  "Arthropleura": {
+   "sources": [],
+   "text": {
+    "sv": "Den äldre gränsen i PBDB bygger på ett enda osäkert bestämt fynd från Wales. Utan det börjar spannet för cirka 336 miljoner år sedan.",
+    "en": "The older limit in PBDB rests on a single, uncertainly identified find from Wales. Without it, the span begins about 336 million years ago.",
+    "de": "Die ältere Grenze in der PBDB beruht auf einem einzigen, unsicher bestimmten Fund aus Wales. Ohne ihn beginnt die Zeitspanne vor etwa 336 Millionen Jahren.",
+    "es": "El límite más antiguo en la PBDB se basa en un único hallazgo de Gales, de identificación incierta. Sin él, el intervalo empieza hace unos 336 millones de años.",
+    "fr": "La limite la plus ancienne dans la PBDB repose sur une seule découverte au pays de Galles, d’identification incertaine. Sans elle, l’intervalle commence il y a environ 336 millions d’années."
+   }
+  },
+  "Helicoprion": {
+   "sources": [],
+   "text": {
+    "sv": "Den yngre gränsen i PBDB bygger på ett osäkert bestämt fynd från Wyoming i USA.",
+    "en": "The younger limit in PBDB rests on an uncertainly identified find from Wyoming in the United States.",
+    "de": "Die jüngere Grenze in der PBDB beruht auf einem unsicher bestimmten Fund aus Wyoming in den USA.",
+    "es": "El límite más reciente en la PBDB se basa en un hallazgo de Wyoming, en Estados Unidos, de identificación incierta.",
+    "fr": "La limite la plus récente dans la PBDB repose sur une découverte d’identification incertaine dans le Wyoming, aux États-Unis."
+   }
+  },
+  "Ichthyostega": {
+   "sources": [],
+   "text": {
+    "sv": "Fyndet i Europa är osäkert bestämt.",
+    "en": "The find in Europe is uncertainly identified.",
+    "de": "Der Fund in Europa ist unsicher bestimmt.",
+    "es": "La identificación del hallazgo en Europa es incierta.",
+    "fr": "L’identification de la découverte en Europe est incertaine."
+   }
+  }
+ }
+}
