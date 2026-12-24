@@ -1154,9 +1154,9 @@ if moments:
                 err(f'data/moments.json: serien {mid} har en händelse som inte är källkontrollerad')
             if [l.get('event') for l in track.get('labels', [])] != serie:
                 err(f'data/moments.json: serien {mid}: labels i track ska ha samma händelser i samma ordning som events')
-            clock = track.get('clock', [])
-            if clock != sorted(clock) or any(b[1] < a[1] for a, b in zip(clock, clock[1:])) or (clock and clock[-1][0] > m.get('duration', 0)):
-                err(f'data/moments.json: serien {mid}: clock i track ska stiga och rymmas i duration')
+            years = track.get('years', [])
+            if years != sorted(years) or any(b[1] < a[1] for a, b in zip(years, years[1:])) or (years and years[-1][0] > m.get('duration', 0)):
+                err(f'data/moments.json: serien {mid}: years i track ska stiga och rymmas i duration')
         for s in m.get('steps', []):
             if 'event' in s and not isinstance((events_by_id.get(s['event']) or {}).get('location', {}).get('coordinates'), list):
                 err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')

@@ -38,7 +38,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   };
   const platser = post.events.map((id, i) => {
     const e = data.byId[id], l = namnen[id], at = e.location.coordinates, ungefar = /[~?]/.test(e.edtf ?? ''), [fran, till] = edtfSpan(e);
-    const start = tidForAr(tr.clock, fran), slut = ungefar && e.end > e.start ? Math.min(tidForAr(tr.clock, till), tr.clock.at(-1)[0]) : start;
+    const start = tidForAr(tr.years, fran), slut = ungefar && e.end > e.start ? Math.min(tidForAr(tr.years, till), tr.years.at(-1)[0]) : start;
     const delar = [rund(cirkel, '--night', 12), rund(cirkel, '--lamp', 13), rund(ring, '--lamp', 11)];
     let punkt = null;
     for (const d of delar) {
@@ -70,7 +70,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
         const senaste = tanda.indexOf(p) >= tanda.length - (smal() ? 1 : SENASTE) && ms >= p.start && ms < p.start + KVAR;
         p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar === 'all' || (p.kvar === 'wide' && !smal()) : senaste));
       }
-      return formatYear(Math.floor(arVid(tr.clock, ms) + 1e-6));
+      return formatYear(Math.floor(arVid(tr.years, ms) + 1e-6));
     },
     kamera(ms) {
       if (s) return s.kamera();

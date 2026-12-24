@@ -4,7 +4,7 @@
 
 ## Beslut
 1. **Scenen `serie`** tänder platser i årsordning. De förblir tända, och rutan räknar åren. Posten i `data/moments.json` är en lista med händelser (`events`).
-2. **Serien har inga egna fakta.** Plats, år, osäkerhet och källor kommer ur händelserna i `data/events.json`. Filen i `data/animationer/` säger bara hur fort åren går (`clock`), hur skyltarna skrivs (`labels`) och vilken vy som används (`view`).
+2. **Serien har inga egna fakta.** Plats, år, osäkerhet och källor kommer ur händelserna i `data/events.json`. Filen i `data/animationer/` säger bara hur fort åren går (`years`), hur skyltarna skrivs (`labels`) och vilken vy som används (`view`).
 3. **Inga linjer mellan platserna.** Ordningen är känd men inte någon väg. För spridning längs belagda vägar finns rörelsetypen `spridning`.
 4. **Två vyer.** `world` är en platt världskarta framför jordgloben, `globe` är jordgloben själv. Världskartan är en skiss som i `raket` och `manfard`, med jordglobens egen grundkarta som bild. Faktarutan döljs så länge, för att ge kartan plats.
 5. **En serie får vara 30 sekunder** (andra animationer högst 20). Tjugo platser hinner annars inte läsas.
