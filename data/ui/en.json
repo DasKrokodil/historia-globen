@@ -2195,5 +2195,8 @@
   "resa.extraAge": "When was this? {title}",
   "resa.extraDone": "{n} of {goal} right! +{pay} coins",
   "resa.backToMachine": "To the time machine",
-  "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!"
+  "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!",
+  "prova.rymden.note": "Schematic orbits, not real positions or heights",
+  "prova.rymden.stop": "Stop the orbits",
+  "prova.rymden.start": "Start the orbits"
 }

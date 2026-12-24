@@ -1066,6 +1066,8 @@ if orbits:
         if oid in seen_orbits:
             err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
         seen_orbits.add(oid)
+        if o.get('event') is not None and o['event'] not in ev_ids:
+            err(f"data/rymd-banor.json ({oid}): händelsen {o['event']} finns inte i events.json")
         own = set(o.get('sources', []))
         for s in own:
             if s not in src_ids:

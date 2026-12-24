@@ -34,19 +34,25 @@ export function coverageItems(objects = []) {
   return objects.map(o => { const { from, to } = span(o); return { from, to: to ?? undefined }; }).filter(x => x.from != null);
 }
 
+/** Punkten i varvet u (radianer, 0 = ekvatorn på väg norrut) på samma schematiska kurva som groundTrack: { lon, lat } i grader. */
+export function orbitPoint(inclinationDeg, shiftDeg = 0, u = 0) {
+  const inc = Math.max(0, Math.min(180, inclinationDeg)) * Math.PI / 180;
+  return {
+    lat: Math.asin(Math.sin(inc) * Math.sin(u)) * 180 / Math.PI,
+    lon: wrap(Math.atan2(Math.cos(inc) * Math.sin(u), Math.cos(u)) * 180 / Math.PI + shiftDeg), // hoppar vid u = π
+  };
+}
+
 /**
  * Ett markspår för ett varv: lista med delar [{ lon, lat }, …] (längd −180 till 180, bredd i grader), delad där kurvan går över
  * datumgränsen så att den kan ritas som linjer utan en sträcka tvärs över kartan. inclinationDeg 0 till 180; shiftDeg flyttar
  * kurvan i längd, så att flera banor inte läggs ovanpå varandra (en schematisk förskjutning, inte en verklig position).
  */
 export function groundTrack(inclinationDeg, shiftDeg = 0, steps = 240) {
-  const inc = Math.max(0, Math.min(180, inclinationDeg)) * Math.PI / 180;
   const parts = [[]];
   let prev = null;
   for (let i = 0; i <= steps; i++) {
-    const u = (i / steps) * 2 * Math.PI;
-    const lat = Math.asin(Math.sin(inc) * Math.sin(u)) * 180 / Math.PI;
-    const lon = wrap(Math.atan2(Math.cos(inc) * Math.sin(u), Math.cos(u)) * 180 / Math.PI + shiftDeg); // hoppar vid u = π
+    const { lat, lon } = orbitPoint(inclinationDeg, shiftDeg, (i / steps) * 2 * Math.PI);
     if (prev && Math.abs(lon - prev.lon) > 180) {
       // Över datumgränsen: kurvan slutar vid kanten och börjar om på andra sidan, på samma bredd
       const east = prev.lon > 0, edge = east ? 180 : -180;
