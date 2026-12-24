@@ -2,12 +2,12 @@
 """Bygger data/jordens/slakten.json ur urvalet av släkten (#52, del av #397, format: beslut 2026-12-17, #3773).
 
 Indata är utkasten i data/utkast/jordens-historia/ (urval-arter.json: PBDB:s ålder och några fyndplatser av i dag per
-släkte, arter-underlag.json: Wikidatas namn och tider). Skriptet öppnar källorna på nytt för varje släkte, så att inget
+släkte, arter-underlag.json: Wikidatas namn och tider, och urval-tidiga-djur.json: samma sak för de tidiga djuren, anmarkningar-slakten.json: granskade anmärkningar som läggs i `note`). Skriptet öppnar källorna på nytt för varje släkte, så att inget
 skrivs ur ett gammalt svar:
 
   * PBDB (CC0, taxa/single.json): äldsta och yngsta ålder (fea, lla) ska vara samma som i urvalet. Stämmer de blir
     posten `source-checked`, annars `draft` och skillnaden skrivs ut.
-  * Wikidata (CC0, Special:EntityData): start (P580) och slut (P582). Skiljer de sig från PBDB med mer än 10 miljoner år
+  * Wikidata (CC0, wbgetentities): start (P580) och slut (P582). Skiljer de sig från PBDB med mer än 10 miljoner år
     står det öppet i `note` (källpolicyn punkt 4); PBDB:s spann används.
 
 Texterna är mallar på fem språk ur samma siffror; ingen text kopieras. Fältet `image` (bilder, #3776) behålls från den befintliga filen. Forntida plats skrivs aldrig här: den byggs av
@@ -21,6 +21,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -93,10 +94,11 @@ def hamta(url):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
-        except Exception:
+        except Exception as e:
             if forsok == 3:
                 raise
-            time.sleep(3 * (forsok + 1))
+            vanta = (getattr(e, 'headers', None) or {}).get('Retry-After', '')
+            time.sleep(min(int(vanta), 60) if vanta.isdigit() else 3 * (forsok + 1))
 
 
 def pbdb_alder(pbdb_id):
@@ -105,9 +107,17 @@ def pbdb_alder(pbdb_id):
     return post['nam'], post['fea'], post['lla']
 
 
-def wikidata_tid(qid):
-    svar = hamta(f'https://www.wikidata.org/wiki/Special:EntityData/{qid}.json')
-    claims = svar['entities'][qid]['claims']
+def wikidata_entiteter(qids):
+    """{qid: post} med högst 50 poster per anrop; ett anrop per släkte ger 429 från Wikidata."""
+    ut = {}
+    for i in range(0, len(qids), 50):
+        ut.update(hamta('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims%7Clabels&ids='
+                        + '%7C'.join(qids[i:i + 50]))['entities'])
+    return ut
+
+
+def wikidata_tid(post):
+    claims = post['claims']
 
     def varde(prop):
         for c in claims.get(prop, []):
@@ -118,6 +128,13 @@ def wikidata_tid(qid):
                     return round(-int(m.group(1)) / 1e6, 3)
         return None
     return varde('P580'), varde('P582')
+
+
+def visningsnamn(namn, etiketter):
+    """Namn per språk: Wikidatas etikett om den liknar släktnamnet, annars släktnamnet (Mesosaurus hette Zhonglong på svenska 2026-12-23)."""
+    def bas(t):
+        return ''.join(c for c in unicodedata.normalize('NFD', t.lower().replace('œ', 'oe')) if c.isalpha())[:4]
+    return {s: etiketter[s] if s in etiketter and bas(etiketter[s]) == bas(namn) else namn for s in LANGS}
 
 
 def tidigare_bilder():
@@ -132,9 +149,14 @@ def tidigare_bilder():
 def bygg(nat=True):
     bilder = tidigare_bilder()
     urval = json.loads((UTKAST / 'urval-arter.json').read_text(encoding='utf-8'))
+    tidiga = json.loads((UTKAST / 'urval-tidiga-djur.json').read_text(encoding='utf-8'))
+    extra = json.loads((UTKAST / 'anmarkningar-slakten.json').read_text(encoding='utf-8'))['slakten']
     underlag = {a['namn']: a for a in json.loads((UTKAST / 'arter-underlag.json').read_text(encoding='utf-8'))['arter']}
+    underlag.update({a['namn']: a for a in tidiga['arter']})
+    arter = urval['arter'] + tidiga['arter']
+    wd = wikidata_entiteter([underlag[a['namn']]['qid'] for a in arter]) if nat else {}
     poster, avvikelser = [], []
-    for a in urval['arter']:
+    for a in arter:
         namn = a['namn']
         aldst, yngst = a['alder_ma']['aldst'], a['alder_ma']['yngst']
         granskad = False
@@ -145,17 +167,16 @@ def bygg(nat=True):
                 avvikelser.append(f'{namn}: PBDB nu {pnamn} {fea}–{lla}, urvalet {aldst}–{yngst}')
             else:
                 granskad = True
-            wd_start, wd_slut = wikidata_tid(underlag[namn]['qid'])
+            wd_start, wd_slut = wikidata_tid(wd[underlag[namn]['qid']])
         delar = [d for d in VARLDSDELAR if d in a['varldsdelar']]
         platser = []
         for f in a['exempelfynd']:
             p = [round(f['plats_nu']['lng'], 4), round(f['plats_nu']['lat'], 4)]
             if p not in platser:
                 platser.append(p)
-        namn_wd = underlag[namn]['namn_wikidata']
         post = {
             'id': re.sub(r'[^a-z0-9]+', '-', namn.lower()).strip('-'),
-            'name': {s: namn_wd.get(s) or namn for s in LANGS},
+            'name': visningsnamn(namn, underlag[namn]['namn_wikidata']),
             'scientificName': namn,
             'group': a['grupp'],
             'span': {'oldest': aldst, 'youngest': yngst, 'table': TABELL},
@@ -167,13 +188,17 @@ def bygg(nat=True):
         }
         if wd_start is not None and wd_slut is not None and (abs(wd_start - aldst) > SKILJER_MA or abs(wd_slut - yngst) > SKILJER_MA):
             post['note'] = anmarkning(aldst, yngst, wd_start, wd_slut)
+        if namn in extra:
+            tidigare = post.get('note')
+            post['note'] = {s: ' '.join(filter(None, [tidigare and tidigare[s], extra[namn]['text'][s]])) for s in LANGS}
+            post['sources'] += extra[namn]['sources']
         if post['id'] in bilder:
             post['image'] = bilder[post['id']]
         poster.append(post)
     doc = {
         'schema': 'historia-globen/jordens-historia@1',
         'kind': 'genera',
-        'note': ('36 släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och öppnad på nytt vid bygget). Åldrarna är PBDB:s '
+        'note': (f'{len(poster)} släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och 2026-12-23 och öppnad på nytt vid bygget). Åldrarna är PBDB:s '
                  'spann för släktet som helhet i miljoner år före nutid. Fynden i PBDB är skevt fördelade (Nordamerika är '
                  'överrepresenterat) och släktena är ett urval, inte en fullständig bild. `findSites` är några fyndplatser av i dag; '
                  'forntida plats byggs av tools/forntida_rotation.py (--slakten) och skrivs aldrig för hand. Byggs av '
@@ -195,7 +220,7 @@ def main(argv=None):
     antal = {}
     for p in doc['items']:
         antal[p['review']] = antal.get(p['review'], 0) + 1
-    print(f'{UT.relative_to(ROOT)}: {len(doc["items"])} släkten, {antal}, {sum(1 for p in doc["items"] if "note" in p)} med öppen avvikelse mellan källorna')
+    print(f'{UT.relative_to(ROOT)}: {len(doc["items"])} släkten, {antal}, {sum(1 for p in doc["items"] if "note" in p)} med öppen anmärkning')
     return 0
 
 
