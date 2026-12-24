@@ -460,13 +460,17 @@
     {
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "snl-avkolonisering",
         "snl-empire-state-building",
+        "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
         "snl-mausoleet-halikarnassos",
+        "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
-        "snl-samojediske-sprak"
+        "snl-samojediske-sprak",
+        "snl-vietnams-historie"
       ]
     },
     {
@@ -12448,6 +12452,7 @@
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
         "hsg-cypern",
+        "hsg-erkannanden",
         "hsg-malta",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
