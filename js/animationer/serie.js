@@ -66,13 +66,13 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const px = s ? s.enhet() : 1.3 * globe._pxWorld() * (globe.camera.position.z - R) / globe.camera.position.z;
       const punkt = smal() ? SMAL : PUNKT, tanda = platser.filter(p => ms >= p.start);
       for (const p of platser) {
-        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), r = punkt * px * (0.6 + 0.4 * u), [kant, prick, vag] = p.delar;
-        const styrka = ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1;
+        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), styrka = ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1;
+        const r = punkt * px * (0.6 + 0.4 * u) * (0.5 + 0.5 * styrka), [kant, prick, vag] = p.delar;
         prick.scale.setScalar(r); kant.scale.setScalar(r + KANT * px); vag.scale.setScalar((punkt + 16 * ny) * px);
         prick.material.opacity = inne * u * styrka; kant.material.opacity = inne * Math.min(1, u * 1.4);
         vag.material.opacity = ms >= p.start ? inne * 0.9 * (1 - ny) : 0;
         // De senaste platserna har skylt; när alla är tända står några få kvar, som årtal att jämföra
-        const senaste = tanda.indexOf(p) >= tanda.length - (samtidigt ? tanda.length : smal() ? 1 : SENASTE) && ms >= p.start && ms < p.start + KVAR;
+        const senaste = tanda.indexOf(p) >= tanda.length - (samtidigt ? tanda.length : smal() ? 1 : SENASTE) && ms >= p.start && ms < (samtidigt && !smal() ? Math.max(p.slackt, p.start + KVAR) : p.start + KVAR); // samtidighet på bred skärm: skylten står så länge händelsen pågår
         p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar === 'all' || (p.kvar === 'wide' && !smal()) : senaste));
       }
       return formatYear(Math.floor(arVid(tr.years, ms) + 1e-6));

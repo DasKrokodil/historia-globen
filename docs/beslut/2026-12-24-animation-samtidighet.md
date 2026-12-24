@@ -10,7 +10,7 @@
 5. **Tre fönster från början:**
    - Åren 1000–1300: Gedi, Cahokia, Timbuktu, Angkor Wat, Cusco, Stora Zimbabwe och moai på Rapa Nui.
    - 2700–2300 f.Kr.: Stonehenge, Caral, Cheopspyramiden, Mohenjo-daro och Saqqaqkulturen. Det valdes för att det är lugnt, har fem världsdelar och ligger nära projektets idé om oväntad samtidighet.
-   - Musik 1916–1917: La cumparsita, Pelo telefone och Livery Stable Blues. Alla tre ligger i Amerika, så det visas på jordgloben.
+   - Musik 1916–1917: La cumparsita, Pelo telefone och Livery Stable Blues. Alla tre ligger i Amerika, så kartan visar Amerika och Atlanten (`frame`).
 
 ## Osäkert
 - Spannet i en händelse betyder olika saker: byggtid för Angkor Wat, stadens tid för Cahokia, osäker grundning för Gedi. Bildtexten säger att åren är ungefärliga.

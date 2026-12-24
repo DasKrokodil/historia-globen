@@ -1,12 +1,12 @@
 {
   "schema": "historia-globen/animation-track@1",
   "notes": "Tidsfönstret 1916–1917, på jordgloben, eftersom de tre platserna ligger i Amerika.",
-  "view": "globe",
+  "view": "world",
   "years": [[2000, 1916], [18000, 1917.99]],
-  "camera": [[0, 3, -60, 1]],
+  "frame": [-170, -50, 50, 55],
   "labels": [
-    {"event": "la-cumparsita-1916", "name": {"sv": "La cumparsita, Montevideo", "en": "La cumparsita, Montevideo", "de": "La cumparsita, Montevideo", "es": "La cumparsita, Montevideo", "fr": "La cumparsita, Montevideo"}, "side": "west", "dy": 14, "keep": "all"},
-    {"event": "pelo-telefone-registreras", "name": {"sv": "Pelo telefone, Rio de Janeiro", "en": "Pelo telefone, Rio de Janeiro", "de": "Pelo telefone, Rio de Janeiro", "es": "Pelo telefone, Rio de Janeiro", "fr": "Pelo telefone, Rio de Janeiro"}, "side": "west", "dy": -16, "keep": "all"},
-    {"event": "forsta-utgivna-jazzskivan", "name": {"sv": "Livery Stable Blues, New York", "en": "Livery Stable Blues, New York", "de": "Livery Stable Blues, New York", "es": "Livery Stable Blues, New York", "fr": "Livery Stable Blues, New York"}, "keep": "all"}
+    {"event": "la-cumparsita-1916", "name": {"sv": "Montevideo", "en": "Montevideo", "de": "Montevideo", "es": "Montevideo", "fr": "Montevideo"}, "side": "west", "dy": 14, "keep": "all"},
+    {"event": "pelo-telefone-registreras", "name": {"sv": "Rio de Janeiro", "en": "Rio de Janeiro", "de": "Rio de Janeiro", "es": "Rio de Janeiro", "fr": "Rio de Janeiro"}, "side": "west", "dy": -16, "keep": "all"},
+    {"event": "forsta-utgivna-jazzskivan", "name": {"sv": "New York", "en": "New York", "de": "New York", "es": "Nueva York", "fr": "New York"}, "side": "east", "dy": -22, "keep": "all"}
   ]
 }
