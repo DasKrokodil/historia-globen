@@ -22,10 +22,10 @@ const SCENER = {
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
+  satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),
-  satellit: () => import('./animationer/satellit.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
