@@ -3253,14 +3253,34 @@ details.used-by summary:hover { color: var(--parchment); }
 .audio-about { font-size: var(--fs-2); margin-top: 6px; }
 .audio-about-src { display: block; font-size: var(--fs-2); }
 .detail-myth .myth-review { margin-top: 6px; }
-/* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
-.detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
-.experiment-badge { font: 600 11px/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
+/* Namnspåret (#558): kriget har flera namn, ett tidsband var på samma skala. Fyllt band = året räknas in; samma sak står som text */
+.detail-perspectives { padding-block: 8px 4px; }
+.detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; }
+.experiment-badge { font: 600 var(--fs-1)/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
 .detail-perspectives .perspectives-intro { margin: 4px 0 6px; }
 .detail-perspectives .perspective-list { list-style: none; margin: 0; padding: 0; }
-.detail-perspectives .perspective { margin: 0 0 10px; padding: 0; }
-.detail-perspectives .perspective p { margin: 2px 0 0; overflow-wrap: anywhere; }
-.detail-perspectives .perspective-when { font-family: 'IBM Plex Mono', monospace; font-size: var(--fs-2); white-space: nowrap; }
+.detail-perspectives .perspective + .perspective { border-top: 1px solid color-mix(in srgb, var(--card-accent, var(--brass)) 35%, transparent); }
+.detail-perspectives summary { position: relative; display: block; min-height: 44px; box-sizing: border-box; padding: 8px 0 10px; cursor: pointer; list-style: none; }
+.detail-perspectives summary::-webkit-details-marker { display: none; }
+.detail-perspectives summary:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; border-radius: 3px; }
+.perspective-name { display: block; padding-right: 24px; font: 400 calc(18px * var(--ui-scale, 1))/1.25 var(--f-display); overflow-wrap: anywhere; }
+.perspective-name::after { content: ''; position: absolute; top: calc(14px * var(--ui-scale, 1)); right: 5px; width: 7px; height: 7px; border: solid var(--card-accent, var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] > summary .perspective-name::after { transform: rotate(-135deg); top: calc(18px * var(--ui-scale, 1)); }
+.perspective-when { font-family: var(--f-mono); font-size: var(--fs-2); white-space: nowrap; }
+.perspective-side { display: block; font-size: var(--fs-2); line-height: 1.4; }
+.perspective-band { position: relative; display: block; height: 10px; margin-top: 8px; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat; }
+.perspective-band i { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 2px solid var(--card-accent, var(--brass)); border-radius: 3px; background: var(--card-bg, var(--night-2)); }
+.perspective[data-state="during"] .perspective-band i { background: var(--card-accent, var(--brass)); }
+.perspective-band b { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: currentColor; box-shadow: 0 0 0 2px var(--card-bg, var(--night-2)); }
+.perspective-band b[hidden] { display: none; }
+.perspective-axis { position: relative; height: 18px; margin: 0 0 8px; font: 400 var(--fs-1)/18px var(--f-mono); }
+.perspective-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.perspective-axis span:first-child { transform: none; }
+.perspective-axis span:last-child:not(:first-child) { transform: translateX(-100%); }
+.detail-perspectives .perspective-original { font-size: var(--fs-3); margin: 2px 0 6px; overflow-wrap: anywhere; }
+.detail-perspectives .perspective-note { margin: 0 0 6px; overflow-wrap: anywhere; }
+.detail-perspectives .perspective .src { margin-bottom: 12px; }
+.detail-perspectives .perspectives-foot { margin: 0 0 6px; }
 .detail-perspectives .src { margin-top: 4px; }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
@@ -6264,14 +6284,6 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
-/* Provläget Perspektiv (#558) */
-.prova-perspektiv { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 320px; margin: 4px 0 0; padding: 4px 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
-.prova-perspektiv select { min-height: 32px; max-width: 100%; font: inherit; color: var(--night); background: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; }
-.prova-perspektiv-nu { flex-basis: 100%; margin: 0; }
-.prova-perspektiv-nu:empty { display: none; }
-@media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
-.app.duk .prova-perspektiv { display: none; }
-
 /* Provet ?prova=platt (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
 .platt-prov { position: fixed; overflow: hidden; touch-action: none; }
 .platt-prov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* som .labels, men eget namn: globens etiketter döljs när Platt vy är öppen */
@@ -6554,6 +6566,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
 .animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
+.animation-klocka.lang { font-size: clamp(14px, 4.2vw, var(--fs-4)); } /* datum och klockslag på en rad, även på franska */
 .animation-text { margin-top: 4px !important; min-height: 2.8em; font: 400 var(--fs-3)/1.4 var(--f-body); }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
@@ -6563,7 +6576,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .animation-etikett { position: absolute; left: 0; top: 0; padding: 4px 9px; white-space: nowrap; font: 400 var(--fs-2)/1.3 var(--f-body); color: var(--parchment); background: color-mix(in srgb, var(--night) 88%, transparent); border: 1px solid var(--line); border-radius: 6px; }
-.animation-etikett.tand { border-color: var(--brass); }
+.animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
@@ -6575,6 +6588,7 @@ button.prova-ord-spets { cursor: pointer; }
 .app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
+  .animation-klocka:not(.lang) { font-size: var(--fs-4); }
   .animation-knappar button { flex: 1; justify-content: center; }
   .app.animerar .detail-card { visibility: hidden; }
   .animation-oppna { min-height: 44px; }

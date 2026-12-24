@@ -61,12 +61,18 @@ js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblic
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
+js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/lander.js              knappen Länder i menyn Visa (?prova=lander, på som standard i dev): öppnar listan världsdel, land, region (#4767)
+js/platsruta.js           platsrutan (?prova=platsruta, på som standard i dev): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, av som standard): öppnar listan världsdel, land, region (#4767)
 js/platsruta.js           platsrutan (?prova=platsruta, av som standard): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
-js/animationer/           en fil per scen (manskugga.js, rutt.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
+js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
 js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json; figurerna ritas av js/figurer.js (#4723)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
@@ -75,7 +81,6 @@ js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i
 js/sprakhistoria.js       Språkens historia, öppnas i Lager: första texterna, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
-js/perspektivlage.js      provläget Perspektiv (?prova=perspektiv): väljer en sidas namn och årtal för andra världskriget ur fältet perspectives; hämtas bara med provläget (#558)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad skala, uppspelning

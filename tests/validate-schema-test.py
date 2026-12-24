@@ -472,7 +472,7 @@ import tempfile
 from pathlib import Path as _P
 audio_problems = helpers['audio_problems']
 
-# Provläget Musik (#4723): tillåten licens, känd händelse och ett stycke per händelse
+# Provläget Musik (#4723): tillåten licens, känd händelse och unikt id per stycke
 musik_problems = helpers['musik_problems']
 msrc = {'fri': {'license': 'CC BY-SA 3.0'}, 'nc': {'license': 'CC BY-NC 4.0'}, 'arr': {'license': 'Alla rättigheter förbehållna'}}
 mpiece = {'id': 'a', 'events': ['e'], 'source': 'fri', 'file': 'audio/musik/a.mp3'}
@@ -481,7 +481,7 @@ if musik_problems({'pieces': [mpiece]}, msrc, {'e'}):
 for change, expected in [({'source': 'nc'}, 'inte tillåten'), ({'source': 'arr'}, 'inte tillåten'), ({'source': 'x'}, 'finns inte i sources.json'), ({'events': ['x']}, 'finns inte i events.json')]:
     if not any(expected in p for p in musik_problems({'pieces': [{**mpiece, **change}]}, msrc, {'e'})):
         print(f'musik: {change} stoppades inte'); sys.exit(1)
-if len(musik_problems({'pieces': [mpiece, mpiece]}, msrc, {'e'})) != 2:
+if len(musik_problems({'pieces': [mpiece, mpiece]}, msrc, {'e'})) != 1:
     print('musik: dubbletter stoppades inte'); sys.exit(1)
 aevent = copy.deepcopy(event_doc['events'][0])
 aevent['id'] = 'prov'
