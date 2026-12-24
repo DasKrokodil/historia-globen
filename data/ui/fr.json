@@ -1036,7 +1036,7 @@
   "legend.spreadCoastToday": "En dehors de la période d’il y a 80 000 à 7 500 ans, il n’y a pas ici de modèle de la côte : l’Afrique suit la côte actuelle, et les autres zones ne sont pas découpées.",
   "legend.spreadSources": "Sources :",
   "legend.flowTitle": "Flux (essai)",
-  "legend.flowUnit": "Un point représente {n} personnes.",
+  "legend.flowUnit": "Un point représente {n} personnes sur une décennie.",
   "legend.flowProv": "DONNÉES D’ESSAI : les chiffres sont inventés pour tester la technique. Ils ne montrent pas combien de personnes ont été transportées sur ces routes.",
   "legend.spreadDetails": "résumé et sources",
   "legend.and": " et ",
@@ -1290,6 +1290,7 @@
   "time.year1": "1 apr. J.-C.",
   "start.here": "Commencez ici !",
   "start.line": "Lisez la carte ci-dessous.",
+  "start.lineTap": "Touchez la carte ci-dessous.",
   "ff.surpriseTarget": "Aller à {year}",
   "ff.next": "Carte suivante",
   "jumpBack.from": "De {year}",
@@ -1906,6 +1907,7 @@
   "humor.locked": "Les textes humoristiques sont désactivés dans les leçons et dans la Chasse au même moment.",
   "humor.langOnly": "Les versions humoristiques n’existent qu’en suédois et en anglais.",
   "humor.badge": "SATIRE – pas un texte source",
+  "humor.draftBadge": "SATIRE, brouillon : non approuvé et pas un texte de source",
   "humor.statusOn": "Textes humoristiques activés",
   "humor.statusOff": "Textes humoristiques désactivés",
   "detail.perspectives.title": "La même guerre, d’autres noms",
@@ -2199,5 +2201,8 @@
   "resa.extraAge": "C’était quand ? {title}",
   "resa.extraDone": "{n} bonnes réponses sur {goal} ! +{pay} pièces",
   "resa.backToMachine": "Vers la machine à remonter le temps",
-  "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !"
+  "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !",
+  "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
+  "prova.rymden.stop": "Arrêter les orbites",
+  "prova.rymden.start": "Relancer les orbites"
 }
