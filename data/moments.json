@@ -192,6 +192,76 @@
       "track": "data/animationer/atlantkabeln-1858.json"
     },
     {
+      "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
+      "caption": {
+        "sv": "Vägen är ungefärlig: källorna anger bara länder och några landmärken. Var han först hölls fången är okänt, andra gången anger Hirth trakten av Lop Nor; punkterna är valda. Ryttaren är förstorad. Källorna skiljer sig om hemkomståret.",
+        "en": "The route is approximate: the sources give only countries and a few landmarks. Where he was first held is unknown; the second time Hirth gives the Lop Nor area; the points are chosen. The rider is enlarged. The sources differ on the year of his return.",
+        "de": "Der Weg ist ungefähr: Die Quellen nennen nur Länder und einige Landmarken. Wo er zuerst gefangen war, ist unbekannt, beim zweiten Mal nennt Hirth die Gegend des Lop Nor; die Punkte sind gewählt. Der Reiter ist vergrößert. Das Rückkehrjahr ist umstritten.",
+        "es": "La ruta es aproximada: las fuentes solo dan países y algunos puntos de referencia. No se sabe dónde estuvo preso primero; la segunda vez, Hirth señala la zona de Lop Nor; los puntos son una elección. El jinete está ampliado. Las fuentes difieren sobre el año del regreso.",
+        "fr": "Le trajet est approximatif : les sources ne citent que des pays et quelques repères. On ignore où il fut d’abord détenu ; la seconde fois, Hirth indique la région du Lop Nor ; les points sont choisis. Le cavalier est agrandi. Les sources divergent sur l’année du retour."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "År 138 f.Kr. skickas Zhang Qian att söka yuezhis hjälp mot xiongnu.",
+          "en": "In 138 BC Zhang Qian is sent to seek the Yuezhi’s help against the Xiongnu.",
+          "de": "138 v. Chr. soll Zhang Qian die Yuezhi um Hilfe gegen die Xiongnu bitten.",
+          "es": "En 138 a. C. Zhang Qian parte a pedir ayuda a los yuezhi contra los xiongnu.",
+          "fr": "En 138 av. J.-C., Zhang Qian part demander l’aide des Yuezhi contre les Xiongnu."
+        } },
+        { "at": 4100, "hour": 0.3, "text": {
+          "sv": "Xiongnu håller honom fången i mer än tio år.",
+          "en": "The Xiongnu hold him captive for over ten years.",
+          "de": "Die Xiongnu halten ihn über zehn Jahre gefangen.",
+          "es": "Los xiongnu lo tienen preso más de diez años.",
+          "fr": "Les Xiongnu le retiennent plus de dix ans."
+        } },
+        { "at": 6700, "hour": 10.4, "text": {
+          "sv": "Han flyr västerut till Fergana och Baktrien.",
+          "en": "He escapes west to Fergana and Bactria.",
+          "de": "Er flieht westwärts nach Fergana und Baktrien.",
+          "es": "Huye al oeste, a Fergana y Bactriana.",
+          "fr": "Il fuit vers l’ouest : Ferghana, puis Bactriane."
+        } },
+        { "at": 9300, "hour": 10.6, "text": {
+          "sv": "Yuezhi vill inte strida. Han stannar i väster ett år.",
+          "en": "The Yuezhi will not fight. He stays in the west for a year.",
+          "de": "Die Yuezhi wollen nicht kämpfen. Er bleibt ein Jahr im Westen.",
+          "es": "Los yuezhi no quieren luchar. Se queda un año en el oeste.",
+          "fr": "Les Yuezhi refusent la guerre. Il reste un an à l’ouest."
+        } },
+        { "at": 12500, "hour": 11.6, "text": {
+          "sv": "Han vänder hem längs bergen i söder.",
+          "en": "He heads home along the southern mountains.",
+          "de": "Er kehrt an den Bergen im Süden zurück.",
+          "es": "Regresa junto a las montañas del sur.",
+          "fr": "Il rentre le long des monts du sud."
+        } },
+        { "at": 14650, "hour": 11.75, "text": {
+          "sv": "Xiongnu håller honom fången igen, över ett år.",
+          "en": "The Xiongnu hold him again, for over a year.",
+          "de": "Wieder halten ihn die Xiongnu fest, über ein Jahr.",
+          "es": "Los xiongnu lo retienen otro año largo.",
+          "fr": "Les Xiongnu le reprennent, plus d’un an."
+        } },
+        { "at": 17100, "hour": 12.8, "text": {
+          "sv": "När deras härskare dör flyr han.",
+          "en": "When their ruler dies, he escapes.",
+          "de": "Als ihr Herrscher stirbt, flieht er.",
+          "es": "Cuando muere su soberano, huye.",
+          "fr": "À la mort de leur chef, il s’enfuit."
+        } },
+        { "at": 19100, "hour": 12.95, "text": {
+          "sv": "Zhang Qian, utsänd 138 f.Kr., är hemma 126 eller 125 f.Kr. med kunskap om länderna i väster. Av drygt hundra män återvänder två.",
+          "en": "Zhang Qian, sent out in 138 BC, is home in 126 or 125 BC with knowledge of the lands to the west. Of more than a hundred men, two return.",
+          "de": "Zhang Qian, 138 v. Chr. entsandt, ist 126 oder 125 v. Chr. zurück, mit Wissen über die Länder im Westen. Von über hundert Männern kehren zwei heim.",
+          "es": "Zhang Qian, enviado en 138 a. C., vuelve en 126 o 125 a. C. con conocimientos sobre los países del oeste. De más de cien hombres regresan dos.",
+          "fr": "Zhang Qian, envoyé en 138 av. J.-C., revient en 126 ou 125 av. J.-C. avec des connaissances sur les pays de l’ouest. Sur plus de cent hommes, deux reviennent."
+        } }
+      ],
+      "track": "data/animationer/zhang-qian-sidenvagen.json"
+    },
+    {
       "event": "zheng-hes-resor",
       "type": "animation",
       "scene": "rutt",
@@ -379,6 +449,53 @@
         }
       ],
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
+    },
+    {
+      "event": "auschwitz-befrias",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "track": "data/animationer/auschwitz-befrias.json",
+      "sources": [
+        "auschwitz-museet-befrielsen",
+        "auschwitz-museet-antalet-offer",
+        "ushmm-auschwitz",
+        "ushmm-roma-genocide",
+        "yad-vashem-fragor",
+        "un-a-res-60-7"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. Antalen är uppskattningar från Auschwitzmuseet och USHMM; Yad Vashem anger fler i lägret. I hela Förintelsen mördades omkring sex miljoner judar (Yad Vashem: fem till sex). Också romer och sinti utsattes för folkmord. Den 27 januari är FN:s minnesdag för Förintelsens offer.",
+        "en": "The dot shows only time and place. The numbers are estimates by the Auschwitz Museum and the USHMM; Yad Vashem gives more for the camp. In the Holocaust as a whole about six million Jews were murdered (Yad Vashem: five to six). Roma and Sinti were also victims of genocide. 27 January is the UN day of remembrance for the victims of the Holocaust.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. Die Zahlen sind Schätzungen des Auschwitz-Museums und des USHMM; Yad Vashem nennt für das Lager mehr. Im gesamten Holocaust wurden rund sechs Millionen Juden ermordet (Yad Vashem: fünf bis sechs). Auch an Sinti und Roma wurde Völkermord verübt. Der 27. Januar ist der UN-Gedenktag für die Opfer des Holocaust.",
+        "es": "El punto muestra solo la fecha y el lugar. Las cifras son estimaciones del Museo de Auschwitz y del USHMM; Yad Vashem da más para el campo. En todo el Holocausto fueron asesinados unos seis millones de judíos (Yad Vashem: de cinco a seis). También los romaníes y sinti sufrieron un genocidio. El 27 de enero es el día de la ONU en memoria de las víctimas del Holocausto.",
+        "fr": "Le point montre seulement la date et le lieu. Les chiffres sont des estimations du musée d’Auschwitz et de l’USHMM ; Yad Vashem en donne davantage pour le camp. Dans l’ensemble de la Shoah, environ six millions de Juifs ont été assassinés (Yad Vashem : cinq à six). Les Roms et Sinti ont aussi été victimes d’un génocide. Le 27 janvier est la journée de l’ONU à la mémoire des victimes de la Shoah."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 27 januari 1945 når sovjetiska soldater Auschwitz, Nazitysklands koncentrations- och förintelseläger i det ockuperade Polen. Omkring 7 000 fångar är kvar där.",
+            "en": "On 27 January 1945 Soviet soldiers reach Auschwitz, Nazi Germany’s concentration and extermination camp in occupied Poland. About 7,000 prisoners are still there.",
+            "de": "Am 27. Januar 1945 erreichen sowjetische Soldaten Auschwitz, das Konzentrations- und Vernichtungslager NS-Deutschlands im besetzten Polen. Rund 7.000 Häftlinge sind noch dort.",
+            "es": "El 27 de enero de 1945, soldados soviéticos llegan a Auschwitz, campo de concentración y exterminio de la Alemania nazi en la Polonia ocupada. Allí quedan unos 7000 prisioneros.",
+            "fr": "Le 27 janvier 1945, des soldats soviétiques atteignent Auschwitz, camp de concentration et d’extermination de l’Allemagne nazie en Pologne occupée. Environ 7 000 détenus s’y trouvent encore."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Åren 1940–1945 mördade Nazityskland omkring 1,1 miljoner människor i Auschwitz. Omkring en miljon var judar. Bland offren fanns också polacker, romer och sinti samt sovjetiska krigsfångar.",
+            "en": "In 1940–1945 Nazi Germany murdered about 1.1 million people at Auschwitz. About one million were Jews. The victims also included Poles, Roma and Sinti, and Soviet prisoners of war.",
+            "de": "1940–1945 ermordete NS-Deutschland in Auschwitz rund 1,1 Millionen Menschen. Rund eine Million waren Juden. Unter den Opfern waren auch Polen, Sinti und Roma sowie sowjetische Kriegsgefangene.",
+            "es": "Entre 1940 y 1945 la Alemania nazi asesinó en Auschwitz a unos 1,1 millones de personas. Cerca de un millón eran judíos. También hubo víctimas polacas, romaníes y sinti, y prisioneros de guerra soviéticos.",
+            "fr": "De 1940 à 1945, l’Allemagne nazie a assassiné environ 1,1 million de personnes à Auschwitz, dont environ un million de Juifs, mais aussi des Polonais, Roms, Sinti et prisonniers de guerre soviétiques."
+          }
+        }
+      ]
     },
     {
       "event": "attackerna-11-september-2001",
