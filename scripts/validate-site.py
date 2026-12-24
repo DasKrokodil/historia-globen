@@ -471,6 +471,39 @@ def citat_problems(doc, src_ids, event_ids):
     return found
 
 
+def sprak_problems(doc, sources_by_id):
+    """Språkens historia (#4725): det som schemakontrollen inte kan uttrycka i data/sprak.json. Id är unika, språk och källor finns,
+    platserna ligger på jorden, åren går framåt, och ett år visas alltid med sin etikett (som bär "cirka")."""
+    found = []
+    doc = doc if isinstance(doc, dict) else {}
+    rows = {k: [x for x in doc.get(k) or [] if isinstance(x, dict)] for k in ('languages', 'links', 'meetings', 'isolates', 'dark')}
+    known = [x.get('id') for x in rows['languages']]
+    for kind, entries in rows.items():
+        keys = [x.get('id', x.get('language')) for x in entries]
+        for key in sorted({str(k) for k in keys if keys.count(k) > 1}):
+            found.append(f'data/sprak.json ({kind}): {key} finns flera gånger')
+        for x in entries:
+            where = f"data/sprak.json ({kind}: {x.get('id', x.get('language'))})"
+            for ref in ('language', 'from', 'to'):
+                if ref in x and x[ref] not in known:
+                    found.append(f'{where}: språket {x[ref]} finns inte')
+            parts = [p for p in x.get('parts') or [] if isinstance(p, dict)]
+            for s in [s for y in [x, *parts] for s in y.get('sources') or []]:
+                if s not in sources_by_id:
+                    found.append(f'{where}: källan {s} finns inte i sources.json')
+            for place in [y['place'] for y in [x, *parts] if 'place' in y]:
+                if not (isinstance(place, list) and len(place) == 2 and all(isinstance(n, (int, float)) for n in place) and abs(place[1]) <= 90):
+                    found.append(f'{where}: place ska vara [longitud, latitud]')
+            for a, b in (('textsFrom', 'textsTo'), ('yearFrom', 'yearTo')):
+                if x.get(a) is not None and x.get(b) is not None and x[a] > x[b]:
+                    found.append(f'{where}: {a} är senare än {b}')
+            if kind == 'languages':
+                for year in ('textsFrom', 'textsTo', 'spokenTo'):
+                    if (x.get(year) is None) != (f'{year}Label' not in x):
+                        found.append(f'{where}: {year} och {year}Label ska finnas tillsammans')
+    return found
+
+
 ORD_AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)  # snävare än händelsernas ljud: inte CC BY-SA
 
 
@@ -1184,6 +1217,12 @@ words_doc = load('data/ord.json')
 if words_doc is not None:
     validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
     for problem in ord_problems(words_doc, sources_by_id, DIST):
+        err(problem)
+# Språkens historia (#4725): data/sprak.json läses av js/sprakhistoria.js i provläget ?prova=sprakhistoria
+languages_doc = load('data/sprak.json')
+if languages_doc is not None:
+    validate_schema_file('data/sprak.json', languages_doc, 'sprak.schema.json')
+    for problem in sprak_problems(languages_doc, sources_by_id):
         err(problem)
 # Humorläget (#924, #2623): data/humor/humor.json läses av js/ui/humor.js bara när besökaren har slagit på humor
 humor_doc = load('data/humor/humor.json')
