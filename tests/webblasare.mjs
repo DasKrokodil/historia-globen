@@ -4070,6 +4070,7 @@ async function run(browser, vp) {
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739)', async () => {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const synliga = [
+      { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
@@ -4078,7 +4079,7 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
-      { id: 'slaget-vid-crecy-1346', scen: 'strid' },
+      { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
