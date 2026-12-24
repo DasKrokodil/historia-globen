@@ -239,10 +239,14 @@ export function createRender(app) {
     panel.setDetailYear(wholeYear); // ett öppet händelsekort märks "Från …" när året flyttats (#3413)
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
-    // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader
-    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '',
-      sources: (legend.flow.sources ?? []).map(id => data.srcById[id]).filter(Boolean).map(s => ({ title: s.title, url: s.url })),
-      keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
+    // Flödet (#399, #3750): hur många människor en prick står för, att siffrorna är uppskattningar och källan med namn och länk. I provläget
+    // med provdata står i stället att siffrorna är påhittade. Står med bildlagrens rader
+    const flow = legend.flow, flowSources = (flow?.sources ?? []).map(id => data.srcById[id]).filter(Boolean);
+    const flowNotes = flow ? [{ id: 'flow', title: ui(flow.prov ? 'legend.flowTitle' : 'legend.flowTitleReal'),
+      text: flow.prov ? ui('legend.flowProv') : ui('legend.flowNote'), sources: flowSources.map(s => ({ title: s.title, url: s.url })),
+      // Enheten och källan syns även när teckenförklaringen är hopfälld (#3750)
+      pinned: { swatch: 'flow', text: ui('legend.flowUnit', { n: flow.units.map(groupDigits).join(' / ') }),
+        source: flowSources.length ? { url: flowSources[0].url, text: ui('legend.flowSource') } : null } }] : [];
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
     const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.orbits ?? []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
@@ -255,7 +259,7 @@ export function createRender(app) {
     if (!religions.enabled || state.faded.has('religions')) relLegend.hidePop();
     registry.markers(state);
     drawOverlay();
-    app.flow?.update(); // flödesbilden (#399), bara i provläget; lagerbilden ovan ritas inte om för flödets skull
+    app.flow?.update(); // flödesbilden (#399), bara i provlägena; lagerbilden ovan ritas inte om för flödets skull
 
     // Korta krig: "22 jan" stort och året där tideräkningen annars står (#204)
     const [num, era] = range ? rangeParts(range.from, range.to) : timeline.formatParts(year);

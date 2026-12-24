@@ -100,6 +100,19 @@ test('provdatan läggs ovanpå vägarna utan att ändra dem, med etappens index 
   assert.equal(r.legs[0].flow, undefined, 'vägens data är orörd');
 });
 
+test('prickarna har fasta platser: när antalet ändras ligger de som är kvar där de låg', () => {
+  const rita = people => {
+    const l = new LinesLayer([route([{ from: 1700, to: 1800, people }])]);
+    l.flowOn = true;
+    l.update({ year: 1720 });
+    const ctx = fakeCtx();
+    l.drawFlow(ctx, 1024, 512, 0);
+    return ctx.rects;
+  };
+  const fa = rita(20000), manga = rita(30000);
+  assert.deepEqual(manga.slice(0, 20), fa.slice(0, 20));
+});
+
 test('registret ritar bara lager med drawFlow och flowing, i z-ordning, och dämpar ett dämpat lager', () => {
   const reg = new LayerRegistry();
   const calls = [];
@@ -168,10 +181,11 @@ test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med käll
   assert.equal(r.legs.filter(l => l.flow).length, 1, 'bara den etapp som källans väg 5-2 motsvarar har flow');
   assert.deepEqual(leg.path[0], [2.1, 6.25], 'riktningen: etappen börjar i Ouidah (Beninbukten) och slutar i Kingston, som väg 5-2 (embarkation → ankomst)');
   assert.deepEqual(leg.path.at(-1), [-76.8, 17.92]);
-  // Manning och Liu (2020), tabell 5: väg 5-2 har 921 134 embarkerade 1650–1869; spannet [kom fram, embarkerade] ska rymma den
+  // Artikelns kalkylblad: 2 470 resor 1650–1849 (Data4) gånger ombordförda och anlända per resa (Table 3); 1850–1869 visas inte
+  assert.equal(leg.flow.at(-1).to, 1849);
   const lo = leg.flow.reduce((n, p) => n + p.people[0], 0);
   const hi = leg.flow.reduce((n, p) => n + p.people[1], 0);
-  assert.ok(lo <= 921134 && 921134 <= hi, `summan ${lo}–${hi} rymmer tabell 5 (921 134)`);
+  assert.ok(lo <= 2470 * 294.03 && 2470 * 359.09 <= hi, `summan ${lo}–${hi} rymmer källans anlända och ombordförda`);
   for (const p of leg.flow) assert.ok(p.people[0] <= p.people[1] && p.to - p.from === 9, 'ett årtionde per period, lägst före högst');
   const l = new LinesLayer([r]);
   l.flowOn = true;
@@ -182,35 +196,43 @@ test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med käll
   assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
 });
 
-test('fem regionpar använder hela årtionden till 1849 utan att dubbelräkna Brasilien (#3749)', () => {
+test('regionparen: tio etapper, en per källväg, hela årtionden till 1849 och spann som rymmer artikelns summor (#3749, #399)', () => {
   const routes = read('data/routes/slavhandeln.json').routes;
   const brazil = routes.find(r => r.id === 'slavhandel-angola-brasilien');
   const regions = routes.find(r => r.id === 'slavhandel-regionpar');
-  assert.equal(brazil.legs[1].flow, undefined);
-  assert.equal(regions.legs.length, 4);
-  // Data8, summor av anlända och ombordförda avrundade till personer, kolumner F–BM.
-  const luanda = [13.23, -8.8], brazilEnd = [-38.6, -13.05], caribbean = [-76.8, 17.92];
+  assert.equal(brazil.legs[1].flow, undefined, 'Luanda–Rio har inget eget flöde: källan delar inte Brasilien');
+  assert.equal(regions.legs.length, 8);
+  assert.equal(routes.flatMap(r => r.legs).filter(l => l.flow).length, 10, 'källans tio största vägar, en etapp var');
+  const luanda = [13.23, -8.8], salvador = [-38.6, -13.05], rio = [-43.15, -22.95], caribbean = [-76.8, 17.92];
+  // Artikelns kalkylblad: antal resor per årtionde (Data4) gånger ombordförda och anlända per resa (Table 3), 1650–1849
   const expected = [
-    [luanda, brazilEnd, 2431464, 2676171],
-    [[8.358, 3.933], caribbean, 1034856, 1263195],
-    [luanda, caribbean, 1063086, 1199571],
-    [[2.1, 6.25], brazilEnd, 999938, 1066015],
-    [[-1.249986, 5.110372], caribbean, 794317, 916352],
+    ['7-4', luanda, salvador, 6305, 423.78, 385.03],
+    ['6-2', [8.358, 3.933], caribbean, 4040, 311.90, 255.52],
+    ['7-2', luanda, caribbean, 3397, 352.09, 312.03],
+    ['5-4', [2.1, 6.25], salvador, 3151, 338.31, 317.34],
+    ['4-2', [-1.249986, 5.110372], caribbean, 3561, 257.33, 223.06],
+    ['3-2', [-10.8175, 6.31], caribbean, 1633, 241.63, 209.05],
+    ['8-4', [40.75, -15.04], rio, 657, 528.81, 445.39],
+    ['1-2', [-17.395, 14.665], caribbean, 1559, 193.03, 165.12],
+    ['2-2', [-13.25, 8.5], caribbean, 1322, 222.45, 202.35],
   ];
   for (const [i, leg] of [brazil.legs[0], ...regions.legs].entries()) {
-    const [start, end, arrived, embarked] = expected[i];
-    assert.deepEqual(leg.path[0], start);
-    assert.deepEqual(leg.path.at(-1), end);
+    const [namn, start, end, resor, om, an] = expected[i];
+    assert.deepEqual(leg.path[0], start, namn);
+    assert.deepEqual(leg.path.at(-1), end, namn);
     let lo = 0, hi = 0, prev = 1649;
     for (const p of leg.flow) {
-      assert.ok(p.from > prev && p.from % 10 === 0 && p.to === p.from + 9 && p.to <= 1849);
+      assert.ok(p.from > prev && p.from % 10 === 0 && p.to === p.from + 9 && p.to <= 1849, namn);
+      assert.ok(p.from >= leg.from && p.to <= leg.to, `${namn}: perioden ${p.from} ligger i etappens tid`);
       prev = p.to;
       lo += p.people[0];
       hi += p.people[1];
     }
-    assert.ok(lo <= arrived && arrived - lo < 1000 * leg.flow.length);
-    assert.ok(hi >= embarked && hi - embarked < 1000 * leg.flow.length);
+    assert.ok(lo <= resor * an, `${namn}: prickarna visar aldrig fler än källans anlända (${lo} mot ${Math.round(resor * an)})`);
+    assert.ok(hi >= resor * om, `${namn}: spannet rymmer källans ombordförda (${hi} mot ${Math.round(resor * om)})`);
   }
+  // Där tidskriftens och Dataverse-bladets versioner skiljer sig rymmer spannet båda, och prickarna följer det lägsta
+  assert.deepEqual(regions.legs[0].flow.find(p => p.from === 1840).people, [2000, 22000]);
   const layer = new LinesLayer([regions]);
   layer.update({ year: 1750 });
   assert.equal(layer.flowCount(), 0);

@@ -465,7 +465,7 @@ async function start() {
   app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
-  // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
+  // Flödesmotorn (#399): bara i provlägena ?prova=flode och ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
   // Jämför två tider (#248, steg 1 #3484, steg 3 #3485): knappen Jämför och provparametern ?jamfor=<år>. Gränssnittet och styrningen hämtas först vid
   // första trycket (eller med parametern), så att startsträckan för besökare är oförändrad; innan dess är app.compare null och render.js ritar inget extra
