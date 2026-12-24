@@ -941,6 +941,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
 - `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
 - `moments[]`, högst en post per händelse och typ (`pulse` är en ring; `launch` är ringen och en raket, #454, #4670; valfritt `from` är en annan händelse vars plats är uppskjutningsplatsen):
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
+  - `tragedy` (valfritt, bara `animation`): `true` när många människor dog i händelsen. Knappen heter då **Visa tid och plats** ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)).
   - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `animation` är en scen med egen rörelse, se nedan. `reveal` och `portrait` finns inte än.
   - `duration`: hur länge ringen spelas, i millisekunder (500–4000, för `animation` upp till 20 000). Efter tiden står en stilla markering kvar.
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
