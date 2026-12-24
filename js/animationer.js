@@ -14,6 +14,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
   vag: () => import('./animationer/vag.js'),
+  spridning: () => import('./animationer/spridning.js'),
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
@@ -22,9 +23,10 @@ const SCENER = {
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
-  balte: () => import('./animationer/balte.js'),
   satellit: () => import('./animationer/satellit.js'),
-  spridning: () => import('./animationer/spridning.js'),
+  strid: () => import('./animationer/strid.js'),
+  balte: () => import('./animationer/balte.js'),
+  serie: () => import('./animationer/serie.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,18 +73,18 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag, rymd: en punkt ovanför klotet, som scenen flyttar); tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false, punkt = null } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
-    if (!namn) el.style.display = 'none'; // bara en prick
     el.append(b, span); etiketter.append(el);
+    if (!namn) el.style.display = 'none'; // bara en prick
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side, transparent: overst })); // overst: ovanpå scenens genomskinliga ytor
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
-    for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
+    for (const m of [kant, prick]) { m.position.copy(punkt ?? latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
-    return { visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats
@@ -104,7 +106,7 @@ export async function createAnimationer(app) {
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
-    const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
+    const tid = nu.scen.rita(ms), text = nu.scen.stilla && lugn() && !(smalt.matches && innerHeight < 720) ? nu.post.steps.map(s => t(s.text)).join(' ') : t(stegVid(nu.post.steps, ms).text); // en stilla scen utan förlopp visar hela texten, annars syns bara det sista steget (på en låg mobil skulle den täcka platsen)
     if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     if (!$('flat-view').hidden) return;
@@ -116,7 +118,7 @@ export async function createAnimationer(app) {
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
-    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; if (nu.nara) lyft(); }
+    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
     if (hopp) nu.scen.rita(ms);
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
@@ -128,6 +130,21 @@ export async function createAnimationer(app) {
     const yta = globe.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), document.querySelector('.timebar'), document.querySelector('.masthead'), document.querySelector('.top-actions')]
       .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
     return freeArea({ w: yta.width, h: yta.height }, rutor);
+  }
+  /**
+   * Samma sak i Platt karta, som andelar av kartbilden (left, top, width, height) och hur stor en skärmpixel är där (px, py). Räknas en gång per
+   * visning, så att en skiss som ritas där ligger still på kartan när man drar i den.
+   */
+  function friKarta(former) {
+    const f = app.flatMap;
+    if (f.hidden || f.region || !f.w || ruta.hidden) return null;
+    if (nu.karta?.for !== innerWidth * 1e4 + innerHeight) {
+      const yta = f.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), ...document.querySelectorAll('.timebar, .masthead, .top-actions, .flat-zoom')]
+        .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
+      const a = freeArea({ w: f.w, h: f.h }, rutor, former), grad = f.degPerPx(), px = grad.lon / 360, py = grad.lat / 180, mitt = f.center;
+      nu.karta = { for: innerWidth * 1e4 + innerHeight, px, py, left: mitt.x + (a.x - f.w / 2) * px, top: mitt.y + (a.y - f.h / 2) * py, width: a.w * px, height: a.h * py };
+    }
+    return nu.karta;
   }
   function visaRam(k) {
     globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
@@ -168,7 +185,8 @@ export async function createAnimationer(app) {
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
     // Nära en skiss är det skissens mitt på klotets yta som ska dit, inte klotets mitt: kameran står lite under mitten, så de skiljer sig
     globe.camera.updateMatrixWorld();
-    const mitt = nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
+    // axel: scenen har själv vridit klotet så att platsen ligger mitt i kamerans bild, och lyftet är då lika stort från start till slut
+    const mitt = nu.axel ? globe.canvas.clientHeight / 2 : nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
     globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
@@ -185,12 +203,12 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    // På en låg mobil skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
-    const lag = smalt.matches && innerHeight < 720, resten = document.createElement(lag ? 'details' : 'span');
+    // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
+    const lag = smalt.matches && (innerHeight < 720 || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
-    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser.replace(/\.$/, '')}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
     const antal = {};
@@ -218,7 +236,7 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
+    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -235,6 +253,7 @@ export async function createAnimationer(app) {
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
+    if (!$('flat-view').hidden) { nu.karta = null; app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
     // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
     if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
@@ -263,13 +282,14 @@ export async function createAnimationer(app) {
     const id = ogonblick.eventId;
     if (!nu && !arAnimation(id)) return forutLage(lage);
     const e = data.byId[$('detail').dataset.eventId];
-    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true });
+    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy });
     globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
     synkaKnappar();
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
     if (lage === 'still') {
       rita(nu.post.duration);
-      lyft(); // knappen Spela om kan vara högre än Stoppa
+      lyft();
+      if (nu.nara) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
@@ -302,7 +322,7 @@ export async function createAnimationer(app) {
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
-  new MutationObserver(() => { if (!nu) return; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!nu) return; nu.karta = null; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
   for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
 

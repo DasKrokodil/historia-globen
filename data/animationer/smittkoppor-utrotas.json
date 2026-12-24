@@ -1,0 +1,76 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Fyra datum utan klockslag, öppnade 2026-12-24. Merca: Ali Maow Maalin, 23 år och kock på sjukhuset, fick feber den 22 oktober 1977 och utslag den 26 oktober (kapitel 22, s. 1062–1063); fallet bekräftades den 30–31 oktober, men kapitel 27 kallar den 26 oktober dagen för upptäckten. Birmingham: Janet Parker, fotograf vid universitetets medicinska fakultet, dog den 11 september 1978. Utredningen (Shooter 1980) säger att viruset kom från smittkoppslaboratoriet men kunde inte säkert avgöra hur. Hennes mor blev den sista kända sjuka och tillfrisknade (kapitel 23, s. 1097–1098). Nairobi: Afrikas horn förklarades fritt den 26 oktober 1979; hela världen kunde inte intygas förrän Kina var klart (kapitel 27). Världskommissionen skrev under den 9 december 1979 i Genève, och den 33:e Världshälsoförsamlingen antog slutsatserna den 8 maj 1980 (kapitel 27), i Palais des Nations enligt Fenner. Att Maalin blev frisk: CDC. Lägen ur GeoNames.",
+  "source": "who-fenner-1988-kap-27",
+  "camera": [
+    [
+      0,
+      24,
+      20,
+      1.1
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "side": "east",
+      "dy": -14,
+      "name": {
+        "sv": "Merca",
+        "en": "Merca",
+        "de": "Merca",
+        "es": "Merca",
+        "fr": "Merca"
+      }
+    },
+    {
+      "row": 1,
+      "side": "west",
+      "dy": -14,
+      "name": {
+        "sv": "Birmingham",
+        "en": "Birmingham",
+        "de": "Birmingham",
+        "es": "Birmingham",
+        "fr": "Birmingham"
+      }
+    },
+    {
+      "row": 2,
+      "side": "west",
+      "dy": 18,
+      "name": {
+        "sv": "Nairobi",
+        "en": "Nairobi",
+        "de": "Nairobi",
+        "es": "Nairobi",
+        "fr": "Nairobi"
+      }
+    },
+    {
+      "row": 3,
+      "side": "east",
+      "dy": 14,
+      "name": {
+        "sv": "Genève",
+        "en": "Geneva",
+        "de": "Genf",
+        "es": "Ginebra",
+        "fr": "Genève"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day"
+  ],
+  "rows": [
+    [1.716, 44.772, 1977, 10, 26],
+    [52.481, -1.9, 1978, 9, 11],
+    [-1.283, 36.817, 1979, 10, 26],
+    [46.227, 6.141, 1980, 5, 8]
+  ]
+}

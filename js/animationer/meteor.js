@@ -7,12 +7,15 @@ import { t as text } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, radVid, vinkel } from './bana.js';
 import { kurva, spar, kropp } from './kropp.js';
+import { luftexplosion } from './luftexplosion.js';
 
 const [SEK, LON, LAT, KM, FORSTA, TIDIGAST, SENAST] = [0, 1, 2, 3, 5, 6, 7], JORDRADIE = 6371; // kolumnerna i track
 /** Nedfarten mellan START och NERE. Tryckvågen: tiden går från VAG till MARK tills den hörs på marken, och till SLUT tills den har passerat staden (millisekunder). */
 export const START = 3400, NERE = 10000, VAG = 10600, MARK = 12200, SLUT = 17000;
 
-export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
+export function skapa(allt) {
+  if (allt.post.track.burst) return luftexplosion(allt); // ingen mätte den: en beräknad bana med spann (Tunguska 1908)
+  const { globe, grupp, post, data, farg, etikett, smal } = allt;
   const rader = post.track.rows, sista = rader.length - 1, sluttid = rader[sista][SEK];
   const punkt = r => latLonToVec3(r[LAT], r[LON], R * (1 + r[KM] / JORDRADIE));
   const bana = kurva(rader.map(punkt));
