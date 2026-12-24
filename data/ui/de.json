@@ -2399,6 +2399,7 @@
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
   "animation.sayDone": "Der Augenblick ist vorbei. {text}",
   "animation.elapsed": "{time} Std. nach dem Start",
+  "animation.afterQuake": "{time} nach dem Beben",
   "animation.open": "Animation abspielen: {year}",
   "animation.openShow": "Zeit und Ort anzeigen: {year}",
   "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
