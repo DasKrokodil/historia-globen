@@ -253,7 +253,8 @@ test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmar
   const storst = strommar.reduce((a, b) => (b[3] > a[3] ? b : a));
   assert.deepEqual(storst.slice(1, 4), [31.12, 40.1, 25]); // 07.07, cirka nio timmar, 25 km
   assert.equal(nar(ort('Herculaneum')), 19.1); // kvällen dag 1
-  for (const n of ['Pompeii', 'Stabiae']) assert.equal(nar(ort(n)), storst[1], n); // den största strömmen
+  assert.equal(nar(ort('Pompeii')), 30.12, 'nattens strömmar stannar utanför Pompeji, den 06.07 når dit');
+  assert.equal(nar(ort('Stabiae')), storst[1], 'den största strömmen');
   assert.equal(nar(ort('Misenum')), undefined, 'bara molnet nådde Misenum');
   for (const p of orter) { const h = p.point[2] / 60, r = nar(p); if (r) assert.ok(h >= r && h <= r + 1.8, `${p.name.en} ${h} mot ${r}`); }
   const timme = ms => t.rows[0][1] + (ms - t.play[0]) / (t.play[1] - t.play[0]) * t.hours;
