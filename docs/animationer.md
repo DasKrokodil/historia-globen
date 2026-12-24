@@ -3,7 +3,7 @@
 Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Knappens text vid katastrofer
-En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945, den 11 september 2001 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
+En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945, den 11 september 2001, Titanic 1912 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
 
 ## Delarna
 
@@ -38,7 +38,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
-| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Titanic 1912, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
@@ -107,6 +107,9 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - Valfritt: `iso` är timmar mellan de svaga linjerna (5 om den saknas). `stop` är håll där vågen inte ska ritas förbi ett smalt land, till exempel Malackahalvön: `[från, till, km]`, riktningar i grader från norr medsols och km från startplatsen. `quiet: true` är för katastrofer: faktarutan med sin bild och händelsernas färgade sken döljs medan animationen visas.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
+
+## Rutten vid en katastrof: `rutt`
+Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas märken och deras sken. `gone` är timmen då figuren stilla tonas bort; punkten och skylten står kvar. Rita inget annat vid platsen. `liner` är figuren för en stor ångare.
 
 ## Utbrottet: `askmoln`
 Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas och aska går ut längs marken. Askan ligger kvar där strömmarna har gått fram, med en linje längst ut. Vesuvius 79 är förlagan.

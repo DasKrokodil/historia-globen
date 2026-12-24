@@ -1,6 +1,7 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
 // storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927 och Columbus 1492; en ny rutt behöver bara en post och en fil med lägen.
+// För katastrofer: quiet döljer faktarutan, händelsernas märken och deras sken, och gone är timmen då figuren stilla tonas bort.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
@@ -23,6 +24,11 @@ const SILUETTER = {
     [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
     [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
   ],
+  liner: [ // fyra skorstenar och två master, för en stor ångare
+    [[-0.82, -0.14], [0.86, -0.14], [0.76, -0.4], [-0.72, -0.4]], [[-0.56, -0.12], [0.5, -0.12], [0.44, 0.04], [-0.5, 0.04]], // skrovet och däcken
+    ...[-0.4, -0.16, 0.08, 0.32].map(x => [[x - 0.05, 0.02], [x + 0.05, 0.02], [x + 0.02, 0.36], [x - 0.08, 0.36]]),
+    [[-0.67, -0.12], [-0.63, -0.12], [-0.63, 0.46], [-0.67, 0.46]], [[0.63, -0.12], [0.67, -0.12], [0.67, 0.46], [0.63, 0.46]],
+  ],
   plane: [
     [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
     [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
@@ -32,7 +38,7 @@ const SILUETTER = {
 const VRIDS = new Set(['plane']);
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
-  const { rows, figures, places = [], start } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
+  const { rows, figures, places = [], start, gone, quiet } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
@@ -50,7 +56,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
+    return { rader, langd, linje, bricka, delar, vrids: VRIDS.has(sort), borta: gone != null ? tidForTimme(post.steps, gone) : kvar ? tidForTimme(post.steps, framme) : Infinity };
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
@@ -65,7 +71,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   };
 
   return {
-    egenKlocka: true, langKlocka: !start,
+    egenKlocka: true, langKlocka: !start, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
       const timme = timmeVid(post.steps, ms), px = globe._pxWorld(), radie = 17 * px;
       for (const r of rutter) {
@@ -84,6 +90,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
           const kurs = punkt(ruttVid(r.rader, null, Math.min(r.langd, ritad.langd + 0.01))).sub(punkt(ruttVid(r.rader, null, Math.max(0, ritad.langd - 0.01))));
           r.delar[2].rotation.z = Math.atan2(kurs.dot(norr), kurs.dot(ost));
         } else r.delar[2].scale.x = ritad.ostut ? 1 : -1;
+        if (quiet && !r.vrids) { // vågrätt i bilden: nära klotets kant skulle fartyget annars luta, och se ut att sjunka
+          const hoger = new THREE.Vector3().setFromMatrixColumn(globe.camera.matrixWorld, 0).transformDirection(globe.group.matrixWorld.clone().invert());
+          r.delar[2].rotation.z = Math.atan2(hoger.dot(norr), hoger.dot(ost));
+        }
         const syns = r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms);
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
@@ -105,7 +115,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const { aspect, fov } = globe.camera, fri = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
       const zoom = Math.max(0.8, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
-      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
+      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom, utanMarkorer: !!quiet };
     },
     /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
     platt(ctx, W, H, u) {

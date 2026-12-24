@@ -394,6 +394,22 @@ test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal
   assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
 });
 
+test('Titanic 1912: utredningarnas tider och läge, stegen följer klockan, och fartyget tonas bort först vid förlisningen', () => {
+  const m = animationer.find(x => x.event === 'titanic-sjunker'), { rows, start, gone, quiet } = las(m.track);
+  const nar = timme => new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 16); // fartygets tid
+  assert.equal(nar(rows[0][1]), '1912-04-10T12:15');
+  assert.deepEqual([rows[10][1], gone].map(h => nar(h + 0.005)), ['1912-04-14T23:40', '1912-04-15T02:20']); // timmarna har två decimaler
+  assert.ok(Math.abs(rows[10][1] - (107 + 25 / 60)) < 0.01 && Math.abs(gone - (110 + 5 / 60)) < 0.01);
+  assert.deepEqual(rows[10].slice(2), rows[11].slice(2));
+  assert.equal(quiet, true);
+  assert.equal(m.steps[4].hour, rows[10][1]); assert.equal(m.steps[5].hour, rows[10][1]); assert.equal(m.steps[6].hour, gone); // rubriken står kvar på den 14 april medan texten säger 23.40
+  const vrak = vinkel([rows[11][3], rows[11][2]], byId[m.event].location.coordinates) * 6371;
+  assert.ok(Math.abs(vrak - 24) < 1, `${vrak} km till vraket`); // talet i bildtexten
+  const knop = vinkel([rows[9][3], rows[9][2]], [rows[10][3], rows[10][2]]) * 6371 / 1.852 / (rows[10][1] - rows[9][1]);
+  assert.ok(knop > 20 && knop < 24, `${knop} knop`); // utredningen: omkring 22
+  assert.ok(m.steps.at(-1).text.sv.includes('tragedi') && !/\d/.test(m.steps.at(-1).text.sv)); // inga dödstal
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -409,5 +425,5 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'titanic-sjunker', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });

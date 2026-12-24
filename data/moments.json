@@ -513,6 +513,109 @@
         }
       ],
       "track": "data/animationer/attackerna-11-september-2001.json"
+    },
+    {
+      "event": "titanic-sjunker",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "rutt",
+      "duration": 29000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "brittiska-titanicutredningen-1912",
+        "usa-senaten-titanic-1912-resan",
+        "usa-senaten-titanic-1912-is",
+        "usa-senaten-titanic-1912-kollisionen",
+        "wp-titanic"
+      ],
+      "caption": {
+        "sv": "Skeppet är förstorat. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån.",
+        "en": "The ship is enlarged. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away.",
+        "de": "Das Schiff ist vergrößert. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden.",
+        "es": "El barco está ampliado. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros.",
+        "fr": "Le navire est agrandi. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 10 april 1912 lämnar Titanic Southampton på sin första resa, mot New York.",
+            "en": "On 10 April 1912, Titanic leaves Southampton on its first voyage, bound for New York.",
+            "de": "Am 10. April 1912 verlässt die Titanic Southampton zu ihrer ersten Fahrt nach New York.",
+            "es": "El 10 de abril de 1912, el Titanic zarpa de Southampton en su primer viaje, rumbo a Nueva York.",
+            "fr": "Le 10 avril 1912, le Titanic quitte Southampton pour son premier voyage, vers New York."
+          }
+        },
+        {
+          "at": 4800,
+          "hour": 3,
+          "text": {
+            "sv": "Fler passagerare kommer ombord i Cherbourg och i Queenstown på Irland.",
+            "en": "More passengers board at Cherbourg and at Queenstown in Ireland.",
+            "de": "Weitere Passagiere kommen in Cherbourg und im irischen Queenstown an Bord.",
+            "es": "Suben más pasajeros en Cherburgo y en Queenstown, en Irlanda.",
+            "fr": "D’autres passagers embarquent à Cherbourg et à Queenstown, en Irlande."
+          }
+        },
+        {
+          "at": 9500,
+          "hour": 25.25,
+          "text": {
+            "sv": "Sedan följer fartyget den vanliga vägen västerut över Atlanten.",
+            "en": "The ship then follows the usual route west across the Atlantic.",
+            "de": "Dann folgt das Schiff der üblichen Route nach Westen über den Atlantik.",
+            "es": "Después, el barco sigue la ruta habitual hacia el oeste por el Atlántico.",
+            "fr": "Le navire suit ensuite la route habituelle vers l’ouest, à travers l’Atlantique."
+          }
+        },
+        {
+          "at": 14200,
+          "hour": 92.75,
+          "text": {
+            "sv": "Den 14 april kommer flera varningar om is. Farten sänks inte.",
+            "en": "On 14 April several ice warnings arrive. The speed is not reduced.",
+            "de": "Am 14. April gehen mehrere Eiswarnungen ein. Das Tempo wird nicht verringert.",
+            "es": "El 14 de abril llegan varios avisos de hielo. No se reduce la velocidad.",
+            "fr": "Le 14 avril, plusieurs alertes signalent des glaces. La vitesse n’est pas réduite."
+          }
+        },
+        {
+          "at": 19000,
+          "hour": 107.42,
+          "text": {
+            "sv": "Klockan 23.40 kolliderar Titanic med ett isberg.",
+            "en": "At 11.40 p.m. Titanic collides with an iceberg.",
+            "de": "Um 23.40 Uhr kollidiert die Titanic mit einem Eisberg.",
+            "es": "A las 23:40, el Titanic choca con un iceberg.",
+            "fr": "À 23 h 40, le Titanic heurte un iceberg."
+          }
+        },
+        {
+          "at": 23000,
+          "hour": 107.42,
+          "text": {
+            "sv": "Klockan 2.20 den 15 april sjunker fartyget.",
+            "en": "At 2.20 a.m. on 15 April the ship sinks.",
+            "de": "Am 15. April um 2.20 Uhr sinkt das Schiff.",
+            "es": "A las 2:20 del 15 de abril, el barco se hunde.",
+            "fr": "Le 15 avril à 2 h 20, le navire sombre."
+          }
+        },
+        {
+          "at": 26500,
+          "hour": 110.08,
+          "text": {
+            "sv": "Det var en tragedi. Livbåtarna hade bara plats för drygt hälften av dem ombord. Människorna i livbåtarna togs upp av fartyget Carpathia på morgonen.",
+            "en": "It was a tragedy. The lifeboats had room for only just over half of those on board. The people in the lifeboats were picked up by the ship Carpathia in the morning.",
+            "de": "Es war eine Tragödie. Die Rettungsboote boten nur gut der Hälfte der Menschen an Bord Platz. Die Menschen in den Booten nahm am Morgen das Schiff Carpathia auf.",
+            "es": "Fue una tragedia. En los botes salvavidas solo cabía algo más de la mitad de las personas a bordo. Por la mañana, el barco Carpathia recogió a quienes estaban en los botes.",
+            "fr": "Ce fut une tragédie. Les canots de sauvetage n’avaient de place que pour un peu plus de la moitié des personnes à bord. Au matin, le navire Carpathia recueillit les occupants des canots."
+          }
+        }
+      ],
+      "track": "data/animationer/titanic-sjunker.json"
     }
   ],
   "journeys": [

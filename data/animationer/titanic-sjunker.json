@@ -1,0 +1,131 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar efter avgången från Southampton den 10 april 1912 kl. 12.15 (USA:s senat), räknade på fartygets egen klocka; start är därför inte världstid utan fartygets tid, så att datumet i rutan stämmer med källorna. Den brittiska utredningen (öppnad 2026-12-24) ger kollisionen den 14 april kl. 23.40, förlisningen den 15 april kl. 2.20, båda vid 41°46′ N, 50°14′ V, och rutten: storcirkeln från Fastnet till 42° N, 47° V och sedan nästan rakt västerut. Svängen skulle ha skett omkring kl. 17.20 men gjordes kl. 17.50, cirka 10 engelska mil längre fram; på kartan ritas den vanliga svängpunkten. Källorna säger bara 'sent på eftermiddagen' för Cherbourg och 'mitt på dagen' för Queenstown: timmarna där är ungefärliga och visas aldrig. Punkterna öster om Isle of Wight, söder om Scillyöarna och utanför Queenstown är tillagda så att linjen går till havs, inte ur någon källa. Den amerikanska utredningen anger kl. 23.46 för kollisionen. Vraket ligger 24 km från utredningarnas läge (Wikipedia, 41,7325° N, 49,9469° V). Fartyget tonas bort på kartan vid förlisningen; inget annat visas.",
+  "source": "brittiska-titanicutredningen-1912",
+  "quiet": true,
+  "start": "1912-04-10T12:15Z",
+  "gone": 110.08,
+  "figures": [
+    "liner"
+  ],
+  "places": [
+    {
+      "row": 0,
+      "side": "east",
+      "dy": 24,
+      "name": {
+        "sv": "Southampton",
+        "en": "Southampton",
+        "de": "Southampton",
+        "es": "Southampton",
+        "fr": "Southampton"
+      }
+    },
+    {
+      "row": 5,
+      "reveal": "reached",
+      "side": "west",
+      "dy": -20,
+      "name": {
+        "sv": "Queenstown",
+        "en": "Queenstown",
+        "de": "Queenstown",
+        "es": "Queenstown",
+        "fr": "Queenstown"
+      }
+    },
+    {
+      "row": 10,
+      "reveal": "reached",
+      "side": "east",
+      "dy": 32,
+      "name": {
+        "sv": "41°46′ N, 50°14′ V",
+        "en": "41°46′ N, 50°14′ W",
+        "de": "41°46′ N, 50°14′ W",
+        "es": "41°46′ N, 50°14′ O",
+        "fr": "41°46′ N, 50°14′ O"
+      }
+    }
+  ],
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "rows": [
+    [
+      0,
+      0,
+      50.9025,
+      -1.4042
+    ],
+    [
+      0,
+      2,
+      50.68,
+      -0.95
+    ],
+    [
+      0,
+      5.5,
+      49.65,
+      -1.62
+    ],
+    [
+      0,
+      7.5,
+      49.65,
+      -1.62
+    ],
+    [
+      0,
+      16,
+      49.7,
+      -6.4
+    ],
+    [
+      0,
+      23.75,
+      51.85,
+      -8.3
+    ],
+    [
+      0,
+      25.25,
+      51.85,
+      -8.3
+    ],
+    [
+      0,
+      26.4,
+      51.55,
+      -8.3
+    ],
+    [
+      0,
+      29,
+      51.35,
+      -9.62
+    ],
+    [
+      0,
+      101.08,
+      42,
+      -47
+    ],
+    [
+      0,
+      107.42,
+      41.767,
+      -50.233
+    ],
+    [
+      0,
+      110.08,
+      41.767,
+      -50.233
+    ]
+  ]
+}
