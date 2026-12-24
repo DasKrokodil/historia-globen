@@ -85,6 +85,8 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
+js/platt-prov.js         provläget Mjuk övergång (?prova=platt): klotet rullas ut till Platt karta med markörer, etiketter och bågar; hämtas bara med provläget (#3817)
+js/platt-projektion.js   formeln för övergången (yta, markörer och bågar), utan three.js; provas i tests/platt-projektion.test.mjs (#3817)
 js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/animationer.js       provläget Animationer (?prova=animationer): uppspelaren för animationer av händelser, scenerna ligger i js/animationer/ (#4739, docs/animationer.md)

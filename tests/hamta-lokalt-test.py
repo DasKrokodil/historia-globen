@@ -1117,7 +1117,7 @@ def prov_indata():
         return kod, korda, '\n'.join(rader)
 
     kod, korda, text = kor_indata({'LAGE': 'urls', 'NAMN': 'prov', 'ADRESSER': f'{u} a', 'TORR': 'false'})
-    check(kod == 0 and '--bara-wikimedia' in korda[0] and '--push' in korda[0] and korda[1] == f'{u}\ta\n',
+    check(kod == 1 and '--bara-wikimedia' in korda[0] and '--push' in korda[0] and korda[1] == f'{u}\ta\n',
           f'indata: urls kör --urls med värdkontroll: {korda}')
     check('Pushade grenar: inkommande/prov' in text and 'git fetch origin inkommande/prov' in text, f'indata: sammanfattningen: {text}')
     for env in ({'LAGE': 'urls', 'ADRESSER': u}, {'LAGE': 'artbilder'}, {'LAGE': 'huvudstader'},
@@ -1147,12 +1147,88 @@ def prov_indata():
         else:
             check(False, 'indata: --bara-wikimedia avvisar andra värdar')
 
+    prov_webbsida_och_mp3()
+    prov_sammanfattning()
+
     # arbetsflödet: fälten får bara nå skalet som miljövariabler, och bara workflow_dispatch
     flode = (ROOT / '.github' / 'workflows' / 'hamta-kvar.yml').read_text(encoding='utf-8')
-    kod_ = flode.split('        run: |\n', 1)[1]
+    kod_ = flode.split('        run: |\n', 1)[1].split('\n  sprakljud:\n', 1)[0]
     check('${{' not in kod_, 'indata: ingen ${{ }} i run-blocket')
     check('pull_request_target:' not in flode and 'schedule:' not in flode and 'secrets.' not in flode,
           'indata: bara workflow_dispatch, inga hemligheter')
+    check("github.ref == 'refs/heads/main' || inputs.torr" in flode, 'flöde: från en annan gren än main går bara en torr körning')
+    ljudjobb = flode.split('\n  sprakljud:\n', 1)[1]
+    check('needs: hamta' in ljudjobb and "github.ref == 'refs/heads/main'" in ljudjobb and '!inputs.torr' in ljudjobb
+          and 'uses: ./.github/workflows/hamta-sprakljud.yml' in ljudjobb, 'flöde: språkljuden tas efter omgångarna, i samma knapptryck')
+    ljudflode = (ROOT / '.github' / 'workflows' / 'hamta-sprakljud.yml').read_text(encoding='utf-8')
+    check('  workflow_call:\n' in ljudflode, 'flöde: språkljuden går att köra från Hämta allt kvar')
+
+
+def prov_webbsida_och_mp3():
+    """#3204: webbsidor sparas när listan säger .html, en webbläsarkontroll gör det aldrig. #4723: en för stor ljudfil tas som mp3."""
+    sida = b'<!DOCTYPE html>\n<html lang="en"><head><title>Pomare</title></head></html>'
+    kontroll = b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title>'
+    check(hl.htmltyp(sida) == 'html' and hl.htmltyp(kontroll) is None and hl.htmltyp(PNG) is None, 'webbsida: känns igen, kontrollsidan avvisas')
+    ok, nekad, utan = 'https://example.org/a', 'https://teara.govt.nz/b', 'https://example.org/c'
+    flac = 'File:Chopin - Nocturne (Frank Levy).flac'
+    mp3 = hl.mp3_url(flac)
+    check(mp3.startswith('https://upload.wikimedia.org/wikipedia/commons/transcoded/') and mp3.endswith('.flac.mp3'), f'mp3: {mp3}')
+    check(hl.tillaten_adress(mp3), 'mp3: adressen är tillåten')
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = Path(tmp) / 'l.txt'
+        lista.write_text(f'{ok}\ta.html\n{nekad}\tb.html\n{utan}\tc\n{flac}\tchopin.flac\n', encoding='utf-8')
+        h, t, _ = hamtare({ok: (200, {}, sida), nekad: (403, {'cf-mitigated': 'challenge'}, b''), utan: (200, {}, sida),
+                           hl.filepath_url(flac): (200, {'content-length': '61000000'}, b'fLaC' + b'0' * 2_000_000),
+                           mp3: (200, {}, b'ID3' + b'0' * 100)})
+        h.max_mb = 1
+        filer = {f['ref']: f for f in hl.kor(hl.las_urls(lista), Path(tmp) / 'ut', h, paus=0, logg=lambda *a: None)['filer']}
+        huvuden = {u: hu for u, hu in t.anrop}
+    check(filer[ok].get('fil') == 'a.html', f'webbsida: sparas: {filer[ok]}')
+    check('webbläsarkontroll' in filer[nekad]['skal'] and hl.saknas_orsak(filer[nekad]['skal']) == 'hemifran', f'webbsida: 403: {filer[nekad]}')
+    check(filer[utan]['status'] == 'ej hämtad', 'webbsida: utan .html i listan sparas ingen webbsida')
+    check(filer[flac].get('fil') == 'chopin.mp3' and 'mp3-version' in filer[flac]['hamtad_som'], f'mp3: för stort original ger mp3: {filer[flac]}')
+    check('text/html' in huvuden[ok].get('Accept', '') and huvuden[ok]['User-Agent'] == hl.USER_AGENT, 'webbsida: ärlig User-Agent och Accept')
+    check('Accept' not in huvuden[mp3], 'webbsida: Accept skickas bara för webbsidor')
+
+
+def prov_sammanfattning():
+    """Körningens sida: grenar, orsaker och kommandon, och kod 0 när inget nytt finns att läsa in."""
+    for skal, vantat in (('adress: HTTP 403', 'hemifran'), ('original: HTTP 429 efter 3 försök', 'igen'), ('avbröts: HTTP 429', 'igen'),
+                         ('nätfel (URLError) efter 3 försök', 'igen'), ('adress: HTTP 404', 'agent'), ('filen är större än 50 MB', 'agent')):
+        check(hl.saknas_orsak(skal) == vantat, f'sammanfattning: {skal} är {vantat}')
+
+    def kor_allt(utfall, finns=()):
+        """utfall: {omgång: (pushas, [(ref, skäl eller None)])}; alla andra omgångar finns redan."""
+        namn = [n for n, _, _ in hl.allt_kvar_steg()]
+        grenar = set(namn) - set(utfall) | set(finns)
+
+        def kor(argv):
+            grenar.update(n for n, (pushas, _) in utfall.items() if pushas)
+            return int(any(s for _, filer in utfall.values() for _, s in filer))
+
+        def las(n):
+            return {'filer': [{'ref': a, 'status': 'ej hämtad' if s else 'ok', 'skal': s} for a, s in utfall[n][1]]}
+        with tempfile.TemporaryDirectory() as tmp:
+            sida = Path(tmp) / 's.md'
+            kod = hl.indata_main({'TORR': 'false', 'GITHUB_STEP_SUMMARY': str(sida)}, kor=kor, frag_gren=lambda n: n in grenar,
+                                 logg=lambda *a: None, las=las)
+            return kod, sida.read_text(encoding='utf-8')
+
+    kod, text = kor_allt({})
+    check(kod == 0 and 'Inga nya grenar' in text and 'Inget saknas' in text, f'sammanfattning: inget nytt är grönt: {kod} {text}')
+    te = 'https://teara.govt.nz/en/x'
+    kod, text = kor_allt({'ljud': (False, [(te, 'adress: HTTP 403')])})
+    check(kod == 0 and 'python3 tools/hamta_lokalt.py --allt-kvar --push' in text and f'\n{te}\n' in text and 'teara.govt.nz (stoppar alltid' in text,
+          f'sammanfattning: bara 403 är grönt, med kommando och adress: {kod} {text}')
+    kod, text = kor_allt({'ljud': (True, [('File:A.ogg', None), ('File:B.ogg', 'original: HTTP 429 efter 3 försök')])})
+    check(kod == 1 and '```\ninkommande/ljud\n```' in text and '--namn ljud-rest --original --lista data/utkast/ljud/hamta.txt --push' in text
+          and 'rött med avsikt' in text, f'sammanfattning: ny gren är röd, och resten har ett kommando: {kod} {text}')
+    kod, text = kor_allt({'ljud': (False, [('File:B.ogg', 'original: HTTP 429 efter 3 försök')])})
+    check(kod == 1 and 'Run workflow' in text, 'sammanfattning: 429 utan gren: kör igen')
+    kod, text = kor_allt({'ljud': (False, [('File:A.ogg', None)])})
+    check(kod == 1 and 'Gick fel' in text, 'sammanfattning: hämtat men inte pushat är ett fel')
+    kod, text = kor_allt({'ljud': (False, [('File:<b>`x`.ogg', 'HTTP 404\n# rubrik')])})
+    check(kod == 1 and '<b>' not in text and '\n# rubrik' not in text and 'Listan behöver rättas' in text, 'sammanfattning: text från nätet blir ofarlig')
 
 
 if __name__ == '__main__':
