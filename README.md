@@ -263,6 +263,7 @@ data/turer/           guidade turer: index.json och en fil per tur med steg (år
 data/sources.json     källregister
 data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
 data/ord.json         språklabbets ord på fem språk, grupperade efter ursprung med källa (provläge, #4200)
+data/sprak.json       språken i Språkens historia: första och sista text, släktskap, möten och ensamma språk med källa (provläge, #4725)
 data/humor/           humor.json: satirvarianter per händelse, bara sv och en, approved: true sätts av en människa (#924, #2623)
 data/version.json     versionsnummer och länk till releaserna
 data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)

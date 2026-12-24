@@ -1,0 +1,660 @@
+[
+  {
+    "id": "wp-sumerian-language",
+    "title": "Sumerian language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sumerian_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-egyptian-language",
+    "title": "Egyptian language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Egyptian_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-coptic-language",
+    "title": "Coptic language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Coptic_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-abydos-egypt",
+    "title": "Abydos, Egypt – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Abydos,_Egypt",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-akkadian-language",
+    "title": "Akkadian language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Akkadian_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-old-chinese",
+    "title": "Old Chinese – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Old_Chinese",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-mangulam",
+    "title": "Mangulam – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mangulam",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-tamil-language",
+    "title": "Tamil language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tamil_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-tamil-inscriptions",
+    "title": "Tamil inscriptions – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tamil_inscriptions",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-classic-maya-language",
+    "title": "Classic Maya language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Classic_Maya_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-guugu-yimithirr-language",
+    "title": "Guugu Yimithirr language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Guugu_Yimithirr_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-documentation-malagasy",
+    "title": "Documentation of the Malagasy language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Documentation_of_the_Malagasy_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-romani-language",
+    "title": "Romani language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Romani_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-hindi",
+    "title": "Hindi – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hindi",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-old-hindi",
+    "title": "Old Hindi – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Old_Hindi",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-navajo-language",
+    "title": "Navajo language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navajo_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-athabaskan-languages",
+    "title": "Athabaskan languages – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Athabaskan_languages",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-ket-language",
+    "title": "Ket language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ket_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-dene-yeniseian-languages",
+    "title": "Dene–Yeniseian languages – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dene%E2%80%93Yeniseian_languages",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-haitian-creole",
+    "title": "Haitian Creole – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Haitian_Creole",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-tok-pisin",
+    "title": "Tok Pisin – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tok_Pisin",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-nicaraguan-sign-language",
+    "title": "Nicaraguan Sign Language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nicaraguan_Sign_Language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-hand-of-irulegi",
+    "title": "Hand of Irulegi – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hand_of_Irulegi",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-history-basque-language",
+    "title": "History of the Basque language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/History_of_the_Basque_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-aquitanian-language",
+    "title": "Aquitanian language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aquitanian_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-irulegi",
+    "title": "Irulegi – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Irulegi",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-ainu-language",
+    "title": "Ainu language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ainu_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-hadza-language",
+    "title": "Hadza language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hadza_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-burketown",
+    "title": "Burketown – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burketown",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wp-kongo-language",
+    "title": "Kongo language – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kongo_language",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-sume1241",
+    "title": "Glottolog 5.4: Sumerian, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/sume1241",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-egyp1246",
+    "title": "Glottolog 5.4: Egyptian (Ancient), klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/egyp1246",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-copt1239",
+    "title": "Glottolog 5.4: Coptic, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/copt1239",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-akka1240",
+    "title": "Glottolog 5.4: Akkadian, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/akka1240",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-oldc1244",
+    "title": "Glottolog 5.4: Old Chinese, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/oldc1244",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-tami1289",
+    "title": "Glottolog 5.4: Tamil, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/tami1289",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-epig1241",
+    "title": "Glottolog 5.4: Epigraphic Mayan, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/epig1241",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-cusc1236",
+    "title": "Glottolog 5.4: Cusco Quechua, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/cusc1236",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-gugu1255",
+    "title": "Glottolog 5.4: Guugu Yimidhirr, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/gugu1255",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-plat1254",
+    "title": "Glottolog 5.4: Plateau Malagasy, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/plat1254",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-maan1238",
+    "title": "Glottolog 5.4: Ma'anyan, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/maan1238",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-roma1329",
+    "title": "Glottolog 5.4: Romani, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/roma1329",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-vlax1238",
+    "title": "Glottolog 5.4: Vlax Romani, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/vlax1238",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-nava1243",
+    "title": "Glottolog 5.4: Navajo, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/nava1243",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-gwic1235",
+    "title": "Glottolog 5.4: Gwich'in, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/gwic1235",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-kett1243",
+    "title": "Glottolog 5.4: Ket, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/kett1243",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-hait1244",
+    "title": "Glottolog 5.4: Haitian, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/hait1244",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-tokp1240",
+    "title": "Glottolog 5.4: Tok Pisin, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/tokp1240",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-nica1238",
+    "title": "Glottolog 5.4: Nicaraguan Sign Language, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/nica1238",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-basq1248",
+    "title": "Glottolog 5.4: Basque, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/basq1248",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-ainu1240",
+    "title": "Glottolog 5.4: Hokkaido Ainu, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/ainu1240",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-hadz1240",
+    "title": "Glottolog 5.4: Hadza, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/hadz1240",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-fonn1241",
+    "title": "Glottolog 5.4: Fon, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/fonn1241",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-koon1244",
+    "title": "Glottolog 5.4: South-Central Koongo, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/koon1244",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-tain1254",
+    "title": "Glottolog 5.4: Taino, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/tain1254",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-kuan1248",
+    "title": "Glottolog 5.4: Kuanua, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/kuan1248",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-stan1295",
+    "title": "Glottolog 5.4: German, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/stan1295",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "glottolog-samo1305",
+    "title": "Glottolog 5.4: Samoan, klassificering och läge",
+    "url": "https://glottolog.org/resource/languoid/id/samo1305",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "kelley-2024-seals-signs",
+    "title": "Kelley, Cartolano och Ferrara 2024: Seals and signs: tracing the origins of writing in ancient South-west Asia, Antiquity",
+    "url": "https://doi.org/10.15184/aqy.2024.165",
+    "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "isac-visible-language-2",
+    "title": "Visible Language (Part II): Inventions of writing in the ancient Middle East and beyond – Institute for the Study of Ancient Cultures Museum (Google Arts & Culture)",
+    "url": "https://artsandculture.google.com/story/4AXR09XM5lg0hw",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "ebsco-akkadian-language",
+    "title": "Akkadian language – EBSCO Research Starters",
+    "url": "https://www.ebsco.com/research-starters/language-and-linguistics/akkadian-language",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "ebsco-ket-language",
+    "title": "Ket language – EBSCO Research Starters",
+    "url": "https://www.ebsco.com/research-starters/language-and-linguistics/ket-language",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "gac-mangulam-inscriptions",
+    "title": "Mangulam Inscriptions – Friends of Heritage Sites, Tamil Nadu (Google Arts & Culture)",
+    "url": "https://artsandculture.google.com/story/2QXBCZ6z1B635Q",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "britac-heggarty-andes",
+    "title": "Heggarty, P.: rapport från symposiet om språk och arkeologi i Anderna, British Academy (PDF)",
+    "url": "https://www.thebritishacademy.ac.uk/sites/default/files/04-heggarty.pdf",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "andc-borrowings-aboriginal",
+    "title": "Borrowings from Australian Aboriginal Languages – Australian National Dictionary Centre, Australian National University",
+    "url": "https://slll.cass.anu.edu.au/centres/andc/borrowings-australian-aboriginal-languages",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "adelaar-2024-houtman",
+    "title": "Adelaar 2024: Malay (and Javanese) loanwords in Frederick de Houtman’s Malagasy wordlist, Wacana 25:3 (sammanfattningen läst)",
+    "url": "https://scholarhub.ui.ac.id/wacana/vol25/iss3/4",
+    "license": "CC BY-NC 4.0 (bara länkad, ingen text kopierad)",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "adelaar-anu-borneo",
+    "title": "Adelaar: Borneo as a Cross-Roads for Comparative Austronesian Linguistics, avsnittet om Madagaskar, ANU Press",
+    "url": "https://press-files.anu.edu.au/downloads/press/p69411/html/ch04s02.html",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "adelaar-tufs-madagascar",
+    "title": "Adelaar: A Linguist’s perspective on the settlement history of Madagascar, Tokyo University of Foreign Studies (PDF)",
+    "url": "https://tufs.repo.nii.ac.jp/record/1402/files/04Adelaar.pdf",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "serva-2011-malagasy",
+    "title": "Serva, Petroni, Volchenkov och Wichmann 2011: Malagasy Dialects and the Peopling of Madagascar, arXiv 1102.2180 (PDF)",
+    "url": "https://arxiv.org/pdf/1102.2180",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "adiego-2020-romani-texts",
+    "title": "Adiego: kapitel om de tidigaste skriftliga beläggen på romani (1515 till 1845), Springer (sammanfattningen läst)",
+    "url": "https://doi.org/10.1007/978-3-030-28105-2_3",
+    "license": "Bara länkad källa (alla rättigheter förbehållna), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "coe-romani-lexicon",
+    "title": "Halwachs: Factsheets on Romani Language 2.0, Words / Lexicon – Romani-Projekt Graz och Europarådet (PDF)",
+    "url": "https://rm.coe.int/factsheets-on-romani-language-2-0-words-lexicon/1680aac45b",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "coe-romani-history",
+    "title": "From India to Europe: Factsheets on Romani History – Europarådet (PDF)",
+    "url": "https://rm.coe.int/from-india-to-europe-factsheets-on-romani-history/16808b18ed",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "naa-ms104b-navajo",
+    "title": "MS 104-b Navajo vocabulary (Simpson, 1849) – National Anthropological Archives, Smithsonian Institution (PDF)",
+    "url": "https://sirismm.si.edu/EADpdfs/NAA.MS104B.pdf",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "ynlc-gwichin",
+    "title": "About the Gwich’in language – Yukon Native Language Centre",
+    "url": "https://ynlc.ca/about-the-gwichin-language/",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "anlc-gwichin",
+    "title": "Gwich’in – Alaska Native Language Center, University of Alaska Fairbanks",
+    "url": "https://www.uaf.edu/anlc/languages-move/gwichin.php",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "anla-gwichin",
+    "title": "Guide to the Gwich’in Athabaskan Language Collection – Alaska Native Language Archive",
+    "url": "https://uaf.edu/anla/collections/gwichin",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "anlc-dene-yeniseian",
+    "title": "Dene-Yeniseian Languages – Alaska Native Language Center, University of Alaska Fairbanks",
+    "url": "https://www.uaf.edu/anlc/research-and-resources/resources/archives/dene_yeniseian_languages.php",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "khabtagaeva-yeniseian",
+    "title": "Khabtagaeva: artikel om släktskapsord i jenisejspråken, Università di Napoli L’Orientale (PDF)",
+    "url": "https://unora.unior.it/retrieve/dfd1bedd-b1a9-d55a-e053-3705fe0af723/kinship%20terminology.pdf",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "wold-ket",
+    "title": "Vajda och Nefedov: Vocabulary Ket, World Loanword Database",
+    "url": "https://wold.clld.org/vocabulary/18",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "apics-survey-49",
+    "title": "Fattier: Haitian Creole, översiktskapitel 49, APiCS Online",
+    "url": "https://apics-online.info/surveys/49",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "apics-haitian-creole",
+    "title": "Fattier: Structure dataset 49, Haitian Creole, APiCS Online",
+    "url": "https://apics-online.info/contributions/49",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "apics-survey-22",
+    "title": "Smith och Siegel: Tok Pisin, översiktskapitel 22, APiCS Online",
+    "url": "https://apics-online.info/surveys/22",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "hawaii-langnet-tokpisin",
+    "title": "Tok Pisin – Language Varieties, University of Hawaiʻi",
+    "url": "https://hawaii.edu/satocenter/langnet/definitions/tokpisin.html",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "ema-lisette",
+    "title": "The Many Faces of ‘Lisette’ – Early Music America",
+    "url": "https://earlymusicamerica.org/?p=94586",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "sciam-nicaragua-sign",
+    "title": "In Nicaragua, a Language Is Born – Scientific American",
+    "url": "https://www.scientificamerican.com/article/in-nicaragua-a-language-i/",
+    "license": "© Scientific American (bara länkad som källa, ingen text kopierad)",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "atlasobscura-nicaraguan-sign",
+    "title": "How Deaf Children in Nicaragua Created a New Language – Atlas Obscura",
+    "url": "https://www.atlasobscura.com/articles/what-is-nicaraguan-sign-language",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "nebrija-basque",
+    "title": "The Basque Language – Fundación Antonio de Nebrija (Google Arts & Culture)",
+    "url": "https://artsandculture.google.com/story/the-basque-language-fundacion-antonio-de-nebrija/UgVhQPw0HwZkCw?hl=en",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "sato-bugaeva-ainu",
+    "title": "Sato och Bugaeva: The Study of Old Documents of Hokkaido and Kuril Ainu, Hokkaido University (PDF)",
+    "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/73723/05_sato&bugaeva.pdf",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "majewicz-ainu",
+    "title": "Majewicz: A new vision and new frontiers, om ainuforskningens historia, Silva Iaponicarum (PDF)",
+    "url": "https://pressto.amu.edu.pl/index.php/silvajp/article/download/43877/36424/101460",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "lex-hadza",
+    "title": "Hadza – Lex.dk (Adam Hyllested)",
+    "url": "https://lex.dk/hadza",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "rift-valley-bibliography",
+    "title": "Rift Valley Bibliography v1.4 (Zenodo, PDF)",
+    "url": "https://zenodo.org/records/4659927",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "bouckaert-2018-pama-nyungan",
+    "title": "Bouckaert, Bowern och Atkinson 2018: The origin and expansion of Pama–Nyungan languages across Australia, Nature Ecology & Evolution (sammanfattningen läst)",
+    "url": "https://doi.org/10.1038/s41559-018-0489-3",
+    "license": "Bara länkad källa (sammanfattningen läst), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "auckland-pama-nyungan",
+    "title": "Tracking the spread of early hunter-gatherers through language – University of Auckland",
+    "url": "https://www.auckland.ac.nz/en/news/2018/03/13/tracking-the-spread-of-early-hunter-gatherers-through-language.html",
+    "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad",
+    "checked": "2026-12-24"
+  },
+  {
+    "id": "koile-2022-bantu",
+    "title": "Koile m.fl. 2022: Phylogeographic analysis of the Bantu language expansion supports a rainforest route, PNAS (PMC9372543)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9372543",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-24"
+  }
+]

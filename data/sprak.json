@@ -1,0 +1,1807 @@
+{
+  "schema": "sprak@1",
+  "languages": [
+    {
+      "id": "sumerian",
+      "review": "source-checked",
+      "glottocode": "sume1241",
+      "name": {
+        "sv": "Sumeriska",
+        "en": "Sumerian",
+        "de": "Sumerisch",
+        "es": "Sumerio",
+        "fr": "Sumérien"
+      },
+      "place": [
+        45.6372,
+        31.3242
+      ],
+      "placeName": {
+        "sv": "Uruk i dagens Irak, där tidiga lertavlor med skrift har hittats",
+        "en": "Uruk in present-day Iraq, where early clay tablets with writing were found",
+        "de": "Uruk im heutigen Irak, Fundort früher Tontafeln mit Schrift",
+        "es": "Uruk, en el Irak actual, donde se hallaron tablillas de arcilla con escritura temprana",
+        "fr": "Uruk, dans l’Irak actuel, où l’on a trouvé d’anciennes tablettes d’argile écrites"
+      },
+      "textsFrom": -3099,
+      "textsFromLabel": {
+        "sv": "cirka 3100 f.Kr.",
+        "en": "c. 3100 BC",
+        "de": "ca. 3100 v. Chr.",
+        "es": "hacia 3100 a. C.",
+        "fr": "vers 3100 av. J.-C."
+      },
+      "textsTo": 100,
+      "textsToLabel": {
+        "sv": "omkring 100 e.Kr.",
+        "en": "around AD 100",
+        "de": "um 100 n. Chr.",
+        "es": "hacia el año 100 d. C.",
+        "fr": "vers 100 apr. J.-C."
+      },
+      "spokenTo": -1999,
+      "spokenToLabel": {
+        "sv": "cirka 2000 f.Kr.",
+        "en": "c. 2000 BC",
+        "de": "ca. 2000 v. Chr.",
+        "es": "hacia 2000 a. C.",
+        "fr": "vers 2000 av. J.-C."
+      },
+      "text": {
+        "sv": "Tecken på lertavlor från Uruk höll reda på varor. Ur dem växte kilskriften fram, som trycktes in i våt lera. När sumeriskan inte längre var vardagsspråk fortsatte präster och lärda att skriva den i ungefär två tusen år.",
+        "en": "Signs on clay tablets from Uruk kept track of goods. They grew into cuneiform, writing pressed into wet clay. When Sumerian was no longer an everyday language, priests and scholars went on writing it for about two thousand years.",
+        "de": "Zeichen auf Tontafeln aus Uruk hielten Waren fest. Daraus entstand die Keilschrift, die in feuchten Ton gedrückt wurde. Als Sumerisch keine Alltagssprache mehr war, schrieben Priester und Gelehrte es noch rund zweitausend Jahre weiter.",
+        "es": "Los signos en tablillas de arcilla de Uruk servían para llevar la cuenta de bienes. De ellos nació la escritura cuneiforme, impresa en arcilla húmeda. Cuando el sumerio dejó de hablarse a diario, sacerdotes y eruditos lo escribieron unos dos mil años más.",
+        "fr": "Des signes sur des tablettes d’Uruk servaient à compter des biens. Ils ont donné l’écriture cunéiforme, imprimée dans l’argile humide. Quand le sumérien n’était plus parlé au quotidien, prêtres et savants l’ont encore écrit pendant environ deux mille ans."
+      },
+      "after": {
+        "sv": "Akkadiskan tog över som talat språk. Sumeriskan levde kvar i religion, litteratur och vetenskap.",
+        "en": "Akkadian took over as the spoken language. Sumerian lived on in religion, literature and learning.",
+        "de": "Akkadisch wurde zur gesprochenen Sprache. Sumerisch lebte in Religion, Literatur und Wissenschaft weiter.",
+        "es": "El acadio pasó a ser la lengua hablada. El sumerio siguió vivo en la religión, la literatura y la ciencia.",
+        "fr": "L’akkadien est devenu la langue parlée. Le sumérien a survécu dans la religion, la littérature et les sciences."
+      },
+      "note": {
+        "sv": "Forskare är oense om de allra äldsta tavlorna verkligen är på sumeriska. Språket kan ha talats i trakten av Nippur till omkring 1700 f.Kr.",
+        "en": "Scholars disagree on whether the very oldest tablets really are in Sumerian. The language may have been spoken around Nippur until about 1700 BC.",
+        "de": "Forschende sind uneins, ob die allerältesten Tafeln wirklich sumerisch sind. Um Nippur wurde die Sprache vielleicht bis etwa 1700 v. Chr. gesprochen.",
+        "es": "Los especialistas no coinciden en si las tablillas más antiguas están en sumerio. Quizá se habló cerca de Nippur hasta hacia 1700 a. C.",
+        "fr": "Les spécialistes ne s’accordent pas sur la langue des toutes premières tablettes. Le sumérien a peut-être été parlé près de Nippur jusque vers 1700 av. J.-C."
+      },
+      "sources": [
+        "wp-sumerian-language",
+        "kelley-2024-seals-signs",
+        "wp-uruk",
+        "glottolog-sume1241"
+      ]
+    },
+    {
+      "id": "egyptian",
+      "review": "source-checked",
+      "glottocode": "egyp1246",
+      "name": {
+        "sv": "Egyptiska (med koptiska)",
+        "en": "Egyptian (with Coptic)",
+        "de": "Ägyptisch (mit Koptisch)",
+        "es": "Egipcio (con el copto)",
+        "fr": "Égyptien (avec le copte)"
+      },
+      "place": [
+        31.9189,
+        26.185
+      ],
+      "placeName": {
+        "sv": "Abydos i Egypten, där tidiga skrifttecken har hittats i en grav",
+        "en": "Abydos in Egypt, where early written signs were found in a tomb",
+        "de": "Abydos in Ägypten, wo frühe Schriftzeichen in einem Grab gefunden wurden",
+        "es": "Abidos, en Egipto, donde se hallaron signos escritos tempranos en una tumba",
+        "fr": "Abydos, en Égypte, où d’anciens signes écrits ont été trouvés dans une tombe"
+      },
+      "textsFrom": -3299,
+      "textsFromLabel": {
+        "sv": "cirka 3300 f.Kr. (tidiga tecken)",
+        "en": "c. 3300 BC (early signs)",
+        "de": "ca. 3300 v. Chr. (frühe Zeichen)",
+        "es": "hacia 3300 a. C. (signos tempranos)",
+        "fr": "vers 3300 av. J.-C. (premiers signes)"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": 1700,
+      "spokenToLabel": {
+        "sv": "minst till 1600-talet",
+        "en": "at least until the 17th century",
+        "de": "mindestens bis ins 17. Jahrhundert",
+        "es": "al menos hasta el siglo XVII",
+        "fr": "au moins jusqu’au XVIIe siècle"
+      },
+      "text": {
+        "sv": "De äldsta kända egyptiska skrifttecknen låg i en grav i Abydos. En hel mening känner vi först från cirka 2690 f.Kr. Språket kan följas i mer än fyra tusen år, från hieroglyfer till koptiska, som skrivs med ett alfabet byggt på det grekiska.",
+        "en": "The oldest known Egyptian written signs lay in a tomb at Abydos. The first whole sentence we know dates from c. 2690 BC. The language can be followed for more than four thousand years, from hieroglyphs to Coptic, written in an alphabet based on Greek.",
+        "de": "Die ältesten bekannten ägyptischen Schriftzeichen lagen in einem Grab in Abydos. Ein ganzer Satz ist erst von ca. 2690 v. Chr. bekannt. Die Sprache lässt sich über viertausend Jahre verfolgen, von Hieroglyphen bis zum Koptischen, dessen Alphabet auf dem griechischen beruht.",
+        "es": "Los signos egipcios más antiguos conocidos estaban en una tumba de Abidos. La primera frase completa es de hacia 2690 a. C. La lengua se sigue durante más de cuatro mil años, desde los jeroglíficos hasta el copto, con alfabeto basado en el griego.",
+        "fr": "Les plus anciens signes égyptiens connus se trouvaient dans une tombe d’Abydos. La première phrase complète date de vers 2690 av. J.-C. On suit la langue pendant plus de quatre mille ans, des hiéroglyphes au copte, à l’alphabet tiré du grec."
+      },
+      "after": {
+        "sv": "Arabiskan ersatte långsamt koptiskan. Koptiska används än i gudstjänster i de koptiska kyrkorna.",
+        "en": "Arabic slowly replaced Coptic. Coptic is still used in services in the Coptic churches.",
+        "de": "Arabisch ersetzte das Koptische langsam. In den Gottesdiensten der koptischen Kirchen wird es noch verwendet.",
+        "es": "El árabe sustituyó poco a poco al copto, que aún se usa en los oficios de las iglesias coptas.",
+        "fr": "L’arabe a peu à peu remplacé le copte, encore employé dans les offices des Églises coptes."
+      },
+      "note": {
+        "sv": "Det är oklart när de tidiga tecknen blev riktig skrift. Koptiska kan ha talats på enstaka platser ända in på 1800-talet.",
+        "en": "It is unclear when the early signs became true writing. Coptic may have been spoken in a few places into the 19th century.",
+        "de": "Unklar ist, wann aus den frühen Zeichen echte Schrift wurde. Koptisch wurde an einzelnen Orten vielleicht noch im 19. Jahrhundert gesprochen.",
+        "es": "No está claro cuándo los signos tempranos pasaron a ser verdadera escritura. Quizá el copto se habló en algunos lugares hasta el siglo XIX.",
+        "fr": "On ignore quand ces signes sont devenus une véritable écriture. Le copte a peut-être été parlé par endroits jusqu’au XIXe siècle."
+      },
+      "sources": [
+        "wp-egyptian-language",
+        "wp-coptic-language",
+        "isac-visible-language-2",
+        "wp-abydos-egypt",
+        "glottolog-egyp1246",
+        "glottolog-copt1239"
+      ]
+    },
+    {
+      "id": "akkadian",
+      "review": "source-checked",
+      "glottocode": "akka1240",
+      "name": {
+        "sv": "Akkadiska",
+        "en": "Akkadian",
+        "de": "Akkadisch",
+        "es": "Acadio",
+        "fr": "Akkadien"
+      },
+      "place": [
+        44.1,
+        33.1
+      ],
+      "placeName": {
+        "sv": "Mesopotamien, dagens Irak. Punkten visar området, inte en fyndplats",
+        "en": "Mesopotamia, present-day Iraq. The point shows the area, not a find site",
+        "de": "Mesopotamien, heutiger Irak. Der Punkt zeigt die Gegend, keinen Fundort",
+        "es": "Mesopotamia, el Irak actual. El punto indica la zona, no un lugar de hallazgo",
+        "fr": "Mésopotamie, l’Irak actuel. Le point indique la région, pas un lieu de découverte"
+      },
+      "textsFrom": -2599,
+      "textsFromLabel": {
+        "sv": "cirka 2600 f.Kr.",
+        "en": "c. 2600 BC",
+        "de": "ca. 2600 v. Chr.",
+        "es": "hacia 2600 a. C.",
+        "fr": "vers 2600 av. J.-C."
+      },
+      "textsTo": 80,
+      "textsToLabel": {
+        "sv": "79 eller 80 e.Kr.",
+        "en": "AD 79 or 80",
+        "de": "79 oder 80 n. Chr.",
+        "es": "79 u 80 d. C.",
+        "fr": "79 ou 80 apr. J.-C."
+      },
+      "spokenTo": -300,
+      "spokenToLabel": {
+        "sv": "troligen senast 300-talet f.Kr.",
+        "en": "probably no later than the 4th century BC",
+        "de": "wohl spätestens im 4. Jahrhundert v. Chr.",
+        "es": "probablemente a más tardar en el siglo IV a. C.",
+        "fr": "probablement au IVe siècle av. J.-C. au plus tard"
+      },
+      "text": {
+        "sv": "Akkadiskan lånade sumerernas kilskrift, trots att språken inte är släkt. Den är släkt med arabiska och hebreiska. Omkring 1150 f.Kr. användes den mellan folk i stora delar av Främre Orienten. Den yngsta kända texten handlar om stjärnhimlen.",
+        "en": "Akkadian borrowed the Sumerians’ cuneiform, although the two languages are not related. It is related to Arabic and Hebrew. Around 1150 BC it was used between peoples across much of the Near East. The latest known text is about the night sky.",
+        "de": "Akkadisch übernahm die Keilschrift der Sumerer, obwohl die Sprachen nicht verwandt sind. Es ist mit Arabisch und Hebräisch verwandt. Um 1150 v. Chr. verband es Völker in weiten Teilen des Vorderen Orients. Der jüngste bekannte Text handelt vom Sternenhimmel.",
+        "es": "El acadio tomó la escritura cuneiforme de los sumerios, aunque las lenguas no son parientes. Es pariente del árabe y del hebreo. Hacia 1150 a. C. se usaba entre pueblos de gran parte de Oriente Próximo. El último texto conocido trata del cielo.",
+        "fr": "L’akkadien a emprunté l’écriture cunéiforme des Sumériens, sans parenté entre les langues. Il est parent de l’arabe et de l’hébreu. Vers 1150 av. J.-C., il servait entre peuples dans une grande partie du Proche-Orient. Le dernier texte connu parle du ciel."
+      },
+      "after": {
+        "sv": "Arameiskan tog över som vardagsspråk. Till slut skrevs akkadiska bara av lärda och präster i templen.",
+        "en": "Aramaic took over as the everyday language. In the end only scholars and temple priests wrote Akkadian.",
+        "de": "Aramäisch wurde zur Alltagssprache. Am Ende schrieben nur noch Gelehrte und Priester in den Tempeln Akkadisch.",
+        "es": "El arameo pasó a ser la lengua diaria. Al final solo escribían acadio los eruditos y sacerdotes de los templos.",
+        "fr": "L’araméen est devenu la langue courante. À la fin, seuls des savants et des prêtres écrivaient l’akkadien."
+      },
+      "note": {
+        "sv": "Startåret beror på vad som räknas som text. Texter helt på akkadiska blir vanliga först på 2300-talet f.Kr.",
+        "en": "The starting year depends on what counts as a text. Texts entirely in Akkadian appear from about the 24th century BC.",
+        "de": "Das Anfangsjahr hängt davon ab, was als Text gilt. Rein akkadische Texte erscheinen etwa ab dem 24. Jahrhundert v. Chr.",
+        "es": "El año inicial depende de qué se considere un texto. Los escritos enteramente en acadio aparecen hacia el siglo XXIV a. C.",
+        "fr": "La date de départ dépend de ce qu’on appelle un texte. Les textes entièrement en akkadien apparaissent vers le XXIVe siècle av. J.-C."
+      },
+      "sources": [
+        "wp-akkadian-language",
+        "ebsco-akkadian-language",
+        "glottolog-akka1240"
+      ]
+    },
+    {
+      "id": "chinese",
+      "review": "source-checked",
+      "glottocode": "oldc1244",
+      "name": {
+        "sv": "Kinesiska",
+        "en": "Chinese",
+        "de": "Chinesisch",
+        "es": "Chino",
+        "fr": "Chinois"
+      },
+      "place": [
+        114.32,
+        36.12
+      ],
+      "placeName": {
+        "sv": "Yinxu vid Anyang i Kina, där de flesta orakelbenen har hittats",
+        "en": "Yinxu near Anyang in China, where most oracle bones were found",
+        "de": "Yinxu bei Anyang in China, wo die meisten Orakelknochen gefunden wurden",
+        "es": "Yinxu, cerca de Anyang, en China, donde se halló la mayoría de los huesos oraculares",
+        "fr": "Yinxu, près d’Anyang en Chine, où la plupart des os oraculaires ont été trouvés"
+      },
+      "textsFrom": -1249,
+      "textsFromLabel": {
+        "sv": "cirka 1250 f.Kr.",
+        "en": "c. 1250 BC",
+        "de": "ca. 1250 v. Chr.",
+        "es": "hacia 1250 a. C.",
+        "fr": "vers 1250 av. J.-C."
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "De äldsta kinesiska texterna är korta frågor om framtiden, ristade i ben och sköldpaddsskal. De kallas orakelben. Nio kungar nämns vid namn i dem. Tecknen är förfäder till dagens kinesiska skrift.",
+        "en": "The oldest Chinese texts are short questions about the future, carved into bones and turtle shells. They are called oracle bones. Nine kings are named in them. The signs are ancestors of today’s Chinese writing.",
+        "de": "Die ältesten chinesischen Texte sind kurze Fragen an die Zukunft, eingeritzt in Knochen und Schildkrötenpanzer. Sie heißen Orakelknochen. Neun Könige werden darin genannt. Die Zeichen sind Vorfahren der heutigen chinesischen Schrift.",
+        "es": "Los textos chinos más antiguos son preguntas breves sobre el futuro, grabadas en huesos y caparazones de tortuga. Se llaman huesos oraculares. Nombran a nueve reyes. Sus signos son antepasados de la escritura china actual.",
+        "fr": "Les plus anciens textes chinois sont de courtes questions sur l’avenir, gravées sur des os et des carapaces de tortue : les os oraculaires. Neuf rois y sont nommés. Leurs signes sont les ancêtres de l’écriture chinoise actuelle."
+      },
+      "after": {
+        "sv": "Språket på orakelbenen är förfader till alla dagens kinesiska språk.",
+        "en": "The language of the oracle bones is the ancestor of all Chinese languages today.",
+        "de": "Die Sprache der Orakelknochen ist die Vorfahrin aller heutigen chinesischen Sprachen.",
+        "es": "La lengua de los huesos oraculares es la antepasada de todas las lenguas chinas actuales.",
+        "fr": "La langue des os oraculaires est l’ancêtre de toutes les langues chinoises actuelles."
+      },
+      "sources": [
+        "wp-old-chinese",
+        "wp-oracle-bone-script",
+        "glottolog-oldc1244"
+      ]
+    },
+    {
+      "id": "tamil",
+      "review": "source-checked",
+      "glottocode": "tami1289",
+      "name": {
+        "sv": "Tamil",
+        "en": "Tamil",
+        "de": "Tamil",
+        "es": "Tamil",
+        "fr": "Tamoul"
+      },
+      "place": [
+        78.2431,
+        10.0332
+      ],
+      "placeName": {
+        "sv": "Mangulam i södra Indien, där tidiga inskrifter har hittats i grottor",
+        "en": "Mangulam in southern India, where early inscriptions were found in caves",
+        "de": "Mangulam in Südindien, wo frühe Inschriften in Höhlen gefunden wurden",
+        "es": "Mangulam, en el sur de la India, donde se hallaron inscripciones tempranas en cuevas",
+        "fr": "Mangulam, dans le sud de l’Inde, où d’anciennes inscriptions ont été trouvées dans des grottes"
+      },
+      "textsFrom": -249,
+      "textsFromLabel": {
+        "sv": "200-talet f.Kr.",
+        "en": "3rd century BC",
+        "de": "3. Jahrhundert v. Chr.",
+        "es": "siglo III a. C.",
+        "fr": "IIIe siècle av. J.-C."
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "I grottor vid Mangulam ristades korta texter om gåvor till munkar inom religionen jainismen. De är skrivna på gammal tamil. Från äldre tid finns också 2 381 bevarade dikter. Tamil har skrivits i mer än två tusen år.",
+        "en": "In caves at Mangulam, short texts were carved about gifts to monks of the Jain religion. They are in Old Tamil. A collection of 2,381 early poems also survives. Tamil has been written for more than two thousand years.",
+        "de": "In Höhlen bei Mangulam wurden kurze Texte über Gaben an Mönche der Jain-Religion eingeritzt, in altem Tamil. Auch 2 381 frühe Gedichte sind erhalten. Tamil wird seit mehr als zweitausend Jahren geschrieben.",
+        "es": "En cuevas de Mangulam se grabaron textos breves sobre donaciones a monjes de la religión jainista, en tamil antiguo. También se conservan 2 381 poemas tempranos. El tamil se escribe desde hace más de dos mil años.",
+        "fr": "Dans des grottes à Mangulam, on a gravé de courts textes sur des dons à des moines de la religion jaïne, en vieux tamoul. Il reste aussi 2 381 poèmes anciens. Le tamoul s’écrit depuis plus de deux mille ans."
+      },
+      "after": {
+        "sv": "Tamil är i dag modersmål för nästan 80 miljoner människor, bland annat i Indien och Sri Lanka.",
+        "en": "Tamil is now the mother tongue of almost 80 million people, in India, Sri Lanka and elsewhere.",
+        "de": "Tamil ist heute die Muttersprache von fast 80 Millionen Menschen, unter anderem in Indien und Sri Lanka.",
+        "es": "El tamil es hoy la lengua materna de casi 80 millones de personas, entre otros países en la India y Sri Lanka.",
+        "fr": "Le tamoul est aujourd’hui la langue maternelle de près de 80 millions de personnes, notamment en Inde et au Sri Lanka."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. En anger 100-talet f.Kr. för Mangulam. Krukskärvor från andra platser påstås vara flera hundra år äldre.",
+        "en": "Sources differ. One gives the 2nd century BC for Mangulam. Pottery pieces from other sites are claimed to be several centuries older.",
+        "de": "Die Quellen weichen ab. Eine nennt für Mangulam das 2. Jahrhundert v. Chr. Tonscherben anderer Orte sollen mehrere Jahrhunderte älter sein.",
+        "es": "Las fuentes difieren. Una da el siglo II a. C. para Mangulam. Se afirma que cerámicas de otros lugares son varios siglos más antiguas.",
+        "fr": "Les sources divergent. L’une donne le IIe siècle av. J.-C. pour Mangulam. Des tessons d’autres sites seraient plus anciens de plusieurs siècles."
+      },
+      "sources": [
+        "wp-mangulam",
+        "wp-tamil-language",
+        "gac-mangulam-inscriptions",
+        "wp-tamil-inscriptions",
+        "glottolog-tami1289"
+      ]
+    },
+    {
+      "id": "maya",
+      "review": "source-checked",
+      "glottocode": "epig1241",
+      "name": {
+        "sv": "Klassisk maya",
+        "en": "Classic Maya",
+        "de": "Klassisches Maya",
+        "es": "Maya clásico",
+        "fr": "Maya classique"
+      },
+      "place": [
+        -88.7689,
+        18.9931
+      ],
+      "placeName": {
+        "sv": "Mayaområdet i Mexiko och Centralamerika. Punkten visar området, inte en fyndplats",
+        "en": "The Maya area in Mexico and Central America. The point shows the area, not a find site",
+        "de": "Das Maya-Gebiet in Mexiko und Mittelamerika. Der Punkt zeigt die Gegend, keinen Fundort",
+        "es": "La zona maya de México y Centroamérica. El punto indica la zona, no un lugar de hallazgo",
+        "fr": "La région maya, au Mexique et en Amérique centrale. Le point indique la région, pas un lieu de découverte"
+      },
+      "textsFrom": 200,
+      "textsFromLabel": {
+        "sv": "cirka 200 e.Kr.",
+        "en": "c. AD 200",
+        "de": "ca. 200 n. Chr.",
+        "es": "hacia el año 200 d. C.",
+        "fr": "vers 200 apr. J.-C."
+      },
+      "textsTo": 900,
+      "textsToLabel": {
+        "sv": "cirka 900",
+        "en": "c. 900",
+        "de": "ca. 900",
+        "es": "hacia el año 900",
+        "fr": "vers 900"
+      },
+      "spokenTo": 900,
+      "spokenToLabel": {
+        "sv": "cirka 900, sedan yngre mayaspråk",
+        "en": "c. 900, then later Mayan languages",
+        "de": "ca. 900, danach jüngere Maya-Sprachen",
+        "es": "hacia el año 900, después lenguas mayas más recientes",
+        "fr": "vers 900, puis des langues mayas plus récentes"
+      },
+      "text": {
+        "sv": "Mayafolken skrev på sten, keramik och trä med tecken för både hela ord och stavelser. Samma skriftspråk användes i många städer, även där folk kan ha talat annorlunda. Det mesta av skriften går att läsa i dag.",
+        "en": "Maya peoples wrote on stone, pottery and wood, with signs for both whole words and syllables. The same written language was used in many cities, even where people may have spoken differently. Most of the script can be read today.",
+        "de": "Die Maya schrieben auf Stein, Keramik und Holz, mit Zeichen für ganze Wörter und für Silben. Viele Städte nutzten dieselbe Schriftsprache, auch wo man vielleicht anders sprach. Der größte Teil der Schrift ist heute lesbar.",
+        "es": "Los mayas escribían en piedra, cerámica y madera, con signos para palabras enteras y para sílabas. Muchas ciudades usaban la misma lengua escrita, aunque quizá se hablara de otro modo. Hoy se puede leer la mayor parte.",
+        "fr": "Les Mayas écrivaient sur la pierre, la céramique et le bois, avec des signes pour des mots entiers et des syllabes. Beaucoup de villes partageaient la même langue écrite, même si l’on y parlait peut-être autrement. On lit aujourd’hui l’essentiel de l’écriture."
+      },
+      "after": {
+        "sv": "Yngre släktspråk som ch’orti’ och ch’ol talas än. Mayaskriften användes fram till 1500-talet.",
+        "en": "Later relatives such as Ch’orti’ and Ch’ol are still spoken. Maya writing was used until the 16th century.",
+        "de": "Jüngere Verwandte wie Ch’orti’ und Ch’ol werden noch gesprochen. Die Maya-Schrift war bis ins 16. Jahrhundert in Gebrauch.",
+        "es": "Aún se hablan parientes más recientes, como el chortí y el chol. La escritura maya se usó hasta el siglo XVI.",
+        "fr": "Des langues parentes plus récentes, comme le chorti et le chol, sont encore parlées. L’écriture maya a servi jusqu’au XVIe siècle."
+      },
+      "note": {
+        "sv": "Äldre mayatecken, från 200-talet f.Kr., finns bland annat i San Bartolo. Här räknar vi från den klassiska tiden. Forskare är oense om exakt vilken gren språket hör till.",
+        "en": "Older Maya signs, from the 3rd century BC, are known from San Bartolo. Here we count from the Classic period. Scholars disagree on the language’s exact branch.",
+        "de": "Ältere Maya-Zeichen aus dem 3. Jahrhundert v. Chr. kennt man aus San Bartolo. Hier zählt die klassische Zeit. Über den genauen Sprachzweig ist man uneins.",
+        "es": "Hay signos mayas más antiguos, del siglo III a. C., en San Bartolo. Aquí contamos desde el periodo clásico. Se discute a qué rama exacta pertenece.",
+        "fr": "Des signes mayas plus anciens, du IIIe siècle av. J.-C., existent à San Bartolo. Nous comptons ici depuis l’époque classique. La branche exacte est discutée."
+      },
+      "sources": [
+        "wp-classic-maya-language",
+        "wp-maya-script",
+        "wp-san-bartolo-maya-site",
+        "glottolog-epig1241"
+      ]
+    },
+    {
+      "id": "quechua",
+      "review": "source-checked",
+      "glottocode": "cusc1236",
+      "name": {
+        "sv": "Quechua",
+        "en": "Quechua",
+        "de": "Quechua",
+        "es": "Quechua",
+        "fr": "Quechua"
+      },
+      "place": [
+        -71.7663,
+        -14.0853
+      ],
+      "placeName": {
+        "sv": "Trakten av Cusco i Peru, där cuscoquechua talas i dag",
+        "en": "The Cusco area in Peru, where Cusco Quechua is spoken today",
+        "de": "Die Gegend um Cusco in Peru, wo heute Cusco-Quechua gesprochen wird",
+        "es": "La zona del Cuzco, en Perú, donde hoy se habla el quechua cuzqueño",
+        "fr": "La région de Cuzco, au Pérou, où l’on parle aujourd’hui le quechua de Cuzco"
+      },
+      "textsFrom": 1560,
+      "textsFromLabel": {
+        "sv": "1560",
+        "en": "1560",
+        "de": "1560",
+        "es": "1560",
+        "fr": "1560"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "År 1560 gav munken Domingo de Santo Tomás ut en bok om hur quechua fungerar. Men språket är mycket äldre än boken. Det hade spritt sig i Anderna långt före inkariket. Quechua är egentligen en hel familj av nära släkt.",
+        "en": "In 1560 the friar Domingo de Santo Tomás published a book on how Quechua works. But the language is much older than the book. It had spread through the Andes long before the Inca Empire. Quechua is really a whole family of close relatives.",
+        "de": "1560 veröffentlichte der Mönch Domingo de Santo Tomás ein Buch darüber, wie Quechua funktioniert. Die Sprache ist aber viel älter. Sie hatte sich lange vor dem Inkareich in den Anden verbreitet. Quechua ist eigentlich eine ganze Familie eng verwandter Sprachen.",
+        "es": "En 1560 el fraile Domingo de Santo Tomás publicó un libro sobre cómo funciona el quechua. Pero la lengua es mucho más antigua: se había extendido por los Andes mucho antes del Imperio inca. El quechua es en realidad una familia de lenguas cercanas.",
+        "fr": "En 1560, le frère Domingo de Santo Tomás publia un livre sur le fonctionnement du quechua. Mais la langue est bien plus ancienne : elle s’était répandue dans les Andes longtemps avant l’Empire inca. Le quechua est en fait une famille de langues proches."
+      },
+      "after": {
+        "sv": "Omkring sju miljoner människor talar quechua i dag. Ingen annan urfolksspråkfamilj i Amerika har fler talare.",
+        "en": "About seven million people speak Quechua today. No other Indigenous language family in the Americas has more speakers.",
+        "de": "Etwa sieben Millionen Menschen sprechen heute Quechua. Keine andere indigene Sprachfamilie Amerikas hat mehr Sprecher.",
+        "es": "Unos siete millones de personas hablan quechua hoy. Ninguna otra familia de lenguas indígenas de América tiene más hablantes.",
+        "fr": "Environ sept millions de personnes parlent quechua aujourd’hui. Aucune autre famille de langues autochtones d’Amérique n’a plus de locuteurs."
+      },
+      "note": {
+        "sv": "Santo Tomás började samla språket redan 1540. Enstaka ord kan ha skrivits ner tidigare än boken.",
+        "en": "Santo Tomás began studying the language in 1540. Single words may have been written down earlier than the book.",
+        "de": "Santo Tomás befasste sich schon ab 1540 mit der Sprache. Einzelne Wörter wurden vielleicht früher aufgeschrieben.",
+        "es": "Santo Tomás empezó a estudiar la lengua en 1540. Quizá se anotaron palabras sueltas antes del libro.",
+        "fr": "Santo Tomás étudiait la langue dès 1540. Des mots isolés ont peut-être été notés avant le livre."
+      },
+      "sources": [
+        "wp-quechua-language",
+        "britac-heggarty-andes",
+        "glottolog-cusc1236"
+      ]
+    },
+    {
+      "id": "guugu-yimithirr",
+      "review": "source-checked",
+      "glottocode": "gugu1255",
+      "name": {
+        "sv": "Guugu yimithirr",
+        "en": "Guugu Yimithirr",
+        "de": "Guugu Yimithirr",
+        "es": "Guugu yimithirr",
+        "fr": "Guugu yimithirr"
+      },
+      "place": [
+        144.831,
+        -14.9424
+      ],
+      "placeName": {
+        "sv": "Trakten norr om Cooktown i Queensland, Australien",
+        "en": "The area north of Cooktown in Queensland, Australia",
+        "de": "Die Gegend nördlich von Cooktown in Queensland, Australien",
+        "es": "La zona al norte de Cooktown, en Queensland (Australia)",
+        "fr": "La région au nord de Cooktown, dans le Queensland, en Australie"
+      },
+      "textsFrom": 1770,
+      "textsFromLabel": {
+        "sv": "1770",
+        "en": "1770",
+        "de": "1770",
+        "es": "1770",
+        "fr": "1770"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "År 1770 låg James Cooks skepp Endeavour för lagning vid dagens Cooktown. Besättningen skrev ner ord som guugu yimithirr-folket använde. Ett av dem var gangurru, namnet på en viss sorts känguru. Därifrån kommer ordet känguru.",
+        "en": "In 1770 James Cook’s ship Endeavour lay under repair near present-day Cooktown. The crew wrote down words used by the Guugu Yimithirr people. One was gangurru, the name of one kind of kangaroo. That is where the word kangaroo comes from.",
+        "de": "1770 lag James Cooks Schiff Endeavour beim heutigen Cooktown zur Reparatur. Die Besatzung notierte Wörter der Guugu Yimithirr. Eines war gangurru, der Name einer bestimmten Känguruart. Daher kommt das Wort Känguru.",
+        "es": "En 1770 el barco Endeavour de James Cook se reparaba cerca de la actual Cooktown. La tripulación anotó palabras del pueblo guugu yimithirr. Una era gangurru, el nombre de un tipo de canguro. De ahí viene la palabra canguro.",
+        "fr": "En 1770, l’Endeavour, le navire de James Cook, était en réparation près de l’actuelle Cooktown. L’équipage nota des mots du peuple guugu yimithirr. L’un d’eux, gangurru, désignait une espèce de kangourou. De là vient le mot kangourou."
+      },
+      "after": {
+        "sv": "Språket talas än, mest i Hope Vale. Äldre där hjälper till att göra lektioner för barnen.",
+        "en": "The language is still spoken, mostly in Hope Vale. Elders there help to make lessons for children.",
+        "de": "Die Sprache wird noch gesprochen, vor allem in Hope Vale. Ältere helfen dort, Unterricht für Kinder zu gestalten.",
+        "es": "La lengua aún se habla, sobre todo en Hope Vale. Allí los mayores ayudan a preparar lecciones para los niños.",
+        "fr": "La langue est encore parlée, surtout à Hope Vale. Les anciens y aident à préparer des leçons pour les enfants."
+      },
+      "sources": [
+        "wp-guugu-yimithirr-language",
+        "andc-borrowings-aboriginal",
+        "glottolog-gugu1255"
+      ]
+    },
+    {
+      "id": "malagasy",
+      "review": "source-checked",
+      "glottocode": "plat1254",
+      "name": {
+        "sv": "Malagassiska",
+        "en": "Malagasy",
+        "de": "Madagassisch",
+        "es": "Malgache",
+        "fr": "Malgache"
+      },
+      "place": [
+        47.1211,
+        -19.5907
+      ],
+      "placeName": {
+        "sv": "Madagaskars högland, där språket talas i dag",
+        "en": "The highlands of Madagascar, where the language is spoken today",
+        "de": "Das Hochland von Madagaskar, wo die Sprache heute gesprochen wird",
+        "es": "Las tierras altas de Madagascar, donde se habla la lengua hoy",
+        "fr": "Les hautes terres de Madagascar, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1603,
+      "textsFromLabel": {
+        "sv": "1603",
+        "en": "1603",
+        "de": "1603",
+        "es": "1603",
+        "fr": "1603"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "År 1603 gav holländaren Frederick de Houtman ut en ordlista och korta samtal på malagassiska. Språket talas på en ö nära Afrika, men dess närmaste släktingar finns på Borneo, på andra sidan Indiska oceanen.",
+        "en": "In 1603 the Dutchman Frederick de Houtman published a word list and short dialogues in Malagasy. The language is spoken on an island near Africa, but its closest relatives are on Borneo, across the Indian Ocean.",
+        "de": "1603 veröffentlichte der Niederländer Frederick de Houtman eine Wortliste und kurze Gespräche auf Madagassisch. Die Sprache wird auf einer Insel nahe Afrika gesprochen, ihre nächsten Verwandten aber auf Borneo, jenseits des Indischen Ozeans.",
+        "es": "En 1603 el neerlandés Frederick de Houtman publicó una lista de palabras y diálogos breves en malgache. La lengua se habla en una isla cercana a África, pero sus parientes más próximos están en Borneo, al otro lado del océano Índico.",
+        "fr": "En 1603, le Néerlandais Frederick de Houtman publia une liste de mots et de courts dialogues en malgache. La langue est parlée sur une île proche de l’Afrique, mais ses plus proches parentes sont à Bornéo, de l’autre côté de l’océan Indien."
+      },
+      "after": {
+        "sv": "År 1835 trycktes den första engelsk-malagassiska ordboken. Nästan alla på Madagaskar talar malagassiska, i flera dialekter.",
+        "en": "The first English to Malagasy dictionary was printed in 1835. Almost everyone in Madagascar speaks Malagasy, in several dialects.",
+        "de": "1835 erschien das erste englisch-madagassische Wörterbuch. Fast alle auf Madagaskar sprechen Madagassisch, in mehreren Dialekten.",
+        "es": "En 1835 se imprimió el primer diccionario inglés-malgache. Casi todos en Madagascar hablan malgache, en varios dialectos.",
+        "fr": "Le premier dictionnaire anglais-malgache fut imprimé en 1835. Presque tous à Madagascar parlent malgache, en plusieurs dialectes."
+      },
+      "note": {
+        "sv": "Malagassiska har också skrivits med arabiska bokstäver, sorabe. Den skriften kan ha kommit till ön före 1603.",
+        "en": "Malagasy has also been written in Arabic letters, called Sorabe. That script may have reached the island before 1603.",
+        "de": "Madagassisch wurde auch mit arabischen Buchstaben geschrieben, Sorabe genannt. Diese Schrift kam vielleicht schon vor 1603 auf die Insel.",
+        "es": "El malgache también se ha escrito con letras árabes, el sorabe. Esa escritura pudo llegar a la isla antes de 1603.",
+        "fr": "Le malgache s’est aussi écrit en lettres arabes, le sorabe. Cette écriture est peut-être arrivée sur l’île avant 1603."
+      },
+      "sources": [
+        "adelaar-2024-houtman",
+        "wp-documentation-malagasy",
+        "adelaar-anu-borneo",
+        "adelaar-tufs-madagascar",
+        "glottolog-plat1254"
+      ]
+    },
+    {
+      "id": "maanyan",
+      "review": "source-checked",
+      "glottocode": "maan1238",
+      "name": {
+        "sv": "Ma’anyan",
+        "en": "Ma’anyan",
+        "de": "Ma’anyan",
+        "es": "Ma’anyan",
+        "fr": "Ma’anyan"
+      },
+      "place": [
+        115.092,
+        -2.1239
+      ],
+      "placeName": {
+        "sv": "Sydöstra Borneo, där språket talas i dag",
+        "en": "South-eastern Borneo, where the language is spoken today",
+        "de": "Südost-Borneo, wo die Sprache heute gesprochen wird",
+        "es": "El sureste de Borneo, donde se habla la lengua hoy",
+        "fr": "Le sud-est de Bornéo, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": null,
+      "textsFromLabel": null,
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Ma’anyan talas vid floden Barito på Borneo, i Indonesien. Det hör till samma lilla grupp av språk som malagassiska på Madagaskar. Enligt en jämförelse delar de två omkring 45 procent av sina vanligaste ord.",
+        "en": "Ma’anyan is spoken by the Barito river on Borneo, in Indonesia. It belongs to the same small group of languages as Malagasy in Madagascar. According to one comparison, the two share about 45 percent of their most basic words.",
+        "de": "Ma’anyan wird am Fluss Barito auf Borneo in Indonesien gesprochen. Es gehört zur selben kleinen Sprachgruppe wie Madagassisch auf Madagaskar. Nach einem Vergleich teilen beide rund 45 Prozent ihres Grundwortschatzes.",
+        "es": "El ma’anyan se habla junto al río Barito, en Borneo (Indonesia). Pertenece al mismo pequeño grupo de lenguas que el malgache de Madagascar. Según una comparación, ambas comparten cerca del 45 por ciento de sus palabras básicas.",
+        "fr": "Le ma’anyan est parlé près du fleuve Barito, à Bornéo, en Indonésie. Il appartient au même petit groupe de langues que le malgache de Madagascar. Selon une comparaison, les deux partagent environ 45 pour cent de leurs mots de base."
+      },
+      "after": {
+        "sv": "Folket bor inne i landet och är inte känt för långa havsresor. Hur språket nådde Madagaskar diskuteras än.",
+        "en": "The people live inland and are not known for long sea voyages. How the language reached Madagascar is still debated.",
+        "de": "Die Menschen leben im Landesinneren und sind nicht für lange Seereisen bekannt. Wie die Sprache nach Madagaskar kam, wird noch diskutiert.",
+        "es": "El pueblo vive en el interior y no es conocido por largos viajes marítimos. Aún se debate cómo llegó la lengua a Madagascar.",
+        "fr": "Ce peuple vit à l’intérieur des terres et n’est pas connu pour de longs voyages en mer. L’arrivée de la langue à Madagascar reste débattue."
+      },
+      "sources": [
+        "adelaar-anu-borneo",
+        "serva-2011-malagasy",
+        "glottolog-maan1238"
+      ]
+    },
+    {
+      "id": "romani",
+      "review": "source-checked",
+      "glottocode": "roma1329",
+      "name": {
+        "sv": "Romani",
+        "en": "Romani",
+        "de": "Romani",
+        "es": "Romaní",
+        "fr": "Romani"
+      },
+      "place": [
+        18.16,
+        46.09
+      ],
+      "placeName": {
+        "sv": "En av många platser: området för en av dialekterna, vlax. Romani talas i många länder",
+        "en": "One of many places: the area of one dialect, Vlax. Romani is spoken in many countries",
+        "de": "Einer von vielen Orten: das Gebiet eines Dialekts, Vlax. Romani wird in vielen Ländern gesprochen",
+        "es": "Uno de muchos lugares: la zona de un dialecto, el vlax. El romaní se habla en muchos países",
+        "fr": "Un lieu parmi d’autres : la zone d’un dialecte, le vlax. Le romani est parlé dans de nombreux pays"
+      },
+      "textsFrom": 1515,
+      "textsFromLabel": {
+        "sv": "1515",
+        "en": "1515",
+        "de": "1515",
+        "es": "1515",
+        "fr": "1515"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Romernas språk hör ihop med språk i norra Indien. Ingen skrev ner resan västerut, men språket minns den. Ord från persiska, armeniska och grekiska visar vilka länder talarna levde i på vägen till Europa.",
+        "en": "The language of the Roma belongs with languages of northern India. Nobody wrote down the journey west, but the language remembers it. Words from Persian, Armenian and Greek show which lands its speakers lived in on the way to Europe.",
+        "de": "Die Sprache der Roma gehört zu den Sprachen Nordindiens. Niemand schrieb die Reise nach Westen auf, doch die Sprache erinnert sich. Wörter aus dem Persischen, Armenischen und Griechischen zeigen, wo ihre Sprecher auf dem Weg nach Europa lebten.",
+        "es": "La lengua de los romaníes está emparentada con lenguas del norte de la India. Nadie escribió el viaje al oeste, pero la lengua lo recuerda. Palabras del persa, armenio y griego muestran por dónde pasaron sus hablantes camino de Europa.",
+        "fr": "La langue des Roms est liée à des langues du nord de l’Inde. Personne n’a écrit le voyage vers l’ouest, mais la langue s’en souvient. Des mots persans, arméniens et grecs montrent où ses locuteurs ont vécu avant l’Europe."
+      },
+      "after": {
+        "sv": "I dag talas romani av flera miljoner människor, i många dialekter.",
+        "en": "Today Romani is spoken by several million people, in many dialects.",
+        "de": "Heute sprechen mehrere Millionen Menschen Romani, in vielen Dialekten.",
+        "es": "Hoy hablan romaní varios millones de personas, en muchos dialectos.",
+        "fr": "Aujourd’hui, plusieurs millions de personnes parlent romani, dans de nombreux dialectes."
+      },
+      "sources": [
+        "adiego-2020-romani-texts",
+        "coe-romani-lexicon",
+        "coe-romani-history",
+        "wp-romani-language",
+        "glottolog-roma1329",
+        "glottolog-vlax1238"
+      ]
+    },
+    {
+      "id": "hindi",
+      "review": "source-checked",
+      "glottocode": "hind1269",
+      "name": {
+        "sv": "Hindi",
+        "en": "Hindi",
+        "de": "Hindi",
+        "es": "Hindi",
+        "fr": "Hindi"
+      },
+      "place": [
+        77.0,
+        25.0
+      ],
+      "placeName": {
+        "sv": "Norra Indien, där språket talas i dag",
+        "en": "Northern India, where the language is spoken today",
+        "de": "Nordindien, wo die Sprache heute gesprochen wird",
+        "es": "El norte de la India, donde se habla la lengua hoy",
+        "fr": "Le nord de l’Inde, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": null,
+      "textsFromLabel": null,
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Hindi har vuxit fram ur äldre språk i trakten av Delhi. Här är det med för att det är en släkting till romani. De två har gemensamma rötter långt bak, men det ena kommer inte från det andra.",
+        "en": "Hindi grew out of older languages around Delhi. It is included here because it is a relative of Romani. The two share roots far back in time, but neither one comes from the other.",
+        "de": "Hindi entstand aus älteren Sprachen in der Gegend von Delhi. Es ist hier dabei, weil es mit Romani verwandt ist. Beide haben weit zurück gemeinsame Wurzeln, aber keine stammt von der anderen ab.",
+        "es": "El hindi surgió de lenguas más antiguas de la zona de Delhi. Aparece aquí porque es pariente del romaní. Ambas tienen raíces comunes muy atrás en el tiempo, pero ninguna procede de la otra.",
+        "fr": "Le hindi est issu de langues plus anciennes de la région de Delhi. Il figure ici parce qu’il est parent du romani. Les deux ont des racines communes très lointaines, mais aucune ne vient de l’autre."
+      },
+      "after": {
+        "sv": "På 1800-talet blev modern hindi ett litterärt språk.",
+        "en": "In the 19th century modern Hindi became a literary language.",
+        "de": "Im 19. Jahrhundert wurde modernes Hindi zur Literatursprache.",
+        "es": "En el siglo XIX el hindi moderno se convirtió en lengua literaria.",
+        "fr": "Au XIXe siècle, le hindi moderne est devenu une langue littéraire."
+      },
+      "sources": [
+        "wp-hindi",
+        "wp-old-hindi",
+        "glottolog-hind1269",
+        "glottolog-roma1329"
+      ]
+    },
+    {
+      "id": "navajo",
+      "review": "source-checked",
+      "glottocode": "nava1243",
+      "name": {
+        "sv": "Navajo",
+        "en": "Navajo",
+        "de": "Navajo",
+        "es": "Navajo",
+        "fr": "Navajo"
+      },
+      "place": [
+        -109.38,
+        36.33
+      ],
+      "placeName": {
+        "sv": "Sydvästra USA, där språket talas i dag",
+        "en": "South-western USA, where the language is spoken today",
+        "de": "Der Südwesten der USA, wo die Sprache heute gesprochen wird",
+        "es": "El suroeste de Estados Unidos, donde se habla la lengua hoy",
+        "fr": "Le sud-ouest des États-Unis, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1849,
+      "textsFromLabel": {
+        "sv": "1849",
+        "en": "1849",
+        "de": "1849",
+        "es": "1849",
+        "fr": "1849"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Navajo heter diné bizaad, folkets språk. En tidig ordlista från 1849 skrevs av J. H. Simpson med hjälp av en navajoledare. Under andra världskriget skickade navajosoldater hemliga meddelanden på sitt språk.",
+        "en": "Navajo is called Diné bizaad, the people’s language. An early word list from 1849 was made by J. H. Simpson with the help of a Navajo leader. During the Second World War, Navajo soldiers sent secret messages in their language.",
+        "de": "Navajo heißt Diné bizaad, die Sprache des Volkes. Eine frühe Wortliste von 1849 schrieb J. H. Simpson mit Hilfe eines Navajo-Anführers. Im Zweiten Weltkrieg sendeten Navajo-Soldaten geheime Nachrichten in ihrer Sprache.",
+        "es": "El navajo se llama diné bizaad, la lengua del pueblo. Una lista temprana de palabras, de 1849, la hizo J. H. Simpson con ayuda de un líder navajo. En la Segunda Guerra Mundial, soldados navajos enviaron mensajes secretos en su lengua.",
+        "fr": "Le navajo s’appelle diné bizaad, la langue du peuple. Une liste de mots de 1849 fut établie par J. H. Simpson avec l’aide d’un chef navajo. Pendant la Seconde Guerre mondiale, des soldats navajos envoyèrent des messages secrets dans leur langue."
+      },
+      "after": {
+        "sv": "Språket fick en gemensam stavning i slutet av 1930-talet. Omkring 170 000 människor talar det.",
+        "en": "The language got a common spelling in the late 1930s. About 170,000 people speak it.",
+        "de": "Ende der 1930er Jahre bekam die Sprache eine einheitliche Schreibweise. Rund 170 000 Menschen sprechen sie.",
+        "es": "La lengua recibió una ortografía común a finales de los años treinta. La hablan unas 170 000 personas.",
+        "fr": "La langue reçut une orthographe commune à la fin des années 1930. Environ 170 000 personnes la parlent."
+      },
+      "sources": [
+        "naa-ms104b-navajo",
+        "wp-navajo-language",
+        "glottolog-nava1243"
+      ]
+    },
+    {
+      "id": "gwichin",
+      "review": "source-checked",
+      "glottocode": "gwic1235",
+      "name": {
+        "sv": "Gwich’in",
+        "en": "Gwich’in",
+        "de": "Gwich’in",
+        "es": "Gwich’in",
+        "fr": "Gwich’in"
+      },
+      "place": [
+        -142.963,
+        67.4307
+      ],
+      "placeName": {
+        "sv": "Nordöstra Alaska och nordvästra Kanada, där språket talas i dag",
+        "en": "North-eastern Alaska and north-western Canada, where the language is spoken today",
+        "de": "Nordost-Alaska und Nordwest-Kanada, wo die Sprache heute gesprochen wird",
+        "es": "El noreste de Alaska y el noroeste de Canadá, donde se habla la lengua hoy",
+        "fr": "Le nord-est de l’Alaska et le nord-ouest du Canada, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1860,
+      "textsFromLabel": {
+        "sv": "1860-talet",
+        "en": "1860s",
+        "de": "1860er Jahre",
+        "es": "década de 1860",
+        "fr": "années 1860"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Gwich’in talas nära polcirkeln, i Alaska och Kanada. På 1860-talet började missionären Robert McDonald arbeta med språket. Tillsammans med gwich’infolket översatte han hela Bibeln. Navajo, långt söderut, är en säker släkting.",
+        "en": "Gwich’in is spoken near the Arctic Circle, in Alaska and Canada. In the 1860s the missionary Robert McDonald began working with the language. Together with Gwich’in people he translated the whole Bible. Navajo, far to the south, is a certain relative.",
+        "de": "Gwich’in wird nahe dem Polarkreis gesprochen, in Alaska und Kanada. In den 1860er Jahren begann der Missionar Robert McDonald mit der Sprache zu arbeiten. Mit Gwich’in-Leuten übersetzte er die ganze Bibel. Navajo, weit im Süden, ist sicher verwandt.",
+        "es": "El gwich’in se habla cerca del círculo polar, en Alaska y Canadá. En la década de 1860 el misionero Robert McDonald empezó a trabajar con la lengua. Junto con gwich’in tradujo toda la Biblia. El navajo, muy al sur, es pariente seguro.",
+        "fr": "Le gwich’in est parlé près du cercle polaire, en Alaska et au Canada. Dans les années 1860, le missionnaire Robert McDonald commença à travailler sur la langue. Avec des Gwich’in, il traduisit toute la Bible. Le navajo, loin au sud, est un parent certain."
+      },
+      "after": {
+        "sv": "I Alaska har språket omkring 300 talare. I Old Crow i Kanada lär sig barnen det i skolan.",
+        "en": "In Alaska the language has about 300 speakers. In Old Crow, Canada, children learn it at school.",
+        "de": "In Alaska hat die Sprache rund 300 Sprecher. In Old Crow in Kanada lernen Kinder sie in der Schule.",
+        "es": "En Alaska la lengua tiene unos 300 hablantes. En Old Crow (Canadá) los niños la aprenden en la escuela.",
+        "fr": "En Alaska, la langue compte environ 300 locuteurs. À Old Crow, au Canada, les enfants l’apprennent à l’école."
+      },
+      "note": {
+        "sv": "Enstaka ord finns i texter redan från 1845. En källa räknar skriven litteratur först från 1870-talet.",
+        "en": "Single words appear in texts from as early as 1845. One source counts written literature only from the 1870s.",
+        "de": "Einzelne Wörter finden sich schon in Texten ab 1845. Eine Quelle rechnet geschriebene Literatur erst ab den 1870er Jahren.",
+        "es": "Hay palabras sueltas en textos ya desde 1845. Una fuente cuenta la literatura escrita solo desde la década de 1870.",
+        "fr": "Des mots isolés figurent dans des textes dès 1845. Une source ne compte une littérature écrite qu’à partir des années 1870."
+      },
+      "sources": [
+        "ynlc-gwichin",
+        "anlc-gwichin",
+        "anla-gwichin",
+        "glottolog-gwic1235"
+      ]
+    },
+    {
+      "id": "ket",
+      "review": "source-checked",
+      "glottocode": "kett1243",
+      "name": {
+        "sv": "Ketiska",
+        "en": "Ket",
+        "de": "Ketisch",
+        "es": "Ket",
+        "fr": "Ket (kète)"
+      },
+      "place": [
+        87.5466,
+        63.7551
+      ],
+      "placeName": {
+        "sv": "Vid floden Jenisej i Sibirien, där språket talas i dag",
+        "en": "By the Yenisei river in Siberia, where the language is spoken today",
+        "de": "Am Fluss Jenissei in Sibirien, wo die Sprache heute gesprochen wird",
+        "es": "Junto al río Yeniséi, en Siberia, donde se habla la lengua hoy",
+        "fr": "Au bord de l’Ienisseï, en Sibérie, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1723,
+      "textsFromLabel": {
+        "sv": "1723",
+        "en": "1723",
+        "de": "1723",
+        "es": "1723",
+        "fr": "1723"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "År 1723 skrev forskningsresanden Daniel Gottlieb Messerschmidt ner ketiska ord i sin dagbok. Då fanns flera släktspråk längs floden Jenisej. I dag är ketiskan ensam kvar av sin familj.",
+        "en": "In 1723 the explorer Daniel Gottlieb Messerschmidt wrote down Ket words in his diary. At that time several related languages were spoken along the Yenisei river. Today Ket is the only one left of its family.",
+        "de": "1723 schrieb der Forschungsreisende Daniel Gottlieb Messerschmidt ketische Wörter in sein Tagebuch. Damals gab es am Jenissei mehrere verwandte Sprachen. Heute ist Ketisch als einzige seiner Familie übrig.",
+        "es": "En 1723 el explorador Daniel Gottlieb Messerschmidt anotó palabras kets en su diario. Entonces había varias lenguas emparentadas junto al río Yeniséi. Hoy el ket es la única que queda de su familia.",
+        "fr": "En 1723, l’explorateur Daniel Gottlieb Messerschmidt nota des mots kets dans son journal. Plusieurs langues parentes existaient alors le long de l’Ienisseï. Aujourd’hui, le ket est le dernier de sa famille."
+      },
+      "after": {
+        "sv": "Under 1900-talet gick många över till ryska. År 2024 uppgavs färre än 30 tala ketiska som modersmål.",
+        "en": "In the 20th century many people switched to Russian. In 2024 fewer than 30 native speakers were reported.",
+        "de": "Im 20. Jahrhundert wechselten viele zum Russischen. 2024 wurden weniger als 30 Muttersprachler gemeldet.",
+        "es": "En el siglo XX muchos pasaron al ruso. En 2024 se contaban menos de 30 hablantes nativos.",
+        "fr": "Au XXe siècle, beaucoup sont passés au russe. En 2024, on signalait moins de 30 locuteurs natifs."
+      },
+      "note": {
+        "sv": "Antalet talare är osäkert. Folkräkningen 2020 angav 153.",
+        "en": "The number of speakers is uncertain. The 2020 census gave 153.",
+        "de": "Die Zahl der Sprecher ist unsicher. Die Volkszählung 2020 nannte 153.",
+        "es": "El número de hablantes es incierto. El censo de 2020 dio 153.",
+        "fr": "Le nombre de locuteurs est incertain. Le recensement de 2020 en donnait 153."
+      },
+      "sources": [
+        "wp-ket-language",
+        "khabtagaeva-yeniseian",
+        "ebsco-ket-language",
+        "glottolog-kett1243"
+      ]
+    },
+    {
+      "id": "haitian-creole",
+      "review": "source-checked",
+      "glottocode": "hait1244",
+      "name": {
+        "sv": "Haitisk kreol",
+        "en": "Haitian Creole",
+        "de": "Haitianisches Kreol",
+        "es": "Criollo haitiano",
+        "fr": "Créole haïtien"
+      },
+      "place": [
+        -72.1361,
+        18.7951
+      ],
+      "placeName": {
+        "sv": "Där språket talas i dag",
+        "en": "Where the language is spoken today",
+        "de": "Wo die Sprache heute gesprochen wird",
+        "es": "Donde se habla la lengua hoy",
+        "fr": "Là où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1757,
+      "textsFromLabel": {
+        "sv": "cirka 1757",
+        "en": "c. 1757",
+        "de": "ca. 1757",
+        "es": "hacia 1757",
+        "fr": "vers 1757"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Språket skapades under slaveriet i den franska kolonin Saint-Domingue. En tidig text är en kärleksdikt från omkring 1757, skriven av en vit kolonist men berättad av en förslavad man. Haitisk kreol är ett fullt språk med egen grammatik.",
+        "en": "The language was created under slavery in the French colony of Saint-Domingue. An early text is a love poem from about 1757, written by a white colonist but told by an enslaved man. Haitian Creole is a full language with its own grammar.",
+        "de": "Die Sprache entstand unter der Sklaverei in der französischen Kolonie Saint-Domingue. Ein früher Text ist ein Liebesgedicht von etwa 1757, verfasst von einem weißen Kolonisten, erzählt von einem versklavten Mann. Haitianisches Kreol ist eine vollwertige Sprache mit eigener Grammatik.",
+        "es": "La lengua se creó bajo la esclavitud en la colonia francesa de Saint-Domingue. Un texto temprano es un poema de amor de hacia 1757, escrito por un colono blanco y narrado por un hombre esclavizado. Es una lengua plena, con gramática propia.",
+        "fr": "La langue est née sous l’esclavage dans la colonie française de Saint-Domingue. Un texte ancien est un poème d’amour de vers 1757, écrit par un colon blanc et raconté par un homme réduit en esclavage. C’est une langue à part entière, avec sa grammaire."
+      },
+      "after": {
+        "sv": "Haiti blev självständigt 1804. Sedan 1987 är kreol officiellt språk bredvid franskan, och alla i landet kan det.",
+        "en": "Haiti became independent in 1804. Since 1987 Creole has been an official language beside French, and all Haitians speak it.",
+        "de": "Haiti wurde 1804 unabhängig. Seit 1987 ist Kreol neben Französisch Amtssprache, und alle im Land sprechen es.",
+        "es": "Haití se independizó en 1804. Desde 1987 el criollo es lengua oficial junto al francés, y todos lo hablan.",
+        "fr": "Haïti devint indépendant en 1804. Depuis 1987, le créole est langue officielle avec le français, et tous le parlent."
+      },
+      "note": {
+        "sv": "En forskningsöversikt räknar i stället texter som förkunnade slaveriets avskaffande och en ordlista från 1802 som de första viktiga.",
+        "en": "One research survey instead counts texts announcing the abolition of slavery and a word list from 1802 as the first important ones.",
+        "de": "Ein Forschungsüberblick nennt stattdessen Texte zur Abschaffung der Sklaverei und eine Wortliste von 1802 als erste wichtige Zeugnisse.",
+        "es": "Un estudio considera primeros documentos importantes los textos que anunciaron la abolición de la esclavitud y un léxico de 1802.",
+        "fr": "Une synthèse retient plutôt les textes annonçant l’abolition de l’esclavage et un lexique de 1802 comme premiers documents importants."
+      },
+      "sources": [
+        "apics-survey-49",
+        "ema-lisette",
+        "wp-haitian-creole",
+        "glottolog-hait1244"
+      ]
+    },
+    {
+      "id": "tok-pisin",
+      "review": "source-checked",
+      "glottocode": "tokp1240",
+      "name": {
+        "sv": "Tok pisin",
+        "en": "Tok Pisin",
+        "de": "Tok Pisin",
+        "es": "Tok pisin",
+        "fr": "Tok pisin"
+      },
+      "place": [
+        147.303,
+        -9.4197
+      ],
+      "placeName": {
+        "sv": "Där språket talas i dag",
+        "en": "Where the language is spoken today",
+        "de": "Wo die Sprache heute gesprochen wird",
+        "es": "Donde se habla la lengua hoy",
+        "fr": "Là où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": null,
+      "textsFromLabel": null,
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Tok pisin är ett av landsspråken i Papua Nya Guinea, där det talas över 850 språk. De flesta orden kommer från engelskan, men många har fått ny betydelse. Kilim, från engelskans kill, döda, kan betyda slå.",
+        "en": "Tok Pisin is one of the national languages of Papua New Guinea, where over 850 languages are spoken. Most words come from English, but many have new meanings. Kilim, from English kill, can mean hit.",
+        "de": "Tok Pisin ist eine der Landessprachen von Papua-Neuguinea, wo über 850 Sprachen gesprochen werden. Die meisten Wörter stammen aus dem Englischen, viele mit neuer Bedeutung. Kilim, vom englischen kill, töten, kann schlagen bedeuten.",
+        "es": "El tok pisin es una de las lenguas nacionales de Papúa Nueva Guinea, donde se hablan más de 850 lenguas. La mayoría de sus palabras viene del inglés, muchas con sentido nuevo. Kilim, del inglés kill, matar, puede significar golpear.",
+        "fr": "Le tok pisin est l’une des langues nationales de Papouasie-Nouvelle-Guinée, où l’on parle plus de 850 langues. La plupart des mots viennent de l’anglais, souvent avec un sens nouveau. Kilim, de l’anglais kill, tuer, peut signifier frapper."
+      },
+      "after": {
+        "sv": "Tidningar och radio började använda språket. I dag talar uppskattningsvis tre till fem miljoner det.",
+        "en": "Newspapers and radio began to use the language. Today an estimated three to five million people speak it.",
+        "de": "Zeitungen und Radio begannen die Sprache zu nutzen. Heute sprechen sie schätzungsweise drei bis fünf Millionen.",
+        "es": "Los periódicos y la radio empezaron a usar la lengua. Hoy la hablan entre tres y cinco millones de personas.",
+        "fr": "Les journaux et la radio ont adopté la langue. On estime qu’elle compte aujourd’hui trois à cinq millions de locuteurs."
+      },
+      "sources": [
+        "apics-survey-22",
+        "wp-tok-pisin",
+        "glottolog-tokp1240"
+      ]
+    },
+    {
+      "id": "nicaraguan-sign",
+      "review": "source-checked",
+      "glottocode": "nica1238",
+      "name": {
+        "sv": "Nicaraguanskt teckenspråk",
+        "en": "Nicaraguan Sign Language",
+        "de": "Nicaraguanische Gebärdensprache",
+        "es": "Lengua de señas nicaragüense",
+        "fr": "Langue des signes nicaraguayenne"
+      },
+      "place": [
+        -86.3399,
+        12.2509
+      ],
+      "placeName": {
+        "sv": "Managua i Nicaragua, där språket växte fram",
+        "en": "Managua in Nicaragua, where the language emerged",
+        "de": "Managua in Nicaragua, wo die Sprache entstand",
+        "es": "Managua, en Nicaragua, donde surgió la lengua",
+        "fr": "Managua, au Nicaragua, où la langue est née"
+      },
+      "textsFrom": 1986,
+      "textsFromLabel": {
+        "sv": "1986 (forskare börjar dokumentera)",
+        "en": "1986 (researchers begin documenting it)",
+        "de": "1986 (Beginn der Dokumentation)",
+        "es": "1986 (empieza a documentarse)",
+        "fr": "1986 (début de la documentation)"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Döva barn i Nicaragua skapade själva ett helt språk med händerna. Det är inte spanska i tecken, utan har egen grammatik. Yngre barn byggde vidare på de äldres tecken. Forskare har kunnat följa språket nästan från början.",
+        "en": "Deaf children in Nicaragua created a complete language with their hands. It is not Spanish in signs but has its own grammar. Younger children built on the signs of older ones. Researchers have been able to follow the language almost from the start.",
+        "de": "Gehörlose Kinder in Nicaragua schufen selbst eine vollständige Sprache mit den Händen. Sie ist kein gebärdetes Spanisch, sondern hat eine eigene Grammatik. Jüngere Kinder bauten auf den Gebärden der älteren auf. Forschende konnten sie fast von Anfang an begleiten.",
+        "es": "Niños sordos de Nicaragua crearon por sí mismos una lengua completa con las manos. No es español en señas: tiene gramática propia. Los más pequeños ampliaron las señas de los mayores. Los investigadores han podido seguirla casi desde el principio.",
+        "fr": "Des enfants sourds du Nicaragua ont créé eux-mêmes une langue complète avec leurs mains. Ce n’est pas de l’espagnol signé : elle a sa propre grammaire. Les plus jeunes ont enrichi les signes des aînés. Des chercheurs l’ont suivie presque dès le début."
+      },
+      "after": {
+        "sv": "År 1980 öppnade en andra skola för döva i Managua. Tre år senare gick över 400 elever i de två skolorna.",
+        "en": "In 1980 a second school for deaf pupils opened in Managua. Three years later the two schools had over 400 pupils.",
+        "de": "1980 öffnete in Managua eine zweite Schule für Gehörlose. Drei Jahre später hatten beide Schulen über 400 Schüler.",
+        "es": "En 1980 abrió en Managua una segunda escuela para sordos. Tres años después había más de 400 alumnos en las dos.",
+        "fr": "En 1980, une deuxième école pour sourds ouvrit à Managua. Trois ans plus tard, les deux écoles comptaient plus de 400 élèves."
+      },
+      "sources": [
+        "sciam-nicaragua-sign",
+        "wp-nicaraguan-sign-language",
+        "atlasobscura-nicaraguan-sign",
+        "glottolog-nica1238"
+      ]
+    },
+    {
+      "id": "basque",
+      "review": "source-checked",
+      "glottocode": "basq1248",
+      "name": {
+        "sv": "Baskiska",
+        "en": "Basque",
+        "de": "Baskisch",
+        "es": "Euskera (vasco)",
+        "fr": "Basque"
+      },
+      "place": [
+        -1.2992,
+        43.1786
+      ],
+      "placeName": {
+        "sv": "Irulegi i Navarra, Spanien, där en bronshand med inskrift har hittats",
+        "en": "Irulegi in Navarre, Spain, where an inscribed bronze hand was found",
+        "de": "Irulegi in Navarra, Spanien, Fundort einer Bronzehand mit Inschrift",
+        "es": "Irulegi, en Navarra (España), donde se halló una mano de bronce con inscripción",
+        "fr": "Irulegi, en Navarre (Espagne), où l’on a trouvé une main de bronze inscrite"
+      },
+      "textsFrom": -99,
+      "textsFromLabel": {
+        "sv": "cirka 100 till 75 f.Kr.",
+        "en": "c. 100 to 75 BC",
+        "de": "ca. 100 bis 75 v. Chr.",
+        "es": "hacia 100 a 75 a. C.",
+        "fr": "vers 100 à 75 av. J.-C."
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "På en liten hand av brons står ett ord som liknar baskiskans zorioneko, av god lycka. Handen är från början av första århundradet f.Kr. och kan bära den äldsta kända baskiska texten. En hel bok på baskiska kom först 1545.",
+        "en": "A small bronze hand carries a word that resembles Basque zorioneko, of good fortune. The hand dates from the early first century BC and may bear the oldest known Basque text. A whole book in Basque came only in 1545.",
+        "de": "Auf einer kleinen Bronzehand steht ein Wort, das dem baskischen zorioneko, vom guten Glück, ähnelt. Sie stammt vom Anfang des 1. Jahrhunderts v. Chr. und trägt vielleicht den ältesten bekannten baskischen Text. Ein ganzes Buch erschien erst 1545.",
+        "es": "Una pequeña mano de bronce lleva una palabra parecida al vasco zorioneko, de buena fortuna. Es de comienzos del siglo I a. C. y quizá contenga el texto vasco más antiguo conocido. El primer libro en euskera no llegó hasta 1545.",
+        "fr": "Une petite main de bronze porte un mot proche du basque zorioneko, de bonne fortune. Elle date du début du Ier siècle av. J.-C. et porte peut-être le plus ancien texte basque connu. Le premier livre en basque ne parut qu’en 1545."
+      },
+      "after": {
+        "sv": "Baskiskan överlevde när de flesta i Västeuropa bytte till andra språk. År 1968 enades författare och forskare om en gemensam skriftform.",
+        "en": "Basque survived when most people in Western Europe switched to other languages. In 1968 writers and scholars agreed on a common written form.",
+        "de": "Baskisch überlebte, als die meisten Westeuropäer zu anderen Sprachen wechselten. 1968 einigten sich Schreibende und Forschende auf eine gemeinsame Schriftform.",
+        "es": "El euskera sobrevivió cuando casi toda Europa occidental cambió de lengua. En 1968 escritores y estudiosos acordaron una forma escrita común.",
+        "fr": "Le basque a survécu quand presque toute l’Europe occidentale changeait de langue. En 1968, écrivains et savants ont convenu d’une forme écrite commune."
+      },
+      "note": {
+        "sv": "Det är inte säkert att texten på handen är baskiska. Bara ett ord har kunnat kopplas till språket.",
+        "en": "It is not certain that the text on the hand is Basque. Only one word has been linked to the language.",
+        "de": "Es ist nicht sicher, dass der Text auf der Hand baskisch ist. Nur ein Wort wurde mit der Sprache verbunden.",
+        "es": "No es seguro que el texto de la mano sea vasco. Solo una palabra se ha relacionado con la lengua.",
+        "fr": "Il n’est pas certain que le texte de la main soit basque. Un seul mot a été rapproché de la langue."
+      },
+      "sources": [
+        "wp-hand-of-irulegi",
+        "wp-history-basque-language",
+        "wp-aquitanian-language",
+        "nebrija-basque",
+        "wp-irulegi",
+        "glottolog-basq1248"
+      ]
+    },
+    {
+      "id": "ainu",
+      "review": "source-checked",
+      "glottocode": "ainu1240",
+      "name": {
+        "sv": "Ainu",
+        "en": "Ainu",
+        "de": "Ainu",
+        "es": "Ainu",
+        "fr": "Aïnou"
+      },
+      "place": [
+        142.4617,
+        43.6337
+      ],
+      "placeName": {
+        "sv": "Hokkaido i norra Japan, där språket hör hemma",
+        "en": "Hokkaido in northern Japan, the home of the language",
+        "de": "Hokkaido in Nordjapan, die Heimat der Sprache",
+        "es": "Hokkaido, en el norte de Japón, hogar de la lengua",
+        "fr": "Hokkaido, dans le nord du Japon, foyer de la langue"
+      },
+      "textsFrom": 1621,
+      "textsFromLabel": {
+        "sv": "1621",
+        "en": "1621",
+        "de": "1621",
+        "es": "1621",
+        "fr": "1621"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Ainu är språket hos ainufolket, ett urfolk i norra Japan. Ainu skrev inte själva. De första ordlistorna gjordes av japaner och européer i början av 1600-talet. En präst från Italien skrev ner 54 ord.",
+        "en": "Ainu is the language of the Ainu, an Indigenous people of northern Japan. The Ainu did not write it themselves. The first word lists were made by Japanese and Europeans in the early 17th century. A priest from Italy wrote down 54 words.",
+        "de": "Ainu ist die Sprache der Ainu, eines indigenen Volkes in Nordjapan. Sie selbst schrieben sie nicht. Die ersten Wortlisten stammen von Japanern und Europäern aus dem frühen 17. Jahrhundert. Ein Priester aus Italien notierte 54 Wörter.",
+        "es": "El ainu es la lengua de los ainus, un pueblo indígena del norte de Japón. Ellos no la escribían. Las primeras listas de palabras las hicieron japoneses y europeos a comienzos del siglo XVII. Un sacerdote italiano anotó 54 palabras.",
+        "fr": "L’aïnou est la langue des Aïnous, un peuple autochtone du nord du Japon. Eux-mêmes ne l’écrivaient pas. Les premières listes de mots furent faites par des Japonais et des Européens au début du XVIIe siècle. Un prêtre italien nota 54 mots."
+      },
+      "after": {
+        "sv": "När Japan koloniserade Hokkaido minskade antalet talare kraftigt. I dag lär sig nya talare språket igen.",
+        "en": "When Japan colonised Hokkaido, the number of speakers fell sharply. Today new speakers are learning the language again.",
+        "de": "Als Japan Hokkaido kolonisierte, sank die Zahl der Sprecher stark. Heute lernen neue Sprecher die Sprache wieder.",
+        "es": "Cuando Japón colonizó Hokkaido, el número de hablantes cayó mucho. Hoy nuevos hablantes vuelven a aprenderla.",
+        "fr": "Quand le Japon colonisa Hokkaido, le nombre de locuteurs chuta. Aujourd’hui, de nouveaux locuteurs réapprennent la langue."
+      },
+      "note": {
+        "sv": "Årtalet gäller den tidigaste daterade texten vi har hittat i källorna. En odaterad japansk ordlista kan vara lika gammal.",
+        "en": "The year is for the earliest dated text we found in the sources. An undated Japanese word list may be just as old.",
+        "de": "Das Jahr gilt für den frühesten datierten Text, den wir in den Quellen fanden. Eine undatierte japanische Wortliste ist vielleicht ebenso alt.",
+        "es": "El año es el del texto fechado más antiguo que hallamos en las fuentes. Una lista japonesa sin fecha puede ser igual de antigua.",
+        "fr": "L’année est celle du plus ancien texte daté trouvé dans nos sources. Une liste japonaise non datée est peut-être aussi ancienne."
+      },
+      "sources": [
+        "sato-bugaeva-ainu",
+        "majewicz-ainu",
+        "wp-ainu-language",
+        "glottolog-ainu1240"
+      ]
+    },
+    {
+      "id": "hadza",
+      "review": "source-checked",
+      "glottocode": "hadz1240",
+      "name": {
+        "sv": "Hadza",
+        "en": "Hadza",
+        "de": "Hadza",
+        "es": "Hadza",
+        "fr": "Hadza"
+      },
+      "place": [
+        35.0458,
+        -3.8312
+      ],
+      "placeName": {
+        "sv": "Vid Eyasisjön i Tanzania, där språket talas i dag",
+        "en": "By Lake Eyasi in Tanzania, where the language is spoken today",
+        "de": "Am Eyasisee in Tansania, wo die Sprache heute gesprochen wird",
+        "es": "Junto al lago Eyasi, en Tanzania, donde se habla la lengua hoy",
+        "fr": "Près du lac Eyasi, en Tanzanie, où la langue est parlée aujourd’hui"
+      },
+      "textsFrom": 1912,
+      "textsFromLabel": {
+        "sv": "1912 (tidig beskrivning)",
+        "en": "1912 (early description)",
+        "de": "1912 (frühe Beschreibung)",
+        "es": "1912 (descripción temprana)",
+        "fr": "1912 (description ancienne)"
+      },
+      "textsTo": null,
+      "textsToLabel": null,
+      "spokenTo": null,
+      "spokenToLabel": null,
+      "text": {
+        "sv": "Hadza talas av drygt tusen människor vid Eyasisjön. Det har klickljud, som görs med tungan mot gommen eller tänderna. Sådana ljud är vanliga i södra Afrika men ovanliga här. De flesta barnen lär sig språket.",
+        "en": "Hadza is spoken by just over a thousand people by Lake Eyasi. It has click sounds, made with the tongue against the palate or teeth. Such sounds are common in southern Africa but rare here. Most of the children learn the language.",
+        "de": "Hadza wird von gut tausend Menschen am Eyasisee gesprochen. Es hat Klicklaute, gebildet mit der Zunge an Gaumen oder Zähnen. Im südlichen Afrika sind sie häufig, hier selten. Die meisten Kinder lernen die Sprache.",
+        "es": "El hadza lo hablan algo más de mil personas junto al lago Eyasi. Tiene chasquidos, hechos con la lengua contra el paladar o los dientes. Son comunes en el sur de África, pero raros aquí. La mayoría de los niños aprende la lengua.",
+        "fr": "Le hadza est parlé par un peu plus de mille personnes près du lac Eyasi. Il a des clics, faits avec la langue contre le palais ou les dents. Courants en Afrique australe, ils sont rares ici. La plupart des enfants apprennent la langue."
+      },
+      "after": {
+        "sv": "Språket används i vardagen än i dag. Forskare har tagit fram ett sätt att skriva det.",
+        "en": "The language is still used in daily life. Researchers have developed a way of writing it.",
+        "de": "Die Sprache wird noch im Alltag verwendet. Forschende haben eine Schreibweise entwickelt.",
+        "es": "La lengua aún se usa a diario. Los investigadores han creado una forma de escribirla.",
+        "fr": "La langue sert encore au quotidien. Des chercheurs ont mis au point une façon de l’écrire."
+      },
+      "note": {
+        "sv": "År 1912 skrev Erich Obst om språket. Enstaka ord kan ha skrivits ner tidigare.",
+        "en": "In 1912 Erich Obst wrote about the language. Single words may have been written down earlier.",
+        "de": "1912 schrieb Erich Obst über die Sprache. Einzelne Wörter wurden vielleicht früher notiert.",
+        "es": "En 1912 Erich Obst escribió sobre la lengua. Quizá se anotaron palabras sueltas antes.",
+        "fr": "En 1912, Erich Obst écrivit sur la langue. Des mots isolés ont peut-être été notés plus tôt."
+      },
+      "sources": [
+        "lex-hadza",
+        "wp-hadza-language",
+        "rift-valley-bibliography",
+        "glottolog-hadz1240"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "malagasy-maanyan",
+      "from": "malagasy",
+      "to": "maanyan",
+      "status": "accepted",
+      "yearFrom": 601,
+      "yearTo": 800,
+      "yearLabel": {
+        "sv": "troligen 600- och 700-talet",
+        "en": "probably 7th and 8th centuries",
+        "de": "wahrscheinlich 7. und 8. Jahrhundert",
+        "es": "probablemente siglos VII y VIII",
+        "fr": "probablement VIIe et VIIIe siècles"
+      },
+      "text": {
+        "sv": "Språken har samma grundord, och skillnaderna i ljud följer tydliga mönster. Lånord från malajiska och javanesiska visar att resan skedde efter att de hade fått kontakt. Hav skiljer dem åt, men de hör till samma lilla grupp.",
+        "en": "The languages share basic words, and the differences in sound follow clear patterns. Loanwords from Malay and Javanese show that the journey came after contact with them. An ocean divides them, but they belong to the same small group.",
+        "de": "Die Sprachen teilen Grundwörter, und die Lautunterschiede folgen klaren Mustern. Lehnwörter aus dem Malaiischen und Javanischen zeigen, dass die Reise nach dem Kontakt mit ihnen geschah. Ein Ozean trennt sie, doch sie gehören zur selben kleinen Gruppe.",
+        "es": "Las lenguas comparten palabras básicas, y las diferencias de sonido siguen pautas claras. Préstamos del malayo y javanés muestran que el viaje fue posterior al contacto con ellos. Las separa un océano, pero pertenecen al mismo pequeño grupo.",
+        "fr": "Les langues partagent des mots de base, et leurs différences de sons suivent des règles nettes. Des emprunts au malais et au javanais montrent que le voyage eut lieu après ces contacts. Un océan les sépare, mais elles forment un même petit groupe."
+      },
+      "note": {
+        "sv": "Tiden är omstridd. En äldre beräkning pekade på 400-talet. Det kan ha funnits människor på Madagaskar redan tidigare.",
+        "en": "The date is debated. An older estimate pointed to the 5th century. People may already have lived in Madagascar before that.",
+        "de": "Die Zeit ist umstritten. Eine ältere Schätzung nannte das 5. Jahrhundert. Vielleicht lebten schon vorher Menschen auf Madagaskar.",
+        "es": "La fecha se discute. Una estimación anterior apuntaba al siglo V. Quizá ya vivía gente en Madagascar antes.",
+        "fr": "La date est débattue. Une estimation plus ancienne donnait le Ve siècle. Madagascar était peut-être déjà habitée auparavant."
+      },
+      "sources": [
+        "adelaar-tufs-madagascar",
+        "adelaar-anu-borneo",
+        "serva-2011-malagasy",
+        "glottolog-plat1254",
+        "glottolog-maan1238"
+      ]
+    },
+    {
+      "id": "romani-hindi",
+      "from": "romani",
+      "to": "hindi",
+      "status": "accepted",
+      "yearFrom": 701,
+      "yearTo": 1000,
+      "yearLabel": {
+        "sv": "troligen 700- till 900-talet",
+        "en": "probably 8th to 10th century",
+        "de": "wahrscheinlich 8. bis 10. Jahrhundert",
+        "es": "probablemente siglos VIII a X",
+        "fr": "probablement du VIIIe au Xe siècle"
+      },
+      "text": {
+        "sv": "Vanliga ord i romani, som kham, sol, kommer från Indien. Forskare har jämfört hur ljuden har ändrats och sett att romani hör ihop med språk som hindi och punjabi. Tidsspannet gäller när talarna troligen lämnade Indien.",
+        "en": "Common Romani words such as kham, sun, come from India. Scholars compared how sounds have changed and saw that Romani belongs with languages such as Hindi and Punjabi. The time span is when its speakers probably left India.",
+        "de": "Häufige Romani-Wörter wie kham, Sonne, stammen aus Indien. Forschende verglichen den Lautwandel und erkannten, dass Romani zu Sprachen wie Hindi und Panjabi gehört. Die Zeitspanne nennt, wann die Sprecher Indien wohl verließen.",
+        "es": "Palabras comunes del romaní, como kham, sol, vienen de la India. Al comparar cómo cambiaron los sonidos se vio que está emparentado con lenguas como el hindi y el panyabí. Las fechas indican cuándo sus hablantes probablemente dejaron la India.",
+        "fr": "Des mots courants du romani, comme kham, soleil, viennent d’Inde. En comparant l’évolution des sons, on a vu que le romani est lié à des langues comme le hindi et le pendjabi. Les dates indiquent quand ses locuteurs ont sans doute quitté l’Inde."
+      },
+      "note": {
+        "sv": "Ingen skrev ner resan, så tiden är beräknad. Forskare har föreslagit allt mellan 200-talet och 900-talet.",
+        "en": "Nobody recorded the journey, so the date is an estimate. Scholars have suggested anything from the 3rd to the 10th century.",
+        "de": "Niemand hielt die Reise fest, die Zeit ist geschätzt. Vorgeschlagen wird alles vom 3. bis zum 10. Jahrhundert.",
+        "es": "Nadie registró el viaje, así que la fecha es una estimación. Se ha propuesto desde el siglo III hasta el X.",
+        "fr": "Personne n’a consigné le voyage, la date est donc estimée. Les propositions vont du IIIe au Xe siècle."
+      },
+      "sources": [
+        "coe-romani-history",
+        "coe-romani-lexicon",
+        "wp-romani-language",
+        "glottolog-roma1329",
+        "glottolog-hind1269"
+      ]
+    },
+    {
+      "id": "navajo-gwichin",
+      "from": "navajo",
+      "to": "gwichin",
+      "status": "accepted",
+      "yearFrom": 1400,
+      "yearTo": null,
+      "yearLabel": {
+        "sv": "omkring 1400 eller något tidigare",
+        "en": "around 1400 or slightly earlier",
+        "de": "um 1400 oder etwas früher",
+        "es": "hacia 1400 o algo antes",
+        "fr": "vers 1400 ou un peu avant"
+      },
+      "text": {
+        "sv": "Båda hör till de athabaskiska språken, en familj som finns från Alaska till sydvästra USA. Navajo ligger långt från de flesta släktingarna. Talarnas förfäder flyttade söderut och nådde dagens navajoland i flera omgångar. Årtalet gäller ankomsten dit.",
+        "en": "Both belong to the Athabaskan languages, a family found from Alaska to the south-western USA. Navajo lies far from most of its relatives. The speakers’ ancestors moved south and reached today’s Navajo land in several waves. The date is for that arrival.",
+        "de": "Beide gehören zu den athapaskischen Sprachen, einer Familie von Alaska bis in den Südwesten der USA. Navajo liegt fern der meisten Verwandten. Die Vorfahren der Sprecher zogen südwärts und erreichten das heutige Navajoland in mehreren Wellen. Das Jahr meint diese Ankunft.",
+        "es": "Ambas pertenecen a las lenguas atabascanas, familia que va de Alaska al suroeste de Estados Unidos. El navajo queda lejos de casi todos sus parientes. Los antepasados de sus hablantes migraron al sur y llegaron en varias oleadas. La fecha indica esa llegada.",
+        "fr": "Toutes deux sont des langues athapascanes, une famille présente de l’Alaska au sud-ouest des États-Unis. Le navajo est loin de la plupart de ses parentes. Les ancêtres de ses locuteurs migrèrent vers le sud, en plusieurs vagues. La date indique leur arrivée."
+      },
+      "note": {
+        "sv": "Forskare är oense om när ankomsten skedde. När språken skildes åt säger årtalet inget om.",
+        "en": "Scholars disagree on when the arrival took place. The date does not say when the languages split.",
+        "de": "Forschende sind uneins, wann die Ankunft war. Wann sich die Sprachen trennten, sagt das Jahr nicht.",
+        "es": "Los especialistas no coinciden en cuándo fue la llegada. La fecha no dice cuándo se separaron las lenguas.",
+        "fr": "Les spécialistes ne s’accordent pas sur la date d’arrivée. Elle ne dit pas quand les langues se sont séparées."
+      },
+      "sources": [
+        "wp-navajo-language",
+        "wp-athabaskan-languages",
+        "glottolog-nava1243",
+        "glottolog-gwic1235"
+      ]
+    },
+    {
+      "id": "ket-navajo",
+      "from": "ket",
+      "to": "navajo",
+      "status": "disputed",
+      "yearFrom": null,
+      "yearTo": null,
+      "yearLabel": null,
+      "text": {
+        "sv": "Verben i ketiska och i navajos språkfamilj byggs på liknande sätt, med många små delar före ordets kärna. Språkforskaren Edward Vajda har föreslagit över 110 gemensamma orddelar. Stämmer det finns ett språkband mellan Sibirien och Nordamerika.",
+        "en": "Verbs in Ket and in Navajo’s language family are built in similar ways, with many small parts before the core of the word. The linguist Edward Vajda has proposed over 110 shared word parts. If he is right, languages link Siberia and North America.",
+        "de": "Verben im Ketischen und in der Sprachfamilie des Navajo sind ähnlich gebaut, mit vielen kleinen Teilen vor dem Wortkern. Der Sprachforscher Edward Vajda schlug über 110 gemeinsame Wortteile vor. Stimmt das, verbindet ein Sprachband Sibirien und Nordamerika.",
+        "es": "Los verbos del ket y de la familia del navajo se forman de modo parecido, con muchas partes pequeñas antes del núcleo. El lingüista Edward Vajda propuso más de 110 partes de palabra comunes. Si acierta, un lazo une Siberia y Norteamérica.",
+        "fr": "Les verbes du ket et de la famille du navajo se construisent de façon semblable, avec beaucoup de petits éléments avant le noyau. Le linguiste Edward Vajda a proposé plus de 110 éléments communs. S’il a raison, un lien unit Sibérie et Amérique du Nord."
+      },
+      "note": {
+        "sv": "Omstritt. Flera experter har tagit emot förslaget väl, men Lyle Campbell är kritisk. Glottolog räknar dem som två skilda familjer.",
+        "en": "Disputed. Several experts welcomed the proposal, but Lyle Campbell is critical. Glottolog counts them as two separate families.",
+        "de": "Umstritten. Mehrere Fachleute nahmen den Vorschlag gut auf, Lyle Campbell ist kritisch. Glottolog führt zwei getrennte Familien.",
+        "es": "Discutido. Varios expertos acogieron bien la propuesta, pero Lyle Campbell es crítico. Glottolog las cuenta como dos familias distintas.",
+        "fr": "Contesté. Plusieurs experts ont bien accueilli l’idée, mais Lyle Campbell est critique. Glottolog les compte comme deux familles distinctes."
+      },
+      "sources": [
+        "anlc-dene-yeniseian",
+        "wp-dene-yeniseian-languages",
+        "wold-ket",
+        "glottolog-kett1243",
+        "glottolog-nava1243"
+      ]
+    }
+  ],
+  "meetings": [
+    {
+      "language": "haitian-creole",
+      "yearFrom": 1680,
+      "yearTo": 1740,
+      "yearLabel": {
+        "sv": "cirka 1680 till 1740",
+        "en": "c. 1680 to 1740",
+        "de": "ca. 1680 bis 1740",
+        "es": "hacia 1680 a 1740",
+        "fr": "vers 1680 à 1740"
+      },
+      "parts": [
+        {
+          "name": {
+            "sv": "Franska",
+            "en": "French",
+            "de": "Französisch",
+            "es": "Francés",
+            "fr": "Français"
+          },
+          "place": [
+            2.0,
+            48.0
+          ],
+          "sources": [
+            "apics-haitian-creole",
+            "glottolog-stan1290"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Kwaspråk i Västafrika, till exempel fon",
+            "en": "Kwa languages of West Africa, such as Fon",
+            "de": "Kwa-Sprachen Westafrikas, zum Beispiel Fon",
+            "es": "Lenguas kwa de África occidental, como el fon",
+            "fr": "Langues kwa d’Afrique de l’Ouest, comme le fon"
+          },
+          "place": [
+            1.665,
+            7.1548
+          ],
+          "sources": [
+            "apics-haitian-creole",
+            "wp-haitian-creole",
+            "glottolog-fonn1241"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Bantuspråk i Centralafrika, till exempel kikongo",
+            "en": "Bantu languages of Central Africa, such as Kikongo",
+            "de": "Bantusprachen Zentralafrikas, zum Beispiel Kikongo",
+            "es": "Lenguas bantúes de África central, como el kikongo",
+            "fr": "Langues bantoues d’Afrique centrale, comme le kikongo"
+          },
+          "place": [
+            14.4771,
+            -5.5772
+          ],
+          "sources": [
+            "apics-haitian-creole",
+            "glottolog-koon1244"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Taíno, urfolkets språk på ön",
+            "en": "Taíno, the language of the island’s Indigenous people",
+            "de": "Taíno, die Sprache des indigenen Volkes der Insel",
+            "es": "Taíno, la lengua del pueblo indígena de la isla",
+            "fr": "Taïno, la langue du peuple autochtone de l’île"
+          },
+          "place": [
+            -66.8042,
+            18.2836
+          ],
+          "sources": [
+            "apics-haitian-creole",
+            "apics-survey-49",
+            "glottolog-tain1254"
+          ]
+        }
+      ],
+      "text": {
+        "sv": "Franska kolonister tvingade hundratusentals afrikaner till slavarbete på sockerplantager. De talade många olika språk. Med ord mest från franskan skapade de ett nytt, gemensamt språk. Grammatiken har drag från Västafrika.",
+        "en": "French colonists forced hundreds of thousands of Africans into slave labour on sugar plantations. They spoke many different languages. With words mostly from French, they created a new shared language. Its grammar has West African features.",
+        "de": "Französische Kolonisten zwangen Hunderttausende aus Afrika zur Sklavenarbeit auf Zuckerplantagen. Sie sprachen viele verschiedene Sprachen. Mit Wörtern vor allem aus dem Französischen schufen sie eine neue, gemeinsame Sprache. Ihre Grammatik hat westafrikanische Züge.",
+        "es": "Colonos franceses forzaron a cientos de miles de africanos a trabajar como esclavos en plantaciones de azúcar. Hablaban muchas lenguas. Con palabras sobre todo del francés crearon una nueva lengua común. Su gramática tiene rasgos de África occidental.",
+        "fr": "Des colons français réduisirent en esclavage des centaines de milliers d’Africains dans des plantations de sucre. Ils parlaient de nombreuses langues. Avec des mots surtout français, ils créèrent une langue commune nouvelle. Sa grammaire a des traits ouest-africains."
+      },
+      "note": {
+        "sv": "Tiden är en av flera teorier. Forskare är oense om hur kreolspråk bildas och hur mycket varje språk har bidragit.",
+        "en": "The dates come from one of several theories. Scholars disagree on how creole languages form and how much each language contributed.",
+        "de": "Die Zeit stammt aus einer von mehreren Theorien. Umstritten ist, wie Kreolsprachen entstehen und wie viel jede Sprache beitrug.",
+        "es": "Las fechas son de una entre varias teorías. Se discute cómo se forman las lenguas criollas y cuánto aportó cada una.",
+        "fr": "Les dates viennent d’une théorie parmi d’autres. On débat de la naissance des créoles et de l’apport de chaque langue."
+      },
+      "sources": [
+        "apics-survey-49",
+        "apics-haitian-creole",
+        "wp-haitian-creole"
+      ]
+    },
+    {
+      "language": "tok-pisin",
+      "yearFrom": 1879,
+      "yearTo": 1912,
+      "yearLabel": {
+        "sv": "cirka 1879 till 1912",
+        "en": "c. 1879 to 1912",
+        "de": "ca. 1879 bis 1912",
+        "es": "hacia 1879 a 1912",
+        "fr": "vers 1879 à 1912"
+      },
+      "parts": [
+        {
+          "name": {
+            "sv": "Engelska",
+            "en": "English",
+            "de": "Englisch",
+            "es": "Inglés",
+            "fr": "Anglais"
+          },
+          "place": [
+            -1.0,
+            53.0
+          ],
+          "sources": [
+            "apics-survey-22",
+            "glottolog-stan1293"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Kuanua, tolaifolkets språk",
+            "en": "Kuanua, the language of the Tolai",
+            "de": "Kuanua, die Sprache der Tolai",
+            "es": "Kuanua, la lengua de los tolai",
+            "fr": "Kuanua, la langue des Tolai"
+          },
+          "place": [
+            152.114,
+            -4.3099
+          ],
+          "sources": [
+            "apics-survey-22",
+            "hawaii-langnet-tokpisin",
+            "glottolog-kuan1248"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Tyska",
+            "en": "German",
+            "de": "Deutsch",
+            "es": "Alemán",
+            "fr": "Allemand"
+          },
+          "place": [
+            12.4676,
+            48.649
+          ],
+          "sources": [
+            "apics-survey-22",
+            "glottolog-stan1295"
+          ]
+        },
+        {
+          "name": {
+            "sv": "Samoanska",
+            "en": "Samoan",
+            "de": "Samoanisch",
+            "es": "Samoano",
+            "fr": "Samoan"
+          },
+          "place": [
+            -171.83,
+            -13.92
+          ],
+          "sources": [
+            "hawaii-langnet-tokpisin",
+            "glottolog-samo1305"
+          ]
+        }
+      ],
+      "text": {
+        "sv": "Arbetare från öar nordöst om Nya Guinea hämtades till plantager på Samoa. Vissa arbetare i Stilla havet rövades bort. De behövde ett gemensamt språk. När de kom hem spreds det mellan byar som talade olika språk.",
+        "en": "Workers from islands north-east of New Guinea were taken to plantations in Samoa. Some labourers in the Pacific were kidnapped. They needed a shared language. When they came home, it spread between villages that spoke different languages.",
+        "de": "Arbeiter von Inseln nordöstlich von Neuguinea kamen auf Plantagen in Samoa. Manche Arbeiter im Pazifik wurden verschleppt. Sie brauchten eine gemeinsame Sprache. Als sie heimkehrten, verbreitete sie sich zwischen Dörfern mit verschiedenen Sprachen.",
+        "es": "Trabajadores de islas al noreste de Nueva Guinea fueron llevados a plantaciones de Samoa. Algunos trabajadores del Pacífico fueron secuestrados. Necesitaban una lengua común. Al volver a casa, se extendió entre aldeas que hablaban lenguas distintas.",
+        "fr": "Des travailleurs d’îles au nord-est de la Nouvelle-Guinée furent emmenés dans des plantations aux Samoa. Certains travailleurs du Pacifique furent enlevés. Il leur fallait une langue commune. À leur retour, elle se répandit entre des villages aux langues différentes."
+      },
+      "note": {
+        "sv": "Rötterna är äldre. En enkel handelsengelska fanns i Stilla havet redan i början av 1800-talet.",
+        "en": "The roots are older. A simple trade English was used in the Pacific as early as the beginning of the 19th century.",
+        "de": "Die Wurzeln sind älter. Ein einfaches Handelsenglisch gab es im Pazifik schon zu Beginn des 19. Jahrhunderts.",
+        "es": "Las raíces son más antiguas. A comienzos del siglo XIX ya se usaba en el Pacífico un inglés comercial sencillo.",
+        "fr": "Les racines sont plus anciennes. Un anglais commercial simple existait dans le Pacifique dès le début du XIXe siècle."
+      },
+      "sources": [
+        "apics-survey-22",
+        "hawaii-langnet-tokpisin"
+      ]
+    },
+    {
+      "language": "nicaraguan-sign",
+      "yearFrom": 1977,
+      "yearTo": null,
+      "yearLabel": {
+        "sv": "från 1977",
+        "en": "from 1977",
+        "de": "ab 1977",
+        "es": "desde 1977",
+        "fr": "à partir de 1977"
+      },
+      "parts": [],
+      "text": {
+        "sv": "År 1977 öppnade en skola i Managua där döva barn fick träffas. Tidigare hade de flesta levt utan andra döva. Lärarna undervisade i spanska, men på raster och i bussar skapade barnen egna gemensamma tecken. De blev ett nytt språk.",
+        "en": "In 1977 a school opened in Managua where deaf children could meet. Before that, most had lived without other deaf people. The teachers taught Spanish, but at breaks and on buses the children made their own shared signs. These became a new language.",
+        "de": "1977 öffnete in Managua eine Schule, in der sich gehörlose Kinder trafen. Zuvor hatten die meisten ohne andere Gehörlose gelebt. Unterrichtet wurde Spanisch, doch in Pausen und Bussen schufen die Kinder eigene gemeinsame Gebärden. Daraus wurde eine neue Sprache.",
+        "es": "En 1977 abrió en Managua una escuela donde los niños sordos pudieron conocerse. Antes la mayoría vivía sin otros sordos. Se enseñaba español, pero en recreos y autobuses los niños crearon sus propias señas comunes. Así nació una lengua nueva.",
+        "fr": "En 1977, une école ouvrit à Managua où des enfants sourds purent se rencontrer. Avant, la plupart vivaient sans autres sourds. On y enseignait l’espagnol, mais aux récréations et dans les bus, les enfants créèrent leurs propres signes. Une langue nouvelle naquit."
+      },
+      "note": {
+        "sv": "En källa kopplar i stället skolan till tiden efter revolutionen 1979.",
+        "en": "One source instead links the school to the time after the 1979 revolution.",
+        "de": "Eine Quelle verbindet die Schule stattdessen mit der Zeit nach der Revolution von 1979.",
+        "es": "Una fuente vincula la escuela a la época posterior a la revolución de 1979.",
+        "fr": "Une source rattache plutôt l’école à la période suivant la révolution de 1979."
+      },
+      "sources": [
+        "wp-nicaraguan-sign-language",
+        "sciam-nicaragua-sign",
+        "atlasobscura-nicaraguan-sign"
+      ]
+    }
+  ],
+  "isolates": [
+    {
+      "language": "basque",
+      "text": {
+        "sv": "Baskiskan är inte släkt med något annat språk som talas i dag. Runt omkring talas spanska och franska, som kommer från latinet. Ensamt betyder att ingen har kunnat visa en släkting, inte att språket är äldre än andra.",
+        "en": "Basque is not known to be related to any other language spoken today. All around it people speak Spanish and French, which come from Latin. Isolated means that no one has shown a relative, not that the language is older than others.",
+        "de": "Baskisch ist mit keiner anderen heute gesprochenen Sprache nachweislich verwandt. Ringsum spricht man Spanisch und Französisch, die vom Latein kommen. Isoliert heißt, dass niemand eine Verwandte nachweisen konnte, nicht, dass die Sprache älter ist.",
+        "es": "No se conoce parentesco del euskera con ninguna otra lengua hablada hoy. A su alrededor se hablan español y francés, que vienen del latín. Aislada significa que nadie ha demostrado un pariente, no que sea más antigua que otras.",
+        "fr": "On ne connaît au basque aucune parente parmi les langues parlées aujourd’hui. Autour, on parle espagnol et français, issus du latin. Isolée veut dire que personne n’a pu montrer une parente, pas que la langue est plus ancienne."
+      },
+      "note": {
+        "sv": "Akvitanska, känt från namn i romerska inskrifter, var nära släkt med baskiskan. Det är sedan länge borta.",
+        "en": "Aquitanian, known from names in Roman inscriptions, was closely related to Basque. It disappeared long ago.",
+        "de": "Aquitanisch, bekannt aus Namen in römischen Inschriften, war eng mit dem Baskischen verwandt. Es ist längst verschwunden.",
+        "es": "El aquitano, conocido por nombres en inscripciones romanas, era pariente cercano del euskera. Desapareció hace mucho.",
+        "fr": "L’aquitain, connu par des noms dans des inscriptions romaines, était proche du basque. Il a disparu depuis longtemps."
+      },
+      "sources": [
+        "glottolog-basq1248",
+        "nebrija-basque",
+        "wp-aquitanian-language",
+        "wp-history-basque-language"
+      ]
+    },
+    {
+      "language": "ainu",
+      "text": {
+        "sv": "Forskare har försökt knyta ainu till bland annat japanska, koreanska och språk i Europa. Inget av förslagen har blivit allmänt godtaget. Ainu hade flera varianter, på Hokkaido, Sachalin och Kurilerna, men familjen i sig står ensam.",
+        "en": "Scholars have tried to connect Ainu with Japanese, Korean and even languages of Europe. None of the proposals has been generally accepted. Ainu had several varieties, on Hokkaido, Sakhalin and the Kurils, but the family itself stands alone.",
+        "de": "Forschende versuchten, Ainu mit Japanisch, Koreanisch und sogar Sprachen Europas zu verbinden. Keiner der Vorschläge wurde allgemein anerkannt. Ainu hatte mehrere Varianten, auf Hokkaido, Sachalin und den Kurilen, doch die Familie steht allein.",
+        "es": "Se ha intentado relacionar el ainu con el japonés, el coreano e incluso lenguas de Europa. Ninguna propuesta ha sido aceptada de forma general. Tuvo varias variedades, en Hokkaido, Sajalín y las Kuriles, pero la familia está sola.",
+        "fr": "On a tenté de relier l’aïnou au japonais, au coréen et même à des langues d’Europe. Aucune proposition n’est généralement acceptée. Il avait plusieurs variétés, à Hokkaido, Sakhaline et aux Kouriles, mais la famille est seule."
+      },
+      "sources": [
+        "sato-bugaeva-ainu",
+        "wp-ainu-language",
+        "glottolog-ainu1240"
+      ]
+    },
+    {
+      "language": "hadza",
+      "text": {
+        "sv": "Länge trodde man att hadza var släkt med klickspråken i södra Afrika. Men lika ljud räcker inte. När forskare jämförde språken hittade de nästan inga andra tecken på släktskap. Därför räknas hadza i dag som ensamt.",
+        "en": "For a long time Hadza was thought to be related to the click languages of southern Africa. But similar sounds are not enough. When scholars compared the languages, they found almost no other signs of kinship. So Hadza is now counted as isolated.",
+        "de": "Lange galt Hadza als verwandt mit den Klicksprachen im südlichen Afrika. Doch ähnliche Laute genügen nicht. Beim Vergleich der Sprachen fanden sich fast keine weiteren Zeichen von Verwandtschaft. Deshalb gilt Hadza heute als isoliert.",
+        "es": "Durante mucho tiempo se creyó que el hadza era pariente de las lenguas con chasquidos del sur de África. Pero sonidos parecidos no bastan. Al comparar las lenguas casi no se hallaron otros indicios de parentesco. Por eso hoy se considera aislado.",
+        "fr": "On a longtemps cru le hadza parent des langues à clics d’Afrique australe. Mais des sons semblables ne suffisent pas. En comparant les langues, on n’a presque pas trouvé d’autre signe de parenté. Le hadza est donc tenu pour isolé."
+      },
+      "sources": [
+        "lex-hadza",
+        "wp-hadza-language",
+        "glottolog-hadz1240"
+      ]
+    },
+    {
+      "language": "sumerian",
+      "text": {
+        "sv": "Sumeriskan har jämförts med många språk, men ingen släkting har kunnat visas. Alla som talade den är borta sedan nästan fyra tusen år. Den kan ha haft släktingar som aldrig skrevs ner och som vi därför inte känner till.",
+        "en": "Sumerian has been compared with many languages, but no relative has been shown. Everyone who spoke it has been gone for almost four thousand years. It may have had relatives that were never written down, so we do not know of them.",
+        "de": "Sumerisch wurde mit vielen Sprachen verglichen, aber keine Verwandte ließ sich nachweisen. Seit fast viertausend Jahren spricht es niemand mehr als Muttersprache. Vielleicht gab es Verwandte, die nie aufgeschrieben wurden und die wir deshalb nicht kennen.",
+        "es": "El sumerio se ha comparado con muchas lenguas, pero no se ha demostrado ningún pariente. Sus hablantes desaparecieron hace casi cuatro mil años. Quizá tuvo parientes que nunca se escribieron y que por eso no conocemos.",
+        "fr": "Le sumérien a été comparé à de nombreuses langues, sans qu’aucune parente soit démontrée. Ses locuteurs ont disparu depuis près de quatre mille ans. Il a peut-être eu des parentes jamais écrites, que nous ignorons donc."
+      },
+      "sources": [
+        "wp-sumerian-language",
+        "glottolog-sume1241"
+      ]
+    }
+  ],
+  "dark": [
+    {
+      "id": "dark-australia",
+      "name": {
+        "sv": "Norra Australien",
+        "en": "Northern Australia",
+        "de": "Nordaustralien",
+        "es": "Norte de Australia",
+        "fr": "Nord de l’Australie"
+      },
+      "place": [
+        139.5477,
+        -17.7408
+      ],
+      "yearTo": 1769,
+      "text": {
+        "sv": "Här talades språk, men det finns inga texter från den här tiden. Forskare har jämfört ord från 306 språk. Mycket tyder på att Australiens största språkfamilj spreds härifrån under de senaste 6 000 åren. När européerna kom fanns omkring 400 språk.",
+        "en": "Languages were spoken here, but there are no texts from this time. Scholars compared words from 306 languages. Much suggests that Australia’s largest language family spread from here within the last 6,000 years. When Europeans arrived there were about 400 languages.",
+        "de": "Hier wurden Sprachen gesprochen, doch Texte aus dieser Zeit gibt es nicht. Forschende verglichen Wörter aus 306 Sprachen. Vieles spricht dafür, dass sich Australiens größte Sprachfamilie in den letzten 6 000 Jahren von hier ausbreitete. Bei Ankunft der Europäer gab es rund 400 Sprachen.",
+        "es": "Aquí se hablaban lenguas, pero no hay textos de esta época. Se compararon palabras de 306 lenguas. Todo indica que la mayor familia lingüística de Australia se extendió desde aquí en los últimos 6 000 años. Al llegar los europeos había unas 400 lenguas.",
+        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’existe. On a comparé des mots de 306 langues. La plus grande famille d’Australie se serait répandue d’ici ces 6 000 dernières années. À l’arrivée des Européens, il y avait environ 400 langues."
+      },
+      "sources": [
+        "bouckaert-2018-pama-nyungan",
+        "auckland-pama-nyungan",
+        "wp-guugu-yimithirr-language",
+        "wp-burketown"
+      ]
+    },
+    {
+      "id": "dark-andes",
+      "name": {
+        "sv": "Anderna, Wari",
+        "en": "The Andes, Wari",
+        "de": "Die Anden, Wari",
+        "es": "Los Andes, Wari",
+        "fr": "Les Andes, Wari"
+      },
+      "place": [
+        -74.1989,
+        -13.0606
+      ],
+      "yearTo": 1559,
+      "text": {
+        "sv": "Här talades språk, men det finns inga texter från den här tiden. Man höll reda på saker med knutar på snören, khipu. Skillnader mellan dagens quechuaspråk visar att quechua var spritt långt före inkerna, kanske genom Waririket.",
+        "en": "Languages were spoken here, but there are no texts from this time. People kept records with knots on cords, called khipu. Differences between today’s Quechua languages show that Quechua had spread long before the Incas, perhaps through the Wari Empire.",
+        "de": "Hier wurden Sprachen gesprochen, doch Texte aus dieser Zeit gibt es nicht. Man hielt Dinge mit Knoten an Schnüren fest, Khipu genannt. Unterschiede zwischen heutigen Quechua-Sprachen zeigen, dass Quechua lange vor den Inka verbreitet war, vielleicht durch das Wari-Reich.",
+        "es": "Aquí se hablaban lenguas, pero no hay textos de esta época. Se llevaban registros con nudos en cuerdas, los quipus. Las diferencias entre las lenguas quechuas actuales muestran que se extendió mucho antes de los incas, quizá con el Imperio wari.",
+        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’existe. On tenait des comptes par des nœuds sur des cordes, les quipus. Les différences entre langues quechuas montrent qu’elles s’étaient répandues bien avant les Incas, peut-être avec l’Empire wari."
+      },
+      "sources": [
+        "britac-heggarty-andes",
+        "wp-quechua-language",
+        "wp-quipu",
+        "wp-wari-site"
+      ]
+    },
+    {
+      "id": "dark-central-africa",
+      "name": {
+        "sv": "Centralafrika, Mbanza Kongo",
+        "en": "Central Africa, Mbanza Kongo",
+        "de": "Zentralafrika, Mbanza Kongo",
+        "es": "África central, Mbanza Kongo",
+        "fr": "Afrique centrale, Mbanza-Kongo"
+      },
+      "place": [
+        14.2481,
+        -6.2678
+      ],
+      "yearTo": 1623,
+      "text": {
+        "sv": "Här talades språk, men det finns inga bevarade texter från den här tiden. Genom att jämföra bantuspråk har forskare räknat ut att människor tog dem genom regnskogen för omkring 4 400 år sedan. År 1624 trycktes en bok på kikongo.",
+        "en": "Languages were spoken here, but no texts survive from this time. By comparing Bantu languages, scholars have calculated that people carried them through the rainforest about 4,400 years ago. In 1624 a book in Kikongo was printed.",
+        "de": "Hier wurden Sprachen gesprochen, doch Texte aus dieser Zeit sind nicht erhalten. Durch den Vergleich von Bantusprachen errechneten Forschende, dass Menschen sie vor rund 4 400 Jahren durch den Regenwald trugen. 1624 wurde ein Buch auf Kikongo gedruckt.",
+        "es": "Aquí se hablaban lenguas, pero no se conservan textos de esta época. Comparando lenguas bantúes se ha calculado que la gente las llevó a través de la selva hace unos 4 400 años. En 1624 se imprimió un libro en kikongo.",
+        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’a survécu. En comparant les langues bantoues, on a calculé qu’elles ont traversé la forêt il y a environ 4 400 ans. En 1624, un livre en kikongo fut imprimé."
+      },
+      "sources": [
+        "koile-2022-bantu",
+        "wp-kongo-language",
+        "wp-mbanza-kongo"
+      ]
+    }
+  ]
+}

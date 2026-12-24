@@ -921,6 +921,15 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 - `forms[]`: `lang` (BCP 47), `word` (språkets egen skrift), `translit` (omskrift, valfri), `group` och `audio` (valfritt: `{ file, source, speaker }`, bara public domain, CC0 eller CC BY).
 - `groups[]`: `id`, `note` (kort förklaring på fem språk), `sources` (minst en öppnad källa) och `loanFrom` (valfri: gruppen är ett lån ur en annan grupps ordfamilj). Samma grupp = samma ursprung enligt källan.
 
+## `sprak.json`: Språkens historia (#4725)
+
+När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses bara i provläget `?prova=sprakhistoria`. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.
+
+- `languages[]`: `id`, `review` (aldrig `draft`), `glottocode`, `name`, `place` (`[longitud, latitud]`), `placeName` (vad punkten visar), `textsFrom` (första kända text), `textsTo` (sista, `null` = skrivs än), `spokenTo` (`null` = talas än), `text`, `after`, `note`. Ett år har alltid en etikett bredvid (`textsFromLabel` med flera) som bär "cirka". `textsFrom` är första belägg, aldrig språkets ålder.
+- `links[]`: släktskap mellan två språk (`from`, `to`), `status` `accepted` eller `disputed` (streckad tråd), och tidsspann om en källa anger det.
+- `meetings[]`: ett nytt språk (`language`), när det växte fram och `parts[]`, språken eller grupperna som bidrog.
+- `isolates[]`: språk utan känd släkting. `dark[]`: platser i mörkret, där språk talades men inga texter finns, till och med `yearTo`.
+
 ## `moments.json`: ögonblick (#454, #2605)
 
 Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
