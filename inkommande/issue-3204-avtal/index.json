@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://whakatau.govt.nz/assets/Treaty-Settlements/FIND_Treaty_Settlements/Rongowhakaata/DOS_documents/Rongowhakaata-Deed-of-Settlement-30-Sep-2011.pdf",
+   "id": null,
+   "status": "ok",
+   "fil": "rongowhakaata-deed-of-settlement-2011.pdf",
+   "bytes": 1887732,
+   "sha256": "35c5459c6178f30e23b6939b13a8c1a9eecac3872c530b1c054d0b8d96117071",
+   "hamtad_som": "adress",
+   "url": "https://whakatau.govt.nz/assets/Treaty-Settlements/FIND_Treaty_Settlements/Rongowhakaata/DOS_documents/Rongowhakaata-Deed-of-Settlement-30-Sep-2011.pdf",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
