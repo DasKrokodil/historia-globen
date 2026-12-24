@@ -109,6 +109,22 @@
       ]
     },
     {
+      "license": "Bara länkad källa (sammanfattningen läst via Europe PMC), ingen text kopierad",
+      "sourceIds": [
+        "bell-2017-tyrannosauroid",
+        "canale-2022-meraxes",
+        "carballido-2017-patagotitan",
+        "chiarenza-2020-kpg",
+        "foth-2014-archaeopteryx",
+        "hull-2020-kpg",
+        "ibrahim-2014-spinosaurus",
+        "mayr-2002-psittacosaurus",
+        "sellers-2012-giraffatitan",
+        "turner-2007-velociraptor",
+        "xu-2012-yutyrannus"
+      ]
+    },
+    {
       "license": "Bara länkad källa (sammanfattningen läst), ingen text kopierad",
       "sourceIds": [
         "bouckaert-2018-pama-nyungan"
@@ -130,7 +146,14 @@
     {
       "license": "Bara länkad källa (© Natural History Museum), ingen text kopierad",
       "sourceIds": [
-        "nhm-carolina-parakeet-2021"
+        "nhm-carolina-parakeet-2021",
+        "nhm-dino-archaeopteryx",
+        "nhm-dino-argentinosaurus",
+        "nhm-dino-deinonychus",
+        "nhm-dino-giganotosaurus",
+        "nhm-dino-giraffatitan",
+        "nhm-dino-spinosaurus",
+        "nhm-dino-tyrannosaurus"
       ]
     },
     {
@@ -289,11 +312,14 @@
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
         "geoadria-donau-kroatien-serbien",
+        "hutchinson-2011-trex",
         "plos-crvena-stijena",
         "plos-loka-bivax",
         "plos-pokrovnik-mjolk",
         "pmc-fitzsimmons-2013-kampanska-askan",
-        "sereno-2008-gobero"
+        "sellers-2013-argentinosaurus",
+        "sereno-2008-gobero",
+        "sereno-2022-spinosaurus"
       ]
     },
     {
@@ -533,6 +559,7 @@
         "commons-bild-afonso-i-kung-av-kongo",
         "commons-bild-aksums-stora-steler",
         "commons-bild-ardi-aramis",
+        "commons-bild-argentinosaurus-rekonstruktion",
         "commons-bild-baijin-forklaras-funktionellt-utdod",
         "commons-bild-baturs-kalderor",
         "commons-bild-calcuttauniversitetet-grundas",
@@ -991,6 +1018,7 @@
         "vallebueno-2023-majs-paredones",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
+        "vinther-2016-psittacosaurus",
         "weber-2022-willendorf",
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
@@ -1751,6 +1779,7 @@
         "commons-bild-frihetsgudinnan-invigs",
         "commons-bild-gabarnmung",
         "commons-bild-ggantija",
+        "commons-bild-giganotosaurus-skelett",
         "commons-bild-gobarau-minareten-katsina-1400-talet",
         "commons-bild-gravhogen-vid-lanse-amour",
         "commons-bild-grona-moskeen-i-bursa",
@@ -1918,6 +1947,7 @@
         "commons-bild-wienkongressen",
         "commons-bild-wiens-universitet-grundas",
         "commons-bild-yirrkala-barkpetitionerna-1963",
+        "commons-bild-yutyrannus-rekonstruktion",
         "commons-cirkusmosaiken-gafsa",
         "commons-flagga-georgia-1918",
         "commons-irhoud-1-nmnh",
@@ -4246,6 +4276,7 @@
         "wp-gilgit",
         "wp-gingindlovu",
         "wp-giotto-spacecraft",
+        "wp-giraffatitan",
         "wp-girgaon",
         "wp-giriama-people",
         "wp-girifushi",
@@ -4960,6 +4991,7 @@
         "wp-ismailia",
         "wp-israel",
         "wp-israeli-declaration-independence",
+        "wp-issi",
         "wp-issyk-kul",
         "wp-issyk-kurgan",
         "wp-istanbul",
@@ -6089,6 +6121,7 @@
         "wp-mutapa-empire",
         "wp-mutitjulu",
         "wp-mutsamudu",
+        "wp-muttaburrasaurus",
         "wp-muziris",
         "wp-mwana-kupona",
         "wp-myall-creek-massacre",
@@ -6722,6 +6755,7 @@
         "wp-prussia",
         "wp-przewalskis-horse",
         "wp-pschent",
+        "wp-psittacosaurus",
         "wp-pt-109",
         "wp-ptolemaic-kingdom",
         "wp-pucallpa",
@@ -8192,6 +8226,7 @@
         "wp-twyfelfontein",
         "wp-tyko-vylka",
         "wp-tyolomnqa-river",
+        "wp-tyrannosaurus",
         "wp-tzintzuntzan-site",
         "wp-uan-muhuggiag",
         "wp-uaxaclajuun",
@@ -8681,6 +8716,7 @@
     {
       "license": "CC0",
       "sourceIds": [
+        "benson-2014-dinosaur-mass",
         "commons-bild-a-gruppen-i-nedre-nubien",
         "commons-bild-babyn-jar-1941",
         "commons-bild-belagringen-av-cawnpore",
