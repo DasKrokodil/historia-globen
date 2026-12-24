@@ -2199,5 +2199,6 @@
   "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!",
   "prova.rymden.note": "Schematic orbits, not real positions or heights",
   "prova.rymden.stop": "Stop the orbits",
-  "prova.rymden.start": "Start the orbits"
+  "prova.rymden.start": "Start the orbits",
+  "prova.rymden.rocket": "The rocket and its path are illustrations"
 }

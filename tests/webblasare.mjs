@@ -3166,6 +3166,37 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Uppskjutningen i provläget Rymden: Spela ögonblick lyfter en raket, Lugn rörelse visar ingen, inget utan parametern', async () => {
+    for (const lugn of [false, true]) {
+      const { tp, tctx, errs } = await touchPage(vp, lugn ? { reducedMotion: 'reduce' } : {});
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        const oppna = async sok => {
+          await tp.goto(`${BASE}${sok}#y=1957&l=events,moments`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+          await tp.locator('#event-list .event-btn[data-id="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
+          await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="sputnik"]').click());
+          await tp.locator('#detail[data-event-id="sputnik"]').waitFor({ state: 'visible', timeout: T.step });
+        };
+        if (!lugn) {
+          await oppna('');
+          await tp.waitForTimeout(500);
+          if (await tp.locator('#detail [data-moment]').count()) throw new Error('knappen finns utan parametern');
+        }
+        await oppna('?prova=rymden');
+        await tp.locator('#detail [data-moment]').click();
+        if (lugn) {
+          await tp.waitForTimeout(500);
+          if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error('raketen syns i Lugn rörelse');
+        } else {
+          await tp.locator('#globe-canvas[data-raket="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
+          await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning.png`) });
+          await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

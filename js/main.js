@@ -1368,6 +1368,8 @@ async function start() {
   if (isProva('rymden')) {
     try { await (await import('./rymden.js')).createRymden(app); }
     catch (err) { console.error('Provläget Rymden kunde inte startas', err); }
+    try { await (await import('./uppskjutning.js')).createUppskjutning(app); } // uppskjutningarna (#454)
+    catch (err) { console.error('Uppskjutningarna i provläget Rymden kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {

@@ -2199,5 +2199,6 @@
   "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !",
   "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "prova.rymden.stop": "Arrêter les orbites",
-  "prova.rymden.start": "Relancer les orbites"
+  "prova.rymden.start": "Relancer les orbites",
+  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations"
 }
