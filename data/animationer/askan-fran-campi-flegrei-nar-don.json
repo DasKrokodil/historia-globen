@@ -1,0 +1,36 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Fyndplatser för askan från det stora utbrottet i Campi Flegrei (kampanska ignimbriten, Y-5). from och to är avståndet från vulkanen i km, inte en dag: ingen öppnad källa säger när askan nådde de enskilda platserna, så animationen visar avståndet. Rad 0 är vulkanen (Wikipedias koordinater). Rad 1–10 är Martí m.fl. 2016, tabell 1 (läge och avstånd ur tabellen): TR172-42, LGdM, MONTEN, RC9-191, V10-69, RC9-190, RC9-189, V10-67, RC9-185, TR171-21. I havskärnorna är plinisk och ko-ignimbritisk aska tillsammans 2,5–15 cm tjock. MONTEN är grottan Crvena Stijena i Montenegro (artikeln hänvisar till Morley och Woodward 2011; Fitzsimmons m.fl. skriver 500 km). Rad 11 är stenbrottet vid Urluia i Rumänien (Fitzsimmons m.fl. 2013: mer än 1 200 km, asklagret upp till 100 cm i en svacka); läget är byns ur GeoNames. Rad 12 är Kostjonki (händelsens plats; Fitzsimmons m.fl. 2013: 2 200 km). Öppnade 2026-12-24. Fler fyndplatser finns, men utan läge i de öppnade källorna; därför är kartan tom mellan Rumänien och Don.",
+  "source": "marti-2016-kampanska-utbrottet",
+  "distance": 2200,
+  "play": [2500, 16000],
+  "camera": [
+    [0, 42, 18, 1.7],
+    [500, 40, 20, 1.5],
+    [1200, 42, 25, 1.35],
+    [2200, 45, 29, 1.2]
+  ],
+  "places": [
+    {"row": 0, "name": {"sv": "Campi Flegrei", "en": "Campi Flegrei", "de": "Phlegräische Felder", "es": "Campos Flégreos", "fr": "Champs Phlégréens"}, "side": "west"},
+    {"row": 3, "name": {"sv": "Crvena Stijena", "en": "Crvena Stijena", "de": "Crvena Stijena", "es": "Crvena Stijena", "fr": "Crvena Stijena"}},
+    {"row": 9, "name": {"sv": "Medelhavets botten", "en": "Mediterranean seabed", "de": "Grund des Mittelmeers", "es": "Fondo del Mediterráneo", "fr": "Fond de la Méditerranée"}, "dy": 22},
+    {"row": 11, "name": {"sv": "Urluia", "en": "Urluia", "de": "Urluia", "es": "Urluia", "fr": "Urluia"}},
+    {"row": 12, "name": {"sv": "Kostjonki", "en": "Kostyonki", "de": "Kostjonki", "es": "Kostionki", "fr": "Kostienki"}, "side": "west"}
+  ],
+  "columns": ["lat", "lon", "from", "to"],
+  "rows": [
+    [40.827, 14.139, 0, 0],
+    [40.02, 14.55, 118, 118],
+    [40.93, 15.61, 130, 130],
+    [42.78, 18.48, 430, 430],
+    [38.2, 18.03, 445, 445],
+    [37.23, 17.28, 490, 490],
+    [38.65, 19.23, 497, 497],
+    [36.98, 19.68, 645, 645],
+    [35.7, 20.72, 810, 810],
+    [34.45, 20.12, 890, 890],
+    [34.45, 20.13, 900, 900],
+    [44.104, 27.915, 1200, 1200],
+    [51.38583, 39.05167, 2200, 2200]
+  ]
+}

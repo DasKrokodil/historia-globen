@@ -1,17 +1,18 @@
 // Animationen nedfall (#4739): ett utsläpp som vinden för med sig, som en stilla slöja över kartan. Raderna i track är dagarna då det först mättes på
 // varje plats. Mellan platserna är dagen utjämnad (dagVid i bana.js), och slöjan tar slut där det inte finns någon plats i närheten. Den visar när och
-// var, inte hur mycket som föll. Ingen explosion, ingen varningsfärg och inget som blinkar: scenen är till för katastrofer.
+// var, inte hur mycket som föll. Har track distance (km) i stället för hours vet ingen källa när ämnet kom fram: då är from och to avståndet från rad 0,
+// slöjan växer utåt och klockan visar avståndet, inte tiden. Ingen explosion, ingen varningsfärg och inget som blinkar: scenen är till för katastrofer.
 import { THREE, R } from '../globe.js';
 import { t as text } from '../model.js';
-import { LANG } from '../i18n.js';
+import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, dagVid } from './bana.js';
 
-const TON = 0.7; // så många dagar tar det för slöjan att tona fram på en plats
+const TON_DAGAR = 0.7, TON_KM = 90; // så många dagar (eller km) tar det för slöjan att tona fram på en plats
 const STEG = 0.25, KANT = 12; // rutnätets steg och marginalen runt platserna, i grader
 
 export function skapa({ grupp, post, farg, etikett, smal }) {
-  const tr = post.track, [LAT, LON, FRAN, TILL] = ['lat', 'lon', 'from', 'to'].map(k => tr.columns.indexOf(k)), dagar = tr.hours / 24, [START, STOPP] = tr.play;
-  const platser = tr.rows.map((r, i) => ({ at: [r[LON], r[LAT]], dag: i ? (r[FRAN] + r[TILL]) / 2 + 0.5 : 0, fran: r[FRAN], till: r[TILL] })); // rad 0 är där det började
+  const tr = post.track, [LAT, LON, FRAN, TILL] = ['lat', 'lon', 'from', 'to'].map(k => tr.columns.indexOf(k)), iKm = !!tr.distance, dagar = iKm ? tr.distance : tr.hours / 24, TON = iKm ? TON_KM : TON_DAGAR, [START, STOPP] = tr.play;
+  const platser = tr.rows.map((r, i) => ({ at: [r[LON], r[LAT]], dag: i ? (r[FRAN] + r[TILL]) / 2 + (iKm ? 0 : 0.5) : 0, fran: r[FRAN], till: r[TILL] })); // rad 0 är där det började
   const borjan = Date.parse(tr.start), dagFor = ms => kl((ms - START) / (STOPP - START)) * dagar;
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' }), aret = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const tid = d => new Date(borjan + d * 864e5);
@@ -29,7 +30,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     fragmentShader: `uniform sampler2D falt; uniform vec4 ruta; uniform float dag; uniform vec3 dis; varying vec2 k;
       void main(){ vec2 q = (vec2(k.x * 360.0 - 180.0, k.y * 180.0 - 90.0) - ruta.xy) / ruta.zw;
         if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) discard;
-        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON}, f.r, dag) * 0.72;
+        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON.toFixed(1)}, f.r, dag) * 0.72;
         if (a < 0.004) discard;
         gl_FragColor = vec4(dis, a);
         #include <colorspace_fragment>
@@ -39,7 +40,8 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => bild.dispose());
   grupp.add(skal);
 
-  const nar = r => (r.fran === r.till ? datum.format(tid(r.fran)) : datum.formatRange(tid(r.fran), tid(r.till)));
+  const km = new Intl.NumberFormat(LANG === 'en' ? 'en-GB' : LANG, { style: 'unit', unit: 'kilometer', unitDisplay: 'short' });
+  const nar = r => iKm ? (r.till ? ui('animation.aboutDistance', { distance: km.format(r.till) }) : '') : (r.fran === r.till ? datum.format(tid(r.fran)) : datum.formatRange(tid(r.fran), tid(r.till)));
   const skyltar = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = platser[p.row];
     return { dag: r.dag, at: r.at, etikett: etikett(r.at, text(p.name), nar(r), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: false }) };
@@ -50,11 +52,11 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       const d = dagFor(ms);
       skal.material.uniforms.dag.value = d;
       for (const p of skyltar) p.etikett.tand(d >= p.dag);
-      return aret.format(tid(Math.min(d, dagar - 0.01)));
+      return iKm ? ui('animation.aboutDistance', { distance: km.format(Math.round(d / 50) * 50) }) : aret.format(tid(Math.min(d, dagar - 0.01)));
     },
-    /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
+    /** Kameran glider mellan lägena i track.camera: [timme eller km, latitud, longitud, zoom]. */
     kamera(ms) {
-      const h = dagFor(ms) * 24, k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
+      const h = dagFor(ms) * (iKm ? 1 : 24), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
       const [, la, lo, zoom] = a.map((x, j) => x + (b[j] - x) * del);
       return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.72 : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
