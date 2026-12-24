@@ -3326,7 +3326,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
-.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
+.religion-legend[data-low-right] { left: auto; right: var(--gut); } /* js/ui/legend.js: i låg liggande yta täcks källan annars av stegknapparna (#399) */
+.religion-legend .rl-pinned { padding: 0 0 6px; } /* flödets enhet och källa (#3750), syns även hopfällt */
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 50%; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 /* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */
@@ -3506,6 +3508,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.panel-open .religion-legend { display: none; }
   /* Hopfälld (#309): rubriken och en rad färgprickar för religionerna som syns, ett tryck fäller ut hela förklaringen */
   .religion-legend .rl-toggle { flex-wrap: wrap; row-gap: 0; }
+  .religion-legend .rl-title { flex: 1; min-width: 0; } /* pilen står kvar på rubrikens rad (#399) */
   .religion-legend .rl-dots { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; flex-basis: 100%; margin: -6px 0 0; padding-bottom: 9px; overflow: hidden; }
   .religion-legend .rl-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .religion-legend .rl-dot-pale { opacity: .55; }

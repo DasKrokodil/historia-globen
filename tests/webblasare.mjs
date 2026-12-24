@@ -20397,10 +20397,11 @@ async function run(browser, vp) {
     let note = '';
     try {
       const a = await status(pg);
-      if (a.size !== '1024x512') throw new Error(`flödesbilden är ${a.size}, inte 1024x512`);
+      const vantad = await pg.evaluate(() => matchMedia('(min-width: 900px) and (pointer: fine)').matches) ? '2048x1024' : '1024x512'; // större bild på dator, js/controllers/flow.js
+      if (a.size !== vantad) throw new Error(`flödesbilden är ${a.size}, inte ${vantad}`);
       if (a.frames !== 0 || a.clock !== 0) throw new Error(`flödet rör sig utan uppspelning: ${JSON.stringify(a)}`);
       // Teckenförklaringen: en prick står för ett fast antal människor, och att siffrorna är provdata (synlig text, inga råa nycklar)
-      const legend = await pg.evaluate(() => document.querySelector('#religion-legend [data-image-note="flow"]')?.textContent ?? '');
+      const legend = await pg.evaluate(() => document.querySelector('#religion-legend:has([data-image-note="flow"])')?.textContent ?? '');
       const unit = sv['legend.flowUnit'].split('{n}')[0].trim();
       if (!legend.includes(unit) || !legend.includes(sv['legend.flowProv'].slice(0, 20)) || /legend\.flow/.test(legend)) throw new Error(`teckenförklaringen saknar flödets rad: "${legend.slice(0, 160)}"`);
       await playBtn(pg);
@@ -20441,6 +20442,57 @@ async function run(browser, vp) {
       await rctx.close();
     }
     return note;
+  });
+
+  // Flödet med de källbelagda siffrorna (#399, #3750), i provläget ?prova=flode som bara dev-bygget har: prickar, teckenförklaringen med enheten,
+  // att de döda inte syns och källan med namn och länk (som går att trycka på i låg liggande yta och behåller fokus under uppspelningen), ingen hämtning av provdatan, och ingen flödesbild förrän ett år har ett flöde
+  await check('flödets siffror (#399): teckenförklaringen säger enheten, vad som inte syns och källan, och år utan siffror har inget flöde', async () => {
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const pg = await context.newPage();
+    const fel = [];
+    pg.on('pageerror', e => fel.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await pg.route(u => isFont(u.href), r => r.abort());
+      }
+      await pg.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await pg.goto(`${BASE}?prova=flode#y=1600&l=routes`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const tidigt = await pg.evaluate(() => ({ flow: document.getElementById('globe-canvas').dataset.flow ?? null, note: !!document.querySelector('[data-image-note="flow"]') }));
+      if (tidigt.flow !== null || tidigt.note) throw new Error(`år 1600 har flöde fast källan börjar 1650: ${JSON.stringify(tidigt)}`);
+      await pg.evaluate(() => { location.hash = '#y=1785&l=routes'; });
+      await pg.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.flow?.split(',')[0]) > 0, null, { timeout: T.step });
+      await pg.waitForFunction(() => !!document.querySelector('#religion-legend [data-pinned-note] a[href]'), null, { timeout: T.step });
+      const r = await pg.evaluate(() => {
+        const lg = document.getElementById('religion-legend'), n = lg.querySelector('[data-pinned-note]'), a = n.querySelector('a[href]');
+        return { text: lg.textContent, synlig: a.checkVisibility(), hopfalld: lg.querySelector('.rl-body').hidden, href: a.href, label: a.childNodes[0].textContent.trim(), prickar: Number(document.getElementById('globe-canvas').dataset.flow.split(',')[0]),
+          provdata: performance.getEntriesByType('resource').some(e => e.name.includes('flodesprov')) };
+      });
+      const enhet = sv['legend.flowUnit'].split('{n}')[1].trim();
+      if (!r.text.includes(sv['legend.flowTitleReal']) || !r.text.includes(enhet) || !r.text.includes(sv['legend.flowNote']) || /legend\.flow|PROVDATA/.test(r.text)) throw new Error(`teckenförklaringen är fel: "${r.text}"`);
+      if (!r.href.startsWith('https://jwsr.pitt.edu/') || r.label !== sv['legend.flowSource']) throw new Error(`källan saknar namn eller länk: ${r.label} ${r.href}`);
+      if (!r.hopfalld || !r.synlig) throw new Error(`enheten och källan ska synas även hopfällt: ${JSON.stringify({ hopfalld: r.hopfalld, synlig: r.synlig })}`);
+      if (r.provdata) throw new Error('provdatan hämtades fast de källbelagda siffrorna visas');
+      // Fokus på källänken ligger kvar medan uppspelningen byter år
+      await pg.evaluate(() => { location.hash = '#y=1660&l=routes'; }); // långt före 1850, där flödet och länken tar slut
+      await pg.waitForFunction(() => document.getElementById('year-big').textContent.includes('1660') && !!document.querySelector('.rl-pinned a'), null, { timeout: T.step });
+      await pg.evaluate(() => { document.querySelector('.rl-pinned a').focus(); document.getElementById('btn-play').click(); });
+      await pg.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.flow.split(',')[1]) > 5, null, { timeout: T.step });
+      await pg.waitForTimeout(600);
+      const fokus = await pg.evaluate(() => { const ok = !!document.activeElement?.closest('.rl-pinned'); document.getElementById('btn-play').click(); return { ok, ar: document.getElementById('year-big').textContent }; });
+      if (!fokus.ok) throw new Error(`tangentbordets fokus på källänken tappades under uppspelningen (år ${fokus.ar})`);
+      await pg.evaluate(() => { document.activeElement.blur(); location.hash = '#y=1785&l=routes'; });
+      // Låg liggande yta (liggande telefon): stegknapparna får inte täcka källänken
+      await pg.setViewportSize({ width: 844, height: 390 });
+      const traff = () => { const a = document.querySelector('.rl-pinned a'); if (!a) return false; const b = a.getBoundingClientRect(); return !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest('.rl-pinned a'); };
+      await pg.waitForFunction(traff, null, { timeout: T.step }).catch(async () => {
+        throw new Error(`källänken täcks i 844×390: ${await pg.evaluate(() => { const b = document.querySelector('.rl-pinned a')?.getBoundingClientRect(); const e = b && document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return JSON.stringify({ b, e: e?.id || e?.className }); })}`);
+      });
+      if (fel.length) throw new Error(fel.join(' | '));
+      return `${r.prickar} prickar år 1785, källa: ${r.label}`;
+    } finally { await pg.close(); }
   });
 
   // Jämför två tider, steg 1 (#3484, beslut 2026-12-12): en andra lagerbild för den andra tiden, bara med ?jamfor=<år> och bara på dator.
