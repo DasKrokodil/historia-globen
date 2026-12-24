@@ -20889,14 +20889,30 @@ async function run(browser, vp) {
         if (await cp.locator('#geo-slider').count()) throw new Error('jordens läge finns i ett bygge utan provlägen');
         return 'bygget har inte provlägen: ?prova=jorden gör ingenting';
       }
-      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark summary strong')?.textContent ?? ''), ma, { timeout: T.step });
+      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark strong')?.textContent ?? ''), ma, { timeout: T.step });
       await shows(250);
-      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); return { text: e.querySelector('summary').innerText, all: e.textContent, border: getComputedStyle(e).borderTopStyle, open: e.querySelector('details').open }; });
-      if (!/Rekonstruktion/.test(mark.text) || mark.border !== 'dashed' || mark.open) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
-      for (const w of ['Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
-      // Globen syns: reglagets panel tar högst halva höjden, och inget går ur sidled
-      const ytor = await cp.evaluate(() => ({ top: document.getElementById('geo-slider').getBoundingClientRect().top, h: innerHeight, over: document.documentElement.scrollWidth - innerWidth }));
-      if (ytor.top < ytor.h / 2 || ytor.over > 0) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      // Rutan om kustlinjen ligger inte på globen (#4677): märkningen med modell, version, licens och osäkerhet står i Om kartan
+      const mark = await cp.evaluate(() => { const e = document.querySelector('#geo-slider .geo-about .geo-mark'); return { huvud: document.querySelectorAll('.masthead .geo-mark').length, all: e?.textContent ?? '', about: document.querySelector('.geo-about').textContent, border: e && getComputedStyle(e).borderTopStyle }; });
+      if (mark.huvud || mark.border !== 'dashed') throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      for (const w of ['Rekonstruktion (PaleoMAP v7.3)', 'Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
+      if (!/PaleoMAP PaleoCoastlines v7\.3 \(CC BY 4\.0\)/.test(mark.about)) throw new Error('källan saknas i Om kartan');
+      // Globen är det viktiga (#4677): panelen var 319 px i 400 px bredd och ska vara under hälften; nivåerna och knapparna står på var sin rad
+      const ytor = await cp.evaluate(() => {
+        const rad = sel => new Set([...document.querySelectorAll(sel)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().top))).size;
+        const names = [...document.querySelectorAll('.geo-names span')].map(e => e.getBoundingClientRect());
+        return { hojd: document.getElementById('geo-slider').getBoundingClientRect().height, over: document.documentElement.scrollWidth - innerWidth, nivarader: rad('.geo-crumb'), knapprader: rad('.geo-controls button'), names: document.querySelector('.geo-names').innerText.replace(/\s+/g, ' ').trim() || [...document.querySelectorAll('.geo-names span')].map(e => e.textContent).join(' '), krock: names.some((n, i) => i && n.left < names[i - 1].right), under44: [...document.querySelectorAll('#geo-slider button')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43).length };
+      });
+      if (ytor.hojd >= 160 || ytor.over > 0 || ytor.nivarader !== 1 || ytor.knapprader !== 1 || ytor.krock || ytor.under44) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      for (const w of ['Paleozoikum', 'Mesozoikum', 'Kenozoikum']) if (!ytor.names.includes(w)) throw new Error(`namnet ${w} saknas över skalan: ${ytor.names}`);
+      // Fart, tur och Om kartan: bakom Mer i smal skärm (nås med tangentbordet), synliga i bred
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) {
+        if (await cp.locator('.geo-speed select').isVisible()) throw new Error('farten syns innan Mer är öppnat');
+        await mer.focus();
+        await cp.keyboard.press('Enter');
+        if (await mer.getAttribute('aria-expanded') !== 'true') throw new Error('Mer säger inte att det är öppet');
+      }
+      for (const sel of ['.geo-speed select', '.geo-tour-start', '.geo-about summary']) if (!(await cp.locator(sel).isVisible())) throw new Error(`${sel} syns inte`);
       // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
       await shows(95);
@@ -20914,6 +20930,7 @@ async function run(browser, vp) {
       // Äldre än kartorna: dagens kust och en märkning som säger det
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
       await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('.geo-mark')?.textContent ?? ''), null, { timeout: T.step });
+      if (!/dagens kust/.test(await cp.locator('#geo-slider .geo-nomap').innerText())) throw new Error('det står inte synligt att globen visar dagens kust');
       if (kartor.size > 8) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade; kartbyte ${Math.round(byte.m[0].frame)} ms`;
@@ -20931,9 +20948,11 @@ async function run(browser, vp) {
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const at = (n, ma) => cp.waitForFunction(([i, m]) => {
-        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark summary strong')?.textContent ?? '';
+        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark strong')?.textContent ?? '';
         return !kort.hidden && kort.querySelector('.geo-tour-step').textContent.includes(`${i} av 6`) && (m === 0 ? /i dag/.test(karta) : new RegExp(`(^|\\D)${m} miljoner`).test(karta));
       }, [n, ma], { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn'); // i smal skärm ligger turen bakom Mer (#4677)
+      if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start').click({ timeout: T.step });
       for (const [i, ma] of [300, 250, 200, 180, 65, 0].entries()) {
         await at(i + 1, ma);

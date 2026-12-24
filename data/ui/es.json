@@ -1841,6 +1841,8 @@
   "geo.switch.earth": "Historia de la Tierra",
   "geo.crumbs.label": "Nivel de la historia de la Tierra",
   "geo.crumbs.root": "Historia de la Tierra",
+  "geo.crumbs.rootShort": "Tierra",
+  "geo.more": "Más",
   "geo.crumbs.show": "Mostrar {name}",
   "geo.span": "Intervalo de tiempo: {from} → {to}",
   "geo.mark.today": "El globo muestra la costa actual, no cómo era la Tierra entonces. Los continentes estaban en otros lugares.",

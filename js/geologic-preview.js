@@ -64,13 +64,13 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   if (prova) app?.globe?.canvas.addEventListener('hg:base', e => slider.addSwap(e.detail.frame)); // mätningen #1521
   const fit = prova && app?.globe ? fitGlobe({ app, store, root, masthead, first }) : null;
   // Turen om Pangea (#1520): startknappen står i reglagets rad, och kortet ersätter reglaget medan turen pågår
-  const tour = tur ? new EarthTour({ tour: tur, labels: turord.labels, root, host: slider.controls, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }) : null;
+  const tour = tur ? new EarthTour({ tour: tur, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }) : null;
   return { scale, player, slider, root, modeSwitch, tour };
 }
 
 /**
  * Lägger globen i ytan ovanför jordens reglage (provläget, #397): lyft när panelen ändrar höjd, och vid starten en zoom så att hela klotet
- * syns och en kamera mitt över Pangea. I smal skärm börjar ytan under märkningen i huvudet. I människans läge återställs lyftet.
+ * syns och en kamera mitt över Pangea. I smal skärm börjar ytan under avläsningen i huvudet. I människans läge återställs lyftet.
  */
 function fitGlobe({ app, store, root, masthead, first }) {
   const { globe } = app;
