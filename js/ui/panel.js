@@ -42,7 +42,7 @@ function momentHint(m) {
 }
 function momentButton(e, m) {
   const v = momentView(e, m);
-  return `<button type="button" class="chip-btn moment-btn" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
+  return `<button type="button" class="chip-btn moment-btn${m.animation ? ' is-animation' : ''}" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
 }
 // Gränssnittets texter hämtas med ui() ur data/ui/<språk>.json (#670). Ett antal [en, flera] väljs med plural().
 const plural = (key, n, vars = {}) => String(ui(key)[n === 1 ? 0 : 1]).replace(/\{(\w+)\}/g, (m, k) => (k === 'count' ? n : vars[k] ?? m));

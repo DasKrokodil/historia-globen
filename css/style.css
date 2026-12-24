@@ -6517,9 +6517,17 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
+/* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
+.animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
+.animation-oppna { min-height: 32px; margin: 4px 0; }
+.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--night); border-radius: 0; background: none; }
+.detail .moment-btn.is-animation[data-state="playing"] .moment-btn-icon { width: 11px; height: 11px; border: 0; background: var(--night); }
+.app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
   .animation-knappar button { flex: 1; justify-content: center; }
   .app.animerar .detail-card { visibility: hidden; }
+  .animation-oppna { min-height: 44px; }
+  .app.animerar #jump-back { display: none; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }

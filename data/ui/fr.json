@@ -2349,5 +2349,7 @@
   "animation.clock": "{time} temps universel",
   "animation.about": "vers {time}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
-  "animation.sayDone": "L’instant est terminé. {text}"
+  "animation.sayDone": "L’instant est terminé. {text}",
+  "animation.open": "Lancer l’animation : {year}",
+  "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement."
 }

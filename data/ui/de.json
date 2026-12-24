@@ -2349,5 +2349,7 @@
   "animation.clock": "{time} Weltzeit",
   "animation.about": "ca. {time}",
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
-  "animation.sayDone": "Der Augenblick ist vorbei. {text}"
+  "animation.sayDone": "Der Augenblick ist vorbei. {text}",
+  "animation.open": "Animation abspielen: {year}",
+  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
 }
