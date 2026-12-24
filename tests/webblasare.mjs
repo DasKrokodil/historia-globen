@@ -3469,7 +3469,7 @@ async function run(browser, vp) {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
-      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=sprakhistoria`);
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });

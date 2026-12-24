@@ -6418,7 +6418,8 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-sprak dl { display: grid; gap: 6px; margin: 0; font-size: 14px; }
 .prova-sprak dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; }
 .prova-sprak dt { color: #bfae92; }
-.prova-sprak dd { margin: 0; }
+.prova-sprak dd, .prova-sprak dd ul { margin: 0; padding: 0; list-style: none; }
+.prova-sprak dd li + li { margin-top: 4px; }
 .prova-sprak aside p:is(.prova-sprak-kalla, .prova-sprak-not, .prova-sprak-fot) { font-size: 13px; }
 .prova-sprak-kalla a { color: inherit; overflow-wrap: anywhere; }
 .prova-sprak-ocksa { font-size: 14px; }

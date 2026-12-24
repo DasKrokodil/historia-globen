@@ -3,7 +3,7 @@
 // känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
 // jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
 import { formatYear, loadSources, t } from './model.js';
-import { ui, LANG } from './i18n.js';
+import { ui } from './i18n.js';
 import { NattKlot } from './sprakhistoria-klot.js';
 
 export const LAGEN = ['roster', 'slakt', 'moten', 'ensamma'];
@@ -118,7 +118,7 @@ export async function createSprakhistoria(app) {
   const tillAr = y => y !== null && y !== undefined && y !== ar && knapp('prova-sprak-lank', u('goto', { year: formatYear(y) }), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); });
   function sprakfakta(s) {
     return el('dl', {}, faktarad('first', s.textsFromLabel && t(s.textsFromLabel)), faktarad('last', s.textsToLabel && t(s.textsToLabel)),
-      faktarad('spoken', s.spokenTo === null ? u('stillSpoken') : s.spokenToLabel && u('until', { year: t(s.spokenToLabel) })), faktarad('place', t(s.placeName)));
+      s.spokenTo === null ? faktarad('spoken', u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), faktarad('place', t(s.placeName)));
   }
   function ritaKort(poster) {
     const p = poster.find(x => x.nyckel === vald);
@@ -134,7 +134,7 @@ export async function createSprakhistoria(app) {
     const s = sprak[vald], e = p.typ === 'mote' ? data.meetings.find(x => x.language === vald) : p.typ === 'ensamt' ? data.isolates.find(x => x.language === vald) : null;
     const ids = [...new Set([...(e?.sources ?? []), ...(e?.parts ?? []).flatMap(d => d.sources), ...s.sources])];
     kort.replaceChildren(...rubrik(t(s.name), status, p.status), ...[el('p', {}, t((e ?? s).text)),
-      e?.parts?.length > 0 && el('dl', {}, faktarad('when', t(e.yearLabel)), faktarad('parts', new Intl.ListFormat(LANG).format(e.parts.map(d => t(d.name))))),
+      e?.parts?.length > 0 && el('dl', {}, faktarad('when', t(e.yearLabel)), faktarad('parts', el('ul', {}, e.parts.map(d => el('li', {}, t(d.name)))))),
       e && !e.parts?.length && e.yearLabel && el('dl', {}, faktarad('when', t(e.yearLabel))),
       p.typ !== 'mote' && sprakfakta(s), p.typ !== 'ensamt' && s.after && el('div', {}, el('h4', {}, u('after')), el('p', {}, t(s.after))),
       osaker(e?.note ?? s.note), tillAr(p.ar), ocksa([vald]), kallor(ids)].filter(Boolean));

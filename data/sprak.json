@@ -1,5 +1,5 @@
 {
-  "schema": "sprak@1",
+  "schema": "historia-globen/sprak@1",
   "languages": [
     {
       "id": "sumerian",
@@ -106,7 +106,6 @@
         "fr": "vers 3300 av. J.-C. (premiers signes)"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": 1700,
       "spokenToLabel": {
         "sv": "minst till 1600-talet",
@@ -249,9 +248,7 @@
         "fr": "vers 1250 av. J.-C."
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "De äldsta kinesiska texterna är korta frågor om framtiden, ristade i ben och sköldpaddsskal. De kallas orakelben. Nio kungar nämns vid namn i dem. Tecknen är förfäder till dagens kinesiska skrift.",
         "en": "The oldest Chinese texts are short questions about the future, carved into bones and turtle shells. They are called oracle bones. Nine kings are named in them. The signs are ancestors of today’s Chinese writing.",
@@ -303,15 +300,13 @@
         "fr": "IIIe siècle av. J.-C."
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "I grottor vid Mangulam ristades korta texter om gåvor till munkar inom religionen jainismen. De är skrivna på gammal tamil. Från äldre tid finns också 2 381 bevarade dikter. Tamil har skrivits i mer än två tusen år.",
         "en": "In caves at Mangulam, short texts were carved about gifts to monks of the Jain religion. They are in Old Tamil. A collection of 2,381 early poems also survives. Tamil has been written for more than two thousand years.",
         "de": "In Höhlen bei Mangulam wurden kurze Texte über Gaben an Mönche der Jain-Religion eingeritzt, in altem Tamil. Auch 2 381 frühe Gedichte sind erhalten. Tamil wird seit mehr als zweitausend Jahren geschrieben.",
         "es": "En cuevas de Mangulam se grabaron textos breves sobre donaciones a monjes de la religión jainista, en tamil antiguo. También se conservan 2 381 poemas tempranos. El tamil se escribe desde hace más de dos mil años.",
-        "fr": "Dans des grottes à Mangulam, on a gravé de courts textes sur des dons à des moines de la religion jaïne, en vieux tamoul. Il reste aussi 2 381 poèmes anciens. Le tamoul s’écrit depuis plus de deux mille ans."
+        "fr": "Dans des grottes à Mangulam, on a gravé de courts textes sur des dons à des moines de la religion jaïne, en vieux tamoul. Il reste aussi 2 381 poèmes anciens. Le tamoul s’écrit depuis plus de deux mille ans."
       },
       "after": {
         "sv": "Tamil är i dag modersmål för nästan 80 miljoner människor, bland annat i Indien och Sri Lanka.",
@@ -440,9 +435,7 @@
         "fr": "1560"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "År 1560 gav munken Domingo de Santo Tomás ut en bok om hur quechua fungerar. Men språket är mycket äldre än boken. Det hade spritt sig i Anderna långt före inkariket. Quechua är egentligen en hel familj av nära släkt.",
         "en": "In 1560 the friar Domingo de Santo Tomás published a book on how Quechua works. But the language is much older than the book. It had spread through the Andes long before the Inca Empire. Quechua is really a whole family of close relatives.",
@@ -501,9 +494,7 @@
         "fr": "1770"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "År 1770 låg James Cooks skepp Endeavour för lagning vid dagens Cooktown. Besättningen skrev ner ord som guugu yimithirr-folket använde. Ett av dem var gangurru, namnet på en viss sorts känguru. Därifrån kommer ordet känguru.",
         "en": "In 1770 James Cook’s ship Endeavour lay under repair near present-day Cooktown. The crew wrote down words used by the Guugu Yimithirr people. One was gangurru, the name of one kind of kangaroo. That is where the word kangaroo comes from.",
@@ -555,9 +546,7 @@
         "fr": "1603"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "År 1603 gav holländaren Frederick de Houtman ut en ordlista och korta samtal på malagassiska. Språket talas på en ö nära Afrika, men dess närmaste släktingar finns på Borneo, på andra sidan Indiska oceanen.",
         "en": "In 1603 the Dutchman Frederick de Houtman published a word list and short dialogues in Malagasy. The language is spoken on an island near Africa, but its closest relatives are on Borneo, across the Indian Ocean.",
@@ -610,11 +599,8 @@
         "fr": "Le sud-est de Bornéo, où la langue est parlée aujourd’hui"
       },
       "textsFrom": null,
-      "textsFromLabel": null,
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Ma’anyan talas vid floden Barito på Borneo, i Indonesien. Det hör till samma lilla grupp av språk som malagassiska på Madagaskar. Enligt en jämförelse delar de två omkring 45 procent av sina vanligaste ord.",
         "en": "Ma’anyan is spoken by the Barito river on Borneo, in Indonesia. It belongs to the same small group of languages as Malagasy in Madagascar. According to one comparison, the two share about 45 percent of their most basic words.",
@@ -659,16 +645,14 @@
       },
       "textsFrom": 1515,
       "textsFromLabel": {
-        "sv": "1515",
-        "en": "1515",
-        "de": "1515",
-        "es": "1515",
-        "fr": "1515"
+        "sv": "cirka 1515",
+        "en": "about 1515",
+        "de": "um 1515",
+        "es": "hacia 1515",
+        "fr": "vers 1515"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Romernas språk hör ihop med språk i norra Indien. Ingen skrev ner resan västerut, men språket minns den. Ord från persiska, armeniska och grekiska visar vilka länder talarna levde i på vägen till Europa.",
         "en": "The language of the Roma belongs with languages of northern India. Nobody wrote down the journey west, but the language remembers it. Words from Persian, Armenian and Greek show which lands its speakers lived in on the way to Europe.",
@@ -690,7 +674,14 @@
         "wp-romani-language",
         "glottolog-roma1329",
         "glottolog-vlax1238"
-      ]
+      ],
+      "note": {
+        "sv": "Källorna skiljer sig. En annan källa anger 1542 som det äldsta belägget.",
+        "en": "The sources differ. Another source gives 1542 as the earliest record.",
+        "de": "Die Quellen unterscheiden sich. Eine andere Quelle nennt 1542 als frühesten Beleg.",
+        "es": "Las fuentes difieren. Otra fuente da 1542 como el testimonio más antiguo.",
+        "fr": "Les sources divergent. Une autre source donne 1542 comme première attestation."
+      }
     },
     {
       "id": "hindi",
@@ -715,11 +706,8 @@
         "fr": "Le nord de l’Inde, où la langue est parlée aujourd’hui"
       },
       "textsFrom": null,
-      "textsFromLabel": null,
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Hindi har vuxit fram ur äldre språk i trakten av Delhi. Här är det med för att det är en släkting till romani. De två har gemensamma rötter långt bak, men det ena kommer inte från det andra.",
         "en": "Hindi grew out of older languages around Delhi. It is included here because it is a relative of Romani. The two share roots far back in time, but neither one comes from the other.",
@@ -772,9 +760,7 @@
         "fr": "1849"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Navajo heter diné bizaad, folkets språk. En tidig ordlista från 1849 skrevs av J. H. Simpson med hjälp av en navajoledare. Under andra världskriget skickade navajosoldater hemliga meddelanden på sitt språk.",
         "en": "Navajo is called Diné bizaad, the people’s language. An early word list from 1849 was made by J. H. Simpson with the help of a Navajo leader. During the Second World War, Navajo soldiers sent secret messages in their language.",
@@ -786,8 +772,8 @@
         "sv": "Språket fick en gemensam stavning i slutet av 1930-talet. Omkring 170 000 människor talar det.",
         "en": "The language got a common spelling in the late 1930s. About 170,000 people speak it.",
         "de": "Ende der 1930er Jahre bekam die Sprache eine einheitliche Schreibweise. Rund 170 000 Menschen sprechen sie.",
-        "es": "La lengua recibió una ortografía común a finales de los años treinta. La hablan unas 170 000 personas.",
-        "fr": "La langue reçut une orthographe commune à la fin des années 1930. Environ 170 000 personnes la parlent."
+        "es": "La lengua recibió una ortografía común a finales de los años treinta. La hablan unas 170 000 personas.",
+        "fr": "La langue reçut une orthographe commune à la fin des années 1930. Environ 170 000 personnes la parlent."
       },
       "sources": [
         "naa-ms104b-navajo",
@@ -826,9 +812,7 @@
         "fr": "années 1860"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Gwich’in talas nära polcirkeln, i Alaska och Kanada. På 1860-talet började missionären Robert McDonald arbeta med språket. Tillsammans med gwich’infolket översatte han hela Bibeln. Navajo, långt söderut, är en säker släkting.",
         "en": "Gwich’in is spoken near the Arctic Circle, in Alaska and Canada. In the 1860s the missionary Robert McDonald began working with the language. Together with Gwich’in people he translated the whole Bible. Navajo, far to the south, is a certain relative.",
@@ -888,9 +872,7 @@
         "fr": "1723"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "År 1723 skrev forskningsresanden Daniel Gottlieb Messerschmidt ner ketiska ord i sin dagbok. Då fanns flera släktspråk längs floden Jenisej. I dag är ketiskan ensam kvar av sin familj.",
         "en": "In 1723 the explorer Daniel Gottlieb Messerschmidt wrote down Ket words in his diary. At that time several related languages were spoken along the Yenisei river. Today Ket is the only one left of its family.",
@@ -950,9 +932,7 @@
         "fr": "vers 1757"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Språket skapades under slaveriet i den franska kolonin Saint-Domingue. En tidig text är en kärleksdikt från omkring 1757, skriven av en vit kolonist men berättad av en förslavad man. Haitisk kreol är ett fullt språk med egen grammatik.",
         "en": "The language was created under slavery in the French colony of Saint-Domingue. An early text is a love poem from about 1757, written by a white colonist but told by an enslaved man. Haitian Creole is a full language with its own grammar.",
@@ -1004,11 +984,8 @@
         "fr": "Là où la langue est parlée aujourd’hui"
       },
       "textsFrom": null,
-      "textsFromLabel": null,
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Tok pisin är ett av landsspråken i Papua Nya Guinea, där det talas över 850 språk. De flesta orden kommer från engelskan, men många har fått ny betydelse. Kilim, från engelskans kill, döda, kan betyda slå.",
         "en": "Tok Pisin is one of the national languages of Papua New Guinea, where over 850 languages are spoken. Most words come from English, but many have new meanings. Kilim, from English kill, can mean hit.",
@@ -1060,9 +1037,7 @@
         "fr": "1986 (début de la documentation)"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Döva barn i Nicaragua skapade själva ett helt språk med händerna. Det är inte spanska i tecken, utan har egen grammatik. Yngre barn byggde vidare på de äldres tecken. Forskare har kunnat följa språket nästan från början.",
         "en": "Deaf children in Nicaragua created a complete language with their hands. It is not Spanish in signs but has its own grammar. Younger children built on the signs of older ones. Researchers have been able to follow the language almost from the start.",
@@ -1115,9 +1090,7 @@
         "fr": "vers 100 à 75 av. J.-C."
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "På en liten hand av brons står ett ord som liknar baskiskans zorioneko, av god lycka. Handen är från början av första århundradet f.Kr. och kan bära den äldsta kända baskiska texten. En hel bok på baskiska kom först 1545.",
         "en": "A small bronze hand carries a word that resembles Basque zorioneko, of good fortune. The hand dates from the early first century BC and may bear the oldest known Basque text. A whole book in Basque came only in 1545.",
@@ -1179,9 +1152,7 @@
         "fr": "1621"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Ainu är språket hos ainufolket, ett urfolk i norra Japan. Ainu skrev inte själva. De första ordlistorna gjordes av japaner och européer i början av 1600-talet. En präst från Italien skrev ner 54 ord.",
         "en": "Ainu is the language of the Ainu, an Indigenous people of northern Japan. The Ainu did not write it themselves. The first word lists were made by Japanese and Europeans in the early 17th century. A priest from Italy wrote down 54 words.",
@@ -1241,9 +1212,7 @@
         "fr": "1912 (description ancienne)"
       },
       "textsTo": null,
-      "textsToLabel": null,
       "spokenTo": null,
-      "spokenToLabel": null,
       "text": {
         "sv": "Hadza talas av drygt tusen människor vid Eyasisjön. Det har klickljud, som görs med tungan mot gommen eller tänderna. Sådana ljud är vanliga i södra Afrika men ovanliga här. De flesta barnen lär sig språket.",
         "en": "Hadza is spoken by just over a thousand people by Lake Eyasi. It has click sounds, made with the tongue against the palate or teeth. Such sounds are common in southern Africa but rare here. Most of the children learn the language.",
@@ -1388,7 +1357,6 @@
       "status": "disputed",
       "yearFrom": null,
       "yearTo": null,
-      "yearLabel": null,
       "text": {
         "sv": "Verben i ketiska och i navajos språkfamilj byggs på liknande sätt, med många små delar före ordets kärna. Språkforskaren Edward Vajda har föreslagit över 110 gemensamma orddelar. Stämmer det finns ett språkband mellan Sibirien och Nordamerika.",
         "en": "Verbs in Ket and in Navajo’s language family are built in similar ways, with many small parts before the core of the word. The linguist Edward Vajda has proposed over 110 shared word parts. If he is right, languages link Siberia and North America.",
@@ -1739,7 +1707,7 @@
         "en": "Languages were spoken here, but there are no texts from this time. Scholars compared words from 306 languages. Much suggests that Australia’s largest language family spread from here within the last 6,000 years. When Europeans arrived there were about 400 languages.",
         "de": "Hier wurden Sprachen gesprochen, doch Texte aus dieser Zeit gibt es nicht. Forschende verglichen Wörter aus 306 Sprachen. Vieles spricht dafür, dass sich Australiens größte Sprachfamilie in den letzten 6 000 Jahren von hier ausbreitete. Bei Ankunft der Europäer gab es rund 400 Sprachen.",
         "es": "Aquí se hablaban lenguas, pero no hay textos de esta época. Se compararon palabras de 306 lenguas. Todo indica que la mayor familia lingüística de Australia se extendió desde aquí en los últimos 6 000 años. Al llegar los europeos había unas 400 lenguas.",
-        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’existe. On a comparé des mots de 306 langues. La plus grande famille d’Australie se serait répandue d’ici ces 6 000 dernières années. À l’arrivée des Européens, il y avait environ 400 langues."
+        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’existe. On a comparé des mots de 306 langues. La plus grande famille d’Australie se serait répandue d’ici ces 6 000 dernières années. À l’arrivée des Européens, il y avait environ 400 langues."
       },
       "sources": [
         "bouckaert-2018-pama-nyungan",
@@ -1795,7 +1763,7 @@
         "en": "Languages were spoken here, but no texts survive from this time. By comparing Bantu languages, scholars have calculated that people carried them through the rainforest about 4,400 years ago. In 1624 a book in Kikongo was printed.",
         "de": "Hier wurden Sprachen gesprochen, doch Texte aus dieser Zeit sind nicht erhalten. Durch den Vergleich von Bantusprachen errechneten Forschende, dass Menschen sie vor rund 4 400 Jahren durch den Regenwald trugen. 1624 wurde ein Buch auf Kikongo gedruckt.",
         "es": "Aquí se hablaban lenguas, pero no se conservan textos de esta época. Comparando lenguas bantúes se ha calculado que la gente las llevó a través de la selva hace unos 4 400 años. En 1624 se imprimió un libro en kikongo.",
-        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’a survécu. En comparant les langues bantoues, on a calculé qu’elles ont traversé la forêt il y a environ 4 400 ans. En 1624, un livre en kikongo fut imprimé."
+        "fr": "On parlait des langues ici, mais aucun texte de cette époque n’a survécu. En comparant les langues bantoues, on a calculé qu’elles ont traversé la forêt il y a environ 4 400 ans. En 1624, un livre en kikongo fut imprimé."
       },
       "sources": [
         "koile-2022-bantu",
