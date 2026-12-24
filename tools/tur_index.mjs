@@ -16,7 +16,7 @@ export function metaOf(tour) {
   if (tour.audience) m.audience = tour.audience;
   if (tour.lesson) m.lesson = { grades: tour.lesson.grades, minutes: tour.lesson.minutes };
   m.review = tour.review;
-  m.stepCount = tour.steps.length;
+  m.stepCount = tour.steps.filter(s => !s.prova).length; // provsteg (#4135) räknas inte
   return m;
 }
 

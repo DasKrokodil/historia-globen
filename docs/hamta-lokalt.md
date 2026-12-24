@@ -268,15 +268,15 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
-Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare, tidig sapiens (Jebel Irhoud), Harbin och LB1 (`ARTBILDER_SOK` i skriptet) och hämtar de främsta träffarna per art:
+Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:
 
 ```bash
-python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
+python3 tools/hamta_lokalt.py --namn artbilder-2 --artbilder --push
 ```
 
 - **Resultat:** `artbilder.json` har per art alla kandidater med licensklass, upphovsperson, kredit, beskrivning och filsida, och vilka som hämtades (`--per-art N`, standard 6). Hittades inget, står arten där utan kandidater, och det betyder inte att en fri bild saknas; en sökning som stoppades står under `ej_sokt` och tas om nästa gång.
 - **Skriptet godkänner ingen bild.** Agenten öppnar varje filsida och kontrollerar både fotografens licens och **skulptörens rätt** (uppladdad av skulptören själv, en VRTS-bekräftelse som namnger skulptören och täcker verket, eller fritt av ålder; fotografens licens räcker inte), att motivet är en grå omålad approximation och vilken skalle den bygger på. `forhistoriker` granskar varje bild före release.
-- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-1` finns".
+- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-2` finns".
 
 ## Terräng till platsens karta (#3018)
 
@@ -329,7 +329,7 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 ```
 
 - Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728, de huvudstäder som saknas #3074 och ljudklippen till ljudpiloten #2628, som `ljud-2` (meningsklippet till luxemburgskan, #4199; pilotens första omgång `ljud` är inläst): originalfiler ur `data/utkast/ljud/hamta-2.txt`, inlästa med `tools/ljud_in.py`). Ta bort en rad när omgången är inläst.
-- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
+- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras. Ljudfiler (ogg, wav, mp3, flac, opus) hämtas alltid som originalfil, och en fråga till Wikimedias `api.php` med `format=json` sparas som JSON (#4666).
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
 - **Från telefonen, utan dator:** se "Starta en hämtning från GitHub-appen" nedan.

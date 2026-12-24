@@ -23,6 +23,7 @@ import { Panel } from './ui/panel.js';
 import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
+import { createHimlaklot } from './himlaklot.js';
 import { QrSheet } from './ui/qr-sheet.js';
 import { LineageSheet } from './ui/lineage-sheet.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
@@ -182,6 +183,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
+    earthMap: isProva('jorden'),
+    onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -1059,7 +1063,8 @@ async function start() {
       onSurprise: () => app.overraska?.slumpa(),
       story: introStory && { title: introStory.title, start: () => app.tour?.open(introStory.id, $('btn-intro')) },
     }),
-    onTask: () => $('track').focus({ preventScroll: true }),
+    // Gör ett uppdrag öppnar standarduppdraget (#4608); går det inte (lektion, inga uppdrag) får tidslinjen fokus
+    onTask: () => { if (!app.hunt?.start(null, $('more-toggle'))) $('track').focus({ preventScroll: true }); },
     fallbackFocus: () => $('more-toggle'),
   });
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Börja om från början i Meny (#3501; knappen i raden Just nu är borttagen, #4363)
@@ -1247,6 +1252,7 @@ async function start() {
   const moon = new MoonView({ root: $('moon-dialog'), title: $('moon-title'), body: $('moon-body'), back: $('moon-back'), live: $('moon-live'), app: $('app') }, data);
   const moonButton = () => $('detail').querySelector('[data-moon]');
   panel.moonFor = e => spaceFor(e.id); // en himlakropp i taget per händelse: månen eller Mars (#3738)
+  createHimlaklot(app, moon); // himlakroppen som klot i dialogen (#4685, standard sedan #4692)
   // Byter eller stängs faktarutan medan månvyn är öppen (Bakåt och Framåt, en länk), stängs månvyn utan att flytta fokus
   const detailChanged = panel.onDetailChange;
   panel.onDetailChange = open => {
@@ -1262,7 +1268,7 @@ async function start() {
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
-  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr.close(refocus !== false), { opener: () => app.qr.opener });
+  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr?.close(refocus !== false), { opener: () => app.qr?.opener });
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
   // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
@@ -1352,13 +1358,41 @@ async function start() {
     catch (err) { console.error('Provläget Ditt år kunde inte startas', err); }
   }
   // Provläget Spela ett par (#4224): bara med ?prova=par i dev-bygget
+  if (isProva('platt')) {
+    try { (await import('./platt-prov.js')).createPlattProv(app); } catch (err) { console.warn('Provet platt kunde inte laddas', err); }
+  }
   if (isProva('par')) {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
-  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
-  if (geologicPreview(location.search)) {
-    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
+  if (isProva('perspektiv')) {
+    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
+    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
+  }
+  // Rymdobjekt i rörelse (#60, #4670): på som standard, av med valet i Lager. Väntas inte in, så att resten av starten inte fördröjs.
+  import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
+    .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
+    .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
+  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
+  if (geologicPreview(location.search) || isProva('jorden')) {
+    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  }
+  // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
+  if (isProva('kallkritik')) {
+    try { (await import('./kallkritik.js')).createKallkritik(app); }
+    catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
+  }
+  // Provläget Språklabbet (#4200): bara med ?prova=sprakbord i dev-bygget
+  if (isProva('sprakbord')) {
+    try { await (await import('./sprakbord.js')).createSprakbord(app); }
+    catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
+  }
+  // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
+  if (isProva('latin')) {
+    try { await (await import('./skojlatin.js')).createSkojlatin(); }
+    catch (err) { console.error('Provläget Skojspråk kunde inte startas', err); }
   }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');

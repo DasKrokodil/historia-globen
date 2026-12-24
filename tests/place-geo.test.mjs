@@ -437,3 +437,13 @@ test('edgeKm med within ger samma avstånd som utan inom within, och within anna
     }
   }
 });
+
+// #4522: en huvudstad som hamnar långt utanför sitt lands avrundade gräns tyder på att gränsen är för grov för landskortet
+test('varje lands första huvudstadspunkt ligger inom gränsen eller högst kustmarginalen utanför', async () => {
+  const { inGeometry, edgeKm, COAST_MARGIN_KM } = await import('../js/place-geo.js');
+  const { places } = JSON.parse(readFileSync(new URL('../data/platser.json', import.meta.url), 'utf8'));
+  for (const p of places.filter(q => q.type === 'country' && q.capitals?.length)) {
+    const [lon, lat] = p.capitals[0].at;
+    assert.ok(inGeometry(p.boundary.geometry, lon, lat) || edgeKm(p.boundary.geometry, lon, lat, COAST_MARGIN_KM + 1) <= COAST_MARGIN_KM, `${p.id}: ${lon}, ${lat}`);
+  }
+});

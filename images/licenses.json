@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -919,6 +919,81 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "apollo-12",
+      "eventTitle": "Apollo 12 landar på månen",
+      "file": "images/events/apollo-12.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-12",
+        "title": "NASA Image and Video Library: Astronaut Charles Conrad stands at Modular Equipment Stowage Assemble (as12-47-6988)",
+        "url": "https://images.nasa.gov/details/as12-47-6988",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-14",
+      "eventTitle": "Apollo 14 landar på månen",
+      "file": "images/events/apollo-14.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-14",
+        "title": "NASA Image and Video Library: View of Apollo 14 Lunar Module on the Moon (as14-66-09277)",
+        "url": "https://images.nasa.gov/details/as14-66-09277",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-15",
+      "eventTitle": "Apollo 15 landar på månen",
+      "file": "images/events/apollo-15.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-15",
+        "title": "NASA Image and Video Library: Astronaut James Irwin gives salute beside U.S. flag during EVA (as15-88-11866)",
+        "url": "https://images.nasa.gov/details/as15-88-11866",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-16",
+      "eventTitle": "Apollo 16 landar på månen",
+      "file": "images/events/apollo-16.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-16",
+        "title": "NASA Image and Video Library: Astronaut John Young leaps from lunar surface to salute flag (as16-113-18339)",
+        "url": "https://images.nasa.gov/details/as16-113-18339",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-17",
+      "eventTitle": "Apollo 17 landar på månen",
+      "file": "images/events/apollo-17.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-17",
+        "title": "NASA Image and Video Library: Astronaut Eugene Cernan drives the Lunar Roving Vehicle during first EVA (as17-147-22527)",
+        "url": "https://images.nasa.gov/details/as17-147-22527",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
     },
     {
       "eventId": "arabforbundet-grundas-1945",
@@ -3204,6 +3279,36 @@
       }
     },
     {
+      "eventId": "chandrayaan-1-skjuts-upp-2008",
+      "eventTitle": "Chandrayaan-1, Indiens första månsond, skjuts upp",
+      "file": "images/events/chandrayaan-1-skjuts-upp-2008.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL/Brown",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-1-skjuts-upp-2008",
+        "title": "NASA Image and Video Library: Moon Mapper Looks Homeward (PIA12158)",
+        "url": "https://images.nasa.gov/details/PIA12158",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "chandrayaan-3-landar-nara-sydpolen",
+      "eventTitle": "Chandrayaan-3 landar nära månens sydpol",
+      "file": "images/events/chandrayaan-3-landar-nara-sydpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA Goddard Space Flight Center / Arizona State University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
+        "title": "NASA: NASA’s LRO Observes Chandrayaan-3 Landing Site (M1447750764LR)",
+        "url": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "chappes-telegraf-paris-lille",
       "eventTitle": "Chappes optiska telegraf mellan Paris och Lille",
       "file": "images/events/chappes-telegraf-paris-lille.webp",
@@ -3630,6 +3735,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Pierre_and_Marie_Curie.jpg",
         "license": "Public domain",
         "checked": "2026-11-13"
+      }
+    },
+    {
+      "eventId": "curiosity-landar-i-galekratern",
+      "eventTitle": "Curiosity landar i Gale-kratern",
+      "file": "images/events/curiosity-landar-i-galekratern.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/MSSS",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-curiosity-landar-i-galekratern",
+        "title": "NASA Image and Video Library: Looking Up at Mars Rover Curiosity in Buckskin Selfie (PIA19808)",
+        "url": "https://images.nasa.gov/details/PIA19808",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -7488,6 +7608,21 @@
       }
     },
     {
+      "eventId": "hubble-skjuts-upp-1990",
+      "eventTitle": "Rymdteleskopet Hubble skjuts upp",
+      "file": "images/events/hubble-skjuts-upp-1990.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-hubble-skjuts-upp-1990",
+        "title": "NASA Image and Video Library: Hubble Space Telescope (HST) grappled by OV-103's RMS during STS-31 checkout (s31-10-019)",
+        "url": "https://images.nasa.gov/details/s31-10-019",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "hudiksvall-grundas",
       "eventTitle": "Hudiksvall grundas",
       "file": "images/events/hudiksvall-grundas.webp",
@@ -7860,6 +7995,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_and_Mikhail_Gorbachev_at_The_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_89e01a0ab9d3e5bc7ba3a74672cea285.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "insight-landar-pa-elysium-planitia",
+      "eventTitle": "InSight landar på Elysium Planitia",
+      "file": "images/events/insight-landar-pa-elysium-planitia.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-insight-landar-pa-elysium-planitia",
+        "title": "NASA Image and Video Library: InSight's First Selfie (PIA22876)",
+        "url": "https://images.nasa.gov/details/PIA22876",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -8535,6 +8685,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yersinia_pestis_wayson.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jwst-skjuts-upp-2021",
+      "eventTitle": "Rymdteleskopet James Webb skjuts upp",
+      "file": "images/events/jwst-skjuts-upp-2021.webp",
+      "kind": "historisk",
+      "credit": "NASA/Bill Ingalls",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-jwst-skjuts-upp-2021",
+        "title": "NASA Image and Video Library: James Webb Space Telescope Launch (NHQ202112250010)",
+        "url": "https://images.nasa.gov/details/NHQ202112250010",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -10215,6 +10380,21 @@
       }
     },
     {
+      "eventId": "laika-sputnik-2-1957",
+      "eventTitle": "Laika, första djuret i omloppsbana",
+      "file": "images/events/laika-sputnik-2-1957.webp",
+      "kind": "historisk",
+      "credit": "Colectivul Dumitrana / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laika-sputnik-2-1957",
+        "title": "Posta Romana - 1959 - Laika 120 B – rumänskt frimärke, Colectivul Dumitrana (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Posta_Romana_-_1959_-_Laika_120_B.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "lakekonst-i-mawangdui",
       "eventTitle": "Läkekonst i gravarna vid Mawangdui",
       "file": "images/events/lakekonst-i-mawangdui.webp",
@@ -11268,6 +11448,21 @@
       }
     },
     {
+      "eventId": "mars-pathfinder-landar",
+      "eventTitle": "Mars Pathfinder landar på Mars",
+      "file": "images/events/mars-pathfinder-landar.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mars-pathfinder-landar",
+        "title": "NASA Image and Video Library: Sojourner & Yogi (PIA00766)",
+        "url": "https://images.nasa.gov/details/PIA00766",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "marschen-till-washington",
       "eventTitle": "Marschen till Washington och \"I Have a Dream\"",
       "file": "images/events/marschen-till-washington.webp",
@@ -11665,6 +11860,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "mir-skjuts-upp-1986",
+      "eventTitle": "Rymdstationen Mir skjuts upp",
+      "file": "images/events/mir-skjuts-upp-1986.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mir-skjuts-upp-1986",
+        "title": "NASA Image and Video Library: Mir space station as seen from shuttle Atlantis (sts074-716-021)",
+        "url": "https://images.nasa.gov/details/sts074-716-021",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
     },
     {
       "eventId": "misliya",
@@ -13074,6 +13284,21 @@
       }
     },
     {
+      "eventId": "opportunity-landar-pa-meridiani-planum",
+      "eventTitle": "Opportunity landar på Meridiani Planum",
+      "file": "images/events/opportunity-landar-pa-meridiani-planum.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-opportunity-landar-pa-meridiani-planum",
+        "title": "NASA Image and Video Library: Opportunity Catches its Shadow on Sol 180 (PIA06739)",
+        "url": "https://images.nasa.gov/details/PIA06739",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "orakelben-skrift",
       "eventTitle": "Orakelbenen, Kinas äldsta bevarade skrift",
       "file": "images/events/orakelben-skrift.webp",
@@ -13569,6 +13794,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gate_of_All_Nations,_Persepolis.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "perseverance-landar-i-jezero",
+      "eventTitle": "Perseverance landar i Jezero-kratern",
+      "file": "images/events/perseverance-landar-i-jezero.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-perseverance-landar-i-jezero",
+        "title": "NASA Image and Video Library: High-Resolution Still Image of Perseverance's Landing (PIA24428)",
+        "url": "https://images.nasa.gov/details/PIA24428",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -15309,6 +15549,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%94%D0%B2%D0%BE-%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%9B%D0%B0%D0%B2%D1%80%D0%B0_%D0%B2_%D1%80%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D1%82%D1%83%D0%BC%D0%B0%D0%BD%D1%96.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "phoenix-landar-vid-nordpolen",
+      "eventTitle": "Phoenix landar i Mars norra polartrakt",
+      "file": "images/events/phoenix-landar-vid-nordpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-phoenix-landar-vid-nordpolen",
+        "title": "NASA Image and Video Library: Panorama of Phoenix Solar Panel and Robotic Arm (PIA10793)",
+        "url": "https://images.nasa.gov/details/PIA10793",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -19137,9 +19392,9 @@
       }
     },
     {
-      "eventId": "slaget-vid-vertieres-1803",
+      "eventId": "slaget-vid-vertieres",
       "eventTitle": "Slaget vid Vertières",
-      "file": "images/events/slaget-vid-vertieres-1803.webp",
+      "file": "images/events/slaget-vid-vertieres.webp",
       "kind": "historisk",
       "credit": "Kitanago / Wikimedia Commons",
       "license": "CC BY-SA 4.0",
@@ -19710,6 +19965,21 @@
       }
     },
     {
+      "eventId": "spirit-landar-i-gusevkratern",
+      "eventTitle": "Spirit landar i Gusevkratern",
+      "file": "images/events/spirit-landar-i-gusevkratern.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/Cornell Univ.",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-spirit-landar-i-gusevkratern",
+        "title": "NASA Image and Video Library: NASA Mars Rover Spirit View Southward from Husband Hill (PIA17760)",
+        "url": "https://images.nasa.gov/details/PIA17760",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "spjuten-fran-schoningen",
       "eventTitle": "Spjuten från Schöningen",
       "file": "images/events/spjuten-fran-schoningen.webp",
@@ -20136,6 +20406,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Latrun-Police-Building.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sts-1-columbia-forsta-rymdfarjan-1981",
+      "eventTitle": "Rymdfärjan Columbia gör den första färden",
+      "file": "images/events/sts-1-columbia-forsta-rymdfarjan-1981.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981",
+        "title": "NASA Image and Video Library: Space Shuttle Projects (uppskjutningen av STS-1) (8111969)",
+        "url": "https://images.nasa.gov/details/8111969",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -21030,6 +21315,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hydraulic-Powdered_Trip_Hammers.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "tianwen-1-landar-i-utopia-planitia",
+      "eventTitle": "Tianwen-1 landar i Utopia Planitia",
+      "file": "images/events/tianwen-1-landar-i-utopia-planitia.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/University of Arizona",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-tianwen-1-landar-i-utopia-planitia",
+        "title": "NASA Image and Video Library: The Zhurong Rover Explores Utopia Planitia (PIA24914)",
+        "url": "https://images.nasa.gov/details/PIA24914",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -22587,6 +22887,36 @@
       }
     },
     {
+      "eventId": "viking-1-landar-pa-mars",
+      "eventTitle": "Viking 1 landar på Mars",
+      "file": "images/events/viking-1-landar-pa-mars.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-viking-1-landar-pa-mars",
+        "title": "NASA Image and Video Library: First Photograph Taken On Mars Surface (PIA00381)",
+        "url": "https://images.nasa.gov/details/PIA00381",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "viking-2-landar-pa-mars",
+      "eventTitle": "Viking 2 landar på Mars",
+      "file": "images/events/viking-2-landar-pa-mars.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-viking-2-landar-pa-mars",
+        "title": "NASA Image and Video Library: First Color Image of the Viking Lander 2 Site (PIA00568)",
+        "url": "https://images.nasa.gov/details/PIA00568",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "vikramashila-grundas",
       "eventTitle": "Klosteruniversitetet Vikramashila grundas",
       "file": "images/events/vikramashila-grundas.webp",
@@ -23130,6 +23460,21 @@
       }
     },
     {
+      "eventId": "zarya-forsta-modulen-till-iss-1998",
+      "eventTitle": "Zarya, första modulen till Internationella rymdstationen, skjuts upp",
+      "file": "images/events/zarya-forsta-modulen-till-iss-1998.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-zarya-forsta-modulen-till-iss-1998",
+        "title": "NASA Image and Video Library: Zenith (-ZA/Plane III) side of the FGB/Zarya (sts088-719-059)",
+        "url": "https://images.nasa.gov/details/sts088-719-059",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "zemene-mesafint",
       "eventTitle": "Furstarnas tid, Zemene Mesafint",
       "file": "images/events/zemene-mesafint.webp",
@@ -23234,6 +23579,276 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
         "license": "CC0 1.0",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx-rekonstruktion",
+        "title": "Archaeopteryx lithographica (flipped) – Pedro José Salas Fontelles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_-_Pedro_Jos%C3%A9_Salas_Fontelles_(flipped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx.webp",
+      "kind": "historisk",
+      "credit": "Emily Willoughby / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx",
+        "title": "Berlin Archaeopteryx – Emily Willoughby (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Archaeopteryx.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "herrerasaurus",
+      "file": "images/jordens/herrerasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-herrerasaurus-rekonstruktion",
+        "title": "Herrerasaurus ischigualastensis Illustration – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-mamenchisaurus-rekonstruktion",
+        "title": "Mamenchisaurus youngi steveoc 86 – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_youngi_steveoc_86.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus.webp",
+      "kind": "historisk",
+      "credit": "James St. John / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-mamenchisaurus",
+        "title": "Mamenchisaurus hochuanensis sauropod dinosaur (Shangshaximiao Formation, Upper Jurassic; Gushushan, NW of Hechuan, southwestern Chongqing Municipality, south-central China) 2 (15407361402) – James St. John (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_hochuanensis_sauropod_dinosaur_(Shangshaximiao_Formation,_Upper_Jurassic;_Gushushan,_NW_of_Hechuan,_southwestern_Chongqing_Municipality,_south-central_China)_2_(15407361402).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus-rekonstruktion",
+        "title": "Muttaburrasaurus NT – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_NT.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus.webp",
+      "kind": "historisk",
+      "credit": "Casliber (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus",
+        "title": "Muttaburrasaurus skel QM email (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_skel_QM_email.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "plateosaurus",
+      "file": "images/jordens/plateosaurus.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-plateosaurus",
+        "title": "Plateo Leiden – Eduard Solà (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plateo_Leiden.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus-rekonstruktion",
+        "title": "Psittacosaurus mongoliensis whole BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_whole_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus.webp",
+      "kind": "historisk",
+      "credit": "Rauantiques / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus",
+        "title": "Psittacosaurus Dinosaur Fossil Skeleton – Rauantiques (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-spinosaurus-rekonstruktion",
+        "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Mike Bowler from Canada / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-spinosaurus",
+        "title": "Spinosaurus new skull – Mike Bowler from Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_new_skull.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus-rekonstruktion",
+        "title": "Stegosaurus stenops Life Reconstruction – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus.webp",
+      "kind": "historisk",
+      "credit": "Susannah Maidment et al. & Natural History Museum, London / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus",
+        "title": "Journal.pone.0138352.g001A – Susannah Maidment et al. & Natural History Museum, London (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/tyrannosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Ddinodan / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus-rekonstruktion",
+        "title": "Tyrannosaurus mcraeensis – Ddinodan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_mcraeensis.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/triceratops.webp",
+      "kind": "historisk",
+      "credit": "Allie Caulfield (original), User:MathKnight (bearbetning) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-triceratops",
+        "title": "LA-Triceratops mount-2 – Allie Caulfield, bearbetning User:MathKnight (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LA-Triceratops_mount-2.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Durbed / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor-rekonstruktion",
+        "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor",
+        "title": "Velociraptor skeleton white background – Eduard Solà Vázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-19"
       }
     }
   ]

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 Stjärnbilden – skiss till Språklabbet</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css"><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="gemensam/skiss.css">
+<style>
+/* Gemensamt för b-skisserna: ligger i varje fil så att den står för sig själv */
+.b1-sida { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.b1-sida :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.b1-sida :is(ul, ol) { list-style: none; }
+.b1-sida h1 { font: 400 32px/1.15 var(--f-display); }
+.b1-sida a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.b1-sida input.dold { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.b1-sida button { font: inherit; color: inherit; cursor: pointer; }
+.b1-sida .ingress { max-width: 62ch; margin-top: 6px; }
+.b1-sida .meta, .b1-sida .omskrift, .b1-sida .tyst { font: 400 13px/1.4 var(--f-mono); }
+.b1-sida .kalla { font-size: var(--fs-2); overflow-wrap: anywhere; }
+.b1-sida .skissnot { font: 400 13px/1.5 var(--f-mono); }
+.b1-sida .tradfot { font-size: var(--fs-2); max-width: 74ch; display: grid; gap: 8px; }
+.b1-sida .platshallare { font-style: normal; } .b1-sida .platshallare b { font-weight: 600; }
+.b1-sida .platshallare::before { content: '[ '; } .b1-sida .platshallare::after { content: ' ]'; }
+.b1-sida .ljud { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: var(--fs-2); text-align: left; }
+.b1-sida .ljud > span:last-child:not(.ljud-tecken) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.b1-sida .ljud-tecken { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; }
+.b1-sida .ljud-tecken::before { content: ''; border-left: 8px solid currentColor; border-block: 5px solid transparent; margin-left: 2px; }
+.b1-sida .ljud[data-spelar] .ljud-tecken { background: currentColor; }
+.b1-sida .ljud[data-spelar] .ljud-tecken::before { width: 8px; height: 8px; margin: 0; border: 0; background: var(--ljudbotten, var(--night)); }
+.b1-sida :focus-visible { outline: 2px solid var(--fokus, var(--brass-light)); outline-offset: 3px; }
+@media (max-width: 760px) { .b1-sida { padding: 18px 16px 40px; } .b1-sida h1 { font-size: 28px; } }
+/* B1: ordvalet är en rad ord, inte knappar med ram */
+.b1-val { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 16px !important; }
+.b1-val label { position: relative; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font: 400 22px/1 var(--f-display); cursor: pointer; }
+.b1-val label:has(:checked) { color: var(--brass-light); }
+.b1-val label:has(:checked)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--brass); }
+.b1-val label:hover { color: var(--brass-light); }
+.b1 label:has(:focus-visible) { outline: 2px solid var(--brass-light); outline-offset: 3px; border-radius: 3px; }
+.b1-himmel { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr); gap: 0 40px; margin-top: 14px; align-items: start; }
+.b1-karta { position: relative; height: 500px; overflow: hidden; border-block: 1px solid var(--brass-deep); background: radial-gradient(90% 100% at 45% 40%, var(--ocean), var(--night-2) 60%, var(--night)); }
+.b1-karta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b1-nat { fill: none; stroke: var(--parchment); stroke-opacity: .1; }
+.b1-streck { stroke: var(--brass-light); stroke-width: 2; }
+.b1-streck.lan { stroke-dasharray: 3 8; stroke-linecap: round; stroke-width: 2.5; }
+.b1-tagg { position: absolute; transform: translate(-50%, -50%); padding: 1px 8px; background: var(--night-2); color: var(--parchment); font: 400 13px/1.4 var(--f-mono); white-space: nowrap; }
+.b1-ord { position: absolute; transform: translate(-50%, -14px); display: flex; flex-direction: column; align-items: center; min-width: 88px; padding: 0 6px 6px; cursor: pointer; text-align: center; }
+.b1-ord.upp { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 14px)); padding: 6px 6px 0; }
+.b1-stjarna { width: 28px; height: 28px; flex: none; display: grid; place-items: center; }
+.b1-stjarna svg { position: static; width: 28px; height: 28px; overflow: visible; }
+.b1-stjarna path { fill: var(--brass-light); stroke: var(--night); stroke-width: 1; }
+.b1-ord.lan path { fill: var(--night); stroke: var(--brass-light); stroke-width: 1.6; }
+.b1-ord.annat path { fill: var(--parchment-dim); }
+.b1-stjarna circle { fill: none; stroke: none; }
+.b1-ord:has(:checked) circle { stroke: var(--brass-light); stroke-width: 1.5; }
+.b1-text { display: block; }
+.b1-text .b1-stort { display: block; font: 400 34px/1.1 var(--f-display); }
+.b1-text .meta { display: block; color: var(--parchment); }
+.b1-ord:has(:checked) .b1-stort { color: var(--brass-light); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.b1-ord:hover .b1-stort { color: var(--brass-light); }
+.b1-ord[data-spelar] .b1-stort { background: var(--brass); color: var(--night); padding: 0 6px; text-decoration: none; }
+.b1-tecken { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px !important; font-size: var(--fs-2); }
+.b1-tecken li { display: flex; align-items: center; gap: 8px; }
+.b1-tecken svg { width: 34px; height: 12px; }
+.b1-las h2 { font: 400 44px/1.1 var(--f-display); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.b1-las h2 .omskrift { font-size: 16px; }
+.b1-las h3 { margin-top: 14px; font: 600 var(--fs-3)/1.4 var(--f-body); color: var(--brass-light); }
+.b1-las > div > p { margin-top: 6px; }
+.b1-las .kalla { margin-top: 10px !important; }
+.b1-las .skissnot { color: var(--parchment); }
+.b1-gor { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; align-items: center; }
+.b1-lank { min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--fs-2) !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-align: left; }
+.b1-lank:hover, .b1 .ljud:hover { color: var(--brass-light); }
+.b1-not { margin-top: 14px !important; padding-top: 12px !important; border-top: 1px solid var(--line) !important; font-size: var(--fs-2); }
+.b1 details { margin-top: 22px; border-top: 1px solid var(--line); }
+.b1 details + details { margin-top: 0; }
+.b1 details:last-of-type { border-bottom: 1px solid var(--line); }
+.b1 summary { min-height: 52px; display: flex; align-items: center; gap: 12px; font: 400 22px/1.2 var(--f-display); cursor: pointer; list-style: none; }
+.b1 summary::-webkit-details-marker { display: none; }
+.b1 summary::before { content: '+'; width: 16px; font: 400 20px/1 var(--f-mono); color: var(--brass); }
+.b1 details[open] > summary::before { content: '−'; }
+.b1-trad { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 48px; padding: 4px 0 26px 28px; }
+.b1-trad ul ul { margin-left: 8px !important; }
+.b1-trad li li { position: relative; padding-left: 22px !important; }
+.b1-trad li li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--control-line); }
+.b1-trad li li:last-child::before { bottom: auto; height: 22px; }
+.b1-trad li li::after { content: ''; position: absolute; left: 0; top: 22px; width: 14px; border-top: 1px solid var(--control-line); }
+.b1-nod { display: flex; align-items: center; min-height: 44px; font-size: var(--fs-2); }
+.b1-familj { font: 400 20px/1 var(--f-display); }
+.b1-sprak { min-height: 44px; min-width: 88px; padding: 0; border: 0; background: none; text-align: left; font-weight: 600 !important; }
+.b1-sprak[aria-pressed=true] { color: var(--brass-light); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.b1-blad h3 { font: 400 28px/1.2 var(--f-display); }
+.b1-blad table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; }
+.b1-blad :is(th, td) { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-top: 1px solid var(--line); font-size: var(--fs-2); font-weight: 400; }
+.b1-blad thead th { border: 0; font: 400 13px/1.4 var(--f-mono); padding-block: 4px; }
+.b1-blad td:nth-child(2) { font: 400 21px/1.25 var(--f-display); }
+.b1-blad td .omskrift { display: block; }
+.b1-blad td p + p { margin-top: 3px; }
+.b1 .tradfot { grid-column: 1 / -1; margin-top: 18px; }
+.b1-allt { padding: 0 0 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 40px; }
+.b1-allt h3 { font: 400 22px/1.3 var(--f-display); } .b1-allt h3 span.meta { display: block; }
+.b1-allt .kalla { margin-top: 4px; }
+@media (max-width: 760px) {
+  .b1-val { gap: 0 22px; margin-top: 10px !important; } .b1-val label { font-size: 21px; }
+  .b1-himmel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .b1-karta { height: 400px; margin-inline: -16px; }
+  .b1-text .b1-stort { font-size: 27px; } .b1-tagg { font-size: 12px; padding: 0 5px; }
+  .b1-las h2 { font-size: 38px; } .b1-tecken { margin-top: 8px !important; }
+  .b1-trad { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-left: 0; } .b1-allt { padding-left: 0; }
+  .b1-blad :is(th, td) { padding-right: 10px; }
+}
+</style>
+</head>
+<body>
+<main class="b1-sida b1">
+  <h1>Språklabbet: samma sak, olika ord</h1>
+  <p class="ingress">Ord med samma ursprung bildar en stjärnbild. Tryck på ett ord och läs varifrån det kommer.</p>
+  <fieldset class="b1-val" id="val"><legend class="sr">Välj betydelse</legend></fieldset>
+  <div class="b1-himmel">
+    <div>
+      <fieldset class="b1-karta" id="karta"></fieldset>
+      <ul class="b1-tecken" aria-label="Teckenförklaring">
+        <li><svg aria-hidden="true"><line x1="0" y1="6" x2="34" y2="6" class="b1-streck"/></svg>Samma ursprung</li>
+        <li><svg aria-hidden="true"><line x1="2" y1="6" x2="34" y2="6" class="b1-streck lan"/></svg>Släkt genom lån</li>
+        <li>Utan linje: annat ursprung</li>
+      </ul>
+    </div>
+    <section class="b1-las" aria-label="Om ordet"><div id="las"></div><p class="b1-not" id="not"></p></section>
+  </div>
+  <details id="tradruta"><summary>Språkens släktträd</summary>
+    <div class="b1-trad"><ul id="trad"></ul><div class="b1-blad" id="blad"></div></div>
+  </details>
+  <details id="alltruta"><summary><span id="alltrubrik"></span></summary><div class="b1-allt" id="allt"></div></details>
+  <p id="sag" class="sr" role="status"></p>
+</main>
+<script type="module">
+import { SPRAK, TRAD, KIND, NOT, hamta, h as element } from './gemensam/skiss.js';
+const h = (tag, attr, ...barn) => element(tag, attr, ...barn.flat(9));
+
+const KODER = Object.keys(SPRAK);
+const UTAN_LJUD = ['es', 'fi']; // de språk där inga inspelningar med fri licens är hittade ännu
+const ORD = await hamta();
+const $ = s => document.querySelector(s);
+const formI = (o, l) => o.former.find(f => f.lang === l);
+const gruppAv = (o, f) => o.grupper.find(g => g.id === f.group);
+const uppräkna = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} och ${a.at(-1)}`;
+const stor = s => s[0].toUpperCase() + s.slice(1);
+const ordet = f => h('span', { lang: f.lang }, f.word);
+const omskrift = f => f.translit && h('span', { class: 'omskrift', lang: `${f.lang}-Latn` }, f.translit);
+/** Hur två ordformer förhåller sig: 'samma', 'lan' eller 'annat'. Bara grupperna i ord.json avgör, aldrig språkens gren. */
+function relation(o, a, b) {
+  if (a.group === b.group) return 'samma';
+  return gruppAv(o, a).loanFrom === b.group || gruppAv(o, b).loanFrom === a.group ? 'lan' : 'annat';
+}
+const syskon = l => KODER.filter(k => k !== l && SPRAK[k].gren === SPRAK[l].gren);
+const kallrad = g => h('p', { class: 'kalla' }, g.kallor.length > 1 ? 'Källor: ' : 'Källa: ', g.kallor.map((k, i) => [i ? ', ' : '', h('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.title)]));
+const sag = text => { const r = $('#sag'); r.textContent = ''; setTimeout(() => { r.textContent = text; }, 30); };
+
+/** Trädets fot: källa, förenkling och platsen för omstridda fall. */
+const tradfot = () => h('div', { class: 'tradfot' },
+  h('p', {}, 'Språkens indelning: ', h('a', { href: 'https://glottolog.org/', target: '_blank', rel: 'noopener' }, 'Glottolog'), ', ',
+    h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY 4.0'),
+    '. Trädet är förenklat: Glottolog har fler led emellan. Det visar inte hur grenarna är släkt inbördes.'),
+  h('p', { class: 'platshallare' }, h('b', {}, 'Omstridda fall'), ' Platshållare i skissen: här skrivs en notis först när en källa är öppnad.'));
+
+/** Ljudknapp, eller en ärlig rad när språket saknar inspelning. Inget ljud finns i skissen; knappen visar bara läget. */
+function ljudknapp(f, { text = 'Hör', rad } = {}) {
+  if (!rad && UTAN_LJUD.includes(f.lang)) return h('span', { class: 'tyst' }, 'ingen inspelning');
+  const forms = rad ?? [f];
+  const b = h('button', { type: 'button', class: 'ljud', 'data-ljud': forms.map(x => x.lang).join(' '),
+    'aria-label': `Hör ${uppräkna(forms.map(x => `${x.word} på ${SPRAK[x.lang].namn}`))} (skiss, inget ljud ännu)`, onclick: () => spela(b, forms) },
+    h('span', { class: 'ljud-tecken', 'aria-hidden': 'true' }), text && h('span', { 'aria-hidden': 'true' }, text));
+  return b;
+}
+let klocka;
+function tysta() { clearTimeout(klocka); document.querySelectorAll('[data-spelar]').forEach(n => n.removeAttribute('data-spelar')); }
+function spela(b, forms, stanna = false) {
+  const pa = b.hasAttribute('data-spelar'); tysta(); if (pa) return;
+  let i = 0;
+  const steg = () => {
+    tysta(); if (i >= forms.length) return;
+    b.setAttribute('data-spelar', '');
+    document.querySelectorAll(`[data-form="${forms[i].lang}"]`).forEach(n => n.setAttribute('data-spelar', ''));
+    i++; if (!stanna) klocka = setTimeout(steg, 1500);
+  };
+  steg();
+  sag(`Skiss, inget ljud ännu. Här skulle ${uppräkna(forms.map(x => `${x.word} på ${SPRAK[x.lang].namn}`))} spelas.`);
+}
+/** En kort mening om språket till skärmläsaren, i stället för att läsa upp hela listan. */
+const sagSprak = l => sag(`${stor(SPRAK[l].namn)}, ${SPRAK[l].gren}. ${ORD.filter(o => formI(o, l)).length} av ${ORD.length} ord, listan står efter trädet.`);
+const mobil = matchMedia('(max-width: 760px)');
+const framme = n => { n.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+// Platser i procent. "upp" lägger texten ovanför stjärnan, så att linjerna aldrig går genom ett ord.
+const BILD = { 1: [[50, 42]], 2: [[27, 44], [68, 27, 'upp']], 3: [[20, 42], [47, 24, 'upp'], [77, 44]], 4: [[17, 44], [39, 23, 'upp'], [61, 46], [82, 24, 'upp']] };
+const ENSAM = { 1: [[36, 79]], 2: [[24, 79], [68, 79]], 3: [[18, 79], [50, 79], [82, 79]] };
+const STJARNA = 'M14 3 L16.6 11.4 L25 14 L16.6 16.6 L14 25 L11.4 16.6 L3 14 L11.4 11.4 Z';
+let ord, valt, sprak = 'sv';
+const S = (tag, a) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
+
+$('#not').textContent = NOT;
+$('#val').append(...ORD.map(o => h('label', {}, h('input', { type: 'radio', name: 'ord', class: 'dold', value: o.id, onchange: () => { visaOrd(o.id); sagForm(); } }), o.betydelse)));
+
+function visaOrd(id, sprakval) {
+  tysta(); ord = ORD.find(o => o.id === id);
+  $(`#val input[value=${id}]`).checked = true;
+  const bas = ord.grupper.find(g => g.kind === 'samma');
+  const ovriga = ord.grupper.filter(g => g !== bas).sort((a, b) => (a.kind === 'lan') - (b.kind === 'lan')).flatMap(g => g.former);
+  const plats = {};
+  bas.former.forEach((f, i) => { plats[f.lang] = BILD[bas.former.length][i]; });
+  ovriga.forEach((f, i) => { plats[f.lang] = ENSAM[ovriga.length][i]; });
+  const svg = S('svg', { 'aria-hidden': 'true' });
+  for (const r of [18, 36, 54, 72, 90]) svg.append(S('circle', { cx: '46%', cy: '112%', r: `${r}%`, class: 'b1-nat' }));
+  for (const x of [-60, -20, 10, 31, 46, 61, 82, 112, 152]) svg.append(S('line', { x1: '46%', y1: '112%', x2: `${x}%`, y2: '-10%', class: 'b1-nat' }));
+  const linje = (a, b, k) => svg.append(S('line', { x1: `${a[0]}%`, y1: `${a[1]}%`, x2: `${b[0]}%`, y2: `${b[1]}%`, class: `b1-streck ${k}` }));
+  bas.former.slice(1).forEach((f, i) => linje(plats[bas.former[i].lang], plats[f.lang], ''));
+  const taggar = [];
+  for (const g of ord.grupper.filter(g => g.loanFrom)) {
+    const a = plats[g.former[0].lang], b = plats[ord.grupper.find(x => x.id === g.loanFrom).former.at(-1).lang];
+    linje(a, b, 'lan'); taggar.push(h('span', { class: 'b1-tagg', 'aria-hidden': 'true', style: `left:${(a[0] + b[0]) / 2}%;top:${(a[1] + b[1]) / 2}%` }, 'lån'));
+  }
+  const alla = [...bas.former, ...ovriga];
+  $('#karta').replaceChildren(h('legend', { class: 'sr' }, `Fem ord för ${ord.betydelse}`), svg, ...taggar, ...alla.map(f => {
+    const [x, y, upp] = plats[f.lang], g = gruppAv(ord, f);
+    const st = S('svg', { viewBox: '0 0 28 28' }); st.append(S('circle', { cx: 14, cy: 14, r: 15 }), S('path', { d: STJARNA }));
+    return h('label', { class: `b1-ord ${g.kind} ${upp ?? ''}`, style: `left:${x}%;top:${y}%`, 'data-form': f.lang },
+      h('input', { type: 'radio', name: 'form', class: 'dold', value: f.lang, onchange: () => { visaForm(f.lang); sagForm(); } }),
+      h('span', { class: 'b1-stjarna', 'aria-hidden': 'true' }, st),
+      h('span', { class: 'b1-text' }, h('span', { class: 'b1-stort', lang: f.lang }, f.word), ' ', h('span', { class: 'meta' }, SPRAK[f.lang].namn), h('span', { class: 'sr' }, `, ${KIND[g.kind].toLowerCase()}`)));
+  }));
+  $('#alltrubrik').textContent = `Alla förklaringar till ${ord.betydelse}`;
+  $('#allt').replaceChildren(...ord.grupper.map(g => h('section', {}, h('h3', {}, g.former.map((f, i) => [i ? ', ' : '', ordet(f)]), h('span', { class: 'meta' }, KIND[g.kind])), h('p', {}, g.forklaring), kallrad(g))));
+  visaForm(sprakval && formI(ord, sprakval) ? sprakval : alla[0].lang);
+}
+
+const sagForm = () => sag(`${valt.word}, ${SPRAK[valt.lang].namn}. ${KIND[gruppAv(ord, valt).kind]}. ${gruppAv(ord, valt).forklaring}`);
+
+function visaForm(l) {
+  tysta(); valt = formI(ord, l); const g = gruppAv(ord, valt);
+  $(`#karta input[value=${l}]`).checked = true;
+  const slakt = ord.former.filter(f => f !== valt).map(f => [f, relation(ord, valt, f)]);
+  const lista = k => slakt.filter(s => s[1] === k).map(([f], i) => [i ? ', ' : '', ordet(f), ` (${SPRAK[f.lang].namn})`]);
+  const samma = lista('samma'), lan = lista('lan');
+  const hor = g.former.filter(f => !UTAN_LJUD.includes(f.lang));
+  $('#las').replaceChildren(h('h2', {}, ordet(valt), omskrift(valt)), h('p', { class: 'meta' }, `${SPRAK[l].namn}, ”${ord.betydelse}”`),
+    h('h3', {}, samma.length ? ['Samma ursprung som ', samma] : KIND[g.kind]),
+    lan.length ? h('p', {}, 'Släkt genom lån med ', lan, '.') : '',
+    h('p', {}, g.forklaring), kallrad(g),
+    h('div', { class: 'b1-gor' }, ljudknapp(valt, { text: 'Hör ordet' }),
+      hor.length > 1 && ljudknapp(null, { rad: hor, text: 'Hör släktorden i rad' }),
+      h('button', { type: 'button', class: 'b1-lank', onclick: () => tillTrad(l) }, `Se ${SPRAK[l].namn} i språkträdet`)),
+    h('p', { class: 'skissnot' }, 'Skiss: inget ljud ännu.'));
+}
+
+$('#trad').append(...TRAD.map(t => h('li', {}, h('span', { class: 'b1-nod b1-familj' }, t.familj), h('ul', {}, t.grenar.map(g => h('li', {}, h('span', { class: 'b1-nod' }, g.gren),
+  h('ul', {}, g.sprak.map(l => h('li', {}, h('button', { type: 'button', class: 'b1-sprak', 'data-l': l, onclick: () => { visaSprak(l); sagSprak(l); } }, SPRAK[l].namn))))))))));
+$('#trad').closest('.b1-trad').append(tradfot());
+
+function visaSprak(l) {
+  sprak = l;
+  document.querySelectorAll('.b1-sprak').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  const s = SPRAK[l], nara = syskon(l), har = ORD.filter(o => formI(o, l));
+  $('#blad').replaceChildren(h('h3', { tabindex: '-1' }, stor(s.namn)),
+    h('p', {}, `${har.length} av ${ORD.length} ord finns här. `, nara.length ? `Närmast i trädet: ${uppräkna(nara.map(k => SPRAK[k].namn))}.` : `Inget annat språk från grenen ${s.gren} finns i labbet.`),
+    h('table', {}, h('thead', {}, h('tr', {}, ['Betydelse', 'Ord', 'Släktingar i labbet'].map(x => h('th', { scope: 'col' }, x)))), h('tbody', {}, ORD.map(o => {
+      const f = formI(o, l);
+      if (!f) return h('tr', {}, h('th', { scope: 'row' }, o.betydelse), h('td', { colspan: 2, style: 'font:inherit;font-size:14px' }, 'inget ord här ännu'));
+      const andra = o.former.filter(x => x !== f);
+      const rad = (k, t) => { const a = andra.filter(x => relation(o, f, x) === k && (k !== 'annat' || nara.includes(x.lang))); return a.length && h('p', {}, `${t} `, a.map((x, i) => [i ? ', ' : '', ordet(x)])); };
+      const rader = [rad('samma', 'Samma ursprung:'), rad('lan', 'Genom lån:'), rad('annat', 'Annat ursprung än')].filter(Boolean);
+      return h('tr', {}, h('th', { scope: 'row' }, h('button', { type: 'button', class: 'b1-lank', style: 'min-width:44px;margin-top:-10px', 'aria-label': `${o.betydelse}: visa stjärnbilden`, onclick: () => { visaOrd(o.id, l); framme($('#val')); $(`#karta input[value=${l}]`).focus({ preventScroll: true }); } }, o.betydelse)),
+        h('td', {}, ordet(f), omskrift(f)), h('td', {}, rader.length ? rader : 'Annat ursprung än de andra fyra'));
+    }))));
+}
+function tillTrad(l) { $('#tradruta').open = true; visaSprak(l); framme($('#tradruta')); $('#blad h3').focus({ preventScroll: true }); }
+
+visaOrd('hund'); visaSprak('sv');
+window.LAGEN = {
+  ord: async () => { $('#tradruta').open = false; visaOrd('hund', 'fr'); scrollTo(0, 0); },
+  trad: async () => { visaOrd('hund', 'en'); $('#tradruta').open = true; visaSprak('en'); },
+  ljud: async () => { $('#tradruta').open = false; visaOrd('hund', 'fr'); const b = document.querySelectorAll('#las .ljud')[1]; spela(b, gruppAv(ord, valt).former, true); },
+  tyst: async () => { visaOrd('hund', 'es'); },
+};
+</script>
+</body>
+</html>

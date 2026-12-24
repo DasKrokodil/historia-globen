@@ -33,7 +33,7 @@ function fakeCtx() {
   return {
     rects, fills: 0, globalAlpha: 1, fillStyle: '',
     save() {}, restore() {}, beginPath() {},
-    rect(x, y, w, h) { rects.push([x + w / 2, y + h / 2]); },
+    moveTo() {}, arc(x, y) { rects.push([x, y]); },
     fill() { this.fills++; },
   };
 }
@@ -177,7 +177,7 @@ test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med käll
   l.flowOn = true;
   l.update({ year: 1725 });
   assert.equal(l.flowCount(), 99, 'år 1725: spannets lägsta värde 99 000 delat med 1 000');
-  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false, sources: ['manning-liu-2020-jwsr', 'manning-liu-slavvag-dataverse'] } });
   l.update({ year: 1600 });
   assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
 });

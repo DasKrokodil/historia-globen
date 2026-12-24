@@ -14,6 +14,7 @@
         "required": ["id", "name", "kind", "launch", "sources", "review"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "event": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Valfritt: id för händelsen om uppsändningen (data/events.json). Öppnas från objektets skylt i provläget Rymden (js/rymden.js)." },
           "name": { "$ref": "#/$defs/text" },
           "kind": { "enum": ["earth-orbit", "card-only"], "description": "earth-orbit ritas som markspår; card-only (till exempel JWST, som kretsar kring solen vid L2) får bara ett märkt kort i faktarutan och aldrig en kurva." },
           "launch": { "$ref": "#/$defs/date" },

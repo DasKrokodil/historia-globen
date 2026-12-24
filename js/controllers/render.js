@@ -240,7 +240,8 @@ export function createRender(app) {
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
     // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader
-    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '', sources: [],
+    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '',
+      sources: (legend.flow.sources ?? []).map(id => data.srcById[id]).filter(Boolean).map(s => ({ title: s.title, url: s.url })),
       keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
     const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.orbits ?? []), ...(legend.images ?? []), ...flowNotes];

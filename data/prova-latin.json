@@ -1,0 +1,48 @@
+{
+  "_om": "Skojspråk (#1166), bara provläget ?prova=latin på dev. Några få gränssnittsord på latin, var och ett kontrollerat mot en öppnad ordbokssida (url), 2026-12-23. Inte granskat av någon som kan latin. Inga händelser eller fakta berörs.",
+  "ord": [
+    {
+      "text": "Simul",
+      "url": "https://en.wiktionary.org/wiki/simul#Latin",
+      "keys": [
+        "top.panel"
+      ]
+    },
+    {
+      "text": "Eventus",
+      "url": "https://en.wiktionary.org/wiki/eventus#Latin",
+      "keys": [
+        "top.events",
+        "top.eventsShort"
+      ]
+    },
+    {
+      "text": "Itinera",
+      "url": "https://en.wiktionary.org/wiki/itinera#Latin",
+      "keys": [
+        "top.tours"
+      ]
+    },
+    {
+      "text": "Index",
+      "url": "https://en.wiktionary.org/wiki/index#Latin",
+      "keys": [
+        "top.menu"
+      ]
+    },
+    {
+      "text": "Fontes",
+      "url": "https://en.wiktionary.org/wiki/fontes#Latin",
+      "keys": [
+        "top.sources"
+      ]
+    },
+    {
+      "text": "Globus",
+      "url": "https://en.wiktionary.org/wiki/globus#Latin",
+      "keys": [
+        "top.globe"
+      ]
+    }
+  ]
+}

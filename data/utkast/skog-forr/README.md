@@ -1,6 +1,8 @@
-# Skog förr: pollenbaserad landtäcke för Europa (#3667)
+# Skog förr: pollenbaserad landtäcke för Europa och Nordamerika (#3667, #3799)
 
-Hämtade 2026-12-15 från PANGAEA (doi:10.1594/PANGAEA.937075) med `tools/hamta_lokalt.py --naturdata` (gren `inkommande/naturdata-1`), kontrollerade mot `naturdata.json` 2026-12-17. `landclim2-twNN-andel.csv` är andelen per ruta och `-medelfel.csv` medelfelet för tidsfönster NN (01 = nyast, 25 = äldst, 11 700 år före 1950); `landclim2-kvalitet.xlsx` är rutornas kvalitet per tidsfönster. Licens CC BY 4.0. Nordamerika (Dryad, doi:10.5061/dryad.c2fqz61m5) kom inte med: hämtningen gav HTTP 401, och Dryad-sidan anger ingen licens, så den väntar (#3799).
+Hämtade 2026-12-15 från PANGAEA (doi:10.1594/PANGAEA.937075) med `tools/hamta_lokalt.py --naturdata` (gren `inkommande/naturdata-1`), kontrollerade mot `naturdata.json` 2026-12-17. `landclim2-twNN-andel.csv` är andelen per ruta och `-medelfel.csv` medelfelet för tidsfönster NN (01 = nyast, 25 = äldst, 11 700 år före 1950); `landclim2-kvalitet.xlsx` är rutornas kvalitet per tidsfönster. Licens CC BY 4.0. 
+
+Nordamerika (`legacyvegetation-nordamerika.csv`, 2026-12-23) är ett sammandrag av LegacyVegetation (PANGAEA, doi:10.1594/PANGAEA.963612, CC BY 4.0; originalet på 182 MB ligger inte i repot). Gör om det så här: ladda ner https://doi.pangaea.de/10.1594/PANGAEA.963612?format=textfile och kör `python3 tools/skog_forr.py --na-ur <filen>`. Den tidigare tänkta källan (Dryad, doi:10.5061/dryad.c2fqz61m5) går inte att hämta och används inte.
 
 Läses inte av appen (data/utkast/ följer inte med i bygget). Underlag för pull requests som bygger lagret; källposterna finns i `data/sources.json`.
 
@@ -56,4 +58,5 @@ Läses inte av appen (data/utkast/ följer inte med i bygget). Underlag för pul
 | landclim2-tw24-medelfel.csv | 18645 | `39b492a4ecc26aae96db8aa7f221f23a8e9f9f7ba710313103142aa7bc5bd82b` |
 | landclim2-tw25-andel.csv | 17764 | `599127d1842fda040211515fa42066c3a7005b8d6fda7b91d14124e72453b94e` |
 | landclim2-tw25-medelfel.csv | 17819 | `2a5d4b7e1a6471dddd3d9537ae572d7d6fa65ce0af42be8f2500e02f69ccf798` |
+| legacyvegetation-nordamerika.csv | 297242 | `10dc9fb050568ba17e6335b6ad0b71e1b252f48645da6a6aa2e88380f63edeaf` |
 | landclim2-kvalitet.xlsx | 49189 | `6b805ee27f07d3d047bb785ae5315388b1d3a4b123d510a27f77a86915bc7488` |

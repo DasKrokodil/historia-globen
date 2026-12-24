@@ -35,6 +35,7 @@ const TAB_KEY = { Alla: 'all', [EVENTS]: 'events', [LINES]: 'lines', Krig: 'wars
 export const tabName = id => (TAB_KEY[id] ? ui(`focus.tab.${TAB_KEY[id]}`) : id);
 const SORTS = ['relevans', 'kronologiskt', 'alfabetiskt'];
 const LOW_MENU = 280; // px under knapparna: mindre än så räcker inte till huvudet och tre rader, och menyn läggs över knapparna (#1951)
+const SHORT_TOUCH = '(max-height: 480px) and (max-width: 1100px) and (orientation: landscape) and (pointer: coarse)'; // samma som i css (#1951)
 const sortName = id => ui(`focus.sort.${id}`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byName = (a, b) => a.label.localeCompare(b.label, 'sv');
@@ -322,8 +323,10 @@ export class FocusMenu {
     const introLine = !q && relevance && tm && groups.some(g => !g.all && !g.tree) ? ui('focus.nearFirst', { window: tm.label }) : '';
     const ownTab = this.tab !== 'Alla' && !q;
     const moreTexts = [introLine ? ui('focus.nearMore') : '', ...(ownTab ? groups.filter(g => g.note).map(g => g.note) : [])].filter(Boolean);
-    const intro = (introLine ? `<div class="layer-note pad">${esc(introLine)}</div>` : '')
-      + (moreTexts.length ? explainHtml('focus-explain', moreTexts.map(text => `<p class="layer-note focus-note">${esc(text)}</p>`).join('')) : '');
+    const explain = moreTexts.length ? explainHtml('focus-explain', moreTexts.map(text => `<p class="layer-note focus-note">${esc(text)}</p>`).join('')) : '';
+    // Liggande telefon (#1947): förklaringen av Länder och landskap ligger under listan, där den låg före #4360, så att första landet syns utan att rulla
+    const below = this.menu.classList.contains('focus-menu-low') && ownTab && groups.some(g => g.tree) ? explain : '';
+    const intro = (introLine ? `<div class="layer-note pad">${esc(introLine)}</div>` : '') + (below ? '' : explain);
     // Meningen om att Teman finns under en egen knapp är borta (#4261, L-03): Teman är en egen knapp i Meny.
     // Länder och landskap (#1261): urvalsraden står överst (inte sist bakom rullningen). N är länderna på nivån land i trädet, räknade ur de
     // laddade platserna, inte träffarna; ett landskap vars land saknas räknas som eget land, som i treeHtml. Ingen siffra för alla länder (saknar källa).
@@ -374,7 +377,7 @@ export class FocusMenu {
       ${groupItems(g, expanded)}</section>`;
     }).join('')
       || (missing ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(missing)}</p><button type="button" class="focus-clear focus-missing-link" data-to-near>${esc(ui('focus.places.toNear'))}</button></div>`
-        : `<div class="layer-note pad">${empty}</div>`));
+        : `<div class="layer-note pad">${empty}</div>`)) + below;
     this.body.classList.toggle('focus-own-tab', this.tab !== 'Alla'); // gruppens rubrik döljs på sin egen flik i låg skärm (css, #1951)
     this.live.textContent = placeError || (placeLoading ? ui('focus.loading') : '') || missing || (activeText.length ? `${ui('focus.results', { count: found })}. ${activeText.join('. ')}` : '');
     this.body.querySelector('[data-clear]')?.addEventListener('click', () => this.clearFilters());
@@ -487,7 +490,8 @@ export class FocusMenu {
     const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
     // Låg skärm (liggande telefon, 800 × 360, #1947, #1951): under knapparna rymdes bara huvudet, och ingen rad syntes. Där läggs menyn
     // över knapparna i stället; den stängs med ×, Escape eller ett tryck utanför som förut.
-    const low = innerHeight - r.bottom < LOW_MENU, top = low ? 8 : r.bottom + 8;
+    // I liggande pekskärm lägger css menyn över knapparna oavsett hur höga de är (sedan #4261 en rad), så då gäller låg meny också
+    const low = innerHeight - r.bottom < LOW_MENU || matchMedia(SHORT_TOUCH).matches, top = low ? 8 : r.bottom + 8;
     this.menu.classList.toggle('focus-menu-low', low);
     this.menu.style.top = `${top}px`;
     this.menu.style.maxHeight = `calc(100dvh - ${top + 16}px)`;

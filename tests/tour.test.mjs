@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { tourProblems, TOUR_VERSION } from '../js/tour-format.js';
+import { tourProblems, playedTour, TOUR_VERSION } from '../js/tour-format.js';
 import { isVisibleReview } from '../js/model.js';
 import { eventRegion } from '../js/uppdrag-rules.js';
 import { imageRows } from '../js/layers/images.js';
@@ -514,8 +514,19 @@ test('turregistret bär en post per tur och stämmer med turfilerna (#4247)', as
   for (const id of index.tours) {
     const m = index.meta[id], t = read(`data/turer/${id}.json`);
     assert.deepEqual(m.title, t.title, `${id}: rubriken`);
-    assert.equal(m.stepCount, t.steps.length, `${id}: antal steg`);
+    assert.equal(m.stepCount, t.steps.filter(s => !s.prova).length, `${id}: antal steg`);
     for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(m.title[lang], `${id}: rubriken saknar ${lang}`);
   }
   assert.equal(readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8'), format(buildIndex(index)), 'kör node tools/tur_index.mjs och checka in data/turer/index.json');
+});
+
+test('Människans vandring som berättelse finns bara med ?prova=berattelse (#4135)', () => {
+  const tour = read('data/turer/manniskans-vandring.json');
+  const off = playedTour(tour, () => false);
+  assert.equal(off.steps.length, 8);
+  assert.ok(off.steps.every(s => s.status === undefined && s.layers.join() === 'events'));
+  const on = playedTour(tour, n => n === 'berattelse');
+  assert.equal(on.steps.length, 13);
+  assert.ok(on.steps.every(s => s.layers.join() === 'events,spread' && ['belagt', 'omtvistat'].includes(s.status)));
+  assert.deepEqual(on.steps.map(s => s.at), on.steps.map(s => s.at).toSorted((a, b) => a - b));
 });

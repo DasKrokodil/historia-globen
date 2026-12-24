@@ -11,6 +11,7 @@
 #   img/                  sidans ikoner, delningsbilden (img/delningsbild.png, #4358), markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
+#   data/forntida-kust/   kustskivorna för raden forntida-kust i data/bildlager.json (#51), osynliga tills jordens läge byggs
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
 #   data/platser/gransen/ platsernas gränser, en fil per plats (#4255), som tools/dela_platser.py skriver ur data/platser.json
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
@@ -18,6 +19,7 @@
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
 #   data/routes/          index.json och filerna med vägar och resor som index.json listar (fältet files, #38)
 #   data/turer/           index.json och en fil per guidad tur som index.json listar (#47)
+#   data/turer/jordens/   turerna i jordens läge (#1520), bara i provläget ?prova=jorden
 #   images/turer/, data/turer/linjer/  bilderna och linjerna som turernas steg pekar på (image.file, line.file, #1794, #1785)
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
@@ -115,17 +117,31 @@ copy data/watch-kanaler.json
 copy data/overraska.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
+# Språklabbet (#4200): orden och deras uttal; läses bara med ?prova=sprakbord
+copy data/ord.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for word in json.load(open('data/ord.json'))['words']:
+    for form in word['forms']:
+        if form.get('audio'):
+            print(form['audio']['file'])
+PY
+)
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
 copy data/humor/humor.json
 copy data/licenses.json
 # Jordens läge (#3778): skalan och kartstegen som den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js) hämtar. De saknades
 # i dist/ och gav 404 i CI (webbläsartestet serverar dist/, #4100); utan flaggan hämtas de aldrig.
 copy data/geologi.json
+copy data/geologi-forklaringar.json
 copy data/forntida-kartsteg.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
 for f in data/ortnamn/*.json; do [ -f "$f" ] && copy "$f"; done
 copy images/licenses.json
+
+# Forntida kustlinjer (#51): skivorna som raden forntida-kust i data/bildlager.json pekar på (osynliga tills jordens läge byggs), skrivna av tools/forntida_kust_in.py
+for f in data/forntida-kust/*.json; do [ -f "$f" ] && copy "$f"; done
 
 # Gränssnittets språk (#63): sprak.json och en fil per språk som js/i18n.js laddar
 copy data/ui/sprak.json
@@ -165,6 +181,17 @@ PY
 
 # Guidade turer (#47): index.json och en fil per tur som index.json listar
 copy data/turer/index.json
+copy data/turer/jordens/pangea.json
+copy data/turer/jordens/dinosaurernas-tid.json
+copy data/turer/jordens/bergskedjorna.json
+# Bergskedjornas läge per kartsteg (#4720)
+copy data/jordens-bergskedjor.json
+# Bilderna i jordens turer (#4709): steps[].images[].file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import glob, json
+print('\n'.join(sorted({i['file'] for p in glob.glob('data/turer/jordens/*.json') for s in json.load(open(p))['steps'] for i in s.get('images', [])})))
+PY
+)
 while IFS= read -r f; do copy "data/turer/$f.json"; done < <(python3 -I - <<'PY'
 import json
 for t in json.load(open('data/turer/index.json')).get('tours', []):
