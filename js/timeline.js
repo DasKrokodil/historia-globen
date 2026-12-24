@@ -852,7 +852,7 @@ export class Timeline extends EventTarget {
       const gap = nearestGaps(mine.map(z => z.at));
       for (const z of mine) {
         const el = document.createElement('span');
-        el.className = `tz tz-${kind}`;
+        el.className = `tz tz-${kind}${z.mark.cluster ? ' tz-cluster' : ''}`;
         el.style.left = `${z.at * 100}%`;
         const g = gap.get(z.at);
         if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
