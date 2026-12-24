@@ -2335,5 +2335,13 @@
   "klot.canvasMars": "Mars en globe avec les sites d’atterrissage. Faites glisser ou utilisez les touches fléchées pour la tourner, plus et moins pour zoomer. Les sites figurent aussi dans la liste.",
   "klot.captionMars": "Colorisée par la NASA Ames, pas en couleurs réelles, traitée. La tache blanche près du bassin d’Hellas est de la météo ou du givre sur les images Viking, pas un relief. Mars et la Terre ne sont pas à la même échelle. Faites glisser pour tourner et touchez un site pour lire l’histoire de l’atterrissage.",
   "klot.placesMars": "Atterrissages sur Mars dans nos données",
-  "theme.start.more": "En savoir plus sur le thème"
+  "theme.start.more": "En savoir plus sur le thème",
+  "animation.stop": "Arrêter l’instant",
+  "animation.close": "Fermer",
+  "animation.label": "L’instant sur le globe : {title}",
+  "animation.illustration": "Illustration, pas à l’échelle.",
+  "animation.clock": "{time} temps universel",
+  "animation.about": "vers {time}",
+  "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
+  "animation.sayDone": "L’instant est terminé. {text}"
 }

@@ -1,0 +1,217 @@
+// Animationerna på globen (#4739, bara ?prova=animationer): spelaren för ögonblick med typen animation i data/moments.json. Hur man bygger en ny
+// står i docs/animationer.md. Rörelsen, texterna och källorna står i datan; scenen i js/animationer/ ritar 3D-objekt ovanpå klotet
+// (arkitekturbeslut 4), och lagerbilden ritas inte om medan den spelas.
+// Inget startar av sig självt. Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
+// visar slutbilden. Lugn rörelse, prefers-reduced-motion och Platt karta: slutbilden direkt. Byter man år, händelse eller läge stängs animationen.
+import { THREE, R, latLonToVec3 } from './globe.js';
+import { loadMoments, loadSources, isVisibleReview, t } from './model.js';
+import { ui } from './i18n.js';
+import { say } from './ui/status.js';
+import { kl, mjuk, stegVid } from './animationer/bana.js';
+
+/** Scenerna, efter fältet scene i data/moments.json. */
+const SCENER = {
+  manskugga: () => import('./animationer/manskugga.js'),
+};
+const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
+const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
+const smalt = matchMedia('(max-width: 760px)');
+
+const provyta = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+/** En CSS-variabel ur css/style.css som färg i three.js (webbläsaren räknar ut color-mix). */
+function farg(namn) {
+  const el = document.createElement('i');
+  el.style.color = `var(${namn})`;
+  document.body.append(el);
+  provyta.fillStyle = getComputedStyle(el).color;
+  provyta.fillRect(0, 0, 1, 1);
+  el.remove();
+  const [r, g, b] = provyta.getImageData(0, 0, 1, 1).data;
+  return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+}
+
+export async function createAnimationer(app) {
+  const { $, data, globe, panel, registry, state, store, timeline, surfaces } = app;
+  const ogonblick = registry.get('moments');
+  const doc = await loadMoments();
+  const poster = doc.moments.filter(m => m.type === 'animation' && SCENER[m.scene] && isVisibleReview(m.review));
+  if (!poster.length) return;
+  const lugn = () => state.calm || reducerad.matches || !$('flat-view').hidden;
+  const kortknapp = () => $('detail').querySelector('[data-moment]');
+
+  // ---------- Rutan med klockan, texten och knapparna ----------
+  const ruta = document.createElement('section');
+  ruta.id = 'animation'; ruta.className = 'animation-ruta'; ruta.hidden = true;
+  const rad = (typ, klass) => { const el = document.createElement(typ); el.className = klass; return el; };
+  const klocka = rad('p', 'animation-klocka'), rubrik = rad('p', 'animation-text'), om = rad('p', 'animation-om'), knappar = rad('div', 'animation-knappar');
+  const spela = rad('button', 'chip-btn animation-spela'), stang = rad('button', 'chip-btn');
+  spela.type = stang.type = 'button'; spela.id = 'animation-spela'; stang.id = 'animation-stang';
+  stang.textContent = ui('animation.close');
+  knappar.append(spela, stang);
+  ruta.append(klocka, rubrik, om, knappar);
+  $('detail').before(ruta);
+  const etiketter = document.createElement('div');
+  etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
+  $('labels').after(etiketter);
+
+  let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
+
+  /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag; tand(true) när animationen har nått dit. */
+  function etikett(at, namn, tid, { dx = 12, dy = -14 } = {}) {
+    const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
+    b.textContent = namn; span.textContent = ui('animation.about', { time: tid }); span.hidden = true;
+    el.append(b, span); etiketter.append(el);
+    const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side }));
+    const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
+    prick.renderOrder = kant.renderOrder = 5;
+    for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
+    const lapp = { el, prick, kant, dx, dy, tand: false };
+    nu.lappar.push(lapp);
+    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+  }
+  function placeraLappar() {
+    const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
+    for (const l of nu.lappar) {
+      const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
+      l.el.style.visibility = fram ? '' : 'hidden';
+      if (!fram) continue;
+      const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
+      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(p.y + l.dy - 14)}px)`;
+    }
+  }
+
+  // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
+  function rita(ms) {
+    const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = ui('animation.clock', { time: tid }); }
+    if (rubrik.textContent !== text) rubrik.textContent = text;
+    // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
+    if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
+    const k = nu.scen.kamera(ms), del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
+    globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
+    const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
+    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom);
+  }
+  function synkaKnappar() {
+    const spelar = ogonblick.state === 'playing';
+    spela.textContent = ui(spelar ? 'animation.stop' : 'moment.replay');
+    spela.dataset.state = ogonblick.state;
+    spela.hidden = !spelar && lugn();
+  }
+  /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
+  function lyft() {
+    if (!nu || !smalt.matches) return;
+    const topp = document.querySelector('.top-actions').getBoundingClientRect().bottom;
+    globe.setViewLift(Math.max(0, globe.centerY() - (topp + ruta.getBoundingClientRect().top) / 2));
+  }
+  function stada() {
+    if (!nu) return;
+    nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+    nu.grupp.removeFromParent();
+    etiketter.replaceChildren();
+    nu = null;
+  }
+  function visaOm(post) {
+    const mark = document.createElement('strong');
+    mark.textContent = ui('animation.illustration');
+    om.replaceChildren(mark, ` ${t(post.caption)} `);
+    if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
+    for (const k of post.sources.map(id => data.srcById?.[id]).filter(Boolean)) {
+      const a = document.createElement('a');
+      a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
+      om.append(`${ui('detail.source')} `, a);
+    }
+  }
+
+  let hamtar = false;
+  async function starta(e) {
+    const post = ogonblick.momentFor(e.id);
+    if (hamtar || post?.type !== 'animation') return;
+    hamtar = true;
+    const [modul] = await Promise.all([SCENER[post.scene](), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
+    hamtar = false;
+    if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
+    if (timeline.playing) timeline.pause();
+    const forraZoom = nu?.forraZoom ?? globe.zoom, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
+    stada();
+    nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
+    globe.group.add(nu.grupp);
+    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches });
+    ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
+    visaOm(post);
+    ruta.hidden = false;
+    $('app').classList.add('animerar');
+    ogonblick.play(e.id, { calm: lugn() });
+    lyft();
+    if (forstaGang && fokusIKort && smalt.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+  }
+  /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
+  const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
+  /** Tar bort allt: globen, zoomen och faktarutan blir som före animationen. */
+  function stangAllt() {
+    const fokus = ruta.contains(document.activeElement);
+    ogonblick.reset();
+    if (fokus) kortknapp()?.focus({ preventScroll: true });
+  }
+
+  // ---------- Kopplingen till ögonblicken: knappen i faktarutan, läget och Platt karta ----------
+  const forutMoment = panel.momentFor, forutTryck = panel.onMoment, forutLage = ogonblick.onChange;
+  const arAnimation = id => ogonblick.items.get(id)?.type === 'animation';
+  panel.momentFor = e => {
+    if (!arAnimation(e.id)) return forutMoment(e);
+    const m = $('app').matches(LAGEN) ? null : ogonblick.momentFor(e.id);
+    return m && { state: ogonblick.eventId === e.id ? ogonblick.state : 'idle', replay: !lugn(), animation: true };
+  };
+  panel.onMoment = e => {
+    if (!arAnimation(e.id)) return forutTryck(e);
+    if (ogonblick.state === 'playing') stoppa(); else starta(e);
+  };
+  ogonblick.onChange = lage => {
+    const id = ogonblick.eventId;
+    if (!nu && !arAnimation(id)) return forutLage(lage);
+    const e = data.byId[$('detail').dataset.eventId];
+    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true });
+    globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
+    synkaKnappar();
+    if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
+    if (lage === 'still') {
+      rita(nu.post.duration);
+      say(ui('animation.sayDone', { text: rubrik.textContent }), 'ogonblick', { priority: 1, immediate: true });
+    }
+    if (lage === 'idle') {
+      if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
+      stada();
+      ruta.hidden = true;
+      $('app').classList.remove('animerar');
+      app.relift?.();
+    }
+    globe.invalidate();
+  };
+  ogonblick.drawAnimation = (ctx, W, H, u) => { if (nu && !$('flat-view').hidden) nu.scen.platt?.(ctx, W, H, u); };
+  globe.onFrame(() => {
+    if (!nu) return;
+    if (ogonblick.state === 'playing') {
+      const p = ogonblick.progress();
+      if (p >= 1) stoppa(); else rita(p * nu.post.duration);
+      globe.group.updateMatrixWorld();
+    }
+    if (nu) placeraLappar();
+  }, () => ogonblick.state === 'playing' && !!nu);
+
+  spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[nu.post.event]); });
+  stang.addEventListener('click', stangAllt);
+  // Escape stoppar först och stänger sedan; en öppnad dialog eller ett annat läge stoppar också
+  surfaces.register('animation', 'uppdrag', () => { if (ogonblick.state === 'playing') stoppa(); else stangAllt(); }, { isOpen: () => !ruta.hidden });
+  timeline.addEventListener('change', () => { if (nu && timeline.year !== nu.ar) stangAllt(); });
+  store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
+  new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
+  // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
+  new MutationObserver(() => { if (!nu) return; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (nu && lugn()) stoppa(); if (nu) synkaKnappar(); });
+  window.addEventListener('resize', lyft);
+
+  ogonblick.animationer = true;
+  ogonblick.load(doc);
+  ogonblick.onToggle(); // en faktaruta som redan är öppen får knappen
+}
