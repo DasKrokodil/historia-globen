@@ -10277,13 +10277,24 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Vilket land som saknar händelser ändras
-  // när datan växer (Bhutan fick sin första 2026-12-23), så landet väljs ur menyns egna rader ("inga händelser än"). Kortet ska visa flaggan,
-  // huvudstaden och historien, säga att händelser saknas, och inget fel får uppstå.
+  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Alla länder har numera händelser (#4712),
+  // så provet skapar läget själv: platslistan som sidan laddar (#4255) får en tom händelselista för ett land; ingenting i data/ rörs.
+  // Kortet ska visa flaggan, huvudstaden och historien, säga att händelser saknas, och inget fel får uppstå.
   await check('ett land utan händelser har kort med flagga och historia (alla länder får kort)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
+      const place = doc.places.find(p => p.type === 'country' && p.review !== 'draft'
+        && p.history && p.capitals?.length && p.emblems?.some(e => e.kind === 'flag'));
+      if (!place) throw new Error('inget land med flagga, huvudstad och historia i data/platser.json');
+      let tomd = false;
+      await tp.route(PLATSLISTA, async route => {
+        const res = await route.fetch();
+        const list = await res.json();
+        const plats = list.places.find(p => p.id === place.id);
+        if (plats) { plats.eventIds = []; tomd = true; }
+        await route.fulfill({ response: res, json: list });
+      });
       await tp.goto(`${BASE}?ny=utan-handelser#y=1000`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await oppnaMenyval(tp, '#btn-focus');
@@ -10291,11 +10302,10 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-menu [data-tab="Platser"]', { state: 'visible', timeout: T.step });
       await tp.click('#focus-menu [data-tab="Platser"]');
       await tp.waitForFunction(() => document.querySelector('#focus-menu [data-key^="place:"]'), null, { timeout: T.step });
+      if (!tomd) throw new Error(`platsen ${place.id} fanns inte i platslistan som sidan laddar`);
       const bare = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="place:"]')]
         .filter(r => /inga händelser än/.test(r.textContent)).map(r => r.dataset.key.slice('place:'.length)));
-      const place = doc.places.find(p => bare.includes(p.id) && p.type === 'country' && p.review !== 'draft'
-        && p.history && p.capitals?.length && p.emblems?.some(e => e.kind === 'flag'));
-      if (!place) throw new Error(`inget land utan händelser med flagga, huvudstad och historia bland ${bare.length} rader`);
+      if (!bare.includes(place.id)) throw new Error(`menyn säger inte "inga händelser än" om ${place.id}`);
       const flagFile = place.emblems.find(e => e.kind === 'flag').file;
       const row = tp.locator(`#focus-menu [data-key="place:${place.id}"]`);
       await row.scrollIntoViewIfNeeded();
@@ -21143,7 +21153,7 @@ async function run(browser, vp) {
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
-      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv })));
+      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv, figures: (s.figures ?? []).map(f => f.form).join(' '), images: s.images?.length ?? 0, fact: !!s.fact })));
       const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
       const mer = cp.locator('.geo-more-btn');
       if (await mer.isVisible()) await mer.click();
@@ -21153,6 +21163,17 @@ async function run(browser, vp) {
           && new RegExp(`(^|\\D)${ma} miljoner`).test(document.querySelector('.geo-readout')?.textContent ?? ''), [s.title, s.ma], { timeout: T.step });
         const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-nav').getBoundingClientRect(); return { text: document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-text').textContent, fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, kort: [...document.querySelectorAll('.geo-tour')].filter(k => !k.hidden).length }; });
         if (v.text !== s.text || v.fokus !== 'geo-tour-title' || !v.inom || v.over > 0 || v.kort !== 1) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        // Figurerna och bilderna (#4709): figuren syns på klotet och varje bild laddas
+        await cp.waitForFunction(f => (document.querySelector('canvas[data-dinosaurier]')?.dataset.dinosaurier ?? '') === f, s.figures, { timeout: T.step });
+        await cp.waitForFunction(n => { const b = [...document.querySelectorAll('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-pic img')]; return b.length === n && b.every(x => x.complete && x.naturalWidth > 0); }, s.images, { timeout: T.step });
+        if (await card.locator('.geo-tour-fact').count() !== (s.fact ? 1 : 0)) throw new Error(`steg ${i + 1}: Visste du?`);
+        if (i === 0) {
+          await card.locator('.geo-tour-pic').first().click({ timeout: T.step });
+          await cp.waitForSelector('.geo-tour-dialog[open] img', { timeout: T.step });
+          await cp.keyboard.press('Escape');
+          await cp.waitForSelector('.geo-tour-dialog', { state: 'detached', timeout: T.step });
+          if (!(await card.isVisible())) throw new Error('Escape i bildrutan stängde turen');
+        }
         if (i < steps.length - 1) await card.locator('.geo-play').click({ timeout: T.step });
       }
       await card.locator('.geo-play').click({ timeout: T.step }); // Klar

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { earthTourProblems, maBetween } from '../js/ui/jordens-tur.js';
+import { kedja, kropp, skulptera } from '../js/jordens-skulptur.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const src = json('data/sources.json');
@@ -46,6 +47,7 @@ test('Dinosaurernas tid (#4702): tiderna, spannen, källorna och kameran är dat
   const tour = json('data/turer/jordens/dinosaurernas-tid.json');
   const genera = json('data/jordens/slakten.json').items.filter(g => g.group === 'Dinosauria');
   const places = json('data/utkast/jordens-historia/forntida-plats.json').items;
+  const figurer = fs.readFileSync(new URL('../js/jordens-figurer.js', import.meta.url), 'utf8');
   const steps = tour.steps.slice(0, -1), used = [];
   assert.ok(tour.steps.every(s => s.ma % 5 === 0), 'reglaget avrundar till fem miljoner år här: tiden i filen ska vara den som visas');
   for (const s of steps) {
@@ -62,14 +64,54 @@ test('Dinosaurernas tid (#4702): tiderna, spannen, källorna och kameran är dat
       // Där PBDB och Wikidata skiljer sig (anmärkningen i slakten.json) står Wikidatas tid i texten
       if (/Wikidata/.test(g.note?.sv ?? '')) { assert.match(s.text.sv, /Wikidata/, g.id); assert.ok(s.sources.includes('wikidata'), g.id); }
     }
-    // Kameran: första fyndplatsen i den forntida platsen vid släktets närmaste kartsteg, avrundad till hel grad
-    const at = places[found[0].id].steg, ma = Object.keys(at).map(Number).sort((a, b) => Math.abs(a - s.ma) - Math.abs(b - s.ma))[0];
-    const [lon, lat] = at[ma][0];
-    assert.ok(Math.abs(s.camera.lat - lat) <= 1 && Math.abs(s.camera.lon - lon) <= 1, `${s.id}: kameran ${JSON.stringify(s.camera)}, platsen ${lat}, ${lon}`);
+    // Figurerna (#4709) står på en av fyndplatserna i den forntida platsen vid släktets närmaste kartsteg; kameran är mitt emellan dem
+    assert.deepEqual(s.figures.map(f => f.form), found.map(g => g.id));
+    for (const f of s.figures) {
+      const at = places[f.form].steg, ma = Object.keys(at).map(Number).sort((a, b) => Math.abs(a - s.ma) - Math.abs(b - s.ma))[0];
+      assert.ok(at[ma].some(([lon, lat]) => lon === f.lon && lat === f.lat), `${s.id}: figuren ${JSON.stringify(f)} står inte på en fyndplats`);
+      assert.ok(figurer.includes(`\n  ${f.form}: () =>`), `${f.form}: ingen form i js/jordens-figurer.js`);
+    }
+    for (const k of ['lat', 'lon']) {
+      const mitt = s.figures.reduce((n, f) => n + f[k], 0) / s.figures.length;
+      assert.ok(Math.abs(s.camera[k] - mitt) <= 1, `${s.id}: kameran ${JSON.stringify(s.camera)}, figurerna ${mitt}`);
+    }
+    // Bilderna (#4709): minst en per steg, filen finns, och en tolkning är märkt som rekonstruktion
+    assert.ok(s.images.length, s.id);
+    for (const m of s.images) {
+      assert.ok(fs.existsSync(new URL(`../${m.file}`, import.meta.url)), m.file);
+      if (m.kind === 'illustration') { assert.match(m.label.sv, /rekonstruktion/i); assert.match(m.caption.sv, /^Rekonstruktion/); }
+      assert.ok(m.caption.sv.includes(m.license), `${m.file}: licensen i bildtexten`);
+    }
   }
   assert.equal(new Set(used).size, 11);
   // Sista steget säger att inget av släktena når längre fram än krita–paleogen-gränsen
   const end = tour.steps.at(-1);
   assert.match(end.text.sv, new RegExp(`för ${genera.length} dinosaurieläkten`));
   assert.ok(genera.every(g => g.span.youngest >= 66));
+});
+
+test('Visste du? om Stegosaurus och Tyrannosaurus (#4709): siffrorna går att räkna fram ur spannen', () => {
+  const step = json('data/turer/jordens/dinosaurernas-tid.json').steps.find(s => s.fact);
+  assert.equal(step.id, 'tyrannosaurus-triceratops');
+  assert.deepEqual(step.fact.sources, ['usgs-dinosaurs-together', 'wikidata']);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(step.fact.text[l].match(/\d+/g), ['80', '66'], l);
+  // Wikidatas spann står i turens texter: Stegosaurus 155–150, Tyrannosaurus 68–66
+  const text = id => json('data/turer/jordens/dinosaurernas-tid.json').steps.find(s => s.id === id).text.sv;
+  assert.match(text('stegosaurus'), /Wikidata bara 155–150/);
+  assert.match(text('tyrannosaurus-triceratops'), /68–66 för Tyrannosaurus/);
+  assert.ok(Math.abs(150 - 68 - 80) <= 5 && 150 - 68 > 66);
+});
+
+test('skulpturen (#4709): en sluten yta med normaler utåt, färg per punkt och två kedjor som smält ihop', () => {
+  const f = kropp([kedja([[0, 0, -0.1, 0.05], [0, 0, 0.1, 0.05]]), kedja([[0, 0, 0, 0.03], [0, 0.12, 0, 0.03]], { del: 'arm' })]);
+  assert.ok(f(0, 0, 0) < 0 && f(0, 0.1, 0) < 0 && f(0, 0.2, 0) > 0);
+  assert.equal(f.del(0, 0.12, 0), 'arm');
+  const g = skulptera(f, () => [0.5, 0.5, 0.5], { steg: 0.012 });
+  let r; do r = g.next(); while (!r.done);
+  const { pos, norm, farg, index } = r.value;
+  assert.ok(pos.length > 300 && pos.length === norm.length && pos.length === farg.length);
+  const kanter = new Map();
+  for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3]; kanter.set(`${a},${b}`, (kanter.get(`${a},${b}`) ?? 0) + 1); }
+  for (const [k, n] of kanter) { const [a, b] = k.split(','); assert.equal(kanter.get(`${b},${a}`), n, 'ytan har ett hål'); }
+  for (let i = 0; i < pos.length; i += 3) assert.ok(f(pos[i] + norm[i] * 0.01, pos[i + 1] + norm[i + 1] * 0.01, pos[i + 2] + norm[i + 2] * 0.01) > 0, 'normalen pekar inåt');
 });
