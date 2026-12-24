@@ -68,6 +68,16 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, new THREE.TorusGeometry(0.17, 0.016, 5, 16, Math.PI), SVART, 0.3, 0.3, 0, false).rotation.z = -Math.PI / 2;
       ror(fig, [0.45, 0.18, 0], [0.45, 0.42, 0], 0.07, SVART, 0.045);
     },
+    // Glödlampa
+    'light-bulb'(fig) {
+      stenDel(fig, stolpe(0.13, 0.13, 0.22, 12), JARN, 0, 0.11, 0);
+      for (const y of [0.07, 0.13, 0.19]) stenDel(fig, new THREE.TorusGeometry(0.133, 0.015, 5, 18), 0x55524c, 0, y, 0, false).rotation.x = Math.PI / 2;
+      stenDel(fig, stolpe(0.2, 0.12, 0.2, 14), 0xffe9a6, 0, 0.32, 0, false);
+      const glas = stenDel(fig, new THREE.SphereGeometry(0.33, 18, 12), 0xffe48a, 0, 0.66, 0, false);
+      glas.material.transparent = true; glas.material.opacity = 0.72; glas.material.emissive.set(0x8a6a10); glas.material.depthWrite = false;
+      for (const x of [-0.08, 0.08]) ror(fig, [x * 0.5, 0.3, 0], [x, 0.68, 0], 0.008, MORKT);
+      ror(fig, [-0.08, 0.68, 0], [0.08, 0.68, 0], 0.016, ROTT);
+    },
     // Pappersark som hänger på tork
     'paper-sheets'(fig) {
       for (const x of [-0.55, 0.55]) stenDel(fig, stolpe(0.03, 0.03, 0.85, 8), TRA, x, 0.425, 0);

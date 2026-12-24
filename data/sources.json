@@ -11697,6 +11697,10 @@
     {"id": "wp-thomas-sankara", "title": "Thomas Sankara – Wikipedia", "url": "https://en.wikipedia.org/wiki/Thomas_Sankara", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "wp-cesaria-evora", "title": "Cesária Évora – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ces%C3%A1ria_%C3%89vora", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "wp-mindelo", "title": "Mindelo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mindelo", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
-    {"id": "wp-chongoni-rock-art-area", "title": "Chongoni Rock Art Area – Wikipedia", "url": "https://en.wikipedia.org/wiki/Chongoni_Rock_Art_Area", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
+    {"id": "wp-chongoni-rock-art-area", "title": "Chongoni Rock Art Area – Wikipedia", "url": "https://en.wikipedia.org/wiki/Chongoni_Rock_Art_Area", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-incandescent-light-bulb", "title": "Incandescent light bulb – Wikipedia", "url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "doe-history-light-bulb", "title": "The History of the Light Bulb – U.S. Department of Energy", "url": "https://www.energy.gov/articles/history-light-bulb", "license": "Ingen licens angiven på sidan; bara länkad för kontroll", "checked": "2026-12-24"},
+    {"id": "edison-papers-electric-lamp", "title": "Electric Lamp – Thomas A. Edison Papers, Rutgers", "url": "https://edison.rutgers.edu/life-of-edison/inventions?view=article&id=531:electric-lamp&catid=91:inventions", "license": "Alla rättigheter förbehållna (Rutgers); bara länkad för kontroll", "checked": "2026-12-24"},
+    {"id": "wp-menlo-park", "title": "Menlo Park, New Jersey – Wikipedia", "url": "https://en.wikipedia.org/wiki/Menlo_Park,_New_Jersey", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }
