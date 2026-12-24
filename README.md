@@ -85,6 +85,7 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
+js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år

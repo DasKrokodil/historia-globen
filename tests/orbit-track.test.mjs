@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { activeAt, coverageItems, groundTrack, isDrawable, labelPoint, maxLatitude, shiftFor, span, wrap, yearOf } from '../js/orbit-track.js';
+import { activeAt, coverageItems, groundTrack, orbitPoint, isDrawable, labelPoint, maxLatitude, shiftFor, span, wrap, yearOf } from '../js/orbit-track.js';
 import { spanOf } from '../js/layer-coverage.js';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -143,4 +143,16 @@ test('OrbitsLayer: objekten per år, teckenförklaringen och ritningen (Webb rit
   assert.ok(calls.stroke >= 4, `för få streck: ${calls.stroke}`);
   assert.equal(calls.text.length, 2);
   assert.ok(!calls.text.some(s => /Webb/.test(s)));
+});
+
+test('orbitPoint: samma kurva som groundTrack, med början på ekvatorn och nordligast efter ett kvarts varv', () => {
+  const p = orbitPoint(51.6, 20, 0), topp = orbitPoint(51.6, 20, Math.PI / 2);
+  assert.ok(Math.abs(p.lat) < 1e-9 && Math.abs(p.lon - 20) < 1e-9);
+  assert.ok(Math.abs(topp.lat - 51.6) < 1e-9 && Math.abs(topp.lon - 110) < 1e-9);
+  assert.deepEqual(groundTrack(51.6, 20)[0][0], { lon: p.lon, lat: p.lat });
+});
+
+test('event i rymd-banor.json: varje ritat objekt har en skylt som leder till en händelse som finns', () => {
+  const ids = new Set(read('data/events.json').events.map(e => e.id));
+  for (const o of read('data/rymd-banor.json').objects.filter(isDrawable)) assert.ok(ids.has(o.event), `${o.id}: ${o.event}`);
 });
