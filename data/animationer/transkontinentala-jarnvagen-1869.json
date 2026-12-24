@@ -1,0 +1,87 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Figur 0 är Central Pacific, figur 1 Union Pacific. Öppnat 2026-12-24. Central Pacific: spadtaget 8 januari 1863, första rälsen 26 oktober 1863, öppet till Newcastle 3 juni 1864, Colfax 1 september 1865 och bergspasset (Donner Pass) 1 december 1867 ur Wikipedias tidslinje i Central Pacific Railroad (källan anger själv att avsnittet behöver fler källhänvisningar); Reno 18 juni 1868 ur First transcontinental railroad; Winnemucca 16 september 1868 ur artikeln om staden. Union Pacific: byggstart juli 1865, Fremont december 1865, North Platte december 1866, Green River 1 oktober, Evanston 4 december 1868 och Ogden 8 mars 1869 ur First transcontinental railroad; Cheyenne 13 november 1867 och Laramie 4 maj 1868 ur artiklarna om städerna. Månader utan dag är satta till den 15. Källorna skiljer sig: Ogden 8 mars (First transcontinental railroad) eller 27 mars 1869 (History of the Union Pacific Railroad), och Cheyenne november eller december 1867. Lägena är orternas koordinater i Wikipedia (Sacramento: Wikidata). Mellan orterna ritas storcirkeln i jämn fart. Lönen: National Park Service anger i snitt 30 procent lägre för kineser; Central Pacific Railroad samma lön, 31 dollar, men fri kost och logi bara för vita; First transcontinental railroad 30 dollar plus kost och logi för vita och 31 för kineser. Irländare gjorde det mesta av Union Pacifics okvalificerade arbete enligt History of the Union Pacific Railroad. Arbetarna: strejken från 24 juni 1867 (cirka en vecka; Wikipedia anger 25 juni) och uppskattningen över tusen döda ur National Park Service, som skriver att det inte finns någon säker siffra. Restiden sex månader eller mer mot en vecka ur First transcontinental railroad.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "wp-first-transcontinental-railroad",
+  "start": "1863-01-08T20:00Z",
+  "figures": [
+    "train",
+    "train"
+  ],
+  "places": [
+    {
+      "row": 0,
+      "sideSmall": "west",
+      "dy": 32,
+      "name": {
+        "sv": "Sacramento",
+        "en": "Sacramento",
+        "de": "Sacramento",
+        "es": "Sacramento",
+        "fr": "Sacramento"
+      }
+    },
+    {
+      "row": 8,
+      "side": "west",
+      "dy": 46,
+      "name": {
+        "sv": "Omaha",
+        "en": "Omaha",
+        "de": "Omaha",
+        "es": "Omaha",
+        "fr": "Omaha"
+      }
+    },
+    {
+      "row": 4,
+      "dy": -52,
+      "side": "west",
+      "reveal": "reached",
+      "name": {
+        "sv": "Sierra Nevada",
+        "en": "Sierra Nevada",
+        "de": "Sierra Nevada",
+        "es": "Sierra Nevada",
+        "fr": "Sierra Nevada"
+      }
+    },
+    {
+      "row": 7,
+      "dy": -40,
+      "reveal": "reached",
+      "name": {
+        "sv": "Promontory",
+        "en": "Promontory",
+        "de": "Promontory",
+        "es": "Promontory",
+        "fr": "Promontory"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, 38.581, -121.494],
+    [0, 6984, 38.581, -121.494],
+    [0, 12288, 38.872, -121.131],
+    [0, 23208, 39.097, -120.954],
+    [0, 42912, 39.314, -120.327],
+    [0, 47712, 39.526, -119.813],
+    [0, 49872, 40.968, -117.727],
+    [0, 55536, 41.618, -112.552],
+    [1, 0, 41.259, -95.938],
+    [1, 22056, 41.259, -95.938],
+    [1, 25728, 41.439, -96.487],
+    [1, 34488, 41.136, -100.763],
+    [1, 42480, 41.121, -104.79],
+    [1, 46632, 41.311, -105.594],
+    [1, 50232, 41.506, -109.474],
+    [1, 51768, 41.251, -110.982],
+    [1, 54024, 41.228, -111.968],
+    [1, 55536, 41.618, -112.552]
+  ]
+}
