@@ -405,6 +405,317 @@
       ]
     },
     {
+      "event": "babyn-jar-1941",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-babyn-yar",
+        "wp-babi-yar"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. 33 771 är förövarnas egen siffra, i en rapport till Berlin. En sovjetisk utredning 1943 uppskattade att omkring 100 000 människor mördades där under hela ockupationen, judar och andra; antalet är osäkert. Monumentet från 1976 nämnde inte att många av de mördade var judar.",
+        "en": "The dot shows only time and place. 33,771 is the perpetrators’ own figure, in a report to Berlin. A Soviet investigation in 1943 estimated that about 100,000 people, Jews and others, were murdered there during the whole occupation; the number is uncertain. The monument from 1976 did not mention that many of the murdered were Jews.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. 33.771 ist die Zahl der Täter selbst, aus einer Meldung nach Berlin. Eine sowjetische Untersuchung schätzte 1943, dass dort während der ganzen Besatzung rund 100.000 Menschen, Juden und andere, ermordet wurden; die Zahl ist unsicher. Das Denkmal von 1976 erwähnte nicht, dass viele der Ermordeten Juden waren.",
+        "es": "El punto muestra solo la fecha y el lugar. 33 771 es la cifra de los propios perpetradores, en un informe a Berlín. Una investigación soviética de 1943 calculó que allí fueron asesinadas unas 100 000 personas, judíos y otros, durante toda la ocupación; la cifra es incierta. El monumento de 1976 no mencionaba que muchos de los asesinados eran judíos.",
+        "fr": "Le point montre seulement la date et le lieu. 33 771 est le chiffre des auteurs du massacre, dans un rapport envoyé à Berlin. Une enquête soviétique de 1943 a estimé qu’environ 100 000 personnes, juives et autres, y ont été assassinées pendant toute l’occupation ; le nombre est incertain. Le monument de 1976 ne mentionnait pas que beaucoup des personnes assassinées étaient juives."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 29–30 september 1941 mördar SS, tysk polis och deras medhjälpare 33 771 judar vid ravinen Babyn Jar utanför Kyiv, i det tyskockuperade Ukraina.",
+            "en": "On 29–30 September 1941 the SS, German police and their auxiliaries murder 33,771 Jews at the Babyn Yar ravine outside Kyiv, in German-occupied Ukraine.",
+            "de": "Am 29. und 30. September 1941 ermorden SS, deutsche Polizei und ihre Helfer 33.771 Juden an der Schlucht Babyn Jar bei Kiew, in der deutsch besetzten Ukraine.",
+            "es": "El 29 y 30 de septiembre de 1941 las SS, la policía alemana y sus auxiliares asesinan a 33 771 judíos en el barranco de Babyn Yar, a las afueras de Kiev, en la Ucrania ocupada por Alemania.",
+            "fr": "Les 29 et 30 septembre 1941, la SS, la police allemande et leurs auxiliaires assassinent 33 771 Juifs au ravin de Babyn Yar, près de Kyiv, dans l’Ukraine occupée par l’Allemagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "De flesta judar som var kvar i Kyiv var kvinnor, barn, äldre och sjuka. Fram till 1943 mördades där också romer, sovjetiska krigsfångar, andra civila och patienter från ett psykiatriskt sjukhus.",
+            "en": "Most of the Jews who remained in Kyiv were women, children, elderly or ill. Until 1943, Roma, Soviet prisoners of war, other civilians and patients from a psychiatric hospital were also murdered there.",
+            "de": "Die meisten in Kiew verbliebenen Juden waren Frauen, Kinder, Alte und Kranke. Bis 1943 wurden dort auch Roma, sowjetische Kriegsgefangene, andere Zivilisten und Patienten einer Psychiatrie ermordet.",
+            "es": "Los judíos que quedaban en Kiev eran sobre todo mujeres, niños, ancianos o enfermos. Hasta 1943 asesinaron allí también a romaníes, prisioneros de guerra soviéticos, otros civiles y pacientes psiquiátricos.",
+            "fr": "Les Juifs restés à Kyiv étaient surtout des femmes, enfants, personnes âgées et malades. Jusqu’en 1943, Roms, prisonniers de guerre soviétiques, autres civils et patients psychiatriques y ont été assassinés."
+          }
+        }
+      ],
+      "track": "data/animationer/babyn-jar-1941.json"
+    },
+    {
+      "event": "atlantiska-slavhandeln",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "slavevoyages-oversikt",
+        "wp-atlantic-slave-trade",
+        "wp-luanda",
+        "wp-ouidah",
+        "wp-bonny-nigeria"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tre av många hamnar. Ingen resa visas. Från de tre fördes omkring 2,2 miljoner människor bort, varav 1,3 miljoner från Luanda. Antalen är SlaveVoyages uppskattningar; en annan är 12,75 miljoner ombord. Den första kända direkta resan gick 1519, den sista 1867; en källa nämner 1873. På ungefär var tionde resa gjorde de fångna ett stort uppror.",
+        "en": "The dots show only three of many ports. No voyage is shown. About 2.2 million people were taken away from these three, 1.3 million of them from Luanda. The numbers are SlaveVoyages’ estimates; another is 12.75 million on board. The first known direct voyage was in 1519, the last in 1867; one source mentions 1873. On about one voyage in ten the captives rose in a major revolt.",
+        "de": "Die Punkte zeigen nur drei von vielen Häfen. Keine Fahrt wird gezeigt. Aus diesen drei wurden rund 2,2 Millionen Menschen verschleppt, davon 1,3 Millionen aus Luanda. Die Zahlen sind Schätzungen von SlaveVoyages; eine andere nennt 12,75 Millionen an Bord. Die erste bekannte direkte Fahrt war 1519, die letzte 1867; eine Quelle nennt 1873. Auf etwa jeder zehnten Fahrt gab es einen großen Aufstand der Gefangenen.",
+        "es": "Los puntos muestran solo tres de muchos puertos. No se muestra ningún viaje. Desde esos tres se llevaron a unos 2,2 millones de personas, 1,3 millones desde Luanda. Las cifras son estimaciones de SlaveVoyages; otra da 12,75 millones a bordo. El primer viaje directo conocido fue en 1519 y el último en 1867; una fuente menciona 1873. En cerca de uno de cada diez viajes hubo una gran rebelión de los cautivos.",
+        "fr": "Les points montrent seulement trois ports parmi beaucoup d’autres. Aucun voyage n’est montré. Environ 2,2 millions de personnes ont été emmenées de ces trois ports, dont 1,3 million de Luanda. Les chiffres sont des estimations de SlaveVoyages ; une autre donne 12,75 millions à bord. Le premier voyage direct connu date de 1519, le dernier de 1867 ; une source cite 1873. Environ un voyage sur dix a connu une grande révolte des captifs."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I över 300 år för slavhandlare från Europa och Amerika förslavade människor från Afrika till Amerika. Luanda, Bonny och Ouidah är de tre hamnar som flest tvingas lämna.",
+            "en": "For over 300 years, slave traders from Europe and the Americas take enslaved people from Africa to the Americas. Luanda, Bonny and Ouidah are the three largest ports of departure.",
+            "de": "Über 300 Jahre lang verschleppen Sklavenhändler aus Europa und Amerika versklavte Menschen aus Afrika nach Amerika. Luanda, Bonny und Ouidah sind die drei größten Abfahrtshäfen.",
+            "es": "Durante más de 300 años, traficantes de Europa y América llevan a personas esclavizadas de África a América. Luanda, Bonny y Ouidah son los tres mayores puertos de salida.",
+            "fr": "Pendant plus de 300 ans, des négriers d’Europe et d’Amérique déportent des Africains réduits en esclavage vers l’Amérique. Luanda, Bonny et Ouidah sont les trois premiers ports de départ."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 12,5 miljoner människor tvingades ombord. Nästan två miljoner dog under resan. Omkring 10,7 miljoner kom fram, och nästan alla hölls i slaveri. Mer än var fjärde ombord var barn.",
+            "en": "About 12.5 million people were forced on board. Nearly two million died on the voyage. About 10.7 million arrived, and almost all were held in slavery. More than one in four on board were children.",
+            "de": "Rund 12,5 Millionen Menschen wurden an Bord gezwungen. Fast zwei Millionen starben auf der Fahrt. Rund 10,7 Millionen kamen an, fast alle wurden versklavt. Mehr als jeder Vierte an Bord war ein Kind.",
+            "es": "Unos 12,5 millones de personas fueron obligadas a embarcar. Casi dos millones murieron en el viaje. Llegaron unos 10,7 millones, casi todos a la esclavitud. Más de uno de cada cuatro a bordo era menor.",
+            "fr": "Environ 12,5 millions de personnes ont été embarquées de force. Près de 2 millions sont mortes en mer. Environ 10,7 millions sont arrivées, presque toutes asservies. Plus d’une sur quatre était un enfant."
+          }
+        }
+      ],
+      "track": "data/animationer/atlantiska-slavhandeln.json"
+    },
+    {
+      "event": "folkmordet-i-kambodja",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-kambodja",
+        "un-news-eccc-2018",
+        "wp-cambodian-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar huvudstaden; dödandet skedde i hela landet. De flesta beräkningar ligger mellan 1,5 och 2 miljoner döda. En domstol som Kambodja och FN inrättade dömde 2018 två av ledarna för folkmord på vietnameser, och en av dem även för folkmord på cham. Ordet används ofta om allt som hände, men forskare är oense om det.",
+        "en": "The dot shows the capital; the killing took place across the country. Most estimates lie between 1.5 and 2 million dead. In 2018 a court set up by Cambodia and the UN convicted two of the leaders of genocide against the Vietnamese, and one of them also of genocide against the Cham. The word is often used for everything that happened, but scholars disagree about that.",
+        "de": "Der Punkt zeigt die Hauptstadt; getötet wurde im ganzen Land. Die meisten Schätzungen nennen 1,5 bis 2 Millionen Tote. Ein von Kambodscha und der UNO eingerichtetes Gericht verurteilte 2018 zwei der Führer wegen Völkermords an den Vietnamesen, einen auch wegen Völkermords an den Cham. Oft wird das Wort für alles Geschehene verwendet, doch die Forschung ist sich darüber uneins.",
+        "es": "El punto muestra la capital; las matanzas ocurrieron en todo el país. La mayoría de las estimaciones van de 1,5 a 2 millones de muertos. En 2018 un tribunal creado por Camboya y la ONU condenó a dos de los dirigentes por genocidio contra los vietnamitas, y a uno también contra los chams. La palabra se usa a menudo para todo lo ocurrido, pero los investigadores discrepan.",
+        "fr": "Le point montre la capitale ; les meurtres ont eu lieu dans tout le pays. La plupart des estimations vont de 1,5 à 2 millions de morts. En 2018, un tribunal créé par le Cambodge et l’ONU a condamné deux des dirigeants pour génocide contre les Vietnamiens, et l’un d’eux aussi contre les Chams. Le mot est souvent employé pour l’ensemble des faits, mais les chercheurs en débattent."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 17 april 1975 intar Röda khmererna Kambodjas huvudstad Phnom Penh. De tömmer staden och tvingar människor till slavarbete på landsbygden.",
+            "en": "On 17 April 1975 the Khmer Rouge take Cambodia’s capital, Phnom Penh. They empty the city and force people into slave labour in the countryside.",
+            "de": "Am 17. April 1975 nehmen die Roten Khmer Kambodschas Hauptstadt Phnom Penh ein. Sie räumen die Stadt und zwingen die Menschen zu Sklavenarbeit auf dem Land.",
+            "es": "El 17 de abril de 1975 los Jemeres Rojos toman Nom Pen, la capital de Camboya. Vacían la ciudad y obligan a la gente a trabajar como esclava en el campo.",
+            "fr": "Le 17 avril 1975, les Khmers rouges prennent Phnom Penh, la capitale du Cambodge. Ils vident la ville et réduisent les habitants en esclavage à la campagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Nästan två miljoner människor dog av avrättningar, svält, sjukdom och slavarbete innan Röda khmererna störtades i januari 1979. Minoriteter som cham och vietnameser förföljdes särskilt.",
+            "en": "Nearly two million people died of executions, hunger, disease and slave labour before the Khmer Rouge were overthrown in January 1979. Minorities such as the Cham and Vietnamese were singled out.",
+            "de": "Fast zwei Millionen Menschen starben durch Hinrichtungen, Hunger, Krankheit und Sklavenarbeit bis zum Sturz der Roten Khmer im Januar 1979. Minderheiten wie Cham und Vietnamesen wurden gezielt verfolgt.",
+            "es": "Casi dos millones de personas murieron por ejecuciones, hambre, enfermedad y trabajo esclavo hasta la caída de los Jemeres Rojos en enero de 1979. Se persiguió en especial a chams y vietnamitas.",
+            "fr": "Près de deux millions de personnes sont mortes d’exécutions, de faim, de maladie et de travail forcé avant la chute des Khmers rouges en janvier 1979. Chams et Vietnamiens ont été particulièrement visés."
+          }
+        }
+      ],
+      "track": "data/animationer/folkmordet-i-kambodja.json"
+    },
+    {
+      "event": "holodomor",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "umn-chgs-holodomor",
+        "holodomormuseet-historia",
+        "riksdagen-2022-23-uu14",
+        "wp-holodomor"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet; svälten drabbade hela sovjetiska Ukraina. De flesta beräkningar ligger mellan 3,5 och 7 miljoner döda. Ukraina och 33 andra FN-stater erkänner Holodomor som folkmord; forskare är oense. Sveriges riksdag avslog 2023 ett förslag om det. Utrikesutskottet kallade svälten avsiktlig, men ansåg att riksdagen inte ska avgöra vad som är folkmord.",
+        "en": "The dot shows only the country; the famine struck the whole of Soviet Ukraine. Most estimates lie between 3.5 and 7 million dead. Ukraine and 33 other UN states recognise the Holodomor as genocide; scholars disagree. In 2023 the Swedish parliament rejected a proposal to do so. Its foreign affairs committee called the famine deliberate, but held that parliament should not decide what is genocide.",
+        "de": "Der Punkt zeigt nur das Land; der Hunger traf die ganze sowjetische Ukraine. Die meisten Schätzungen nennen 3,5 bis 7 Millionen Tote. Die Ukraine und 33 weitere UN-Staaten erkennen den Holodomor als Völkermord an; die Forschung ist uneins. Schwedens Parlament lehnte 2023 einen Antrag dazu ab. Sein Auswärtiger Ausschuss nannte die Hungersnot vorsätzlich herbeigeführt, meinte aber, das Parlament solle nicht entscheiden, was Völkermord ist.",
+        "es": "El punto muestra solo el país; el hambre afectó a toda la Ucrania soviética. La mayoría de las estimaciones van de 3,5 a 7 millones de muertos. Ucrania y otros 33 Estados de la ONU reconocen el Holodomor como genocidio; los investigadores discrepan. El Parlamento sueco rechazó en 2023 una propuesta de hacerlo. Su comisión de Exteriores calificó la hambruna de deliberada, pero sostuvo que no corresponde al Parlamento decidir qué es genocidio.",
+        "fr": "Le point montre seulement le pays ; la famine a frappé toute l’Ukraine soviétique. La plupart des estimations vont de 3,5 à 7 millions de morts. L’Ukraine et 33 autres États de l’ONU reconnaissent l’Holodomor comme génocide ; les chercheurs en débattent. Le Parlement suédois a rejeté en 2023 une proposition en ce sens. Sa commission des affaires étrangères a jugé la famine délibérée, mais a estimé que ce n’est pas au Parlement de décider ce qui est un génocide."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Åren 1932–1933 svälter människor ihjäl i sovjetiska Ukraina. Stalins regim fortsätter att ta spannmål från bönderna trots svälten och säger nej till hjälp från utlandet.",
+            "en": "In 1932–1933 people starve to death in Soviet Ukraine. Stalin’s regime goes on taking grain from the farmers despite the famine and refuses help from abroad.",
+            "de": "1932–1933 verhungern Menschen in der sowjetischen Ukraine. Stalins Regime nimmt den Bauern trotz des Hungers weiter Getreide weg und lehnt Hilfe aus dem Ausland ab.",
+            "es": "En 1932–1933 la gente muere de hambre en la Ucrania soviética. El régimen de Stalin sigue quitando grano a los campesinos pese al hambre y rechaza la ayuda del extranjero.",
+            "fr": "En 1932–1933, des gens meurent de faim en Ukraine soviétique. Malgré la famine, le régime de Staline continue de prendre du grain aux paysans et refuse l’aide de l’étranger."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Miljontals människor dog, de flesta bönder och bybor. En studie av befolkningen räknar med omkring 3,9 miljoner döda. Ordet Holodomor betyder död genom svält.",
+            "en": "Millions of people died, most of them farmers and villagers. One population study puts the number of dead at about 3.9 million. The word Holodomor means death by starvation.",
+            "de": "Millionen Menschen starben, die meisten Bauern und Dorfbewohner. Eine Bevölkerungsstudie kommt auf rund 3,9 Millionen Tote. Das Wort Holodomor bedeutet Tod durch Hunger.",
+            "es": "Murieron millones de personas, la mayoría campesinos y habitantes de aldeas. Un estudio demográfico calcula unos 3,9 millones de muertos. La palabra Holodomor significa muerte por hambre.",
+            "fr": "Des millions de personnes sont mortes, surtout des paysans et des villageois. Une étude démographique compte environ 3,9 millions de morts. Le mot Holodomor signifie mort par la faim."
+          }
+        }
+      ],
+      "track": "data/animationer/holodomor.json"
+    },
+    {
+      "event": "herero-och-nama-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "bundesregierung-herero-nama",
+        "wp-herero-nama-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet, inte en enskild plats. 100 000 är siffran som den tyska regeringen anger. Andra räknar med 40 000–80 000 herero och omkring 10 000 nama. Tysklands regering erkände folkmordet 2021. En gemensam förklaring med Namibia är inte färdig, och många herero- och namaorganisationer avvisar den.",
+        "en": "The dot shows only the country, not a particular place. 100,000 is the figure given by the German government. Others count 40,000–80,000 Herero and about 10,000 Nama. Germany’s government recognised the genocide in 2021. A joint declaration with Namibia is not finished, and many Herero and Nama organisations reject it.",
+        "de": "Der Punkt zeigt nur das Land, keinen einzelnen Ort. 100.000 ist die Zahl, die die deutsche Regierung angibt. Andere nennen 40.000–80.000 Herero und rund 10.000 Nama. Die deutsche Regierung erkannte den Völkermord 2021 an. Eine Gemeinsame Erklärung mit Namibia ist nicht fertig, und viele Organisationen der Herero und Nama lehnen sie ab.",
+        "es": "El punto muestra solo el país, no un lugar concreto. 100 000 es la cifra que da el Gobierno alemán. Otros calculan entre 40 000 y 80 000 herero y unos 10 000 nama. El Gobierno alemán reconoció el genocidio en 2021. Una declaración conjunta con Namibia no está terminada, y muchas organizaciones de los herero y los nama la rechazan.",
+        "fr": "Le point montre seulement le pays, pas un lieu précis. 100 000 est le chiffre donné par le gouvernement allemand. D’autres comptent 40 000 à 80 000 Héréros et environ 10 000 Namas. Le gouvernement allemand a reconnu le génocide en 2021. Une déclaration commune avec la Namibie n’est pas achevée, et de nombreuses organisations de Héréros et de Namas la rejettent."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I oktober 1904 beordrar den tyske generalen Lothar von Trotha att hererofolket ska förintas. I april 1905 ger han en liknande order om namafolket. Landet, i dag Namibia, är en tysk koloni.",
+            "en": "In October 1904 the German general Lothar von Trotha orders the destruction of the Herero people. In April 1905 he gives a similar order about the Nama. Today’s Namibia is a German colony.",
+            "de": "Im Oktober 1904 befiehlt der deutsche General Lothar von Trotha die Vernichtung der Herero, im April 1905 die der Nama. Das Land, heute Namibia, ist eine deutsche Kolonie.",
+            "es": "En octubre de 1904 el general alemán Lothar von Trotha ordena exterminar al pueblo herero, y en abril de 1905, al pueblo nama. El país, hoy Namibia, es una colonia alemana.",
+            "fr": "En octobre 1904, le général allemand Lothar von Trotha ordonne l’anéantissement des Héréros, puis, en avril 1905, celui des Namas. Le pays, aujourd’hui la Namibie, est une colonie allemande."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 100 000 herero och nama dog 1904–1908. De dödades av tyska soldater, dog av törst eller dog i koncentrationsläger. Namibia minns dem den 28 maj.",
+            "en": "About 100,000 Herero and Nama died in 1904–1908. They were killed by German soldiers, died of thirst or died in concentration camps. Namibia remembers them on 28 May.",
+            "de": "Rund 100.000 Herero und Nama starben 1904–1908. Sie wurden von deutschen Soldaten getötet, verdursteten oder starben in Konzentrationslagern. Namibia gedenkt ihrer am 28. Mai.",
+            "es": "Unos 100 000 herero y nama murieron entre 1904 y 1908. Los mataron soldados alemanes, murieron de sed o murieron en campos de concentración. Namibia los recuerda el 28 de mayo.",
+            "fr": "Environ 100 000 Héréros et Namas sont morts de 1904 à 1908. Ils ont été tués par des soldats allemands, sont morts de soif ou dans des camps de concentration. La Namibie leur rend hommage le 28 mai."
+          }
+        }
+      ],
+      "track": "data/animationer/herero-och-nama-folkmordet.json"
+    },
+    {
+      "event": "armeniska-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-armeniska-folkmordet",
+        "agmi-armeniska-folkmordet",
+        "riksdagen-2009-10-uu9",
+        "wp-armenian-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar var gripandena skedde; deportationerna gällde nästan hela riket. Antalen är USHMM:s; Armeniens folkmordsmuseum anger omkring 1,5 miljoner för 1915–1923. Nästan alla historiker utanför Turkiet kallar det folkmord. Turkiets regering avvisar ordet. Sveriges riksdag röstade 2010 för att erkänna folkmordet på armenier, assyrier/syrianer/kaldéer och pontiska greker.",
+        "en": "The dot shows where the arrests took place; the deportations covered almost the whole empire. The numbers are the USHMM’s; Armenia’s genocide museum gives about 1.5 million for 1915–1923. Almost all historians outside Turkey call it genocide. Turkey’s government rejects the word. In 2010 the Swedish parliament voted to recognise the genocide of Armenians, Assyrians/Syriacs/Chaldeans and Pontic Greeks.",
+        "de": "Der Punkt zeigt den Ort der Verhaftungen; deportiert wurde fast im ganzen Reich. Die Zahlen stammen vom USHMM; Armeniens Genozidmuseum nennt rund 1,5 Millionen für 1915–1923. Fast alle Historiker außerhalb der Türkei nennen es Völkermord. Die türkische Regierung lehnt das Wort ab. Schwedens Parlament stimmte 2010 dafür, den Völkermord an Armeniern, Assyrern/Aramäern/Chaldäern und Pontosgriechen anzuerkennen.",
+        "es": "El punto muestra dónde se hicieron las detenciones; se deportó en casi todo el imperio. Las cifras son del USHMM; el museo del genocidio de Armenia da unos 1,5 millones para 1915–1923. Casi todos los historiadores fuera de Turquía lo llaman genocidio. El Gobierno turco rechaza la palabra. En 2010 el Parlamento sueco votó por reconocer el genocidio de armenios, asirios/siríacos/caldeos y griegos pónticos.",
+        "fr": "Le point montre le lieu des arrestations ; on a déporté dans presque tout l’empire. Les chiffres sont ceux de l’USHMM ; le musée du génocide d’Arménie donne environ 1,5 million pour 1915–1923. Presque tous les historiens hors de Turquie parlent de génocide. Le gouvernement turc rejette ce mot. En 2010, le Parlement suédois a voté pour reconnaître le génocide des Arméniens, Assyriens/Syriaques/Chaldéens et Grecs pontiques."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 24 april 1915 griper osmanska myndigheter omkring 240 armeniska ledare i Konstantinopel, i dag Istanbul. Dagen är minnesdag för det armeniska folkmordet.",
+            "en": "On 24 April 1915 Ottoman authorities arrest about 240 Armenian leaders in Constantinople, now Istanbul. The day is the day of remembrance for the Armenian genocide.",
+            "de": "Am 24. April 1915 verhaften osmanische Behörden rund 240 armenische Führungspersonen in Konstantinopel, heute Istanbul. Der Tag ist Gedenktag für den Völkermord an den Armeniern.",
+            "es": "El 24 de abril de 1915 las autoridades otomanas detienen a unos 240 dirigentes armenios en Constantinopla, hoy Estambul. Ese día se recuerda el genocidio armenio.",
+            "fr": "Le 24 avril 1915, les autorités ottomanes arrêtent environ 240 dirigeants arméniens à Constantinople, aujourd’hui Istanbul. Ce jour est celui de la mémoire du génocide arménien."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Minst 664 000 armenier dog 1915–1916, kanske upp till 1,2 miljoner. Osmanska styrkor och deras medhjälpare mördade många i massakrer. Andra dog av svält, törst och sjukdom när regeringen deporterade dem.",
+            "en": "At least 664,000 Armenians died in 1915–1916, perhaps up to 1.2 million. Ottoman forces and their helpers murdered many in massacres. Others died of hunger, thirst and disease as the government deported them.",
+            "de": "Mindestens 664.000, vielleicht bis zu 1,2 Millionen Armenier starben 1915–1916. Osmanische Kräfte und ihre Helfer ermordeten viele in Massakern. Andere starben bei der Deportation an Hunger, Durst, Krankheit.",
+            "es": "Al menos 664 000 armenios murieron en 1915–1916, quizá hasta 1,2 millones. Fuerzas otomanas y sus auxiliares asesinaron a muchos en masacres. Otros murieron de hambre, sed y enfermedad al ser deportados.",
+            "fr": "Au moins 664 000 Arméniens sont morts en 1915–1916, peut-être jusqu’à 1,2 million. Les forces ottomanes et leurs auxiliaires en ont massacré beaucoup. D’autres, déportés, sont morts de faim, soif et maladie."
+          }
+        }
+      ],
+      "track": "data/animationer/armeniska-folkmordet.json"
+    },
+    {
+      "event": "folkmordet-i-rwanda",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-a-res-74-273",
+        "ictr-folkmordet-rwanda",
+        "ictr-akayesu-dom-1998",
+        "wp-rwandan-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats; morden skedde i hela landet. Antalet är osäkert: FN:s tribunal för Rwanda anger 800 000 till en miljon, FN:s generalförsamling över en miljon och forskare ofta 520 000 till 700 000. Också twa dödades. Tribunalen slog 1998 fast att det var ett folkmord på tutsier. Den 7 april är FN:s minnesdag.",
+        "en": "The dot shows only time and place; the killings took place across the country. The number is uncertain: the UN tribunal for Rwanda gives 800,000 to one million, the UN General Assembly more than one million and scholars often 520,000 to 700,000. Twa were also killed. In 1998 the tribunal found that it was a genocide against the Tutsi. 7 April is the UN day of reflection.",
+        "de": "Der Punkt zeigt nur Zeit und Ort; gemordet wurde im ganzen Land. Die Zahl ist unsicher: Das UN-Tribunal für Ruanda nennt 800.000 bis eine Million, die UN-Generalversammlung über eine Million, die Forschung oft 520.000 bis 700.000. Auch Twa wurden getötet. 1998 stellte das Tribunal fest, dass es ein Völkermord an den Tutsi war. Der 7. April ist UN-Gedenktag.",
+        "es": "El punto muestra solo la fecha y el lugar; los asesinatos ocurrieron en todo el país. La cifra es incierta: el tribunal de la ONU para Ruanda da entre 800 000 y un millón, la Asamblea General de la ONU más de un millón y los investigadores a menudo entre 520 000 y 700 000. También mataron a twa. En 1998 el tribunal estableció que fue un genocidio contra los tutsis. El 7 de abril es el día de reflexión de la ONU.",
+        "fr": "Le point montre seulement la date et le lieu ; les meurtres ont eu lieu dans tout le pays. Le nombre est incertain : le tribunal de l’ONU pour le Rwanda donne 800 000 à un million, l’Assemblée générale de l’ONU plus d’un million, les chercheurs souvent 520 000 à 700 000. Des Twa ont aussi été tués. En 1998, le tribunal a établi qu’il s’agissait d’un génocide contre les Tutsi. Le 7 avril est la journée de réflexion de l’ONU."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 7 april 1994 börjar folkmordet på tutsier i Rwanda. Det pågår i omkring hundra dagar. Soldater, milis, politiker och vanliga medborgare deltar i morden.",
+            "en": "On 7 April 1994 the genocide against the Tutsi in Rwanda begins. It lasts about a hundred days. Soldiers, militias, politicians and ordinary citizens take part in the killing.",
+            "de": "Am 7. April 1994 beginnt der Völkermord an den Tutsi in Ruanda. Er dauert etwa hundert Tage. Soldaten, Milizen, Politiker und einfache Bürger beteiligen sich an den Morden.",
+            "es": "El 7 de abril de 1994 comienza en Ruanda el genocidio contra los tutsis. Dura unos cien días. Soldados, milicias, políticos y ciudadanos comunes participan en los asesinatos.",
+            "fr": "Le 7 avril 1994 commence au Rwanda le génocide contre les Tutsi. Il dure une centaine de jours. Soldats, milices, politiciens et simples citoyens participent aux meurtres."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Hundratusentals människor mördades, kanske fler än en miljon. De allra flesta var tutsier. Också hutuer och andra som motsatte sig folkmordet dödades.",
+            "en": "Hundreds of thousands of people were murdered, perhaps more than a million. The great majority were Tutsi. Hutu and others who opposed the genocide were also killed.",
+            "de": "Hunderttausende Menschen wurden ermordet, vielleicht mehr als eine Million. Die allermeisten waren Tutsi. Auch Hutu und andere, die sich dem Völkermord widersetzten, wurden getötet.",
+            "es": "Fueron asesinadas cientos de miles de personas, quizá más de un millón. La gran mayoría eran tutsis. También mataron a hutus y a otros que se oponían al genocidio.",
+            "fr": "Des centaines de milliers de personnes ont été assassinées, peut-être plus d’un million. La grande majorité étaient tutsi. Des Hutu et d’autres opposés au génocide ont aussi été tués."
+          }
+        }
+      ],
+      "track": "data/animationer/folkmordet-i-rwanda.json"
+    },
+    {
       "event": "attackerna-11-september-2001",
       "type": "animation",
       "tragedy": true,

@@ -513,9 +513,16 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'armeniska-folkmordet',
+    'atlantiska-slavhandeln',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
+    'babyn-jar-1941',
+    'folkmordet-i-kambodja',
+    'folkmordet-i-rwanda',
+    'herero-och-nama-folkmordet',
+    'holodomor',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
