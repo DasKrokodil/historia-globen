@@ -13,3 +13,7 @@ Nio figurer till: Stora Zimbabwe, Aksums steler, Solpyramiden i Teotihuacan, Mac
 ## Målningar i tavelram (#4695, DasKrokodil samma dag)
 
 Figuren `painting` visar händelsens egen fria bild i en ram. Tre prov: Nattvakten, väggmålningarna i Ajanta och i Bonampak, valda för att ligga i tre världsdelar. Väggmålningar har ingen ram i verkligheten; ramen är bara globens sätt att märka ut konst. Upphovsperson och licens står som förut i händelsens kort.
+
+## Omgång B (#4695, DasKrokodil samma dag: "Bygg klart resten av dem")
+
+Sjutton figurer till: Akropolis, Förbjudna staden, Lalibela, Sydneyoperan, Saturn V, ångloket Rocket, Hadrianus mur, Persepolis, Shwezigon, Haʻamonga, Göbekli Tepe, Vasa, Jellingestenen, Sputnik, Frihetsgudinnan, Faros fyr och Burj Khalifa. Formerna följer händelsernas bilder och sammanfattningar (Burj Khalifa har ingen bild: avsatserna i spiral står i sammanfattningen). Faros fyr följer en senare teckning; ingen vet säkert hur den såg ut. Runstenen har streck i stället för runor. Byggnaders och varumärkens rättigheter (främst Sydneyoperan) är inte kontrollerade; figurerna finns bara i provläget och rättigheten ska kontrolleras före publicering.
