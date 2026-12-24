@@ -127,13 +127,18 @@ export function raknaUt(km, riktning, bak, az) {
 }
 
 // ---------- Nedfall (js/animationer/nedfall.js) ----------
-/** Tiden då en plats nås: mitt i spannet. Hela tal är dygn, och då räknas mitt på dagen; decimaltal är klockslag och räknas som de står. Rad 0 är där det började. */
-export const dagMitt = (fran, till, rad) => (fran + till) / 2 + (rad && Number.isInteger(fran) && Number.isInteger(till) ? 0.5 : 0);
 /** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
 export function dagVid(platser, at, nara = 250, borta = 600) {
   let summa = 0, vikt = 0, minst = Infinity;
   for (const p of platser) { const d = vinkel(p.at, at) * 6371, v = 1 / (d + 20) ** 3; summa += p.dag * v; vikt += v; minst = Math.min(minst, d); }
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
+}
+
+// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
+/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
+export function pinnen(v, radie, langd) {
+  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
+  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
 }
 
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
@@ -185,9 +190,18 @@ export function skuggtid(rader, plats) {
   return null;
 }
 
-// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
-/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
-export function pinnen(v, radie, langd) {
-  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
-  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
+// ---------- En serie händelser i årsordning (js/animationer/serie.js) ----------
+/** Året (decimaltal) vid ms ur klockans hållpunkter [ms, år]: rät linje mellan dem, stilla före den första och efter den sista. */
+export function arVid(klocka, ms) {
+  const i = klocka.findLastIndex(k => k[0] <= ms);
+  if (i < 0) return klocka[0][1];
+  const a = klocka[i], b = klocka[i + 1];
+  return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
+}
+/** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
+export function tidForAr(klocka, ar) {
+  const i = klocka.findIndex(k => k[1] >= ar);
+  if (i <= 0) return i ? Infinity : klocka[0][0];
+  const a = klocka[i - 1], b = klocka[i];
+  return a[0] + (b[0] - a[0]) * (ar - a[1]) / (b[1] - a[1]);
 }
