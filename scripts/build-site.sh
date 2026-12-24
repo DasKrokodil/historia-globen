@@ -183,6 +183,8 @@ PY
 copy data/turer/index.json
 copy data/turer/jordens/pangea.json
 copy data/turer/jordens/dinosaurernas-tid.json
+copy data/turer/jordens/fjaderdinosaurierna.json
+copy data/turer/jordens/rekordjattarna.json
 copy data/turer/jordens/bergskedjorna.json
 # Bergskedjornas läge per kartsteg (#4720)
 copy data/jordens-bergskedjor.json

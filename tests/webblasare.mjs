@@ -21210,6 +21210,38 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Fjäderdinosaurierna och Rekordjättarna (#4732): samma kort som Dinosaurernas tid; varje steg har sin figur, sina bilder och ryms på skärmen
+  await check('jordens läge: turerna Fjäderdinosaurierna och Rekordjättarna visar figur, bilder och text i varje steg (#4732)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      let antal = 0;
+      for (const id of ['fjaderdinosaurierna', 'rekordjattarna']) {
+        const steps = await cp.evaluate(async t => (await (await fetch(`data/turer/jordens/${t}.json`)).json()).steps.map(s => ({ title: s.title.sv, text: s.text.sv, figures: s.figures.map(f => f.form).join(' '), images: s.images.length, fact: !!s.fact })), id);
+        const card = cp.locator(`.geo-tour[data-tour="${id}"]`), start = cp.locator(`.geo-tour-start[data-tour="${id}"]`), mer = cp.locator('.geo-more-btn');
+        await start.waitFor({ state: 'attached', timeout: T.load });
+        if (await mer.isVisible() && !(await start.isVisible())) await mer.click();
+        await start.click({ timeout: T.step });
+        for (const [i, s] of steps.entries()) {
+          await cp.waitForFunction(([t, title, f, n]) => { const k = document.querySelector(`.geo-tour[data-tour="${t}"]`), b = [...k.querySelectorAll('.geo-tour-pic img')];
+            return k.querySelector('.geo-tour-title')?.textContent === title && document.querySelector('canvas[data-dinosaurier]')?.dataset.dinosaurier === f && b.length === n && b.every(x => x.complete && x.naturalWidth > 0); }, [id, s.title, s.figures, s.images], { timeout: T.step });
+          const v = await card.evaluate(k => ({ text: k.querySelector('.geo-tour-text').textContent, fact: k.querySelectorAll('.geo-tour-fact').length, inom: k.querySelector('.geo-tour-nav').getBoundingClientRect().bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth }));
+          if (v.text !== s.text || v.fact !== (s.fact ? 1 : 0) || !v.inom || v.over > 0) throw new Error(`${id}, steg ${i + 1}: ${JSON.stringify(v)}`);
+          await card.locator('.geo-play').click({ timeout: T.step }); // Nästa, och Klar i sista steget
+          antal++;
+        }
+        if (await card.isVisible()) throw new Error(`${id}: kortet står kvar efter Klar`);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${antal} steg i två turer`;
+    } finally { await cp.close(); }
+  });
+
   // Turen Bergskedjorna (#4720): bergen finns i stegen, växer mellan två steg och försvinner när turen slutar
   await check('jordens läge: turen Bergskedjorna reser bergen med tiden och zoomar tillbaka efteråt (#4720)', async () => {
     const cp = await context.newPage();

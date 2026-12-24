@@ -212,6 +212,8 @@ data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, by
 data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns bara i provläget ?prova=jorden (#51)
 data/turer/jordens/pangea.json  turen om Pangea i jordens läge: steg med ma, källor, frågor och lärarfält (#1520)
 data/turer/jordens/dinosaurernas-tid.json  turen Dinosaurernas tid i jordens läge: elva släkten ur data/jordens/slakten.json, trias till krita (#4702)
+data/turer/jordens/fjaderdinosaurierna.json  turen Fjäderdinosaurierna: fem släkten med belagda fjädrar, borst, fjäderfästen eller fjäll (#4732)
+data/turer/jordens/rekordjattarna.json  turen Rekordjättarna: fem av de största släktena, längd och vikt som uppskattningar (#4732)
 data/jordens-bergskedjor.json  bergskedjornas mittlinje och bredd per kartsteg, spann och källor; byggd av tools/jordens_bergskedjor.py, inga höjder (#4720)
 data/turer/jordens/bergskedjorna.json  turen Bergskedjorna i jordens läge: Appalacherna, Himalaya och Alperna reser sig, sju steg (#4720)
 data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
