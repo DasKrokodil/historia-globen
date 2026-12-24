@@ -151,7 +151,7 @@ Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syn
 ## Rutten ur en skeppsdagbok
 En skeppsdagbok från 1400- eller 1500-talet ger ofta kurs och distans per dygn men inga lägen. Då läggs dygnens sträckor efter varandra från den sista kända hamnen, och hela vägen skalas och vrids så att den slutar vid nästa kända plats (Columbus 1492 är förlagan). Skriv skalan och vridningen i `notes`, räkna om dem i ett prov och säg i `caption` att vägen är beräknad och anpassad.
 
-**Kameran** räknas ur startplatsen och figuren. Det räcker för en rutt som går ungefär rakt. Svänger den långt ut åt sidan, som runt Afrika, ges lägena i `camera`. Två figurer som har samma slutpunkt ritas intill varandra där de möts, och kameran visar hela sträckan från början. Är rutten längre än tre år visar klockan bara månad och år.
+**Kameran** räknas ur startplatsen och figuren. Det räcker för en rutt som går ungefär rakt. Svänger den långt ut åt sidan, som runt Afrika, ges lägena i `camera`. Två figurer som har samma slutpunkt ritas intill varandra där de möts, och kameran visar hela sträckan från början. En av dem som väntar syns först strax innan den ger sig av. Är rutten längre än tre år visar klockan bara månad och år.
 
 ## Skissen: `raket`
 En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.
