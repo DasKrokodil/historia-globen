@@ -4,7 +4,10 @@
   "pieces": [
     {
       "id": "bach-air",
-      "events": ["bach-blir-thomaskantor", "person-johann-sebastian-bach"],
+      "events": [
+        "bach-blir-thomaskantor",
+        "person-johann-sebastian-bach"
+      ],
       "figure": "music-note",
       "ref": "File:Air (Bach).ogg",
       "file": "audio/musik/bach-air.mp3",
@@ -28,7 +31,10 @@
     },
     {
       "id": "beethoven-fur-elise",
-      "events": ["beethovens-nionde-symfoni", "person-ludwig-van-beethoven"],
+      "events": [
+        "beethovens-nionde-symfoni",
+        "person-ludwig-van-beethoven"
+      ],
       "figure": "grand-piano",
       "ref": "File:FurElise.ogg",
       "file": "audio/musik/beethoven-fur-elise.mp3",
@@ -48,6 +54,58 @@
         "de": "Gaodifan (Wikipedia-Benutzerkonto, 2006)",
         "es": "Gaodifan (cuenta de Wikipedia, 2006)",
         "fr": "Gaodifan (compte Wikipédia, 2006)"
+      }
+    },
+    {
+      "id": "vivaldi-varen",
+      "events": [
+        "vivaldi-arstiderna-1725"
+      ],
+      "figure": "music-note",
+      "ref": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+      "file": "audio/musik/vivaldi-varen.mp3",
+      "source": "commons-musik-vivaldi-varen",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Våren ur Årstiderna, första satsen",
+        "en": "Spring from The Four Seasons, first movement",
+        "de": "Der Frühling aus den Vier Jahreszeiten, erster Satz",
+        "es": "La primavera de Las cuatro estaciones, primer movimiento",
+        "fr": "Le Printemps des Quatre Saisons, premier mouvement"
+      },
+      "performer": {
+        "sv": "John Harrison, violin, och Wichita State University Chamber Players under Robert Turizziani",
+        "en": "John Harrison, violin, and the Wichita State University Chamber Players under Robert Turizziani",
+        "de": "John Harrison, Violine, und die Wichita State University Chamber Players unter Robert Turizziani",
+        "es": "John Harrison, violín, y Wichita State University Chamber Players dirigidos por Robert Turizziani",
+        "fr": "John Harrison, violon, et les Wichita State University Chamber Players dirigés par Robert Turizziani"
+      }
+    },
+    {
+      "id": "grieg-morgonstamning",
+      "events": [
+        "peer-gynt-uruppforande-1876"
+      ],
+      "figure": "music-note",
+      "ref": "File:Musopen - Morning.ogg",
+      "file": "audio/musik/grieg-morgonstamning.mp3",
+      "source": "commons-musik-morgonstamning",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Morgonstämning ur Peer Gynt",
+        "en": "Morning Mood from Peer Gynt",
+        "de": "Morgenstimmung aus Peer Gynt",
+        "es": "La mañana, de Peer Gynt",
+        "fr": "Au matin, extrait de Peer Gynt"
+      },
+      "performer": {
+        "sv": "Tjeckiska nationella symfoniorkestern (som Musopen Symphony Orchestra)",
+        "en": "Czech National Symphony Orchestra (as Musopen Symphony Orchestra)",
+        "de": "Tschechisches Nationales Sinfonieorchester (als Musopen Symphony Orchestra)",
+        "es": "Orquesta Sinfónica Nacional Checa (como Musopen Symphony Orchestra)",
+        "fr": "Orchestre symphonique national tchèque (sous le nom Musopen Symphony Orchestra)"
       }
     }
   ]

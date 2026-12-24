@@ -1424,6 +1424,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 1.0",
+      "sourceIds": [
+        "commons-musik-vivaldi-varen"
+      ]
+    },
+    {
       "license": "CC BY-SA 2.0",
       "sourceIds": [
         "commons-bild-adenakulturen",
@@ -3425,6 +3431,7 @@
         "wp-christ-the-redeemer",
         "wp-christchurch-mosque-shootings",
         "wp-christiaan-barnard",
+        "wp-christiania-theatre",
         "wp-christianisation-anglo-saxon-england",
         "wp-christianity",
         "wp-christianization-armenia",
@@ -5893,6 +5900,7 @@
         "wp-lc-39b",
         "wp-le-chambon-sur-lignon",
         "wp-le-dynasty",
+        "wp-le-quattro-stagioni",
         "wp-le-thanh-tong",
         "wp-league-of-nations",
         "wp-leaning-tower-of-pisa",
@@ -6922,6 +6930,8 @@
         "wp-pedagogy-of-the-oppressed",
         "wp-pedro-fernandes-de-queiros",
         "wp-peel-isle-of-man",
+        "wp-peer-gynt-grieg",
+        "wp-peer-gynt-no",
         "wp-peking-man",
         "wp-peking-opera",
         "wp-peking-union-medical-college",
@@ -8355,6 +8365,7 @@
         "wp-the-boat-race",
         "wp-the-boat-race-1829",
         "wp-the-communist-manifesto",
+        "wp-the-four-seasons",
         "wp-the-gambia",
         "wp-the-garden-of-earthly-delights",
         "wp-the-general-crisis",
@@ -11992,6 +12003,7 @@
         "commons-karta-carta-marina-sjoorm",
         "commons-karta-carta-marina-ziphius",
         "commons-musik-bach-air",
+        "commons-musik-morgonstamning",
         "commons-prager-fenstersturz-1618",
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
