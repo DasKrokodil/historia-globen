@@ -13,6 +13,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  skugga: () => import('./animationer/skugga.js'),
   vag: () => import('./animationer/vag.js'),
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),

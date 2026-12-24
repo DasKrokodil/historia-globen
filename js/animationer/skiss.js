@@ -1,5 +1,5 @@
 // En förstorad skiss på kartan (#4739): en mörk botten med ram som ligger mot klotet vid en plats, för det som är för litet eller för stort för
-// att visas på jordgloben. Delas av raket.js och manfard.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
+// att visas på jordgloben. Delas av raket.js, manfard.js och skugga.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 
 /** exakt: skyltarna hålls på skissens plana yta, så att de står rätt även nära kanten. kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. fri: ytan [topp, botten] mellan sidhuvudet och rutan i mobil. plats: [lon, lat]. storst: högsta bredden i bildpunkter. kort: faktarutan syns till höger på en bred skärm. */
@@ -41,16 +41,19 @@ export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat
 
   /** En linje genom punkterna [x, y]. fram(andel) visar den till och med andelen 0-1. */
   const band = (punkter, namn, ordning, halv = 0.42, full = 1) => {
-    const n = punkter.length - 1, hornor = [], index = [];
-    punkter.forEach(([x, y], i) => {
-      const f = punkter[Math.max(0, i - 1)], e = punkter[Math.min(n, i + 1)], l = Math.hypot(e[0] - f[0], e[1] - f[1]) || 1;
+    const n = punkter.length - 1, index = [];
+    const hornen = pp => pp.flatMap(([x, y], i) => {
+      const f = pp[Math.max(0, i - 1)], e = pp[Math.min(n, i + 1)], l = Math.hypot(e[0] - f[0], e[1] - f[1]) || 1;
       const nx = -(e[1] - f[1]) / l * halv, ny = (e[0] - f[0]) / l * halv;
-      hornor.push(x + nx, y + ny, 0, x - nx, y - ny, 0);
-      if (i) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
+      return [x + nx, y + ny, 0, x - nx, y - ny, 0];
     });
+    for (let i = 1; i <= n; i++) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(hornor, 3)); geo.setIndex(index);
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(hornen(punkter), 3)); geo.setIndex(index);
     const del = yta(geo, namn, ordning, full);
+    del.frustumCulled = false;
+    /** Flyttar linjen till lika många nya punkter. */
+    del.flytta = nya => { geo.attributes.position.set(hornen(nya)); geo.attributes.position.needsUpdate = true; };
     del.fram = andel => geo.setDrawRange(0, Math.floor(andel * n) * 6);
     return del;
   };
@@ -65,6 +68,7 @@ export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat
     enhet: () => (vanster + hoger) / friYta().px,
     tona(del) { for (const y of ytor) y.material.opacity = y.full * del; },
     skylt(x, y, namn, tid, dx, dy, mitt = false) { const l = etikett(lonlat(x, y), namn, tid, { dx, dy, mitt, ungefar: false }); l.tack(true); if (exakt) { plan.updateMatrix(); l.flytta(new THREE.Vector3(x, y, 0).applyMatrix4(plan.matrix)); } return l; },
+    lonlat,
     /** Kameran rakt över skissen, så nära att den fyller den fria bredden. */
     kamera() {
       const { px, sida } = friYta(), avst = bredd * R * globe.canvas.clientHeight / (px * 2 * Math.tan(globe.camera.fov * Math.PI / 360)) + 1.03 * R;

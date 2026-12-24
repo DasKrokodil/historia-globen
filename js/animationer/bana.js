@@ -136,6 +136,13 @@ export function dagVid(platser, at, nara = 250, borta = 600) {
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
 }
 
+// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
+/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
+export function pinnen(v, radie, langd) {
+  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
+  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
+}
+
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
 /** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
 export function bage({ hojd, avstand, vag }) {

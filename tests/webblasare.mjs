@@ -4091,6 +4091,7 @@ async function run(browser, vp) {
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
+      { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
