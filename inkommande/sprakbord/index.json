@@ -1,0 +1,320 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cuser&titles=File%3ASv-bj%C3%B6rn.ogg%7CFile%3ASv-vatten.ogg%7CFile%3ASv-mor.ogg%7CFile%3ASv-hund.ogg%7CFile%3ASv-natt.ogg%7CFile%3ASv-hand.ogg%7CFile%3ASv-stj%C3%A4rna.ogg%7CFile%3ARu-%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C.ogg%7CFile%3ARu-%D0%B2%D0%BE%D0%B4%D0%B0.ogg%7CFile%3ARu-%D0%BC%D0%B0%D1%82%D1%8C.ogg%7CFile%3ARu-%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B0.ogg%7CFile%3ARu-%D0%BD%D0%BE%D1%87%D1%8C.ogg%7CFile%3ARu-%D1%80%D1%83%D0%BA%D0%B0.ogg%7CFile%3ARu-%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0.ogg%7CFile%3AFr-ours.ogg%7CFile%3AFr-chien.ogg%7CFile%3AFr-%C3%A9toile.ogg%7CFile%3ALL-Q1860+%28eng%29-Vealhurl-bear.wav%7CFile%3AEn-us-water.ogg%7CFile%3AEn-us-mother.ogg%7CFile%3AEn-us-dog.ogg%7CFile%3AEn-us-night.ogg%7CFile%3AEn-us-hand.ogg%7CFile%3AEn-us-star.ogg%7CFile%3ALL-Q1568+%28hin%29-AryamanA-%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80.wav%7CFile%3ALL-Q1568+%28hin%29-AryamanA-%E0%A4%B0%E0%A4%BE%E0%A4%A4.wav%7CFile%3ALL-Q1568+%28hin%29-AryamanA-%E0%A4%B9%E0%A4%BE%E0%A4%A5.wav%7CFile%3ALL-Q1568+%28hin%29-AryamanA-%E0%A4%A4%E0%A4%BE%E0%A4%B0%E0%A4%BE.wav",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är ingen bild- eller SVG-fil (börjar med b'{\"batchcomplete\":\"\",\"query\":{\"pages\":{\"6')"
+  },
+  {
+   "ref": "File:Sv-björn.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "bjorn-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-bj%C3%B6rn.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-vatten.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "vatten-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-vatten.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-mor.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "mor-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-mor.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-hund.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hund-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-hund.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-natt.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "natt-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-natt.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-hand.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hand-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-hand.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sv-stjärna.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarna-sv.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sv-stj%C3%A4rna.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-медведь.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "bjorn-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-вода.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "vatten-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D0%B2%D0%BE%D0%B4%D0%B0.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-мать.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "mor-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D0%BC%D0%B0%D1%82%D1%8C.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-собака.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hund-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B0.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-ночь.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "natt-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D0%BD%D0%BE%D1%87%D1%8C.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-рука.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hand-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D1%80%D1%83%D0%BA%D0%B0.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Ru-звезда.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarna-ru.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ru-%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B0.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Fr-ours.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "bjorn-fr.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fr-ours.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Fr-chien.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hund-fr.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fr-chien.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Fr-étoile.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarna-fr.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fr-%C3%A9toile.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:LL-Q1860 (eng)-Vealhurl-bear.wav",
+   "id": null,
+   "status": "ok",
+   "fil": "bjorn-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LL-Q1860_%28eng%29-Vealhurl-bear.wav?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-water.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "vatten-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-water.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-mother.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "mor-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-mother.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-dog.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hund-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-dog.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-night.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "natt-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-night.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-hand.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "hand-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-hand.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:En-us-star.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarna-en.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/En-us-star.ogg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:LL-Q1568 (hin)-AryamanA-पानी.wav",
+   "id": null,
+   "status": "ok",
+   "fil": "vatten-hi.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LL-Q1568_%28hin%29-AryamanA-%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80.wav?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:LL-Q1568 (hin)-AryamanA-रात.wav",
+   "id": null,
+   "status": "ok",
+   "fil": "natt-hi.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LL-Q1568_%28hin%29-AryamanA-%E0%A4%B0%E0%A4%BE%E0%A4%A4.wav?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:LL-Q1568 (hin)-AryamanA-हाथ.wav",
+   "id": null,
+   "status": "ok",
+   "fil": "hand-hi.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LL-Q1568_%28hin%29-AryamanA-%E0%A4%B9%E0%A4%BE%E0%A4%A5.wav?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:LL-Q1568 (hin)-AryamanA-तारा.wav",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarna-hi.png",
+   "bytes": 3151,
+   "sha256": "ef238657eb846890ee87cfcea89e4a7fb133d4e6bcc1895cbe7c05aca7573a19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/LL-Q1568_%28hin%29-AryamanA-%E0%A4%A4%E0%A4%BE%E0%A4%B0%E0%A4%BE.wav?width=960",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
