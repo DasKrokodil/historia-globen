@@ -1,4 +1,4 @@
-// Platsrutan (#4767, beslut 2026-12-24, prov: ?prova=platsruta, på som standard i dev): ett tryck på kartan där en plats ligger öppnar inte platsen direkt.
+// Platsrutan (#4767, beslut 2026-12-24, prov: ?prova=platsruta, av som standard): ett tryck på kartan där en plats ligger öppnar inte platsen direkt.
 // En liten ruta visar i stället riket som fanns där det valda året och platserna i dag, var och en med en knapp. Trycket ändrar aldrig år,
 // zoom eller läge; det gör bara knappen. Enter på globen eller kartan ger samma ruta för mitten av vyn (controllers/places.js).
 // När man lämnar en plats återställs dessutom år, kamera och vy (controllers/focus.js, platsFore). Utan provläget hämtas inte modulen.
@@ -21,7 +21,12 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
   $('empire-pop').after(ruta);
 
   const karta = () => (flatMap.hidden ? globe.canvas : flatMap.canvas);
-  const stang = () => { ruta.hidden = true; };
+  // Låg fokus i rutan när den stängs går det till kartan, i stället för att tappas
+  const stang = () => {
+    const hade = ruta.contains(document.activeElement);
+    ruta.hidden = true;
+    if (hade) karta().focus({ preventScroll: true });
+  };
   app.surfaces.watch('platsruta', ruta, 'popover', stang, { opener: karta });
   // Ett drag, ett nytt tryck, zoom eller ett annat år: rutan hör till punkten och året den öppnades för
   for (const c of [globe.canvas, flatMap.canvas]) for (const typ of ['pointerdown', 'wheel']) c.addEventListener(typ, stang, { passive: true });
@@ -48,8 +53,11 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
     const kryss = el('button', 'detail-close', '×');
     kryss.type = 'button';
     kryss.setAttribute('aria-label', ui('common.close'));
-    kryss.addEventListener('click', () => { stang(); karta().focus({ preventScroll: true }); });
-    const rubrik = el('h3', 'rp-head', formatYear(state.areaYear));
+    kryss.addEventListener('click', stang);
+    if (timeline.playing) timeline.pause(); // annars stänger nästa år rutan innan man hinner läsa
+    // Rubriken "Här år 1700", med årtalet i årtalens typsnitt
+    const rubrik = el('h3', 'rp-head'), [innan, efter] = ui('prova.platsruta.title', { year: '\n' }).split('\n');
+    rubrik.append(innan, el('span', 'platsruta-ar', formatYear(state.areaYear)), efter);
     rubrik.id = 'platsruta-rubrik';
     const da = el('ul', 'empire-area-choices');
     for (const r of riken ?? []) da.append(rad(ui('prova.platsruta.read', { name: r.label }), r.color, r.state, () => visaRike(r)));
@@ -60,10 +68,14 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
     ruta.replaceChildren(kryss, rubrik, ...forr, el('h3', 'rp-head platsruta-idag', ui('prova.platsruta.today')), idag);
     ruta.hidden = false;
     const host = ruta.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    // Botten är tidsradens ovankant: under den går knapparna inte att trycka på. Ryms rutan inte under punkten läggs den ovanför
+    const botten = Math.min(host.height, (document.querySelector('.timebar')?.getBoundingClientRect().top ?? innerHeight) - host.top) - 8;
+    ruta.style.maxHeight = `${Math.max(120, botten - 8)}px`;
     const k = karta().getBoundingClientRect(), w = ruta.offsetWidth, h = ruta.offsetHeight;
     const px = x ?? k.left + k.width / 2, py = y ?? k.top + k.height / 2;
     ruta.style.left = `${Math.min(Math.max(8, px - host.left - w / 2), host.width - w - 8)}px`;
-    ruta.style.top = `${Math.min(Math.max(8, py - host.top + 14), host.height - h - 8)}px`;
+    const under = py - host.top + 14, over = py - host.top - 14 - h;
+    ruta.style.top = `${under + h <= botten ? Math.max(8, under) : over >= 8 ? over : Math.max(8, botten - h)}px`;
     ruta.querySelector('.empire-area-choice').focus({ preventScroll: true });
     return true;
   };

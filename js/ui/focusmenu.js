@@ -61,6 +61,7 @@ export class FocusMenu {
     this.showAllGroups = new Set();
     this.openGroup = null;
     this.opener = button; // knappen som öppnade menyn: Sök, eller Länder (js/lander.js, #4767); fokus går tillbaka dit
+    this.lander = false; // öppnad med Länder: egen rubrik och sökruta, bara listan över länder och regioner (#4767)
     this.regionsClosed = false; // världsdelarna i trädet hopfällda från början (Länder)
     this.nodes = new Map(); // nivåerna i trädet Länder och landskap (#1947) som besökaren har fällt ut eller ihop: nod → öppen
     this.groupByAge = false;
@@ -124,7 +125,7 @@ export class FocusMenu {
   clearFilters() {
     this.query = '';
     this.input.value = '';
-    this.tab = 'Alla';
+    this.tab = this.lander ? PLACES : 'Alla'; // i Länder finns inga andra flikar att gå till (#4767)
     this.place = null;
     this.sort = 'relevans';
     this.showAll = false;
@@ -261,7 +262,7 @@ export class FocusMenu {
 
   render() {
     if (this.tab === PLACE) return this.renderPlace();
-    this.input.placeholder = ui('focus.placeholder');
+    this.input.placeholder = ui(this.lander ? 'prova.lander.search' : 'focus.placeholder');
     this.input.setAttribute('aria-label', ui('focus.searchLabel'));
     // Sorteringen gäller inte trädet Länder och landskap (alltid i namnordning, #1947); raden döljs där och tar ingen plats i mobil
     this.menu.querySelector('.focus-sort').style.display = this.tab === PLACES ? 'none' : '';
@@ -316,7 +317,7 @@ export class FocusMenu {
       activeHtml.push(esc(this.texts.groupByAge));
       activeText.push(this.texts.groupByAge);
     }
-    const activeRow = activeHtml.length ? `<div class="focus-active">
+    const activeRow = activeHtml.length && !(this.lander && !q) ? `<div class="focus-active">
       <span class="focus-active-text"><strong>${esc(ui('focus.results', { count: found }))}</strong> · ${activeHtml.join(' · ')}</span>
       <button type="button" class="focus-clear" data-clear>${esc(ui('focus.clearAll'))}</button>
     </div>` : '';
@@ -429,6 +430,7 @@ export class FocusMenu {
     const toggle = (node, label, count, expanded, level) => `<button type="button" class="focus-node-toggle focus-node-${level}" data-node="${esc(node)}" aria-expanded="${expanded}" aria-controls="${domId(node)}"><span>${esc(label)} <span class="focus-group-count">(${count})</span></span><span class="focus-group-chev" aria-hidden="true"></span></button>`;
     const body = (node, expanded, html) => `<div class="focus-node-body" id="${domId(node)}"${expanded ? '' : ' hidden'}>${html}</div>`;
     const byId = new Map(full.map(it => [it.id, it]));
+    this.baraLand = new Set(); // länder som bara står som rubrik till ett landskap som träffar: Enter i sökrutan hoppar över dem
     // En plats vars land saknas i listan (utkast eller inga händelser) står som ett eget land
     const top = it => !it.parent || !byId.has(it.parent);
     return REGIONS.map(r => {
@@ -438,10 +440,14 @@ export class FocusMenu {
       const countries = [...new Map([...inRegion.filter(it => !top(it)).map(it => byId.get(it.parent)), ...inRegion.filter(top)]
         .map(c => [c.id, c])).values()].sort(byName);
       const html = countries.map(c => {
-        const kids = inRegion.filter(it => !top(it) && it.parent === c.id);
+        let kids = inRegion.filter(it => !top(it) && it.parent === c.id);
+        if (!inRegion.includes(c)) this.baraLand.add(c.key);
+        // I Länder leder ett sökt land vidare till sina regioner, hopfällda (#4767)
+        const vidare = this.lander && q && !kids.length;
+        if (vidare) kids = full.filter(it => !top(it) && it.parent === c.id);
         const types = [...new Set(kids.map(k => k.type))];
         return rows([c]) + types.map(type => {
-          const list = kids.filter(k => k.type === type), node = `c:${c.id}:${type}`, expanded = open(node, false);
+          const list = kids.filter(k => k.type === type), node = `c:${c.id}:${type}`, expanded = vidare ? this.nodes.get(node) ?? false : open(node, false);
           const kind = ui(`place.types.${type}`), label = c.nameIn ? ui('place.typeOf', { type: kind, of: c.nameIn }) : kind;
           return `<div class="focus-node">${toggle(node, label, list.length, expanded, 'kids')}${body(node, expanded, rows(list))}</div>`;
         }).join('');
@@ -461,7 +467,7 @@ export class FocusMenu {
     const go = el => { if (el) { e.preventDefault(); el.focus(); el.scrollIntoView({ block: 'nearest' }); } };
     if (t === this.input) {
       if (e.key === 'ArrowDown') go(headings[0] ?? rows[0]);
-      else if (e.key === 'Enter') { e.preventDefault(); (rows.find(b => b.dataset.key || b.dataset.place !== undefined) ?? rows.find(b => b.dataset.toNear !== undefined))?.click(); }
+      else if (e.key === 'Enter') { e.preventDefault(); (rows.find(b => (b.dataset.key && !this.baraLand?.has(b.dataset.key)) || b.dataset.place !== undefined) ?? rows.find(b => b.dataset.toNear !== undefined))?.click(); }
       return;
     }
     const h = headings.indexOf(t);
@@ -494,11 +500,23 @@ export class FocusMenu {
     this.tab = PLACES;
     this.nodes.clear();
     this.regionsClosed = true;
+    this.setLander(true);
     for (const b of this.menu.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === PLACES));
     this.opener = opener;
     this.render();
     this.open(opener);
     this.menu.querySelector(`[data-tab="${PLACES}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
+
+  /** Rubriken, sökrutan och flikarna för Länder (på) eller Sök (av). */
+  setLander(on) {
+    this.lander = on;
+    const title = ui(on ? 'prova.lander.button' : 'top.focus');
+    this.menu.classList.toggle('lander', on);
+    this.menu.setAttribute('aria-label', title);
+    this.menu.querySelector('.layer-heading').textContent = title;
+    this.input.placeholder = ui(on ? 'prova.lander.search' : 'focus.placeholder');
+    this.input.setAttribute('aria-label', ui(on ? 'prova.lander.search' : 'focus.searchLabel'));
   }
 
   open(opener = this.button) {
@@ -529,6 +547,7 @@ export class FocusMenu {
     if (this.opener !== this.button) { // efter Länder öppnar Sök med Alla, som vanligt
       this.opener = this.button;
       this.regionsClosed = false;
+      this.setLander(false);
       this.query = this.input.value = '';
       this.tab = 'Alla';
       for (const b of this.menu.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === 'Alla'));

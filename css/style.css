@@ -684,6 +684,7 @@ body {
 .focus-node-body .focus-node-body { margin-left: 26px; border-left: 1px solid var(--line); }
 @media (max-width: 760px), (pointer: coarse) { .focus-node-toggle { min-height: 44px; } }
 @media (max-width: 760px) { .focus-node-toggle { font-size: var(--fs-1); } .focus-node-kids { font-size: var(--fs-2); } }
+.focus-menu.lander :is(.focus-tabs, .focus-sort) { display: none; } /* Länder (#4767) är en egen lista, utan Söks flikar */
 .focus-active {
   display: flex; align-items: center; gap: 10px; margin: 0 4px 4px; padding: 8px 10px;
   background: var(--night-3); border: 1px solid var(--line); border-radius: 8px;
@@ -3492,12 +3493,19 @@ details.used-by summary:hover { color: var(--parchment); }
   font: inherit; text-align: left; cursor: pointer;
 }
 .empire-area-choice:hover { background: var(--night-3); }
-.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; } /* innanför kanten: listan rullar och klipper annars ramen (#4767) */
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 /* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
 .empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
 .empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
-.platsruta .detail-close { min-width: 44px; min-height: 44px; }
+/* Över raden Länder och landskap här, som annars tar emot trycken (#4767) */
+.platsruta { z-index: var(--z-fokus); overflow-y: auto; padding-right: 12px; }
+.platsruta .detail-close { position: absolute; top: 4px; right: 4px; float: none; margin: 0; min-width: 44px; min-height: 44px; }
+.platsruta .rp-head { display: block; }
+.platsruta #platsruta-rubrik { min-height: 38px; margin-right: 44px; padding-top: 6px; box-sizing: border-box; }
+.platsruta-ar { font: 500 15px/1.2 var(--f-mono); }
+.platsruta .rp-note { font-size: 12px; }
+.platsruta .empire-area-choice { margin-top: 4px; border-color: var(--line); }
 .platsruta .platsruta-idag { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */

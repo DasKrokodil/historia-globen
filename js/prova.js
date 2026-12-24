@@ -15,7 +15,7 @@ export function provaNamn(search, byggt) {
 }
 
 /** Prov som DasKrokodil har godkänt för vanliga dev: på utan parameter i dev-bygget, fortfarande aldrig i produktion. */
-export const PA_PA_DEV = ['overraska', 'gissa', 'svarar', 'medaljer', 'platsruta', 'lander'];
+export const PA_PA_DEV = ['overraska', 'gissa', 'svarar', 'medaljer'];
 
 /** Påslagna namn. Med ?prova= gäller exakt det som står där (?prova=av stänger allt); utan parametern de godkända. */
 export function aktivaNamn(search, byggt) {
