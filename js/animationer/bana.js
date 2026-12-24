@@ -195,3 +195,19 @@ export function skuggtid(rader, plats) {
   }
   return null;
 }
+
+// ---------- En serie händelser i årsordning (js/animationer/serie.js) ----------
+/** Året (decimaltal) vid ms ur klockans hållpunkter [ms, år]: rät linje mellan dem, stilla före den första och efter den sista. */
+export function arVid(klocka, ms) {
+  const i = klocka.findLastIndex(k => k[0] <= ms);
+  if (i < 0) return klocka[0][1];
+  const a = klocka[i], b = klocka[i + 1];
+  return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
+}
+/** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
+export function tidForAr(klocka, ar) {
+  const i = klocka.findIndex(k => k[1] >= ar);
+  if (i <= 0) return i ? Infinity : klocka[0][0];
+  const a = klocka[i - 1], b = klocka[i];
+  return a[0] + (b[0] - a[0]) * (ar - a[1]) / (b[1] - a[1]);
+}
