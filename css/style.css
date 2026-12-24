@@ -6224,3 +6224,16 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
+
+/* Provläget teman (#4611): en enda ruta när temat börjar; resten ligger hopfällt eller döljs så länge rutan är öppen. */
+.app:has(#detail.theme-start:not([hidden])) :is(#focus-bar, .religion-legend, #jump-back, .just-nu, #next-pause) { display: none !important; }
+#detail.theme-start .theme-start-picture:empty { display: none; }
+#app.app #detail.theme-start .theme-start-picture .detail-fig { display: block; }
+#app.app #detail.theme-start .theme-start-picture .detail-fig img { aspect-ratio: auto; height: clamp(80px, 15dvh, 170px); }
+#detail.theme-start .detail-image-about { display: none; }
+@media (min-width: 761px) { .app.app.focusing:has(#detail.theme-start:not([hidden])) #detail.theme-start { max-height: calc(100dvh - 240px); } }
+#detail.theme-start .story > .focus-action { min-width: 160px; min-height: 44px; }
+@media (max-width: 760px) {
+  #app.app.app.focusing:has(#detail.theme-start:not([hidden])) #detail.theme-start { bottom: 76px; max-height: calc(100dvh - 76px - 180px); }
+  #app.app #detail.theme-start .theme-start-picture .detail-fig img { height: clamp(70px, 11dvh, 110px); }
+}

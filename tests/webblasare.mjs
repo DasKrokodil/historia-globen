@@ -3043,6 +3043,8 @@ async function run(browser, vp) {
         await tp.goto('about:blank');
         await tp.goto(url, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#detail [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
+        if (url.includes('prova=teman')) await tp.locator('#detail [data-close]').click(); // startrutan döljer raden Följer
         await tp.locator('#focus-next-event').waitFor({ state: 'visible', timeout: T.load });
         await tp.waitForTimeout(1500);
       };
@@ -3061,6 +3063,39 @@ async function run(browser, vp) {
         await tryck('#focus-prev-event', 'Anderna');
         if (!nara(await kamera(), [-15.8, -69.3])) throw new Error(`${motion}: Föregående gav ${await kamera()}, inte Anderna`);
       }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget teman (#4611): temat börjar med en enda ruta, och Nästa, Mer om temat och Stäng tar tillbaka resten', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async () => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?prova=teman&lang=sv#y=-7999&f=theme:mat`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#detail.theme-start [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
+      };
+      const syns = () => tp.evaluate(() => ['focus-bar', 'jump-back'].filter(id => document.getElementById(id).getClientRects().length));
+      await ladda();
+      await tp.locator('#detail.theme-start .theme-start-picture img').waitFor({ state: 'visible', timeout: T.step });
+      if ((await syns()).length) throw new Error(`annat syns bredvid rutan: ${await syns()}`);
+      const matt = await tp.evaluate(() => {
+        const box = document.getElementById('detail').getBoundingClientRect(), next = document.querySelector('#detail [data-scope-start]');
+        return { bred: document.documentElement.scrollWidth > innerWidth, utanfor: next.getBoundingClientRect().bottom > box.bottom,
+          fokus: document.activeElement === next, oppen: document.querySelector('#detail .theme-start-more').open };
+      });
+      if (matt.bred || matt.utanfor || !matt.fokus || matt.oppen) throw new Error(`fel startruta: ${JSON.stringify(matt)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-tema-startruta.png`) });
+      await tp.locator('#detail .theme-start-more > summary').click();
+      if (!await tp.locator('#detail .theme-start-more [data-theme-event]').first().isVisible()) throw new Error('Mer om temat visar inte innehållet');
+      await ladda();
+      await tp.keyboard.press('Enter'); // Nästa har fokus
+      await tp.locator('#detail [data-book-chapter]').waitFor({ state: 'visible', timeout: T.step });
+      if (!(await syns()).includes('focus-bar')) throw new Error('raden Följer kom inte tillbaka efter Nästa');
+      await ladda();
+      await tp.locator('#detail [data-close]').click();
+      if (!(await syns()).includes('focus-bar')) throw new Error('raden Följer kom inte tillbaka efter Stäng');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
