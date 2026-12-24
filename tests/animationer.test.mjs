@@ -377,6 +377,25 @@ test('Lindbergh: det är natt när texten säger det', () => {
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
 });
 
+test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tvivlen står i texten (#4739)', () => {
+  const m = animationer.find(x => x.event === 'ibn-battuta-resa'), tr = las(m.track);
+  const ben = new Set(las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.path.map(p => p.join())));
+  assert.ok(tr.rows.every(r => ben.has([r[3], r[2]].join())));
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  assert.equal(tr.dates, 'year'); // åren är ungefärliga
+  // varje skylt står på sin ort i ruttdatan (Kilwa Kisiwani, Zaitun och Konstantinopel har längre namn där)
+  const orter = las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.places), ruttnamn = { Kilwa: 'Kilwa Kisiwani', 'Quanzhou?': 'Zaitun (Quanzhou)', Konstantinopel: 'Konstantinopel (Istanbul)' };
+  for (const p of tr.places) assert.deepEqual([tr.rows[p.row][3], tr.rows[p.row][2]], orter.find(o => o.name.sv === (ruttnamn[p.name.sv] ?? p.name.sv)).at, p.name.sv);
+  const [[a, b]] = tr.doubt, kina = tr.places.find(p => p.name.sv === 'Quanzhou?').row;
+  assert.deepEqual(tr.rows[a].slice(2), tr.rows[b].slice(2)); // ut från Sumatra och tillbaka dit
+  assert.ok(a < kina && kina < b);
+  const ar = ms => new Date(Date.parse(tr.start) + timmeVid(tr.pace.map(([at, hour]) => ({ at, hour })), ms) * 3600e3).getUTCFullYear();
+  const steg = del => m.steps.find(s => s.text.sv.includes(del)).at;
+  assert.equal(ar(0), 1325);
+  assert.ok([1344, 1345].includes(ar(steg('Kina?'))) && ar(steg('hemma igen')) === 1349 && ar(m.duration) === 1354);
+  for (const ord of ['ur minnet', 'Forskare tror inte', 'Streckat', 'Sanaa och Bolghar är utelämnade']) assert.ok(m.caption.sv.includes(ord), ord);
+});
+
 const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
 
 test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, och sluttiden är landstigningen', () => {
@@ -488,6 +507,16 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal i rutan', () => {
+  const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
+  assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
+  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -502,8 +531,18 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
-  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'atombomberna-hiroshima-nagasaki',
+    'attackerna-11-september-2001',
+    'jordbavningen-i-lissabon-1755',
+    'jordbavningen-i-valdivia-1960',
+    'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'krakatau-1883',
+    'pinatubos-utbrott-1991',
+    'tjernobylkatastrofen',
+    'tsunamin-i-indiska-oceanen-2004',
+    'vesuvius-79',
+  ]);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
