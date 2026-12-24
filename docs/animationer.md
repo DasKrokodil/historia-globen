@@ -21,6 +21,34 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?pr
 
 En ny animation av en sort som redan finns behöver ofta bara en post och en befintlig scen.
 
+## Rörelsetyper
+En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
+
+Bara `manskugga` är byggd. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+
+| Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
+|---|---|---|---|---|
+| Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919 |
+| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
+| Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
+| Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
+| Rutt med figur | `rutt` | tid, latitud, longitud | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
+
+**Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
+
+### Så lägger du till en rörelsetyp
+1. Skriv `js/animationer/<scene>.js` med gränssnittet nedan. `manskugga.js` är förlagan.
+2. Lägg raden i `SCENER` i `js/animationer.js` och namnet i `scene` i `schemas/moments.schema.json`.
+3. Beskriv kolumnerna i `track` här och i [datamodell.md](datamodell.md).
+4. Lägg beräkningar som fler scener kan ha nytta av i `bana.js`, som rena funktioner med prov.
+
+### Bra att veta
+- `radVid(rader, i, vinklar)` ger läget mellan två rader. Skicka med longitudens kolumn i `vinklar` om banan passerar datumlinjen, annars går den åt fel håll runt jorden. `vinkel` ger avståndet mellan två platser längs jordytan, `narmast` raden närmast en plats.
+- **Datumlinjen i Platt karta:** en linje från 179 till −179 grader dras tvärs över hela kartan om den inte delas. `manskugga` delar den inte. Gäller tsunamin 1960 och Hōkūleʻa.
+- **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
+- **`manskugga` är inte helt generell:** kamerans läge är satt för förmörkelsen 1919 och tabellen måste ha en rad per minut. En annan förmörkelse behöver få kameran räknad ur `track`.
+
 ## Scenens gränssnitt
 
 ```js
@@ -48,8 +76,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 ## Testa
 ```
 node --test tests/animationer.test.mjs
-python3 scripts/validate-site.py
+bash scripts/build-site.sh
 ENDAST="Animationer" BREDD=dator node tests/webblasare.mjs 8000
 ENDAST="Animationer" BREDD=mobil node tests/webblasare.mjs 8000
 ```
+`build-site.sh` bygger `dist/` och kör valideringen på den. Kör inte `python3 scripts/validate-site.py` ensam: den granskar den `dist/` som råkar ligga kvar och kan ge falska fel.
+
 Titta själv på globen, i Platt karta och med lugn rörelse.
