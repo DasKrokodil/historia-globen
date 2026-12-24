@@ -142,10 +142,14 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    om.replaceChildren(mark, ` ${t(post.caption)} `);
-    if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
-    else if (lugn()) om.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
-    om.append(`${ui('detail.source')} `);
+    // På en låg mobil skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
+    const lag = smalt.matches && innerHeight < 720, resten = document.createElement(lag ? 'details' : 'span');
+    if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
+    om.replaceChildren(mark, ' ', resten);
+    resten.append(`${t(post.caption)} `);
+    if (!$('flat-view').hidden) resten.append(`${ui('animation.flat')} ${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
+    resten.append(`${ui('detail.source')} `);
     const antal = {};
     post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
@@ -153,7 +157,7 @@ export async function createAnimationer(app) {
       a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
       const nr = antal[a.textContent] = (antal[a.textContent] ?? 0) + 1;
       if (nr > 1) a.textContent += ` (${nr})`;
-      om.append(i ? ', ' : '', a);
+      resten.append(i ? ', ' : '', a);
     });
   }
 
@@ -178,8 +182,12 @@ export async function createAnimationer(app) {
     ruta.hidden = false;
     // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
     stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
+    if (nu.scen.platser) { const li = document.createElement('li'); li.textContent = nu.scen.platser; stegen.append(li); }
     rubrik.style.minHeight = '';
-    rubrik.style.minHeight = `${Math.max(...post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; }))}px`;
+    const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
+    // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
+    if (smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop();
+    rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();

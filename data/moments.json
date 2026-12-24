@@ -174,11 +174,11 @@
         "iarc-2006-tjernobyl"
       ],
       "caption": {
-        "sv": "Slöjan visar när molnet först mättes i varje land, inte hur mycket som föll. Mellan mätningarna är den utjämnad. För Belarus, Ryssland och nordöstra Ukraina är tiden beräknad ur vindarna. Tio dygn på femton sekunder.",
-        "en": "The veil shows when the cloud was first measured in each country, not how much fell. It is smoothed between the measurements. For Belarus, Russia and north-eastern Ukraine the time is calculated from the winds. Ten days in fifteen seconds.",
-        "de": "Der Schleier zeigt, wann die Wolke in jedem Land zuerst gemessen wurde, nicht wie viel niederging. Zwischen den Messungen ist er geglättet. Für Belarus, Russland und die Nordostukraine ist die Zeit aus den Winden berechnet. Zehn Tage in fünfzehn Sekunden.",
-        "es": "El velo muestra cuándo se midió la nube por primera vez en cada país, no cuánto cayó. Entre las mediciones está suavizado. Para Bielorrusia, Rusia y el noreste de Ucrania, el momento se calcula a partir de los vientos. Diez días en quince segundos.",
-        "fr": "Le voile montre quand le nuage a été mesuré pour la première fois dans chaque pays, pas la quantité retombée. Il est lissé entre les mesures. Pour le Bélarus, la Russie et le nord-est de l’Ukraine, le moment est calculé d’après les vents. Dix jours en quinze secondes."
+        "sv": "Slöjan visar när molnet först mättes på olika håll, inte hur mycket som föll. Molnet nådde längre än slöjan. Mellan mätningarna är den utjämnad. För Belarus, Litauen, delar av Ryssland och nordöstra Ukraina är tiden beräknad ur vindarna. Tio dygn på femton sekunder.",
+        "en": "The veil shows when the cloud was first measured in different places, not how much fell. The cloud reached further than the veil. It is smoothed between the measurements. For Belarus, Lithuania, parts of Russia and north-eastern Ukraine the time is calculated from the winds. Ten days in fifteen seconds.",
+        "de": "Der Schleier zeigt, wann die Wolke an verschiedenen Orten zuerst gemessen wurde, nicht wie viel niederging. Die Wolke reichte weiter als der Schleier. Zwischen den Messungen ist er geglättet. Für Belarus, Litauen, Teile Russlands und die Nordostukraine ist die Zeit aus den Winden berechnet. Zehn Tage in fünfzehn Sekunden.",
+        "es": "El velo muestra cuándo se midió la nube por primera vez en distintos lugares, no cuánto cayó. La nube llegó más lejos que el velo. Entre las mediciones está suavizado. Para Bielorrusia, Lituania, partes de Rusia y el noreste de Ucrania, el momento se calcula a partir de los vientos. Diez días en quince segundos.",
+        "fr": "Le voile montre quand le nuage a été mesuré pour la première fois à différents endroits, pas la quantité retombée. Le nuage est allé plus loin que le voile. Il est lissé entre les mesures. Pour le Bélarus, la Lituanie, une partie de la Russie et le nord-est de l’Ukraine, le moment est calculé d’après les vents. Dix jours en quinze secondes."
       },
       "steps": [
         {
@@ -204,21 +204,21 @@
         {
           "at": 10500,
           "text": {
-            "sv": "Vinden vänder. Molnet når Centraleuropa, sedan Balkan, Italien och västra Europa. Där det regnar faller mest till marken.",
-            "en": "The wind turns. The cloud reaches Central Europe, then the Balkans, Italy and Western Europe. Most falls to the ground where it rains.",
-            "de": "Der Wind dreht. Die Wolke erreicht Mitteleuropa, dann den Balkan, Italien und Westeuropa. Wo es regnet, geht am meisten nieder.",
-            "es": "El viento cambia. La nube llega a Europa Central y luego a los Balcanes, Italia y Europa Occidental. Donde llueve cae más al suelo.",
-            "fr": "Le vent tourne. Le nuage atteint l’Europe centrale, puis les Balkans, l’Italie et l’Europe de l’Ouest. Là où il pleut, les retombées sont les plus fortes."
+            "sv": "Vinden har vänt. Den 29 april nådde molnet Centraleuropa, och nu når det Balkan, Italien och västra Europa. Där det regnar faller mest till marken.",
+            "en": "The wind has turned. On 29 April the cloud reached Central Europe; now it reaches the Balkans, Italy and Western Europe. Most falls to the ground where it rains.",
+            "de": "Der Wind hat gedreht. Am 29. April erreichte die Wolke Mitteleuropa, nun den Balkan, Italien und Westeuropa. Wo es regnet, geht am meisten nieder.",
+            "es": "El viento ha cambiado. El 29 de abril la nube llegó a Europa Central; ahora llega a los Balcanes, Italia y Europa Occidental. Donde llueve cae más al suelo.",
+            "fr": "Le vent a tourné. Le 29 avril, le nuage a atteint l’Europe centrale ; il atteint maintenant les Balkans, l’Italie et l’Europe de l’Ouest. Les retombées sont plus fortes là où il pleut."
           }
         },
         {
           "at": 18000,
           "text": {
-            "sv": "Det var en tragedi. 116 000 människor flyttades genast från sina hem. Till 2005 hade färre än 50 dödsfall knutits direkt till strålningen. Hur många som dör av cancer är omtvistat: upp till 4 000 bland de mest utsatta (WHO), 6 700–38 000 i hela Europa (IARC).",
-            "en": "It was a tragedy. 116,000 people were moved from their homes at once. By 2005, fewer than 50 deaths had been linked directly to the radiation. How many will eventually die of cancer is disputed: up to 4,000 among those most exposed (WHO), 6,700–38,000 across Europe (IARC).",
-            "de": "Es war eine Tragödie. 116.000 Menschen mussten sofort ihr Zuhause verlassen. Bis 2005 wurden weniger als 50 Todesfälle direkt auf die Strahlung zurückgeführt. Wie viele am Ende an Krebs sterben, ist umstritten: bis zu 4.000 unter den am stärksten Betroffenen (WHO), 6.700–38.000 in ganz Europa (IARC).",
-            "es": "Fue una tragedia. 116 000 personas fueron trasladadas de inmediato de sus hogares. Hasta 2005, menos de 50 muertes se habían vinculado directamente a la radiación. Cuántas personas morirán al final de cáncer es objeto de debate: hasta 4000 entre las más expuestas (OMS), 6700–38 000 en toda Europa (IARC).",
-            "fr": "Ce fut une tragédie. 116 000 personnes ont été aussitôt évacuées de chez elles. En 2005, moins de 50 décès avaient été directement attribués aux radiations. Le nombre final de morts par cancer est controversé : jusqu’à 4 000 parmi les plus exposés (OMS), 6 700 à 38 000 dans toute l’Europe (CIRC)."
+            "sv": "Det var en tragedi. 116 000 människor fick lämna sina hem kort efter olyckan. Hur många som till slut dör av strålningen är osäkert: upp till 4 000 bland de mest utsatta (WHO), omkring 16 000 i hela Europa (IARC, spann 6 700–38 000).",
+            "en": "It was a tragedy. 116,000 people had to leave their homes soon after the accident. How many will eventually die from the radiation is uncertain: up to 4,000 among those most exposed (WHO), about 16,000 across Europe (IARC, range 6,700–38,000).",
+            "de": "Es war eine Tragödie. 116.000 Menschen mussten kurz nach dem Unfall ihr Zuhause verlassen. Wie viele am Ende an der Strahlung sterben, ist ungewiss: bis zu 4.000 unter den am stärksten Betroffenen (WHO), rund 16.000 in ganz Europa (IARC, Spanne 6.700–38.000).",
+            "es": "Fue una tragedia. 116 000 personas tuvieron que dejar sus hogares poco después del accidente. Cuántas morirán al final por la radiación es incierto: hasta 4000 entre las más expuestas (OMS), unas 16 000 en toda Europa (IARC, entre 6700 y 38 000).",
+            "fr": "Ce fut une tragédie. 116 000 personnes ont dû quitter leur foyer peu après l’accident. Le nombre final de morts dues aux radiations est incertain : jusqu’à 4 000 parmi les plus exposés (OMS), environ 16 000 dans toute l’Europe (CIRC, fourchette de 6 700 à 38 000)."
           }
         }
       ],

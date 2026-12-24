@@ -29,7 +29,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     fragmentShader: `uniform sampler2D falt; uniform vec4 ruta; uniform float dag; uniform vec3 dis; varying vec2 k;
       void main(){ vec2 q = (vec2(k.x * 360.0 - 180.0, k.y * 180.0 - 90.0) - ruta.xy) / ruta.zw;
         if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) discard;
-        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON}, f.r, dag) * 0.62;
+        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON}, f.r, dag) * 0.72;
         if (a < 0.004) discard;
         gl_FragColor = vec4(dis, a);
         #include <colorspace_fragment>
@@ -39,9 +39,10 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => bild.dispose());
   grupp.add(skal);
 
+  const nar = r => (r.fran === r.till ? datum.format(tid(r.fran)) : datum.formatRange(tid(r.fran), tid(r.till)));
   const skyltar = tr.places.filter(p => !(p.wide && smal())).map(p => {
-    const r = platser[p.row], nar = r.fran === r.till ? datum.format(tid(r.fran)) : datum.formatRange(tid(r.fran), tid(r.till));
-    return { dag: r.dag, at: r.at, etikett: etikett(r.at, text(p.name), nar, { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: false }) };
+    const r = platser[p.row];
+    return { dag: r.dag, at: r.at, etikett: etikett(r.at, text(p.name), nar(r), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: false }) };
   });
 
   return {
@@ -59,11 +60,12 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     },
     egenKlocka: true,
     utanSken: true,
+    platser: tr.places.map(p => { const r = platser[p.row]; return `${text(p.name)} ${nar(r)}`; }).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, BW, BH, u) {
       const x = lo => (lo + 180) / 360 * BW, y = la => (90 - la) / 180 * BH;
       const duk = document.createElement('canvas'), c = duk.getContext('2d'); duk.width = W; duk.height = H;
       const data = c.createImageData(W, H), f = farg('--ice-edge').getStyle().match(/\d+/g).map(Number);
-      falt.forEach((q, i) => data.data.set([...f.slice(0, 3), 255 * q.tat * mjuk(q.dag - TON, q.dag, dagar) * 0.62], ((H - 1 - Math.floor(i / W)) * W + i % W) * 4));
+      falt.forEach((q, i) => data.data.set([...f.slice(0, 3), 255 * q.tat * mjuk(q.dag - TON, q.dag, dagar) * 0.72], ((H - 1 - Math.floor(i / W)) * W + i % W) * 4));
       c.putImageData(data, 0, 0);
       ctx.drawImage(duk, x(v), y(s + H * STEG), x(v + W * STEG) - x(v), y(s) - y(s + H * STEG));
       for (const p of skyltar) for (const [r, fyll] of [[5, 'rgba(12,24,44,0.85)'], [3.5, 'rgba(255,226,140,1)']]) { ctx.beginPath(); ctx.arc(x(p.at[0]), y(p.at[1]), r * u, 0, Math.PI * 2); ctx.fillStyle = fyll; ctx.fill(); }

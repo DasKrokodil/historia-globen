@@ -230,7 +230,7 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), tr = las(post.track);
   assert.deepEqual(tr.columns, ['lat', 'lon', 'from', 'to']);
   assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5); // rad 0 är kraftverket
-  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] < tr.hours / 24));
+  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
   const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row].slice(2);
   assert.deepEqual(['Polen', 'Sverige', 'Österrike', 'Grekland', 'Storbritannien'].map(rad), [[1, 1], [1, 1], [3, 3], [6, 6], [6, 6]]); // 27 april, 29 april och 2 maj
   const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: i ? (r[2] + r[3]) / 2 + 0.5 : 0 }));

@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Dagen då ämnen från Tjernobyl först mättes i varje land, ur Hull 1986 (BNL-38550, tabell 2, 4, 5 och 6), öppnad 2026-12-24. from och to är dagar efter den 26 april 1986 (1 = 27 april); två olika tal betyder att källan anger ett spann. Tabellen gäller länder, ibland en landsända. Platsen i raden är vald här för att stå för landet: orten i källan när en sådan nämns, annars huvudstaden eller en stad i landsändan. De fyra sista raderna (Homel, Brjansk, Sumy, Poltava) är inte mätningar utan IAEA:s beräknade vindar (Pub. 1239, s. 21): från den 27 april kl. 12 till den 29 april mot Homel och Brjansk, och 29–30 april mot Sumy och Poltava. Där gäller dagarna utsläppet, så ankomsten kan vara något senare. Utelämnat: Tjeckoslovakien, Moskva och Leningrad (frågetecken i källan) samt länder utanför Europa och Turkiet. Norra Storbritannien har den 5 maj som första dag men mätvärden från Skottland redan den 4 maj i samma rad; här används den 4 maj. Rad 0 är kraftverket, där slöjan börjar den 26 april. Städernas lägen är Natural Earths (public domain) och platslistans. Raderna i ordning: Tjernobyl; Bialystok (nordöstra Polen); Stockholm (östra Sverige); Köpenhamn; Helsingfors; Oslo; Wien; Budapest; München (Bayern); Zürich (norra Schweiz); Sankt Gallen (östra Schweiz); Belgrad; Zagreb; Bukarest; Rom; Aten; Tirana; Köln (Jülich i nordvästra Tyskland); Bryssel; Amsterdam; Paris; Dublin; London (södra Storbritannien); Edinburgh (Skottland); Madrid; Lissabon; Ankara; Kiev; Homel; Brjansk; Sumy; Poltava.",
+  "notes": "Dagen då ämnen från Tjernobyl först mättes i varje land, ur Hull 1986 (BNL-38550, tabell 2, 4, 5 och 6), öppnad 2026-12-24. from och to är dagar efter den 26 april 1986 (1 = 27 april); två olika tal betyder ett spann i källan. Tabellen gäller länder, ibland en landsända. Orten i raden är vald här för att stå för landet: orten i källan när en sådan nämns, annars huvudstaden eller en stad i landsändan. Hamburg och Istanbul är andra orter för Nordtyskland och Turkiet, så att slöjan inte når dem för tidigt. Moskva och Leningrad (S:t Petersburg) har frågetecken i källan och är osäkra. De sju sista raderna (Hrodna, Kaliningrad, Brest, Homel, Brjansk, Sumy, Poltava) är inte mätningar utan läsningar av IAEA:s beräknade vindar (Pub. 1239, s. 21 och figur 3.2): utsläppet till kl. 12 den 26 april mot Belarus, Litauen, Kaliningrad och Sverige, nästa dygn mot Polesien och Polen, 27–29 april mot Homel och Brjansk, 29–30 april mot Sumy och Poltava. Där gäller dagarna utsläppet, så ankomsten kan vara något senare. Molnet nådde Sverige den 27 april men upptäcktes där först den 28 (IAEA Bulletin 28-3). Utelämnat: Tjeckoslovakien (frågetecken i källan) samt länder utanför Europa och Turkiet, som Kuwait, Japan och USA. Norra Storbritannien har den 5 maj som första dag men mätvärden från Skottland redan den 4 maj i samma rad; här används den 4 maj. Rad 0 är kraftverket. Städernas lägen är Natural Earths (public domain) och platslistans. Raderna i ordning: Tjernobyl; Bialystok (nordöstra Polen); Stockholm (östra Sverige); Köpenhamn; Helsingfors; Oslo; Wien; Budapest; München (Bayern); Zürich (norra Schweiz); Sankt Gallen (östra Schweiz); Belgrad; Zagreb; Bukarest; Rom; Aten; Tirana; Köln (Jülich i nordvästra Tyskland); Bryssel; Amsterdam; Paris; Dublin; London (södra Storbritannien); Edinburgh (Skottland); Madrid; Lissabon; Ankara; Istanbul; Hamburg (norra Tyskland); Moskva; Leningrad; Kiev; Hrodna; Kaliningrad; Brest; Homel; Brjansk; Sumy; Poltava.",
   "source": "osti-hull-1987-tjernobyl",
   "start": "1986-04-26T00:00Z",
   "hours": 240,
@@ -70,7 +70,8 @@
         "fr": "Grèce"
       },
       "side": "west",
-      "dy": 10
+      "dy": 10,
+      "wide": true
     },
     {
       "row": 22,
@@ -82,7 +83,8 @@
         "fr": "Royaume-Uni"
       },
       "side": "west",
-      "wide": true
+      "wide": true,
+      "dy": -46
     }
   ],
   "columns": [
@@ -119,7 +121,14 @@
     [40.402, -3.685, 7, 7],
     [38.725, -9.147, 9, 9],
     [39.929, 32.862, 9, 9],
+    [41.107, 29.008, 9, 9],
+    [53.552, 9.998, 6, 7],
+    [55.754, 37.614, 8, 8],
+    [59.941, 30.314, 10, 10],
     [50.435, 30.515, 5, 5],
+    [53.678, 23.834, 0, 1],
+    [54.7, 20.497, 0, 1],
+    [52.1, 23.7, 1, 1],
     [52.43, 31.0, 1, 3],
     [53.26, 34.43, 1, 3],
     [50.924, 34.781, 3, 4],
