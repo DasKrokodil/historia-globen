@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Air.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "bach-blir-thomaskantor__Air.ogg",
+   "bytes": 3615929,
+   "sha256": "8ee948ebc5912c5d0d7d3b7b31f714140d182e6fef45ba56ab99268c3bfcb60f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Air.ogg",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
