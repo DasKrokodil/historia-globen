@@ -21176,6 +21176,19 @@ async function run(browser, vp) {
         }
         if (i < steps.length - 1) await card.locator('.geo-play').click({ timeout: T.step });
       }
+      // Nedslaget (#4719): Spela igen startar om förloppet, och med minskad rörelse visas slutbilden direkt, utan knappen
+      const nedslag = () => cp.evaluate(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag);
+      await cp.emulateMedia({ reducedMotion: 'no-preference' });
+      await card.locator('.geo-step').first().click({ timeout: T.step }); // Föregående, och tillbaka: kortet ritas om
+      await card.locator('.geo-play').click({ timeout: T.step });
+      await card.locator('.geo-tour-replay').click({ timeout: T.step });
+      if (await nedslag() === 'klart') throw new Error('Spela igen startade inte om nedslaget');
+      await cp.emulateMedia({ reducedMotion: 'reduce' });
+      await cp.waitForFunction(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag === 'klart', null, { timeout: T.step });
+      await card.locator('.geo-step').first().click({ timeout: T.step });
+      await card.locator('.geo-play').click({ timeout: T.step });
+      await cp.waitForFunction(() => document.querySelector('canvas[data-nedslag]')?.dataset.nedslag === 'klart', null, { timeout: T.step });
+      if (await card.locator('.geo-tour-replay').count()) throw new Error('Spela igen visas trots minskad rörelse');
       await card.locator('.geo-play').click({ timeout: T.step }); // Klar
       const slut = await cp.evaluate(() => ({ dolda: [...document.querySelectorAll('.geo-tour')].every(k => k.hidden), fokus: document.activeElement?.dataset.tour, reglage: document.querySelector('.geo-track').offsetParent !== null }));
       if (!slut.dolda || slut.fokus !== 'dinosaurernas-tid' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
