@@ -3204,6 +3204,21 @@
       }
     },
     {
+      "eventId": "chandrayaan-1-skjuts-upp-2008",
+      "eventTitle": "Chandrayaan-1, Indiens första månsond, skjuts upp",
+      "file": "images/events/chandrayaan-1-skjuts-upp-2008.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL/Brown",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-1-skjuts-upp-2008",
+        "title": "NASA Image and Video Library: Moon Mapper Looks Homeward (PIA12158)",
+        "url": "https://images.nasa.gov/details/PIA12158",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "chappes-telegraf-paris-lille",
       "eventTitle": "Chappes optiska telegraf mellan Paris och Lille",
       "file": "images/events/chappes-telegraf-paris-lille.webp",
@@ -7488,6 +7503,21 @@
       }
     },
     {
+      "eventId": "hubble-skjuts-upp-1990",
+      "eventTitle": "Rymdteleskopet Hubble skjuts upp",
+      "file": "images/events/hubble-skjuts-upp-1990.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-hubble-skjuts-upp-1990",
+        "title": "NASA Image and Video Library: Hubble Space Telescope (HST) grappled by OV-103's RMS during STS-31 checkout (s31-10-019)",
+        "url": "https://images.nasa.gov/details/s31-10-019",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "hudiksvall-grundas",
       "eventTitle": "Hudiksvall grundas",
       "file": "images/events/hudiksvall-grundas.webp",
@@ -8535,6 +8565,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yersinia_pestis_wayson.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jwst-skjuts-upp-2021",
+      "eventTitle": "Rymdteleskopet James Webb skjuts upp",
+      "file": "images/events/jwst-skjuts-upp-2021.webp",
+      "kind": "historisk",
+      "credit": "NASA/Bill Ingalls",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-jwst-skjuts-upp-2021",
+        "title": "NASA Image and Video Library: James Webb Space Telescope Launch (NHQ202112250010)",
+        "url": "https://images.nasa.gov/details/NHQ202112250010",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -11680,6 +11725,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "mir-skjuts-upp-1986",
+      "eventTitle": "Rymdstationen Mir skjuts upp",
+      "file": "images/events/mir-skjuts-upp-1986.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mir-skjuts-upp-1986",
+        "title": "NASA Image and Video Library: Mir space station as seen from shuttle Atlantis (sts074-716-021)",
+        "url": "https://images.nasa.gov/details/sts074-716-021",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
     },
     {
       "eventId": "misliya",
@@ -20154,6 +20214,21 @@
       }
     },
     {
+      "eventId": "sts-1-columbia-forsta-rymdfarjan-1981",
+      "eventTitle": "Rymdfärjan Columbia gör den första färden",
+      "file": "images/events/sts-1-columbia-forsta-rymdfarjan-1981.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981",
+        "title": "NASA Image and Video Library: Space Shuttle Projects (uppskjutningen av STS-1) (8111969)",
+        "url": "https://images.nasa.gov/details/8111969",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "su-songs-urtorn",
       "eventTitle": "Su Songs vattendrivna astronomiska urtorn",
       "file": "images/events/su-songs-urtorn.webp",
@@ -23142,6 +23217,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Emiliano_Zapata4.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "zarya-forsta-modulen-till-iss-1998",
+      "eventTitle": "Zarya, första modulen till Internationella rymdstationen, skjuts upp",
+      "file": "images/events/zarya-forsta-modulen-till-iss-1998.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-zarya-forsta-modulen-till-iss-1998",
+        "title": "NASA Image and Video Library: Zenith (-ZA/Plane III) side of the FGB/Zarya (sts088-719-059)",
+        "url": "https://images.nasa.gov/details/sts088-719-059",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {

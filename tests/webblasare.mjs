@@ -3216,6 +3216,16 @@ async function run(browser, vp) {
       const kamera = await tp.locator('#globe-canvas').getAttribute('data-camera');
       await tp.waitForFunction(k => document.getElementById('globe-canvas').dataset.camera !== k, kamera, { timeout: T.step });
       if (Number(await tp.locator('#globe-canvas').getAttribute('data-figurer')) !== 1) throw new Error('Spela resan visar inte ett skepp');
+      // Cheopspyramiden (#4681): stilla figur på Giza, och ett klick på den öppnar samma kort som markören
+      await tp.goto('about:blank'); // bara nytt hashvärde skulle inte ladda om sidan
+      await ladda(`${BASE}?prova=figurer#y=-2599&c=29.979,31.134,3`);
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stilla === '1', null, { timeout: T.load });
+      await tp.waitForTimeout(3500); // figuren har rest sig
+      const ruta = await tp.locator('#globe-canvas').boundingBox();
+      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkt')).split(',').map(Number);
+      await tp.mouse.click(ruta.x + px, ruta.y + py);
+      await tp.locator('#detail').waitFor({ timeout: T.step });
+      if (!/Cheops|Khufu/.test(await tp.locator('#detail').innerText())) throw new Error('klicket på pyramiden öppnade inte Cheopspyramiden');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
@@ -3292,6 +3302,70 @@ async function run(browser, vp) {
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }
+  });
+  await check('Klotet i rymddialogen (?prova=rymden, #4685): landningarna följer datan, ett tryck öppnar händelsen, allt frigörs, inget utan parametern (#1527)', async () => {
+    const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
+    const { tp, tctx, errs } = await touchPage(vp, { reducedMotion: 'reduce' }); // klotet hoppar till platsen, så den valda pricken ligger mitt i rutan
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1969`);
+      if (await tp.locator('[data-klot-oppna]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /himlaklot/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      const klar = () => tp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
+      for (const [body, ar] of [['moon', 1969], ['mars', 1976]]) { // årets första landningar: fler kommer senare
+        await ladda(`${BASE}?prova=rymden&kropp=${body}#y=${ar}`);
+        const poster = doc.items.filter(i => i.body === body && i.review !== 'draft');
+        const oppna = tp.locator(`[data-klot-oppna="${body}"]`);
+        await oppna.click({ timeout: T.load });
+        await klar();
+        const val = tp.locator('.klot-val input');
+        if (!await val.isChecked()) await val.check();
+        const ids = await tp.locator('[data-klot-plats]').evaluateAll(l => l.map(e => e.dataset.klotPlats).sort().join());
+        if (ids !== poster.map(i => i.id).sort().join()) throw new Error(`${body}: listan har ${ids}`);
+        await val.uncheck();
+        const fore = await tp.locator('[data-klot-plats]').count();
+        if (fore >= poster.length) throw new Error(`${body}: senare landningar syns ändå`);
+        await val.check();
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-klot-${body}.png`) });
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+        // Piltangenten vrider, och i vila ritas inget
+        const bilder = () => tp.locator('.klot-ram').evaluate(e => Number(e.dataset.klot));
+        const a = await bilder();
+        await tp.locator('.klot-ram canvas').press('ArrowLeft');
+        await tp.waitForFunction(n => Number(document.querySelector('.klot-ram').dataset.klot) > n, a, { timeout: T.step });
+        await tp.waitForTimeout(300);
+        const vila = await bilder();
+        await tp.waitForTimeout(500);
+        if (await bilder() !== vila) throw new Error('klotet ritas om i vila');
+        // Escape stänger och frigör, och fokus går tillbaka till knappen
+        const gl = await tp.locator('.klot-ram canvas').evaluateHandle(c => c);
+        await tp.keyboard.press('Escape');
+        await tp.locator('#moon-dialog').waitFor({ state: 'hidden', timeout: T.step });
+        await tp.waitForFunction(c => (c.getContext('webgl2') ?? c.getContext('webgl')).isContextLost(), gl, { timeout: T.step });
+        if (!await oppna.evaluate(e => e === document.activeElement)) throw new Error('fokus gick inte tillbaka till knappen');
+        // En rad i listan öppnar händelsen; därifrån öppnas klotet med platsen i mitten, och ett tryck där leder tillbaka
+        const mal = poster.at(-1);
+        await oppna.click();
+        await klar();
+        await val.check(); // valet börjar om varje gång klotet öppnas
+        await tp.locator(`[data-klot-plats="${mal.id}"]`).click();
+        await tp.waitForFunction(id => document.activeElement?.closest(`#detail[data-event-id="${id}"]`), mal.eventId, { timeout: T.step }); // fokus följer med till faktarutan
+        await tp.locator(`#detail[data-event-id="${mal.eventId}"] [data-moon]`).click({ timeout: T.step });
+        await klar();
+        const kant = await tp.locator('.klot-ram canvas').boundingBox();
+        await tp.mouse.click(kant.x + kant.width / 2, kant.y + kant.height / 2);
+        await tp.locator('#moon-dialog').waitFor({ state: 'hidden', timeout: T.step });
+        if (!await tp.locator(`#detail[data-event-id="${mal.eventId}"]`).isVisible()) throw new Error('trycket på pricken ledde inte till händelsen');
+        // Den platta kartan ligger ett tryck bort
+        await tp.locator('#detail [data-moon]').click();
+        await tp.locator('.klot-byt').click();
+        await tp.locator('.moon-frame').waitFor({ state: 'visible', timeout: T.step });
+        if (await tp.locator('.klot-ram').isVisible()) throw new Error('klotet syns bredvid den platta kartan');
+        await tp.keyboard.press('Escape');
+        await tp.locator('#moon-dialog').waitFor({ state: 'hidden', timeout: T.step });
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
   });
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();

@@ -196,6 +196,7 @@ const identicalUiExceptions = {
   'place.type.territory': ['de'], // Territorium heter det på svenska och tyska (#3755).
   'teacher.prehist.t1': ['de'], // Art heter Art också på tyska (#1102).
   'detail.perspectives.experiment': ['en', 'de'], // Experiment stavas lika (märkningen av perspektivrutan, #2610).
+  'prova.klot.titleMars': ['en', 'de', 'fr'], // Planetens namn stavas lika (#4685).
   'geo.level.eon': ['en'], // Eon stavas lika (#4677).
   'geo.level.era': ['en', 'es'], // Era stavas lika (#4677).
   'geo.level.period': ['en'], // Period stavas lika (#4677).
