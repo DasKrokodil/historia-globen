@@ -710,7 +710,8 @@
         "ia-warren-field-2013",
         "klein-goldewijk-2017-essd",
         "mdpi-kusters-adamorobe",
-        "pleiades-ulpiana"
+        "pleiades-ulpiana",
+        "pleiades-vesuvius-79"
       ]
     },
     {
@@ -1358,6 +1359,7 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
+        "doronzo-2022-vesuvius",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
@@ -11204,6 +11206,13 @@
       ]
     },
     {
+      "license": "Länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "mtu-vesuvius-79",
+        "plinius-brev-vesuvius"
+      ]
+    },
+    {
       "license": "Länkad källa: bara läst, ingen text kopierad",
       "sourceIds": [
         "bbcmundo-marcapasos",
@@ -12343,6 +12352,7 @@
         "pigafetta-blair-robertson-34",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
+        "symons-1888-krakatoa",
         "us-historian-kosovo",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
@@ -12395,6 +12405,7 @@
     {
       "license": "Public domain (NOAA)",
       "sourceIds": [
+        "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
         "noaa-sos-chile-1960"
@@ -14970,6 +14981,12 @@
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författarna och Geological Society of London (bara länkad, ingen text kopierad; läst som accepterat manuskript på figshare.le.ac.uk)",
+      "sourceIds": [
+        "scarpati-2025-vesuvius"
       ]
     },
     {

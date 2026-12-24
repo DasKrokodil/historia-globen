@@ -118,8 +118,9 @@ export function createRender(app) {
   // annars ritas inget mellan refresh.
   // Regionvyn på globen (#1644): som i Platt vys regionvy ritas bara lagren som räknar i skärmpixlar (platsens linje med omgivningen
   // nedtonad); world-lagren kommer tillbaka när vyn lämnas. Utan den är allt som förut
+  // En animation av ett litet område (js/animationer.js) döljer dem på samma sätt
   // px (#3027): bildpunkter per skärmpixel i det skarpa utsnittet, så att rikenas kanter inte växer med zoomen; saknas i helbilden
-  const globeView = px => (app.region?.globeOpen ? { region: true, px } : px ? { px } : null);
+  const globeView = px => (app.region?.globeOpen || app.animationNara ? { region: true, px } : px ? { px } : null);
   globe.detail.setLayers((ctx, W, H, drawFaded, px) => registry.draw(ctx, W, H, state, drawFaded, globeView(px)));
   // Regionvyns skarpa karta i Platt vy (#1641): bara lagren som räknar i skärmpixlar (`region` i posten), unit = bildpunkter per skärmpixel
   flatMap.setRegionLayers((ctx, W, H, drawFaded, unit) => registry.draw(ctx, W, H, state, drawFaded, { region: true, unit }));

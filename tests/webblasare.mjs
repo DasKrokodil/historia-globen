@@ -3879,8 +3879,10 @@ async function run(browser, vp) {
       return syns;
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: tryckvågen från Hunga Tonga 2022 startar bara när besökaren trycker, når Tokyo vid källans tid och går att stoppa och stänga (#4739)', async () => {
-    const id = 'utbrottet-i-hunga-tonga-2022';
+  for (const { id, namn, plats, tid, slut } of [
+    { id: 'utbrottet-i-hunga-tonga-2022', namn: 'Hunga Tonga 2022', plats: 'Tokyo', tid: '11:27', slut: '16 januari 11:29' },
+    { id: 'krakatau-1883', namn: 'Krakatau 1883', plats: 'London', tid: '13:45', slut: '28 augusti 10:32' },
+  ]) await check(`Provläget Animationer: tryckvågen från ${namn} startar bara när besökaren trycker, når ${plats} vid källans tid och går att stoppa och stänga (#4739)`, async () => {
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
@@ -3894,19 +3896,60 @@ async function run(browser, vp) {
       await fangaAnimation(tp);
       await kort.click();
       await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[1].text.sv, { timeout: T.load });
-      const tokyo = tp.locator('.animation-etikett', { hasText: 'Tokyo' });
-      if (!(await tokyo.innerText()).includes('11:27')) throw new Error(`etiketten i Tokyo: ${await tokyo.innerText()}`);
-      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag.png`) });
+      const skylt = await tp.locator('.animation-etikett', { hasText: plats }).innerText();
+      if (!skylt.includes(tid)) throw new Error(`etiketten i ${plats}: ${skylt}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag-${id}.png`) });
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
       const text = await tp.locator('#animation').innerText();
-      if (!text.includes(steg.at(-1).text.sv) || !text.includes('16 januari 11:29') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes(slut) || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       const syns = await animationSyns(tp, 500);
       await tp.locator('#animation-stang').click();
       await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
       return syns;
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer: utbrottet vid Vesuvius visar Neapelbukten nära, når Pompeji dag 2 och lämnar tillbaka globen (#4739)', async () => {
+    const id = 'vesuvius-79', { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await kort.click();
+      const pompeji = tp.locator('.animation-etikett', { hasText: 'Pompeji' });
+      await pompeji.waitFor({ timeout: T.load });
+      if (await pompeji.evaluate(e => e.classList.contains('tand'))) throw new Error('Pompeji är nått redan från början');
+      await tp.waitForFunction(() => [...document.querySelectorAll('.animation-etikett.tand')].some(e => e.textContent.includes('Pompeji')), null, { timeout: T.load });
+      const klocka = await tp.locator('.animation-klocka').innerText();
+      if (!klocka.startsWith('Dag 2')) throw new Error(`klockan när Pompeji nås: ${klocka}`);
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'askmoln:still', null, { timeout: T.load });
+      if (await tp.locator('.animation-klocka').innerText() !== 'Dag 2, kl. 20:05') throw new Error(`slutbildens klocka: ${await tp.locator('.animation-klocka').innerText()}`);
+      await tp.waitForTimeout(500);
+      // Nära: Misenum och Pompeji ligger 35 km isär och ska ha minst 80 pixlar mellan sig, och ingen skylt ligger under rutan
+      const lage = await tp.evaluate(() => {
+        const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n)).getBoundingClientRect(), ruta = document.getElementById('animation').getBoundingClientRect();
+        const under = ['Misenum', 'Pompeji', 'Stabiae', 'Herculaneum', 'Vesuvius'].filter(n => { const b = r(n); return b.right > ruta.left && b.left < ruta.right && b.bottom > ruta.top && b.top < ruta.bottom; });
+        return { avstand: r('Pompeji').left - r('Misenum').left, under, bred: document.documentElement.scrollWidth > innerWidth };
+      });
+      if (lage.avstand < 80 || lage.under.length || lage.bred) throw new Error(JSON.stringify(lage));
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-vesuvius.png`) });
+      // Upp till 1200 px är faktarutan dold bakom rutan och får inte räknas som hinder: området ska fylla den fria ytan
+      if (vp.name === 'dator') {
+        await tp.setViewportSize({ width: 1000, height: 760 });
+        const px = () => tp.evaluate(() => { const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n)).getBoundingClientRect().left; return r('Pompeji') - r('Misenum'); });
+        await tp.waitForTimeout(1500);
+        if (await px() < 180) throw new Error(`1000 px brett: bara ${Math.round(await px())} px mellan Misenum och Pompeji`);
+      }
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${Math.round(lage.avstand)} px mellan Misenum och Pompeji`;
     } finally { await tctx.close(); }
   });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
@@ -4029,6 +4072,7 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
