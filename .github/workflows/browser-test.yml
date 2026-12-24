@@ -8,7 +8,7 @@
 # ligga i noll eller flera jobb. Firefox och WebKit körs med samma elva jobb som Chromium (#2171, beslutet
 # docs/beslut/2026-11-22-firefox-webkit-delas-2171.md); före det tog dator-omgången ensam i WebKit över 60 minuter.
 # Playwright används bara här i testerna (Rikards godkännande 2026-10-31); sidan själv får inga nya beroenden.
-# Körs vid push till main och vid pull requests mot main och production, som validate-site.yml.
+# Körs varje natt, på begäran och vid release-PR mot production (docs/beslut/2026-12-24-webblasartest-inte-pa-varje-pr.md).
 name: Webbläsartest
 
 # Färre körningar (beslut 2026-11-23, docs/beslut/2026-11-23-farre-granskningar-sparar-tokens.md): varje
@@ -29,7 +29,7 @@ on:
         type: boolean
         default: false
   pull_request:
-    branches: [main, production]
+    branches: [production] # bara release-PR:er; vanliga PR:er mot main kör bara de obligatoriska kontrollerna (2026-12-24)
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
