@@ -17,10 +17,10 @@
    "id": "bjorn", "review": "source-checked",
    "meaning": {"sv": "björn", "en": "bear", "de": "Bär", "es": "oso", "fr": "ours"},
    "forms": [
-    {"lang": "sv", "word": "björn", "group": "bjorn"},
-    {"lang": "en", "word": "bear", "group": "bjorn"},
-    {"lang": "fr", "word": "ours", "group": "ours"},
-    {"lang": "ru", "word": "медведь", "translit": "medved'", "group": "medved"},
+    {"lang": "sv", "word": "björn", "group": "bjorn", "audio": {"file": "audio/ord/bjorn-sv.mp3", "source": "commons-ord-bjorn-sv", "speaker": "M. Kihlstedt, N. Vion"}},
+    {"lang": "en", "word": "bear", "group": "bjorn", "audio": {"file": "audio/ord/bjorn-en.mp3", "source": "commons-ord-bjorn-en", "speaker": "Vealhurl"}},
+    {"lang": "fr", "word": "ours", "group": "ours", "audio": {"file": "audio/ord/bjorn-fr.mp3", "source": "commons-ord-bjorn-fr", "speaker": "Vion Nicolas"}},
+    {"lang": "ru", "word": "медведь", "translit": "medved'", "group": "medved", "audio": {"file": "audio/ord/bjorn-ru.mp3", "source": "commons-ord-bjorn-ru", "speaker": "The Shtooka Project"}},
     {"lang": "fi", "word": "karhu", "group": "karhu"}
    ],
    "groups": [
@@ -34,7 +34,7 @@
    "id": "vatten", "review": "source-checked",
    "meaning": {"sv": "vatten", "en": "water", "de": "Wasser", "es": "agua", "fr": "eau"},
    "forms": [
-    {"lang": "sv", "word": "vatten", "group": "vatten"},
+    {"lang": "sv", "word": "vatten", "group": "vatten", "audio": {"file": "audio/ord/vatten-sv.mp3", "source": "commons-ord-vatten-sv", "speaker": "M. Kihlstedt, N. Vion"}},
     {"lang": "en", "word": "water", "group": "vatten"},
     {"lang": "ru", "word": "вода", "translit": "voda", "group": "vatten"},
     {"lang": "es", "word": "agua", "group": "agua"},
@@ -50,10 +50,10 @@
    "id": "mor", "review": "source-checked",
    "meaning": {"sv": "mor", "en": "mother", "de": "Mutter", "es": "madre", "fr": "mère"},
    "forms": [
-    {"lang": "sv", "word": "mor", "group": "mor"},
+    {"lang": "sv", "word": "mor", "group": "mor", "audio": {"file": "audio/ord/mor-sv.mp3", "source": "commons-ord-mor-sv", "speaker": "M. Kihlstedt, N. Vion"}},
     {"lang": "en", "word": "mother", "group": "mor"},
     {"lang": "es", "word": "madre", "group": "mor"},
-    {"lang": "ru", "word": "мать", "translit": "mat'", "group": "mor"},
+    {"lang": "ru", "word": "мать", "translit": "mat'", "group": "mor", "audio": {"file": "audio/ord/mor-ru.mp3", "source": "commons-ord-mor-ru", "speaker": "The Shtooka Project"}},
     {"lang": "fi", "word": "äiti", "group": "aiti"}
    ],
    "groups": [
@@ -65,11 +65,11 @@
    "id": "hund", "review": "source-checked",
    "meaning": {"sv": "hund", "en": "dog", "de": "Hund", "es": "perro", "fr": "chien"},
    "forms": [
-    {"lang": "sv", "word": "hund", "group": "hund"},
-    {"lang": "fr", "word": "chien", "group": "hund"},
+    {"lang": "sv", "word": "hund", "group": "hund", "audio": {"file": "audio/ord/hund-sv.mp3", "source": "commons-ord-hund-sv", "speaker": "M. Kihlstedt, N. Vion"}},
+    {"lang": "fr", "word": "chien", "group": "hund", "audio": {"file": "audio/ord/hund-fr.mp3", "source": "commons-ord-hund-fr", "speaker": "Vion Nicolas"}},
     {"lang": "en", "word": "dog", "group": "dog"},
     {"lang": "es", "word": "perro", "group": "perro"},
-    {"lang": "ru", "word": "собака", "translit": "sobaka", "group": "sobaka"}
+    {"lang": "ru", "word": "собака", "translit": "sobaka", "group": "sobaka", "audio": {"file": "audio/ord/hund-ru.mp3", "source": "commons-ord-hund-ru", "speaker": "The Shtooka Project"}}
    ],
    "groups": [
     {"id": "hund", "note": {"sv": "Hund och chien ser inte lika ut, men går tillbaka på samma indoeuropeiska ord för hund.", "en": "Hund and chien do not look alike, but they go back to the same Indo-European word for dog.", "de": "Hund und chien sehen sich nicht ähnlich, gehen aber auf dasselbe indogermanische Wort für Hund zurück.", "es": "Hund y chien no se parecen, pero se remontan a la misma palabra indoeuropea para perro.", "fr": "Hund et chien ne se ressemblent pas, mais ils remontent au même mot indo-européen pour chien."}, "sources": ["iecor-dog"]},
@@ -82,10 +82,10 @@
    "id": "natt", "review": "source-checked",
    "meaning": {"sv": "natt", "en": "night", "de": "Nacht", "es": "noche", "fr": "nuit"},
    "forms": [
-    {"lang": "sv", "word": "natt", "group": "natt"},
+    {"lang": "sv", "word": "natt", "group": "natt", "audio": {"file": "audio/ord/natt-sv.mp3", "source": "commons-ord-natt-sv", "speaker": "M. Kihlstedt, N. Vion"}},
     {"lang": "en", "word": "night", "group": "natt"},
     {"lang": "es", "word": "noche", "group": "natt"},
-    {"lang": "ru", "word": "ночь", "translit": "noč'", "group": "natt"},
+    {"lang": "ru", "word": "ночь", "translit": "noč'", "group": "natt", "audio": {"file": "audio/ord/natt-ru.mp3", "source": "commons-ord-natt-ru", "speaker": "Gulnara Streit"}},
     {"lang": "hi", "word": "रात", "translit": "rāt", "group": "rat"}
    ],
    "groups": [
@@ -97,10 +97,10 @@
    "id": "hand", "review": "source-checked",
    "meaning": {"sv": "hand", "en": "hand", "de": "Hand", "es": "mano", "fr": "main"},
    "forms": [
-    {"lang": "sv", "word": "hand", "group": "hand"},
+    {"lang": "sv", "word": "hand", "group": "hand", "audio": {"file": "audio/ord/hand-sv.mp3", "source": "commons-ord-hand-sv", "speaker": "M. Kihlstedt, N. Vion"}},
     {"lang": "en", "word": "hand", "group": "hand"},
     {"lang": "es", "word": "mano", "group": "mano"},
-    {"lang": "ru", "word": "рука", "translit": "ruka", "group": "ruka"},
+    {"lang": "ru", "word": "рука", "translit": "ruka", "group": "ruka", "audio": {"file": "audio/ord/hand-ru.mp3", "source": "commons-ord-hand-ru", "speaker": "Сергей Сахно, Vion Nicolas"}},
     {"lang": "hi", "word": "हाथ", "translit": "hāth", "group": "hath"}
    ],
    "groups": [
@@ -114,11 +114,11 @@
    "id": "stjarna", "review": "source-checked",
    "meaning": {"sv": "stjärna", "en": "star", "de": "Stern", "es": "estrella", "fr": "étoile"},
    "forms": [
-    {"lang": "sv", "word": "stjärna", "group": "stjarna"},
+    {"lang": "sv", "word": "stjärna", "group": "stjarna", "audio": {"file": "audio/ord/stjarna-sv.mp3", "source": "commons-ord-stjarna-sv", "speaker": "M. Kihlstedt, N. Vion"}},
     {"lang": "en", "word": "star", "group": "stjarna"},
-    {"lang": "fr", "word": "étoile", "group": "stjarna"},
+    {"lang": "fr", "word": "étoile", "group": "stjarna", "audio": {"file": "audio/ord/stjarna-fr.mp3", "source": "commons-ord-stjarna-fr", "speaker": "Vion Nicolas"}},
     {"lang": "hi", "word": "तारा", "translit": "tārā", "group": "stjarna"},
-    {"lang": "ru", "word": "звезда", "translit": "zvezda", "group": "zvezda"}
+    {"lang": "ru", "word": "звезда", "translit": "zvezda", "group": "zvezda", "audio": {"file": "audio/ord/stjarna-ru.mp3", "source": "commons-ord-stjarna-ru", "speaker": "The Shtooka Project"}}
    ],
    "groups": [
     {"id": "stjarna", "note": {"sv": "De fyra orden går tillbaka på samma indoeuropeiska ord för stjärna, även det hindiska.", "en": "These four words go back to the same Indo-European word for star, the Hindi one too.", "de": "Die vier Wörter gehen auf dasselbe indogermanische Wort für Stern zurück, auch das aus dem Hindi.", "es": "Las cuatro palabras se remontan a la misma palabra indoeuropea para estrella, también la hindi.", "fr": "Les quatre mots remontent au même mot indo-européen pour étoile, celui du hindi aussi."}, "sources": ["iecor-star"]},

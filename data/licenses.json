@@ -540,6 +540,26 @@
       ]
     },
     {
+      "license": "CC BY 2.0 fr",
+      "sourceIds": [
+        "commons-ord-bjorn-fr",
+        "commons-ord-bjorn-ru",
+        "commons-ord-bjorn-sv",
+        "commons-ord-hand-sv",
+        "commons-ord-hund-fr",
+        "commons-ord-hund-ru",
+        "commons-ord-hund-sv",
+        "commons-ord-mor-ru",
+        "commons-ord-mor-sv",
+        "commons-ord-natt-ru",
+        "commons-ord-natt-sv",
+        "commons-ord-stjarna-fr",
+        "commons-ord-stjarna-ru",
+        "commons-ord-stjarna-sv",
+        "commons-ord-vatten-sv"
+      ]
+    },
+    {
       "license": "CC BY 2.1 JP",
       "sourceIds": [
         "commons-bild-jordbavningen-i-kobe-1995"
@@ -654,6 +674,12 @@
       "license": "CC BY 3.0 eller GFDL (PD-Rwanda)",
       "sourceIds": [
         "commons-vapen-rwanda"
+      ]
+    },
+    {
+      "license": "CC BY 3.0 us",
+      "sourceIds": [
+        "commons-ord-hand-ru"
       ]
     },
     {
@@ -9032,6 +9058,7 @@
         "commons-ll-vie-4910c3387a",
         "commons-ll-vie-7ab3be5239",
         "commons-ll-yor-d0c65905ff",
+        "commons-ord-bjorn-en",
         "lantmateriet-distriktsindelning",
         "met-bild-fajansflodhasten-william-fran-meir",
         "pbdb",

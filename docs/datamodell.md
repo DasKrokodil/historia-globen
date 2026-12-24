@@ -935,15 +935,21 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
 
 ## `moments.json`: ögonblick (#454, #2605)
 
-Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
+Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. `pulse` och `launch` innehåller **inga fakta och inga texter** (det gör däremot `animation` och `journeys`, se nedan): plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
 
 - `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
 - `moments[]`, högst en post per händelse och typ (`pulse` är en ring; `launch` är ringen och en raket, #454, #4670; valfritt `from` är en annan händelse vars plats är uppskjutningsplatsen):
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
-  - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `reveal` och `portrait` finns inte än.
-  - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.
+  - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `animation` är en scen med egen rörelse, se nedan. `reveal` och `portrait` finns inte än.
+  - `duration`: hur länge ringen spelas, i millisekunder (500–4000, för `animation` upp till 20 000). Efter tiden står en stilla markering kvar.
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
+- **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`).
+  - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
+  - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
+  - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
+  - `track`: källans mätvärden: `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.
