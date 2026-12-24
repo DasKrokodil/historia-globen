@@ -1,0 +1,182 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mona-lisa-1503__Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+   "bytes": 517340,
+   "sha256": "5f223c31ba0a477eb7cbe5e5f959d822cbfc46081b19b96498cbd5601d9ac81d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "nattvarden-1495__The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+   "bytes": 146248,
+   "sha256": "7229cbed78f793b8873b6c087a200ead49ab9a19cc5aff81e6bc979da921bfed",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:VanGogh-starry_night_ballance1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "stjarnenatten-1889__VanGogh-starry_night_ballance1.jpg",
+   "bytes": 372442,
+   "sha256": "c87ec78b28116f6b016c269d63821515dd75c448f7335fe6c480c68724458a14",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/VanGogh-starry_night_ballance1.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "venus-fodelse-1485__Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+   "bytes": 230561,
+   "sha256": "f25c0bf274bbdb806ed22b3ff7f8da88048bfa6eeb1d92bbc4566ee5b3fdc176",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "skriet-1893__Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norwa.jpg",
+   "bytes": 330166,
+   "sha256": "6314c558721b4ae2728d08587d16385630c55cda92d707f735ea0db25acc8316",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:1665_Girl_with_a_Pearl_Earring.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "flicka-med-parlorhange__1665_Girl_with_a_Pearl_Earring.jpg",
+   "bytes": 321196,
+   "sha256": "6f1a0c80ad62afda389c5f3ac1da5adc5a6d08370287f1e2599b38c15391644e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "las-meninas-1656__Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+   "bytes": 206886,
+   "sha256": "4cdd81d247468366ce62d6ba0912489ee3eec38b8ccd775b3e17479079fdb168",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:La_Liberté_guidant_le_peuple_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_129_-_après_restauration_2024.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "friheten-pa-barrikaderna__La_Liberté_guidant_le_peuple_-_Eugène_Delacroix_-_Musée_du_Louvre_Peintures_RF_129_-_après_res.jpg",
+   "bytes": 203134,
+   "sha256": "f33eecb49f148f8f137bbcfb944a32ead3e81358605244fb4840771a9c43f07e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "goya-3-maj-1808__El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+   "bytes": 141114,
+   "sha256": "c94b20cf8a1ec23f65aa84cfad73922f06465f27e550ea3a15177c50f5ad6527",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/El_Tres_de_Mayo%2C_by_Francisco_de_Goya%2C_from_Prado_thin_black_margin.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:El_jardín_de_las_Delicias,_de_El_Bosco.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "lustarnas-tradgard__El_jardín_de_las_Delicias,_de_El_Bosco.jpg",
+   "bytes": 224741,
+   "sha256": "3924574619f80a40b8be1b967c1a0cc5462e180ffbe47dabd1ba46ea11782503",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/El_jard%C3%ADn_de_las_Delicias%2C_de_El_Bosco.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "klimts-kyssen__The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+   "bytes": 405103,
+   "sha256": "2b52b0917eed41f950ebdb694dbecac24b7fb36c11065d14a3c48bf6350e43d7",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Monet_-_Impression,_Sunrise.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "impression-soluppgang-1872__Monet_-_Impression,_Sunrise.jpg",
+   "bytes": 164632,
+   "sha256": "323304a644bdbb5acdde292d8cfb2f87d64725f7ed8503bcd49ffcbc36fd9ed2",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression%2C_Sunrise.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:The_Arnolfini_portrait_(1434).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "arnolfinis-trolovning-1434__The_Arnolfini_portrait_(1434).jpg",
+   "bytes": 278626,
+   "sha256": "77e6b328b6eb30279aa3a3ae1ba977210c328567cdd64cc0a78d51fc8f5d39ec",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Arnolfini_portrait_%281434%29.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:The_Wounded_Angel_-_Hugo_Simberg.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "den-sarade-angeln-1903__The_Wounded_Angel_-_Hugo_Simberg.jpg",
+   "bytes": 157764,
+   "sha256": "c8d20038e30cd914a509c8d0f18a8b6d1b2d93afa07bf12c70e1349421f54a5b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Wounded_Angel_-_Hugo_Simberg.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Midsommardans.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "zorns-midsommardans-1897__Midsommardans.jpg",
+   "bytes": 332985,
+   "sha256": "6666b91170dadbfecc60790404f51f75c801eb676c0a707e85a982861f0b40df",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Midsommardans.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Midvinterblot_(Carl_Larsson)_-_Nationalmuseum_-_32534.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "carl-larssons-midvinterblot-1915__Midvinterblot_(Carl_Larsson)_-_Nationalmuseum_-_32534.jpg",
+   "bytes": 178030,
+   "sha256": "23bb799a676152731412a82e5f839472b22508308e600a040d481869183722f1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Midvinterblot_%28Carl_Larsson%29_-_Nationalmuseum_-_32534.tif?width=960",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
