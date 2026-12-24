@@ -4,6 +4,13 @@ export const kl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 /** Mjuk övergång från 0 till 1 när v går från a till b. */
 export const mjuk = (a, b, v) => { const t = kl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
+/** Kamerans rad vid h, i lägen vars första kolumn är h: en mjuk kurva genom lägena som startar och stannar stilla (kubisk Hermite). */
+export function kameraKurva(k, h) {
+  const lutning = (i, j) => { const a = k[i - 1], b = k[i + 1]; return a && b ? (b[j] - a[j]) / (b[0] - a[0]) : 0; };
+  const i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(r => r[0] <= h))), a = k[i], b = k[i + 1], L = b[0] - a[0], u = kl((h - a[0]) / L), v = 1 - u;
+  return a.map((x, j) => x * v * v * (1 + 2 * u) + b[j] * u * u * (3 - 2 * u) + L * u * v * (lutning(i, j) * v - lutning(i + 1, j) * u));
+}
+
 /** Raden på plats i (kan vara ett decimaltal) i en tabell: rät linje mellan två rader. vinklar: kolumner som räknas i grader runt (359 → 1). */
 export function radVid(rader, i, vinklar = []) {
   const n = kl(Math.floor(i), 0, rader.length - 2), u = kl(i - n);
@@ -136,6 +143,13 @@ export function dagVid(platser, at, nara = 250, borta = 600) {
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
 }
 
+// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
+/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
+export function pinnen(v, radie, langd) {
+  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
+  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
+}
+
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
 /** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
 export function bage({ hojd, avstand, vag }) {
@@ -163,6 +177,13 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + 2 * Math.PI * t / varv;
   const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
+}
+
+// ---------- Meteorskurar (js/animationer/stjarnfall.js) ----------
+/** Minuten då andelen u av en skurs meteorer har fallit, när tätheten ökar jämnt från första till tätaste minuten och minskar jämnt till sista. */
+export function skurtid([forsta, topp, sista], u) {
+  const hela = sista - forsta, fore = (topp - forsta) / hela;
+  return u < fore ? forsta + Math.sqrt(u * hela * (topp - forsta)) : sista - Math.sqrt((1 - u) * hela * (sista - topp));
 }
 
 // ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------

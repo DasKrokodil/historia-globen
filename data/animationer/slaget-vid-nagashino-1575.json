@@ -1,0 +1,62 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss, inga uppmätta lägen. Enheterna är skissens egna; borgen Nagashino är nollpunkten och norr är uppåt. Antalet tecken säger inget om antalet soldater eller gevär. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ur källorna: Takeda belägrade borgen och gick sedan fram till östra sidan av ån Rengo medan Oda och Tokugawa stod på den västra bakom palissader (engelska Wikipedia, Battle of Nagashino; japanska Wikipedia, 長篠の戦い; Aichi prefektur om palissaden längs ån). En avdelning under Sakai Tadatsugu gick på natten över floden Toyokawa, söderut runt Takedas här, och tog i gryningen fästet på Tobigasu, som låg på andra sidan floden söder om borgen (japanska Wikipedia). Takedas trupper anföll gång på gång, ett förband i taget, och stoppades av gevär och palissader; omkring middagstid började de fly, och striden slutade tidigt på eftermiddagen (båda Wikipediaartiklarna). Tre anfall visas, men antalet är inte belagt; ordningen, vägarna, avstånden, takten och flyktens riktning är våra förenklingar. Striden stod några kilometer väster om borgen. Flodernas lopp är förenklade, och floden väster om borgen är utelämnad. Källorna säger att Nobunaga lät förfölja de flyende, men inte vilka trupper; att fotfolket gör det är vårt val. Takeda visas utan ryttartecken: engelska Wikipedia säger att hären inte hade förband av bara ryttare, men japanska Wikipedia skriver att grupper av ryttare anföll upprepade gånger. Takeda visas med ett förband skyttar, eftersom båda sidor hade gevär. Salvorna visas inte i tre led: det anses vara ett senare påhitt. Oenigt: dagen (japanska Wikipedia 29 juni, engelska Wikipedia 29 juni i texten men 28 juni i faktarutan), antalet gevär (1 000, minst 1 500 eller 3 000) och de döda på Takedas sida (omkring 10 000 enligt Shinchō Kōki, drygt 1 000 enligt dagboken Tamon-in nikki, som återger hörsägen). Döda på Odas och Tokugawas sida: omkring 6 000 enligt Tokugawa jikki, skriven omkring 250 år senare och ifrågasatt.",
+  "source": "wp-ja-nagashino",
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "frame": [-76, -33, 24, 32],
+  "era": "gunpowder",
+  "sides": [
+    {"name": {"sv": "Oda och Tokugawa", "en": "Oda and Tokugawa", "de": "Oda und Tokugawa", "es": "Oda y Tokugawa", "fr": "Oda et Tokugawa"}, "at": [-72, 28]},
+    {"name": {"sv": "Takeda", "en": "Takeda", "de": "Takeda", "es": "Takeda", "fr": "Takeda"}, "at": [-30, 28]}
+  ],
+  "terrain": [
+    {"kind": "river", "points": [[-38, 32], [-37, 12], [-39, -4], [-37, -21]]},
+    {"kind": "river", "points": [[3, 1], [-10, -7], [-24, -17], [-37, -21], [-60, -25], [-76, -26]]},
+    {"kind": "fence", "points": [[-46, 25], [-46, -10]]},
+    {"kind": "place", "points": [[0, 0]], "name": {"sv": "Nagashino", "en": "Nagashino", "de": "Nagashino", "es": "Nagashino", "fr": "Nagashino"}, "wide": true},
+    {"kind": "place", "points": [[4, -21]], "name": {"sv": "Tobigasu", "en": "Tobigasu", "de": "Tobigasu", "es": "Tobigasu", "fr": "Tobigasu"}, "wide": true}
+  ],
+  "units": [
+    {"side": 0, "kind": "gun", "at": [-53, 20], "facing": 90, "size": [4, 2]},
+    {"side": 0, "kind": "gun", "at": [-53, 8], "facing": 90, "size": [4, 2]},
+    {"side": 0, "kind": "gun", "at": [-53, -4], "facing": 90, "size": [4, 2]},
+    {"side": 0, "kind": "foot", "at": [-63, 14], "facing": 90, "size": [5, 2]},
+    {"side": 0, "kind": "foot", "at": [-63, 2], "facing": 90, "size": [5, 2]},
+    {"side": 0, "kind": "foot", "at": [-63, -10], "facing": 90, "size": [3, 2]},
+    {"side": 0, "kind": "foot", "at": [1, 5], "facing": 180, "size": [2, 2]},
+    {"side": 1, "kind": "foot", "at": [4, -15], "facing": 0, "size": [4, 2]},
+    {"side": 1, "kind": "foot", "at": [-9, 20], "facing": 270, "size": [4, 2]},
+    {"side": 1, "kind": "foot", "at": [-10, 9], "facing": 270, "size": [4, 2]},
+    {"side": 1, "kind": "gun", "at": [-14, -4], "facing": 270, "size": [3, 2]}
+  ],
+  "rows": [
+    [8, 0, 1500, 3800, -29, 19, 270],
+    [9, 0, 1700, 4000, -29, 7, 270],
+    [10, 0, 1900, 4200, -29, -5, 270],
+    [5, 0, 4200, 5300, -50, -28, 120],
+    [5, 0, 5300, 6600, -7, -28, 90],
+    [5, 1, 6700, 7900, 3, -16, 45],
+    [7, 2, 7500, 8800, -13, -13, 285],
+    [5, 0, 8000, 9000, 1, -18, 20],
+    [10, 0, 9600, 10800, -44, -4, 270],
+    [0, 1, 9900, 11900, -41, -4, 90],
+    [10, 2, 10950, 12100, -20, -3, 90],
+    [9, 0, 11100, 12300, -44, 8, 270],
+    [1, 1, 11400, 13400, -41, 8, 90],
+    [9, 2, 12450, 13600, -19, 9, 90],
+    [8, 0, 12600, 13800, -44, 20, 270],
+    [2, 1, 12900, 14900, -41, 20, 90],
+    [8, 2, 13950, 15100, -20, 22, 90],
+    [8, 2, 15200, 17600, 4, 26, 30],
+    [9, 2, 15400, 17800, 11, 21, 30],
+    [10, 2, 15600, 18000, 16, 14, 30],
+    [3, 0, 15600, 17800, -28, 18, 80],
+    [4, 0, 15600, 17800, -28, 5, 80]
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "Nagashino, juni 1575", "en": "Nagashino, June 1575", "de": "Nagashino, Juni 1575", "es": "Nagashino, junio de 1575", "fr": "Nagashino, juin 1575"}},
+    {"at": 4200, "text": {"sv": "Natt och gryning", "en": "Night and dawn", "de": "Nacht und Morgengrauen", "es": "Noche y amanecer", "fr": "Nuit et aube"}},
+    {"at": 9400, "text": {"sv": "Morgon till middag", "en": "Morning to midday", "de": "Morgen bis Mittag", "es": "De la mañana al mediodía", "fr": "Du matin à midi"}},
+    {"at": 15000, "text": {"sv": "Efter middagstid", "en": "After midday", "de": "Nach Mittag", "es": "Después del mediodía", "fr": "Après midi"}}
+  ]
+}

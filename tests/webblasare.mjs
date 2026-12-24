@@ -4072,13 +4072,19 @@ async function run(browser, vp) {
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
     const synliga = [
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
+      { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
+      { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
+      { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
+      { id: 'tebbutts-komet-1861', scen: 'komet' },
+      { id: 'leoniderna-1833', scen: 'stjarnfall' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
+      { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'berlinmurens-fall', scen: 'minne', ar: 1989 },
@@ -4091,7 +4097,10 @@ async function run(browser, vp) {
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
+      { id: 'vulkanutbrottet-pa-thera', scen: 'nedfall', ar: -1599 },
+      { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
+      { id: 'hokulea-seglar-till-tahiti-1976', scen: 'rutt' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
@@ -4100,6 +4109,8 @@ async function run(browser, vp) {
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
+      { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
+      { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
