@@ -9134,6 +9134,21 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #4608: Kom igångs "Gör ett uppdrag" öppnar ett uppdrag.
+  await check('Kom igång: Gör ett uppdrag öppnar ett uppdrag (#4608)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width > 760 ? { width: 810, height: 1080 } : vp, vp.width > 760 ? {} : { isMobile: true });
+    try {
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('btn-intro').click());
+      await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      while (await tp.locator('#intro-next').isVisible()) await tp.click('#intro-next');
+      await tp.locator('.intro-choice').last().click();
+      await tp.waitForSelector('#hunt', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
   // #4610: det kompakta arket Samtidigt visar minst en hel rad, också på en kort telefonskärm, och globen syns under det.
   await check('Samtidigt i mobil: det kompakta arket visar minst en hel rad (#4610)', async () => {
     if (vp.width > 760) return 'bara smal skärm';
