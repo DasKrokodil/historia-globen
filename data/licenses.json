@@ -234,6 +234,7 @@
     {
       "license": "Bara länkad källa (tidningsartikel)",
       "sourceIds": [
+        "china-mail-1928-06-11",
         "elcomercio-senora-de-cao-2006",
         "gestion-kene-2008"
       ]
@@ -12364,6 +12365,7 @@
         "nist-fall-parity-reversal",
         "nps-goddard-launching-site",
         "nps-new-colossus",
+        "ourairports",
         "park-1799-travels",
         "pg-don-quijote",
         "pg-frankenstein",
@@ -12430,7 +12432,9 @@
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
-        "noaa-sos-chile-1960"
+        "noaa-ncei-tsunami-2004",
+        "noaa-sos-chile-1960",
+        "noaa-sos-sumatra-2004"
       ]
     },
     {
@@ -14268,6 +14272,8 @@
         "cbet-3423-chelyabinsk",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
+        "hawaii-aviation-kingsford-smith",
+        "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
     },

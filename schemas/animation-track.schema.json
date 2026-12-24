@@ -11,6 +11,9 @@
     "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
     "source": { "type": "string", "pattern": ".+" },
     "medium": { "enum": ["sea", "air"], "description": "Bara scenen vag: en havsvåg stannar vid land, en luftvåg går runt jorden." },
+    "iso": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Bara scenen vag: timmar mellan de svaga linjerna bakom fronten. Saknas den är det 5." },
+    "quiet": { "enum": [true], "description": "Bara scenen vag, för katastrofer: faktarutan med sin bild och händelsernas färgade sken döljs medan animationen visas." },
+    "stop": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } }, "description": "Bara scenen vag: håll där vågen inte ritas förbi ett smalt land: från och till riktning (grader från norr, medsols) och km från startplatsen." },
     "hours": { "type": "number", "minimum": 1, "maximum": 400, "description": "Hur många timmar som visas (manfard: landningen)." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas (manskugga: första och sista raden)." },
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat." },
@@ -28,6 +31,7 @@
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east"] },
+          "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
           "dy": { "type": "integer", "minimum": -60, "maximum": 60 },
           "name": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
