@@ -1,7 +1,7 @@
 // Animationen meteor (#4739): en kropp på väg ner genom atmosfären och tryckvågen efteråt. Tid, plats och höjd kommer ur raderna i track; mellan
 // två rader dras en jämn linje. Banan ligger på sin riktiga plats och höjd över kartan, men kroppen, skenet och spåret är förstorade.
-// Tryckvågen: arrivals i track är sekunder efter skenet, först på marken under banan och sedan i staden (tidigast och senast). Mellan
-// de tiderna växer ringen jämnt. Skenet tonar mjukt upp och ner, inget blinkar.
+// Tryckvågen: arrivals i track är sekunder efter skenet, den kortaste uppmätta (platsen anges inte i
+// källan, här antas den ligga under skenet) och tidigast och senast i staden. Mellan de tiderna växer ringen jämnt. Skenet tonar mjukt upp och ner, inget blinkar.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { kl, mjuk, radVid, vinkel } from './bana.js';
