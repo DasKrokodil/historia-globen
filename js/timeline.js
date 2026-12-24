@@ -1089,7 +1089,7 @@ export class Timeline extends EventTarget {
    * yf:s avrundning står året kvar och yf hämtas ikapp. Ger det nya yf.
    */
   _advance(yf, dt) {
-    yf += dt * this.yearsPerSecond;
+    yf += dt * (this.pace?.() ?? this.yearsPerSecond); // pace: provläget 3D-figurer (#4679) saktar ner skeppsetapper
     if (this.focus) { this.year = yf; return yf; }
     const next = roundToStep(yf, this.scaleAt(yf));
     this.year = Math.max(this._year, next);

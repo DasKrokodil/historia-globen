@@ -42,8 +42,8 @@ export function startsInGeologic(search) {
  * Bakåt till en länk i människans läge döljer det (klassen på body), och Framåt visar det igen.
  */
 export async function mountGeologicPreview({ store, host, app = null, prova = false, openSources = null, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
-  const [geologi, kartsteg, tur, turord] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
-    ...(prova ? [load('data/turer/jordens/pangea.json'), load('data/turer/index.json')] : [])]);
+  const [geologi, kartsteg, tur, turord, ord] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
+    ...(prova ? [load('data/turer/jordens/pangea.json'), load('data/turer/index.json'), load('data/geologi-forklaringar.json')] : [])]);
   const scale = buildGeologicScale(geologi, kartsteg);
   const root = document.createElement('section');
   root.id = 'geo-slider';
@@ -54,7 +54,7 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   if (store.state.domain !== 'geologic' && (first || startsInGeologic(search))) store.setDomain('geologic', { ma: startMa });
   else if (store.state.domain === 'geologic' && geologicMa(store.state.ma) == null) store.setDomain('geologic', { ma: startMa });
   const player = new GeologicPlayer(scale, store);
-  const slider = new GeologicSlider(root, player, store, { bigHost: masthead, compact: prova });
+  const slider = new GeologicSlider(root, player, store, { bigHost: masthead, compact: prova, words: ord ? { words: ord.units, version: geologi.table.version, openSources } : null });
   if (prova) { player.setSpeed(PROVA_START.speed); slider.setView(PROVA_START.view); }
   if (app) { app.onBaseShown = shown => slider.setBase(shown); slider.setBase(app.baseShown ?? null); }
   const modeSwitch = masthead ? mountModeSwitch({ store, host: masthead, startMa, onSwitch }) : null;

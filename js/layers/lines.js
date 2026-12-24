@@ -484,7 +484,9 @@ export class LinesLayer {
         }
       }
       // Skeppet: en prick i kategorins färg med mässingsring där resan är just nu, eller ett segelskepp i upptäcktsvyn
+      const dolda = this.figureShips?.(); // provläget 3D-figurer (#4679): de skepp som ritas i 3D får inget platt tecken
       for (const ship of ships) {
+        if (dolda?.has(ship)) continue;
         const [x, y] = xy(ship);
         ctx.setLineDash([]); ctx.globalAlpha = 1;
         if (this.shipStyle === 'ship') {

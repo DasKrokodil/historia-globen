@@ -3210,6 +3210,12 @@ async function run(browser, vp) {
       if (await tp.locator('#prova-folj').getAttribute('aria-pressed') !== 'true') throw new Error('Följ skeppet slogs inte på');
       await tp.waitForTimeout(1000);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-figurer.png`) });
+      // Spela resan (#4679): resan följs, tiden går långsamt genom etappen (inte hela år) och klotet visar fortfarande ett skepp
+      await tp.locator('#prova-resa').click();
+      await tp.locator('#app.focusing').waitFor({ timeout: T.step });
+      const kamera = await tp.locator('#globe-canvas').getAttribute('data-camera');
+      await tp.waitForFunction(k => document.getElementById('globe-canvas').dataset.camera !== k, kamera, { timeout: T.step });
+      if (Number(await tp.locator('#globe-canvas').getAttribute('data-figurer')) !== 1) throw new Error('Spela resan visar inte ett skepp');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
@@ -20998,6 +21004,39 @@ async function run(browser, vp) {
       if (kartor.size > 8) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade; kartbyte ${Math.round(byte.m[0].frame)} ms`;
+    } finally { await cp.close(); }
+  });
+
+  // "Vad betyder orden?" (#4677): namnen på tidsåldrarna förklaras, med tangentbordet, och följer tiden och nivån
+  await check('jordens läge: "Vad betyder orden?" förklarar namnen på tidsåldrarna och följer tiden (#4677)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: inga förklaringar';
+      const btn = cp.locator('.geo-words-btn'), box = cp.locator('#geo-words');
+      await btn.waitFor({ state: 'visible', timeout: T.step });
+      if (await box.isVisible() || !(await btn.getAttribute('aria-label'))) throw new Error('rutan är öppen från start, eller knappen saknar namn');
+      await btn.focus();
+      await cp.keyboard.press('Enter');
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      const text = await box.textContent();
+      for (const w of ['Fanerozoikum', 'Mesozoikum', 'Trias', 'Paleozoikum', 'Kenozoikum', '252–66 miljoner år sedan', 'ICS (version 2026-06)']) if (!text.includes(w)) throw new Error(`rutan saknar "${w}"`);
+      const yta = await cp.evaluate(() => { const g = document.getElementById('geo-slider'), p = document.querySelector('.geo-play').getBoundingClientRect(); return { fokus: document.activeElement?.className, spela: p.bottom <= g.getBoundingClientRect().bottom + 1 && p.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, titel: document.querySelector('.geo-crumb[data-unit="mesozoic"]').title }; });
+      if (yta.fokus !== 'geo-words-title' || !yta.spela || yta.over > 0 || !/dinosaurie/.test(yta.titel)) throw new Error(`rutan: ${JSON.stringify(yta)}`);
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=150'; });
+      await cp.waitForFunction(() => /Jura/.test(document.querySelector('#geo-words dl').textContent), null, { timeout: T.step });
+      await cp.keyboard.press('Escape');
+      const efter = await cp.evaluate(() => ({ dold: document.getElementById('geo-words').hidden, fokus: document.activeElement?.classList.contains('geo-words-btn'), exp: document.querySelector('.geo-words-btn').getAttribute('aria-expanded') }));
+      if (!efter.dold || !efter.fokus || efter.exp !== 'false') throw new Error(`Esc: ${JSON.stringify(efter)}`);
+      await btn.click();
+      await cp.locator('.geo-words-src').click({ timeout: T.step });
+      await cp.waitForFunction(() => /National Park Service/.test(document.getElementById('sources-dialog')?.textContent ?? ''), null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'namnen förklaras med nivå och årtal ur ICS, rutan följer tiden, Esc stänger och Källor visar källorna';
     } finally { await cp.close(); }
   });
 
