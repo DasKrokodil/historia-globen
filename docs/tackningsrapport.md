@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4075 av 4076.
+**Händelser med punkt:** 4090 av 4091.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -15,7 +15,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Världsdel | Händelser |
 | --- | ---: |
 | Europa | 1313 |
-| Asien | 1077 |
+| Asien | 1092 |
 | Afrika | 649 |
 | Amerika | 686 |
 | Oceanien | 350 |
@@ -25,20 +25,20 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Kategori | Händelser |
 | --- | ---: |
 | barn | 14 |
-| civilisationer | 801 |
-| ekonomi | 292 |
-| halsa | 148 |
+| civilisationer | 804 |
+| ekonomi | 294 |
+| halsa | 149 |
 | katastrofer | 143 |
 | klimat | 79 |
-| krig | 645 |
-| kultur | 670 |
+| krig | 646 |
+| kultur | 672 |
 | manniskan | 164 |
 | natur | 157 |
-| religion | 285 |
+| religion | 289 |
 | rymden | 111 |
 | sport | 121 |
-| upptackter | 128 |
-| vetenskap | 317 |
+| upptackter | 129 |
+| vetenskap | 318 |
 
 ## Händelser per århundrade och världsdel
 
@@ -249,9 +249,9 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1201–1300 e.Kr. | 40 | 33 | 14 | 7 | 8 | 102 |
 | 1301–1400 e.Kr. | 42 | 31 | 17 | 10 | 8 | 108 |
 | 1401–1500 e.Kr. | 42 | 30 | 17 | 15 | 5 | 109 |
-| 1501–1600 e.Kr. | 68 | 56 | 21 | 40 | 4 | 189 |
-| 1601–1700 e.Kr. | 81 | 59 | 22 | 27 | 9 | 198 |
-| 1701–1800 e.Kr. | 70 | 54 | 15 | 47 | 29 | 215 |
+| 1501–1600 e.Kr. | 68 | 59 | 21 | 40 | 4 | 192 |
+| 1601–1700 e.Kr. | 81 | 62 | 22 | 27 | 9 | 201 |
+| 1701–1800 e.Kr. | 70 | 63 | 15 | 47 | 29 | 224 |
 | 1801–1900 e.Kr. | 184 | 131 | 94 | 106 | 61 | 576 |
 | 1901–2000 e.Kr. | 351 | 226 | 186 | 188 | 96 | 1047 |
 | 2001–2100 e.Kr. | 70 | 53 | 48 | 44 | 21 | 236 |
