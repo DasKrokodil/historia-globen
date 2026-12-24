@@ -2,6 +2,8 @@
 
 **Beslutat på delegerat ok: DasKrokodil 2026-12-18 (nattkörningen, #3805); rekommendationen följdes.** Bygger på beslutet 2026-11-03 i [#558](https://github.com/DasKrokodil/historia-globen/issues/558) (ja, experimentet görs; piloten är krigens namn och datum) och fältet `perspectives` ([beslutet 2026-11-03](2026-11-03-perspektiv-falt-558.md)).
 
+**Rubriken och listan i punkt 1 är ersatta 2026-12-24 av [Namnspåret](2026-12-24-namnsparet-558.md).**
+
 ## Beslut
 1. **Rutan "Samma krig, andra namn"** visas i krigets faktaruta och i krigets berättelse i Fokus, märkt **Experiment** med text (inte bara färg) och med en rad som säger att det gäller namn och periodisering, inte olika fakta om förloppet. En rad per sida med namn, år, en kort not och en egen källa.
 2. **Inte i en lektion för åk 4–6.** Experimentet är inte prövat för den åldern; samma försiktighet som för vändpunkter ([beslutet 2026-11-13](2026-11-13-vandpunkter-med-kallor-465.md), punkt 4). DasKrokodil kan häva det efter utvärderingen.

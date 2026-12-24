@@ -3231,16 +3231,16 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Namnspåret (#558): kriget har flera namn, ett tidsband var på samma skala. Fyllt band = året räknas in; samma sak står som text */
 .detail-perspectives { padding-block: 8px 4px; }
 .detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; }
-.experiment-badge { font: 600 11px/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
+.experiment-badge { font: 600 var(--fs-1)/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
 .detail-perspectives .perspectives-intro { margin: 4px 0 6px; }
 .detail-perspectives .perspective-list { list-style: none; margin: 0; padding: 0; }
 .detail-perspectives .perspective + .perspective { border-top: 1px solid color-mix(in srgb, var(--card-accent, var(--brass)) 35%, transparent); }
 .detail-perspectives summary { position: relative; display: block; min-height: 44px; box-sizing: border-box; padding: 8px 0 10px; cursor: pointer; list-style: none; }
 .detail-perspectives summary::-webkit-details-marker { display: none; }
 .detail-perspectives summary:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; border-radius: 3px; }
-.perspective-name { display: block; padding-right: 24px; font: 400 18px/1.25 var(--f-display); overflow-wrap: anywhere; }
-.perspective-name::after { content: ''; position: absolute; top: 14px; right: 5px; width: 7px; height: 7px; border: solid var(--card-accent, var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-details[open] > summary .perspective-name::after { transform: rotate(-135deg); top: 18px; }
+.perspective-name { display: block; padding-right: 24px; font: 400 calc(18px * var(--ui-scale, 1))/1.25 var(--f-display); overflow-wrap: anywhere; }
+.perspective-name::after { content: ''; position: absolute; top: calc(14px * var(--ui-scale, 1)); right: 5px; width: 7px; height: 7px; border: solid var(--card-accent, var(--brass)); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] > summary .perspective-name::after { transform: rotate(-135deg); top: calc(18px * var(--ui-scale, 1)); }
 .perspective-when { font-family: var(--f-mono); font-size: var(--fs-2); white-space: nowrap; }
 .perspective-side { display: block; font-size: var(--fs-2); line-height: 1.4; }
 .perspective-band { position: relative; display: block; height: 10px; margin-top: 8px; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat; }

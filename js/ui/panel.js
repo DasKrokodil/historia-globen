@@ -1904,6 +1904,7 @@ export class Panel {
     const keepChapterFocus = chapter && same && document.activeElement === this.detail.querySelector('h3');
     const keepOpen = same ? [...this.detail.querySelectorAll('details.tag-mark[open]')].map(d => d.dataset.tag) : [];
     const keepNames = same ? [...this.detail.querySelectorAll('[data-name][open]')].map(d => d.dataset.name) : []; // Namnspåret (#558)
+    const focusName = same ? document.activeElement?.closest?.('[data-name]')?.dataset.name : undefined;
     // Noten och Om uppgifterna (#1571) står kvar öppna när samma händelse ritas om
     const noteOpen = same && !!this.detail.querySelector('details.detail-note[open]');
     const aboutOpen = same && !!this.detail.querySelector('details.detail-about[open]');
@@ -1985,11 +1986,13 @@ export class Panel {
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
     for (const name of keepNames) this.detail.querySelector(`[data-name="${name}"]`)?.setAttribute('open', '');
+    const refocusName = () => { if (focusName !== undefined) this.detail.querySelector(`[data-name="${focusName}"] > summary`)?.focus({ preventScroll: true }); };
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
     this.syncYearNote();
     syncPerspectives(this.detail, this.yearNow);
+    refocusName();
     this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
     if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
