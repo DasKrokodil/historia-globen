@@ -30,7 +30,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte` och `serie` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
+| Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -156,6 +157,15 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - En händelse med ett ungefärligt spann (`~` eller `?` i `edtf`) tonas in under hela spannet, och skylten visar spannet med "cirka".
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
 - Ge varje plats minst cirka 1,1 sekund i `years`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
+
+## Samtidigheten: `samtidighet`
+Ett kort tidsfönster där kameran står still och händelser lyser upp på flera håll i världen. Åren 1000–1300 (`angkor-wat`) är förlagan. Den delar kod med `serie`, och posten har samma fält. Skillnaderna:
+
+- `years` har exakt två hållpunkter, fönstrets början och slut, så att tiden går lika fort hela vägen. Annars är det inte samtidigt.
+- En punkt lyser under den tid händelsen har i `data/events.json`, och står sedan kvar svagare. I slutbilden lyser alla. Skriv i `caption` att punkterna är ett urval och att spannet ibland är byggtiden och ibland osäkerheten.
+- En händelse som började före fönstret lyser från början. Alla händelser ska pågå någon gång i fönstret (`scripts/validate-site.py`).
+- Skylten visar händelsens tid på dator och bara namnet på smal skärm.
+- Välj minst tre händelser, helst från flera världsdelar. Ställ dem bredvid varandra utan rangordning: aldrig störst, först eller mest utvecklad.
 
 ## Prov att den syns
 

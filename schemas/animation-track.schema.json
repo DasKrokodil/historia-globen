@@ -18,10 +18,10 @@
     "hours": { "type": "number", "minimum": 1, "maximum": 600, "description": "Hur många timmar som visas (manfard: landningen)." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas (manskugga: första och sista raden)." },
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat." },
-    "view": { "enum": ["world", "globe"], "description": "Scenen serie: en platt världskarta framför jordgloben, eller jordgloben själv (kräver camera, där första talet är millisekunder)." },
-    "years": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }, "description": "Scenen serie: hur fort åren går, som [millisekund, år]. Rät linje mellan hållpunkterna. Åren är inga fakta om händelserna, de kommer ur events.json." },
+    "view": { "enum": ["world", "globe"], "description": "Scenerna serie och samtidighet: en platt världskarta framför jordgloben, eller jordgloben själv (kräver camera, där första talet är millisekunder)." },
+    "years": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }, "description": "Scenerna serie och samtidighet: hur fort åren går, som [millisekund, år]. Rät linje mellan hållpunkterna. Åren är inga fakta om händelserna, de kommer ur events.json. I samtidighet två hållpunkter: tidsfönstrets början och slut." },
     "labels": {
-      "description": "Scenen serie: skylten för varje händelse i postens events. keep: står kvar i slutbilden, all överallt och wide bara på bred skärm.",
+      "description": "Scenerna serie och samtidighet: skylten för varje händelse i postens events. keep: står kvar i slutbilden, all överallt och wide bara på bred skärm.",
       "type": "array", "minItems": 3, "maxItems": 30,
       "items": {
         "type": "object", "required": ["event", "name"], "additionalProperties": false,

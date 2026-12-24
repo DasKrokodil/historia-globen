@@ -1140,10 +1140,10 @@ if moments:
         ats = [s.get('at', 0) for s in m.get('steps', [])]
         if ats and (ats[0] != 0 or ats != sorted(set(ats)) or ats[-1] > m.get('duration', 0)):
             err(f'data/moments.json: animationen {mid}: stegens at ska börja på 0, stiga och rymmas i duration')
-        # Scenen serie: händelserna finns, står i årsordning, har varsin skylt och tänds medan klockan går
+        # Scenerna serie och samtidighet: händelserna finns, står i årsordning, har varsin skylt och tänds medan klockan går
         serie = m.get('events', [])
-        if (m.get('scene') == 'serie') != bool(serie) or (m.get('duration', 0) > 20000 and not serie):
-            err(f'data/moments.json: animationen {mid}: events hör till scenen serie, och bara den får vara längre än 20 000 millisekunder')
+        if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie) or (m.get('duration', 0) > 20000 and not serie):
+            err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet, och bara de får vara längre än 20 000 millisekunder')
         if serie:
             starts = [(events_by_id.get(i) or {}).get('start') for i in serie]
             if None in starts or any(not isinstance((events_by_id.get(i) or {}).get('location', {}).get('coordinates'), list) for i in serie):
@@ -1157,6 +1157,9 @@ if moments:
             years = track.get('years', [])
             if years != sorted(years) or any(b[1] < a[1] for a, b in zip(years, years[1:])) or (years and years[-1][0] > m.get('duration', 0)):
                 err(f'data/moments.json: serien {mid}: years i track ska stiga och rymmas i duration')
+            # Samtidighet: tiden går lika fort hela vägen, och varje händelse pågår någon gång i fönstret
+            if m.get('scene') == 'samtidighet' and (len(years) != 2 or any(not (events_by_id.get(i) or {}).get('start', years[1][1] + 1) <= years[1][1] or (events_by_id[i].get('end', events_by_id[i]['start']) < years[0][1]) for i in serie)):
+                err(f'data/moments.json: samtidigheten {mid}: years ska ha två hållpunkter, och varje händelse ska pågå någon gång i fönstret')
         for s in m.get('steps', []):
             if 'event' in s and not isinstance((events_by_id.get(s['event']) or {}).get('location', {}).get('coordinates'), list):
                 err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')

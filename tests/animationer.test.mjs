@@ -464,7 +464,7 @@ test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv
 });
 
 // ---------- Serien (js/animationer/serie.js) ----------
-const serier = animationer.filter(m => m.scene === 'serie');
+const serier = animationer.filter(m => m.scene === 'serie'), samtida = animationer.filter(m => m.scene === 'samtidighet');
 
 test('serien: händelserna finns, står i årsordning, och varje plats tänds när klockan visar händelsens år', () => {
   assert.ok(serier.length);
@@ -505,4 +505,28 @@ test('serien om rösträtt: årtalen är källornas, stegen följer platserna oc
   assert.ok(nar('kvinnor-far-rostratt-1902') < m.steps[2].at && nar('kvinnor-far-rostratt-1902') + 500 > m.steps[1].at);
   assert.ok(nar('kvinnlig-rostratt-i-schweiz-1971') >= m.steps[4].at && nar('kvinnlig-rostratt-i-brasilien-1932') >= m.steps[3].at);
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) { assert.doesNotMatch(s.sv, /först(a|e)? (landet|i världen)|\bförst i\b/i); assert.doesNotMatch(s.en, /first country|the first to/i); }
+});
+
+test('samtidigheten: tiden går lika fort, varje händelse pågår i fönstret, och texten rangordnar inte', () => {
+  assert.deepEqual(samtida.map(m => m.event).sort(), ['angkor-wat', 'la-cumparsita-1916', 'mohenjo-daro']);
+  for (const m of samtida) {
+    const tr = las(m.track), [[, fran], [slut, till]] = tr.years;
+    assert.equal(tr.years.length, 2);
+    assert.ok(slut < m.duration && m.events.includes(m.event));
+    assert.deepEqual(tr.labels.map(l => l.event), m.events);
+    for (const id of m.events) {
+      assert.ok(['source-checked', 'two-sources'].includes(byId[id].review), id);
+      assert.ok(byId[id].start <= till && byId[id].end >= fran, id);
+    }
+    for (const x of [m.caption, ...m.steps.map(s => s.text)]) { assert.doesNotMatch(x.sv, /störst|mest utvecklad|först i|första/i); assert.doesNotMatch(x.en, /largest|greatest|most advanced|first in the world/i); }
+  }
+});
+
+test('samtidigheten: fönstren 1000–1300 och 2700–2300 f.Kr. har minst fyra händelser, och åren i texten stämmer med fönstret', () => {
+  for (const [id, fran, till, text] of [['angkor-wat', 1000, 1300, '1000–1300'], ['mohenjo-daro', -2699, -2299, '2700–2300']]) {
+    const m = samtida.find(x => x.event === id), tr = las(m.track);
+    assert.ok(m.events.length >= 4);
+    assert.deepEqual(tr.years.map(y => y[1]), [fran, till]);
+    for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(m.steps[0].text[l].includes(text), l);
+  }
 });

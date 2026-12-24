@@ -1,0 +1,15 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tidsfönstret 1000–1300. Punkten lyser under den tid händelsen har i data/events.json: för Angkor Wat byggtiden, för Cahokia stadens tid och för Gedi och Timbuktu osäkerheten om när de grundades.",
+  "view": "world",
+  "years": [[1500, 1000], [22500, 1300]],
+  "labels": [
+    {"event": "gedi-grundas", "name": {"sv": "Gedi", "en": "Gedi", "de": "Gedi", "es": "Gede", "fr": "Gedi"}, "dy": 8, "keep": "wide"},
+    {"event": "cahokia", "name": {"sv": "Cahokia", "en": "Cahokia", "de": "Cahokia", "es": "Cahokia", "fr": "Cahokia"}, "keep": "all"},
+    {"event": "timbuktu-blir-fast-bosattning", "name": {"sv": "Timbuktu", "en": "Timbuktu", "de": "Timbuktu", "es": "Tombuctú", "fr": "Tombouctou"}, "side": "west", "keep": "wide"},
+    {"event": "angkor-wat", "name": {"sv": "Angkor Wat", "en": "Angkor Wat", "de": "Angkor Wat", "es": "Angkor Wat", "fr": "Angkor Vat"}, "side": "west", "keep": "all"},
+    {"event": "stadsstaten-cusco-grundas", "name": {"sv": "Cusco", "en": "Cusco", "de": "Cusco", "es": "Cuzco", "fr": "Cuzco"}, "keep": "wide"},
+    {"event": "stora-zimbabwe", "name": {"sv": "Stora Zimbabwe", "en": "Great Zimbabwe", "de": "Groß-Simbabwe", "es": "Gran Zimbabue", "fr": "Grand Zimbabwe"}, "dy": 12, "keep": "all"},
+    {"event": "moai-rapa-nui", "name": {"sv": "Rapa Nui, moai", "en": "Rapa Nui, moai", "de": "Rapa Nui, Moai", "es": "Rapa Nui, moáis", "fr": "Rapa Nui, moaï"}, "dy": 10, "keep": "all"}
+  ]
+}

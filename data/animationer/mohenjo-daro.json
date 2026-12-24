@@ -1,0 +1,13 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tidsfönstret 2700–2300 f.Kr. (astronomiska år -2699 till -2299). Stonehenge har börjat byggas före fönstret och lyser från början.",
+  "view": "world",
+  "years": [[1500, -2699], [17500, -2299]],
+  "labels": [
+    {"event": "stonehenge", "name": {"sv": "Stonehenge", "en": "Stonehenge", "de": "Stonehenge", "es": "Stonehenge", "fr": "Stonehenge"}, "side": "west", "keep": "all"},
+    {"event": "caral", "name": {"sv": "Caral", "en": "Caral", "de": "Caral", "es": "Caral", "fr": "Caral"}, "dy": 12, "keep": "all"},
+    {"event": "cheopspyramiden", "name": {"sv": "Cheopspyramiden", "en": "Great Pyramid", "de": "Cheops-Pyramide", "es": "Gran Pirámide", "fr": "Grande Pyramide"}, "side": "west", "dy": -4, "keep": "all"},
+    {"event": "mohenjo-daro", "name": {"sv": "Mohenjo-daro", "en": "Mohenjo-daro", "de": "Mohenjo-daro", "es": "Mohenjo-daro", "fr": "Mohenjo-daro"}, "side": "west", "dy": 22, "keep": "all"},
+    {"event": "saqqaqkulturen", "name": {"sv": "Saqqaqkulturen", "en": "Saqqaq culture", "de": "Saqqaq-Kultur", "es": "Cultura Saqqaq", "fr": "Culture de Saqqaq"}, "keep": "wide"}
+  ]
+}
