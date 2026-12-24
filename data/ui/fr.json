@@ -2378,6 +2378,8 @@
   "animation.illustration": "Illustration, pas à l’échelle.",
   "animation.clock": "{time} temps universel",
   "animation.after": "{time} après l’éclat",
+  "animation.sketch": "Croquis agrandi",
+  "animation.engine": "Moteur",
   "animation.about": "vers {time}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",

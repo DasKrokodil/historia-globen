@@ -3333,7 +3333,7 @@ async function run(browser, vp) {
       if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=musik${vy}`);
       await oppna();
-      const ruta = tp.locator('#detail .detail-musik').filter({ has: tp.locator('audio') }), ljud = ruta.locator('audio');
+      const ruta = tp.locator('#detail .detail-musik').filter({ hasText: 'Gaodifan' }), ljud = ruta.locator('audio'); // händelsen har två stycken
       await ruta.waitFor({ timeout: T.load });
       if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
       if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
@@ -4031,6 +4031,7 @@ async function run(browser, vp) {
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', aret: 1986 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', aret: 1945 },
+      { id: 'goddards-raket-auburn-1926', scen: 'raket' },
     ];
     for (const { id, scen, aret = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

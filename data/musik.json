@@ -9,24 +9,24 @@
         "person-johann-sebastian-bach"
       ],
       "figure": "music-note",
-      "ref": "File:Air (Bach).ogg",
+      "ref": "File:Air.ogg",
       "file": "audio/musik/bach-air.mp3",
       "source": "commons-musik-bach-air",
       "start": 0,
       "seconds": 50,
       "title": {
-        "sv": "Air på G-strängen ur BWV 1068, i arrangemang för violin och piano",
-        "en": "Air on the G String from BWV 1068, arranged for violin and piano",
-        "de": "Air auf der G-Saite aus BWV 1068, bearbeitet für Violine und Klavier",
-        "es": "Aria para la cuerda de sol, de la BWV 1068, en arreglo para violín y piano",
-        "fr": "Air sur la corde de sol, extrait de la BWV 1068, arrangement pour violon et piano"
+        "sv": "Air på G-strängen ur BWV 1068",
+        "en": "Air on the G String from BWV 1068",
+        "de": "Air auf der G-Saite aus BWV 1068",
+        "es": "Aria para la cuerda de sol, de la BWV 1068",
+        "fr": "Air sur la corde de sol, extrait de la BWV 1068"
       },
       "performer": {
-        "sv": "Joel Belov, violin, och Robert Gayler, piano (utgiven 1920)",
-        "en": "Joel Belov, violin, and Robert Gayler, piano (released in 1920)",
-        "de": "Joel Belov, Violine, und Robert Gayler, Klavier (veröffentlicht 1920)",
-        "es": "Joel Belov, violín, y Robert Gayler, piano (publicado en 1920)",
-        "fr": "Joel Belov, violon, et Robert Gayler, piano (paru en 1920)"
+        "sv": "US Air Force Strings, dirigent Keith H. Bland (2000, med ett dragspel)",
+        "en": "US Air Force Strings, conducted by Keith H. Bland (2000, with an accordion)",
+        "de": "US Air Force Strings, Leitung Keith H. Bland (2000, mit einem Akkordeon)",
+        "es": "US Air Force Strings, dirección de Keith H. Bland (2000, con un acordeón)",
+        "fr": "US Air Force Strings, direction Keith H. Bland (2000, avec un accordéon)"
       },
       "about": {
         "sv": "Originalet är andra satsen i Bachs orkestersvit nr 3 i D-dur, där bara stråkar och basstämma spelar. Violinisten August Wilhelmj arrangerade satsen 1871 och sänkte den till C-dur så att melodin kunde spelas helt på violinens lägsta sträng, G-strängen.",
@@ -206,7 +206,19 @@
       },
       "sources": [
         "wp-symphony-no-5-beethoven"
-      ]
+      ],
+      "ref": "File:Ludwig van Beethoven - symphony no. 5 in c minor, op. 67 - i. allegro con brio.ogg",
+      "file": "audio/musik/beethoven-symfoni-5.mp3",
+      "source": "commons-musik-beethoven-symfoni-5",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Skidmore College Orchestra",
+        "en": "Skidmore College Orchestra",
+        "de": "Skidmore College Orchestra",
+        "es": "Skidmore College Orchestra",
+        "fr": "Skidmore College Orchestra"
+      }
     },
     {
       "id": "beethoven-an-die-freude",
@@ -230,7 +242,19 @@
       },
       "sources": [
         "wp-ode-to-joy"
-      ]
+      ],
+      "ref": "File:Anthem of Europe (US Navy instrumental long version).ogg",
+      "file": "audio/musik/beethoven-an-die-freude.mp3",
+      "source": "commons-musik-beethoven-an-die-freude",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "USA:s flottas musikkår",
+        "en": "United States Navy Band",
+        "de": "United States Navy Band",
+        "es": "Banda de la Armada de los Estados Unidos",
+        "fr": "Orchestre de la marine des États-Unis"
+      }
     },
     {
       "id": "beethoven-manskenssonaten",
@@ -254,7 +278,19 @@
       },
       "sources": [
         "wp-moonlight-sonata"
-      ]
+      ],
+      "ref": "File:Ludwig van Beethoven - sonata no. 14 in c sharp minor 'moonlight', op. 27 no. 2 - i. adagio sostenuto.ogg",
+      "file": "audio/musik/beethoven-manskenssonaten.mp3",
+      "source": "commons-musik-beethoven-manskenssonaten",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Paul Pitman, piano",
+        "en": "Paul Pitman, piano",
+        "de": "Paul Pitman, piano",
+        "es": "Paul Pitman, piano",
+        "fr": "Paul Pitman, piano"
+      }
     },
     {
       "id": "bach-toccata",
@@ -278,7 +314,19 @@
       },
       "sources": [
         "wp-toccata-fugue-bwv-565"
-      ]
+      ],
+      "ref": "File:Toccata and Fugue in D Minor (ISRC USUAN1100350).mp3",
+      "file": "audio/musik/bach-toccata.mp3",
+      "source": "commons-musik-bach-toccata",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Kevin MacLeod (incompetech.com)",
+        "en": "Kevin MacLeod (incompetech.com)",
+        "de": "Kevin MacLeod (incompetech.com)",
+        "es": "Kevin MacLeod (incompetech.com)",
+        "fr": "Kevin MacLeod (incompetech.com)"
+      }
     },
     {
       "id": "verdi-la-donna-e-mobile",
@@ -326,7 +374,19 @@
       },
       "sources": [
         "wp-the-blue-danube"
-      ]
+      ],
+      "ref": "File:\"An der schönen, blauen Donau\" performed by the U.S. Marine Band.mp3",
+      "file": "audio/musik/strauss-donau.mp3",
+      "source": "commons-musik-strauss-donau",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "USA:s marinkårs musikkår under Albert F. Schoepper",
+        "en": "United States Marine Band under Albert F. Schoepper",
+        "de": "United States Marine Band unter Albert F. Schoepper",
+        "es": "Banda del Cuerpo de Marines de EE. UU. dirigida por Albert F. Schoepper",
+        "fr": "Orchestre des Marines des États-Unis dirigé par Albert F. Schoepper"
+      }
     },
     {
       "id": "tjajkovskij-sockerplommonfen",
@@ -351,7 +411,19 @@
       "sources": [
         "wp-dance-of-the-sugar-plum-fairy",
         "wp-the-nutcracker"
-      ]
+      ],
+      "ref": "File:Dance Of The Sugar Plum Fairy.oga",
+      "file": "audio/musik/tjajkovskij-sockerplommonfen.mp3",
+      "source": "commons-musik-tjajkovskij-sockerplommonfen",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Kevin MacLeod (incompetech.com)",
+        "en": "Kevin MacLeod (incompetech.com)",
+        "de": "Kevin MacLeod (incompetech.com)",
+        "es": "Kevin MacLeod (incompetech.com)",
+        "fr": "Kevin MacLeod (incompetech.com)"
+      }
     },
     {
       "id": "pachelbel-kanon",
@@ -375,7 +447,19 @@
       },
       "sources": [
         "wp-canon-in-d"
-      ]
+      ],
+      "ref": "File:Kevin MacLeod - Canon in D Major.ogg",
+      "file": "audio/musik/pachelbel-kanon.mp3",
+      "source": "commons-musik-pachelbel-kanon",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Kevin MacLeod",
+        "en": "Kevin MacLeod",
+        "de": "Kevin MacLeod",
+        "es": "Kevin MacLeod",
+        "fr": "Kevin MacLeod"
+      }
     },
     {
       "id": "handel-halleluja",
@@ -399,7 +483,19 @@
       },
       "sources": [
         "wp-messiah-handel"
-      ]
+      ],
+      "ref": "File:Handel - messiah - 44 hallelujah.ogg",
+      "file": "audio/musik/handel-halleluja.mp3",
+      "source": "commons-musik-handel-halleluja",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "MIT Concert Choir under William C. Cutter",
+        "en": "MIT Concert Choir under William C. Cutter",
+        "de": "MIT Concert Choir unter William C. Cutter",
+        "es": "MIT Concert Choir dirigido por William C. Cutter",
+        "fr": "MIT Concert Choir dirigé par William C. Cutter"
+      }
     },
     {
       "id": "debussy-clair-de-lune",
@@ -423,7 +519,19 @@
       },
       "sources": [
         "wp-suite-bergamasque"
-      ]
+      ],
+      "ref": "File:Clair de lune (Claude Debussy) Suite bergamasque.ogg",
+      "file": "audio/musik/debussy-clair-de-lune.mp3",
+      "source": "commons-musik-debussy-clair-de-lune",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Laurens Goedhart, piano (2011)",
+        "en": "Laurens Goedhart, piano (2011)",
+        "de": "Laurens Goedhart, piano (2011)",
+        "es": "Laurens Goedhart, piano (2011)",
+        "fr": "Laurens Goedhart, piano (2011)"
+      }
     },
     {
       "id": "dvorak-largo",
@@ -447,7 +555,19 @@
       },
       "sources": [
         "wp-symphony-no-9-dvorak"
-      ]
+      ],
+      "ref": "File:\"Goin' Home\", performed by the United States Air Force Band.oga",
+      "file": "audio/musik/dvorak-largo.mp3",
+      "source": "commons-musik-dvorak-largo",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "USA:s flygvapens musikkår (2004)",
+        "en": "United States Air Force Band (2004)",
+        "de": "United States Air Force Band (2004)",
+        "es": "Banda de la Fuerza Aérea de los Estados Unidos (2004)",
+        "fr": "Orchestre de l’armée de l’air des États-Unis (2004)"
+      }
     },
     {
       "id": "joplin-maple-leaf-rag",
@@ -471,7 +591,19 @@
       },
       "sources": [
         "wp-maple-leaf-rag"
-      ]
+      ],
+      "ref": "File:Maple Leaf Rag by Kevin MacLeod.ogg",
+      "file": "audio/musik/joplin-maple-leaf-rag.mp3",
+      "source": "commons-musik-joplin-maple-leaf-rag",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Kevin MacLeod",
+        "en": "Kevin MacLeod",
+        "de": "Kevin MacLeod",
+        "es": "Kevin MacLeod",
+        "fr": "Kevin MacLeod"
+      }
     },
     {
       "id": "gauhar-jaan-thumri",
@@ -496,7 +628,19 @@
       "sources": [
         "wp-thumri",
         "wp-gauhar-jaan"
-      ]
+      ],
+      "ref": "File:Thumari By Gauhar Jaan Recorded in 1905.ogg",
+      "file": "audio/musik/gauhar-jaan-thumri.mp3",
+      "source": "commons-musik-gauhar-jaan-thumri",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Gauhar Jaan, sång",
+        "en": "Gauhar Jaan, vocals",
+        "de": "Gauhar Jaan, Gesang",
+        "es": "Gauhar Jaan, voz",
+        "fr": "Gauhar Jaan, chant"
+      }
     },
     {
       "id": "nkosi-plaatje",
@@ -520,7 +664,19 @@
       },
       "sources": [
         "wp-nkosi-sikelel-iafrika"
-      ]
+      ],
+      "ref": "File:\"Nkosi Sikelel' iAfrika\" sung by Sol T. Plaatje in October 1923.mp3",
+      "file": "audio/musik/nkosi-plaatje.mp3",
+      "source": "commons-musik-nkosi-plaatje",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Sol T. Plaatje, sång",
+        "en": "Sol T. Plaatje, vocals",
+        "de": "Sol T. Plaatje, Gesang",
+        "es": "Sol T. Plaatje, voz",
+        "fr": "Sol T. Plaatje, chant"
+      }
     },
     {
       "id": "cumparsita-moazen",
@@ -544,7 +700,19 @@
       },
       "sources": [
         "wp-la-cumparsita"
-      ]
+      ],
+      "ref": "File:La Cumparsita (Tango).ogg",
+      "file": "audio/musik/cumparsita-moazen.mp3",
+      "source": "commons-musik-cumparsita-moazen",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Bagher Moazen, arrangemang och framförande (2003)",
+        "en": "Bagher Moazen, arrangement and performance (2003)",
+        "de": "Bagher Moazen, Arrangement und Spiel (2003)",
+        "es": "Bagher Moazen, arreglo e interpretación (2003)",
+        "fr": "Bagher Moazen, arrangement et interprétation (2003)"
+      }
     },
     {
       "id": "guqin-yangguan",
@@ -568,7 +736,19 @@
       },
       "sources": [
         "wp-yang-pass"
-      ]
+      ],
+      "ref": "File:Guqin-Yangguan Sandie.ogg",
+      "file": "audio/musik/guqin-yangguan.mp3",
+      "source": "commons-musik-guqin-yangguan",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Charlie Huang, guqin (2013)",
+        "en": "Charlie Huang, guqin (2013)",
+        "de": "Charlie Huang, Guqin (2013)",
+        "es": "Charlie Huang, guqin (2013)",
+        "fr": "Charlie Huang, guqin (2013)"
+      }
     },
     {
       "id": "sibelius-finlandia",

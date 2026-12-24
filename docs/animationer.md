@@ -37,6 +37,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |
+| Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -67,7 +68,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 }
 ```
 
-`etikett` tar `ungefar: false` när tiden ska stå utan "ca". `kamera` får ha `max` (större zoom än den vanliga, minsta avstånd från jordens mitt är cirka 1,16 klotradier) och `utanMarkorer` (händelsernas märken döljs när kameran är nära). En tid räknad från själva händelsen skrivs med ui-nyckeln `animation.after` ("+1:57 efter skenet").
+`etikett` tar `mitt: true` för en skylt mitt över eller under punkten och `ungefar: false` när tiden ska stå utan "ca". `kamera` får ha `max` (större zoom än den vanliga, minsta avstånd från jordens mitt är cirka 1,16 klotradier) och `utanMarkorer` (händelsernas märken döljs när kameran är nära). En tid räknad från själva händelsen skrivs med ui-nyckeln `animation.after` ("+1:57 efter skenet").
 
 **Allt ska vara en ren funktion av `ms`.** Inget tillstånd mellan bildrutor: då blir slutbilden vid lugn rörelse exakt samma som sista bildrutan, och omspelning fungerar av sig själv. Rita rörelsen som 3D-objekt; lagerbilden ritas inte om medan animationen spelas, för prestandans skull.
 
@@ -120,3 +121,6 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 ## Prov att den syns
 
 Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.
+
+## Skissen: `raket`
+En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.
