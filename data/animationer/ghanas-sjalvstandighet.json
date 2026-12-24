@@ -1,0 +1,28 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om avkoloniseringen 1945–1980. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är när självständigheten började gälla; Indonesien och Vietnam visas när den utropades 1945. Kameruns punkt är händelsen om Afrikas år 1960, som har sin punkt i Yaoundé. Utelämnat: Bangladesh 1971 (bröt sig ur Pakistan, inte ur ett kolonialrike), Nauru 1968, Salomonöarna och Tuvalu 1978 och Kiribati 1979 (för att inte ge Stilla havet för många punkter), och Algeriet, Angola, Filippinerna och Pakistan, som saknar en egen händelse om självständigheten.",
+  "view": "world",
+  "years": [[900, 1945.64], [2050, 1945.68], [3200, 1947.62], [4350, 1948.02], [5500, 1951.99], [6650, 1957.19], [7800, 1957.68], [8950, 1960], [10100, 1960.64], [11250, 1962], [12400, 1962.61], [13550, 1963.96], [14700, 1964.74], [15850, 1970.79], [17000, 1975.49], [18150, 1975.72], [19300, 1977.5], [20450, 1979.16], [21600, 1980.31], [22750, 1980.59]],
+  "labels": [
+    {"event": "indonesiens-sjalvstandighet", "name": {"sv": "Indonesien", "en": "Indonesia", "de": "Indonesien", "es": "Indonesia", "fr": "Indonésie"}, "side": "west", "dy": 16, "keep": "wide"},
+    {"event": "vietnams-sjalvstandighetsforklaring-1945", "name": {"sv": "Vietnam", "en": "Vietnam", "de": "Vietnam", "es": "Vietnam", "fr": "Vietnam"}},
+    {"event": "indiens-sjalvstandighet", "name": {"sv": "Indien", "en": "India", "de": "Indien", "es": "India", "fr": "Inde"}, "side": "west", "keep": "all"},
+    {"event": "burmas-sjalvstandighet-1948", "name": {"sv": "Burma (Myanmar)", "en": "Burma (Myanmar)", "de": "Birma (Myanmar)", "es": "Birmania (Myanmar)", "fr": "Birmanie (Myanmar)"}},
+    {"event": "libyens-sjalvstandighet-1951", "name": {"sv": "Libyen", "en": "Libya", "de": "Libyen", "es": "Libia", "fr": "Libye"}},
+    {"event": "ghanas-sjalvstandighet", "name": {"sv": "Ghana", "en": "Ghana", "de": "Ghana", "es": "Ghana", "fr": "Ghana"}, "side": "west", "dy": 10, "keep": "all"},
+    {"event": "malayas-sjalvstandighet-1957", "name": {"sv": "Malaya (Malaysia)", "en": "Malaya (Malaysia)", "de": "Malaya (Malaysia)", "es": "Malaya (Malasia)", "fr": "Malaya (Malaisie)"}, "side": "west"},
+    {"event": "afrikas-ar-1960", "name": {"sv": "Kamerun", "en": "Cameroon", "de": "Kamerun", "es": "Camerún", "fr": "Cameroun"}},
+    {"event": "cyperns-sjalvstandighet", "name": {"sv": "Cypern", "en": "Cyprus", "de": "Zypern", "es": "Chipre", "fr": "Chypre"}},
+    {"event": "samoa-blir-sjalvstandigt", "name": {"sv": "Samoa", "en": "Samoa", "de": "Samoa", "es": "Samoa", "fr": "Samoa"}},
+    {"event": "jamaica-blir-sjalvstandigt", "name": {"sv": "Jamaica", "en": "Jamaica", "de": "Jamaika", "es": "Jamaica", "fr": "Jamaïque"}, "side": "west", "keep": "wide"},
+    {"event": "kenyas-sjalvstandighet-1963", "name": {"sv": "Kenya", "en": "Kenya", "de": "Kenia", "es": "Kenia", "fr": "Kenya"}},
+    {"event": "malta-blir-sjalvstandigt", "name": {"sv": "Malta", "en": "Malta", "de": "Malta", "es": "Malta", "fr": "Malte"}, "side": "west"},
+    {"event": "fiji-blir-sjalvstandigt", "name": {"sv": "Fiji", "en": "Fiji", "de": "Fidschi", "es": "Fiyi", "fr": "Fidji"}, "side": "west"},
+    {"event": "mocambiques-sjalvstandighet-1975", "name": {"sv": "Moçambique", "en": "Mozambique", "de": "Mosambik", "es": "Mozambique", "fr": "Mozambique"}, "dy": 10},
+    {"event": "papua-nya-guinea-blir-sjalvstandigt", "name": {"sv": "Papua Nya Guinea", "en": "Papua New Guinea", "de": "Papua-Neuguinea", "es": "Papúa Nueva Guinea", "fr": "Papouasie-Nouvelle-Guinée"}, "side": "west"},
+    {"event": "djibouti-blir-sjalvstandigt-1977", "name": {"sv": "Djibouti", "en": "Djibouti", "de": "Dschibuti", "es": "Yibuti", "fr": "Djibouti"}},
+    {"event": "saint-lucia-blir-sjalvstandigt-1979", "name": {"sv": "Saint Lucia", "en": "Saint Lucia", "de": "St. Lucia", "es": "Santa Lucía", "fr": "Sainte-Lucie"}},
+    {"event": "zimbabwes-sjalvstandighet-1980", "name": {"sv": "Zimbabwe", "en": "Zimbabwe", "de": "Simbabwe", "es": "Zimbabue", "fr": "Zimbabwe"}, "side": "west"},
+    {"event": "vanuatu-blir-sjalvstandigt", "name": {"sv": "Vanuatu", "en": "Vanuatu", "de": "Vanuatu", "es": "Vanuatu", "fr": "Vanuatu"}, "side": "west", "dy": 14, "keep": "wide"}
+  ]
+}

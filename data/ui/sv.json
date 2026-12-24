@@ -2275,6 +2275,8 @@
   "animation.proposed": "{place} (föreslaget ursprung)",
   "animation.aboutDistance": "ca {distance}",
   "animation.fromVolcano": "ca {distance} från vulkanen",
+  "animation.atVolcano": "Vid vulkanen",
+  "animation.findsUpTo": "Fynd upp till ca {distance} bort",
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
   "animation.sayDone": "Ögonblicket är klart. {text}",
   "animation.elapsed": "{time} tim efter start",

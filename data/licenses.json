@@ -15,16 +15,21 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
+        "aydar-2021-letoon",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
+        "brown-leoniderna-kapitel-5",
         "bulletin-2020-dodstal",
+        "chatfield-kometen-1861",
         "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
         "hiroshima-stad-dodstal",
+        "holodomormuseet-historia",
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
@@ -34,6 +39,9 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "slavevoyages-oversikt",
+        "thony-2017-eratosthenes",
+        "umn-chgs-holodomor",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -69,6 +77,13 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9",
+        "riksdagen-2022-23-uu14"
       ]
     },
     {
@@ -269,6 +284,18 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text eller karta kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-finney-1976"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-thompson-1976"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)",
       "sourceIds": [
         "agris-santini-2022-nixtamalisering",
@@ -281,7 +308,11 @@
         "biglife-maasai-olympics",
         "biglife-maasai-olympics-2012",
         "bu-maya-toaletter-tamales",
+        "buala-dockanema-2010",
         "bundesregierung-herero-nama",
+        "cartoonresearch-el-apostol-1917",
+        "cenciarelli-fespaco-1969",
+        "cgtn-daguanlou-1905",
         "china-org-cn-shenzhou-5",
         "cmse-shenzhou-5",
         "cnrtl-ours",
@@ -305,7 +336,9 @@
         "fjellstrom-2021-skidfynd",
         "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
+        "gcores-dingjunshan",
         "hansard-1979-genevekonferensen",
+        "herodote-lumiere-1895",
         "history-state-gov-berlin-airlift",
         "history-state-gov-marshall-plan",
         "history-state-gov-nato",
@@ -357,14 +390,18 @@
         "peo-franchise-act-1902",
         "peo-immigration-restriction-act",
         "peo-uluru-statement",
+        "prishtina-insight-dokufest-2002",
         "pvs-launching-hokulea-emory",
         "reconstruction-agency-great-east-japan-overview",
         "rfds-history",
         "riksdagen-demokratins-utveckling",
+        "rtp-dockanema-2006",
+        "satyajitray-pather-panchali-1955",
         "sbs-nitv-wik",
         "sciam-omid-2009",
         "skyrocket-mir",
         "skyrocket-sputnik-1",
+        "slv-kelly-gang-1906",
         "snowyhydro-history",
         "tacon-2010-djulirri-prau",
         "theelephant-maasai-case-1913",
@@ -376,6 +413,7 @@
         "unesco-coa-866",
         "unesco-douro-1046",
         "unesco-mafra-1573",
+        "unive-phalke-1913",
         "ut-austin-nixtamalisering-san-bartolo",
         "uw-silk-road-shiji-123",
         "valla-2021-alps",
@@ -416,18 +454,23 @@
     {
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "snl-avkolonisering",
         "snl-empire-state-building",
+        "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
         "snl-mausoleet-halikarnassos",
+        "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
-        "snl-samojediske-sprak"
+        "snl-samojediske-sprak",
+        "snl-vietnams-historie"
       ]
     },
     {
       "license": "CC BY",
       "sourceIds": [
+        "burley-2012-nukuleka",
         "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
@@ -729,6 +772,7 @@
         "ia-warren-field-2013",
         "klein-goldewijk-2017-essd",
         "mdpi-kusters-adamorobe",
+        "pagnoni-2015-alexandria",
         "pleiades-ulpiana",
         "pleiades-vesuvius-79"
       ]
@@ -784,6 +828,7 @@
         "apics-survey-75",
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
+        "b4a1a1-2025-stilla-havet",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -793,6 +838,7 @@
         "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
         "biome6000",
+        "bita-forsythe-2023-gedi",
         "bolliger-ploca-micov-grad",
         "bondevik-2024-storegga",
         "boualam-2021-malaria-europa",
@@ -929,6 +975,7 @@
         "geonames-786714",
         "geonames-864994",
         "geonames-cities15000",
+        "geonames-indien",
         "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
@@ -1084,6 +1131,7 @@
         "johnson-2017-snowball-open-water",
         "kacar-crvena-stijena",
         "kadoya-2020-mantle-great-oxidation",
+        "karstens-2023-minoiska-utbrottet",
         "kavanagh-2026-budj-bim",
         "kennett-2022-mayapan",
         "kieviet-2017-rapa-nui",
@@ -1108,6 +1156,7 @@
         "marshall-2018-tambora",
         "marshall-2023-big-five",
         "marti-2016-kampanska-utbrottet",
+        "martin-2021-hirs",
         "martinez-loriente-lissabon-2021",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
@@ -1250,6 +1299,7 @@
         "ucdp-prio-acd-261",
         "uee-old-nubian-2024",
         "vallebueno-2023-majs-paredones",
+        "vidal-2016-samalas",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
         "vinther-2016-psittacosaurus",
@@ -1257,6 +1307,7 @@
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
+        "winchell-2018-durra-parlhirs",
         "wright-2022-hunga-nature",
         "wurster-2021-girraween",
         "yang-2015-shangshan",
@@ -1388,11 +1439,13 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
+        "carter-2019-angkor-wat",
         "doronzo-2022-vesuvius",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
         "pmc-dennell-2026-japans-paleolitikum",
+        "sahoglu-2021-cesme",
         "zurbuchen-1976-kawi"
       ]
     },
@@ -1489,6 +1542,12 @@
       "license": "CC BY-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "parssinen-2021-tequinho"
+      ]
+    },
+    {
+      "license": "CC BY-ND 4.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ohsumi-2018-kreta-365"
       ]
     },
     {
@@ -3198,10 +3257,12 @@
         "wp-bongaon",
         "wp-bonn-copenhagen-declarations",
         "wp-bonneville-flood",
+        "wp-bonny-nigeria",
         "wp-book-of-optics",
         "wp-boomerang",
         "wp-bora-bora",
         "wp-boris-skossyreff",
+        "wp-bornholmer-strasse-crossing",
         "wp-borno-state",
         "wp-borobudur",
         "wp-borodino",
@@ -6200,6 +6261,7 @@
         "wp-ltu",
         "wp-lu-state",
         "wp-lu-xun",
+        "wp-luanda",
         "wp-luang-prabang",
         "wp-lucayan-people",
         "wp-lucy",
@@ -6914,6 +6976,7 @@
         "wp-oghuz-yabgu-state",
         "wp-ohalo-ii",
         "wp-ohio",
+        "wp-ohlange-high-school",
         "wp-ohsumi",
         "wp-ohthere",
         "wp-oirat-confederation",
@@ -10993,6 +11056,7 @@
         "commons-vapen-mocambique",
         "kennett-2023-el-gigante",
         "manning-liu-slavvag-dataverse",
+        "petchey-kirch-2019-toaga",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -11228,7 +11292,10 @@
       "sourceIds": [
         "jpl-fireball-2013",
         "jpl-horizons-1p-1066",
+        "jpl-horizons-c1861j1",
         "jpl-horizons-sol-1066",
+        "jpl-horizons-sol-1833",
+        "jpl-horizons-sol-1861",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
         "jpl-sbdb-c1577-v1",
@@ -11509,6 +11576,7 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "ammianus-26-10-yonge",
         "banks-endeavour-journal",
         "barbot-1732-guinea",
         "baring-gould-pyrenees-lourdes",
@@ -12395,10 +12463,12 @@
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
         "hsg-cypern",
+        "hsg-erkannanden",
         "hsg-malta",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
+        "kleomedes-botsford-sihler-1915",
         "ks-lag-nationalparken-bjeshket-e-nemuna",
         "la-loubere-1693-siam",
         "lacaille-stjarnkatalog-1847",
@@ -12452,6 +12522,8 @@
         "nist-fall-parity-reversal",
         "nps-goddard-launching-site",
         "nps-new-colossus",
+        "olmsted-1834-meteorer-25",
+        "olmsted-1834-meteorer-26",
         "ourairports",
         "park-1799-travels",
         "pg-don-quijote",
@@ -12460,6 +12532,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "plinius-naturalis-historia-2-eratosthenes",
         "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
@@ -14123,6 +14196,7 @@
     {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
+        "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
       ]
     },
@@ -14401,10 +14475,18 @@
       "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "apollo11-flight-journal",
+        "berlin-de-gedenktafel-reisefreiheit",
+        "berlin-de-mauerfall",
+        "bpb-1989-11-09",
+        "bpb-mauerfall-hertle",
         "cbet-3423-chelyabinsk",
+        "chronik-der-mauer-1989-11-09",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
+        "ghp-dandi-march-1930",
         "hawaii-aviation-kingsford-smith",
+        "landesdenkmalamt-bornholmer-strasse",
+        "spiegel-jaeger-2009",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
@@ -14421,6 +14503,7 @@
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
         "aichi-nagashino-bafusaku",
+        "chadwick-isandlwana",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
@@ -14430,7 +14513,9 @@
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
-        "tepapa-kalaniopuu-2020"
+        "tepapa-kalaniopuu-2020",
+        "thompson-isandlwana-2007",
+        "usn-combat-narrative-midway"
       ]
     },
     {
@@ -14457,6 +14542,12 @@
       ]
     },
     {
+      "license": "© AAAS (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "shady-2001-caral"
+      ]
+    },
+    {
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
@@ -14469,9 +14560,21 @@
       ]
     },
     {
+      "license": "© Agência Brasil (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "agencia-brasil-pelo-telefone-100-ar"
+      ]
+    },
+    {
       "license": "© All India Football Federation (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "aiff-history"
+      ]
+    },
+    {
+      "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "chirikure-2013-stora-zimbabwe"
       ]
     },
     {
@@ -14532,6 +14635,12 @@
       ]
     },
     {
+      "license": "© Elsevier (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "dinapoli-2020-rapa-nui"
+      ]
+    },
+    {
       "license": "© Empire State Realty Trust (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "esbnyc-history"
@@ -14550,6 +14659,12 @@
       ]
     },
     {
+      "license": "© English Heritage (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "english-heritage-building-stonehenge"
+      ]
+    },
+    {
       "license": "© Florida Museum of Natural History (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "floridamuseum-andinska-tamdjur"
@@ -14561,6 +14676,7 @@
         "un-member-south-sudan",
         "un-member-tanzania",
         "un-rio-1992",
+        "un-s-1994-717-valet-i-sydafrika",
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
@@ -14605,8 +14721,21 @@
       ]
     },
     {
+      "license": "© INGV (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ingv-tsumemo-365"
+      ]
+    },
+    {
+      "license": "© Intendencia de Montevideo (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "montevideo-100-ar-la-cumparsita"
+      ]
+    },
+    {
       "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ipu-1994-sydafrika",
         "ipu-kvinnors-rostratt"
       ]
     },
@@ -14629,6 +14758,7 @@
         "lex-gronlands-selvstyre",
         "lex-hans-egede",
         "lex-kielerfreden",
+        "lex-mohenjo-daro",
         "lex-nuuk",
         "lex-ostgronlandssagen",
         "lex-saqqaq-kulturen",
@@ -14774,7 +14904,9 @@
       "license": "© National Academy of Sciences (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "burley-dickinson-2001",
-        "pnas-mcgovern-2004-jiahu"
+        "pnas-mcgovern-2004-jiahu",
+        "smith-yarnell-2009-riverton",
+        "zeder-2008-jordbruk"
       ]
     },
     {
@@ -14795,6 +14927,12 @@
       "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nmbt-st-georges-park"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Foundation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmf-biografi"
       ]
     },
     {
@@ -14896,6 +15034,12 @@
       ]
     },
     {
+      "license": "© Springer Nature (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ioannidis-2021-polynesien"
+      ]
+    },
+    {
       "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vic-first-peoples-johnny-mullagh"
@@ -14905,7 +15049,9 @@
       "license": "© Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-gronland",
-        "snl-gronlands-historie-til-1500"
+        "snl-gronlands-historie-til-1500",
+        "snl-kheopspyramiden",
+        "snl-original-dixieland-jazz-band"
       ]
     },
     {
@@ -15157,6 +15303,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",
@@ -15166,6 +15313,7 @@
         "ushmm-einsatzgruppen",
         "ushmm-evian-conference",
         "ushmm-jasenovac",
+        "ushmm-kambodja",
         "ushmm-kindertransport",
         "ushmm-lodz",
         "ushmm-nuremberg-race-laws",
@@ -15176,6 +15324,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "uct-timbuktu-historia"
       ]
     },
     {
@@ -15205,6 +15359,12 @@
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författarna och Cambridge University Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "covey-quave-2025-cuzco"
       ]
     },
     {

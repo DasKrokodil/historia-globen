@@ -4073,14 +4073,21 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
+      { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
+      { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
+      { id: 'tebbutts-komet-1861', scen: 'komet' },
+      { id: 'leoniderna-1833', scen: 'stjarnfall' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
+      { id: 'berlinmurens-fall', scen: 'minne', ar: 1989 },
+      { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
       { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
@@ -4091,13 +4098,20 @@ async function run(browser, vp) {
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
+      { id: 'vulkanutbrottet-pa-thera', scen: 'nedfall', ar: -1599 },
+      { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
+      { id: 'hokulea-seglar-till-tahiti-1976', scen: 'rutt' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
+      { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
+      { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
+      { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
+      { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
@@ -4135,8 +4149,9 @@ async function run(browser, vp) {
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:playing`, { timeout: T.load });
         await tp.locator('#animation-spela').click(); // Stoppa: slutbilden
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
-        await tp.waitForTimeout(500);
-        const efter = await gula();
+        // Globen kan flyga in mot ett litet område (Vesuvius) en stund efter Stoppa: vänta tills rörelsen syns, högst åtta sekunder
+        let efter = 0;
+        for (const slut = Date.now() + 8000; efter < fore + 30 && Date.now() < slut;) { await tp.waitForTimeout(500); efter = await gula(); }
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
