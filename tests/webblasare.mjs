@@ -3425,6 +3425,74 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer (?prova=animationer): månskuggan spelas, stoppas och stängs med knapparna och Escape, slutbild vid minskad rörelse och i Platt karta, inget utan parametern (#4739)', async () => {
+    const id = 'eddingtons-formorkelse-pa-principe';
+    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
+    const kor = async (prova, extra, prov) => {
+      const { tp, tctx, errs } = await touchPage(vp, extra);
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=${prova}&lang=sv#y=1919&l=events,moments`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+        await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
+        await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ state: 'visible', timeout: T.step });
+        const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `manskugga:${l}`, { timeout: T.load });
+        await prov(tp, lage);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    };
+    const slutbild = async tp => {
+      const text = await tp.locator('#animation').innerText();
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+    };
+    await kor('av', {}, async tp => {
+      if (await tp.locator('#animation, #detail [data-moment]').count()) throw new Error('animationen finns utan provläget');
+    });
+    await kor('animationer', {}, async (tp, lage) => {
+      const kort = tp.locator('#detail [data-moment]'), spela = tp.locator('#animation-spela'), stang = tp.locator('#animation-stang');
+      await kort.waitFor({ timeout: T.load });
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await kort.click();
+      await lage('playing');
+      if ((await spela.innerText()) !== 'Stoppa ögonblicket') throw new Error(`knappen heter ${await spela.innerText()}`);
+      for (const k of [spela, stang]) { const b = await k.boundingBox(); if (b.height < 43.5) throw new Error(`en knapp är ${b.height} px hög`); }
+      await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steg[1].text.sv, { timeout: T.load }); // skuggan är vid Sobral
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await spela.click();
+      await lage('still');
+      await slutbild(tp);
+      await spela.click(); // Spela om
+      await lage('playing');
+      await tp.keyboard.press('Escape');
+      await lage('still');
+      await stang.click();
+      await lage('');
+      if (await tp.locator('#animation').isVisible() || await tp.locator('.app.animerar').count()) throw new Error('något står kvar efter Stäng');
+      if (!await kort.isVisible()) throw new Error('faktarutan kom inte tillbaka efter Stäng');
+      // Ett annat år stänger animationen
+      await kort.click();
+      await lage('playing');
+      await tp.locator('button[data-step="1"]').first().click();
+      await lage('');
+    });
+    await kor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
+      await tp.locator('#detail [data-moment]').click({ timeout: T.load });
+      await lage('still');
+      await slutbild(tp);
+      if (await tp.locator('#animation-spela').isVisible()) throw new Error('Spela om visas vid minskad rörelse');
+      await tp.locator('#animation-stang').click();
+      await lage('');
+      await tp.evaluate(() => document.getElementById('btn-flat').click());
+      await tp.locator('#flat-view').waitFor({ state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+      await lage('still');
+      await slutbild(tp);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
+    });
+  });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3492,6 +3560,23 @@ async function run(browser, vp) {
       if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
       await tp.locator('.prova-ord-gor button').first().click();
       if (await tp.locator('.prova-ord-spets .ord').count() !== 5) throw new Error('Visa alla visade inte alla ord');
+      // Uttalen (#4666): varje ordform med klipp har en spelare med eget namn, talare och länk till filsidan, och filen går att läsa
+      const klipp = await tp.evaluate(() => fetch('data/ord.json').then(r => r.json()).then(d => d.words.flatMap(w => w.forms.filter(f => f.audio).map(f => ({ ord: w.id, lang: f.lang, word: f.word, file: f.audio.file })))));
+      if (!klipp.length) throw new Error('inget ord har ljud');
+      for (const k of klipp) {
+        await tp.locator(`[data-ord="${k.ord}"]`).click();
+        await tp.locator(`button.prova-ord-spets[data-l="${k.lang}"]`).click();
+        const spelare = tp.locator('.prova-ord-ljud audio');
+        const s = await spelare.evaluate(a => new Promise(klar => {
+          const svar = () => klar({ namn: a.getAttribute('aria-label'), src: a.getAttribute('src'), sek: a.duration, lank: !!a.parentElement.querySelector('small a')?.href });
+          a.addEventListener('loadedmetadata', svar, { once: true }); a.addEventListener('error', svar, { once: true }); a.preload = 'metadata'; a.load();
+        }));
+        if (s.src !== k.file || !s.namn?.includes(k.word) || !(s.sek > 0) || !s.lank) throw new Error(`ljud ${k.ord}-${k.lang}: ${JSON.stringify(s)}`);
+      }
+      await tp.locator('[data-ord="hund"]').click();
+      await tp.locator('button.prova-ord-spets[data-l="sv"]').click();
+      await tp.locator('.prova-ord-ljud').scrollIntoViewIfNeeded();
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord-ljud.png`) });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord.png`) });
       await tp.keyboard.press('Escape');
       await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });

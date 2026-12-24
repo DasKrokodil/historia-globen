@@ -1371,6 +1371,11 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
+  // Provläget Animationer (#4739): bara med ?prova=animationer i dev-bygget
+  if (isProva('animationer')) {
+    try { await (await import('./animationer.js')).createAnimationer(app); }
+    catch (err) { console.error('Provläget Animationer kunde inte startas', err); }
+  }
   // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
   if (isProva('perspektiv')) {
     try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
