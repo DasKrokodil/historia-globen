@@ -9,6 +9,7 @@ import { kurva, spar } from './kropp.js';
 
 const JORD = 6378, LAGT = 600; // jordens radie i km; en bana med kortare varv än så (minuter) räknas som låg
 export const FART = 0.032;     // de låga banornas tidsskala: minuter per millisekund
+const VANTA = 1800;            // den höga satelliten väntar så här många millisekunder, tills kameran har backat
 const VAG_UPP = 6;             // minuter från marken till banan, förenklat
 const RAD = Math.PI / 180;
 
@@ -17,7 +18,7 @@ export function delar(rows, steps, duration) {
   const borjan = steps.filter(s => s.event).map(s => s.at);
   return rows.map((rad, i) => {
     const fran = borjan[i], till = borjan[i + 1] ?? duration, varv = rad[8];
-    return { rad, fran, till, fart: varv < LAGT ? FART : varv / (duration - fran - 2000) };
+    return { rad, fran, till, fart: varv < LAGT ? FART : varv / (duration - fran - VANTA - 2000) };
   });
 }
 /** Raden som ett objekt för satellitVid. */
@@ -31,11 +32,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
     const linje = kurva(Array.from({ length: 241 }, (_, k) => punkt(b, b.varv * k / 240)));
     const ring = new THREE.Group(), color = farg(i % 2 ? '--parchment' : '--lamp');
     // Två tjocklekar: nära klotet och när kameran har backat
-    const nara = hog ? null : spar(linje, { color, radie: 0.0045, opacity: 0.95 }), langt = spar(linje, { color, radie: hog ? 0.045 : 0.028, opacity: 0 });
+    const nara = hog ? null : spar(linje, { color, radie: smal() ? 0.009 : 0.0045, opacity: 0.95 }), langt = spar(linje, { color, radie: hog ? 0.045 : 0.028, opacity: 0 });
     ring.add(...[nara, langt].filter(Boolean));
     const kula = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: farg('--parchment'), transparent: true }));
     const kant = new THREE.Mesh(new THREE.SphereGeometry(1.5, 20, 14), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, side: THREE.BackSide }));
-    const nr = places.find(p => p.row === i), lod = hog ? new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), new THREE.MeshBasicMaterial({ color: farg('--parchment'), transparent: true, opacity: 0 })) : null;
+    const nr = places.find(p => p.row === i), lod = hog ? new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, opacity: 0 })) : null;
     grupp.add(ring, kula, kant);
     if (lod) grupp.add(lod);
     const prover = Array.from({ length: 61 }, (_, k) => punkt(b, b.varv * k / 60));
@@ -43,7 +44,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
   });
   const sista = satelliter.at(-1);
   /** Satellitens tid i minuter vid ms, från dess start. */
-  const minuter = (s, ms) => kl(ms - s.fran, 0, s.hog ? slut - 2000 - s.fran : s.till - s.fran) * s.fart;
+  const minuter = (s, ms) => (s.hog ? kl(ms - s.fran - VANTA, 0, slut - 2000 - VANTA - s.fran) : kl(ms - s.fran, 0, s.till - s.fran)) * s.fart;
   const nu = ms => satelliter.findLast(s => ms >= s.fran) ?? satelliter[0];
   /** Hur långt kameran har backat, 0 till 1. */
   const ute = ms => (sista.hog ? mjuk(sista.fran, sista.fran + 2200, ms) : 0);
@@ -70,11 +71,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
         if (s.lod) { // linjen rakt ner till platsen som satelliten står över
           const mark = p.clone().setLength(R), l = p.clone().sub(mark);
           s.lod.position.copy(mark).addScaledVector(l, 0.5); s.lod.scale.set(1, l.length(), 1);
-          s.lod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), l.normalize()); s.lod.material.opacity = 0.75 * mjuk(s.fran + 1500, s.fran + 2400, ms); s.lod.visible = syns;
+          s.lod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), l.normalize()); s.lod.material.opacity = 0.95 * mjuk(s.fran + 1500, s.fran + 2400, ms); s.lod.visible = syns;
         }
         // Skylten sitter där den ritade banan når högst eller lägst i bilden, inte på satelliten: då står den stilla och går att läsa
         const y = new THREE.Vector3(0, 1, 0), langst = s.prover.slice(0, 1 + Math.floor(nar * 60)).reduce((h, q) => { const v = q.clone().applyAxisAngle(y, vrid * RAD), x = v.dot(uppat) * (s.upptill ? 1 : -1); return x > h.x ? { x, v } : h; }, { x: -Infinity });
-        s.lapp.flytta(langst.v); s.lapp.tack(true); s.lapp.visa(syns && ms >= s.fran + (s.hog ? 1800 : 500)); s.lapp.tand(true);
+        s.lapp.flytta(langst.v); s.lapp.tack(true); s.lapp.visa(s.hog ? ms >= s.fran + 1200 : syns && ms >= s.fran + 500 && far < 0.3); s.lapp.tand(true); // långt bort skulle de lågas skyltar täcka jorden och den stora banan
       }
       const [ar, man, dag] = denna.rad;
       return dag ? formatDate([String(ar), ...[man, dag].map(v => String(v).padStart(2, '0'))].join('-')) : String(ar);
