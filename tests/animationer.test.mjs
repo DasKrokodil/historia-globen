@@ -147,7 +147,7 @@ test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg v
 });
 
 // ---------- Vågen (js/animationer/vag.js) ----------
-const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(m.track), fran: byId[m.event].location.coordinates }));
+const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = las(m.track); return { m, tr, fran: tr.origin ? [tr.origin[1], tr.origin[0]] : byId[m.event].location.coordinates }; });
 
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
@@ -202,6 +202,19 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(rad('Seychellerna'), [-4.676, 55.529, 7 * 60 + 17]);
   assert.deepEqual(rad('Richards Bay'), [-28.8, 32.083, 11 * 60 + 7]);
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
+  frontenFoljer(v);
+  assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('Tōhoku 2011: vågen börjar vid epicentrum, stegen följer källans restider, och fronten når mätarna i tid', () => {
+  const v = vagor.find(x => x.m.event === 'jordbavningen-och-tsunamin-i-tohoku-2011'), { m, tr, fran } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row];
+  assert.equal(tr.start, '2011-03-11T05:46Z');
+  assert.deepEqual(fran, [142.373, 38.297]);
+  assert.deepEqual(rad('Hilo, Hawaii'), [19.73, -155.055, 7 * 60 + 56]);
+  assert.deepEqual(rad('Crescent City'), [41.746, -124.184, 9 * 60 + 47]);
+  assert.deepEqual(rad('Coquimbo, Chile'), [-29.95, -71.335, 22 * 60 + 4]);
+  assert.deepEqual([m.steps[1].at, m.steps[3].at], ['Hilo, Hawaii', 'Coquimbo, Chile'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
 });
