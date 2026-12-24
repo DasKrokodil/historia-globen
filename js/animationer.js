@@ -139,7 +139,7 @@ export async function createAnimationer(app) {
   }
   function synkaKnappar() {
     const spelar = ogonblick.state === 'playing';
-    spela.textContent = ui(spelar ? 'animation.stop' : 'moment.replay');
+    spela.textContent = ui(spelar ? 'animation.stop' : nu?.post.tragedy ? 'moment.show' : 'moment.replay');
     spela.dataset.state = ogonblick.state;
     const fokus = spela === document.activeElement;
     spela.hidden = !spelar && (lugn() || !!nu?.scen.stilla); // en stilla scen visas en gång, utan Spela om
@@ -247,7 +247,7 @@ export async function createAnimationer(app) {
   panel.momentFor = e => {
     if (!arAnimation(e.id)) return forutMoment(e);
     const m = $('app').matches(LAGEN) ? null : ogonblick.momentFor(e.id);
-    return m && { state: ogonblick.eventId === e.id ? ogonblick.state : 'idle', replay: !lugn(), animation: true };
+    return m && { state: ogonblick.eventId === e.id ? ogonblick.state : 'idle', replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy };
   };
   panel.onMoment = e => {
     if (!arAnimation(e.id)) return forutTryck(e);
@@ -319,7 +319,7 @@ export async function createAnimationer(app) {
   const synkaOppna = () => {
     oppna.hidden = store.state.domain === 'geologic'; // jordens läge har inga människoår
     if (oppna.hidden) return;
-    const e = data.byId[narmaste().event], text = ui('animation.open', { year: formatYear(e.start) });
+    const post = narmaste(), e = data.byId[post.event], text = ui(post.tragedy ? 'animation.openShow' : 'animation.open', { year: formatYear(e.start) });
     if (oppna.dataset.event === e.id) return;
     oppna.dataset.event = e.id; oppna.textContent = text;
     oppna.setAttribute('aria-label', `${text}, ${t(e.title)}`);

@@ -1668,10 +1668,12 @@
   "space.show": "Montrer sur la Lune",
   "space.showLabel": "Montrer sur la Lune : {title}",
   "moment.play": "Lancer l’instant",
+  "moment.show": "Afficher la date et le lieu",
   "moment.playing": "Instant en cours",
   "moment.replay": "Relancer l’instant",
   "moment.played": "Instant terminé",
   "moment.playLabel": "Lancer l’instant : {title}",
+  "moment.showLabel": "Afficher la date et le lieu : {title}",
   "moment.sayPlaying": "L’instant se déroule sur la carte : {title}",
   "moment.sayDone": "L’instant est terminé. Le lieu reste marqué sur la carte : {title}",
   "moment.hint": "L’anneau montre où cela s’est passé. Choisissez un autre événement ou fermez la fiche pour le retirer.",
@@ -2388,5 +2390,6 @@
   "animation.sayDone": "L’instant est terminé. {text}",
   "animation.elapsed": "{time} h après le décollage",
   "animation.open": "Lancer l’animation : {year}",
+  "animation.openShow": "Afficher la date et le lieu : {year}",
   "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement."
 }
