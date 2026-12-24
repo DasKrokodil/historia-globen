@@ -1089,6 +1089,7 @@
         "manning-liu-slavvag-jwsr",
         "marin-aguilera-2023-shay",
         "marshall-2023-big-five",
+        "martinez-loriente-lissabon-2021",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
         "mayapan-blaspipor-2020",
@@ -12436,10 +12437,12 @@
         "ncei-japan-2011",
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
+        "noaa-ncei-tsunami-1755",
         "noaa-ncei-tsunami-1960",
         "noaa-ncei-tsunami-2004",
         "noaa-ncei-tsunami-2011",
         "noaa-sos-chile-1960",
+        "noaa-sos-lissabon-1755",
         "noaa-sos-sumatra-2004"
       ]
     },
