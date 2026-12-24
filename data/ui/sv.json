@@ -2255,6 +2255,7 @@
   "animation.after": "{time} efter skenet",
   "animation.day": "Dag {day}, kl. {time}",
   "animation.sketch": "Förstorad skiss",
+  "animation.schematic": "Schematisk skiss · N ↑",
   "animation.engine": "Raketmotor",
   "animation.moonEnlarged": "Månen, förstorad",
   "animation.about": "ca {time}",

@@ -2380,6 +2380,7 @@
   "animation.after": "{time} tras el destello",
   "animation.day": "Día {day}, {time}",
   "animation.sketch": "Dibujo ampliado",
+  "animation.schematic": "Esquema · N ↑",
   "animation.engine": "Motor",
   "animation.moonEnlarged": "La Luna, ampliada",
   "animation.about": "hacia las {time}",

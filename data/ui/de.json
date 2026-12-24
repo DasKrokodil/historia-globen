@@ -2380,6 +2380,7 @@
   "animation.after": "{time} nach dem Leuchten",
   "animation.day": "Tag {day}, {time} Uhr",
   "animation.sketch": "Vergrößerte Skizze",
+  "animation.schematic": "Schematische Skizze · N ↑",
   "animation.engine": "Triebwerk",
   "animation.moonEnlarged": "Der Mond, vergrößert",
   "animation.about": "ca. {time}",

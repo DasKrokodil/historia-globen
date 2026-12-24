@@ -2380,6 +2380,7 @@
   "animation.after": "{time} après l’éclat",
   "animation.day": "Jour {day}, {time}",
   "animation.sketch": "Croquis agrandi",
+  "animation.schematic": "Croquis schématique · N ↑",
   "animation.engine": "Moteur",
   "animation.moonEnlarged": "La Lune, agrandie",
   "animation.about": "vers {time}",
