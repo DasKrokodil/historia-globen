@@ -101,6 +101,10 @@ js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tid
 js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
+js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)

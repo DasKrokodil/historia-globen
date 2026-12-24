@@ -29,3 +29,9 @@ Tjugo platta verk till ur listan i #4695 där händelsens bild visar verket. Hä
 ## Uppfinningar och teknik (#4695, DasKrokodil: "bygg de tekniska uppfinningarna")
 
 Tjugosju figurer i `js/figurer-uppfinningar.js`: hjulet, tryckpressen, teleskopet (ersätter månteckningarnas tavelram vid samma händelse), telefonen, papperet, kompassen, snabbtåget, mobiltelefonen, motorvagnen, ångmaskinen, radion och radiomasterna, filmprojektorn, ENIAC, mikroskopet, kon (kokopporna), tre observatorier och urtorn, Rundetårn, kugghjulen, radio- och optiska teleskop, ballongen och två flygplan. Flera händelser saknar bild; där följer formen händelsens sammanfattning och är en förenkling. Glödlampan har fått en egen händelse (`glodlampan-menlo-park-1879`), eftersom Edisons personhändelse inte visas på globen.
+
+## Fler uppfinningar och konstverk (#4695, DasKrokodil: "Bygg uppfinningarna och konstverken")
+
+82 uppfinningar ur historikerns lista (`js/figurer-uppf-a.js` till `-c.js`), 35 skulpturformer (`js/figurer-skulpturer.js`), tavelramar för målningar och 36 nya källkontrollerade händelser för konstverken. Poseidon i Göteborg har form men ingen händelse än, eftersom Västergötland då får tio händelser och en måste väljas som viktig. Målningar utan bild visar en neutral skiss tills bilden hämtats (`data/utkast/hamta-kvar/malningar.txt`).
+
+**Rättigheter:** Den lilla sjöjungfrun, Kristusstatyn i Rio och Guernica är enligt konsthistorikerns underlag fortfarande skyddade. DasKrokodil vill ändå ha figurerna. De är grova symboler, inga kopior, och ingen bild av verken används. Utred innan de visas utanför provläget.
