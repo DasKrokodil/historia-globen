@@ -1262,7 +1262,7 @@ async function start() {
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
-  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr.close(refocus !== false), { opener: () => app.qr.opener });
+  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr?.close(refocus !== false), { opener: () => app.qr?.opener });
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
   // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
@@ -1355,6 +1355,11 @@ async function start() {
   if (isProva('par')) {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
+  }
+  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
+  if (isProva('perspektiv')) {
+    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
+    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
