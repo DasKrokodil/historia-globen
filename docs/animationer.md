@@ -39,7 +39,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden | `komet` | tid och läge på banan | lägen per datum | Halleys komet 1066 |
 | Satelliter i bana runt jorden (byggd) | `satellit` | datum, startplats, lägsta och högsta höjd, lutning, minuter per varv | banans mått och omloppstiden | Sputnik 1, Explorer 1 och Early Bird |
-| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522, järnvägen över USA 1863–1869 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522, järnvägen över USA 1863–1869, Stillahavskabeln 1902 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |

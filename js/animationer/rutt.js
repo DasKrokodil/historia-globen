@@ -1,6 +1,6 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522 och järnvägen över USA 1869; en ny rutt behöver bara en post och en fil med lägen.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522, järnvägen över USA 1869 och Stillahavskabeln 1902; en ny rutt behöver bara en post och en fil med lägen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui, LANG } from '../i18n.js';
@@ -114,7 +114,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     kamera(ms) {
       if (camera) {
         const k = kameraVid(camera, timmeVid(post.steps, ms));
-        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom };
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom, utanMarkorer: mots };
       }
       const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
