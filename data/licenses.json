@@ -12295,9 +12295,13 @@
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
         "nara-declaration-transcript",
+        "nasa-apollo-jordbana",
+        "nasa-apollo-tli",
         "nasa-apollo11-goss-377",
         "nasa-apollo11-presskonferens",
+        "nasa-apollo11-resan",
         "nasa-apollo11-sp4029",
+        "nasa-apollo11-tidslinje",
         "natural-earth",
         "natural-earth-admin1",
         "natural-earth-bergskedjor",
@@ -14210,6 +14214,7 @@
     {
       "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "apollo11-flight-journal",
         "cbet-3423-chelyabinsk",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",

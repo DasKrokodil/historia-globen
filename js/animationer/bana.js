@@ -131,3 +131,13 @@ export function bage({ hojd, avstand, vag }) {
     },
   };
 }
+
+// ---------- En låg bana runt jorden, sedd på kartan (js/animationer/manfard.js) ----------
+const DYGN = 1436.07; // minuter för ett varv av jorden mot stjärnorna
+/** Platsen [lon, lat] rakt under farkosten t minuter efter start [lon, lat]. lutning: banans, i grader; varv: minuter per varv; norrut: farkosten är på väg norrut vid starten. */
+export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
+  const i = lutning * RAD, bagen = Math.asin(kl(Math.sin(lat * RAD) / Math.sin(i), -1, 1)), u0 = norrut ? bagen : Math.PI - bagen;
+  const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + 2 * Math.PI * t / varv;
+  const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
+  return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
+}
