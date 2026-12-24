@@ -123,6 +123,7 @@ export async function createAnimationer(app) {
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------
+  let framme = 0; // när inflygningen till området är klar
   let ram = null; // funktionen som räknar ramen, så länge spelaren har globens regionvy
   const harRam = () => !!ram && globe.region?.frame === ram;
   /** Den del av globen som inget täcker. */
@@ -150,6 +151,7 @@ export async function createAnimationer(app) {
     globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
     if (harRam()) return;
     ram = () => globeFrame(k.ram, k.ruta, friYta(), { fill: 0.96, fov: 2 }); // 2 grader: kameran står utanför skenet runt klotet också när bilden är några mil bred
+    framme = performance.now() + 2400;
     globe.setRegion(ram, 2400);
     app.animationNara = true; app.refresh(); // rikenas ytor skulle dölja landet och askan
   }
@@ -177,7 +179,7 @@ export async function createAnimationer(app) {
   }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
-    if (nu && harRam() && !globe.regionMoved) globe.resetRegion(300);
+    if (nu && harRam() && !globe.regionMoved) globe.resetRegion(Math.max(300, framme - performance.now())); // en inflygning som pågår får ta sin tid
     if (!nu || !smalt.matches) return;
     // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
     const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
