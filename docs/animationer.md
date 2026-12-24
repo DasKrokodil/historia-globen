@@ -36,6 +36,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
@@ -111,6 +112,13 @@ Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas o
 - `frame`: området som visas, `[väst, syd, öst, nord]`.
 
 **Ett litet område.** Den vanliga kameran kommer inte närmare än att 25 km blir ett trettiotal pixlar. Ger scenens `kamera` i stället `{ ram, ruta }` (en GeoJSON-polygon och dess gränser) flyger globen dit med regionvyns smala synfält (`Globe.setRegion`) och lägger området i den fria ytan. Händelsernas märken och rikenas ytor döljs så länge. Det går att använda i andra scener.
+
+## Nedfallet: `nedfall`
+Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tjernobyl 1986 är förlagan.
+
+- `columns`: `["lat", "lon", "from", "to"]`. `from` och `to` är dagar efter `start` (0 = samma dag); två olika tal är ett spann i källan. Rad 0 är platsen där det började. `hours`, `play`, `camera` och `places` betyder samma sak som i `vag`, men varje plats har `row`.
+- Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
+- `utanSken: true` i en scen släcker händelsernas färgade sken på kartan så länge animationen visas. Använd det för katastrofer.
 
 ## Prov att den syns
 

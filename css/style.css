@@ -6571,6 +6571,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
 .animation-om a { color: var(--brass); overflow-wrap: anywhere; }
+.animation-om summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; } /* bara på en låg mobil */
 .animation-knappar { display: flex; gap: 8px; margin-top: 10px; }
 .animation-knappar button { min-height: 44px; margin: 0; }
 .animation-knappar button[hidden] { display: none; }

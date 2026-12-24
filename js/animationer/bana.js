@@ -120,6 +120,14 @@ export function raknaUt(km, riktning, bak, az) {
   return bak + (km - bak) * (bak > 0 ? mot : mot ** 8);
 }
 
+// ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
+export function dagVid(platser, at, nara = 250, borta = 600) {
+  let summa = 0, vikt = 0, minst = Infinity;
+  for (const p of platser) { const d = vinkel(p.at, at) * 6371, v = 1 / (d + 20) ** 3; summa += p.dag * v; vikt += v; minst = Math.min(minst, d); }
+  return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
+}
+
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
 /** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
 export function bage({ hojd, avstand, vag }) {

@@ -946,7 +946,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
-  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard` och `askmoln`).
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `nedfall`, `raket`, `manfard` och `askmoln`).
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
@@ -956,6 +956,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - Scenen `raket` (en kort flykt från sidan): `seconds`, `height`, `distance`, `path` och `rocketLength` i sekunder och meter; första raden är starten, den andra hela flykten.
   - Scenen `manfard` (från jorden till månen): `hour`, `km`, `lat` och `lon`, med `start`, `hours` och `places`, se [animationer.md](animationer.md).
   - Scenen `vag` (en våg som sprider sig från en punkt) har också `medium`, `start`, `hours`, `play`, `camera` och `places`, se [animationer.md](animationer.md).
+  - Scenen `nedfall` (ett utsläpp som vinden för med sig) har kolumnerna latitud, longitud, `from` och `to`: första och sista dag, räknat från `start`, då ämnet först mättes på platsen. `start`, `hours`, `play`, `camera` och `places` som i `vag`.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.

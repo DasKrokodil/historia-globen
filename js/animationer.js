@@ -18,6 +18,7 @@ const SCENER = {
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
   askmoln: () => import('./animationer/askmoln.js'),
+  nedfall: () => import('./animationer/nedfall.js'),
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
 };
@@ -79,6 +80,8 @@ export async function createAnimationer(app) {
     return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
+    etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats
+    if (etiketter.hidden) return;
     const vy = globe.camera, bredd = globe.canvas.clientWidth, varld = new THREE.Vector3();
     // En pixel vid prickens avstånd, inte vid klotets mitt: annars växer prickarna när kameran går nära (1,3 håller storleken i den vanliga vyn)
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
@@ -139,6 +142,13 @@ export async function createAnimationer(app) {
     spela.dataset.state = ogonblick.state;
     spela.hidden = !spelar && lugn();
   }
+  /** Händelsernas färgade sken på kartan släcks för en scen som vill det (utanSken), och tänds igen efteråt. */
+  function slack(pa) {
+    const handelser = registry.get('events');
+    if (!!handelser.utanSken === pa) return;
+    handelser.utanSken = pa;
+    requestAnimationFrame(() => app.refresh()); // efter den pågående uppdateringen, som kan vara den som stänger animationen
+  }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
     if (nu && harRam() && !globe.regionMoved) globe.resetRegion(300);
@@ -166,10 +176,14 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    om.replaceChildren(mark, ` ${t(post.caption)} `);
-    if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
-    else if (lugn()) om.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
-    om.append(`${ui('detail.source')} `);
+    // På en låg mobil skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
+    const lag = smalt.matches && innerHeight < 720, resten = document.createElement(lag ? 'details' : 'span');
+    if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
+    om.replaceChildren(mark, ' ', resten);
+    resten.append(`${t(post.caption)} `);
+    if (!$('flat-view').hidden) resten.append(`${ui('animation.flat')} ${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
+    resten.append(`${ui('detail.source')} `);
     const antal = {};
     post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
@@ -177,7 +191,7 @@ export async function createAnimationer(app) {
       a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
       const nr = antal[a.textContent] = (antal[a.textContent] ?? 0) + 1;
       if (nr > 1) a.textContent += ` (${nr})`;
-      om.append(i ? ', ' : '', a);
+      resten.append(i ? ', ' : '', a);
     });
   }
 
@@ -196,13 +210,18 @@ export async function createAnimationer(app) {
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
     nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
+    slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
     // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
     stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
+    if (nu.scen.platser) { const li = document.createElement('li'); li.textContent = nu.scen.platser; stegen.append(li); }
     rubrik.style.minHeight = '';
-    rubrik.style.minHeight = `${Math.max(...post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; }))}px`;
+    const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
+    // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
+    if (smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop();
+    rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
@@ -246,6 +265,7 @@ export async function createAnimationer(app) {
       if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
       lamnaRam();
       stada();
+      slack(false);
       ruta.hidden = true;
       $('app').classList.remove('animerar');
       app.relift?.();
