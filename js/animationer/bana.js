@@ -5,7 +5,7 @@ export const kl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mjuk = (a, b, v) => { const t = kl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 /** Kamerans rad vid h, i lägen vars första kolumn är h: en mjuk kurva genom lägena som startar och stannar stilla (kubisk Hermite). */
-export function kameraVid(k, h) {
+export function kameraKurva(k, h) {
   const lutning = (i, j) => { const a = k[i - 1], b = k[i + 1]; return a && b ? (b[j] - a[j]) / (b[0] - a[0]) : 0; };
   const i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(r => r[0] <= h))), a = k[i], b = k[i + 1], L = b[0] - a[0], u = kl((h - a[0]) / L), v = 1 - u;
   return a.map((x, j) => x * v * v * (1 + 2 * u) + b[j] * u * u * (3 - 2 * u) + L * u * v * (lutning(i, j) * v - lutning(i + 1, j) * u));
@@ -112,6 +112,12 @@ export function ruttVid(rader, timme, langd = 0) {
   const [lon, lat] = storcirkel(lonlat(rader[i]), lonlat(rader[i + 1]), u);
   const fram = rader.slice(0, i + 2).findLast((r, k) => k && r[LON] !== rader[k - 1][LON]), bak = rader[rader.indexOf(fram) - 1];
   return { lat, lon, langd: fore + bit * u, ostut: !fram || (fram[LON] - bak[LON] + 540) % 360 - 180 > 0, rad: radVid(rader, i + u, [LON]) };
+}
+/** Kamerans läge { lat, lon, zoom } vid en timme ur raderna [timme, lat, lon, zoom]: mjukt mellan två rader, närmaste vägen över datumlinjen. */
+export function kameraVid(rader, timme) {
+  const i = Math.max(0, rader.findLastIndex(r => r[0] <= timme)), a = rader[i], b = rader[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], timme);
+  const [, lat, lon, zoom] = a.map((v, j) => v + (j === 2 ? (b[2] - v + 540) % 360 - 180 : b[j] - v) * del);
+  return { lat, lon, zoom };
 }
 /** Delar en linje där den passerar datumlinjen, så att Platt karta inte får ett streck tvärs över. */
 export function bitarUtanDatumlinje(punkter) {
