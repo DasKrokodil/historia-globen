@@ -663,6 +663,51 @@
       ]
     },
     {
+      "event": "holodomor",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "umn-chgs-holodomor",
+        "holodomormuseet-historia",
+        "riksdagen-2022-23-uu14",
+        "wp-holodomor"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet; svälten drabbade hela sovjetiska Ukraina. De flesta beräkningar ligger mellan 3,5 och 7 miljoner döda. Ukraina och 33 andra FN-stater erkänner Holodomor som folkmord; forskare är oense. Sveriges riksdag avslog 2023 ett förslag om det. Utrikesutskottet kallade svälten avsiktlig, men ansåg att riksdagen inte ska avgöra vad som är folkmord.",
+        "en": "The dot shows only the country; the famine struck the whole of Soviet Ukraine. Most estimates lie between 3.5 and 7 million dead. Ukraine and 33 other UN states recognise the Holodomor as genocide; scholars disagree. In 2023 the Swedish parliament rejected a proposal to do so. Its foreign affairs committee called the famine deliberate, but held that parliament should not decide what is genocide.",
+        "de": "Der Punkt zeigt nur das Land; der Hunger traf die ganze sowjetische Ukraine. Die meisten Schätzungen nennen 3,5 bis 7 Millionen Tote. Die Ukraine und 33 weitere UN-Staaten erkennen den Holodomor als Völkermord an; die Forschung ist uneins. Schwedens Parlament lehnte 2023 einen Antrag dazu ab. Sein Auswärtiger Ausschuss nannte die Hungersnot vorsätzlich herbeigeführt, meinte aber, das Parlament solle nicht entscheiden, was Völkermord ist.",
+        "es": "El punto muestra solo el país; el hambre afectó a toda la Ucrania soviética. La mayoría de las estimaciones van de 3,5 a 7 millones de muertos. Ucrania y otros 33 Estados de la ONU reconocen el Holodomor como genocidio; los investigadores discrepan. El Parlamento sueco rechazó en 2023 una propuesta de hacerlo. Su comisión de Exteriores calificó la hambruna de deliberada, pero sostuvo que no corresponde al Parlamento decidir qué es genocidio.",
+        "fr": "Le point montre seulement le pays ; la famine a frappé toute l’Ukraine soviétique. La plupart des estimations vont de 3,5 à 7 millions de morts. L’Ukraine et 33 autres États de l’ONU reconnaissent l’Holodomor comme génocide ; les chercheurs en débattent. Le Parlement suédois a rejeté en 2023 une proposition en ce sens. Sa commission des affaires étrangères a jugé la famine délibérée, mais a estimé que ce n’est pas au Parlement de décider ce qui est un génocide."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Åren 1932–1933 svälter människor ihjäl i sovjetiska Ukraina. Stalins regim fortsätter att ta spannmål från bönderna trots svälten och säger nej till hjälp från utlandet.",
+            "en": "In 1932–1933 people starve to death in Soviet Ukraine. Stalin’s regime goes on taking grain from the farmers despite the famine and refuses help from abroad.",
+            "de": "1932–1933 verhungern Menschen in der sowjetischen Ukraine. Stalins Regime nimmt den Bauern trotz des Hungers weiter Getreide weg und lehnt Hilfe aus dem Ausland ab.",
+            "es": "En 1932–1933 la gente muere de hambre en la Ucrania soviética. El régimen de Stalin sigue quitando grano a los campesinos pese al hambre y rechaza la ayuda del extranjero.",
+            "fr": "En 1932–1933, des gens meurent de faim en Ukraine soviétique. Malgré la famine, le régime de Staline continue de prendre du grain aux paysans et refuse l’aide de l’étranger."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Miljontals människor dog, de flesta bönder och bybor. En studie av befolkningen räknar med omkring 3,9 miljoner döda. Ordet Holodomor betyder död genom svält.",
+            "en": "Millions of people died, most of them farmers and villagers. One population study puts the number of dead at about 3.9 million. The word Holodomor means death by starvation.",
+            "de": "Millionen Menschen starben, die meisten Bauern und Dorfbewohner. Eine Bevölkerungsstudie kommt auf rund 3,9 Millionen Tote. Das Wort Holodomor bedeutet Tod durch Hunger.",
+            "es": "Murieron millones de personas, la mayoría campesinos y habitantes de aldeas. Un estudio demográfico calcula unos 3,9 millones de muertos. La palabra Holodomor significa muerte por hambre.",
+            "fr": "Des millions de personnes sont mortes, surtout des paysans et des villageois. Une étude démographique compte environ 3,9 millions de morts. Le mot Holodomor signifie mort par la faim."
+          }
+        }
+      ],
+      "track": "data/animationer/holodomor.json"
+    },
+    {
       "event": "herero-och-nama-folkmordet",
       "type": "animation",
       "tragedy": true,

@@ -27,6 +27,7 @@
         "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
         "hiroshima-stad-dodstal",
+        "holodomormuseet-historia",
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
@@ -37,6 +38,7 @@
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
         "thony-2017-eratosthenes",
+        "umn-chgs-holodomor",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -77,7 +79,8 @@
     {
       "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
       "sourceIds": [
-        "riksdagen-2009-10-uu9"
+        "riksdagen-2009-10-uu9",
+        "riksdagen-2022-23-uu14"
       ]
     },
     {
