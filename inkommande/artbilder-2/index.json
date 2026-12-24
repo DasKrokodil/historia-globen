@@ -1,0 +1,138 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Replica skulls of a Neanderthal (Homo neanderthalensis) and a human (Homo sapiens sapiens), Lee Kong Chian Natural History Museum, Singapore - 20150808.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Replica_skulls_of_a_Neanderthal_(Homo_neanderthalensis)_and_a_human_(Homo_sapiens_sapiens),_Lee_Kong_Chian_Natural_Histo.jpg",
+   "bytes": 192226,
+   "sha256": "7ef26824b8c5348ea67304a3cd7413c932a07222604f73c054e0009532c43a81",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Replica_skulls_of_a_Neanderthal_%28Homo_neanderthalensis%29_and_a_human_%28Homo_sapiens_sapiens%29%2C_Lee_Kong_Chian_Natural_History_Museum%2C_Singapore_-_20150808.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Homo sapiens neanderthalensis.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Homo_sapiens_neanderthalensis.jpg",
+   "bytes": 181649,
+   "sha256": "346acc387c13bbe24f298b84d2d8127958b58b156de7f4e9f5055beb0e36c00c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_sapiens_neanderthalensis.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Replica skulls of Homo neanderthalensis & Homo sapiens, Lee Kong Chian Natural History Museum (101936).jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Replica_skulls_of_Homo_neanderthalensis_Homo_sapiens,_Lee_Kong_Chian_Natural_History_Museum_(101936).jpg",
+   "bytes": 242074,
+   "sha256": "a7e67e7d33495ed0f2b7ee4348821147b1f9fefd52f600b5e52c2955f6951590",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Replica_skulls_of_Homo_neanderthalensis_%26_Homo_sapiens%2C_Lee_Kong_Chian_Natural_History_Museum_%28101936%29.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Neanderthals.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Neanderthals.jpg",
+   "bytes": 538884,
+   "sha256": "76c266b249406735437ab0a1c33962ece9cb8e526cd8f02dae3aea617ae36a50",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neanderthals.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Neanderthal skull from Forbes' Quarry.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Neanderthal_skull_from_Forbes_Quarry.jpg",
+   "bytes": 93506,
+   "sha256": "a1e57a622a7462a7d2c92409bd91ddb79a276f5c089f12e8e7ef38e45eeaae50",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neanderthal_skull_from_Forbes%27_Quarry.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Skull of Neanderthal from Gibraltar, Welcome to the Neandertals, Brno,187896.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Skull_of_Neanderthal_from_Gibraltar,_Welcome_to_the_Neandertals,_Brno,187896.jpg",
+   "bytes": 158434,
+   "sha256": "4f92606fc66b0d66fcdee2c02a79e67310b702558f52ec4d5c0fc5479469239e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skull_of_Neanderthal_from_Gibraltar%2C_Welcome_to_the_Neandertals%2C_Brno%2C187896.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Harbin cranium profile.png",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Harbin_cranium_profile.png",
+   "bytes": 54133,
+   "sha256": "2cbf92d4945fa3670d321def08743d6db3b9b479d0e424f80eb154f6ac4ddd67",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Harbin_cranium_profile.png?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Homo longi NT.jpg",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Homo_longi_NT.jpg",
+   "bytes": 219944,
+   "sha256": "d659bf2459fbd5bd1b8985d8399d21b8d1f7c846fad1310032bb11e176cb4b9f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_longi_NT.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Jinniushan face illustration.png",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Jinniushan_face_illustration.png",
+   "bytes": 184398,
+   "sha256": "b8167bd65c3cee1703ca471ce0d2c55fbc9de7423ffaaa3071b10c3932bddd64",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jinniushan_face_illustration.png?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Homo longi - forensic facial approximation 2.jpg",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Homo_longi_-_forensic_facial_approximation_2.jpg",
+   "bytes": 222982,
+   "sha256": "c3aade6e14f4f461582c04b82b12644748530f18a9d02bab9b90b4cb18d75f77",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_longi_-_forensic_facial_approximation_2.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Homo longi - forensic facial approximation 3.jpg",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Homo_longi_-_forensic_facial_approximation_3.jpg",
+   "bytes": 218942,
+   "sha256": "4bdc4d7657b9c17109c602472b62cf579034d2ed859a68817066c73e006e97fc",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_longi_-_forensic_facial_approximation_3.jpg?width=960",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Homo longi - forensic facial approximation.jpg",
+   "id": "harbin",
+   "status": "ok",
+   "fil": "harbin__Homo_longi_-_forensic_facial_approximation.jpg",
+   "bytes": 245458,
+   "sha256": "929a6400fd0bd2840d98a3a7ca8263575c2c7273a10f20859b1e24fb216429a3",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_longi_-_forensic_facial_approximation.jpg?width=960",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
