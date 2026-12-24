@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "En rad per plats. month är månader efter start (januari 1338 = 0), precision hur noga källan daterar (9 = år, 10 = månad), from numret på raden smittan kom ifrån enligt källan (-1: källan säger det inte) och proposed 1 ett föreslaget, omstritt ursprung. Alla sidor öppnade 2026-12-24. Wikipedia, Black Death: gravarna vid Issyk-Kul 1338–1339, Benedictows förslag nordvästra stranden av Kaspiska havet (punkten är ungefärlig; Norris föreslår i stället Kurdistan), Kaffa 1346, Konstantinopel sommaren 1347 med genuesiska handelsmän från Kaffa, Sicilien oktober 1347, Genua och Venedig januari 1348 med galärer från Kaffa, Marseille slutet av januari 1348, Alexandria hösten 1347 med skepp från Konstantinopel, Tunis april 1348 med skepp från Sicilien, Moskva 1353. Black Death in England: Konstantinopel redan sen vår 1347 och därifrån Sicilien, Paris juni 1348, Weymouth i Dorset juni 1348 med ett skepp från Gascogne (Bristol och Southampton nämns också). Black Death in the Middle East: Damaskus sommaren 1348, Kairo september 1348, Tunis juni 1348. Black Death in the Holy Roman Empire: Wien maj 1349, Köln december 1349, Lübeck försommaren 1350. Digerdöden i Sverige: Gotland kanske maj, säkert juli 1350, Stockholm augusti 1350 (tolkat ur testamenten och andra samtida dokument). Store norske leksikon: Bergen 1349 med ett skepp från England; månaden är okänd och satt till augusti. Platser med precision 9 har en ungefärlig månad i tabellen, som bara styr ordningen och aldrig visas. Koordinaterna är orternas i Wikipedia och Wikidata; Sicilien är händelsens punkt.",
+  "notes": "En rad per plats. month är månader efter start (januari 1338 = 0), precision hur noga källan daterar (9 = år, 10 = månad), from numret på raden smittan kom ifrån enligt källan (-1: källan säger det inte) och proposed 1 ett föreslaget, omstritt ursprung. Alla sidor öppnade 2026-12-24. Wikipedia, Black Death: gravarna vid Issyk-Kul 1338–1339, Benedictows förslag nordvästra stranden av Kaspiska havet (punkten är ungefärlig). Andra förslag i samma artikel är Kurdistan (Norris, som ser Issyk-Kul som ett litet lokalt utbrott), Kina och Europa. Vidare, Kaffa 1346 (Store norske leksikon skriver Krim 1347), Konstantinopel sommaren 1347 med genuesiska handelsmän från Kaffa, Sicilien oktober 1347, Genua och Venedig januari 1348 med galärer från Kaffa, Marseille slutet av januari 1348, Alexandria hösten 1347 med skepp från Konstantinopel, Tunis april 1348 med skepp från Sicilien, Moskva 1353. Black Death in England: Konstantinopel redan sen vår 1347 och därifrån Sicilien, Paris juni 1348, Weymouth i Dorset juni 1348 med ett skepp från Gascogne (Bristol och Southampton nämns också). Black Death in the Middle East: Damaskus sommaren 1348, Kairo september 1348 (Black Death: sensommaren), Gaza april–maj 1348 från norra Egypten, Tunis juni 1348. Black Death in the Holy Roman Empire: Wien maj 1349, Köln december 1349 (en krönika från 1499 antyder utbrott redan 1347), Lübeck försommaren 1350. Digerdöden i Sverige: Gotland kanske maj, säkert juli 1350, Stockholm troligen augusti 1350 (tolkat ur testamenten och andra samtida dokument). Black Death in Spain: Aragonien våren 1348, där Barcelona är vald som punkt. Store norske leksikon: Bergen 1349 med ett skepp från England (enligt Black Death lade det till vid Askøy utanför Bergen; bågen börjar i Weymouth, som står för England); månaden är okänd och satt till augusti. Platser med precision 9 har en ungefärlig månad i tabellen, som bara styr ordningen: skylten och klockan visar året. Koordinaterna är orternas i Wikipedia och Wikidata; Sicilien är händelsens punkt.",
   "columns": ["month", "lat", "lon", "from", "precision", "proposed"],
   "source": "wp-black-death",
   "start": "1338-01-01T00:00Z",
@@ -14,14 +14,14 @@
   "places": [
     {"row": 0, "name": {"sv": "Issyk-Kul?", "en": "Issyk-Kul?", "de": "Yssykköl?", "es": "¿Issyk-Kul?", "fr": "Issyk-Koul ?"}},
     {"row": 1, "wide": true, "dy": 34, "name": {"sv": "Kaspiska havet?", "en": "Caspian Sea?", "de": "Kaspisches Meer?", "es": "¿Mar Caspio?", "fr": "Mer Caspienne ?"}},
-    {"row": 2, "dy": -38, "reveal": "reached", "name": {"sv": "Kaffa", "en": "Kaffa", "de": "Kaffa", "es": "Caffa", "fr": "Caffa"}},
+    {"row": 2, "side": "west", "dy": -26, "reveal": "reached", "name": {"sv": "Kaffa", "en": "Kaffa", "de": "Kaffa", "es": "Caffa", "fr": "Caffa"}},
     {"row": 3, "dy": 18, "reveal": "reached", "wide": true, "name": {"sv": "Konstantinopel", "en": "Constantinople", "de": "Konstantinopel", "es": "Constantinopla", "fr": "Constantinople"}},
-    {"row": 4, "side": "west", "dy": 27, "reveal": "reached", "name": {"sv": "Sicilien", "en": "Sicily", "de": "Sizilien", "es": "Sicilia", "fr": "Sicile"}},
+    {"row": 4, "dy": 30, "reveal": "reached", "name": {"sv": "Sicilien", "en": "Sicily", "de": "Sizilien", "es": "Sicilia", "fr": "Sicile"}},
     {"row": 13, "dy": 20, "reveal": "reached", "wide": true, "name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}},
     {"row": 11, "side": "west", "reveal": "reached", "name": {"sv": "England", "en": "England", "de": "England", "es": "Inglaterra", "fr": "Angleterre"}},
     {"row": 15, "side": "west", "reveal": "reached", "wide": true, "name": {"sv": "Bergen", "en": "Bergen", "de": "Bergen", "es": "Bergen", "fr": "Bergen"}},
     {"row": 19, "sideSmall": "west", "reveal": "reached", "name": {"sv": "Stockholm", "en": "Stockholm", "de": "Stockholm", "es": "Estocolmo", "fr": "Stockholm"}},
-    {"row": 20, "reveal": "reached", "name": {"sv": "Moskva", "en": "Moscow", "de": "Moskau", "es": "Moscú", "fr": "Moscou"}}
+    {"row": 20, "dy": 8, "reveal": "reached", "name": {"sv": "Moskva", "en": "Moscow", "de": "Moskau", "es": "Moscú", "fr": "Moscou"}}
   ],
   "rows": [
     [0, 42.74694, 75.24861, -1, 9, 1],
@@ -43,7 +43,9 @@
     [143, 50.93639, 6.95278, -1, 10, 0],
     [148, 57.63472, 18.29917, -1, 9, 0],
     [149, 53.86972, 10.68639, -1, 9, 0],
-    [151, 59.32944, 18.06861, -1, 10, 0],
-    [186, 55.75583, 37.61778, -1, 9, 0]
+    [151, 59.32944, 18.06861, -1, 9, 0],
+    [180, 55.75583, 37.61778, -1, 9, 0],
+    [123.5, 31.5075, 34.45972, 5, 9, 0],
+    [123, 41.38278, 2.17694, -1, 9, 0]
   ]
 }

@@ -424,7 +424,7 @@ test('Digerdöden: varje plats har källans månad eller år, stegen följer dem
   const m = animationer.find(x => x.event === 'digerdoden'), { rows, places, columns, start } = las(m.track);
   assert.deepEqual(columns, ['month', 'lat', 'lon', 'from', 'precision', 'proposed']);
   const namn = Object.fromEntries(places.map(p => [p.name.sv, rows[p.row]])), manad = r => new Date(Date.UTC(Number(start.slice(0, 4)), Math.floor(r[0]), 1)).toISOString().slice(0, r[4] === 10 ? 7 : 4);
-  assert.deepEqual(['Kaffa', 'Konstantinopel', 'Sicilien', 'England', 'Kairo', 'Bergen', 'Stockholm', 'Moskva'].map(n => manad(namn[n])), ['1346', '1347', '1347-10', '1348-06', '1348-09', '1349', '1350-08', '1353']);
+  assert.deepEqual(['Kaffa', 'Konstantinopel', 'Sicilien', 'England', 'Kairo', 'Bergen', 'Stockholm', 'Moskva'].map(n => manad(namn[n])), ['1346', '1347', '1347-10', '1348-06', '1348-09', '1349', '1350', '1353']);
   for (const r of rows) {
     assert.ok(r[3] === -1 || (r[3] >= 0 && rows[r[3]][0] < r[0] && !rows[r[3]][5]), `${r}: smittan kan inte komma från en plats som inte är nådd`);
     assert.ok(r[4] === 9 || r[4] === 10);

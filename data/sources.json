@@ -12626,6 +12626,7 @@
     {"id": "nasa-sputnik-historia", "title": "NASA History: The Dawn of the Space Age (Sputnik 1, 83,6 kg, cirka 98 minuter per varv)", "url": "https://www.nasa.gov/history/dawn-of-the-space-age/", "license": "Public domain i USA enligt NASA:s riktlinjer för media", "checked": "2026-12-24"},
     {"id": "wp-black-death-england", "title": "Black Death in England – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_England", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-black-death-tysk-romerska", "title": "Black Death in the Holy Roman Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_the_Holy_Roman_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-sv-digerdoden-i-sverige", "title": "Digerdöden i Sverige – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Digerd%C3%B6den_i_Sverige", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
+    {"id": "wp-sv-digerdoden-i-sverige", "title": "Digerdöden i Sverige – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Digerd%C3%B6den_i_Sverige", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-black-death-spain", "title": "Black Death in Spain – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_Spain", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }

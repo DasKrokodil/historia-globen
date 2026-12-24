@@ -81,7 +81,7 @@ export async function createAnimationer(app) {
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
-    return { visa(pa) { lapp.dold = !pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats

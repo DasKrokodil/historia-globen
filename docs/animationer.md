@@ -162,7 +162,7 @@ Satelliter i bana, en i taget, med banor i samma skala som jorden. Sputnik 1 är
 En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`).
 
 - `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
-- `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Går det mer än tio månader på en sekund visar klockan bara året.
+- `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Varar berättelsen längre än tre år visar klockan bara året.
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
-- `camera` har månad, latitud, longitud och zoom. `places` med `wide` syns bara på bred skärm, och på smal skärm visar skyltarna bara året.
+- `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året.
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.

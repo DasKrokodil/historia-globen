@@ -2273,6 +2273,7 @@
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
   "animation.sayDone": "Ögonblicket är klart. {text}",
   "animation.elapsed": "{time} tim efter start",
+  "animation.proposed": "{place} (föreslaget ursprung)",
   "animation.open": "Spela animationen: {year}",
   "animation.openShow": "Visa tid och plats: {year}",
   "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt."

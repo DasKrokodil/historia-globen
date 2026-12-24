@@ -3,7 +3,7 @@
 // den visar varifrån smittan kom, inte vägen. Ett föreslaget ursprung är en tom ring. Scenen är till för katastrofer: inga siffror över döda och inget som blinkar.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
-import { LANG } from '../i18n.js';
+import { LANG, ui } from '../i18n.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
 
 const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
@@ -17,6 +17,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const datum = m => new Date(Date.UTC(startar, startman - 1 + Math.floor(m), 1));
   /** Datumet så noga som källan anger det: 9 är ett år och 10 en månad (Wikidatas skala, som i händelserna). */
   const nar = (p, kort) => (p.precision < 10 || kort ? String(datum(p.manad).getUTCFullYear()) : manadsnamn.format(datum(p.manad)));
+
+  const lang = Math.max(...platser.map(p => p.manad)) > 36; // över flera år visar klockan bara året: månaderna däremellan står inte i källorna
 
   const yta = (geo, uniforms, varying, alfa) => {
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
@@ -32,8 +34,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const delar = platser.map(p => {
     const mitt = latLonToVec3(p.at[1], p.at[0], R * 1.004), ut = mitt.clone().normalize();
     if (p.forslag) { // en tom ring, lika stor på skärmen i alla zoomlägen
-      const ring = new THREE.Mesh(new THREE.RingGeometry(0.78, 1, 40), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-      ring.position.copy(mitt); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut); ring.renderOrder = 6;
+      const ring = new THREE.Group(); // mörk kant utanför och innanför, så att den syns mot landet
+      for (const [inre, yttre, namn, ordning] of [[0.62, 1.16, '--night', 6], [0.78, 1, '--lamp', 7]]) {
+        const m = new THREE.Mesh(new THREE.RingGeometry(inre, yttre, 40), new THREE.MeshBasicMaterial({ color: farg(namn), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+        m.renderOrder = ordning; ring.add(m);
+      }
+      ring.position.copy(mitt); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut);
       grupp.add(ring);
       return { p, ring };
     }
@@ -42,9 +48,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     if (!p.fran) return { p, sken };
     const langd = vinkel(p.fran, p.at);
     const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + 0.22 * langd * Math.sin(Math.PI * i / 48))); }));
-    const bage = yta(new THREE.TubeGeometry(kurva, 96, R * (smal() ? 0.0036 : 0.0026), 5), { farg: { value: farg('--lamp') }, antal: { value: Math.max(3, Math.round(langd / STRECK)) } },
-      'uniform float antal;', 'step(k.x, u) * step(0.0001, u) * step(fract(k.x * antal), 0.6) * 0.95');
-    bage.renderOrder = 4;
+    const bage = [['--night', 2, 0.55], ['--lamp', 1, 0.95]].map(([namn, tjock, alfa], i) => { // mörk kant under strecken
+      const m = yta(new THREE.TubeGeometry(kurva, 96, R * (smal() ? 0.0036 : 0.0026) * tjock, 5), { farg: { value: farg(namn) }, antal: { value: Math.max(3, Math.round(langd / STRECK)) } },
+        'uniform float antal;', `step(k.x, u) * step(0.0001, u) * step(fract(k.x * antal), 0.6) * ${alfa}`);
+      m.renderOrder = 4 + i / 2;
+      return m;
+    });
     return { p, sken, bage };
   });
   const skyltar = tr.places.map(s => {
@@ -58,17 +67,17 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
 
   return {
     egenKlocka: true, utanSken: true, utanKort: true,
-    platser: tr.places.map(s => (platser[s.row].forslag ? text(s.name) : `${text(s.name)} ${nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    platser: [...tr.places].sort((a, b) => platser[a.row].manad - platser[b.row].manad).map(s => (platser[s.row].forslag ? ui('animation.proposed', { place: text(s.name) }) : `${text(s.name)} ${nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     rita(ms) {
       for (const { p, sken, bage, ring } of delar) {
-        if (ring) { ring.scale.setScalar(8 * globe._pxWorld()); ring.material.opacity = mjuk(p.ms - 1, p.ms + TON, ms); continue; }
+        if (ring) { ring.scale.setScalar(8 * globe._pxWorld()); for (const m of ring.children) m.material.opacity = mjuk(p.ms - 1, p.ms + TON, ms); continue; }
         sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
-        if (bage) bage.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
+        if (bage) for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
       }
-      for (const { p, lapp, sen, bred } of skyltar) { lapp.visa(!(smal() && (bred || (p.forslag && ms > forsta))) && (!sen || ms >= p.ms)); lapp.tand(ms >= p.ms); }
+      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (p.forslag && ms > forsta)))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
       for (const { p, lapp } of prickar) { lapp.visa(ms >= p.ms); lapp.tand(ms >= p.ms); }
-      const m = timmeVid(post.steps, ms, 'month'), fart = m - timmeVid(post.steps, Math.max(0, ms - 100), 'month');
-      return fart > 1 || !fart ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m)); // går tiden fort, eller står den, visas bara året
+      const m = timmeVid(post.steps, ms, 'month');
+      return lang ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m));
     },
     /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
     kamera(ms) {
