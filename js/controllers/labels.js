@@ -94,7 +94,8 @@ export function createLabels(app) {
       const items = order.map(v => ({ e: v.e, near: !v.inside, p: globe.project(v.e._pos), keep: v.e.id === state.selectedId || hl.has(v.e.id) || warsNow.has(v.e.id) || !!app.figurer?.har(v.e.id) }));
       const { singles, clusters } = cluster(items.filter(it => it.p.facing > 0.05));
       // Provläget 3D-figurer: en klusterring som skulle täcka en figur flyttas ner under figurens fot
-      for (const f of app.figurer?.rutor() ?? []) {
+      const figurRutor = app.figurer?.rutor() ?? [];
+      for (const f of figurRutor) {
         for (const c of clusters) {
           if (Math.abs(c.x - f.x) < f.b / 2 + 18 && c.y < f.y + 28 && c.y > f.y - f.h - 18) c.y = f.y + 28;
         }
@@ -148,8 +149,10 @@ export function createLabels(app) {
       // Samma regel i Platt vy (placeLabels i ui/clusters.js, #313).
       const W = globe.canvas.clientWidth, H = globe.canvas.clientHeight;
       const pxOf = e => layer.byId.get(e.id)?.userData.px;
+      const figurHojd = new Map(figurRutor.map(f => [f.s.e.id, f.h]));
       const markers = items.filter(it => it.p.facing > 0.05 && !clustered.has(it.e.id)).map(it => ({ id: it.e.id, box: dotBox(it.p.x, it.p.y, Math.max(9, (pxOf(it.e) ?? 18) / 2)) }));
-      const badges = clusters.map(c => dotBox(c.x, c.y, 16));
+      const badges = [...clusters.map(c => dotBox(c.x, c.y, 16)),
+        ...figurRutor.map(f => ({ x0: f.x - f.b / 2, x1: f.x + f.b / 2, y0: f.y - f.h, y1: f.y }))]; // ingen etikett över en 3D-figur (#4695)
       // Knapparna och raderna längst ner ligger alltid över globen (#318), och i smal skärm också rubriken, årtalet,
       // knappgrupperna och teckenförklaringen (#289): etiketter som skulle hamna under dem visas inte.
       // Rutorna räknas om i canvasens koordinater.
@@ -171,7 +174,7 @@ export function createLabels(app) {
       // bara viker för sådant som syns. Utan lokala händelser är listan orörd.
       const onScreen = ({ p }) => p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H;
       const ranked = singles.some(demotion) ? singles.filter(onScreen).sort((a, b) => demotion(a) - demotion(b)) : singles;
-      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf })) {
+      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf, lift: e => figurHojd.get(e.id) ?? 0 })) {
         let el = pool.get(e.id);
         if (!el) {
           el = document.createElement('button');

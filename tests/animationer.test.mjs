@@ -2,13 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
-const skugga = animationer.find(m => m.scene === 'manskugga'), skuggaTrack = las(skugga.track);
+const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
 test('varje animation har en scen som finns och som spelaren känner till', () => {
   const spelare = fs.readFileSync(new URL('../js/animationer.js', import.meta.url), 'utf8');
@@ -38,14 +38,29 @@ test('animationen finns bara när spelaren har startat, och går då före ring 
   assert.equal(lager.momentFor(skugga.event).type, 'animation');
 });
 
-test('en händelse som är ett steg i animationen får samma knapp, men bara med spelaren (#4772)', () => {
-  const lager = new MomentsLayer({ byId }), sobral = 'formorkelsen-i-sobral-1919';
+test('en händelse som är ett steg i animationen får samma knapp, men bara med spelaren, och en egen animation går före (#4772)', () => {
+  const sobral = 'formorkelsen-i-sobral-1919', utan = { moments: doc.moments.filter(m => m.event !== sobral) };
+  const lager = new MomentsLayer({ byId });
   lager.enabled = true;
-  lager.load(doc);
+  lager.load(utan);
   assert.equal(lager.momentFor(sobral), null);
   lager.animationer = true;
-  lager.load(doc);
+  lager.load(utan);
   assert.equal(lager.momentFor(sobral), lager.momentFor(skugga.event));
+  lager.load(doc);
+  assert.equal(lager.momentFor(sobral).event, sobral);
+  assert.equal(lager.momentFor(skugga.event).event, skugga.event);
+});
+
+test('Sobral 1919: samma bana som i månskuggan, och skuggan når staden inom en halv minut från expeditionens rapport', () => {
+  const post = animationer.find(m => m.event === 'formorkelsen-i-sobral-1919'), { rows, play } = las(post.track);
+  for (const r of rows) assert.deepEqual(r, skuggaTrack.rows.find(x => x[0] === r[0]));
+  const [fran, till] = skuggtid(rows, byId[post.event].location.coordinates);
+  assert.ok(Math.abs(fran - (11 * 60 + 58.3)) < 0.5, `${fran}`); // 23 h 58 min 18 s den 28 maj, räknat från middag
+  assert.ok(Math.abs((till - fran) * 60 - 313) < 5, `${(till - fran) * 60} s`); // 5 min 13 s
+  const at = min => play[0] + (play[1] - play[0]) * (min - rows[0][0]) / (rows.at(-1)[0] - rows[0][0]);
+  assert.ok(Math.abs(post.steps[2].at - at(fran)) < 30 && Math.abs(post.steps[3].at - at(till)) < 30);
+  assert.equal(skuggtid(rows, [-46.6, -23.5]), null); // São Paulo ligger utanför bandet
 });
 
 test('en animation ritar inte om lagerbilden medan den spelas och går att stoppa', () => {
@@ -323,6 +338,19 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   for (const t of ['140 000', '74 000', '110 000']) assert.ok(post.caption.sv.replaceAll('\u00a0', ' ').includes(t), t); // källorna som skiljer sig redovisas
   const kod = fs.readFileSync(new URL('../js/animationer/minne.js', import.meta.url), 'utf8');
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
+});
+
+test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
+  const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
+  const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
+  for (const [a, b, mil, timmar] of [[0, 1, 2408, 27 + 27 / 60], [4, 5, 3144, 34 + 33 / 60], [6, 7, 1795, 21 + 35 / 60]]) { // Swopes: miles och flygtid (storcirkeln från Suva är kortare än den flugna vägen från Naselai)
+    assert.ok(Math.abs(engelska(a, b) / mil - 1) < 0.04, `${engelska(a, b)} mot ${mil}`);
+    assert.ok(Math.abs(tid(a, b) - timmar) < 0.06);
+  }
+  const dag = timme => new Date(Date.parse(start) + timme * 3600e3).toISOString();
+  assert.match(dag(rows[1][1]), /^1928-06-01T20:20/); // kl. 9.50 på Hawaii, UTC−10.30
+  assert.match(dag(rows[4][1]), /^1928-06-03T15:4/);  // kl. 5.20 på Kauai
+  assert.match(dag(rows[7][1]), /^1928-06-09T00:5/);  // kl. 10.50 i Brisbane
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {

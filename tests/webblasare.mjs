@@ -4077,6 +4077,8 @@ async function run(browser, vp) {
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
+      { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
+      { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
     ];
@@ -30681,6 +30683,14 @@ async function run(browser, vp) {
       await pPage.keyboard.press('Enter');
       await ry.locator('[lang="ru"]').waitFor({ state: 'visible', timeout: T.step });
       if (await pPage.evaluate(() => location.hash) !== hash) throw new Error('ett öppnat namn ändrade läget');
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Paraguaykriget: tre namn med samma år, alltså samma band; vid lika startår gäller datans ordning (bokstavsordning på sidan)
+      await open('paraguaykriget', 'war:paraguaykriget', /Paraguaykriget/i);
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      const pNamn = await box.locator('.perspective-name').allTextContents();
+      if (pNamn.join('|') !== 'Trippelallianskriget|Paraguaykriget|Stora kriget (Guerra Guasu)') throw new Error(`Paraguaykrigets namn: ${pNamn.join('|')}`);
+      if (await box.locator('[data-perspective]').evaluateAll(els => els.some(el => !el.querySelector('.src a[href^="http"]')))) throw new Error('ett av Paraguaykrigets namn saknar källänk');
       await pPage.goto(BASE);
       await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await open('koreakriget', 'war:koreakriget', /Koreakriget/i);

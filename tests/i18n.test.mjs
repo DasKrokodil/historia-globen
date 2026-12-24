@@ -205,6 +205,8 @@ const identicalUiExceptions = {
   'quote.lang.pi': ['es', 'fr'], // Språket pali stavas lika (#566).
   'quote.lang.pra': ['fr'], // Språket prakrit stavas lika (#566).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
+  'prova.figurer.type.viking': ['fr'], // Viking stavas lika (#4695).
+  'prova.figurer.type.gurkha': ['es', 'fr'], // Gurkha stavas lika (#4695).
 };
 
 const properNameExceptions = [
