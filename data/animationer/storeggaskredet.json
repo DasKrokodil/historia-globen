@@ -4,7 +4,7 @@
   "source": "bondevik-2005-storegga",
   "medium": "sea",
   "hours": 2,
-  "isoHours": 0.5,
+  "iso": 0.5,
   "play": [2500, 16000],
   "camera": [
     [0, 63, 0, 1.65],
