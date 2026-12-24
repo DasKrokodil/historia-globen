@@ -491,6 +491,25 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+const { dagMitt } = await import('../js/animationer/bana.js');
+test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
+  const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
+  assert.deepEqual([tr.rows[0][1], tr.rows[0][0]], byId[post.event].location.coordinates);
+  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
+  const dag = r => dagMitt(r[2], r[3], 1), nar = d => new Date(Date.parse(tr.start) + d * 864e5).toISOString().slice(5, 13);
+  const ort = namn => nar(dag(tr.rows[tr.places.find(p => p.name.sv === namn).row]));
+  assert.deepEqual(['Tambora', 'Banyuwangi', 'Makassar'].map(ort), ['04-10T18', '04-11T14', '04-11T11']);
+  assert.match(post.caption.sv, /Makassar är en tolkning/); // rapporten skriver den 12 april, men dess egna tider pekar på den 11
+  const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: dagMitt(r[2], r[3], i) }));
+  assert.ok(dagVid(platser, [108.56, -6.73], ...tr.reach).tat < 0.01 && dagVid(platser, [110.42, -6.99], ...tr.reach).tat < 0.35); // väster om Semarang skymdes solen inte
+  for (const p of platser) assert.ok(Math.abs(dagVid(platser, p.at).dag - p.dag) < 0.25, String(p.at)); // utjämningen flyttar ingen ort mer än sex timmar
+  const vid = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
+  assert.equal(nar(vid(post.steps[1].at)).slice(0, 5), '04-10');
+  assert.equal(nar(vid(post.steps[2].at)).slice(0, 5), '04-12');
+  assert.ok(post.tragedy && post.steps.at(-1).text.sv.includes('tragedi'));
+  assert.equal(dagMitt(1, 1, 1), 1.5); // hela dygn räknas mitt på dagen, som i Tjernobyl
+});
+
 test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte tiden, och texten säger det', () => {
   const post = animationer.find(m => m.event === 'askan-fran-campi-flegrei-nar-don'), tr = las(post.track);
   assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram, så filen får inte ge en dag
@@ -543,17 +562,30 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
   assert.match(dag(rows[7][1]), /^1928-06-09T00:5/);  // kl. 10.50 i Brisbane
 });
 
+test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de belagda länderna', () => {
+  const m = animationer.find(x => x.event === 'zhang-qian-sidenvagen'), t = las(m.track), fkr = timme => 1 - (t.startYear + Math.floor(timme));
+  const vid = i => fkr(m.steps[i].hour);
+  assert.deepEqual(m.steps.map((_, i) => vid(i)), [138, 138, 128, 128, 127, 127, 126, 126]);
+  const uppehall = t.rows.slice(1).map((r, i) => [r, t.rows[i]]).filter(([r, f]) => r[2] === f[2] && r[3] === f[3]).map(([r, f]) => r[1] - f[1]);
+  assert.ok(uppehall[0] > 10 && uppehall[1] >= 0.999 && uppehall[2] > 1, 'fången mer än tio år, ett helt år i Baktrien, fången mer än ett år'); // Shiji 123
+  assert.deepEqual(t.doubt, [[0, t.rows.length - 1]], 'hela vägen är ungefärlig och streckad');
+  assert.deepEqual(t.rows.at(-1).slice(2), t.rows[0].slice(2)); // hem igen
+  assert.ok(t.rows.every((r, i) => !i || r[1] > t.rows[i - 1][1]));
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
     'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
+    'auschwitz-befrias',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'tambora-1815',
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',

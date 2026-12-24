@@ -127,6 +127,8 @@ export function raknaUt(km, riktning, bak, az) {
 }
 
 // ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** Tiden då en plats nås: mitt i spannet. Hela tal är dygn, och då räknas mitt på dagen; decimaltal är klockslag och räknas som de står. Rad 0 är där det började. */
+export const dagMitt = (fran, till, rad) => (fran + till) / 2 + (rad && Number.isInteger(fran) && Number.isInteger(till) ? 0.5 : 0);
 /** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
 export function dagVid(platser, at, nara = 250, borta = 600) {
   let summa = 0, vikt = 0, minst = Infinity;
