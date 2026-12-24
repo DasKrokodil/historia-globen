@@ -1,5 +1,6 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
+import { isProva } from '../prova.js';
 import { buildAreaCurve } from './areacurve.js';
 import { captionLine as captionLineFor, placeLine } from './bildtext.js';
 import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, isLocal, localDemotion, importanceOrder, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
@@ -90,6 +91,22 @@ export function turningPointHtml(e, srcById, pending = false, young = false) {
       <p${langAttr(tp.text)}>${esc(t(tp.text))}</p>
       ${srcLine(srcs, false)}
     </aside>`;
+}
+/**
+ * Följder (#927, provläget ?prova=foljder): vad händelsen enligt källan ledde till, med en knapp till den senare händelsen och
+ * källan under. Aldrig i en lektion för åk 4–6 (young), som vändpunkterna.
+ */
+export function ledToHtml(e, byId, srcById, pending = false, young = false) {
+  if (pending || young || !e?.ledTo?.length) return '';
+  const rows = e.ledTo.map(f => {
+    const to = byId?.[f.event];
+    if (!to) return '';
+    const srcs = (f.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
+    return `<p${langAttr(f.text)}>${esc(t(f.text))}</p>
+      <p class="war-link"><button type="button" class="link-btn" data-goto="${esc(to.id)}">${esc(t(to.title))}</button> <span class="meta">${esc(formatEventTime(to))}</span></p>
+      ${srcLine(srcs, false)}`;
+  }).join('');
+  return rows ? `<aside class="detail-note detail-turning" data-led-to><h4>${esc(ui('detail.ledTo.title'))}</h4>${rows}</aside>` : '';
 }
 /**
  * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
@@ -702,8 +719,8 @@ function metreRow(year) {
 }
 
 export class Panel {
-  constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
-    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, srcById, styles, empireLegend, uncertainty });
+  constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
+    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, byId, srcById, styles, empireLegend, uncertainty });
     // Taggar (#555): texterna ur data/vyer.json, taggen som vyn visar och hur många synliga händelser som har varje tagg
     this.tags = tags ?? {};
     this.tag = null;
@@ -922,7 +939,7 @@ export class Panel {
   /**
    * Panelens höjd. Den ligger under knappgruppen uppe till höger (som i smal skärm kan ha flera rader) och slutar ovanför reglagen:
    * i dator ovanför stegknapparna (#4202, MD-16: på iPad stående täckte den dem, eftersom 150 px reserv inte räckte), i mobil ett kompakt ark
-   * (22 dvh, men minst så högt att rubrik och flikar ryms) eller stort (högst 60 procent). Anropas vid öppning, lägesbyte och storleksändring.
+   * (22 dvh, men minst så högt att rubrik, flikar och en hel rad ryms) eller stort (högst 60 procent). Anropas vid öppning, lägesbyte och storleksändring.
    */
   fit() {
     const { root } = this;
@@ -940,7 +957,12 @@ export class Panel {
     const reserve = Math.max(150, controls && controls.height > 0 ? Math.ceil(innerHeight - controls.top) + 10 : 0);
     if (!narrow) root.style.maxHeight = `calc(100dvh - ${r.bottom + reserve}px)`; // i dator går lådan ner till stegknapparna
     else if (root.dataset.size === 'full') root.style.maxHeight = `min(60vh, calc(100dvh - ${r.bottom + reserve}px))`;
-    else root.style.maxHeight = 'max(168px, 22dvh)';
+    else {
+      // Kompakt ark: minst en hel rad ska synas (#4610), men aldrig mer än 60 procent av skärmen
+      const row = [...(this.list?.querySelectorAll('li.event-item') ?? [])].find(li => li.getClientRects().length);
+      const need = row ? Math.ceil(row.getBoundingClientRect().bottom + this.list.scrollTop - root.getBoundingClientRect().top) + 2 : 0;
+      root.style.maxHeight = `max(168px, 22dvh, min(${need}px, 60vh))`;
+    }
   }
 
   /** Öppna eller stäng listan "Samtidigt i världen". */
@@ -1194,6 +1216,7 @@ export class Panel {
       if (focusedTab) this.tabs.querySelector(`[data-tab="${focusedTab}"]`)?.focus({ preventScroll: true });
     }
     // Riktiga knappar: Enter och mellanslag fungerar av sig själva
+    this.fit(); // det kompakta arkets höjd följer första radens höjd (#4610)
     for (const b of this.list.querySelectorAll('.event-btn')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     for (const b of this.list.querySelectorAll('[data-region]')) b.addEventListener('click', () => { const key = `${b.dataset.region}|${b.dataset.kind}`; this.expandedRegions.has(key) ? this.expandedRegions.delete(key) : this.expandedRegions.add(key); this.render(visible, year, window, eventsOn, labels); });
   }
@@ -1885,6 +1908,7 @@ export class Panel {
       ${loading ? '' : (this.humorFor?.(e) ?? '')}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
+      ${loading || !isProva('foljder') ? '' : ledToHtml(e, this.byId, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : audioHtml(e, this.srcById, pending)}

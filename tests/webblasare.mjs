@@ -2207,7 +2207,8 @@ async function run(browser, vp) {
             throw new Error(`${bredd}: handtaget syns inte`);
           }
           const kompakt = await nu();
-          if (kompakt.size !== 'compact' || kompakt.h > Math.max(168, size.height * 0.22) + 4) throw new Error(`${bredd}: arket är inte kompakt: ${JSON.stringify(kompakt)}`);
+          // Kompakt är lågt, men får växa så att en hel rad syns (#4610)
+          if (kompakt.size !== 'compact' || kompakt.h > size.height * 0.45) throw new Error(`${bredd}: arket är inte kompakt: ${JSON.stringify(kompakt)}`);
           await fresh.click('#panel-handle');
           await fresh.waitForFunction(() => document.getElementById('panel').dataset.size === 'full', null, { timeout: T.step });
           const stor = await nu();
@@ -5699,6 +5700,12 @@ async function run(browser, vp) {
         const body = fs.readFileSync(THREE_LOCAL, 'utf8');
         await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
       }
+      // Turen har egna punkter sedan #1920: här tas de bort ur svaret, så att provet mäter kortet för en tur utan punkter (stegens rubriker)
+      await lp.route('**/data/turer/det-har-har-du-hort.json', async r => {
+        const res = await r.fetch(), tur = await res.json();
+        delete tur.takeaways;
+        await r.fulfill({ response: res, json: tur });
+      });
       await lp.setViewportSize(page.viewportSize().width <= 760 ? { width: 400, height: 800 } : { width: 1280, height: 800 });
       await lp.goto(`${BASE}?ny=1866s#t=det-har-har-du-hort&s=el-dorado`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -5992,7 +5999,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -9125,6 +9132,45 @@ async function run(browser, vp) {
       if (shown.some(id => !theme.events.includes(id))) throw new Error(`listan visar händelser utanför temat: ${shown.filter(id => !theme.events.includes(id)).join(', ')}`);
       return `${theme.events.length} händelser i temat, ${shown.length} i listan`;
     } finally { await tctx.close(); }
+  });
+
+  // #4608: Kom igångs "Gör ett uppdrag" öppnar ett uppdrag.
+  await check('Kom igång: Gör ett uppdrag öppnar ett uppdrag (#4608)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width > 760 ? { width: 810, height: 1080 } : vp, vp.width > 760 ? {} : { isMobile: true });
+    try {
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('btn-intro').click());
+      await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      while (await tp.locator('#intro-next').isVisible()) await tp.click('#intro-next');
+      await tp.locator('.intro-choice').last().click();
+      await tp.waitForSelector('#hunt', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
+  // #4610: det kompakta arket Samtidigt visar minst en hel rad, också på en kort telefonskärm, och globen syns under det.
+  await check('Samtidigt i mobil: det kompakta arket visar minst en hel rad (#4610)', async () => {
+    if (vp.width > 760) return 'bara smal skärm';
+    const out = [];
+    for (const [width, height, lang] of [[390, 664, 'sv'], [400, 800, 'sv'], [360, 640, 'fr']]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel li.event-item', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const panel = document.getElementById('panel').getBoundingClientRect(), list = document.getElementById('event-list').getBoundingClientRect();
+          const rows = [...document.querySelectorAll('#panel li.event-item')].map(li => li.getBoundingClientRect()).filter(r => r.height && r.top >= list.top - 1 && r.bottom <= Math.min(list.bottom, panel.bottom) + 1);
+          return { rows: rows.length, size: document.getElementById('panel').dataset.size, under: document.querySelector('.timebar').getBoundingClientRect().top - panel.bottom };
+        });
+        if (m.size !== 'compact' || m.rows < 1 || m.under < 40) throw new Error(`${width}×${height}: ${JSON.stringify(m)}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width}×${height}: ${m.rows}`);
+      } finally { await tctx.close(); }
+    }
+    return `hela rader: ${out.join(', ')}`;
   });
 
   // #3464 (del av #3460): temamärkena (6 × 6 px) och Visste du?-märkena (cirka 13 × 13 px) i tidslinjen får osynliga träffytor på minst 24 px under
@@ -25084,6 +25130,23 @@ async function run(browser, vp) {
       return `${out.join(', ')}; fritt efter turen`;
     } finally { await wp.close(); }
   });
+  // #4609: pennan vid det stora årtalet hör till knappen och ska gå att trycka på; i smal skärm låg den tomma delen av knappraden över den.
+  await check('pennan vid det stora årtalet öppnar Hoppa till år (#4609)', async () => {
+    const sizes = vp.width > 760 ? [[1440, 900]] : [[400, 800], [390, 664], [360, 780]];
+    for (const [width, height] of sizes) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, width > 760 ? {} : { isMobile: true });
+      try {
+        await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const pen = await tp.locator('#year-jump .year-pen').boundingBox();
+        await tp.mouse.click(pen.x + pen.width / 2, pen.y + pen.height / 2);
+        await tp.waitForSelector('#jump-input', { state: 'visible', timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return sizes.map(x => x.join('×')).join(', ');
+  });
+
   // #1959: växlaren mellan tidsreglagen ("Före 3000 f.Kr." och "3000 f.Kr.–i dag"). Knappar med reglagens egna namn, aria-pressed, en dörr med pil vid
   // kanten, verklig träffyta (44 px i mobil, 32 px, 28 px i liggande telefon), före reglaget i tabbordningen, ingen horisontell scroll och inget som täcker årtalen eller stegknapparna. Ett tryck
   // byter reglage och landar på kanten närmast (-2999 eller -3000); växlaren och statusraden säger vilket reglage man är på (skalraden är dold, #3499). Datorjobbet prövar

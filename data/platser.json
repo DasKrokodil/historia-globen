@@ -328055,6 +328055,7 @@
     "commons-vapen-senegal"
    ],
    "review": "source-checked",
+   "includeEvents": ["ceebu-jen-unesco-2021"],
    "boundary": {
     "ne": "686",
     "source": "natural-earth-countries",

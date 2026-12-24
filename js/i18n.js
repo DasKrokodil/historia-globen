@@ -115,6 +115,14 @@ export function applyStatic(root = document) {
   }
 }
 
+/** Skriver över några texter i minnet (provläget skojspråk, #1166) och byter dem på sidan, även på svenska. */
+export function skrivOver(texter, root = document) {
+  for (const [key, text] of Object.entries(texter)) {
+    if (DICTS[0]) DICTS[0][key] = text;
+    for (const el of root.querySelectorAll(`[data-i18n="${key}"]`)) setText(el, text);
+  }
+}
+
 // Byter den första texten i elementet och lämnar inre element (räknare, ikoner, länkar) orörda.
 function setText(el, text) {
   const node = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
