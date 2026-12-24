@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Figur 0 är Anglia, figur 1 Colonia. Start- och slutdatum för varje sträcka ur Telegrams Australia, PC – Route & Construction, öppnad 2026-12-24: Southport–Norfolkön 8–18 mars, Norfolkön–Nya Zeeland (Doubtless Bay) 20–26 mars, Norfolkön–Fiji (Suva) 3–10 april med cyklon natten den 5 april, Fanningön–Vancouver Island (Bamfield) 18 september–6 oktober och Fiji–Fanningön 18–31 oktober 1902. Colonia gick från Bamfield till Fanningön (Wikipedia, All Red Line); tiden var 17 dygn 21 timmar enligt samma sida. Sidan anger dagar utan klockslag; timmarna räknas från midnatt världstid. Källans längder är 837, 519, 981, 2 043 och 3 458 sjömil kabel; storcirklarna är kortare. Mellan sträckorna låg Anglia inte still på det sätt som visas: resan från Nya Zeeland tillbaka till Norfolkön (26 mars–3 april) och väntan i Suva (april–oktober) är antagna. Colonia ritas vid Bamfield från början, fast fartyget byggdes 1902. Lägena: Pacific Cable Station i Southport, Norfolkön, Doubtless Bay, Suva, Tabuaeran (Fanningön) och Bamfield ur Wikipedias artiklar om platserna.",
+  "notes": "Figur 0 är Anglia, figur 1 Colonia. Start- och slutdatum för varje sträcka ur Telegrams Australia, PC – Route & Construction, öppnad 2026-12-24: Southport–Norfolkön 8–18 mars, Norfolkön–Nya Zeeland (Doubtless Bay) 20–26 mars, Norfolkön–Fiji (Suva) 3–10 april med cyklon natten den 5 april, Fanningön–Vancouver Island (Bamfield) 18 september–6 oktober och Fiji–Fanningön 18–31 oktober 1902. Colonia gick från Vancouver Island till Fanningön (Wikipedia, Pacific Cable Station; Telegrams Australia skriver sträckan omvänt i rubriken); tiden var 17 dygn 21 timmar enligt Telegrams Australia. Sidan anger dagar utan klockslag; timmarna räknas från midnatt världstid. Källans längder är 837, 519, 981, 2 043 och 3 458 sjömil kabel; storcirklarna är kortare. Mellan sträckorna låg Anglia inte still på det sätt som visas: resan från Nya Zeeland tillbaka till Norfolkön (26 mars–3 april) och väntan i Suva (april–oktober) är antagna. Colonia visas vid Bamfield strax före avfärden. Lägena: Pacific Cable Station i Southport, Norfolkön (öns mittpunkt, kabeln landade i Anson Bay), Doubtless Bay, Suva, Tabuaeran (Fanningön) och Bamfield ur Wikipedias artiklar om platserna.",
   "columns": [
     "figure",
     "hour",
@@ -37,7 +37,7 @@
     {
       "row": 1,
       "side": "west",
-      "dy": -48,
+      "dy": -30,
       "reveal": "reached",
       "name": {
         "sv": "Norfolkön",
@@ -61,7 +61,8 @@
     },
     {
       "row": 5,
-      "dy": -20,
+      "dy": -40,
+      "side": "west",
       "reveal": "reached",
       "name": {
         "sv": "Fiji",
