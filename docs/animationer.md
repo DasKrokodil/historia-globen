@@ -87,3 +87,7 @@ ENDAST="Animationer" BREDD=mobil node tests/webblasare.mjs 8000
 `build-site.sh` bygger `dist/` och kör valideringen på den. Kör inte `python3 scripts/validate-site.py` ensam: den granskar den `dist/` som råkar ligga kvar och kan ge falska fel.
 
 Titta själv på globen, i Platt karta och med lugn rörelse.
+
+## Prov att den syns
+
+Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.
