@@ -2,16 +2,18 @@
 // (data/animationer/): när vågen nådde uppmätta platser (rows), över hav eller luft (medium), hur många timmar som visas (hours), när i
 // animationen de visas (play), kameran och platserna med namn. Farten åt varje håll räknas ur platsernas tider, så mellan platserna är
 // fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
+// Valfritt: iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
+// sig självt) och quiet (för katastrofer: faktarutan och
+// händelsernas färgade sken döljs medan animationen visas).
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
 import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
 
-const ISO = 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
-
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
-  const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play;
+  const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play,
+    ISO = tr.iso ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
   const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
   const fart = fartRunt(rader, hav ? 3 : 25), // luftvågens fart skiljer sig lite åt olika håll, så den jämnas ut mer
@@ -28,6 +30,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const punkter = kc.getImageData(0, 0, karta.width, karta.height).data;
   const arLand = ([lon, lat]) => punkter[(Math.min(719, Math.floor((90 - lat) * 4)) * 1440 + Math.floor((lon + 180) * 4) % 1440) * 4 + 3] > 127;
   const langst = fart.map((_, az) => (hav ? rackvidd(fran, az, arLand) : Math.PI));
+  for (const [a, b, km] of tr.stop ?? []) for (let az = a; az <= (b < a ? b + 360 : b); az++) langst[az % 360] = Math.min(langst[az % 360], km / 6371);
 
   const runt = new THREE.DataTexture(new Uint16Array(fart.flatMap((f, i) => [f, langst[i], 0, 1].map(THREE.DataUtils.toHalfFloat))), 360, 1, THREE.RGBAFormat, THREE.HalfFloatType);
   runt.wrapS = THREE.RepeatWrapping; runt.magFilter = runt.minFilter = THREE.LinearFilter; runt.needsUpdate = true;
@@ -47,7 +50,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
         a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
         if (hav > 0.5 && d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
-        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
+        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO.toFixed(1)}, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
         gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
         #include <colorspace_fragment>
@@ -76,6 +79,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 
   return {
+    utanKort: !!tr.quiet, utanSken: !!tr.quiet,
     rita(ms) {
       const h = timme(ms), nu = new Date(borjan.getTime() + h * 3600e3), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
