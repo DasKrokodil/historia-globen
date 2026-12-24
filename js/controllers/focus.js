@@ -9,6 +9,7 @@ import { formatYear, groupDigits, placesLoadStatus, loadThemes } from '../model.
 import { FocusMenu } from '../ui/focusmenu.js';
 import { ThemeMenu } from '../ui/thememenu.js';
 import { ui } from '../i18n.js';
+import { isProva } from '../prova.js';
 import { warStory } from './story.js';
 import { buildWarp } from '../focus-warp.js';
 import { formatYearSpan } from './facts.js';
@@ -131,7 +132,9 @@ export function createFocus(app) {
     // Ett tidsintervall som pågår avslutas av Fokus (MODE_RULES). En typ med startsAtRangeEnd (platsen, #1163) börjar vid intervallets
     // slutår, som Tillbaka till ett år, och kortet säger att intervallet avslutades; övriga typer börjar som förut vid intervallets början
     const closedRange = post.startsAtRangeEnd && state.range ? { from: state.range.from, to: state.range.to } : null;
+    const prevYearNow = state.range ? state.range.to : timeline.year;
     const beforeCamera = { ...globe.view }; // för Tillbaka när temat flyttar året (#3467)
+    const fore = platsFore(type, prevYearNow, fromAddress);
     if (state.focus) endFocus(false);
     // Läget Fokus börjar med fokustypen (#3467): ett tema återställer lager och kamera när det slutar (MODE_RULES.fokus.restoreFor).
     // Bilden tas när en tur som pågår har avslutats (turens lager återställs, inte dess fokus), så att den inte får med turens lager.
@@ -148,6 +151,7 @@ export function createFocus(app) {
     const atFirst = !!(announce && post.startsAtFirst && !fromAddress && !closedRange && !within);
     const first = atFirst ? f.themeEvents?.find(hasPoint) : null;
     if (atFirst) f.yearBefore = prevYear; // Tillbaka till hela tiden återställer året före temat (#3647)
+    if (fore) f.fore = fore;
     post.prepare?.(f, { fromAddress });
     const { war = null, route = null } = post.follows?.(f) ?? {};
     app.store.setFocus(f, { war, route });
@@ -253,9 +257,27 @@ export function createFocus(app) {
    * inte året där temat råkade stå; övriga fokus lämnar året som det är.
    */
   function leaveFocus() {
-    const y = state.focus?.yearBefore;
+    const fore = state.focus?.fore;
+    const y = fore?.year ?? state.focus?.yearBefore;
     endFocus(y == null);
+    if (fore) {
+      // Vyn först: den som stänger platsens karta har redan återställt sin egen, och det här är vyn från före platsen
+      if (app.flatMap.hidden === !!fore.flat) app.viewMode.setSurface(fore.flat ? 'flat' : 'globe');
+      if (fore.flat) app.flatMap.setView(fore.flat.lat, fore.flat.lon, fore.flat.zoom);
+      globe.flyTo(fore.camera.lat, fore.camera.lon, 900, { force: true });
+      globe.setZoom(fore.camera.zoom);
+    }
     if (y != null) { timeline.year = y; app.refresh(); }
+  }
+  /**
+   * År, kamera och vy från före platsen (#4767), som leaveFocus ställer tillbaka; bara med platsrutan på. Byter man plats i Följ gäller
+   * bilden från före den första. En plats ur en adress har inget före.
+   */
+  function platsFore(type, year, fromAddress) {
+    if (!isProva('platsruta') || type !== 'place') return null;
+    if (state.focus) return state.focus.fore ?? null;
+    if (fromAddress) return null;
+    return { year, camera: { ...globe.view }, flat: app.flatMap.hidden ? null : app.flatMap.camera() };
   }
   function endFocus(redraw = true) {
     const wasTheme = isSelection();
