@@ -9,7 +9,7 @@ import { kl, mjuk, stegVid, truppVid, skottVid } from './bana.js';
 import { skiss } from './skiss.js';
 
 const [TRUPP, ART, FRAN, TILL, X, Y] = [0, 1, 2, 3, 4, 5], GA = 0, SKJUT = 1, VIK = 2; // kolumnerna i track och vad en rad gör
-const SIDOR = ['--parchment', '--map-sea-label'], LAGE = 0.42; // sidornas färger väger lika; skissens bredd i klotradier
+const SIDOR = ['--parchment', '--map-sea-label'], LAGE = 0.42, BLEK = 0.4; // sidornas färger väger lika; skissens bredd i klotradier och hur mycket en slagen trupp bleknar
 /** Tecknen, en per sort: konvexa ytor med nosen uppåt, cirka två enheter stora. */
 const TECKEN = {
   foot: [[[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]]],
@@ -28,10 +28,10 @@ const SKOTT = {
   modern: { var: 420, flykt: 300, langd: 1.1, bredd: 0.2 },
 };
 
-export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
+export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friKarta }) {
   const { era, frame: [vanster, botten, hoger, topp], sides, units, rows, times } = post.track, terrain = post.track.terrain.filter(t => !(t.wide && smal())), skott = SKOTT[era];
   // På mobil står den ena sidans namn i en remsa ovanför skissen och den andras under, så att långa namn får plats
-  const remsa = smal() ? 7 : 0, upp = topp + remsa, ner = botten - remsa, namnet = i => remsa ? [vanster + 4, i ? ner + 5 : upp - 5] : sides[i].at;
+  const remsa = smal() ? 7 : 0, upp = topp + remsa, ner = botten - remsa, namnet = i => remsa ? [vanster + 4, i ? ner + 5 : upp - 5] : [...sides[i].at];
   const plats = data.byId[post.event].location.coordinates;
   const s = skiss({ globe, grupp, farg, etikett, smal, fri, plats, kanter: { vanster: -vanster, hoger, upp, ner: -ner }, bredd: LAGE, exakt: true });
 
@@ -54,7 +54,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     area: t => [t.points],
     place: t => [vrid([[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]], ...t.points[0], 45)],
   };
-  const av = val => terrain.filter(val).flatMap(t => MARK[t.kind](t)), ytor = av(t => t.kind === 'area'), sluttning = av(t => t.kind === 'slope'), mark = av(t => t.kind !== 'area' && t.kind !== 'slope');
+  const av = val => terrain.filter(val).flatMap(t => MARK[t.kind](t)), ytor = av(t => t.kind === 'area'), sluttning = av(t => t.kind === 'slope'), orter = av(t => t.kind === 'place'), mark = av(t => !['area', 'slope', 'place'].includes(t.kind));
 
   /** Truppens tecken vid tiden ms. los: 0 i ordnad trupp, 1 när den är slagen, och då glesare. */
   const trupp = (u, i, ms) => {
@@ -111,6 +111,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   lager('--ocean', 10).rita(ytor);
   lager('--control-line', 11, 0.55).rita(sluttning);
   lager('--control-line', 11).rita(mark);
+  lager('--brass', 11).rita(orter);
   const pilar = lager('--lamp', 12, 0.9), trupper = units.map(u => lager(SIDOR[u.side], 13)), flykt = SIDOR.map(f => lager(f, 14, 0.95));
   // Teckenförklaringen: en ruta i sidans färg framför namnet
   const prov = [[-1.3, -1.3], [1.3, -1.3], [1.3, 1.3], [-1.3, 1.3]];
@@ -125,26 +126,52 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const inne = mjuk(1000, 2000, ms);
       s.tona(inne);
       for (const l of skyltar) l.visa(inne > 0.5);
-      units.forEach((u, i) => { const { former, los } = trupp(u, i, ms); trupper[i].rita(former); trupper[i].material.opacity = inne * (1 - 0.55 * los); });
+      units.forEach((u, i) => { const { former, los } = trupp(u, i, ms); trupper[i].rita(former); trupper[i].material.opacity = inne * (1 - BLEK * los); });
       pilar.rita(flyttar.flatMap(r => pil(r, ms)));
       flykt.forEach((f, i) => f.rita(skotten(i, ms)));
       return text(stegVid(times, ms).text);
     },
     kamera: s.kamera,
-    /** Platt karta: samma skiss, under platsen på dator och vid sidan av den på mobil, där rutan täcker det som ligger under. */
+    /** Platt karta: samma skiss, i den del av kartan som inget täcker, med en linje från platsen. */
     platt(ctx, W, H, u) {
-      const m = (smal() ? 190 : 330) / (hoger - vanster) * u, px = (plats[0] + 180) / 360 * W, py = (90 - plats[1]) / 180 * H, stil = namn => farg(namn).getStyle();
-      const bredd = (hoger - vanster) * m, hojd = (upp - ner) * m, sida = px - bredd - 24 * u, x0 = smal() ? (sida > 0 ? sida : px + 24 * u) : kl(px - bredd / 2, 8 * u, W - bredd - 8 * u), y0 = smal() ? py - hojd / 2 : py + 26 * u, xy = ([x, y]) => [x0 + (x - vanster) * m, y0 + (upp - y) * m];
-      const fyll = (former, namn, alfa = 1) => { ctx.globalAlpha = alfa; ctx.fillStyle = stil(namn); for (const f of former) { ctx.beginPath(); f.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...xy(p))); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1; };
-      ctx.strokeStyle = stil('--brass'); ctx.lineWidth = 1.5 * u;
-      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(smal() ? x0 + (sida > 0 ? bredd : 0) : px, smal() ? py : y0); ctx.stroke();
-      ctx.fillStyle = stil('--night'); ctx.fillRect(x0, y0, bredd, hojd); ctx.strokeRect(x0, y0, bredd, hojd);
-      ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, bredd, hojd); ctx.clip();
-      fyll(ytor, '--ocean'); fyll(sluttning, '--control-line', 0.55); fyll(mark, '--control-line'); fyll(flyttar.flatMap(r => pil(r, slut)), '--lamp', 0.9);
-      units.forEach((e, i) => { const { former, los } = trupp(e, i, slut); fyll(former, SIDOR[e.side], 1 - 0.55 * los); });
-      ctx.font = `600 ${12 * u}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      sides.forEach((sida, i) => { fyll(sidans(i, vrid(prov, ...namnet(i), 0)), SIDOR[i]); const [x, y] = xy(namnet(i)); ctx.fillStyle = stil('--parchment'); ctx.fillText(text(sida.name), x + 8 * u, y); });
-      ctx.restore();
+      const f = friKarta({ wide: hoger - vanster, high: upp - ner });
+      if (!f) return;
+      const stil = namn => farg(namn).getStyle(), sx = f.px * W, sy = f.py * H; // sx, sy: en skärmpixel i kartbilden
+      const skala = Math.min(330 / (hoger - vanster), (f.width / f.px - 16) / (hoger - vanster), (f.height / f.py - 16) / (upp - ner)); // skärmpixlar per enhet
+      if (skala <= 0) return;
+      const bredd = (hoger - vanster) * skala * sx, hojd = (upp - ner) * skala * sy, py = (90 - plats[1]) / 180 * H;
+      const mitt = [(f.left + f.width / 2) * W, (f.top + f.height / 2) * H], x0 = mitt[0] - bredd / 2, y0 = mitt[1] - hojd / 2;
+      // Kartan går runt: platsen på det varv som ligger närmast skissen, och skissen en gång till om den går över kartbildens kant
+      let px = (plats[0] + 180) / 360 * W;
+      px += Math.round((mitt[0] - px) / W) * W;
+      for (const varv of [-1, 0, 1]) {
+        if (Math.max(x0 + bredd, px) + varv * W < 0 || Math.min(x0, px) + varv * W > W) continue;
+        ctx.save(); ctx.translate(varv * W, 0);
+        ritaPlatt(ctx, u, stil, { x0, y0, bredd, hojd, px, py }, ([x, y]) => [x0 + (x - vanster) * skala * sx, y0 + (upp - y) * skala * sy]);
+        ctx.restore();
+      }
     },
   };
+
+  function ritaPlatt(ctx, u, stil, { x0, y0, bredd, hojd, px, py }, xy) {
+    const fyll = (former, namn, alfa = 1) => { ctx.globalAlpha = alfa; ctx.fillStyle = stil(namn); for (const f of former) { ctx.beginPath(); f.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...xy(p))); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1; };
+    ctx.strokeStyle = stil('--brass'); ctx.lineWidth = 1.5 * u;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(kl(px, x0, x0 + bredd), kl(py, y0, y0 + hojd)); ctx.stroke();
+    ctx.fillStyle = stil('--night'); ctx.fillRect(x0, y0, bredd, hojd); ctx.strokeRect(x0, y0, bredd, hojd);
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, bredd, hojd); ctx.clip();
+    fyll(ytor, '--ocean'); fyll(sluttning, '--control-line', 0.55); fyll(mark, '--control-line'); fyll(orter, '--brass'); fyll(flyttar.flatMap(r => pil(r, slut)), '--lamp', 0.9);
+    units.forEach((e, i) => { const { former, los } = trupp(e, i, slut); fyll(former, SIDOR[e.side], 1 - BLEK * los); });
+    ctx.font = `600 ${12 * u}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    // Står namnen på samma rad och det vänstra är för långt flyttas det högra åt höger
+    let forra = null;
+    for (const { sida, i } of sides.map((sida, i) => ({ sida, i })).sort((p, q) => namnet(p.i)[0] - namnet(q.i)[0])) {
+      const n = namnet(i), enhet = xy([1, 0])[0] - xy([0, 0])[0];
+      if (forra && Math.abs(forra.y - n[1]) < 5) n[0] = Math.max(n[0], forra.slut);
+      const [x, y] = xy(n), namn = text(sida.name);
+      fyll(sidans(i, vrid(prov, ...n, 0)), SIDOR[i]);
+      ctx.fillStyle = stil('--parchment'); ctx.fillText(namn, x + 8 * u, y);
+      forra = { y: n[1], slut: n[0] + (ctx.measureText(namn).width + 20 * u) / enhet };
+    }
+    ctx.restore();
+  }
 }

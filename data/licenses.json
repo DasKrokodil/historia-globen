@@ -15,6 +15,7 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
@@ -36,6 +37,7 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "thony-2017-eratosthenes",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -71,6 +73,12 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9"
       ]
     },
     {
@@ -303,6 +311,7 @@
         "fao-giahs-chinampas",
         "fapesp-vls-1-v03",
         "fcp-arte-coa",
+        "fenner-memoar-wha-1980",
         "fjellstrom-2021-skidfynd",
         "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
@@ -928,6 +937,7 @@
         "geonames-786712",
         "geonames-786714",
         "geonames-864994",
+        "geonames-cities15000",
         "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
@@ -1249,6 +1259,7 @@
         "ucdp-prio-acd-261",
         "uee-old-nubian-2024",
         "vallebueno-2023-majs-paredones",
+        "vidal-2016-samalas",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
         "vinther-2016-psittacosaurus",
@@ -3489,6 +3500,7 @@
         "wp-cheomseongdae",
         "wp-chepo-district",
         "wp-chera-dynasty",
+        "wp-cherbourg",
         "wp-chernobyl-disaster",
         "wp-chernyakhov-culture",
         "wp-cherokee-syllabary",
@@ -3608,6 +3620,7 @@
         "wp-coat-of-arms-russia",
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
+        "wp-cobh",
         "wp-cocoa-bean",
         "wp-cocoa-production-in-sao-tome-and-principe",
         "wp-cocoliztli",
@@ -4272,6 +4285,7 @@
         "wp-farim",
         "wp-fasil-ghebbi",
         "wp-fasilides",
+        "wp-fastnet-lighthouse",
         "wp-fatehpur-sikri",
         "wp-fatimid-caliphate",
         "wp-fax",
@@ -5453,6 +5467,7 @@
         "wp-iznik-pottery",
         "wp-ja-kemari",
         "wp-ja-kogyoku",
+        "wp-ja-nagashino",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
@@ -8029,6 +8044,7 @@
         "wp-south-tarawa",
         "wp-south-vietnam",
         "wp-south-yemen",
+        "wp-southampton",
         "wp-southern-cross-aircraft",
         "wp-southern-han",
         "wp-southern-liang-sixteen-kingdoms",
@@ -11049,7 +11065,10 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ictr-akayesu-dom-1998",
+        "ictr-folkmordet-rwanda",
         "un-a-res-60-7",
+        "un-a-res-74-273",
         "un-news-eccc-2018"
       ]
     },
@@ -11504,6 +11523,7 @@
         "baring-gould-pyrenees-lourdes",
         "bourne-northmen-columbus-1906",
         "britannica-1911-cattaro",
+        "brittiska-titanicutredningen-1912",
         "citat-barak-coranderrk",
         "citat-cavendish-egen-varld",
         "citat-dante-skogen",
@@ -12388,6 +12408,7 @@
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
+        "kleomedes-botsford-sihler-1915",
         "ks-lag-nationalparken-bjeshket-e-nemuna",
         "la-loubere-1693-siam",
         "lacaille-stjarnkatalog-1847",
@@ -12451,6 +12472,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "plinius-naturalis-historia-2-eratosthenes",
         "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
@@ -12460,6 +12482,9 @@
         "usa-911-kommissionen-kap1",
         "usa-911-kommissionen-kap9",
         "usa-911-kommissionen-noter",
+        "usa-senaten-titanic-1912-is",
+        "usa-senaten-titanic-1912-kollisionen",
+        "usa-senaten-titanic-1912-resan",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
@@ -13821,6 +13846,7 @@
     {
       "license": "Public domain (USA:s federala myndighet)",
       "sourceIds": [
+        "cdc-smallpox-history",
         "commons-bild-ghanas-sjalvstandighet",
         "nara-day-of-infamy-1941",
         "nara-japanese-surrender",
@@ -14400,6 +14426,8 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "aichi-nagashino-bafusaku",
+        "chadwick-isandlwana",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
@@ -14409,7 +14437,8 @@
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
-        "tepapa-kalaniopuu-2020"
+        "tepapa-kalaniopuu-2020",
+        "thompson-isandlwana-2007"
       ]
     },
     {
@@ -15136,6 +15165,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",
@@ -15155,6 +15185,15 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© WHO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "who-fenner-1988-kap-22",
+        "who-fenner-1988-kap-23",
+        "who-fenner-1988-kap-27",
+        "who-smallpox-amnessida"
       ]
     },
     {

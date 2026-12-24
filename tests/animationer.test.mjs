@@ -535,6 +535,19 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+test('Samalas 1257: spannet visas i stället för ett datum, askan går från vulkanen och ut, och takten sägs vara ritad (#4739)', () => {
+  const m = animationer.find(x => x.event === 'samalas-utbrottet-1257'), tr = las(m.track);
+  assert.ok(tr.when.sv.includes('maj–oktober 1257') && m.tragedy);
+  const vulkan = byId[m.event].location.coordinates, km = r => vinkel(vulkan, [r[1], r[0]]) * 6371;
+  assert.ok(km(tr.rows[0]) < 5); // rad 0 är vulkanen
+  const ordning = [...tr.rows].sort((a, b) => a[2] - b[2]).map(km);
+  assert.ok(ordning.every((d, i) => !i || d >= ordning[i - 1]));
+  const merapi = tr.places.find(p => p.name.sv === 'Merapi');
+  assert.ok(Math.abs(km(tr.rows[merapi.row]) - 660) < 15); // Vidal m.fl. 2016: aska känd upp till 660 km bort
+  assert.ok(tr.places.slice(1).every(p => p.time.sv.endsWith('cm')));
+  for (const ord of ['takten är ritad', '1258', 'maj–juli', 'september']) assert.ok(m.caption.sv.includes(ord), ord);
+});
+
 const { dagMitt } = await import('../js/animationer/bana.js');
 test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
   const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
@@ -617,20 +630,33 @@ test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de bela
   assert.ok(t.rows.every((r, i) => !i || r[1] > t.rows[i - 1][1]));
 });
 
+test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den sista naturliga smittan skild från laboratoriet', () => {
+  const post = animationer.find(m => m.event === 'smittkoppor-utrotas'), tr = las(post.track);
+  assert.deepEqual(tr.rows.map(r => r.slice(2).join('-')), ['1977-10-26', '1978-9-11', '1979-10-26', '1980-5-8']);
+  assert.ok(!tr.columns.includes('minute')); // källan har inga klockslag
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5);
+  assert.match(post.steps[1].text.sv, /laboratorium/);
+  assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'armeniska-folkmordet',
     'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
+    'folkmordet-i-rwanda',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'samalas-utbrottet-1257',
     'storeggaskredet',
     'tambora-1815',
+    'titanic-sjunker',
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
