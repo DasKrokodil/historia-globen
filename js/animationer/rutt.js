@@ -12,6 +12,12 @@ const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal
 
 /** Figurernas siluetter i en ruta från -1 till 1, med fören åt höger: skeppen från sidan, planet uppifrån (det vrids åt färdriktningen). */
 const SILUETTER = {
+  canoe: [ // Hōkūleʻa från sidan: två skrov med höga stävar och två segel som kräftklor
+    [[-0.86, -0.2], [-0.62, -0.38], [0.62, -0.38], [0.86, -0.2], [0.64, -0.6], [-0.64, -0.6]],
+    [[-0.7, -0.2], [0.7, -0.2], [0.92, -0.04], [0.74, -0.3], [-0.74, -0.3], [-0.92, -0.04]],
+    [[0.42, -0.2], [0.54, 0.3], [0.48, 0.84], [0.32, 0.52], [0.02, 0.4], [0.18, 0.08]],
+    [[-0.22, -0.2], [-0.11, 0.26], [-0.16, 0.76], [-0.31, 0.46], [-0.59, 0.35], [-0.44, 0.06]],
+  ],
   ship: [
     [[-0.62, -0.18], [0.72, -0.18], [0.52, -0.46], [-0.52, -0.46]], // skrovet
     [[-0.44, -0.12], [-0.39, -0.12], [-0.39, 0.5], [-0.44, 0.5]], [[0.34, -0.12], [0.39, -0.12], [0.39, 0.5], [0.34, 0.5]], // masterna
@@ -58,7 +64,7 @@ const SILUETTER = {
 const VRIDS = new Set(['plane']), TILL_LANDS = new Set(['walker', 'rider']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
-export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) {
   const { rows, figures, places = [], start, frame, startYear, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -106,17 +112,18 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
   /** Det minsta runda utsnitt som rymmer två figurer, eller hela vägen som en ensam figur har gått hittills: mitten och bredden (radianer). */
+  const lat = p => Math.asin(p.y); // i radianer
   const utsnitt = punkter => {
     const mitt = punkter[0].clone().add(punkter.at(-1)).normalize(), langst = () => punkter.reduce((a, p) => (p.dot(mitt) < a.dot(mitt) ? p : a));
     for (let i = 2; i < 200; i++) mitt.lerp(langst(), 1 / i).normalize();
-    return { mitt, bredd: 2 * mitt.angleTo(langst()) };
+    return { mitt, bredd: 2 * mitt.angleTo(langst()), hojd: 2 * Math.max(...punkter.map(p => Math.abs(lat(p) - lat(mitt)))) };
   };
   const STEG = 120, vag = rutter.length === 1 && Array.from({ length: STEG + 1 }, (_, i) => punkt(ruttVid(rutter[0].rader, null, rutter[0].langd * i / STEG)));
   const vyer = vag && vag.map((_, i) => utsnitt(vag.slice(0, i + 1))); // räknas en gång: kameran glider mellan dem
   const vy = timme => {
-    if (!vag) { const [a, b] = rutter.map(r => punkt(ruttVid(r.rader, timme))); return { mitt: a.clone().add(b).normalize(), bredd: a.angleTo(b) }; }
+    if (!vag) { const [a, b] = rutter.map(r => punkt(ruttVid(r.rader, timme))); return { mitt: a.clone().add(b).normalize(), bredd: a.angleTo(b), hojd: Math.abs(lat(a) - lat(b)) }; }
     const x = ruttVid(rutter[0].rader, timme).langd / rutter[0].langd * STEG, i = Math.min(STEG - 1, Math.floor(x)), u = x - i;
-    return { mitt: vyer[i].mitt.clone().lerp(vyer[i + 1].mitt, u).normalize(), bredd: vyer[i].bredd + (vyer[i + 1].bredd - vyer[i].bredd) * u };
+    return { mitt: vyer[i].mitt.clone().lerp(vyer[i + 1].mitt, u).normalize(), bredd: vyer[i].bredd + (vyer[i + 1].bredd - vyer[i].bredd) * u, hojd: vyer[i].hojd + (vyer[i + 1].hojd - vyer[i].hojd) * u };
   };
 
   return {
@@ -175,9 +182,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const v = vy(timmeVid(takt, ms)), { mitt } = v, bredd = Math.max(MINST, v.bredd) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
       const { aspect, fov } = globe.camera, fri = smal() ? (vag ? 0.85 : 0.95) : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
-      const min = vag ? 0.7 : 0.8; // en resa över en halv jordglob ryms bara om klotet är lite mindre än annars
+      // I mobil är den fria ytan låg: en väg i nord-sydlig riktning (Hōkūleʻa 1976) ska rymmas mellan sidhuvudet och rutan, med plats för figur och skylt
+      const yta = smal() && friYta?.(), langt = yta ? v.hojd * globe.canvas.clientHeight / (2 * Math.tan(fov * Math.PI / 360) * Math.max(50, yta[1] - yta[0] - 80)) : 0;
+      const min = langt ? 0.45 : vag ? 0.7 : 0.8; // en resa över en halv jordglob ryms bara om klotet är lite mindre än annars
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
-      const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
+      const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + Math.max(bredd / nara, langt))));
       return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom, min, utanMarkorer: !!quiet };
     },
     /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
