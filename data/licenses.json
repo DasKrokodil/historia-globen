@@ -716,6 +716,7 @@
         "ia-warren-field-2013",
         "klein-goldewijk-2017-essd",
         "mdpi-kusters-adamorobe",
+        "pagnoni-2015-alexandria",
         "pleiades-ulpiana",
         "pleiades-vesuvius-79"
       ]
@@ -1469,6 +1470,12 @@
       "license": "CC BY-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "parssinen-2021-tequinho"
+      ]
+    },
+    {
+      "license": "CC BY-ND 4.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ohsumi-2018-kreta-365"
       ]
     },
     {
@@ -11431,6 +11438,7 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "ammianus-26-10-yonge",
         "banks-endeavour-journal",
         "barbot-1732-guinea",
         "baring-gould-pyrenees-lourdes",
@@ -14012,6 +14020,7 @@
     {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
+        "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
       ]
     },
@@ -14469,6 +14478,12 @@
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historyhit-sheffield-fc-1857"
+      ]
+    },
+    {
+      "license": "© INGV (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ingv-tsumemo-365"
       ]
     },
     {

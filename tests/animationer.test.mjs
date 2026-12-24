@@ -162,12 +162,12 @@ test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg v
 });
 
 // ---------- Vågen (js/animationer/vag.js) ----------
-const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(m.track), fran: byId[m.event].location.coordinates }));
+const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(m.track), fran: byId[m.event].location.coordinates })).map(v => (v.tr.origin ? { ...v, fran: [v.tr.origin[1], v.tr.origin[0]] } : v));
 
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', tr.clock ? 'clock' : 'start', 'hours', 'play', tr.frame ? 'frame' : 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -207,6 +207,19 @@ function frontenFoljer({ tr, fran }) {
 }
 /** Millisekunden i animationen då vågen är framme efter min minuter. */
 const framme = (tr, min) => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
+
+test('tsunamin 365: vågen börjar vid Kreta, når Alexandria och Sicilien vid modellernas tider, och stegen säger inte mer än källorna', () => {
+  const v = vagor.find(x => x.m.event === 'tsunamin-365-alexandria'), { m, tr, fran } = v, sv = m.steps.map(s => s.text.sv);
+  assert.deepEqual(fran, [23, 35]);
+  assert.deepEqual(tr.rows.map(r => r[2]), [95, 60]);
+  assert.ok(vinkel(byId[m.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  frontenFoljer(v);
+  assert.equal(m.tragedy, true);
+  assert.ok(Math.abs(m.steps[2].at - framme(tr, 95)) < 2000); // fartygen på taken när vågen är nära Alexandria
+  assert.ok(sv[2].includes('Alexandria') && !sv[1].includes('Alexandria')); // Ammianus säger inte var havet drog sig tillbaka
+  assert.ok(sv.at(-1).includes('tragedi') && sv.at(-1).includes('enligt Ammianus'));
+  assert.ok(m.caption.sv.includes('modeller') && m.caption.sv.includes('osäkert'));
+});
 
 test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten når mätarna i tid', () => {
   const v = vagor.find(x => x.m.event === 'tsunamin-i-indiska-oceanen-2004'), { m, tr } = v;
@@ -465,7 +478,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-365-alexandria', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {

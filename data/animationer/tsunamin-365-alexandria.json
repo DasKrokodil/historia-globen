@@ -1,0 +1,113 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Vågen börjar vid jordbävningens ungefärliga centrum väster om Kreta, 35 N 23 O (NOAA NCEI, jordbävning 95 och tsunami 38; Wikipedia anger samma läge), inte vid händelsens plats, som är Alexandria. Ingen mätte vågen: tiderna är beräknade i nutida modeller. Alexandria 95 minuter är när vattnet har stigit 50 cm i Ohsumi, Dohi och Hazarika 2018 (tabell 5; högsta vågen, 2,4 m, efter 104 minuter). Samma tabell ger 6 minuter på Kreta och 11 på Peloponnesos, men utan läge för punkterna, så de är inte med. Sicilien cirka 1 timme är INGV:s modell för Syrakusa. Farten åt varje håll räknas ur de två tiderna; däremellan, mot Libyen, Adriatiska havet och Egeiska havet, är fronten utjämnad och inte belagd. Vågen når öar och kuster i lä, som scenen inte ritar. Tiden på dagen (strax före soluppgången), att havet drog sig tillbaka, att många tusen drunknade och att fartyg hamnade på hustaken i Alexandria kommer från Ammianus Marcellinus 26.10.15-19, skrivet omkring 378. Han knyter bara fartygen på taken till Alexandria, inte att havet drog sig tillbaka. Pagnoni m.fl. 2015 skriver att det mesta av Alexandria verkar ha klarat sig enligt senare källor, och återger Shaw m.fl. 2008 och Stiros 2010. NOAA anger magnitud 8 och cirka 5 000 döda i Grekland; Pagnoni m.fl. 8,3 till 8,5 och Wikipedia 8,5 eller mer. Alla sidor öppnade 2026-12-24.",
+  "source": "ohsumi-2018-kreta-365",
+  "origin": [
+    35,
+    23
+  ],
+  "medium": "sea",
+  "quiet": true,
+  "clockUnit": "minutes",
+  "clock": {
+    "sv": "ca {time} min efter skalvet",
+    "en": "about {time} min after the quake",
+    "de": "ca. {time} Min. nach dem Beben",
+    "es": "unos {time} min tras el terremoto",
+    "fr": "env. {time} min après le séisme"
+  },
+  "hours": 1.8,
+  "play": [
+    4600,
+    14600
+  ],
+  "iso": 0.5,
+  "stop": [
+    [
+      291,
+      350,
+      690
+    ],
+    [
+      350,
+      20,
+      690
+    ],
+    [
+      20,
+      62,
+      560
+    ]
+  ],
+  "frame": [
+    14.3,
+    30.2,
+    31.5,
+    38.4
+  ],
+  "places": [
+    {
+      "name": {
+        "sv": "Jordbävningen",
+        "en": "Earthquake",
+        "de": "Erdbeben",
+        "es": "Terremoto",
+        "fr": "Séisme"
+      },
+      "time": {
+        "sv": "0 min",
+        "en": "0 min",
+        "de": "0 min",
+        "es": "0 min",
+        "fr": "0 min"
+      },
+      "side": "west",
+      "dy": 16
+    },
+    {
+      "row": 0,
+      "name": {
+        "sv": "Alexandria",
+        "en": "Alexandria",
+        "de": "Alexandria",
+        "es": "Alejandría",
+        "fr": "Alexandrie"
+      },
+      "time": {
+        "sv": "ca 95 min",
+        "en": "about 95 min",
+        "de": "ca. 95 Min.",
+        "es": "unos 95 min",
+        "fr": "env. 95 min"
+      },
+      "dy": 16
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Syrakusa",
+        "en": "Syracuse",
+        "de": "Syrakus",
+        "es": "Siracusa",
+        "fr": "Syracuse"
+      },
+      "time": {
+        "sv": "ca 1 tim",
+        "en": "about 1 h",
+        "de": "ca. 1 Std.",
+        "es": "aprox. 1 h",
+        "fr": "env. 1 h"
+      },
+      "dy": -20
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "minutes"
+  ],
+  "rows": [
+    [31.1975, 29.8925, 95],
+    [37.06, 15.29, 60]
+  ]
+}
