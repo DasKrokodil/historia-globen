@@ -14001,6 +14001,12 @@
       ]
     },
     {
+      "license": "Public domain i USA (NOAA, federal myndighet)",
+      "sourceIds": [
+        "noaa-ncei-tsunami-1700"
+      ]
+    },
+    {
       "license": "Public domain i USA enligt NASA:s riktlinjer",
       "sourceIds": [
         "nasa-eo-yilan-krater"
