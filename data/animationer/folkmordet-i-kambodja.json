@@ -1,0 +1,32 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En plats och ett datum: Röda khmererna i Phnom Penh den 17 april 1975 (USHMM, Cambodia 1975–1979, öppnad 2026-12-24; platsen ur Wikipedia). Läget är händelsens i data/handelser/. period är åren som antalet döda gäller och står i rubriken under texten om offren. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse, och utrymningen av staden visas inte.",
+  "source": "ushmm-kambodja",
+  "camera": [
+    [0, 12, 105, 2.4]
+  ],
+  "period": [1975, 1979],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Phnom Penh",
+        "en": "Phnom Penh",
+        "de": "Phnom Penh",
+        "es": "Nom Pen",
+        "fr": "Phnom Penh"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day"
+  ],
+  "rows": [
+    [11.5694, 104.9211, 1975, 4, 17]
+  ]
+}

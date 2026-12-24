@@ -18,6 +18,7 @@
         "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
+        "aydar-2021-letoon",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
         "brown-leoniderna-kapitel-5",
@@ -441,18 +442,23 @@
     {
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "snl-avkolonisering",
         "snl-empire-state-building",
+        "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
         "snl-mausoleet-halikarnassos",
+        "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
-        "snl-samojediske-sprak"
+        "snl-samojediske-sprak",
+        "snl-vietnams-historie"
       ]
     },
     {
       "license": "CC BY",
       "sourceIds": [
+        "burley-2012-nukuleka",
         "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
@@ -809,6 +815,7 @@
         "apics-survey-75",
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
+        "b4a1a1-2025-stilla-havet",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -1110,6 +1117,7 @@
         "johnson-2017-snowball-open-water",
         "kacar-crvena-stijena",
         "kadoya-2020-mantle-great-oxidation",
+        "karstens-2023-minoiska-utbrottet",
         "kavanagh-2026-budj-bim",
         "kennett-2022-mayapan",
         "kieviet-2017-rapa-nui",
@@ -1421,6 +1429,7 @@
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
         "pmc-dennell-2026-japans-paleolitikum",
+        "sahoglu-2021-cesme",
         "zurbuchen-1976-kawi"
       ]
     },
@@ -11019,6 +11028,7 @@
         "commons-vapen-mocambique",
         "kennett-2023-el-gigante",
         "manning-liu-slavvag-dataverse",
+        "petchey-kirch-2019-toaga",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -12424,6 +12434,7 @@
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
         "hsg-cypern",
+        "hsg-erkannanden",
         "hsg-malta",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
@@ -14986,6 +14997,12 @@
       ]
     },
     {
+      "license": "© Springer Nature (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ioannidis-2021-polynesien"
+      ]
+    },
+    {
       "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vic-first-peoples-johnny-mullagh"
@@ -15259,6 +15276,7 @@
         "ushmm-einsatzgruppen",
         "ushmm-evian-conference",
         "ushmm-jasenovac",
+        "ushmm-kambodja",
         "ushmm-kindertransport",
         "ushmm-lodz",
         "ushmm-nuremberg-race-laws",

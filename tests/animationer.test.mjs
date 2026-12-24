@@ -648,6 +648,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'attackerna-11-september-2001',
     'auschwitz-befrias',
     'challenger-olyckan-1986',
+    'folkmordet-i-kambodja',
     'folkmordet-i-rwanda',
     'herero-och-nama-folkmordet',
     'holodomor',
@@ -663,6 +664,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
+    'vulkanutbrottet-pa-thera',
   ]);
 });
 
