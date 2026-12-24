@@ -5,7 +5,7 @@
 import { THREE, R } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
-import { kl, mjuk, dagVid } from './bana.js';
+import { kl, mjuk, dagVid, kameraVid } from './bana.js';
 
 const TON_DAGAR = 0.7, TON_KM = 90; // så många dagar (eller km) tar det för slöjan att tona fram på en plats
 const STEG = 0.25, KANT = 12; // rutnätets steg och marginalen runt platserna, i grader
@@ -56,9 +56,8 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     },
     /** Kameran glider mellan lägena i track.camera: [timme eller km, latitud, longitud, zoom]. */
     kamera(ms) {
-      const h = dagFor(ms) * (iKm ? 1 : 24), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
-      const [, la, lo, zoom] = a.map((x, j) => x + (b[j] - x) * del);
-      return { lat: la, lon: lo, zoom: zoom * (smal() ? (iKm ? 0.86 : 0.72) : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
+      const { lat, lon, zoom } = kameraVid(tr.camera, dagFor(ms) * (iKm ? 1 : 24));
+      return { lat, lon, zoom: zoom * (smal() ? (iKm ? 0.86 : 0.72) : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
     egenKlocka: true,
     langKlocka: iKm,

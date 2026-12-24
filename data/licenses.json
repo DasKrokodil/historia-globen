@@ -12382,6 +12382,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
         "symons-1888-krakatoa",
@@ -14009,6 +14010,12 @@
       "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "ws-id-proklamasi-1945"
+      ]
+    },
+    {
+      "license": "Public domain i USA (NOAA, federal myndighet)",
+      "sourceIds": [
+        "noaa-ncei-tsunami-1700"
       ]
     },
     {
