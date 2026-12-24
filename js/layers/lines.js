@@ -388,7 +388,7 @@ export class LinesLayer {
         const period = l.flow?.find(p => year >= p.from && year <= p.to);
         const people = Array.isArray(period?.people) ? period.people[0] : period?.people;
         const count = Math.round((Number(people) || 0) / flowUnit);
-        if (count > 0) this.flow.push({ route, track: l.track ??= flowTrack(l.prep), count, unit: flowUnit });
+        if (count > 0) this.flow.push({ route, track: l.track ??= flowTrack(l.prep), count, unit: flowUnit, sources: period.sources ?? [] });
       }
     }
   }
@@ -399,7 +399,9 @@ export class LinesLayer {
   /** Teckenförklaringens del för flödet: hur många människor en prick står för, och om siffrorna är provdata. */
   flowLegend() {
     if (!this.flow.length) return {};
-    return { flow: { units: [...new Set(this.flow.map(f => f.unit))], prov: !!this.flowOverlay?.provdata } };
+    // Källorna för periodernas siffror (#3750). Provdatan har inga: påhittade tal får aldrig stå bredvid en källa
+    const sources = [...new Set(this.flow.flatMap(f => f.sources))];
+    return { flow: { units: [...new Set(this.flow.map(f => f.unit))], prov: !!this.flowOverlay?.provdata, ...(sources.length ? { sources } : {}) } };
   }
 
   /**
@@ -410,7 +412,7 @@ export class LinesLayer {
   drawFlow(ctx, W, H, t = 0) {
     const n = this.flowCount();
     if (!this.enabled || !n) return 0;
-    const k = W / 1024, r = 1.3 * k, rim = r + 0.9 * k, jit = FLOW_JITTER * k;
+    const k = W / 1024, r = 1.1 * k, rim = r + 0.6 * k, jit = FLOW_JITTER * k;
     const xs = this._flowX?.length >= n ? this._flowX : (this._flowX = new Float32Array(n * 2));
     const ys = this._flowY?.length >= n ? this._flowY : (this._flowY = new Float32Array(n * 2));
     let m = 0;
@@ -430,12 +432,12 @@ export class LinesLayer {
     }
     ctx.save();
     const alpha = ctx.globalAlpha;
-    ctx.beginPath();
-    for (let i = 0; i < m; i++) ctx.rect(xs[i] - rim, ys[i] - rim, 2 * rim, 2 * rim);
-    ctx.globalAlpha = alpha * 0.55; ctx.fillStyle = '#0b1219'; ctx.fill();
-    ctx.beginPath();
-    for (let i = 0; i < m; i++) ctx.rect(xs[i] - r, ys[i] - r, 2 * r, 2 * r);
-    ctx.globalAlpha = alpha; ctx.fillStyle = '#ecdfc2'; ctx.fill();
+    // Skarpa cirklar med tunn mörk kant (#4124); moveTo före varje båge, så att prickarna inte binds ihop
+    const dots = radius => { ctx.beginPath(); for (let i = 0; i < m; i++) { ctx.moveTo(xs[i] + radius, ys[i]); ctx.arc(xs[i], ys[i], radius, 0, 2 * Math.PI); } };
+    dots(rim);
+    ctx.globalAlpha = alpha * 0.7; ctx.fillStyle = '#0b1219'; ctx.fill();
+    dots(r);
+    ctx.globalAlpha = alpha * 0.85; ctx.fillStyle = '#ecdfc2'; ctx.fill();
     ctx.restore();
     return m;
   }

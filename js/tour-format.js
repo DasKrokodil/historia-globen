@@ -59,9 +59,20 @@
 //           choices bara answerFromChoices: 2–3 svar { id, text }, unika id; correct är ett av dem (avgörs av id, aldrig av ordning eller text)
 //           explain bara answerFromChoices (krävs): { text, sources }, text på alla fem språk; källorna är några av stegets egna
 //           Ett steg med task har inte question eller answer. En tur med task är en resa: group är då "resa" (och bara då), utan lesson, war och empire.
+//   prova   valfritt (#4135): steget finns bara med ?prova=<namn>. storyStatus: status som visas i berättelseläget (tour.story)
 //   sources källorna för stegets text (id i data/sources.json)
 
 export const TOUR_VERSION = 1;
+/**
+ * Turen som den spelas (#4135). Fältet story { prova, layers } är ett berättelseläge bakom ?prova=<namn>: stegen får då
+ * berättelsens lager och sin storyStatus. Steg märkta med prova finns bara när det provet är på. Utan provet är turen oförändrad.
+ */
+export function playedTour(tour, isOn) {
+  if (!tour?.story && !tour?.steps?.some(s => s?.prova)) return tour;
+  const steps = tour.steps.filter(s => !s.prova || isOn(s.prova));
+  if (!tour.story || !isOn(tour.story.prova)) return { ...tour, steps };
+  return { ...tour, steps: steps.map(s => ({ ...s, layers: tour.story.layers, ...(s.storyStatus ? { status: s.storyStatus } : {}) })) };
+}
 export const TOUR_REVIEW = ['draft', 'source-checked', 'two-sources'];
 // Låg fönsterhöjd (#2147, #2169): foten rullar med texten och Fortsätt läsa är dold. 600 px, men 700 px i bred layout.
 // Samma gräns står i css/style.css (@media med "Låga fönster (#2147, #2169)"); tests/lagt-turkort-2169.test.mjs håller dem lika.
@@ -100,6 +111,11 @@ export function tourProblems(tour, known = {}) {
   if (tour.contentWarning != null && !/^[a-z0-9-]+$/.test(String(tour.contentWarning))) say('contentWarning ska vara en nyckel av gemener, siffror och bindestreck.');
   if (tour.lesson != null) lessonProblems(tour.lesson, known, tour).forEach(say);
   if (tour.takeaways != null) takeawayProblems(tour, known).forEach(say);
+  if (tour.story != null) {
+    const st = tour.story;
+    if (!st || typeof st.prova !== 'string' || !ID.test(st.prova) || !Array.isArray(st.layers) || !st.layers.length) say('story ska ha prova (namn) och layers (lista med lager-id).');
+    else for (const l of st.layers) if (known.layers && !known.layers.has(l)) say(`story: lagret ${l} finns inte.`);
+  }
   if (!Array.isArray(tour.steps) || !tour.steps.length) { say('har inga steg.'); return out; }
   const hasTask = tour.steps.some(s => s && typeof s === 'object' && s.task != null);
   if (hasTask && tour.group !== 'resa') say('har uppgifter (task) men group är inte "resa".');
@@ -122,6 +138,8 @@ export function tourProblems(tour, known = {}) {
     if (s.question != null && !isText(s.question)) say(`${where}: frågan ska vara text per språk.`);
     if (s.answer != null) answerProblems(s.answer, new Set(Array.isArray(s.sources) ? s.sources : []), s.question == null).forEach(msg => say(`${where}: ${msg}`));
     if (s.task != null) taskProblems(s, known).forEach(msg => say(`${where}: ${msg}`));
+    if (s.storyStatus != null && !STEP_STATUS.includes(s.storyStatus)) say(`${where}: okänd storyStatus ${s.storyStatus}.`);
+    if (s.prova != null && (typeof s.prova !== 'string' || !ID.test(s.prova))) say(`${where}: prova ska vara namnet på ett provläge.`);
     if (s.status != null && !STEP_STATUS.includes(s.status)) say(`${where}: okänd status ${s.status}.`);
     if (!Array.isArray(s.layers)) say(`${where}: layers ska vara en lista med lager-id.`);
     else for (const l of s.layers) if (known.layers && !known.layers.has(l)) say(`${where}: lagret ${l} finns inte.`);

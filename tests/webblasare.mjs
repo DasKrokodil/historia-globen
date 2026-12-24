@@ -1198,9 +1198,12 @@ async function run(browser, vp) {
         if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
         if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
         await tp.emulateMedia({ media: 'print' });
-        const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
-        const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-        if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        // Sidantalet räknas i PDF:en bara i Chromium: Firefox och WebKit kan inte skriva PDF (#2178)
+        if (BROWSER === 'chromium') {
+          const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
+          const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+          if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        }
         await tp.emulateMedia({ media: 'screen' });
         const plain = await run('vikingatiden-och-varlden');
         if (plain.question || plain.box) throw new Error(`${lang}: en lektion efter 3000 f.Kr. fick Tidsbild`);
@@ -5932,7 +5935,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -9966,42 +9969,42 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Bhutan har inga händelser i datan än;
-  // väljs det i Sök och följ ska kortet visa flaggan och historien, säga att händelser saknas, och inget fel får uppstå.
+  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Vilket land som saknar händelser ändras
+  // när datan växer (Bhutan fick sin första 2026-12-23), så landet väljs ur menyns egna rader ("inga händelser än"). Kortet ska visa flaggan,
+  // huvudstaden och historien, säga att händelser saknas, och inget fel får uppstå.
   await check('ett land utan händelser har kort med flagga och historia (alla länder får kort)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
-      const events = await (await tctx.request.get(`${BASE}data/events.json`)).json();
-      const place = doc.places.find(p => p.id === 'bhutan');
-      if (!place || place.review === 'draft') throw new Error('landet bhutan saknas eller är draft i data/platser.json');
       await tp.goto(`${BASE}?ny=utan-handelser#y=1000`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      const has = await tp.evaluate(async ({ place, events }) => {
-        const { placeEvents } = await import('./js/place-geo.js');
-        return placeEvents(place, events).some(e => e.review !== 'draft');
-      }, { place, events: events.events ?? events });
-      if (has) throw new Error('Bhutan har fått händelser: byt till ett land som fortfarande saknar dem');
       await oppnaMenyval(tp, '#btn-focus');
       await tp.click('#btn-focus');
       await tp.waitForSelector('#focus-menu [data-tab="Platser"]', { state: 'visible', timeout: T.step });
       await tp.click('#focus-menu [data-tab="Platser"]');
-      const row = tp.locator('#focus-menu [data-key="place:bhutan"]');
-      await row.waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.querySelector('#focus-menu [data-key^="place:"]'), null, { timeout: T.step });
+      const bare = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="place:"]')]
+        .filter(r => /inga händelser än/.test(r.textContent)).map(r => r.dataset.key.slice('place:'.length)));
+      const place = doc.places.find(p => bare.includes(p.id) && p.type === 'country' && p.review !== 'draft'
+        && p.history && p.capitals?.length && p.emblems?.some(e => e.kind === 'flag'));
+      if (!place) throw new Error(`inget land utan händelser med flagga, huvudstad och historia bland ${bare.length} rader`);
+      const flagFile = place.emblems.find(e => e.kind === 'flag').file;
+      const row = tp.locator(`#focus-menu [data-key="place:${place.id}"]`);
+      await row.scrollIntoViewIfNeeded();
       await row.click();
-      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Bhutan/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
+      await tp.waitForFunction(name => !document.getElementById('focus-bar').hidden && document.getElementById('focus-title').textContent.includes(name), place.name.sv, { timeout: T.step });
       await tp.waitForSelector('#detail .place-history-text', { state: 'visible', timeout: T.step });
       const card = await tp.textContent('#detail');
-      if (!/ännu inga händelser/.test(card)) throw new Error('kortet säger inte att händelser saknas');
+      if (!/ännu inga händelser/.test(card)) throw new Error(`kortet för ${place.id} säger inte att händelser saknas`);
       if (/Händelser på platsen/.test(card)) throw new Error('kortet visar en tom händelselista');
-      if (!/Thimphu/.test(card)) throw new Error('kortet visar inte huvudstaden');
-      const flag = await tp.evaluate(() => [...document.querySelectorAll('#detail img')].filter(i => /flags\/bhutan/.test(i.src)).map(i => i.naturalWidth));
-      if (!flag.length || !flag[0]) throw new Error('flaggan visas inte på kortet');
+      if (!card.includes(place.capitals[0].name.sv)) throw new Error('kortet visar inte huvudstaden');
+      await tp.waitForFunction(file => [...document.querySelectorAll('#detail img')].some(i => i.src.includes(`flags/${file}.`) && i.naturalWidth > 0), flagFile, { timeout: T.step })
+        .catch(() => { throw new Error('flaggan visas inte på kortet'); });
       // Spela och stega får inte ge fel
       await tp.click('#focus-action');
       await tp.waitForTimeout(800);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return 'kortet visar flagga, huvudstad och historia utan händelselista';
+      return `${place.id}: kortet visar flagga, huvudstad och historia utan händelselista`;
     } finally { await tctx.close(); }
   });
 
@@ -20486,7 +20489,7 @@ async function run(browser, vp) {
       if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
       errs.push(...cpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
-      return `${cp.viewportSize().width} px: rubriken "${want.y1975.title}" (${legend.titleSize} px), ${legend.keys.length} grupper med ord, kredit och ${legend.links} källa, rätt period för 1975 och 2000, ingen före 1901`;
+      return `${cp.viewportSize().width} px: rubriken "${want.y1975.title}" (${legend.titleSize} px), ${legend.keys.length} grupper med ord, kredit och ${legend.links} källor, rätt period för 1975 och 2000, ingen före 1901`;
     } finally { await cp.close(); }
   });
 
@@ -20793,7 +20796,7 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
-  // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
+  // Skog förr (#3798, #3799): pollenskogen i Europa och Nordamerika, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
   await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
     const cp = await context.newPage();
     const cpAw = abortWatch(cp);
@@ -20840,7 +20843,7 @@ async function run(browser, vp) {
       });
       if (!legend.note.includes(want.y1500.caveat)) throw new Error(`teckenförklaringen saknar osäkerhetstexten: "${legend.note.slice(0, 120)}"`);
       if (legend.credit !== want.y1500.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
-      if (legend.links !== 1) throw new Error(`${legend.links} källänkar, väntade 1 (LandClimII)`);
+      if (legend.links !== 2) throw new Error(`${legend.links} källänkar, väntade 2 (LandClimII och LegacyVegetation, #3799)`);
       if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`klasserna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
       if (legend.keys.some(k => k.fontSize < 12 || k.w < 10)) throw new Error(`en klass har text under 12 px eller en för smal färgruta: ${JSON.stringify(legend.keys.map(k => [k.fontSize, k.w]))}`);
       if (new Set(legend.keys.map(k => k.bg)).size !== 5) throw new Error('färgrutorna är inte fem olika (fyra klasser och randig ruta)');
@@ -20860,7 +20863,7 @@ async function run(browser, vp) {
       if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
       errs.push(...cpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
-      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källa, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
+      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källor, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
     } finally { await cp.close(); }
   });
 

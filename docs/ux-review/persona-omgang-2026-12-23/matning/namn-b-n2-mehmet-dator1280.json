@@ -1,0 +1,46 @@
+{
+ "enhet": "dator1280",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 10,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 63,
+ "sista_mått": {
+  "vyn": "1280×800",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 47,
+  "tidslinjemarkeringar": {
+   "antal": 97,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 upptäcktsre\"",
+    "tacks_av": "div#tour-menu.layer-menu.tour-menu \"× Guidade turer Bläddra själv i en tur, \"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div#tour-menu.layer-menu.tour-menu \"× Guidade turer Bläddra själv i en tur, \"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "ul#tour-list.tour-list \"KällkritikHur vet vi det här? Sex saker \"",
+    "rutor": "28×28"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 53
+ }
+}
