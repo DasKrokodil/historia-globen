@@ -167,7 +167,7 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = l
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -219,6 +219,16 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('Lissabon 1755: källans restider utan världstid, vågen ritas bara långt ut där en tid finns, och stegen följer tiderna', () => {
+  const v = vagor.find(x => x.m.event === 'jordbavningen-i-lissabon-1755'), { m, tr } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv.startsWith(namn)).row];
+  assert.equal(tr.start, undefined); // rutan visar tiden efter skalvet
+  assert.deepEqual([rad('Lissabon')[2], rad('Madeira')[2], rad('Kinsale')[2], rad('Barbados')[2]], [40, 90, 260, 473]);
+  assert.deepEqual([m.steps[1].at, m.steps[2].at, m.steps[3].at], [framme(tr, 40), framme(tr, 234), framme(tr, 473)]);
+  for (const az of [180, 310]) assert.ok(tr.stop.some(([a, b, km]) => a <= az && az <= b && km <= 600), `riktning ${az}`);
+  frontenFoljer(v);
 });
 
 test('Tōhoku 2011: vågen börjar vid epicentrum, stegen följer källans restider, och fronten når mätarna i tid', () => {
@@ -314,6 +324,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(datum(kabel.duration), '1858-09-01');
   assert.equal(ruttVid(agamemnon, timmeVid(kabel.steps, kabel.duration)).rad[4], 0); // kabeln är tyst i slutbilden
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
+});
+
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
 });
 
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
@@ -476,8 +501,18 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
-  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'atombomberna-hiroshima-nagasaki',
+    'attackerna-11-september-2001',
+    'jordbavningen-i-lissabon-1755',
+    'jordbavningen-i-valdivia-1960',
+    'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'krakatau-1883',
+    'pinatubos-utbrott-1991',
+    'tjernobylkatastrofen',
+    'tsunamin-i-indiska-oceanen-2004',
+    'vesuvius-79',
+  ]);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
