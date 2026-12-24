@@ -6509,7 +6509,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett.tand { border-color: var(--brass); }
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
-.app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
+.app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
   .animation-knappar button { flex: 1; justify-content: center; }

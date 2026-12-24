@@ -13,6 +13,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
   komet: () => import('./animationer/komet.js'),
+  meteor: () => import('./animationer/meteor.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,9 +72,11 @@ export async function createAnimationer(app) {
     return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
-    const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
+    const vy = globe.camera, bredd = globe.canvas.clientWidth, varld = new THREE.Vector3();
+    // En pixel vid prickens avstånd, inte vid klotets mitt: annars växer prickarna när kameran går nära (1,3 håller storleken i den vanliga vyn)
+    const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     for (const l of nu.lappar) {
-      const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
@@ -92,7 +95,8 @@ export async function createAnimationer(app) {
     const k = nu.scen.kamera(ms), del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom);
+    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom, k.max);
+    globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   function synkaKnappar() {
     const spelar = ogonblick.state === 'playing';
@@ -110,6 +114,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    globe.markerGroup.visible = true;
     etiketter.replaceChildren();
     nu = null;
   }
