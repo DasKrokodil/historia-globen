@@ -112,3 +112,22 @@ export function bitarUtanDatumlinje(punkter) {
   punkter.forEach((p, i) => { if (i && Math.abs(p.lon - punkter[i - 1].lon) > 180) bitar.push([]); bitar.at(-1).push(p); });
   return bitar;
 }
+
+// ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
+/** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
+export function bage({ hojd, avstand, vag }) {
+  const y1 = hojd * 4 / 3; // en kubisk Bézierkurva med båda styrpunkterna på den höjden når exakt hojd
+  const punkter = b => Array.from({ length: 401 }, (_, i) => { const t = i / 400, s = 1 - t; return { x: 3 * s * t * t * b + t ** 3 * avstand, y: 3 * s * t * y1 }; });
+  const mat = p => { const sum = [0]; for (let i = 1; i < p.length; i++) sum.push(sum[i - 1] + Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y)); return sum; };
+  // Den andra styrpunkten flyttas i sidled tills bågen är så lång som källan säger
+  let a = avstand * 0.5, b = avstand * 1.6;
+  for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (mat(punkter(m)).at(-1) < vag) a = m; else b = m; }
+  const p = punkter((a + b) / 2), sum = mat(p), langd = sum.at(-1);
+  return {
+    langd, topp: p.reduce((h, q) => (q.y > h.y ? q : h)),
+    at(u) {
+      const mal = kl(u) * langd, i = Math.min(p.length - 2, Math.max(0, sum.findLastIndex(v => v <= mal))), v = kl((mal - sum[i]) / (sum[i + 1] - sum[i]));
+      return { x: p[i].x + (p[i + 1].x - p[i].x) * v, y: p[i].y + (p[i + 1].y - p[i].y) * v };
+    },
+  };
+}
