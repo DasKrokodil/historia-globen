@@ -726,6 +726,49 @@
       ]
     },
     {
+      "event": "babyn-jar-1941",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-babyn-yar",
+        "wp-babi-yar"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. 33 771 är förövarnas egen siffra, i en rapport till Berlin. En sovjetisk utredning 1943 uppskattade att omkring 100 000 människor mördades där under hela ockupationen, judar och andra; antalet är osäkert. Monumentet från 1976 nämnde inte att många av de mördade var judar.",
+        "en": "The dot shows only time and place. 33,771 is the perpetrators’ own figure, in a report to Berlin. A Soviet investigation in 1943 estimated that about 100,000 people, Jews and others, were murdered there during the whole occupation; the number is uncertain. The monument from 1976 did not mention that many of the murdered were Jews.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. 33.771 ist die Zahl der Täter selbst, aus einer Meldung nach Berlin. Eine sowjetische Untersuchung schätzte 1943, dass dort während der ganzen Besatzung rund 100.000 Menschen, Juden und andere, ermordet wurden; die Zahl ist unsicher. Das Denkmal von 1976 erwähnte nicht, dass viele der Ermordeten Juden waren.",
+        "es": "El punto muestra solo la fecha y el lugar. 33 771 es la cifra de los propios perpetradores, en un informe a Berlín. Una investigación soviética de 1943 calculó que allí fueron asesinadas unas 100 000 personas, judíos y otros, durante toda la ocupación; la cifra es incierta. El monumento de 1976 no mencionaba que muchos de los asesinados eran judíos.",
+        "fr": "Le point montre seulement la date et le lieu. 33 771 est le chiffre des auteurs du massacre, dans un rapport envoyé à Berlin. Une enquête soviétique de 1943 a estimé qu’environ 100 000 personnes, juives et autres, y ont été assassinées pendant toute l’occupation ; le nombre est incertain. Le monument de 1976 ne mentionnait pas que beaucoup des personnes assassinées étaient juives."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 29–30 september 1941 mördar SS, tysk polis och deras medhjälpare 33 771 judar vid ravinen Babyn Jar utanför Kyiv, i det tyskockuperade Ukraina.",
+            "en": "On 29–30 September 1941 the SS, German police and their auxiliaries murder 33,771 Jews at the Babyn Yar ravine outside Kyiv, in German-occupied Ukraine.",
+            "de": "Am 29. und 30. September 1941 ermorden SS, deutsche Polizei und ihre Helfer 33.771 Juden an der Schlucht Babyn Jar bei Kiew, in der deutsch besetzten Ukraine.",
+            "es": "El 29 y 30 de septiembre de 1941 las SS, la policía alemana y sus auxiliares asesinan a 33 771 judíos en el barranco de Babyn Yar, a las afueras de Kiev, en la Ucrania ocupada por Alemania.",
+            "fr": "Les 29 et 30 septembre 1941, la SS, la police allemande et leurs auxiliaires assassinent 33 771 Juifs au ravin de Babyn Yar, près de Kyiv, dans l’Ukraine occupée par l’Allemagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "De flesta judar som var kvar i Kyiv var kvinnor, barn, äldre och sjuka. Fram till 1943 mördades där också romer, sovjetiska krigsfångar, andra civila och patienter från ett psykiatriskt sjukhus.",
+            "en": "Most of the Jews who remained in Kyiv were women, children, elderly or ill. Until 1943, Roma, Soviet prisoners of war, other civilians and patients from a psychiatric hospital were also murdered there.",
+            "de": "Die meisten in Kiew verbliebenen Juden waren Frauen, Kinder, Alte und Kranke. Bis 1943 wurden dort auch Roma, sowjetische Kriegsgefangene, andere Zivilisten und Patienten einer Psychiatrie ermordet.",
+            "es": "Los judíos que quedaban en Kiev eran sobre todo mujeres, niños, ancianos o enfermos. Hasta 1943 asesinaron allí también a romaníes, prisioneros de guerra soviéticos, otros civiles y pacientes psiquiátricos.",
+            "fr": "Les Juifs restés à Kyiv étaient surtout des femmes, enfants, personnes âgées et malades. Jusqu’en 1943, Roms, prisonniers de guerre soviétiques, autres civils et patients psychiatriques y ont été assassinés."
+          }
+        }
+      ],
+      "track": "data/animationer/babyn-jar-1941.json"
+    },
+    {
       "event": "atlantiska-slavhandeln",
       "type": "animation",
       "tragedy": true,

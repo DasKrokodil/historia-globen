@@ -1,0 +1,33 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En plats och två dagar: Babyn Jar den 29–30 september 1941 (USHMM, Kiev and Babi Yar, öppnad 2026-12-24). Läget är händelsens i data/handelser/. period är åren då platsen användes för mord och står i rubriken under sista texten. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
+  "source": "ushmm-babyn-yar",
+  "camera": [
+    [0, 50.5, 28, 2.2]
+  ],
+  "period": [1941, 1943],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Babyn Jar",
+        "en": "Babyn Yar",
+        "de": "Babyn Jar",
+        "es": "Babyn Yar",
+        "fr": "Babyn Yar"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day",
+    "toDay"
+  ],
+  "rows": [
+    [50.47139, 30.44889, 1941, 9, 29, 30]
+  ]
+}
