@@ -12,6 +12,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  vag: () => import('./animationer/vag.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -120,7 +121,7 @@ export async function createAnimationer(app) {
     for (const k of post.sources.map(id => data.srcById?.[id]).filter(Boolean)) {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
-      om.append(`${ui('detail.source')} `, a);
+      om.append(k.id === post.sources[0] ? `${ui('detail.source')} ` : ', ', a);
     }
   }
 

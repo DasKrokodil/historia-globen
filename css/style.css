@@ -6512,6 +6512,7 @@ button.prova-ord-spets { cursor: pointer; }
 .app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
+  .animation-klocka { font-size: var(--fs-4); }
   .animation-knappar button { flex: 1; justify-content: center; }
   .app.animerar .detail-card { visibility: hidden; }
 }
