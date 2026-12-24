@@ -2393,6 +2393,7 @@
   "animation.height": "about {km} km up",
   "animation.reach": "Ring: about {km} km away",
   "animation.sketch": "Enlarged sketch",
+  "animation.schematic": "Schematic sketch · N ↑",
   "animation.engine": "Engine",
   "animation.moonEnlarged": "The Moon, enlarged",
   "animation.about": "about {time}",

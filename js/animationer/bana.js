@@ -165,6 +165,27 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
 }
 
+// ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
+/** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
+export function truppVid(rader, nr, start, ms) {
+  let [x, y] = start.at, riktning = start.facing, los = 0;
+  for (const [trupp, gor, fran, till, x1, y1, r1] of rader) {
+    if (trupp !== nr || ms < fran) continue;
+    const u = mjuk(fran, till, ms);
+    if (gor === 0 || gor === 2) { x += (x1 - x) * u; y += (y1 - y) * u; }
+    if (gor !== 1) riktning += ((r1 - riktning + 540) % 360 - 180) * (gor === 2 ? mjuk(fran, fran + 500, ms) : u);
+    if (gor >= 2) los = Math.max(los, u);
+  }
+  return { x, y, riktning, los };
+}
+/** Skotten i luften vid ms: { i, u } för skott nummer i av antal, andelen u av vägen. En salva börjar var varje ms och alla hinner fram före till. */
+export function skottVid(fran, till, ms, antal, varje, flykt) {
+  const ut = [];
+  for (let start = fran; start + flykt * 1.4 <= till && start <= ms; start += varje)
+    for (let i = 0; i < antal; i++) { const u = (ms - start - ((i * 7) % antal) / antal * flykt * 0.4) / flykt; if (u > 0 && u < 1) ut.push({ i, u }); }
+  return ut;
+}
+
 // ---------- Skuggan under en solförmörkelse (manskugga.js). En rad i track: minut, latitud, longitud, solens höjd och riktning, bandets bredd ----------
 const enhet = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
 const prick = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], kryss = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
