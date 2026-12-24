@@ -6159,12 +6159,12 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .app.prova-svarar[data-epok="samtid"] { --prova-sky: var(--sky-samtid); }
 .app.prova-svarar.prova-lugn { transition: none; }
 .prova-svarar #year-big { display: inline-block; }
-.prova-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.prova-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
-.prova-namn[hidden] { display: none; }
+.prova-namn-lager, .rymd-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.prova-namn, .rymd-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
+.prova-namn[hidden], .rymd-namn-lager[hidden] { display: none; }
 .prova-namn b { flex: none; font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
-.prova-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) .prova-namn-lager, .app:has(#flat-view:not([hidden])) .prova-namn-lager { display: none; }
+.prova-namn span, .rymd-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) :is(.prova-namn-lager, .rymd-namn-lager), .app:has(#flat-view:not([hidden])) :is(.prova-namn-lager, .rymd-namn-lager) { display: none; }
 
 /* Provläget Medaljer med trådar (#4456): allt här finns bara när js/medaljer.js har startat (#app.prova-medaljer). */
 .prova-medaljer-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -6225,6 +6225,37 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
+/* Provläget Språklabbet (?prova=sprakbord, #4200): finns bara när js/sprakbord.js har startat */
+.prova-ord { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-sizing: border-box; padding: 16px; border: 1px solid var(--brass); border-radius: 14px; background: var(--parchment); color: var(--night); }
+.prova-ord::backdrop { background: rgba(0, 0, 0, .55); }
+.prova-ord h2 { margin: 0 44px 6px 0; font: 400 var(--fs-4)/1.2 var(--f-display); }
+.prova-ord a, .prova-ord .link-btn { color: var(--night); }
+.prova-ord-stang { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.prova-ord-text { margin: 0 0 8px; font: 400 var(--fs-2)/1.45 var(--f-body); }
+.prova-ord-val { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.prova-ord-ord { min-height: 44px; padding: 0 14px; border: 1px solid var(--night); border-radius: 999px; background: transparent; color: inherit; font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
+.prova-ord-ord[aria-pressed="true"] { background: var(--night); color: var(--parchment); }
+.prova-ord-grupp { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--night); border-radius: 10px; }
+.prova-ord-grupp.is-samma { border-left-width: 6px; }
+.prova-ord-grupp.is-lan { border-style: dashed; border-left-width: 6px; }
+.prova-ord-grupp h3 { margin: 0 0 6px; font: 500 var(--fs-1)/1.4 var(--f-mono); text-transform: uppercase; }
+.prova-ord-grupp ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 8px; padding: 0; list-style: none; }
+.prova-ord-grupp li { min-width: 84px; }
+.prova-ord-grupp li strong { display: block; font: 400 var(--fs-5)/1.25 var(--f-display); }
+.prova-ord-sprak, .prova-ord-omskrift, .prova-ord-grupp li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-ord-grupp audio { display: block; width: 220px; max-width: 100%; height: 40px; margin-top: 4px; }
+.prova-ord-kalla { margin: 0; font: 400 var(--fs-1)/1.5 var(--f-body); overflow-wrap: anywhere; }
+.prova-ord-not { margin-top: 12px; }
+.prova-ord-tema { min-height: 44px; }
+.prova-ord-oppna { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-ord-oppna { min-height: 44px; } }
+
+/* Rymdobjekt i rörelse (#4670): raden under årtalet med bildtexten och Stanna banorna */
+.rymd-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; max-width: 340px; margin: 4px 0 0; pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+.rymd-note[hidden], .app.duk .rymd-note { display: none; }
+.rymd-note .link-btn { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .rymd-note { max-width: min(210px, calc(100vw - 190px)); } .rymd-note .link-btn { min-height: 44px; } }
+@media print { .rymd-note, #rymd-skyltar { display: none; } }
 
 /* Provläget teman (#4611): en enda ruta när temat börjar; resten ligger hopfällt eller döljs så länge rutan är öppen. */
 .app:has(#detail.theme-start:not([hidden])) :is(#focus-bar, .religion-legend, #jump-back, .just-nu, #next-pause) { display: none !important; }
@@ -6238,3 +6269,25 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   #app.app.app.focusing:has(#detail.theme-start:not([hidden])) #detail.theme-start { bottom: 76px; max-height: calc(100dvh - 76px - 180px); }
   #app.app #detail.theme-start .theme-start-picture .detail-fig img { height: clamp(70px, 11dvh, 110px); }
 }
+
+/* Månen och Mars som klot i rymddialogen, provläget Rymden (js/himlaklot.js, #4685). Klotet, listan och valet ersätter den platta kartan tills man byter. */
+.klot-ram { position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 1; max-height: min(420px, 52dvh); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--night); }
+.klot-ram[hidden] { display: none; }
+.klot-ram canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.klot-ram canvas:active { cursor: grabbing; }
+.klot-ram canvas:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -3px; border-radius: 6px; }
+.klot-skyltar { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.klot-skylt { position: absolute; left: 0; top: 0; display: flex; gap: 6px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); white-space: nowrap; }
+.klot-skylt b { font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
+.klot-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.klot-zoom .chip-btn { width: 44px; height: 44px; padding: 0; justify-content: center; background: var(--night); font-size: 20px; }
+.klot-byt { min-height: 44px; margin: 0 0 8px; }
+.klot-val { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.klot-val input { width: 18px; height: 18px; accent-color: var(--brass); }
+.klot-lista .moon-place { margin-top: 6px; }
+.klot-lista .moon-place[aria-current] { border-color: var(--brass); }
+.moon-body:not(.klot-pa) :is(.himlaklot, .klot-lista) { display: none; }
+.moon-body.klot-pa > :is(.moon-map:not(.himlaklot), .moon-places-title, .moon-places, .moon-note) { display: none; }
+.prova-klot-oppna { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-klot-oppna { min-height: 44px; } }
+@media (orientation: landscape) and (max-height: 480px) { .klot-ram { max-height: max(150px, calc(100dvh - 228px)); } }

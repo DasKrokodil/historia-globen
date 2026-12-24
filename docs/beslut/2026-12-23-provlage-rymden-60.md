@@ -1,6 +1,7 @@
 # Provläget Rymden: rymdobjekt som rör sig ovanför klotet (#60)
 
 **Datum:** 2026-12-23
+**Ändrat 2026-12-24:** banorna är standard och går långsammare, se [2026-12-24](2026-12-24-rymdobjekt-standard-4670.md).
 **Status:** på prov på dev (`?prova=rymden`), beställt i spår N7 (#4497). Av som standard och aldrig i produktion. Bygger på [2026-12-17](2026-12-17-schematiska-banor-60.md) och [2026-12-19](2026-12-19-banlagret-3742.md), som gäller oförändrat för lagret Banor runt jorden.
 
 ## Beslut

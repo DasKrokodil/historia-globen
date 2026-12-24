@@ -1,6 +1,7 @@
 # Uppskjutning som ögonblick, på prov (#454)
 
 **Datum:** 2026-12-23
+**Ändrat 2026-12-24 (#4670):** DasKrokodil gillade raketen. Den är standard, valet Rymdobjekt i rörelse i Lager döljer den (ringen finns kvar), och `gagarin-vostok-1` är en sjunde uppskjutning med `from: sputnik`, eftersom händelsens egen plats är landningen. Se [2026-12-24](2026-12-24-rymdobjekt-standard-4670.md).
 **Status:** på prov på dev (`?prova=rymden`), beställt i spår N7 (#4497). Bygger på [2026-12-03](2026-12-03-ogonblick-pulse.md), som gäller oförändrat för besökare.
 
 ## Beslut
