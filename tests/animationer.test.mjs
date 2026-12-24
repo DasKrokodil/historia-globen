@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid, kameraVid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -344,6 +344,32 @@ test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, oc
   const steg = columbus.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour));
   assert.deepEqual(steg, ['1492-08-03', '1492-08-09', '1492-09-08', '1492-10-07', '1492-10-12']);
   assert.equal(columbus.steps.findLast(s => s.hour !== undefined).hour, rows.at(-1)[1]);
+});
+
+const gama = animationer.find(m => m.event === 'vasco-da-gama-nar-indien'), gamaTrack = las(gama.track);
+
+test('Vasco da Gama 1498: journalens dagar, lotsens väg över Arabiska havet och kameran', () => {
+  const { rows, start, places, camera } = gamaTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
+  const vid = (dag, lat, lon, km) => { // figuren är nära platsen den dagen
+    const timme = (Date.parse(`${dag}T12:00Z`) - Date.parse(start)) / 3600e3, p = ruttVid(rows, timme), d = vinkel([p.lon, p.lat], [lon, lat]) * 6371;
+    assert.ok(d < km, `${dag}: ${Math.round(d)} km från platsen`);
+  };
+  vid('1497-07-30', 14.92, -23.51, 40);   // Santiago, Kap Verde
+  vid('1497-11-12', -32.76, 18.03, 40);   // Sankt Helenabukten
+  vid('1497-11-22', -34.36, 18.48, 40);   // Godahoppsudden
+  vid('1497-12-01', -34.18, 22.13, 40);   // Mossel Bay
+  vid('1498-02-01', -17.88, 36.89, 40);   // Quelimane
+  vid('1498-03-15', -15.04, 40.73, 40);   // Moçambiqueön
+  vid('1498-04-10', -4.05, 39.67, 40);    // Mombasa
+  vid('1498-04-20', -3.22, 40.13, 40);    // Malindi
+  vid('1498-05-20', 11.38, 75.72, 60);    // Kappad vid Calicut
+  // Ravenstein: 2 220 miles (sjömil) från Malindi till Mount Eli
+  const malindi = rows[places.find(p => p.name.sv === 'Malindi').row], land = rows.at(-2);
+  assert.ok(Math.abs(sjomil(vinkel([malindi[3], malindi[2]], [land[3], land[2]])) - 2220) < 60);
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]));
+  assert.deepEqual(gama.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour)), ['1497-07-08', '1497-08-03', '1497-11-22', '1498-03-02', '1498-04-24', '1498-05-20']);
+  assert.ok(camera.every((k, i) => !i || k[0] > camera[i - 1][0]));
+  assert.deepEqual(kameraVid([[0, 0, 170, 1], [10, 10, -170, 2]], 5), { lat: 5, lon: 180, zoom: 1.5 });
 });
 
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {

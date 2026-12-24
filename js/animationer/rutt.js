@@ -1,10 +1,10 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492 och Zheng He 1431; en ny rutt behöver bara en post och en fil med lägen.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492, Vasco da Gama 1498 och Zheng He 1431; en ny rutt behöver bara en post och en fil med lägen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui, LANG } from '../i18n.js';
-import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje } from './bana.js';
+import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid } from './bana.js';
 
 const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
 const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal runt det som är ritat, och minsta utsnitt (radianer)
@@ -46,7 +46,7 @@ const VRIDS = new Set(['plane']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
-  const { rows, figures, places = [], start, pace, dates, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
+  const { rows, figures, places = [], start, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
@@ -63,10 +63,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const rutter = figures.map((sort, nr) => {
     const rader = rows.filter(r => r[FIGUR] === nr), langd = ruttLangd(rader);
     const framme = rader.findLast((r, i) => i && (r[LAT] !== rader[i - 1][LAT] || r[LON] !== rader[i - 1][LON]))[TIMME];
-    const bitar = Math.max(160, Math.min(900, Math.ceil(langd / 0.014))); // en lång resa (Ibn Battuta) behöver fler bitar för att följa sina rader
-    const punkter = Array.from({ length: bitar + 1 }, (_, i) => ruttVid(rader, null, langd * i / bitar));
+    const antal = Math.max(160, Math.ceil(langd * 64)); // högst cirka 100 km mellan punkterna, så att en lång linje följer kusten
+    const punkter = Array.from({ length: antal + 1 }, (_, i) => ruttVid(rader, null, langd * i / antal));
     const kurva = new THREE.CatmullRomCurve3(punkter.map(p => latLonToVec3(p.lat, p.lon, HOJD)));
-    const ror = radie => streckad(new THREE.TubeGeometry(kurva, bitar * 2, radie, 6), bitar * 2, langd);
+    const ror = radie => streckad(new THREE.TubeGeometry(kurva, antal * 2, radie, 6), antal * 2, langd);
     const linje = new THREE.Mesh(ror(0.0026), material(farger.linje.clone(), { opacity: 0.95 }));
     linje.renderOrder = 3;
     if (sort === 'walker') { // till lands syns den ljusa linjen dåligt: en mörk kant runt den
@@ -80,7 +80,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, bitar, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(takt, framme) : Infinity };
+    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(takt, framme) : Infinity };
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
@@ -139,8 +139,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     },
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
-    /** Kameran visar det som är ritat hittills och backar när linjen växer. */
+    /** Kameran visar det som är ritat hittills och backar när linjen växer. En lång rutt med stora svängar har egna lägen i camera. */
     kamera(ms) {
+      if (camera) {
+        const k = kameraVid(camera, timmeVid(takt, ms));
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom };
+      }
       const v = vy(timmeVid(takt, ms)), { mitt } = v, bredd = Math.max(MINST, v.bredd) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
       const { aspect, fov } = globe.camera, fri = smal() ? (vag ? 0.85 : 0.95) : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
@@ -156,7 +160,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         const tyst = r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
         ctx.setLineDash(tyst ? [7 * u, 5 * u] : []);
         ctx.beginPath();
-        const antal = r.bitar, delar = [[]]; // en ny del efter varje lucka i en omstridd väg
+        const { antal } = r, delar = [[]]; // en ny del efter varje lucka i en omstridd väg
         for (let i = 0; i <= antal; i++) { const l = hit * i / antal; if (lucka(l)) { if (delar.at(-1).length) delar.push([]); } else delar.at(-1).push(ruttVid(r.rader, null, l)); }
         for (const del of delar) for (const bit of bitarUtanDatumlinje(del)) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
         ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
