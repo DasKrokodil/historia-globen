@@ -168,7 +168,7 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 - `terrain`: `river`, `line`, `fence`, `slope` (strecken pekar nedför, åt höger om linjen), `area` (vatten, konvex yta) och `place`. `wide` visas bara på bred skärm.
 - `units`: `side`, `kind` (`foot`, `bow`, `horse`, `gun`, `cannon`, `ship`, `plane`), `at`, `facing` (grader från norr) och `size` (tecken i bredd och djup, inte ett antal soldater).
 - `rows`: `unit` (numret i `units`), `action` (0 går, 1 skjuter mot `x`, `y`, 2 viker, 3 slås ut på platsen), `from` och `to` i **animationens millisekunder**, `x`, `y` och `facing`. Raderna för en trupp står i tidsordning. Den som viker eller slås ut glesnar och bleknar, och pilen blir streckad.
-- `clock`: texten i rutans klocka. Skriv klockslag bara när källan har dem, annars dygnets del. Byt den samtidigt som ett steg, så att klockan och texten hör ihop.
+- `times`: texten i rutans klocka. Skriv klockslag bara när källan har dem, annars dygnets del. Byt den samtidigt som ett steg, så att klockan och texten hör ihop.
 
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 

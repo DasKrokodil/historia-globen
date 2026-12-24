@@ -466,10 +466,10 @@ test('slagen: trupperna håller sig i skissen, raderna är i ordning, och ingen 
   const slag = animationer.filter(m => m.scene === 'strid');
   assert.ok(slag.length);
   for (const m of slag) {
-    const { rows, units, frame: [v, s, o, n], clock, era, sides, columns } = las(m.track), namn = m.event;
+    const { rows, units, frame: [v, s, o, n], times, era, sides, columns } = las(m.track), namn = m.event;
     assert.deepEqual(columns, ['unit', 'action', 'from', 'to', 'x', 'y', 'facing']);
     assert.equal(m.tragedy, true, namn); // knappen heter Visa tid och plats, som vid katastroferna
-    assert.ok(era && sides.length === 2 && clock[0].at === 0, namn);
+    assert.ok(era && sides.length === 2 && times[0].at === 0, namn);
     assert.deepEqual(new Set(units.map(u => u.side)), new Set([0, 1]), namn);
     for (const [unit, action, from, to, x, y, facing] of rows) {
       assert.ok(units[unit] && [0, 1, 2, 3].includes(action) && from < to && to <= m.duration && facing >= 0 && facing <= 360, `${namn}: ${[unit, action, from, to]}`);

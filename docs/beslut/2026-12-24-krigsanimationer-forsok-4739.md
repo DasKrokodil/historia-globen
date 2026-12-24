@@ -14,7 +14,7 @@ Hans ja gäller att krig ska animeras med ett bildspråk som följer tidsåldern
 7. **Ingår inte:** folkmord och förintelse.
 
 ## Nya fält
-`schemas/animation-track.schema.json` får `era`, `sides`, `terrain`, `units` och `clock`, bara för scenen `strid`. `data/moments.json` får scenen `strid` i sin fasta lista och är i övrigt oförändrad.
+`schemas/animation-track.schema.json` får `era`, `sides`, `terrain`, `units` och `times`, bara för scenen `strid`. `data/moments.json` får scenen `strid` i sin fasta lista och är i övrigt oförändrad.
 
 ## Risken
 Krig kan se ut som ett spel. Därför finns det inget att styra, ingen poäng och ingen vinnarskylt, och försöket ligger i provläget `?prova=animationer`.

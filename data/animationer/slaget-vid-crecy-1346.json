@@ -48,7 +48,7 @@
     [12, 0, 11900, 13100, 1.7, 4.4, 315],
     [12, 2, 13200, 14500, 43, -13, 135]
   ],
-  "clock": [
+  "times": [
     {"at": 0, "text": {"sv": "Crécy, 26 augusti 1346", "en": "Crécy, 26 August 1346", "de": "Crécy, 26. August 1346", "es": "Crécy, 26 de agosto de 1346", "fr": "Crécy, 26 août 1346"}},
     {"at": 4600, "text": {"sv": "Sen eftermiddag", "en": "Late afternoon", "de": "Später Nachmittag", "es": "Última hora de la tarde", "fr": "Fin d’après-midi"}},
     {"at": 9600, "text": {"sv": "Kväll och natt", "en": "Evening and night", "de": "Abend und Nacht", "es": "Anochecer y noche", "fr": "Soir et nuit"}},
