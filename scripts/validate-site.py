@@ -935,9 +935,9 @@ if moments:
     events_by_id = {e.get('id'): e for e in events['events']}
     for m in moments.get('moments', []):
         mid = m.get('event')
-        if mid in seen_moments:
-            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
-        seen_moments.add(mid)
+        if (mid, m.get('type')) in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick av samma typ')
+        seen_moments.add((mid, m.get('type')))
         if mid not in ev_ids:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):

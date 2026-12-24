@@ -182,6 +182,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
+    earthMap: isProva('jorden'),
+    onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -1368,6 +1371,13 @@ async function start() {
   if (isProva('rymden')) {
     try { await (await import('./rymden.js')).createRymden(app); }
     catch (err) { console.error('Provläget Rymden kunde inte startas', err); }
+    try { await (await import('./uppskjutning.js')).createUppskjutning(app); } // uppskjutningarna (#454)
+    catch (err) { console.error('Uppskjutningarna i provläget Rymden kunde inte startas', err); }
+  }
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
+  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
+  if (geologicPreview(location.search) || isProva('jorden')) {
+    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {

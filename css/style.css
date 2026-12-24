@@ -5393,6 +5393,42 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px) { .geo-preview #geo-slider { max-height: 46vh; } }
 .geo-preview #year-jump, .geo-preview #year-jump-2 { visibility: hidden; }
 @media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
+/* Provläget ?prova=jorden (#397): låg panel så att globen får plats. De minsta och största stegen är dolda (dra i reglaget i stället),
+   och tidsspannet och översiktsraden ligger i Om kartan. Märkningen: etiketten syns alltid, resten fälls ut. */
+.geo-compact { gap: 4px; padding-top: 4px; }
+.geo-compact .geo-track, .geo-compact .geo-segs { height: 64px; }
+.geo-compact .geo-range { inset: 24px 0 0 0; }
+.geo-compact .geo-seg { display: block; writing-mode: horizontal-tb; padding: 5px 2px 0; text-align: center; } /* ett namn som inte ryms får …, hela står i title och i brödsmulan */
+.geo-compact :is([data-step="0.1"], [data-step="-0.1"], [data-step="100"], [data-step="-100"]) { display: none; }
+.geo-compact .geo-about .geo-ov { margin: 8px 0; }
+.geo-mark { pointer-events: auto; }
+.geo-mark summary { cursor: pointer; }
+.geo-mark summary:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-mark details p { margin: 6px 0 0; }
+@media (min-width: 761px) {
+  .geo-compact { grid-template-columns: 1fr auto; }
+  .geo-compact > :is(.geo-track, .geo-nomap, .geo-about) { grid-column: 1 / -1; }
+  .geo-compact > .geo-controls { grid-row: 1; grid-column: 2; }
+  .geo-compact > .geo-path { grid-row: 1; grid-column: 1; }
+}
+/* Turen i jordens läge (#1520): kortet tar reglagets plats i panelen; texten rullar, knapparna står kvar */
+.geo-tour[hidden] { display: none; }
+.geo-touring > :not(.geo-tour) { display: none; }
+.geo-slider.geo-touring { display: block; overflow: hidden; }
+.geo-tour { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; margin: 0 auto; }
+.geo-tour-body { max-height: min(30vh, 260px); overflow-y: auto; }
+.geo-tour-body p { margin: 0 0 8px; line-height: 1.45; }
+.geo-tour-step, .geo-tour-status { font-size: var(--fs-2); color: var(--parchment-dim); }
+.geo-tour-title { margin: 0 0 4px; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-5); color: var(--parchment); }
+.geo-tour-title:focus { outline: none; }
+.geo-tour details { margin: 0 0 8px; font-size: var(--fs-2); }
+.geo-tour summary { display: flex; align-items: center; min-height: 44px; color: var(--brass-light); cursor: pointer; }
+.geo-tour summary::before { content: '▸'; margin-right: 6px; }
+.geo-tour details[open] > summary::before { content: '▾'; }
+.geo-tour summary:focus-visible, .geo-tour-start:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-tour-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.geo-tour-nav .geo-step { font-family: var(--f-body, 'Instrument Sans', sans-serif); }
+.geo-tour-start { min-height: 44px; padding: 0 14px; font: inherit; font-size: var(--fs-2); color: var(--brass-light); background: none; border: 1px solid var(--brass); border-radius: 8px; cursor: pointer; }
 /* Kroppskontur i artjämförelsen (#3725): schematisk, samma form för alla, grå nutida referens bredvid på samma längdskala */
 .species-shape { display: block; width: 100%; max-width: 130px; height: auto; }
 .species-shape-tick { stroke: var(--line); stroke-width: .6; }
