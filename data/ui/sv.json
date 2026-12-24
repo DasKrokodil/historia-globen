@@ -2210,5 +2210,13 @@
   "klot.canvasMars": "Mars som klot med landningsplatser. Dra eller använd piltangenterna för att vrida, plus och minus för att zooma. Platserna står också i listan.",
   "klot.captionMars": "Färgsatt av NASA Ames, inte verklig färg, bearbetad. Den vita fläcken vid Hellas-bäckenet är väder eller frost i Viking-bilderna, inte en landform. Mars och jorden visas inte i samma skala. Dra för att vrida och tryck på en plats för att läsa om landningen.",
   "klot.placesMars": "Landningar på Mars i vår data",
-  "theme.start.more": "Mer om temat"
+  "theme.start.more": "Mer om temat",
+  "animation.stop": "Stoppa ögonblicket",
+  "animation.close": "Stäng",
+  "animation.label": "Ögonblicket på globen: {title}",
+  "animation.illustration": "Illustration, inte skalenlig.",
+  "animation.clock": "{time} världstid",
+  "animation.about": "ca {time}",
+  "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
+  "animation.sayDone": "Ögonblicket är klart. {text}"
 }

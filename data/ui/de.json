@@ -2335,5 +2335,13 @@
   "klot.canvasMars": "Mars als Globus mit Landeplätzen. Ziehen oder Pfeiltasten verwenden, um ihn zu drehen, Plus und Minus zum Zoomen. Die Orte stehen auch in der Liste.",
   "klot.captionMars": "Von der NASA Ames eingefärbt, keine echten Farben, bearbeitet. Der weiße Fleck beim Hellas-Becken ist Wetter oder Frost auf den Viking-Bildern, keine Landform. Mars und Erde sind nicht im selben Maßstab dargestellt. Zum Drehen ziehen; tippen Sie auf einen Ort, um über die Landung zu lesen.",
   "klot.placesMars": "Marslandungen in unseren Daten",
-  "theme.start.more": "Mehr zum Thema"
+  "theme.start.more": "Mehr zum Thema",
+  "animation.stop": "Augenblick anhalten",
+  "animation.close": "Schließen",
+  "animation.label": "Der Augenblick auf dem Globus: {title}",
+  "animation.illustration": "Illustration, nicht maßstabsgetreu.",
+  "animation.clock": "{time} Weltzeit",
+  "animation.about": "ca. {time}",
+  "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
+  "animation.sayDone": "Der Augenblick ist vorbei. {text}"
 }

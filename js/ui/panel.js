@@ -29,13 +29,15 @@ function placeJumpHtml(jump) {
  * (Ögonblicket spelas, knappen är inte tryckbar men behåller fokus) och 'still' (Spela om ögonblicket när posten har replay,
  * annars Ögonblicket är spelat).
  */
-export function momentView(e, { state = 'idle', replay = true } = {}) {
+export function momentView(e, { state = 'idle', replay = true, animation = false } = {}) {
+  if (animation && state === 'playing') return { text: ui('animation.stop'), label: ui('animation.stop'), disabled: false }; // en animation (#4739) går att stoppa
   const text = ui(state === 'playing' ? 'moment.playing' : state === 'still' ? (replay ? 'moment.replay' : 'moment.played') : 'moment.play');
   const disabled = state === 'playing' || (state === 'still' && !replay);
   return { text, label: state === 'idle' ? ui('moment.playLabel', { title: t(e.title) }) : text, disabled };
 }
 /** Raden som säger vad den stilla ringen betyder och hur den försvinner; syns bara när ringen står kvar. */
 function momentHint(m) {
+  if (m.animation) return ''; // animationens egen ruta förklarar bilden (#4739)
   return `<p class="moment-hint scale-note" data-moment-hint${m.state === 'still' ? '' : ' hidden'}>${esc(ui('moment.hint'))}</p>`;
 }
 function momentButton(e, m) {
