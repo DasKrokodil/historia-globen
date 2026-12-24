@@ -24,6 +24,48 @@
     "distance": { "type": "number", "minimum": 1, "maximum": 20000, "description": "Bara scenen nedfall, i stället för hours: hur långt från rad 0 som visas, i km. Då är from och to i rows och första talet i camera avstånd i km, och klockan visar avståndet. För ämnen där ingen källa säger när de kom fram till platserna." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas (manskugga: första och sista raden)." },
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat." },
+    "era": { "enum": ["medieval", "gunpowder", "industrial", "modern"], "description": "Scenen strid: tidsåldern, som ger skottens utseende (pilar, salvor, tät eld). I strid är frame skissens kanter i egna enheter, med händelsens plats i nollpunkten." },
+    "sides": {
+      "description": "Scenen strid: de två sidorna, med namnet i teckenförklaringen och dess plats i skissen. Ingen sida är den egna eller fienden.",
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "object", "required": ["name", "at"], "additionalProperties": false, "properties": { "name": { "$ref": "#/$defs/text" }, "at": { "$ref": "#/$defs/point" } } }
+    },
+    "terrain": {
+      "description": "Scenen strid: schematisk terräng. slope är en sluttning med streck nedför (åt höger om linjen), area en vattenyta (konvex), place en ort. at: skyltens plats, annars första punkten. wide: visas bara på bred skärm.",
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object", "required": ["kind", "points"], "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["river", "line", "fence", "slope", "area", "place"] },
+          "points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } },
+          "name": { "$ref": "#/$defs/text" },
+          "at": { "$ref": "#/$defs/point" },
+          "side": { "enum": ["west", "east"] },
+          "wide": { "type": "boolean" },
+          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }
+        }
+      }
+    },
+    "units": {
+      "description": "Scenen strid: trupperna, i nummerordning (kolumnen unit). size: tecken i bredd och djup; de säger inget om antalet. facing: grader från norr.",
+      "type": "array", "minItems": 2, "maxItems": 24,
+      "items": {
+        "type": "object", "required": ["side", "kind", "at", "facing", "size"], "additionalProperties": false,
+        "properties": {
+          "side": { "enum": [0, 1] },
+          "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
+          "at": { "$ref": "#/$defs/point" },
+          "facing": { "type": "number", "minimum": 0, "maximum": 360 },
+          "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 14 } },
+          "gap": { "type": "number", "minimum": 1, "maximum": 12 }
+        }
+      }
+    },
+    "times": {
+      "description": "Scenen strid: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": { "type": "object", "required": ["at", "text"], "additionalProperties": false, "properties": { "at": { "type": "integer", "minimum": 0, "maximum": 20000 }, "text": { "$ref": "#/$defs/text" } } }
+    },
     "view": { "enum": ["world", "globe"], "description": "Scenerna serie och samtidighet: en platt världskarta framför jordgloben, eller jordgloben själv (kräver camera, där första talet är millisekunder)." },
     "years": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }, "description": "Scenerna serie och samtidighet: hur fort åren går, som [millisekund, år]. Rät linje mellan hållpunkterna. Åren är inga fakta om händelserna, de kommer ur events.json. I samtidighet två hållpunkter: tidsfönstrets början och slut." },
     "labels": {
@@ -70,5 +112,9 @@
         }
       }
     }
+  },
+  "$defs": {
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "text": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
   }
 }
