@@ -3455,6 +3455,23 @@ async function run(browser, vp) {
       if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
       await tp.locator('.prova-ord-gor button').first().click();
       if (await tp.locator('.prova-ord-spets .ord').count() !== 5) throw new Error('Visa alla visade inte alla ord');
+      // Uttalen (#4666): varje ordform med klipp har en spelare med eget namn, talare och länk till filsidan, och filen går att läsa
+      const klipp = await tp.evaluate(() => fetch('data/ord.json').then(r => r.json()).then(d => d.words.flatMap(w => w.forms.filter(f => f.audio).map(f => ({ ord: w.id, lang: f.lang, word: f.word, file: f.audio.file })))));
+      if (!klipp.length) throw new Error('inget ord har ljud');
+      for (const k of klipp) {
+        await tp.locator(`[data-ord="${k.ord}"]`).click();
+        await tp.locator(`button.prova-ord-spets[data-l="${k.lang}"]`).click();
+        const spelare = tp.locator('.prova-ord-ljud audio');
+        const s = await spelare.evaluate(a => new Promise(klar => {
+          const svar = () => klar({ namn: a.getAttribute('aria-label'), src: a.getAttribute('src'), sek: a.duration, lank: !!a.parentElement.querySelector('small a')?.href });
+          a.addEventListener('loadedmetadata', svar, { once: true }); a.addEventListener('error', svar, { once: true }); a.preload = 'metadata'; a.load();
+        }));
+        if (s.src !== k.file || !s.namn?.includes(k.word) || !(s.sek > 0) || !s.lank) throw new Error(`ljud ${k.ord}-${k.lang}: ${JSON.stringify(s)}`);
+      }
+      await tp.locator('[data-ord="hund"]').click();
+      await tp.locator('button.prova-ord-spets[data-l="sv"]').click();
+      await tp.locator('.prova-ord-ljud').scrollIntoViewIfNeeded();
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord-ljud.png`) });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord.png`) });
       await tp.keyboard.press('Escape');
       await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });
