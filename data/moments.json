@@ -32,6 +32,7 @@
       "track": "data/animationer/halleys-komet-over-england-1066.json"
     },
     {"event": "tebbutts-komet-1861", "type": "animation", "scene": "komet", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["jpl-horizons-c1861j1", "jpl-horizons-sol-1861", "chatfield-kometen-1861", "wp-great-comet-1861"], "caption": {"sv": "Kometen visas över den plats som hade den rakt ovanför sig (i zenit) klockan 8 världstid, omkring 18 i Windsor. Lägena är beräknade med NASA/JPL:s system Horizons. Den gula linjen är kometens väg. En prick är en utvald dag: varje dag 25 juni–6 juli, annars med flera dagars mellanrum. Den ljusa prickade linjen visar väderstrecket från Windsor när kometen stod över horisonten där. Svansen pekar bort från solen; dess längd och kometens storlek och höjd är tecknade.", "en": "The comet is shown above the place that had it directly overhead (at the zenith) at 8 a.m. Universal Time, about 6 p.m. in Windsor. The positions are calculated with NASA/JPL’s Horizons system. The yellow line is the comet’s path. Each dot is a chosen day: every day from 25 June to 6 July, otherwise several days apart. The pale dotted line shows the direction from Windsor when the comet was above the horizon there. The tail points away from the Sun; its length and the comet’s size and height are drawn.", "de": "Der Komet steht über dem Ort, der ihn um 8 Uhr Weltzeit, etwa 18 Uhr in Windsor, genau über sich (im Zenit) hatte. Die Positionen sind mit dem System Horizons von NASA/JPL berechnet. Die gelbe Linie ist die Bahn des Kometen. Jeder Punkt ist ein ausgewählter Tag: vom 25. Juni bis 6. Juli täglich, sonst im Abstand mehrerer Tage. Die helle gepunktete Linie zeigt die Richtung von Windsor aus, solange der Komet dort über dem Horizont stand. Der Schweif zeigt von der Sonne weg; seine Länge sowie Größe und Höhe des Kometen sind gezeichnet.", "es": "El cometa aparece sobre el lugar que lo tenía justo encima (en el cenit) a las 8, hora universal, hacia las 18 en Windsor. Las posiciones están calculadas con el sistema Horizons de NASA/JPL. La línea amarilla es el recorrido del cometa. Cada punto es un día elegido: a diario del 25 de junio al 6 de julio; el resto, con varios días de separación. La línea clara de puntos muestra la dirección desde Windsor cuando el cometa estaba allí sobre el horizonte. La cola apunta en sentido opuesto al Sol; su longitud y el tamaño y la altura del cometa están dibujados.", "fr": "La comète est montrée au-dessus du lieu qui l’avait à la verticale (au zénith) à 8 h, temps universel, vers 18 h à Windsor. Les positions sont calculées avec le système Horizons de la NASA et du JPL. La ligne jaune est le trajet de la comète. Chaque point est un jour choisi : tous les jours du 25 juin au 6 juillet, sinon à plusieurs jours d’intervalle. Le pointillé clair indique la direction depuis Windsor quand la comète y était au-dessus de l’horizon. La queue pointe à l’opposé du Soleil ; sa longueur, la taille et la hauteur de la comète sont dessinées."}, "steps": [{"at": 0, "event": "tebbutts-komet-1861", "text": {"sv": "Den 13 maj 1861 upptäcker John Tebbutt kometen från Windsor i Australien. Den är ännu ljussvag.", "en": "On 13 May 1861 John Tebbutt discovers the comet from Windsor, Australia. It is still faint.", "de": "Am 13. Mai 1861 entdeckt John Tebbutt den Kometen von Windsor in Australien aus. Er ist noch lichtschwach.", "es": "El 13 de mayo de 1861 John Tebbutt descubre el cometa desde Windsor, en Australia. Todavía es débil.", "fr": "Le 13 mai 1861, John Tebbutt découvre la comète depuis Windsor, en Australie. Elle est encore peu lumineuse."}}, {"at": 5613, "text": {"sv": "I juni kommer den allt närmare jorden. Den rör sig allt snabbare norrut på himlen.", "en": "In June it comes ever closer to Earth, moving north across the sky faster and faster.", "de": "Im Juni kommt er der Erde immer näher und zieht am Himmel immer schneller nach Norden.", "es": "En junio se acerca cada vez más a la Tierra y avanza cada vez más deprisa hacia el norte.", "fr": "En juin, elle s’approche de la Terre et file de plus en plus vite vers le nord."}}, {"at": 10026, "text": {"sv": "Den 29 juni syns den från norra halvklotet, före nyheten om upptäckten. Dagen efter är den som närmast: cirka 20 miljoner kilometer bort.", "en": "On 29 June it is seen from the northern hemisphere, ahead of news of the discovery. Next day it is closest: about 20 million kilometres away.", "de": "Am 29. Juni ist er auf der Nordhalbkugel zu sehen, noch vor der Entdeckungsnachricht. Tags darauf ist er am nächsten: rund 20 Millionen Kilometer.", "es": "El 29 de junio se ve desde el hemisferio norte, antes que la noticia del hallazgo. Al día siguiente está más cerca: a unos 20 millones de kilómetros.", "fr": "Le 29 juin, on la voit de l’hémisphère nord, avant la nouvelle de la découverte. Le lendemain, elle est au plus près : environ 20 millions de kilomètres."}}, {"at": 16900, "text": {"sv": "I mitten av augusti syns kometen inte längre för blotta ögat, men i teleskop ända till maj 1862. Kring den 30 juni hade jorden troligen varit inne i dess svans.", "en": "By mid-August the comet can no longer be seen with the naked eye, but telescopes follow it until May 1862. Around 30 June the Earth had probably been inside its tail.", "de": "Mitte August ist der Komet mit bloßem Auge nicht mehr zu sehen, in Teleskopen aber noch bis Mai 1862. Um den 30. Juni hatte sich die Erde wahrscheinlich in seinem Schweif befunden.", "es": "A mediados de agosto el cometa ya no se ve a simple vista, pero sí con telescopio hasta mayo de 1862. Hacia el 30 de junio la Tierra había estado probablemente dentro de su cola.", "fr": "À la mi-août, la comète n’est plus visible à l’œil nu, mais on la suit au télescope jusqu’en mai 1862. Vers le 30 juin, la Terre s’était probablement trouvée dans sa queue."}}], "track": "data/animationer/tebbutts-komet-1861.json"},
+    {"event": "leoniderna-1833", "type": "animation", "scene": "stjarnfall", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["olmsted-1834-meteorer-25", "olmsted-1834-meteorer-26", "brown-leoniderna-kapitel-5", "jpl-horizons-sol-1833", "wp-winter-count"], "caption": {"sv": "Strecken kommer från det håll där Olmsted såg utstrålningspunkten i Lejonet, och ritas bara där det var natt. Var de faller, hur långa de är och hur många som syns är tecknat. Källorna skiljer sig om när skuren var tätast: klockan 4 i New Haven (nästan 9 världstid) eller omkring 9.30 världstid. I slutbilden står några streck kvar.", "en": "The streaks come from the direction in which Olmsted saw the radiant in Leo, and are drawn only where it was night. Where they fall, how long they are and how many appear is drawn. The sources differ on when the shower peaked: 4 a.m. in New Haven (almost 9 a.m. Universal Time) or about 9.30 a.m. Universal Time. In the final image some streaks remain.", "de": "Die Striche kommen aus der Richtung, in der Olmsted den Ausstrahlungspunkt im Löwen sah, und sind nur dort gezeichnet, wo Nacht war. Wo sie fallen, wie lang sie sind und wie viele erscheinen, ist gezeichnet. Die Quellen nennen verschiedene Höhepunkte: 4 Uhr in New Haven (fast 9 Uhr Weltzeit) oder etwa 9.30 Uhr Weltzeit. Im Schlussbild bleiben einige Striche stehen.", "es": "Los trazos vienen de la dirección en que Olmsted vio el radiante, en Leo, y solo se dibujan donde era de noche. Dónde caen, su longitud y cuántos aparecen es una ilustración. Las fuentes difieren sobre el momento más intenso: las 4 en New Haven (casi las 9, hora universal) o hacia las 9:30, hora universal. En la imagen final quedan algunos trazos.", "fr": "Les traits viennent de la direction où Olmsted vit le radiant, dans le Lion, et ne sont tracés que là où il faisait nuit. Leur emplacement, leur longueur et leur nombre sont dessinés. Les sources divergent sur le maximum : 4 h à New Haven (presque 9 h, temps universel) ou vers 9 h 30, temps universel. Quelques traits restent sur l’image finale."}, "steps": [{"at": 0, "text": {"sv": "Natten till den 13 november 1833 börjar meteorer falla tätt över Nordamerika.", "en": "In the night before dawn on 13 November 1833, meteors begin to fall thickly over North America.", "de": "In der Nacht zum 13. November 1833 fallen über Nordamerika immer mehr Meteore.", "es": "En la madrugada del 13 de noviembre de 1833 empiezan a caer muchos meteoros sobre Norteamérica.", "fr": "Dans la nuit du 12 au 13 novembre 1833, des météores tombent en nombre sur l’Amérique du Nord."}}, {"at": 4600, "text": {"sv": "De tycks alla komma från en och samma punkt, i stjärnbilden Lejonet.", "en": "They all seem to come from one and the same point, in the constellation Leo.", "de": "Sie scheinen alle aus demselben Punkt im Sternbild Löwe zu kommen.", "es": "Todos parecen venir de un mismo punto, en la constelación de Leo.", "fr": "Ils semblent tous venir d’un même point, dans la constellation du Lion."}}, {"at": 9200, "text": {"sv": "Omkring 4–5 på morgonen i New Haven är det som tätast. Uppskattningarna går från 50 000 till 150 000 i timmen.", "en": "Around 4–5 a.m. in New Haven the storm is at its peak. Estimates range from 50,000 to 150,000 an hour.", "de": "Gegen 4–5 Uhr morgens in New Haven ist der Höhepunkt. Schätzungen reichen von 50.000 bis 150.000 pro Stunde.", "es": "Hacia las 4–5 de la mañana en New Haven llega el máximo. Las estimaciones van de 50 000 a 150 000 por hora.", "fr": "Vers 4–5 h du matin à New Haven, c’est le maximum. Les estimations vont de 50 000 à 150 000 par heure."}}, {"at": 14200, "text": {"sv": "Strax före sex räknar en man i Boston 650 på en kvart, i en liten del av himlen.", "en": "Just before six, a man in Boston counts 650 in 15 minutes, in a small part of the sky.", "de": "Kurz vor sechs zählt ein Mann in Boston 650 in 15 Minuten, in einem Teil des Himmels.", "es": "Antes de las seis, un hombre en Boston cuenta 650 en 15 minutos en una parte del cielo.", "fr": "Avant six heures, un homme à Boston en compte 650 en 15 minutes dans une partie du ciel."}}, {"at": 18700, "text": {"sv": "I gryningen bleknar de. I lakotafolkets vinterräkningar finns ”året då stjärnorna föll”.", "en": "At dawn they fade. The Lakota winter counts record “the year the stars fell”.", "de": "In der Dämmerung verblassen sie. In den Winterzählungen der Lakota steht das „Jahr, in dem die Sterne fielen“.", "es": "Al amanecer se desvanecen. En los recuentos de inviernos de los lakota figura «el año en que cayeron las estrellas».", "fr": "À l’aube, ils pâlissent. Les comptes d’hivers lakota mentionnent « l’année où les étoiles tombèrent »."}}], "track": "data/animationer/leoniderna-1833.json"},
     {
       "event": "tjeljabinskmeteoren-2013", "type": "animation", "scene": "meteor", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["cbet-3423-chelyabinsk", "esa-shrbeny-chelyabinsk-catalog", "unoosa-borovicka-chelyabinsk-2014", "wp-chelyabinsk-meteor"],
@@ -94,6 +95,7 @@
       ],
       "track": "data/animationer/eddingtons-formorkelse-pa-principe.json"
     },
+    {"event": "vulkanutbrottet-pa-thera", "type": "animation", "scene": "nedfall", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["karstens-2023-minoiska-utbrottet", "aydar-2021-letoon", "sahoglu-2021-cesme", "wp-minoan-eruption"], "caption": {"sv": "Platserna tänds efter avståndet, inte tiden: ingen av våra källor säger när askan nådde just dem. Slöjan är ritad kring 15 platser där forskare har hittat askan, av drygt hundra. Den visar inte hur mycket som föll. Utbrottets år är omstritt: kol-14 ger olika spann mellan cirka 1680 och 1500 f.Kr., arkeologiska fynd cirka 1550–1480 f.Kr.", "en": "The sites light up by distance, not by time: none of our sources says when the ash reached these particular sites. The veil is drawn around 15 of just over a hundred sites where researchers have found the ash. It does not show how much fell. The year of the eruption is disputed: carbon-14 gives various ranges between about 1680 and 1500 BC, archaeological finds about 1550–1480 BC.", "de": "Die Orte leuchten nach Entfernung auf, nicht nach Zeit: Keine unserer Quellen sagt, wann die Asche genau diese Orte erreichte. Der Schleier ist um 15 von gut hundert Orten gezeichnet, an denen Forschende die Asche gefunden haben. Er zeigt nicht, wie viel fiel. Das Jahr des Ausbruchs ist umstritten: Radiokarbondaten ergeben verschiedene Spannen zwischen etwa 1680 und 1500 v. Chr., archäologische Funde etwa 1550–1480 v. Chr.", "es": "Los lugares se iluminan según la distancia, no según el tiempo: ninguna de nuestras fuentes dice cuándo llegó la ceniza a estos lugares en concreto. El velo está dibujado en torno a 15 de los algo más de cien lugares donde se ha encontrado la ceniza. No muestra cuánta cayó. El año de la erupción es discutido: el carbono 14 da distintos intervalos entre aproximadamente 1680 y 1500 a. C., los hallazgos arqueológicos aproximadamente 1550–1480 a. C.", "fr": "Les sites s’allument selon la distance, et non selon le temps : aucune de nos sources ne dit quand la cendre a atteint ces sites précis. Le voile est dessiné autour de 15 sites, sur un peu plus de cent, où des chercheurs ont trouvé la cendre. Il ne montre pas la quantité tombée. L’année de l’éruption est débattue : le carbone 14 donne diverses fourchettes entre environ 1680 et 1500 av. J.-C., les découvertes archéologiques environ 1550–1480 av. J.-C."}, "steps": [{"at": 0, "text": {"sv": "Vulkanen Thera i Egeiska havet får ett av historiens största utbrott. Forskarna är oense om året.", "en": "The volcano Thera in the Aegean Sea has one of the largest eruptions in history. The year is disputed.", "de": "Der Vulkan Thera in der Ägäis erlebt einen der größten Ausbrüche der Geschichte. Das Jahr ist umstritten.", "es": "El volcán Thera, en el mar Egeo, sufre una de las mayores erupciones de la historia. El año es discutido.", "fr": "Le volcan Théra, en mer Égée, connaît l’une des plus grandes éruptions de l’histoire. L’année est débattue."}}, {"at": 5200, "text": {"sv": "Vinden för askan åt sydost och nordost. Den har hittats på havsbotten, på Kos och på Rhodos.", "en": "The wind carries the ash south-east and north-east. It has been found on the seabed, on Kos and on Rhodes.", "de": "Der Wind trägt die Asche nach Südosten und Nordosten. Man fand sie am Meeresgrund, auf Kos und Rhodos.", "es": "El viento lleva la ceniza al sureste y al noreste. Se ha hallado en el fondo del mar, en Cos y en Rodas.", "fr": "Le vent porte la cendre au sud-est et au nord-est. On l’a trouvée au fond de la mer, à Cos et à Rhodes."}}, {"at": 10400, "text": {"sv": "I sjöar i Turkiet ligger flera centimeter aska. På Svarta havets botten är lagret en millimeter tunt.", "en": "Lakes in Turkey hold several centimetres of ash. On the bed of the Black Sea it is one millimetre thin.", "de": "In Seen der Türkei liegen mehrere Zentimeter Asche. Im Schwarzen Meer ist die Schicht 1 mm dick.", "es": "En lagos de Turquía hay varios centímetros de ceniza. En el fondo del mar Negro, la capa mide un milímetro.", "fr": "Des lacs de Turquie gardent plusieurs centimètres de cendre. Au fond de la mer Noire : un millimètre."}}, {"at": 15600, "text": {"sv": "Det var en tragedi. Staden Akrotiri begravdes, och tsunamier nådde Kreta och Turkiet. Inga döda har hittats i Akrotiri, så invånarna hade troligen lämnat staden. I Çeşme i Turkiet har forskare hittat en ung man som dog i en tsunami. Hur många som dog är okänt.", "en": "It was a tragedy. The town of Akrotiri was buried, and tsunamis reached Crete and Turkey. No dead have been found in Akrotiri, so its people had probably left the town. At Çeşme in Turkey, researchers found a young man killed by a tsunami. How many died is unknown.", "de": "Es war eine Tragödie. Die Stadt Akrotiri wurde verschüttet, und Tsunamis erreichten Kreta und die Türkei. In Akrotiri fand man keine Toten, die Menschen hatten die Stadt wohl verlassen. In Çeşme in der Türkei fanden Forschende einen jungen Mann, der in einem Tsunami starb. Wie viele starben, ist unbekannt.", "es": "Fue una tragedia. La ciudad de Akrotiri quedó sepultada y varios tsunamis llegaron a Creta y Turquía. En Akrotiri no se han hallado muertos, así que sus habitantes probablemente habían dejado la ciudad. En Çeşme, en Turquía, se halló a un joven que murió en un tsunami. No se sabe cuántos murieron.", "fr": "Ce fut une tragédie. La ville d’Akrotiri fut ensevelie et des tsunamis atteignirent la Crète et la Turquie. Aucun mort n’a été retrouvé à Akrotiri : les habitants avaient sans doute quitté la ville. À Çeşme, en Turquie, on a retrouvé un jeune homme tué par un tsunami. Le nombre de morts est inconnu."}}], "track": "data/animationer/vulkanutbrottet-pa-thera.json"},
     {
       "event": "krakatau-1883",
       "type": "animation",
@@ -616,6 +618,67 @@
       "track": "data/animationer/sydafrikas-forsta-fria-val.json"
     },
     {
+      "event": "berlinmurens-fall",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "chronik-der-mauer-1989-11-09",
+        "bpb-1989-11-09",
+        "bpb-mauerfall-hertle",
+        "berlin-de-mauerfall",
+        "landesdenkmalamt-bornholmer-strasse",
+        "berlin-de-gedenktafel-reisefreiheit",
+        "spiegel-jaeger-2009",
+        "wp-bornholmer-strasse-crossing",
+        "wp-fall-of-the-berlin-wall",
+        "berlin-mauer-1989",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats. Linjen är muren runt Västberlin våren 1989, förenklad. Källorna skiljer sig: beskedet anges till mellan 18.50 och 18.57 och öppningen till mellan 22.30 och 23.30.",
+        "en": "The dots show only time and place. The line is the Wall around West Berlin in spring 1989, simplified. The sources differ: they put the announcement between 6.50 and 6.57 p.m. and the opening between 10.30 and 11.30 p.m.",
+        "de": "Die Punkte zeigen nur Zeit und Ort. Die Linie ist die Mauer um West-Berlin im Frühjahr 1989, vereinfacht. Die Quellen weichen voneinander ab: Sie nennen für die Mitteilung Zeiten zwischen 18.50 und 18.57 Uhr und für die Öffnung zwischen 22.30 und 23.30 Uhr.",
+        "es": "Los puntos muestran solo la hora y el lugar. La línea es el Muro que rodeaba Berlín Oeste en la primavera de 1989, simplificado. Las fuentes difieren: sitúan el anuncio entre las 18:50 y las 18:57 y la apertura entre las 22:30 y las 23:30.",
+        "fr": "Les points montrent seulement l’heure et le lieu. La ligne est le Mur autour de Berlin-Ouest au printemps 1989, simplifié. Les sources divergent : elles situent l’annonce entre 18 h 50 et 18 h 57 et l’ouverture entre 22 h 30 et 23 h 30."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 9 november 1989, strax före klockan 19, säger Günter Schabowski att östtyskar får ansöka om resor utomlands, genast.",
+            "en": "On 9 November 1989, just before 7 p.m., Günter Schabowski says that East Germans may apply to travel abroad, effective at once.",
+            "de": "Am 9. November 1989, kurz vor 19 Uhr, sagt Günter Schabowski, dass Ostdeutsche ab sofort Auslandsreisen beantragen können.",
+            "es": "El 9 de noviembre de 1989, antes de las 19:00, Günter Schabowski dice que los alemanes orientales ya pueden solicitar viajes.",
+            "fr": "Le 9 novembre 1989, peu avant 19 h, Günter Schabowski dit que les Allemands de l’Est peuvent dès maintenant demander à voyager."
+          }
+        },
+        {
+          "at": 7400,
+          "text": {
+            "sv": "Tusentals människor samlas vid gränsen. Cirka klockan 23.30 öppnar vakterna bommen vid Bornholmer Straße.",
+            "en": "Thousands of people gather at the border. At about 11.30 p.m. the guards raise the barrier at Bornholmer Straße.",
+            "de": "Tausende Menschen sammeln sich an der Grenze. Gegen 23.30 Uhr öffnen die Posten den Schlagbaum an der Bornholmer Straße.",
+            "es": "Miles de personas se reúnen en la frontera. Hacia las 23:30 los guardias levantan la barrera en Bornholmer Straße.",
+            "fr": "Des milliers de personnes se rassemblent à la frontière. Vers 23 h 30, les gardes lèvent la barrière à la Bornholmer Straße."
+          }
+        },
+        {
+          "at": 14300,
+          "text": {
+            "sv": "Omkring midnatt är alla övergångar i staden öppna. Muren har delat Berlin i drygt 28 år.",
+            "en": "Around midnight every crossing in the city is open. The Wall has divided Berlin for just over 28 years.",
+            "de": "Gegen Mitternacht sind alle Übergänge der Stadt offen. Die Mauer hat Berlin gut 28 Jahre lang geteilt.",
+            "es": "Hacia medianoche todos los pasos de la ciudad están abiertos. El Muro ha dividido Berlín más de 28 años.",
+            "fr": "Vers minuit, tous les passages de la ville sont ouverts. Le Mur a divisé Berlin pendant un peu plus de 28 ans."
+          }
+        }
+      ],
+      "track": "data/animationer/berlinmurens-fall.json"
+    },
+    {
       "event": "auschwitz-befrias",
       "type": "animation",
       "tragedy": true,
@@ -661,6 +724,51 @@
           }
         }
       ]
+    },
+    {
+      "event": "holodomor",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "umn-chgs-holodomor",
+        "holodomormuseet-historia",
+        "riksdagen-2022-23-uu14",
+        "wp-holodomor"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet; svälten drabbade hela sovjetiska Ukraina. De flesta beräkningar ligger mellan 3,5 och 7 miljoner döda. Ukraina och 33 andra FN-stater erkänner Holodomor som folkmord; forskare är oense. Sveriges riksdag avslog 2023 ett förslag om det. Utrikesutskottet kallade svälten avsiktlig, men ansåg att riksdagen inte ska avgöra vad som är folkmord.",
+        "en": "The dot shows only the country; the famine struck the whole of Soviet Ukraine. Most estimates lie between 3.5 and 7 million dead. Ukraine and 33 other UN states recognise the Holodomor as genocide; scholars disagree. In 2023 the Swedish parliament rejected a proposal to do so. Its foreign affairs committee called the famine deliberate, but held that parliament should not decide what is genocide.",
+        "de": "Der Punkt zeigt nur das Land; der Hunger traf die ganze sowjetische Ukraine. Die meisten Schätzungen nennen 3,5 bis 7 Millionen Tote. Die Ukraine und 33 weitere UN-Staaten erkennen den Holodomor als Völkermord an; die Forschung ist uneins. Schwedens Parlament lehnte 2023 einen Antrag dazu ab. Sein Auswärtiger Ausschuss nannte die Hungersnot vorsätzlich herbeigeführt, meinte aber, das Parlament solle nicht entscheiden, was Völkermord ist.",
+        "es": "El punto muestra solo el país; el hambre afectó a toda la Ucrania soviética. La mayoría de las estimaciones van de 3,5 a 7 millones de muertos. Ucrania y otros 33 Estados de la ONU reconocen el Holodomor como genocidio; los investigadores discrepan. El Parlamento sueco rechazó en 2023 una propuesta de hacerlo. Su comisión de Exteriores calificó la hambruna de deliberada, pero sostuvo que no corresponde al Parlamento decidir qué es genocidio.",
+        "fr": "Le point montre seulement le pays ; la famine a frappé toute l’Ukraine soviétique. La plupart des estimations vont de 3,5 à 7 millions de morts. L’Ukraine et 33 autres États de l’ONU reconnaissent l’Holodomor comme génocide ; les chercheurs en débattent. Le Parlement suédois a rejeté en 2023 une proposition en ce sens. Sa commission des affaires étrangères a jugé la famine délibérée, mais a estimé que ce n’est pas au Parlement de décider ce qui est un génocide."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Åren 1932–1933 svälter människor ihjäl i sovjetiska Ukraina. Stalins regim fortsätter att ta spannmål från bönderna trots svälten och säger nej till hjälp från utlandet.",
+            "en": "In 1932–1933 people starve to death in Soviet Ukraine. Stalin’s regime goes on taking grain from the farmers despite the famine and refuses help from abroad.",
+            "de": "1932–1933 verhungern Menschen in der sowjetischen Ukraine. Stalins Regime nimmt den Bauern trotz des Hungers weiter Getreide weg und lehnt Hilfe aus dem Ausland ab.",
+            "es": "En 1932–1933 la gente muere de hambre en la Ucrania soviética. El régimen de Stalin sigue quitando grano a los campesinos pese al hambre y rechaza la ayuda del extranjero.",
+            "fr": "En 1932–1933, des gens meurent de faim en Ukraine soviétique. Malgré la famine, le régime de Staline continue de prendre du grain aux paysans et refuse l’aide de l’étranger."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Miljontals människor dog, de flesta bönder och bybor. En studie av befolkningen räknar med omkring 3,9 miljoner döda. Ordet Holodomor betyder död genom svält.",
+            "en": "Millions of people died, most of them farmers and villagers. One population study puts the number of dead at about 3.9 million. The word Holodomor means death by starvation.",
+            "de": "Millionen Menschen starben, die meisten Bauern und Dorfbewohner. Eine Bevölkerungsstudie kommt auf rund 3,9 Millionen Tote. Das Wort Holodomor bedeutet Tod durch Hunger.",
+            "es": "Murieron millones de personas, la mayoría campesinos y habitantes de aldeas. Un estudio demográfico calcula unos 3,9 millones de muertos. La palabra Holodomor significa muerte por hambre.",
+            "fr": "Des millions de personnes sont mortes, surtout des paysans et des villageois. Une étude démographique compte environ 3,9 millions de morts. Le mot Holodomor signifie mort par la faim."
+          }
+        }
+      ],
+      "track": "data/animationer/holodomor.json"
     },
     {
       "event": "herero-och-nama-folkmordet",
@@ -926,6 +1034,25 @@
         {"at": 14800, "text": {"sv": "Lägret faller. Över 1 300 dör på den brittiska sidan, hundratals av dem afrikaner. Mellan 1 000 och 3 000 zuluer dör.", "en": "The camp falls. Over 1,300 die on the British side, hundreds of them Africans. Between 1,000 and 3,000 Zulus die.", "de": "Das Lager fällt. Über 1.300 sterben auf britischer Seite, darunter Hunderte Afrikaner. 1.000–3.000 Zulu sterben.", "es": "El campamento cae. Mueren más de 1300 en el lado británico, cientos de ellos africanos, y entre 1000 y 3000 zulúes.", "fr": "Le camp tombe. Plus de 1 300 morts côté britannique, dont des centaines d’Africains, et 1 000 à 3 000 Zoulous."}}
       ],
       "track": "data/animationer/slaget-vid-isandlwana.json"
+    },
+    {
+      "event": "slaget-vid-midway",
+      "type": "animation",
+      "scene": "strid",
+      "duration": 20000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["usn-combat-narrative-midway", "wp-midway"],
+      "caption": {"sv": "Stora tecken: hangarfartyg. Små: flygplan, färre än i verkligheten. Bleka tecken: utslagna. Streckad pil: plan som viker. Skissen är schematisk: lägena är ungefärliga och flera anfall visas som ett. Andra fartyg visas inte. Slaget varade till 7 juni.", "en": "Large symbols: aircraft carriers. Small: aircraft, fewer than in reality. Faded symbols: knocked out. Dashed arrow: aircraft turning back. The sketch is schematic: positions are approximate and several attacks are shown as one. Other ships are not shown. The battle lasted until 7 June.", "de": "Große Zeichen: Flugzeugträger. Kleine: Flugzeuge, weniger als in Wirklichkeit. Blasse Zeichen: außer Gefecht. Gestrichelter Pfeil: Flugzeuge, die weichen. Die Skizze ist schematisch: Die Positionen sind ungefähr, mehrere Angriffe sind als einer zu sehen. Andere Schiffe fehlen. Die Schlacht dauerte bis zum 7. Juni.", "es": "Signos grandes: portaaviones. Pequeños: aviones, menos que en la realidad. Signos pálidos: fuera de combate. Flecha discontinua: aviones que retroceden. El dibujo es esquemático: las posiciones son aproximadas y varios ataques se muestran como uno. Otros buques no aparecen. La batalla duró hasta el 7 de junio.", "fr": "Grands signes : porte-avions. Petits : avions, moins nombreux qu’en réalité. Signes pâles : hors de combat. Flèche en tirets : avions qui se replient. Le croquis est schématique : les positions sont approximatives et plusieurs attaques sont montrées comme une seule. Les autres navires n’apparaissent pas. La bataille dura jusqu’au 7 juin."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Fyra japanska hangarfartyg närmar sig Midway. Tre amerikanska väntar.", "en": "Four Japanese aircraft carriers approach Midway. Three American ones wait.", "de": "Vier japanische Flugzeugträger nähern sich Midway. Drei amerikanische warten.", "es": "Cuatro portaaviones japoneses se acercan a Midway. Tres estadounidenses esperan.", "fr": "Quatre porte-avions japonais approchent de Midway. Trois américains attendent."}},
+        {"at": 3600, "text": {"sv": "Japanska flygplan bombar Midway. Plan från ön anfaller fartygen men slås tillbaka.", "en": "Japanese aircraft bomb Midway. Aircraft from the island attack the ships but are driven back.", "de": "Japanische Flugzeuge bombardieren Midway. Flugzeuge der Insel greifen die Schiffe vergeblich an.", "es": "Aviones japoneses bombardean Midway. Los de la isla atacan los buques, pero son rechazados.", "fr": "Des avions japonais bombardent Midway. Ceux de l’île attaquent les navires, mais sont repoussés."}},
+        {"at": 7800, "text": {"sv": "De flesta amerikanska torpedplanen skjuts ned. Sedan träffar störtbombare tre hangarfartyg.", "en": "Most of the American torpedo planes are shot down. Then dive bombers hit three carriers.", "de": "Die meisten US-Torpedoflugzeuge werden abgeschossen. Dann treffen Sturzbomber drei Träger.", "es": "La mayoría de los aviones torpederos de EE. UU. cae. Bombarderos en picado alcanzan tres portaaviones.", "fr": "La plupart des avions-torpilleurs américains tombent. Des bombardiers en piqué touchent trois porte-avions."}},
+        {"at": 12000, "text": {"sv": "Plan från Hiryu, det fjärde, träffar Yorktown. På eftermiddagen träffas även Hiryu.", "en": "Aircraft from the fourth, Hiryu, hit Yorktown. In the afternoon Hiryu is hit too.", "de": "Flugzeuge der Hiryu treffen die Yorktown. Am Nachmittag wird die Hiryu getroffen.", "es": "Aviones del cuarto, el Hiryu, alcanzan el Yorktown. Por la tarde alcanzan también al Hiryu.", "fr": "Des avions du Hiryu touchent le Yorktown. L’après-midi, le Hiryu est touché à son tour."}},
+        {"at": 15800, "text": {"sv": "Fyra japanska hangarfartyg och ett amerikanskt sjunker. 3 057 japaner och 307 amerikaner dör.", "en": "Four Japanese carriers and one American sink. 3,057 Japanese and 307 Americans die.", "de": "Vier japanische Träger und ein amerikanischer sinken. 3.057 Japaner und 307 Amerikaner sterben.", "es": "Se hunden cuatro portaaviones japoneses y uno estadounidense. Mueren 3057 japoneses y 307 estadounidenses.", "fr": "Quatre porte-avions japonais et un américain coulent. 3 057 Japonais et 307 Américains meurent."}}
+      ],
+      "track": "data/animationer/slaget-vid-midway.json"
     },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
     {
@@ -1561,6 +1688,106 @@
         }
       ],
       "track": "data/animationer/mohenjo-daro.json"
+    },
+    {
+      "event": "lapitakulturen-i-bismarckarkipelagen",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "petchey-kirch-2019-toaga",
+        "burley-2012-nukuleka",
+        "b4a1a1-2025-stilla-havet",
+        "wilmshurst-2011-ostpolynesien",
+        "ioannidis-2021-polynesien",
+        "snl-new-zealands-historie",
+        "wp-lapita-culture",
+        "wp-history-of-hawaii",
+        "wp-easter-island"
+      ],
+      "events": [
+        "lapitakulturen-i-bismarckarkipelagen",
+        "gravfaltet-i-teouma",
+        "lapitafolket-nar-samoa",
+        "lapitafolket-nar-tonga",
+        "polynesier-nar-hawaii",
+        "polynesier-nar-sallskapsoarna",
+        "polynesier-nar-rapa-nui",
+        "polynesier-nar-marquesas",
+        "polynesier-nar-aotearoa"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval och visar inga resvägar. Åren är ungefärliga och källorna skiljer sig: en punkt med ett spann tonas in under hela spannet. Lapitakulturen kan ha börjat först omkring 1300 f.Kr. Tonga kan ha nåtts före Samoa. En stor genomgång från 2011 sätter Hawaii, Rapa Nui, Marquesasöarna och Aotearoa till omkring 1190–1290. Hawaii och Rapa Nui kan alltså vara senare än här, och Aotearoa tidigare. Åren går olika fort.",
+        "en": "The dots are a selection and show no routes. The years are approximate and the sources differ: a dot with a date range fades in over the whole range. The Lapita culture may have begun only around 1300 BC. Tonga may have been reached before Samoa. A large 2011 review dates Hawaii, Rapa Nui, the Marquesas and Aotearoa to about 1190–1290. Hawaii and Rapa Nui may therefore be later than shown here, and Aotearoa earlier. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl und zeigen keine Reisewege. Die Jahre sind ungefähr, und die Quellen weichen voneinander ab: Ein Punkt mit einer Zeitspanne wird über die ganze Spanne eingeblendet. Die Lapita-Kultur begann vielleicht erst um 1300 v. Chr. Tonga wurde möglicherweise vor Samoa erreicht. Eine große Auswertung von 2011 datiert Hawaii, Rapa Nui, die Marquesas und Aotearoa auf etwa 1190–1290. Hawaii und Rapa Nui könnten also später sein als hier gezeigt, Aotearoa früher. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección y no muestran rutas. Los años son aproximados y las fuentes difieren: un punto con un intervalo aparece poco a poco a lo largo de todo el intervalo. La cultura lapita pudo no empezar hasta hacia 1300 a. C. Es posible que se llegara a Tonga antes que a Samoa. Una gran revisión de 2011 fecha Hawái, Rapa Nui, las Marquesas y Aotearoa hacia 1190–1290. Por tanto, Hawái y Rapa Nui podrían ser posteriores a lo que se ve aquí, y Aotearoa anterior. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection et ne montrent aucun itinéraire. Les dates sont approximatives et les sources divergent : un point daté par un intervalle apparaît peu à peu sur tout cet intervalle. La culture lapita n’a peut-être commencé que vers 1300 av. J.-C. Les Tonga ont peut-être été atteintes avant les Samoa. Une grande synthèse de 2011 date Hawaï, Rapa Nui, les Marquises et Aotearoa d’environ 1190–1290. Hawaï et Rapa Nui pourraient donc être plus tardives qu’ici, et Aotearoa plus ancienne. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Lapitakulturen, känd för sin mönstrade keramik, växer fram i Bismarckarkipelagen.",
+            "en": "The Lapita culture, known for its patterned pottery, emerges in the Bismarck Archipelago.",
+            "de": "Die Lapita-Kultur, bekannt für ihre gemusterte Keramik, entsteht im Bismarck-Archipel.",
+            "es": "La cultura lapita, conocida por su cerámica decorada, surge en el archipiélago Bismarck.",
+            "fr": "La culture lapita, connue pour sa poterie décorée, apparaît dans l’archipel Bismarck."
+          }
+        },
+        {
+          "at": 6000,
+          "text": {
+            "sv": "Lapitafolket seglar österut, till Vanuatu och vidare till Tonga och Samoa.",
+            "en": "The Lapita people sail east, to Vanuatu and on to Tonga and Samoa.",
+            "de": "Die Lapita-Leute segeln nach Osten: nach Vanuatu und weiter nach Tonga und Samoa.",
+            "es": "El pueblo lapita navega hacia el este: a Vanuatu y después a Tonga y Samoa.",
+            "fr": "Le peuple lapita navigue vers l’est : vers le Vanuatu, puis les Tonga et les Samoa."
+          }
+        },
+        {
+          "at": 11200,
+          "text": {
+            "sv": "Sedan dröjer det länge. Polynesisk kultur växer fram i västra Polynesien.",
+            "en": "Then a long time passes. Polynesian culture develops in western Polynesia.",
+            "de": "Dann vergeht lange Zeit. In Westpolynesien entsteht die polynesische Kultur.",
+            "es": "Después pasa mucho tiempo. En la Polinesia occidental se forma la cultura polinesia.",
+            "fr": "Puis un long temps s’écoule. La culture polynésienne se forme en Polynésie occidentale."
+          }
+        },
+        {
+          "at": 15500,
+          "text": {
+            "sv": "Polynesiska sjöfarare når öarna i öster: Sällskapsöarna, Hawaii, Marquesasöarna och Rapa Nui.",
+            "en": "Polynesian navigators reach the islands of the east: the Society Islands, Hawaii, the Marquesas and Rapa Nui.",
+            "de": "Polynesische Seefahrer erreichen die Inseln im Osten: die Gesellschaftsinseln, Hawaii, die Marquesas und Rapa Nui.",
+            "es": "Los navegantes polinesios alcanzan las islas del este: las islas de la Sociedad, Hawái, las Marquesas y Rapa Nui.",
+            "fr": "Les navigateurs polynésiens atteignent les îles de l’Est : les îles de la Société, Hawaï, les Marquises et Rapa Nui."
+          }
+        },
+        {
+          "at": 22800,
+          "text": {
+            "sv": "Mellan omkring 1250 och 1350 kommer de till Aotearoa, Nya Zeeland.",
+            "en": "Between about 1250 and 1350 they come to Aotearoa, New Zealand.",
+            "de": "Zwischen etwa 1250 und 1350 kommen sie nach Aotearoa, Neuseeland.",
+            "es": "Entre 1250 y 1350, aproximadamente, llegan a Aotearoa, Nueva Zelanda.",
+            "fr": "Entre 1250 et 1350 environ, ils arrivent en Aotearoa, la Nouvelle-Zélande."
+          }
+        },
+        {
+          "at": 26500,
+          "text": {
+            "sv": "Årtalen kommer från arkeologi och DNA. Öarnas folk har också egna muntliga traditioner, som på Rapa Nui om hövdingen Hotu Matuʻa.",
+            "en": "The dates come from archaeology and DNA. The islanders also have their own oral traditions, such as the one of the chief Hotu Matuʻa on Rapa Nui.",
+            "de": "Die Jahreszahlen stammen aus Archäologie und DNA. Die Inselvölker haben auch eigene mündliche Überlieferungen, auf Rapa Nui etwa die vom Häuptling Hotu Matuʻa.",
+            "es": "Las fechas proceden de la arqueología y del ADN. Los isleños tienen además sus propias tradiciones orales, como la del jefe Hotu Matuʻa en Rapa Nui.",
+            "fr": "Les dates viennent de l’archéologie et de l’ADN. Les insulaires ont aussi leurs propres traditions orales, comme celle du chef Hotu Matuʻa à Rapa Nui."
+          }
+        }
+      ],
+      "track": "data/animationer/lapitakulturen-i-bismarckarkipelagen.json"
     }
   ],
   "journeys": [

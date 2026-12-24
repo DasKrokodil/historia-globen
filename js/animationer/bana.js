@@ -179,6 +179,13 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true, vinkeln 
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
 }
 
+// ---------- Meteorskurar (js/animationer/stjarnfall.js) ----------
+/** Minuten då andelen u av en skurs meteorer har fallit, när tätheten ökar jämnt från första till tätaste minuten och minskar jämnt till sista. */
+export function skurtid([forsta, topp, sista], u) {
+  const hela = sista - forsta, fore = (topp - forsta) / hela;
+  return u < fore ? forsta + Math.sqrt(u * hela * (topp - forsta)) : sista - Math.sqrt((1 - u) * hela * (sista - topp));
+}
+
 // ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
 /** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
 export function truppVid(rader, nr, start, ms) {
