@@ -151,7 +151,7 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - `events` i posten är händelsernas id i årsordning. **Skriv inga fakta i serien:** plats, år, osäkerhet och källor kommer ur händelserna. Saknas en händelse i serien, lägg den som ett issue och inte som en rad här.
 - **Samma definition för alla** händelser i serien, och skriv den i `caption`. Skriv aldrig vem som var först.
 - `track` har `view`, `years`, `labels` och för jordgloben `camera`:
-  - `view: "world"` är en platt världskarta framför jordgloben, för en serie i flera världsdelar. `view: "globe"` är jordgloben, för en serie som ryms på ena halvan.
+  - `view: "world"` är en platt världskarta framför jordgloben, för en serie i flera världsdelar. `view: "globe"` är jordgloben, för en serie som ryms på ena halvan. Med `frame` (`[väst, syd, öst, nord]`) visar `world` bara en del av världen; en karta över datumgränsen har ett östvärde över 180.
   - `years` är `[millisekund, år]`. Ge täta år mer tid och tomma årtionden mindre, och skriv i `caption` att åren går olika fort.
   - `labels`: korta namn. Två skyltar visas samtidigt; sätt `side` (`west`) och `dy` så att grannar inte krockar. `keep` (`all` eller `wide`) står kvar i slutbilden: välj få, långt från varandra.
 - En händelse med ett ungefärligt spann (`~` eller `?` i `edtf`) tonas in under hela spannet, och skylten visar spannet med "cirka".
