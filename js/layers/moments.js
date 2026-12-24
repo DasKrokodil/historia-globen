@@ -50,6 +50,8 @@ export class MomentsLayer {
     for (const typ of typer) for (const m of doc?.moments ?? []) if (m.type === typ && this.coords(m.from ?? m.event)) this.items.set(m.event, m);
     // En händelse som är ett steg i en animation (Sobral i månskuggan) får samma knapp, om den inte har ett eget ögonblick (#4772)
     if (this.animationer) for (const m of doc?.moments ?? []) for (const s of m.type === 'animation' ? m.steps ?? [] : []) if (s.event && !this.items.has(s.event) && this.coords(s.event)) this.items.set(s.event, m);
+    // Samma sak för händelserna i en serie (#4739): varje plats som tänds har knappen
+    if (this.animationer) for (const m of doc?.moments ?? []) for (const id of m.type === 'animation' ? m.events ?? [] : []) if (!this.items.has(id) && this.coords(id)) this.items.set(id, m);
   }
 
   /** Ögonblickets plats: händelsens, eller platsen för händelsen i `from` (uppskjutningsplatsen när händelsen ligger vid landningen). */
