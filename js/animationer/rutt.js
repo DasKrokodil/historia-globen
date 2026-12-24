@@ -1,6 +1,6 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492 och Vasco da Gama 1498; en ny rutt behöver bara en post och en fil med lägen.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492, Vasco da Gama 1498 och Magellan–Elcano 1519–1522; en ny rutt behöver bara en post och en fil med lägen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
