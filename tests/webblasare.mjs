@@ -4108,6 +4108,7 @@ async function run(browser, vp) {
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
+      { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
       { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
       { id: 'la-cumparsita-1916', scen: 'samtidighet' },
