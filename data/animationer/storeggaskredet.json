@@ -1,0 +1,29 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Hur lång tid tsunamin från Storeggaskredet tog till sex platser, i minuter efter att skredet började, ur datormodellen i Bondevik m.fl. 2005 (öppnad 2026-12-24). Shetland och Färöarna: 1,5 timmar står i texten (s. 202). Sula, Austrheim, Bjugn och Island är avlästa i figur 2 (när kurvan lämnar noll, vid högsta skredfart 35 m/s) och ungefärliga, cirka 5–10 minuter åt båda håll. Vid de norska platserna börjar vågen med att havet sjunker. Efter 2 timmar är fronten enligt figur 8 framme vid Färöarna och Shetland och närmar sig Grönland, Island och Skottland; i figur 2 börjar havet stiga vid modellens punkt utanför Island strax före 2 timmar. Skottland (cirka 5 timmar i figur 2) är inte med: den grunda Nordsjön bromsar vågen, och här räknas farten jämn åt varje håll. Därför slutar animationen vid 2 timmar. Lägena är modellens punkter i tabell 1, omräknade från grader och minuter. Rad för rad: Sula, Austrheim, Bjugn, Shetland, Färöarna (Suderøy), Island. Början är händelsens plats i skredområdet.",
+  "source": "bondevik-2005-storegga",
+  "medium": "sea",
+  "hours": 2,
+  "iso": 0.5,
+  "clock": {"sv": "{time} efter skredets början", "en": "{time} after the slide began", "de": "{time} nach der Rutschung", "es": "{time} tras el deslizamiento", "fr": "{time} après le glissement"},
+  "play": [2500, 16000],
+  "camera": [
+    [0, 63, 0, 1.65],
+    [2, 63, 0, 1.6]
+  ],
+  "places": [
+    {"name": {"sv": "Storegga", "en": "Storegga", "de": "Storegga", "es": "Storegga", "fr": "Storegga"}, "dy": -26, "wide": true},
+    {"row": 0, "name": {"sv": "Sula", "en": "Sula", "de": "Sula", "es": "Sula", "fr": "Sula"}},
+    {"row": 3, "name": {"sv": "Shetland", "en": "Shetland", "de": "Shetland", "es": "Shetland", "fr": "Shetland"}, "dy": 22, "time": {"sv": "ca 1,5 tim", "en": "about 1.5 h", "de": "ca. 1,5 Std.", "es": "unas 1,5 h", "fr": "env. 1,5 h"}},
+    {"row": 4, "name": {"sv": "Färöarna", "en": "Faroes", "de": "Färöer", "es": "Feroe", "fr": "Féroé"}, "side": "west", "time": {"sv": "ca 1,5 tim", "en": "about 1.5 h", "de": "ca. 1,5 Std.", "es": "unas 1,5 h", "fr": "env. 1,5 h"}}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [62.583, 5.85, 35],
+    [60.667, 4.7, 85],
+    [63.967, 9.8, 95],
+    [60.783, -0.8, 90],
+    [61.467, -6.55, 90],
+    [65.2, -12.9, 110]
+  ]
+}

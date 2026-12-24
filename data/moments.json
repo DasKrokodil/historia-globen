@@ -31,6 +31,7 @@
       ],
       "track": "data/animationer/halleys-komet-over-england-1066.json"
     },
+    {"event": "tebbutts-komet-1861", "type": "animation", "scene": "komet", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["jpl-horizons-c1861j1", "jpl-horizons-sol-1861", "chatfield-kometen-1861", "wp-great-comet-1861"], "caption": {"sv": "Kometen visas över den plats som hade den rakt ovanför sig (i zenit) klockan 8 världstid, omkring 18 i Windsor. Lägena är beräknade med NASA/JPL:s system Horizons. Den gula linjen är kometens väg. En prick är en utvald dag: varje dag 25 juni–6 juli, annars med flera dagars mellanrum. Den ljusa prickade linjen visar väderstrecket från Windsor när kometen stod över horisonten där. Svansen pekar bort från solen; dess längd och kometens storlek och höjd är tecknade.", "en": "The comet is shown above the place that had it directly overhead (at the zenith) at 8 a.m. Universal Time, about 6 p.m. in Windsor. The positions are calculated with NASA/JPL’s Horizons system. The yellow line is the comet’s path. Each dot is a chosen day: every day from 25 June to 6 July, otherwise several days apart. The pale dotted line shows the direction from Windsor when the comet was above the horizon there. The tail points away from the Sun; its length and the comet’s size and height are drawn.", "de": "Der Komet steht über dem Ort, der ihn um 8 Uhr Weltzeit, etwa 18 Uhr in Windsor, genau über sich (im Zenit) hatte. Die Positionen sind mit dem System Horizons von NASA/JPL berechnet. Die gelbe Linie ist die Bahn des Kometen. Jeder Punkt ist ein ausgewählter Tag: vom 25. Juni bis 6. Juli täglich, sonst im Abstand mehrerer Tage. Die helle gepunktete Linie zeigt die Richtung von Windsor aus, solange der Komet dort über dem Horizont stand. Der Schweif zeigt von der Sonne weg; seine Länge sowie Größe und Höhe des Kometen sind gezeichnet.", "es": "El cometa aparece sobre el lugar que lo tenía justo encima (en el cenit) a las 8, hora universal, hacia las 18 en Windsor. Las posiciones están calculadas con el sistema Horizons de NASA/JPL. La línea amarilla es el recorrido del cometa. Cada punto es un día elegido: a diario del 25 de junio al 6 de julio; el resto, con varios días de separación. La línea clara de puntos muestra la dirección desde Windsor cuando el cometa estaba allí sobre el horizonte. La cola apunta en sentido opuesto al Sol; su longitud y el tamaño y la altura del cometa están dibujados.", "fr": "La comète est montrée au-dessus du lieu qui l’avait à la verticale (au zénith) à 8 h, temps universel, vers 18 h à Windsor. Les positions sont calculées avec le système Horizons de la NASA et du JPL. La ligne jaune est le trajet de la comète. Chaque point est un jour choisi : tous les jours du 25 juin au 6 juillet, sinon à plusieurs jours d’intervalle. Le pointillé clair indique la direction depuis Windsor quand la comète y était au-dessus de l’horizon. La queue pointe à l’opposé du Soleil ; sa longueur, la taille et la hauteur de la comète sont dessinées."}, "steps": [{"at": 0, "event": "tebbutts-komet-1861", "text": {"sv": "Den 13 maj 1861 upptäcker John Tebbutt kometen från Windsor i Australien. Den är ännu ljussvag.", "en": "On 13 May 1861 John Tebbutt discovers the comet from Windsor, Australia. It is still faint.", "de": "Am 13. Mai 1861 entdeckt John Tebbutt den Kometen von Windsor in Australien aus. Er ist noch lichtschwach.", "es": "El 13 de mayo de 1861 John Tebbutt descubre el cometa desde Windsor, en Australia. Todavía es débil.", "fr": "Le 13 mai 1861, John Tebbutt découvre la comète depuis Windsor, en Australie. Elle est encore peu lumineuse."}}, {"at": 5613, "text": {"sv": "I juni kommer den allt närmare jorden. Den rör sig allt snabbare norrut på himlen.", "en": "In June it comes ever closer to Earth, moving north across the sky faster and faster.", "de": "Im Juni kommt er der Erde immer näher und zieht am Himmel immer schneller nach Norden.", "es": "En junio se acerca cada vez más a la Tierra y avanza cada vez más deprisa hacia el norte.", "fr": "En juin, elle s’approche de la Terre et file de plus en plus vite vers le nord."}}, {"at": 10026, "text": {"sv": "Den 29 juni syns den från norra halvklotet, före nyheten om upptäckten. Dagen efter är den som närmast: cirka 20 miljoner kilometer bort.", "en": "On 29 June it is seen from the northern hemisphere, ahead of news of the discovery. Next day it is closest: about 20 million kilometres away.", "de": "Am 29. Juni ist er auf der Nordhalbkugel zu sehen, noch vor der Entdeckungsnachricht. Tags darauf ist er am nächsten: rund 20 Millionen Kilometer.", "es": "El 29 de junio se ve desde el hemisferio norte, antes que la noticia del hallazgo. Al día siguiente está más cerca: a unos 20 millones de kilómetros.", "fr": "Le 29 juin, on la voit de l’hémisphère nord, avant la nouvelle de la découverte. Le lendemain, elle est au plus près : environ 20 millions de kilomètres."}}, {"at": 16900, "text": {"sv": "I mitten av augusti syns kometen inte längre för blotta ögat, men i teleskop ända till maj 1862. Kring den 30 juni hade jorden troligen varit inne i dess svans.", "en": "By mid-August the comet can no longer be seen with the naked eye, but telescopes follow it until May 1862. Around 30 June the Earth had probably been inside its tail.", "de": "Mitte August ist der Komet mit bloßem Auge nicht mehr zu sehen, in Teleskopen aber noch bis Mai 1862. Um den 30. Juni hatte sich die Erde wahrscheinlich in seinem Schweif befunden.", "es": "A mediados de agosto el cometa ya no se ve a simple vista, pero sí con telescopio hasta mayo de 1862. Hacia el 30 de junio la Tierra había estado probablemente dentro de su cola.", "fr": "À la mi-août, la comète n’est plus visible à l’œil nu, mais on la suit au télescope jusqu’en mai 1862. Vers le 30 juin, la Terre s’était probablement trouvée dans sa queue."}}], "track": "data/animationer/tebbutts-komet-1861.json"},
     {
       "event": "tjeljabinskmeteoren-2013", "type": "animation", "scene": "meteor", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["cbet-3423-chelyabinsk", "esa-shrbeny-chelyabinsk-catalog", "unoosa-borovicka-chelyabinsk-2014", "wp-chelyabinsk-meteor"],
@@ -111,6 +112,7 @@
       ],
       "track": "data/animationer/krakatau-1883.json"
     },
+    {"event": "tambora-1815", "type": "animation", "tragedy": true, "scene": "nedfall", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["raffles-1830-tambora", "de-jong-boers-1995-tambora", "klingaman-2013-tambora", "marshall-2018-tambora", "wp-1815-tambora"], "caption": {"sv": "Slöjan visar när askan gjorde det mörkt på olika orter, enligt breven som Stamford Raffles samlade in 1815. Den visar inte hur mycket aska som föll. Mellan orterna är den utjämnad, och askan nådde längre än slöjan. Dagen för Bima och Makassar är en tolkning: rapporten från Makassar skriver den 12 april, men dess egna tider pekar på den 11.", "en": "The veil shows when the ash turned the day dark in different towns, according to the letters Stamford Raffles collected in 1815. It does not show how much ash fell. It is smoothed between the towns, and the ash reached further than the veil. The day for Bima and Makassar is an interpretation: the report from Makassar says 12 April, but its own times point to the 11th.", "de": "Der Schleier zeigt, wann es durch die Asche in verschiedenen Orten dunkel wurde, nach den Briefen, die Stamford Raffles 1815 sammelte. Er zeigt nicht, wie viel Asche fiel. Zwischen den Orten ist er geglättet, und die Asche reichte weiter als der Schleier. Der Tag für Bima und Makassar ist eine Deutung: Der Bericht aus Makassar nennt den 12. April, seine eigenen Zeitangaben sprechen aber für den 11.", "es": "El velo muestra cuándo la ceniza oscureció el día en distintas poblaciones, según las cartas que reunió Stamford Raffles en 1815. No muestra cuánta ceniza cayó. Entre las poblaciones está suavizado, y la ceniza llegó más lejos que el velo. El día de Bima y de Macasar es una interpretación: el informe de Macasar dice 12 de abril, pero sus propias horas apuntan al 11.", "fr": "Le voile montre quand la cendre a obscurci le jour dans différentes localités, d’après les lettres réunies par Stamford Raffles en 1815. Il ne montre pas la quantité de cendre tombée. Il est lissé entre les localités, et la cendre est allée plus loin que le voile. Le jour retenu pour Bima et Makassar est une interprétation : le rapport de Makassar dit le 12 avril, mais ses propres horaires indiquent le 11."}, "steps": [{"at": 0, "text": {"sv": "I april 1815 får vulkanen Tambora ett utbrott. Smällarna hörs ända till Java och tas för kanoner.", "en": "In April 1815 the volcano Tambora erupts. The blasts are heard as far as Java and taken for cannon.", "de": "Im April 1815 bricht der Vulkan Tambora aus. Noch auf Java hält man die Schläge für Kanonen.", "es": "En abril de 1815 el volcán Tambora entra en erupción. En Java toman los estallidos por cañonazos.", "fr": "En avril 1815, le volcan Tambora entre en éruption. Jusqu’à Java, on croit entendre des canons."}}, {"at": 4980, "text": {"sv": "På kvällen den 10 april blir utbrottet våldsamt. Dagen efter gör askan det mörkt i Makassar och på östra Java.", "en": "On the evening of 10 April the eruption turns violent. The next day ash brings darkness to Makassar and eastern Java.", "de": "Am Abend des 10. April wird der Ausbruch heftig. Tags darauf verdunkelt Asche Makassar und den Osten Javas.", "es": "La noche del 10 de abril la erupción se vuelve violenta. Al día siguiente la ceniza oscurece Macasar y el este de Java.", "fr": "Le soir du 10 avril, l’éruption devient violente. Le lendemain, la cendre plonge Makassar et l’est de Java dans le noir."}}, {"at": 10740, "text": {"sv": "Den 12 april är det ännu mörkt på östra Java. En brevskrivare äter frukost vid ljus klockan elva.", "en": "On 12 April it is still dark in eastern Java. One letter writer has breakfast by candlelight at eleven.", "de": "Am 12. April ist es im Osten Javas noch dunkel. Ein Briefschreiber frühstückt um elf bei Kerzenlicht.", "es": "El 12 de abril sigue a oscuras el este de Java. El autor de una carta desayuna a las once con velas.", "fr": "Le 12 avril, il fait encore noir dans l’est de Java. À 11 h, un témoin petit-déjeune à la bougie."}}, {"at": 15500, "text": {"sv": "Det var en tragedi. Uppskattningarna går från omkring 60 000 till minst 117 000 döda, de flesta av svält och sjukdomar under åren efteråt på Sumbawa, Lombok och Bali. En tunn dimma högt uppe i luften kylde sedan jorden, och 1816 kallas året utan sommar.", "en": "It was a tragedy. Estimates range from about 60,000 to at least 117,000 dead, most from hunger and disease in the years that followed, on Sumbawa, Lombok and Bali. A thin haze high in the air then cooled the Earth, and 1816 is called the year without a summer.", "de": "Es war eine Tragödie. Schätzungen reichen von etwa 60.000 bis mindestens 117.000 Toten, die meisten durch Hunger und Krankheiten in den Jahren danach auf Sumbawa, Lombok und Bali. Ein dünner Dunst hoch in der Luft kühlte danach die Erde, und 1816 heißt das Jahr ohne Sommer.", "es": "Fue una tragedia. Las estimaciones van de unos 60 000 a al menos 117 000 muertos, la mayoría por hambre y enfermedades en los años siguientes, en Sumbawa, Lombok y Bali. Una fina bruma en lo alto de la atmósfera enfrió después la Tierra, y a 1816 se lo llama el año sin verano.", "fr": "Ce fut une tragédie. Les estimations vont d’environ 60 000 à au moins 117 000 morts, la plupart de faim et de maladie dans les années suivantes, à Sumbawa, Lombok et Bali. Une fine brume en haute atmosphère a ensuite refroidi la Terre, et 1816 est appelée l’année sans été."}}], "track": "data/animationer/tambora-1815.json"},
     {
       "event": "jordbavningen-i-valdivia-1960",
       "type": "animation",
@@ -191,6 +193,166 @@
       "track": "data/animationer/atlantkabeln-1858.json"
     },
     {
+      "event": "saltmarschen",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ghp-dandi-march-1930",
+        "wp-salt-march",
+        "geonames-indien",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Datumen och byarna följer Gandhi Heritage Portal. Mellan rastplatserna är vägen förenklad, och många av byarna är inte med. Figuren står för hela gruppen. Wikipedia anger 385 km; dagsetapperna blir tillsammans cirka 410 km.",
+        "en": "The dates and villages follow the Gandhi Heritage Portal. The route between the halts is simplified, and many of the villages are left out. The figure stands for the whole group. Wikipedia gives 385 km; the daily stages add up to about 410 km.",
+        "de": "Daten und Dörfer folgen dem Gandhi Heritage Portal. Zwischen den Rastorten ist der Weg vereinfacht, und viele der Dörfer fehlen. Die Figur steht für die ganze Gruppe. Wikipedia nennt 385 km; die Tagesetappen ergeben zusammen etwa 410 km.",
+        "es": "Las fechas y las aldeas siguen el Gandhi Heritage Portal. El camino entre las paradas está simplificado y faltan muchas de las aldeas. La figura representa a todo el grupo. Wikipedia da 385 km; las etapas diarias suman unos 410 km.",
+        "fr": "Les dates et les villages suivent le Gandhi Heritage Portal. Entre les haltes, le trajet est simplifié et beaucoup de villages manquent. La figure représente tout le groupe. Wikipédia donne 385 km ; les étapes quotidiennes font au total environ 410 km."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 12 mars 1930 lämnar Gandhi ashramet i Sabarmati med 78 följeslagare.",
+            "en": "On 12 March 1930 Gandhi leaves the ashram at Sabarmati with 78 companions.",
+            "de": "Am 12. März 1930 verlässt Gandhi mit 78 Begleitern den Aschram in Sabarmati.",
+            "es": "El 12 de marzo de 1930, Gandhi sale del ashram de Sabarmati con 78 acompañantes.",
+            "fr": "Le 12 mars 1930, Gandhi quitte l’ashram de Sabarmati avec 78 compagnons."
+          }
+        },
+        {
+          "at": 4100,
+          "hour": 150,
+          "text": {
+            "sv": "De går från by till by i protest mot det brittiska saltmonopolet.",
+            "en": "They walk from village to village in protest against the British salt monopoly.",
+            "de": "Sie gehen von Dorf zu Dorf, aus Protest gegen das britische Salzmonopol.",
+            "es": "Van de aldea en aldea en protesta contra el monopolio británico de la sal.",
+            "fr": "Ils vont de village en village pour protester contre le monopole britannique du sel."
+          }
+        },
+        {
+          "at": 8400,
+          "hour": 341.5,
+          "text": {
+            "sv": "Den 26 mars når de Broach, dagens Bharuch, och korsar floden Narmada.",
+            "en": "On 26 March they reach Broach, today’s Bharuch, and cross the Narmada river.",
+            "de": "Am 26. März erreichen sie Broach, heute Bharuch, und überqueren die Narmada.",
+            "es": "El 26 de marzo llegan a Broach, hoy Bharuch, y cruzan el río Narmada.",
+            "fr": "Le 26 mars, ils arrivent à Broach, l’actuelle Bharuch, et passent la Narmada."
+          }
+        },
+        {
+          "at": 12400,
+          "hour": 491.5,
+          "text": {
+            "sv": "Den 1 april hålls ett stort möte i Surat.",
+            "en": "On 1 April a mass meeting is held in Surat.",
+            "de": "Am 1. April findet in Surat eine große Versammlung statt.",
+            "es": "El 1 de abril se celebra un gran mitin en Surat.",
+            "fr": "Le 1er avril, un grand rassemblement a lieu à Surat."
+          }
+        },
+        {
+          "at": 15400,
+          "hour": 578,
+          "text": {
+            "sv": "Den 5 april är de framme i Dandi vid havet.",
+            "en": "On 5 April they arrive at Dandi, by the sea.",
+            "de": "Am 5. April erreichen sie Dandi am Meer.",
+            "es": "El 5 de abril llegan a Dandi, junto al mar.",
+            "fr": "Le 5 avril, ils arrivent à Dandi, sur la côte."
+          }
+        },
+        {
+          "at": 17800,
+          "hour": 600,
+          "text": {
+            "sv": "Den 6 april bryter Gandhi mot saltlagen. Människor i hela Indien följer efter, och över 60 000 fängslas.",
+            "en": "On 6 April Gandhi breaks the salt law. People across India follow, and more than 60,000 are jailed.",
+            "de": "Am 6. April bricht Gandhi das Salzgesetz. Menschen in ganz Indien folgen ihm, und über 60.000 werden inhaftiert.",
+            "es": "El 6 de abril, Gandhi infringe la ley de la sal. Le siguen personas de toda la India, y más de 60 000 son encarceladas.",
+            "fr": "Le 6 avril, Gandhi enfreint la loi sur le sel. Dans toute l’Inde, on suit son exemple, et plus de 60 000 personnes sont emprisonnées."
+          }
+        }
+      ],
+      "track": "data/animationer/saltmarschen.json"
+    },
+    {
+      "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
+      "caption": {
+        "sv": "Vägen är ungefärlig: källorna anger bara länder och några landmärken. Var han först hölls fången är okänt, andra gången anger Hirth trakten av Lop Nor; punkterna är valda. Ryttaren är förstorad. Källorna skiljer sig om hemkomståret.",
+        "en": "The route is approximate: the sources give only countries and a few landmarks. Where he was first held is unknown; the second time Hirth gives the Lop Nor area; the points are chosen. The rider is enlarged. The sources differ on the year of his return.",
+        "de": "Der Weg ist ungefähr: Die Quellen nennen nur Länder und einige Landmarken. Wo er zuerst gefangen war, ist unbekannt, beim zweiten Mal nennt Hirth die Gegend des Lop Nor; die Punkte sind gewählt. Der Reiter ist vergrößert. Das Rückkehrjahr ist umstritten.",
+        "es": "La ruta es aproximada: las fuentes solo dan países y algunos puntos de referencia. No se sabe dónde estuvo preso primero; la segunda vez, Hirth señala la zona de Lop Nor; los puntos son una elección. El jinete está ampliado. Las fuentes difieren sobre el año del regreso.",
+        "fr": "Le trajet est approximatif : les sources ne citent que des pays et quelques repères. On ignore où il fut d’abord détenu ; la seconde fois, Hirth indique la région du Lop Nor ; les points sont choisis. Le cavalier est agrandi. Les sources divergent sur l’année du retour."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "År 138 f.Kr. skickas Zhang Qian att söka yuezhis hjälp mot xiongnu.",
+          "en": "In 138 BC Zhang Qian is sent to seek the Yuezhi’s help against the Xiongnu.",
+          "de": "138 v. Chr. soll Zhang Qian die Yuezhi um Hilfe gegen die Xiongnu bitten.",
+          "es": "En 138 a. C. Zhang Qian parte a pedir ayuda a los yuezhi contra los xiongnu.",
+          "fr": "En 138 av. J.-C., Zhang Qian part demander l’aide des Yuezhi contre les Xiongnu."
+        } },
+        { "at": 4100, "hour": 0.3, "text": {
+          "sv": "Xiongnu håller honom fången i mer än tio år.",
+          "en": "The Xiongnu hold him captive for over ten years.",
+          "de": "Die Xiongnu halten ihn über zehn Jahre gefangen.",
+          "es": "Los xiongnu lo tienen preso más de diez años.",
+          "fr": "Les Xiongnu le retiennent plus de dix ans."
+        } },
+        { "at": 6700, "hour": 10.4, "text": {
+          "sv": "Han flyr västerut till Fergana och Baktrien.",
+          "en": "He escapes west to Fergana and Bactria.",
+          "de": "Er flieht westwärts nach Fergana und Baktrien.",
+          "es": "Huye al oeste, a Fergana y Bactriana.",
+          "fr": "Il fuit vers l’ouest : Ferghana, puis Bactriane."
+        } },
+        { "at": 9300, "hour": 10.6, "text": {
+          "sv": "Yuezhi vill inte strida. Han stannar i väster ett år.",
+          "en": "The Yuezhi will not fight. He stays in the west for a year.",
+          "de": "Die Yuezhi wollen nicht kämpfen. Er bleibt ein Jahr im Westen.",
+          "es": "Los yuezhi no quieren luchar. Se queda un año en el oeste.",
+          "fr": "Les Yuezhi refusent la guerre. Il reste un an à l’ouest."
+        } },
+        { "at": 12500, "hour": 11.6, "text": {
+          "sv": "Han vänder hem längs bergen i söder.",
+          "en": "He heads home along the southern mountains.",
+          "de": "Er kehrt an den Bergen im Süden zurück.",
+          "es": "Regresa junto a las montañas del sur.",
+          "fr": "Il rentre le long des monts du sud."
+        } },
+        { "at": 14650, "hour": 11.75, "text": {
+          "sv": "Xiongnu håller honom fången igen, över ett år.",
+          "en": "The Xiongnu hold him again, for over a year.",
+          "de": "Wieder halten ihn die Xiongnu fest, über ein Jahr.",
+          "es": "Los xiongnu lo retienen otro año largo.",
+          "fr": "Les Xiongnu le reprennent, plus d’un an."
+        } },
+        { "at": 17100, "hour": 12.8, "text": {
+          "sv": "När deras härskare dör flyr han.",
+          "en": "When their ruler dies, he escapes.",
+          "de": "Als ihr Herrscher stirbt, flieht er.",
+          "es": "Cuando muere su soberano, huye.",
+          "fr": "À la mort de leur chef, il s’enfuit."
+        } },
+        { "at": 19100, "hour": 12.95, "text": {
+          "sv": "Zhang Qian, utsänd 138 f.Kr., är hemma 126 eller 125 f.Kr. med kunskap om länderna i väster. Av drygt hundra män återvänder två.",
+          "en": "Zhang Qian, sent out in 138 BC, is home in 126 or 125 BC with knowledge of the lands to the west. Of more than a hundred men, two return.",
+          "de": "Zhang Qian, 138 v. Chr. entsandt, ist 126 oder 125 v. Chr. zurück, mit Wissen über die Länder im Westen. Von über hundert Männern kehren zwei heim.",
+          "es": "Zhang Qian, enviado en 138 a. C., vuelve en 126 o 125 a. C. con conocimientos sobre los países del oeste. De más de cien hombres regresan dos.",
+          "fr": "Zhang Qian, envoyé en 138 av. J.-C., revient en 126 ou 125 av. J.-C. avec des connaissances sur les pays de l’ouest. Sur plus de cent hommes, deux reviennent."
+        } }
+      ],
+      "track": "data/animationer/zhang-qian-sidenvagen.json"
+    },
+    {
       "event": "zheng-hes-resor",
       "type": "animation",
       "scene": "rutt",
@@ -232,6 +394,27 @@
         {"at": 16500, "hour": 33.5, "text": {"sv": "Han landar på Le Bourget vid Paris efter 33 timmar och 30 minuter.", "en": "He lands at Le Bourget near Paris after 33 hours and 30 minutes.", "de": "Nach 33 Stunden und 30 Minuten landet er in Le Bourget bei Paris.", "es": "Aterriza en Le Bourget, cerca de París, tras 33 horas y 30 minutos.", "fr": "Il se pose au Bourget, près de Paris, après 33 heures et 30 minutes."}}
       ],
       "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
+    },
+    {
+      "event": "ibn-battuta-resa",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-ibn-battuta", "wp-rihla"],
+      "caption": {"sv": "Linjen följer hans egen berättelse, dikterad ur minnet efter resorna. Forskare tror inte att han såg alla platser, och en del är lånat från andra författare. Streckat: resan till Kina, som vissa forskare ifrågasätter. De tvivelaktiga besöken i Sanaa och Bolghar är utelämnade. Åren är ungefärliga och vägen är förenklad.", "en": "The line follows his own account, dictated from memory after his travels. Scholars do not believe he saw every place, and parts are borrowed from other writers. Dashed: the journey to China, which some scholars question. The doubtful visits to Sana’a and Bolghar are left out. The years are approximate and the route is simplified.", "de": "Die Linie folgt seinem eigenen Bericht, nach den Reisen aus dem Gedächtnis diktiert. Forscher glauben nicht, dass er alle Orte sah, und manches ist von anderen Autoren übernommen. Gestrichelt: die Reise nach China, die manche Forscher anzweifeln. Die zweifelhaften Besuche in Sanaa und Bolghar fehlen. Die Jahre sind ungefähr, der Weg ist vereinfacht.", "es": "La línea sigue su propio relato, dictado de memoria tras los viajes. Los investigadores no creen que viera todos los lugares, y una parte procede de otros autores. En trazos: el viaje a China, que algunos investigadores ponen en duda. Se omiten las visitas dudosas a Saná y Bolghar. Los años son aproximados y la ruta está simplificada.", "fr": "La ligne suit son propre récit, dicté de mémoire après ses voyages. Les chercheurs ne croient pas qu’il ait vu tous les lieux, et une partie est empruntée à d’autres auteurs. En tirets : le voyage en Chine, que certains chercheurs mettent en doute. Les visites douteuses à Sanaa et à Bolghar sont omises. Les années sont approximatives et le trajet est simplifié."},
+      "steps": [
+        {"at": 0, "text": {"sv": "14 juni 1325: Ibn Battuta, 21 år, lämnar Tanger och ska till Mecka.", "en": "14 June 1325: Ibn Battuta, 21, leaves Tangier, bound for Mecca.", "de": "14. Juni 1325: Ibn Battuta, 21, verlässt Tanger, Ziel ist Mekka.", "es": "14 de junio de 1325: Ibn Battuta, de 21 años, sale hacia La Meca.", "fr": "14 juin 1325 : Ibn Battûta, 21 ans, quitte Tanger pour La Mecque."}},
+        {"at": 3214, "text": {"sv": "Efter Mecka reser han vidare, år efter år.", "en": "After Mecca he travels on, year after year.", "de": "Nach Mekka reist er weiter, Jahr um Jahr.", "es": "Tras La Meca sigue viajando, año tras año.", "fr": "Après La Mecque, il repart, année après année."}},
+        {"at": 5628, "text": {"sv": "Han berättar ur minnet långt senare, och årtalen går inte ihop.", "en": "He tells it from memory much later, and the years do not fit.", "de": "Er erzählt viel später aus dem Gedächtnis. Die Jahre passen nicht.", "es": "Lo cuenta de memoria mucho después, y los años no cuadran.", "fr": "Il raconte de mémoire, bien plus tard. Les années se contredisent."}},
+        {"at": 9086, "text": {"sv": "I Delhi stannar han i flera år.", "en": "In Delhi he stays for several years.", "de": "In Delhi bleibt er mehrere Jahre.", "es": "En Delhi se queda varios años.", "fr": "À Delhi, il reste plusieurs années."}},
+        {"at": 11014, "text": {"sv": "Kom han till Kina? Vissa forskare tvivlar.", "en": "Did he reach China? Some scholars doubt it.", "de": "Kam er bis China? Manche Forscher zweifeln.", "es": "¿Llegó a China? Algunos estudiosos lo dudan.", "fr": "A-t-il vu la Chine ? Des chercheurs en doutent."}},
+        {"at": 13441, "text": {"sv": "På hemvägen är han i Damaskus 1348, när pesten härjar.", "en": "On his way home he is in Damascus in 1348, amid the plague.", "de": "Auf dem Heimweg ist er 1348 in Damaskus, als die Pest wütet.", "es": "De regreso está en Damasco en 1348, durante la peste.", "fr": "Au retour, il est à Damas en 1348, en pleine peste."}},
+        {"at": 16143, "text": {"sv": "1349 är han hemma igen. 1352 korsar han Sahara.", "en": "Home in 1349. In 1352 he crosses the Sahara.", "de": "1349 ist er zurück, 1352 quert er die Sahara.", "es": "En 1349 vuelve. En 1352 cruza el Sahara.", "fr": "Retour en 1349. Traversée du Sahara en 1352."}},
+        {"at": 18300, "text": {"sv": "Hemma dikterar han sin bok, Rihla. Den är en viktig källa, men inte allt i den är självupplevt.", "en": "Back home he dictates his book, the Rihla. It is a key source, but not all of it is first-hand.", "de": "Zu Hause diktiert er sein Buch, die Rihla. Sie ist eine wichtige Quelle, aber nicht alles darin hat er selbst erlebt.", "es": "En casa dicta su libro, la Rihla. Es una fuente clave, pero no todo lo vivió él mismo.", "fr": "De retour, il dicte son livre, la Rihla. C’est une source majeure, mais il n’a pas tout vécu lui-même."}}
+      ],
+      "track": "data/animationer/ibn-battuta-resa.json"
     },
     {
       "event": "tjernobylkatastrofen",
@@ -299,6 +482,25 @@
       ],
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
+    {"event": "askan-fran-campi-flegrei-nar-don", "type": "animation", "scene": "nedfall", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["marti-2016-kampanska-utbrottet", "pmc-fitzsimmons-2013-kampanska-askan", "giaccio-2017-kampanska-utbrottet", "wp-kostjonki-borsjtjovo", "wp-campi-flegrei", "geonames-urluia"], "caption": {"sv": "Slöjan är ritad kring tolv platser där forskare har hittat askan och visar inte hur mycket som föll. Vi har ingen källa för när den kom fram: platserna tänds efter avståndet från vulkanen. Fler fyndplatser finns, så en tom karta betyder inte att det saknas aska. Dateringarna skiljer sig: cirka 39 300 och cirka 39 850 år.", "en": "The veil is drawn around twelve sites where researchers have found the ash and does not show how much fell. We have no source for when it arrived: the sites light up by distance from the volcano. More sites exist, so an empty map does not mean there is no ash. The datings differ: about 39,300 and about 39,850 years.", "de": "Der Schleier ist um zwölf Orte gezeichnet, an denen Forschende die Asche gefunden haben, und zeigt nicht, wie viel fiel. Wir haben keine Quelle dafür, wann sie ankam: Die Orte leuchten nach der Entfernung vom Vulkan auf. Es gibt weitere Fundorte; eine leere Karte bedeutet also nicht, dass dort keine Asche liegt. Die Datierungen weichen voneinander ab: etwa 39.300 und etwa 39.850 Jahre.", "es": "El velo se dibuja alrededor de doce lugares donde se ha encontrado la ceniza y no muestra cuánta cayó. No tenemos ninguna fuente sobre cuándo llegó: los lugares se encienden según su distancia al volcán. Hay más hallazgos: un mapa vacío no significa que no haya ceniza. Las dataciones difieren: unos 39 300 y unos 39 850 años.", "fr": "Le voile est tracé autour de douze sites où l’on a retrouvé les cendres et ne montre pas la quantité tombée. Nous n’avons aucune source sur le moment de leur arrivée : les sites s’allument selon leur distance au volcan. D’autres sites existent : une carte vide ne signifie pas l’absence de cendres. Les datations divergent : environ 39 300 et environ 39 850 ans."}, "steps": [{"at": 0, "text": {"sv": "För omkring 39 000–40 000 år sedan får Campi Flegrei vid Neapel Europas största vulkanutbrott på 200 000 år.", "en": "Some 39,000–40,000 years ago Campi Flegrei, near Naples, has Europe’s largest eruption in 200,000 years.", "de": "Vor etwa 39.000–40.000 Jahren haben die Phlegräischen Felder bei Neapel Europas größten Ausbruch seit 200.000 Jahren.", "es": "Hace unos 39 000–40 000 años, los Campos Flégreos, junto a Nápoles, sufren la mayor erupción de Europa en 200 000 años.", "fr": "Il y a 39 000 à 40 000 ans environ, les champs Phlégréens (Naples) connaissent la plus grande éruption d’Europe en 200 000 ans."}}, {"at": 6300, "text": {"sv": "I borrkärnor från Medelhavets botten är asklagret 2,5–15 centimeter tjockt.", "en": "In cores from the Mediterranean seabed the ash layer is 2.5–15 centimetres thick.", "de": "In Bohrkernen vom Grund des Mittelmeers ist die Ascheschicht 2,5–15 Zentimeter dick.", "es": "En testigos del fondo del Mediterráneo la capa de ceniza mide 2,5–15 centímetros.", "fr": "Dans des carottes du fond de la Méditerranée, la couche mesure 2,5 à 15 centimètres."}}, {"at": 10300, "text": {"sv": "I Rumänien, cirka 1 200 km bort, är lagret på ett ställe upp till en meter tjockt.", "en": "In Romania, about 1,200 km away, the layer is up to one metre thick at one site.", "de": "In Rumänien, etwa 1.200 km entfernt, ist die Schicht an einer Stelle bis zu einem Meter dick.", "es": "En Rumanía, a unos 1200 km, la capa alcanza en un lugar hasta un metro de espesor.", "fr": "En Roumanie, à environ 1 200 km, la couche atteint à un endroit un mètre d’épaisseur."}}, {"at": 16000, "text": {"sv": "Vid Kostjonki vid Don, cirka 2 200 km bort, finns samma aska bland spåren av en boplats. Hur utbrottet drabbade människorna är oklart: fynden pekar åt olika håll. Enligt en datormodell varade det i ungefär ett dygn.", "en": "At Kostyonki on the Don, about 2,200 km away, the same ash lies among the traces of a settlement. How the eruption affected people is unclear: the finds point in different directions. According to a computer model it lasted about a day.", "de": "In Kostjonki am Don, etwa 2.200 km entfernt, liegt dieselbe Asche zwischen den Spuren eines Siedlungsplatzes. Wie der Ausbruch die Menschen traf, ist unklar: Die Funde weisen in verschiedene Richtungen. Nach einem Computermodell dauerte er etwa einen Tag.", "es": "En Kostionki, a orillas del Don, a unos 2200 km, la misma ceniza aparece entre los restos de un asentamiento. No está claro cómo afectó la erupción a las personas: los hallazgos apuntan en direcciones distintas. Según un modelo informático, duró aproximadamente un día.", "fr": "À Kostienki, sur le Don, à environ 2 200 km, les mêmes cendres se trouvent parmi les traces d’un site d’habitat. On ignore au juste comment l’éruption toucha les habitants : les découvertes vont dans des sens différents. Selon un modèle informatique, elle dura environ une journée."}}], "track": "data/animationer/askan-fran-campi-flegrei-nar-don.json"},
+    {
+      "event": "samalas-utbrottet-1257",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "nedfall",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-1257-samalas-eruption", "lavigne-2013-samalas", "vidal-2016-samalas"],
+      "caption": {"sv": "Ingen vet när askan nådde varje plats: takten är ritad för att visa riktningen, och slöjans kant är inte uppmätt. Dagen är okänd. Vissa forskare anger maj–juli, andra omkring september, och 1258 är också möjligt.", "en": "No one knows when the ash reached each place: the pace is drawn to show the direction, and the edge of the veil is not measured. The day is unknown. Some scholars say May–July, others around September, and 1258 is also possible.", "de": "Niemand weiß, wann die Asche welchen Ort erreichte: Das Tempo ist gezeichnet, um die Richtung zu zeigen, und der Rand des Schleiers ist nicht gemessen. Der Tag ist unbekannt. Manche Forscher nennen Mai–Juli, andere etwa September, und auch 1258 ist möglich.", "es": "Nadie sabe cuándo llegó la ceniza a cada lugar: el ritmo está dibujado para mostrar la dirección, y el borde del velo no está medido. El día se desconoce. Unos investigadores indican mayo–julio, otros hacia septiembre, y 1258 también es posible.", "fr": "Nul ne sait quand la cendre a atteint chaque lieu : le rythme est dessiné pour montrer la direction, et le bord du voile n’est pas mesuré. Le jour est inconnu. Certains chercheurs indiquent mai–juillet, d’autres vers septembre, et 1258 est aussi possible."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Vulkanen Samalas på Lombok får ett av de största utbrotten på tusentals år.", "en": "The volcano Samalas on Lombok has one of the largest eruptions in thousands of years.", "de": "Der Vulkan Samalas auf Lombok hat einen der größten Ausbrüche seit Jahrtausenden.", "es": "El volcán Samalas, en Lombok, tiene una de las mayores erupciones en milenios.", "fr": "Le volcan Samalas, à Lombok, connaît l’une des plus grandes éruptions depuis des millénaires."}},
+        {"at": 4600, "text": {"sv": "Utbrottet pågår i tiotals timmar. Vinden för det mesta av askan västerut. Siffrorna visar hur tjockt lagret av aska är.", "en": "It goes on for tens of hours. The wind carries most of the ash west. The figures show how thick the ash layer is.", "de": "Er dauert Dutzende Stunden. Der Wind trägt die meiste Asche nach Westen. Die Zahlen zeigen, wie dick die Schicht ist.", "es": "Dura decenas de horas. El viento lleva la mayor parte de la ceniza al oeste. Las cifras indican el grosor de la capa.", "fr": "Elle dure des dizaines d’heures. Le vent pousse l’essentiel des cendres vers l’ouest. Les chiffres donnent l’épaisseur."}},
+        {"at": 11000, "text": {"sv": "På Lombok når strömmar av het gas och aska kusten, 25 km bort. Enligt krönikan Babad Lombok förstörs huvudstaden Pamatan.", "en": "On Lombok, currents of hot gas and ash reach the coast 25 km away. The chronicle Babad Lombok says the capital, Pamatan, is destroyed.", "de": "Auf Lombok erreichen Ströme aus heißem Gas und Asche die 25 km entfernte Küste. Laut der Chronik Babad Lombok wird die Hauptstadt Pamatan zerstört.", "es": "En Lombok, corrientes de gas y ceniza ardientes llegan a la costa, a 25 km. Según la crónica Babad Lombok, la capital, Pamatan, queda destruida.", "fr": "À Lombok, des coulées de gaz et de cendres brûlants atteignent la côte, à 25 km. Selon la chronique Babad Lombok, la capitale, Pamatan, est détruite."}},
+        {"at": 18200, "text": {"sv": "Det var en tragedi. Krönikan säger att många människor dog. Spår av utbrottet finns i isen både i Arktis och i Antarktis.", "en": "It was a tragedy. The chronicle says many people died. Traces of the eruption are found in the ice of both the Arctic and Antarctica.", "de": "Es war eine Tragödie. Laut der Chronik starben viele Menschen. Spuren des Ausbruchs finden sich im Eis der Arktis und der Antarktis.", "es": "Fue una tragedia. La crónica dice que murieron muchas personas. Hay huellas de la erupción en el hielo del Ártico y de la Antártida.", "fr": "Ce fut une tragédie. La chronique dit que beaucoup de gens moururent. Des traces de l’éruption se trouvent dans les glaces de l’Arctique et de l’Antarctique."}}
+      ],
+      "track": "data/animationer/samalas-utbrottet-1257.json"
+    },
     {
       "event": "atombomberna-hiroshima-nagasaki",
       "type": "animation",
@@ -356,6 +558,143 @@
         }
       ],
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
+    },
+    {
+      "event": "auschwitz-befrias",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "track": "data/animationer/auschwitz-befrias.json",
+      "sources": [
+        "auschwitz-museet-befrielsen",
+        "auschwitz-museet-antalet-offer",
+        "ushmm-auschwitz",
+        "ushmm-roma-genocide",
+        "yad-vashem-fragor",
+        "un-a-res-60-7"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. Antalen är uppskattningar från Auschwitzmuseet och USHMM; Yad Vashem anger fler i lägret. I hela Förintelsen mördades omkring sex miljoner judar (Yad Vashem: fem till sex). Också romer och sinti utsattes för folkmord. Den 27 januari är FN:s minnesdag för Förintelsens offer.",
+        "en": "The dot shows only time and place. The numbers are estimates by the Auschwitz Museum and the USHMM; Yad Vashem gives more for the camp. In the Holocaust as a whole about six million Jews were murdered (Yad Vashem: five to six). Roma and Sinti were also victims of genocide. 27 January is the UN day of remembrance for the victims of the Holocaust.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. Die Zahlen sind Schätzungen des Auschwitz-Museums und des USHMM; Yad Vashem nennt für das Lager mehr. Im gesamten Holocaust wurden rund sechs Millionen Juden ermordet (Yad Vashem: fünf bis sechs). Auch an Sinti und Roma wurde Völkermord verübt. Der 27. Januar ist der UN-Gedenktag für die Opfer des Holocaust.",
+        "es": "El punto muestra solo la fecha y el lugar. Las cifras son estimaciones del Museo de Auschwitz y del USHMM; Yad Vashem da más para el campo. En todo el Holocausto fueron asesinados unos seis millones de judíos (Yad Vashem: de cinco a seis). También los romaníes y sinti sufrieron un genocidio. El 27 de enero es el día de la ONU en memoria de las víctimas del Holocausto.",
+        "fr": "Le point montre seulement la date et le lieu. Les chiffres sont des estimations du musée d’Auschwitz et de l’USHMM ; Yad Vashem en donne davantage pour le camp. Dans l’ensemble de la Shoah, environ six millions de Juifs ont été assassinés (Yad Vashem : cinq à six). Les Roms et Sinti ont aussi été victimes d’un génocide. Le 27 janvier est la journée de l’ONU à la mémoire des victimes de la Shoah."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 27 januari 1945 når sovjetiska soldater Auschwitz, Nazitysklands koncentrations- och förintelseläger i det ockuperade Polen. Omkring 7 000 fångar är kvar där.",
+            "en": "On 27 January 1945 Soviet soldiers reach Auschwitz, Nazi Germany’s concentration and extermination camp in occupied Poland. About 7,000 prisoners are still there.",
+            "de": "Am 27. Januar 1945 erreichen sowjetische Soldaten Auschwitz, das Konzentrations- und Vernichtungslager NS-Deutschlands im besetzten Polen. Rund 7.000 Häftlinge sind noch dort.",
+            "es": "El 27 de enero de 1945, soldados soviéticos llegan a Auschwitz, campo de concentración y exterminio de la Alemania nazi en la Polonia ocupada. Allí quedan unos 7000 prisioneros.",
+            "fr": "Le 27 janvier 1945, des soldats soviétiques atteignent Auschwitz, camp de concentration et d’extermination de l’Allemagne nazie en Pologne occupée. Environ 7 000 détenus s’y trouvent encore."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Åren 1940–1945 mördade Nazityskland omkring 1,1 miljoner människor i Auschwitz. Omkring en miljon var judar. Bland offren fanns också polacker, romer och sinti samt sovjetiska krigsfångar.",
+            "en": "In 1940–1945 Nazi Germany murdered about 1.1 million people at Auschwitz. About one million were Jews. The victims also included Poles, Roma and Sinti, and Soviet prisoners of war.",
+            "de": "1940–1945 ermordete NS-Deutschland in Auschwitz rund 1,1 Millionen Menschen. Rund eine Million waren Juden. Unter den Opfern waren auch Polen, Sinti und Roma sowie sowjetische Kriegsgefangene.",
+            "es": "Entre 1940 y 1945 la Alemania nazi asesinó en Auschwitz a unos 1,1 millones de personas. Cerca de un millón eran judíos. También hubo víctimas polacas, romaníes y sinti, y prisioneros de guerra soviéticos.",
+            "fr": "De 1940 à 1945, l’Allemagne nazie a assassiné environ 1,1 million de personnes à Auschwitz, dont environ un million de Juifs, mais aussi des Polonais, Roms, Sinti et prisonniers de guerre soviétiques."
+          }
+        }
+      ]
+    },
+    {
+      "event": "armeniska-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-armeniska-folkmordet",
+        "agmi-armeniska-folkmordet",
+        "riksdagen-2009-10-uu9",
+        "wp-armenian-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar var gripandena skedde; deportationerna gällde nästan hela riket. Antalen är USHMM:s; Armeniens folkmordsmuseum anger omkring 1,5 miljoner för 1915–1923. Nästan alla historiker utanför Turkiet kallar det folkmord. Turkiets regering avvisar ordet. Sveriges riksdag röstade 2010 för att erkänna folkmordet på armenier, assyrier/syrianer/kaldéer och pontiska greker.",
+        "en": "The dot shows where the arrests took place; the deportations covered almost the whole empire. The numbers are the USHMM’s; Armenia’s genocide museum gives about 1.5 million for 1915–1923. Almost all historians outside Turkey call it genocide. Turkey’s government rejects the word. In 2010 the Swedish parliament voted to recognise the genocide of Armenians, Assyrians/Syriacs/Chaldeans and Pontic Greeks.",
+        "de": "Der Punkt zeigt den Ort der Verhaftungen; deportiert wurde fast im ganzen Reich. Die Zahlen stammen vom USHMM; Armeniens Genozidmuseum nennt rund 1,5 Millionen für 1915–1923. Fast alle Historiker außerhalb der Türkei nennen es Völkermord. Die türkische Regierung lehnt das Wort ab. Schwedens Parlament stimmte 2010 dafür, den Völkermord an Armeniern, Assyrern/Aramäern/Chaldäern und Pontosgriechen anzuerkennen.",
+        "es": "El punto muestra dónde se hicieron las detenciones; se deportó en casi todo el imperio. Las cifras son del USHMM; el museo del genocidio de Armenia da unos 1,5 millones para 1915–1923. Casi todos los historiadores fuera de Turquía lo llaman genocidio. El Gobierno turco rechaza la palabra. En 2010 el Parlamento sueco votó por reconocer el genocidio de armenios, asirios/siríacos/caldeos y griegos pónticos.",
+        "fr": "Le point montre le lieu des arrestations ; on a déporté dans presque tout l’empire. Les chiffres sont ceux de l’USHMM ; le musée du génocide d’Arménie donne environ 1,5 million pour 1915–1923. Presque tous les historiens hors de Turquie parlent de génocide. Le gouvernement turc rejette ce mot. En 2010, le Parlement suédois a voté pour reconnaître le génocide des Arméniens, Assyriens/Syriaques/Chaldéens et Grecs pontiques."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 24 april 1915 griper osmanska myndigheter omkring 240 armeniska ledare i Konstantinopel, i dag Istanbul. Dagen är minnesdag för det armeniska folkmordet.",
+            "en": "On 24 April 1915 Ottoman authorities arrest about 240 Armenian leaders in Constantinople, now Istanbul. The day is the day of remembrance for the Armenian genocide.",
+            "de": "Am 24. April 1915 verhaften osmanische Behörden rund 240 armenische Führungspersonen in Konstantinopel, heute Istanbul. Der Tag ist Gedenktag für den Völkermord an den Armeniern.",
+            "es": "El 24 de abril de 1915 las autoridades otomanas detienen a unos 240 dirigentes armenios en Constantinopla, hoy Estambul. Ese día se recuerda el genocidio armenio.",
+            "fr": "Le 24 avril 1915, les autorités ottomanes arrêtent environ 240 dirigeants arméniens à Constantinople, aujourd’hui Istanbul. Ce jour est celui de la mémoire du génocide arménien."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Minst 664 000 armenier dog 1915–1916, kanske upp till 1,2 miljoner. Osmanska styrkor och deras medhjälpare mördade många i massakrer. Andra dog av svält, törst och sjukdom när regeringen deporterade dem.",
+            "en": "At least 664,000 Armenians died in 1915–1916, perhaps up to 1.2 million. Ottoman forces and their helpers murdered many in massacres. Others died of hunger, thirst and disease as the government deported them.",
+            "de": "Mindestens 664.000, vielleicht bis zu 1,2 Millionen Armenier starben 1915–1916. Osmanische Kräfte und ihre Helfer ermordeten viele in Massakern. Andere starben bei der Deportation an Hunger, Durst, Krankheit.",
+            "es": "Al menos 664 000 armenios murieron en 1915–1916, quizá hasta 1,2 millones. Fuerzas otomanas y sus auxiliares asesinaron a muchos en masacres. Otros murieron de hambre, sed y enfermedad al ser deportados.",
+            "fr": "Au moins 664 000 Arméniens sont morts en 1915–1916, peut-être jusqu’à 1,2 million. Les forces ottomanes et leurs auxiliaires en ont massacré beaucoup. D’autres, déportés, sont morts de faim, soif et maladie."
+          }
+        }
+      ],
+      "track": "data/animationer/armeniska-folkmordet.json"
+    },
+    {
+      "event": "folkmordet-i-rwanda",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-a-res-74-273",
+        "ictr-folkmordet-rwanda",
+        "ictr-akayesu-dom-1998",
+        "wp-rwandan-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats; morden skedde i hela landet. Antalet är osäkert: FN:s tribunal för Rwanda anger 800 000 till en miljon, FN:s generalförsamling över en miljon och forskare ofta 520 000 till 700 000. Också twa dödades. Tribunalen slog 1998 fast att det var ett folkmord på tutsier. Den 7 april är FN:s minnesdag.",
+        "en": "The dot shows only time and place; the killings took place across the country. The number is uncertain: the UN tribunal for Rwanda gives 800,000 to one million, the UN General Assembly more than one million and scholars often 520,000 to 700,000. Twa were also killed. In 1998 the tribunal found that it was a genocide against the Tutsi. 7 April is the UN day of reflection.",
+        "de": "Der Punkt zeigt nur Zeit und Ort; gemordet wurde im ganzen Land. Die Zahl ist unsicher: Das UN-Tribunal für Ruanda nennt 800.000 bis eine Million, die UN-Generalversammlung über eine Million, die Forschung oft 520.000 bis 700.000. Auch Twa wurden getötet. 1998 stellte das Tribunal fest, dass es ein Völkermord an den Tutsi war. Der 7. April ist UN-Gedenktag.",
+        "es": "El punto muestra solo la fecha y el lugar; los asesinatos ocurrieron en todo el país. La cifra es incierta: el tribunal de la ONU para Ruanda da entre 800 000 y un millón, la Asamblea General de la ONU más de un millón y los investigadores a menudo entre 520 000 y 700 000. También mataron a twa. En 1998 el tribunal estableció que fue un genocidio contra los tutsis. El 7 de abril es el día de reflexión de la ONU.",
+        "fr": "Le point montre seulement la date et le lieu ; les meurtres ont eu lieu dans tout le pays. Le nombre est incertain : le tribunal de l’ONU pour le Rwanda donne 800 000 à un million, l’Assemblée générale de l’ONU plus d’un million, les chercheurs souvent 520 000 à 700 000. Des Twa ont aussi été tués. En 1998, le tribunal a établi qu’il s’agissait d’un génocide contre les Tutsi. Le 7 avril est la journée de réflexion de l’ONU."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 7 april 1994 börjar folkmordet på tutsier i Rwanda. Det pågår i omkring hundra dagar. Soldater, milis, politiker och vanliga medborgare deltar i morden.",
+            "en": "On 7 April 1994 the genocide against the Tutsi in Rwanda begins. It lasts about a hundred days. Soldiers, militias, politicians and ordinary citizens take part in the killing.",
+            "de": "Am 7. April 1994 beginnt der Völkermord an den Tutsi in Ruanda. Er dauert etwa hundert Tage. Soldaten, Milizen, Politiker und einfache Bürger beteiligen sich an den Morden.",
+            "es": "El 7 de abril de 1994 comienza en Ruanda el genocidio contra los tutsis. Dura unos cien días. Soldados, milicias, políticos y ciudadanos comunes participan en los asesinatos.",
+            "fr": "Le 7 avril 1994 commence au Rwanda le génocide contre les Tutsi. Il dure une centaine de jours. Soldats, milices, politiciens et simples citoyens participent aux meurtres."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Hundratusentals människor mördades, kanske fler än en miljon. De allra flesta var tutsier. Också hutuer och andra som motsatte sig folkmordet dödades.",
+            "en": "Hundreds of thousands of people were murdered, perhaps more than a million. The great majority were Tutsi. Hutu and others who opposed the genocide were also killed.",
+            "de": "Hunderttausende Menschen wurden ermordet, vielleicht mehr als eine Million. Die allermeisten waren Tutsi. Auch Hutu und andere, die sich dem Völkermord widersetzten, wurden getötet.",
+            "es": "Fueron asesinadas cientos de miles de personas, quizá más de un millón. La gran mayoría eran tutsis. También mataron a hutus y a otros que se oponían al genocidio.",
+            "fr": "Des centaines de milliers de personnes ont été assassinées, peut-être plus d’un million. La grande majorité étaient tutsi. Des Hutu et d’autres opposés au génocide ont aussi été tués."
+          }
+        }
+      ],
+      "track": "data/animationer/folkmordet-i-rwanda.json"
     },
     {
       "event": "attackerna-11-september-2001",
@@ -435,8 +774,112 @@
       ],
       "track": "data/animationer/attackerna-11-september-2001.json"
     },
+    {
+      "event": "slaget-vid-crecy-1346",
+      "type": "animation",
+      "scene": "strid",
+      "duration": 20000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["faulkner-mhm-crecy", "wp-battle-of-crecy", "froissart-crecy-fordham"],
+      "caption": {"sv": "Kvadrater: fotfolk. Vinklar: skyttar. Ruter: ryttare. Streckad pil: en trupp som viker. Bleka tecken: slagna trupper. Lägen, antal och takt är schematiska. En källa räknar till 15 eller 16 ryttaranfall, men antalet är omstritt; tre visas. Oenigt är också var bågskyttarna stod och om armborstskyttarna hann skjuta.", "en": "Squares: foot soldiers. Chevrons: archers. Diamonds: horsemen. Dashed arrow: troops falling back. Faded symbols: beaten troops. Positions, number of symbols and pace are schematic. One source counts 15 or 16 charges, but the number is disputed; three are shown. Also disputed: where the archers stood and whether the crossbowmen managed to shoot.", "de": "Quadrate: Fußvolk. Winkel: Schützen. Rauten: Reiter. Gestrichelter Pfeil: Truppen, die weichen. Blasse Zeichen: geschlagene Truppen. Positionen, Zahl der Zeichen und Tempo sind schematisch. Eine Quelle zählt 15 oder 16 Reiterangriffe, doch die Zahl ist umstritten; drei sind zu sehen. Uneins sind die Quellen auch, wo die Bogenschützen standen und ob die Armbrustschützen schossen.", "es": "Cuadrados: infantería. Ángulos: tiradores. Rombos: jinetes. Flecha discontinua: tropas que retroceden. Signos pálidos: tropas derrotadas. Posiciones, número de signos y ritmo son esquemáticos. Una fuente cuenta 15 o 16 cargas, pero el número es discutido; se muestran tres. También se discute dónde estaban los arqueros y si los ballesteros llegaron a disparar.", "fr": "Carrés : fantassins. Chevrons : tireurs. Losanges : cavaliers. Flèche en tirets : troupes qui reculent. Signes pâles : troupes battues. Positions, nombre de signes et rythme sont schématiques. Une source compte 15 ou 16 charges, mais ce nombre est contesté ; trois sont montrées. On discute aussi de la place des archers et de savoir si les arbalétriers ont pu tirer."},
+      "steps": [
+        {"at": 0, "text": {"sv": "En engelsk här väntar på en sluttning. En större fransk här kommer från sydost.", "en": "An English army waits on a slope. A larger French army comes from the south-east.", "de": "Ein englisches Heer wartet an einem Hang. Ein größeres französisches Heer kommt von Südosten.", "es": "Un ejército inglés espera en una ladera. Uno francés, mayor, llega desde el sureste.", "fr": "Une armée anglaise attend sur une pente. Une armée française plus nombreuse vient du sud-est."}},
+        {"at": 4600, "text": {"sv": "Genuesiska armborstskyttar går fram för Frankrike. De viker när de engelska långbågarna skjuter tätare.", "en": "Genoese crossbowmen advance for France. They fall back as the English longbows shoot faster.", "de": "Genuesische Armbrustschützen rücken für Frankreich vor. Sie weichen, denn englische Langbogen schießen schneller.", "es": "Ballesteros genoveses avanzan por Francia. Retroceden ante los arcos largos ingleses, más rápidos.", "fr": "Des arbalétriers génois avancent pour la France. Ils reculent devant les arcs longs anglais, plus rapides."}},
+        {"at": 9600, "text": {"sv": "Franska ryttare anfaller uppför sluttningen, gång på gång in i natten. Varje gång slås de tillbaka.", "en": "French horsemen charge up the slope, again and again into the night. Each time they are driven back.", "de": "Französische Reiter greifen hangaufwärts an, immer wieder bis in die Nacht. Jedes Mal müssen sie zurück.", "es": "Jinetes franceses cargan ladera arriba, una y otra vez hasta la noche. Cada vez son rechazados.", "fr": "Des cavaliers français chargent en montant, encore et encore jusqu’à la nuit. Chaque fois, ils sont repoussés."}},
+        {"at": 14600, "text": {"sv": "Den franska hären lämnar fältet. Över 1 500 döda adelsmän räknades, men ingen räknade de döda fotsoldaterna.", "en": "The French army leaves the field. Over 1,500 dead nobles were counted, but no one counted the dead foot soldiers.", "de": "Das französische Heer verlässt das Feld. Über 1.500 tote Adlige wurden gezählt, die toten Fußsoldaten zählte niemand.", "es": "El ejército francés deja el campo. Se contaron más de 1500 nobles muertos, pero nadie contó a los soldados de a pie muertos.", "fr": "L’armée française quitte le champ. On compta plus de 1 500 nobles morts, mais personne ne compta les fantassins morts."}}
+      ],
+      "track": "data/animationer/slaget-vid-crecy-1346.json"
+    },
+    {
+      "event": "slaget-vid-nagashino-1575",
+      "type": "animation",
+      "scene": "strid",
+      "duration": 20000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["wp-battle-of-nagashino", "wp-ja-nagashino", "aichi-nagashino-bafusaku"],
+      "caption": {"sv": "Kvadrater: fotfolk. Kvadrater med pipa: gevärsskyttar. Streckad pil: en trupp som viker. Bleka tecken: slagna trupper. Lägen, takt och antal är schematiska. Takeda hade också ryttare, men enligt källan inga förband av bara ryttare; de visas inte. Dagboken återger hörsägen. Även Oda och Tokugawa förlorade folk; uppgiften 6 000 är sen och osäker.", "en": "Squares: foot soldiers. Squares with a barrel: gunners. Dashed arrow: troops falling back. Faded symbols: beaten troops. Positions, pace and numbers are schematic. Takeda also had horsemen, but according to the source no purely mounted units; they are not shown. The diary reports hearsay. Oda and Tokugawa also lost men; the figure of 6,000 is late and uncertain.", "de": "Quadrate: Fußvolk. Quadrate mit Lauf: Gewehrschützen. Gestrichelter Pfeil: Truppen, die weichen. Blasse Zeichen: geschlagene Truppen. Positionen, Tempo und Anzahl sind schematisch. Takeda hatte auch Reiter, laut Quelle aber keine reinen Reiterverbände; sie sind nicht zu sehen. Das Tagebuch gibt Hörensagen wieder. Auch Oda und Tokugawa verloren Männer; die Zahl 6.000 ist spät und unsicher.", "es": "Cuadrados: infantería. Cuadrados con una línea: arcabuceros. Flecha discontinua: tropas que retroceden. Signos pálidos: tropas derrotadas. Posiciones, ritmo y cantidades son esquemáticos. Takeda también tenía jinetes, pero según la fuente no unidades solo de jinetes; no se muestran. El diario recoge rumores. Oda y Tokugawa también perdieron hombres; la cifra de 6000 es tardía e incierta.", "fr": "Carrés : fantassins. Carrés avec un trait : arquebusiers. Flèche en tirets : troupes qui reculent. Signes pâles : troupes battues. Positions, rythme et nombres sont schématiques. Takeda avait aussi des cavaliers, mais selon la source pas d’unités uniquement montées ; ils ne sont pas montrés. Le journal rapporte des ouï-dire. Oda et Tokugawa perdirent aussi des hommes ; le chiffre de 6 000 est tardif et incertain."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Takeda belägrar borgen Nagashino. Oda och Tokugawa väntar bakom palissader, väster om en å.", "en": "Takeda besieges Nagashino Castle. Oda and Tokugawa wait behind palisades, west of a stream.", "de": "Takeda belagert die Burg Nagashino. Oda und Tokugawa warten hinter Palisaden westlich eines Baches.", "es": "Takeda asedia el castillo de Nagashino. Oda y Tokugawa esperan tras empalizadas, al oeste de un río.", "fr": "Takeda assiège Nagashino. Oda et Tokugawa attendent derrière des palissades, à l’ouest d’une rivière."}},
+        {"at": 4200, "text": {"sv": "På natten går en avdelning runt Takedas här. I gryningen tar den fästet bakom hären, och borgen får hjälp.", "en": "At night a detachment goes round Takeda’s army. At dawn it takes the fort behind, and the castle is relieved.", "de": "Nachts umgeht eine Abteilung Takedas Heer. Im Morgengrauen nimmt sie die Festung dahinter und hilft der Burg.", "es": "De noche, un destacamento rodea al ejército de Takeda. Al amanecer toma el fuerte de detrás y auxilia al castillo.", "fr": "La nuit, un détachement contourne l’armée de Takeda. À l’aube, il prend le fort derrière elle et dégage le château."}},
+        {"at": 9400, "text": {"sv": "Takedas trupper anfaller gång på gång i flera timmar. Gevärselden och palissaderna stoppar dem varje gång.", "en": "Takeda’s troops attack again and again for hours. Gunfire and the palisades stop them each time.", "de": "Takedas Truppen greifen stundenlang immer wieder an. Gewehrfeuer und Palisaden halten sie jedes Mal auf.", "es": "Las tropas de Takeda atacan una y otra vez durante horas. Los disparos y las empalizadas las frenan siempre.", "fr": "Les troupes de Takeda attaquent encore et encore, des heures durant. Tirs et palissades les arrêtent chaque fois."}},
+        {"at": 15000, "text": {"sv": "Takedas här flyr, och många dödas på flykten. En krönika anger 10 000 döda i hären, en dagbok drygt 1 000.", "en": "Takeda’s army flees, and many die in flight. A chronicle gives 10,000 dead in his army, a diary just over 1,000.", "de": "Takedas Heer flieht, viele sterben dabei. Eine Chronik nennt 10.000 Tote in seinem Heer, ein Tagebuch gut 1.000.", "es": "El ejército de Takeda huye y muchos mueren en la huida. Una crónica da 10 000 muertos en él; un diario, algo más de 1000.", "fr": "L’armée de Takeda fuit, beaucoup sont tués. Une chronique y compte 10 000 morts, un journal un peu plus de 1 000."}}
+      ],
+      "track": "data/animationer/slaget-vid-nagashino-1575.json"
+    },
+    {
+      "event": "slaget-vid-isandlwana",
+      "type": "animation",
+      "scene": "strid",
+      "duration": 20000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["chadwick-isandlwana", "wp-isandlwana", "thompson-isandlwana-2007"],
+      "caption": {"sv": "Kvadrater: fotfolk. Kvadrater med pipa: gevärssoldater. Breda tecken med pipa: kanoner. Ruter: ryttare. Streckad pil: en trupp som viker. Bleka tecken: slagna trupper. Lägen, antal och takt är schematiska. Källorna är oense om var den brittiska linjen stod och varför den brast. En del zuluer hade också gevär.", "en": "Squares: foot soldiers. Squares with a barrel: riflemen. Wide symbols with a barrel: cannon. Diamonds: horsemen. Dashed arrow: troops falling back. Faded symbols: beaten troops. Positions, number of symbols and pace are schematic. The sources disagree on where the British line stood and why it broke. Some Zulus also had guns.", "de": "Quadrate: Fußvolk. Quadrate mit Lauf: Gewehrschützen. Breite Zeichen mit Lauf: Kanonen. Rauten: Reiter. Gestrichelter Pfeil: Truppen, die weichen. Blasse Zeichen: geschlagene Truppen. Positionen, Zahl der Zeichen und Tempo sind schematisch. Die Quellen sind uneins, wo die britische Linie stand und warum sie brach. Auch einige Zulu hatten Gewehre.", "es": "Cuadrados: infantería. Cuadrados con una línea: fusileros. Signos anchos con una línea: cañones. Rombos: jinetes. Flecha discontinua: tropas que retroceden. Signos pálidos: tropas derrotadas. Posiciones, número de signos y ritmo son esquemáticos. Las fuentes discrepan sobre dónde estaba la línea británica y por qué se rompió. Algunos zulúes también tenían armas de fuego.", "fr": "Carrés : fantassins. Carrés avec un trait : fusiliers. Signes larges avec un trait : canons. Losanges : cavaliers. Flèche en tirets : troupes qui reculent. Signes pâles : troupes battues. Positions, nombre de signes et rythme sont schématiques. Les sources divergent sur la place de la ligne britannique et sur la raison de sa rupture. Certains Zoulous avaient aussi des fusils."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Brittiska trupper har invaderat Zuluriket. Zuluhären väntar dold nordost om deras läger.", "en": "British troops have invaded the Zulu Kingdom. The Zulu army waits unseen north-east of their camp.", "de": "Britische Truppen sind ins Zulu-Königreich einmarschiert. Das Zulu-Heer wartet verborgen nordöstlich des Lagers.", "es": "Tropas británicas han invadido el reino zulú. El ejército zulú espera oculto al noreste de su campamento.", "fr": "Des troupes britanniques ont envahi le royaume zoulou. L’armée zouloue attend, cachée, au nord-est du camp."}},
+        {"at": 4500, "text": {"sv": "Zuluhären upptäcks och anfaller i sin formation: bröstet i mitten och ett horn på var sida.", "en": "The Zulu army is discovered and attacks in its formation: the chest in the centre and a horn on each side.", "de": "Das Zulu-Heer wird entdeckt und greift in seiner Formation an: die Brust in der Mitte, ein Horn auf jeder Seite.", "es": "El ejército zulú es descubierto y ataca en su formación: el pecho en el centro y un cuerno a cada lado.", "fr": "L’armée zouloue est découverte et attaque dans sa formation : la poitrine au centre, une corne de chaque côté."}},
+        {"at": 9200, "text": {"sv": "Elden hejdar mitten en stund. Men hornen går runt, reserven stänger vägen bakåt och den brittiska linjen brister.", "en": "Gunfire holds the centre for a while. But the horns go round, the reserve cuts the road behind and the British line breaks.", "de": "Das Feuer hält die Mitte eine Weile auf. Doch die Hörner umgehen das Lager, die Reserve sperrt den Rückweg, die Linie bricht.", "es": "El fuego frena el centro un tiempo. Pero los cuernos rodean, la reserva corta el camino de atrás y la línea británica se rompe.", "fr": "Le feu arrête un temps le centre. Mais les cornes contournent, la réserve coupe la route arrière et la ligne britannique cède."}},
+        {"at": 14800, "text": {"sv": "Lägret faller. Över 1 300 dör på den brittiska sidan, hundratals av dem afrikaner. Mellan 1 000 och 3 000 zuluer dör.", "en": "The camp falls. Over 1,300 die on the British side, hundreds of them Africans. Between 1,000 and 3,000 Zulus die.", "de": "Das Lager fällt. Über 1.300 sterben auf britischer Seite, darunter Hunderte Afrikaner. 1.000–3.000 Zulu sterben.", "es": "El campamento cae. Mueren más de 1300 en el lado británico, cientos de ellos africanos, y entre 1000 y 3000 zulúes.", "fr": "Le camp tombe. Plus de 1 300 morts côté britannique, dont des centaines d’Africains, et 1 000 à 3 000 Zoulous."}}
+      ],
+      "track": "data/animationer/slaget-vid-isandlwana.json"
+    },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
+    {
+      "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "fenner-memoar-wha-1980", "geonames-cities15000"],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats. I Merca vaccinerades 54 777 personer på två veckor. I Birmingham visas dödsdagen; den sista kända sjuka var fotografens mor, som blev frisk.",
+        "en": "The dots show only time and place. In Merca 54,777 people were vaccinated in two weeks. For Birmingham the date is that of the death; the last known patient was the photographer’s mother, who recovered.",
+        "de": "Die Punkte zeigen nur Zeit und Ort. In Merca wurden in zwei Wochen 54.777 Menschen geimpft. Für Birmingham gilt der Todestag; die letzte bekannte Kranke war die Mutter der Fotografin, sie wurde gesund.",
+        "es": "Los puntos muestran solo la fecha y el lugar. En Merca se vacunó a 54 777 personas en dos semanas. En Birmingham se indica el día de la muerte; la última enferma conocida fue la madre de la fotógrafa, que se recuperó.",
+        "fr": "Les points montrent seulement la date et le lieu. À Merca, 54 777 personnes furent vaccinées en deux semaines. Pour Birmingham, la date est celle du décès ; la dernière malade connue fut la mère de la photographe, qui guérit."
+      },
+      "steps": [
+        { "at": 0, "text": {
+          "sv": "Den 26 oktober 1977 får kocken Ali Maow Maalin utslag av smittkoppor. Han blir frisk.",
+          "en": "On 26 October 1977 the cook Ali Maow Maalin develops a smallpox rash. He recovers.",
+          "de": "Am 26. Oktober 1977 bekommt der Koch Ali Maow Maalin Pockenausschlag. Er wird gesund.",
+          "es": "El 26 de octubre de 1977, brota la viruela en el cocinero Ali Maow Maalin. Se recupera.",
+          "fr": "Le 26 octobre 1977, l’éruption de la variole apparaît chez le cuisinier Ali Maow Maalin. Il guérit."
+        } },
+        { "at": 4800, "text": {
+          "sv": "En fotograf i Birmingham dör 1978, smittad från ett laboratorium.",
+          "en": "A photographer in Birmingham dies in 1978, infected from a laboratory.",
+          "de": "Eine Fotografin in Birmingham stirbt 1978, infiziert aus einem Labor.",
+          "es": "Una fotógrafa de Birmingham muere en 1978, contagiada desde un laboratorio.",
+          "fr": "Une photographe de Birmingham meurt en 1978, infectée depuis un laboratoire."
+        } },
+        { "at": 8600, "text": {
+          "sv": "Den 26 oktober 1979 förklaras Afrikas horn fritt från smittkoppor.",
+          "en": "On 26 October 1979 the Horn of Africa is declared free of smallpox.",
+          "de": "Am 26. Oktober 1979 wird das Horn von Afrika für pockenfrei erklärt.",
+          "es": "El 26 de octubre de 1979, el Cuerno de África es declarado libre de viruela.",
+          "fr": "Le 26 octobre 1979, la Corne de l’Afrique est déclarée exempte de variole."
+        } },
+        { "at": 12300, "text": {
+          "sv": "Den 8 maj 1980 förklarar WHO:s medlemsländer hela världen fri från smittkoppor.",
+          "en": "On 8 May 1980 the WHO’s member states declare the whole world free of smallpox.",
+          "de": "Am 8. Mai 1980 erklären die Mitgliedstaaten der WHO die ganze Welt für pockenfrei.",
+          "es": "El 8 de mayo de 1980, los países de la OMS declaran el mundo libre de viruela.",
+          "fr": "Le 8 mai 1980, les États membres de l’OMS déclarent le monde libéré de la variole."
+        } },
+        { "at": 16500, "text": {
+          "sv": "1980 förklaras världen fri från smittkoppor, den enda smittsamma sjukdom hos människor som har utrotats. Ali Maow Maalin var 1977 den sista som smittades naturligt.",
+          "en": "In 1980 the world is declared free of smallpox, the only infectious human disease to have been eradicated. Ali Maow Maalin was the last person infected naturally, in 1977.",
+          "de": "1980 wird die Welt für pockenfrei erklärt. Keine andere Infektionskrankheit des Menschen wurde ausgerottet. Ali Maow Maalin war 1977 der Letzte, der sich natürlich ansteckte.",
+          "es": "En 1980 el mundo es declarado libre de viruela, la única enfermedad infecciosa humana erradicada. Ali Maow Maalin fue en 1977 la última persona contagiada de forma natural.",
+          "fr": "En 1980, le monde est déclaré libéré de la variole, seule maladie infectieuse humaine éradiquée. Ali Maow Maalin fut en 1977 la dernière personne infectée naturellement."
+        } }
+      ],
+      "track": "data/animationer/smittkoppor-utrotas.json"
+    },
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
+    {"event": "eratosthenes-mater-jordens-omkrets", "type": "animation", "scene": "skugga", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["kleomedes-botsford-sihler-1915", "thony-2017-eratosthenes", "plinius-naturalis-historia-2-eratosthenes", "wp-earths-circumference"], "caption": {"sv": "Skissen följer Kleomedes, som förenklade och skrev långt senare, oklart när: Eratosthenes egen bok är förlorad. Vinkeln ritas först tre och en halv gånger för stor och krymper sedan till en femtiondel av varvet. Ingen vet hur lång hans stadie var, och Plinius anger hans resultat till 252 000 stadier.", "en": "The sketch follows Cleomedes, who simplified and wrote long after, though it is unclear when: Eratosthenes’ own book is lost. The angle is first drawn three and a half times too large and then shrinks to one fiftieth of the circle. Nobody knows how long his stade was, and Pliny gives his result as 252,000 stades.", "de": "Die Skizze folgt Kleomedes, der vereinfachte und lange danach schrieb, unklar wann: Das Buch des Eratosthenes selbst ist verloren. Der Winkel ist zuerst dreieinhalbmal so groß gezeichnet und schrumpft dann auf ein Fünfzigstel des Kreises. Niemand weiß, wie lang sein Stadion war, und Plinius nennt als sein Ergebnis 252.000 Stadien.", "es": "El esquema sigue a Cleomedes, que simplificó y escribió mucho después, no se sabe cuándo: el libro del propio Eratóstenes se ha perdido. El ángulo se dibuja primero tres veces y media mayor y luego se reduce a una cincuentava parte del círculo. Nadie sabe cuánto medía su estadio, y Plinio da como resultado suyo 252 000 estadios.", "fr": "Le schéma suit Cléomède, qui simplifiait et écrivait bien plus tard, on ne sait pas exactement quand : le livre d’Ératosthène lui-même est perdu. L’angle est d’abord dessiné trois fois et demie trop grand, puis réduit à un cinquantième du cercle. Nul ne sait quelle était la longueur de son stade, et Pline donne comme son résultat 252 000 stades."}, "steps": [{"at": 0, "text": {"sv": "Eratosthenes räknar ut hur stor jorden är. Så här berättar Kleomedes långt senare.", "en": "Eratosthenes works out the size of the Earth. Cleomedes tells how, long afterwards.", "de": "Eratosthenes berechnet die Größe der Erde. So erzählt es lange danach Kleomedes.", "es": "Eratóstenes calcula el tamaño de la Tierra. Así lo cuenta Cleomedes mucho después.", "fr": "Ératosthène calcule la taille de la Terre. Cléomède le raconte bien plus tard."}}, {"at": 4200, "text": {"sv": "Mitt på dagen vid sommarsolståndet står solen rakt över Syene. En pinne ger ingen skugga.", "en": "At noon on the summer solstice the sun is straight above Syene. A stick casts no shadow.", "de": "Am Mittag der Sommersonnenwende steht die Sonne über Syene. Ein Stab wirft keinen Schatten.", "es": "A mediodía del solsticio de verano, el sol está justo sobre Syene. Un palo no da sombra.", "fr": "À midi, au solstice d’été, le soleil est droit au-dessus de Syène. Un bâton n’a pas d’ombre."}}, {"at": 8800, "text": {"sv": "I Alexandria blir det skugga. Vinkeln är en femtiondel av varvet, som vid jordens mitt. Här ritas den förstorad.", "en": "Alexandria has a shadow. Its angle is one fiftieth of a circle, as at the Earth’s centre. Drawn enlarged here.", "de": "In Alexandria fällt ein Schatten. Sein Winkel ist ein Fünfzigstel des Kreises, wie im Erdmittelpunkt. Hier vergrößert.", "es": "En Alejandría hay sombra. Su ángulo es un cincuentavo del círculo, como en el centro de la Tierra. Aquí, ampliado.", "fr": "À Alexandrie, il y a une ombre. Son angle vaut un cinquantième du cercle, comme au centre de la Terre. Ici, agrandi."}}, {"at": 14600, "text": {"sv": "Kleomedes räknar med 5 000 stadier mellan städerna. Femtio sådana sträckor blir ett varv: 250 000 stadier.", "en": "Cleomedes takes the cities to be 5,000 stades apart. Fifty such stretches make a full circle: 250,000 stades.", "de": "Kleomedes rechnet mit 5.000 Stadien zwischen den Städten. Fünfzig solche Strecken ergeben einen Kreis: 250.000 Stadien.", "es": "Cleomedes cuenta 5000 estadios entre las ciudades. Cincuenta de esos tramos dan la vuelta: 250 000 estadios.", "fr": "Cléomède compte 5 000 stades entre les villes. Cinquante de ces distances font le tour : 250 000 stades."}}], "track": "data/animationer/eratosthenes-mater-jordens-omkrets.json"},
     {"event": "columbus", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["bourne-northmen-columbus-1906", "wp-columbus", "wp-guanahani", "wp-san-salvador-island"], "caption": {"sv": "Vägen över Atlanten är beräknad ur skeppsdagbokens kurser och distanser och anpassad så att den slutar vid San Salvador. I övrigt är den förenklad. Skeppet står för alla tre och är förstorat.", "en": "The route across the Atlantic is calculated from the courses and distances in the ship’s log and adjusted to end at San Salvador. The rest is simplified. The ship stands for all three and is enlarged.", "de": "Der Weg über den Atlantik ist aus den Kursen und Distanzen des Bordbuchs berechnet und so angepasst, dass er bei San Salvador endet. Der Rest ist vereinfacht. Das Schiff steht für alle drei und ist vergrößert.", "es": "La ruta por el Atlántico está calculada con los rumbos y las distancias del diario de a bordo y ajustada para terminar en San Salvador. El resto está simplificado. El barco representa a los tres y está ampliado.", "fr": "La route à travers l’Atlantique est calculée d’après les caps et les distances du journal de bord, puis ajustée pour finir à San Salvador. Le reste est simplifié. Le navire représente les trois et il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 3 augusti 1492 lämnar Christofer Columbus Palos med tre skepp.", "en": "On 3 August 1492 Christopher Columbus leaves Palos with three ships.", "de": "Am 3. August 1492 verlässt Christoph Kolumbus Palos mit drei Schiffen.", "es": "El 3 de agosto de 1492, Cristóbal Colón zarpa de Palos con tres barcos.", "fr": "Le 3 août 1492, Christophe Colomb quitte Palos avec trois navires."}}, {"at": 3700, "hour": 148, "text": {"sv": "På Kanarieöarna lagas Pinta. Den 6 september seglar de vidare.", "en": "The Pinta is repaired in the Canaries. On 6 September they sail on.", "de": "Auf den Kanaren wird die Pinta repariert. Am 6. September geht es weiter.", "es": "En Canarias se repara la Pinta. El 6 de septiembre siguen viaje.", "fr": "Aux Canaries, on répare la Pinta. Le 6 septembre, ils repartent."}}, {"at": 7400, "hour": 877, "text": {"sv": "I en månad går kursen mest rakt västerut.", "en": "For a month they mostly steer due west.", "de": "Einen Monat lang geht es meist genau nach Westen.", "es": "Durante un mes navegan casi siempre hacia el oeste.", "fr": "Pendant un mois, ils vont surtout plein ouest."}}, {"at": 10000, "hour": 1569, "text": {"sv": "Den 7 oktober svänger de mot västsydväst, efter fåglarna.", "en": "On 7 October they turn west-southwest, following the birds.", "de": "Am 7. Oktober drehen sie nach Westsüdwest, den Vögeln nach.", "es": "El 7 de octubre viran al oeste-suroeste, tras las aves.", "fr": "Le 7 octobre, cap à l’ouest-sud-ouest, à la suite des oiseaux."}}, {"at": 13100, "hour": 1684, "text": {"sv": "Den 12 oktober går de i land på lucayernas ö Guanahaní.", "en": "On 12 October they land on Guanahani, an island of the Lucayans.", "de": "Am 12. Oktober landen sie auf Guanahaní, einer Insel der Lukayer.", "es": "El 12 de octubre desembarcan en Guanahaní, isla de los lucayos.", "fr": "Le 12 octobre, ils débarquent à Guanahaní, île des Lucayens."}}, {"at": 16500, "text": {"sv": "Forskarna är oense om vilken ö det var. San Salvador är vanligast.", "en": "Scholars disagree on which island it was. San Salvador is the usual view.", "de": "Welche Insel es war, ist umstritten. Meist wird San Salvador genannt.", "es": "Se discute qué isla era. La más citada es San Salvador.", "fr": "L’île exacte est débattue. San Salvador est la plus souvent citée."}}], "track": "data/animationer/columbus.json"},
     {"event": "vasco-da-gama-nar-indien", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["ravenstein-da-gama-1898", "wp-vasco-da-gama", "wp-malindi"], "caption": {"sv": "Mellan de belagda platserna är vägen förenklad. Bågen över södra Atlanten är ett antagande av utgivaren Ravenstein. Skeppet står för hela flottan och är förstorat.", "en": "Between the documented places the route is simplified. The arc across the South Atlantic is an assumption by the editor, Ravenstein. The ship stands for the whole fleet and is enlarged.", "de": "Zwischen den belegten Orten ist der Weg vereinfacht. Der Bogen über den Südatlantik ist eine Annahme des Herausgebers Ravenstein. Das Schiff steht für die ganze Flotte und ist vergrößert.", "es": "Entre los lugares documentados la ruta está simplificada. El arco por el Atlántico Sur es una suposición del editor, Ravenstein. El barco representa a toda la flota y está ampliado.", "fr": "Entre les lieux attestés, la route est simplifiée. L’arc à travers l’Atlantique Sud est une hypothèse de l’éditeur, Ravenstein. Le navire représente toute la flotte et il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 8 juli 1497 lämnar Vasco da Gama Lissabon med fyra fartyg.", "en": "On 8 July 1497 Vasco da Gama leaves Lisbon with four ships.", "de": "Am 8. Juli 1497 verlässt Vasco da Gama Lissabon mit vier Schiffen.", "es": "El 8 de julio de 1497, Vasco da Gama zarpa de Lisboa con cuatro barcos.", "fr": "Le 8 juillet 1497, Vasco de Gama quitte Lisbonne avec quatre navires."}}, {"at": 3600, "hour": 628, "text": {"sv": "Från Kap Verde seglar de långt ut på Atlanten. Den exakta vägen är okänd.", "en": "From Cape Verde they sail far out into the Atlantic. The exact route is unknown.", "de": "Von Kap Verde aus segeln sie weit auf den Atlantik. Der genaue Weg ist unbekannt.", "es": "Desde Cabo Verde se adentran en el Atlántico. No se conoce la ruta exacta.", "fr": "Du Cap-Vert, ils s’avancent loin dans l’Atlantique. La route exacte est inconnue."}}, {"at": 7700, "hour": 3292, "text": {"sv": "I november 1497 rundar de Godahoppsudden.", "en": "In November 1497 they round the Cape of Good Hope.", "de": "Im November 1497 umsegeln sie das Kap der Guten Hoffnung.", "es": "En noviembre de 1497 doblan el cabo de Buena Esperanza.", "fr": "En novembre 1497, ils doublent le cap de Bonne-Espérance."}}, {"at": 10600, "hour": 5692, "text": {"sv": "I Östafrikas hamnar ligger redan handelsfartyg, även från Indien.", "en": "Trading ships already lie in East Africa’s ports, some from India.", "de": "In Ostafrikas Häfen liegen schon Handelsschiffe, auch aus Indien.", "es": "En los puertos de África oriental ya hay mercantes, algunos indios.", "fr": "L’Afrique de l’Est a déjà des navires marchands, certains d’Inde."}}, {"at": 14000, "hour": 6960, "text": {"sv": "En lots från Gujarat visar dem vägen från Malindi.", "en": "A pilot from Gujarat shows the way from Malindi.", "de": "Ab Malindi weist ihnen ein Lotse aus Gujarat den Weg.", "es": "Desde Malindi los guía un piloto de Guyarat.", "fr": "À partir de Malindi, un pilote du Gujarat les guide."}}, {"at": 16700, "hour": 7594, "text": {"sv": "Den 20 maj 1498 ankrar de nära Calicut i Indien, dagens Kozhikode.", "en": "On 20 May 1498 they anchor near Calicut in India, today’s Kozhikode.", "de": "Am 20. Mai 1498 ankern sie bei Calicut in Indien, heute Kozhikode.", "es": "El 20 de mayo de 1498 fondean cerca de Calicut, hoy Kozhikode, en la India.", "fr": "Le 20 mai 1498, ils mouillent près de Calicut (Kozhikode), en Inde."}}], "track": "data/animationer/vasco-da-gama-nar-indien.json"},
     {"event": "magellans-jordenruntsegling", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["pigafetta-blair-robertson-33", "pigafetta-blair-robertson-34", "wp-magellan-expedition"], "caption": {"sv": "Källorna ger hamnar och datum, inte kurser, så vägen över haven är förenklad. Skeppet står först för flottan och till sist för Victoria. Det är förstorat.", "en": "The sources give ports and dates, not courses, so the route across the oceans is simplified. The ship stands first for the fleet and finally for the Victoria. It is enlarged.", "de": "Die Quellen nennen Häfen und Daten, keine Kurse; der Weg über die Meere ist vereinfacht. Das Schiff steht zuerst für die Flotte und zuletzt für die Victoria. Es ist vergrößert.", "es": "Las fuentes dan puertos y fechas, no rumbos, así que la ruta por los océanos está simplificada. El barco representa primero a la flota y al final a la Victoria. Está ampliado.", "fr": "Les sources donnent des ports et des dates, pas des caps : la route sur les océans est simplifiée. Le navire représente d’abord la flotte, puis la Victoria. Il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 10 augusti 1519 lämnar Magellan Sevilla med fem skepp.", "en": "On 10 August 1519 Magellan leaves Seville with five ships.", "de": "Am 10. August 1519 verlässt Magellan Sevilla mit fünf Schiffen.", "es": "El 10 de agosto de 1519, Magallanes zarpa de Sevilla con cinco naves.", "fr": "Le 10 août 1519, Magellan quitte Séville avec cinq navires."}}, {"at": 3300, "hour": 5800, "text": {"sv": "Efter vintern i Patagonien når tre skepp Stilla havet.", "en": "After wintering in Patagonia, three ships reach the Pacific.", "de": "Nach dem Winter in Patagonien erreichen drei Schiffe den Pazifik.", "es": "Tras invernar en Patagonia, tres naves llegan al Pacífico.", "fr": "Après l’hiver en Patagonie, trois navires atteignent le Pacifique."}}, {"at": 6500, "hour": 11428, "text": {"sv": "I mer än tre månader är de utan färsk mat.", "en": "For more than three months they have no fresh food.", "de": "Über drei Monate lang gibt es nichts Frisches.", "es": "Pasan más de tres meses sin alimentos frescos.", "fr": "Ils passent plus de trois mois sans vivres frais."}}, {"at": 9100, "hour": 13780, "text": {"sv": "På Guam dödar de sju chamorrer och bränner deras hus.", "en": "On Guam they kill seven Chamorro and burn their houses.", "de": "Auf Guam töten sie sieben Chamorro und verbrennen Häuser.", "es": "En Guam matan a siete chamorros y queman sus casas.", "fr": "À Guam, ils tuent sept Chamorros et brûlent leurs maisons."}}, {"at": 11850, "hour": 15022, "text": {"sv": "Magellan anfaller Mactan och dödas av Lapu-Lapus folk.", "en": "Magellan attacks Mactan and is killed by Lapulapu’s men.", "de": "Magellan greift Mactan an; Lapu-Lapus Leute töten ihn.", "es": "Magallanes ataca Mactán y la gente de Lapulapu lo mata.", "fr": "Magellan attaque Mactan ; les gens de Lapu-Lapu le tuent."}}, {"at": 14550, "hour": 20740, "text": {"sv": "Från Tidore seglar Victoria hem under Elcano.", "en": "From Tidore the Victoria sails home under Elcano.", "de": "Von Tidore segelt die Victoria unter Elcano heim.", "es": "Desde Tidore, la Victoria vuelve a casa al mando de Elcano.", "fr": "De Tidore, la Victoria rentre sous les ordres d’Elcano."}}, {"at": 18000, "hour": 26956, "text": {"sv": "Den 6 september 1522 är Victoria åter i Spanien, med 18 man ombord.", "en": "On 6 September 1522 the Victoria is back in Spain with 18 men aboard.", "de": "Am 6. September 1522 ist die Victoria mit 18 Mann zurück in Spanien.", "es": "El 6 de septiembre de 1522, la Victoria regresa a España con 18 hombres.", "fr": "Le 6 septembre 1522, la Victoria est de retour en Espagne avec 18 hommes."}}], "track": "data/animationer/magellans-jordenruntsegling.json"},
@@ -552,7 +995,111 @@
       ],
       "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     },
+    {
+      "event": "titanic-sjunker",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "rutt",
+      "duration": 29000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "brittiska-titanicutredningen-1912",
+        "usa-senaten-titanic-1912-resan",
+        "usa-senaten-titanic-1912-is",
+        "usa-senaten-titanic-1912-kollisionen",
+        "wp-titanic"
+      ],
+      "caption": {
+        "sv": "Skeppet är förstorat. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån, uträknat ur lägena.",
+        "en": "The ship is enlarged. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away, calculated from the positions.",
+        "de": "Das Schiff ist vergrößert. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden, berechnet aus den Positionen.",
+        "es": "El barco está ampliado. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros, según el cálculo a partir de las posiciones.",
+        "fr": "Le navire est agrandi. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres, distance calculée d’après les positions."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 10 april 1912 lämnar Titanic Southampton på sin första resa, mot New York.",
+            "en": "On 10 April 1912, Titanic leaves Southampton on its first voyage, bound for New York.",
+            "de": "Am 10. April 1912 verlässt die Titanic Southampton zu ihrer ersten Fahrt nach New York.",
+            "es": "El 10 de abril de 1912, el Titanic zarpa de Southampton en su primer viaje, rumbo a Nueva York.",
+            "fr": "Le 10 avril 1912, le Titanic quitte Southampton pour son premier voyage, vers New York."
+          }
+        },
+        {
+          "at": 4800,
+          "hour": 3,
+          "text": {
+            "sv": "Fler passagerare kommer ombord i Cherbourg och i Queenstown på Irland.",
+            "en": "More passengers board at Cherbourg and at Queenstown in Ireland.",
+            "de": "Weitere Passagiere kommen in Cherbourg und im irischen Queenstown an Bord.",
+            "es": "Suben más pasajeros en Cherburgo y en Queenstown, en Irlanda.",
+            "fr": "D’autres passagers embarquent à Cherbourg et à Queenstown, en Irlande."
+          }
+        },
+        {
+          "at": 9500,
+          "hour": 25.25,
+          "text": {
+            "sv": "Sedan följer fartyget den vanliga vägen västerut över Atlanten.",
+            "en": "The ship then follows the usual route west across the Atlantic.",
+            "de": "Dann folgt das Schiff der üblichen Route nach Westen über den Atlantik.",
+            "es": "Después, el barco sigue la ruta habitual hacia el oeste por el Atlántico.",
+            "fr": "Le navire suit ensuite la route habituelle vers l’ouest, à travers l’Atlantique."
+          }
+        },
+        {
+          "at": 13800,
+          "hour": 92.75,
+          "text": {
+            "sv": "Den 14 april kommer flera varningar om is. Farten hålls, som var brukligt i klart väder.",
+            "en": "On 14 April several ice warnings arrive. The speed is kept up, as was customary in clear weather.",
+            "de": "Am 14. April gehen mehrere Eiswarnungen ein. Das Tempo bleibt, wie bei klarem Wetter üblich.",
+            "es": "El 14 de abril llegan varios avisos de hielo. Se mantiene la velocidad, como era habitual con tiempo claro.",
+            "fr": "Le 14 avril, plusieurs alertes signalent des glaces. La vitesse est maintenue, selon l’usage par temps clair."
+          }
+        },
+        {
+          "at": 19300,
+          "hour": 107.42,
+          "text": {
+            "sv": "Klockan 23.40 kolliderar Titanic med ett isberg.",
+            "en": "At 11.40 p.m. Titanic collides with an iceberg.",
+            "de": "Um 23.40 Uhr kollidiert die Titanic mit einem Eisberg.",
+            "es": "A las 23:40, el Titanic choca con un iceberg.",
+            "fr": "À 23 h 40, le Titanic heurte un iceberg."
+          }
+        },
+        {
+          "at": 23200,
+          "hour": 107.42,
+          "text": {
+            "sv": "Klockan 2.20 den 15 april sjunker fartyget.",
+            "en": "At 2.20 a.m. on 15 April the ship sinks.",
+            "de": "Am 15. April um 2.20 Uhr sinkt das Schiff.",
+            "es": "A las 2:20 del 15 de abril, el barco se hunde.",
+            "fr": "Le 15 avril à 2 h 20, le navire sombre."
+          }
+        },
+        {
+          "at": 26500,
+          "hour": 110.08,
+          "text": {
+            "sv": "Det var en tragedi. De flesta ombord omkom, både passagerare och besättning. Livbåtarna hade bara plats för drygt hälften. Fartyget Carpathia tog upp människorna i båtarna på morgonen.",
+            "en": "It was a tragedy. Most of those on board died, passengers and crew alike. The lifeboats had room for only just over half. The ship Carpathia picked up the people in the boats in the morning.",
+            "de": "Es war eine Tragödie. Die meisten Menschen an Bord starben, Passagiere wie Besatzung. Die Rettungsboote boten nur gut der Hälfte Platz. Das Schiff Carpathia nahm am Morgen die Menschen in den Booten auf.",
+            "es": "Fue una tragedia. Murió la mayoría de las personas a bordo, tanto pasajeros como tripulantes. En los botes salvavidas solo cabía algo más de la mitad. Por la mañana, el barco Carpathia recogió a quienes estaban en los botes.",
+            "fr": "Ce fut une tragédie. La plupart des personnes à bord périrent, passagers comme membres d’équipage. Les canots de sauvetage n’avaient de place que pour un peu plus de la moitié. Au matin, le navire Carpathia recueillit les personnes des canots."
+          }
+        }
+      ],
+      "track": "data/animationer/titanic-sjunker.json"
+    },
     {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"},
+    {"event": "storeggaskredet", "type": "animation", "scene": "vag", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bondevik-2005-storegga", "bondevik-2024-storegga", "weninger-2008-storegga"], "caption": {"sv": "Tiderna kommer ur en datormodell, inte ur mätningar: en del är avlästa i ett diagram och därför ungefärliga. Mellan platserna är fronten utjämnad. Dagens kustlinje visas, men havet stod lägre då vid Shetland och Färöarna och högre vid Norge. Modellen följer vågen i åtta timmar; här visas de två första. Skottland nås först efter omkring fem timmar.", "en": "The times come from a computer model, not from measurements: some are read off a diagram and so are approximate. Between the places the front is smoothed. Today’s coastline is shown, but the sea then stood lower at Shetland and the Faroes and higher in Norway. The model follows the wave for eight hours; the first two are shown here. Scotland is reached only after about five hours.", "de": "Die Zeiten stammen aus einem Computermodell, nicht aus Messungen: Einige sind aus einem Diagramm abgelesen und daher ungefähr. Zwischen den Orten ist die Front geglättet. Gezeigt wird die heutige Küstenlinie, doch das Meer stand damals bei Shetland und den Färöern tiefer und in Norwegen höher. Das Modell verfolgt die Welle acht Stunden lang; hier sind die ersten zwei zu sehen. Schottland wird erst nach etwa fünf Stunden erreicht.", "es": "Los tiempos proceden de un modelo informático, no de mediciones: algunos se han leído en un gráfico y son aproximados. Entre los lugares, el frente está suavizado. Se muestra la costa actual, aunque el mar estaba entonces más bajo en las Shetland y las Feroe y más alto en Noruega. El modelo sigue la ola durante ocho horas; aquí se ven las dos primeras. A Escocia llega solo tras unas cinco horas.", "fr": "Les durées viennent d’un modèle informatique, pas de mesures : certaines sont lues sur un graphique, donc approximatives. Entre les lieux, le front est lissé. La côte actuelle est montrée, mais la mer était alors plus basse aux Shetland et aux Féroé, et plus haute en Norvège. Le modèle suit la vague pendant huit heures ; on voit ici les deux premières. L’Écosse n’est atteinte qu’après environ cinq heures."}, "steps": [{"at": 0, "text": {"sv": "För omkring 8 200 år sedan rasar havsbottnen utanför Norge. Uppskattningarna går från 1 300 till 3 200 kubikkilometer.", "en": "Some 8,200 years ago the seabed off Norway gives way. Estimates range from 1,300 to 3,200 cubic kilometres.", "de": "Vor etwa 8.200 Jahren rutscht der Meeresboden vor Norwegen ab. Schätzungen reichen von 1.300 bis 3.200 Kubikkilometer.", "es": "Hace unos 8200 años el fondo del mar se desploma frente a Noruega. Las estimaciones van de 1300 a 3200 kilómetros cúbicos.", "fr": "Il y a environ 8 200 ans, le fond marin s’effondre au large de la Norvège. Estimations : 1 300 à 3 200 kilomètres cubes."}}, {"at": 6438, "text": {"sv": "Efter en dryg halvtimme når vågen Sula i Norge. Först sjunker havet, sedan stiger det 10–12 meter över sin nivå.", "en": "After just over half an hour the wave reaches Sula in Norway. First the sea falls, then it rises 10–12 metres above its level.", "de": "Nach gut einer halben Stunde erreicht die Welle Sula in Norwegen. Erst sinkt das Meer, dann steigt es 10–12 Meter über Normal.", "es": "Tras algo más de media hora la ola llega a Sula, en Noruega. Primero el mar baja y luego sube 10–12 metros sobre su nivel.", "fr": "Après une bonne demi-heure, la vague atteint Sula (Norvège). La mer baisse, puis monte de 10 à 12 mètres au-dessus de son niveau."}}, {"at": 12625, "text": {"sv": "Efter en och en halv timme når den Shetland och Färöarna.", "en": "After an hour and a half it reaches Shetland and the Faroe Islands.", "de": "Nach anderthalb Stunden erreicht sie Shetland und die Färöer.", "es": "Tras hora y media llega a las Shetland y a las islas Feroe.", "fr": "Après une heure et demie, elle atteint les Shetland et les Féroé."}}, {"at": 16000, "text": {"sv": "På Shetland nådde vattnet över 20 meter över dåtidens hav. Sanden ligger kvar i sjöar och torv. Det var en tragedi: enligt en uppskattning drabbades 700–3 000 människor på det lågland som då fanns i Nordsjön, och många av dem drunknade troligen.", "en": "In Shetland the water reached more than 20 metres above the sea level of the time. Its sand still lies in lakes and peat. It was a tragedy: by one estimate 700–3,000 people were affected on the lowland that then existed in the North Sea, and many of them probably drowned.", "de": "Auf Shetland stieg das Wasser auf über 20 Meter über den damaligen Meeresspiegel. Sein Sand liegt noch in Seen und Torf. Es war eine Tragödie: Nach einer Schätzung waren 700–3.000 Menschen in dem Tiefland betroffen, das es damals in der Nordsee gab; viele von ihnen ertranken wahrscheinlich.", "es": "En las Shetland el agua superó en más de 20 metros el nivel del mar de entonces. Su arena sigue en lagos y turberas. Fue una tragedia: según una estimación, afectó a 700–3000 personas en las tierras bajas que entonces había en el mar del Norte, y muchas de ellas probablemente se ahogaron.", "fr": "Aux Shetland, l’eau monta à plus de 20 mètres au-dessus du niveau marin d’alors. Son sable repose encore dans des lacs et des tourbières. Ce fut une tragédie : selon une estimation, 700 à 3 000 personnes furent touchées dans la plaine qui existait alors en mer du Nord, et beaucoup se noyèrent sans doute."}}], "track": "data/animationer/storeggaskredet.json"},
     {"event": "jordbavningen-i-lissabon-1755", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-1755", "martinez-loriente-lissabon-2021", "noaa-sos-lissabon-1755", "wp-1755-lisbon-earthquake"], "caption": {"sv": "Vågen ritas långt ut bara åt håll där en rimlig ankomsttid finns, mot Irland och mot Barbados. Den nådde också bland annat Marocko, Azorerna och Newfoundland. Tiderna kommer från vittnen och är osäkra. För Lissabon anger källorna 40 minuter till en timme. En linje för varannan timme. Vågens höjd visas inte.", "en": "The wave is drawn far out only in directions with a plausible arrival time, towards Ireland and towards Barbados. It also reached Morocco, the Azores and Newfoundland, among other places. The times come from witnesses and are uncertain. For Lisbon the sources give 40 minutes to an hour. One line for every two hours. The height of the wave is not shown.", "de": "Die Welle wird nur dort weit hinaus gezeichnet, wo es eine plausible Ankunftszeit gibt: nach Irland und nach Barbados. Sie erreichte unter anderem auch Marokko, die Azoren und Neufundland. Die Zeiten stammen von Zeugen und sind unsicher. Für Lissabon nennen die Quellen 40 Minuten bis eine Stunde. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "La ola solo se traza hasta lejos en las direcciones con una hora de llegada verosímil: hacia Irlanda y hacia Barbados. También llegó, entre otros lugares, a Marruecos, las Azores y Terranova. Los tiempos proceden de testigos y son inciertos. Para Lisboa, las fuentes indican entre 40 minutos y una hora. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "La vague n’est tracée au loin que dans les directions où il existe une heure d’arrivée plausible : vers l’Irlande et vers la Barbade. Elle a aussi atteint, entre autres, le Maroc, les Açores et Terre-Neuve. Les durées viennent de témoins et sont incertaines. Pour Lisbonne, les sources indiquent de 40 minutes à une heure. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 1 november 1755 skakas Lissabon av ett jordskalv i Atlanten.", "en": "On 1 November 1755 an earthquake in the Atlantic shakes Lisbon.", "de": "Am 1. November 1755 erschüttert ein Erdbeben im Atlantik Lissabon.", "es": "El 1 de noviembre de 1755, un terremoto en el Atlántico sacude Lisboa.", "fr": "Le 1er novembre 1755, un séisme dans l’Atlantique secoue Lisbonne."}}, {"at": 3852, "text": {"sv": "Efter omkring 40 minuter når en tsunami staden, och efter en till en och en halv timme Madeira.", "en": "After about 40 minutes a tsunami reaches the city, and after an hour to an hour and a half Madeira.", "de": "Nach etwa 40 Minuten erreicht ein Tsunami die Stadt und nach ein bis anderthalb Stunden Madeira.", "es": "Tras unos 40 minutos, un tsunami llega a la ciudad, y tras una hora u hora y media, a Madeira.", "fr": "Au bout d’environ 40 minutes, un tsunami atteint la ville, et au bout d’une heure à une heure et demie, Madère."}}, {"at": 8953, "text": {"sv": "Efter omkring fyra till fem timmar når vågen Irland och Cornwall. Källorna skiljer sig.", "en": "After about four to five hours the wave reaches Ireland and Cornwall. The sources differ.", "de": "Nach etwa vier bis fünf Stunden erreicht die Welle Irland und Cornwall. Die Quellen weichen voneinander ab.", "es": "Tras unas cuatro o cinco horas, la ola llega a Irlanda y Cornualles. Las fuentes difieren.", "fr": "Après environ quatre à cinq heures, la vague atteint l’Irlande et la Cornouailles. Les sources divergent."}}, {"at": 15238, "text": {"sv": "Efter omkring åtta timmar når den Barbados.", "en": "After about eight hours it reaches Barbados.", "de": "Nach etwa acht Stunden erreicht sie Barbados.", "es": "Tras unas ocho horas, llega a Barbados.", "fr": "Après environ huit heures, elle atteint la Barbade."}}, {"at": 17900, "text": {"sv": "Det var en tragedi. Lissabon låg i ruiner.", "en": "It was a tragedy. Lisbon lay in ruins.", "de": "Es war eine Tragödie. Lissabon lag in Trümmern.", "es": "Fue una tragedia. Lisboa quedó en ruinas.", "fr": "Ce fut une tragédie. Lisbonne était en ruines."}}], "track": "data/animationer/jordbavningen-i-lissabon-1755.json"},
     {
       "event": "jordbavningen-i-kaskadiazonen-1700",

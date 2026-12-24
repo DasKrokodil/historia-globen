@@ -4,6 +4,13 @@ export const kl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 /** Mjuk övergång från 0 till 1 när v går från a till b. */
 export const mjuk = (a, b, v) => { const t = kl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
+/** Kamerans rad vid h, i lägen vars första kolumn är h: en mjuk kurva genom lägena som startar och stannar stilla (kubisk Hermite). */
+export function kameraKurva(k, h) {
+  const lutning = (i, j) => { const a = k[i - 1], b = k[i + 1]; return a && b ? (b[j] - a[j]) / (b[0] - a[0]) : 0; };
+  const i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(r => r[0] <= h))), a = k[i], b = k[i + 1], L = b[0] - a[0], u = kl((h - a[0]) / L), v = 1 - u;
+  return a.map((x, j) => x * v * v * (1 + 2 * u) + b[j] * u * u * (3 - 2 * u) + L * u * v * (lutning(i, j) * v - lutning(i + 1, j) * u));
+}
+
 /** Raden på plats i (kan vara ett decimaltal) i en tabell: rät linje mellan två rader. vinklar: kolumner som räknas i grader runt (359 → 1). */
 export function radVid(rader, i, vinklar = []) {
   const n = kl(Math.floor(i), 0, rader.length - 2), u = kl(i - n);
@@ -127,11 +134,20 @@ export function raknaUt(km, riktning, bak, az) {
 }
 
 // ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** Tiden då en plats nås: mitt i spannet. Hela tal är dygn, och då räknas mitt på dagen; decimaltal är klockslag och räknas som de står. Rad 0 är där det började. */
+export const dagMitt = (fran, till, rad) => (fran + till) / 2 + (rad && Number.isInteger(fran) && Number.isInteger(till) ? 0.5 : 0);
 /** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
 export function dagVid(platser, at, nara = 250, borta = 600) {
   let summa = 0, vikt = 0, minst = Infinity;
   for (const p of platser) { const d = vinkel(p.at, at) * 6371, v = 1 / (d + 20) ** 3; summa += p.dag * v; vikt += v; minst = Math.min(minst, d); }
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
+}
+
+// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
+/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
+export function pinnen(v, radie, langd) {
+  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
+  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
 }
 
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
@@ -161,6 +177,27 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + 2 * Math.PI * t / varv;
   const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
+}
+
+// ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
+/** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
+export function truppVid(rader, nr, start, ms) {
+  let [x, y] = start.at, riktning = start.facing, los = 0;
+  for (const [trupp, gor, fran, till, x1, y1, r1] of rader) {
+    if (trupp !== nr || ms < fran) continue;
+    const u = mjuk(fran, till, ms);
+    if (gor === 0 || gor === 2) { x += (x1 - x) * u; y += (y1 - y) * u; }
+    if (gor !== 1) riktning += ((r1 - riktning + 540) % 360 - 180) * (gor === 2 ? mjuk(fran, fran + 500, ms) : u);
+    if (gor >= 2) los = Math.max(los, u);
+  }
+  return { x, y, riktning, los };
+}
+/** Skotten i luften vid ms: { i, u } för skott nummer i av antal, andelen u av vägen. En salva börjar var varje ms och alla hinner fram före till. */
+export function skottVid(fran, till, ms, antal, varje, flykt) {
+  const ut = [];
+  for (let start = fran; start + flykt * 1.4 <= till && start <= ms; start += varje)
+    for (let i = 0; i < antal; i++) { const u = (ms - start - ((i * 7) % antal) / antal * flykt * 0.4) / flykt; if (u > 0 && u < 1) ut.push({ i, u }); }
+  return ut;
 }
 
 // ---------- Skuggan under en solförmörkelse (manskugga.js). En rad i track: minut, latitud, longitud, solens höjd och riktning, bandets bredd ----------
