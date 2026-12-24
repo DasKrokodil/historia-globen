@@ -41,7 +41,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Columbus 1492, Vasco da Gama 1498, Saltmarschen 1930 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
-| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum på platsen, helst med klockslag | Hiroshima och Nagasaki 1945, Sydafrikas första fria val 1994 |
+| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum på platsen, helst med klockslag | Hiroshima och Nagasaki 1945, Sydafrikas första fria val 1994, Berlinmurens fall 1989 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
@@ -135,6 +135,7 @@ Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. P
 - Slöjan är lika tät överallt: den visar när och var, inte hur mycket. Det ska stå i `caption`.
 
 ## Stillheten: `minne`
+Med `frame` i `track` visas ett litet område nära i stället för en del av världen, och då kan `line` rita en stilla linje och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.
 För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag tänds när texten kommer dit, och kameran står stilla. Hiroshima och Nagasaki 1945 är förlagan.
 
 - En rad i `rows` per plats, med platsens egen tid. Steget med samma nummer som raden berättar om platsen, och de sista stegen är fria.

@@ -601,6 +601,65 @@
         }
       ],
       "track": "data/animationer/sydafrikas-forsta-fria-val.json"
+    },
+    {
+      "event": "berlinmurens-fall",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "chronik-der-mauer-1989-11-09",
+        "bpb-1989-11-09",
+        "berlin-de-mauerfall",
+        "berlin-de-gedenktafel-reisefreiheit",
+        "spiegel-jaeger-2009",
+        "wp-bornholmer-strasse-crossing",
+        "wp-fall-of-the-berlin-wall",
+        "berlin-mauer-1989",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats. Linjen är muren runt Västberlin våren 1989, förenklad. Källorna skiljer sig: beskedet anges till 18.50, 18.53 eller 18.57 och öppningen till 22.45 eller 23.30.",
+        "en": "The dots show only time and place. The line is the Wall around West Berlin in spring 1989, simplified. The sources differ: they put the announcement at 6.50, 6.53 or 6.57 p.m. and the opening at 10.45 or 11.30 p.m.",
+        "de": "Die Punkte zeigen nur Zeit und Ort. Die Linie ist die Mauer um West-Berlin im Frühjahr 1989, vereinfacht. Die Quellen weichen voneinander ab: Sie nennen für die Mitteilung 18.50, 18.53 oder 18.57 Uhr und für die Öffnung 22.45 oder 23.30 Uhr.",
+        "es": "Los puntos muestran solo la hora y el lugar. La línea es el Muro que rodeaba Berlín Oeste en la primavera de 1989, simplificado. Las fuentes difieren: sitúan el anuncio a las 18:50, 18:53 o 18:57 y la apertura a las 22:45 o 23:30.",
+        "fr": "Les points montrent seulement l’heure et le lieu. La ligne est le Mur autour de Berlin-Ouest au printemps 1989, simplifié. Les sources divergent : elles situent l’annonce à 18 h 50, 18 h 53 ou 18 h 57 et l’ouverture à 22 h 45 ou 23 h 30."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 9 november 1989, strax före klockan 19, säger Günter Schabowski att östtyskarna får resa ut, genast.",
+            "en": "On 9 November 1989, just before 7 p.m., Günter Schabowski says that East Germans may travel out, at once.",
+            "de": "Am 9. November 1989, kurz vor 19 Uhr, sagt Günter Schabowski, dass die Ostdeutschen ausreisen dürfen, sofort.",
+            "es": "El 9 de noviembre de 1989, poco antes de las 19:00, Günter Schabowski dice que los alemanes orientales pueden salir ya.",
+            "fr": "Le 9 novembre 1989, peu avant 19 h, Günter Schabowski dit que les Allemands de l’Est peuvent sortir, tout de suite."
+          }
+        },
+        {
+          "at": 6800,
+          "text": {
+            "sv": "Tusentals människor samlas vid gränsen. Cirka klockan 23.30 öppnar vakterna bommen vid Bornholmer Straße.",
+            "en": "Thousands of people gather at the border. At about 11.30 p.m. the guards raise the barrier at Bornholmer Straße.",
+            "de": "Tausende Menschen sammeln sich an der Grenze. Gegen 23.30 Uhr öffnen die Posten den Schlagbaum an der Bornholmer Straße.",
+            "es": "Miles de personas se reúnen en la frontera. Hacia las 23:30 los guardias levantan la barrera en Bornholmer Straße.",
+            "fr": "Des milliers de personnes se rassemblent à la frontière. Vers 23 h 30, les gardes lèvent la barrière à la Bornholmer Straße."
+          }
+        },
+        {
+          "at": 13800,
+          "text": {
+            "sv": "Till midnatt är alla övergångar i staden öppna. Muren har delat Berlin i drygt 28 år.",
+            "en": "By midnight every crossing in the city is open. The Wall has divided Berlin for just over 28 years.",
+            "de": "Bis Mitternacht sind alle Übergänge der Stadt offen. Die Mauer hat Berlin gut 28 Jahre lang geteilt.",
+            "es": "A medianoche todos los pasos de la ciudad están abiertos. El Muro ha dividido Berlín durante algo más de 28 años.",
+            "fr": "À minuit, tous les passages de la ville sont ouverts. Le Mur a divisé Berlin pendant un peu plus de 28 ans."
+          }
+        }
+      ],
+      "track": "data/animationer/berlinmurens-fall.json"
     }
   ],
   "journeys": [

@@ -4083,6 +4083,7 @@ async function run(browser, vp) {
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
       { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
+      { id: 'berlinmurens-fall', scen: 'minne', ar: 1989 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
