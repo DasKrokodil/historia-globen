@@ -3407,7 +3407,7 @@ async function run(browser, vp) {
     };
     const slutbild = async tp => {
       const text = await tp.locator('#animation').innerText();
-      if (!text.includes(steg.at(-1).text.sv) || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if ((await tp.locator('.animation-text').innerText()) !== steg.at(-1).text.sv || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
     };
     await kor('av', {}, async tp => {
       if (await tp.locator('#animation, #detail [data-moment]').count()) throw new Error('animationen finns utan provläget');
@@ -3472,6 +3472,7 @@ async function run(browser, vp) {
           const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `rutt:${l}`, { timeout: T.load });
           const slut = async var_ => {
             const text = await tp.locator('#animation').innerText();
+            if ((await tp.locator('.animation-text').innerText()) !== steps.at(-1).text.sv) throw new Error(`${id}, ${var_}: fel sluttext`);
             if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || text.includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
           };
           await tp.locator('#detail [data-moment]').click({ timeout: T.load });

@@ -101,7 +101,7 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.deepEqual(kabel.steps.filter(s => s.hour !== undefined).map(s => datum(s.at)), ['1858-07-29', '1858-07-29', '1858-08-05', '1858-08-16', '1858-09-01']);
   assert.equal(datum(kabel.duration), '1858-09-01');
   assert.equal(ruttVid(agamemnon, timmeVid(kabel.steps, kabel.duration)).rad[4], 0); // kabeln är tyst i slutbilden
-  assert.equal(tidForTimme(kabel.steps, 159.5), 10800);
+  assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {

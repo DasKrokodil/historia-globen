@@ -49,7 +49,8 @@ export async function createAnimationer(app) {
   spela.type = stang.type = 'button'; spela.id = 'animation-spela'; stang.id = 'animation-stang';
   stang.textContent = ui('animation.close');
   knappar.append(spela, stang);
-  ruta.append(klocka, rubrik, om, knappar);
+  const stegen = rad('ol', 'sr-only');
+  ruta.append(klocka, rubrik, stegen, om, knappar);
   $('detail').before(ruta);
   const etiketter = document.createElement('div');
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
@@ -78,7 +79,7 @@ export async function createAnimationer(app) {
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
       const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
-      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(p.y + l.dy - 14)}px)`;
+      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(nu.fri ? kl(p.y + l.dy - 14, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : p.y + l.dy - 14)}px)`;
     }
   }
 
@@ -104,7 +105,9 @@ export async function createAnimationer(app) {
   function lyft() {
     if (!nu || !smalt.matches) return;
     const topp = document.querySelector('.top-actions').getBoundingClientRect().bottom;
-    globe.setViewLift(Math.max(0, globe.centerY() - (topp + ruta.getBoundingClientRect().top) / 2));
+    const botten = ruta.getBoundingClientRect().top;
+    nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
+    globe.setViewLift(Math.max(0, globe.centerY() - (topp + botten) / 2));
   }
   function stada() {
     if (!nu) return;
@@ -118,11 +121,13 @@ export async function createAnimationer(app) {
     mark.textContent = ui('animation.illustration');
     om.replaceChildren(mark, ` ${t(post.caption)} `);
     if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
-    for (const k of post.sources.map(id => data.srcById?.[id]).filter(Boolean)) {
+    om.append(`${ui('detail.source')} `);
+    post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
-      om.append(`${ui('detail.source')} `, a, ' ');
-    }
+      a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
+      om.append(i ? ', ' : '', a);
+    });
   }
 
   let hamtar = false;
@@ -143,6 +148,10 @@ export async function createAnimationer(app) {
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
+    // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
+    stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
+    rubrik.style.minHeight = '';
+    rubrik.style.minHeight = `${Math.max(...post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; }))}px`;
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
@@ -179,6 +188,7 @@ export async function createAnimationer(app) {
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
     if (lage === 'still') {
       rita(nu.post.duration);
+      lyft(); // knappen Spela om kan vara högre än Stoppa
       say(ui('animation.sayDone', { text: rubrik.textContent }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {

@@ -42,7 +42,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Källa för rörelsen**, högst `source-checked`. Är källorna oense står det i `caption` eller i stegets text.
 - **Märkningen "Illustration, inte skalenlig"** läggs dit av uppspelaren. Ta inte bort den. Skriv i `caption` vad som är beräknat, hur mycket tiden är förkortad och vad som är tillagt.
 - **Inget startar av sig självt**, inget blinkar och inget ljud spelas. Kameran rör sig mjukt.
-- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med minst två sekunder.
+- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.
 - **Katastrofer** (Tjernobyl, Hiroshima, Nagasaki med flera): inga människor som skadas, ingen explosion som effekt, dämpade färger och en text som säger att det var en tragedi. Antal offer bara ur öppnade källor och som spann. Granskas av `historiker` före ihopslagning. Alla regler står i #4739.
 

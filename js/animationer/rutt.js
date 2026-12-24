@@ -41,7 +41,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = p.side === 'west';
-    return { ms: tidForTimme(post.steps, r[TIMME]), lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
+    return { ms: tidForTimme(post.steps, r[TIMME]), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -71,7 +71,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
       }
-      for (const s of skyltar) s.lapp.tand(ms >= s.ms);
+      for (const s of skyltar) s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
     /** Kameran visar det som är ritat hittills och backar när linjen växer. */
