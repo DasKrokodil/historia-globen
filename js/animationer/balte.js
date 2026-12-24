@@ -6,7 +6,7 @@ import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
 import { kl, mjuk, radVid } from './bana.js';
 
-const MJUK = 5, SPETS = 14, TAT = 0.7; // kanternas tonade bredd, molnets avsmalnande spets (grader) och slöjans täthet
+const MJUK = 5, SPETS = 14, TAT = 0.7, FRITT = [26, 8]; // kanternas tonade bredd, molnets avsmalnande spets (grader), slöjans täthet och hur långt från bildens mitt en skylt får stå (grader, åt motsatt håll mot texten och åt textens håll)
 
 export function skapa({ grupp, post, farg, etikett, smal }) {
   const tr = post.track, [START, STOPP] = tr.play, dagar = tr.hours / 24, rader = tr.rows;
@@ -36,21 +36,28 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
   const platser = tr.places.map(p => ({ namn: text(p.name), at: [p.point[1], p.point[0]], dag: p.point[2] / 1440, p }));
   const skyltar = platser.filter(({ p }) => !(p.wide && smal())).map(q => ({ ...q, etikett: etikett(q.at, q.namn, datum.format(tid(q.dag)), { dx: q.p.side === 'west' ? -12 : 12, dy: q.p.dy ?? -14, ungefar: false }) }));
 
+  /** Kamerans rad vid en timme: en mjuk kurva genom lägena som startar och stannar stilla (kubisk Hermite). */
+  const lutning = (i, j) => { const k = tr.camera, a = k[i - 1], b = k[i + 1]; return a && b ? (b[j] - a[j]) / (b[0] - a[0]) : 0; };
+  const kameraVid = h => {
+    const k = tr.camera, i = Math.min(k.length - 2, Math.max(0, k.findLastIndex(r => r[0] <= h))), a = k[i], b = k[i + 1], L = b[0] - a[0], u = kl((h - a[0]) / L), v = 1 - u;
+    return a.map((x, j) => x * v * v * (1 + 2 * u) + b[j] * u * u * (3 - 2 * u) + L * u * v * (lutning(i, j) * v - lutning(i + 1, j) * u));
+  };
+
   return {
     rita(ms) {
       const d = dagFor(ms), r = vid(d), u = skal.material.uniforms;
       u.b.value.set(r[FRONT], r[SVANS], r[SYD], r[NORR]); u.styrka.value = mjuk(0, 0.4, d);
-      // Bara skyltarna runt fronten: klotet snurrar ett varv, så de andra skulle samlas på hög i kanten. Den första (vulkanen) kommer tillbaka när varvet är slut
-      skyltar.forEach((q, i) => {
-        const natt = d >= q.dag, gammal = d - q.dag > 5 || (smal() && d >= (skyltar[i + 1]?.dag ?? Infinity));
-        q.etikett.visa(natt && (!gammal || (!i && d > dagar - 3))); q.etikett.tand(natt);
-      });
+      // En skylt syns bara medan platsen är mitt i bild, där inget kort täcker den: klotet snurrar ett varv, så de andra skulle samlas på hög i kanten
+      const mitt = kameraVid(d * 24)[2];
+      for (const q of skyltar) {
+        const bort = ((q.at[0] - mitt + 180) % 360 + 360) % 360 - 180, utrymme = q.p.side === 'west' ? -bort : bort, natt = d >= q.dag;
+        q.etikett.visa(natt && utrymme > -FRITT[0] && utrymme < FRITT[1]); q.etikett.tand(natt);
+      }
       return aret.format(tid(d));
     },
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom], longituden räknad som i raderna. */
     kamera(ms) {
-      const h = dagFor(ms) * 24, k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : (h - a[0]) / (b[0] - a[0]);
-      const [, lat, lon, zoom] = a.map((x, j) => x + (b[j] - x) * del);
+      const [, lat, lon, zoom] = kameraVid(dagFor(ms) * 24);
       return { lat, lon: ((lon + 180) % 360 + 360) % 360 - 180, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
     egenKlocka: true,

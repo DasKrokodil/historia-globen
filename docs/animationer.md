@@ -126,7 +126,7 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.
 
 - `columns`: `["day", "front", "tail", "south", "north"]`. `day` är dagar efter `start`. `front` och `tail` är molnets västra och östra ände. Longituderna räknas västerut utan hopp vid datumlinjen: −240 är samma plats som 120. Därför kan `front` gå ett helt varv. Bara rörelse västerut är byggd.
-- `hours`, `play` och `camera` som för vågen; kamerans longituder räknas som i raderna. `places`: alla har `point` (latitud, longitud, minuter från `start`), och den första är platsen där det började. Skyltarna visas bara nära fronten.
+- `hours`, `play` och `camera` som för vågen; kamerans longituder räknas som i raderna. `places`: alla har `point` (latitud, longitud, minuter från `start`), och den första är platsen där det började. En skylt syns bara medan platsen är mitt i bild (`FRITT` i scenen), så att inget kort täcker den: lägg kameran så att varje plats passerar mitten efter sin dag.
 - Slöjan är lika tät överallt: den visar när och var, inte hur mycket. Det ska stå i `caption`.
 
 ## Stillheten: `minne`
