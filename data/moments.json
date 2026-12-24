@@ -541,6 +541,62 @@
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
     },
     {
+      "event": "sydafrikas-forsta-fria-val",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-s-1994-717-valet-i-sydafrika",
+        "ipu-1994-sydafrika",
+        "nmf-biografi",
+        "wp-ohlange-high-school",
+        "wp-1994-south-african-election",
+        "wp-union-buildings"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara datum och plats. Valet hölls i hela landet, i över 8 000 vallokaler. Det fanns ingen röstlängd, så valdeltagandet är uppskattat.",
+        "en": "The dots show only date and place. The election was held across the whole country, at more than 8,000 polling stations. There was no voters’ roll, so the turnout is an estimate.",
+        "de": "Die Punkte zeigen nur Datum und Ort. Gewählt wurde im ganzen Land, in über 8.000 Wahllokalen. Es gab kein Wählerverzeichnis, daher ist die Wahlbeteiligung geschätzt.",
+        "es": "Los puntos muestran solo la fecha y el lugar. Se votó en todo el país, en más de 8000 colegios electorales. No había censo electoral, por lo que la participación es una estimación.",
+        "fr": "Les points montrent seulement la date et le lieu. On vota dans tout le pays, dans plus de 8 000 bureaux de vote. Il n’y avait pas de liste électorale : la participation est donc estimée."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I april 1994 håller Sydafrika sitt första val där alla folkgrupper får rösta. Den 27 april röstar Nelson Mandela i Inanda.",
+            "en": "In April 1994 South Africa holds its first election in which all population groups may vote. On 27 April Nelson Mandela votes in Inanda.",
+            "de": "Im April 1994 hält Südafrika die erste Wahl ab, bei der alle Bevölkerungsgruppen wählen dürfen. Am 27. April wählt Nelson Mandela in Inanda.",
+            "es": "En abril de 1994, Sudáfrica celebra las primeras elecciones en las que pueden votar todos los grupos de población. El 27 de abril, Nelson Mandela vota en Inanda.",
+            "fr": "En avril 1994, l’Afrique du Sud tient les premières élections où tous les groupes de population peuvent voter. Le 27 avril, Nelson Mandela vote à Inanda."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "Den 10 maj installeras Mandela som president i Pretoria.",
+            "en": "On 10 May Mandela is inaugurated as president in Pretoria.",
+            "de": "Am 10. Mai wird Mandela in Pretoria als Präsident vereidigt.",
+            "es": "El 10 de mayo Mandela toma posesión como presidente en Pretoria.",
+            "fr": "Le 10 mai, Mandela est investi président à Pretoria."
+          }
+        },
+        {
+          "at": 12000,
+          "text": {
+            "sv": "Valet hölls den 26–29 april. Omkring 19,7 miljoner röstade, cirka 87 procent. Det avslutade den process som gjorde slut på apartheid.",
+            "en": "The election was held on 26–29 April. About 19.7 million people voted, some 87 per cent. It concluded the process that ended apartheid.",
+            "de": "Die Wahl fand vom 26. bis 29. April statt. Rund 19,7 Millionen stimmten ab, etwa 87 Prozent. Sie schloss den Prozess ab, der die Apartheid beendete.",
+            "es": "Se votó del 26 al 29 de abril. Votaron unos 19,7 millones de personas, cerca del 87 %. Así culminó el proceso que puso fin al apartheid.",
+            "fr": "Les élections eurent lieu du 26 au 29 avril. Environ 19,7 millions de personnes votèrent (87 % environ). Ce fut l’issue du processus qui mit fin à l’apartheid."
+          }
+        }
+      ],
+      "track": "data/animationer/sydafrikas-forsta-fria-val.json"
+    },
+    {
       "event": "berlinmurens-fall",
       "type": "animation",
       "scene": "minne",

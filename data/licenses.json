@@ -6911,6 +6911,7 @@
         "wp-oghuz-yabgu-state",
         "wp-ohalo-ii",
         "wp-ohio",
+        "wp-ohlange-high-school",
         "wp-ohsumi",
         "wp-ohthere",
         "wp-oirat-confederation",
@@ -14557,6 +14558,7 @@
         "un-member-south-sudan",
         "un-member-tanzania",
         "un-rio-1992",
+        "un-s-1994-717-valet-i-sydafrika",
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
@@ -14603,6 +14605,7 @@
     {
       "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ipu-1994-sydafrika",
         "ipu-kvinnors-rostratt"
       ]
     },
@@ -14791,6 +14794,12 @@
       "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nmbt-st-georges-park"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Foundation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmf-biografi"
       ]
     },
     {
