@@ -4489,6 +4489,7 @@
         "wp-flat-earth-myth",
         "wp-flemish-beguinages",
         "wp-flemish-movement",
+        "wp-flight-93-national-memorial",
         "wp-flight-recorder",
         "wp-flims",
         "wp-flimsskredet",
@@ -8605,6 +8606,7 @@
         "wp-the-little-mermaid-statue",
         "wp-the-night-watch",
         "wp-the-nutcracker",
+        "wp-the-pentagon",
         "wp-the-peony-pavilion",
         "wp-the-pillow-book",
         "wp-the-potato-eaters",
@@ -12431,6 +12433,9 @@
         "rockhill-1915-toung-pao",
         "symons-1888-krakatoa",
         "us-historian-kosovo",
+        "usa-911-kommissionen-kap1",
+        "usa-911-kommissionen-kap9",
+        "usa-911-kommissionen-noter",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
@@ -14061,6 +14066,12 @@
       ]
     },
     {
+      "license": "Public domain i USA (NASA)",
+      "sourceIds": [
+        "nasa-tunguska-workshop-2018"
+      ]
+    },
+    {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
         "noaa-ncei-tsunami-1700"
@@ -14340,6 +14351,14 @@
         "hawaii-aviation-kingsford-smith",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
+      ]
+    },
+    {
+      "license": "arXiv:s licens (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "olchovatov-evenki-2024",
+        "olchovatov-forestfalls-2021",
+        "olchovatov-ogonvittnen-2023"
       ]
     },
     {
