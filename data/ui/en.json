@@ -1841,6 +1841,8 @@
   "geo.switch.earth": "Earth’s history",
   "geo.crumbs.label": "Level in Earth’s history",
   "geo.crumbs.root": "Earth’s history",
+  "geo.crumbs.rootShort": "Earth",
+  "geo.more": "More",
   "geo.crumbs.show": "Show {name}",
   "geo.span": "Time span: {from} → {to}",
   "geo.mark.today": "The globe shows today’s coastline, not how the Earth looked then. The continents lay in other places.",
@@ -2209,5 +2211,6 @@
   "prova.rymden.note": "Schematic orbits, not real positions or heights",
   "prova.rymden.stop": "Stop the orbits",
   "prova.rymden.start": "Start the orbits",
-  "prova.rymden.rocket": "The rocket and its path are illustrations"
+  "prova.rymden.rocket": "The rocket and its path are illustrations",
+  "theme.start.more": "More about the theme"
 }
