@@ -10277,13 +10277,24 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Vilket land som saknar händelser ändras
-  // när datan växer (Bhutan fick sin första 2026-12-23), så landet väljs ur menyns egna rader ("inga händelser än"). Kortet ska visa flaggan,
-  // huvudstaden och historien, säga att händelser saknas, och inget fel får uppstå.
+  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Alla länder har numera händelser (#4712),
+  // så provet skapar läget själv: platslistan som sidan laddar (#4255) får en tom händelselista för ett land; ingenting i data/ rörs.
+  // Kortet ska visa flaggan, huvudstaden och historien, säga att händelser saknas, och inget fel får uppstå.
   await check('ett land utan händelser har kort med flagga och historia (alla länder får kort)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
+      const place = doc.places.find(p => p.type === 'country' && p.review !== 'draft'
+        && p.history && p.capitals?.length && p.emblems?.some(e => e.kind === 'flag'));
+      if (!place) throw new Error('inget land med flagga, huvudstad och historia i data/platser.json');
+      let tomd = false;
+      await tp.route(PLATSLISTA, async route => {
+        const res = await route.fetch();
+        const list = await res.json();
+        const plats = list.places.find(p => p.id === place.id);
+        if (plats) { plats.eventIds = []; tomd = true; }
+        await route.fulfill({ response: res, json: list });
+      });
       await tp.goto(`${BASE}?ny=utan-handelser#y=1000`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await oppnaMenyval(tp, '#btn-focus');
@@ -10291,11 +10302,10 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-menu [data-tab="Platser"]', { state: 'visible', timeout: T.step });
       await tp.click('#focus-menu [data-tab="Platser"]');
       await tp.waitForFunction(() => document.querySelector('#focus-menu [data-key^="place:"]'), null, { timeout: T.step });
+      if (!tomd) throw new Error(`platsen ${place.id} fanns inte i platslistan som sidan laddar`);
       const bare = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="place:"]')]
         .filter(r => /inga händelser än/.test(r.textContent)).map(r => r.dataset.key.slice('place:'.length)));
-      const place = doc.places.find(p => bare.includes(p.id) && p.type === 'country' && p.review !== 'draft'
-        && p.history && p.capitals?.length && p.emblems?.some(e => e.kind === 'flag'));
-      if (!place) throw new Error(`inget land utan händelser med flagga, huvudstad och historia bland ${bare.length} rader`);
+      if (!bare.includes(place.id)) throw new Error(`menyn säger inte "inga händelser än" om ${place.id}`);
       const flagFile = place.emblems.find(e => e.kind === 'flag').file;
       const row = tp.locator(`#focus-menu [data-key="place:${place.id}"]`);
       await row.scrollIntoViewIfNeeded();

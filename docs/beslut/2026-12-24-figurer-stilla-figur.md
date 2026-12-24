@@ -9,3 +9,7 @@ Datum: 2026-12-24. DasKrokodil bad om en figur till för att se hur det ser ut i
 ## Omgång A (#4695, DasKrokodils ja samma dag)
 
 Nio figurer till: Stora Zimbabwe, Aksums steler, Solpyramiden i Teotihuacan, Machu Picchu, Wright Flyer, latte-stenarna, Borobudur, Colosseum och Osebergsskeppet. Förslaget kom från historiker- och lärarrollerna. Inga krigsfigurer och inga människofigurer. Formerna bygger på händelsernas bilder; för Stora Zimbabwes torn öppnade historikerrollen Wikipedia. Flygplanet är på DasKrokodils önskan en klassisk dubbeldäckare och inte en rekonstruktion av Wright Flyer, som saknade kropp och hade höjdrodret fram. Raden i provläget säger nu "Figurerna är illustrationer, inte skalenliga".
+
+## Målningar i tavelram (#4695, DasKrokodil samma dag)
+
+Figuren `painting` visar händelsens egen fria bild i en ram. Tre prov: Nattvakten, väggmålningarna i Ajanta och i Bonampak, valda för att ligga i tre världsdelar. Väggmålningar har ingen ram i verkligheten; ramen är bara globens sätt att märka ut konst. Upphovsperson och licens står som förut i händelsens kort.
