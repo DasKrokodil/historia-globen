@@ -15,9 +15,12 @@ export class GeologicSlider {
    * @param {HTMLElement} root elementet som fylls (rör inget annat)
    * @param {import('../jordens-spelare.js').GeologicPlayer} player
    * @param {{ subscribe: Function }} store tillståndet; reglaget ritar om när `ma` eller `domain` ändras
+   * @param {{ bigHost?: HTMLElement, compact?: boolean }} [opts] bigHost: huvudet, där den stora avläsningen och märkningen står
    */
-  constructor(root, player, store, { bigHost = null } = {}) {
+  constructor(root, player, store, { bigHost = null, compact = false } = {}) {
     this.root = root;
+    this.compact = compact; // provläget ?prova=jorden (#397): låg panel så att globen får plats; översiktsraden ligger i Om kartan
+    root.classList.toggle('geo-compact', compact);
     this.viewId = null; // nivån som visas (#1517): null = hela jorden, annars en enhets id (eon, era eller period)
     this.view = viewOf(player.scale, null);
     this.player = player;
@@ -65,8 +68,13 @@ export class GeologicSlider {
     this.fwd = [...this.scale.steps].reverse().map(n => this._stepButton(1, n));
     this.playBtn = el('button', 'geo-play');
     this.playBtn.type = 'button';
-    this.playBtn.addEventListener('click', () => { this.player.toggle(); this._sync(); });
-    const controls = el('div', 'geo-controls');
+    this.playBtn.addEventListener('click', () => {
+      // Står tiden i dag börjar uppspelningen om från nivåns början (hela jorden: från äldsta tiden, som spelaren själv gör)
+      if (!this.player.playing && this.player.ma <= this.scale.youngest && this.viewId != null) this.player.setMa(this.view.oldest);
+      this.player.toggle();
+      this._sync();
+    });
+    const controls = this.controls = el('div', 'geo-controls');
     controls.append(...this.back, this.playBtn, ...this.fwd);
 
     this.speedLabel = el('label', 'geo-speed');
@@ -74,8 +82,9 @@ export class GeologicSlider {
     this.speedSelect.addEventListener('change', () => { this.player.setSpeed(Number(this.speedSelect.value)); this._sync(); });
     this.speedLabel.append(el('span'), this.speedSelect);
     this.mapNote = el('p', 'geo-map');
-    // Märkningen av kartan (#1518): står alltid, med streckad kant (inte bara färg). Tills kustkartorna finns (#51) ritar globen dagens kust.
-    this.mark = el('p', 'geo-mark');
+    // Märkningen av kartan (#1518): står alltid, med streckad kant (inte bara färg). Den säger vad globen ritar: en forntida
+    // karta (setBase, #51) med radens egen märkning ur data/bildlager.json, eller dagens kust när ingen forntida karta visas.
+    this.mark = el('div', 'geo-mark');
     this.about = this._aboutBox();
     // Översiktsraden (#1519): hela jordens historia på en rad; ett drag där flyttar tiden (också före fanerozoikum, där kartan saknas)
     this.overview = buildOverview({ scale: this.scale, player, onJump: () => this._sync() });
@@ -87,6 +96,7 @@ export class GeologicSlider {
     else root.append(this.mark);
     this.about.firstChild.after(this.mapNote);
     root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.noMap, ...(bigHost ? [] : [this.mark]), this.overview.root, this.about);
+    if (compact) { this.about.firstChild.after(this.ends, this.overview.root); }
     this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
     player.onChange = () => this._sync();
     this._sync();
@@ -157,12 +167,43 @@ export class GeologicSlider {
       o.selected = n === p.currentSpeed;
       return o;
     }));
-    this.mark.textContent = ui('geo.mark.today');
+    this._drawMark();
     this.overview.sync(this.view);
     const map = p.mapStep;
     this.noMap.textContent = map ? '' : ui('geo.map.none');
     this.noMap.hidden = !!map;
     this.mapNote.textContent = !map ? '' : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
+  }
+
+  /** Kartan som globen ritar har bytts: { row, slice } ur data/bildlager.json, eller null för dagens kust. */
+  setBase(shown) {
+    this.base = shown;
+    this._drawMark();
+  }
+
+  /** Mätraden i Om kartan (#1521), bara i provläget: antal kartbyten och tiden från byte till ritad bild, så att den går att läsa av i en telefon. */
+  addSwap(ms) {
+    const m = this.swaps ??= { n: 0, sum: 0, max: 0 };
+    m.n++; m.sum += ms; m.max = Math.max(m.max, ms);
+    if (!this.measure) this.about.append(this.measure = el('p', 'geo-measure'));
+    this.measure.textContent = ui('geo.about.measure', { n: fmtNum(m.n), avg: fmtNum(Math.round(m.sum / m.n)), max: fmtNum(Math.round(m.max)) });
+  }
+
+  _drawMark() {
+    const { base } = this;
+    if (!base) { this.mark.textContent = ui('geo.mark.today'); return; }
+    const title = el('strong');
+    title.textContent = t(base.slice.title);
+    // Etiketten (Rekonstruktion och modellens version) och kartsteget syns alltid; källa, licens och osäkerhet fälls ut
+    let box = this.mark.querySelector('details');
+    if (!box) {
+      box = el('details');
+      const more = el('p');
+      more.textContent = t(base.row.label);
+      box.append(el('summary'), more);
+      this.mark.replaceChildren(box);
+    }
+    box.firstChild.replaceChildren(title, ' · ', t(base.row.badge ?? base.row.name));
   }
 
   /** "Om kartan" (#1518): de tre nivåerna Fynd, Rekonstruktion och Omstritt som text, hur åldrar anges och var kustlinjerna kommer ifrån. */

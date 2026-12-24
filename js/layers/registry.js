@@ -209,6 +209,12 @@ export class LayerRegistry {
     return out;
   }
 
+  /** Uppdaterar ett enda lager, utan att rita om resten: grundkartan när jordens tid (`ma`) ändras (#51). */
+  updateOne(id, state) {
+    const e = this.entries.find(x => x.id === id);
+    return e?.update?.(this.stateFor(e, state));
+  }
+
   /** Lager som dämpas (eller skulle dämpas, med "Behåll mina lager") medan man följer något (#235). */
   fadable(state) {
     if (!state.focus) return [];

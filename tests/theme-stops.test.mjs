@@ -60,6 +60,12 @@ test('glesa platsfokus tar med alla händelser under gränsen tolv', () => {
   assert.deepEqual(ids(sparsePlaceEvents(evs)), ids([...evs].sort((a, b) => a.start - b.start)));
   assert.equal(sparsePlaceEvents(Array.from({ length: 12 }, (_, i) => ev(`e${i}`, i))), null);
   assert.equal(sparsePlaceEvents([ev('only', 1)]), null);
+  // ?prova=gles (#4577): få händelser per århundrade behåller stegen, upp till tjugo händelser
+  const spread = (n, step) => Array.from({ length: n }, (_, i) => ev(`s${i}`, i * step));
+  assert.equal(sparsePlaceEvents(spread(13, 400)), null, 'utan provläget gäller antalet');
+  assert.equal(sparsePlaceEvents(spread(13, 400), { byDensity: true }).length, 13);
+  assert.equal(sparsePlaceEvents(spread(13, 50), { byDensity: true }), null, 'tätt i tid räknas inte som glest');
+  assert.equal(sparsePlaceEvents(spread(21, 400), { byDensity: true }), null, 'över tjugo är aldrig glest');
 });
 
 // Beslut 2026-12-13 (#3563): första Spela i en gles plats börjar vid platsens första händelse, också när året där följningen började ligger
