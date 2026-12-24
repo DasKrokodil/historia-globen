@@ -1,0 +1,104 @@
+// Animationen våg (#4739): en våg som sprids från händelsens plats, till havs eller i luften. Allt som skiljer vågorna åt står i track
+// (data/animationer/): när vågen nådde uppmätta platser (rows), över hav eller luft (medium), hur många timmar som visas (hours), när i
+// animationen de visas (play), kameran och platserna med namn. Farten åt varje håll räknas ur platsernas tider, så mellan platserna är
+// fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
+import { THREE, R, latLonToVec3 } from '../globe.js';
+import { t as text } from '../model.js';
+import { LANG } from '../i18n.js';
+import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, veck, klockslag } from './bana.js';
+
+const ISO = 5; // timmar mellan de svaga linjerna som en havsvåg lämnar efter sig
+
+export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
+  const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
+  const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play;
+  const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
+  const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
+  const fart = fartRunt(rader), timme = ms => kl((ms - START) / (STOPP - START)) * tr.hours;
+
+  // Land som en liten bild: 1 grad är 4 bildpunkter. Den stoppar havsvågen och döljer den på öarna
+  const karta = document.createElement('canvas'), kc = karta.getContext('2d', { willReadFrequently: true });
+  karta.width = 1440; karta.height = 720;
+  if (hav) {
+    const land = globe.baseLand();
+    kc.scale(karta.width / land.width, karta.height / land.height);
+    kc.fillStyle = '#fff'; kc.fill(new Path2D(land.path));
+  }
+  const punkter = kc.getImageData(0, 0, karta.width, karta.height).data;
+  const arLand = ([lon, lat]) => punkter[(Math.min(719, Math.floor((90 - lat) * 4)) * 1440 + Math.floor((lon + 180) * 4) % 1440) * 4 + 3] > 127;
+  const langst = fart.map((_, az) => (hav ? rackvidd(fran, az, arLand) : Math.PI));
+
+  const runt = new THREE.DataTexture(new Uint16Array(fart.flatMap((f, i) => [f, langst[i], 0, 1].map(THREE.DataUtils.toHalfFloat))), 360, 1, THREE.RGBAFormat, THREE.HalfFloatType);
+  runt.wrapS = THREE.RepeatWrapping; runt.magFilter = runt.minFilter = THREE.LinearFilter; runt.needsUpdate = true;
+  const landbild = new THREE.CanvasTexture(karta);
+  const upp = latLonToVec3(fran[1], fran[0]).normalize(), ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
+  const skal = new THREE.Mesh(new THREE.SphereGeometry(R * 1.004, 128, 64), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { runt: { value: runt }, land: { value: landbild }, o: { value: upp }, n: { value: norr }, e: { value: ost }, t: { value: 0 }, px: { value: 0 }, hav: { value: hav ? 1 : 0 }, natt: { value: farg('--night') }, ljus: { value: farg('--parchment') } },
+    vertexShader: 'varying vec3 p; varying vec2 k; void main(){ p = position; k = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D runt, land; uniform vec3 o, n, e, natt, ljus; uniform float t, px, hav; varying vec3 p; varying vec2 k;
+      float veck(float s){ return abs(mod(s + PI, 2.0 * PI) - PI); }
+      float linje(float d, float b){ return 1.0 - smoothstep(px * b * 0.5, px * (b * 0.5 + 1.0), d); }
+      void main(){ vec3 q = normalize(p); float d = acos(clamp(dot(q, o), -1.0, 1.0));
+        vec4 r = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 / 360.0, 0.5));
+        if (hav > 0.5 && (d > r.y || texture2D(land, k).a > 0.5)) discard;
+        float a = 0.0, kant = 0.0;
+        float avst = abs(d - veck(r.x * t)); a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
+        if (hav > 0.5) { float s = r.x * t; if (d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
+          for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0; if (iso < t) a = max(a, 0.42 * linje(abs(d - r.x * iso), 1.0)); } }
+        float alfa = max(a, kant); if (alfa < 0.01) discard;
+        gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
+        #include <colorspace_fragment>
+      }`.replaceAll('PI', '3.14159265'),
+  }));
+  skal.renderOrder = 4;
+  skal.geometry.addEventListener('dispose', () => { runt.dispose(); landbild.dispose(); });
+  grupp.add(skal);
+
+  // En plats utan row är där vågen började
+  const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
+    const r = p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
+    return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
+  });
+  const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
+  const front = h => {
+    const bitar = [[]];
+    for (let az = 0; az <= 360; az += 1) {
+      const i = az % 360, d = veck(fart[i] * h), at = flytta(fran, i, d), forra = bitar.at(-1).at(-1);
+      if (d > langst[i] || (hav && arLand(at))) { if (forra) bitar.push([]); continue; }
+      if (forra && Math.abs(forra[0] - at[0]) > 180) bitar.push([]);
+      bitar.at(-1).push(at);
+    }
+    return bitar.filter(b => b.length > 1);
+  };
+
+  return {
+    rita(ms) {
+      const h = timme(ms), nu = new Date(borjan.getTime() + h * 3600e3), u = skal.material.uniforms;
+      u.t.value = h; u.px.value = globe._pxWorld() / R;
+      for (const p of platser) p.etikett.tand(h >= p.h);
+      return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
+    },
+    /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
+    kamera(ms) {
+      const h = timme(ms), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
+      const [, lat, lon, zoom] = a.map((v, j) => v + (j === 2 ? (b[2] - v + 540) % 360 - 180 : b[j] - v) * del);
+      return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1) };
+    },
+    platt(ctx, W, H, u) {
+      const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H;
+      const dra = (h, bredd, alfa) => { for (const bit of front(h)) {
+        ctx.beginPath(); bit.forEach(([lon, lat], i) => ctx[i ? 'lineTo' : 'moveTo'](x(lon), y(lat)));
+        ctx.strokeStyle = `rgba(12,24,44,${alfa * 0.7})`; ctx.lineWidth = (bredd + 2.5) * u; ctx.stroke();
+        ctx.strokeStyle = `rgba(238,225,196,${alfa})`; ctx.lineWidth = bredd * u; ctx.stroke();
+      } };
+      if (hav) for (let h = ISO; h < tr.hours; h += ISO) dra(h, 1, 0.6);
+      dra(tr.hours, 2.5, 0.95);
+      for (const p of platser) {
+        ctx.beginPath(); ctx.arc(x(p.at[0]), y(p.at[1]), 5 * u, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,226,140,0.95)'; ctx.fill(); ctx.strokeStyle = 'rgba(12,24,44,0.8)'; ctx.lineWidth = 2 * u; ctx.stroke();
+      }
+    },
+  };
+}

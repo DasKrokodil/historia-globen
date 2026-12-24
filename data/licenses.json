@@ -12113,7 +12113,9 @@
     {
       "license": "Public domain (NOAA)",
       "sourceIds": [
-        "noaa-deepwater-horizon"
+        "noaa-deepwater-horizon",
+        "noaa-ncei-tsunami-1960",
+        "noaa-sos-chile-1960"
       ]
     },
     {
@@ -13470,6 +13472,7 @@
     {
       "license": "Public domain (USGS)",
       "sourceIds": [
+        "usgs-circular-1187",
         "usgs-dinosaurs-together",
         "usgs-fs-113-97-pinatubo",
         "usgs-gazetteer-statio-shiv-shakti",

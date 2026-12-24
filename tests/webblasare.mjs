@@ -3823,6 +3823,62 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
   });
+  // Syns animationen? Skärmbilden med dess 3D-objekt jämförs med samma vy utan dem (#4772). gruppen fångas när den läggs på klotet.
+  const fangaAnimation = tp => tp.evaluate(async () => {
+    const { THREE } = await import(new URL('js/globe.js', document.baseURI).href), lagg = THREE.Object3D.prototype.add;
+    THREE.Object3D.prototype.add = function (...o) { for (const x of o) if (x.material?.uniforms?.runt) window.__vag = x; return lagg.apply(this, o); };
+  });
+  const animationSyns = async (tp, minst) => {
+    const bild = async synlig => {
+      await tp.evaluate(v => { window.__vag.visible = v; document.dispatchEvent(new Event('visibilitychange')); }, synlig);
+      await tp.waitForTimeout(400);
+      return PNG.sync.read(await tp.screenshot());
+    };
+    const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
+    let med = await bild(true), brus = Infinity; // vänta tills två bilder i rad är lika (etiketter och glöd tonas in)
+    for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
+    const n = skilda(med, await bild(false));
+    await bild(true);
+    if (n < minst || n < brus * 3) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
+    return `${n} bildpunkter, brus ${brus}`;
+  };
+  await check('Provläget Animationer: tsunamin 1960 startar bara när besökaren trycker, når Hilo vid källans tid och slutar med texten om tragedin (#4739)', async () => {
+    const id = 'jordbavningen-i-valdivia-1960';
+    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
+      await kort.click();
+      await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[2].text.sv, { timeout: T.load });
+      const hilo = tp.locator('.animation-etikett', { hasText: 'Hilo' });
+      if (!(await hilo.innerText()).includes('09:58')) throw new Error(`etiketten vid Hilo: ${await hilo.innerText()}`);
+      // Skyltarna följer sina platser: den fria ytan mäts om när sidhuvudets notiser har försvunnit, och klockan får plats i rutan
+      const trangt = await tp.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect(), topp = r('.masthead').bottom, y = [...document.querySelectorAll('.animation-etikett')].filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().top);
+        const k = document.querySelector('.animation-klocka');
+        return k.scrollWidth > k.clientWidth ? 'klockan får inte plats i rutan' : innerWidth <= 760 && Math.min(...y) > topp + 60 ? `skyltarna ligger för lågt: ${y} mot ${topp}` : '';
+      });
+      if (trangt) throw new Error(trangt);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tsunami.png`) });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
+      const text = await tp.locator('#animation').innerText();
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes('23 maj 19:11') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
     const steg = await animSteg(), matt = [];
     // #4772: med lagret Händelser av, som i startvyn, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget
