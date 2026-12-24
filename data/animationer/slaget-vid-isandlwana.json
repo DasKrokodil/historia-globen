@@ -1,0 +1,62 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss, inga uppmätta lägen. Enheterna är skissens egna; berget Isandlwana är nollpunkten och norr är uppåt. Antalet tecken säger inget om antalet soldater. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ur källorna: lägret låg på bergets östra sida med en lågplatå i norr; zuluhären upptäcktes i en dal i nordost omkring klockan 12 och gick fram med höger horn mot bergets baksida, bröstet mot platåkanten och vänster horn mot Durnfords ryttare i en bäckfåra till höger om linjen; den brittiska linjen stod som ett grovt L vänt mot norr och öster; reserven (Undi och uDloko) gick bakom berget och skar av vägen mot Rorke’s Drift; Natal Native Contingent och andra flydde åt sydväst mot Buffalofloden (Chadwick 1979; engelska Wikipedia, Battle of Isandlwana). Ordningen är källornas, men avstånd, vägar, takt och antalet förband är förenklade. De brittiska trupperna visas på plats i linjen från början; hur de gick ut, Durnfords ritt österut, raketbatteriet, striden på platån och återtåget till lägret visas inte. Oenigt: var den brittiska linjen stod, varför den brast (Durnfords reträtt, ammunitionen eller att Natal Native Contingent flydde) och hur mycket zuluernas befälhavare styrde (Thompson 2011). Döda på den brittiska sidan: över 1 300, varav 471 i Natal Native Contingent enligt Chadwick och omkring 400 enligt Wikipedia; zuluer: 1 000–3 000. Skottens antal och takt är illustration; att en del zuluer hade gevär visas inte.",
+  "source": "chadwick-isandlwana",
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "frame": [-34, -32, 66, 32],
+  "era": "industrial",
+  "sides": [
+    {"name": {"sv": "Brittisk styrka", "en": "British force", "de": "Britische Truppen", "es": "Fuerza británica", "fr": "Force britannique"}, "at": [-30, 28]},
+    {"name": {"sv": "Zuluhär", "en": "Zulu army", "de": "Zulu-Heer", "es": "Ejército zulú", "fr": "Armée zouloue"}, "at": [36, -28]}
+  ],
+  "terrain": [
+    {"kind": "slope", "points": [[-8, 16], [22, 17], [48, 10]]},
+    {"kind": "line", "points": [[36, 8], [35, -4], [31, -18], [27, -32]]},
+    {"kind": "river", "points": [[-34, -14], [-28, -21], [-25, -32]]},
+    {"kind": "place", "points": [[0, 0]], "name": {"sv": "Isandlwana", "en": "Isandlwana", "de": "Isandlwana", "es": "Isandlwana", "fr": "Isandlwana"}, "wide": true, "side": "west"}
+  ],
+  "units": [
+    {"side": 0, "kind": "gun", "at": [8, 9], "facing": 5, "size": [4, 1]},
+    {"side": 0, "kind": "gun", "at": [19, 7], "facing": 20, "size": [4, 1]},
+    {"side": 0, "kind": "gun", "at": [23, -3], "facing": 75, "size": [4, 1]},
+    {"side": 0, "kind": "cannon", "at": [14, 0], "facing": 45, "size": [2, 1]},
+    {"side": 0, "kind": "foot", "at": [25, 4], "facing": 50, "size": [3, 2]},
+    {"side": 0, "kind": "horse", "at": [30, -12], "facing": 75, "size": [3, 2]},
+    {"side": 1, "kind": "foot", "at": [31, 28], "facing": 250, "size": [5, 2]},
+    {"side": 1, "kind": "foot", "at": [45, 27], "facing": 220, "size": [6, 2]},
+    {"side": 1, "kind": "foot", "at": [57, 20], "facing": 235, "size": [6, 2]},
+    {"side": 1, "kind": "foot", "at": [61, 8], "facing": 240, "size": [5, 2]},
+    {"side": 1, "kind": "foot", "at": [60, 28], "facing": 250, "size": [4, 2]}
+  ],
+  "rows": [
+    [6, 0, 4600, 7000, 2, 24, 240],
+    [7, 0, 4800, 6800, 22, 22, 185],
+    [8, 0, 4800, 6800, 40, 12, 240],
+    [9, 0, 4800, 7200, 47, -8, 265],
+    [0, 1, 6300, 11800, 12, 21, 5],
+    [1, 1, 6300, 11800, 24, 20, 20],
+    [2, 1, 6300, 11800, 39, 6, 75],
+    [3, 1, 6300, 11800, 37, 13, 45],
+    [5, 1, 7000, 10200, 44, -9, 75],
+    [6, 0, 9300, 11400, -11, 9, 200],
+    [10, 0, 9300, 11000, 8, 28, 270],
+    [5, 2, 10400, 11900, 10, -12, 265],
+    [10, 0, 11000, 12900, -22, -8, 200],
+    [9, 0, 11200, 13800, 19, -16, 290],
+    [4, 2, 12000, 14600, -22, -24, 230],
+    [6, 0, 12200, 14000, -7, -4, 110],
+    [7, 0, 12400, 14000, 14, 15, 190],
+    [8, 0, 12400, 14000, 29, 1, 260],
+    [0, 3, 13800, 15600, 8, 9, 5],
+    [1, 3, 13800, 15600, 19, 7, 20],
+    [2, 3, 13800, 15600, 23, -3, 75],
+    [3, 3, 13800, 15600, 14, 0, 45],
+    [5, 3, 13800, 15600, 10, -12, 265]
+  ],
+  "clock": [
+    {"at": 0, "text": {"sv": "Isandlwana, 22 januari 1879", "en": "Isandlwana, 22 January 1879", "de": "Isandlwana, 22. Januar 1879", "es": "Isandlwana, 22 de enero de 1879", "fr": "Isandlwana, 22 janvier 1879"}},
+    {"at": 4500, "text": {"sv": "Omkring klockan 12", "en": "Around midday", "de": "Gegen 12 Uhr", "es": "Hacia el mediodía", "fr": "Vers midi"}},
+    {"at": 9200, "text": {"sv": "Tidig eftermiddag", "en": "Early afternoon", "de": "Früher Nachmittag", "es": "Primeras horas de la tarde", "fr": "Début d’après-midi"}},
+    {"at": 14800, "text": {"sv": "Efter slaget", "en": "After the battle", "de": "Nach der Schlacht", "es": "Después de la batalla", "fr": "Après la bataille"}}
+  ]
+}
