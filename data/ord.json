@@ -1,9 +1,9 @@
 {
  "schema": "historia-globen/ord@1",
- "notes": "UTKAST till språklabbet (#4200), läses inte av appen. Källsidorna öppnades 2026-12-24.",
+ "notes": "Språklabbet (#4200), bara provläget ?prova=sprakbord. Källsidorna öppnades 2026-12-24.",
  "words": [
   {
-   "id": "bjorn", "review": "draft",
+   "id": "bjorn", "review": "source-checked",
    "meaning": {"sv": "björn", "en": "bear", "de": "Bär", "es": "oso", "fr": "ours"},
    "forms": [
     {"lang": "sv", "word": "björn", "group": "bjorn"},
@@ -13,14 +13,14 @@
     {"lang": "fi", "word": "karhu", "group": "karhu"}
    ],
    "groups": [
-    {"id": "bjorn", "note": {"sv": "Björn och bear kommer från samma forngermanska ord. Det förklaras ofta som ”den bruna”, men en annan tolkning är ”vilt djur”. Forskarna är inte överens.", "en": "Björn and bear come from the same early Germanic word. It is often explained as “the brown one”, but another reading is “wild animal”. Researchers do not agree.", "de": "Björn und bear stammen von demselben frühgermanischen Wort. Es wird oft als „der Braune“ erklärt, eine andere Deutung ist „wildes Tier“. Die Forschung ist sich nicht einig.", "es": "Björn y bear vienen de la misma palabra germánica antigua. A menudo se explica como «el pardo», pero otra interpretación es «animal salvaje». Los investigadores no están de acuerdo.", "fr": "Björn et bear viennent du même mot germanique ancien. On l’explique souvent par « le brun », mais une autre lecture est « animal sauvage ». Les chercheurs ne sont pas d’accord."}, "sources": ["hellquist-bjorn", "wiktionary-bear"]},
+    {"id": "bjorn", "note": {"sv": "Björn och bear kommer från samma forngermanska ord. Det förklaras ofta som ”den bruna”, men en annan tolkning är ”vilt djur”. Forskarna är inte överens.", "en": "Björn and bear come from the same early Germanic word. It is often explained as “the brown one”, but another reading is “wild animal”. Researchers do not agree.", "de": "Björn und bear stammen von demselben frühgermanischen Wort. Es wird oft als „der Braune“ erklärt, eine andere Deutung ist „wildes Tier“. Die Forschung ist sich nicht einig.", "es": "Björn y bear vienen de la misma palabra germánica antigua. A menudo se explica como «el pardo», pero otra interpretación es «animal salvaje». Los investigadores no están de acuerdo.", "fr": "Björn et bear viennent du même mot germanique ancien. On l’explique souvent par « le brun », mais une autre lecture est « animal sauvage ». Les chercheurs ne sont pas d’accord."}, "sources": ["hellquist-bjorn", "wiktionary-bear"]},
     {"id": "ours", "note": {"sv": "Ours kommer från latinets ursus, som också betyder björn.", "en": "Ours comes from Latin ursus, which also means bear.", "de": "Ours kommt vom lateinischen ursus, das ebenfalls Bär bedeutet.", "es": "Ours viene del latín ursus, que también significa oso.", "fr": "Ours vient du latin ursus, qui veut aussi dire ours."}, "sources": ["cnrtl-ours"]},
-    {"id": "medved", "note": {"sv": "Det ryska ordet är sammansatt av gamla ord för honung och äta: ”honungsätaren”.", "en": "The Russian word is made up of old words for honey and eat: “the honey-eater”.", "de": "Das russische Wort ist aus alten Wörtern für Honig und essen zusammengesetzt: „der Honigesser“.", "es": "La palabra rusa se compone de antiguas palabras para miel y comer: «el que come miel».", "fr": "Le mot russe est composé de mots anciens pour miel et manger : « le mangeur de miel »."}, "sources": ["wiktionary-medved"]},
+    {"id": "medved", "note": {"sv": "Det ryska ordet är sammansatt av gamla ord för honung och äta: ”honungsätaren”.", "en": "The Russian word is made up of old words for honey and eat: “the honey-eater”.", "de": "Das russische Wort ist aus alten Wörtern für Honig und essen zusammengesetzt: „der Honigesser“.", "es": "La palabra rusa se compone de antiguas palabras para miel y comer: «el que come miel».", "fr": "Le mot russe est composé de mots anciens pour miel et manger : « le mangeur de miel »."}, "sources": ["wiktionary-medved"]},
     {"id": "karhu", "note": {"sv": "Karhu kommer troligen av ett ord för sträv eller grov. Från början var det en omskrivning för ett äldre ord för björn.", "en": "Karhu probably comes from a word for rough or coarse. It began as a way of avoiding an older word for bear.", "de": "Karhu kommt wahrscheinlich von einem Wort für rau oder grob. Anfangs war es eine Umschreibung für ein älteres Wort für Bär.", "es": "Karhu viene probablemente de una palabra que significa áspero o tosco. Al principio era un rodeo para evitar una palabra más antigua para oso.", "fr": "Karhu vient probablement d’un mot signifiant rêche ou grossier. C’était au départ une façon d’éviter un mot plus ancien pour ours."}, "sources": ["wiktionary-karhu"]}
    ]
   },
   {
-   "id": "vatten", "review": "draft",
+   "id": "vatten", "review": "source-checked",
    "meaning": {"sv": "vatten", "en": "water", "de": "Wasser", "es": "agua", "fr": "eau"},
    "forms": [
     {"lang": "sv", "word": "vatten", "group": "vatten"},
@@ -36,7 +36,7 @@
    ]
   },
   {
-   "id": "mor", "review": "draft",
+   "id": "mor", "review": "source-checked",
    "meaning": {"sv": "mor", "en": "mother", "de": "Mutter", "es": "madre", "fr": "mère"},
    "forms": [
     {"lang": "sv", "word": "mor", "group": "mor"},
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "hund", "review": "draft",
+   "id": "hund", "review": "source-checked",
    "meaning": {"sv": "hund", "en": "dog", "de": "Hund", "es": "perro", "fr": "chien"},
    "forms": [
     {"lang": "sv", "word": "hund", "group": "hund"},
@@ -64,11 +64,11 @@
     {"id": "hund", "note": {"sv": "Hund och chien ser inte lika ut, men går tillbaka på samma indoeuropeiska ord för hund.", "en": "Hund and chien do not look alike, but they go back to the same Indo-European word for dog.", "de": "Hund und chien sehen sich nicht ähnlich, gehen aber auf dasselbe indogermanische Wort für Hund zurück.", "es": "Hund y chien no se parecen, pero se remontan a la misma palabra indoeuropea para perro.", "fr": "Hund et chien ne se ressemblent pas, mais ils remontent au même mot indo-européen pour chien."}, "sources": ["iecor-dog"]},
     {"id": "dog", "note": {"sv": "Ingen vet säkert varifrån dog kommer. De första säkra beläggen är från medelengelskan.", "en": "No one knows for certain where dog comes from. The first secure evidence is from Middle English.", "de": "Niemand weiß sicher, woher dog kommt. Die ersten sicheren Belege stammen aus dem Mittelenglischen.", "es": "Nadie sabe con certeza de dónde viene dog. Los primeros testimonios seguros son del inglés medio.", "fr": "Personne ne sait avec certitude d’où vient dog. Les premières attestations sûres datent du moyen anglais."}, "sources": ["iecor-dog"]},
     {"id": "perro", "note": {"sv": "Perro har inget säkert ursprung. Troligen är det ett härmande eller uttrycksfullt ord.", "en": "Perro has no certain origin. It is probably an imitative or expressive word.", "de": "Perro hat keinen sicheren Ursprung. Wahrscheinlich ist es ein lautmalendes oder ausdrucksstarkes Wort.", "es": "Perro no tiene un origen seguro. Probablemente sea una palabra imitativa o expresiva.", "fr": "Perro n’a pas d’origine certaine. C’est probablement un mot imitatif ou expressif."}, "sources": ["iecor-dog"]},
-    {"id": "sobaka", "loanFrom": "hund", "note": {"sv": "Sobaka anses vara ett lån från iranska språk. Det iranska ordet hör till samma ordfamilj som hund, så orden är släkt på en omväg. Det finns också ett förslag om att ordet kommer från turkspråk.", "en": "Sobaka is considered a loan from Iranian languages. The Iranian word belongs to the same family as hund, so the words are related by a detour. A Turkic origin has also been proposed.", "de": "Sobaka gilt als Lehnwort aus iranischen Sprachen. Das iranische Wort gehört zur selben Wortfamilie wie hund, die Wörter sind also über einen Umweg verwandt. Auch eine Herkunft aus den Turksprachen wurde vorgeschlagen.", "es": "Sobaka se considera un préstamo de lenguas iranias. La palabra irania pertenece a la misma familia que hund, así que están emparentadas por un rodeo. También se ha propuesto un origen túrquico.", "fr": "Sobaka est considéré comme un emprunt aux langues iraniennes. Le mot iranien appartient à la même famille que hund : les mots sont donc parents par un détour. Une origine dans les langues turciques a aussi été proposée."}, "sources": ["iecor-dog", "iecor-data"]}
+    {"id": "sobaka", "loanFrom": "hund", "note": {"sv": "Sobaka anses vara ett lån från iranska språk. Det iranska ordet hör till samma ordfamilj som hund, så orden är släkt på en omväg. Det finns också ett förslag om att ordet kommer från turkspråk.", "en": "Sobaka is considered a loan from Iranian languages. The Iranian word belongs to the same family as hund, so the words are related by a detour. A Turkic origin has also been proposed.", "de": "Sobaka gilt als Lehnwort aus iranischen Sprachen. Das iranische Wort gehört zur selben Wortfamilie wie hund, die Wörter sind also über einen Umweg verwandt. Auch eine Herkunft aus den Turksprachen wurde vorgeschlagen.", "es": "Sobaka se considera un préstamo de lenguas iranias. La palabra irania pertenece a la misma familia que hund, así que están emparentadas por un rodeo. También se ha propuesto un origen túrquico.", "fr": "Sobaka est considéré comme un emprunt aux langues iraniennes. Le mot iranien appartient à la même famille que hund : les mots sont donc parents par un détour. Une origine dans les langues turciques a aussi été proposée."}, "sources": ["iecor-dog", "iecor-data"]}
    ]
   },
   {
-   "id": "natt", "review": "draft",
+   "id": "natt", "review": "source-checked",
    "meaning": {"sv": "natt", "en": "night", "de": "Nacht", "es": "noche", "fr": "nuit"},
    "forms": [
     {"lang": "sv", "word": "natt", "group": "natt"},
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "id": "hand", "review": "draft",
+   "id": "hand", "review": "source-checked",
    "meaning": {"sv": "hand", "en": "hand", "de": "Hand", "es": "mano", "fr": "main"},
    "forms": [
     {"lang": "sv", "word": "hand", "group": "hand"},
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "id": "stjarna", "review": "draft",
+   "id": "stjarna", "review": "source-checked",
    "meaning": {"sv": "stjärna", "en": "star", "de": "Stern", "es": "estrella", "fr": "étoile"},
    "forms": [
     {"lang": "sv", "word": "stjärna", "group": "stjarna"},
