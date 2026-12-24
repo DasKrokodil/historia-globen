@@ -89,8 +89,8 @@ test('Atlantkabeln: avstånden stämmer med Fields dagbok', () => {
 });
 
 test('Atlantkabeln: Agamemnon ligger inom 30 sjömil från lägena i The Times', () => {
-  // Störst är skillnaden första dygnet, 26 sjömil: då stannade fartyget för att laga kabeln. Klockan 12 skeppstid, i timmar efter skarvningen; sjömil från skarvplatsen. Den 4 augusti: 89 sjömil kvar till Valentia
-  for (const [timme, mil] of [[22.8, 90], [46.6, 210], [70.4, 360], [141.8, 813 - 89]]) {
+  // Störst är skillnaden de två första dygnen, 26 och 28 sjömil: ett stopp för att laga kabeln, sedan hård motvind. Klockan 12 skeppstid, i timmar efter skarvningen; sjömil från skarvplatsen. Den 4 augusti: 89 sjömil kvar till Valentia
+  for (const [timme, mil] of [[22.8, 90], [46.6, 210], [70.4, 360], [94.2, 487.5], [141.8, 813 - 89]]) {
     const ritad = sjomil(ruttVid(agamemnon, timme).langd);
     assert.ok(Math.abs(ritad - mil) < 30, `timme ${timme}: ${ritad.toFixed(0)} mot ${mil}`);
   }

@@ -10,7 +10,7 @@
 5. **Atlantkabeln 1858 ritas från mitten och utåt.** Kabeln lades inte från Irland till Newfoundland: Agamemnon och Niagara skarvade ihop var sin halva mitt på Atlanten den 29 juli och gick åt var sitt håll.
 
 ## Varför
-Källan ger få exakta lägen men säkra datum. Jämn fart mellan dem stämmer med dagboken: The Times lägesuppgifter för Agamemnon, dag för dag, ligger inom 30 sjömil från den ritade figuren. Störst är skillnaden första dygnet, 26 sjömil, då fartyget stannade för att laga kabeln (prov i `tests/animationer.test.mjs`).
+Källan ger få exakta lägen men säkra datum. Jämn fart mellan dem stämmer med dagboken: The Times lägesuppgifter för Agamemnon, dag för dag klockan 12, ligger inom 30 sjömil från den ritade figuren. Störst är skillnaden de två första dygnen, 26 och 28 sjömil: först stannade fartyget för att laga kabeln, sedan fick det hård motvind (prov i `tests/animationer.test.mjs`).
 
 ## Osäkert
 Källorna anger olika datum för när kabeln tystnade. Animationen använder den 1 september, det sista meddelandet som är antecknat enligt Henry M. Field. Wikipedia skriver "tre veckor" och september, och artikeln om Sunnyside den 20 oktober.
