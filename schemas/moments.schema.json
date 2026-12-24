@@ -46,10 +46,35 @@
         "additionalProperties": false,
         "properties": {
           "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "type": { "enum": ["pulse", "launch"], "description": "pulse är en ring; launch är ringen och en raket (js/uppskjutning.js)." },
+          "type": { "enum": ["pulse", "launch", "animation"], "description": "pulse är en ring; launch är ringen och en raket (js/uppskjutning.js); animation är en scen i js/animationer/ (#4739)." },
           "from": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Händelsen vars plats ögonblicket spelas vid, när den inte är den egna (uppskjutningsplatsen för gagarin-vostok-1)." },
-          "duration": { "type": "integer", "minimum": 500, "maximum": 4000 },
-          "replay": { "type": "boolean" }
+          "duration": { "type": "integer", "minimum": 500, "maximum": 20000, "description": "Millisekunder; högst 4000 för pulse och launch (scripts/validate-site.py)." },
+          "replay": { "type": "boolean" },
+          "scene": { "enum": ["manskugga"], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },
+          "review": { "enum": ["draft", "source-checked", "two-sources"] },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+          "caption": { "$ref": "#/$defs/text", "description": "Vad som är belagt och vad som är förenklat. Texten Illustration, inte skalenlig visas alltid före (data/ui/)." },
+          "steps": {
+            "description": "Raderna som visas medan animationen går, i tidsordning. at: millisekunder från start; det första är 0. event: händelsen vars plats märks ut när steget börjar.",
+            "type": "array", "minItems": 1, "maxItems": 8,
+            "items": {
+              "type": "object", "required": ["at", "text"], "additionalProperties": false,
+              "properties": {
+                "at": { "type": "integer", "minimum": 0, "maximum": 20000 },
+                "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "text": { "$ref": "#/$defs/text" }
+              }
+            }
+          },
+          "track": {
+            "description": "Rörelsens tal ur en öppnad källa, en rad per tidpunkt. columns namnger talen i varje rad.",
+            "type": "object", "required": ["columns", "source", "rows"], "additionalProperties": false,
+            "properties": {
+              "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
+              "source": { "type": "string", "pattern": ".+" },
+              "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } }
+            }
+          }
         }
       }
     }

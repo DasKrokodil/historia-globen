@@ -2335,5 +2335,13 @@
   "klot.canvasMars": "Mars as a globe with landing sites. Drag or use the arrow keys to turn it, plus and minus to zoom. The sites are also in the list.",
   "klot.captionMars": "Colourised by NASA Ames, not true colour, processed. The white patch at the Hellas basin is weather or frost in the Viking images, not a landform. Mars and the Earth are not shown at the same scale. Drag to turn, and tap a site to read about the landing.",
   "klot.placesMars": "Mars landings in our data",
-  "theme.start.more": "More about the theme"
+  "theme.start.more": "More about the theme",
+  "animation.stop": "Stop moment",
+  "animation.close": "Close",
+  "animation.label": "The moment on the globe: {title}",
+  "animation.illustration": "Illustration, not to scale.",
+  "animation.clock": "{time} Universal Time",
+  "animation.about": "about {time}",
+  "animation.flat": "The movement is shown on the globe; this is the final image.",
+  "animation.sayDone": "The moment is over. {text}"
 }

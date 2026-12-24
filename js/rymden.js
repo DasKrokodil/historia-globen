@@ -15,7 +15,7 @@ const HOJD = R * 1.14;      // samma höjd för alla: höjden över jorden är i
 const MS_PER_MIN = 1050;    // en minut i omloppstid är så här lång tid på skärmen: ISS går ett varv på cirka 98 sekunder (#4670)
 const BILD_MS = 30;         // när bara banorna rör sig ritas cirka 30 bilder i sekunden, för batteriets skull
 const NYCKEL = 'hg-rymdobjekt';
-const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view';
+const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view, .animerar';
 const PRICK_PX = 6, LINJE_PX = 1.2, STEG = 180;
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 
