@@ -292,12 +292,19 @@
       "license": "Bara länkad källa, ingen text kopierad",
       "sourceIds": [
         "banglapedia-somapura",
+        "brown-cascajal-2006",
+        "cahn-winter-1993-san-jose-mogote",
+        "deaps-ahiram",
+        "farmer-2004-indus",
         "gandhari-texts-kanishkaskrinet",
+        "godart-kretensiska-hieroglyfer",
         "iseas-that-luang",
         "iwamoto-1981-borobudur",
         "jpsearch-horyuji",
         "lindahall-diamond-sutra",
-        "ntu-shwezigon"
+        "liu-2021-orakelben",
+        "ntu-shwezigon",
+        "rilly-2016-meroitiska"
       ]
     },
     {
@@ -14561,7 +14568,8 @@
     {
       "license": "© Archaeological Institute of America (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "archaeology-bamiyan-2011"
+        "archaeology-bamiyan-2011",
+        "archaeology-indus-1999"
       ]
     },
     {
@@ -15317,6 +15325,12 @@
       "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uct-timbuktu-historia"
+      ]
+    },
+    {
+      "license": "© University of Chicago (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "woods-2010-visible-language"
       ]
     },
     {
