@@ -2343,5 +2343,6 @@
   "animation.clock": "{time} Universal Time",
   "animation.about": "about {time}",
   "animation.flat": "The movement is shown on the globe; this is the final image.",
-  "animation.sayDone": "The moment is over. {text}"
+  "animation.sayDone": "The moment is over. {text}",
+  "animation.elapsed": "{time} h after take-off"
 }

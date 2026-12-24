@@ -3480,6 +3480,7 @@ async function run(browser, vp) {
             await lage('playing');
             await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steps[1].text.sv, { timeout: T.load });
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
+            if (!(await tp.evaluate(() => +document.getElementById('globe-canvas').dataset.figurer > 0))) throw new Error(`${id}: ingen figur syns`);
             await tp.locator('#animation-spela').click();
           }
           await lage('still');

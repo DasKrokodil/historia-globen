@@ -2343,5 +2343,6 @@
   "animation.clock": "{time} hora universal",
   "animation.about": "hacia las {time}",
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
-  "animation.sayDone": "El instante ha terminado. {text}"
+  "animation.sayDone": "El instante ha terminado. {text}",
+  "animation.elapsed": "{time} h desde el despegue"
 }

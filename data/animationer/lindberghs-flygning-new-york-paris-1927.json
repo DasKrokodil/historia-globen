@@ -1,0 +1,57 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar efter starten från Roosevelt Field den 20 maj 1927 kl. 7.52. Källa för tiderna: PBS tidslinje, öppnad 2026-12-24. Kl. 15.52 (8 timmar) är planet över Cape Bretons östra kant, kl. 10.52 dagen därpå (27 timmar) ser Lindbergh Irlands sydvästra kust. Lindbergh skriver själv att han kände igen \"Cape Valencia\" och Dingle Bay (charleslindbergh.com); punkten är händelsen atlantkabeln-1858:s läge på Valentia. Flygtiden 33 timmar och 30 minuter anges av PBS, Wikipedia och charleslindbergh.com. PBS tidslinje motsäger sig: där är landningen kl. 16.22 (32,5 timmar) och på ett ställe \"30 hrs, 30 min\". Lindbergh skriver att klockan i Paris var fem timmar före New York, så kl. 22.22 i Paris är kl. 17.22 i New York, alltså 33,5 timmar. Tiden vid Cherbourg är därför utelämnad. Läget för Roosevelt Field ur Wikipedia, för Cape Bretons östra kant avläst på kartan. Mellan punkterna ritas storcirkeln i jämn fart; Time skriver att han följde storcirkeln.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "pbs-lindbergh-tidslinje",
+  "figures": [
+    "plane"
+  ],
+  "places": [
+    {
+      "row": 0,
+      "side": "west",
+      "name": {
+        "sv": "New York",
+        "en": "New York",
+        "de": "New York",
+        "es": "New York",
+        "fr": "New York"
+      }
+    },
+    {
+      "row": 2,
+      "side": "west",
+      "dy": -38,
+      "name": {
+        "sv": "Irland",
+        "en": "Ireland",
+        "de": "Irland",
+        "es": "Irlanda",
+        "fr": "Irlande"
+      }
+    },
+    {
+      "row": 3,
+      "side": "east",
+      "dy": 30,
+      "name": {
+        "sv": "Paris",
+        "en": "Paris",
+        "de": "Paris",
+        "es": "París",
+        "fr": "Paris"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, 40.7403, -73.6133],
+    [0, 8, 46.0, -59.7],
+    [0, 27, 51.9, -10.35],
+    [0, 33.5, 48.96, 2.435]
+  ]
+}
