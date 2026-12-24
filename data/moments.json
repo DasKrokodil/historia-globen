@@ -35,6 +35,31 @@
         {"at": 10000, "text": {"sv": "Skuggan har passerat Sobral och Príncipe, två platser i samma prov av Einsteins teori.", "en": "The shadow has passed over Sobral and Príncipe, two places in the same test of Einstein’s theory.", "de": "Der Schatten ist über Sobral und Príncipe gezogen, zwei Orte in derselben Prüfung von Einsteins Theorie.", "es": "La sombra ha pasado por Sobral y Príncipe, dos lugares de una misma prueba de la teoría de Einstein.", "fr": "L’ombre est passée sur Sobral et Principe, deux lieux d’une même mise à l’épreuve de la théorie d’Einstein."}}
       ],
       "track": "data/animationer/eddingtons-formorkelse-pa-principe.json"
+    },
+    {
+      "event": "atlantkabeln-1858",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 18500,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["field-story-atlantic-telegraph", "wp-sunnyside-newfoundland", "wp-transatlantic-telegraph-cable"],
+      "caption": {
+        "sv": "Skarvplatsen och datumen är belagda. Däremellan ritas färden i jämn fart längs kortaste vägen, sex och ett halvt dygn på åtta sekunder. Fartygen är förstorade. Källorna anger olika datum för när kabeln tystnade.",
+        "en": "The splice position and the dates are documented. Between them the voyage is drawn at a steady speed along the shortest route, six and a half days in eight seconds. The ships are enlarged. Sources give different dates for when the cable fell silent.",
+        "de": "Der Ort der Verbindung und die Daten sind belegt. Dazwischen ist die Fahrt mit gleichmäßiger Geschwindigkeit auf dem kürzesten Weg gezeichnet, sechseinhalb Tage in acht Sekunden. Die Schiffe sind vergrößert. Die Quellen nennen verschiedene Daten für das Verstummen des Kabels.",
+        "es": "El punto de empalme y las fechas están documentados. Entre ellos, el viaje se dibuja a velocidad constante por la ruta más corta: seis días y medio en ocho segundos. Los barcos están ampliados. Las fuentes dan fechas distintas para el momento en que el cable enmudeció.",
+        "fr": "Le point de raccordement et les dates sont attestés. Entre eux, le trajet est dessiné à vitesse constante par la route la plus courte, six jours et demi en huit secondes. Les navires sont agrandis. Les sources donnent des dates différentes pour la fin des signaux."
+      },
+      "steps": [
+        {"at": 0, "hour": 0, "text": {"sv": "Den 29 juli möts två fartyg mitt på Atlanten och skarvar ihop var sin halva av kabeln.", "en": "On 29 July two ships meet in mid-Atlantic and splice together their two halves of the cable.", "de": "Am 29. Juli treffen sich zwei Schiffe mitten auf dem Atlantik und verbinden ihre beiden Kabelhälften.", "es": "El 29 de julio, dos barcos se encuentran en medio del Atlántico y empalman sus dos mitades del cable.", "fr": "Le 29 juillet, deux navires se retrouvent au milieu de l’Atlantique et raccordent leurs deux moitiés du câble."}},
+        {"at": 2800, "hour": 0, "text": {"sv": "Agamemnon går mot Irland och Niagara mot Newfoundland. De lägger ut kabeln bakom sig.", "en": "The Agamemnon heads for Ireland and the Niagara for Newfoundland, paying out the cable behind them.", "de": "Die Agamemnon fährt nach Irland, die Niagara nach Neufundland. Hinter sich legen sie das Kabel aus.", "es": "El Agamemnon va hacia Irlanda y el Niagara hacia Terranova. Tienden el cable tras de sí.", "fr": "L’Agamemnon se dirige vers l’Irlande et le Niagara vers Terre-Neuve. Ils déroulent le câble derrière eux."}},
+        {"at": 6700, "text": {"sv": "Under färden skickar fartygen signaler till varandra genom kabeln.", "en": "During the voyage, the ships send each other signals through the cable.", "de": "Während der Fahrt senden sich die Schiffe Signale durch das Kabel.", "es": "Durante el viaje, los barcos se envían señales a través del cable.", "fr": "Pendant la traversée, les navires échangent des signaux par le câble."}},
+        {"at": 10800, "hour": 159.5, "text": {"sv": "Den 5 augusti förs kabelns båda ändar i land, på Valentia och i Trinity Bay.", "en": "On 5 August both ends of the cable are brought ashore, on Valentia and in Trinity Bay.", "de": "Am 5. August werden beide Enden des Kabels an Land gebracht, auf Valentia und in der Trinity Bay.", "es": "El 5 de agosto se llevan a tierra los dos extremos del cable, en Valentia y en Trinity Bay.", "fr": "Le 5 août, les deux extrémités du câble sont amenées à terre, à Valentia et dans la Trinity Bay."}},
+        {"at": 13400, "hour": 428.8, "text": {"sv": "Den 16 augusti går det första officiella meddelandet. Men signalen blir snabbt sämre.", "en": "On 16 August the first official message is sent. But the signal soon deteriorates.", "de": "Am 16. August wird die erste offizielle Nachricht gesendet. Doch das Signal wird schnell schlechter.", "es": "El 16 de agosto se envía el primer mensaje oficial. Pero la señal empeora pronto.", "fr": "Le 16 août, le premier message officiel est transmis. Mais le signal se dégrade vite."}},
+        {"at": 16200, "hour": 812.8, "text": {"sv": "Den 1 september går det sista antecknade meddelandet. Sedan tystnar kabeln.", "en": "On 1 September the last recorded message is sent. Then the cable falls silent.", "de": "Am 1. September geht die letzte verzeichnete Nachricht ein. Dann verstummt das Kabel.", "es": "El 1 de septiembre pasa el último mensaje registrado. Después, el cable enmudece.", "fr": "Le 1er septembre passe le dernier message consigné. Puis le câble se tait."}}
+      ],
+      "track": "data/animationer/atlantkabeln-1858.json"
     }
   ],
   "journeys": [

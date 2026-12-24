@@ -3456,6 +3456,48 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
   });
+  await check('Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)', async () => {
+    const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
+    const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
+    for (const { event: id, steps } of poster) {
+      const ar = events.find(e => e.id === id).start;
+      for (const extra of [{}, { reducedMotion: 'reduce' }]) {
+        const { tp, tctx, errs } = await touchPage(vp, extra);
+        try {
+          await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+          await tp.goto(`${BASE}?prova=animationer&lang=sv#y=${ar}&l=events,moments`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+          await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+          await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
+          const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `rutt:${l}`, { timeout: T.load });
+          const slut = async var_ => {
+            const text = await tp.locator('#animation').innerText();
+            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || text.includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
+          };
+          await tp.locator('#detail [data-moment]').click({ timeout: T.load });
+          if (!extra.reducedMotion) {
+            await lage('playing');
+            await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steps[1].text.sv, { timeout: T.load });
+            if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
+            await tp.locator('#animation-spela').click();
+          }
+          await lage('still');
+          await slut('globen');
+          if (extra.reducedMotion) {
+            await tp.locator('#animation-stang').click();
+            await lage('');
+            await tp.evaluate(() => document.getElementById('btn-flat').click());
+            await tp.locator('#flat-view').waitFor({ state: 'visible', timeout: T.step });
+            await tp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+            await lage('still');
+            await slut('Platt karta');
+          }
+          await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}${extra.reducedMotion ? '-platt' : ''}.png`) });
+          if (errs.length) throw new Error(errs.join(' | '));
+        } finally { await tctx.close(); }
+      }
+    }
+  });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
