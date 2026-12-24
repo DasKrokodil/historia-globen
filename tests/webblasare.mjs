@@ -3333,14 +3333,14 @@ async function run(browser, vp) {
       if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=musik${vy}`);
       await oppna();
-      const ruta = tp.locator('#detail .detail-musik'), ljud = ruta.locator('audio');
+      const ruta = tp.locator('#detail .detail-musik').filter({ has: tp.locator('audio') }), ljud = ruta.locator('audio');
       await ruta.waitFor({ timeout: T.load });
       if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
       if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
       const kalla = ruta.locator('details.musik-kalla');
-      if (await kalla.locator('a').isVisible()) throw new Error('källan ska ligga bakom knappen');
+      if (await kalla.locator('a').first().isVisible()) throw new Error('källan ska ligga bakom knappen');
       await kalla.locator('summary').click();
-      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
+      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').first().getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
       if ((await kalla.locator('summary').boundingBox()).height < 44) throw new Error('källknappen är lägre än 44 px');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik.png`) });
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');

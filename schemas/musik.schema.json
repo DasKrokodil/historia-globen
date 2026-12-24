@@ -3,42 +3,156 @@
   "title": "Historia-globen: musikutdrag (#4723)",
   "description": "data/musik.json. Att händelsen och källan finns, ljudets licens och filens storlek kontrolleras i scripts/validate-site.py (musik_problems).",
   "type": "object",
-  "required": ["schema", "note", "pieces"],
+  "required": [
+    "schema",
+    "note",
+    "pieces"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": {"type": "string", "pattern": "^historia-globen/musik@1$"},
-    "note": {"type": "string"},
-    "pieces": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/piece"}}
+    "schema": {
+      "type": "string",
+      "pattern": "^historia-globen/musik@1$"
+    },
+    "note": {
+      "type": "string"
+    },
+    "pieces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/piece"
+      }
+    }
   },
   "$defs": {
     "text": {
       "type": "object",
-      "required": ["sv", "en", "de", "es", "fr"],
+      "required": [
+        "sv",
+        "en",
+        "de",
+        "es",
+        "fr"
+      ],
       "additionalProperties": false,
       "properties": {
-        "sv": {"type": "string", "pattern": "\\S"},
-        "en": {"type": "string", "pattern": "\\S"},
-        "de": {"type": "string", "pattern": "\\S"},
-        "es": {"type": "string", "pattern": "\\S"},
-        "fr": {"type": "string", "pattern": "\\S"}
+        "sv": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "de": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "es": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fr": {
+          "type": "string",
+          "pattern": "\\S"
+        }
       }
     },
     "piece": {
       "type": "object",
-      "required": ["id", "events", "figure", "ref", "file", "source", "start", "seconds", "title", "performer"],
+      "required": [
+        "id",
+        "events",
+        "figure",
+        "title"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-        "events": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9-]+$"}, "description": "Händelserna vars faktaruta visar spelaren. Den första får figuren på globen; en person (kind person) har ingen markör och ska inte stå först."},
-        "figure": {"type": "string", "enum": ["music-note", "grand-piano"], "description": "Figuren på globen i provläget (js/figurer.js)."},
-        "ref": {"type": "string", "pattern": "^File:", "description": "Filsidan på Wikimedia Commons."},
-        "file": {"type": "string", "pattern": "^audio/musik/[a-z0-9-]+\\.mp3$"},
-        "source": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Filsidan i data/sources.json, med inspelningens licens."},
-        "start": {"type": "number", "minimum": 0, "description": "Var i originalet utdraget börjar, sekunder."},
-        "seconds": {"type": "integer", "minimum": 10, "maximum": 60},
-        "title": {"$ref": "#/$defs/text"},
-        "performer": {"$ref": "#/$defs/text", "description": "Utövaren enligt filsidan. Krävs alltid, även för public domain."}
-      }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "description": "Händelserna vars faktaruta visar spelaren. Den första får figuren på globen; en person (kind person) har ingen markör och ska inte stå först."
+        },
+        "figure": {
+          "type": "string",
+          "enum": [
+            "music-note",
+            "grand-piano"
+          ],
+          "description": "Figuren på globen i provläget (js/figurer.js)."
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^File:",
+          "description": "Filsidan på Wikimedia Commons."
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^audio/musik/[a-z0-9-]+\\.mp3$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Filsidan i data/sources.json, med inspelningens licens."
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Var i originalet utdraget börjar, sekunder."
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 60
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "performer": {
+          "$ref": "#/$defs/text",
+          "description": "Utövaren enligt filsidan. Krävs alltid, även för public domain."
+        },
+        "about": {
+          "$ref": "#/$defs/text",
+          "description": "Kort text om stycket, byggd på källorna i sources."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "description": "Källor för texten (data/sources.json)."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "ref",
+            "file",
+            "source",
+            "start",
+            "seconds",
+            "performer"
+          ]
+        },
+        {
+          "required": [
+            "about",
+            "sources"
+          ]
+        }
+      ]
     }
   }
 }

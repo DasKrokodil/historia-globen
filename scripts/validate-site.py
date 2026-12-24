@@ -392,6 +392,13 @@ def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
         for e in p.get('events') or []:
             if e not in event_ids:
                 found.append(f'{where}: händelsen {e} finns inte i events.json')
+        for sid in p.get('sources') or []:
+            if sid not in sources_by_id:
+                found.append(f'{where}: källan {sid} finns inte i sources.json')
+        if not p.get('file'):
+            if not p.get('about') or not p.get('sources'):
+                found.append(f'{where}: ett stycke utan inspelning behöver about och sources')
+            continue
         record = sources_by_id.get(p.get('source'))
         lic = str((record or {}).get('license', '')).strip()
         if record is None:

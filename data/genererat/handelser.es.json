@@ -2299,6 +2299,7 @@
 "vivaldi-arstiderna-1725":{"place":{"es":"Ámsterdam"},"title":{"es":"Se publican Las cuatro estaciones de Vivaldi"}},
 "handels-messias-uruppfors-1742":{"place":{"es":"Fishamble Street, Dublín"},"title":{"es":"Estreno del Mesías de Händel en Dublín"}},
 "drottningholmsmusiken-1744":{"place":{"es":"Palacio de Drottningholm, Suecia"},"title":{"es":"La Música de Drottningholm de Roman suena en una boda real"}},
+"eine-kleine-nachtmusik-1787":{"place":{"es":"Viena, Austria"},"title":{"es":"Mozart termina la Pequeña serenata nocturna"}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3792,6 +3793,7 @@
 "vatebomber-over-kiritimati-1957":{"place":{"es":"Kiritimati, Kiribati"},"title":{"es":"Gran Bretaña prueba bombas H sobre la isla de Navidad"}},
 "batepamassakern-1953":{"place":{"es":"Batepá, Santo Tomé y Príncipe"},"title":{"es":"La masacre de Batepá en Santo Tomé"}},
 "fotbollskriget-1969":{"place":{"es":"Honduras"},"title":{"es":"La guerra del Fútbol entre El Salvador y Honduras"}},
+"enta-omri-1964":{"place":{"es":"El Cairo, Egipto"},"title":{"es":"Aparece Enta Omri, de Umm Kulthum"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4255,5 +4257,6 @@
 "nationalkonferensen-i-benin-1990":{"place":{"es":"Benín (marcador en Cotonú)"},"title":{"es":"La Conferencia Nacional de Benín abre paso al multipartidismo"}},
 "colombias-konstitution-1991":{"place":{"es":"Bogotá, Colombia"},"title":{"es":"Colombia obtiene una nueva constitución"}},
 "gamelan-kulturarv-2021":{"place":{"es":"Indonesia (marcador en Yogyakarta)"},"title":{"es":"El gamelán es declarado patrimonio de la humanidad"}},
-"guqin-kulturarv-2003":{"place":{"es":"China"},"title":{"es":"La Unesco proclama obra maestra la cítara guqin"}}
+"guqin-kulturarv-2003":{"place":{"es":"China"},"title":{"es":"La Unesco proclama obra maestra la cítara guqin"}},
+"gagaku-kulturarv-2009":{"place":{"es":"Palacio Imperial de Tokio, Japón"},"title":{"es":"El gagaku entra en la lista de la Unesco"}}
 }}
