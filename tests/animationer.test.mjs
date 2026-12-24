@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { bage, bitarUtanDatumlinje, dagMitt, dagVid, fartRunt, flytta, kameraVid, klockslag, narmast, pinnen, rackvidd, radVid, raknaUt, riktning, ruttLangd, ruttVid, skuggtid, stegVid, storcirkel, tidForTimme, timmeVid, underBanan, vinkel } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid, kameraVid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -167,7 +167,7 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = l
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -219,6 +219,16 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('Lissabon 1755: källans restider utan världstid, vågen ritas bara långt ut där en tid finns, och stegen följer tiderna', () => {
+  const v = vagor.find(x => x.m.event === 'jordbavningen-i-lissabon-1755'), { m, tr } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv.startsWith(namn)).row];
+  assert.equal(tr.start, undefined); // rutan visar tiden efter skalvet
+  assert.deepEqual([rad('Lissabon')[2], rad('Madeira')[2], rad('Kinsale')[2], rad('Barbados')[2]], [40, 90, 260, 473]);
+  assert.deepEqual([m.steps[1].at, m.steps[2].at, m.steps[3].at], [framme(tr, 40), framme(tr, 234), framme(tr, 473)]);
+  for (const az of [180, 310]) assert.ok(tr.stop.some(([a, b, km]) => a <= az && az <= b && km <= 600), `riktning ${az}`);
+  frontenFoljer(v);
 });
 
 test('Tōhoku 2011: vågen börjar vid epicentrum, stegen följer källans restider, och fronten når mätarna i tid', () => {
@@ -316,6 +326,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
   assert.equal(ruttVid(agamemnon, 10).ostut, true);
@@ -342,6 +367,25 @@ test('Lindbergh: det är natt när texten säger det', () => {
 });
 
 const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
+
+const { pinnen } = await import('../js/animationer/bana.js');
+test('Eratosthenes: vinkeln, sträckorna och varvet är Kleomedes tal, och strålen går genom pinnens topp', async () => {
+  const post = animationer.find(m => m.event === 'eratosthenes-mater-jordens-omkrets'), { rows: [syene, alexandria], exaggerate } = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
+  assert.deepEqual([syene.slice(2), alexandria.slice(2)], [[0, 0], [50, 5000]]);
+  assert.ok(sv.at(-1).includes('5 000 stadier') && sv.at(-1).includes('250 000 stadier') && sv[2].includes('förstorad'));
+  assert.match(post.caption.sv, /Kleomedes.*långt senare.*förlorad.*tre och en halv.*Ingen vet hur lång/);
+  assert.equal(exaggerate, 3.5);
+  assert.ok(vinkel([alexandria[1], alexandria[0]], byId[post.event].location.coordinates) * 6371 < 10);
+  for (const gg of [1, exaggerate]) {
+    const v = gg * 2 * Math.PI / 50, { fot, topp, skugga: slut } = pinnen(v, 22, 11);
+    assert.ok(Math.abs(Math.hypot(...fot) - 22) < 1e-9 && Math.abs(Math.hypot(...slut) - 22) < 1e-9); // foten och skuggans slut ligger på marken
+    assert.equal(slut[0], topp[0]); // den lodräta strålen genom toppen
+    assert.ok(slut[0] < fot[0]);    // skuggan faller bort från platsen där solen står rakt över
+    assert.ok(Math.abs(Math.atan2(fot[0] - topp[0], topp[1] - fot[1]) - v) < 1e-9); // vinkeln vid toppen är lika stor som vid jordens mitt
+  }
+  const kod = fs.readFileSync(new URL('../js/animationer/skugga.js', import.meta.url), 'utf8');
+  assert.deepEqual(post.steps.slice(1).map(s => s.at), ['stralar', 'skugga', 'krymp'].map(k => Number(kod.match(new RegExp(`${k}: (\\d+)`))[1])));
+});
 
 test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, och sluttiden är landstigningen', () => {
   const { rows, start } = colTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
@@ -434,6 +478,7 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+const { dagMitt } = await import('../js/animationer/bana.js');
 test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
   const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
   assert.deepEqual([tr.rows[0][1], tr.rows[0][0]], byId[post.event].location.coordinates);
@@ -485,7 +530,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tambora-1815', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tambora-1815', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
@@ -505,22 +550,4 @@ test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv
   assert.ok(post.steps[2].at > at(110 / 24)); // askan var borta efter 110 timmar
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(post.steps.at(-1).text[l].includes(ord), l);
   assert.match(post.steps.at(-1).text.sv, /200–300.*USGS.*847.*Wikipedia/);
-});
-
-test('Eratosthenes: vinkeln, sträckorna och varvet är Kleomedes tal, och strålen går genom pinnens topp', async () => {
-  const post = animationer.find(m => m.event === 'eratosthenes-mater-jordens-omkrets'), { rows: [syene, alexandria], exaggerate } = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
-  assert.deepEqual([syene.slice(2), alexandria.slice(2)], [[0, 0], [50, 5000]]);
-  assert.ok(sv.at(-1).includes('5 000 stadier') && sv.at(-1).includes('250 000 stadier') && sv[2].includes('förstorad'));
-  assert.match(post.caption.sv, /Kleomedes.*långt senare.*förlorad.*tre och en halv.*Ingen vet hur lång/);
-  assert.equal(exaggerate, 3.5);
-  assert.ok(vinkel([alexandria[1], alexandria[0]], byId[post.event].location.coordinates) * 6371 < 10);
-  for (const gg of [1, exaggerate]) {
-    const v = gg * 2 * Math.PI / 50, { fot, topp, skugga: slut } = pinnen(v, 22, 11);
-    assert.ok(Math.abs(Math.hypot(...fot) - 22) < 1e-9 && Math.abs(Math.hypot(...slut) - 22) < 1e-9); // foten och skuggans slut ligger på marken
-    assert.equal(slut[0], topp[0]); // den lodräta strålen genom toppen
-    assert.ok(slut[0] < fot[0]);    // skuggan faller bort från platsen där solen står rakt över
-    assert.ok(Math.abs(Math.atan2(fot[0] - topp[0], topp[1] - fot[1]) - v) < 1e-9); // vinkeln vid toppen är lika stor som vid jordens mitt
-  }
-  const kod = fs.readFileSync(new URL('../js/animationer/skugga.js', import.meta.url), 'utf8');
-  assert.deepEqual(post.steps.slice(1).map(s => s.at), ['stralar', 'skugga', 'krymp'].map(k => Number(kod.match(new RegExp(`${k}: (\\d+)`))[1])));
 });
