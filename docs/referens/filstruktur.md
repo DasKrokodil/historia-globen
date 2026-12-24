@@ -200,7 +200,7 @@ data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabe
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än
 data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; osynliga tills jordens läge byggs (#51)
 data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
-data/jordens/slakten.json  36 släkten ur PBDB: spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
+data/jordens/slakten.json  54 släkten ur PBDB (36 från trias till krita och kambrium, 18 tidiga djur från ediacara till perm): spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json (id, etiketter och en kort post per tur i meta, skriven av tools/tur_index.mjs; det enda som hämtas vid start) och en fil per tur, som hämtas när Turer-menyn öppnas eller en tur startar via länk (#47, #4247)

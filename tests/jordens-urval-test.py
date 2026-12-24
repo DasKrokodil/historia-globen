@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('jordens_urval', ROOT / 'tools' / 'jordens_urval.py')
 ju = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ju)
+sys.path.insert(0, str(ROOT / 'tools'))
+import jordens_slakten as js  # noqa: E402
+import jordens_tidiga_djur as jt  # noqa: E402
 
 fel = []
 
@@ -38,7 +41,32 @@ def fyll(mapp, arter, fynd):
         skriv(mapp, f'pbdb-slakten-{g}.json', arter if g == 'dinosauria' else [], parameters={'base_name': g.capitalize()})
 
 
+def tidiga_djur():
+    """De tidiga djuren (#52): gruppen måste finnas i PBDB:s släktkedja, en namne kommer inte med, ryska fynd delas vid
+    Ural och en felaktig etikett i Wikidata visas inte."""
+    fynd = [{'cc2': 'RU', 'lng': '39.5', 'tna': 'Aaa'}]
+    r = {'nam': 'Aaa'}
+    assert jt.granska('Aaa', 'G', r, {'G'}, fynd, ['Q1']) == []
+    assert 'släktkedja' in jt.granska('Aaa', 'H', r, {'G'}, fynd, ['Q1'])[0]
+    assert 'PBDB-nummer' in jt.granska('Aaa', 'G', r, {'G'}, fynd, [])[0], 'en namne med annat PBDB-nummer stoppas'
+    assert 'inga fynd' in jt.granska('Aaa', 'G', r, {'G'}, [], ['Q1'])[0]
+    assert 'ZZ' in jt.granska('Aaa', 'G', r, {'G'}, [{'cc2': 'ZZ', 'lng': '1'}], ['Q1'])[0]
+
+    assert jt.sakert([{'idn': 'cf. Aaa sp.'}, {'idn': 'Aaa cf. bbb'}, {}]) == [{'idn': 'Aaa cf. bbb'}, {}]
+    assert ju.varldsdel('RU', '39.5') == 'Europa' and ju.varldsdel('RU', '91.4') == 'Asien' and ju.varldsdel('ZA', '25') == 'Afrika'
+    assert js.visningsnamn('Mesosaurus', {'sv': 'Zhonglong', 'en': 'Mesosaurus'})['sv'] == 'Mesosaurus'
+    assert js.visningsnamn('Meganeura', {'fr': 'Méganeura'})['fr'] == 'Méganeura'
+    assert js.visningsnamn('Coelophysis', {'fr': 'Cœlophysis'})['fr'] == 'Cœlophysis'
+
+    namn = [n for n, _ in jt.DJUR]
+    assert len(namn) == len(set(namn)) and not set(namn) & {n for n, _ in ju.ARTER}, 'inga dubbletter mellan urvalen'
+    doc = json.loads((ROOT / 'data' / 'jordens' / 'slakten.json').read_text(encoding='utf-8'))
+    assert [p['scientificName'] for p in doc['items']] == [n for n, _ in ju.ARTER] + namn, 'slakten.json har båda urvalen'
+    assert doc['note'].startswith(f'{len(doc["items"])} släkten')
+
+
 def main():
+    tidiga_djur()
     check(len(ju.ARTER) == len({n for n, _ in ju.ARTER}) and 20 <= len(ju.ARTER) <= 40, 'urvalet har 20–40 unika släkten')
     check(all(g in ju.GRUPPER for _, g in ju.ARTER), 'alla grupper finns bland de hämtade')
     check(ju.period_av(ju.perioder({'records': TIDSSKALA}), 66, True) == 'Paleogene' and
