@@ -27,9 +27,17 @@ export const ALL_STOPS_MAX = 9;
 /** Glesa platsfokus: följ alla händelser när det finns färre än tolv. */
 export const SPARSE_PLACE_EVENT_LIMIT = 12;
 
-export function sparsePlaceEvents(placeEvents = []) {
-  if (placeEvents.length < 2 || placeEvents.length >= SPARSE_PLACE_EVENT_LIMIT) return null;
-  return [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+
+// Provläget ?prova=gles (#4577): gränsen beror också på hur utspridda händelserna är i tid. Ett land med högst så här många händelser
+// och färre än en per århundrade räknas som glest, så att det inte tappar stegknapparna när datan växer.
+export const SPARSE_PLACE_SPREAD_LIMIT = 20;
+
+export function sparsePlaceEvents(placeEvents = [], { byDensity = false } = {}) {
+  const n = placeEvents.length;
+  if (n < 2 || n > SPARSE_PLACE_SPREAD_LIMIT || (n >= SPARSE_PLACE_EVENT_LIMIT && !byDensity)) return null;
+  const sorted = [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+  if (n >= SPARSE_PLACE_EVENT_LIMIT && n >= (sorted.at(-1).start - sorted[0].start) / 100) return null;
+  return sorted;
 }
 
 /**
