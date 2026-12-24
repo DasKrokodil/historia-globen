@@ -19,7 +19,7 @@ const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
 const KLUSTER_LYFT = 24;   // px: så långt ovanför ett kluster en stilla figur ställs
-const FIGUR_ANDEL = 0.12;  // en stilla figurs bredd som andel av klotets radie på skärmen
+const FIGUR_ANDEL = 0.075; // en stilla figurs bredd som andel av klotets radie på skärmen
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 const UP = new THREE.Vector3(0, 1, 0);
@@ -133,27 +133,56 @@ const FORMER = {
     stenDel(fig, lada(0.08, 0.22, 0.12), 0xa89a85, 0, 0.71, 0.16);
     stenDel(fig, lada(0.22, 0.07, 0.08), 0x8a7d6a, 0, 0.53, 0.14);
   },
-  // Järntorn: fyra ben som smalnar av mot toppen, två avsatser
+  // Järntorn: fyra böjda ben med valv emellan, två avsatser och ett smalnande torn med fackverk (omgjord efter DasKrokodils prov)
   'iron-tower'(fig) {
-    const farg = 0x5b4a3a, upp = new THREE.Vector3(0, 1, 0);
-    const niva = [[0, 0.34], [0.4, 0.17], [0.72, 0.09], [1.3, 0.025]];
-    for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-      for (let i = 1; i < niva.length; i++) {
-        const fran = new THREE.Vector3(sx * niva[i - 1][1], niva[i - 1][0], sz * niva[i - 1][1]), till = new THREE.Vector3(sx * niva[i][1], niva[i][0], sz * niva[i][1]);
-        const led = till.clone().sub(fran);
-        const ben = stenDel(fig, stolpe(0.03, 0.045, led.length(), 5), farg, 0, 0, 0, false);
-        ben.position.copy(fran).addScaledVector(led, 0.5);
-        ben.quaternion.setFromUnitVectors(upp, led.normalize());
+    const farg = 0x7a5c41;
+    // [höjd, halv bredd]: silhuetten kröker inåt mot toppen
+    const profil = [[0, 0.4], [0.12, 0.31], [0.26, 0.235], [0.42, 0.175], [0.58, 0.128], [0.76, 0.092], [1.02, 0.06], [1.32, 0.036], [1.46, 0.03]];
+    for (const [sx, sz] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
+      const punkter = [], index = [];
+      for (const [i, [y, w]] of profil.slice(0, 4).entries()) {
+        const t = 0.14 - 0.022 * i; // benets tjocklek
+        for (const [dx, dz] of [[0, 0], [t, 0], [t, t], [0, t]]) punkter.push(sx * (w - dx), y, sz * (w - dz));
+        if (!i) continue;
+        for (let k = 0; k < 4; k++) {
+          const a = (i - 1) * 4 + k, b = (i - 1) * 4 + (k + 1) % 4;
+          index.push(a, b, b + 4, a, b + 4, a + 4);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(punkter, 3));
+      geo.setIndex(index);
+      geo.computeVertexNormals();
+      stenDel(fig, geo, farg).material.side = THREE.DoubleSide;
+    }
+    for (let i = 0; i < 4; i++) { // valven mellan benen
+      const v = i * Math.PI / 2;
+      const valv = stenDel(fig, new THREE.TorusGeometry(0.2, 0.025, 5, 14, Math.PI), farg, Math.sin(v) * 0.29, 0.07, Math.cos(v) * 0.29, false);
+      valv.rotation.y = v;
+    }
+    // Tornet ovanför första avsatsen: kvadratiskt tvärsnitt efter samma profil
+    const skaft = new THREE.LatheGeometry(profil.slice(3).map(([y, w]) => new THREE.Vector2(w * Math.SQRT2, y)), 4);
+    skaft.rotateY(Math.PI / 4);
+    stenDel(fig, skaft, farg);
+    const streck = [];
+    for (let i = 4; i < profil.length - 1; i++) { // kryss på alla fyra sidorna
+      const [y0, w0] = profil[i - 1], [y1, w1] = profil[i];
+      for (const [ax, az, bx, bz] of [[-1, 1, 1, 1], [1, 1, 1, -1], [1, -1, -1, -1], [-1, -1, -1, 1]]) {
+        streck.push(ax * w0, y0, az * w0, bx * w1, y1, bz * w1, bx * w0, y0, bz * w0, ax * w1, y1, az * w1);
       }
     }
-    stenDel(fig, lada(0.46, 0.06, 0.46), farg, 0, 0.4, 0);
-    stenDel(fig, lada(0.26, 0.05, 0.26), farg, 0, 0.72, 0);
-    stenDel(fig, stolpe(0.01, 0.03, 0.22, 6), farg, 0, 1.38, 0, false);
+    const fackverk = new THREE.BufferGeometry();
+    fackverk.setAttribute('position', new THREE.Float32BufferAttribute(streck, 3));
+    fig.add(new THREE.LineSegments(fackverk, new THREE.LineBasicMaterial({ color: 0x2c1e10 })));
+    stenDel(fig, lada(0.46, 0.06, 0.46), farg, 0, 0.43, 0);
+    stenDel(fig, lada(0.24, 0.045, 0.24), farg, 0, 0.77, 0);
+    stenDel(fig, lada(0.1, 0.06, 0.1), farg, 0, 1.47, 0);
+    stenDel(fig, stolpe(0.006, 0.016, 0.2, 6), farg, 0, 1.6, 0, false);
   },
 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
-const FIGUR_PX = 54, FIGUR_MIN_PX = 30;
+const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
 
 function slang(objekt) {
