@@ -25084,6 +25084,23 @@ async function run(browser, vp) {
       return `${out.join(', ')}; fritt efter turen`;
     } finally { await wp.close(); }
   });
+  // #4609: pennan vid det stora årtalet hör till knappen och ska gå att trycka på; i smal skärm låg den tomma delen av knappraden över den.
+  await check('pennan vid det stora årtalet öppnar Hoppa till år (#4609)', async () => {
+    const sizes = vp.width > 760 ? [[1440, 900]] : [[400, 800], [390, 664], [360, 780]];
+    for (const [width, height] of sizes) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, width > 760 ? {} : { isMobile: true });
+      try {
+        await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const pen = await tp.locator('#year-jump .year-pen').boundingBox();
+        await tp.mouse.click(pen.x + pen.width / 2, pen.y + pen.height / 2);
+        await tp.waitForSelector('#jump-input', { state: 'visible', timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return sizes.map(x => x.join('×')).join(', ');
+  });
+
   // #1959: växlaren mellan tidsreglagen ("Före 3000 f.Kr." och "3000 f.Kr.–i dag"). Knappar med reglagens egna namn, aria-pressed, en dörr med pil vid
   // kanten, verklig träffyta (44 px i mobil, 32 px, 28 px i liggande telefon), före reglaget i tabbordningen, ingen horisontell scroll och inget som täcker årtalen eller stegknapparna. Ett tryck
   // byter reglage och landar på kanten närmast (-2999 eller -3000); växlaren och statusraden säger vilket reglage man är på (skalraden är dold, #3499). Datorjobbet prövar
