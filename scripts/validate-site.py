@@ -1058,6 +1058,7 @@ if space:
 moments = load('data/moments.json') if (DIST / 'data/moments.json').is_file() else None  # valfri: utan filen finns ingen knapp Spela ögonblick
 if moments:
     seen_moments = set()
+    tracks_used = set()
     events_by_id = {e.get('id'): e for e in events['events']}
     for m in moments.get('moments', []):
         mid = m.get('event')
@@ -1078,7 +1079,12 @@ if moments:
             continue
         if missing := [k for k in extra if k not in m]:
             err(f'data/moments.json: animationen {mid} saknar {", ".join(missing)}')
-        track = m.get('track') or {}
+        # Mätvärdena ligger i en egen fil (data/animationer/) som hämtas när animationen spelas
+        track = {}
+        if tfil := m.get('track'):
+            tracks_used.add(tfil)
+            if exists(tfil, f'data/moments.json ({mid}, track)') and (track := load(tfil) or {}):
+                validate_schema_file(tfil, track, 'animation-track.schema.json')
         for sid in [*m.get('sources', []), *([track['source']] if 'source' in track else [])]:
             if sid not in src_ids:
                 err(f'data/moments.json: animationen {mid} har källan {sid}, som inte finns i sources.json')
@@ -1092,6 +1098,9 @@ if moments:
                 err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')
         if any(len(r) != len(track.get('columns', [])) for r in track.get('rows', [])):
             err(f'data/moments.json: animationen {mid}: en rad i track har inte lika många tal som columns')
+    for p in sorted((ROOT / 'data/animationer').glob('*.json')):
+        if f'data/animationer/{p.name}' not in tracks_used:
+            err(f'data/animationer/{p.name}: används inte av någon animation i data/moments.json')
     # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
     seen_journeys = set()
     for jn in moments.get('journeys', []):

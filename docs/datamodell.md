@@ -895,7 +895,7 @@ Rymden, etapp 1 ([beslut 2026-11-14](beslut/2026-11-14-rymden-forsta-steget.md))
 
 ## `citat.json`: Dagens citat (#566, #2616)
 
-Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-citat-datamodell.md)). **Filen finns inte än:** rutan byggs i #2617 och de första citaten skrivs i #2618. Schema: `schemas/citat.schema.json`. När filen finns kontrollerar `scripts/validate-site.py` schemat och reglerna nedan (`citat_problems`).
+Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-citat-datamodell.md)). Rutan byggdes i #2617 och de första citaten skrevs i #2618. Schema: `schemas/citat.schema.json`. `scripts/validate-site.py` kontrollerar schemat och reglerna nedan (`citat_problems`). **Rollfigurer, filmer och sånger** (DasKrokodil 2026-12-24, #566) skrivs med samma fält: `person` är den som skrev eller sa orden på riktigt, och `work` säger verket, vilket slags verk det är och vem i verket som talar, till exempel "Ett dockhem, tredje akten (Nora till Helmer)".
 
 - `schema`: `historia-globen/citat@1`. `notes`: valfri text om filen.
 - `citat[]`, en post per citat:
@@ -949,7 +949,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
-  - `track`: källans mätvärden: `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
+  - `track`: sökvägen till filen med källans mätvärden, `data/animationer/<händelsens id>.json` (schema `schemas/animation-track.schema.json`). Filen hämtas först när animationen spelas och har `notes`, `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.

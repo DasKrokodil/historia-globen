@@ -116,22 +116,6 @@ const isFont = url => { try { return FONT_HOSTS.includes(new URL(url).hostname);
 // spanska och franska pågår), så en kontroll som väntar sig "en titel saknar tyska" eller "tyska är en ofärdig översättning" får inte
 // bero på att luckan finns i data/. Hämtningarna fångas med page.route och svaren ändras i minnet; ingenting i data/ rörs, och kravet
 // på sidan är detsamma som förut. Anropas före pp.goto().
-// Kontrollerna för glesa platser (färre än tolv händelser: Föregående och Nästa, stopp vid varje händelse) använder Kazakstan, med
-// Botaifolket och Guldmannen som de två första stoppen. Datan växer (#4300 gav Kazakstan tretton händelser, så att landet inte längre är
-// glest), därför hålls platslistan som sidan laddar till de elva händelser som fanns då, som för språkunderlaget ovan. Ingenting i data/
-// rörs, och kravet på sidan är detsamma. Anropas före pp.goto().
-const GLES_KAZAKSTAN = ['botai-hastar', 'guldmannen-i-issyk', 'yasawi-mausoleet-timur-1389', 'altynsarin-undervisar-i-turgaj-1860',
-  'person-jurij-gagarin', 'sputnik', 'aralsjon-borjar-krympa', 'saljut-1', 'mir-skjuts-upp-1986', 'buran-flyger-en-gang-1988',
-  'zarya-forsta-modulen-till-iss-1998'];
-async function glesKazakstan(pp) {
-  await pp.route(PLATSLISTA, async route => {
-    const res = await route.fetch();
-    const doc = await res.json();
-    const plats = doc.places.find(p => p.id === 'kazakstan');
-    plats.eventIds = plats.eventIds.filter(id => GLES_KAZAKSTAN.includes(id));
-    await route.fulfill({ response: res, json: doc });
-  });
-}
 
 /**
  * Källor ritar bara de första raderna (#3529). Trycker Visa fler tills allt är ritat och ger antalet tryck.
@@ -12949,7 +12933,6 @@ async function run(browser, vp) {
   // efter #3562/#3563): pausrutan låg under Följ-raden, i tidsraden, och kartan mellan rutan och Följ-raden var 245 px (37 %) under paus (före #3562: 140 px, 21 %).
   // I liggande telefon låg pausrutan som en egen ruta under raden och Kazakstans rad var två rader. Kontrollerna har egna fönsterstorlekar och körs i mobiljobbet.
   const sheetPlace = async (tp, id, query) => {
-    if (id === 'kazakstan') await glesKazakstan(tp);
     await tp.goto(`${BASE}?ny=3564${id}#y=1325`);
     await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     await followBySearch(tp, id, query);
@@ -16279,6 +16262,8 @@ async function run(browser, vp) {
         if (!Number.isFinite(count)) throw new Error(`${place.name}: kunde inte läsa antalet händelser: "${summary}"`);
         counts[place.id] = count;
         const visible = await tp.locator('#focus-next-event').isVisible();
+        // Under tolv är alltid glest, över tjugo aldrig; däremellan avgör tätheten (#4577, provas i tests/theme-stops.test.mjs)
+        if (count >= 12 && count <= 20) throw new Error(`${place.name}: ${count} händelser, välj en plats utanför 12–20 för provet`);
         const shouldSequence = count >= 2 && count < 12;
         if (visible !== shouldSequence) throw new Error(`${place.name}: ${count} händelser, stegknappar synliga=${visible}`);
         if (shouldSequence) {
@@ -16391,7 +16376,6 @@ async function run(browser, vp) {
   await check('Följ plats: raden före start, och Spela rullar fram till första händelsen (#4181)', async () => {
     const { tp, tctx, errs } = await touchPage(vp.width <= 760 ? { width: 400, height: 852 } : vp);
     try {
-      await glesKazakstan(tp);
       await tp.goto(`${BASE}?lang=sv&p=4181#y=1325&f=place:kazakstan`);
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
@@ -16431,7 +16415,6 @@ async function run(browser, vp) {
       if (calm) await tp.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); if (!i.checked) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); } });
     };
     try {
-      await glesKazakstan(tp);
       await open('#y=1325&f=place:kazakstan', false);
       if ((await ringOf()).globe) throw new Error('ringen syns före första pausen');
       if ((await ringOf()).exit !== 'Lämna Följ') throw new Error(`utgången i Följ plats heter inte Lämna Följ: ${(await ringOf()).exit}`);
@@ -16476,7 +16459,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // #3563 (beslut 2026-12-13, del av #3557): när man följer en gles plats (färre än tolv händelser, med Föregående och Nästa händelse)
+  // #3563 (beslut 2026-12-13, del av #3557): när man följer en gles plats (få händelser, se js/theme-stops.js, med Föregående och Nästa händelse)
   // 1. väntar pausen vid en händelse alltid på Fortsätt: Småland står kvar minst 10 s utan nedräkning, med valet "Fortsätt själv" på (standard), och
   //    pausrutan och skärmläsaren säger att spelningen står still tills man trycker Fortsätt; Fortsätt går vidare;
   // 2. börjar första Spela vid platsens första händelse också när året står efter den (Kazakstan följd från 1325: Botaifolket och Guldmannen hoppades över);
@@ -16499,7 +16482,6 @@ async function run(browser, vp) {
     };
     const pauseShown = () => tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
     try {
-      await glesKazakstan(tp);
       // Småland i platsens karta (genvägen i fokusraden, som ett landskap som väljs i Sök och följ)
       await open('smaland', '#y=1325&f=place:smaland');
       await tp.locator('#focus-region').click();
@@ -16576,7 +16558,7 @@ async function run(browser, vp) {
       if (!/Guldmannen/.test(kaz2.text)) throw new Error(`efter Botaifolket kom inte Guldmannen: "${kaz2.text}" (${kaz2.year})`);
       if (await visibleSteps()) throw new Error('stegknapparna syns i Kazakstan');
 
-      // Stegknapparna står kvar där spelningen går år för år: Sverige (tolv händelser eller fler) och ett krig
+      // Stegknapparna står kvar där spelningen går år för år: Sverige (många händelser) och ett krig
       await open('sverige', '#y=1325&f=place:sverige');
       if (await tp.locator('#focus-next-event').isVisible()) throw new Error('Sverige ska inte ha Nästa händelse');
       const sverigeSteps = await visibleSteps();

@@ -1,5 +1,4 @@
-# Te Hau ki Tūranga och Māui Pōmare 1901 (#3204): sidorna svarar 403 från molnet (2026-12-23).
+# Te Hau ki Tūranga och Māui Pōmare 1901 (#3204): sidorna svarar 403 med en webbläsarkontroll från GitHub och molnet (2026-12-24) och hämtas hemifrån.
 https://teara.govt.nz/en/biographies/3p30/pomare-maui-wiremu-piti-naera	teara-pomare.html
 https://nzhistory.govt.nz/people/maui-wiremu-piti-naera-pomare	nzhistory-pomare.html
 https://teara.govt.nz/en/interactive/43104/te-hau-ki-turanga-meeting-house	teara-te-hau-ki-turanga.html
-https://www.tearawhiti.govt.nz/assets/Treaty-Settlements/FIND_Treaty_Settlements/Rongowhakaata/DOS_documents/Rongowhakaata-Deed-of-Settlement-30-Sep-2011.pdf	rongowhakaata-deed-of-settlement-2011.pdf
