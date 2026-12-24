@@ -17,6 +17,7 @@ const SCENER = {
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
   nedfall: () => import('./animationer/nedfall.js'),
+  raket: () => import('./animationer/raket.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +64,7 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14, ungefar = true } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
@@ -71,7 +72,7 @@ export async function createAnimationer(app) {
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
-    const lapp = { el, prick, kant, dx, dy, tand: false, dold: false, tackt: false };
+    const lapp = { el, prick, kant, dx, dy, mitt, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
     return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
@@ -83,12 +84,12 @@ export async function createAnimationer(app) {
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     for (const l of nu.lappar) {
-      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
-      const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
+      const b = l.el.offsetWidth, x = l.mitt ? p.x - b / 2 : l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
       l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(nu.fri ? kl(p.y + l.dy - 14, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : p.y + l.dy - 14)}px)`;
     }
   }

@@ -4658,6 +4658,7 @@
         "wp-gobustan-state-historical-and-cultural-reserve",
         "wp-gochang-county",
         "wp-gochang-hwasun-ganghwa-dolmens",
+        "wp-goddard-rocket-launching-site",
         "wp-godzilla-1954",
         "wp-goguryeo",
         "wp-gojoseon",
@@ -12321,6 +12322,7 @@
         "nf-snapphanekrig",
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
+        "nps-goddard-launching-site",
         "nps-new-colossus",
         "park-1799-travels",
         "pg-don-quijote",
@@ -13992,6 +13994,8 @@
         "nasa-eol-iss-bana",
         "nasa-explorer-1-info",
         "nasa-first-animal-in-orbit",
+        "nasa-goddard-1926",
+        "nasa-goddard-hundra-ar",
         "nasa-halley-hastings",
         "nasa-hayabusa",
         "nasa-hubble-fakta",
@@ -14212,6 +14216,7 @@
       "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "cbet-3423-chelyabinsk",
+        "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
