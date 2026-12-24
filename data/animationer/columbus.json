@@ -41,12 +41,12 @@
     {
       "row": 37,
       "side": "east",
-      "dy": 34,
+      "dy": 52,
       "reveal": "reached",
       "name": {
         "sv": "Guanahaní (trolig plats)",
         "en": "Guanahani (probable site)",
-        "de": "Guanahaní (wahrscheinlicher Ort)",
+        "de": "Guanahaní (vermutlich)",
         "es": "Guanahaní (lugar probable)",
         "fr": "Guanahaní (lieu probable)"
       }
