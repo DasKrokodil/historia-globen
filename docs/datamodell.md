@@ -923,12 +923,14 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 
 ## `sprak.json`: Språkens historia (#4725)
 
-När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses bara i provläget `?prova=sprakhistoria`. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.
+När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses först när någon öppnar läget i Lager. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.
 
 - `languages[]`: `id`, `review` (aldrig `draft`), `glottocode`, `name`, `place` (`[longitud, latitud]`), `placeName` (vad punkten visar), `textsFrom` (första kända text), `textsTo` (sista, `null` = skrivs än), `spokenTo` (`null` = talas än), `text`, `after`, `note`. Ett år har alltid en etikett bredvid (`textsFromLabel` med flera) som bär "cirka". `textsFrom` är första belägg, aldrig språkets ålder.
 - `links[]`: släktskap mellan två språk (`from`, `to`), `status` `accepted` eller `disputed` (streckad tråd), och tidsspann om en källa anger det.
 - `meetings[]`: ett nytt språk (`language`), när det växte fram och `parts[]`, språken eller grupperna som bidrog.
 - `isolates[]`: språk utan känd släkting. `dark[]`: platser i mörkret, där språk talades men inga texter finns, till och med `yearTo`.
+- `silentFrom`, `silentTo` och `silentLabel`: tiden då språket inte talades, innan det väcktes igen (hebreiska).
+- `own` på ett språk: `title` och `url` till talarnas egen organisation eller språkcenter. `swedish`: svaret på raden Var är svenskan? (`text`, `sources`).
 
 ## `moments.json`: ögonblick (#454, #2605)
 

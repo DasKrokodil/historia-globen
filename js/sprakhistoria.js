@@ -1,4 +1,4 @@
-// Provläget Språkens historia (#4725, ?prova=sprakhistoria): när, var och hur språk hörs i historien. En mörk jordglob i en egen dialog med fyra
+// Språkens historia (#4725), öppnas i Lager: när, var och hur språk hörs i historien. En mörk jordglob i en egen dialog med fyra
 // sätt att titta: Röster (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
 // känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
 // jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
@@ -14,14 +14,17 @@ const BROTT = 1500, DEL = 700, MAX = 1000;
 export const TILL_AR = (p, forst) => Math.round(p <= DEL ? forst + (BROTT - forst) * p / DEL : BROTT + (I_DAG - BROTT) * (p - DEL) / (MAX - DEL));
 export const TILL_LAGE = (ar, forst) => Math.round(ar <= BROTT ? DEL * (ar - forst) / (BROTT - forst) : DEL + (MAX - DEL) * (ar - BROTT) / (I_DAG - BROTT));
 
+/** Talas språket inte ett år? Antingen för gott (spokenTo) eller tills det väcktes igen (silentFrom till silentTo). */
+const tystnat = (s, ar) => (s.spokenTo !== null && ar > s.spokenTo) || (s.silentFrom !== undefined && ar >= s.silentFrom && ar < s.silentTo);
+
 /** Hur ett språk hörs ett år i Röster: 'inte' (inga texter än), 'laser' (går att läsa), 'skrivs' (skrivs men talas inte), 'slut'. */
 export function rost(s, ar) {
   if (s.textsFrom === null || ar < s.textsFrom) return 'inte';
   if (s.textsTo !== null && ar > s.textsTo) return 'slut';
-  return s.spokenTo !== null && ar > s.spokenTo ? 'skrivs' : 'laser';
+  return tystnat(s, ar) ? 'skrivs' : 'laser';
 }
 /** Ett ensamt språk ett år: 'inga' (inga belägg från tiden), 'talas' eller 'tyst'. */
-export const ensamt = (s, ar) => s.spokenTo !== null && ar > s.spokenTo ? 'tyst' : s.textsFrom === null || ar < s.textsFrom ? 'inga' : 'talas';
+export const ensamt = (s, ar) => tystnat(s, ar) ? 'tyst' : s.textsFrom === null || ar < s.textsFrom ? 'inga' : 'talas';
 
 const SORT = { laser: 'ljus', skrivs: 'ring', slut: 'glod', talas: 'ljus', inga: 'ring', tyst: 'glod', fott: 'ljus' };
 
@@ -100,12 +103,18 @@ export async function createSprakhistoria(app) {
   const kort = el('section', { class: 'prova-sprak-kort', tabindex: '-1', 'aria-labelledby': 'prova-sprak-kortrubrik' });
   const lista = el('ul', { class: 'prova-sprak-lista' }), sagt = el('p', { class: 'sr-only', role: 'status' });
   const tid = el('div', { class: 'prova-sprak-tid' }, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad), reglage, hopp);
+  // Svenskan har inget eget kort (#4725): raden säger varför och leder till släktingen
+  function svenskan() {
+    const x = data.swedish, l = data.links.find(y => [y.from, y.to].includes('swedish'));
+    return x && el('details', { class: 'prova-sprak-svenskan' }, el('summary', {}, u('swedish')), el('p', {}, t(x.text)),
+      l && knapp('prova-sprak-lank', u('slakt'), () => { byt('slakt', `l-${l.id}`); kort.focus({ preventScroll: true }); }), kallor(x.sources));
+  }
   const dialog = el('dialog', { class: 'prova-sprak', id: 'prova-sprak', 'aria-labelledby': 'prova-sprak-rubrik' },
     knapp('prova-sprak-stang', '×', () => dialog.close(), { 'aria-label': ui('common.close') }),
     el('header', {}, el('h2', { id: 'prova-sprak-rubrik' }, u('heading')), val, intro),
     ram,
     tid,
-    el('aside', {}, kort, el('h3', {}, u('list')), lista, el('p', { class: 'prova-sprak-fot' }, u('pilot'))), sagt);
+    el('aside', {}, kort, el('h3', {}, u('list')), lista, svenskan(), el('p', { class: 'prova-sprak-fot' }, u('pilot'))), sagt);
   document.getElementById('app').append(dialog);
   const sag = s => { clearTimeout(klocka); sagt.textContent = ''; klocka = setTimeout(() => { sagt.textContent = s; }, 60); };
 
@@ -118,7 +127,8 @@ export async function createSprakhistoria(app) {
   const tillAr = y => y !== null && y !== undefined && y !== ar && knapp('prova-sprak-lank', u('goto', { year: formatYear(y) }), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); });
   function sprakfakta(s) {
     return el('dl', {}, faktarad('first', s.textsFromLabel && t(s.textsFromLabel)), faktarad('last', s.textsToLabel && t(s.textsToLabel)),
-      s.spokenTo === null ? faktarad('spoken', u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), faktarad('place', t(s.placeName)));
+      s.spokenTo === null ? faktarad('spoken', u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
+      s.own && faktarad('own', el('a', { href: s.own.url, target: '_blank', rel: 'noopener' }, s.own.title)));
   }
   function ritaKort(poster) {
     const p = poster.find(x => x.nyckel === vald);
@@ -218,9 +228,9 @@ export async function createSprakhistoria(app) {
   }
   dialog.addEventListener('close', () => {
     stanna(); app.globe.setPaused(false);
+    [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
     if (klot) { klot.frigor(); klot = null; const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny; } // en förbrukad WebGL-yta går inte att använda igen
   });
-  document.getElementById('prova-note')?.append(knapp('link-btn prova-ord-oppna', u('open'), oppna, { id: 'prova-sprak-oppna' }));
   app.surfaces.register('prova-sprak', 'meny', () => dialog.close(), { isOpen: () => dialog.open, central: true });
-  oppna();
+  return { oppna };
 }

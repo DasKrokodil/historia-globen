@@ -12,7 +12,9 @@
     "links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
     "meetings": {"type": "array", "items": {"$ref": "#/$defs/meeting"}},
     "isolates": {"type": "array", "items": {"$ref": "#/$defs/isolate"}},
-    "dark": {"type": "array", "items": {"$ref": "#/$defs/dark"}}
+    "dark": {"type": "array", "items": {"$ref": "#/$defs/dark"}},
+    "swedish": {"type": "object", "required": ["text", "sources"], "additionalProperties": false, "description": "Svaret på Var är svenskan?",
+      "properties": {"text": {"$ref": "#/$defs/text"}, "sources": {"$ref": "#/$defs/sources"}}}
   },
   "$defs": {
     "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
@@ -36,7 +38,10 @@
         "textsFrom": {"$ref": "#/$defs/year", "description": "Första kända text; null = inget årtal belagt."}, "textsFromLabel": {"$ref": "#/$defs/text"},
         "textsTo": {"$ref": "#/$defs/year", "description": "Sista kända text; null = skrivs än."}, "textsToLabel": {"$ref": "#/$defs/text"},
         "spokenTo": {"$ref": "#/$defs/year", "description": "Talades till; null = talas än."}, "spokenToLabel": {"$ref": "#/$defs/text"},
-        "text": {"$ref": "#/$defs/text"}, "after": {"$ref": "#/$defs/text"}, "note": {"$ref": "#/$defs/text"}, "sources": {"$ref": "#/$defs/sources"}
+        "silentFrom": {"type": "integer", "description": "Från och med då språket inte talades till vardags, tills silentTo då det väcktes igen."}, "silentTo": {"type": "integer"}, "silentLabel": {"$ref": "#/$defs/text"},
+        "text": {"$ref": "#/$defs/text"}, "own": {"type": "object", "required": ["title", "url"], "additionalProperties": false, "description": "Talarnas egen organisation eller språkcenter",
+          "properties": {"title": {"type": "string", "pattern": "\\S"}, "url": {"type": "string", "pattern": "^https://"}}},
+        "after": {"$ref": "#/$defs/text"}, "note": {"$ref": "#/$defs/text"}, "sources": {"$ref": "#/$defs/sources"}
       }
     },
     "link": {

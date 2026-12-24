@@ -51,3 +51,14 @@ test('hoppen till ett annat läge leder till en post som finns där', () => {
   for (const x of data.languages) for (const [lage, nyckel] of finnsI(data, x.id)) assert.ok(vy(data, lage, 2026).poster.some(p => p.nyckel === nyckel), `${x.id}: ${lage}`);
   assert.deepEqual(finnsI(data, 'sumerian').map(([l]) => l), ['roster', 'ensamma']);
 });
+
+test('svenskan har inget eget kort men syns som släkting (#4725)', () => {
+  assert.ok(data.swedish.text.sv);
+  assert.deepEqual(finnsI(data, 'swedish').map(([l]) => l), ['slakt']);
+});
+
+test('ett språk som väcktes igen skrivs men talas inte under tystnaden', () => {
+  const d = { ...s(-900, null, null), silentFrom: 400, silentTo: 1880 };
+  assert.deepEqual([399, 400, 1879, 1880].map(y => rost(d, y)), ['laser', 'skrivs', 'skrivs', 'laser']);
+  assert.equal(ensamt(d, 1000), 'tyst');
+});

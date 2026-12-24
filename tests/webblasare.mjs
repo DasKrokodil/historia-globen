@@ -3463,14 +3463,13 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språkens historia (?prova=sprakhistoria): fyra lägen på ett mörkt klot, kort med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
-      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=sprakhistoria`);
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('läget hämtas innan någon har tryckt');
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click());
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
       for (const lage of ['roster', 'slakt', 'moten', 'ensamma']) {
@@ -3485,6 +3484,10 @@ async function run(browser, vp) {
         }
         if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
       }
+      // Var är svenskan? leder till släktingen
+      await d.locator('.prova-sprak-svenskan summary').click();
+      await d.locator('.prova-sprak-svenskan button').click();
+      if (!await d.locator('input[value="slakt"]').isChecked() || !/Svenska/.test(await d.locator('.prova-sprak-kort h3').first().textContent())) throw new Error('svenskan leder inte till sin släkting');
       // Tiden ändrar vad som lyser: vid tidens början går inget att läsa, senare gör det det
       await d.locator('input[value="roster"]').check({ force: true });
       const tid = d.locator('#prova-sprak-tid');
@@ -3495,7 +3498,8 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakhistoria.png`) });
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
-      await tp.locator('#prova-sprak-oppna').click(); // en ny WebGL-yta varje gång
+      if (!await tp.evaluate(() => ['btn-layers', 'more-toggle'].includes(document.activeElement.id))) throw new Error('fokus hamnar fel när läget stängs');
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click()); // en ny WebGL-yta varje gång
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
