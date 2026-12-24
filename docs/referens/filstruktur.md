@@ -59,6 +59,8 @@ js/uppskjutning.js        uppskjutningar i provläget Rymden: raket med ljusspå
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
+js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
+js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
 js/perspektivlage.js      provläget Perspektiv (?prova=perspektiv): väljer en sidas namn och årtal för andra världskriget ur fältet perspectives; hämtas bara med provläget (#558)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
