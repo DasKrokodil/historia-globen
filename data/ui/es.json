@@ -887,6 +887,7 @@
   "detail.fromYear": "De {when} · usted está ahora en {now}",
   "detail.ledTo.title": "Lo que vino después",
   "detail.turningPoint.title": "Punto de inflexión según la fuente",
+  "detail.turningPoint.basis": "Valoración de la fuente, no forma parte de los hechos.",
   "detail.myth.title": "Idea errónea frecuente",
   "detail.myth.claim": "Mucha gente cree:",
   "detail.myth.truth": "Lo que dicen las fuentes:",

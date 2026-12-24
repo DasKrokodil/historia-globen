@@ -78,9 +78,12 @@ export function mythsHtml(list, srcById, pending = false, young = false) {
     </aside>`;
   }).join('');
 }
+/** Asterisken i randnoten: sex blad runt en mittpunkt, som en not i marginalen. Ren dekor, därför dold för skärmläsare. */
+const asterisk = `<svg class="turning-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor">${[0, 60, 120, 180, 240, 300].map(v => `<path transform="rotate(${v} 12 12)" d="M12 11.2C10.2 8 10.4 4 12 1.6c1.6 2.4 1.8 6.4 0 9.6z"/>`).join('')}</g></svg>`;
 /**
  * Vändpunkt enligt källan (#465, #2612, beslut 2026-11-13 punkt 6): vad som stod på spel, som källan själv beskriver det.
- * En egen ruta med källan direkt under, skild från texten om vad som hände, så att den aldrig förväxlas med förloppet.
+ * Visas som en randnot (beslut 2026-12-24): asterisk, rubrik, raden om att det är källans bedömning, texten och källan direkt
+ * under, skild från texten om vad som hände så att den aldrig förväxlas med förloppet.
  * Tom text när händelsen saknar fältet, när källregistret laddas (pending) eller i en lektion för åk 4–6 (young): vändpunkter
  * är aldrig skolinnehåll för den åldern (beslutets punkt 4).
  */
@@ -88,11 +91,18 @@ export function turningPointHtml(e, srcById, pending = false, young = false) {
   const tp = e?.turningPoint;
   if (pending || young || !tp?.text) return '';
   const srcs = (tp.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
-  return `<aside class="detail-note detail-turning" data-turning-point>
-      <h4>${esc(ui('detail.turningPoint.title'))}</h4>
-      <p${langAttr(tp.text)}>${esc(t(tp.text))}</p>
+  return `<aside class="detail-turning" role="note" id="detail-turning-note" data-turning-point aria-labelledby="detail-turning-title">
+      ${asterisk}<div>
+      <h4 id="detail-turning-title" tabindex="-1" aria-describedby="detail-turning-basis">${esc(ui('detail.turningPoint.title'))}</h4>
+      <p class="turning-basis" id="detail-turning-basis">${esc(ui('detail.turningPoint.basis'))}</p>
+      <p class="turning-text"${langAttr(tp.text)}>${esc(t(tp.text))}</p>
       ${srcLine(srcs, false)}
+      </div>
     </aside>`;
+}
+/** Knappen högt upp i faktarutan som leder till randnoten; bara när noten finns (note = turningPointHtml). */
+export function turningJumpHtml(note) {
+  return note ? `<button type="button" class="turning-jump" data-turning-jump aria-controls="detail-turning-note" aria-describedby="detail-turning-basis">${asterisk}<span>${esc(ui('detail.turningPoint.title'))}</span><span class="turning-arrow" aria-hidden="true"></span></button>` : '';
 }
 /**
  * Följder (#927, provläget ?prova=foljder): vad händelsen enligt källan ledde till, med en knapp till den senare händelsen och
@@ -108,7 +118,7 @@ export function ledToHtml(e, byId, srcById, pending = false, young = false) {
       <p class="war-link"><button type="button" class="link-btn" data-goto="${esc(to.id)}">${esc(t(to.title))}</button> <span class="meta">${esc(formatEventTime(to))}</span></p>
       ${srcLine(srcs, false)}`;
   }).join('');
-  return rows ? `<aside class="detail-note detail-turning" data-led-to><h4>${esc(ui('detail.ledTo.title'))}</h4>${rows}</aside>` : '';
+  return rows ? `<aside class="detail-note detail-ledto" data-led-to><h4>${esc(ui('detail.ledTo.title'))}</h4>${rows}</aside>` : '';
 }
 /**
  * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
@@ -1886,6 +1896,7 @@ export class Panel {
     // Delarna slutar ofta på punkt ("f.Kr.", "cirka 2600 f.Kr."): ta bort den före skiljetecknet så att rösten inte läser "f.Kr.. Giza" (#2781)
     const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).map(x => String(x).trim().replace(/(?<!\.)\.$/, '')).join('. ') + '.';
     const mark = unc ? (uncertaintyMark(e, 'date', this.uncertainty) || uncertaintyMark(e, 'place', this.uncertainty)) : '';
+    const turning = loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.());
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
@@ -1895,6 +1906,7 @@ export class Panel {
       <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
+      ${turningJumpHtml(turning)}
       ${(() => {
         // Spela ögonblick (#2605) och Visa på månen (#1527) delar en rad, högt i kortet så att den syns utan rullning (UX-granskningen, #2605), och så att de två knapparna aldrig ligger över varandra (apollo-11 har båda)
         const moment = this.momentFor?.(e) ? momentButton(e, this.momentFor(e)) : '', spaceItem = this.moonFor?.(e), body = spaceItem?.body, // månen eller Mars (#3738): knappens text följer himlakroppen
@@ -1909,7 +1921,7 @@ export class Panel {
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
-      ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
+      ${turning}
       ${loading || !isProva('foljder') ? '' : ledToHtml(e, this.byId, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
@@ -1961,6 +1973,15 @@ export class Panel {
       this.onHunt?.(e);
       const h = this.huntFor?.(e);
       if (h) { ev.currentTarget.textContent = h.label; ev.currentTarget.disabled = h.disabled; }
+    });
+    // Knappen Vändpunkt enligt källan (#465) rullar kortet till randnoten och flyttar fokus till dess rubrik
+    this.detail.querySelector('[data-turning-jump]')?.addEventListener('click', () => {
+      const note = this.detail.querySelector('[data-turning-point]');
+      if (!note) return;
+      // Bara kortet rullas (inte scrollIntoView, som även kan flytta sidan bakom); 44 px lämnas för stängknappen
+      const top = note.getBoundingClientRect().top - this.detail.getBoundingClientRect().top + this.detail.scrollTop - 44;
+      this.detail.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      note.querySelector('h4').focus({ preventScroll: true });
     });
     // Markeringen i datumraden visar förklaringen och flyttar fokus dit (#606)
     this.detail.querySelector('[data-unc-mark]')?.addEventListener('click', () => {

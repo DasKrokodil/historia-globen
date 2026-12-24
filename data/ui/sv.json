@@ -661,6 +661,7 @@
   "detail.fromYear": "Från {when} · du står nu på {now}",
   "detail.ledTo.title": "Det här fick följder",
   "detail.turningPoint.title": "Vändpunkt enligt källan",
+  "detail.turningPoint.basis": "Källans bedömning, inte en del av förloppet.",
   "detail.myth.title": "Vanlig missuppfattning",
   "detail.myth.claim": "Många tror:",
   "detail.myth.truth": "Det källorna säger:",
