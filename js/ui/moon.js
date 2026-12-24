@@ -137,11 +137,29 @@ export class MoonView {
         this.say(ui('space.placeSaid', { name, type: typeInline, coord }));
       });
     }
+    this.show();
+    this.say(ui(k('space.announce'), { name, type: typeInline }));
+    this.onOpen?.({ event: e, item, map, year }); // klotet i provläget Rymden (#4685, js/himlaklot.js)
+  }
+
+  /** Dialogen utan en händelse (#4685): bara rubrik och band. Den som öppnar fyller body. */
+  openPlain({ title, band, opener }) {
+    this.journey?.stop();
+    this.journey = null;
+    this.opener = opener;
+    this.eventId = null;
+    this.root.querySelector('.moon-band').textContent = band;
+    this.title.removeAttribute('lang');
+    this.title.textContent = title;
+    this.body.replaceChildren();
+    this.show();
+  }
+
+  show() {
     this.app?.classList.add('moon-open');
     this.root.hidden = false; // stängregistret märker öppnandet (surfaces.watch) och stänger andra dialoger
     this.body.scrollTop = 0;
     this.title.focus({ preventScroll: true });
-    this.say(ui(k('space.announce'), { name, type: typeInline }));
   }
 
   /** Säg något i dialogens egen rad aria-live (töms först, så att samma text kan läsas igen). */
@@ -158,6 +176,7 @@ export class MoonView {
     if (this.root.hidden) return;
     this.root.hidden = true;
     this.journey?.stop();
+    this.onClose?.();
     this.app?.classList.remove('moon-open');
     this.live.textContent = '';
     const img = this.body.querySelector('.moon-img');
