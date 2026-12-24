@@ -2390,6 +2390,8 @@
   "animation.clock": "{time} Universal Time",
   "animation.after": "{time} after the flash",
   "animation.day": "Day {day}, {time}",
+  "animation.height": "about {km} km up",
+  "animation.reach": "Ring: about {km} km away",
   "animation.sketch": "Enlarged sketch",
   "animation.schematic": "Schematic sketch · N ↑",
   "animation.engine": "Engine",
@@ -2399,6 +2401,7 @@
   "animation.flat": "The movement is shown on the globe; this is the final image.",
   "animation.sayDone": "The moment is over. {text}",
   "animation.elapsed": "{time} h after take-off",
+  "animation.afterQuake": "{time} after the earthquake",
   "animation.open": "Play the animation: {year}",
   "animation.openShow": "Show time and place: {year}",
   "animation.calm": "Calm motion is on, so the final image is shown straight away."
