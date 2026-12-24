@@ -352,3 +352,8 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
   assert.match(dag(rows[4][1]), /^1928-06-03T15:4/);  // kl. 5.20 på Kauai
   assert.match(dag(rows[7][1]), /^1928-06-09T00:5/);  // kl. 10.50 i Brisbane
 });
+
+test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
+});

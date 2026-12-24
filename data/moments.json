@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/moments@1",
-  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visar ringen och raketen; raketen döljs när Rymdobjekt i rörelse är avstängt i Lager (#4670). from är valfritt: en annan händelse vars plats är uppskjutningsplatsen, när händelsens egen plats är en annan. Typen animation (#4739, beslut 2026-12-24) är en längre rörelse ritad av scenen i scene (js/animationer/), bara med ?prova=animationer: till skillnad från de andra typerna har den fakta, texter på fem språk och källor, och följer källpolicyn. track är filen med rörelsens mätvärden (data/animationer/), som hämtas först när animationen spelas.",
+  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visar ringen och raketen; raketen döljs när Rymdobjekt i rörelse är avstängt i Lager (#4670). from är valfritt: en annan händelse vars plats är uppskjutningsplatsen, när händelsens egen plats är en annan. Typen animation (#4739, beslut 2026-12-24) är en längre rörelse ritad av scenen i scene (js/animationer/), bara med ?prova=animationer: till skillnad från de andra typerna har den fakta, texter på fem språk och källor, och följer källpolicyn. tragedy: true betyder att många människor dog i händelsen; knappen heter då Visa tid och plats i stället för Spela ögonblick. track är filen med rörelsens mätvärden (data/animationer/), som hämtas först när animationen spelas.",
   "moments": [
     { "event": "cheopspyramiden", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "terrakottaarmen", "type": "pulse", "duration": 1800, "replay": true },
@@ -78,6 +78,7 @@
     {
       "event": "krakatau-1883",
       "type": "animation",
+      "tragedy": true,
       "scene": "vag",
       "duration": 20000,
       "replay": true,
@@ -95,6 +96,7 @@
     {
       "event": "jordbavningen-i-valdivia-1960",
       "type": "animation",
+      "tragedy": true,
       "scene": "vag",
       "duration": 20000,
       "replay": true,
@@ -113,6 +115,7 @@
     {
       "event": "vesuvius-79",
       "type": "animation",
+      "tragedy": true,
       "scene": "askmoln",
       "duration": 20000,
       "replay": true,
@@ -196,6 +199,7 @@
     {
       "event": "tjernobylkatastrofen",
       "type": "animation",
+      "tragedy": true,
       "scene": "nedfall",
       "duration": 20000,
       "replay": true,
@@ -261,6 +265,7 @@
     {
       "event": "atombomberna-hiroshima-nagasaki",
       "type": "animation",
+      "tragedy": true,
       "scene": "minne",
       "duration": 18000,
       "replay": true,
