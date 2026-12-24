@@ -2386,6 +2386,7 @@
   "animation.moonEnlarged": "La Lune, agrandie",
   "animation.about": "vers {time}",
   "animation.aboutDistance": "environ {distance}",
+  "animation.fromVolcano": "à environ {distance} du volcan",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",
   "animation.elapsed": "{time} h après le décollage",

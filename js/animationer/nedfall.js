@@ -52,7 +52,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       const d = dagFor(ms);
       skal.material.uniforms.dag.value = d;
       for (const p of skyltar) p.etikett.tand(d >= p.dag);
-      return iKm ? ui('animation.aboutDistance', { distance: km.format(Math.round(d / 50) * 50) }) : aret.format(tid(Math.min(d, dagar - 0.01)));
+      return iKm ? ui('animation.fromVolcano', { distance: km.format(Math.round(d / 50) * 50) }) : aret.format(tid(Math.min(d, dagar - 0.01)));
     },
     /** Kameran glider mellan lägena i track.camera: [timme eller km, latitud, longitud, zoom]. */
     kamera(ms) {
@@ -61,6 +61,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       return { lat: la, lon: lo, zoom: zoom * (smal() ? (iKm ? 0.86 : 0.72) : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
     egenKlocka: true,
+    langKlocka: iKm,
     utanSken: true,
     platser: tr.places.map(p => { const r = platser[p.row]; return `${text(p.name)} ${nar(r)}`.trim(); }).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, BW, BH, u) {
