@@ -2274,8 +2274,7 @@
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
   "animation.sayDone": "Ögonblicket är klart. {text}",
   "animation.elapsed": "{time} tim efter start",
-  "animation.sinceStart": "{time} tim efter skredets början",
-  "animation.hoursAbout": "ca {time} tim",
+  "animation.afterQuake": "{time} efter skalvet",
   "animation.open": "Spela animationen: {year}",
   "animation.openShow": "Visa tid och plats: {year}",
   "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt."

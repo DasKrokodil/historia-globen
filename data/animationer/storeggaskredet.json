@@ -5,6 +5,7 @@
   "medium": "sea",
   "hours": 2,
   "iso": 0.5,
+  "clock": {"sv": "{time} efter skredets början", "en": "{time} after the slide began", "de": "{time} nach der Rutschung", "es": "{time} tras el deslizamiento", "fr": "{time} après le glissement"},
   "play": [2500, 16000],
   "camera": [
     [0, 63, 0, 1.65],
@@ -13,8 +14,8 @@
   "places": [
     {"name": {"sv": "Storegga", "en": "Storegga", "de": "Storegga", "es": "Storegga", "fr": "Storegga"}, "dy": -26, "wide": true},
     {"row": 0, "name": {"sv": "Sula", "en": "Sula", "de": "Sula", "es": "Sula", "fr": "Sula"}},
-    {"row": 3, "name": {"sv": "Shetland", "en": "Shetland", "de": "Shetland", "es": "Shetland", "fr": "Shetland"}, "dy": 22},
-    {"row": 4, "name": {"sv": "Färöarna", "en": "Faroes", "de": "Färöer", "es": "Feroe", "fr": "Féroé"}, "side": "west"}
+    {"row": 3, "name": {"sv": "Shetland", "en": "Shetland", "de": "Shetland", "es": "Shetland", "fr": "Shetland"}, "dy": 22, "time": {"sv": "ca 1,5 tim", "en": "about 1.5 h", "de": "ca. 1,5 Std.", "es": "unas 1,5 h", "fr": "env. 1,5 h"}},
+    {"row": 4, "name": {"sv": "Färöarna", "en": "Faroes", "de": "Färöer", "es": "Feroe", "fr": "Féroé"}, "side": "west", "time": {"sv": "ca 1,5 tim", "en": "about 1.5 h", "de": "ca. 1,5 Std.", "es": "unas 1,5 h", "fr": "env. 1,5 h"}}
   ],
   "columns": ["lat", "lon", "minutes"],
   "rows": [
