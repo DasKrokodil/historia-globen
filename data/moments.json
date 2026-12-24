@@ -1165,6 +1165,124 @@
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"},
     {"event": "jordbavningen-och-tsunamin-i-tohoku-2011", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2011", "ncei-japan-2011"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland flera timmar på andra platser. En linje för var femte timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes several hours elsewhere. One line for every five hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehrere Stunden. Eine Linie je fünf Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces varias horas en otros lugares. Una línea cada cinco horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois de plusieurs heures ailleurs. Une ligne toutes les cinq heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 11 mars 2011 utlöser ett jordskalv en tsunami utanför nordöstra Japan. Den når kusten inom en halvtimme.", "en": "On 11 March 2011 an earthquake sets off a tsunami off north-eastern Japan. It reaches the coast within half an hour.", "de": "Am 11. März 2011 löst ein Erdbeben vor Nordostjapan einen Tsunami aus. Er erreicht die Küste binnen einer halben Stunde.", "es": "El 11 de marzo de 2011, un terremoto provoca un tsunami frente al noreste de Japón. Llega a la costa en menos de media hora.", "fr": "Le 11 mars 2011, un séisme déclenche un tsunami au large du nord-est du Japon. Il atteint la côte en moins d’une demi-heure."}}, {"at": 6896, "text": {"sv": "Efter knappt åtta timmar når vågen Hilo på Hawaii, efter knappt tio timmar Kalifornien.", "en": "After just under eight hours the wave reaches Hilo in Hawaii, after just under ten hours California.", "de": "Nach knapp acht Stunden erreicht die Welle Hilo auf Hawaii, nach knapp zehn Stunden Kalifornien.", "es": "Tras casi ocho horas, la ola llega a Hilo, en Hawái, y tras casi diez, a California.", "fr": "En près de huit heures, la vague atteint Hilo, à Hawaï, et en près de dix heures, la Californie."}}, {"at": 11000, "text": {"sv": "Stilla havet har ett varningssystem. Varningar tros ha räddat många liv.", "en": "The Pacific has a warning system. Warnings are thought to have saved many lives.", "de": "Der Pazifik hat ein Warnsystem. Warnungen haben vermutlich viele Leben gerettet.", "es": "El Pacífico tiene un sistema de alerta. Se cree que los avisos salvaron muchas vidas.", "fr": "Le Pacifique a un système d’alerte. Les alertes auraient sauvé de nombreuses vies."}}, {"at": 14904, "text": {"sv": "Efter drygt 22 timmar når vågen Coquimbo i Chile.", "en": "After just over 22 hours the wave reaches Coquimbo in Chile.", "de": "Nach gut 22 Stunden erreicht die Welle Coquimbo in Chile.", "es": "Tras algo más de 22 horas, la ola llega a Coquimbo, en Chile.", "fr": "Après un peu plus de 22 heures, la vague atteint Coquimbo, au Chili."}}, {"at": 17600, "text": {"sv": "Det var en tragedi. Nästan alla som dog fanns i Japan.", "en": "It was a tragedy. Almost all of those who died were in Japan.", "de": "Es war eine Tragödie. Fast alle, die starben, waren in Japan.", "es": "Fue una tragedia. Casi todas las personas que murieron estaban en Japón.", "fr": "Ce fut une tragédie. Presque toutes les victimes se trouvaient au Japon."}}], "track": "data/animationer/jordbavningen-och-tsunamin-i-tohoku-2011.json"},
     {
+      "event": "asokas-inskrifter",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "dhammika-asoka-1993",
+        "gandhari-texts-kanishkaskrinet",
+        "archaeology-bamiyan-2011",
+        "jpsearch-horyuji",
+        "iwamoto-1981-borobudur",
+        "banglapedia-somapura",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon",
+        "unesco-av-haeinsa",
+        "iseas-that-luang",
+        "rubin-erdeni-juu",
+        "rubin-taktsang",
+        "wp-shwezigon-pagoda",
+        "wp-kanishka-stupa"
+      ],
+      "events": [
+        "asokas-inskrifter",
+        "kanishkas-stupa-peshawar",
+        "bamiyans-buddhastatyer-huggs-ut",
+        "horyu-ji-byggs-607",
+        "borobudur-byggs",
+        "somapura-mahavihara",
+        "diamantsutran-trycks",
+        "shwezigonpagoden",
+        "tripitaka-koreana",
+        "pha-that-luang-1566",
+        "erdene-zuu-klostret-1585",
+        "klostret-taktsang-1692"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval: ett daterat buddhistiskt verk per land, utan vägar emellan. Året är när arbetet tidigast började, för texten från Dunhuang när den blev klar. Buddhismen är ofta äldre i landet: att Sri Lanka, Nepal och Tibet saknas och att Kina kommer sent beror på urvalet. Asoka styrde från 268 f.Kr.; inskrifterna i Girnar dateras till 257–256 f.Kr. Osäkert är om fyndplatsen i Peshawar är Kanishkas stupa, när Horyu-ji öppnade, om Shwezigon i Bagan blev klar 1086 eller 1102 och om Erdene Zuu grundades 1582 eller 1585. Åren går olika fort.",
+        "en": "The dots are a selection: one dated Buddhist work per country, with no routes between them. The year is the earliest that work began, or for the text from Dunhuang when it was finished. Buddhism is often older in the country: that Sri Lanka, Nepal and Tibet are missing and that China comes late is due to the selection. Ashoka ruled from 268 BC; the Girnar inscriptions are dated to 257–256 BC. It is uncertain whether the site in Peshawar is Kanishka’s stupa, when Horyu-ji opened, whether Shwezigon in Bagan was finished in 1086 or 1102 and whether Erdene Zuu was founded in 1582 or 1585. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl: ein datiertes buddhistisches Werk pro Land, ohne Wege dazwischen. Das Jahr nennt den frühesten Beginn der Arbeit, beim Text aus Dunhuang die Fertigstellung. Der Buddhismus ist im Land oft älter: Dass Sri Lanka, Nepal und Tibet fehlen und China spät erscheint, liegt an der Auswahl. Ashoka herrschte ab 268 v. Chr.; die Inschriften in Girnar werden auf 257–256 v. Chr. datiert. Unsicher ist, ob der Fundort in Peschawar Kanischkas Stupa ist, wann Horyu-ji eröffnet wurde, ob Shwezigon in Bagan 1086 oder 1102 fertig wurde und ob Erdene Zuu 1582 oder 1585 gegründet wurde. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección: una obra budista fechada por país, sin rutas entre ellas. El año es el del comienzo más temprano de la obra o, en el texto de Dunhuang, el de su terminación. El budismo suele ser más antiguo en el país: que falten Sri Lanka, Nepal y el Tíbet y que China aparezca tarde se debe a la selección. Ashoka reinó desde 268 a. C.; las inscripciones de Girnar se fechan en 257–256 a. C. No es seguro que el yacimiento de Peshawar sea la estupa de Kanishka, ni cuándo se abrió Horyu-ji, ni si Shwezigon, en Bagan, se terminó en 1086 o 1102, ni si Erdene Zuu se fundó en 1582 o 1585. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection : une œuvre bouddhique datée par pays, sans itinéraire entre elles. L’année est celle du début le plus ancien des travaux ou, pour le texte de Dunhuang, celle de son achèvement. Le bouddhisme est souvent plus ancien dans le pays : l’absence du Sri Lanka, du Népal et du Tibet et l’arrivée tardive de la Chine tiennent à la sélection. Ashoka règne à partir de 268 av. J.-C. ; les inscriptions de Girnar sont datées de 257–256 av. J.-C. On ne sait pas avec certitude si le site de Peshawar est le stupa de Kanishka, quand le Horyu-ji a ouvert, si Shwezigon, à Bagan, fut achevé en 1086 ou en 1102, ni si Erdene Zuu fut fondé en 1582 ou en 1585. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Kejsar Asoka låter hugga in inskrifter på klippor och pelare. En av platserna är Girnar i Indien.",
+            "en": "Emperor Ashoka has inscriptions carved on rocks and pillars. One of the places is Girnar in India.",
+            "de": "Kaiser Ashoka lässt Inschriften in Felsen und Säulen hauen. Einer der Orte ist Girnar in Indien.",
+            "es": "El emperador Ashoka hace grabar inscripciones en rocas y pilares. Uno de los lugares es Girnar, en la India.",
+            "fr": "L’empereur Ashoka fait graver des inscriptions sur des rochers et des piliers, notamment à Girnar, en Inde."
+          }
+        },
+        {
+          "at": 6000,
+          "text": {
+            "sv": "Under 100-talet byggs en stupa för buddhistiska reliker i dagens Peshawar.",
+            "en": "In the 2nd century a stupa for Buddhist relics is built in what is now Peshawar.",
+            "de": "Im 2. Jahrhundert entsteht im heutigen Peschawar ein Stupa für buddhistische Reliquien.",
+            "es": "En el siglo II se construye una estupa para reliquias budistas en la actual Peshawar.",
+            "fr": "Au IIe siècle, un stupa destiné à des reliques bouddhiques est bâti dans l’actuelle Peshawar."
+          }
+        },
+        {
+          "at": 10800,
+          "text": {
+            "sv": "I Bamiyan huggs Buddhastatyer ut ur klippan. I Japan grundas Horyu-ji.",
+            "en": "In Bamiyan, Buddha statues are carved from the cliff. In Japan, Horyu-ji is founded.",
+            "de": "In Bamiyan werden Buddhastatuen aus dem Fels gehauen. In Japan entsteht Horyu-ji.",
+            "es": "En Bamiyán se tallan budas en el acantilado. En Japón se funda Horyu-ji.",
+            "fr": "À Bamiyan, on taille des bouddhas dans la falaise. Au Japon naît le Horyu-ji."
+          }
+        },
+        {
+          "at": 15000,
+          "text": {
+            "sv": "På Java byggs Borobudur, och i Bengalen klostret Somapura.",
+            "en": "Borobudur is built on Java, and the Somapura monastery in Bengal.",
+            "de": "Auf Java entsteht Borobudur, in Bengalen das Kloster Somapura.",
+            "es": "En Java se alza Borobudur; en Bengala, el monasterio de Somapura.",
+            "fr": "À Java, on bâtit Borobudur ; au Bengale, le monastère Somapura."
+          }
+        },
+        {
+          "at": 18300,
+          "text": {
+            "sv": "En tryckt text, funnen i Dunhuang, är daterad 868.",
+            "en": "A printed text found at Dunhuang is dated 868.",
+            "de": "Ein gedruckter Text aus Dunhuang ist auf 868 datiert.",
+            "es": "Un texto impreso hallado en Dunhuang data de 868.",
+            "fr": "Un texte imprimé trouvé à Dunhuang est daté de 868."
+          }
+        },
+        {
+          "at": 21000,
+          "text": {
+            "sv": "I Bagan byggs en stupa. I Korea skärs texter i trä.",
+            "en": "A stupa rises in Bagan. In Korea, texts are carved in wood.",
+            "de": "In Bagan entsteht ein Stupa. In Korea werden Texte in Holz geschnitten.",
+            "es": "En Bagan se alza una estupa. En Corea se tallan textos en madera.",
+            "fr": "À Bagan s’élève un stupa. En Corée, on grave des textes sur bois."
+          }
+        },
+        {
+          "at": 24600,
+          "text": {
+            "sv": "Senare byggs en stupa i Laos och kloster i Mongoliet och Bhutan.",
+            "en": "Later come a stupa in Laos and monasteries in Mongolia and Bhutan.",
+            "de": "Später entstehen ein Stupa in Laos und Klöster in der Mongolei und in Bhutan.",
+            "es": "Después se construyen una estupa en Laos y monasterios en Mongolia y Bután.",
+            "fr": "Plus tard : un stupa au Laos, des monastères en Mongolie et au Bhoutan."
+          }
+        }
+      ],
+      "track": "data/animationer/asokas-inskrifter.json"
+    },
+    {
       "event": "kvinnlig-rostratt-nya-zeeland",
       "type": "animation",
       "scene": "serie",
