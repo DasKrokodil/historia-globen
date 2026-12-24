@@ -509,6 +509,28 @@ test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på sa
   assert.equal(dagMitt(1, 1, 1), 1.5); // hela dygn räknas mitt på dagen, som i Tjernobyl
 });
 
+test('Thera: platserna är Karstens tabell, avstånden stämmer och texten säger att både året och ankomsten är okända', () => {
+  const post = animationer.find(m => m.event === 'vulkanutbrottet-pa-thera'), tr = las(post.track), [vulkan, ...fynd] = tr.rows;
+  assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram
+  assert.deepEqual([vulkan[1], vulkan[0]], byId[post.event].location.coordinates);
+  assert.equal(fynd.length, 15);
+  assert.ok(fynd.every((r, i) => r[2] === r[3] && (!i || r[2] >= fynd[i - 1][2])) && fynd.at(-1)[2] === tr.distance);
+  for (const r of fynd) assert.ok(Math.abs(vinkel([vulkan[1], vulkan[0]], [r[1], r[0]]) * 6371 - r[2]) <= 6, String(r)); // avrundade till tiotal km
+  assert.match(post.caption.sv, /15 platser.*efter avståndet.*1680 och 1500 f\.Kr\..*1550–1480 f\.Kr\./); // samma spann som i händelsens note
+  assert.ok(post.tragedy && post.steps.at(-1).text.sv.includes('tragedi'));
+});
+
+test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte tiden, och texten säger det', () => {
+  const post = animationer.find(m => m.event === 'askan-fran-campi-flegrei-nar-don'), tr = las(post.track);
+  assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram, så filen får inte ge en dag
+  assert.ok(tr.rows.every((r, i) => r[2] === r[3] && (!i || r[2] >= tr.rows[i - 1][2])));
+  const [vulkan, ...fynd] = tr.rows;
+  for (const r of fynd) { const km = vinkel([vulkan[1], vulkan[0]], [r[1], r[0]]) * 6371; assert.ok(Math.abs(km - r[2]) < 40, `${r}: ${Math.round(km)} km`); } // källans avstånd stämmer med läget
+  assert.equal(tr.rows.at(-1)[2], tr.distance);
+  assert.deepEqual([tr.rows.at(-1)[1], tr.rows.at(-1)[0]], byId[post.event].location.coordinates);
+  assert.match(post.caption.sv, /efter avståndet/); assert.match(post.caption.sv, /39.300.*39.850/);
+});
+
 test('katastroferna: sista steget säger att det var en tragedi, och ett spann av dödsoffer har sin källa', () => {
   const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), slut = post.steps.at(-1).text;
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(slut[l].includes(ord), l);
@@ -542,7 +564,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tambora-1815', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['askan-fran-campi-flegrei-nar-don', 'atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tambora-1815', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79', 'vulkanutbrottet-pa-thera']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
