@@ -118,8 +118,8 @@ test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och s
   assert.ok(Math.abs(b.at(1).x - avstand) < 1e-6 && Math.abs(b.at(1).y) < 1e-6);
   // TAND och LYFT i raket.js; nedslaget är 2,5 sekunder efter lyftet, i verklig tid
   const steg = post.steps.map(s => s.at);
-  assert.equal(steg[2], 8200); assert.equal(steg[3], 11000);
-  assert.ok(steg[4] >= 11000 + t * 1000 && steg[4] < 11000 + t * 1000 + 700);
+  assert.equal(steg[2], 8600); assert.equal(steg[3], 11900);
+  assert.equal(steg[4], 11900 + t * 1000);
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {

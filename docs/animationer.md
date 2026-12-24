@@ -66,7 +66,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 }
 ```
 
-`etikett` tar `ungefar: false` när tiden ska stå utan "ca". `kamera` får ha `max` (större zoom än den vanliga, minsta avstånd från jordens mitt är cirka 1,16 klotradier) och `utanMarkorer` (händelsernas märken döljs när kameran är nära). En tid räknad från själva händelsen skrivs med ui-nyckeln `animation.after` ("+1:57 efter skenet").
+`etikett` tar `mitt: true` för en skylt mitt över eller under punkten och `ungefar: false` när tiden ska stå utan "ca". `kamera` får ha `max` (större zoom än den vanliga, minsta avstånd från jordens mitt är cirka 1,16 klotradier) och `utanMarkorer` (händelsernas märken döljs när kameran är nära). En tid räknad från själva händelsen skrivs med ui-nyckeln `animation.after` ("+1:57 efter skenet").
 
 **Allt ska vara en ren funktion av `ms`.** Inget tillstånd mellan bildrutor: då blir slutbilden vid lugn rörelse exakt samma som sista bildrutan, och omspelning fungerar av sig själv. Rita rörelsen som 3D-objekt; lagerbilden ritas inte om medan animationen spelas, för prestandans skull.
 

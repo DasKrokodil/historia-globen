@@ -4,14 +4,14 @@
 // Flykten spelas i verklig tid. Uppåt i skissen är norrut på kartan; därför har den en egen mörk botten med ram.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
-import { LANG } from '../i18n.js';
+import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, bage } from './bana.js';
 
 const [SEK, HOJD, AVSTAND, VAG, LANGD] = [0, 1, 2, 3, 4]; // kolumnerna i track
 /** Motorn tänds vid TAND och raketen lyfter vid LYFT (millisekunder); landningen är LYFT plus källans flykttid. */
-export const TAND = 8200, LYFT = 11000;
+export const TAND = 8600, LYFT = 11900;
 const RAKET = 2; // raketen ritas så här många gånger större än resten av skissen
-const [VANSTER, HOGER, UPP, NER] = [66, 9, 25, 8]; // skissens kanter från startplatsen, i meter
+const [VANSTER, HOGER, UPP, NER] = [66, 9, 25, 11]; // skissens kanter från startplatsen, i meter
 const BREDD = VANSTER + HOGER, SKISS = 0.42; // skissens bredd i klotradier
 const LOKAL = LANG === 'en' ? 'en-GB' : LANG;
 
@@ -31,7 +31,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   /** Den fria bredden: mellan rutan och faktarutan på dator, hela skärmen i mobil. px: skissens bredd, sida: dess mitt från skärmens, i klotradier. */
   const friYta = () => {
     const w = globe.canvas.clientWidth, [v, h] = smal() ? [0, w] : [404, w > 1200 ? w - 420 : w]; // faktarutan är dold upp till 1200 px, som i css/style.css
-    const px = Math.min(640, (h - v) * 0.94);
+    const px = Math.min(640, (h - v) * (smal() ? 0.9 : 0.94));
     return { px, sida: ((v + h) / 2 - w / 2) / px * SKISS };
   };
   // Ligger skissen vid sidan av skärmens mitt lutar norr i bilden: vrid tillbaka så att marken blir vågrät
@@ -82,9 +82,9 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 
   /** Platsen [lon, lat] på klotet för en punkt i skissen, för skyltarna. */
   const plats = (x, y) => { const v = ut.clone().multiplyScalar(1.03).addScaledVector(ost, (x - mx) * m / R).addScaledVector(norr, (y - my) * m / R).normalize(); return [(Math.atan2(v.z, -v.x) * 180 / Math.PI + 360) % 360 - 180, Math.asin(v.y) * 180 / Math.PI]; };
-  const skylt = (x, y, namn, tid, dx, dy) => { const l = etikett(plats(x, y), namn, tid, { dx, dy, ungefar: false }); l.tack(true); return l; };
-  const orten = skylt(-VANSTER, UPP, text(e.place).split(',')[0], dag, 8, 20);
-  const hojdskylt = skylt(xt, slut[HOJD] / 2, `${tal(slut[HOJD], 1)} m`, '', 8, 0), avstandsskylt = skylt(av / 2, -2.5, `${tal(slut[AVSTAND], 0)} m`, '', -30, 16);
+  const skylt = (x, y, namn, tid, dx, dy, mitt = false) => { const l = etikett(plats(x, y), namn, tid, { dx, dy, mitt, ungefar: false }); l.tack(true); return l; };
+  const orten = skylt(HOGER, UPP, text(e.place).split(',')[0], smal() ? '' : dag, -8, 20), skiss = skylt(-VANSTER, UPP, ui('animation.sketch'), '', 8, 20), motor = skylt(0, langd * 0.85, ui('animation.engine'), '', -14, 0);
+  const hojdskylt = skylt(xt, slut[HOJD] / 2, `${tal(slut[HOJD], 1)} m`, '', 8, 0), avstandsskylt = skylt(av / 2, -2.5, `${tal(slut[AVSTAND], 0)} m`, '', 0, 16, true);
   orten.tand(true);
 
   return {
@@ -93,13 +93,17 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const inne = mjuk(1000, 2000, ms), f = kl((ms - LYFT) / T), u = f ** 1.5; // långsamt först, sedan fortare
       for (const y of ytor) y.material.opacity = y.full * inne;
       band.setDrawRange(0, Math.floor(u * DELAR) * 6);
-      const p = b.at(u), a = b.at(u - 0.01), c = b.at(u + 0.01), vinkel = Math.atan2(c.x - a.x, c.y - a.y); // från lodrätt, åt vänster
+      // Efter nedslaget tonas raketen bort, eftersom källorna inte säger hur den låg, och står åter svagt vid starten: slutbilden ska visa vad som flög
+      const borta = mjuk(NERE + 300, NERE + 800, ms), ater = mjuk(NERE + 900, NERE + 1500, ms), v = ater > 0 ? 0 : u;
+      const p = b.at(v), a = b.at(v - 0.01), c = b.at(v + 0.01), vinkel = Math.atan2(c.x - a.x, c.y - a.y); // från lodrätt, åt vänster
       raket.rotation.z = vinkel;
-      raket.position.set(-p.x + Math.sin(vinkel) * langd * u, p.y - Math.cos(vinkel) * langd * u, 0); // står på marken vid starten, slår ner med nosen
+      raket.position.set(-p.x + Math.sin(vinkel) * langd * v, p.y - Math.cos(vinkel) * langd * v, 0); // står på marken vid starten, slår ner med nosen
+      for (const d of raket.children) d.material.opacity = inne * (ater > 0 ? 0.65 * ater : 1 - borta);
       eld.material.opacity = inne * mjuk(TAND, TAND + 600, ms) * (1 - mjuk(NERE - 200, NERE, ms));
-      hojd.visible = ms >= NERE + 700; avstand.visible = ms >= NERE + 700;
-      orten.visa(inne > 0.5); hojdskylt.visa(hojd.visible); avstandsskylt.visa(avstand.visible);
-      return ms < TAND ? dag : `${tal(f * slut[SEK], 1)} s`;
+      hojd.visible = ms >= NERE + 700;
+      for (const l of [orten, skiss, avstandsskylt]) l.visa(inne > 0.5); // avståndet syns från början, så att skissen inte läses som en färd över landet
+      motor.visa(ms >= 4800 && ms < TAND); hojdskylt.visa(hojd.visible);
+      return ms < LYFT ? dag : `${tal(f * slut[SEK], 1)} s`;
     },
     /** Kameran går ner över skissen, så nära att den fyller den fria bredden. */
     kamera() {
@@ -107,15 +111,19 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const [lo, la] = plats(mx - sida * BREDD / SKISS, my);
       return { lat: la, lon: lo, zoom: globe.baseDist / Math.max(1.2 * R, avst), max: 9, utanMarkorer: true };
     },
-    /** Platt karta: samma skiss, ritad från startplatsen. */
+    /** Platt karta: samma skiss, ritad i havet snett nedanför platsen, så att den inte hamnar under sidhuvudet. */
     platt(ctx, W, H, u) {
-      const s = 260 / BREDD * u, x0 = (lon + 180) / 360 * W, y0 = (90 - lat) / 180 * H, xy = (x, y) => [x0 + x * s, y0 - y * s];
-      ctx.fillStyle = 'rgba(12,24,44,0.94)'; ctx.strokeStyle = 'rgba(226,190,112,0.9)'; ctx.lineWidth = 1.5 * u;
+      const s = (smal() ? 190 : 250) / BREDD * u, px = (lon + 180) / 360 * W, py = (90 - lat) / 180 * H;
+      const x0 = px + VANSTER * s + (smal() ? 14 : 26) * u, y0 = py + UPP * s + (smal() ? 0 : 12) * u, xy = (x, y) => [x0 + x * s, y0 - y * s];
+      ctx.strokeStyle = 'rgba(226,190,112,0.9)'; ctx.lineWidth = 1.5 * u;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(...xy(-VANSTER, UPP)); ctx.stroke();
+      ctx.fillStyle = 'rgba(12,24,44,0.96)';
       ctx.beginPath(); ctx.rect(...xy(-VANSTER, UPP), BREDD * s, (UPP + NER) * s); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(...xy(-VANSTER + 3, 0)); ctx.lineTo(...xy(HOGER - 3, 0)); ctx.strokeStyle = 'rgba(243,232,207,0.75)'; ctx.stroke();
       ctx.beginPath(); for (let i = 0; i <= 60; i++) { const p = b.at(i / 60); ctx[i ? 'lineTo' : 'moveTo'](...xy(-p.x, p.y)); }
       ctx.strokeStyle = 'rgba(255,226,140,1)'; ctx.lineWidth = 3 * u; ctx.stroke();
-      ctx.fillStyle = 'rgba(243,232,207,1)'; ctx.font = `600 ${11 * u}px sans-serif`; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(243,232,207,0.8)'; ctx.fillRect(...xy(-0.08 * langd, langd), 0.16 * langd * s, langd * s); // raketen vid starten, förenklad
+      ctx.fillStyle = 'rgba(243,232,207,1)'; ctx.font = `600 ${12 * u}px sans-serif`; ctx.textAlign = 'center';
       ctx.fillText(`${tal(slut[HOJD], 1)} m`, ...xy(xt, 5)); ctx.fillText(`${tal(slut[AVSTAND], 0)} m`, ...xy(av / 2, -5));
     },
   };
