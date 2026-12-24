@@ -1368,12 +1368,14 @@ async function start() {
     try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
     catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
   }
-  // Provläget Rymden (#60): bara med ?prova=rymden i dev-bygget
+  // Rymdobjekt i rörelse (#60, #4670): på som standard, av med valet i Lager. Väntas inte in, så att resten av starten inte fördröjs.
+  import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
+    .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
+    .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
+  // Månen och Mars som klot i rymddialogen (#4685): bara med ?prova=rymden i dev-bygget
   if (isProva('rymden')) {
-    try { await (await import('./rymden.js')).createRymden(app); }
-    catch (err) { console.error('Provläget Rymden kunde inte startas', err); }
-    try { await (await import('./uppskjutning.js')).createUppskjutning(app); } // uppskjutningarna (#454)
-    catch (err) { console.error('Uppskjutningarna i provläget Rymden kunde inte startas', err); }
+    try { await loadSpace(); (await import('./himlaklot.js')).createHimlaklot(app, moon); }
+    catch (err) { console.error('Månen och Mars i provläget Rymden kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
   // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea

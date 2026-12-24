@@ -823,6 +823,12 @@ export class Globe {
   /** Nästa bild behövs efter en tillstånds-, textur- eller kameraförändring. */
   invalidate() { this._needsRender = true; }
 
+  /** Stanna ritningen helt medan något annat klot visas i en dialog (#4685), och ta upp den igen. */
+  setPaused(on) {
+    this.renderer.setAnimationLoop(on ? null : t => this._tick(t));
+    this.invalidate();
+  }
+
   _setTextureSize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight;
     const mobile = w <= 760 && h > w;
