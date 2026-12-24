@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden, inga vägar eller gränser. Allt är en tolkning av språkens släktskap, fynd och arvsmassa. År med astronomisk årsräkning; BP är räknat som 1950 minus BP. Radien är vald för att synas och är ingen uppgift ur källorna. Rad 0: ursprunget, händelsens punkt (Mambillaplatån, Wikipedia: höglandet mellan Kamerun och Nigeria), 5 110 BP med spannet 5 770 till 4 640 (Koile m.fl. 2022). Rad 1: där språken delar sig i eller vid regnskogen, nod 2 i Koile m.fl., 3 890 BP med spannet 4 370 till 3 590; läget är avläst ur deras figur 3, på någon grad när. Rad 2: väster om Victoriasjön omkring 500 f.Kr. (Wikipedia, ur urewekeramiken). Rad 3: mellersta Angola omkring 500 f.Kr. (Wikipedia). Rad 4: Kwale i Kenya 100 f.Kr. till 300 e.Kr. (Wikipedia; koordinaten är orten Kwale). Rad 5: KwaZulu-Natal omkring 300 e.Kr., rad 6: Limpopo omkring 500 e.Kr. (Wikipedia). Lägena i rad 2, 3 och 6 är ungefärliga mittpunkter. Källorna skiljer sig: starten anges till 6 000 till 4 000 år sedan (Fortes-Lima m.fl. 2024), cirka 5 000 år sedan (Grollemund m.fl. 2015) och 5 110 BP (Koile m.fl.). Koile m.fl. daterar den östra grenens delning till 3 150 BP, tidigare än Wikipedias 500 f.Kr. vid Victoriasjön. Grollemund m.fl. menar att spridningen följde savannkorridorer, Koile m.fl. att den gick genom regnskogen. Seidensticker m.fl. 2021 menar att folkmängden i Kongos regnskog rasade från 400 e.Kr. och att området befolkades på nytt; det visas inte. Alla sidor öppnade 2026-12-24.",
+  "notes": "Ungefärliga områden, inga vägar eller gränser. Allt är en tolkning av språkens släktskap, fynd och arvsmassa. År med astronomisk årsräkning; BP är räknat som 1950 minus BP. Radien är vald för att synas och är ingen uppgift ur källorna. Rad 0: ursprunget, händelsens punkt (Mambillaplatån, Wikipedia: höglandet mellan Kamerun och Nigeria), 5 110 BP med spannet 5 770 till 4 640 (Koile m.fl. 2022). Rad 1: där språken delar sig i eller vid regnskogen, nod 2 i Koile m.fl., 3 890 BP med spannet 4 370 till 3 590; läget är avläst ur deras figur 3, på någon grad när. Rad 2: väster om Victoriasjön omkring 500 f.Kr. (Wikipedia, ur urewekeramiken). Rad 3: mellersta Angola omkring 500 f.Kr. (Wikipedia). Rad 4: Kwale i Kenya 100 f.Kr. till 300 e.Kr. (Wikipedia; koordinaten är orten Kwale). Rad 5: KwaZulu-Natal omkring 300 e.Kr., rad 6: Limpopo omkring 500 e.Kr. (Wikipedia). Lägena i rad 2, 3 och 6 är ungefärliga mittpunkter. Källorna skiljer sig: starten anges till 6 000 till 4 000 år sedan (Fortes-Lima m.fl. 2024), cirka 5 000 år sedan (Grollemund m.fl. 2015) och 5 110 BP (Koile m.fl.). Koile m.fl. daterar den östra språkgrenens delning till 3 150 BP (2 630 BP utan två av grupperna); det är när grenen delar sig, inte när någon når Victoriasjön. Rad 1 vilar på en enda språkmodell, och Koile m.fl. skriver själva att fynd från det inre av Centralafrika före 2 500 BP nästan saknas. Grollemund m.fl. menar att spridningen följde savannkorridorer; Koile m.fl. och Fortes-Lima m.fl. stöder vägen genom regnskogen. Seidensticker m.fl. 2021 menar att folkmängden i Kongos regnskog rasade från 400 e.Kr. och att området befolkades på nytt; det visas inte. Alla sidor öppnade 2026-12-24.",
   "source": "koile-2022-bantu",
   "clock": {
     "sv": "ca {time}",
@@ -16,7 +16,7 @@
     ],
     [
       4500,
-      -3799
+      -3820
     ],
     [
       8300,
@@ -24,14 +24,14 @@
     ],
     [
       11500,
-      -999
+      -599
     ],
     [
-      14500,
-      -399
+      14600,
+      199
     ],
     [
-      19200,
+      18200,
       500
     ],
     [
@@ -134,7 +134,7 @@
       },
       "time": {
         "sv": "100 f.Kr.–300 e.Kr.",
-        "en": "100 BC–AD 300",
+        "en": "100 BC–300 AD",
         "de": "100 v. Chr.–300 n. Chr.",
         "es": "100 a. C.–300 d. C.",
         "fr": "100 av. J.-C.–300 apr. J.-C."
@@ -153,7 +153,7 @@
       },
       "time": {
         "sv": "ca 300 e.Kr.",
-        "en": "c. AD 300",
+        "en": "c. 300 AD",
         "de": "ca. 300 n. Chr.",
         "es": "hacia 300 d. C.",
         "fr": "vers 300 apr. J.-C."
@@ -173,7 +173,7 @@
       },
       "time": {
         "sv": "ca 500 e.Kr.",
-        "en": "c. AD 500",
+        "en": "c. 500 AD",
         "de": "ca. 500 n. Chr.",
         "es": "hacia 500 d. C.",
         "fr": "vers 500 apr. J.-C."
@@ -192,7 +192,7 @@
   ],
   "rows": [
     [7.33, 11.72, 450, -3820, -2690],
-    [3, 19.5, 650, -2420, -1640],
+    [2, 18.4, 650, -2420, -1640],
     [-2, 30.5, 550, -549, -449],
     [-12.4, 17.4, 600, -549, -449],
     [-4.17, 39.46, 400, -99, 300],

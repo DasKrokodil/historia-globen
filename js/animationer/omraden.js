@@ -42,9 +42,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => landbild.dispose());
   grupp.add(skal);
 
+  // På låg telefon ryms bara namnen, bredvid prickarna, och på smal skärm likaså när två områden nås samtidigt: året står i texten och på klockan
+  const lag = smal() && innerHeight < 720;
   const skyltar = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const o = omraden[p.row];
-    return { o, kvar: p.keep, etikett: etikett(o.at, text(p.name), text(p.time), { dx: ((smal() && p.sideSmall) || p.side) === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: false }) };
+    return { o, kvar: p.keep, etikett: etikett(o.at, text(p.name), lag || smal() && !p.keep && omraden.some(x => x !== o && x.fran === o.fran) ? '' : text(p.time), { dx: ((smal() && p.sideSmall) || p.side) === 'west' ? -12 : 12, dy: lag ? 0 : p.dy ?? -14, ungefar: false }) };
   });
   const slutar = tr.years.at(-1)[1];
   const arhundrade = ar => { const fore = ar <= 0; const n = Math.round((fore ? 1 - ar : ar) / 100) * 100; return n < 1 ? null : yearParts(fore ? 1 - n : n).join('\u00a0'); };
@@ -60,7 +62,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       senast = arhundrade(ar) ?? senast; // år 0 finns inte
       return text(tr.clock).replace('{time}', senast);
     },
-    kamera: () => { const [, lat, lon, zoom] = tr.camera[0]; return { lat, lon, zoom: zoom * (smal() ? 0.74 : 1), utanMarkorer: true }; }, // andra händelsers märken hör inte till berättelsen
+    kamera: () => { const [, lat, lon, zoom] = tr.camera[0]; return { lat, lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }, // andra händelsers märken hör inte till berättelsen
     platser: tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, W, H, u) {
       const ton = farg('--shelf-ink').getStyle().match(/\d+/g).slice(0, 3).join(','), xy = ([lo, la]) => [(lo + 180) / 360 * W, (90 - la) / 180 * H];

@@ -745,61 +745,61 @@
         "wp-bantu-expansion"
       ],
       "caption": {
-        "sv": "En tolkning av språk, fynd och arvsmassa. Områdena är ungefärliga: inga gränser, och de säger inte hur många som bodde där. Forskarna är oense om när det började och om vägen gick genom regnskogen eller längs savanner.",
-        "en": "An interpretation of languages, finds and DNA. The areas are approximate: they are not borders, and they do not show how many people lived there. Scholars disagree on when it began and whether the way led through the rainforest or along savannahs.",
-        "de": "Eine Deutung aus Sprachen, Funden und Erbgut. Die Gebiete sind ungefähr: Sie sind keine Grenzen und sagen nicht, wie viele Menschen dort lebten. Die Forschung ist uneins, wann es begann und ob der Weg durch den Regenwald oder entlang von Savannen führte.",
-        "es": "Una interpretación a partir de lenguas, hallazgos y ADN. Las zonas son aproximadas: no son fronteras ni indican cuánta gente vivía allí. Los investigadores discrepan sobre cuándo empezó y si el camino pasó por la selva o por sabanas.",
-        "fr": "Une interprétation à partir des langues, des vestiges et de l’ADN. Les zones sont approximatives : ce ne sont pas des frontières, et elles ne disent pas combien de gens y vivaient. Les chercheurs divergent sur le début et sur le chemin, par la forêt ou par des savanes."
+        "sv": "En tolkning av språk, fynd och arvsmassa. Områdena är ungefärliga och inga gränser, och folk bodde också utanför dem. Forskarna är oense om starten och om vägen gick genom regnskogen eller längs savannkorridorer. En studie menar att folkmängden i Kongos regnskog rasade omkring 400–600 e.Kr. Det visas inte.",
+        "en": "An interpretation of languages, finds and DNA. The areas are approximate and are not borders, and people lived outside them too. Scholars disagree on the start and on whether the way led through the rainforest or along savannah corridors. One study argues that the population of the Congo rainforest collapsed around 400–600 AD. This is not shown.",
+        "de": "Eine Deutung aus Sprachen, Funden und Erbgut. Die Gebiete sind ungefähr und keine Grenzen, und auch außerhalb lebten Menschen. Die Forschung ist uneins über den Beginn und darüber, ob der Weg durch den Regenwald oder entlang von Savannenkorridoren führte. Laut einer Studie brach die Bevölkerung im Regenwald des Kongo um 400–600 n. Chr. ein. Das wird nicht gezeigt.",
+        "es": "Una interpretación a partir de lenguas, hallazgos y ADN. Las zonas son aproximadas y no son fronteras, y también vivía gente fuera de ellas. Los investigadores discrepan sobre el inicio y sobre si el camino pasó por la selva o por corredores de sabana. Según un estudio, la población de la selva del Congo se desplomó hacia 400–600 d. C. Esto no se muestra.",
+        "fr": "Une interprétation à partir des langues, des vestiges et de l’ADN. Les zones sont approximatives et ne sont pas des frontières, et des gens vivaient aussi ailleurs. Les chercheurs divergent sur le début et sur le chemin, par la forêt ou par des couloirs de savane. Selon une étude, la population de la forêt du Congo s’effondra vers 400–600 apr. J.-C. Cela n’est pas montré."
       },
       "steps": [
         {
           "at": 0,
           "text": {
-            "sv": "En tolkning: bantuspråken sprids över Afrika under flera tusen år.",
-            "en": "An interpretation: the Bantu languages spread across Africa over several thousand years.",
-            "de": "Eine Deutung: Die Bantusprachen breiten sich über mehrere Tausend Jahre in Afrika aus.",
-            "es": "Una interpretación: las lenguas bantúes se extienden por África durante miles de años.",
-            "fr": "Une interprétation : les langues bantoues se répandent en Afrique sur plusieurs millénaires."
+            "sv": "En tolkning, inga gränser: bantuspråken sprids över Afrika under flera tusen år.",
+            "en": "An interpretation, not borders: the Bantu languages spread across Africa over millennia.",
+            "de": "Eine Deutung, keine Grenzen: Die Bantusprachen breiten sich über Jahrtausende in Afrika aus.",
+            "es": "Una interpretación, no fronteras: las lenguas bantúes se extienden por África durante milenios.",
+            "fr": "Une interprétation, pas des frontières : les langues bantoues gagnent l’Afrique en plusieurs millénaires."
           }
         },
         {
           "at": 4500,
           "text": {
-            "sv": "Det börjar i trakten av Kamerun och Nigeria, för ungefär 5 000 år sedan.",
-            "en": "It begins around Cameroon and Nigeria, roughly 5,000 years ago.",
-            "de": "Es beginnt in der Gegend von Kamerun und Nigeria, vor etwa 5000 Jahren.",
-            "es": "Empieza en la zona de Camerún y Nigeria, hace unos 5000 años.",
-            "fr": "Tout commence vers le Cameroun et le Nigeria, il y a environ 5 000 ans."
+            "sv": "Det börjar kring Kamerun och Nigeria, för 6 000 till 4 000 år sedan.",
+            "en": "It begins around Cameroon and Nigeria, 6,000 to 4,000 years ago.",
+            "de": "Es beginnt um Kamerun und Nigeria, vor 6000 bis 4000 Jahren.",
+            "es": "Empieza en torno a Camerún y Nigeria, hace entre 6000 y 4000 años.",
+            "fr": "Tout commence vers le Cameroun et le Nigeria, il y a 6 000 à 4 000 ans."
           }
         },
         {
           "at": 8300,
           "text": {
-            "sv": "Språken når regnskogen. Hur de tog sig förbi den är omstritt.",
-            "en": "The languages reach the rainforest. How they got past it is disputed.",
-            "de": "Die Sprachen erreichen den Regenwald. Ihr Weg ist umstritten.",
-            "es": "Las lenguas llegan a la selva. Se discute cómo la atravesaron.",
-            "fr": "Les langues atteignent la forêt. Comment l’ont-elles franchie ? On en débat."
+            "sv": "Språken når regnskogen. Vägen vidare är omstridd.",
+            "en": "The languages reach the rainforest. The way onward is disputed.",
+            "de": "Die Sprachen erreichen den Regenwald. Der weitere Weg ist umstritten.",
+            "es": "Las lenguas llegan a la selva. Su ruta posterior se discute.",
+            "fr": "Les langues atteignent la forêt. La suite du chemin fait débat."
           }
         },
         {
           "at": 11500,
           "text": {
-            "sv": "Omkring 500 f.Kr. når de Victoriasjön och Angola.",
-            "en": "Around 500 BC they reach Lake Victoria and Angola.",
-            "de": "Um 500 v. Chr. erreichen sie den Victoriasee und Angola.",
-            "es": "Hacia 500 a. C. llegan al lago Victoria y a Angola.",
-            "fr": "Vers 500 av. J.-C., elles atteignent le lac Victoria et l’Angola."
+            "sv": "Omkring 500 f.Kr. når de Angola och trakten väster om Victoriasjön.",
+            "en": "Around 500 BC they reach Angola and the area west of Lake Victoria.",
+            "de": "Um 500 v. Chr. erreichen sie Angola und das Land westlich des Victoriasees.",
+            "es": "Hacia 500 a. C. llegan a Angola y al oeste del lago Victoria.",
+            "fr": "Vers 500 av. J.-C., elles atteignent l’Angola et l’ouest du lac Victoria."
           }
         },
         {
-          "at": 15000,
+          "at": 14600,
           "text": {
-            "sv": "Omkring 500 e.Kr. finns de i Sydafrika. På vägen fick många barn med folk som redan bodde där.",
-            "en": "By about AD 500 they are in South Africa. Along the way many had children with people already there.",
-            "de": "Um 500 n. Chr. sind sie in Südafrika. Unterwegs bekamen viele Kinder mit Menschen, die schon dort lebten.",
-            "es": "Hacia 500 d. C. están en Sudáfrica. Por el camino, muchos tuvieron hijos con gente que ya vivía allí.",
-            "fr": "Vers 500 apr. J.-C., elles sont en Afrique du Sud. En chemin, beaucoup eurent des enfants avec les habitants."
+            "sv": "Omkring 300 e.Kr. finns de i Sydafrika. På vägen fick många talare barn med folk som redan bodde där.",
+            "en": "By about 300 AD they are in South Africa. Along the way many speakers had children with people already there.",
+            "de": "Um 300 n. Chr. sind sie in Südafrika. Unterwegs bekamen viele Sprecher Kinder mit Menschen, die schon dort lebten.",
+            "es": "Hacia 300 d. C. están en Sudáfrica. Por el camino, muchos hablantes tuvieron hijos con gente que ya vivía allí.",
+            "fr": "Vers 300 apr. J.-C., elles sont en Afrique du Sud. En chemin, bien des locuteurs eurent des enfants avec les habitants."
           }
         }
       ],
