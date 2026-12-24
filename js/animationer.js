@@ -18,6 +18,7 @@ const SCENER = {
   meteor: () => import('./animationer/meteor.js'),
   nedfall: () => import('./animationer/nedfall.js'),
   raket: () => import('./animationer/raket.js'),
+  manfard: () => import('./animationer/manfard.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -104,7 +105,7 @@ export async function createAnimationer(app) {
     const k = nu.scen.kamera(ms), del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) globe.setZoom(zoom, k.max);
+    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max); nu.nara = !!k.skiss; if (nu.nara) lyft(); }
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   function synkaKnappar() {
@@ -127,7 +128,10 @@ export async function createAnimationer(app) {
     const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
     const botten = ruta.getBoundingClientRect().top;
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
-    globe.setViewLift(Math.max(0, globe.centerY() - (topp + botten) / 2));
+    // Nära en skiss är det skissens mitt på klotets yta som ska dit, inte klotets mitt: kameran står lite under mitten, så de skiljer sig
+    globe.camera.updateMatrixWorld();
+    const mitt = nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
+    globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
   const matare = new ResizeObserver(() => lyft());
@@ -176,7 +180,7 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches });
+    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
