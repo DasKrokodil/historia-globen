@@ -1,0 +1,521 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "fjaderdinosaurierna",
+ "domain": "geologic",
+ "title": {
+  "sv": "Fjäderdinosaurierna",
+  "en": "The feathered dinosaurs",
+  "de": "Die gefiederten Dinosaurier",
+  "es": "Los dinosaurios con plumas",
+  "fr": "Les dinosaures à plumes"
+ },
+ "start": {
+  "sv": "Tur: Fjäderdinosaurierna",
+  "en": "Tour: The feathered dinosaurs",
+  "de": "Tour: Die gefiederten Dinosaurier",
+  "es": "Recorrido: Los dinosaurios con plumas",
+  "fr": "Visite : les dinosaures à plumes"
+ },
+ "summary": {
+  "sv": "Fem steg om vad fossilen visar: fjädrar, borst, fästen för fjädrar och fjäll.",
+  "en": "Five steps on what the fossils show: feathers, bristles, attachments for feathers, and scales.",
+  "de": "Fünf Schritte dazu, was die Fossilien zeigen: Federn, Borsten, Ansatzstellen für Federn und Schuppen.",
+  "es": "Cinco pasos sobre lo que muestran los fósiles: plumas, cerdas, puntos de inserción de plumas y escamas.",
+  "fr": "Cinq étapes sur ce que montrent les fossiles : des plumes, des soies, des points d’attache de plumes et des écailles."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 15,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans. Låt klassen säga vad belägget är i varje steg: fjädrar i stenen, borst, knoppar på ett ben eller hud med fjäll. Prata om skillnaden mellan att något saknas i fossilen och att det inte fanns. Förslag på tid: 10 minuter tur och 5 minuter för den avslutande frågan.",
+   "en": "Go through the tour together. Let the class say what the evidence is in each step: feathers in the rock, bristles, knobs on a bone or skin with scales. Talk about the difference between something missing from the fossils and something that did not exist. Suggested time: 10 minutes for the tour and 5 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen. Die Klasse in jedem Schritt sagen lassen, was der Beleg ist: Federn im Gestein, Borsten, Höcker auf einem Knochen oder Haut mit Schuppen. Darüber sprechen, dass etwas in den Fossilien fehlen kann, obwohl es das gab. Zeitvorschlag: 10 Minuten Tour und 5 Minuten für die Abschlussfrage.",
+   "es": "Hacer el recorrido en grupo. Dejar que la clase diga cuál es la prueba en cada paso: plumas en la roca, cerdas, protuberancias en un hueso o piel con escamas. Hablar de la diferencia entre que algo falte en los fósiles y que no existiera. Tiempo sugerido: 10 minutos de recorrido y 5 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble. Demander à la classe quelle est la preuve à chaque étape : des plumes dans la roche, des soies, des bosses sur un os ou une peau à écailles. Parler de la différence entre ce qui manque dans les fossiles et ce qui n’existait pas. Durée suggérée : 10 minutes de visite et 5 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Hur kan forskare veta att en dinosaurie hade fjädrar?",
+   "en": "How can researchers know that a dinosaur had feathers?",
+   "de": "Woran können Forschende erkennen, dass ein Dinosaurier Federn hatte?",
+   "es": "¿Cómo pueden saber los investigadores que un dinosaurio tenía plumas?",
+   "fr": "Comment les chercheurs peuvent-ils savoir qu’un dinosaure avait des plumes ?"
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "Fjädrarna kan ha bevarats i stenen, som hos Archaeopteryx och Yutyrannus. Det kan också finnas fästen för fjädrar på benen i skelettet, som hos Velociraptor. Saknas sådana spår vet man inte säkert.",
+    "en": "The feathers may have been preserved in the rock, as in Archaeopteryx and Yutyrannus. There may also be attachments for feathers on the bones, as in Velociraptor. Without such traces, we do not know for certain.",
+    "de": "Die Federn können im Gestein erhalten sein, wie bei Archaeopteryx und Yutyrannus. Es kann auch Ansatzstellen für Federn an den Knochen geben, wie bei Velociraptor. Fehlen solche Spuren, weiß man es nicht sicher.",
+    "es": "Las plumas pueden haberse conservado en la roca, como en Archaeopteryx y Yutyrannus. También puede haber puntos de inserción de plumas en los huesos, como en Velociraptor. Si faltan esos rastros, no se sabe con seguridad.",
+    "fr": "Les plumes peuvent être conservées dans la roche, comme chez Archaeopteryx et Yutyrannus. Il peut aussi y avoir des points d’attache de plumes sur les os, comme chez Velociraptor. Sans ces traces, on ne peut pas en être sûr."
+   },
+   "sources": [
+    "foth-2014-archaeopteryx",
+    "xu-2012-yutyrannus",
+    "turner-2007-velociraptor"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "archaeopteryx",
+   "ma": 145,
+   "camera": {
+    "lat": 40,
+    "lon": 19
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Archaeopteryx: fjädrar på hela kroppen",
+    "en": "Archaeopteryx: feathers all over its body",
+    "de": "Archaeopteryx: Federn am ganzen Körper",
+    "es": "Archaeopteryx: plumas por todo el cuerpo",
+    "fr": "Archaeopteryx : des plumes sur tout le corps"
+   },
+   "text": {
+    "sv": "Ett fossil av Archaeopteryx som beskrevs 2014 har fjädrar på vingar, stjärt, kropp och ben. Om den kunde flyga ordentligt eller bara glida vet forskarna inte. Globen är vänd mot en fyndplats i Bayern i Tyskland, där kartans modell lägger den. PBDB anger cirka 149,2–121,4 miljoner år sedan, men det yngsta fyndet, från Spanien, är osäkert. Wikidata anger 150,8–148,5.",
+    "en": "A fossil of Archaeopteryx described in 2014 has feathers on its wings, tail, body and legs. Researchers do not know whether it could truly fly or only glide. The globe is turned to a find site in Bavaria in Germany, in the position given by the map’s model. PBDB gives about 149.2–121.4 million years ago, but the youngest find, from Spain, is uncertain. Wikidata gives 150.8–148.5.",
+    "de": "Ein 2014 beschriebenes Fossil von Archaeopteryx hat Federn an Flügeln, Schwanz, Körper und Beinen. Ob er richtig fliegen oder nur gleiten konnte, wissen die Forschenden nicht. Der Globus ist auf einen Fundort in Bayern in Deutschland gerichtet, an der Stelle, die das Modell der Karte angibt. Die PBDB nennt etwa 149,2–121,4 Millionen Jahre vor heute, doch der jüngste Fund, aus Spanien, ist unsicher. Wikidata nennt 150,8–148,5.",
+    "es": "Un fósil de Archaeopteryx descrito en 2014 tiene plumas en las alas, la cola, el cuerpo y las patas. Los investigadores no saben si podía volar de verdad o solo planear. El globo está orientado hacia un yacimiento de Baviera, en Alemania, en la posición que le da el modelo del mapa. La PBDB indica hace unos 149,2–121,4 millones de años, pero el hallazgo más reciente, de España, es dudoso. Wikidata indica 150,8–148,5.",
+    "fr": "Un fossile d’Archaeopteryx décrit en 2014 porte des plumes sur les ailes, la queue, le corps et les pattes. Les chercheurs ne savent pas s’il pouvait vraiment voler ou seulement planer. Le globe est tourné vers un site de Bavière, en Allemagne, à la position donnée par le modèle de la carte. La PBDB indique il y a environ 149,2 à 121,4 millions d’années, mais la découverte la plus récente, en Espagne, est incertaine. Wikidata indique 150,8 à 148,5."
+   },
+   "sources": [
+    "foth-2014-archaeopteryx",
+    "nhm-dino-archaeopteryx",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "archaeopteryx",
+     "lat": 40.29,
+     "lon": 19.14
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Archaeopteryx: en konstnärs tolkning, ingen avbildning. Illustration: Pedro José Salas Fontelles. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of Archaeopteryx: an artist’s interpretation, not a likeness. Illustration: Pedro José Salas Fontelles. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von Archaeopteryx: die Deutung eines Künstlers, kein Abbild. Illustration: Pedro José Salas Fontelles. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de Archaeopteryx: la interpretación de un artista, no un retrato. Ilustración: Pedro José Salas Fontelles. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution d’Archaeopteryx : l’interprétation d’un artiste, pas un portrait. Illustration : Pedro José Salas Fontelles. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-archaeopteryx-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/archaeopteryx.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Fossil",
+      "en": "Fossil",
+      "de": "Fossil",
+      "es": "Fósil",
+      "fr": "Fossile"
+     },
+     "caption": {
+      "sv": "Fossil av Archaeopteryx. Foto: Emily Willoughby. Licens: CC BY-SA 4.0.",
+      "en": "Fossil of Archaeopteryx. Photo: Emily Willoughby. Licence: CC BY-SA 4.0.",
+      "de": "Fossil von Archaeopteryx. Foto: Emily Willoughby. Lizenz: CC BY-SA 4.0.",
+      "es": "Fósil de Archaeopteryx. Foto: Emily Willoughby. Licencia: CC BY-SA 4.0.",
+      "fr": "Fossile d’Archaeopteryx. Photo : Emily Willoughby. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Emily Willoughby / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-archaeopteryx"
+    }
+   ]
+  },
+  {
+   "id": "psittacosaurus",
+   "ma": 125,
+   "camera": {
+    "lat": 44,
+    "lon": 122
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "Psittacosaurus: borst på svansen",
+    "en": "Psittacosaurus: bristles on its tail",
+    "de": "Psittacosaurus: Borsten am Schwanz",
+    "es": "Psittacosaurus: cerdas en la cola",
+    "fr": "Psittacosaurus : des soies sur la queue"
+   },
+   "text": {
+    "sv": "Ett fossil av växtätaren Psittacosaurus från Kina har långa borst på svansen. Forskarna som beskrev det 2002 fann inga övertygande belägg för att borsten är samma sak som rovdinosauriernas fjädrar. En senare studie tolkar dem som omvandlade fjäll. Globen är vänd mot en fyndplats i Liaoning i Kina. PBDB anger cirka 137,05–100,5 miljoner år sedan, Wikidata 126–101.",
+    "en": "A fossil of the plant-eater Psittacosaurus from China has long bristles on its tail. The researchers who described it in 2002 found no convincing evidence that the bristles are the same thing as the feathers of theropod dinosaurs. A later study interprets them as modified scales. The globe is turned to a find site in Liaoning in China. PBDB gives about 137.05–100.5 million years ago, Wikidata 126–101.",
+    "de": "Ein Fossil des Pflanzenfressers Psittacosaurus aus China hat lange Borsten am Schwanz. Die Forschenden, die es 2002 beschrieben, fanden keine überzeugenden Belege dafür, dass die Borsten dasselbe sind wie die Federn der Raubdinosaurier. Eine spätere Studie deutet sie als umgewandelte Schuppen. Der Globus ist auf einen Fundort in Liaoning in China gerichtet. Die PBDB nennt etwa 137,05–100,5 Millionen Jahre vor heute, Wikidata 126–101.",
+    "es": "Un fósil del herbívoro Psittacosaurus procedente de China tiene largas cerdas en la cola. Los investigadores que lo describieron en 2002 no hallaron pruebas convincentes de que las cerdas sean lo mismo que las plumas de los dinosaurios terópodos. Un estudio posterior las interpreta como escamas modificadas. El globo está orientado hacia un yacimiento de Liaoning, en China. La PBDB indica hace unos 137,05–100,5 millones de años, Wikidata 126–101.",
+    "fr": "Un fossile de l’herbivore Psittacosaurus, venu de Chine, porte de longues soies sur la queue. Les chercheurs qui l’ont décrit en 2002 n’ont trouvé aucune preuve convaincante que ces soies soient la même chose que les plumes des dinosaures théropodes. Une étude plus récente y voit des écailles modifiées. Le globe est tourné vers un site du Liaoning, en Chine. La PBDB indique il y a environ 137,05 à 100,5 millions d’années, Wikidata 126 à 101."
+   },
+   "sources": [
+    "mayr-2002-psittacosaurus",
+    "wp-psittacosaurus",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "psittacosaurus",
+     "lat": 43.92,
+     "lon": 122.04
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Psittacosaurus: en konstnärs tolkning, ingen avbildning. Borsten på svansen är belagda i ett fossil, men hur de såg ut och satt är tolkat. Illustration: Nobu Tamura. Licens: CC BY 3.0.",
+      "en": "Reconstruction of Psittacosaurus: an artist’s interpretation, not a likeness. The bristles on the tail are known from a fossil, but how they looked and were placed is interpreted. Illustration: Nobu Tamura. Licence: CC BY 3.0.",
+      "de": "Rekonstruktion von Psittacosaurus: die Deutung eines Künstlers, kein Abbild. Die Borsten am Schwanz sind durch ein Fossil belegt, ihr Aussehen und ihre Anordnung sind gedeutet. Illustration: Nobu Tamura. Lizenz: CC BY 3.0.",
+      "es": "Reconstrucción de Psittacosaurus: la interpretación de un artista, no un retrato. Las cerdas de la cola se conocen por un fósil, pero su aspecto y su disposición son una interpretación. Ilustración: Nobu Tamura. Licencia: CC BY 3.0.",
+      "fr": "Reconstitution de Psittacosaurus : l’interprétation d’un artiste, pas un portrait. Les soies de la queue sont attestées par un fossile, mais leur aspect et leur disposition sont interprétés. Illustration : Nobu Tamura. Licence : CC BY 3.0."
+     },
+     "credit": "Nobu Tamura / Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-bild-psittacosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/psittacosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Psittacosaurus. Foto: Rauantiques. Licens: CC BY-SA 4.0.",
+      "en": "Mounted skeleton of Psittacosaurus. Photo: Rauantiques. Licence: CC BY-SA 4.0.",
+      "de": "Skelettmontage von Psittacosaurus. Foto: Rauantiques. Lizenz: CC BY-SA 4.0.",
+      "es": "Esqueleto montado de Psittacosaurus. Foto: Rauantiques. Licencia: CC BY-SA 4.0.",
+      "fr": "Squelette monté de Psittacosaurus. Photo : Rauantiques. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Rauantiques / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-psittacosaurus"
+    }
+   ],
+   "fact": {
+    "text": {
+     "sv": "Färgen kan ibland spåras. I ett ovanligt välbevarat fossil av Psittacosaurus finns rester av färgämne. De visar en ljus buk och svans och ett mörkare bröst.",
+     "en": "Colour can sometimes be traced. An unusually well-preserved fossil of Psittacosaurus has remains of pigment. They show a light belly and tail and a darker chest.",
+     "de": "Farbe lässt sich manchmal nachweisen. In einem ungewöhnlich gut erhaltenen Fossil von Psittacosaurus gibt es Reste von Farbstoff. Sie zeigen einen hellen Bauch und Schwanz und eine dunklere Brust.",
+     "es": "A veces se puede rastrear el color. Un fósil de Psittacosaurus excepcionalmente bien conservado tiene restos de pigmento. Muestran un vientre y una cola claros y un pecho más oscuro.",
+     "fr": "On peut parfois retrouver la couleur. Un fossile de Psittacosaurus exceptionnellement bien conservé contient des restes de pigment. Ils révèlent un ventre et une queue clairs et une poitrine plus sombre."
+    },
+    "sources": [
+     "vinther-2016-psittacosaurus"
+    ]
+   }
+  },
+  {
+   "id": "yutyrannus",
+   "ma": 120,
+   "camera": {
+    "lat": 45,
+    "lon": 121
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Yutyrannus: jätten med fjädrar",
+    "en": "Yutyrannus: the giant with feathers",
+    "de": "Yutyrannus: der Riese mit Federn",
+    "es": "Yutyrannus: el gigante con plumas",
+    "fr": "Yutyrannus : le géant à plumes"
+   },
+   "text": {
+    "sv": "Yutyrannus beskrevs 2012 efter tre nästan hela skelett från Liaoning i Kina. De har långa, trådlika fjädrar. Fynden är direkta belägg för att också mycket stora dinosaurier kunde ha tät fjäderdräkt. Yutyrannus var en tidig släkting till Tyrannosaurus. PBDB anger cirka 125,77–119,57 miljoner år sedan.",
+    "en": "Yutyrannus was described in 2012 from three nearly complete skeletons from Liaoning in China. They have long, thread-like feathers. The finds are direct evidence that very large dinosaurs, too, could have extensive plumage. Yutyrannus was an early relative of Tyrannosaurus. PBDB gives about 125.77–119.57 million years ago.",
+    "de": "Yutyrannus wurde 2012 anhand von drei fast vollständigen Skeletten aus Liaoning in China beschrieben. Sie haben lange, fadenartige Federn. Die Funde belegen direkt, dass auch sehr große Dinosaurier ein dichtes Federkleid haben konnten. Yutyrannus war ein früher Verwandter von Tyrannosaurus. Die PBDB nennt etwa 125,77–119,57 Millionen Jahre vor heute.",
+    "es": "Yutyrannus se describió en 2012 a partir de tres esqueletos casi completos de Liaoning, en China. Tienen plumas largas y filamentosas. Los hallazgos son una prueba directa de que también los dinosaurios muy grandes podían tener un plumaje denso. Yutyrannus era un pariente temprano de Tyrannosaurus. La PBDB indica hace unos 125,77–119,57 millones de años.",
+    "fr": "Yutyrannus a été décrit en 2012 à partir de trois squelettes presque complets du Liaoning, en Chine. Ils portent de longues plumes filamenteuses. Ces découvertes prouvent directement que de très grands dinosaures pouvaient eux aussi avoir un plumage dense. Yutyrannus était un parent ancien de Tyrannosaurus. La PBDB indique il y a environ 125,77 à 119,57 millions d’années."
+   },
+   "sources": [
+    "xu-2012-yutyrannus",
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "yutyrannus",
+     "lat": 45.17,
+     "lon": 121.28
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/yutyrannus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Yutyrannus: en konstnärs tolkning, ingen avbildning. Illustration: Tomopteryx. Licens: CC BY-SA 4.0.",
+      "en": "Reconstruction of Yutyrannus: an artist’s interpretation, not a likeness. Illustration: Tomopteryx. Licence: CC BY-SA 4.0.",
+      "de": "Rekonstruktion von Yutyrannus: die Deutung eines Künstlers, kein Abbild. Illustration: Tomopteryx. Lizenz: CC BY-SA 4.0.",
+      "es": "Reconstrucción de Yutyrannus: la interpretación de un artista, no un retrato. Ilustración: Tomopteryx. Licencia: CC BY-SA 4.0.",
+      "fr": "Reconstitution de Yutyrannus : l’interprétation d’un artiste, pas un portrait. Illustration : Tomopteryx. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Tomopteryx / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-yutyrannus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/yutyrannus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Fossil",
+      "en": "Fossil",
+      "de": "Fossil",
+      "es": "Fósil",
+      "fr": "Fossile"
+     },
+     "caption": {
+      "sv": "Fossil av Yutyrannus (figur ur en vetenskaplig artikel). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licens: CC BY 4.0.",
+      "en": "Fossil of Yutyrannus (figure from a scientific article). Photo: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licence: CC BY 4.0.",
+      "de": "Fossil von Yutyrannus (Abbildung aus einem Fachartikel). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Lizenz: CC BY 4.0.",
+      "es": "Fósil de Yutyrannus (figura de un artículo científico). Foto: Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licencia: CC BY 4.0.",
+      "fr": "Fossile de Yutyrannus (figure tirée d’un article scientifique). Photo : Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke. Licence : CC BY 4.0."
+     },
+     "credit": "Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke / Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "source": "commons-bild-yutyrannus"
+    }
+   ]
+  },
+  {
+   "id": "velociraptor",
+   "ma": 75,
+   "camera": {
+    "lat": 42,
+    "lon": 92
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Velociraptor: fästen för fjädrar",
+    "en": "Velociraptor: attachments for feathers",
+    "de": "Velociraptor: Ansatzstellen für Federn",
+    "es": "Velociraptor: puntos de inserción de plumas",
+    "fr": "Velociraptor : des points d’attache de plumes"
+   },
+   "text": {
+    "sv": "Hos rovdjuret Velociraptor är det inte själva fjädrarna som är belägget. En studie från 2007 beskriver små knoppar på ett underarmsben, där stora fjädrar satt fast. Flyga kunde den inte. Globen är vänd mot en fyndplats i södra Mongoliet. PBDB anger cirka 89,8–66 miljoner år sedan, Wikidata 75–71.",
+    "en": "For the predator Velociraptor, the evidence is not the feathers themselves. A study from 2007 describes small knobs on a forearm bone, where large feathers were attached. It could not fly. The globe is turned to a find site in southern Mongolia. PBDB gives about 89.8–66 million years ago, Wikidata 75–71.",
+    "de": "Beim Raubtier Velociraptor sind nicht die Federn selbst der Beleg. Eine Studie von 2007 beschreibt kleine Höcker auf einem Unterarmknochen, an denen große Federn befestigt waren. Fliegen konnte er nicht. Der Globus ist auf einen Fundort in der südlichen Mongolei gerichtet. Die PBDB nennt etwa 89,8–66 Millionen Jahre vor heute, Wikidata 75–71.",
+    "es": "En el caso del depredador Velociraptor, la prueba no son las plumas en sí. Un estudio de 2007 describe pequeñas protuberancias en un hueso del antebrazo, donde se insertaban plumas grandes. No podía volar. El globo está orientado hacia un yacimiento del sur de Mongolia. La PBDB indica hace unos 89,8–66 millones de años, Wikidata 75–71.",
+    "fr": "Chez le prédateur Velociraptor, la preuve ne vient pas des plumes elles-mêmes. Une étude de 2007 décrit de petites bosses sur un os de l’avant-bras, où s’attachaient de grandes plumes. Il ne pouvait pas voler. Le globe est tourné vers un site du sud de la Mongolie. La PBDB indique il y a environ 89,8 à 66 millions d’années, Wikidata 75 à 71."
+   },
+   "sources": [
+    "turner-2007-velociraptor",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "velociraptor",
+     "lat": 41.96,
+     "lon": 92.1
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/velociraptor-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Velociraptor: en konstnärs tolkning, ingen avbildning. Den håller fast ett byte. Illustration: Durbed. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of Velociraptor: an artist’s interpretation, not a likeness. It is holding down its prey. Illustration: Durbed. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von Velociraptor: die Deutung eines Künstlers, kein Abbild. Er hält eine Beute fest. Illustration: Durbed. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de Velociraptor: la interpretación de un artista, no un retrato. Sujeta a una presa. Ilustración: Durbed. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution de Velociraptor : l’interprétation d’un artiste, pas un portrait. Il maintient une proie. Illustration : Durbed. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Durbed / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-velociraptor-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/velociraptor.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Velociraptor. Foto: Eduard Solà Vázquez. Licens: CC BY 3.0.",
+      "en": "Mounted skeleton of Velociraptor. Photo: Eduard Solà Vázquez. Licence: CC BY 3.0.",
+      "de": "Skelettmontage von Velociraptor. Foto: Eduard Solà Vázquez. Lizenz: CC BY 3.0.",
+      "es": "Esqueleto montado de Velociraptor. Foto: Eduard Solà Vázquez. Licencia: CC BY 3.0.",
+      "fr": "Squelette monté de Velociraptor. Photo : Eduard Solà Vázquez. Licence : CC BY 3.0."
+     },
+     "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-bild-velociraptor"
+    }
+   ],
+   "question": {
+    "sv": "Fjädrar har bevarats i fossil från bland annat Bayern och Liaoning. Betyder det att fjädrar var ovanliga på andra håll?",
+    "en": "Feathers have been preserved in fossils from Bavaria and Liaoning, among other places. Does that mean feathers were rare elsewhere?",
+    "de": "Federn sind unter anderem in Fossilien aus Bayern und Liaoning erhalten. Heißt das, dass Federn anderswo selten waren?",
+    "es": "Se han conservado plumas en fósiles de Baviera y Liaoning, entre otros lugares. ¿Significa eso que las plumas eran raras en otras partes?",
+    "fr": "Des plumes ont été conservées dans des fossiles de Bavière et du Liaoning, entre autres. Cela veut-il dire que les plumes étaient rares ailleurs ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Nej, det går inte att säga. Fjädrar bevaras oftast bara på några få speciella fyndplatser, och där mest hos små djur.",
+     "en": "No, we cannot say that. Feathers are usually preserved only at a few special sites, and there mostly in small animals.",
+     "de": "Nein, das lässt sich nicht sagen. Federn bleiben meist nur an wenigen besonderen Fundorten erhalten, und dort vor allem bei kleinen Tieren.",
+     "es": "No, no se puede afirmar. Las plumas suelen conservarse solo en unos pocos yacimientos especiales, y allí sobre todo en animales pequeños.",
+     "fr": "Non, on ne peut pas l’affirmer. Les plumes ne se conservent en général que dans quelques sites particuliers, et surtout chez de petits animaux."
+    },
+    "sources": [
+     "turner-2007-velociraptor"
+    ]
+   },
+   "fact": {
+    "text": {
+     "sv": "Deinonychus, en nära släkting, har inget eget steg här. Ingen har hittat bevis för att den hade fjädrar, men forskare tror att det är mycket troligt.",
+     "en": "Deinonychus, a close relative, has no step of its own here. Nobody has found proof that it had feathers, but scientists think it very likely.",
+     "de": "Deinonychus, ein naher Verwandter, hat hier keinen eigenen Schritt. Niemand hat einen Beweis dafür gefunden, dass er Federn hatte, aber Fachleute halten es für sehr wahrscheinlich.",
+     "es": "Deinonychus, un pariente cercano, no tiene aquí un paso propio. Nadie ha encontrado pruebas de que tuviera plumas, pero los científicos lo creen muy probable.",
+     "fr": "Deinonychus, un proche parent, n’a pas d’étape à lui ici. Personne n’a trouvé la preuve qu’il avait des plumes, mais les scientifiques le jugent très probable."
+    },
+    "sources": [
+     "nhm-dino-deinonychus"
+    ]
+   }
+  },
+  {
+   "id": "tyrannosaurus",
+   "ma": 70,
+   "camera": {
+    "lat": 55,
+    "lon": -77
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Tyrannosaurus: hud med fjäll",
+    "en": "Tyrannosaurus: skin with scales",
+    "de": "Tyrannosaurus: Haut mit Schuppen",
+    "es": "Tyrannosaurus: piel con escamas",
+    "fr": "Tyrannosaurus : une peau à écailles"
+   },
+   "text": {
+    "sv": "Släktingen Yutyrannus hade fjädrar, men bevarad hud från Tyrannosaurus visar fjäll. En studie från 2017 drar slutsatsen att den täta fjäderdräkten försvann tidigare i släktlinjen, kanske för att djuren blev så stora. Direkta belägg för fjädrar hos Tyrannosaurus saknas. Globen är vänd mot en fyndplats i Montana i USA. PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66.",
+    "en": "Its relative Yutyrannus had feathers, but preserved skin from Tyrannosaurus shows scales. A study from 2017 concludes that the extensive plumage was lost earlier in the lineage, perhaps because the animals became so large. There is no direct evidence of feathers in Tyrannosaurus. The globe is turned to a find site in Montana in the USA. PBDB gives about 83.6–66 million years ago, Wikidata 68–66.",
+    "de": "Der Verwandte Yutyrannus hatte Federn, doch erhaltene Haut von Tyrannosaurus zeigt Schuppen. Eine Studie von 2017 kommt zu dem Schluss, dass das dichte Federkleid schon früher in der Abstammungslinie verloren ging, vielleicht weil die Tiere so groß wurden. Direkte Belege für Federn bei Tyrannosaurus fehlen. Der Globus ist auf einen Fundort in Montana in den USA gerichtet. Die PBDB nennt etwa 83,6–66 Millionen Jahre vor heute, Wikidata 68–66.",
+    "es": "Su pariente Yutyrannus tenía plumas, pero la piel conservada de Tyrannosaurus muestra escamas. Un estudio de 2017 concluye que el plumaje denso se perdió antes en el linaje, quizá porque los animales se hicieron muy grandes. No hay pruebas directas de plumas en Tyrannosaurus. El globo está orientado hacia un yacimiento de Montana, en Estados Unidos. La PBDB indica hace unos 83,6–66 millones de años, Wikidata 68–66.",
+    "fr": "Son parent Yutyrannus avait des plumes, mais la peau conservée de Tyrannosaurus montre des écailles. Une étude de 2017 conclut que le plumage dense a disparu plus tôt dans la lignée, peut-être parce que les animaux sont devenus très grands. Il n’existe pas de preuve directe de plumes chez Tyrannosaurus. Le globe est tourné vers un site du Montana, aux États-Unis. La PBDB indique il y a environ 83,6 à 66 millions d’années, Wikidata 68 à 66."
+   },
+   "sources": [
+    "bell-2017-tyrannosauroid",
+    "nhm-dino-tyrannosaurus",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "tyrannosaurus",
+     "lat": 55.16,
+     "lon": -77.26
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/tyrannosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Tyrannosaurus. Foto: ScottRobertAnselmo. Licens: CC BY-SA 3.0.",
+      "en": "Mounted skeleton of Tyrannosaurus. Photo: ScottRobertAnselmo. Licence: CC BY-SA 3.0.",
+      "de": "Skelettmontage von Tyrannosaurus. Foto: ScottRobertAnselmo. Lizenz: CC BY-SA 3.0.",
+      "es": "Esqueleto montado de Tyrannosaurus. Foto: ScottRobertAnselmo. Licencia: CC BY-SA 3.0.",
+      "fr": "Squelette monté de Tyrannosaurus. Photo : ScottRobertAnselmo. Licence : CC BY-SA 3.0."
+     },
+     "credit": "ScottRobertAnselmo / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-tyrannosaurus"
+    }
+   ]
+  }
+ ],
+ "figureNote": {
+  "sv": "3D-figuren är en förenklad illustration. Färger och hudmönster är påhittade. Alla figurer visas ungefär lika stora, så storlekarna går inte att jämföra på globen.",
+  "en": "The 3D figure is a simplified illustration. Colours and skin patterns are invented. All figures are shown at about the same size, so their sizes cannot be compared on the globe.",
+  "de": "Die 3D-Figur ist eine vereinfachte Illustration. Farben und Hautmuster sind erfunden. Alle Figuren werden etwa gleich groß gezeigt, ihre Größen lassen sich auf dem Globus also nicht vergleichen.",
+  "es": "La figura en 3D es una ilustración simplificada. Los colores y los dibujos de la piel son inventados. Todas las figuras se muestran con un tamaño parecido, así que no se pueden comparar los tamaños en el globo.",
+  "fr": "La figure en 3D est une illustration simplifiée. Les couleurs et les motifs de la peau sont inventés. Toutes les figures ont à peu près la même taille, leurs tailles ne sont donc pas comparables sur le globe."
+ }
+}
