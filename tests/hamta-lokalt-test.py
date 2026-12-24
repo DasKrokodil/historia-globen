@@ -986,6 +986,28 @@ def jordens_arter():
             check('inga släkten' in str(e), f'arter: tom lista ger fel: {e}')
     check('--jordens-arter' in hl.__doc__, 'arter: lägesraden finns i hjälptexten')
     prov_allt_kvar()
+    prov_ljud_i_urls()
+
+
+def prov_ljud_i_urls():
+    """#4666: en --urls-lista (hamta-kvar) med ljudfiler och en API-fråga, utan --original."""
+    api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=File%3AA.ogg'
+    check(hl.ar_api_fraga(api), 'ljud: en API-fråga känns igen')
+    for url in ('https://example.com/w/api.php?format=json', 'https://commons.wikimedia.org/wiki/A?format=json',
+                'https://commons.wikimedia.org/w/api.php?action=query'):
+        check(not hl.ar_api_fraga(url), f'ljud: {url} är ingen JSON-fråga')
+    ogg = b'OggS' + b'0' * 100
+    original = hl.filepath_url('File:A.ogg')
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = Path(tmp) / 'l.txt'
+        lista.write_text(f'{api}\tlicenser.json\nFile:A.ogg\ta-sv.ogg\nFile:B.ogg\tb-sv.ogg\n', encoding='utf-8')
+        h, t, _ = hamtare({api: (200, {}, b'{"query": {}}'), original: (200, {}, ogg), hl.filepath_url('File:B.ogg'): (200, {}, PNG)})
+        index = hl.kor(hl.las_urls(lista), Path(tmp) / 'ut', h, paus=0, logg=lambda *a: None)
+        filer = {f['ref']: f for f in index['filer']}
+        check(filer[api].get('fil') == 'licenser.json', f'ljud: API-svaret sparas som JSON: {filer[api]}')
+        check(filer['File:A.ogg'].get('fil') == 'a-sv.ogg', f'ljud: ljudfilen sparas: {filer["File:A.ogg"]}')
+        check(filer['File:B.ogg']['status'] == 'ej hämtad', 'ljud: en bild i stället för ljud räknas inte som hämtad')
+        check(not any('width=' in u for u, _ in t.anrop), 'ljud: ljud hämtas aldrig som miniatyr')
 
 
 def prov_allt_kvar():

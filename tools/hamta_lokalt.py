@@ -185,6 +185,8 @@ STOPPA_EFTER = 3         # så många filer i rad som nekas med 429/503: stanna 
 COMMONS_FILEPATH = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
 TILLATNA_VARDAR = re.compile(r'(?:commons|upload)\.wikimedia\.org|(?:www|query)\.wikidata\.org|(?:[a-z]{2,3}(?:-[a-z]+)*\.)?(?:m\.)?wikipedia\.org')
 SAKRA_TECKEN = re.compile(r'[^\w.\-()+,À-ɏ]+', re.UNICODE)
+LJUDANDELSER = re.compile(r'\.(?:ogg|oga|opus|wav|mp3|flac)$', re.I)
+LJUDTYPER = ('ogg', 'wav', 'mp3', 'flac')
 
 
 class EjHamtad(Exception):
@@ -368,8 +370,18 @@ def las_urls(fil):
         if not rad or rad.startswith('#'):
             continue
         d = [x.strip() for x in rad.split('\t')]
-        poster.append({'ref': d[0], 'id': None, 'passa': False, 'filnamn': d[1] if len(d) > 1 and d[1] else None})
+        post = {'ref': d[0], 'id': None, 'passa': False, 'filnamn': d[1] if len(d) > 1 and d[1] else None}
+        if ar_api_fraga(d[0]):
+            post['typ'] = 'json'  # licensuppgifter och liknande (#4666): svaret är JSON, inte en fil
+        poster.append(post)
     return poster
+
+
+def ar_api_fraga(url):
+    """True för en https-fråga till en Wikimedia-tjänsts api.php med format=json."""
+    u = urllib.parse.urlsplit(url)
+    return (u.scheme == 'https' and bool(TILLATNA_VARDAR.fullmatch(u.hostname or '')) and u.path == '/w/api.php'
+            and urllib.parse.parse_qs(u.query).get('format') == ['json'])
 
 
 def bildbacklogg(rot=None):
@@ -1877,7 +1889,8 @@ def adresser(post, original, bredd):
     """[(etikett, url)] att prova i ordning, eller kastar EjHamtad om referensen inte går att tolka."""
     titel = commons_titel(post['ref'])
     if titel:
-        if original or not bredd:
+        # En ljudfil i 960 px bredd är Wikimedias filikon (#4666): ljud hämtas alltid som original
+        if original or not bredd or LJUDANDELSER.search(titel):
             return titel, [('original', filepath_url(titel))]
         return titel, [(f'{bredd} px', filepath_url(titel, bredd)), ('original', filepath_url(titel))]
     if post['ref'].startswith('https://'):
@@ -1961,6 +1974,10 @@ def kor(poster, mapp, hamtare, original=False, bredd=MINIATYR_BREDD, paus=PAUS, 
                     vad = 'inget giltigt JSON-svar' if p.get('typ') == 'json' else 'ingen bild- eller SVG-fil'
                     fel.append(f'{etikett}: svaret är {vad} (börjar med {data[:40]!r})')
                     logg(f'    {etikett}: {fel[-1].split(": ", 1)[1]}')
+                    continue
+                if titel and LJUDANDELSER.search(titel) and typ not in LJUDTYPER:
+                    fel.append(f'{etikett}: svaret är inte en ljudfil ({typ})')
+                    logg(f'    {fel[-1].split(": ", 1)[1]}')
                     continue
                 fil = malnamn(p, titel, typ)
                 (mapp / fil).write_bytes(data)
