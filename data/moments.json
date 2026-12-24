@@ -1393,6 +1393,114 @@
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"},
     {"event": "jordbavningen-och-tsunamin-i-tohoku-2011", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2011", "ncei-japan-2011"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland flera timmar på andra platser. En linje för var femte timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes several hours elsewhere. One line for every five hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehrere Stunden. Eine Linie je fünf Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces varias horas en otros lugares. Una línea cada cinco horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois de plusieurs heures ailleurs. Une ligne toutes les cinq heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 11 mars 2011 utlöser ett jordskalv en tsunami utanför nordöstra Japan. Den når kusten inom en halvtimme.", "en": "On 11 March 2011 an earthquake sets off a tsunami off north-eastern Japan. It reaches the coast within half an hour.", "de": "Am 11. März 2011 löst ein Erdbeben vor Nordostjapan einen Tsunami aus. Er erreicht die Küste binnen einer halben Stunde.", "es": "El 11 de marzo de 2011, un terremoto provoca un tsunami frente al noreste de Japón. Llega a la costa en menos de media hora.", "fr": "Le 11 mars 2011, un séisme déclenche un tsunami au large du nord-est du Japon. Il atteint la côte en moins d’une demi-heure."}}, {"at": 6896, "text": {"sv": "Efter knappt åtta timmar når vågen Hilo på Hawaii, efter knappt tio timmar Kalifornien.", "en": "After just under eight hours the wave reaches Hilo in Hawaii, after just under ten hours California.", "de": "Nach knapp acht Stunden erreicht die Welle Hilo auf Hawaii, nach knapp zehn Stunden Kalifornien.", "es": "Tras casi ocho horas, la ola llega a Hilo, en Hawái, y tras casi diez, a California.", "fr": "En près de huit heures, la vague atteint Hilo, à Hawaï, et en près de dix heures, la Californie."}}, {"at": 11000, "text": {"sv": "Stilla havet har ett varningssystem. Varningar tros ha räddat många liv.", "en": "The Pacific has a warning system. Warnings are thought to have saved many lives.", "de": "Der Pazifik hat ein Warnsystem. Warnungen haben vermutlich viele Leben gerettet.", "es": "El Pacífico tiene un sistema de alerta. Se cree que los avisos salvaron muchas vidas.", "fr": "Le Pacifique a un système d’alerte. Les alertes auraient sauvé de nombreuses vies."}}, {"at": 14904, "text": {"sv": "Efter drygt 22 timmar når vågen Coquimbo i Chile.", "en": "After just over 22 hours the wave reaches Coquimbo in Chile.", "de": "Nach gut 22 Stunden erreicht die Welle Coquimbo in Chile.", "es": "Tras algo más de 22 horas, la ola llega a Coquimbo, en Chile.", "fr": "Après un peu plus de 22 heures, la vague atteint Coquimbo, au Chili."}}, {"at": 17600, "text": {"sv": "Det var en tragedi. Nästan alla som dog fanns i Japan.", "en": "It was a tragedy. Almost all of those who died were in Japan.", "de": "Es war eine Tragödie. Fast alle, die starben, waren in Japan.", "es": "Fue una tragedia. Casi todas las personas que murieron estaban en Japón.", "fr": "Ce fut une tragédie. Presque toutes les victimes se trouvaient au Japon."}}], "track": "data/animationer/jordbavningen-och-tsunamin-i-tohoku-2011.json"},
     {
+      "event": "ghanas-sjalvstandighet",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "hsg-erkannanden",
+        "snl-avkolonisering",
+        "snl-indonesias-historie",
+        "snl-vietnams-historie",
+        "snl-mosambiks-historie",
+        "wp-year-of-africa"
+      ],
+      "events": [
+        "indonesiens-sjalvstandighet",
+        "vietnams-sjalvstandighetsforklaring-1945",
+        "indiens-sjalvstandighet",
+        "burmas-sjalvstandighet-1948",
+        "libyens-sjalvstandighet-1951",
+        "ghanas-sjalvstandighet",
+        "malayas-sjalvstandighet-1957",
+        "afrikas-ar-1960",
+        "cyperns-sjalvstandighet",
+        "samoa-blir-sjalvstandigt",
+        "jamaica-blir-sjalvstandigt",
+        "kenyas-sjalvstandighet-1963",
+        "malta-blir-sjalvstandigt",
+        "fiji-blir-sjalvstandigt",
+        "mocambiques-sjalvstandighet-1975",
+        "papua-nya-guinea-blir-sjalvstandigt",
+        "djibouti-blir-sjalvstandigt-1977",
+        "saint-lucia-blir-sjalvstandigt-1979",
+        "zimbabwes-sjalvstandighet-1980",
+        "vanuatu-blir-sjalvstandigt"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla länder: Algeriet och Angola saknas till exempel. Året är när självständigheten började gälla; i Indonesien och Vietnam när den utropades. Där räknar källorna olika: Nederländerna lämnade över makten först 1949, och USA:s utrikesdepartement anger 1949 även för Vietnam, inom Franska unionen. Punkten i Kamerun står för de 17 länderna under Afrikas år 1960. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every country: Algeria and Angola, for example, are missing. The year is when independence took effect; in Indonesia and Vietnam, when it was proclaimed. There, sources count differently: the Netherlands handed over power only in 1949, and the US State Department gives 1949 for Vietnam too, within the French Union. The dot in Cameroon stands for the 17 countries of the Year of Africa, 1960. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Länder: Algerien und Angola etwa fehlen. Das Jahr nennt den Beginn der Unabhängigkeit, bei Indonesien und Vietnam ihre Ausrufung. Dort zählen die Quellen verschieden: Die Niederlande übergaben die Macht erst 1949, und das US-Außenministerium nennt auch für Vietnam 1949, innerhalb der Französischen Union. Der Punkt in Kamerun steht für die 17 Länder des Afrikanischen Jahres 1960. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los países: faltan, por ejemplo, Argelia y Angola. El año es cuando la independencia entró en vigor; en Indonesia y Vietnam, cuando se proclamó. Ahí las fuentes difieren: los Países Bajos no entregaron el poder hasta 1949, y el Departamento de Estado de EE. UU. da 1949 también para Vietnam, dentro de la Unión Francesa. El punto de Camerún representa los 17 países del Año de África, 1960. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les pays : l’Algérie et l’Angola, par exemple, manquent. L’année est celle de l’entrée en vigueur de l’indépendance ; en Indonésie et au Vietnam, celle de sa proclamation. Là, les sources divergent : les Pays-Bas n’ont cédé le pouvoir qu’en 1949, et le département d’État américain donne aussi 1949 pour le Vietnam, au sein de l’Union française. Le point au Cameroun représente les 17 pays de l’Année de l’Afrique, 1960. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1945 utropar Indonesien och Vietnam sin självständighet. 1947 delas Brittiska Indien i Indien och Pakistan.",
+            "en": "In 1945 Indonesia and Vietnam proclaim independence. In 1947 British India is divided into India and Pakistan.",
+            "de": "1945 rufen Indonesien und Vietnam die Unabhängigkeit aus. 1947 wird Britisch-Indien in Indien und Pakistan geteilt.",
+            "es": "En 1945 Indonesia y Vietnam proclaman la independencia. En 1947 la India británica se divide en India y Pakistán.",
+            "fr": "1945 : l’Indonésie et le Vietnam se proclament indépendants. 1947 : l’Inde britannique est divisée en deux."
+          }
+        },
+        {
+          "at": 5500,
+          "text": {
+            "sv": "Libyen blir självständigt 1951, Ghana och Malaya 1957.",
+            "en": "Libya becomes independent in 1951, Ghana and Malaya in 1957.",
+            "de": "Libyen wird 1951 unabhängig, Ghana und Malaya 1957.",
+            "es": "Libia se independiza en 1951; Ghana y Malaya, en 1957.",
+            "fr": "La Libye devient indépendante en 1951, le Ghana et la Malaya en 1957."
+          }
+        },
+        {
+          "at": 8950,
+          "text": {
+            "sv": "1960 kallas Afrikas år: då blir Kamerun och de flesta franska kolonierna självständiga.",
+            "en": "1960 is called the Year of Africa: Cameroon and most French colonies become independent.",
+            "de": "1960 heißt Afrikanisches Jahr: Kamerun und die meisten französischen Kolonien werden unabhängig.",
+            "es": "1960 se llama el Año de África: se independizan Camerún y la mayoría de las colonias francesas.",
+            "fr": "1960, l’Année de l’Afrique : le Cameroun et la plupart des colonies françaises sont indépendants."
+          }
+        },
+        {
+          "at": 13550,
+          "text": {
+            "sv": "Kenya, Malta och Fiji lämnar det brittiska imperiet.",
+            "en": "Kenya, Malta and Fiji leave the British Empire.",
+            "de": "Kenia, Malta und Fidschi verlassen das Britische Empire.",
+            "es": "Kenia, Malta y Fiyi dejan el Imperio británico.",
+            "fr": "Le Kenya, Malte et les Fidji quittent l’Empire britannique."
+          }
+        },
+        {
+          "at": 17000,
+          "text": {
+            "sv": "1975 blir Moçambique självständigt efter ett långt krig mot Portugal, och Papua Nya Guinea från Australien.",
+            "en": "In 1975 Mozambique becomes independent after a long war with Portugal, and Papua New Guinea from Australia.",
+            "de": "1975 wird Mosambik nach langem Krieg gegen Portugal unabhängig, Papua-Neuguinea von Australien.",
+            "es": "En 1975 Mozambique se independiza tras una larga guerra con Portugal, y Papúa Nueva Guinea, de Australia.",
+            "fr": "1975 : après une longue guerre, le Mozambique quitte le Portugal ; la Papouasie-Nouvelle-Guinée, l’Australie."
+          }
+        },
+        {
+          "at": 22300,
+          "text": {
+            "sv": "Vägen gick genom förhandlingar, uppror och krig. FN räknar än i dag 17 områden som inte styr sig själva.",
+            "en": "The way led through negotiations, uprisings and wars. The UN still counts 17 territories that do not govern themselves.",
+            "de": "Der Weg führte über Verhandlungen, Aufstände und Kriege. Die UNO zählt noch heute 17 Gebiete ohne Selbstregierung.",
+            "es": "El camino pasó por negociaciones, levantamientos y guerras. La ONU cuenta aún hoy 17 territorios no autónomos.",
+            "fr": "Le chemin est passé par des négociations, des révoltes et des guerres. L’ONU compte encore 17 territoires non autonomes."
+          }
+        }
+      ],
+      "track": "data/animationer/ghanas-sjalvstandighet.json"
+    },
+    {
       "event": "kvinnlig-rostratt-nya-zeeland",
       "type": "animation",
       "scene": "serie",
