@@ -45,6 +45,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
+# Bara för tests/validate-schema-test.py (#4581): --hoppa=platser,genererat hoppar över de två långsamma stegen (8f och 10),
+# som de medvetna felen inte rör. Bygget (scripts/build-site.sh) och CI:s kontroll av dist/ anger aldrig flaggan.
+SKIP = {name for a in sys.argv[2:] if a.startswith('--hoppa=') for name in a.split('=', 1)[1].split(',')}
 ROOT = Path(__file__).resolve().parent.parent
 
 # Får aldrig publiceras. Mappar anges med / på slutet.
@@ -300,6 +303,24 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+def led_to_problems(event, src_ids, starts):
+    """Följder (#927): den senare händelsen finns och börjar inte före den här, och varje källa står också i händelsens sources."""
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, ledTo)"
+    for item in event.get('ledTo') or []:
+        if not isinstance(item, dict):
+            continue
+        target = item.get('event')
+        if target not in starts:
+            found.append(f"{where}: händelsen {target} finns inte")
+        elif starts[target] < event.get('start', 0):
+            found.append(f"{where}: händelsen {target} börjar före den här")
+        for s in item.get('sources') or []:
+            if s not in src_ids or s not in (event.get('sources') or []):
+                found.append(f"{where}: källan {s} saknas i sources.json eller i händelsens sources")
+    return found
+
+
 AUDIO_MAX_BYTES = 110 * 1024  # "under cirka 100 kB per klipp" (beslut 2026-12-19, #2627)
 AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY(?:-SA)? \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)
 
@@ -447,6 +468,58 @@ def citat_problems(doc, src_ids, event_ids):
         attributed = q.get('attributed')
         if isinstance(attributed, dict) and q.get('review') == 'two-sources':
             found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
+    return found
+
+
+ORD_AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)  # snävare än händelsernas ljud: inte CC BY-SA
+
+
+def ord_problems(doc, sources_by_id, audio_root=None):
+    """Språklabbet (#4200): det som den lilla schemakontrollen inte kan uttrycka i data/ord.json. Grupperna finns och används,
+    ett lån pekar på en annan grupp, källorna finns, inget ord är ett utkast, och ljudet har tillåten licens och en fil."""
+    found = []
+    seen = set()
+    for index, w in enumerate((doc or {}).get('words') or []):
+        if not isinstance(w, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/ord.json ({w.get('id', f'[{index}]')})"
+        if w.get('id') in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(w.get('id'))
+        if w.get('review') == 'draft':
+            found.append(f'{where}: draft får inte visas; lägg utkast i data/utkast/')
+        groups = [g for g in w.get('groups') or [] if isinstance(g, dict)]
+        forms = [f for f in w.get('forms') or [] if isinstance(f, dict)]
+        ids = [g.get('id') for g in groups]
+        if len(ids) != len(set(ids)):
+            found.append(f'{where}: samma grupp-id finns flera gånger')
+        langs = [f.get('lang') for f in forms]
+        if len(langs) != len(set(langs)):
+            found.append(f'{where}: samma språk finns flera gånger')
+        for g in groups:
+            if g.get('id') not in {f.get('group') for f in forms}:
+                found.append(f"{where}: gruppen {g.get('id')} används inte av någon ordform")
+            if 'loanFrom' in g and (g['loanFrom'] not in ids or g['loanFrom'] == g.get('id')):
+                found.append(f"{where}: loanFrom {g['loanFrom']} ska vara en annan grupp i samma ord")
+            for s in g.get('sources') or []:
+                if s not in sources_by_id:
+                    found.append(f'{where}: källan {s} finns inte i sources.json')
+        for f in forms:
+            if f.get('group') not in ids:
+                found.append(f"{where}: gruppen {f.get('group')} finns inte")
+            audio = f.get('audio')
+            if not isinstance(audio, dict):
+                continue
+            record = sources_by_id.get(audio.get('source'))
+            if record is None:
+                found.append(f"{where}: ljudkällan {audio.get('source')} finns inte i sources.json")
+            elif not ORD_AUDIO_LICENSE_OK.match(str(record.get('license', '')).strip()):
+                found.append(f"{where}: licensen {record.get('license')!r} är inte tillåten för ordens uttal (public domain, CC0, CC BY)")
+            path = audio_root / str(audio.get('file')) if audio_root is not None else None
+            if path is not None and not path.is_file():
+                found.append(f"{where}: {audio.get('file')} saknas i dist/")
+            elif path is not None and path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f"{where}: {audio.get('file')} är över gränsen på cirka 100 kB")
     return found
 
 
@@ -808,8 +881,10 @@ for row, part in image_slices:
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
 src_ids = {s['id'] for s in sources['sources']}
+
 sources_by_id = {s['id']: s for s in sources['sources']}
 ev_ids = {e['id'] for e in events['events']}
+event_starts = {e['id']: e.get('start', 0) for e in events['events']}
 evidence_fields = {'summary', 'date', 'location', 'image', 'uncertainty'}
 for e in events['events']:
     # Hela platsen (#1674): scope "place" betyder att händelsen gäller hela den minsta platsen i data/platser.json som den ligger i,
@@ -830,6 +905,8 @@ for e in events['events']:
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
+        err(problem)
+    for problem in led_to_problems(e, src_ids, event_starts):
         err(problem)
     for problem in turning_point_problems(e, src_ids):
         err(problem)
@@ -932,9 +1009,9 @@ if moments:
     events_by_id = {e.get('id'): e for e in events['events']}
     for m in moments.get('moments', []):
         mid = m.get('event')
-        if mid in seen_moments:
-            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
-        seen_moments.add(mid)
+        if (mid, m.get('type')) in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick av samma typ')
+        seen_moments.add((mid, m.get('type')))
         if mid not in ev_ids:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
@@ -1063,6 +1140,8 @@ if orbits:
         if oid in seen_orbits:
             err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
         seen_orbits.add(oid)
+        if o.get('event') is not None and o['event'] not in ev_ids:
+            err(f"data/rymd-banor.json ({oid}): händelsen {o['event']} finns inte i events.json")
         own = set(o.get('sources', []))
         for s in own:
             if s not in src_ids:
@@ -1084,6 +1163,12 @@ quotes = load('data/citat.json')
 if quotes is not None:
     validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
     for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
+# Språklabbet (#4200): data/ord.json läses av js/sprakbord.js i provläget ?prova=sprakbord
+words_doc = load('data/ord.json')
+if words_doc is not None:
+    validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
+    for problem in ord_problems(words_doc, sources_by_id, DIST):
         err(problem)
 # Humorläget (#924, #2623): data/humor/humor.json läses av js/ui/humor.js bara när besökaren har slagit på humor
 humor_doc = load('data/humor/humor.json')
@@ -1525,7 +1610,7 @@ def country_warnings(inside):
 
 # 8f. Platser (#579): kurerade kort om platsers historia med dagens gräns som kontur. Händelserna ligger inom gränsen
 # (räknas vid körning i js/place-geo.js), så här kontrolleras källor, gräns och att det finns något att visa.
-if places_doc is not None:
+if places_doc is not None and 'platser' not in SKIP:
     validate_schema_file('data/platser.json', places_doc, 'platser.schema.json')
     # partOf är landets id (#1947, beslut 2026-11-18): landet finns, är ett land, har nameIn (frasen på kortet) och pekar inte vidare
     places_by_id = {p.get('id'): p for p in places_doc.get('places', [])}
@@ -1914,7 +1999,7 @@ for e in events['events']:
 TOOL = ROOT / 'tools' / 'dela_data.py'
 if not TOOL.is_file():
     err(f'{TOOL} saknas: data/events.json och de uppdelade filerna i data/genererat/ kan inte kontrolleras')
-elif (ROOT / 'data/empires/index.json').is_file():
+elif 'genererat' not in SKIP and (ROOT / 'data/empires/index.json').is_file():
     import importlib.util
     spec = importlib.util.spec_from_file_location('dela_data', TOOL)
     dela_data = importlib.util.module_from_spec(spec)

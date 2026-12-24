@@ -16,6 +16,63 @@
   "es": "De los hermanos que lucharon por Bagdad en 813 al califa de El Cairo que se llevaron los otomanos en 1517, y por qué los especialistas discrepan sobre cuál fue el verdadero final.",
   "fr": "Des frères qui se disputèrent Bagdad en 813 au calife du Caire emmené par les Ottomans en 1517, et pourquoi les spécialistes ne s’accordent pas sur la véritable fin."
  },
+ "takeaways": [
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "I februari 1258 gav kalifen al-Musta’sim upp Bagdad till mongolerna. Staden plundrades och han avrättades.",
+    "en": "In February 1258 the caliph al-Musta’sim surrendered Baghdad to the Mongols. The city was sacked and he was executed.",
+    "de": "Im Februar 1258 übergab Kalif al-Musta’sim Bagdad den Mongolen. Die Stadt wurde geplündert und er wurde hingerichtet.",
+    "es": "En febrero de 1258, el califa al-Musta’sim entregó Bagdad a los mongoles. La ciudad fue saqueada y él fue ejecutado.",
+    "fr": "En février 1258, le calife al-Musta’sim a livré Bagdad aux Mongols. La ville a été pillée et il a été exécuté."
+   },
+   "sources": ["wp-siege-baghdad-1258"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Kalifen hade förlorat mycket av sin makt långt tidigare. År 945 tog buyiderna Bagdad, och det verkliga styret låg hos dem.",
+    "en": "The caliph had lost much of his power long before. In 945 the Buyids took Baghdad, and the real government lay with them.",
+    "de": "Der Kalif hatte schon lange vorher viel von seiner Macht verloren. 945 nahmen die Buyiden Bagdad ein, und die eigentliche Regierung lag bei ihnen.",
+    "es": "El califa había perdido gran parte de su poder mucho antes. En 945 los buyíes tomaron Bagdad, y el gobierno real quedó en sus manos.",
+    "fr": "Le calife avait perdu une grande partie de son pouvoir bien avant. En 945, les Bouyides ont pris Bagdad, et le pouvoir réel leur appartenait."
+   },
+   "sources": ["wp-buyid-dynasty", "wp-abbasid-caliphate"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "När var det slut? Oftast anges 1258. Men en gren av släkten hade titeln kalif i Kairo från 1261, tills osmanerna erövrade Egypten 1517.",
+    "en": "When was it over? The usual answer is 1258. But a branch of the family held the title of caliph in Cairo from 1261, until the Ottomans conquered Egypt in 1517.",
+    "de": "Wann war es vorbei? Meist wird 1258 genannt. Doch ein Zweig der Familie trug ab 1261 in Kairo den Kalifentitel, bis die Osmanen 1517 Ägypten eroberten.",
+    "es": "¿Cuándo terminó todo? Lo habitual es decir 1258. Pero una rama de la familia llevó el título de califa en El Cairo desde 1261, hasta que los otomanos conquistaron Egipto en 1517.",
+    "fr": "Quand était-ce fini ? On donne le plus souvent 1258. Mais une branche de la famille a porté le titre de calife au Caire à partir de 1261, jusqu’à la conquête de l’Égypte par les Ottomans en 1517."
+   },
+   "sources": ["wp-abbasid-caliphate", "wp-siege-baghdad-1258"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Tog islams guldålder slut när Bagdad föll? Så har det ofta berättats, men moderna historiker kallar det förenklat. Stora bibliotek öppnade igen inom två år.",
+    "en": "Did the Islamic Golden Age end when Baghdad fell? That is how it has often been told, but modern historians call it simplistic. Large libraries reopened within two years.",
+    "de": "Endete das Goldene Zeitalter des Islam mit dem Fall Bagdads? So wurde es oft erzählt, doch moderne Historiker nennen das vereinfachend. Große Bibliotheken öffneten innerhalb von zwei Jahren wieder.",
+    "es": "¿Terminó la edad de oro del islam con la caída de Bagdad? Así se ha contado a menudo, pero los historiadores modernos lo consideran simplista. Grandes bibliotecas reabrieron en menos de dos años.",
+    "fr": "L’âge d’or de l’islam a-t-il pris fin avec la chute de Bagdad ? On l’a souvent raconté ainsi, mais les historiens modernes jugent cela simpliste. De grandes bibliothèques ont rouvert en moins de deux ans."
+   },
+   "sources": ["wp-siege-baghdad-1258"]
+  },
+  {
+   "status": "okant",
+   "text": {
+    "sv": "Vi vet inte hur många som dog i Bagdad 1258. Uppgifterna går från 200 000 till två miljoner, och den högsta siffran är uppenbart uppblåst.",
+    "en": "We do not know how many people died in Baghdad in 1258. The figures range from 200,000 to two million, and the highest is obviously inflated.",
+    "de": "Wir wissen nicht, wie viele Menschen 1258 in Bagdad starben. Die Angaben reichen von 200.000 bis zwei Millionen, und die höchste Zahl ist offensichtlich aufgebläht.",
+    "es": "No sabemos cuántas personas murieron en Bagdad en 1258. Las cifras van de 200 000 a dos millones, y la más alta está claramente inflada.",
+    "fr": "Nous ne savons pas combien de personnes sont mortes à Bagdad en 1258. Les chiffres vont de 200 000 à deux millions, et le plus élevé est manifestement gonflé."
+   },
+   "sources": ["wp-siege-baghdad-1258"]
+  }
+ ],
  "empire": "abbasidkalifatet",
  "review": "source-checked",
  "steps": [

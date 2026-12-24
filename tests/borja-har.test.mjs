@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { KEY, HIDING_CLASSES, START_KEYS, isSeen, markSeen, shouldShow, placement } from '../js/ui/borjahar.js';
+import { KEY, HIDING_CLASSES, START_KEYS, isSeen, markSeen, shouldShow, placement, isCollapsed } from '../js/ui/borjahar.js';
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('index.html');
@@ -85,4 +85,12 @@ test('texterna finns i alla fem språken, och tidslinjetipset är borta (#4460)'
   assert.doesNotMatch(html, /id="year-tip"/);
   assert.match(html, /data-i18n="start\.line">Läs kortet nedanför\.</);
   assert.equal(dicts.sv['start.here'], 'Börja här!');
+});
+
+test('hopfällt kort eller flik: lappen ber om ett tryck (#4571)', () => {
+  const card = cls => ({ id: 'funfact', classList: { contains: c => cls.includes(c) } });
+  assert.equal(isCollapsed(card(['ff-s-closed'])), true);
+  assert.equal(isCollapsed(card(['ff-scrolls'])), false);
+  assert.equal(isCollapsed({ id: 'ff-tab' }), true);
+  assert.equal(isCollapsed(null), false);
 });

@@ -1,0 +1,172 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 14,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 99,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 34,
+  "tidslinjemarkeringar": {
+   "antal": 12,
+   "minsta": "18×16"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "tacks_av": "button#btn-tour.chip-btn \"Turer\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button#ff-handle.ff-handle \"Visste du?-kortet, stängt. Tryck för att\"",
+    "tacks_av": "small \"Välj vad kartan ska visa\"",
+    "rutor": "358×36"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "tacks_av": "button.view-chip \"Visste du?\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "tacks_av": "button.view-chip \"Visste du?\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "tacks_av": "button.view-chip \"Visste du?\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "tacks_av": "button.view-chip \"Visste du?\"",
+    "rutor": "45×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "tacks_av": "button.view-chip \"Översikt\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "tacks_av": "button.view-chip \"Översikt\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "tacks_av": "button.view-chip \"Översikt\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "button.view-chip \"Översikt\"",
+    "rutor": "50×44"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "118×44"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "105×44"
+   },
+   {
+    "knapp": "div#track.track \"År, 3000 f.Kr.–i dag\"",
+    "tacks_av": "div.view-chips \"Visste du?Bara Visste du?-korten och der\"",
+    "rutor": "358×48"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "tacks_av": "div.view-chips \"Visste du?Bara Visste du?-korten och der\"",
+    "rutor": "49×14"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 händelser i\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 hälsohändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Kanemriket vid Tchadsjön, cirka 700–1380\"",
+    "storlek": "173×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Boskap ger makt på kullen Toutswemogala,\"",
+    "storlek": "363×24"
+   },
+   {
+    "knapp": "button#ff-handle.ff-handle \"Visste du?-kortet, stängt. Tryck för att\"",
+    "storlek": "358×36"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "div#layer-menu.layer-menu \"Lager\"",
+    "b": "section#funfact.funfact.ff-s-closed \"Visste du?-kortet\"",
+    "yta": 24344
+   },
+   {
+    "a": "div#layer-menu.layer-menu \"Lager\"",
+    "b": "footer.timebar \"Står still tills du trycker Fortsätt. Sp\"",
+    "yta": 57638
+   }
+  ],
+  "fri_glob_procent": 36
+ }
+}

@@ -11,6 +11,7 @@
   "objects": [
     {
       "id": "sputnik-1",
+      "event": "sputnik",
       "name": {
         "sv": "Sputnik 1",
         "en": "Sputnik 1",
@@ -61,6 +62,7 @@
     },
     {
       "id": "explorer-1",
+      "event": "explorer-1",
       "name": {
         "sv": "Explorer 1",
         "en": "Explorer 1",
@@ -110,6 +112,7 @@
     },
     {
       "id": "mir",
+      "event": "mir-skjuts-upp-1986",
       "name": {
         "sv": "Mir",
         "en": "Mir",
@@ -159,6 +162,7 @@
     },
     {
       "id": "hubble",
+      "event": "hubble-skjuts-upp-1990",
       "name": {
         "sv": "Hubbleteleskopet",
         "en": "Hubble Space Telescope",
@@ -198,6 +202,7 @@
     },
     {
       "id": "iss",
+      "event": "zarya-forsta-modulen-till-iss-1998",
       "name": {
         "sv": "Internationella rymdstationen (ISS)",
         "en": "International Space Station (ISS)",

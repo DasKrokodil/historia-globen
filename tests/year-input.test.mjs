@@ -62,3 +62,19 @@ test('datum behåller sin egen tideräkning och fyrsiffriga år, även med f.Kr.
     assert.equal(parseYearInput('44 e.Kr.', era).year, 44);
   }
 });
+
+test('datum som 14.07.1789 tas emot på alla språk, 14/07/1789 bara på franska och spanska (#4612)', () => {
+  const bastille = { type: 'date', year: 1789, date: '1789-07-14' };
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+    for (const era of ['ce', 'bce']) assert.deepEqual(parseYearInput('14.07.1789', era, new Date(), lang), bastille, `${lang} ${era}`);
+    assert.deepEqual(parseYearInput(' 14.7.1789 ', 'ce', new Date(), lang), bastille, lang);
+    assert.equal(parseYearInput('31.02.1789', 'ce', new Date(), lang).error, ui('time.error.date'), lang);
+    for (const text of ['14.07.89', '1789.07.14', '14.07/1789', '14-07-1789']) assert.equal(parseYearInput(text, 'ce', new Date(), lang).type, 'invalid', `${lang}: ${text}`);
+  }
+  for (const lang of ['fr', 'es']) assert.deepEqual(parseYearInput('14/07/1789', 'ce', new Date(), lang), bastille, lang);
+  for (const lang of ['sv', 'en', 'de']) {
+    const result = parseYearInput('14/07/1789', 'ce', new Date(), lang);
+    assert.equal(result.type, 'invalid', lang);
+    assert.equal(result.error, ui('time.error.slashDate'), lang);
+  }
+});
