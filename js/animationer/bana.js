@@ -112,3 +112,40 @@ export function bitarUtanDatumlinje(punkter) {
   punkter.forEach((p, i) => { if (i && Math.abs(p.lon - punkter[i - 1].lon) > 180) bitar.push([]); bitar.at(-1).push(p); });
   return bitar;
 }
+
+// ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
+export function dagVid(platser, at, nara = 250, borta = 600) {
+  let summa = 0, vikt = 0, minst = Infinity;
+  for (const p of platser) { const d = vinkel(p.at, at) * 6371, v = 1 / (d + 20) ** 3; summa += p.dag * v; vikt += v; minst = Math.min(minst, d); }
+  return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
+}
+
+// ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
+/** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
+export function bage({ hojd, avstand, vag }) {
+  const y1 = hojd * 4 / 3; // en kubisk Bézierkurva med båda styrpunkterna på den höjden når exakt hojd
+  const punkter = b => Array.from({ length: 401 }, (_, i) => { const t = i / 400, s = 1 - t; return { x: 3 * s * t * t * b + t ** 3 * avstand, y: 3 * s * t * y1 }; });
+  const mat = p => { const sum = [0]; for (let i = 1; i < p.length; i++) sum.push(sum[i - 1] + Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y)); return sum; };
+  // Den andra styrpunkten flyttas i sidled tills bågen är så lång som källan säger
+  let a = avstand * 0.5, b = avstand * 1.6;
+  for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (mat(punkter(m)).at(-1) < vag) a = m; else b = m; }
+  const p = punkter((a + b) / 2), sum = mat(p), langd = sum.at(-1);
+  return {
+    langd, topp: p.reduce((h, q) => (q.y > h.y ? q : h)),
+    at(u) {
+      const mal = kl(u) * langd, i = Math.min(p.length - 2, Math.max(0, sum.findLastIndex(v => v <= mal))), v = kl((mal - sum[i]) / (sum[i + 1] - sum[i]));
+      return { x: p[i].x + (p[i + 1].x - p[i].x) * v, y: p[i].y + (p[i + 1].y - p[i].y) * v };
+    },
+  };
+}
+
+// ---------- En låg bana runt jorden, sedd på kartan (js/animationer/manfard.js) ----------
+const DYGN = 1436.07; // minuter för ett varv av jorden mot stjärnorna
+/** Platsen [lon, lat] rakt under farkosten t minuter efter start [lon, lat]. lutning: banans, i grader; varv: minuter per varv; norrut: farkosten är på väg norrut vid starten. */
+export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
+  const i = lutning * RAD, bagen = Math.asin(kl(Math.sin(lat * RAD) / Math.sin(i), -1, 1)), u0 = norrut ? bagen : Math.PI - bagen;
+  const langd = u => Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)), u = u0 + 2 * Math.PI * t / varv;
+  const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
+  return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
+}

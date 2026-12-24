@@ -3333,7 +3333,7 @@ async function run(browser, vp) {
       if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=musik${vy}`);
       await oppna();
-      const ruta = tp.locator('#detail .detail-musik').filter({ has: tp.locator('audio') }), ljud = ruta.locator('audio');
+      const ruta = tp.locator('#detail .detail-musik').filter({ hasText: 'Gaodifan' }), ljud = ruta.locator('audio'); // händelsen har två stycken
       await ruta.waitFor({ timeout: T.load });
       if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
       if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
@@ -3879,8 +3879,10 @@ async function run(browser, vp) {
       return syns;
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: tryckvågen från Hunga Tonga 2022 startar bara när besökaren trycker, når Tokyo vid källans tid och går att stoppa och stänga (#4739)', async () => {
-    const id = 'utbrottet-i-hunga-tonga-2022';
+  for (const { id, namn, plats, tid, slut } of [
+    { id: 'utbrottet-i-hunga-tonga-2022', namn: 'Hunga Tonga 2022', plats: 'Tokyo', tid: '11:27', slut: '16 januari 11:29' },
+    { id: 'krakatau-1883', namn: 'Krakatau 1883', plats: 'London', tid: '13:45', slut: '28 augusti 10:32' },
+  ]) await check(`Provläget Animationer: tryckvågen från ${namn} startar bara när besökaren trycker, når ${plats} vid källans tid och går att stoppa och stänga (#4739)`, async () => {
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
@@ -3894,13 +3896,13 @@ async function run(browser, vp) {
       await fangaAnimation(tp);
       await kort.click();
       await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[1].text.sv, { timeout: T.load });
-      const tokyo = tp.locator('.animation-etikett', { hasText: 'Tokyo' });
-      if (!(await tokyo.innerText()).includes('11:27')) throw new Error(`etiketten i Tokyo: ${await tokyo.innerText()}`);
-      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag.png`) });
+      const skylt = await tp.locator('.animation-etikett', { hasText: plats }).innerText();
+      if (!skylt.includes(tid)) throw new Error(`etiketten i ${plats}: ${skylt}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag-${id}.png`) });
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
       const text = await tp.locator('#animation').innerText();
-      if (!text.includes(steg.at(-1).text.sv) || !text.includes('16 januari 11:29') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes(slut) || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       const syns = await animationSyns(tp, 500);
       await tp.locator('#animation-stang').click();
@@ -4029,8 +4031,11 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'goddards-raket-auburn-1926', scen: 'raket' },
+      { id: 'apollo-11', scen: 'manfard', ar: 1969 },
     ];
-    for (const { id, scen } of synliga) {
+    for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -4066,7 +4071,7 @@ async function run(browser, vp) {
         const efter = await gula();
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${scen}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
-        if (ar !== Number(id.match(/\d{4}$/)[0])) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
         if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
