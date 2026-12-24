@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: en animations mätvärden (#4739)",
+  "description": "data/animationer/<händelse>.json: rörelsens tal ur en öppnad källa, en rad per tidpunkt eller plats. columns namnger talen i varje rad. Att varje rad har lika många tal som columns och att källan visas kontrolleras i scripts/validate-site.py.",
+  "type": "object",
+  "required": ["schema", "notes", "columns", "source", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/animation-track@1$" },
+    "notes": { "type": "string", "pattern": ".+" },
+    "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
+    "source": { "type": "string", "pattern": ".+" },
+    "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } }
+  }
+}

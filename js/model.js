@@ -1049,6 +1049,8 @@ export function loadMoments() {
     .then(doc => (DATA.moments = doc));
   return momentsPromise;
 }
+/** En animations mätvärden (data/animationer/, fältet track i moments.json, #4739). Hämtas när animationen spelas; går det fel går det att försöka igen. */
+export const loadTrack = path => getJSON(path);
 
 /**
  * Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. Utan body

@@ -1,5 +1,5 @@
 // Animationen månskuggan (#4739): månens kärnskugga över jorden under en solförmörkelse. Skuggans mittpunkt varje minut, solens höjd och
-// riktning och bandets bredd kommer ur track i data/moments.json (NASA:s bantabell); mellan två minuter dras en rät linje. Skuggans form
+// riktning och bandets bredd kommer ur track (data/animationer/, NASA:s bantabell); mellan två minuter dras en rät linje. Skuggans form
 // räknas ur samma tal. Den ljusa ringen runt skuggan är tillagd för att den ska synas. Halvskuggan ritas inte.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';

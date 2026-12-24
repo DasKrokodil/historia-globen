@@ -17,6 +17,6 @@ Hans ja omfattar de nya fälten i `data/moments.json` som panelen föreslog. Det
 Fakta och rörelse ligger i data och inte i koden, så att varje animation kan källkontrolleras för sig. Uppspelaren, märkningen och lugnet är gemensamma, så att nästa animation bara behöver en ny post och en ny scen.
 
 ## Att känna till
-- `data/moments.json` växer med cirka 10 kB (okomprimerat) och laddas av alla besökare, även utan provläget. Växer den mycket mer bör `track` flyttas till egna filer som hämtas när animationen spelas.
+- `data/moments.json` laddas av alla besökare, även utan provläget. Därför ligger mätvärdena sedan 2026-12-24 i egna filer, `data/animationer/<händelse>.json`, som hämtas när animationen spelas. `track` i `moments.json` är sökvägen dit.
 - Katastroferna följer varsamhetsreglerna i #4739 och granskas av `historiker` före ihopslagning.
 - DasKrokodil bedömer innan något går ur provläget.
