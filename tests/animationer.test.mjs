@@ -112,6 +112,22 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
   assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
+test('Tebbutts komet 1861: samma klockslag varje dag, och väderstreck och höjd från Windsor stämmer med Horizons', () => {
+  const post = animationer.find(m => m.event === 'tebbutts-komet-1861'), { rows, camera } = las(post.track);
+  assert.ok(rows.every(r => r[2] === 8)); // samma klockslag: annars vore vägen jordens vridning, inte kometens
+  const dagar = rows.map(r => Date.UTC(1861, r[0] - 1, r[1]));
+  assert.ok(dagar.every((d, i) => !i || d > dagar[i - 1]));
+  assert.ok(camera.every(c => c[0] <= rows.length - 1));
+  const windsor = byId[post.event].location.coordinates;
+  // Azimut och höjd för Windsor direkt ur Horizons (kolumn 4), en egen körning som inte ligger i datan
+  for (const [manad, dag, azimut, hojd] of [[5, 13, 246.56, 21.46], [5, 25, 241.51, 12.98], [6, 30, 303, -24.27], [7, 5, 349.92, -12.36], [8, 15, 355.91, 10.67]]) {
+    const r = rows.find(x => x[0] === manad && x[1] === dag), a = riktning(windsor, [r[4], r[3]]), h = 90 - vinkel(windsor, [r[4], r[3]]) * 180 / Math.PI;
+    assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag}/${manad}: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
+  }
+  // Steget om den 29 juni börjar när kometen är vid den raden (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps[2].at, Math.round(1200 + 17100 * rows.findIndex(r => r[0] === 6 && r[1] === 29) / (rows.length - 1)));
+});
+
 test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {
   const post = animationer.find(m => m.event === 'tjeljabinskmeteoren-2013'), { rows } = las(post.track), a = rows[0], b = rows.at(-1);
   assert.equal(rows.length, 6);

@@ -31,6 +31,7 @@
       ],
       "track": "data/animationer/halleys-komet-over-england-1066.json"
     },
+    {"event": "tebbutts-komet-1861", "type": "animation", "scene": "komet", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["jpl-horizons-c1861j1", "jpl-horizons-sol-1861", "chatfield-kometen-1861", "wp-great-comet-1861"], "caption": {"sv": "Kometen visas över den plats som hade den rakt ovanför sig (i zenit) klockan 8 världstid, omkring 18 i Windsor. Lägena är beräknade med NASA/JPL:s system Horizons. Den gula linjen är kometens väg. En prick är en utvald dag: varje dag 25 juni–6 juli, annars med flera dagars mellanrum. Den ljusa prickade linjen visar väderstrecket från Windsor när kometen stod över horisonten där. Svansen pekar bort från solen; dess längd och kometens storlek och höjd är tecknade.", "en": "The comet is shown above the place that had it directly overhead (at the zenith) at 8 a.m. Universal Time, about 6 p.m. in Windsor. The positions are calculated with NASA/JPL’s Horizons system. The yellow line is the comet’s path. Each dot is a chosen day: every day from 25 June to 6 July, otherwise several days apart. The pale dotted line shows the direction from Windsor when the comet was above the horizon there. The tail points away from the Sun; its length and the comet’s size and height are drawn.", "de": "Der Komet steht über dem Ort, der ihn um 8 Uhr Weltzeit, etwa 18 Uhr in Windsor, genau über sich (im Zenit) hatte. Die Positionen sind mit dem System Horizons von NASA/JPL berechnet. Die gelbe Linie ist die Bahn des Kometen. Jeder Punkt ist ein ausgewählter Tag: vom 25. Juni bis 6. Juli täglich, sonst im Abstand mehrerer Tage. Die helle gepunktete Linie zeigt die Richtung von Windsor aus, solange der Komet dort über dem Horizont stand. Der Schweif zeigt von der Sonne weg; seine Länge sowie Größe und Höhe des Kometen sind gezeichnet.", "es": "El cometa aparece sobre el lugar que lo tenía justo encima (en el cenit) a las 8, hora universal, hacia las 18 en Windsor. Las posiciones están calculadas con el sistema Horizons de NASA/JPL. La línea amarilla es el recorrido del cometa. Cada punto es un día elegido: a diario del 25 de junio al 6 de julio; el resto, con varios días de separación. La línea clara de puntos muestra la dirección desde Windsor cuando el cometa estaba allí sobre el horizonte. La cola apunta en sentido opuesto al Sol; su longitud y el tamaño y la altura del cometa están dibujados.", "fr": "La comète est montrée au-dessus du lieu qui l’avait à la verticale (au zénith) à 8 h, temps universel, vers 18 h à Windsor. Les positions sont calculées avec le système Horizons de la NASA et du JPL. La ligne jaune est le trajet de la comète. Chaque point est un jour choisi : tous les jours du 25 juin au 6 juillet, sinon à plusieurs jours d’intervalle. Le pointillé clair indique la direction depuis Windsor quand la comète y était au-dessus de l’horizon. La queue pointe à l’opposé du Soleil ; sa longueur, la taille et la hauteur de la comète sont dessinées."}, "steps": [{"at": 0, "event": "tebbutts-komet-1861", "text": {"sv": "Den 13 maj 1861 upptäcker John Tebbutt kometen från Windsor i Australien. Den är ännu ljussvag.", "en": "On 13 May 1861 John Tebbutt discovers the comet from Windsor, Australia. It is still faint.", "de": "Am 13. Mai 1861 entdeckt John Tebbutt den Kometen von Windsor in Australien aus. Er ist noch lichtschwach.", "es": "El 13 de mayo de 1861 John Tebbutt descubre el cometa desde Windsor, en Australia. Todavía es débil.", "fr": "Le 13 mai 1861, John Tebbutt découvre la comète depuis Windsor, en Australie. Elle est encore peu lumineuse."}}, {"at": 5613, "text": {"sv": "I juni kommer den allt närmare jorden. Den rör sig allt snabbare norrut på himlen.", "en": "In June it comes ever closer to Earth, moving north across the sky faster and faster.", "de": "Im Juni kommt er der Erde immer näher und zieht am Himmel immer schneller nach Norden.", "es": "En junio se acerca cada vez más a la Tierra y avanza cada vez más deprisa hacia el norte.", "fr": "En juin, elle s’approche de la Terre et file de plus en plus vite vers le nord."}}, {"at": 10026, "text": {"sv": "Den 29 juni syns den från norra halvklotet, före nyheten om upptäckten. Dagen efter är den som närmast: cirka 20 miljoner kilometer bort.", "en": "On 29 June it is seen from the northern hemisphere, ahead of news of the discovery. Next day it is closest: about 20 million kilometres away.", "de": "Am 29. Juni ist er auf der Nordhalbkugel zu sehen, noch vor der Entdeckungsnachricht. Tags darauf ist er am nächsten: rund 20 Millionen Kilometer.", "es": "El 29 de junio se ve desde el hemisferio norte, antes que la noticia del hallazgo. Al día siguiente está más cerca: a unos 20 millones de kilómetros.", "fr": "Le 29 juin, on la voit de l’hémisphère nord, avant la nouvelle de la découverte. Le lendemain, elle est au plus près : environ 20 millions de kilomètres."}}, {"at": 16900, "text": {"sv": "I mitten av augusti syns kometen inte längre för blotta ögat, men i teleskop ända till maj 1862. Kring den 30 juni hade jorden troligen varit inne i dess svans.", "en": "By mid-August the comet can no longer be seen with the naked eye, but telescopes follow it until May 1862. Around 30 June the Earth had probably been inside its tail.", "de": "Mitte August ist der Komet mit bloßem Auge nicht mehr zu sehen, in Teleskopen aber noch bis Mai 1862. Um den 30. Juni hatte sich die Erde wahrscheinlich in seinem Schweif befunden.", "es": "A mediados de agosto el cometa ya no se ve a simple vista, pero sí con telescopio hasta mayo de 1862. Hacia el 30 de junio la Tierra había estado probablemente dentro de su cola.", "fr": "À la mi-août, la comète n’est plus visible à l’œil nu, mais on la suit au télescope jusqu’en mai 1862. Vers le 30 juin, la Terre s’était probablement trouvée dans sa queue."}}], "track": "data/animationer/tebbutts-komet-1861.json"},
     {
       "event": "tjeljabinskmeteoren-2013", "type": "animation", "scene": "meteor", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["cbet-3423-chelyabinsk", "esa-shrbeny-chelyabinsk-catalog", "unoosa-borovicka-chelyabinsk-2014", "wp-chelyabinsk-meteor"],
@@ -190,6 +191,96 @@
         {"at": 17600, "hour": 812.8, "text": {"sv": "Signalen blir allt sämre. Den 1 september går det sista antecknade meddelandet.", "en": "The signal gets worse and worse. On 1 September the last recorded message is sent.", "de": "Das Signal wird immer schlechter. Am 1. September folgt die letzte verzeichnete Nachricht.", "es": "La señal empeora cada vez más. El 1 de septiembre se envía el último mensaje registrado.", "fr": "Le signal se dégrade de plus en plus. Le 1er septembre passe le dernier message consigné."}}
       ],
       "track": "data/animationer/atlantkabeln-1858.json"
+    },
+    {
+      "event": "saltmarschen",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ghp-dandi-march-1930",
+        "wp-salt-march",
+        "geonames-indien",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Datumen och byarna följer Gandhi Heritage Portal. Mellan rastplatserna är vägen förenklad, och många av byarna är inte med. Figuren står för hela gruppen. Wikipedia anger 385 km; dagsetapperna blir tillsammans cirka 410 km.",
+        "en": "The dates and villages follow the Gandhi Heritage Portal. The route between the halts is simplified, and many of the villages are left out. The figure stands for the whole group. Wikipedia gives 385 km; the daily stages add up to about 410 km.",
+        "de": "Daten und Dörfer folgen dem Gandhi Heritage Portal. Zwischen den Rastorten ist der Weg vereinfacht, und viele der Dörfer fehlen. Die Figur steht für die ganze Gruppe. Wikipedia nennt 385 km; die Tagesetappen ergeben zusammen etwa 410 km.",
+        "es": "Las fechas y las aldeas siguen el Gandhi Heritage Portal. El camino entre las paradas está simplificado y faltan muchas de las aldeas. La figura representa a todo el grupo. Wikipedia da 385 km; las etapas diarias suman unos 410 km.",
+        "fr": "Les dates et les villages suivent le Gandhi Heritage Portal. Entre les haltes, le trajet est simplifié et beaucoup de villages manquent. La figure représente tout le groupe. Wikipédia donne 385 km ; les étapes quotidiennes font au total environ 410 km."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 12 mars 1930 lämnar Gandhi ashramet i Sabarmati med 78 följeslagare.",
+            "en": "On 12 March 1930 Gandhi leaves the ashram at Sabarmati with 78 companions.",
+            "de": "Am 12. März 1930 verlässt Gandhi mit 78 Begleitern den Aschram in Sabarmati.",
+            "es": "El 12 de marzo de 1930, Gandhi sale del ashram de Sabarmati con 78 acompañantes.",
+            "fr": "Le 12 mars 1930, Gandhi quitte l’ashram de Sabarmati avec 78 compagnons."
+          }
+        },
+        {
+          "at": 4100,
+          "hour": 150,
+          "text": {
+            "sv": "De går från by till by i protest mot det brittiska saltmonopolet.",
+            "en": "They walk from village to village in protest against the British salt monopoly.",
+            "de": "Sie gehen von Dorf zu Dorf, aus Protest gegen das britische Salzmonopol.",
+            "es": "Van de aldea en aldea en protesta contra el monopolio británico de la sal.",
+            "fr": "Ils vont de village en village pour protester contre le monopole britannique du sel."
+          }
+        },
+        {
+          "at": 8400,
+          "hour": 341.5,
+          "text": {
+            "sv": "Den 26 mars når de Broach, dagens Bharuch, och korsar floden Narmada.",
+            "en": "On 26 March they reach Broach, today’s Bharuch, and cross the Narmada river.",
+            "de": "Am 26. März erreichen sie Broach, heute Bharuch, und überqueren die Narmada.",
+            "es": "El 26 de marzo llegan a Broach, hoy Bharuch, y cruzan el río Narmada.",
+            "fr": "Le 26 mars, ils arrivent à Broach, l’actuelle Bharuch, et passent la Narmada."
+          }
+        },
+        {
+          "at": 12400,
+          "hour": 491.5,
+          "text": {
+            "sv": "Den 1 april hålls ett stort möte i Surat.",
+            "en": "On 1 April a mass meeting is held in Surat.",
+            "de": "Am 1. April findet in Surat eine große Versammlung statt.",
+            "es": "El 1 de abril se celebra un gran mitin en Surat.",
+            "fr": "Le 1er avril, un grand rassemblement a lieu à Surat."
+          }
+        },
+        {
+          "at": 15400,
+          "hour": 578,
+          "text": {
+            "sv": "Den 5 april är de framme i Dandi vid havet.",
+            "en": "On 5 April they arrive at Dandi, by the sea.",
+            "de": "Am 5. April erreichen sie Dandi am Meer.",
+            "es": "El 5 de abril llegan a Dandi, junto al mar.",
+            "fr": "Le 5 avril, ils arrivent à Dandi, sur la côte."
+          }
+        },
+        {
+          "at": 17800,
+          "hour": 600,
+          "text": {
+            "sv": "Den 6 april bryter Gandhi mot saltlagen. Människor i hela Indien följer efter, och över 60 000 fängslas.",
+            "en": "On 6 April Gandhi breaks the salt law. People across India follow, and more than 60,000 are jailed.",
+            "de": "Am 6. April bricht Gandhi das Salzgesetz. Menschen in ganz Indien folgen ihm, und über 60.000 werden inhaftiert.",
+            "es": "El 6 de abril, Gandhi infringe la ley de la sal. Le siguen personas de toda la India, y más de 60 000 son encarceladas.",
+            "fr": "Le 6 avril, Gandhi enfreint la loi sur le sel. Dans toute l’Inde, on suit son exemple, et plus de 60 000 personnes sont emprisonnées."
+          }
+        }
+      ],
+      "track": "data/animationer/saltmarschen.json"
     },
     {
       "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
