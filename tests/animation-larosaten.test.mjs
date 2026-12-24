@@ -24,7 +24,7 @@ test('serien om lärosäten: varje plats får minst 1,1 sekund, och stegen byts 
 });
 
 test('serien om lärosäten: texten säger att det är ett urval och en definitionsfråga, och rangordnar aldrig', () => {
-  assert.match(m.caption.sv, /urval.*definitionsfråga.*Nalanda.*877.*1067/);
+  assert.match(m.caption.sv, /urval.*definitionsfråga.*Nalanda.*877.*1067.*Nsukka.*1955.*1960/);
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) {
     assert.doesNotMatch(s.sv, /äldst|störst|främst|\bförst/i);
     assert.doesNotMatch(s.en, /oldest|largest|leading|\bfirst\b/i);

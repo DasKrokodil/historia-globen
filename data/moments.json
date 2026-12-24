@@ -1245,7 +1245,9 @@
         "uc-historia",
         "ebsco-kairouniversitetet-1908",
         "banglapedia-dhakauniversitetet",
-        "unn-om-universitetet"
+        "unn-om-universitetet",
+        "wp-university-of-al-qarawiyyin",
+        "wp-nalanda-mahavihara"
       ],
       "events": [
         "al-qarawiyyin-grundas",
@@ -1267,21 +1269,21 @@
         "universitetet-i-nsukka-1960"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval, inte alla lärosäten. Året är när lärosätet grundades, enligt det självt eller en etablerad källa, även om det började som moské, skola eller college. Vad som räknas som universitet är en definitionsfråga. Äldre lärosäten finns också, som Nalanda i Indien. Källorna skiljer sig: al-Qarawiyyin i Fès dateras till 857 eller 877, och Nizamiyya i Bagdad grundades 1065 men invigdes 1067. Åren går olika fort.",
-        "en": "The dots are a selection, not every place of learning. The year is when the institution was founded, according to itself or an established source, even if it began as a mosque, school or college. What counts as a university is a matter of definition. There are older places of learning too, such as Nalanda in India. Sources differ: al-Qarawiyyin in Fez is dated to 857 or 877, and the Nizamiyya in Baghdad was founded in 1065 but inaugurated in 1067. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl, nicht alle Lehrstätten. Das Jahr nennt die Gründung laut der Einrichtung selbst oder einer etablierten Quelle, auch wenn sie als Moschee, Schule oder College begann. Was als Universität zählt, ist eine Frage der Definition. Es gibt auch ältere Lehrstätten wie Nalanda in Indien. Die Quellen weichen ab: al-Qarawiyyin in Fès wird auf 857 oder 877 datiert, die Nizamiyya in Bagdad wurde 1065 gegründet, aber 1067 eröffnet. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección, no todos los centros de enseñanza. El año es el de la fundación según la propia institución o una fuente reconocida, aunque empezara como mezquita, escuela o colegio. Qué cuenta como universidad es cuestión de definición. También hay centros más antiguos, como Nalanda, en la India. Las fuentes difieren: al-Qarawiyyin, en Fez, se fecha en 857 o 877, y la Nizamiyya de Bagdad se fundó en 1065, pero se inauguró en 1067. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection, pas tous les lieux d’enseignement. L’année est celle de la fondation selon l’établissement lui-même ou une source reconnue, même s’il a commencé comme mosquée, école ou collège. Ce qui compte comme université est affaire de définition. Il existe aussi des lieux plus anciens, comme Nalanda en Inde. Les sources divergent : al-Qarawiyyin, à Fès, est datée de 857 ou de 877, et la Nizamiyya de Bagdad fut fondée en 1065 mais inaugurée en 1067. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval, inte alla lärosäten. Året är när lärosätet grundades, enligt det självt eller en etablerad källa, även om det började som moské, skola eller college. Vad som räknas som universitet är en definitionsfråga. Äldre lärosäten finns också, som Nalanda i Indien. Källorna skiljer sig: al-Qarawiyyin i Fès dateras till 857, 859 eller 877. Nizamiyya i Bagdad grundades 1065 men invigdes 1067, och Nsukka grundades 1955 men visas vid invigningen 1960. Åren går olika fort.",
+        "en": "The dots are a selection, not every place of learning. The year is when the institution was founded, according to itself or an established source, even if it began as a mosque, school or college. What counts as a university is a matter of definition. There are older places of learning too, such as Nalanda in India. Sources differ: al-Qarawiyyin in Fez is dated to 857, 859 or 877. The Nizamiyya in Baghdad was founded in 1065 but inaugurated in 1067, and Nsukka was founded in 1955 but is shown at its opening in 1960. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl, nicht alle Lehrstätten. Das Jahr nennt die Gründung laut der Einrichtung selbst oder einer etablierten Quelle, auch wenn sie als Moschee, Schule oder College begann. Was als Universität zählt, ist eine Frage der Definition. Es gibt auch ältere Lehrstätten wie Nalanda in Indien. Die Quellen weichen ab: al-Qarawiyyin in Fès wird auf 857, 859 oder 877 datiert. Die Nizamiyya in Bagdad wurde 1065 gegründet, aber 1067 eröffnet; Nsukka wurde 1955 gegründet und erscheint zur Eröffnung 1960. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección, no todos los centros de enseñanza. El año es el de la fundación según la propia institución o una fuente reconocida, aunque empezara como mezquita, escuela o colegio. Qué cuenta como universidad es cuestión de definición. También hay centros más antiguos, como Nalanda, en la India. Las fuentes difieren: al-Qarawiyyin, en Fez, se fecha en 857, 859 o 877. La Nizamiyya de Bagdad se fundó en 1065, pero se inauguró en 1067, y Nsukka se fundó en 1955, pero aparece en su inauguración, en 1960. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection, pas tous les lieux d’enseignement. L’année est celle de la fondation selon l’établissement lui-même ou une source reconnue, même s’il a commencé comme mosquée, école ou college. Ce qui compte comme université est affaire de définition. Il existe aussi des lieux plus anciens, comme Nalanda en Inde. Les sources divergent : al-Qarawiyyin, à Fès, est datée de 857, 859 ou 877. La Nizamiyya de Bagdad fut fondée en 1065 mais inaugurée en 1067, et Nsukka, fondée en 1955, apparaît à son inauguration en 1960. Les années défilent à vitesse variable."
       },
       "steps": [
         {
           "at": 0,
           "text": {
             "sv": "I Fès byggs en moské som blir lärosäte. Changsha får en akademi 976.",
-            "en": "In Fez a mosque becomes a place of learning. Changsha gets an academy in 976.",
-            "de": "In Fès wird eine Moschee zur Lehrstätte. Changsha erhält 976 eine Akademie.",
-            "es": "En Fez, una mezquita se vuelve centro de enseñanza. Changsha: academia en 976.",
-            "fr": "À Fès, une mosquée devient lieu d’enseignement. Changsha : académie en 976."
+            "en": "In Fez a mosque is built that becomes a place of learning. Changsha gets an academy in 976.",
+            "de": "In Fès entsteht eine Moschee, später Lehrstätte. Changsha erhält 976 eine Akademie.",
+            "es": "En Fez se construye una mezquita, luego centro de enseñanza. Changsha: academia en 976.",
+            "fr": "À Fès, on bâtit une mosquée, futur lieu d’enseignement. Changsha : académie en 976."
           }
         },
         {

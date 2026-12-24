@@ -14,7 +14,7 @@
     {"event": "universitetet-santo-tomas-1611", "name": {"sv": "Manila", "en": "Manila", "de": "Manila", "es": "Manila", "fr": "Manille"}, "dy": 16, "keep": "all"},
     {"event": "harvard", "name": {"sv": "Harvard, USA", "en": "Harvard, USA", "de": "Harvard, USA", "es": "Harvard, EE. UU.", "fr": "Harvard, États-Unis"}, "side": "west", "keep": "wide"},
     {"event": "fourah-bay-college-grundas", "name": {"sv": "Freetown", "en": "Freetown", "de": "Freetown", "es": "Freetown", "fr": "Freetown"}, "side": "west"},
-    {"event": "south-african-college-1829", "name": {"sv": "Kapstaden", "en": "Cape Town", "de": "Kapstadt", "es": "Ciudad del Cabo", "fr": "Le Cap"}, "keep": "all"},
+    {"event": "south-african-college-1829", "name": {"sv": "Kapstaden", "en": "Cape Town", "de": "Kapstadt", "es": "Ciudad del Cabo", "fr": "Le Cap"}, "dy": 12, "keep": "all"},
     {"event": "calcuttauniversitetet-grundas", "name": {"sv": "Calcutta", "en": "Calcutta", "de": "Kalkutta", "es": "Calcuta", "fr": "Calcutta"}},
     {"event": "syrian-protestant-college-oppnar-1866", "name": {"sv": "Beirut", "en": "Beirut", "de": "Beirut", "es": "Beirut", "fr": "Beyrouth"}, "dy": -14},
     {"event": "canterbury-college-1873", "name": {"sv": "Christchurch", "en": "Christchurch", "de": "Christchurch", "es": "Christchurch", "fr": "Christchurch"}, "side": "west"},
