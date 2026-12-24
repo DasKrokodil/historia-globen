@@ -15,8 +15,8 @@ export const DEFAULT_PREVIEW_MA = 66;
 // Provläget ?prova=jorden (#397): start på kartsteget 250 miljoner år, i nivån Fanerozoikum och med lugn fart, så att Spela upp visar hur
 // kontinenterna flyttar sig därifrån till i dag. En adress som redan har en vy (hashen) gäller före starttiden.
 export const PROVA_START = { ma: 250, view: 'phanerozoic', speed: 10, lat: 5, lon: 15 }; // lat och lon: mitt över landmassan i kartsteget
-// Turerna i jordens läge (#1520, #4702), i den ordning startknapparna står
-const EARTH_TOURS = ['pangea', 'dinosaurernas-tid', 'bergskedjorna'];
+// Turerna i jordens läge (#1520, #4702, #4732), i den ordning startknapparna står
+const EARTH_TOURS = ['pangea', 'dinosaurernas-tid', 'fjaderdinosaurierna', 'rekordjattarna', 'bergskedjorna'];
 const START_HASH = globalThis.location?.hash ?? ''; // läses när modulen laddas: sidan skriver själv en hash strax efter starten
 
 /** Ber adressen (location.search) om förhandsvisningen? */

@@ -3456,13 +3456,30 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
   });
+  // Syns animationen? Skärmbilden med dess 3D-objekt jämförs med samma vy utan dem (#4772). gruppen fångas när den läggs på klotet.
+  const fangaAnimation = tp => tp.evaluate(async () => {
+    const { THREE } = await import(new URL('js/globe.js', document.baseURI).href), lagg = THREE.Object3D.prototype.add;
+    THREE.Object3D.prototype.add = function (...o) { for (const x of o) if (x.material?.uniforms?.runt) window.__vag = x; return lagg.apply(this, o); };
+  });
+  const animationSyns = async (tp, minst) => {
+    const bild = async synlig => {
+      await tp.evaluate(v => { window.__vag.visible = v; document.dispatchEvent(new Event('visibilitychange')); }, synlig);
+      await tp.waitForTimeout(400);
+      return PNG.sync.read(await tp.screenshot());
+    };
+    const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
+    const med = await bild(true), brus = skilda(med, await bild(true)), n = skilda(med, await bild(false));
+    await bild(true);
+    if (n < minst || n < brus * 5) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
+    return `${n} bildpunkter, brus ${brus}`;
+  };
   await check('Provläget Animationer: tsunamin 1960 startar bara när besökaren trycker, når Hilo vid källans tid och slutar med texten om tragedin (#4739)', async () => {
     const id = 'jordbavningen-i-valdivia-1960';
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-      await tp.goto(`${BASE}?prova=animationer&lang=sv#y=1960&l=events,moments`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?prova=animationer&lang=sv#y=1960&c=-38.14,-73.41,1`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
       await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
@@ -3470,6 +3487,7 @@ async function run(browser, vp) {
       await kort.waitFor({ timeout: T.load });
       await tp.waitForTimeout(500);
       if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
       await kort.click();
       await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[2].text.sv, { timeout: T.load });
       const hilo = tp.locator('.animation-etikett', { hasText: 'Hilo' });
@@ -3480,9 +3498,11 @@ async function run(browser, vp) {
       const text = await tp.locator('#animation').innerText();
       if (!text.includes(steg.at(-1).text.sv) || !text.includes('23 maj 19:11') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
       await tp.locator('#animation-stang').click();
       await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
     } finally { await tctx.close(); }
   });
   await check('Provläget Animationer: tryckvågen från Hunga Tonga 2022 startar bara när besökaren trycker, når Tokyo vid källans tid och går att stoppa och stänga (#4739)', async () => {
@@ -3606,21 +3626,21 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språkens historia (?prova=sprakhistoria): fyra lägen på ett mörkt klot, kort med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
-      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=sprakhistoria`);
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('läget hämtas innan någon har tryckt');
+      await tp.locator('#sprak-oppna').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click());
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
       for (const lage of ['roster', 'slakt', 'moten', 'ensamma']) {
         await d.locator(`input[value="${lage}"]`).check({ force: true });
         const rader = d.locator('.prova-sprak-lista button');
         if (await rader.count() < 3) throw new Error(`${lage}: färre än tre poster`);
-        for (let i = 0; i < await rader.count(); i++) {
+        for (let i = 0; i < await rader.count(); i += 4) { // var fjärde: att alla poster har källa kontrollerar scripts/validate-site.py
           await rader.nth(i).click();
           const m = await d.evaluate(x => ({ kalla: !!x.querySelector('.prova-sprak-kort .prova-sprak-kalla a'), vald: x.querySelectorAll('.prova-sprak-lista [aria-pressed="true"]').length,
             nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
@@ -3628,6 +3648,10 @@ async function run(browser, vp) {
         }
         if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
       }
+      // Var är svenskan? leder till släktingen
+      await d.locator('.prova-sprak-svenskan summary').click();
+      await d.locator('.prova-sprak-svenskan button').click();
+      if (!await d.locator('input[value="slakt"]').isChecked() || !/Svenska/.test(await d.locator('.prova-sprak-kort h3').first().textContent())) throw new Error('svenskan leder inte till sin släkting');
       // Tiden ändrar vad som lyser: vid tidens början går inget att läsa, senare gör det det
       await d.locator('input[value="roster"]').check({ force: true });
       const tid = d.locator('#prova-sprak-tid');
@@ -3638,7 +3662,8 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakhistoria.png`) });
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
-      await tp.locator('#prova-sprak-oppna').click(); // en ny WebGL-yta varje gång
+      if (!await tp.evaluate(() => ['btn-layers', 'more-toggle'].includes(document.activeElement.id))) throw new Error('fokus hamnar fel när läget stängs');
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click()); // en ny WebGL-yta varje gång
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
@@ -21387,6 +21412,38 @@ async function run(browser, vp) {
       if (!slut.dolda || slut.fokus !== 'dinosaurernas-tid' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${steps.length} steg, tiden följer och reglaget kommer tillbaka`;
+    } finally { await cp.close(); }
+  });
+
+  // Fjäderdinosaurierna och Rekordjättarna (#4732): samma kort som Dinosaurernas tid; varje steg har sin figur, sina bilder och ryms på skärmen
+  await check('jordens läge: turerna Fjäderdinosaurierna och Rekordjättarna visar figur, bilder och text i varje steg (#4732)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      let antal = 0;
+      for (const id of ['fjaderdinosaurierna', 'rekordjattarna']) {
+        const steps = await cp.evaluate(async t => (await (await fetch(`data/turer/jordens/${t}.json`)).json()).steps.map(s => ({ title: s.title.sv, text: s.text.sv, figures: s.figures.map(f => f.form).join(' '), images: s.images.length, fact: !!s.fact })), id);
+        const card = cp.locator(`.geo-tour[data-tour="${id}"]`), start = cp.locator(`.geo-tour-start[data-tour="${id}"]`), mer = cp.locator('.geo-more-btn');
+        await start.waitFor({ state: 'attached', timeout: T.load });
+        if (await mer.isVisible() && !(await start.isVisible())) await mer.click();
+        await start.click({ timeout: T.step });
+        for (const [i, s] of steps.entries()) {
+          await cp.waitForFunction(([t, title, f, n]) => { const k = document.querySelector(`.geo-tour[data-tour="${t}"]`), b = [...k.querySelectorAll('.geo-tour-pic img')];
+            return k.querySelector('.geo-tour-title')?.textContent === title && document.querySelector('canvas[data-dinosaurier]')?.dataset.dinosaurier === f && b.length === n && b.every(x => x.complete && x.naturalWidth > 0); }, [id, s.title, s.figures, s.images], { timeout: T.step });
+          const v = await card.evaluate(k => ({ text: k.querySelector('.geo-tour-text').textContent, fact: k.querySelectorAll('.geo-tour-fact').length, inom: k.querySelector('.geo-tour-nav').getBoundingClientRect().bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth }));
+          if (v.text !== s.text || v.fact !== (s.fact ? 1 : 0) || !v.inom || v.over > 0) throw new Error(`${id}, steg ${i + 1}: ${JSON.stringify(v)}`);
+          await card.locator('.geo-play').click({ timeout: T.step }); // Nästa, och Klar i sista steget
+          antal++;
+        }
+        if (await card.isVisible()) throw new Error(`${id}: kortet står kvar efter Klar`);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${antal} steg i två turer`;
     } finally { await cp.close(); }
   });
 
