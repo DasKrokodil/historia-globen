@@ -9,13 +9,13 @@
   "play": [2800, 17000],
   "quiet": true,
   "stop": [[100, 222, 420], [223, 243, 1000], [244, 277, 5900], [278, 344, 600], [345, 20, 1750]],
-  "camera": [[0, 38, -12, 1.5], [1.5, 40, -14, 1.35], [4, 40, -20, 1.15], [7, 28, -38, 1.0], [9, 28, -38, 1.0]],
+  "camera": [[0, 38, -12, 1.5], [1.5, 40, -14, 1.35], [4, 40, -22, 1.15], [7, 27, -52, 1.0], [9, 26, -56, 1.0]],
   "places": [
     {"name": {"sv": "Trolig startpunkt", "en": "Probable starting point", "de": "Vermuteter Ausgangspunkt", "es": "Origen probable", "fr": "Origine probable"}, "side": "west", "dy": 16},
     {"row": 0, "name": {"sv": "Lissabon", "en": "Lisbon", "de": "Lissabon", "es": "Lisboa", "fr": "Lisbonne"}},
     {"row": 7, "name": {"sv": "Madeira", "en": "Madeira", "de": "Madeira", "es": "Madeira", "fr": "Madère"}, "side": "west", "dy": 44},
     {"row": 6, "name": {"sv": "Kinsale, Irland", "en": "Kinsale, Ireland", "de": "Kinsale, Irland", "es": "Kinsale, Irlanda", "fr": "Kinsale, Irlande"}, "side": "west"},
-    {"row": 8, "name": {"sv": "Barbados", "en": "Barbados", "de": "Barbados", "es": "Barbados", "fr": "Barbade"}, "side": "west", "dy": 40}
+    {"row": 8, "name": {"sv": "Barbados", "en": "Barbados", "de": "Barbados", "es": "Barbados", "fr": "Barbade"}, "dy": 26}
   ],
   "columns": ["lat", "lon", "minutes"],
   "rows": [
