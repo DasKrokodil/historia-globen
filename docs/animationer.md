@@ -17,6 +17,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/luftexplosion.js` | Varianten av `meteor` för en explosion som ingen mätte (`burst` i track): beräknad bana, en kil för hållen som källorna ger, en cirkel lika stor som den fällda skogen och avstånd i stället för klockslag (Tunguska 1908) |
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js`, `meteor.js` och `luftexplosion.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
+| `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
 ## Lägga till en animation
@@ -31,7 +32,9 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte` och `serie` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `uppfart`, `manfard`, `askmoln`, `balte` och `serie` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+
+`strid` (ett slag som schematisk skiss) är också byggd, se "Slaget: strid" längre ned.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -42,10 +45,11 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Zhang Qian 138 f.Kr., Hōkūleʻa 1976, Atlantkabeln 1858, Ibn Battuta 1325–1354, Zheng He 1431–1433, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
-| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001 |
-| Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Uppskjutning som slutar i en olycka (byggd) | `uppfart` | sekund, höjd (meter) | tid och höjd för starten och slutet | Challenger 1986 |
+| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
+| Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
+| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
@@ -108,7 +112,7 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - `columns`: `["lat", "lon", "minutes"]`, en rad per uppmätt plats. `minutes` räknas från `start` (UTC).
 - `hours` är hur många timmar som visas och `play` mellan vilka millisekunder. En plats som nås efter *h* timmar tänds vid `play[0] + (play[1] − play[0]) · h / hours`; använd samma tal i `steps`.
 - `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `point` är en plats vars tid inte räknas in i farten (motpunkten, eller explosionen vid Krakatau, som kom 36 minuter före den del av vågen som mättes), `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
-- `clock` (valfri): en text på fem språk med `{time}`. Då visar rutan hela timmar efter starten i stället för världstid. `time` på en plats är skyltens egen tidstext. Använd dem när starten inte har ett säkert klockslag. Kaskadiazonen 1700 är förlagan: där är raderna avlästa ur timlinjerna i en publicerad simulering, och det står i `caption`.
+- `clock` (valfri): en text på fem språk med `{time}`. Då visar rutan hela timmar efter starten i stället för världstid. `time` på en plats är skyltens egen tidstext. Använd dem när starten inte har ett säkert klockslag. Saknas `start` helt visar `clock` timmar och minuter, faktarutans sken döljs och mobilen visar bara platsernas namn: Storeggaskredet är förlagan. Kaskadiazonen 1700 är förlagan: där är raderna avlästa ur timlinjerna i en publicerad simulering, och det står i `caption`.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - Valfritt: utan `start` visar rutan och skyltarna tiden efter skalvet, avrundad till tio minuter, i stället för världstid (Lissabon 1755, där tiderna kommer från vittnen). `origin` är platsen där vågen börjar (latitud, longitud), om händelsens markör ligger på en annan plats, som vid Tōhoku 2011. `iso` är timmar mellan de svaga linjerna (5 om den saknas). `stop` är håll där vågen inte ska ritas förbi ett smalt land, till exempel Malackahalvön: `[från, till, km]`, riktningar i grader från norr medsols och km från startplatsen. `quiet: true` är för katastrofer: faktarutan med sin bild och händelsernas färgade sken döljs medan animationen visas.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
@@ -149,7 +153,7 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - `utanKort: true` i en scen döljer faktarutan, och därmed dess bild, så länge animationen visas. Rutans knappar styr då allt.
 - `stilla: true` i en scen betyder att inget rör sig: Spela om visas inte, Platt karta hänvisar inte till en rörelse på jordgloben, och rutan har samma höjd hela tiden så att kartan står still även på mobil.
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
-- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945.
+- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
 - Lägg inte till ringar, sken, skakningar eller moln här.
@@ -184,3 +188,18 @@ En flykt som är för liten för att synas på en jordglob ritas som en förstor
 
 ## Resan till månen: `manfard`
 Tre delar: varven runt jorden på klotet, resan i en skiss där jorden, månen och avståndet har samma skala, och månen förstorad med månkartan ur `data/rymd.json`. `rows` har `hour`, `km` (från jorden), `lat` och `lon`. De tre första raderna är uppskjutningen, punkten där banan runt jorden börjar och punkten där farkosten lämnar den; de övriga har bara avstånd (`lat` och `lon` är 0). `start` är uppskjutningen, `hours` landningen och `places[0].point` landningsplatsen på månen. Banans lutning och omloppstid för Apollo 11 står i scenen. En annan månfärd (Apollo 12-17) behöver få dem ur `track`.
+
+## Slaget: `strid`
+Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](beslut/2026-12-24-krigsanimationer-forsok-4739.md)). Crécy 1346 är förlagan. Ett nytt slag behöver bara en post och en fil i `data/animationer/`.
+
+- `era`: `medieval` (pilar i skurar), `gunpowder` (salvor), `industrial` (tät eld) eller `modern`. Tidsåldern avgör hur skotten ser ut, sorten i `units` hur trupperna ser ut.
+- `frame`: skissens kanter `[väst, syd, öst, nord]` i egna enheter, med händelsens plats i nollpunkten. Norr är alltid uppåt. Håll den cirka 100 × 64, annars ryms den inte på en mobil.
+- `sides`: två sidor med namn och platsen för namnet. Den första är pergament med fyllda tecken och den andra ljusblå med ihåliga, så att de skiljs åt utan färg; de väger lika. På mobil står det ena namnet i en remsa ovanför skissen och det andra under.
+- `terrain`: `river`, `line`, `fence`, `slope` (strecken pekar nedför, åt höger om linjen), `area` (vatten, konvex yta) och `place`. `wide` visas bara på bred skärm.
+- `units`: `side`, `kind` (`foot`, `bow`, `horse`, `gun`, `cannon`, `ship`, `plane`), `at`, `facing` (grader från norr) och `size` (tecken i bredd och djup, inte ett antal soldater).
+- `rows`: `unit` (numret i `units`), `action` (0 går, 1 skjuter mot `x`, `y`, 2 viker, 3 slås ut på platsen), `from` och `to` i **animationens millisekunder**, `x`, `y` och `facing`. Raderna för en trupp står i tidsordning. Den som viker eller slås ut glesnar och bleknar, och pilen blir streckad.
+- `times`: texten i rutans klocka. Skriv klockslag bara när källan har dem, annars dygnets del. Byt den samtidigt som ett steg, så att klockan och texten hör ihop.
+
+**Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
+
+**Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.

@@ -2,8 +2,8 @@
 // att visas på jordgloben. Delas av raket.js, uppfart.js och manfard.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 
-/** kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. fri: ytan [topp, botten] mellan sidhuvudet och rutan i mobil. plats: [lon, lat]. storst: högsta bredden i bildpunkter. kort: faktarutan syns till höger på en bred skärm. */
-export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat], kanter: { vanster, hoger, upp, ner }, bredd, storst = 640, kort = true }) {
+/** exakt: skyltarna hålls på skissens plana yta, så att de står rätt även nära kanten. kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. fri: ytan [topp, botten] mellan sidhuvudet och rutan i mobil. plats: [lon, lat]. storst: högsta bredden i bildpunkter. kort: faktarutan syns till höger på en bred skärm. */
+export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat], kanter: { vanster, hoger, upp, ner }, bredd, storst = 640, kort = true, exakt = false }) {
   const m = bredd * R / (vanster + hoger); // en enhet
   const start = latLonToVec3(lat, lon, 1), UPPAT = new THREE.Vector3(0, 1, 0), [mx, my] = [(hoger - vanster) / 2, (upp - ner) / 2];
   // x åt öster och y åt norr vid skissens mitt, så att den står rakt i bild
@@ -15,7 +15,7 @@ export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat
   const friYta = () => {
     const w = globe.canvas.clientWidth, [v, h] = smal() ? [0, w] : [kort ? 404 : Math.max(404, Math.min(w * 0.42, huvud?.getBoundingClientRect().right ?? 0)), kort && w > 1200 ? w - 420 : w]; // faktarutan är dold upp till 1200 px, som i css/style.css. En stor skiss (kort: false) går också fri från sidhuvudet
     const hojd = smal() && fri?.() ? fri()[1] - fri()[0] - 8 : Infinity; // en lång text i rutan gör ytan låg: då blir skissen något mindre
-    const px = Math.min(storst, (h - v) * (smal() ? 0.9 : 0.94), Math.max((h - v) * 0.75, hojd * (vanster + hoger) / (upp + ner)));
+    const px = Math.min(storst, (h - v) * (smal() ? 0.9 : 0.94), Math.max((h - v) * (exakt ? 0.5 : 0.75), hojd * (vanster + hoger) / (upp + ner)));
     return { px, sida: ((v + h) / 2 - w / 2) / px * bredd };
   };
   // Ligger skissen vid sidan av skärmens mitt lutar norr i bilden: vrid tillbaka så att den står vågrätt
@@ -64,7 +64,7 @@ export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat
     /** Skissens enheter per bildpunkt på skärmen. */
     enhet: () => (vanster + hoger) / friYta().px,
     tona(del) { for (const y of ytor) y.material.opacity = y.full * del; },
-    skylt(x, y, namn, tid, dx, dy, mitt = false) { const l = etikett(lonlat(x, y), namn, tid, { dx, dy, mitt, ungefar: false }); l.tack(true); return l; },
+    skylt(x, y, namn, tid, dx, dy, mitt = false) { const l = etikett(lonlat(x, y), namn, tid, { dx, dy, mitt, ungefar: false }); l.tack(true); if (exakt) { plan.updateMatrix(); l.flytta(new THREE.Vector3(x, y, 0).applyMatrix4(plan.matrix)); } return l; },
     /** Kameran rakt över skissen, så nära att den fyller den fria bredden. */
     kamera() {
       const { px, sida } = friYta(), avst = bredd * R * globe.canvas.clientHeight / (px * 2 * Math.tan(globe.camera.fov * Math.PI / 360)) + 1.03 * R;

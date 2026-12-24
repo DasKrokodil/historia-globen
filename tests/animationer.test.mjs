@@ -7,6 +7,7 @@ import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
+const utanSlag = animationer.filter(m => m.scene !== 'strid'); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
@@ -183,6 +184,18 @@ test('vågen: fälten som scenen behöver finns, och platsernas rader finns', ()
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
+});
+
+test('Storeggaskredet: tiden räknas från skredet, inget klockslag ges och stegen följer modellens tider', () => {
+  const post = animationer.find(m => m.event === 'storeggaskredet'), tr = las(post.track), fran = byId[post.event].location.coordinates;
+  assert.equal(tr.start, undefined); // ingen källa vet dagen eller klockslaget
+  assert.deepEqual(tr.rows.slice(3, 5).map(r => r[2]), [90, 90]); // Shetland och Färöarna efter 1,5 timmar
+  assert.ok(tr.rows.every(r => r[2] <= tr.hours * 60));
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / (tr.hours * 60));
+  assert.deepEqual(post.steps.slice(1).map(s => s.at), [at(35), at(90), at(120)]);
+  const fart = tr.rows.map(([lat, lon, min]) => vinkel(fran, [lon, lat]) * 6371 / (min / 60)); // km/h: en rimlig fart för en våg i öppet hav och på sockeln
+  assert.ok(fart.every(v => v > 200 && v < 800), fart.map(Math.round).join());
+  assert.match(post.steps.at(-1).text.sv, /tragedi.*uppskattning/);
 });
 
 test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar när vågen är framme', () => {
@@ -572,18 +585,30 @@ test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de bela
   assert.ok(t.rows.every((r, i) => !i || r[1] > t.rows[i - 1][1]));
 });
 
+test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den sista naturliga smittan skild från laboratoriet', () => {
+  const post = animationer.find(m => m.event === 'smittkoppor-utrotas'), tr = las(post.track);
+  assert.deepEqual(tr.rows.map(r => r.slice(2).join('-')), ['1977-10-26', '1978-9-11', '1979-10-26', '1980-5-8']);
+  assert.ok(!tr.columns.includes('minute')); // källan har inga klockslag
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5);
+  assert.match(post.steps[1].text.sv, /laboratorium/);
+  assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
     'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
     'challenger-olyckan-1986',
+    'folkmordet-i-rwanda',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'storeggaskredet',
     'tambora-1815',
     'titanic-sjunker',
     'tjernobylkatastrofen',
