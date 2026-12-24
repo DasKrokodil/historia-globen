@@ -16,6 +16,63 @@
   "es": "De la cautividad del emperador en 1449 a la caída de Tungning en 1683, y por qué los especialistas discrepan sobre qué hundió a los Ming y cuándo cayeron.",
   "fr": "De la captivité de l’empereur en 1449 à la chute de Tungning en 1683, et pourquoi les spécialistes ne s’accordent pas sur ce qui a fait tomber les Ming ni sur le moment de leur chute."
  },
+ "takeaways": [
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "I april 1644 intog upprorsledaren Li Zicheng Peking, och kejsar Chongzhen tog sitt liv.",
+    "en": "In April 1644 the rebel leader Li Zicheng took Beijing, and the Chongzhen Emperor took his own life.",
+    "de": "Im April 1644 nahm der Rebellenführer Li Zicheng Peking ein, und Kaiser Chongzhen nahm sich das Leben.",
+    "es": "En abril de 1644, el líder rebelde Li Zicheng tomó Pekín, y el emperador Chongzhen se quitó la vida.",
+    "fr": "En avril 1644, le chef rebelle Li Zicheng a pris Pékin, et l’empereur Chongzhen s’est donné la mort."
+   },
+   "sources": ["wp-chongzhen-emperor", "wp-late-ming-peasant-rebellions"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Några veckor senare besegrades Li Zicheng av Qing och Minggeneralen Wu Sangui. Qing tog över Peking.",
+    "en": "A few weeks later Li Zicheng was defeated by the Qing and the Ming general Wu Sangui. The Qing took over Beijing.",
+    "de": "Einige Wochen später wurde Li Zicheng von den Qing und dem Ming-General Wu Sangui besiegt. Die Qing übernahmen Peking.",
+    "es": "Unas semanas después, Li Zicheng fue derrotado por los Qing y el general Ming Wu Sangui. Los Qing se hicieron con Pekín.",
+    "fr": "Quelques semaines plus tard, Li Zicheng a été vaincu par les Qing et le général Ming Wu Sangui. Les Qing ont pris le contrôle de Pékin."
+   },
+   "sources": ["wp-battle-of-shanhai-pass", "wp-transition-from-ming-to-qing"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Vad fällde Ming? Forskare lyfter fram bland annat silverbrist, kyla och torka samt konflikter mellan kejsarhuset och armén. De är inte överens om vad som vägde tyngst.",
+    "en": "What brought down the Ming? Scholars point to a shortage of silver, cold and drought, and conflicts between the imperial house and the army, among other things. They do not agree on what weighed most.",
+    "de": "Was brachte die Ming zu Fall? Die Forschung verweist unter anderem auf Silbermangel, Kälte und Dürre sowie Konflikte zwischen Kaiserhaus und Armee. Sie ist sich nicht einig, was am schwersten wog.",
+    "es": "¿Qué hundió a los Ming? Los especialistas señalan, entre otras cosas, la escasez de plata, el frío y la sequía, y los conflictos entre la casa imperial y el ejército. No coinciden en qué pesó más.",
+    "fr": "Qu’est-ce qui a fait tomber les Ming ? Les spécialistes évoquent notamment la pénurie d’argent métal, le froid et la sécheresse, ainsi que des conflits entre la maison impériale et l’armée. Ils ne s’accordent pas sur ce qui a pesé le plus."
+   },
+   "sources": ["wp-ming", "wp-transition-from-ming-to-qing"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "När var det slut? Oftast anges 1644. Men den sista kejsaren i Södra Ming avrättades 1662, och det sista fästet på Taiwan föll 1683.",
+    "en": "When was it over? The usual answer is 1644. But the last emperor of the Southern Ming was executed in 1662, and the last stronghold, on Taiwan, fell in 1683.",
+    "de": "Wann war es vorbei? Meist wird 1644 genannt. Doch der letzte Kaiser der Südlichen Ming wurde 1662 hingerichtet, und die letzte Bastion auf Taiwan fiel 1683.",
+    "es": "¿Cuándo terminó todo? Lo habitual es decir 1644. Pero el último emperador de los Ming del Sur fue ejecutado en 1662, y el último bastión, en Taiwán, cayó en 1683.",
+    "fr": "Quand était-ce fini ? On donne le plus souvent 1644. Mais le dernier empereur des Ming du Sud a été exécuté en 1662, et le dernier bastion, à Taïwan, est tombé en 1683."
+   },
+   "sources": ["wp-ming", "wp-kingdom-of-tungning"]
+  },
+  {
+   "status": "okant",
+   "text": {
+    "sv": "Vi vet inte exakt hur många som dog under övergången från Ming till Qing. En uppskattning är omkring 25 miljoner människor.",
+    "en": "We do not know exactly how many people died during the transition from Ming to Qing. One estimate is around 25 million people.",
+    "de": "Wir wissen nicht genau, wie viele Menschen beim Übergang von den Ming zu den Qing starben. Eine Schätzung nennt etwa 25 Millionen Menschen.",
+    "es": "No sabemos exactamente cuántas personas murieron durante la transición de los Ming a los Qing. Una estimación habla de unos 25 millones de personas.",
+    "fr": "Nous ne savons pas exactement combien de personnes sont mortes pendant la transition des Ming aux Qing. Une estimation parle d’environ 25 millions de personnes."
+   },
+   "sources": ["wp-transition-from-ming-to-qing"]
+  }
+ ],
  "empire": "mingdynastin",
  "review": "source-checked",
  "steps": [
