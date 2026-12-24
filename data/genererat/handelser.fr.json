@@ -2771,6 +2771,9 @@
 "bussas-uppror-pa-barbados-1816":{"place":{"fr":"Barbade"},"title":{"fr":"Bussa mène une révolte contre l’esclavage à la Barbade"}},
 "nongqawuses-profetia-1856":{"place":{"fr":"Cap-Oriental, Afrique du Sud"},"title":{"fr":"La prophétie de Nongqawuse mène les Xhosas à la famine"}},
 "chateau-frontenac-oppnar-1893":{"place":{"fr":"Québec, Canada"},"title":{"fr":"L’hôtel ferroviaire Château Frontenac ouvre à Québec"}},
+"code-civil-1804":{"place":{"fr":"Paris, France"},"title":{"fr":"La France se dote d’un code civil unique, le Code civil"}},
+"forsta-genevekonventionen-1864":{"place":{"fr":"Genève, Suisse"},"title":{"fr":"La première Convention de Genève protège les blessés de guerre"}},
+"kvinnor-far-rosta-i-wyoming-1869":{"place":{"fr":"Cheyenne, Territoire du Wyoming, États-Unis"},"title":{"fr":"Les femmes obtiennent le droit de vote dans le Territoire du Wyoming"},"note":{"title":{"fr":"Qui pouvait voter ?"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3224,6 +3227,8 @@
 "steelpan-fods-i-trinidad-1937":{"place":{"fr":"Port-d’Espagne, Trinité-et-Tobago"},"title":{"fr":"Les bidons de pétrole deviennent musique à Trinité"}},
 "kigali-grundas-1907":{"place":{"fr":"Kigali, Rwanda"},"title":{"fr":"Kigali devient la capitale allemande au Rwanda"}},
 "afghanistans-nationalmuseum-1922":{"place":{"fr":"Kaboul, Afghanistan"},"title":{"fr":"Naissance du musée national d’Afghanistan à Kaboul"}},
+"nationernas-forbund-bildas-1920":{"place":{"fr":"Genève, Suisse (siège à partir de novembre 1920)"},"title":{"fr":"La Société des Nations est fondée pour empêcher de nouvelles guerres"}},
+"kvinnor-far-full-rostratt-i-turkiet-1934":{"place":{"fr":"Ankara, Turquie"},"title":{"fr":"Les femmes obtiennent le plein droit de vote en Turquie"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3600,6 +3605,9 @@
 "atbaras-jarnvagsarbetare-1946":{"place":{"fr":"Atbara, Soudan"},"title":{"fr":"Les cheminots d’Atbara créent le premier syndicat du Soudan"}},
 "dallol-varmerekord-1960":{"place":{"fr":"Dallol, Éthiopie"},"title":{"fr":"Dallol, le lieu habité le plus chaud de la Terre"}},
 "karnkraft-i-bilibino-1974":{"place":{"fr":"Bilibino, Tchoukotka, Russie"},"title":{"fr":"La centrale nucléaire de Bilibino démarre dans l’Arctique"}},
+"bandungkonferensen-1955":{"place":{"fr":"Bandung, Indonésie"},"title":{"fr":"Des pays d’Asie et d’Afrique se réunissent à Bandung"}},
+"romfordraget-1957":{"place":{"fr":"Rome, Italie"},"title":{"fr":"Six pays créent la CEE par le traité de Rome"}},
+"asean-bildas-1967":{"place":{"fr":"Bangkok, Thaïlande"},"title":{"fr":"Cinq pays d’Asie du Sud-Est fondent l’ASEAN"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -4038,5 +4046,8 @@
 "kvinnor-far-rosta-i-liechtenstein-1984":{"place":{"fr":"Vaduz, Liechtenstein"},"title":{"fr":"Les femmes du Liechtenstein obtiennent le droit de vote, dernières en Europe"}},
 "andorras-forsta-grundlag-1993":{"place":{"fr":"Andorre-la-Vieille, Andorre"},"title":{"fr":"Les Andorrans approuvent leur Constitution"}},
 "palaus-hajreservat-2009":{"place":{"fr":"Palaos"},"title":{"fr":"Les Palaos créent le premier sanctuaire de requins au monde"}},
-"maldivernas-regering-under-vatten-2009":{"place":{"fr":"Girifushi, Maldives"},"title":{"fr":"Le gouvernement des Maldives se réunit sous l’eau"}}
+"maldivernas-regering-under-vatten-2009":{"place":{"fr":"Girifushi, Maldives"},"title":{"fr":"Le gouvernement des Maldives se réunit sous l’eau"}},
+"rwandatribunalen-inrattas-1994":{"place":{"fr":"Arusha, Tanzanie (siège à partir de 1995)"},"title":{"fr":"L’ONU crée un tribunal pour juger le génocide au Rwanda"}},
+"sydafrikas-grundlag-1996":{"place":{"fr":"Le Cap, Afrique du Sud"},"title":{"fr":"L’Afrique du Sud se dote d’une nouvelle constitution après l’apartheid"},"note":{"title":{"fr":"À propos du lieu"}}},
+"romstadgan-antas-1998":{"place":{"fr":"Rome, Italie"},"title":{"fr":"Le Statut de Rome crée la Cour pénale internationale"},"note":{"title":{"fr":"À propos du crime d’agression"}}}
 }}
