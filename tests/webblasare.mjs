@@ -3468,7 +3468,9 @@ async function run(browser, vp) {
       return PNG.sync.read(await tp.screenshot());
     };
     const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
-    const med = await bild(true), brus = skilda(med, await bild(true)), n = skilda(med, await bild(false));
+    let med = await bild(true), brus = Infinity; // vänta tills två bilder i rad är lika (etiketter och glöd tonas in)
+    for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
+    const n = skilda(med, await bild(false));
     await bild(true);
     if (n < minst || n < brus * 5) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
     return `${n} bildpunkter, brus ${brus}`;
