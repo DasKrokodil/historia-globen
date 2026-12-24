@@ -8,14 +8,6 @@
   ],
   "medium": "sea",
   "quiet": true,
-  "clockUnit": "minutes",
-  "clock": {
-    "sv": "ca {time} min efter skalvet",
-    "en": "about {time} min after the quake",
-    "de": "ca. {time} Min. nach dem Beben",
-    "es": "unos {time} min tras el terremoto",
-    "fr": "env. {time} min après le séisme"
-  },
   "hours": 1.8,
   "play": [
     4600,
