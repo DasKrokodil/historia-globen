@@ -16,6 +16,7 @@ const SCENER = {
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
+  raket: () => import('./animationer/raket.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');

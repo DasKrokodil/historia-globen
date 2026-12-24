@@ -35,6 +35,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -102,3 +103,6 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 ## Prov att den syns
 
 Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.
+
+## Skissen: `raket`
+En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.

@@ -4029,6 +4029,7 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'goddards-raket-auburn-1926', scen: 'raket' },
     ];
     for (const { id, scen } of synliga) {
       const { tp, tctx, errs } = await touchPage();

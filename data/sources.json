@@ -12530,6 +12530,10 @@
     {"id": "wp-gagaku", "title": "Gagaku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gagaku", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-tokyo-imperial-palace", "title": "Tokyo Imperial Palace (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-san-lorenzo-rome", "title": "San Lorenzo (Rome) – Wikipedia", "url": "https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
+    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "nasa-goddard-1926", "title": "NASA: 95 Years Ago: Goddard’s First Liquid-Fueled Rocket", "url": "https://www.nasa.gov/history/95-years-ago-goddards-first-liquid-fueled-rocket/", "license": "Public domain i USA enligt NASA:s riktlinjer för media", "checked": "2026-12-24"},
+    {"id": "clark-goddard-1926", "title": "Clark University, Robert & Esther Goddard Collection: March 16, 1926: The First Liquid-Propellant Rocket Launch", "url": "https://commons.clarku.edu/goddardlaunch/", "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)", "checked": "2026-12-24"},
+    {"id": "nps-goddard-launching-site", "title": "National Park Service: Goddard Rocket Launching Site", "url": "https://www.nps.gov/articles/goddard-rocket-launching-site.htm", "license": "Public domain", "checked": "2026-12-24"},
+    {"id": "wp-goddard-rocket-launching-site", "title": "Goddard Rocket Launching Site – Wikipedia", "url": "https://en.wikipedia.org/wiki/Goddard_Rocket_Launching_Site", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }
