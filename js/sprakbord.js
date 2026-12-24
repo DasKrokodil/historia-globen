@@ -44,7 +44,7 @@ export async function createSprakbord(app) {
   const rad = delar => { let i = 0; return new Intl.ListFormat(LANG).formatToParts(delar.map(String)).map(d => d.type === 'element' ? delar[i++] : d.value); };
   /** Gränssnittstext där {platshållare} byts mot noder, så att varje ord behåller sitt språk för skärmläsaren. */
   const mall = (nyckel, varden) => u(nyckel).split(/(\{\w+\})/).map(d => varden[d.slice(1, -1)] ?? d);
-  const kallor = g => el('p', { class: 'prova-ord-kalla' }, `${ui('detail.source')} `, g.sources.map(id => kallregister[id]).filter(Boolean).map((s, i) => [i ? ', ' : '', lank(s, s.title)]));
+  const kallor = g => el('div', { class: 'prova-ord-kalla' }, el('span', { class: 'prova-ord-antal' }, ui('detail.source')), el('ul', {}, g.sources.map(id => kallregister[id]).filter(Boolean).map(s => el('li', {}, lank(s, s.title)))));
   const stor = s => s[0].toLocaleUpperCase(LANG) + s.slice(1);
 
   const grenar = tree.flatMap(f => f.branches);
@@ -81,8 +81,9 @@ export async function createSprakbord(app) {
   const glottolog = kallregister[tree[0].branches[0].languages[0].source];
   const dialog = el('dialog', { class: 'prova-ord', id: 'prova-ord', 'aria-labelledby': 'prova-ord-rubrik' },
     el('div', { class: 'prova-ord-topp' }, knapp('prova-ord-stang', '×', () => dialog.close(), { 'aria-label': ui('common.close') })),
-    el('header', { class: 'prova-ord-huvud' }, el('h2', { id: 'prova-ord-rubrik' }, u('heading')), val, el('p', {}, u('lead')), el('div', { class: 'prova-ord-gor' }, antal, alla, om)),
-    jord, teckenlista, remsa, under,
+    el('header', { class: 'prova-ord-huvud' }, el('h2', { id: 'prova-ord-rubrik' }, u('heading'), ' ', el('small', { class: 'prova-ord-antal' }, u('tag'))), val, el('p', {}, u('lead')), el('div', { class: 'prova-ord-gor' }, antal, alla, om)),
+    jord, el('div', { class: 'prova-ord-nyckel' }, teckenlista, el('p', {}, u('mean'))), remsa, under,
+    el('details', {}, el('summary', {}, u('howTitle')), el('div', { class: 'prova-ord-lasa' }, el('p', {}, u('how2')), el('p', {}, u('how')), el('p', {}, u('note')))),
     el('details', {}, el('summary', {}, u('text')), text),
     el('footer', { class: 'prova-ord-fot' },
       el('p', {}, mall('tree', { source: el('span', {}, lank({ url: 'https://glottolog.org/' }, 'Glottolog'), `, ${glottolog?.license ?? ''}`) })),
@@ -191,15 +192,15 @@ export async function createSprakbord(app) {
       lbl.querySelector('.prickar').replaceChildren(...finns(w).map((_, i) => el('i', { class: i < ute ? 'pa' : '' })));
       lbl.querySelector('.sr-only').textContent = `, ${u('count', { n: ute, total: tot })}`;
     }
-    remsa.replaceChildren(el('h3', { id: 'prova-ord-vald', lang: f.lang }, f.word), el('span', { class: 'prova-ord-antal' }, sprakNamn(f.lang), f.translit && `, ${f.translit}`),
-      el('span', { class: 'slakt' }, slaktskap(f)), knapp('prova-ord-lank', u('read'), () => { under.scrollIntoView({ block: 'start', behavior: lugn.matches ? 'auto' : 'smooth' }); under.focus({ preventScroll: true }); }));
+    remsa.replaceChildren(el('div', { class: 'vem' }, el('h3', { id: 'prova-ord-vald', lang: f.lang }, f.word), el('span', { class: 'prova-ord-antal' }, sprakNamn(f.lang), f.translit && `, ${f.translit}`)),
+      el('p', { class: 'slakt' }, slaktskap(f)), knapp('prova-ord-lank', u('read'), () => { under.scrollIntoView({ block: 'start', behavior: lugn.matches ? 'auto' : 'smooth' }); under.focus({ preventScroll: true }); }));
     const vantar = !last && avslojar(word, f, framme(), t(g.note)).length > 0;
     under.replaceChildren(
-      el('div', { class: 'forklaring', tabindex: '-1' }, el('h4', {}, u(g.kind)), vantar
+      el('div', { class: 'forklaring', tabindex: '-1' }, vantar
         ? [el('p', {}, u('wait')), knapp('prova-ord-lank', u('readAnyway'), () => { last = true; ritaText(); under.querySelector('.forklaring').focus({ preventScroll: true }); })]
-        : [el('p', { class: 'forst' }, t(g.note)), kallor(g)], ljud(f)),
-      el('div', {}, el('h4', {}, u(klart ? 'seenTitle' : 'guessTitle')), klart ? monster() : el('p', {}, u('guess')), el('p', { class: 'liten' }, u('note'))),
-      el('div', {}, el('h4', {}, u('howTitle')), el('p', { class: 'liten' }, u('how2')), el('p', { class: 'liten' }, u('how'))));
+        : [el('p', { class: 'forst' }, t(g.note)), g.kind === 'annat' && el('p', { class: 'liten' }, u('note')), kallor(g)]),
+      ljud(f) ?? '',
+      el('div', { class: 'ibilden' }, el('h4', {}, u(klart ? 'seenTitle' : 'guessTitle')), klart ? monster() : el('p', {}, u('guess'))));
     text.replaceChildren(el('ul', {}, tree.map(fam => el('li', {}, `${stor(t(fam.name))}, ${u('family')}`, el('ul', {}, fam.branches.map(b => el('li', {}, `${stor(t(b.name))}, ${u('branch')}`,
       el('ul', {}, b.languages.map(({ lang, source }) => el('li', {}, kallregister[source] ? lank(kallregister[source], stor(sprakNamn(lang))) : stor(sprakNamn(lang)), ': ',
         form(lang) ? [ordet(form(lang)), form(lang).translit && ` (${form(lang).translit})`] : u('none')))))))))),
@@ -231,6 +232,8 @@ export async function createSprakbord(app) {
   });
   val.append(...words.map(w => el('label', { 'data-ord': w.id }, el('input', { type: 'radio', name: 'prova-ord', value: w.id, onchange: () => borja(w, true) }), t(w.meaning), el('span', { class: 'prickar', 'aria-hidden': 'true' }), el('span', { class: 'sr-only' }))));
   borja(word);
+  // "Läs mer" behövs bara medan texten är utom synhåll
+  new IntersectionObserver(([e]) => remsa.classList.toggle('framme', e.isIntersecting), { root: dialog, rootMargin: '0px 0px -140px 0px' }).observe(under);
   new ResizeObserver(() => {
     const b = jord.clientWidth; if (!b || b === bredd) return;
     const fokus = falt.contains(document.activeElement);
