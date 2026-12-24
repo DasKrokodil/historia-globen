@@ -1,0 +1,54 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Rogerskommissionens rapport, kapitel III (öppnad 2026-12-24): starten den 28 januari 1986 kl. 11.38 östamerikansk tid från startplats 39B, och slutet efter 73 sekunder (tankens konstruktion gav vika vid 73,124–73,137 sekunder) på 46 000 fots höjd, här 14 000 meter (46 000 fot är 14 021 meter). Kommissionen anger inga höjder däremellan i de avsnitt som är lästa; därför ritas en jämn stigning. Banan ut över Atlanten är inte belagd här och ritas inte. Startplatsens läge är ur Wikipedia (28,6272° N, 80,6208° V). Inget annat visas: ingen farkost, ingen rök och inga delar.",
+  "source": "rogerskommissionen-1986-kap3",
+  "iso": 5,
+  "play": [
+    11000,
+    20000
+  ],
+  "camera": [
+    [
+      0,
+      28.627,
+      -80.621,
+      3
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Kennedy Space Center",
+        "en": "Kennedy Space Center",
+        "de": "Kennedy Space Center",
+        "es": "Kennedy Space Center",
+        "fr": "Kennedy Space Center"
+      }
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Höjd",
+        "en": "Height",
+        "de": "Höhe",
+        "es": "Altura",
+        "fr": "Altitude"
+      }
+    }
+  ],
+  "columns": [
+    "seconds",
+    "height"
+  ],
+  "rows": [
+    [
+      0,
+      0
+    ],
+    [
+      73,
+      14000
+    ]
+  ]
+}

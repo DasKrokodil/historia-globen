@@ -4078,6 +4078,7 @@ async function run(browser, vp) {
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
+      { id: 'challenger-olyckan-1986', scen: 'uppfart', ar: 1986 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
@@ -4094,7 +4095,7 @@ async function run(browser, vp) {
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
         await kort.waitFor({ state: 'visible', timeout: T.load });
         // Katastroferna säger inte Spela (beslut 2026-12-24)
-        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki', 'pinatubos-utbrott-1991', 'attackerna-11-september-2001', 'titanic-sjunker'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
+        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki', 'pinatubos-utbrott-1991', 'attackerna-11-september-2001', 'titanic-sjunker', 'challenger-olyckan-1986'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: knappen heter ${await kort.innerText()}`);
         if (!(await kort.getAttribute('aria-label')).startsWith(`${knapptext}: `)) throw new Error(`${id}: skärmläsarnamnet är ${await kort.getAttribute('aria-label')}`);
         /** Antalet bildpunkter i animationens gula färg (--lamp) där klotets yta ligger överst. */

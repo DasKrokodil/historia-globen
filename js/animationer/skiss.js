@@ -1,5 +1,5 @@
 // En förstorad skiss på kartan (#4739): en mörk botten med ram som ligger mot klotet vid en plats, för det som är för litet eller för stort för
-// att visas på jordgloben. Delas av raket.js och manfard.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
+// att visas på jordgloben. Delas av raket.js, uppfart.js och manfard.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 
 /** kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. fri: ytan [topp, botten] mellan sidhuvudet och rutan i mobil. plats: [lon, lat] */

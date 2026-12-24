@@ -451,6 +451,20 @@ test('Titanic 1912: utredningarnas tider och läge, stegen följer klockan, och 
   assert.ok(m.steps.at(-1).text.sv.includes('tragedi') && !/\d/.test(m.steps.at(-1).text.sv)); // inga dödstal
 });
 
+test('Challenger 1986: kommissionens tid och höjd, talen i texten går att räkna fram, och ingen klocka räknar mot olyckan', () => {
+  const m = animationer.find(x => x.event === 'challenger-olyckan-1986'), { rows, play } = las(m.track), [sek, hojd] = rows.at(-1);
+  assert.equal(sek, 73); assert.ok(Math.abs(hojd - 46000 * 0.3048) < 50); // 46 000 fot
+  assert.ok(m.steps[4].text.sv.includes(`${sek} sekunder`) && m.steps[4].text.sv.includes(`${hojd / 1000} kilometer`));
+  assert.equal(Math.round(sek / ((play[1] - play[0]) / 1000)), 8); assert.ok(m.caption.sv.includes('åtta gånger'));
+  assert.ok(m.steps[2].at <= play[0] && m.steps[4].at === play[1] && m.steps.at(-1).at > play[1]);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) for (const namn of ['Scobee', 'Smith', 'Onizuka', 'Resnik', 'McNair', 'Jarvis', 'McAuliffe']) assert.ok(m.steps.at(-1).text[l].includes(namn), `${l}: ${namn}`);
+  assert.match(fs.readFileSync(new URL('../js/animationer/uppfart.js', import.meta.url), 'utf8'), /return dag;/); // rutan visar bara datumet
+});
+
+test('Knappen på kortet säger inte Spela efter en animation med tragedy', () => {
+  assert.match(fs.readFileSync(new URL('../js/animationer.js', import.meta.url), 'utf8'), /refreshMoment\(e, \{[^}]*tragedy:/);
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -466,7 +480,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'titanic-sjunker', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'challenger-olyckan-1986', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'titanic-sjunker', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
