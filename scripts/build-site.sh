@@ -240,6 +240,15 @@ for clip in json.load(open('data/resa-ljud.json'))['klipp']:
 PY
 )
 
+# Provläget Musik (#4723): styckena läses bara med ?prova=musik; ljudfilerna i audio/musik/ enligt pieces[].file
+copy data/musik.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for piece in json.load(open('data/musik.json'))['pieces']:
+    print(piece['file'])
+PY
+)
+
 # Människoarternas bilder i artkorten (#3728): image.file (fossil eller fyndplats) och interpretation.file (tolkning)
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json

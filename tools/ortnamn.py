@@ -305,7 +305,7 @@ def own_iso(place, countries, country_ne):
         ne = country_ne.get(place.get('partOf'))
         if ne:
             return str(ne)
-    a3 = str(b.get('admin1', '')).split('-')[0]
+    a3 = str(b.get('admin1', ''))[:3]   # SWE-3429 eller ITA:Lazio (#4768)
     for f in countries['features']:
         if f['properties'].get('ADM0_A3') == a3:
             return str(iso_n3(f['properties']))
