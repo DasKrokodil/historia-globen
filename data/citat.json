@@ -2722,7 +2722,7 @@
         "fr": "poème Kimi shinitamau koto nakare"
       },
       "year": 1904,
-      "edtf": "1904~",
+      "edtf": "1904",
       "event": "rysk-japanska-kriget",
       "sources": [
         {
@@ -2828,7 +2828,6 @@
       },
       "year": 1959,
       "edtf": "1959",
-      "event": "atombomberna-hiroshima-nagasaki",
       "sources": [
         {
           "id": "wp-fr-hiroshima-mon-amour",
