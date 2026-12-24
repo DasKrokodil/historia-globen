@@ -454,6 +454,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "burley-2012-nukuleka",
         "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
@@ -810,6 +811,7 @@
         "apics-survey-75",
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
+        "b4a1a1-2025-stilla-havet",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -11022,6 +11024,7 @@
         "commons-vapen-mocambique",
         "kennett-2023-el-gigante",
         "manning-liu-slavvag-dataverse",
+        "petchey-kirch-2019-toaga",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -14978,6 +14981,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© Springer Nature (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ioannidis-2021-polynesien"
       ]
     },
     {
