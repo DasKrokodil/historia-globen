@@ -46,10 +46,10 @@ export function flytta([lon, lat], az, d) {
   const dl = Math.atan2(Math.sin(az * RAD) * Math.sin(d) * Math.cos(lat * RAD), Math.cos(d) - Math.sin(lat * RAD) * s);
   return [((lon + dl / RAD + 540) % 360) - 180, Math.asin(kl(s, -1, 1)) / RAD];
 }
-/** Vågens fart (radianer per timme) i varje hel riktning 0–359, vägd ur platserna { az, fart }: de som ligger åt samma håll väger mest. */
+/** Vågens fart (radianer per timme) i varje hel riktning 0–359, vägd ur platserna { az, fart, vikt }: de som ligger åt samma håll väger mest. */
 export const fartRunt = platser => Array.from({ length: 360 }, (_, az) => {
   let summa = 0, vikt = 0;
-  for (const p of platser) { const d = Math.abs((p.az - az + 540) % 360 - 180), v = 1 / (1 + (d / 6) ** 3); summa += p.fart * v; vikt += v; }
+  for (const p of platser) { const d = Math.abs((p.az - az + 540) % 360 - 180), v = (p.vikt ?? 1) / (1 + (d / 6) ** 3); summa += p.fart * v; vikt += v; }
   return summa / vikt;
 });
 /** En våg som har gått sträckan s (radianer) runt klotet är s, 2π − s … från platsen: den samlas i motpunkten och kommer tillbaka. */

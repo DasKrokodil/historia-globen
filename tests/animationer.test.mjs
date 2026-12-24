@@ -101,12 +101,13 @@ test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar
   assert.equal(m.steps[3].at, at(rad('Kamaishi')[2]));
 });
 
-test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme från den uppmätta tiden', () => {
+test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme från den uppmätta tiden, och de namngivna inom en halvtimme', () => {
   const { tr, fran } = vagor.find(v => v.m.event === 'jordbavningen-i-valdivia-1960');
+  const namn = i => tr.places.some(p => p.row === i);
   const platser = tr.rows.map(([lat, lon, min]) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60 }));
-  const fart = fartRunt(platser.map(p => ({ az: p.az, fart: p.d / p.h })));
+  const fart = fartRunt(platser.map(p => ({ az: p.az, fart: p.d / p.h, vikt: namn(platser.indexOf(p)) ? 16 : 1 })));
   for (const [i, p] of platser.entries()) {
-    assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < 1, `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(1)} mot ${p.h.toFixed(1)} h`);
+    assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (namn(i) ? 0.5 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(1)} mot ${p.h.toFixed(1)} h`);
     const km = p.d * 6371 / p.h;
     assert.ok(km > 595 && km < 805, `rad ${i}: ${km.toFixed(0)} km/h`); // "600 till 800 kilometer i timmen" i texten
   }
