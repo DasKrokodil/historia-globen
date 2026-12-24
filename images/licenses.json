@@ -921,6 +921,81 @@
       "source": null
     },
     {
+      "eventId": "apollo-12",
+      "eventTitle": "Apollo 12 landar på månen",
+      "file": "images/events/apollo-12.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-12",
+        "title": "NASA Image and Video Library: Astronaut Charles Conrad stands at Modular Equipment Stowage Assemble (as12-47-6988)",
+        "url": "https://images.nasa.gov/details/as12-47-6988",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-14",
+      "eventTitle": "Apollo 14 landar på månen",
+      "file": "images/events/apollo-14.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-14",
+        "title": "NASA Image and Video Library: View of Apollo 14 Lunar Module on the Moon (as14-66-09277)",
+        "url": "https://images.nasa.gov/details/as14-66-09277",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-15",
+      "eventTitle": "Apollo 15 landar på månen",
+      "file": "images/events/apollo-15.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-15",
+        "title": "NASA Image and Video Library: Astronaut James Irwin gives salute beside U.S. flag during EVA (as15-88-11866)",
+        "url": "https://images.nasa.gov/details/as15-88-11866",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-16",
+      "eventTitle": "Apollo 16 landar på månen",
+      "file": "images/events/apollo-16.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-16",
+        "title": "NASA Image and Video Library: Astronaut John Young leaps from lunar surface to salute flag (as16-113-18339)",
+        "url": "https://images.nasa.gov/details/as16-113-18339",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-17",
+      "eventTitle": "Apollo 17 landar på månen",
+      "file": "images/events/apollo-17.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-17",
+        "title": "NASA Image and Video Library: Astronaut Eugene Cernan drives the Lunar Roving Vehicle during first EVA (as17-147-22527)",
+        "url": "https://images.nasa.gov/details/as17-147-22527",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "arabforbundet-grundas-1945",
       "eventTitle": "Arabförbundet grundas",
       "file": "images/events/arabforbundet-grundas-1945.webp",
@@ -3214,6 +3289,21 @@
         "id": "nasa-bild-chandrayaan-1-skjuts-upp-2008",
         "title": "NASA Image and Video Library: Moon Mapper Looks Homeward (PIA12158)",
         "url": "https://images.nasa.gov/details/PIA12158",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "chandrayaan-3-landar-nara-sydpolen",
+      "eventTitle": "Chandrayaan-3 landar nära månens sydpol",
+      "file": "images/events/chandrayaan-3-landar-nara-sydpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA Goddard Space Flight Center / Arizona State University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
+        "title": "NASA: NASA’s LRO Observes Chandrayaan-3 Landing Site (M1447750764LR)",
+        "url": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
         "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
         "checked": "2026-12-24"
       }
