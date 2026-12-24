@@ -2083,5 +2083,16 @@
   "prova.rymden.note": "Schematiska banor, inte verkliga positioner eller höjder",
   "prova.rymden.stop": "Stanna banorna",
   "prova.rymden.start": "Starta banorna",
-  "prova.rymden.rocket": "Raketen och färdvägen är illustrationer"
+  "prova.rymden.rocket": "Raketen och färdvägen är illustrationer",
+  "prova.ord.open": "Språklabbet",
+  "prova.ord.openTheme": "Språklabbet (experiment)",
+  "prova.ord.heading": "Språklabbet: samma sak, olika ord",
+  "prova.ord.lead": "Experiment. Ord i samma ruta har samma ursprung, även när de inte ser lika ut.",
+  "prova.ord.choose": "Välj ett ord",
+  "prova.ord.samma": "Samma ursprung",
+  "prova.ord.lan": "Släkt genom lån",
+  "prova.ord.annat": "Annat ursprung",
+  "prova.ord.note": "”Annat ursprung” betyder att källan inte räknar ordet till samma grupp. Det utesluter inte att orden är släkt längre tillbaka.",
+  "prova.ord.theme": "Följ temat Språk och skrift på globen",
+  "prova.ord.shown": "{word}: {n} språk visas"
 }

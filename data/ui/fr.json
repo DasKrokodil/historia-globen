@@ -2208,5 +2208,16 @@
   "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "prova.rymden.stop": "Arrêter les orbites",
   "prova.rymden.start": "Relancer les orbites",
-  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations"
+  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "prova.ord.open": "Labo des langues",
+  "prova.ord.openTheme": "Labo des langues (expérience)",
+  "prova.ord.heading": "Labo des langues : même chose, autres mots",
+  "prova.ord.lead": "Expérience. Les mots d’un même cadre ont la même origine, même s’ils ne se ressemblent pas.",
+  "prova.ord.choose": "Choisir un mot",
+  "prova.ord.samma": "Même origine",
+  "prova.ord.lan": "Parenté par emprunt",
+  "prova.ord.annat": "Autre origine",
+  "prova.ord.note": "« Autre origine » signifie que la source ne classe pas le mot dans le même groupe. Cela n’exclut pas une parenté plus ancienne.",
+  "prova.ord.theme": "Suivre le thème Langue et écriture sur le globe",
+  "prova.ord.shown": "{word} : {n} langues affichées"
 }

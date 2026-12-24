@@ -6185,3 +6185,27 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
+/* Provläget Språklabbet (?prova=sprakbord, #4200): finns bara när js/sprakbord.js har startat */
+.prova-ord { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-sizing: border-box; padding: 16px; border: 1px solid var(--brass); border-radius: 14px; background: var(--parchment); color: var(--night); }
+.prova-ord::backdrop { background: rgba(0, 0, 0, .55); }
+.prova-ord h2 { margin: 0 44px 6px 0; font: 400 var(--fs-4)/1.2 var(--f-display); }
+.prova-ord a, .prova-ord .link-btn { color: var(--night); }
+.prova-ord-stang { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.prova-ord-text { margin: 0 0 8px; font: 400 var(--fs-2)/1.45 var(--f-body); }
+.prova-ord-val { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.prova-ord-ord { min-height: 44px; padding: 0 14px; border: 1px solid var(--night); border-radius: 999px; background: transparent; color: inherit; font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
+.prova-ord-ord[aria-pressed="true"] { background: var(--night); color: var(--parchment); }
+.prova-ord-grupp { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--night); border-radius: 10px; }
+.prova-ord-grupp.is-samma { border-left-width: 6px; }
+.prova-ord-grupp.is-lan { border-style: dashed; border-left-width: 6px; }
+.prova-ord-grupp h3 { margin: 0 0 6px; font: 500 var(--fs-1)/1.4 var(--f-mono); text-transform: uppercase; }
+.prova-ord-grupp ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 8px; padding: 0; list-style: none; }
+.prova-ord-grupp li { min-width: 84px; }
+.prova-ord-grupp li strong { display: block; font: 400 var(--fs-5)/1.25 var(--f-display); }
+.prova-ord-sprak, .prova-ord-omskrift, .prova-ord-grupp li small { display: block; font: 400 var(--fs-1)/1.4 var(--f-mono); }
+.prova-ord-grupp audio { display: block; width: 220px; max-width: 100%; height: 40px; margin-top: 4px; }
+.prova-ord-kalla { margin: 0; font: 400 var(--fs-1)/1.5 var(--f-body); overflow-wrap: anywhere; }
+.prova-ord-not { margin-top: 12px; }
+.prova-ord-tema { min-height: 44px; }
+.prova-ord-oppna { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .prova-ord-oppna { min-height: 44px; } }

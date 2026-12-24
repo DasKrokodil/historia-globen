@@ -2208,5 +2208,16 @@
   "prova.rymden.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
   "prova.rymden.stop": "Detener las órbitas",
   "prova.rymden.start": "Iniciar las órbitas",
-  "prova.rymden.rocket": "El cohete y su trayectoria son ilustraciones"
+  "prova.rymden.rocket": "El cohete y su trayectoria son ilustraciones",
+  "prova.ord.open": "Laboratorio de lenguas",
+  "prova.ord.openTheme": "Laboratorio de lenguas (experimento)",
+  "prova.ord.heading": "Laboratorio de lenguas: lo mismo, otras palabras",
+  "prova.ord.lead": "Experimento. Las palabras del mismo recuadro tienen el mismo origen, aunque no se parezcan.",
+  "prova.ord.choose": "Elegir una palabra",
+  "prova.ord.samma": "Mismo origen",
+  "prova.ord.lan": "Emparentada por préstamo",
+  "prova.ord.annat": "Otro origen",
+  "prova.ord.note": "«Otro origen» significa que la fuente no incluye la palabra en el mismo grupo. No descarta un parentesco más antiguo.",
+  "prova.ord.theme": "Seguir el tema de la lengua y la escritura en el globo",
+  "prova.ord.shown": "{word}: se muestran {n} lenguas"
 }
