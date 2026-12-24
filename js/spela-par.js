@@ -2,8 +2,11 @@
 // rullar, sedan plats 2 (och 3), och till sist poängtexten och källorna. Därefter lämnar den över till besökaren. Motorn startas från
 // Visste du?-kortet; startsidan ändras inte. Lugn rörelse och prefers-reduced-motion: ingen kameraåkning, inget rullande årtal och
 // inget som går vidare av sig självt. Utan provläget hämtas inte ens modulen.
+// Poängsteget visar bågen mellan platserna och dubbelspåret (samma regler som i kortet). app.spelaPar.spela(id) är motorns ingång
+// för andra starter (en ny starts kort, en berättelses film).
 import { t, formatYear, formatEventTime } from './model.js';
 import { ui } from './i18n.js';
+import { rulerLayout, arcLit } from './samtidighet.js';
 
 const STEG_MS = 4200, RULL_MS = 1200;
 const narrow = matchMedia('(max-width: 760px)');
@@ -11,6 +14,7 @@ const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** Stegen för ett par: en plats i taget (i kortets ordning) och sist poängen. */
 export function parSteg(fact, byId) {
+  if (fact.kind) return null; // krig, perspektiv och rikens berättelser har egna kort
   const platser = fact.events.map(id => byId[id]).filter(e => e && Number.isFinite(e._lat) && Number.isFinite(e._lon));
   if (platser.length < 2) return null;
   return [...platser.map(e => ({ event: e })), { poang: true }];
@@ -35,7 +39,8 @@ export function createSpelaPar(app) {
   const slut = knapp('link-btn prova-par-slut', ui('prova.par.done'), () => stang());
   const fot = el('div', 'prova-par-fot');
   fot.append(nasta, kallor, slut);
-  ruta.append(rad, ar, titel, text, fot, live);
+  const spar = el('ul', 'prova-par-spar');
+  ruta.append(rad, ar, titel, text, spar, fot, live);
   $('app').append(ruta);
 
   const start = knapp('prova-knapp', ui('prova.par.play'), e => { e.stopPropagation(); spela(); });
@@ -50,6 +55,7 @@ export function createSpelaPar(app) {
     ruta.hidden = true;
     $('app').classList.remove('prova-spelar');
     steg = null;
+    ff._syncArcs(true); // kortets egna bågar igen
     if (fokus && start.offsetParent) start.focus({ preventScroll: true });
   }
 
@@ -72,12 +78,13 @@ export function createSpelaPar(app) {
     const s = steg[i], sist = !!s.poang;
     rad.textContent = sist ? ui('prova.par.point') : ui('prova.par.place', { current: i + 1, total: steg.length - 1 });
     ar.hidden = titel.hidden = sist;
-    text.hidden = !sist;
+    text.hidden = spar.hidden = !sist;
     nasta.hidden = sist;
     kallor.hidden = !sist;
     if (sist) {
       text.textContent = t(fakta.text);
       live.textContent = text.textContent;
+      poangen();
     } else {
       const e = s.event;
       titel.textContent = `${t(e.title)} · ${formatEventTime(e)}`;
@@ -91,17 +98,37 @@ export function createSpelaPar(app) {
     }
   }
 
-  function spela() {
-    fakta = data.funfacts.find(x => x.id === $('funfact').dataset.funfactId);
+  /** Bågen från första platsen till de övriga (streckad när de inte pågick samtidigt) och dubbelspåret på en gemensam skala. */
+  function poangen() {
+    const evs = steg.filter(x => x.event).map(x => x.event);
+    const [a, ...rest] = evs;
+    ff.onArcs(rest.map(b => [[a._lat, a._lon], [b._lat, b._lon], !arcLit(a, b, timeline.year)]));
+    const { bars } = rulerLayout(evs, timeline.year);
+    spar.replaceChildren(...evs.map((e, n) => {
+      const li = el('li'), bana = el('span', 'prova-par-bana'), band = el('i');
+      band.style.left = `${bars[n].left.toFixed(2)}%`;
+      band.style.width = `${bars[n].width.toFixed(2)}%`;
+      bana.setAttribute('aria-hidden', 'true');
+      bana.append(band);
+      li.append(el('span', '', `${t(e.title)} · ${formatEventTime(e)}`), bana);
+      return li;
+    }));
+  }
+
+  /** Spelar kortet med id (utan id: det kort som visas). Ger false om det inte går att spela. */
+  function spela(id = $('funfact').dataset.funfactId) {
+    fakta = data.funfacts.find(x => x.id === id);
     steg = fakta && parSteg(fakta, data.byId);
-    if (!steg) return;
+    if (!steg) return false;
     timeline.pause();
     forraAr = null;
     $('app').classList.add('prova-spelar');
     ruta.hidden = false;
     visa(0);
     (nasta.hidden ? slut : nasta).focus({ preventScroll: true });
+    return true;
   }
+  app.spelaPar = { spela, stang };
 
   // Esc visar först poängen och stänger vid nästa tryck, så att ett par inte försvinner av misstag
   app.surfaces.register('prova-par', 'meny', () => { if (steg && !steg[i].poang) visa(steg.length - 1); else stang(); }, { isOpen: () => !ruta.hidden, central: true });

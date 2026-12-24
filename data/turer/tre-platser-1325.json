@@ -5,6 +5,63 @@
   "group": "tid",
   "title": { "sv": "Tre platser, 1324–1325", "en": "Three places, 1324–1325", "de": "Drei Orte, 1324–1325", "fr": "Trois lieux, 1324–1325", "es": "Tres lugares, 1324–1325" },
   "summary": { "sv": "En pilgrimsfärd, en resa som börjar och en stad som grundas, på tre platser under två år.", "en": "A pilgrimage, a journey that begins and a city that is founded, in three places over two years.", "de": "Eine Pilgerreise, eine Reise, die beginnt, und eine Stadt, die gegründet wird, an drei Orten in zwei Jahren.", "fr": "Un pèlerinage, un voyage qui commence et une ville qui est fondée, en trois lieux sur deux ans.", "es": "Una peregrinación, un viaje que comienza y una ciudad que se funda, en tres lugares a lo largo de dos años." },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Mansa Musa kom till Kairo i juli 1324. Ibn Battuta lämnade Tanger den 14 juni 1325. Båda var på väg till Mecka som pilgrimer.",
+        "en": "Mansa Musa came to Cairo in July 1324. Ibn Battuta left Tangier on 14 June 1325. Both were on their way to Mecca as pilgrims.",
+        "de": "Mansa Musa kam im Juli 1324 nach Kairo. Ibn Battuta verließ Tanger am 14. Juni 1325. Beide waren als Pilger auf dem Weg nach Mekka.",
+        "es": "Mansa Musa llegó a El Cairo en julio de 1324. Ibn Battuta salió de Tánger el 14 de junio de 1325. Los dos iban a La Meca como peregrinos.",
+        "fr": "Mansa Moussa est arrivé au Caire en juillet 1324. Ibn Battûta a quitté Tanger le 14 juin 1325. Tous deux se rendaient à La Mecque en pèlerinage."
+      },
+      "sources": ["wp-mansa-musa", "wp-ibn-battuta"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Sänkte Mansa Musas gåvor värdet på guld i Egypten? Al-Umari, som besökte Kairo kort efteråt, skrev att värdet var lägre i minst tolv år. Historikern Warren Schultz menar att det bara var vanliga svängningar.",
+        "en": "Did Mansa Musa’s gifts lower the value of gold in Egypt? Al-Umari, who visited Cairo shortly afterwards, wrote that the value was lower for at least twelve years. The historian Warren Schultz argues that this was just normal ups and downs.",
+        "de": "Ließen die Geschenke von Mansa Musa den Wert des Goldes in Ägypten sinken? Al-Umari, der Kairo kurz danach besuchte, schrieb, der Wert sei mindestens zwölf Jahre lang niedriger gewesen. Der Historiker Warren Schultz hält das für normale Schwankungen.",
+        "es": "¿Bajó el valor del oro en Egipto por los regalos de Mansa Musa? Al-Umari, que visitó El Cairo poco después, escribió que el valor fue más bajo durante al menos doce años. El historiador Warren Schultz sostiene que eran variaciones normales.",
+        "fr": "Les cadeaux de Mansa Moussa ont-ils fait baisser la valeur de l’or en Égypte ? Al-Umari, qui a visité Le Caire peu après, a écrit que la valeur était restée plus basse pendant au moins douze ans. Pour l’historien Warren Schultz, il s’agissait de variations normales."
+      },
+      "sources": ["wp-mansa-musa"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur mycket av reseberättelsen upplevde Ibn Battuta själv? Han berättade den ur minnet efter resorna, och delar är hämtade från äldre texter. Flera forskare tvivlar på en del av innehållet, till exempel resan till Kina.",
+        "en": "How much of the travel account did Ibn Battuta experience himself? He told it from memory after his journeys, and parts are taken from older texts. Several scholars doubt some of the content, for example the journey to China.",
+        "de": "Wie viel von seinem Reisebericht hat Ibn Battuta selbst erlebt? Er erzählte ihn nach den Reisen aus dem Gedächtnis, und Teile stammen aus älteren Texten. Mehrere Forschende bezweifeln einen Teil des Inhalts, zum Beispiel die Reise nach China.",
+        "es": "¿Cuánto de su relato de viajes vivió Ibn Battuta en persona? Lo contó de memoria después de los viajes, y hay partes tomadas de textos más antiguos. Varios investigadores dudan de parte del contenido, por ejemplo del viaje a China.",
+        "fr": "Quelle part de son récit de voyage Ibn Battûta a-t-il vécue lui-même ? Il l’a raconté de mémoire après ses voyages, et certains passages viennent de textes plus anciens. Plusieurs spécialistes doutent d’une partie du contenu, par exemple du voyage en Chine."
+      },
+      "sources": ["wp-ibn-battuta"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Exakt när Tenochtitlan grundades vet vi inte. Dagen 13 mars 1325 valdes först 1925, när staden skulle fira 600 år.",
+        "en": "We do not know exactly when Tenochtitlan was founded. The date 13 March 1325 was only chosen in 1925, when the city was to celebrate its 600th anniversary.",
+        "de": "Wann genau Tenochtitlan gegründet wurde, wissen wir nicht. Der 13. März 1325 wurde erst 1925 festgelegt, als die Stadt ihr 600-jähriges Bestehen feiern sollte.",
+        "es": "No sabemos exactamente cuándo se fundó Tenochtitlan. La fecha del 13 de marzo de 1325 se eligió en 1925, para celebrar los 600 años de la ciudad.",
+        "fr": "Nous ne savons pas exactement quand Tenochtitlan a été fondée. La date du 13 mars 1325 n’a été choisie qu’en 1925, pour fêter les 600 ans de la ville."
+      },
+      "sources": ["wp-tenochtitlan"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur stort Mansa Musas följe var vet vi inte. De arabiska krönikorna anger mycket olika siffror, och dagens historiker läser dem inte som exakta uppgifter.",
+        "en": "We do not know how large Mansa Musa’s entourage was. The Arabic chronicles give very different figures, and historians today do not read them as exact numbers.",
+        "de": "Wie groß das Gefolge von Mansa Musa war, wissen wir nicht. Die arabischen Chroniken nennen sehr unterschiedliche Zahlen, und heutige Historiker lesen sie nicht als genaue Angaben.",
+        "es": "No sabemos lo grande que era el séquito de Mansa Musa. Las crónicas árabes dan cifras muy distintas, y los historiadores actuales no las leen como datos exactos.",
+        "fr": "Nous ne savons pas quelle était la taille de la suite de Mansa Moussa. Les chroniques arabes donnent des chiffres très différents, et les historiens d’aujourd’hui ne les lisent pas comme des données exactes."
+      },
+      "sources": ["wp-mansa-musa"]
+    }
+  ],
   "review": "source-checked",
   "steps": [
     {

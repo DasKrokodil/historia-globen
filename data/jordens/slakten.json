@@ -1,7 +1,7 @@
 {
   "schema": "historia-globen/jordens-historia@1",
   "kind": "genera",
-  "note": "36 släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och öppnad på nytt vid bygget). Åldrarna är PBDB:s spann för släktet som helhet i miljoner år före nutid. Fynden i PBDB är skevt fördelade (Nordamerika är överrepresenterat) och släktena är ett urval, inte en fullständig bild. `findSites` är några fyndplatser av i dag; forntida plats byggs av tools/forntida_rotation.py (--slakten) och skrivs aldrig för hand. Byggs av tools/jordens_slakten.py. Filen läses inte av appen än (#397).",
+  "note": "54 släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och 2026-12-23 och öppnad på nytt vid bygget). Åldrarna är PBDB:s spann för släktet som helhet i miljoner år före nutid. Fynden i PBDB är skevt fördelade (Nordamerika är överrepresenterat) och släktena är ett urval, inte en fullständig bild. `findSites` är några fyndplatser av i dag; forntida plats byggs av tools/forntida_rotation.py (--slakten) och skrivs aldrig för hand. Byggs av tools/jordens_slakten.py. Filen läses inte av appen än (#397).",
   "items": [
     {
       "id": "herrerasaurus",
@@ -931,11 +931,11 @@
       },
       "marking": "find",
       "summary": {
-        "sv": "Ichthyosaurus är ett släkte inom gruppen Ichthyosauria. Fossil har hittats i Sydamerika, Nordamerika, Europa och Asien. Släktet är känt från cirka 227,3–100,5 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
-        "en": "Ichthyosaurus is a genus in the group Ichthyosauria. Fossils have been found in South America, North America, Europe and Asia. The genus is known from about 227.3–100.5 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
-        "de": "Ichthyosaurus ist eine Gattung innerhalb der Gruppe Ichthyosauria. Fossilien wurden in Südamerika, Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 227,3 bis 100,5 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
-        "es": "Ichthyosaurus es un género del grupo Ichthyosauria. Se han encontrado fósiles en Sudamérica, Norteamérica, Europa y Asia. El género se conoce de hace unos 227,3–100,5 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
-        "fr": "Ichthyosaurus est un genre du groupe Ichthyosauria. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 227,3 à 100,5 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+        "sv": "Ichthyosaurus är ett släkte inom gruppen Ichthyosauria. Fossil har hittats i Sydamerika, Nordamerika och Europa. Släktet är känt från cirka 227,3–100,5 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Ichthyosaurus is a genus in the group Ichthyosauria. Fossils have been found in South America, North America and Europe. The genus is known from about 227.3–100.5 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Ichthyosaurus ist eine Gattung innerhalb der Gruppe Ichthyosauria. Fossilien wurden in Südamerika, Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 227,3 bis 100,5 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Ichthyosaurus es un género del grupo Ichthyosauria. Se han encontrado fósiles en Sudamérica, Norteamérica y Europa. El género se conoce de hace unos 227,3–100,5 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Ichthyosaurus est un genre du groupe Ichthyosauria. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord et Europe. Le genre est connu d’il y a environ 227,3 à 100,5 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
       },
       "findSites": [
         [
@@ -2128,6 +2128,877 @@
         "credit": "TheoricienQuantique / Wikimedia Commons",
         "license": "Public domain",
         "source": "commons-bild-olenellus"
+      }
+    },
+    {
+      "id": "dickinsonia",
+      "name": {
+        "sv": "Dickinsonia",
+        "en": "Dickinsonia",
+        "de": "Dickinsonia",
+        "es": "Dickinsonia",
+        "fr": "Dickinsonia"
+      },
+      "scientificName": "Dickinsonia",
+      "group": "Dickinsoniomorpha",
+      "span": {
+        "oldest": 635,
+        "youngest": 538.8,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Dickinsonia är ett släkte inom gruppen Dickinsoniomorpha. Fossil har hittats i Nordamerika, Europa, Asien och Oceanien. Släktet är känt från cirka 635–538,8 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Dickinsonia is a genus in the group Dickinsoniomorpha. Fossils have been found in North America, Europe, Asia and Oceania. The genus is known from about 635–538.8 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Dickinsonia ist eine Gattung innerhalb der Gruppe Dickinsoniomorpha. Fossilien wurden in Nordamerika, Europa, Asien und Ozeanien gefunden. Die Gattung ist von vor etwa 635 bis 538,8 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Dickinsonia es un género del grupo Dickinsoniomorpha. Se han encontrado fósiles en Norteamérica, Europa, Asia y Oceanía. El género se conoce de hace unos 635–538,8 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Dickinsonia est un genre du groupe Dickinsoniomorpha. Des fossiles ont été trouvés en Amérique du Nord, Europe, Asie et Océanie. Le genre est connu d’il y a environ 635 à 538,8 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          138.8,
+          -31.6667
+        ],
+        [
+          38.0792,
+          63.92
+        ],
+        [
+          -132.0,
+          64.6667
+        ],
+        [
+          111.054,
+          30.792
+        ],
+        [
+          27.4833,
+          48.5667
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wang-2021-dickinsonia"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "PBDB anger bara perioden ediacara för fynden, så spannet är hela periodens längd. Ediacarabiotan, som Dickinsonia hör till, dateras i en studie från 2021 till cirka 575–539 miljoner år sedan.",
+        "en": "PBDB gives only the Ediacaran Period for the finds, so the span is the full length of that period. A 2021 study dates the Ediacara biota, to which Dickinsonia belongs, to about 575–539 million years ago.",
+        "de": "Die PBDB nennt für die Funde nur die Periode Ediacarium, die Zeitspanne umfasst daher die ganze Periode. Eine Studie von 2021 datiert die Ediacara-Biota, zu der Dickinsonia gehört, auf vor etwa 575–539 Millionen Jahren.",
+        "es": "La PBDB solo indica el período Ediacárico para los hallazgos, por lo que el intervalo abarca todo el período. Un estudio de 2021 data la biota de Ediacara, a la que pertenece Dickinsonia, hace unos 575–539 millones de años.",
+        "fr": "La PBDB n’indique que la période de l’Édiacarien pour les découvertes, l’intervalle couvre donc toute la période. Une étude de 2021 date la faune d’Ediacara, à laquelle appartient Dickinsonia, d’il y a environ 575 à 539 millions d’années."
+      }
+    },
+    {
+      "id": "anomalocaris",
+      "name": {
+        "sv": "Anomalocaris",
+        "en": "Anomalocaris",
+        "de": "Anomalocaris",
+        "es": "Anomalocaris",
+        "fr": "Anomalocaris"
+      },
+      "scientificName": "Anomalocaris",
+      "group": "Radiodonta",
+      "span": {
+        "oldest": 521,
+        "youngest": 497,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Anomalocaris är ett släkte inom gruppen Radiodonta. Fossil har hittats i Nordamerika, Asien och Oceanien. Släktet är känt från cirka 521–497 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Anomalocaris is a genus in the group Radiodonta. Fossils have been found in North America, Asia and Oceania. The genus is known from about 521–497 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Anomalocaris ist eine Gattung innerhalb der Gruppe Radiodonta. Fossilien wurden in Nordamerika, Asien und Ozeanien gefunden. Die Gattung ist von vor etwa 521 bis 497 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Anomalocaris es un género del grupo Radiodonta. Se han encontrado fósiles en Norteamérica, Asia y Oceanía. El género se conoce de hace unos 521–497 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Anomalocaris est un genre du groupe Radiodonta. Des fossiles ont été trouvés en Amérique du Nord, Asie et Océanie. Le genre est connu d’il y a environ 521 à 497 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -113.0,
+          39.0
+        ],
+        [
+          -116.4667,
+          51.4333
+        ],
+        [
+          102.5833,
+          24.8
+        ],
+        [
+          137.5,
+          -35.5833
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "hallucigenia",
+      "name": {
+        "sv": "Hallucigenia",
+        "en": "Hallucigenia",
+        "de": "Hallucigenia",
+        "es": "Hallucigenia",
+        "fr": "Hallucigenia"
+      },
+      "scientificName": "Hallucigenia",
+      "group": "Onychophora",
+      "span": {
+        "oldest": 521,
+        "youngest": 505.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Hallucigenia är ett släkte inom gruppen Onychophora. Fossil har hittats i Nordamerika och Asien. Släktet är känt från cirka 521–505,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Hallucigenia is a genus in the group Onychophora. Fossils have been found in North America and Asia. The genus is known from about 521–505.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Hallucigenia ist eine Gattung innerhalb der Gruppe Onychophora. Fossilien wurden in Nordamerika und Asien gefunden. Die Gattung ist von vor etwa 521 bis 505,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Hallucigenia es un género del grupo Onychophora. Se han encontrado fósiles en Norteamérica y Asia. El género se conoce de hace unos 521–505,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Hallucigenia est un genre du groupe Onychophora. Des fossiles ont été trouvés en Amérique du Nord et Asie. Le genre est connu d’il y a environ 521 à 505,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -116.4722,
+          51.4385
+        ],
+        [
+          102.585,
+          24.8069
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "caron-aria-2017-lobopodian"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig om släktskapet: PBDB för Hallucigenia till Onychophora (klomaskar), medan en studie från 2017 placerar den utanför den gruppen.",
+        "en": "The sources differ on its relationships: PBDB places Hallucigenia in Onychophora (velvet worms), while a 2017 study places it outside that group.",
+        "de": "Die Quellen weichen bei der Verwandtschaft voneinander ab: Die PBDB stellt Hallucigenia zu den Onychophora (Stummelfüßer), eine Studie von 2017 dagegen außerhalb dieser Gruppe.",
+        "es": "Las fuentes discrepan sobre su parentesco: la PBDB incluye Hallucigenia en Onychophora (gusanos aterciopelados), mientras que un estudio de 2017 la sitúa fuera de ese grupo.",
+        "fr": "Les sources divergent sur sa parenté : la PBDB place Hallucigenia dans les Onychophora (vers de velours), tandis qu’une étude de 2017 la situe en dehors de ce groupe."
+      }
+    },
+    {
+      "id": "marrella",
+      "name": {
+        "sv": "Marrella",
+        "en": "Marrella",
+        "de": "Marrella",
+        "es": "Marrella",
+        "fr": "Marrella"
+      },
+      "scientificName": "Marrella",
+      "group": "Marrellomorpha",
+      "span": {
+        "oldest": 514.5,
+        "youngest": 497,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Marrella är ett släkte inom gruppen Marrellomorpha. Fossil har hittats i Nordamerika och Asien. Släktet är känt från cirka 514,5–497 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Marrella is a genus in the group Marrellomorpha. Fossils have been found in North America and Asia. The genus is known from about 514.5–497 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Marrella ist eine Gattung innerhalb der Gruppe Marrellomorpha. Fossilien wurden in Nordamerika und Asien gefunden. Die Gattung ist von vor etwa 514,5 bis 497 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Marrella es un género del grupo Marrellomorpha. Se han encontrado fósiles en Norteamérica y Asia. El género se conoce de hace unos 514,5–497 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Marrella est un genre du groupe Marrellomorpha. Des fossiles ont été trouvés en Amérique du Nord et Asie. Le genre est connu d’il y a environ 514,5 à 497 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -116.4722,
+          51.4385
+        ],
+        [
+          107.0,
+          27.0
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "pikaia",
+      "name": {
+        "sv": "Pikaia",
+        "en": "Pikaia",
+        "de": "Pikaia",
+        "es": "Pikaia",
+        "fr": "Pikaia"
+      },
+      "scientificName": "Pikaia",
+      "group": "Chordata",
+      "span": {
+        "oldest": 509.7,
+        "youngest": 505.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Pikaia är ett släkte inom gruppen Chordata. Fossil har hittats i Nordamerika. Släktet är känt från cirka 509,7–505,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Pikaia is a genus in the group Chordata. Fossils have been found in North America. The genus is known from about 509.7–505.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Pikaia ist eine Gattung innerhalb der Gruppe Chordata. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 509,7 bis 505,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Pikaia es un género del grupo Chordata. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 509,7–505,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Pikaia est un genre du groupe Chordata. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 509,7 à 505,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -116.4722,
+          51.4385
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "cameroceras",
+      "name": {
+        "sv": "Cameroceras",
+        "en": "Cameroceras",
+        "de": "Cameroceras",
+        "es": "Cameroceras",
+        "fr": "Cameroceras"
+      },
+      "scientificName": "Cameroceras",
+      "group": "Endocerida",
+      "span": {
+        "oldest": 486.85,
+        "youngest": 443.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Cameroceras är ett släkte inom gruppen Endocerida. Fossil har hittats i Nordamerika, Europa och Asien. Släktet är känt från cirka 486,85–443,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Cameroceras is a genus in the group Endocerida. Fossils have been found in North America, Europe and Asia. The genus is known from about 486.85–443.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Cameroceras ist eine Gattung innerhalb der Gruppe Endocerida. Fossilien wurden in Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 486,85 bis 443,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Cameroceras es un género del grupo Endocerida. Se han encontrado fósiles en Norteamérica, Europa y Asia. El género se conoce de hace unos 486,85–443,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Cameroceras est un genre du groupe Endocerida. Des fossiles ont été trouvés en Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 486,85 à 443,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -85.075,
+          36.875
+        ],
+        [
+          123.0,
+          41.0
+        ],
+        [
+          14.8667,
+          60.3667
+        ],
+        [
+          -4.0,
+          39.0
+        ],
+        [
+          -81.0,
+          45.5
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 486,85–443,1 miljoner år sedan, Wikidata 470–425. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 486.85–443.1 million years ago, Wikidata 470–425. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 486,85–443,1 Millionen Jahre, Wikidata 470–425. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 486,85–443,1 millones de años, Wikidata 470–425. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 486,85 à 443,1 millions d’années, Wikidata 470 à 425. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "eurypterus",
+      "name": {
+        "sv": "Eurypterus",
+        "en": "Eurypterus",
+        "de": "Eurypterus",
+        "es": "Eurypterus",
+        "fr": "Eurypterus"
+      },
+      "scientificName": "Eurypterus",
+      "group": "Eurypterida",
+      "span": {
+        "oldest": 443.1,
+        "youngest": 307.4,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Eurypterus är ett släkte inom gruppen Eurypterida. Fossil har hittats i Nordamerika, Europa och Asien. Släktet är känt från cirka 443,1–307,4 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Eurypterus is a genus in the group Eurypterida. Fossils have been found in North America, Europe and Asia. The genus is known from about 443.1–307.4 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Eurypterus ist eine Gattung innerhalb der Gruppe Eurypterida. Fossilien wurden in Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 443,1 bis 307,4 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Eurypterus es un género del grupo Eurypterida. Se han encontrado fósiles en Norteamérica, Europa y Asia. El género se conoce de hace unos 443,1–307,4 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Eurypterus est un genre du groupe Eurypterida. Des fossiles ont été trouvés en Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 443,1 à 307,4 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -78.8394,
+          39.5697
+        ],
+        [
+          10.75,
+          59.9167
+        ],
+        [
+          -90.25,
+          73.865
+        ],
+        [
+          28.0,
+          49.0
+        ],
+        [
+          112.0,
+          31.0
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 443,1–307,4 miljoner år sedan, Wikidata 432–418,1. PBDB:s spann används. Den yngre gränsen i PBDB bygger på ett enda fynd från Tyskland. Utan det slutar spannet för cirka 413 miljoner år sedan.",
+        "en": "The sources differ: PBDB gives about 443.1–307.4 million years ago, Wikidata 432–418.1. The PBDB span is used. The younger limit in PBDB rests on a single find from Germany. Without it, the span ends about 413 million years ago.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 443,1–307,4 Millionen Jahre, Wikidata 432–418,1. Verwendet wird die PBDB-Zeitspanne. Die jüngere Grenze in der PBDB beruht auf einem einzigen Fund aus Deutschland. Ohne ihn endet die Zeitspanne vor etwa 413 Millionen Jahren.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 443,1–307,4 millones de años, Wikidata 432–418,1. Se usa el intervalo de la PBDB. El límite más reciente en la PBDB se basa en un único hallazgo de Alemania. Sin él, el intervalo termina hace unos 413 millones de años.",
+        "fr": "Les sources divergent : la PBDB indique environ 443,1 à 307,4 millions d’années, Wikidata 432 à 418,1. L’intervalle de la PBDB est utilisé. La limite la plus récente dans la PBDB repose sur une seule découverte en Allemagne. Sans elle, l’intervalle se termine il y a environ 413 millions d’années."
+      }
+    },
+    {
+      "id": "bothriolepis",
+      "name": {
+        "sv": "Bothriolepis",
+        "en": "Bothriolepis",
+        "de": "Bothriolepis",
+        "es": "Bothriolepis",
+        "fr": "Bothriolepis"
+      },
+      "scientificName": "Bothriolepis",
+      "group": "Placodermi",
+      "span": {
+        "oldest": 410.62,
+        "youngest": 358.86,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Bothriolepis är ett släkte inom gruppen Placodermi. Fossil har hittats i Sydamerika, Nordamerika, Europa, Afrika, Asien, Oceanien och Antarktis. Släktet är känt från cirka 410,62–358,86 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Bothriolepis is a genus in the group Placodermi. Fossils have been found in South America, North America, Europe, Africa, Asia, Oceania and Antarctica. The genus is known from about 410.62–358.86 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Bothriolepis ist eine Gattung innerhalb der Gruppe Placodermi. Fossilien wurden in Südamerika, Nordamerika, Europa, Afrika, Asien, Ozeanien und Antarktis gefunden. Die Gattung ist von vor etwa 410,62 bis 358,86 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Bothriolepis es un género del grupo Placodermi. Se han encontrado fósiles en Sudamérica, Norteamérica, Europa, África, Asia, Oceanía y Antártida. El género se conoce de hace unos 410,62–358,86 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Bothriolepis est un genre du groupe Placodermi. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord, Europe, Afrique, Asie, Océanie et Antarctique. Le genre est connu d’il y a environ 410,62 à 358,86 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          25.3803,
+          58.0086
+        ],
+        [
+          31.5816,
+          57.7209
+        ],
+        [
+          146.6506,
+          -37.1673
+        ],
+        [
+          -3.2842,
+          57.6083
+        ],
+        [
+          158.4311,
+          -78.5403
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 410,62–358,86 miljoner år sedan, Wikidata 387–360. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 410.62–358.86 million years ago, Wikidata 387–360. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 410,62–358,86 Millionen Jahre, Wikidata 387–360. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 410,62–358,86 millones de años, Wikidata 387–360. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 410,62 à 358,86 millions d’années, Wikidata 387 à 360. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "dunkleosteus",
+      "name": {
+        "sv": "Dunkleosteus",
+        "en": "Dunkleosteus",
+        "de": "Dunkleosteus",
+        "es": "Dunkleosteus",
+        "fr": "Dunkleosteus"
+      },
+      "scientificName": "Dunkleosteus",
+      "group": "Placodermi",
+      "span": {
+        "oldest": 387.95,
+        "youngest": 358.86,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Dunkleosteus är ett släkte inom gruppen Placodermi. Fossil har hittats i Nordamerika och Europa. Släktet är känt från cirka 387,95–358,86 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Dunkleosteus is a genus in the group Placodermi. Fossils have been found in North America and Europe. The genus is known from about 387.95–358.86 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Dunkleosteus ist eine Gattung innerhalb der Gruppe Placodermi. Fossilien wurden in Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 387,95 bis 358,86 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Dunkleosteus es un género del grupo Placodermi. Se han encontrado fósiles en Norteamérica y Europa. El género se conoce de hace unos 387,95–358,86 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Dunkleosteus est un genre du groupe Placodermi. Des fossiles ont été trouvés en Amérique du Nord et Europe. Le genre est connu d’il y a environ 387,95 à 358,86 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -83.3856,
+          45.2036
+        ],
+        [
+          -82.0167,
+          43.2167
+        ],
+        [
+          23.254,
+          56.4617
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "tiktaalik",
+      "name": {
+        "sv": "Tiktaalik",
+        "en": "Tiktaalik",
+        "de": "Tiktaalik",
+        "es": "Tiktaalik",
+        "fr": "Tiktaalik"
+      },
+      "scientificName": "Tiktaalik",
+      "group": "Sarcopterygii",
+      "span": {
+        "oldest": 382.31,
+        "youngest": 372.15,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Tiktaalik är ett släkte inom gruppen Sarcopterygii. Fossil har hittats i Nordamerika. Släktet är känt från cirka 382,31–372,15 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Tiktaalik is a genus in the group Sarcopterygii. Fossils have been found in North America. The genus is known from about 382.31–372.15 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Tiktaalik ist eine Gattung innerhalb der Gruppe Sarcopterygii. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 382,31 bis 372,15 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Tiktaalik es un género del grupo Sarcopterygii. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 382,31–372,15 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Tiktaalik est un genre du groupe Sarcopterygii. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 382,31 à 372,15 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -86.2708,
+          77.1747
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "ichthyostega",
+      "name": {
+        "sv": "Ichthyostega",
+        "en": "Ichthyostega",
+        "de": "Ichthyostega",
+        "es": "Ichthyostega",
+        "fr": "Ichthyostega"
+      },
+      "scientificName": "Ichthyostega",
+      "group": "Tetrapodomorpha",
+      "span": {
+        "oldest": 372.15,
+        "youngest": 358.86,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Ichthyostega är ett släkte inom gruppen Tetrapodomorpha. Fossil har hittats i Nordamerika och Europa. Släktet är känt från cirka 372,15–358,86 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Ichthyostega is a genus in the group Tetrapodomorpha. Fossils have been found in North America and Europe. The genus is known from about 372.15–358.86 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Ichthyostega ist eine Gattung innerhalb der Gruppe Tetrapodomorpha. Fossilien wurden in Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 372,15 bis 358,86 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Ichthyostega es un género del grupo Tetrapodomorpha. Se han encontrado fósiles en Norteamérica y Europa. El género se conoce de hace unos 372,15–358,86 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Ichthyostega est un genre du groupe Tetrapodomorpha. Des fossiles ont été trouvés en Amérique du Nord et Europe. Le genre est connu d’il y a environ 372,15 à 358,86 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -23.0585,
+          73.1291
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Fyndet i Europa är osäkert bestämt.",
+        "en": "The find in Europe is uncertainly identified.",
+        "de": "Der Fund in Europa ist unsicher bestimmt.",
+        "es": "La identificación del hallazgo en Europa es incierta.",
+        "fr": "L’identification de la découverte en Europe est incertaine."
+      }
+    },
+    {
+      "id": "arthropleura",
+      "name": {
+        "sv": "Arthropleura",
+        "en": "Arthropleura",
+        "de": "Arthropleura",
+        "es": "Arthropleura",
+        "fr": "Arthropleura"
+      },
+      "scientificName": "Arthropleura",
+      "group": "Arthropleuridea",
+      "span": {
+        "oldest": 346.7,
+        "youngest": 290.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Arthropleura är ett släkte inom gruppen Arthropleuridea. Fossil har hittats i Nordamerika och Europa. Släktet är känt från cirka 346,7–290,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Arthropleura is a genus in the group Arthropleuridea. Fossils have been found in North America and Europe. The genus is known from about 346.7–290.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Arthropleura ist eine Gattung innerhalb der Gruppe Arthropleuridea. Fossilien wurden in Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 346,7 bis 290,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Arthropleura es un género del grupo Arthropleuridea. Se han encontrado fósiles en Norteamérica y Europa. El género se conoce de hace unos 346,7–290,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Arthropleura est un genre du groupe Arthropleuridea. Des fossiles ont été trouvés en Amérique du Nord et Europe. Le genre est connu d’il y a environ 346,7 à 290,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          11.95,
+          51.635
+        ],
+        [
+          4.375,
+          46.69
+        ],
+        [
+          4.245,
+          50.465
+        ],
+        [
+          -1.315,
+          52.985
+        ],
+        [
+          -5.64,
+          42.88
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Den äldre gränsen i PBDB bygger på ett enda osäkert bestämt fynd från Wales. Utan det börjar spannet för cirka 336 miljoner år sedan.",
+        "en": "The older limit in PBDB rests on a single, uncertainly identified find from Wales. Without it, the span begins about 336 million years ago.",
+        "de": "Die ältere Grenze in der PBDB beruht auf einem einzigen, unsicher bestimmten Fund aus Wales. Ohne ihn beginnt die Zeitspanne vor etwa 336 Millionen Jahren.",
+        "es": "El límite más antiguo en la PBDB se basa en un único hallazgo de Gales, de identificación incierta. Sin él, el intervalo empieza hace unos 336 millones de años.",
+        "fr": "La limite la plus ancienne dans la PBDB repose sur une seule découverte au pays de Galles, d’identification incertaine. Sans elle, l’intervalle commence il y a environ 336 millions d’années."
+      }
+    },
+    {
+      "id": "meganeura",
+      "name": {
+        "sv": "Meganeura",
+        "en": "Meganeura",
+        "de": "Meganeura",
+        "es": "Meganeura",
+        "fr": "Méganeura"
+      },
+      "scientificName": "Meganeura",
+      "group": "Meganisoptera",
+      "span": {
+        "oldest": 303.7,
+        "youngest": 298.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Meganeura är ett släkte inom gruppen Meganisoptera. Fossil har hittats i Europa. Släktet är känt från cirka 303,7–298,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Meganeura is a genus in the group Meganisoptera. Fossils have been found in Europe. The genus is known from about 303.7–298.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Meganeura ist eine Gattung innerhalb der Gruppe Meganisoptera. Fossilien wurden in Europa gefunden. Die Gattung ist von vor etwa 303,7 bis 298,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Meganeura es un género del grupo Meganisoptera. Se han encontrado fósiles en Europa. El género se conoce de hace unos 303,7–298,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Meganeura est un genre du groupe Meganisoptera. Des fossiles ont été trouvés en Europe. Le genre est connu d’il y a environ 303,7 à 298,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          2.75,
+          46.29
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "dimetrodon",
+      "name": {
+        "sv": "Dimetrodon",
+        "en": "Dimetrodon",
+        "de": "Dimetrodon",
+        "es": "Dimetrodon",
+        "fr": "Dimetrodon"
+      },
+      "scientificName": "Dimetrodon",
+      "group": "Synapsida",
+      "span": {
+        "oldest": 298.9,
+        "youngest": 266.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Dimetrodon är ett släkte inom gruppen Synapsida. Fossil har hittats i Nordamerika och Europa. Släktet är känt från cirka 298,9–266,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Dimetrodon is a genus in the group Synapsida. Fossils have been found in North America and Europe. The genus is known from about 298.9–266.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Dimetrodon ist eine Gattung innerhalb der Gruppe Synapsida. Fossilien wurden in Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 298,9 bis 266,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Dimetrodon es un género del grupo Synapsida. Se han encontrado fósiles en Norteamérica y Europa. El género se conoce de hace unos 298,9–266,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Dimetrodon est un genre du groupe Synapsida. Des fossiles ont été trouvés en Amérique du Nord et Europe. Le genre est connu d’il y a environ 298,9 à 266,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -98.6253,
+          33.5956
+        ],
+        [
+          10.6189,
+          50.8097
+        ],
+        [
+          -63.5167,
+          46.5167
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "mesosaurus",
+      "name": {
+        "sv": "Mesosaurus",
+        "en": "Mesosaurus",
+        "de": "Mesosaurus",
+        "es": "Mesosaurus",
+        "fr": "Mesosaurus"
+      },
+      "scientificName": "Mesosaurus",
+      "group": "Mesosauridae",
+      "span": {
+        "oldest": 290.1,
+        "youngest": 283.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Mesosaurus är ett släkte inom gruppen Mesosauridae. Fossil har hittats i Sydamerika och Afrika. Släktet är känt från cirka 290,1–283,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Mesosaurus is a genus in the group Mesosauridae. Fossils have been found in South America and Africa. The genus is known from about 290.1–283.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Mesosaurus ist eine Gattung innerhalb der Gruppe Mesosauridae. Fossilien wurden in Südamerika und Afrika gefunden. Die Gattung ist von vor etwa 290,1 bis 283,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Mesosaurus es un género del grupo Mesosauridae. Se han encontrado fósiles en Sudamérica y África. El género se conoce de hace unos 290,1–283,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Mesosaurus est un genre du groupe Mesosauridae. Des fossiles ont été trouvés en Amérique du Sud et Afrique. Le genre est connu d’il y a environ 290,1 à 283,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -52.0533,
+          -17.4833
+        ],
+        [
+          14.05,
+          -21.2
+        ],
+        [
+          24.2031,
+          -29.6464
+        ],
+        [
+          -54.0167,
+          -31.9333
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "helicoprion",
+      "name": {
+        "sv": "Helicoprion",
+        "en": "Helicoprion",
+        "de": "Helicoprion",
+        "es": "Helicoprion",
+        "fr": "Helicoprion"
+      },
+      "scientificName": "Helicoprion",
+      "group": "Holocephali",
+      "span": {
+        "oldest": 298.9,
+        "youngest": 254.14,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Helicoprion är ett släkte inom gruppen Holocephali. Fossil har hittats i Nordamerika, Europa, Asien och Oceanien. Släktet är känt från cirka 298,9–254,14 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Helicoprion is a genus in the group Holocephali. Fossils have been found in North America, Europe, Asia and Oceania. The genus is known from about 298.9–254.14 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Helicoprion ist eine Gattung innerhalb der Gruppe Holocephali. Fossilien wurden in Nordamerika, Europa, Asien und Ozeanien gefunden. Die Gattung ist von vor etwa 298,9 bis 254,14 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Helicoprion es un género del grupo Holocephali. Se han encontrado fósiles en Norteamérica, Europa, Asia y Oceanía. El género se conoce de hace unos 298,9–254,14 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Helicoprion est un genre du groupe Holocephali. Des fossiles ont été trouvés en Amérique du Nord, Europe, Asie et Océanie. Le genre est connu d’il y a environ 298,9 à 254,14 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -117.019,
+          40.63
+        ],
+        [
+          -108.6,
+          75.8167
+        ],
+        [
+          141.533,
+          38.978
+        ],
+        [
+          57.8,
+          56.6
+        ],
+        [
+          57.585,
+          50.365
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 298,9–254,14 miljoner år sedan, Wikidata 290–270. PBDB:s spann används. Den yngre gränsen i PBDB bygger på ett osäkert bestämt fynd från Wyoming i USA.",
+        "en": "The sources differ: PBDB gives about 298.9–254.14 million years ago, Wikidata 290–270. The PBDB span is used. The younger limit in PBDB rests on an uncertainly identified find from Wyoming in the United States.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 298,9–254,14 Millionen Jahre, Wikidata 290–270. Verwendet wird die PBDB-Zeitspanne. Die jüngere Grenze in der PBDB beruht auf einem unsicher bestimmten Fund aus Wyoming in den USA.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 298,9–254,14 millones de años, Wikidata 290–270. Se usa el intervalo de la PBDB. El límite más reciente en la PBDB se basa en un hallazgo de Wyoming, en Estados Unidos, de identificación incierta.",
+        "fr": "Les sources divergent : la PBDB indique environ 298,9 à 254,14 millions d’années, Wikidata 290 à 270. L’intervalle de la PBDB est utilisé. La limite la plus récente dans la PBDB repose sur une découverte d’identification incertaine dans le Wyoming, aux États-Unis."
+      }
+    },
+    {
+      "id": "inostrancevia",
+      "name": {
+        "sv": "Inostrancevia",
+        "en": "Inostrancevia",
+        "de": "Inostrancevia",
+        "es": "Inostrancevia",
+        "fr": "Inostrancevia"
+      },
+      "scientificName": "Inostrancevia",
+      "group": "Gorgonopsia",
+      "span": {
+        "oldest": 264.28,
+        "youngest": 254.14,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Inostrancevia är ett släkte inom gruppen Gorgonopsia. Fossil har hittats i Europa och Afrika. Släktet är känt från cirka 264,28–254,14 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Inostrancevia is a genus in the group Gorgonopsia. Fossils have been found in Europe and Africa. The genus is known from about 264.28–254.14 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Inostrancevia ist eine Gattung innerhalb der Gruppe Gorgonopsia. Fossilien wurden in Europa und Afrika gefunden. Die Gattung ist von vor etwa 264,28 bis 254,14 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Inostrancevia es un género del grupo Gorgonopsia. Se han encontrado fósiles en Europa y África. El género se conoce de hace unos 264,28–254,14 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Inostrancevia est un genre du groupe Gorgonopsia. Des fossiles ont été trouvés en Europe et Afrique. Le genre est connu d’il y a environ 264,28 à 254,14 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          55.7625,
+          51.3403
+        ],
+        [
+          35.0833,
+          -10.3833
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "lystrosaurus",
+      "name": {
+        "sv": "Lystrosaurus",
+        "en": "Lystrosaurus",
+        "de": "Lystrosaurus",
+        "es": "Lystrosaurus",
+        "fr": "Lystrosaurus"
+      },
+      "scientificName": "Lystrosaurus",
+      "group": "Dicynodontia",
+      "span": {
+        "oldest": 264.28,
+        "youngest": 247,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Lystrosaurus är ett släkte inom gruppen Dicynodontia. Fossil har hittats i Europa, Afrika, Asien och Antarktis. Släktet är känt från cirka 264,28–247 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Lystrosaurus is a genus in the group Dicynodontia. Fossils have been found in Europe, Africa, Asia and Antarctica. The genus is known from about 264.28–247 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Lystrosaurus ist eine Gattung innerhalb der Gruppe Dicynodontia. Fossilien wurden in Europa, Afrika, Asien und Antarktis gefunden. Die Gattung ist von vor etwa 264,28 bis 247 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Lystrosaurus es un género del grupo Dicynodontia. Se han encontrado fósiles en Europa, África, Asia y Antártida. El género se conoce de hace unos 264,28–247 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Lystrosaurus est un genre du groupe Dicynodontia. Des fossiles ont été trouvés en Europe, Afrique, Asie et Antarctique. Le genre est connu d’il y a environ 264,28 à 247 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          26.0575,
+          -30.4731
+        ],
+        [
+          86.975,
+          23.6333
+        ],
+        [
+          89.7,
+          43.98
+        ],
+        [
+          -174.8333,
+          -85.1333
+        ],
+        [
+          45.2636,
+          56.9433
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Den äldre gränsen i PBDB bygger på ett enda fynd från Sydafrika, publicerat 1907. Utan det börjar spannet för cirka 260 miljoner år sedan.",
+        "en": "The older limit in PBDB rests on a single find from South Africa, published in 1907. Without it, the span begins about 260 million years ago.",
+        "de": "Die ältere Grenze in der PBDB beruht auf einem einzigen Fund aus Südafrika, der 1907 veröffentlicht wurde. Ohne ihn beginnt die Zeitspanne vor etwa 260 Millionen Jahren.",
+        "es": "El límite más antiguo en la PBDB se basa en un único hallazgo de Sudáfrica, publicado en 1907. Sin él, el intervalo empieza hace unos 260 millones de años.",
+        "fr": "La limite la plus ancienne dans la PBDB repose sur une seule découverte en Afrique du Sud, publiée en 1907. Sans elle, l’intervalle commence il y a environ 260 millions d’années."
       }
     }
   ]

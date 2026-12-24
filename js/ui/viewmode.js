@@ -5,8 +5,10 @@ export class ViewMode {
   /** buttons: { globe, flat, discovery }. flatMap: Platt vy. layers: Lager-menyn (set och onChange). */
   constructor(buttons, { flatMap, layers }) {
     Object.assign(this, { buttons, flatMap, layers });
-    buttons.globe.addEventListener('click', () => this.setSurface('globe'));
-    buttons.flat.addEventListener('click', () => this.setSurface(this.flatMap.hidden ? 'flat' : 'globe'));
+    this.animate = null; // provläget ?prova=platt (#3817): knapparnas byte går via en övergång
+    const choose = surface => (this.animate ?? (s => this.setSurface(s)))(surface);
+    buttons.globe.addEventListener('click', () => choose('globe'));
+    buttons.flat.addEventListener('click', () => choose(this.flatMap.hidden ? 'flat' : 'globe'));
     buttons.discovery.addEventListener('click', () => this.setDiscovery(!this.layers.on.discovery));
     this.sync();
   }

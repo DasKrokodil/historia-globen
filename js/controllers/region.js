@@ -25,6 +25,7 @@
 import { placeBounds, hasBoundary } from '../place-geo.js';
 import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, MIN_FREE, hasRoom, regionButtonKey, autoOpensRegion } from '../region-frame.js';
 import { GlobeRegion } from '../ui/globe-region.js';
+import { topButtons } from '../ui/flatmap.js';
 import { regionItems, startedBy } from '../region-markers.js';
 import { visibleEvents, flatAction } from '../focus/place.js';
 import { t, loadOrtnamn, pluralUi, loadedPlaces, formatEventTime } from '../model.js';
@@ -53,6 +54,8 @@ const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
  * och smal layout. Smal layout hade en kolumn (66 × 188 px) som nådde under Följ-raden efter #3564 (beslut 2026-12-13).
  */
 const ZOOM_LOW = { narrow: { w: 92, h: 140 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+/** Smalaste bredd (px) där globens ruta får plats bredvid en knapp på andra raden (#4261): smalare än så ställs den under i stället. */
+const CHIP_MIN = 240;
 /**
  * Hjälpraderna i rutan (hur man trycker, vad den streckade ringen är) i stående mobil (#3345): öppna första gången platsens karta visas, sedan bakom
  * ?-knappen. Att de har setts sparas i localStorage (som tipset i legend.js); utan lagring visas de varje gång.
@@ -115,6 +118,8 @@ export function createRegion(app) {
     if (getComputedStyle(el).visibility === 'hidden') return null; // dold med visibility (knapparna överst under regionvyn, #1952): tar ingen plats
     return padded(el.getBoundingClientRect(), box);
   }
+  /** Knapparna överst som går in över Platt vys karta: i platsens karta i telefonbredd andra raden (#4261). */
+  const buttonsOverFlat = box => topButtons().filter(r => r.bottom > box.top).map(r => padded(r, box));
   /** Rutan r ({ left, top, right, bottom }, sidans pixlar) i kartans pixlar med luft runt, eller null när den är tom. */
   function padded(r, box) {
     if (!r || !(r.right - r.left) || !(r.bottom - r.top)) return null;
@@ -133,7 +138,7 @@ export function createRegion(app) {
     // och ramen ovanför arket hamnade under dem (#1863): där räknas de alltid bort, så att ingen markör eller bricka ligger under dem.
     const narrow = !matchMedia('(min-width: 761px)').matches;
     const zoom = narrow || !$('detail').hidden || matchMedia(LOW_LANDSCAPE).matches ? document.querySelector('#flat-view .flat-zoom') : null;
-    return freeArea({ w: box.width, h: box.height }, [$('detail'), $('focus-bar'), $('pause-note'), chip, zoom].map(el => rect(el, box)), shape);
+    return freeArea({ w: box.width, h: box.height }, [...[$('detail'), $('focus-bar'), $('pause-note'), chip, zoom].map(el => rect(el, box)), ...buttonsOverFlat(box)], shape);
   }
   const roomy = () => hasRoom(flatMap.regionFree());
 
@@ -248,7 +253,7 @@ export function createRegion(app) {
   // för ramen; här dras den av igen, så att rutorna är elementens egna
   flatMap.regionCovers = () => {
     const box = flatMap.canvas.getBoundingClientRect();
-    return [$('detail'), $('focus-bar'), $('pause-note'), chip, document.querySelector('#flat-view .flat-zoom')].map(el => rect(el, box)).filter(Boolean)
+    return [...[$('detail'), $('focus-bar'), $('pause-note'), chip, document.querySelector('#flat-view .flat-zoom')].map(el => rect(el, box)), ...buttonsOverFlat(box)].filter(Boolean)
       .map(r => ({ x0: r.x0 + GAP, y0: r.y0 + GAP, x1: r.x1 - GAP, y1: r.y1 - GAP }));
   };
 
@@ -373,16 +378,22 @@ export function createRegion(app) {
 
   /**
    * Globens ruta står under årtalets ruta (överst till vänster), där religionernas förklaring annars står. Höjden räknas ur rutans
-   * underkant, eftersom raden "Följer …" kan bli två rader på andra språk (UX-granskningen 2026-11-15); i smal skärm under
-   * knapparna överst också. På en låg yta (högst 480 px, liggande telefon) ryms inte alltid rutan där: årtalets ruta och fokusraden
+   * underkant, eftersom raden "Följer …" kan bli två rader på andra språk (UX-granskningen 2026-11-15); i smal skärm också under
+   * de knappar överst som den möter i sidled (andra raden står till höger om rutan när där bara är Meny, #4261). På en låg yta (högst 480 px, liggande telefon) ryms inte alltid rutan där: årtalets ruta och fokusraden
    * tar höjden, och rutan hamnade bakom tidsreglaget så att "Lämna regionvyn" inte gick att trycka på (#1900). Då står den ovanför
    * årtalets ruta om den ryms där, annars så högt upp som den kan utan att nå ned till raderna nertill.
    */
   function placeGlobeChip() {
     const chip = chips.globe.chip, app0 = $('app').getBoundingClientRect();
     const masthead = document.querySelector('.masthead');
-    const bottoms = [masthead, ...(app.narrow.matches ? [document.querySelector('.top-actions')] : [])]
-      .map(el => el?.getBoundingClientRect()).filter(r => r?.height).map(r => r.bottom - app0.top);
+    const narrow = app.narrow.matches ? topButtons() : [];
+    // Utfälld går globens ruta annars ända ut till högerkanten: smalna av den bredvid andra radens knapp när knapparna i rutan ändå ryms
+    chip.style.maxWidth = '';
+    const room = Math.min(...narrow.filter(r => r.bottom > (masthead?.getBoundingClientRect().bottom ?? 0)).map(r => r.left)) - chip.getBoundingClientRect().left - 8;
+    if (room >= CHIP_MIN && room < chip.getBoundingClientRect().width) chip.style.maxWidth = `${Math.floor(room)}px`;
+    const own = chip.getBoundingClientRect();
+    const buttons = narrow.filter(r => r.left < own.right && r.right > own.left);
+    const bottoms = [masthead?.getBoundingClientRect(), ...buttons].filter(r => r?.height).map(r => r.bottom - app0.top);
     if (!bottoms.length) return;
     let top = Math.round(Math.max(...bottoms) + 8);
     if (matchMedia('(max-height: 480px)').matches) {
@@ -559,6 +570,8 @@ export function createRegion(app) {
   for (const c of Object.values(chips)) {
     c.help.addEventListener('click', () => c.help.setAttribute('aria-expanded', String(c.chip.classList.toggle('hint-open'))));
   }
+  // Utfälld är rutan bredare och kan möta en knapp på andra raden: globens ruta ställs om (Platt vy gör det själv, flatmap.js)
+  chips.globe.help.addEventListener('click', () => placeGlobeChip());
   /**
    * Hjälpraderna fälls ihop av sig själva när besökaren har börjat använda kartan (#3562): första Spela (eller Fortsätt, också när den bara går till platsens första händelse) och första trycket på kartan eller en
    * markör. Då har de gjort sitt, och rutan tar annars plats över kartan medan man spelar. Trycket på ?-knappen och på Stäng platsens karta räknas inte (de ligger i rutan).
