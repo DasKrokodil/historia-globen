@@ -51,9 +51,11 @@ export class EarthTour {
   constructor({ tour, labels, root, host, player, store, globe = null, openSources = null, onShow = null }) {
     Object.assign(this, { tour, labels, root, player, store, globe, openSources, onShow, i: -1, _raf: 0 });
     this.startBtn = button('geo-tour-start', t(tour.start), () => this.start());
+    this.startBtn.dataset.tour = tour.id;
     host.append(this.startBtn);
     this.card = el('section', 'geo-tour');
     this.card.setAttribute('aria-label', t(tour.title));
+    this.card.dataset.tour = tour.id;
     this.card.hidden = true;
     root.prepend(this.card);
     store.subscribe(({ type }) => { if (type === 'domain' && this.active && store.state.domain !== 'geologic') this.end(false); });
