@@ -4097,6 +4097,7 @@ async function run(browser, vp) {
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
+      { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
