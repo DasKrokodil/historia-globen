@@ -4072,11 +4072,13 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
+      { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
@@ -4123,7 +4125,8 @@ async function run(browser, vp) {
         await tp.locator('#animation-spela').click(); // Stoppa: slutbilden
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
         await tp.waitForTimeout(500);
-        const efter = await gula();
+        let efter = await gula();
+        for (let i = 0; i < 5 && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${scen}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);

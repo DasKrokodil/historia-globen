@@ -2390,6 +2390,8 @@
   "animation.clock": "{time} hora universal",
   "animation.after": "{time} tras el destello",
   "animation.day": "Día {day}, {time}",
+  "animation.height": "a unos {km} km de altura",
+  "animation.reach": "Anillo: a unos {km} km",
   "animation.sketch": "Dibujo ampliado",
   "animation.engine": "Motor",
   "animation.moonEnlarged": "La Luna, ampliada",
@@ -2398,6 +2400,7 @@
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
   "animation.sayDone": "El instante ha terminado. {text}",
   "animation.elapsed": "{time} h desde el despegue",
+  "animation.afterQuake": "{time} después del terremoto",
   "animation.open": "Reproducir la animación: {year}",
   "animation.openShow": "Mostrar fecha y lugar: {year}",
   "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final."
