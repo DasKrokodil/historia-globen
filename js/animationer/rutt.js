@@ -1,10 +1,10 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927 och Columbus 1492; en ny rutt behöver bara en post och en fil med lägen. Hōkūleʻa 1976 går i nord-sydlig riktning, så kameran räknar även med höjden i mobil.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492, Vasco da Gama 1498 och Magellan–Elcano 1519–1522; en ny rutt behöver bara en post och en fil med lägen. Hōkūleʻa 1976 går i nord-sydlig riktning, så kameran räknar även med höjden i mobil.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
-import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje } from './bana.js';
+import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid } from './bana.js';
 
 const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
 const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal runt det som är ritat, och minsta utsnitt (radianer)
@@ -38,16 +38,17 @@ const SILUETTER = {
 const VRIDS = new Set(['plane']);
 
 export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
-  const { rows, figures, places = [], start } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
+  const { rows, figures, places = [], start, camera } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
   const rutter = figures.map((sort, nr) => {
     const rader = rows.filter(r => r[FIGUR] === nr), langd = ruttLangd(rader);
     const framme = rader.findLast((r, i) => i && (r[LAT] !== rader[i - 1][LAT] || r[LON] !== rader[i - 1][LON]))[TIMME];
-    const punkter = Array.from({ length: 161 }, (_, i) => ruttVid(rader, null, langd * i / 160));
+    const antal = Math.max(160, Math.ceil(langd * 64)); // högst cirka 100 km mellan punkterna, så att en lång linje följer kusten
+    const punkter = Array.from({ length: antal + 1 }, (_, i) => ruttVid(rader, null, langd * i / antal));
     const kurva = new THREE.CatmullRomCurve3(punkter.map(p => latLonToVec3(p.lat, p.lon, HOJD)));
-    const linje = new THREE.Mesh(new THREE.TubeGeometry(kurva, 320, 0.0026, 6), material(farger.linje.clone(), { opacity: 0.95 }));
+    const linje = new THREE.Mesh(new THREE.TubeGeometry(kurva, antal * 2, 0.0026, 6), material(farger.linje.clone(), { opacity: 0.95 }));
     linje.renderOrder = 3;
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
@@ -56,7 +57,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
+    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
@@ -104,8 +105,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
     },
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
-    /** Kameran visar det som är ritat hittills och backar när linjen växer. */
+    /** Kameran visar det som är ritat hittills och backar när linjen växer. En lång rutt med stora svängar har egna lägen i camera. */
     kamera(ms) {
+      if (camera) {
+        const k = kameraVid(camera, timmeVid(post.steps, ms));
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom };
+      }
       const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
       const { aspect, fov } = globe.camera, bild = 2 * Math.tan(fov * Math.PI / 360), andel = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
@@ -123,7 +128,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
         const tyst = r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
         ctx.setLineDash(tyst ? [7 * u, 5 * u] : []);
         ctx.beginPath();
-        for (const bit of bitarUtanDatumlinje(Array.from({ length: 81 }, (_, i) => ruttVid(r.rader, null, hit * i / 80)))) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
+        for (const bit of bitarUtanDatumlinje(Array.from({ length: r.antal + 1 }, (_, i) => ruttVid(r.rader, null, hit * i / r.antal)))) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
         ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
         ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2.5 * u; ctx.stroke();
       }
