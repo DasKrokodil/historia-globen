@@ -212,7 +212,7 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = l
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', 'hours', 'play', tr.frame ? 'frame' : 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -276,6 +276,19 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('tsunamin 365: vågen börjar vid Kreta, når Alexandria och Sicilien vid modellernas tider, och stegen säger inte mer än källorna', () => {
+  const v = vagor.find(x => x.m.event === 'tsunamin-365-alexandria'), { m, tr, fran } = v, sv = m.steps.map(s => s.text.sv);
+  assert.deepEqual(fran, [23, 35]);
+  assert.deepEqual(tr.rows.map(r => r[2]), [95, 60]);
+  assert.ok(vinkel(byId[m.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  frontenFoljer(v);
+  assert.equal(m.tragedy, true);
+  assert.ok(Math.abs(m.steps[2].at - framme(tr, 95)) < 2000); // fartygen på taken när vågen är nära Alexandria
+  assert.ok(sv[2].includes('Alexandria') && !sv[1].includes('Alexandria')); // Ammianus säger inte var havet drog sig tillbaka
+  assert.ok(sv.at(-1).includes('tragedi') && sv.at(-1).includes('enligt Ammianus'));
+  assert.ok(m.caption.sv.includes('modeller') && m.caption.sv.includes('osäkert'));
 });
 
 test('Lissabon 1755: källans restider utan världstid, vågen ritas bara långt ut där en tid finns, och stegen följer tiderna', () => {
@@ -661,6 +674,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'tambora-1815',
     'titanic-sjunker',
     'tjernobylkatastrofen',
+    'tsunamin-365-alexandria',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
     'vulkanutbrottet-pa-thera',
