@@ -15,6 +15,7 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
@@ -69,6 +70,12 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9"
       ]
     },
     {
@@ -15146,6 +15153,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",

@@ -516,6 +516,51 @@
       ]
     },
     {
+      "event": "armeniska-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-armeniska-folkmordet",
+        "agmi-armeniska-folkmordet",
+        "riksdagen-2009-10-uu9",
+        "wp-armenian-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar var gripandena skedde; deportationerna gällde nästan hela riket. Antalen är USHMM:s; Armeniens folkmordsmuseum anger omkring 1,5 miljoner för 1915–1923. Nästan alla historiker utanför Turkiet kallar det folkmord. Turkiets regering avvisar ordet. Sveriges riksdag röstade 2010 för att erkänna folkmordet på armenier, assyrier/syrianer/kaldéer och pontiska greker.",
+        "en": "The dot shows where the arrests took place; the deportations covered almost the whole empire. The numbers are the USHMM’s; Armenia’s genocide museum gives about 1.5 million for 1915–1923. Almost all historians outside Turkey call it genocide. Turkey’s government rejects the word. In 2010 the Swedish parliament voted to recognise the genocide of Armenians, Assyrians/Syriacs/Chaldeans and Pontic Greeks.",
+        "de": "Der Punkt zeigt den Ort der Verhaftungen; deportiert wurde fast im ganzen Reich. Die Zahlen stammen vom USHMM; Armeniens Genozidmuseum nennt rund 1,5 Millionen für 1915–1923. Fast alle Historiker außerhalb der Türkei nennen es Völkermord. Die türkische Regierung lehnt das Wort ab. Schwedens Parlament stimmte 2010 dafür, den Völkermord an Armeniern, Assyrern/Aramäern/Chaldäern und Pontosgriechen anzuerkennen.",
+        "es": "El punto muestra dónde se hicieron las detenciones; se deportó en casi todo el imperio. Las cifras son del USHMM; el museo del genocidio de Armenia da unos 1,5 millones para 1915–1923. Casi todos los historiadores fuera de Turquía lo llaman genocidio. El Gobierno turco rechaza la palabra. En 2010 el Parlamento sueco votó por reconocer el genocidio de armenios, asirios/siríacos/caldeos y griegos pónticos.",
+        "fr": "Le point montre le lieu des arrestations ; on a déporté dans presque tout l’empire. Les chiffres sont ceux de l’USHMM ; le musée du génocide d’Arménie donne environ 1,5 million pour 1915–1923. Presque tous les historiens hors de Turquie parlent de génocide. Le gouvernement turc rejette ce mot. En 2010, le Parlement suédois a voté pour reconnaître le génocide des Arméniens, Assyriens/Syriaques/Chaldéens et Grecs pontiques."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 24 april 1915 griper osmanska myndigheter omkring 240 armeniska ledare i Konstantinopel, i dag Istanbul. Dagen är minnesdag för det armeniska folkmordet.",
+            "en": "On 24 April 1915 Ottoman authorities arrest about 240 Armenian leaders in Constantinople, now Istanbul. The day is the day of remembrance for the Armenian genocide.",
+            "de": "Am 24. April 1915 verhaften osmanische Behörden rund 240 armenische Führungspersonen in Konstantinopel, heute Istanbul. Der Tag ist Gedenktag für den Völkermord an den Armeniern.",
+            "es": "El 24 de abril de 1915 las autoridades otomanas detienen a unos 240 dirigentes armenios en Constantinopla, hoy Estambul. Ese día se recuerda el genocidio armenio.",
+            "fr": "Le 24 avril 1915, les autorités ottomanes arrêtent environ 240 dirigeants arméniens à Constantinople, aujourd’hui Istanbul. Ce jour est celui de la mémoire du génocide arménien."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Minst 664 000 armenier dog 1915–1916, kanske upp till 1,2 miljoner. Osmanska styrkor och deras medhjälpare mördade många i massakrer. Andra dog av svält, törst och sjukdom när regeringen deporterade dem.",
+            "en": "At least 664,000 Armenians died in 1915–1916, perhaps up to 1.2 million. Ottoman forces and their helpers murdered many in massacres. Others died of hunger, thirst and disease as the government deported them.",
+            "de": "Mindestens 664.000, vielleicht bis zu 1,2 Millionen Armenier starben 1915–1916. Osmanische Kräfte und ihre Helfer ermordeten viele in Massakern. Andere starben bei der Deportation an Hunger, Durst, Krankheit.",
+            "es": "Al menos 664 000 armenios murieron en 1915–1916, quizá hasta 1,2 millones. Fuerzas otomanas y sus auxiliares asesinaron a muchos en masacres. Otros murieron de hambre, sed y enfermedad al ser deportados.",
+            "fr": "Au moins 664 000 Arméniens sont morts en 1915–1916, peut-être jusqu’à 1,2 million. Les forces ottomanes et leurs auxiliaires en ont massacré beaucoup. D’autres, déportés, sont morts de faim, soif et maladie."
+          }
+        }
+      ],
+      "track": "data/animationer/armeniska-folkmordet.json"
+    },
+    {
       "event": "folkmordet-i-rwanda",
       "type": "animation",
       "tragedy": true,
