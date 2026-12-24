@@ -3219,11 +3219,11 @@ async function run(browser, vp) {
       // Cheopspyramiden (#4681): stilla figur på Giza, och ett klick på den öppnar samma kort som markören
       await tp.goto('about:blank'); // bara nytt hashvärde skulle inte ladda om sidan
       await ladda(`${BASE}?prova=figurer#y=-2599&c=29.979,31.134,3`);
-      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stilla === '1', null, { timeout: T.load });
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.stilla) >= 1, null, { timeout: T.load });
       await tp.waitForTimeout(3500); // figuren har rest sig
       const ruta = await tp.locator('#globe-canvas').boundingBox();
-      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkt')).split(',').map(Number);
-      await tp.mouse.click(ruta.x + px, ruta.y + py);
+      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/cheopspyramiden:(-?\d+),(-?\d+)/).slice(1).map(Number);
+      await tp.mouse.click(ruta.x + px, ruta.y + py - 10); // mitt på figuren, inte vid foten
       await tp.locator('#detail').waitFor({ timeout: T.step });
       if (!/Cheops|Khufu/.test(await tp.locator('#detail').innerText())) throw new Error('klicket på pyramiden öppnade inte Cheopspyramiden');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
@@ -21042,7 +21042,7 @@ async function run(browser, vp) {
         await cp.keyboard.press('Enter');
         if (await mer.getAttribute('aria-expanded') !== 'true') throw new Error('Mer säger inte att det är öppet');
       }
-      for (const sel of ['.geo-speed select', '.geo-tour-start', '.geo-about summary']) if (!(await cp.locator(sel).isVisible())) throw new Error(`${sel} syns inte`);
+      for (const sel of ['.geo-speed select', '.geo-tour-start[data-tour="pangea"]', '.geo-about summary']) if (!(await cp.locator(sel).isVisible())) throw new Error(`${sel} syns inte`);
       // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
       await shows(95);
@@ -21111,26 +21111,56 @@ async function run(browser, vp) {
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const at = (n, ma) => cp.waitForFunction(([i, m]) => {
-        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark strong')?.textContent ?? '';
+        const kort = document.querySelector('.geo-tour[data-tour="pangea"]'), karta = document.querySelector('.geo-mark strong')?.textContent ?? '';
         return !kort.hidden && kort.querySelector('.geo-tour-step').textContent.includes(`${i} av 6`) && (m === 0 ? /i dag/.test(karta) : new RegExp(`(^|\\D)${m} miljoner`).test(karta));
       }, [n, ma], { timeout: T.step });
       const mer = cp.locator('.geo-more-btn'); // i smal skärm ligger turen bakom Mer (#4677)
       if (await mer.isVisible()) await mer.click();
-      await cp.locator('.geo-tour-start').click({ timeout: T.step });
+      await cp.locator('.geo-tour-start[data-tour="pangea"]').click({ timeout: T.step });
       for (const [i, ma] of [300, 250, 200, 180, 65, 0].entries()) {
         await at(i + 1, ma);
-        const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour-nav').getBoundingClientRect(); return { fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, reglage: document.querySelector('.geo-track').offsetParent !== null }; });
+        const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour[data-tour="pangea"] .geo-tour-nav').getBoundingClientRect(); return { fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, reglage: document.querySelector('.geo-track').offsetParent !== null }; });
         if (v.fokus !== 'geo-tour-title' || !v.inom || v.over > 0 || v.reglage) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
-        if (i === 3 && !(await cp.locator('.geo-tour-ask').count())) throw new Error('frågan saknas i steg 4');
-        if (i < 5) await cp.locator('.geo-tour .geo-play').click({ timeout: T.step });
+        if (i === 3 && !(await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-ask').count())) throw new Error('frågan saknas i steg 4');
+        if (i < 5) await cp.locator('.geo-tour[data-tour="pangea"] .geo-play').click({ timeout: T.step });
       }
-      await cp.locator('.geo-tour-teacher summary').click({ timeout: T.step });
-      if (!/Lgr22/.test(await cp.locator('.geo-tour-teacher').innerText())) throw new Error('lärarfälten saknar kursplanen');
-      await cp.locator('.geo-tour .geo-play').click({ timeout: T.step }); // Klar
-      const slut = await cp.evaluate(() => ({ dold: document.querySelector('.geo-tour').hidden, fokus: document.activeElement?.className, reglage: document.querySelector('.geo-track').offsetParent !== null }));
+      await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher summary').click({ timeout: T.step });
+      if (!/Lgr22/.test(await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher').innerText())) throw new Error('lärarfälten saknar kursplanen');
+      await cp.locator('.geo-tour[data-tour="pangea"] .geo-play').click({ timeout: T.step }); // Klar
+      const slut = await cp.evaluate(() => ({ dold: document.querySelector('.geo-tour[data-tour="pangea"]').hidden, fokus: document.activeElement?.className, reglage: document.querySelector('.geo-track').offsetParent !== null }));
       if (!slut.dold || slut.fokus !== 'geo-tour-start' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'sex steg, kartan följer, lärarfälten finns och reglaget kommer tillbaka';
+    } finally { await cp.close(); }
+  });
+
+  // Turen Dinosaurernas tid (#4702): stegen och texterna läses ur turfilen; kortet, avläsningen och knapparna följer steget
+  await check('jordens läge: turen Dinosaurernas tid går genom trias, jura och krita med spann och källor (#4702)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv })));
+      const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) await mer.click();
+      await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
+      for (const [i, s] of steps.entries()) {
+        await cp.waitForFunction(([title, ma]) => document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-title')?.textContent === title
+          && new RegExp(`(^|\\D)${ma} miljoner`).test(document.querySelector('.geo-readout')?.textContent ?? ''), [s.title, s.ma], { timeout: T.step });
+        const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-nav').getBoundingClientRect(); return { text: document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-text').textContent, fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, kort: [...document.querySelectorAll('.geo-tour')].filter(k => !k.hidden).length }; });
+        if (v.text !== s.text || v.fokus !== 'geo-tour-title' || !v.inom || v.over > 0 || v.kort !== 1) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        if (i < steps.length - 1) await card.locator('.geo-play').click({ timeout: T.step });
+      }
+      await card.locator('.geo-play').click({ timeout: T.step }); // Klar
+      const slut = await cp.evaluate(() => ({ dolda: [...document.querySelectorAll('.geo-tour')].every(k => k.hidden), fokus: document.activeElement?.dataset.tour, reglage: document.querySelector('.geo-track').offsetParent !== null }));
+      if (!slut.dolda || slut.fokus !== 'dinosaurernas-tid' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${steps.length} steg, tiden följer och reglaget kommer tillbaka`;
     } finally { await cp.close(); }
   });
 

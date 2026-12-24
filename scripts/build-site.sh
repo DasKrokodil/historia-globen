@@ -182,6 +182,7 @@ PY
 # Guidade turer (#47): index.json och en fil per tur som index.json listar
 copy data/turer/index.json
 copy data/turer/jordens/pangea.json
+copy data/turer/jordens/dinosaurernas-tid.json
 while IFS= read -r f; do copy "data/turer/$f.json"; done < <(python3 -I - <<'PY'
 import json
 for t in json.load(open('data/turer/index.json')).get('tours', []):

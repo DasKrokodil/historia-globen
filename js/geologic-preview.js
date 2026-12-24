@@ -15,6 +15,8 @@ export const DEFAULT_PREVIEW_MA = 66;
 // Provläget ?prova=jorden (#397): start på kartsteget 250 miljoner år, i nivån Fanerozoikum och med lugn fart, så att Spela upp visar hur
 // kontinenterna flyttar sig därifrån till i dag. En adress som redan har en vy (hashen) gäller före starttiden.
 export const PROVA_START = { ma: 250, view: 'phanerozoic', speed: 10, lat: 5, lon: 15 }; // lat och lon: mitt över landmassan i kartsteget
+// Turerna i jordens läge (#1520, #4702), i den ordning startknapparna står
+const EARTH_TOURS = ['pangea', 'dinosaurernas-tid'];
 const START_HASH = globalThis.location?.hash ?? ''; // läses när modulen laddas: sidan skriver själv en hash strax efter starten
 
 /** Ber adressen (location.search) om förhandsvisningen? */
@@ -42,8 +44,8 @@ export function startsInGeologic(search) {
  * Bakåt till en länk i människans läge döljer det (klassen på body), och Framåt visar det igen.
  */
 export async function mountGeologicPreview({ store, host, app = null, prova = false, openSources = null, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
-  const [geologi, kartsteg, tur, turord, ord] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
-    ...(prova ? [load('data/turer/jordens/pangea.json'), load('data/turer/index.json'), load('data/geologi-forklaringar.json')] : [])]);
+  const [geologi, kartsteg, turord, ord, ...turer] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
+    ...(prova ? [load('data/turer/index.json'), load('data/geologi-forklaringar.json'), ...EARTH_TOURS.map(id => load(`data/turer/jordens/${id}.json`))] : [])]);
   const scale = buildGeologicScale(geologi, kartsteg);
   const root = document.createElement('section');
   root.id = 'geo-slider';
@@ -63,9 +65,9 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   show();
   if (prova) app?.globe?.canvas.addEventListener('hg:base', e => slider.addSwap(e.detail.frame)); // mätningen #1521
   const fit = prova && app?.globe ? fitGlobe({ app, store, root, masthead, first }) : null;
-  // Turen om Pangea (#1520): startknappen står i reglagets rad, och kortet ersätter reglaget medan turen pågår
-  const tour = tur ? new EarthTour({ tour: tur, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }) : null;
-  return { scale, player, slider, root, modeSwitch, tour };
+  // Turerna (#1520, #4702): startknapparna står i reglagets rad, och kortet ersätter reglaget medan en tur pågår
+  const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }));
+  return { scale, player, slider, root, modeSwitch, tours };
 }
 
 /**

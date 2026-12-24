@@ -91,8 +91,14 @@ export function createLabels(app) {
       // Klustra händelser som ligger nära varandra på skärmen (#26)
       // De pågående krigen (högst 3, som i placeLabels) klustras aldrig bort (#1022, mobil): andra markörer klustras i stället
       const warsNow = new Set(order.filter(v => isWarNow(v.e)).slice(0, 3).map(v => v.e.id));
-      const items = order.map(v => ({ e: v.e, near: !v.inside, p: globe.project(v.e._pos), keep: v.e.id === state.selectedId || hl.has(v.e.id) || warsNow.has(v.e.id) }));
+      const items = order.map(v => ({ e: v.e, near: !v.inside, p: globe.project(v.e._pos), keep: v.e.id === state.selectedId || hl.has(v.e.id) || warsNow.has(v.e.id) || !!app.figurer?.har(v.e.id) }));
       const { singles, clusters } = cluster(items.filter(it => it.p.facing > 0.05));
+      // Provläget 3D-figurer: en klusterring som skulle täcka en figur flyttas ner under figurens fot
+      for (const f of app.figurer?.rutor() ?? []) {
+        for (const c of clusters) {
+          if (Math.abs(c.x - f.x) < f.b / 2 + 18 && c.y < f.y + 28 && c.y > f.y - f.h - 18) c.y = f.y + 28;
+        }
+      }
       const clustered = new Set(clusters.flatMap(c => c.members.map(m => m.e.id)));
       // Händelsen där en religion uppstod ligger under religionens symbol (#271): bara symbolen och etiketten syns
       const underOrigin = registry.coveredEvents();

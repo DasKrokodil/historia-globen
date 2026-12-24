@@ -6,7 +6,7 @@
 // stilla, ingen puls och ingen pärla, och kameran hoppar direkt.
 // (5) Spela resan (#4679): följer resan, så att tiden räknas i dagar, och ger varje sjöetapp LEG_SECONDS sekunder.
 // (6) Det platta skeppstecknet döljs för de skepp som ritas i 3D (inte i Platt karta, där inga 3D-skepp finns).
-// (7) Stilla figurer (#4681): händelser med fältet figure (i dag Cheopspyramiden) får en figur i markörens ställe.
+// (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { CAT, edtfHasDays } from './model.js';
 import { ui } from './i18n.js';
@@ -18,6 +18,8 @@ const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetap
 const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
+const TRYCK_MIN = 44;      // px: minsta tryckyta för en figur
+const FIGUR_ANDEL = 0.075; // en stilla figurs bredd som andel av klotets radie på skärmen
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
 const UP = new THREE.Vector3(0, 1, 0);
@@ -59,22 +61,129 @@ function byggSkepp(farg) {
   return skepp;
 }
 
-/** Stilla figurer (#4681): händelsens fält figure väljer formen. +y är upp, basen ligger i y = 0 och bredden är 1. */
-const STILLA = {
-  pyramid: {
-    px: 54,
-    bygg() {
-      const fig = new THREE.Group();
-      const geo = new THREE.ConeGeometry(Math.SQRT1_2, 0.64, 4, 1);
-      geo.rotateY(Math.PI / 4);
-      geo.translate(0, 0.32, 0);
-      fig.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xd9bd82, emissive: 0x2a2112, flatShading: true })));
-      // Mörka kanter, så att formen syns mot det pergamentfärgade landet
-      fig.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x3b2813 })));
-      return fig;
-    },
+/** En del i en stilla figur: form, färg och en mörk kant, så att den syns mot det pergamentfärgade landet. */
+function stenDel(fig, geo, farg, x = 0, y = 0, z = 0, kant = true) {
+  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: farg, emissive: 0x241d12, flatShading: true }));
+  mesh.position.set(x, y, z);
+  fig.add(mesh);
+  if (kant) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: 0x3b2813 })));
+  return mesh;
+}
+const lada = (b, h, d) => new THREE.BoxGeometry(b, h, d);
+const stolpe = (rTopp, rBas, h, n = 10) => new THREE.CylinderGeometry(rTopp, rBas, h, n);
+const halvklot = r => new THREE.SphereGeometry(r, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2);
+
+/**
+ * Stilla figurer (#4681, #4695): händelsens fält figure väljer formen. +y är upp, +z fram, basen ligger i y = 0 och bredden är
+ * ungefär 1. Formerna är förenklade efter händelsernas egna foton och är illustrationer, inga rekonstruktioner.
+ */
+const FORMER = {
+  pyramid(fig) {
+    const geo = new THREE.ConeGeometry(Math.SQRT1_2, 0.64, 4, 1);
+    geo.rotateY(Math.PI / 4);
+    geo.translate(0, 0.32, 0);
+    stenDel(fig, geo, 0xd9bd82);
+  },
+  // Stenring med liggande överstenar
+  'stone-circle'(fig) {
+    for (let i = 0; i < 10; i++) {
+      const v = i / 10 * Math.PI * 2, r = 0.42;
+      stenDel(fig, lada(0.13, 0.34, 0.09), 0xb9b4a6, Math.sin(v) * r, 0.17, Math.cos(v) * r).rotation.y = v;
+      if (i % 3 !== 2) {
+        const m = v + Math.PI / 10;
+        stenDel(fig, lada(0.28, 0.08, 0.1), 0xa9a496, Math.sin(m) * r * 0.97, 0.38, Math.cos(m) * r * 0.97).rotation.y = m;
+      }
+    }
+  },
+  // Fem tempeltorn på en terrass, det högsta i mitten
+  'temple-towers'(fig) {
+    stenDel(fig, lada(1.1, 0.14, 0.8), 0x9c8566, 0, 0.07, 0);
+    for (const [x, z, h] of [[0, 0, 0.66], [-0.33, 0.22, 0.42], [0.33, 0.22, 0.42], [-0.33, -0.22, 0.42], [0.33, -0.22, 0.42]]) {
+      stenDel(fig, stolpe(0.1, 0.11, h * 0.35, 8), 0xa89070, x, 0.14 + h * 0.175, z);
+      stenDel(fig, stolpe(0.015, 0.11, h * 0.65, 8), 0xb59c78, x, 0.14 + h * 0.675, z);
+    }
+  },
+  // Kupolbyggnad utan minareter (händelsen gäller bygget på 500-talet)
+  'domed-church'(fig) {
+    stenDel(fig, lada(0.95, 0.3, 0.7), 0xd39a7c, 0, 0.15, 0);
+    stenDel(fig, stolpe(0.3, 0.3, 0.14, 16), 0xc98f72, 0, 0.37, 0);
+    stenDel(fig, halvklot(0.31), 0x9aa6ad, 0, 0.44, 0, false).scale.y = 0.75;
+    for (const x of [-0.34, 0.34]) stenDel(fig, halvklot(0.15), 0x9aa6ad, x, 0.3, 0.14, false);
+    stenDel(fig, stolpe(0.008, 0.015, 0.16, 5), 0xd6b06a, 0, 0.74, 0, false);
+  },
+  // Vit kupol på en sockel med fyra smala torn
+  'white-dome'(fig) {
+    stenDel(fig, lada(1.05, 0.1, 1.05), 0xe4ddd0, 0, 0.05, 0);
+    stenDel(fig, lada(0.55, 0.32, 0.55), 0xf4efe4, 0, 0.26, 0);
+    stenDel(fig, lada(0.18, 0.22, 0.02), 0x8d8478, 0, 0.21, 0.285, false);
+    stenDel(fig, stolpe(0.17, 0.17, 0.1, 14), 0xf4efe4, 0, 0.47, 0);
+    stenDel(fig, new THREE.SphereGeometry(0.21, 14, 10), 0xfbf7ee, 0, 0.66, 0, false);
+    stenDel(fig, stolpe(0.005, 0.03, 0.18, 6), 0xd6b06a, 0, 0.93, 0, false);
+    for (const [x, z] of [[-0.46, -0.46], [0.46, -0.46], [-0.46, 0.46], [0.46, 0.46]]) {
+      stenDel(fig, stolpe(0.035, 0.05, 0.62, 8), 0xf4efe4, x, 0.41, z);
+      stenDel(fig, halvklot(0.055), 0xfbf7ee, x, 0.72, z, false);
+    }
+  },
+  // Moai: en hög stenfigur med framskjutande panna, näsa och haka, på en plattform
+  moai(fig) {
+    stenDel(fig, lada(0.8, 0.1, 0.45), 0x7f7568, 0, 0.05, 0);
+    stenDel(fig, stolpe(0.19, 0.26, 0.38, 6), 0x8f8270, 0, 0.29, 0);
+    stenDel(fig, lada(0.32, 0.46, 0.26), 0x9d8f7b, 0, 0.71, 0);
+    stenDel(fig, lada(0.36, 0.08, 0.12), 0x8a7d6a, 0, 0.86, 0.13);
+    stenDel(fig, lada(0.08, 0.22, 0.12), 0xa89a85, 0, 0.71, 0.16);
+    stenDel(fig, lada(0.22, 0.07, 0.08), 0x8a7d6a, 0, 0.53, 0.14);
+  },
+  // Järntorn: fyra böjda ben med valv emellan, två avsatser och ett smalnande torn med fackverk (omgjord efter DasKrokodils prov)
+  'iron-tower'(fig) {
+    const farg = 0x7a5c41;
+    // [höjd, halv bredd]: silhuetten kröker inåt mot toppen
+    const profil = [[0, 0.4], [0.12, 0.31], [0.26, 0.235], [0.42, 0.175], [0.58, 0.128], [0.76, 0.092], [1.02, 0.06], [1.32, 0.036], [1.46, 0.03]];
+    for (const [sx, sz] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
+      const punkter = [], index = [];
+      for (const [i, [y, w]] of profil.slice(0, 4).entries()) {
+        const t = 0.14 - 0.022 * i; // benets tjocklek
+        for (const [dx, dz] of [[0, 0], [t, 0], [t, t], [0, t]]) punkter.push(sx * (w - dx), y, sz * (w - dz));
+        if (!i) continue;
+        for (let k = 0; k < 4; k++) {
+          const a = (i - 1) * 4 + k, b = (i - 1) * 4 + (k + 1) % 4;
+          index.push(a, b, b + 4, a, b + 4, a + 4);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(punkter, 3));
+      geo.setIndex(index);
+      geo.computeVertexNormals();
+      stenDel(fig, geo, farg).material.side = THREE.DoubleSide;
+    }
+    for (let i = 0; i < 4; i++) { // valven mellan benen
+      const v = i * Math.PI / 2;
+      const valv = stenDel(fig, new THREE.TorusGeometry(0.2, 0.025, 5, 14, Math.PI), farg, Math.sin(v) * 0.29, 0.07, Math.cos(v) * 0.29, false);
+      valv.rotation.y = v;
+    }
+    // Tornet ovanför första avsatsen: kvadratiskt tvärsnitt efter samma profil
+    const skaft = new THREE.LatheGeometry(profil.slice(3).map(([y, w]) => new THREE.Vector2(w * Math.SQRT2, y)), 4);
+    skaft.rotateY(Math.PI / 4);
+    stenDel(fig, skaft, farg);
+    const streck = [];
+    for (let i = 4; i < profil.length - 1; i++) { // kryss på alla fyra sidorna
+      const [y0, w0] = profil[i - 1], [y1, w1] = profil[i];
+      for (const [ax, az, bx, bz] of [[-1, 1, 1, 1], [1, 1, 1, -1], [1, -1, -1, -1], [-1, -1, -1, 1]]) {
+        streck.push(ax * w0, y0, az * w0, bx * w1, y1, bz * w1, bx * w0, y0, bz * w0, ax * w1, y1, az * w1);
+      }
+    }
+    const fackverk = new THREE.BufferGeometry();
+    fackverk.setAttribute('position', new THREE.Float32BufferAttribute(streck, 3));
+    fig.add(new THREE.LineSegments(fackverk, new THREE.LineBasicMaterial({ color: 0x2c1e10 })));
+    stenDel(fig, lada(0.46, 0.06, 0.46), farg, 0, 0.43, 0);
+    stenDel(fig, lada(0.24, 0.045, 0.24), farg, 0, 0.77, 0);
+    stenDel(fig, lada(0.1, 0.06, 0.1), farg, 0, 1.47, 0);
+    stenDel(fig, stolpe(0.006, 0.016, 0.2, 6), farg, 0, 1.6, 0, false);
   },
 };
+
+/** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
+const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
+const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
 
 function slang(objekt) {
   objekt.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
@@ -111,11 +220,11 @@ export function createFigurer(app) {
   resa.id = 'prova-resa';
   resa.className = 'link-btn';
   resa.textContent = ui('prova.figurer.play');
-  const pyramidInfo = document.createElement('span');
-  pyramidInfo.className = 'prova-figur-info';
-  pyramidInfo.textContent = ui('prova.figurer.pyramid');
-  info.hidden = folj.hidden = resa.hidden = pyramidInfo.hidden = true;
-  rad?.append(info, pyramidInfo, resa, folj);
+  const stillaInfo = document.createElement('span');
+  stillaInfo.className = 'prova-figur-info';
+  stillaInfo.textContent = ui('prova.figurer.still');
+  info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
+  rad?.append(info, stillaInfo, resa, folj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
     folj.setAttribute('aria-pressed', String(pa));
@@ -251,20 +360,34 @@ export function createFigurer(app) {
   /** En pixel på skärmen vid klotets yta, i världsenheter. */
   const pxVidYtan = () => 2 * Math.tan(globe.camera.fov * Math.PI / 360) * Math.max(0.3, globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
 
-  const stilla = app.data.events.filter(e => STILLA[e.figure]).map(e => ({ e, typ: STILLA[e.figure], mesh: null, t0: 0 }));
+  const stilla = app.data.events.filter(e => FORMER[e.figure]).map(e => ({ e, mesh: null, aktiv: false, t0: 0 }));
   const reser = () => stilla.some(s => s.mesh?.visible && performance.now() - s.t0 < RISE_MS);
 
-  /** Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. */
+  const radiePaSkarmen = () => R * (globe.canvas.clientHeight || 1) / (2 * Math.tan(globe.camera.fov * Math.PI / 360) * globe.camera.position.z);
+
+  /**
+   * Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. Finns fler än taket
+   * tillåter får de som är vända mest mot betraktaren figur; övriga har kvar sin vanliga markör.
+   */
   function ritaStilla(px, skarmUpp) {
-    const nu = performance.now();
+    const nu = performance.now(), valda = [];
     for (const s of stilla) {
-      const markor = handelser.byId.get(s.e.id);
-      const syns = !!markor?.userData.active; // också när markören är hopslagen med grannar (kluster)
-      // Markören ritas inte men går fortfarande att klicka på, och öppnar samma kort som förut
-      if (markor) markor.material.visible = !syns;
-      if (!syns) { if (s.mesh) s.mesh.visible = false; continue; }
-      if (!s.mesh) grupp.add(s.mesh = s.typ.bygg());
-      if (!s.mesh.visible || !s.t0) s.t0 = nu;
+      const markor = handelser.byId.get(s.e.id), aktiv = !!markor?.userData.active; // också när markören ingår i ett kluster
+      if (aktiv && !s.aktiv) s.t0 = nu; // reser sig när året kommer till händelsen, inte när klotet vrids
+      s.aktiv = aktiv;
+      if (s.mesh) s.mesh.visible = false;
+      const vand = aktiv ? globe.project(s.e._pos).facing : 0;
+      if (vand > 0.05) valda.push({ s, markor, vand });
+      else if (markor) markor.material.visible = true;
+    }
+    valda.sort((a, b) => b.vand - a.vand);
+    const tak = narrow.matches ? MAX_STILLA_NARROW : MAX_STILLA;
+    const punkter = [];
+    for (const [i, { s, markor }] of valda.entries()) {
+      // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
+      markor.material.visible = i >= tak;
+      if (i >= tak) continue;
+      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh); s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y; grupp.add(s.mesh); }
       s.mesh.visible = true;
       const normal = s.e._pos.clone().normalize();
       const upp = normal.clone().multiplyScalar(0.45).add(skarmUpp.clone().multiplyScalar(0.9)).normalize();
@@ -275,14 +398,30 @@ export function createFigurer(app) {
       s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
       s.mesh.rotateY(0.5); // två sidor syns, så att den läses som en pyramid
       s.mesh.position.copy(s.e._pos);
-      const bredd = px * s.typ.px, f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
+      // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
+      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
-      const p = globe.project(s.e._pos);
-      globe.canvas.dataset.stillaPunkt = `${p.x.toFixed(0)},${p.y.toFixed(0)}`; // för webbläsarprovet: var figuren står
+      s.bredd = bredd / px;
+      const p = globe.project(s.mesh.position);
+      punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }
-    pyramidInfo.hidden = !stilla.some(s => s.e.figure === 'pyramid' && s.mesh?.visible);
-    globe.canvas.dataset.stilla = String(stilla.filter(s => s.mesh?.visible).length);
+    stillaInfo.hidden = !punkter.length;
+    globe.canvas.dataset.stilla = String(punkter.length);
+    globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }
+
+  /** Figurerna på skärmen: fotpunkten (x, y) och bredd och höjd i px. */
+  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.e._pos), b: s.bredd, h: s.bredd * s.hojd }));
+  // Klustren (controllers/labels.js): en händelse med figur slås aldrig ihop, och en klusterring som skulle täcka en figur flyttas ner
+  app.figurer = { har: id => stilla.some(s => s.e.id === id && s.mesh?.visible), rutor };
+  // Hela figuren går att trycka på och öppnar samma kort som markören
+  const pick = globe.pick.bind(globe);
+  globe.pick = (clientX, clientY, objekt) => {
+    const r = globe.canvas.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    const traff = rutor().find(f => Math.abs(x - f.x) <= Math.max(TRYCK_MIN, f.b) / 2 && y <= f.y + 6 && y >= f.y - Math.max(TRYCK_MIN, f.h));
+    const sprite = traff && handelser.byId.get(traff.s.e.id);
+    return sprite && objekt.includes(sprite) ? sprite : pick(clientX, clientY, objekt);
+  };
 
   function rita(tid) {
     if (senast !== linjer.active || (!linjer.enabled && skepp.length)) byggOm();
