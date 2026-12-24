@@ -43,7 +43,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         vec4 r = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 / 360.0, 0.5));
         if (hav > 0.5 && (d > r.y || texture2D(land, k).a > 0.5)) discard;
         float a = 0.0, kant = 0.0, mot = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 + 0.5 / 360.0, 0.5)).x;
-        for (int i = 0; i < 3; i++) { float s = r.x * (t - float(i) * 0.8); if (s <= 0.0) continue;
+        for (int i = 0; i < 3; i++) { if (i > 0 && hav < 0.5) break; // bara havsvågen har efterföljare
+          float s = r.x * (t - float(i) * 0.8); if (s <= 0.0) continue;
           float styrka = i == 0 ? 1.0 : 0.5 / float(i), avst = mod(floor(s / PI), 2.0) < 0.5 ? abs(d - mod(s, PI)) : 9.0;
           float s2 = mot * (t - float(i) * 0.8); // en våg som har passerat motpunkten kommer från andra hållet
           if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
