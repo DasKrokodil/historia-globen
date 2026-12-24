@@ -9,6 +9,7 @@
 import { appliesIn, DEFAULT_DOMAIN } from './state.js';
 import { sliceAt } from './layers/images.js';
 import { t } from './model.js';
+import { MAP_OLDER_LIMIT_MA } from './jordens-skala.js';
 
 /** Raderna som kan byta hela grundkartan: kind "grund" med label, domains och minst en vektorskiva utan bounds som inte är utkast. */
 export function baseRows(doc) {
@@ -19,13 +20,26 @@ export function baseRows(doc) {
 }
 
 /**
+ * Skivan för en tid i jordens läge (#51): den som ligger närmast i källans egna steg, och vid lika avstånd den yngre (samma regel som
+ * mapStepAt i js/jordens-skala.js). Inget räknas fram mellan stegen; skivans rubrik säger vilket steg som visas. En tid äldre än
+ * den äldsta skivan plus MAP_OLDER_LIMIT_MA har ingen karta (null).
+ */
+export function nearestSlice(slices, ma) {
+  if (typeof ma !== 'number' || !Number.isFinite(ma)) return null;
+  const end = x => x.to ?? x.from;
+  const off = x => (ma < x.from ? x.from - ma : Math.max(0, ma - end(x)));
+  if (ma > Math.max(...slices.map(end)) + MAP_OLDER_LIMIT_MA) return null;
+  return slices.reduce((a, b) => (off(b) < off(a) || (off(b) === off(a) && b.from < a.from) ? b : a));
+}
+
+/**
  * Raden och skivan som gäller året i domänen, eller null när kartan är dagens. Den första raden i filens ordning vars skiva täcker
- * året vinner. Bara rader som listar domänen kommer ifråga (appliesIn läser row.domains).
+ * året vinner. I jordens läge är tiden miljoner år före nutid, och den närmaste skivan gäller (nearestSlice). Bara rader som listar domänen kommer ifråga (appliesIn läser row.domains).
  */
 export function baseSliceAt(rows, year, domain = DEFAULT_DOMAIN) {
   for (const row of rows) {
     if (!appliesIn(row, domain)) continue;
-    const slice = sliceAt(row.slices, year);
+    const slice = domain === 'geologic' ? nearestSlice(row.slices, year) : sliceAt(row.slices, year);
     if (slice) return { row, slice };
   }
   return null;

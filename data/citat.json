@@ -1844,6 +1844,143 @@
         "fr": "Le poème a été écrit en 1883 au profit de la collecte pour le piédestal de la statue de la Liberté, avant son inauguration en 1886. C’est la statue qui parle dans le poème."
       },
       "review": "source-checked"
+    },
+    {
+      "id": "morelos-slaveriet-bannlyses",
+      "original": {
+        "lang": "es",
+        "text": "Que la esclavitud se proscriba para siempre y lo mismo la distinción de castas, quedando todos iguales, y solo distinguirá a un americano de otro el vicio y la virtud."
+      },
+      "translation": {
+        "sv": "Att slaveriet bannlyses för alltid, liksom uppdelningen i kaster, så att alla blir lika och bara lasten och dygden skiljer en amerikan från en annan.",
+        "en": "That slavery be banished for ever, and likewise the distinction of castes, leaving all equal, so that only vice and virtue shall set one American apart from another.",
+        "de": "Dass die Sklaverei für immer verboten werde, ebenso die Unterscheidung nach Kasten, sodass alle gleich sind und nur Laster und Tugend einen Amerikaner vom anderen unterscheiden.",
+        "fr": "Que l’esclavage soit proscrit pour toujours, de même que la distinction des castes, tous demeurant égaux, et que seuls le vice et la vertu distinguent un Américain d’un autre."
+      },
+      "person": {
+        "sv": "José María Morelos",
+        "en": "José María Morelos",
+        "de": "José María Morelos",
+        "es": "José María Morelos",
+        "fr": "José María Morelos"
+      },
+      "work": {
+        "sv": "Nationens känslor (Sentimientos de la Nación), punkt 15",
+        "en": "Sentiments of the Nation (Sentimientos de la Nación), point 15",
+        "de": "Empfindungen der Nation (Sentimientos de la Nación), Punkt 15",
+        "es": "Sentimientos de la Nación, punto 15",
+        "fr": "Sentiments de la nation (Sentimientos de la Nación), point 15"
+      },
+      "year": 1813,
+      "edtf": "1813-09-14",
+      "sources": [
+        {
+          "id": "ws-es-morelos-sentimientos",
+          "locator": "Punkt 15 (15º); datumraden Chilpancingo, 14 de septiembre de 1813"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Morelos lade fram punkterna i Chilpancingo under Mexikos självständighetskrig. Med ”amerikan” menas en invånare i spanska Amerika.",
+        "en": "Morelos presented the points at Chilpancingo during Mexico’s war of independence. “American” here means an inhabitant of Spanish America.",
+        "de": "Morelos legte die Punkte während des mexikanischen Unabhängigkeitskriegs in Chilpancingo vor. Mit „Amerikaner“ ist ein Bewohner Spanisch-Amerikas gemeint.",
+        "es": "Morelos presentó los puntos en Chilpancingo durante la guerra de independencia de México. «Americano» designa aquí a un habitante de la América española.",
+        "fr": "Morelos présenta ces points à Chilpancingo pendant la guerre d’indépendance du Mexique. « Américain » désigne ici un habitant de l’Amérique espagnole."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "marti-trincheras-de-ideas",
+      "original": {
+        "lang": "es",
+        "text": "Trincheras de ideas valen más que trincheras de piedra."
+      },
+      "translation": {
+        "sv": "Skyttegravar av idéer är värda mer än skyttegravar av sten.",
+        "en": "Trenches of ideas are worth more than trenches of stone.",
+        "de": "Schützengräben aus Ideen sind mehr wert als Schützengräben aus Stein.",
+        "fr": "Des tranchées d’idées valent mieux que des tranchées de pierre."
+      },
+      "person": {
+        "sv": "José Martí",
+        "en": "José Martí",
+        "de": "José Martí",
+        "es": "José Martí",
+        "fr": "José Martí"
+      },
+      "work": {
+        "sv": "Vårt Amerika (Nuestra América)",
+        "en": "Our America (Nuestra América)",
+        "de": "Unser Amerika (Nuestra América)",
+        "es": "Nuestra América",
+        "fr": "Notre Amérique (Nuestra América)"
+      },
+      "year": 1891,
+      "edtf": "1891",
+      "sources": [
+        {
+          "id": "ws-es-marti-nuestra-america",
+          "locator": "Första stycket; årtalet ur sidans huvud (año 1891)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Martí var kuban. Meningen kommer i textens inledning, där han uppmanar Latinamerika att vakna.",
+        "en": "Martí was Cuban. The sentence comes near the start of the text, where he calls on Latin America to wake up.",
+        "de": "Martí war Kubaner. Der Satz steht am Anfang des Textes, in dem er Lateinamerika zum Erwachen aufruft.",
+        "es": "Martí era cubano. La frase aparece al comienzo del texto, donde llama a la América Latina a despertar.",
+        "fr": "Martí était cubain. La phrase se trouve au début du texte, où il appelle l’Amérique latine à se réveiller."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "saadi-manniskans-barn",
+      "original": {
+        "lang": "fa",
+        "text": "بنی آدم اعضایِ یکدیگرند\nکه در آفرینش ز یک گوهرند\nچو عضوی به درد آورد روزگار\nدگر عضوها را نماند قرار"
+      },
+      "translation": {
+        "sv": "Adams barn är lemmar av en och samma kropp,\nskapade av samma ämne.\nNär tiden plågar en lem\nfår de andra lemmarna ingen ro.",
+        "en": "The children of Adam are limbs of one another,\ncreated from a single essence.\nWhen time brings pain to one limb,\nthe other limbs can find no rest.",
+        "de": "Die Kinder Adams sind Glieder eines Körpers,\nerschaffen aus demselben Stoff.\nFügt das Geschick einem Glied Schmerz zu,\nfinden die anderen Glieder keine Ruhe.",
+        "es": "Los hijos de Adán son miembros unos de otros,\ncreados de una misma esencia.\nCuando el tiempo hiere a un miembro,\nlos demás no hallan sosiego.",
+        "fr": "Les fils d’Adam sont membres les uns des autres,\ncréés d’une même essence.\nQuand le sort fait souffrir un membre,\nles autres ne trouvent pas le repos."
+      },
+      "person": {
+        "sv": "Saadi",
+        "en": "Saadi",
+        "de": "Saadi",
+        "es": "Saadi",
+        "fr": "Saadi"
+      },
+      "work": {
+        "sv": "Rosengården (Golestan), första kapitlet, berättelse 10",
+        "en": "The Rose Garden (Gulistan), chapter 1, story 10",
+        "de": "Der Rosengarten (Golestan), Kapitel 1, Geschichte 10",
+        "es": "La rosaleda (Golestán), capítulo 1, relato 10",
+        "fr": "Le Jardin des roses (Golestan), chapitre 1, récit 10"
+      },
+      "year": 1258,
+      "edtf": "1258",
+      "sources": [
+        {
+          "id": "ganjoor-saadi-golestan-1-10",
+          "locator": "Kapitel 1, berättelse 10, versraderna som börjar ”بنی آدم”"
+        },
+        {
+          "id": "wp-en-gulistan",
+          "locator": "Inledningen: skriven 1258"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Verserna står i en berättelse om en kung. Raden återges i utgåvorna med smärre skillnader; här står den som i källan.",
+        "en": "The verses stand in a story about a king. Editions differ slightly; the wording here follows the source.",
+        "de": "Die Verse stehen in einer Erzählung über einen König. Die Ausgaben weichen leicht voneinander ab; hier folgt der Wortlaut der Quelle.",
+        "es": "Los versos forman parte de un relato sobre un rey. Las ediciones difieren ligeramente; aquí se sigue la fuente.",
+        "fr": "Ces vers figurent dans un récit sur un roi. Les éditions diffèrent légèrement ; le texte suit ici la source."
+      },
+      "review": "source-checked"
     }
-  ]
+]
 }
