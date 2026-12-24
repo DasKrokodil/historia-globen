@@ -378,20 +378,27 @@ MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
 
 
 def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
-    """Provläget Musik (#4723): händelserna finns och har ett enda stycke var, inspelningens källa (filsidan) finns och har en tillåten
+    """Provläget Musik (#4723): händelserna finns, inspelningens källa (filsidan) finns och har en tillåten
     licens (PD, CC0, CC BY, CC BY-SA, aldrig NC eller ND), och ljudfilen finns och är inte för stor."""
     found, seen = [], set()
     for index, p in enumerate((doc or {}).get('pieces') or []):
         if not isinstance(p, dict):
             continue  # JSON Schema ger ett tydligare formfel.
         where = f"data/musik.json ({p.get('id', f'[{index}]')})"
-        for key in [('id', p.get('id')), *(('händelsen', e) for e in p.get('events') or [])]:
+        for key in [('id', p.get('id'))]:
             if key in seen:
                 found.append(f'{where}: {key[0]} {key[1]} finns flera gånger')
             seen.add(key)
         for e in p.get('events') or []:
             if e not in event_ids:
                 found.append(f'{where}: händelsen {e} finns inte i events.json')
+        for sid in p.get('sources') or []:
+            if sid not in sources_by_id:
+                found.append(f'{where}: källan {sid} finns inte i sources.json')
+        if not p.get('file'):
+            if not p.get('about') or not p.get('sources'):
+                found.append(f'{where}: ett stycke utan inspelning behöver about och sources')
+            continue
         record = sources_by_id.get(p.get('source'))
         lic = str((record or {}).get('license', '')).strip()
         if record is None:
