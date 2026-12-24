@@ -663,6 +663,50 @@
       ]
     },
     {
+      "event": "folkmordet-i-kambodja",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-kambodja",
+        "un-news-eccc-2018",
+        "wp-cambodian-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar huvudstaden; dödandet skedde i hela landet. De flesta beräkningar ligger mellan 1,5 och 2 miljoner döda. En domstol som Kambodja och FN inrättade dömde 2018 två av ledarna för folkmord på vietnameser, och en av dem även för folkmord på cham. Ordet används ofta om allt som hände, men forskare är oense om det.",
+        "en": "The dot shows the capital; the killing took place across the country. Most estimates lie between 1.5 and 2 million dead. In 2018 a court set up by Cambodia and the UN convicted two of the leaders of genocide against the Vietnamese, and one of them also of genocide against the Cham. The word is often used for everything that happened, but scholars disagree about that.",
+        "de": "Der Punkt zeigt die Hauptstadt; getötet wurde im ganzen Land. Die meisten Schätzungen nennen 1,5 bis 2 Millionen Tote. Ein von Kambodscha und der UNO eingerichtetes Gericht verurteilte 2018 zwei der Führer wegen Völkermords an den Vietnamesen, einen auch wegen Völkermords an den Cham. Oft wird das Wort für alles Geschehene verwendet, doch die Forschung ist sich darüber uneins.",
+        "es": "El punto muestra la capital; las matanzas ocurrieron en todo el país. La mayoría de las estimaciones van de 1,5 a 2 millones de muertos. En 2018 un tribunal creado por Camboya y la ONU condenó a dos de los dirigentes por genocidio contra los vietnamitas, y a uno también contra los chams. La palabra se usa a menudo para todo lo ocurrido, pero los investigadores discrepan.",
+        "fr": "Le point montre la capitale ; les meurtres ont eu lieu dans tout le pays. La plupart des estimations vont de 1,5 à 2 millions de morts. En 2018, un tribunal créé par le Cambodge et l’ONU a condamné deux des dirigeants pour génocide contre les Vietnamiens, et l’un d’eux aussi contre les Chams. Le mot est souvent employé pour l’ensemble des faits, mais les chercheurs en débattent."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 17 april 1975 intar Röda khmererna Kambodjas huvudstad Phnom Penh. De tömmer staden och tvingar människor till slavarbete på landsbygden.",
+            "en": "On 17 April 1975 the Khmer Rouge take Cambodia’s capital, Phnom Penh. They empty the city and force people into slave labour in the countryside.",
+            "de": "Am 17. April 1975 nehmen die Roten Khmer Kambodschas Hauptstadt Phnom Penh ein. Sie räumen die Stadt und zwingen die Menschen zu Sklavenarbeit auf dem Land.",
+            "es": "El 17 de abril de 1975 los Jemeres Rojos toman Nom Pen, la capital de Camboya. Vacían la ciudad y obligan a la gente a trabajar como esclava en el campo.",
+            "fr": "Le 17 avril 1975, les Khmers rouges prennent Phnom Penh, la capitale du Cambodge. Ils vident la ville et réduisent les habitants en esclavage à la campagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Nästan två miljoner människor dog av avrättningar, svält, sjukdom och slavarbete innan Röda khmererna störtades i januari 1979. Minoriteter som cham och vietnameser förföljdes särskilt.",
+            "en": "Nearly two million people died of executions, hunger, disease and slave labour before the Khmer Rouge were overthrown in January 1979. Minorities such as the Cham and Vietnamese were singled out.",
+            "de": "Fast zwei Millionen Menschen starben durch Hinrichtungen, Hunger, Krankheit und Sklavenarbeit bis zum Sturz der Roten Khmer im Januar 1979. Minderheiten wie Cham und Vietnamesen wurden gezielt verfolgt.",
+            "es": "Casi dos millones de personas murieron por ejecuciones, hambre, enfermedad y trabajo esclavo hasta la caída de los Jemeres Rojos en enero de 1979. Se persiguió en especial a chams y vietnamitas.",
+            "fr": "Près de deux millions de personnes sont mortes d’exécutions, de faim, de maladie et de travail forcé avant la chute des Khmers rouges en janvier 1979. Chams et Vietnamiens ont été particulièrement visés."
+          }
+        }
+      ],
+      "track": "data/animationer/folkmordet-i-kambodja.json"
+    },
+    {
       "event": "holodomor",
       "type": "animation",
       "tragedy": true,
