@@ -4072,6 +4072,7 @@ async function run(browser, vp) {
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
     const synliga = [
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
+      { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
