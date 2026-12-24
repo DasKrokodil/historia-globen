@@ -4074,6 +4074,7 @@ async function run(browser, vp) {
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
@@ -4082,7 +4083,6 @@ async function run(browser, vp) {
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
-      { id: 'tambora-1815', scen: 'nedfall' },
     ];
     const tragiska = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.tragedy).map(m => m.event); // listan vaktas av tests/animationer.test.mjs
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
