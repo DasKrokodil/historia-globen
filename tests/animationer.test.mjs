@@ -81,6 +81,20 @@ test('månskuggan: stegen vid Sobral och Príncipe börjar när skuggan är som 
   assert.deepEqual(tider, ['12:01', '14:16']);
 });
 
+test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från Westminster stämmer med Horizons', () => {
+  const post = animationer.find(m => m.event === 'halleys-komet-over-england-1066'), { rows } = las(post.track);
+  assert.deepEqual(rows.map(r => r[1]), [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+  assert.ok(rows.every(r => r[0] === 4 && r[2] === 20)); // samma klockslag: annars vore vägen jordens vridning, inte kometens
+  const westminster = byId[post.event].location.coordinates, fran = dag => { const r = rows.find(x => x[1] === dag); return [riktning(westminster, [r[4], r[3]]), 90 - vinkel(westminster, [r[4], r[3]]) * 180 / Math.PI]; };
+  // Azimut och höjd för Westminster direkt ur Horizons (kolumn 4), en egen körning som inte ligger i datan
+  for (const [dag, azimut, hojd] of [[23, 288.91, 17.61], [24, 272.68, 29.55], [27, 238.97, 41.67], [30, 226.85, 42.12]]) {
+    const [a, h] = fran(dag);
+    assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag} april: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
+  }
+  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
+});
+
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
   assert.deepEqual(radVid([[0, 350], [2, 10]], 0.5, [1]), [1, 360]);
   assert.deepEqual(radVid([[0], [2]], 5), [2]);

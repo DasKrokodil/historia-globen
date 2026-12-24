@@ -4024,6 +4024,53 @@ async function run(browser, vp) {
       }
     }
   });
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739)', async () => {
+    // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
+    const synliga = [
+      { id: 'halleys-komet-over-england-1066', scen: 'komet' },
+    ];
+    for (const { id, scen } of synliga) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.addStyleTag({ content: '#labels, #animation-etiketter { visibility: hidden !important }' }); // bara det som ritas på klotet räknas
+        const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+        await kort.waitFor({ state: 'visible', timeout: T.load });
+        /** Antalet bildpunkter i animationens gula färg (--lamp) där klotets yta ligger överst. */
+        const gula = async () => {
+          const png = (await tp.screenshot()).toString('base64');
+          return tp.evaluate(async b => {
+            const bild = await createImageBitmap(await (await fetch(`data:image/png;base64,${b}`)).blob());
+            const c = Object.assign(document.createElement('canvas'), { width: bild.width, height: bild.height }).getContext('2d');
+            c.drawImage(bild, 0, 0);
+            const { data: d } = c.getImageData(0, 0, bild.width, bild.height), duk = document.getElementById('globe-canvas');
+            let n = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              if (Math.abs(d[i] - 255) > 14 || Math.abs(d[i + 1] - 207) > 14 || Math.abs(d[i + 2] - 107) > 22) continue;
+              const px = i / 4;
+              if (document.elementFromPoint(px % bild.width, Math.floor(px / bild.width)) === duk) n++;
+            }
+            return n;
+          }, png);
+        };
+        await tp.waitForTimeout(800);
+        const fore = await gula();
+        await kort.click();
+        await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:playing`, { timeout: T.load });
+        await tp.locator('#animation-spela').click(); // Stoppa: slutbilden
+        await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
+        await tp.waitForTimeout(500);
+        const efter = await gula();
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${scen}.png`) });
+        const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
+        if (ar !== Number(id.match(/\d{4}$/)[0])) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

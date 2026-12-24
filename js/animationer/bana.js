@@ -34,6 +34,9 @@ export const stegVid = (steps, ms) => steps.findLast(s => s.at <= ms) ?? steps[0
 /** Minuter från midnatt som klockslag, 721 → "12:01". */
 export const klockslag = min => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(Math.floor(min % 60)).padStart(2, '0')}`;
 
+/** Enhetsvektorn vid riktningen p som pekar bort från s längs himlen: så syns en komets svans (p och s är enhetsvektorer med clone, dot och addScaledVector). */
+export const bortFran = (p, s) => p.clone().multiplyScalar(p.dot(s)).addScaledVector(s, -1).normalize();
+
 // ---------- Vågor från en punkt (vag.js): avstånd i radianer längs jordytan, riktning i grader från norr medsols ----------
 /** Riktningen från a mot b, båda [lon, lat]. */
 export function riktning([lo1, la1], [lo2, la2]) {

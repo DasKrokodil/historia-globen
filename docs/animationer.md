@@ -11,6 +11,7 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öpp
 | `js/animationer.js` | Uppspelaren: rutan, knapparna, klockan, stegtexterna, etiketterna, lugn rörelse, Escape. Samma för alla animationer |
 | `js/animationer/<scen>.js` | Scenen: ritar just den här rörelsen. Hämtas först när den spelas |
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
+| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js` |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
 ## Lägga till en animation
@@ -64,6 +65,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 }
 ```
 
+`etikett` tar `ungefar: false` när tiden ska stå utan "ca".
+
 **Allt ska vara en ren funktion av `ms`.** Inget tillstånd mellan bildrutor: då blir slutbilden vid lugn rörelse exakt samma som sista bildrutan, och omspelning fungerar av sig själv. Rita rörelsen som 3D-objekt; lagerbilden ritas inte om medan animationen spelas, för prestandans skull.
 
 ## Regler
@@ -95,3 +98,7 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `point` är en plats vars tid inte räknas in i farten (motpunkten), `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
+
+## Prov att den syns
+
+Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.

@@ -14,6 +14,7 @@ const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
   vag: () => import('./animationer/vag.js'),
   rutt: () => import('./animationer/rutt.js'),
+  komet: () => import('./animationer/komet.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,9 +61,9 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14 } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, ungefar = true } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
-    b.textContent = namn; span.textContent = tid ? ui('animation.about', { time: tid }) : ''; span.hidden = true;
+    b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side }));
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
