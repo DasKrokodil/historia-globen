@@ -500,6 +500,70 @@
         }
       ],
       "track": "data/animationer/tambora-1815.json"
+    },
+    {
+      "event": "eratosthenes-mater-jordens-omkrets",
+      "type": "animation",
+      "scene": "skugga",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "kleomedes-botsford-sihler-1915",
+        "thony-2017-eratosthenes",
+        "plinius-naturalis-historia-2-eratosthenes",
+        "wp-earths-circumference"
+      ],
+      "caption": {
+        "sv": "Skissen följer Kleomedes, som förenklade och skrev långt senare, oklart när: Eratosthenes egen bok är förlorad. Vinkeln ritas först tre och en halv gånger för stor och krymper sedan till en femtiondel av varvet. Ingen vet hur lång hans stadie var, och Plinius anger hans resultat till 252 000 stadier.",
+        "en": "The sketch follows Cleomedes, who simplified and wrote long after, though it is unclear when: Eratosthenes’ own book is lost. The angle is first drawn three and a half times too large and then shrinks to one fiftieth of the circle. Nobody knows how long his stade was, and Pliny gives his result as 252,000 stades.",
+        "de": "Die Skizze folgt Kleomedes, der vereinfachte und lange danach schrieb, unklar wann: Das Buch des Eratosthenes selbst ist verloren. Der Winkel ist zuerst dreieinhalbmal so groß gezeichnet und schrumpft dann auf ein Fünfzigstel des Kreises. Niemand weiß, wie lang sein Stadion war, und Plinius nennt als sein Ergebnis 252.000 Stadien.",
+        "es": "El esquema sigue a Cleomedes, que simplificó y escribió mucho después, no se sabe cuándo: el libro del propio Eratóstenes se ha perdido. El ángulo se dibuja primero tres veces y media mayor y luego se reduce a una cincuentava parte del círculo. Nadie sabe cuánto medía su estadio, y Plinio da como resultado suyo 252 000 estadios.",
+        "fr": "Le schéma suit Cléomède, qui simplifiait et écrivait bien plus tard, on ne sait pas exactement quand : le livre d’Ératosthène lui-même est perdu. L’angle est d’abord dessiné trois fois et demie trop grand, puis réduit à un cinquantième du cercle. Nul ne sait quelle était la longueur de son stade, et Pline donne comme son résultat 252 000 stades."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Eratosthenes räknar ut hur stor jorden är. Så här berättar Kleomedes långt senare.",
+            "en": "Eratosthenes works out the size of the Earth. Cleomedes tells how, long afterwards.",
+            "de": "Eratosthenes berechnet die Größe der Erde. So erzählt es lange danach Kleomedes.",
+            "es": "Eratóstenes calcula el tamaño de la Tierra. Así lo cuenta Cleomedes mucho después.",
+            "fr": "Ératosthène calcule la taille de la Terre. Cléomède le raconte bien plus tard."
+          }
+        },
+        {
+          "at": 4200,
+          "text": {
+            "sv": "Mitt på dagen vid sommarsolståndet står solen rakt över Syene. En pinne ger ingen skugga.",
+            "en": "At noon on the summer solstice the sun is straight above Syene. A stick casts no shadow.",
+            "de": "Am Mittag der Sommersonnenwende steht die Sonne über Syene. Ein Stab wirft keinen Schatten.",
+            "es": "A mediodía del solsticio de verano, el sol está justo sobre Syene. Un palo no da sombra.",
+            "fr": "À midi, au solstice d’été, le soleil est droit au-dessus de Syène. Un bâton n’a pas d’ombre."
+          }
+        },
+        {
+          "at": 8800,
+          "text": {
+            "sv": "I Alexandria blir det skugga. Vinkeln är en femtiondel av varvet, som vid jordens mitt. Här ritas den förstorad.",
+            "en": "Alexandria has a shadow. Its angle is one fiftieth of a circle, as at the Earth’s centre. Drawn enlarged here.",
+            "de": "In Alexandria fällt ein Schatten. Sein Winkel ist ein Fünfzigstel des Kreises, wie im Erdmittelpunkt. Hier vergrößert.",
+            "es": "En Alejandría hay sombra. Su ángulo es un cincuentavo del círculo, como en el centro de la Tierra. Aquí, ampliado.",
+            "fr": "À Alexandrie, il y a une ombre. Son angle vaut un cinquantième du cercle, comme au centre de la Terre. Ici, agrandi."
+          }
+        },
+        {
+          "at": 14600,
+          "text": {
+            "sv": "Kleomedes räknar med 5 000 stadier mellan städerna. Femtio sådana sträckor blir ett varv: 250 000 stadier.",
+            "en": "Cleomedes takes the cities to be 5,000 stades apart. Fifty such stretches make a full circle: 250,000 stades.",
+            "de": "Kleomedes rechnet mit 5.000 Stadien zwischen den Städten. Fünfzig solche Strecken ergeben einen Kreis: 250.000 Stadien.",
+            "es": "Cleomedes cuenta 5000 estadios entre las ciudades. Cincuenta de esos tramos dan la vuelta: 250 000 estadios.",
+            "fr": "Cléomède compte 5 000 stades entre les villes. Cinquante de ces distances font le tour : 250 000 stades."
+          }
+        }
+      ],
+      "track": "data/animationer/eratosthenes-mater-jordens-omkrets.json"
     }
   ],
   "journeys": [

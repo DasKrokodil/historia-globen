@@ -947,7 +947,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
-  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard` och `askmoln`).
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard`, `askmoln` och `skugga`).
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
@@ -956,6 +956,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - Scenen `manskugga` kan ha `frame` (`[väst, syd, öst, nord]`, ett litet område som visas stilla) och `play`; utan dem visas hela banan.
   - Scenen `askmoln` (ett vulkanutbrott) har också `hours`, `play`, `places` och `frame`, se [animationer.md](animationer.md).
   - Scenen `raket` (en kort flykt från sidan): `seconds`, `height`, `distance`, `path` och `rocketLength` i sekunder och meter; första raden är starten, den andra hela flykten.
+  - Scenen `skugga` (skuggan av en pinne på två platser, i ett snitt genom jorden): kolumnerna latitud, longitud, `part` (delen av varvet) och `stadia` (avståndet i källans mått), och `exaggerate`, se [animationer.md](animationer.md).
   - Scenen `manfard` (från jorden till månen): `hour`, `km`, `lat` och `lon`, med `start`, `hours` och `places`, se [animationer.md](animationer.md).
   - Scenen `vag` (en våg som sprider sig från en punkt) har också `medium`, `start`, `hours`, `play`, `camera` och `places`, och valfritt `iso`, `stop` och `quiet`, se [animationer.md](animationer.md).
   - Scenen `minne` (tid och plats, utan rörelse) har kolumnerna latitud, longitud, år, månad, dag och `minute` (minuter efter midnatt i platsens egen tid), en rad per plats, samt `camera` med ett enda läge och `places`.

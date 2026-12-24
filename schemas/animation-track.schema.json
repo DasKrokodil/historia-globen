@@ -21,8 +21,9 @@
     "frame": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "Scenerna askmoln och manskugga: området som visas: väst, syd, öst och nord i grader. Utan frame visar manskugga hela banan." },
     "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$", "description": "Scenerna rutt, vag och manfard: tidpunkten (UTC) för timme 0, för klockan i rutan. minutes i rows räknas härifrån. Saknas start i rutt visar rutan timmar efter starten." },
     "figures": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "enum": ["ship", "caravel", "plane"] }, "description": "Scenen rutt: figuren för varje rutt, i nummerordning (kolumnen figure). ship är ett ångfartyg med segel, caravel ett segelfartyg från 1400- och 1500-talen." },
+    "exaggerate": { "type": "number", "minimum": 1, "maximum": 5, "description": "Bara scenen skugga: så många gånger större vinkeln ritas innan den krymper till sin rätta storlek." },
     "places": {
-      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
+      "description": "Scenerna rutt, vag, nedfall och skugga: platser som får en skylt (i skugga är den sista namnet på solens strålar, utan row). row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 8,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
