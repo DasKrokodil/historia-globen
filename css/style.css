@@ -6168,6 +6168,15 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 
 /* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
+/* Provläget Källkritisk karta (#365) */
+.prova-kallkritik { display: grid; gap: 4px; width: fit-content; max-width: 300px; margin: 4px 0 0; padding: 6px 8px; list-style: none; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); font: 400 var(--fs-1)/1.3 var(--f-mono); color: var(--parchment); pointer-events: auto; }
+.prova-kallkritik li { display: flex; align-items: center; gap: 8px; }
+.prova-ring { flex: none; width: 12px; height: 12px; margin: 2px; border: 2px solid var(--parchment); border-radius: 50%; }
+.prova-ring-tva { border-style: double; border-width: 5px; width: 6px; height: 6px; }
+.prova-ring-ungefarlig { border-style: dashed; }
+.prova-ring-oense { border-style: dotted; }
+@media (max-width: 760px) { .prova-kallkritik { max-width: 200px; } }
+.app.duk .prova-kallkritik { display: none; }
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }

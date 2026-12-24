@@ -1379,6 +1379,11 @@ async function start() {
   if (geologicPreview(location.search) || isProva('jorden')) {
     try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
+  // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
+  if (isProva('kallkritik')) {
+    try { (await import('./kallkritik.js')).createKallkritik(app); }
+    catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
+  }
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {
     try { await (await import('./skojlatin.js')).createSkojlatin(); }
