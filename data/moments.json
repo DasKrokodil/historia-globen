@@ -223,6 +223,62 @@
         }
       ],
       "track": "data/animationer/tjernobylkatastrofen.json"
+    },
+    {
+      "event": "atombomberna-hiroshima-nagasaki",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 18000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "hiroshima-prefektur-atombomben",
+        "hiroshima-stad-dodstal",
+        "nagasaki-stad-atombomben",
+        "nagasaki-stad-dodstal",
+        "rerf-faq-dodstal",
+        "bulletin-2020-dodstal"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats. Klockslagen är japansk tid. Dödstalen gäller till slutet av 1945 och skiljer sig mellan källorna; äldre beräkningar är lägre, omkring 110 000 för båda städerna.",
+        "en": "The dots show only time and place. The times are Japanese time. The numbers of deaths run to the end of 1945 and differ between sources; older estimates are lower, about 110,000 for the two cities together.",
+        "de": "Die Punkte zeigen nur Zeit und Ort. Die Uhrzeiten sind japanische Zeit. Die Opferzahlen gelten bis Ende 1945 und unterscheiden sich je nach Quelle; ältere Schätzungen liegen niedriger, bei rund 110.000 für beide Städte zusammen.",
+        "es": "Los puntos muestran solo la hora y el lugar. Las horas son las de Japón. Las cifras de muertos llegan hasta finales de 1945 y varían según la fuente; las estimaciones más antiguas son más bajas, unas 110 000 para ambas ciudades.",
+        "fr": "Les points montrent seulement l’heure et le lieu. Les heures sont celles du Japon. Les nombres de morts vont jusqu’à la fin de 1945 et diffèrent selon les sources ; les estimations plus anciennes sont plus basses, environ 110 000 pour les deux villes."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 6 augusti 1945, klockan 8.15, fäller USA en atombomb över Hiroshima.",
+            "en": "On 6 August 1945, at 8.15 a.m., the United States drops an atomic bomb on Hiroshima.",
+            "de": "Am 6. August 1945 um 8.15 Uhr werfen die USA eine Atombombe auf Hiroshima ab.",
+            "es": "El 6 de agosto de 1945, a las 8:15, Estados Unidos lanza una bomba atómica sobre Hiroshima.",
+            "fr": "Le 6 août 1945, à 8 h 15, les États-Unis larguent une bombe atomique sur Hiroshima."
+          }
+        },
+        {
+          "at": 6500,
+          "text": {
+            "sv": "Tre dagar senare, klockan 11.02, faller en andra atombomb, över Nagasaki.",
+            "en": "Three days later, at 11.02 a.m., a second atomic bomb falls, on Nagasaki.",
+            "de": "Drei Tage später, um 11.02 Uhr, fällt eine zweite Atombombe, auf Nagasaki.",
+            "es": "Tres días después, a las 11:02, cae una segunda bomba atómica, sobre Nagasaki.",
+            "fr": "Trois jours plus tard, à 11 h 02, une seconde bombe atomique tombe sur Nagasaki."
+          }
+        },
+        {
+          "at": 13000,
+          "text": {
+            "sv": "Det var en tragedi. Ingen vet exakt hur många som dog. Forskningsstiftelsen RERF räknar med 90 000–166 000 i Hiroshima och 60 000–80 000 i Nagasaki. Städernas egna tal är omkring 140 000 och 73 884.",
+            "en": "It was a tragedy. No one knows exactly how many died. The research foundation RERF estimates 90,000–166,000 in Hiroshima and 60,000–80,000 in Nagasaki. The cities’ own figures are about 140,000 and 73,884.",
+            "de": "Es war eine Tragödie. Niemand weiß genau, wie viele starben. Die Forschungsstiftung RERF schätzt 90.000–166.000 in Hiroshima und 60.000–80.000 in Nagasaki. Die Städte selbst nennen rund 140.000 und 73.884.",
+            "es": "Fue una tragedia. Nadie sabe con exactitud cuántas personas murieron. La fundación de investigación RERF calcula entre 90 000 y 166 000 en Hiroshima y entre 60 000 y 80 000 en Nagasaki. Las propias ciudades dan unas 140 000 y 73 884.",
+            "fr": "Ce fut une tragédie. Personne ne sait exactement combien de personnes sont mortes. La fondation de recherche RERF estime leur nombre à 90 000–166 000 à Hiroshima et 60 000–80 000 à Nagasaki. Les villes elles-mêmes donnent environ 140 000 et 73 884."
+          }
+        }
+      ],
+      "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
     }
   ],
   "journeys": [

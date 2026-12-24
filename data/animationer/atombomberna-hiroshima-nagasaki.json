@@ -1,0 +1,44 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Två platser med datum och klockslag i japansk tid, minuter efter midnatt: Hiroshima den 6 augusti 1945 kl. 8.15 (Hiroshima prefektur) och Nagasaki den 9 augusti kl. 11.02 (Nagasaki stad), öppnade 2026-12-24. Hiroshimas läge är händelsens, Nagasakis är stadens i Natural Earth (public domain); bomben där exploderade över stadsdelen Matsuyama-machi i norr. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
+  "source": "hiroshima-prefektur-atombomben",
+  "camera": [
+    [0, 35, 133, 3.4]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Hiroshima",
+        "en": "Hiroshima",
+        "de": "Hiroshima",
+        "es": "Hiroshima",
+        "fr": "Hiroshima"
+      },
+      "dy": -18
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Nagasaki",
+        "en": "Nagasaki",
+        "de": "Nagasaki",
+        "es": "Nagasaki",
+        "fr": "Nagasaki"
+      },
+      "dy": 18
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day",
+    "minute"
+  ],
+  "rows": [
+    [34.395, 132.455, 1945, 8, 6, 495],
+    [32.765, 129.885, 1945, 8, 9, 662]
+  ]
+}

@@ -4030,6 +4030,7 @@ async function run(browser, vp) {
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', aret: 1986 },
+      { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', aret: 1945 },
     ];
     for (const { id, scen, aret = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

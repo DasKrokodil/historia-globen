@@ -6581,6 +6581,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
+.app.animerar.utan-kort .detail-card, .app.animerar .borja-har { visibility: hidden; }
 .app.animerar .route-btn { display: none; } /* linjens kort och linje skulle ligga ovanpå animationens */
 /* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
 .animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }

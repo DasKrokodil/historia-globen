@@ -17,6 +17,7 @@ const SCENER = {
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
   nedfall: () => import('./animationer/nedfall.js'),
+  minne: () => import('./animationer/minne.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -147,7 +148,7 @@ export async function createAnimationer(app) {
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
-    if (!$('flat-view').hidden) resten.append(`${ui('animation.flat')} ${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
     const antal = {};
@@ -189,9 +190,10 @@ export async function createAnimationer(app) {
     if (smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop();
     rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
+    $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (forstaGang && fokusIKort && utanKort.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+    if (forstaGang && fokusIKort && (utanKort.matches || nu.scen.utanKort)) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
   const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
@@ -232,7 +234,7 @@ export async function createAnimationer(app) {
       stada();
       slack(false);
       ruta.hidden = true;
-      $('app').classList.remove('animerar');
+      $('app').classList.remove('animerar', 'utan-kort');
       app.relift?.();
     }
     globe.invalidate();

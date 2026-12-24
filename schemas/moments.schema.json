@@ -50,7 +50,7 @@
           "from": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Händelsen vars plats ögonblicket spelas vid, när den inte är den egna (uppskjutningsplatsen för gagarin-vostok-1)." },
           "duration": { "type": "integer", "minimum": 500, "maximum": 20000, "description": "Millisekunder; högst 4000 för pulse och launch (scripts/validate-site.py)." },
           "replay": { "type": "boolean" },
-          "scene": { "enum": ["manskugga", "rutt", "vag", "komet", "meteor", "nedfall"], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },
+          "scene": { "enum": ["manskugga", "rutt", "vag", "komet", "meteor", "nedfall", "minne"], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
           "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
           "caption": { "$ref": "#/$defs/text", "description": "Vad som är belagt och vad som är förenklat. Texten Illustration, inte skalenlig visas alltid före (data/ui/)." },
