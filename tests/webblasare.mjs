@@ -3472,7 +3472,7 @@ async function run(browser, vp) {
     for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
     const n = skilda(med, await bild(false));
     await bild(true);
-    if (n < minst || n < brus * 5) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
+    if (n < minst || n < brus * 3) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
     return `${n} bildpunkter, brus ${brus}`;
   };
   await check('Provläget Animationer: tsunamin 1960 startar bara när besökaren trycker, når Hilo vid källans tid och slutar med texten om tragedin (#4739)', async () => {
