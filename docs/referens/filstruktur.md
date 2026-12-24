@@ -58,6 +58,7 @@ js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
+js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
@@ -66,7 +67,7 @@ js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): rin
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
-js/sprakhistoria.js       provläget Språkens historia (?prova=sprakhistoria): röster, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
+js/sprakhistoria.js       Språkens historia, öppnas i Lager: röster, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
 js/perspektivlage.js      provläget Perspektiv (?prova=perspektiv): väljer en sidas namn och årtal för andra världskriget ur fältet perspectives; hämtas bara med provläget (#558)

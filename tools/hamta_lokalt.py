@@ -17,7 +17,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  File:Namn.jpg eller filsidans adress. En rad som börjar med # hoppas över. De "ej hämtade"-filer som
                  bildverktygen skriver (data/utkast/bildbatch/*-ej-hamtade.txt) går direkt att använda.
   --fil NAMN     en Commons-fil (File:Namn.svg), kan upprepas
-  --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons
+  --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons; en webbsida sparas
+                 bara när filnamnet slutar på .html (#3204)
   --bildbacklogg alla bilder i data/utkast/bildbatch/ (både *-ej-hamtade.txt och godkända rader i *-lista.txt) vars händelse
                  ännu saknar images/events/<id>.webp: allt som väntar på en nedladdning, utan att du letar upp listorna
   --bildsok TEMA|ID,ID|alla
@@ -161,6 +162,7 @@ import io
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -187,9 +189,17 @@ TILLATNA_VARDAR = re.compile(r'(?:commons|upload)\.wikimedia\.org|(?:www|query)\
 SAKRA_TECKEN = re.compile(r'[^\w.\-()+,À-ɏ]+', re.UNICODE)
 LJUDANDELSER = re.compile(r'\.(?:ogg|oga|opus|wav|mp3|flac)$', re.I)
 LJUDTYPER = ('ogg', 'wav', 'mp3', 'flac')
+ACCEPT_WEBBSIDA = 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8'
+# Värdar som svarar 403 med en webbläsarkontroll (Cloudflare) på varje anrop från GitHubs och molnets servrar, även
+# robots.txt och även med ärlig User-Agent och Accept (provat 2026-12-24, #3204). Kontrollen kringgås inte: hämta hemifrån.
+STOPPAR_DATACENTER = ('teara.govt.nz', 'nzhistory.govt.nz')
 
 
 class EjHamtad(Exception):
+    pass
+
+
+class ForStor(EjHamtad):
     pass
 
 
@@ -211,6 +221,14 @@ def filepath_url(titel, bredd=None):
     namn = titel.split(':', 1)[1].replace(' ', '_')
     url = COMMONS_FILEPATH + urllib.parse.quote(namn, safe='')
     return url + (f'?width={int(bredd)}' if bredd else '')
+
+
+def mp3_url(titel):
+    """Commons egen mp3-version av en ljudfil (#4723): samma inspelning, omkodad av Wikimedia och mycket mindre."""
+    namn = titel.split(':', 1)[1].replace(' ', '_')
+    namn = namn[:1].upper() + namn[1:]
+    h, q = hashlib.md5(namn.encode('utf-8')).hexdigest(), urllib.parse.quote(namn, safe='')
+    return f'https://upload.wikimedia.org/wikipedia/commons/transcoded/{h[0]}/{h[:2]}/{q}/{q}.mp3'
 
 
 def sakert_filnamn(text):
@@ -247,6 +265,19 @@ def filtyp(data):
     if (huvud.startswith(b'<?xml') or huvud.startswith(b'<svg') or huvud.startswith(b'<!--')) and b'<svg' in data[:20000].lower():
         return 'svg'
     return None
+
+
+def ar_webbsida(post):
+    """Listan ber om en webbsida (#3204): filnamnet slutar på .html eller .htm."""
+    return bool(re.search(r'\.html?$', post.get('filnamn') or '', re.I))
+
+
+def htmltyp(data):
+    """'html' för en riktig webbsida, None för annat och för en webbläsarkontroll ("Just a moment...")."""
+    huvud = data[:5000].lstrip(b'\xef\xbb\xbf \t\r\n').lower()
+    if not re.match(rb'(?:<\?xml[^>]*>\s*)?(?:<!--.*?-->\s*)*<(?:!doctype html|html)', huvud, re.S):
+        return None
+    return None if b'<title>just a moment' in huvud or b'challenges.cloudflare.com' in huvud else 'html'
 
 
 def jsontyp(data):
@@ -308,10 +339,12 @@ class Hamtare:
         self.timeout, self.logg = timeout, logg
         self.nekade_i_rad = 0
 
-    def hamta(self, url, intervall=None, med_huvud=False):
+    def hamta(self, url, intervall=None, med_huvud=False, accept=None):
         """Kroppen (bytes). Kastar EjHamtad vid slutgiltigt fel och Stopp när Wikimedia nekar flera filer i rad.
         intervall=(start, slut) ber om en del av filen (HTTP Range, svaret 206; #3667); med_huvud ger (kropp, huvud)."""
         headers = {'User-Agent': USER_AGENT, 'Accept-Encoding': 'identity'}
+        if accept:
+            headers['Accept'] = accept
         if intervall:
             headers['Range'] = f'bytes={intervall[0]}-{intervall[1]}'
         tak = self.max_mb * 1_000_000
@@ -326,12 +359,15 @@ class Hamtare:
             else:
                 if status == 200 or (intervall and status == 206):
                     if len(kropp) > tak:
-                        raise EjHamtad(f'filen är större än {self.max_mb} MB')
+                        langd = retry_after(huvud.get('content-length'))  # samma form: ett heltal
+                        raise ForStor(f'filen är större än {self.max_mb} MB' + (f' ({langd / 1_000_000:.0f} MB)' if langd else ''))
                     self.nekade_i_rad = 0
                     return (kropp, huvud) if med_huvud else kropp
                 fel = f'HTTP {status}'
                 if status not in (429, 503) and status < 500:
                     self.nekade_i_rad = 0
+                    if huvud.get('cf-mitigated') == 'challenge':
+                        fel += ' (webbläsarkontroll: sidan stoppar automatiska hämtningar)'
                     raise EjHamtad(fel)  # 404 och liknande: ingen mening att försöka igen
                 vanta = retry_after(huvud.get('retry-after'))
             if n == self.forsok:
@@ -1964,14 +2000,16 @@ def kor(poster, mapp, hamtare, original=False, bredd=MINIATYR_BREDD, paus=PAUS, 
             fel = []
             for etikett, url in kandidater:
                 try:
-                    data = hamtare.hamta(url)
+                    data = hamtare.hamta(url, accept=ACCEPT_WEBBSIDA) if ar_webbsida(p) else hamtare.hamta(url)
                 except EjHamtad as e:
                     fel.append(f'{etikett}: {e}')
                     logg(f'    {etikett}: {e}')
+                    if isinstance(e, ForStor) and etikett == 'original' and titel and re.search(r'\.(?:flac|wav)$', titel, re.I):
+                        kandidater.append(('mp3-version från Commons', mp3_url(titel)))  # provas i nästa varv
                     continue
-                typ = jsontyp(data) if p.get('typ') == 'json' else filtyp(data)
+                typ = jsontyp(data) if p.get('typ') == 'json' else htmltyp(data) if ar_webbsida(p) else filtyp(data)
                 if typ is None:
-                    vad = 'inget giltigt JSON-svar' if p.get('typ') == 'json' else 'ingen bild- eller SVG-fil'
+                    vad = 'inget giltigt JSON-svar' if p.get('typ') == 'json' else 'ingen webbsida' if ar_webbsida(p) else 'ingen bild- eller SVG-fil'
                     fel.append(f'{etikett}: svaret är {vad} (börjar med {data[:40]!r})')
                     logg(f'    {etikett}: {fel[-1].split(": ", 1)[1]}')
                     continue
@@ -2577,11 +2615,117 @@ def indata_las_in(gren, lage):
     return rader
 
 
-def indata_main(env=None, kor=None, frag_gren=None, idag=None, logg=print):
-    """--fran-indata: kör det läge som arbetsflödets fält anger och skriver en sammanfattning med pushade grenar."""
+# ---------------------------------------------------------------- körningens sammanfattning (GITHUB_STEP_SUMMARY)
+def omgang_index(namn, ut='inkommande', rot=None):
+    """index.json för en omgång: ur mappen, eller ur den lokala grenen när --push har flyttat filerna dit. None om det saknas."""
+    rot = Path(rot) if rot else Path.cwd()
+    if (rot / ut / namn / 'index.json').exists():
+        return las_index(rot / ut / namn)
+    try:
+        return json.loads(git(['show', f'inkommande/{namn}:{ut}/{namn}/index.json'], rot))
+    except (RuntimeError, OSError, ValueError):
+        return None
+
+
+def saknas_orsak(skal):
+    """Vad som hjälper: 'hemifran' (värden nekar GitHubs server), 'igen' (tillfälligt) eller 'agent' (listan behöver rättas)."""
+    if re.search(r'HTTP (?:401|403|451)\b', skal):
+        return 'hemifran'
+    if re.search(r'HTTP (?:429|5\d\d)\b|nätfel|avbröts', skal):
+        return 'igen'
+    return 'agent'
+
+
+def _md(text):
+    """Text från nätet i en punktlista: ingen Markdown, HTML eller radbrytning slinker igenom."""
+    return re.sub(r'[`<>|\[\]*\s]+', ' ', str(text)).strip()[:300]
+
+
+def _block(rader):
+    return ['```', *rader, '```', '']
+
+
+def _hemkommando(omgang):
+    """Kommandot som hämtar det som saknas på en omgång vars gren redan finns: hela omgången under ett nytt namn."""
+    rot = str(Path(__file__).resolve().parent.parent) + os.sep
+    arg = [a[len(rot):] if a.startswith(rot) else a for a in omgang['arg']]
+    return ' '.join(['python3', 'tools/hamta_lokalt.py', '--namn', omgang['namn'] + '-rest', *(shlex.quote(a) for a in arg), '--push'])
+
+
+def skriv_sammanfattning(omgangar):
+    """Markdown på svenska: grenar, det som saknas och varför, och vad DasKrokodil gör. omgangar är listan ur indata_main."""
+    pushade = [o for o in omgangar if o['gren'] and not o['fanns']]
+    saknas = [(o, f.get('ref'), f.get('skal') or 'okänt fel') for o in omgangar for f in o['ej']]
+    rader = ['## Hämta allt kvar', '']
+    if pushade:
+        rader += [f'**Nya grenar: {len(pushade)}.** Körningen slutar rött med avsikt: det betyder att det finns grenar att läsa in, inte att något gick sönder.',
+                  '', 'Säg till Claude Code att de här grenarna är pushade:', ''] + _block([f'inkommande/{o["namn"]}' for o in pushade])
+    else:
+        rader += ['**Inga nya grenar.**', '']
+    trasiga = [o['namn'] for o in omgangar if o['trasig']]
+    if trasiga:
+        rader += ['**Gick fel** (säg till Claude Code att läsa loggen för de här omgångarna):', ''] + _block(trasiga)
+    if saknas:
+        rader += ['### Det här saknas', ''] + [f'- **{o["namn"]}**: {_md(ref)} ({_md(skal)})' for o, ref, skal in saknas] + ['']
+    elif not trasiga:
+        rader += ['Inget saknas i den här körningen.', '']
+
+    hem = [(o, ref) for o, ref, skal in saknas if saknas_orsak(skal) == 'hemifran']
+    igen = [(o, ref) for o, ref, skal in saknas if saknas_orsak(skal) == 'igen']
+    agent = [(o, ref) for o, ref, skal in saknas if saknas_orsak(skal) == 'agent']
+    if hem:
+        vardar = sorted({urllib.parse.urlsplit(ref).hostname or 'commons.wikimedia.org' for _, ref in hem})
+        rader += ['### Hämta hemifrån', '', 'De här webbplatserna nekar GitHubs servrar (403), så en ny körning här hjälper inte:', '']
+        rader += [f'- {v}' + (' (stoppar alltid datacenter)' if v in STOPPAR_DATACENTER else '') for v in vardar]
+        rader += ['', 'Kör på din dator, i projektmappen:', ''] + _block(['git pull'] + _hemrader(hem))
+        rader += ['Svarar de 403 hemma också: öppna adresserna i webbläsaren, spara varje sida (Ctrl+S eller Cmd+S, "Webbsida, endast HTML") '
+                  'och ladda upp filerna på GitHub enligt docs/hamta-lokalt.md.', ''] + _block([ref for _, ref in hem])
+    if igen:
+        rader += ['### Tillfälligt stopp', '']
+        if any(not o['gren'] for o, _ in igen):
+            rader += ['Vänta minst en timme och tryck på **Run workflow** igen. Det som redan ligger på en gren hämtas inte om.', '']
+        if any(o['gren'] for o, _ in igen):
+            rader += ['De här omgångarna har redan en gren och hoppas över nästa gång. Kör resten på din dator:', '']
+            rader += _block(['git pull'] + _hemrader([x for x in igen if x[0]['gren']]))
+    if agent:
+        rader += ['### Listan behöver rättas', '', 'Att hämta hemifrån hjälper inte (filen är för stor, flyttad eller av fel slag). '
+                  'Be Claude Code rätta listan för:', ''] + _block(list(dict.fromkeys(o['namn'] for o, _ in agent)))
+    fanns = [o['namn'] for o in omgangar if o['fanns']]
+    if fanns:
+        rader += ['### Hoppades över', '', 'Grenen fanns redan på GitHub: ' + ', '.join(fanns) + '.', '']
+    return '\n'.join(rader)
+
+
+def _hemrader(par):
+    """Ett kommando per rad: --allt-kvar tar alla omgångar utan gren, och en omgång med gren får ett eget kommando."""
+    rader = []
+    for o, _ in par:
+        rader.append(_hemkommando(o) if o['gren'] else 'python3 tools/hamta_lokalt.py --allt-kvar --push')
+    return list(dict.fromkeys(rader))
+
+
+def indata_main(env=None, kor=None, frag_gren=None, idag=None, logg=print, las=None):
+    """--fran-indata: kör det läge som arbetsflödets fält anger och skriver en sammanfattning med pushade grenar, i loggen och
+    (när GITHUB_STEP_SUMMARY finns) på körningens sida. Kod: 0 = inget nytt och inget att göra om här (det som bara går hemifrån räknas
+    inte som fel), 1 = nya grenar att läsa in eller något som saknas, 2 = fel i indata."""
     env = os.environ if env is None else env
-    kor = kor or main
-    frag_gren = frag_gren or gren_finns_pa_github
+
+    def sida(text):
+        if env.get('GITHUB_STEP_SUMMARY'):
+            with open(env['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                f.write(text + '\n')
+    logg_ut, visat = logg, []
+
+    def logg(rad):
+        visat.append(str(rad))
+        logg_ut(rad)
+    kod = _indata_kor(env, kor or main, frag_gren or gren_finns_pa_github, idag, logg, las or omgang_index, sida)
+    if kod == 2 or (env.get('TORR') or '').strip().lower() != 'false':
+        sida('\n'.join(['## Hämta allt kvar', '', 'Ingenting hämtades.', ''] + _block([r.replace('```', '') for r in visat] or ['Se loggen.'])))
+    return kod
+
+
+def _indata_kor(env, kor, frag_gren, idag, logg, las, sida):
     try:
         i = tolka_indata(env, idag=idag)
     except ValueError as e:
@@ -2589,10 +2733,12 @@ def indata_main(env=None, kor=None, frag_gren=None, idag=None, logg=print):
         return 2
     push_ = [] if i['torr'] else ['--push']
     if i['lage'] == 'allt-kvar':
-        nya = [n for n, _, _ in allt_kvar_steg() if not frag_gren(n)]
+        steg = [(n, arg, bool(frag_gren(n))) for n, arg, _ in allt_kvar_steg()]
+        if i['torr']:
+            for n, _, fanns in steg:
+                logg(f'{n}: {"hoppas över (grenen finns)" if fanns else "skulle hämtas"}')
         kod = kor(['--allt-kvar'] + (['--torr'] if i['torr'] else push_))
     else:
-        nya = [i['namn']]
         if frag_gren(i['namn']):
             logg(f'Sammanfattning:\n  Grenen inkommande/{i["namn"]} finns redan på GitHub: omgången hoppas över. Välj ett annat namn.')
             return 0
@@ -2607,18 +2753,31 @@ def indata_main(env=None, kor=None, frag_gren=None, idag=None, logg=print):
         with tempfile.TemporaryDirectory() as tmp:  # utanför repot: listan ska inte följa med i någon commit
             fil = Path(tmp) / 'adresser.txt'
             fil.write_text(''.join(f'{a}\t{f or ""}\n' for a, f in i['adresser']), encoding='utf-8')
+            steg = [(i['namn'], indata_argv(i, fil)[2:], False)]
             try:
                 kod = kor(indata_argv(i, fil) + push_)
             except SystemExit as e:
                 kod = e.code if isinstance(e.code, int) else 2
     if not i['torr']:
-        pushade = [f'inkommande/{n}' for n in nya if frag_gren(n)]
+        omgangar = []
+        for n, arg, fanns in steg:
+            gren = fanns or bool(frag_gren(n))
+            index = None if fanns else las(n)
+            filer = (index or {}).get('filer', [])
+            omgangar.append({'namn': n, 'arg': arg, 'fanns': fanns, 'gren': gren,
+                             'ej': [f for f in filer if f.get('status') != 'ok'],
+                             # hämtat men inte pushat, eller ett fel utan register: något annat än en fil som saknas
+                             'trasig': not gren and (any(f.get('status') == 'ok' for f in filer) or (index is None and kod != 0))})
+        pushade = [f'inkommande/{o["namn"]}' for o in omgangar if o['gren'] and not o['fanns']]
+        sida(skriv_sammanfattning(omgangar))
         logg('' if i['lage'] == 'allt-kvar' else 'Sammanfattning:')
         logg(f'Pushade grenar: {", ".join(pushade) or "inga"}')
         for gren in pushade:
             logg(f'Läs in {gren} med:')
             for rad in indata_las_in(gren, i['lage']):
                 logg(rad)
+        bara_hemifran = all(saknas_orsak(f.get('skal') or '') == 'hemifran' for o in omgangar for f in o['ej'])
+        return 1 if pushade or not bara_hemifran or any(o['trasig'] for o in omgangar) else 0
     return kod
 
 
