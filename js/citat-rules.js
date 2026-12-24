@@ -59,3 +59,21 @@ export function quoteForDay(quotes, day, groupOf) {
   const n = order.length;
   return order[((day % n) + n) % n];
 }
+
+// Korta citat ur skyddade verk (rights: short-quote, beslut 2026-12-24). Samma gränser som QUOTE_* i scripts/validate-site.py.
+export const SHORT_QUOTE_MAX = 300;
+export const SONG_QUOTE_MAX = 100;
+export const SONG_QUOTE_LINES = 2;
+
+/** Är citatet ett kort citat enligt citaträtten? Det omfattas då inte av CC BY 4.0, och kortet säger det. */
+export const isShortQuote = q => q.rights === 'short-quote';
+
+/** Följer citatet reglerna för korta citat: längd, lägre gräns för låttexter och en rad om sammanhanget? */
+export function shortQuoteOk(q) {
+  if (!isShortQuote(q)) return true;
+  const text = q.original.text;
+  const lengthOk = q.song
+    ? text.length <= SONG_QUOTE_MAX && text.trim().split('\n').length <= SONG_QUOTE_LINES
+    : text.length <= SHORT_QUOTE_MAX;
+  return lengthOk && !!q.context?.sv;
+}

@@ -1298,13 +1298,13 @@ body {
 .quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .quote-fig { margin: 0; }
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
-.quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rights, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
 .quote-label { color: var(--brass); font-weight: 600; }
 .quote-original-label { margin: 0 0 4px; font-size: var(--fs-2); }
 .quote-card .help-head { margin-bottom: 14px; } /* luft mellan rubriken och citatet (#4360, T-21) */
 .quote-card .explain { padding: 0; margin: 8px 0 0; }
 .quote-by { margin-top: 6px; font-family: var(--f-mono); font-size: var(--fs-2); opacity: .85; }
-.quote-note, .quote-context, .quote-rule, .quote-source { font-size: var(--fs-2); opacity: .9; }
+.quote-note, .quote-context, .quote-rule, .quote-source, .quote-rights { font-size: var(--fs-2); opacity: .9; }
 .quote-go { margin-top: 8px; }
 
 /* Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Citatet på sidans språk (högst två rader tills originalet visas),
