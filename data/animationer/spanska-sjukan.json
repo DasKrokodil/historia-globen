@@ -1,22 +1,24 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "En rad per plats. month är månader efter start (januari 1918 = 0), from numret på raden smittan kom ifrån enligt källan (-1: källan säger det inte) och proposed 1 ett föreslaget ursprung. Decimaler i month styr bara ordningen inom månaden; skylten visar månad och år. Alla sidor öppnade 2026-12-24. Wikipedia, Spanish flu: ursprunget går inte att fastställa; förslag är Haskell County i Kansas (utbrott januari 1918; en studie 2018 talar emot Kansas), lägret Étaples i Frankrike (Oxford), Österrike (Price-Smith) och norra Kina (Humphries). Punkterna för norra Kina (Beijing) och Österrike (Wien) är valda här och ungefärliga. Första vågen: Camp Funston 4 mars 1918 (CDC: mars 1918, över 100 soldater), Queens i New York 11 mars, franska hamnar i april med amerikanska trupper från Camp Funston och andra läger, Spanien, Wroclaw, Odessa och Indien i maj. Brest står för de franska hamnarna, Madrid för Spanien och Mumbai för Indien (valda här). Andra vågen: från andra halvan av augusti, troligen med skepp från Brest till Boston och Freetown; Sydafrika i september med skepp från Frankrike (Kapstaden är vald som punkt, och bågen börjar i Brest som står för Frankrike), Lima och Nairobi i november efter vapenstilleståndet. CDC daterar den andra vågen i Boston och Camp Devens till september. Källan motsäger sig själv om Australien: i avsnittet om första vågen juli 1918, i avsnittet om tredje vågen för första gången i januari 1919. Därför finns ingen punkt där.",
+  "notes": "En rad per plats. month är månader efter start (januari 1918 = 0), from numret på raden smittan kom ifrån enligt källan (-1: källan säger det inte) och proposed 1 ett föreslaget ursprung. Decimaler i month styr bara ordningen inom månaden; skylten visar månad och år. Alla sidor öppnade 2026-12-24. Wikipedia, Spanish flu: ursprunget går inte att fastställa; förslag är Haskell County i Kansas (utbrott januari 1918; en studie 2018 talar emot Kansas), lägret Étaples i Frankrike (Oxford), Österrike (Price-Smith) och norra Kina (Humphries). Punkterna för norra Kina (Beijing) och Österrike (Wien) är valda här och ungefärliga. Förslagen gäller olika år (Étaples 1916, Österrike början av 1917, norra Kina november 1917); ringarna är inga dateringar. Första vågen: Camp Funston 4 mars 1918 (CDC: mars 1918, över 100 soldater), Queens i New York 11 mars, franska hamnar senast i april med amerikanska trupper från Camp Funston och andra läger, Spanien, Wroclaw, Odessa och Indien i maj. Brest står för de franska hamnarna, Madrid för Spanien och Mumbai för Indien (valda här). Andra vågen: från andra halvan av augusti, troligen med skepp från Brest till Boston och Freetown; Sydafrika i september med skepp från Frankrike (Kapstaden är vald som punkt, och bågen börjar i Brest som står för Frankrike), Lima och Nairobi i november efter vapenstilleståndet. CDC daterar den andra vågen i Boston och Camp Devens till september. Källan motsäger sig själv om Australien: i avsnittet om första vågen juli 1918, i avsnittet om tredje vågen för första gången i januari 1919. Därför finns ingen punkt där.",
   "columns": ["month", "lat", "lon", "from", "precision", "proposed"],
   "source": "wp-spanish-flu",
   "start": "1918-01-01T00:00Z",
   "camera": [
     [0, 42, -48, 1.15],
     [2.5, 42, -45, 1.15],
-    [4.6, 34, 8, 1.1],
+    [4.6, 34, 18, 1.1],
     [7, 26, -20, 1.05],
     [8, 16, -20, 1.0],
-    [10.6, 11, -31, 0.98]
+    [10, 11, -31, 0.9]
   ],
   "places": [
     {"row": 0, "side": "west", "dy": 30, "name": {"sv": "Norra Kina?", "en": "Northern China?", "de": "Nordchina?", "es": "¿Norte de China?", "fr": "Nord de la Chine ?"}},
     {"row": 1, "wide": true, "name": {"sv": "Österrike?", "en": "Austria?", "de": "Österreich?", "es": "¿Austria?", "fr": "Autriche ?"}},
     {"row": 2, "side": "west", "dy": -20, "name": {"sv": "Étaples?", "en": "Étaples?", "de": "Étaples?", "es": "¿Étaples?", "fr": "Étaples ?"}},
     {"row": 3, "side": "west", "dy": 20, "name": {"sv": "Kansas?", "en": "Kansas?", "de": "Kansas?", "es": "¿Kansas?", "fr": "Kansas ?"}},
+    {"row": 4, "side": "west", "dy": 38, "reveal": "reached", "name": {"sv": "Kansas", "en": "Kansas", "de": "Kansas", "es": "Kansas", "fr": "Kansas"}},
+    {"row": 7, "dy": 16, "reveal": "reached", "wide": true, "name": {"sv": "Spanien", "en": "Spain", "de": "Spanien", "es": "España", "fr": "Espagne"}},
     {"row": 6, "side": "west", "reveal": "reached", "dy": 8, "name": {"sv": "Frankrike", "en": "France", "de": "Frankreich", "es": "Francia", "fr": "France"}},
     {"row": 10, "side": "west", "reveal": "reached", "name": {"sv": "Indien", "en": "India", "de": "Indien", "es": "India", "fr": "Inde"}},
     {"row": 11, "dy": 24, "reveal": "reached", "wide": true, "name": {"sv": "Boston", "en": "Boston", "de": "Boston", "es": "Boston", "fr": "Boston"}},
@@ -40,7 +42,7 @@
     [7.6, 42.36028, -71.05778, 6, 10, 0],
     [7.6, 8.48722, -13.23556, 6, 10, 0],
     [8.5, -33.92528, 18.42389, 6, 10, 0],
-    [10.6, -12.06, -77.0375, -1, 10, 0],
-    [10.6, -1.28639, 36.81722, -1, 10, 0]
+    [10.05, -12.06, -77.0375, -1, 10, 0],
+    [10.05, -1.28639, 36.81722, -1, 10, 0]
   ]
 }
