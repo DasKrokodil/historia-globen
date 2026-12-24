@@ -2,7 +2,7 @@
 // (data/animationer/): när vågen nådde uppmätta platser (rows), över hav eller luft (medium), hur många timmar som visas (hours), när i
 // animationen de visas (play), kameran och platserna med namn. Farten åt varje håll räknas ur platsernas tider, så mellan platserna är
 // fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
-// Valfritt: iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
+// Valfritt: origin (startpunkten, om händelsens markör ligger någon annanstans), iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
 // sig självt) och quiet (för katastrofer: faktarutan och
 // händelsernas färgade sken döljs medan animationen visas).
 import { THREE, R, latLonToVec3 } from '../globe.js';
@@ -12,7 +12,7 @@ import { kl, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag, kameraVid 
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
-  const fran = data.byId[post.event].location.coordinates, [START, STOPP] = tr.play,
+  const fran = tr.origin ? [tr.origin[1], tr.origin[0]] : data.byId[post.event].location.coordinates, [START, STOPP] = tr.play,
     borjan = tr.start ? new Date(tr.start) : null, // utan start vet ingen källa klockslaget: då visas tiden efter början
     ISO = tr.iso ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
