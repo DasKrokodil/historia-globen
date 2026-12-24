@@ -5,6 +5,7 @@
 import { ui } from '../i18n.js';
 import { formatMa, t } from '../model.js';
 import { buildOverview } from './jordens-oversikt.js';
+import { GeologicWords } from './jordens-ord.js';
 import { stepAt, viewOf, viewPos, viewMa, keepView, placeLabels } from '../jordens-skala.js';
 
 const RES = 1000; // reglagets upplösning: 6 segment på 1 000 lägen räcker för dragning; de små stegen tas med stegknapparna
@@ -15,9 +16,9 @@ export class GeologicSlider {
    * @param {HTMLElement} root elementet som fylls (rör inget annat)
    * @param {import('../jordens-spelare.js').GeologicPlayer} player
    * @param {{ subscribe: Function }} store tillståndet; reglaget ritar om när `ma` eller `domain` ändras
-   * @param {{ bigHost?: HTMLElement, compact?: boolean }} [opts] bigHost: huvudet, där den stora avläsningen och märkningen står
+   * @param {{ bigHost?: HTMLElement, compact?: boolean, words?: object }} [opts] words: förklaringarna av namnen, som GeologicWords tar dem (#4677); bigHost: huvudet, där den stora avläsningen och märkningen står
    */
-  constructor(root, player, store, { bigHost = null, compact = false } = {}) {
+  constructor(root, player, store, { bigHost = null, compact = false, words = null } = {}) {
     this.root = root;
     this.compact = compact; // provläget ?prova=jorden (#397): låg panel så att globen får plats; översiktsraden ligger i Om kartan
     root.classList.toggle('geo-compact', compact);
@@ -109,7 +110,10 @@ export class GeologicSlider {
       this.moreBtn.addEventListener('click', () => this.moreBtn.setAttribute('aria-expanded', String(root.classList.toggle('geo-more-open'))));
       controls.append(this.moreBtn);
       this.about.firstChild.after(this.mark, this.mapNote, this.ends, this.overview.root);
-      root.replaceChildren(this.readout, this.path, track, controls, this.noMap, this.more);
+      this.words = words && new GeologicWords(words); // "Vad betyder orden?": knappen står efter nivåerna, rutan överst
+      const levels = el('div', 'geo-levels');
+      levels.append(this.path, ...(this.words ? [this.words.btn] : []));
+      root.replaceChildren(this.readout, ...(this.words ? [this.words.box] : []), levels, track, controls, this.noMap, this.more);
     } else {
       controls.append(this.speedLabel);
       // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
@@ -199,6 +203,7 @@ export class GeologicSlider {
     this.range.value = String(Math.round(viewPos(this.scale, this.view, ma) * RES));
     this.range.setAttribute('aria-valuetext', text);
     this._drawCrumbs(units);
+    this.words?.sync(this.scale, units, this.view);
     this.ends.textContent = ui('geo.span', { from: formatMa(this.view.oldest), to: formatMa(this.view.youngest) });
     this.playBtn.textContent = ui(p.playing ? 'geo.pause' : 'geo.play');
     this.playBtn.setAttribute('aria-pressed', p.playing ? 'true' : 'false');
@@ -267,7 +272,7 @@ export class GeologicSlider {
 
   /** Brödsmulan: hela jorden och enheterna tiden ligger i. Ett tryck på en nivå visar den nivån; den som visas är markerad. */
   _drawCrumbs(units) {
-    const items = [{ id: null, label: ui(this.compact ? 'geo.crumbs.rootShort' : 'geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name) }))];
+    const items = [{ id: null, label: ui(this.compact ? 'geo.crumbs.rootShort' : 'geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name), hint: this.words?.hint(u) }))];
     const nodes = [];
     items.forEach((it, i) => {
       if (i) { const sep = el('span', 'geo-crumb-sep'); sep.setAttribute('aria-hidden', 'true'); sep.textContent = '›'; nodes.push(sep); }
@@ -275,6 +280,7 @@ export class GeologicSlider {
       b.type = 'button';
       b.dataset.unit = it.id ?? '';
       b.textContent = it.label;
+      if (it.hint) b.title = it.hint;
       if (it.id === this.viewId) b.setAttribute('aria-current', 'true');
       else b.setAttribute('aria-label', ui('geo.crumbs.show', { name: it.id ? it.label : ui('geo.crumbs.root') }));
       b.addEventListener('click', () => this.setView(it.id));
