@@ -20554,16 +20554,11 @@ async function run(browser, vp) {
     return `${n} pixlar ändras när Linjer slås på`;
   });
 
-  // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
+  // Flödesmotorn (#399, beslut 2026-12-11): ett år utan siffror har ingen flödesbild, och provdatan hämtas aldrig utan parametern. Med provparametern
   // ?flodesprov=1 ritas prickar ur provdatan (tests/fixtures/flodesprov.json, som i källträdet inte ligger på appens sökväg data/prov/flodesprov.json och därför serveras här) på klotet och
   // i Platt vy; de rör sig bara medan uppspelningen spelar och står still vid paus och vid minskad rörelse (prefers-reduced-motion)
-  await check('flödesprovet (#399): av för besökare, prickar ur provdata på klotet och i Platt vy, stilla vid paus och minskad rörelse', async () => {
-    const vanlig = await page.evaluate(() => ({
-      flow: document.getElementById('globe-canvas').dataset.flow ?? null,
-      canvas: !!document.querySelector('.flat-flow'),
-      fetched: performance.getEntriesByType('resource').some(e => e.name.includes('flodesprov')),
-    }));
-    if (vanlig.flow !== null || vanlig.canvas || vanlig.fetched) throw new Error(`flödet syns eller laddas utan provparametern: ${JSON.stringify(vanlig)}`);
+  await check('flödesprovet (#399): provdatan bara med parametern, prickar ur provdata på klotet och i Platt vy, stilla vid paus och minskad rörelse', async () => {
+    if (await page.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.includes('flodesprov')))) throw new Error('provdatan hämtas utan provparametern');
     const prov = fs.readFileSync(new URL('./fixtures/flodesprov.json', import.meta.url), 'utf8');
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
     const open = async (ctx) => {
@@ -20638,7 +20633,7 @@ async function run(browser, vp) {
     return note;
   });
 
-  // Flödet med de källbelagda siffrorna (#399, #3750), i provläget ?prova=flode som bara dev-bygget har: prickar, teckenförklaringen med enheten,
+  // Flödet med de källbelagda siffrorna (#399, #3750), som besökarna ser dem när Linjer är på: prickar, teckenförklaringen med enheten,
   // att de döda inte syns och källan med namn och länk (som går att trycka på i låg liggande yta och behåller fokus under uppspelningen), ingen hämtning av provdatan, och ingen flödesbild förrän ett år har ett flöde
   await check('flödets siffror (#399): teckenförklaringen säger enheten, vad som inte syns och källan, och år utan siffror har inget flöde', async () => {
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
@@ -20651,8 +20646,7 @@ async function run(browser, vp) {
         await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await pg.route(u => isFont(u.href), r => r.abort());
       }
-      await pg.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-      await pg.goto(`${BASE}?prova=flode#y=1600&l=routes`);
+      await pg.goto(`${BASE}#y=1600&l=routes`);
       await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const tidigt = await pg.evaluate(() => ({ flow: document.getElementById('globe-canvas').dataset.flow ?? null, note: !!document.querySelector('[data-image-note="flow"]') }));
       if (tidigt.flow !== null || tidigt.note) throw new Error(`år 1600 har flöde fast källan börjar 1650: ${JSON.stringify(tidigt)}`);
