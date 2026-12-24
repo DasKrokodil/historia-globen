@@ -394,6 +394,9 @@
     {
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "snl-empire-state-building",
+        "snl-kolossen-pa-rhodos",
+        "snl-mausoleet-halikarnassos",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
@@ -3100,6 +3103,7 @@
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
+        "wp-big-ben",
         "wp-big-delta",
         "wp-big-hole",
         "wp-bight-of-benin",
@@ -3598,6 +3602,7 @@
         "wp-colony-of-fiji",
         "wp-colony-of-new-zealand",
         "wp-colosseum",
+        "wp-colossus-of-rhodes",
         "wp-columbia-park-tri-cities",
         "wp-columbian-exchange",
         "wp-columbus",
@@ -4047,6 +4052,7 @@
         "wp-empire-of-china-1915",
         "wp-empire-of-japan",
         "wp-empire-of-nicaea",
+        "wp-empire-state-building",
         "wp-empress-suiko",
         "wp-emu-war",
         "wp-en-1899-famine-central-kenya",
@@ -4881,6 +4887,7 @@
         "wp-hanaoka-seishu",
         "wp-hand-of-irulegi",
         "wp-hang-son-doong",
+        "wp-hanging-gardens",
         "wp-hangul",
         "wp-hannibal-alps",
         "wp-hanno",
@@ -6341,6 +6348,7 @@
         "wp-mauritania",
         "wp-mauritius",
         "wp-maurya-empire",
+        "wp-mausoleum-halicarnassus",
         "wp-mauthausen",
         "wp-mawangdui",
         "wp-mawangdui-silk-texts",
@@ -8036,6 +8044,7 @@
         "wp-state-university-of-tetova",
         "wp-statherian",
         "wp-statue-of-liberty",
+        "wp-statue-of-zeus",
         "wp-statute-of-kalisz",
         "wp-statute-of-westminster-adoption-act-1942",
         "wp-statute-of-westminster-adoption-act-1947",
@@ -8502,6 +8511,7 @@
         "wp-tell-leilan",
         "wp-telstar-1",
         "wp-temple-inscriptions",
+        "wp-temple-of-artemis",
         "wp-temple-of-bel",
         "wp-temple-of-the-feathered-serpent",
         "wp-temple-of-the-tooth",
@@ -11011,6 +11021,12 @@
       "sourceIds": [
         "piperno-2009-xihuatoxtla",
         "ranere-2009-xihuatoxtla"
+      ]
+    },
+    {
+      "license": "Fri återanvändning enligt artikeln (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "snl-artemistemplet"
       ]
     },
     {
@@ -14364,6 +14380,12 @@
       ]
     },
     {
+      "license": "© Empire State Realty Trust (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "esbnyc-history"
+      ]
+    },
+    {
       "license": "© Encyclopaedia Iranica (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "iranica-abul-gazi",
@@ -14537,13 +14559,15 @@
         "lex-vasterbotten",
         "lex-vastergotland",
         "lex-vastmanland",
-        "lex-vaxjo"
+        "lex-vaxjo",
+        "lex-zeusstatuen"
       ]
     },
     {
       "license": "© Livius.org (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "livius-leptis-magna-circus"
+        "livius-leptis-magna-circus",
+        "livius-rhodes"
       ]
     },
     {
@@ -14923,12 +14947,16 @@
     {
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "unesco-1018",
         "unesco-1081",
         "unesco-1402",
         "unesco-1499",
         "unesco-1680",
         "unesco-255",
+        "unesco-278",
         "unesco-326",
+        "unesco-426",
+        "unesco-438",
         "unesco-576",
         "unesco-613",
         "unesco-707",
