@@ -82,7 +82,6 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
       }
-      globe.canvas.dataset.figurer = rutter.filter(r => r.bricka.visible).length; // för proven
       for (const s of skyltar) {
         if (s.sen) s.lapp.visa(ms >= s.ms); // skylten kommer när figuren är framme, så att den inte hamnar bakom panelerna innan dess
         s.lapp.tack(rutter.some(r => r.bricka.visible && r.mitt.distanceTo(s.lage) < 20 * px));
@@ -91,6 +90,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       if (!start) return ui('animation.elapsed', { time: formatDecimal(timme >= sist ? sist : Math.floor(timme)) });
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
+    /** De synliga figurernas lägen på klotet, för proven. */
+    figurer: () => rutter.filter(r => r.bricka.visible).map(r => new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
     /** Kameran visar det som är ritat hittills och backar när linjen växer. */
     kamera(ms) {
       const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;

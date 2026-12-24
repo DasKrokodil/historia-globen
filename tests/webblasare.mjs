@@ -3466,10 +3466,12 @@ async function run(browser, vp) {
         const { tp, tctx, errs } = await touchPage(vp, extra);
         try {
           await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-          await tp.goto(`${BASE}?prova=animationer&lang=sv#y=${ar}&l=events,moments`, { waitUntil: 'domcontentloaded' });
+          await tp.addInitScript(() => { const nu = performance.now.bind(performance); performance.now = () => window.frysTid ?? nu(); });
+          // Länken som står i pull requesten: vanliga inställningar, och händelsens kort öppnas med en synlig spelknapp
+          await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-          await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
-          await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
+          await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
+          await tp.waitForFunction(y => location.hash.includes(`y=${y}`), ar, { timeout: T.step }); // länken gick till rätt år
           const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `rutt:${l}`, { timeout: T.load });
           const slut = async var_ => {
             const text = await tp.locator('#animation').innerText();
@@ -3481,7 +3483,24 @@ async function run(browser, vp) {
             await lage('playing');
             await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steps[1].text.sv, { timeout: T.load });
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
-            if (!(await tp.evaluate(() => +document.getElementById('globe-canvas').dataset.figurer > 0))) throw new Error(`${id}: ingen figur syns`);
+            // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
+            // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            await tp.evaluate(() => { window.frysTid = performance.now(); });
+            await tp.waitForTimeout(500);
+            const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
+            if (!(fx >= 30 && fy >= 30 && fx <= vp.width - 30 && fy <= vp.height - 30)) throw new Error(`${id}: figuren är utanför bilden (${fx},${fy})`);
+            const over = await tp.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); return el?.id === 'globe-canvas' ? '' : `${el?.tagName}#${el?.id}`; }, [fx, fy]);
+            if (over) throw new Error(`${id}: figuren vid ${fx},${fy} ligger under ${over}`);
+            const bild = (await tp.screenshot({ clip: { x: fx - 30, y: fy - 30, width: 60, height: 60 } })).toString('base64');
+            const antal = await tp.evaluate(async b64 => {
+              const b = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])), g = new OffscreenCanvas(b.width, b.height).getContext('2d');
+              g.drawImage(b, 0, 0);
+              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, alla: b.width * b.height };
+              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; }
+              return n;
+            }, bild);
+            await tp.evaluate(() => { window.frysTid = null; });
+            if (antal.morkt < antal.alla * 0.08 || antal.ljust < antal.alla * 0.015) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
           await lage('still');
@@ -3600,21 +3619,21 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språkens historia (?prova=sprakhistoria): fyra lägen på ett mörkt klot, kort med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
-      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=sprakhistoria`);
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('läget hämtas innan någon har tryckt');
+      await tp.locator('#sprak-oppna').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click());
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
       for (const lage of ['roster', 'slakt', 'moten', 'ensamma']) {
         await d.locator(`input[value="${lage}"]`).check({ force: true });
         const rader = d.locator('.prova-sprak-lista button');
         if (await rader.count() < 3) throw new Error(`${lage}: färre än tre poster`);
-        for (let i = 0; i < await rader.count(); i++) {
+        for (let i = 0; i < await rader.count(); i += 4) { // var fjärde: att alla poster har källa kontrollerar scripts/validate-site.py
           await rader.nth(i).click();
           const m = await d.evaluate(x => ({ kalla: !!x.querySelector('.prova-sprak-kort .prova-sprak-kalla a'), vald: x.querySelectorAll('.prova-sprak-lista [aria-pressed="true"]').length,
             nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
@@ -3622,6 +3641,10 @@ async function run(browser, vp) {
         }
         if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
       }
+      // Var är svenskan? leder till släktingen
+      await d.locator('.prova-sprak-svenskan summary').click();
+      await d.locator('.prova-sprak-svenskan button').click();
+      if (!await d.locator('input[value="slakt"]').isChecked() || !/Svenska/.test(await d.locator('.prova-sprak-kort h3').first().textContent())) throw new Error('svenskan leder inte till sin släkting');
       // Tiden ändrar vad som lyser: vid tidens början går inget att läsa, senare gör det det
       await d.locator('input[value="roster"]').check({ force: true });
       const tid = d.locator('#prova-sprak-tid');
@@ -3632,7 +3655,8 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakhistoria.png`) });
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
-      await tp.locator('#prova-sprak-oppna').click(); // en ny WebGL-yta varje gång
+      if (!await tp.evaluate(() => ['btn-layers', 'more-toggle'].includes(document.activeElement.id))) throw new Error('fokus hamnar fel när läget stängs');
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click()); // en ny WebGL-yta varje gång
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
