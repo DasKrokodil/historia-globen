@@ -10894,5 +10894,101 @@
     "credit": "Colectivul Dumitrana / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-laika-sputnik-2-1957"
+  },
+  {
+    "file": "hubble-skjuts-upp-1990.webp",
+    "id": "hubble-skjuts-upp-1990",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdteleskopet Hubble i Discoverys robotarm före utsättningen, fotograferat från rymdfärjan den 25 april 1990 (NASA, bild s31-10-019). Licens: Public domain.",
+      "en": "The Hubble Space Telescope held by Discovery’s robotic arm before deployment, photographed from the shuttle on 25 April 1990 (NASA, image s31-10-019). Licence: Public domain.",
+      "de": "Das Weltraumteleskop Hubble am Roboterarm der Discovery vor dem Aussetzen, am 25. April 1990 aus der Raumfähre fotografiert (NASA, Bild s31-10-019). Lizenz: gemeinfrei.",
+      "es": "El telescopio espacial Hubble sujeto por el brazo robótico del Discovery antes de su despliegue, fotografiado desde el transbordador el 25 de abril de 1990 (NASA, imagen s31-10-019). Licencia: dominio público.",
+      "fr": "Le télescope spatial Hubble tenu par le bras robotique de Discovery avant son déploiement, photographié depuis la navette le 25 avril 1990 (NASA, image s31-10-019). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-hubble-skjuts-upp-1990"
+  },
+  {
+    "file": "jwst-skjuts-upp-2021.webp",
+    "id": "jwst-skjuts-upp-2021",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Ariane 5-raketen med rymdteleskopet James Webb lyfter från Kourou i Franska Guyana den 25 december 2021. Foto: NASA/Bill Ingalls (NHQ202112250010). Licens: Public domain.",
+      "en": "The Ariane 5 rocket carrying the James Webb Space Telescope lifts off from Kourou, French Guiana, on 25 December 2021. Photo: NASA/Bill Ingalls (NHQ202112250010). Licence: Public domain.",
+      "de": "Die Ariane-5-Rakete mit dem James-Webb-Weltraumteleskop hebt am 25. Dezember 2021 in Kourou, Französisch-Guayana, ab. Foto: NASA/Bill Ingalls (NHQ202112250010). Lizenz: gemeinfrei.",
+      "es": "El cohete Ariane 5 con el telescopio espacial James Webb despega de Kourou, en la Guayana Francesa, el 25 de diciembre de 2021. Foto: NASA/Bill Ingalls (NHQ202112250010). Licencia: dominio público.",
+      "fr": "La fusée Ariane 5 emportant le télescope spatial James-Webb décolle de Kourou, en Guyane, le 25 décembre 2021. Photo : NASA/Bill Ingalls (NHQ202112250010). Licence : domaine public."
+    },
+    "credit": "NASA/Bill Ingalls",
+    "license": "Public domain",
+    "source": "nasa-bild-jwst-skjuts-upp-2021"
+  },
+  {
+    "file": "mir-skjuts-upp-1986.webp",
+    "id": "mir-skjuts-upp-1986",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdstationen Mir sedd från rymdfärjan Atlantis den 18 november 1995, nio år efter uppskjutningen av kärnmodulen (NASA, bild sts074-716-021). Licens: Public domain.",
+      "en": "The Mir space station seen from the space shuttle Atlantis on 18 November 1995, nine years after the launch of the core module (NASA, image sts074-716-021). Licence: Public domain.",
+      "de": "Die Raumstation Mir, am 18. November 1995 von der Raumfähre Atlantis aus gesehen, neun Jahre nach dem Start des Kernmoduls (NASA, Bild sts074-716-021). Lizenz: gemeinfrei.",
+      "es": "La estación espacial Mir vista desde el transbordador Atlantis el 18 de noviembre de 1995, nueve años después del lanzamiento del módulo central (NASA, imagen sts074-716-021). Licencia: dominio público.",
+      "fr": "La station spatiale Mir vue depuis la navette Atlantis le 18 novembre 1995, neuf ans après le lancement du module central (NASA, image sts074-716-021). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-mir-skjuts-upp-1986"
+  },
+  {
+    "file": "sts-1-columbia-forsta-rymdfarjan-1981.webp",
+    "id": "sts-1-columbia-forsta-rymdfarjan-1981",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdfärjan Columbia lyfter på STS-1 den 12 april 1981 (NASA, bild 8111969). Ett foto från händelsen. Licens: Public domain.",
+      "en": "The space shuttle Columbia lifts off on STS-1 on 12 April 1981 (NASA, image 8111969). A photo of the event. Licence: Public domain.",
+      "de": "Die Raumfähre Columbia hebt am 12. April 1981 zur Mission STS-1 ab (NASA, Bild 8111969). Ein Foto des Ereignisses. Lizenz: gemeinfrei.",
+      "es": "El transbordador espacial Columbia despega en la misión STS-1 el 12 de abril de 1981 (NASA, imagen 8111969). Una foto del acontecimiento. Licencia: dominio público.",
+      "fr": "La navette spatiale Columbia décolle pour la mission STS-1 le 12 avril 1981 (NASA, image 8111969). Une photo de l’événement. Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981"
+  },
+  {
+    "file": "chandrayaan-1-skjuts-upp-2008.webp",
+    "id": "chandrayaan-1-skjuts-upp-2008",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Jorden sedd över månens yta av NASA:s instrument Moon Mineralogy Mapper ombord på Chandrayaan-1 den 22 juli 2009, i falska färger (NASA/JPL/Brown, bild PIA12158). Licens: Public domain.",
+      "en": "The Earth seen over the Moon’s surface by NASA’s Moon Mineralogy Mapper instrument on board Chandrayaan-1 on 22 July 2009, in false colour (NASA/JPL/Brown, image PIA12158). Licence: Public domain.",
+      "de": "Die Erde über der Mondoberfläche, am 22. Juli 2009 aufgenommen vom NASA-Instrument Moon Mineralogy Mapper an Bord von Chandrayaan-1, in Falschfarben (NASA/JPL/Brown, Bild PIA12158). Lizenz: gemeinfrei.",
+      "es": "La Tierra sobre la superficie de la Luna, vista por el instrumento Moon Mineralogy Mapper de la NASA a bordo de la Chandrayaan-1 el 22 de julio de 2009, en falso color (NASA/JPL/Brown, imagen PIA12158). Licencia: dominio público.",
+      "fr": "La Terre au-dessus de la surface de la Lune, vue par l’instrument Moon Mineralogy Mapper de la NASA à bord de Chandrayaan-1 le 22 juillet 2009, en fausses couleurs (NASA/JPL/Brown, image PIA12158). Licence : domaine public."
+    },
+    "credit": "NASA/JPL/Brown",
+    "license": "Public domain",
+    "source": "nasa-bild-chandrayaan-1-skjuts-upp-2008"
+  },
+  {
+    "file": "zarya-forsta-modulen-till-iss-1998.webp",
+    "id": "zarya-forsta-modulen-till-iss-1998",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Modulen Zarya närmar sig rymdfärjan Endeavour och modulen Unity den 6 december 1998 (NASA, bild sts088-719-059). Licens: Public domain.",
+      "en": "The Zarya module approaches the space shuttle Endeavour and the Unity module on 6 December 1998 (NASA, image sts088-719-059). Licence: Public domain.",
+      "de": "Das Modul Zarya nähert sich am 6. Dezember 1998 der Raumfähre Endeavour und dem Modul Unity (NASA, Bild sts088-719-059). Lizenz: gemeinfrei.",
+      "es": "El módulo Zarya se acerca al transbordador Endeavour y al módulo Unity el 6 de diciembre de 1998 (NASA, imagen sts088-719-059). Licencia: dominio público.",
+      "fr": "Le module Zarya s’approche de la navette Endeavour et du module Unity le 6 décembre 1998 (NASA, image sts088-719-059). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-zarya-forsta-modulen-till-iss-1998"
   }
 ]
