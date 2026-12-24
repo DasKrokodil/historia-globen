@@ -3939,6 +3939,13 @@ async function run(browser, vp) {
       });
       if (lage.avstand < 80 || lage.under.length || lage.bred) throw new Error(JSON.stringify(lage));
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-vesuvius.png`) });
+      // Upp till 1200 px är faktarutan dold bakom rutan och får inte räknas som hinder: området ska fylla den fria ytan
+      if (vp.name === 'dator') {
+        await tp.setViewportSize({ width: 1000, height: 760 });
+        const px = () => tp.evaluate(() => { const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n)).getBoundingClientRect().left; return r('Pompeji') - r('Misenum'); });
+        await tp.waitForTimeout(1500);
+        if (await px() < 180) throw new Error(`1000 px brett: bara ${Math.round(await px())} px mellan Misenum och Pompeji`);
+      }
       await tp.locator('#animation-stang').click();
       await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));

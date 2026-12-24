@@ -6575,6 +6575,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-knappar button { min-height: 44px; margin: 0; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.app:has(.flat-view:not([hidden])) #animation-etiketter { display: none; } /* skyltarnas lägen gäller globen, inte Platt karta (#4739) */
 .animation-etikett { position: absolute; left: 0; top: 0; padding: 4px 9px; white-space: nowrap; font: 400 var(--fs-2)/1.3 var(--f-body); color: var(--parchment); background: color-mix(in srgb, var(--night) 88%, transparent); border: 1px solid var(--line); border-radius: 6px; }
 .animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }

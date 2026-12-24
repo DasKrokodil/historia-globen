@@ -11,7 +11,7 @@
     {"point": [40.74941, 14.485429, 1859], "name": {"sv": "Pompeji", "en": "Pompeii", "de": "Pompeji", "es": "Pompeya", "fr": "Pompéi"}},
     {"point": [40.805405, 14.347383, 1218], "side": "west", "name": {"sv": "Herculaneum", "en": "Herculaneum", "de": "Herculaneum", "es": "Herculano", "fr": "Herculanum"}, "dy": -26},
     {"point": [40.70297, 14.498923, 1928], "dy": 14, "name": {"sv": "Stabiae", "en": "Stabiae", "de": "Stabiae", "es": "Estabia", "fr": "Stabiae"}},
-    {"point": [40.786279, 14.084884, 2040], "name": {"sv": "Misenum", "en": "Misenum", "de": "Misenum", "es": "Miseno", "fr": "Misène"}, "dy": 12}
+    {"point": [40.786279, 14.084884, 2040], "name": {"sv": "Misenum", "en": "Misenum", "de": "Misenum", "es": "Miseno", "fr": "Misène"}, "dy": 28}
   ],
   "rows": [
     [0, 13, 30.12, 45, 135, 8],

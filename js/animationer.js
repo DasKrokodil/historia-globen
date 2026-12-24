@@ -113,7 +113,7 @@ export async function createAnimationer(app) {
   const harRam = () => !!ram && globe.region?.frame === ram;
   /** Den del av globen som inget täcker. */
   function friYta() {
-    const yta = globe.canvas.getBoundingClientRect(), rutor = [ruta, $('detail'), document.querySelector('.timebar'), document.querySelector('.masthead'), document.querySelector('.top-actions')]
+    const yta = globe.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), document.querySelector('.timebar'), document.querySelector('.masthead'), document.querySelector('.top-actions')]
       .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
     return freeArea({ w: yta.width, h: yta.height }, rutor);
   }

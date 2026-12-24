@@ -37,12 +37,13 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     };
     return m;
   }
-  const strom = farg('--brass').lerp(ljus, 0.25), aska = natt.clone().lerp(ljus, 0.34);
+  const strom = farg('--brass').lerp(ljus, 0.25), aska = natt.clone().lerp(ljus, 0.22);
   const avlagring = yta(natt.clone().lerp(farg('--brass'), 0.3), 2);
   const ytor = rader.map(r => yta(r[SORT] === MOLN ? aska : strom, r[SORT] === MOLN ? 4 : 3));
   const kant = [[natt, 0.85, 5], [farg('--lamp'), 0.45, 6]].map(([f, bredd, ordning]) => ({ bredd, yta: yta(f, ordning) })); // linjen längst ut, med mörk kant så att den syns mot landet
 
   const vuxen = (r, h) => mjuk(r[FRAN], r[FRAN] + Math.min(r[SORT] === MOLN ? 4 : 1.8, r[TILL] - r[FRAN]), h); // hur långt ut raden har nått, 0–1
+  const slut = h => 1 - mjuk(forst + hours - 2, forst + hours, h); // i slutbilden ligger bara askan kvar
   const kvar = (r, h) => (r[TILL] >= forst + hours ? 1 : 1 - mjuk(r[TILL], r[TILL] + (r[SORT] === MOLN ? 4 : 2), h)); // tonar bort efteråt
   const lappar = places.map(p => ({ h: p.point[2] / 60, etikett: !(p.wide && smal()) && etikett([p.point[1], p.point[0]], text(p.name), '', { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -4, ungefar: false, overst: true }) }));
   const ram = { type: 'Polygon', coordinates: [[[frame[0], frame[1]], [frame[2], frame[1]], [frame[2], frame[3]], [frame[0], frame[3]], [frame[0], frame[1]]]] };
@@ -58,7 +59,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
         m.visible = styrka > 0.01;
         if (!m.visible) return;
         const moln = r[SORT] === MOLN, km = i => raknaUt(r[KM], r[RIKTNING], r[BAK], grad(i)) * ut;
-        m.rita(km, moln ? (i, u) => 0.95 * styrka * tuss(i, u, h) * (1 - u ** 1.5) : (i, u) => styrka * (0.25 + 0.55 * u ** 3) * (u > 0.99 ? 0.3 : 1));
+        m.rita(km, moln ? (i, u) => 0.95 * styrka * tuss(i, u, h) * (1 - u ** 1.5) : (i, u) => slut(h) * styrka * (0.25 + 0.55 * u ** 3) * (u > 0.99 ? 0.3 : 1));
       });
       avlagring.visible = Math.max(...langst) > 0;
       if (avlagring.visible) avlagring.rita(i => langst[i], () => 0.5);
