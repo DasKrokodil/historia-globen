@@ -492,7 +492,8 @@ const FORMER = {
 };
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
-const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6 };
+const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
+  'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
 const VRIDNING = { 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };

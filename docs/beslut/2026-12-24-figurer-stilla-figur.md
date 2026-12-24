@@ -21,3 +21,7 @@ Sjutton figurer till: Akropolis, Förbjudna staden, Lalibela, Sydneyoperan, Satu
 ## Målningar, del 2 (#4695, DasKrokodil: "börja med att ta fram och skapa det som vi redan vet idag")
 
 Sexton verk till i tavelram, ur historikerrollens lista i #4695. Urfolks hällkonst som hör till levande tro eller kulturarv är inte med. Sixtinska taket och Codex Zouche-Nuttall visas beskurna.
+
+## Målningar, del 3
+
+Tjugo platta verk till ur listan i #4695 där händelsens bild visar verket. Hälsingegårdarna (bilden visar ett rum), Guru Nanak och Konstantinopels fall (kräver eget ställningstagande) är inte med. Senare konstverk som skildrar en händelse väntar på DasKrokodils beslut.
