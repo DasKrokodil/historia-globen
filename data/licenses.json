@@ -15,6 +15,8 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "auschwitz-museet-antalet-offer",
+        "auschwitz-museet-befrielsen",
         "aydar-2021-letoon",
         "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
@@ -34,7 +36,8 @@
         "rerf-faq-dodstal",
         "thony-2017-eratosthenes",
         "wang-2021-dickinsonia",
-        "who-2005-tjernobyl"
+        "who-2005-tjernobyl",
+        "yad-vashem-fragor"
       ]
     },
     {
@@ -385,13 +388,15 @@
         "unesco-douro-1046",
         "unesco-mafra-1573",
         "ut-austin-nixtamalisering-san-bartolo",
+        "uw-silk-road-shiji-123",
         "valla-2021-alps",
         "vic-gov-bringing-them-home",
         "visitgreenland-myths-legends",
         "wamuseum-hougoumont",
         "washu-feeding-cahokia",
         "wikisource-constitution-empire-of-japan",
-        "wright-dickinson-2009-mui-keramik"
+        "wright-dickinson-2009-mui-keramik",
+        "wyohistory-kvinnors-rostratt-1869"
       ]
     },
     {
@@ -11055,6 +11060,7 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "un-a-res-60-7",
         "un-news-eccc-2018"
       ]
     },
@@ -11478,6 +11484,12 @@
       "license": "Officiell författningstext (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "npc-victory-day-2014"
+      ]
+    },
+    {
+      "license": "Open Government Licence v3.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "representation-of-the-people-act-1918-lagtext"
       ]
     },
     {
@@ -12378,6 +12390,7 @@
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
+        "hirth-1917-chang-kien",
         "hsg-cypern",
         "hsg-malta",
         "ia-bushman-folklore-1911",
@@ -13900,6 +13913,12 @@
       ]
     },
     {
+      "license": "Public domain (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nara-19th-amendment"
+      ]
+    },
+    {
       "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bressani-new-france-1657"
@@ -14330,6 +14349,12 @@
       ]
     },
     {
+      "license": "Sveriges riksdag (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "riksdagen-kampen-om-rostratten"
+      ]
+    },
+    {
       "license": "U.S. National Library of Medicine, bild från Smithsonian American Art Museum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nlm-native-voices-tullockchisko"
@@ -14383,7 +14408,9 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "faulkner-mhm-crecy",
         "fordham-oau-charter",
+        "froissart-crecy-fordham",
         "jta-operation-solomon",
         "jvl-operation-solomon",
         "loc-law-abolition-slavery-ethiopia",
@@ -14463,6 +14490,7 @@
     {
       "license": "© Commonwealth of Australia (bara länkad som källa, ingen text eller bild kopierad)",
       "sourceIds": [
+        "commonwealth-franchise-act-1902-lagtext",
         "parksaustralia-tjukurpa"
       ]
     },
@@ -14555,6 +14583,18 @@
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historyhit-sheffield-fc-1857"
+      ]
+    },
+    {
+      "license": "© Human Rights Watch (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hrw-saudiarabien-kvinnor-2015"
+      ]
+    },
+    {
+      "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ipu-kvinnors-rostratt"
       ]
     },
     {
@@ -15007,7 +15047,8 @@
         "snl-walt-disney",
         "snl-william-shakespeare",
         "snl-winston-churchill",
-        "snl-wolfgang-amadeus-mozart"
+        "snl-wolfgang-amadeus-mozart",
+        "snl-zhang-qian"
       ]
     },
     {

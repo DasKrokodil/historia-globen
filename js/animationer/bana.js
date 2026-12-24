@@ -136,6 +136,13 @@ export function dagVid(platser, at, nara = 250, borta = 600) {
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
 }
 
+// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
+/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
+export function pinnen(v, radie, langd) {
+  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
+  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
+}
+
 // ---------- En kort flykt sedd från sidan (js/animationer/raket.js): lodrätt upp, i en båge och ner på samma nivå ----------
 /** Bågen med källans höjd, avstånd och väglängd (meter). at(u) ger punkten { x, y } andelen u av vägen; langd är bågens längd. */
 export function bage({ hojd, avstand, vag }) {
@@ -165,6 +172,27 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
 }
 
+// ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
+/** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
+export function truppVid(rader, nr, start, ms) {
+  let [x, y] = start.at, riktning = start.facing, los = 0;
+  for (const [trupp, gor, fran, till, x1, y1, r1] of rader) {
+    if (trupp !== nr || ms < fran) continue;
+    const u = mjuk(fran, till, ms);
+    if (gor === 0 || gor === 2) { x += (x1 - x) * u; y += (y1 - y) * u; }
+    if (gor !== 1) riktning += ((r1 - riktning + 540) % 360 - 180) * (gor === 2 ? mjuk(fran, fran + 500, ms) : u);
+    if (gor >= 2) los = Math.max(los, u);
+  }
+  return { x, y, riktning, los };
+}
+/** Skotten i luften vid ms: { i, u } för skott nummer i av antal, andelen u av vägen. En salva börjar var varje ms och alla hinner fram före till. */
+export function skottVid(fran, till, ms, antal, varje, flykt) {
+  const ut = [];
+  for (let start = fran; start + flykt * 1.4 <= till && start <= ms; start += varje)
+    for (let i = 0; i < antal; i++) { const u = (ms - start - ((i * 7) % antal) / antal * flykt * 0.4) / flykt; if (u > 0 && u < 1) ut.push({ i, u }); }
+  return ut;
+}
+
 // ---------- Skuggan under en solförmörkelse (manskugga.js). En rad i track: minut, latitud, longitud, solens höjd och riktning, bandets bredd ----------
 const enhet = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
 const prick = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], kryss = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -185,9 +213,18 @@ export function skuggtid(rader, plats) {
   return null;
 }
 
-// ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
-/** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
-export function pinnen(v, radie, langd) {
-  const topp = [-(radie + langd) * Math.sin(v), (radie + langd) * Math.cos(v)];
-  return { fot: [-radie * Math.sin(v), radie * Math.cos(v)], topp, skugga: [topp[0], Math.sqrt(Math.max(0, radie ** 2 - topp[0] ** 2))] };
+// ---------- En serie händelser i årsordning (js/animationer/serie.js) ----------
+/** Året (decimaltal) vid ms ur klockans hållpunkter [ms, år]: rät linje mellan dem, stilla före den första och efter den sista. */
+export function arVid(klocka, ms) {
+  const i = klocka.findLastIndex(k => k[0] <= ms);
+  if (i < 0) return klocka[0][1];
+  const a = klocka[i], b = klocka[i + 1];
+  return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
+}
+/** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
+export function tidForAr(klocka, ar) {
+  const i = klocka.findIndex(k => k[1] >= ar);
+  if (i <= 0) return i ? Infinity : klocka[0][0];
+  const a = klocka[i - 1], b = klocka[i];
+  return a[0] + (b[0] - a[0]) * (ar - a[1]) / (b[1] - a[1]);
 }
