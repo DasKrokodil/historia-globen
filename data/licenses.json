@@ -2114,6 +2114,7 @@
         "wp-alcatraz-island",
         "wp-alcmaeon",
         "wp-aleppo",
+        "wp-alert-bay",
         "wp-alexander-mackenzie-explorer",
         "wp-alexandre-yersin",
         "wp-alexandria",
@@ -3227,6 +3228,7 @@
         "wp-de-bad-blankenburg",
         "wp-de-hogsbyn",
         "wp-de-khanat-buchara",
+        "wp-de-oktoberfest",
         "wp-de-revolutionibus",
         "wp-dead-sea-scrolls",
         "wp-death-of-alexander",
@@ -3496,6 +3498,7 @@
         "wp-en-grande-seca",
         "wp-en-great-famine-1876-1878",
         "wp-en-gujin-tushu-jicheng",
+        "wp-en-gulistan",
         "wp-en-hermannsdenkmal",
         "wp-en-holocene",
         "wp-en-irish-famine-1740",
@@ -3949,6 +3952,7 @@
         "wp-gardens-of-babur",
         "wp-garifuna",
         "wp-garima-gospels",
+        "wp-garma-festival",
         "wp-garrison-savannah",
         "wp-garuda",
         "wp-gashaka-gumti-national-park",
@@ -3961,6 +3965,7 @@
         "wp-gdansk-shipyard",
         "wp-ge-hong",
         "wp-gebel-ramlah",
+        "wp-gelede",
         "wp-gelora-bung-karno-stadium",
         "wp-gelre-armorial",
         "wp-general-government",
@@ -4060,6 +4065,7 @@
         "wp-grand-coulee-dam",
         "wp-grand-duchy-of-lithuania",
         "wp-grand-duchy-of-posen",
+        "wp-grand-kitano-tea-ceremony",
         "wp-grand-principality-of-moscow",
         "wp-grans-kongo",
         "wp-great-auk",
@@ -4648,6 +4654,7 @@
         "wp-international-sanitary-conferences",
         "wp-international-space-station",
         "wp-interpretation-of-dreams",
+        "wp-inti-raymi",
         "wp-invasion-czechoslovakia-1968",
         "wp-invasion-poland",
         "wp-invasion-waikato",
@@ -4938,6 +4945,7 @@
         "wp-kerikeri",
         "wp-kerma-culture",
         "wp-kernave",
+        "wp-ketou",
         "wp-keumalahayati",
         "wp-khadga-dynasty",
         "wp-khafajah",
@@ -5048,6 +5056,7 @@
         "wp-kisalian-graves",
         "wp-kisumu",
         "wp-kit-carson-colorado",
+        "wp-kitano-tenmangu",
         "wp-kitasato-shibasaburo",
         "wp-kition",
         "wp-kizilirmak-river",
@@ -5536,6 +5545,7 @@
         "wp-matara-eritrea",
         "wp-mataram-kingdom",
         "wp-mataram-sultanate",
+        "wp-matariki",
         "wp-matavai-bay",
         "wp-matenadaran",
         "wp-matica-slovenska",
@@ -5892,6 +5902,7 @@
         "wp-ngo-dynasty",
         "wp-nguyen-dynasty",
         "wp-nguyen-lords",
+        "wp-nhulunbuy",
         "wp-nibutani-dam",
         "wp-nicaragua",
         "wp-nicaraguan-literacy-campaign",
@@ -6011,6 +6022,7 @@
         "wp-okavango-delta",
         "wp-okinawa-reversion-agreement",
         "wp-oklahoma-city-bombing",
+        "wp-oktoberfest",
         "wp-ol-chiki-script",
         "wp-olaf-ii-of-norway",
         "wp-old-copper-complex",
@@ -6297,6 +6309,7 @@
         "wp-porc-epic-cave",
         "wp-porjus-hydroelectric",
         "wp-port-au-choix",
+        "wp-port-au-prince",
         "wp-port-melbourne",
         "wp-port-moresby",
         "wp-port-of-spain",
@@ -6311,8 +6324,11 @@
         "wp-potala-palace",
         "wp-potato",
         "wp-potato-edict",
+        "wp-potlatch",
+        "wp-potlatch-ban",
         "wp-potosi",
         "wp-poverty-point",
+        "wp-praca-onze",
         "wp-prachuap-khiri-khan-province",
         "wp-prague",
         "wp-prague-astronomical-clock",
@@ -6398,6 +6414,7 @@
         "wp-qing-dynasty",
         "wp-qing-invasion-of-joseon",
         "wp-qingdao",
+        "wp-qingming-festival",
         "wp-qingzhou-shandong",
         "wp-qocho",
         "wp-quagga",
@@ -6612,6 +6629,7 @@
         "wp-sabzevar",
         "wp-sack-of-constantinople",
         "wp-sacred-heart-cathedral-lom",
+        "wp-sacsayhuaman",
         "wp-saeima-house",
         "wp-safari-rally",
         "wp-safavid-iran",
@@ -6625,7 +6643,9 @@
         "wp-saint-boniface",
         "wp-saint-domingue-expedition",
         "wp-saint-kitts-and-nevis",
+        "wp-saint-louis-senegal",
         "wp-saint-lucia",
+        "wp-saint-lucys-day",
         "wp-saint-petersburg",
         "wp-saint-sophia-cathedral-kyiv",
         "wp-saint-vincent-and-the-grenadines",
@@ -6646,6 +6666,7 @@
         "wp-samanid-empire",
         "wp-samanid-mausoleum",
         "wp-samarkand",
+        "wp-samba-school",
         "wp-sambor-prei-kuk",
         "wp-same-sex-marriage-in-taiwan",
         "wp-same-sex-marriage-in-the-netherlands",
@@ -7254,6 +7275,7 @@
         "wp-sv-ljusnedal",
         "wp-sv-ljusnedals-bruk",
         "wp-sv-ltu",
+        "wp-sv-lucia",
         "wp-sv-main",
         "wp-sv-malmbanan",
         "wp-sv-maret-jonsdotter",
@@ -7789,6 +7811,7 @@
         "wp-umayyad-state-of-cordoba",
         "wp-umetaro-suzuki",
         "wp-umgungundlovu",
+        "wp-umista",
         "wp-umm-kulthum",
         "wp-un-conference-human-environment",
         "wp-un-headquarters",
@@ -12650,6 +12673,12 @@
       ]
     },
     {
+      "license": "Public domain (verket)",
+      "sourceIds": [
+        "ganjoor-saadi-golestan-1-10"
+      ]
+    },
+    {
       "license": "Public domain (verket); Darwin Online: citat med hänvisning kräver inget tillstånd",
       "sourceIds": [
         "darwin-online-origin-1859"
@@ -12668,6 +12697,8 @@
         "bellows-1923-voluspo",
         "wikisource-asc-giles-1066",
         "wikisource-lee-1829-ibn-batuta",
+        "ws-es-marti-nuestra-america",
+        "ws-es-morelos-sentimientos",
         "ws-es-respuesta-sor-filotea",
         "ws-fr-de-gouges-1791",
         "ws-ja-oku-no-hosomichi",
@@ -12925,6 +12956,18 @@
       "sourceIds": [
         "hansard-1913-masai-judgment",
         "hansard-1942-abolition-of-slavery"
+      ]
+    },
+    {
+      "license": "Upphovsrätt Nordiska museet (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nordiska-museet-lucia"
+      ]
+    },
+    {
+      "license": "Upphovsrätt U'mista Cultural Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "umista-potlatch-collection"
       ]
     },
     {
@@ -13579,8 +13622,14 @@
         "unesco-613",
         "unesco-707",
         "unesco-817",
+        "unesco-ich-ceebu-jen",
+        "unesco-ich-durga-puja",
         "unesco-ich-gada",
+        "unesco-ich-gelede",
+        "unesco-ich-joumou",
+        "unesco-ich-kimjang",
         "unesco-ich-meskel",
+        "unesco-ich-nsima",
         "unesco-ich-olonkho",
         "unesco-karlskrona",
         "unesco-lanse-aux-meadows",
