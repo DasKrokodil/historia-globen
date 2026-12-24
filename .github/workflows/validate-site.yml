@@ -12,12 +12,15 @@ on:
 permissions:
   contents: read
 
-# En körning per gren eller pull request (#2211): en ny push till samma pull request, eller till main, avbryter den
-# äldre körningen, så att kön inte fylls av valideringar av commits som redan är ersatta. Samma mönster som i
-# browser-test.yml. github.ref är refs/pull/<N>/merge för en pull request och refs/heads/main för en push.
+# En körning per gren eller pull request (#2211): en ny push till samma pull request avbryter den äldre körningen,
+# så att kön inte fylls av valideringar av commits som redan är ersatta. github.ref är refs/pull/<N>/merge för en
+# pull request och refs/heads/main för en push.
+# På main avbryts ingen körning (#4652, DasKrokodils ja 2026-12-24): när sammanslagningarna kommer tätare än en
+# körning hinner bli klar avbröts varje körning av nästa, och main blev aldrig bekräftad av CI. GitHub behåller
+# då en pågående och en väntande körning på main, så kön växer inte.
 concurrency:
   group: validera-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
