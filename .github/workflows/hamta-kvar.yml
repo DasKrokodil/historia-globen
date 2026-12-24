@@ -1,7 +1,13 @@
 # Hämta allt kvar: kör `python3 tools/hamta_lokalt.py --fran-indata` på GitHubs egna servrar, på begäran.
 # Gör att nedladdningar som annars görs hemifrån (docs/hamta-lokalt.md, beslut 2026-12-09 och 2026-12-10) kan startas
 # från telefonen: GitHub-appen, Actions, "Hämta allt kvar", "Run workflow". Ingen dator behövs.
-# Bara workflow_dispatch: ingen schedule och ingen push- eller pull_request-trigger, och bara från main.
+# En knapp för allt (2026-12-24): efter omgångarna körs också "Hämta språkljud" (hamta-sprakljud.yml), i tur och ordning så att
+# Wikimedia aldrig får två hämtningar samtidigt. Musik är en vanlig lista i data/utkast/hamta-kvar/.
+# Bara workflow_dispatch: ingen schedule och ingen push- eller pull_request-trigger. Hämtar bara från main; från en annan
+# gren går det bara att köra torrt (ingenting hämtas eller pushas), så att en ändring kan provas före sammanslagning.
+# Körningens sida får en sammanfattning på svenska: nya grenar, vad som saknas och varför, och vad som görs hemifrån.
+# Rött betyder nya grenar att läsa in, eller något som saknas och kan åtgärdas. Grönt: inget nytt. Det som bara går att hämta
+# hemifrån (403 från värden) gör inte körningen röd, men står i sammanfattningen.
 # Läget allt-kvar (förvalt) tar varje väntande omgång (tools/hamta_lokalt.py, ALLT_KVAR, och listorna i
 # data/utkast/hamta-kvar/); de andra lägena tar en omgång enligt fälten (#4498). Varje omgång läggs på sin egen
 # gren inkommande/<namn>. Grenen rör aldrig main, skickas aldrig med force, och en omgång vars gren redan finns hoppas över.
@@ -59,7 +65,7 @@ concurrency:
 jobs:
   hamta:
     name: Hämta allt kvar
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.torr
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
@@ -77,18 +83,15 @@ jobs:
           python-version: '3.12'
       - name: Hämta
         run: |
-          set +e -uo pipefail   # +e: GitHub kör annars med -e, och sammanfattningen skrivs aldrig när hämtningen misslyckas
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/hamta_lokalt.py --fran-indata 2>&1 | tee "$RUNNER_TEMP/hamta.log"
-          kod=${PIPESTATUS[0]}
-          {
-            echo "### Hämta allt kvar"
-            echo
-            echo '```'
-            sed -n '/^Sammanfattning:/,$p' "$RUNNER_TEMP/hamta.log"
-            echo '```'
-            echo
-            echo "Om grenar pushades: säg till Claude Code \"Grenarna är pushade\"."
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$kod"
+          python3 -u tools/hamta_lokalt.py --fran-indata   # skriver också $GITHUB_STEP_SUMMARY
+
+  sprakljud:
+    name: Hämta språkljud
+    needs: hamta   # efter, aldrig samtidigt: en hämtning i taget mot Wikimedia
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && inputs.lage == 'allt-kvar' && !inputs.torr }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/hamta-sprakljud.yml

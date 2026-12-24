@@ -346,7 +346,8 @@ data/upptackt.json    upptäcktsvyn: perspektivraden, den åldrade kartstilen, d
 data/spridning.json   människans spridning: antagna områden och vågor som tolkningar av källorna (#1094)
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
 data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
-data/moments.json     ögonblick: händelser som har ett kort sken på kartan (#2605), och animationer med källor, texter och mätvärden (#4739)
+data/moments.json     ögonblick: händelser som har ett kort sken på kartan (#2605), och animationer med källor och texter (#4739)
+data/animationer/     animationernas mätvärden, en fil per händelse, hämtas när animationen spelas (#4739)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)

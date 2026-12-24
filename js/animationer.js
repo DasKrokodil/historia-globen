@@ -4,7 +4,7 @@
 // Inget startar av sig självt. Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
 // visar slutbilden. Lugn rörelse, prefers-reduced-motion och Platt karta: slutbilden direkt. Byter man år, händelse eller läge stängs animationen.
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { loadMoments, loadSources, isVisibleReview, t } from './model.js';
+import { loadMoments, loadSources, loadTrack, isVisibleReview, t } from './model.js';
 import { ui } from './i18n.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
@@ -126,12 +126,13 @@ export async function createAnimationer(app) {
 
   let hamtar = false;
   async function starta(e) {
-    const post = ogonblick.momentFor(e.id);
-    if (hamtar || post?.type !== 'animation') return;
+    const rad = ogonblick.momentFor(e.id);
+    if (hamtar || rad?.type !== 'animation') return;
     hamtar = true;
-    const [modul] = await Promise.all([SCENER[post.scene](), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
+    const [modul, track] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
     hamtar = false;
     if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
+    const post = { ...rad, track };
     if (timeline.playing) timeline.pause();
     const forraZoom = nu?.forraZoom ?? globe.zoom, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();

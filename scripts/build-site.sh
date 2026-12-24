@@ -291,7 +291,11 @@ copy data/rymd-banor.json
 
 # Ögonblick (#2605): data/moments.json är liten och valfri. Tas filen bort försvinner knappen Spela ögonblick, och bygget och
 # kontrollen fungerar som förut (docs/datamodell.md)
-[ -f data/moments.json ] && copy data/moments.json
+if [ -f data/moments.json ]; then
+  copy data/moments.json
+  # Animationernas mätvärden (#4739): en fil per animation, hämtas när den spelas
+  for f in data/animationer/*.json; do copy "$f"; done
+fi
 
 echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST" | cut -f1))"
 

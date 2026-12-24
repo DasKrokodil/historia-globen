@@ -253,7 +253,8 @@ tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
 data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
-data/moments.json     ögonblick (händelse, typ, längd, replay); typen animation har också scen, källor, texter och mätvärden (#4739); schema i schemas/moments.schema.json (#2605)
+data/moments.json     ögonblick (händelse, typ, längd, replay); typen animation har också scen, källor och texter (#4739); schema i schemas/moments.schema.json (#2605)
+data/animationer/     animationernas mätvärden, en fil per händelse, hämtas när animationen spelas; schema i schemas/animation-track.schema.json (#4739)
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor
