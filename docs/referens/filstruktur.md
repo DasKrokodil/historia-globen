@@ -73,6 +73,7 @@ js/platsruta.js           platsrutan (?prova=platsruta, på som standard i dev):
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, av som standard): öppnar listan världsdel, land, region (#4767)
 js/platsruta.js           platsrutan (?prova=platsruta, av som standard): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
+js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, uppfart.js, manfard.js, askmoln.js, balte.js, serie.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
