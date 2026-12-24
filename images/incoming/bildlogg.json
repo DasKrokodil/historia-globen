@@ -11086,5 +11086,165 @@
     "credit": "NASA Goddard Space Flight Center / Arizona State University",
     "license": "Public domain",
     "source": "nasa-bild-chandrayaan-3-landar-nara-sydpolen"
+  },
+  {
+    "file": "viking-1-landar-pa-mars.webp",
+    "id": "viking-1-landar-pa-mars",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Del av det första fotografiet från Mars yta, taget av Viking 1 några minuter efter landningen den 20 juli 1976. Till höger syns en av landarens fötter (NASA/JPL, bild PIA00381). Licens: Public domain.",
+      "en": "Part of the first photograph from the surface of Mars, taken by Viking 1 minutes after landing on 20 July 1976. One of the lander’s footpads is on the right (NASA/JPL, image PIA00381). Licence: Public domain.",
+      "de": "Teil des ersten Fotos von der Marsoberfläche, aufgenommen von Viking 1 wenige Minuten nach der Landung am 20. Juli 1976. Rechts ist ein Fuß des Landers zu sehen (NASA/JPL, Bild PIA00381). Lizenz: gemeinfrei.",
+      "es": "Parte de la primera fotografía de la superficie de Marte, tomada por Viking 1 minutos después del aterrizaje del 20 de julio de 1976. A la derecha se ve una de las patas del módulo (NASA/JPL, imagen PIA00381). Licencia: dominio público.",
+      "fr": "Partie de la première photographie de la surface de Mars, prise par Viking 1 quelques minutes après l’atterrissage du 20 juillet 1976. À droite, l’un des pieds de l’atterrisseur (NASA/JPL, image PIA00381). Licence : domaine public."
+    },
+    "credit": "NASA/JPL",
+    "license": "Public domain",
+    "source": "nasa-bild-viking-1-landar-pa-mars"
+  },
+  {
+    "file": "viking-2-landar-pa-mars.webp",
+    "id": "viking-2-landar-pa-mars",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Den första färgbilden från Viking 2 på Mars. Horisonten lutar eftersom landaren står snett (NASA/JPL, bild PIA00568). Licens: Public domain.",
+      "en": "The first colour picture from Viking 2 on Mars. The horizon slopes because the lander is tilted (NASA/JPL, image PIA00568). Licence: Public domain.",
+      "de": "Das erste Farbbild von Viking 2 auf dem Mars. Der Horizont wirkt schief, weil der Lander geneigt steht (NASA/JPL, Bild PIA00568). Lizenz: gemeinfrei.",
+      "es": "La primera imagen en color de Viking 2 en Marte. El horizonte se ve inclinado porque el módulo está ladeado (NASA/JPL, imagen PIA00568). Licencia: dominio público.",
+      "fr": "La première image en couleurs de Viking 2 sur Mars. L’horizon paraît penché car l’atterrisseur est incliné (NASA/JPL, image PIA00568). Licence : domaine public."
+    },
+    "credit": "NASA/JPL",
+    "license": "Public domain",
+    "source": "nasa-bild-viking-2-landar-pa-mars"
+  },
+  {
+    "file": "mars-pathfinder-landar.webp",
+    "id": "mars-pathfinder-landar",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Den lilla rovern Sojourner undersöker stenen Yogi i juli 1997, fotograferad från landaren (NASA/JPL, bild PIA00766). Licens: Public domain.",
+      "en": "The small rover Sojourner examines the rock Yogi in July 1997, photographed from the lander (NASA/JPL, image PIA00766). Licence: Public domain.",
+      "de": "Der kleine Rover Sojourner untersucht im Juli 1997 den Stein Yogi, fotografiert vom Lander aus (NASA/JPL, Bild PIA00766). Lizenz: gemeinfrei.",
+      "es": "El pequeño róver Sojourner examina la roca Yogi en julio de 1997, fotografiado desde el módulo de aterrizaje (NASA/JPL, imagen PIA00766). Licencia: dominio público.",
+      "fr": "Le petit rover Sojourner examine le rocher Yogi en juillet 1997, photographié depuis l’atterrisseur (NASA/JPL, image PIA00766). Licence : domaine public."
+    },
+    "credit": "NASA/JPL",
+    "license": "Public domain",
+    "source": "nasa-bild-mars-pathfinder-landar"
+  },
+  {
+    "file": "spirit-landar-i-gusevkratern.webp",
+    "id": "spirit-landar-i-gusevkratern",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Utsikt söderut från toppen av Husband Hill, tagen av Spirit i oktober 2005, drygt ett och ett halvt år efter landningen (NASA/JPL-Caltech/Cornell Univ., bild PIA17760). Licens: Public domain.",
+      "en": "View south from the top of Husband Hill, taken by Spirit in October 2005, more than a year and a half after landing (NASA/JPL-Caltech/Cornell Univ., image PIA17760). Licence: Public domain.",
+      "de": "Blick nach Süden vom Gipfel des Husband Hill, aufgenommen von Spirit im Oktober 2005, gut anderthalb Jahre nach der Landung (NASA/JPL-Caltech/Cornell Univ., Bild PIA17760). Lizenz: gemeinfrei.",
+      "es": "Vista hacia el sur desde la cima de Husband Hill, tomada por Spirit en octubre de 2005, más de un año y medio después del aterrizaje (NASA/JPL-Caltech/Cornell Univ., imagen PIA17760). Licencia: dominio público.",
+      "fr": "Vue vers le sud depuis le sommet de Husband Hill, prise par Spirit en octobre 2005, plus d’un an et demi après l’atterrissage (NASA/JPL-Caltech/Cornell Univ., image PIA17760). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech/Cornell Univ.",
+    "license": "Public domain",
+    "source": "nasa-bild-spirit-landar-i-gusevkratern"
+  },
+  {
+    "file": "opportunity-landar-pa-meridiani-planum.webp",
+    "id": "opportunity-landar-pa-meridiani-planum",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Opportunity fotograferar sin egen skugga den 26 juli 2004, på väg ner i kratern Endurance (NASA/JPL, bild PIA06739). Licens: Public domain.",
+      "en": "Opportunity photographs its own shadow on 26 July 2004, on its way into Endurance Crater (NASA/JPL, image PIA06739). Licence: Public domain.",
+      "de": "Opportunity fotografiert am 26. Juli 2004 seinen eigenen Schatten, auf dem Weg in den Krater Endurance (NASA/JPL, Bild PIA06739). Lizenz: gemeinfrei.",
+      "es": "Opportunity fotografía su propia sombra el 26 de julio de 2004, mientras se adentra en el cráter Endurance (NASA/JPL, imagen PIA06739). Licencia: dominio público.",
+      "fr": "Opportunity photographie sa propre ombre le 26 juillet 2004, en s’avançant dans le cratère Endurance (NASA/JPL, image PIA06739). Licence : domaine public."
+    },
+    "credit": "NASA/JPL",
+    "license": "Public domain",
+    "source": "nasa-bild-opportunity-landar-pa-meridiani-planum"
+  },
+  {
+    "file": "phoenix-landar-vid-nordpolen.webp",
+    "id": "phoenix-landar-vid-nordpolen",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Phoenix solpanel och robotarm med ett jordprov i skopan, den 10 juni 2008 (NASA/JPL-Caltech/University of Arizona/Texas A&M University, bild PIA10793). Licens: Public domain.",
+      "en": "Phoenix’s solar panel and robotic arm with a soil sample in the scoop, 10 June 2008 (NASA/JPL-Caltech/University of Arizona/Texas A&M University, image PIA10793). Licence: Public domain.",
+      "de": "Solarpanel und Roboterarm von Phoenix mit einer Bodenprobe in der Schaufel, 10. Juni 2008 (NASA/JPL-Caltech/University of Arizona/Texas A&M University, Bild PIA10793). Lizenz: gemeinfrei.",
+      "es": "El panel solar y el brazo robótico de Phoenix con una muestra de suelo en la pala, 10 de junio de 2008 (NASA/JPL-Caltech/University of Arizona/Texas A&M University, imagen PIA10793). Licencia: dominio público.",
+      "fr": "Le panneau solaire et le bras robotique de Phoenix avec un échantillon de sol dans la pelle, 10 juin 2008 (NASA/JPL-Caltech/University of Arizona/Texas A&M University, image PIA10793). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M University",
+    "license": "Public domain",
+    "source": "nasa-bild-phoenix-landar-vid-nordpolen"
+  },
+  {
+    "file": "curiosity-landar-i-galekratern.webp",
+    "id": "curiosity-landar-i-galekratern",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Curiositys självporträtt från berget Mount Sharp den 5 augusti 2015, tre år efter landningen. Bilden är sammansatt av flera foton (NASA/JPL-Caltech/MSSS, bild PIA19808). Licens: Public domain.",
+      "en": "Curiosity’s self-portrait from Mount Sharp on 5 August 2015, three years after landing. The image is combined from several photos (NASA/JPL-Caltech/MSSS, image PIA19808). Licence: Public domain.",
+      "de": "Selbstporträt von Curiosity am Mount Sharp, 5. August 2015, drei Jahre nach der Landung. Das Bild ist aus mehreren Fotos zusammengesetzt (NASA/JPL-Caltech/MSSS, Bild PIA19808). Lizenz: gemeinfrei.",
+      "es": "Autorretrato de Curiosity en el monte Sharp el 5 de agosto de 2015, tres años después del aterrizaje. La imagen combina varias fotos (NASA/JPL-Caltech/MSSS, imagen PIA19808). Licencia: dominio público.",
+      "fr": "Autoportrait de Curiosity sur le mont Sharp le 5 août 2015, trois ans après l’atterrissage. L’image assemble plusieurs photos (NASA/JPL-Caltech/MSSS, image PIA19808). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech/MSSS",
+    "license": "Public domain",
+    "source": "nasa-bild-curiosity-landar-i-galekratern"
+  },
+  {
+    "file": "insight-landar-pa-elysium-planitia.webp",
+    "id": "insight-landar-pa-elysium-planitia",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "InSights första hela självporträtt på Mars, taget den 6 december 2018 och sammansatt av elva foton (NASA/JPL-Caltech, bild PIA22876). Licens: Public domain.",
+      "en": "InSight’s first full self-portrait on Mars, taken on 6 December 2018 and combined from eleven photos (NASA/JPL-Caltech, image PIA22876). Licence: Public domain.",
+      "de": "Das erste vollständige Selbstporträt von InSight auf dem Mars, aufgenommen am 6. Dezember 2018 und aus elf Fotos zusammengesetzt (NASA/JPL-Caltech, Bild PIA22876). Lizenz: gemeinfrei.",
+      "es": "El primer autorretrato completo de InSight en Marte, tomado el 6 de diciembre de 2018 y compuesto de once fotos (NASA/JPL-Caltech, imagen PIA22876). Licencia: dominio público.",
+      "fr": "Le premier autoportrait complet d’InSight sur Mars, pris le 6 décembre 2018 et assemblé à partir de onze photos (NASA/JPL-Caltech, image PIA22876). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech",
+    "license": "Public domain",
+    "source": "nasa-bild-insight-landar-pa-elysium-planitia"
+  },
+  {
+    "file": "perseverance-landar-i-jezero.webp",
+    "id": "perseverance-landar-i-jezero",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Perseverance under landningen den 18 februari 2021, fotograferad från landningssteget ovanför (NASA/JPL-Caltech, bild PIA24428). Licens: Public domain.",
+      "en": "Perseverance during the landing on 18 February 2021, photographed from the descent stage above (NASA/JPL-Caltech, image PIA24428). Licence: Public domain.",
+      "de": "Perseverance während der Landung am 18. Februar 2021, fotografiert von der Abstiegsstufe darüber (NASA/JPL-Caltech, Bild PIA24428). Lizenz: gemeinfrei.",
+      "es": "Perseverance durante el aterrizaje del 18 de febrero de 2021, fotografiado desde la etapa de descenso situada encima (NASA/JPL-Caltech, imagen PIA24428). Licencia: dominio público.",
+      "fr": "Perseverance pendant l’atterrissage du 18 février 2021, photographié depuis l’étage de descente au-dessus (NASA/JPL-Caltech, image PIA24428). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech",
+    "license": "Public domain",
+    "source": "nasa-bild-perseverance-landar-i-jezero"
+  },
+  {
+    "file": "tianwen-1-landar-i-utopia-planitia.webp",
+    "id": "tianwen-1-landar-i-utopia-planitia",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Terräng i Utopia Planitia, området där Tianwen-1 landade, sedd från NASA:s Marssond MRO; landaren syns inte (NASA/JPL-Caltech/University of Arizona, bild PIA24914). Licens: Public domain.",
+      "en": "Terrain in Utopia Planitia, the region where Tianwen-1 landed, seen from NASA’s Mars orbiter MRO; the lander is not visible (NASA/JPL-Caltech/University of Arizona, image PIA24914). Licence: Public domain.",
+      "de": "Gelände in Utopia Planitia, der Region, in der Tianwen-1 landete, gesehen von der NASA-Marssonde MRO; der Lander ist nicht zu sehen (NASA/JPL-Caltech/University of Arizona, Bild PIA24914). Lizenz: gemeinfrei.",
+      "es": "Terreno de Utopia Planitia, la región donde aterrizó Tianwen-1, visto desde la sonda marciana MRO de la NASA; el módulo de aterrizaje no se ve (NASA/JPL-Caltech/University of Arizona, imagen PIA24914). Licencia: dominio público.",
+      "fr": "Terrain d’Utopia Planitia, la région où Tianwen-1 a atterri, vu depuis la sonde martienne MRO de la NASA ; l’atterrisseur n’est pas visible (NASA/JPL-Caltech/University of Arizona, image PIA24914). Licence : domaine public."
+    },
+    "credit": "NASA/JPL-Caltech/University of Arizona",
+    "license": "Public domain",
+    "source": "nasa-bild-tianwen-1-landar-i-utopia-planitia"
   }
 ]
