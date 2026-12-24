@@ -359,3 +359,22 @@ test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och
   const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
   assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
 });
+
+test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tvivlen står i texten (#4739)', () => {
+  const m = animationer.find(x => x.event === 'ibn-battuta-resa'), tr = las(m.track);
+  const ben = new Set(las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.path.map(p => p.join())));
+  assert.ok(tr.rows.every(r => ben.has([r[3], r[2]].join())));
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  assert.equal(tr.dates, 'year'); // åren är ungefärliga
+  // varje skylt står på sin ort i ruttdatan (Kilwa Kisiwani, Zaitun och Konstantinopel har längre namn där)
+  const orter = las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.places), ruttnamn = { Kilwa: 'Kilwa Kisiwani', 'Quanzhou?': 'Zaitun (Quanzhou)', Konstantinopel: 'Konstantinopel (Istanbul)' };
+  for (const p of tr.places) assert.deepEqual([tr.rows[p.row][3], tr.rows[p.row][2]], orter.find(o => o.name.sv === (ruttnamn[p.name.sv] ?? p.name.sv)).at, p.name.sv);
+  const [[a, b]] = tr.doubt, kina = tr.places.find(p => p.name.sv === 'Quanzhou?').row;
+  assert.deepEqual(tr.rows[a].slice(2), tr.rows[b].slice(2)); // ut från Sumatra och tillbaka dit
+  assert.ok(a < kina && kina < b);
+  const ar = ms => new Date(Date.parse(tr.start) + timmeVid(tr.pace.map(([at, hour]) => ({ at, hour })), ms) * 3600e3).getUTCFullYear();
+  const steg = del => m.steps.find(s => s.text.sv.includes(del)).at;
+  assert.equal(ar(0), 1325);
+  assert.ok([1344, 1345].includes(ar(steg('Kina?'))) && ar(steg('hemma igen')) === 1349 && ar(m.duration) === 1354);
+  for (const ord of ['ur minnet', 'Forskare tror inte', 'Streckat', 'Sanaa och Bolghar är utelämnade']) assert.ok(m.caption.sv.includes(ord), ord);
+});
