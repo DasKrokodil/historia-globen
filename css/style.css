@@ -172,7 +172,7 @@ body {
 .globe-canvas.dragging { cursor: grabbing; }
 
 /* ---------- etiketter på globen ---------- */
-.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* eget lagersammanhang: klungans z-index gäller bara bland etiketterna, aldrig över årtalet och korten (#1932) */
 .glabel {
   position: absolute; left: 0; top: 0;
   transform: translate(-50%, -100%);
