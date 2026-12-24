@@ -1379,6 +1379,15 @@ async function start() {
   if (geologicPreview(location.search) || isProva('jorden')) {
     try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
+  // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
+  if (isProva('kallkritik')) {
+    try { (await import('./kallkritik.js')).createKallkritik(app); }
+    catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
+  }
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
+  if (geologicPreview(location.search)) {
+    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
