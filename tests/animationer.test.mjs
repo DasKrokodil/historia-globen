@@ -198,6 +198,26 @@ test('Apollo 11: den räknade banan runt jorden kommer fram till källans plats,
   assert.deepEqual(post.steps.map(s => s.at), [0, 3600, 7500, 10400, 13800, 16500]);
 });
 
+// Egen import intill provet: den långa raden högst upp krockar när flera scener byggs samtidigt
+import { satellitVid, jordvridning } from '../js/animationer/bana.js';
+test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans mått, och Early Bird står stilla över Atlanten', () => {
+  const m = animationer.find(x => x.event === 'sputnik'), { rows, places } = las(m.track);
+  const banor = rows.map(([, , , lat, lon, lagst, hogst, lutning, varv]) => ({ lat, lon, lagst, hogst, lutning, varv }));
+  assert.equal(m.steps.filter(s => s.event).length, rows.length);
+  assert.deepEqual(places.map(p => p.row), rows.map((_, i) => i));
+  for (const b of banor) {
+    const prov = Array.from({ length: 721 }, (_, i) => satellitVid(b, b.varv * i / 720)), hojd = prov.map(p => p[2]), bredd = prov.map(p => Math.abs(p[1]));
+    assert.ok(Math.abs(Math.min(...hojd) - b.lagst) < 1 && Math.abs(Math.max(...hojd) - b.hogst) < 1);
+    assert.ok(Math.abs(Math.max(...bredd) - b.lutning) < 0.02);
+    assert.ok(vinkel(prov[0], [b.lon, b.lat]) < 1e-6 && vinkel(prov[720], [b.lon, b.lat]) < 1e-4); // sluten bana från startplatsen
+    const kepler = 2 * Math.PI * Math.sqrt((6378.1 + (b.lagst + b.hogst) / 2) ** 3 / 398600.4) / 60; // minuter, med jordens gravitation
+    assert.ok(Math.abs(kepler / b.varv - 1) < 0.002, `${kepler} mot ${b.varv}`);
+  }
+  const eb = banor[2];
+  for (let t = 0; t < eb.varv; t += 60) { const [lon, lat] = satellitVid(eb, t); assert.ok(vinkel([lon - jordvridning(t), lat], [-28, 0]) * 180 / Math.PI < 2, `${t}`); }
+  assert.deepEqual(m.steps.filter(s => s.event).map(s => byId[s.event].start), rows.map(r => r[0]));
+});
+
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
   assert.deepEqual(radVid([[0, 350], [2, 10]], 0.5, [1]), [1, 360]);
   assert.deepEqual(radVid([[0], [2]], 5), [2]);
@@ -212,7 +232,7 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = l
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', 'hours', 'play', tr.frame ? 'frame' : 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -276,6 +296,19 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('tsunamin 365: vågen börjar vid Kreta, når Alexandria och Sicilien vid modellernas tider, och stegen säger inte mer än källorna', () => {
+  const v = vagor.find(x => x.m.event === 'tsunamin-365-alexandria'), { m, tr, fran } = v, sv = m.steps.map(s => s.text.sv);
+  assert.deepEqual(fran, [23, 35]);
+  assert.deepEqual(tr.rows.map(r => r[2]), [95, 60]);
+  assert.ok(vinkel(byId[m.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  frontenFoljer(v);
+  assert.equal(m.tragedy, true);
+  assert.ok(Math.abs(m.steps[2].at - framme(tr, 95)) < 2000); // fartygen på taken när vågen är nära Alexandria
+  assert.ok(sv[2].includes('Alexandria') && !sv[1].includes('Alexandria')); // Ammianus säger inte var havet drog sig tillbaka
+  assert.ok(sv.at(-1).includes('tragedi') && sv.at(-1).includes('enligt Ammianus'));
+  assert.ok(m.caption.sv.includes('modeller') && m.caption.sv.includes('osäkert'));
 });
 
 test('Lissabon 1755: källans restider utan världstid, vågen ritas bara långt ut där en tid finns, och stegen följer tiderna', () => {
@@ -644,11 +677,13 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
     'armeniska-folkmordet',
     'askan-fran-campi-flegrei-nar-don',
+    'atlantiska-slavhandeln',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
     'challenger-olyckan-1986',
     'folkmordet-i-kambodja',
+    'challenger-olyckan-1986',
     'folkmordet-i-rwanda',
     'herero-och-nama-folkmordet',
     'holodomor',
@@ -662,6 +697,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'tambora-1815',
     'titanic-sjunker',
     'tjernobylkatastrofen',
+    'tsunamin-365-alexandria',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
     'vulkanutbrottet-pa-thera',

@@ -958,7 +958,7 @@
 "cyprianus-pest":{"place":{"en":"The Roman Empire; Carthage, where Bishop Cyprian described the plague (today Tunisia)"},"title":{"en":"The Plague of Cyprian"},"note":{"title":{"en":"The sources differ"}}},
 "aksums-mynt":{"place":{"en":"Aksum (today Ethiopia)"},"title":{"en":"Aksum begins minting its own coins"}},
 "antoniusklostret":{"place":{"en":"The Red Sea Mountains in the Eastern Desert, Egypt"},"title":{"en":"The Monastery of Saint Anthony is founded in the Eastern Desert"}},
-"tsunamin-365-alexandria":{"place":{"en":"Alexandria and the Nile Delta (earthquake centre near Crete)"},"title":{"en":"The tsunami of 365 strikes Alexandria"}},
+"tsunamin-365-alexandria":{"place":{"en":"Alexandria and the Nile Delta (earthquake centre near Crete)"},"title":{"en":"The tsunami of 365 strikes Alexandria"},"note":{"title":{"en":"The sources differ"}}},
 "lydenburghuvudena":{"place":{"en":"Lydenburg in Mpumalanga, South Africa"},"title":{"en":"The Lydenburg Heads"}},
 "vita-hastens-tempel":{"place":{"en":"Luoyang in Henan, China"},"title":{"en":"The White Horse Temple, by tradition China’s first Buddhist temple"},"note":{"title":{"en":"About the dating"}}},
 "antiokia-jordbavningen-115":{"place":{"en":"Antioch (present-day Antakya), Turkey"},"title":{"en":"The Antioch earthquake"}},

@@ -25,6 +25,7 @@ const SCENER = {
   raket: () => import('./animationer/raket.js'),
   uppfart: () => import('./animationer/uppfart.js'),
   manfard: () => import('./animationer/manfard.js'),
+  satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),
@@ -74,8 +75,8 @@ export async function createAnimationer(app) {
 
   let nu = null; // { post, grupp, scen, lappar, matt, start, forraZoom, ar }
 
-  /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, punkt = null } = {}) {
+  /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag, rymd: en punkt ovanför klotet, som scenen flyttar); tand(true) när animationen har nått dit. */
+  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false, punkt = null } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
@@ -83,7 +84,7 @@ export async function createAnimationer(app) {
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(punkt ?? latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
-    const lapp = { el, prick, kant, dx, dy, mitt, tand: false, dold: false, tackt: false };
+    const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
     return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
@@ -96,7 +97,7 @@ export async function createAnimationer(app) {
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     const kort = $('detail').hidden || utanKort.matches || nu.scen.utanKort ? null : $('detail').getBoundingClientRect(), duk = kort && globe.canvas.getBoundingClientRect();
     for (const l of nu.lappar) {
-      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
       l.el.style.visibility = fram ? '' : 'hidden';
@@ -120,7 +121,9 @@ export async function createAnimationer(app) {
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
+    const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
+    if (hopp) nu.scen.rita(ms);
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------

@@ -958,7 +958,7 @@
 "cyprianus-pest":{"place":{"fr":"L’Empire romain ; Carthage, où l’évêque Cyprien décrivit la peste (aujourd’hui Tunisie)"},"title":{"fr":"La peste de Cyprien"},"note":{"title":{"fr":"Les sources divergent"}}},
 "aksums-mynt":{"place":{"fr":"Aksoum (aujourd’hui Éthiopie)"},"title":{"fr":"Aksoum commence à frapper ses propres monnaies"}},
 "antoniusklostret":{"place":{"fr":"Les montagnes de la mer Rouge, dans le désert Arabique, Égypte"},"title":{"fr":"Fondation du monastère Saint-Antoine dans le désert Arabique"}},
-"tsunamin-365-alexandria":{"place":{"fr":"Alexandrie et le delta du Nil (épicentre près de la Crète)"},"title":{"fr":"Le tsunami de 365 frappe Alexandrie"}},
+"tsunamin-365-alexandria":{"place":{"fr":"Alexandrie et le delta du Nil (épicentre près de la Crète)"},"title":{"fr":"Le tsunami de 365 frappe Alexandrie"},"note":{"title":{"fr":"Les sources divergent"}}},
 "lydenburghuvudena":{"place":{"fr":"Lydenburg, dans le Mpumalanga, Afrique du Sud"},"title":{"fr":"Les têtes de Lydenburg"}},
 "vita-hastens-tempel":{"place":{"fr":"Luoyang, dans le Henan, Chine"},"title":{"fr":"Le temple du Cheval blanc, selon la tradition le premier temple bouddhiste de Chine"},"note":{"title":{"fr":"À propos de la datation"}}},
 "antiokia-jordbavningen-115":{"place":{"fr":"Antioche (aujourd’hui Antakya), Turquie"},"title":{"fr":"Le séisme d’Antioche"}},
