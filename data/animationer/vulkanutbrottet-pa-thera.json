@@ -4,6 +4,7 @@
   "source": "karstens-2023-minoiska-utbrottet",
   "distance": 1150,
   "reach": [150, 300],
+  "reached": {"sv": "Aska hittad, med avståndet från vulkanen:", "en": "Ash found, with the distance from the volcano:", "de": "Asche gefunden, mit der Entfernung vom Vulkan:", "es": "Ceniza hallada, con la distancia al volcán:", "fr": "Cendre trouvée, avec la distance au volcan :"},
   "play": [
     2500,
     16000
@@ -11,13 +12,13 @@
   "camera": [
     [
       0,
-      37.6,
+      40.6,
       27,
       2.8
     ],
     [
       450,
-      38,
+      40,
       28.3,
       2.7
     ],
