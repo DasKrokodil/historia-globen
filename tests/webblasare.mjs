@@ -3465,6 +3465,7 @@ async function run(browser, vp) {
         const { tp, tctx, errs } = await touchPage(vp, extra);
         try {
           await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+          await tp.addInitScript(() => { const nu = performance.now.bind(performance); performance.now = () => window.frysTid ?? nu(); });
           // Länken som står i pull requesten: vanliga inställningar, och händelsens kort öppnas med en synlig spelknapp
           await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -3482,8 +3483,11 @@ async function run(browser, vp) {
             await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steps[1].text.sv, { timeout: T.load });
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
             // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
-            await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.figurer, null, { timeout: T.step });
-            const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = c.dataset.figurer.split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
+            // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            await tp.evaluate(() => { window.frysTid = performance.now(); });
+            await tp.waitForTimeout(500);
+            const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
+            if (!(fx >= 30 && fy >= 30 && fx <= vp.width - 30 && fy <= vp.height - 30)) throw new Error(`${id}: figuren är utanför bilden (${fx},${fy})`);
             const over = await tp.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); return el?.id === 'globe-canvas' ? '' : `${el?.tagName}#${el?.id}`; }, [fx, fy]);
             if (over) throw new Error(`${id}: figuren vid ${fx},${fy} ligger under ${over}`);
             const bild = (await tp.screenshot({ clip: { x: fx - 30, y: fy - 30, width: 60, height: 60 } })).toString('base64');
@@ -3494,6 +3498,7 @@ async function run(browser, vp) {
               for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; }
               return n;
             }, bild);
+            await tp.evaluate(() => { window.frysTid = null; });
             if (antal.morkt < antal.alla * 0.08 || antal.ljust < antal.alla * 0.015) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
