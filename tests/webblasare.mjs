@@ -3140,6 +3140,63 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Rymden (?prova=rymden): objekten i bana följer året, rör sig, går att stanna och öppnar händelsen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1995`);
+      if (await tp.locator('#prova-rymden').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /js\/rymden/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=rymden#y=1995`);
+      const objekt = () => tp.locator('#prova-rymden .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      await tp.locator('#prova-rymden .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      if (await objekt() !== 'hubble,mir') throw new Error(`1995: ${await objekt()}`);
+      const lage = () => tp.locator('#prova-rymden').evaluate(e => [...e.children].map(c => c.style.transform).join());
+      const fore = await lage();
+      await tp.waitForFunction(f => [...document.getElementById('prova-rymden').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-rymden.png`) });
+      await tp.locator('#prova-banor-stopp').click();
+      await tp.waitForTimeout(1200); // klotet kan glida klart
+      const still = await lage();
+      await tp.waitForTimeout(600);
+      if (await lage() !== still) throw new Error('banorna rör sig efter Stanna banorna');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.locator('#prova-rymden [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
+      await tp.locator('#detail[data-event-id="hubble-skjuts-upp-1990"]').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Uppskjutningen i provläget Rymden: Spela ögonblick lyfter en raket, Lugn rörelse visar ingen, inget utan parametern', async () => {
+    for (const lugn of [false, true]) {
+      const { tp, tctx, errs } = await touchPage(vp, lugn ? { reducedMotion: 'reduce' } : {});
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        const oppna = async sok => {
+          await tp.goto(`${BASE}${sok}#y=1957&l=events,moments`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+          await tp.locator('#event-list .event-btn[data-id="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
+          await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="sputnik"]').click());
+          await tp.locator('#detail[data-event-id="sputnik"]').waitFor({ state: 'visible', timeout: T.step });
+        };
+        if (!lugn) {
+          await oppna('');
+          await tp.waitForTimeout(500);
+          if (await tp.locator('#detail [data-moment]').count()) throw new Error('knappen finns utan parametern');
+        }
+        await oppna('?prova=rymden');
+        await tp.locator('#detail [data-moment]').click();
+        if (lugn) {
+          await tp.waitForTimeout(500);
+          if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error('raketen syns i Lugn rörelse');
+        } else {
+          await tp.locator('#globe-canvas[data-raket="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
+          await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning.png`) });
+          await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -5935,7 +5992,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -9083,7 +9140,9 @@ async function run(browser, vp) {
         const [cx, cy, b] = centers[i], z = zones[i]?.getBoundingClientRect();
         out.box = out.box ?? [Math.round(b.width), Math.round(b.height)];
         if (!z) return;
-        if (z.width < 23.5 || z.height < 23.5) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
+        // Klungans yta i smal skärm (#4576) är 24 × 18 px: högre ryms inte mellan växlaren och linjen (docs/beslut/2026-12-23-klungans-tryckyta-4576.md)
+        const minH = zones[i].classList.contains('tz-cluster') ? 17.5 : 23.5;
+        if (z.width < 23.5 || z.height < minH) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
         if (Math.abs(z.left + z.width / 2 - cx) > 2) out.off.push(`${i}: yta ${Math.round(z.left + z.width / 2)} märke ${Math.round(cx)}`);
         // Märket ligger alltid över ytorna: mitten på märket får aldrig tas av en yta
         const top = document.elementFromPoint(cx, cy);
@@ -9290,7 +9349,8 @@ async function run(browser, vp) {
       await tp.mouse.move(at.x, at.y + 8); await tp.mouse.down(); await tp.mouse.move(at.x + 100, at.y + 8, { steps: 8 }); await tp.mouse.up();
       if (await list.isVisible()) throw new Error('ett drag från en klunga öppnar listan');
       if (await year() === before) throw new Error('ett drag från en klunga flyttar inte året');
-      await tp.mouse.click(at.x, at.y);
+      const flyttad = await mark.boundingBox(); // tidsraden kan ha ändrat höjd när draget flyttade året
+      await tp.mouse.click(flyttad.x + flyttad.width / 2, flyttad.y + flyttad.height / 2);
       const row = list.locator('li button').nth(1);
       const id = await row.getAttribute('data-id');
       await row.click();
@@ -17198,6 +17258,8 @@ async function run(browser, vp) {
       const before = await page.getAttribute('#track', 'aria-valuenow');
       const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || String(e.className) || e.tagName) : null; }, [box.x + box.width * f, box.y + box.height * h]);
       if (hit === 'timebar') { skipped++; continue; } // raden bakom reglaget, inte reglaget
+      // En klunga (#4409) öppnar sin lista i stället för att hoppa. Det får den bara göra ovanför linjen (#4576): längre ner ska trycket hoppa.
+      if (/tff-cluster|tz-cluster/.test(hit) && h * box.height < 14) { skipped++; continue; }
       await page.mouse.click(box.x + box.width * f, box.y + box.height * h);
       await page.waitForFunction(v => document.getElementById('track').getAttribute('aria-valuenow') !== v, before, { timeout: 800 }).catch(() => {}); // året skrivs om vid nästa bildruta
       const after = await page.getAttribute('#track', 'aria-valuenow');
@@ -20689,6 +20751,85 @@ async function run(browser, vp) {
       if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'märkningen med streckad kant står kvar för tid med och utan karta, Om kartan förklarar de tre nivåerna';
+    } finally { await cp.close(); }
+  });
+
+  // Provläget Jordens historia (#397, #51): ?prova=jorden öppnar jordens läge vid 250 miljoner år med den forntida kartan, som följer tiden. Ett produktionsbygge har inte läget.
+  await check('jordens läge: ?prova=jorden visar den forntida kartan, som följer tiden och är märkt Rekonstruktion (#51)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    const kartor = new Set();
+    cp.on('request', r => { const m = /forntida-kust\/(\d+)Ma\.json/.exec(r.url()); if (m) kartor.add(Number(m[1])); });
+    try {
+      const base = BASE.replace(/#.*$/, '');
+      await cpAw.goto(`${base}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) {
+        if (await cp.locator('#geo-slider').count()) throw new Error('jordens läge finns i ett bygge utan provlägen');
+        return 'bygget har inte provlägen: ?prova=jorden gör ingenting';
+      }
+      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark summary strong')?.textContent ?? ''), ma, { timeout: T.step });
+      await shows(250);
+      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); return { text: e.querySelector('summary').innerText, all: e.textContent, border: getComputedStyle(e).borderTopStyle, open: e.querySelector('details').open }; });
+      if (!/Rekonstruktion/.test(mark.text) || mark.border !== 'dashed' || mark.open) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      for (const w of ['Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
+      // Globen syns: reglagets panel tar högst halva höjden, och inget går ur sidled
+      const ytor = await cp.evaluate(() => ({ top: document.getElementById('geo-slider').getBoundingClientRect().top, h: innerHeight, over: document.documentElement.scrollWidth - innerWidth }));
+      if (ytor.top < ytor.h / 2 || ytor.over > 0) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
+      await shows(95);
+      // Mätpunkten (#1521): ett kartbyte är en omritning, och mätraden i Om kartan räknar den
+      const byte = await cp.evaluate(() => new Promise(done => {
+        const m = [], c = document.getElementById('globe-canvas');
+        // Händelsen för 95 kommer två bildrutor efter märkningen: vänta ut den, så att bara nästa byte räknas
+        setTimeout(() => {
+          c.addEventListener('hg:base', e => m.push(e.detail));
+          location.hash = '#d=geologic&ma=90';
+          setTimeout(() => done({ m, rad: document.querySelector('.geo-measure')?.textContent ?? '' }), 3000);
+        }, 1500);
+      }));
+      if (byte.m.length !== 1 || !(byte.m[0].frame >= byte.m[0].draw) || !byte.rad.includes(String(byte.m[0].count))) throw new Error(`mätpunkten: ${JSON.stringify(byte)}`);
+      // Äldre än kartorna: dagens kust och en märkning som säger det
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('.geo-mark')?.textContent ?? ''), null, { timeout: T.step });
+      if (kartor.size > 8) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade; kartbyte ${Math.round(byte.m[0].frame)} ms`;
+    } finally { await cp.close(); }
+  });
+
+  // Turen om Pangea (#1520): sex steg i jordens läge, bara i provläget; kartan följer steget, frågorna och lärarfälten fälls ut
+  await check('jordens läge: turen om Pangea går från 300 miljoner år sedan till i dag, med lärarfält och källor (#1520)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      const at = (n, ma) => cp.waitForFunction(([i, m]) => {
+        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark summary strong')?.textContent ?? '';
+        return !kort.hidden && kort.querySelector('.geo-tour-step').textContent.includes(`${i} av 6`) && (m === 0 ? /i dag/.test(karta) : new RegExp(`(^|\\D)${m} miljoner`).test(karta));
+      }, [n, ma], { timeout: T.step });
+      await cp.locator('.geo-tour-start').click({ timeout: T.step });
+      for (const [i, ma] of [300, 250, 200, 180, 65, 0].entries()) {
+        await at(i + 1, ma);
+        const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour-nav').getBoundingClientRect(); return { fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, reglage: document.querySelector('.geo-track').offsetParent !== null }; });
+        if (v.fokus !== 'geo-tour-title' || !v.inom || v.over > 0 || v.reglage) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        if (i === 3 && !(await cp.locator('.geo-tour-ask').count())) throw new Error('frågan saknas i steg 4');
+        if (i < 5) await cp.locator('.geo-tour .geo-play').click({ timeout: T.step });
+      }
+      await cp.locator('.geo-tour-teacher summary').click({ timeout: T.step });
+      if (!/Lgr22/.test(await cp.locator('.geo-tour-teacher').innerText())) throw new Error('lärarfälten saknar kursplanen');
+      await cp.locator('.geo-tour .geo-play').click({ timeout: T.step }); // Klar
+      const slut = await cp.evaluate(() => ({ dold: document.querySelector('.geo-tour').hidden, fokus: document.activeElement?.className, reglage: document.querySelector('.geo-track').offsetParent !== null }));
+      if (!slut.dold || slut.fokus !== 'geo-tour-start' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'sex steg, kartan följer, lärarfälten finns och reglaget kommer tillbaka';
     } finally { await cp.close(); }
   });
 

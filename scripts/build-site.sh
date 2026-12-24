@@ -19,6 +19,7 @@
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
 #   data/routes/          index.json och filerna med vägar och resor som index.json listar (fältet files, #38)
 #   data/turer/           index.json och en fil per guidad tur som index.json listar (#47)
+#   data/turer/jordens/   turerna i jordens läge (#1520), bara i provläget ?prova=jorden
 #   images/turer/, data/turer/linjer/  bilderna och linjerna som turernas steg pekar på (image.file, line.file, #1794, #1785)
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
@@ -169,6 +170,7 @@ PY
 
 # Guidade turer (#47): index.json och en fil per tur som index.json listar
 copy data/turer/index.json
+copy data/turer/jordens/pangea.json
 while IFS= read -r f; do copy "data/turer/$f.json"; done < <(python3 -I - <<'PY'
 import json
 for t in json.load(open('data/turer/index.json')).get('tours', []):
