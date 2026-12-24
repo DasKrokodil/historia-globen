@@ -2,10 +2,12 @@
 // (js/layers/basemap.js), med en falsk glob och en falsk hämtning. Ritningen och märkningen provas i webbläsaren.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { baseRows, baseSliceAt, baseNote } from '../js/base-map.js';
+import { baseRows, baseSliceAt, baseNote, nearestSlice } from '../js/base-map.js';
 import { entry } from '../js/layers/basemap.js';
 import { baseMapNoteText } from '../js/ui/poster.js';
 import { LayerRegistry } from '../js/layers/registry.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { mapStepAt } from '../js/jordens-skala.js';
 
 const slice = (id, from, to, extra = {}) => ({ id, format: 'vektor', file: `data/${id}.json`, from, ...(to == null ? {} : { to }), sources: ['k'], review: 'source-checked', license: 'CC BY 4.0', ...extra });
 const row = (id, slices, extra = {}) => ({ id, kind: 'grund', name: { sv: id }, label: { sv: `Rekonstruktion: ${id}` }, domains: ['human'], slices, ...extra });
@@ -112,6 +114,90 @@ test('posten: domänen styr — en rad för geologic byter inte kartan i männis
   const { globe, made } = setup([row('a', [slice('a1', 0)], { domains: ['geologic'] })], async () => ({ name: 'g', width: 4096, height: 2048, path: 'M0 0' }));
   made.update({ year: 150 }); await settle();
   assert.deepEqual(globe.calls, []);
-  made.update({ year: 150, domain: 'geologic' }); await settle();
+  made.update({ year: 150, domain: 'geologic', ma: 3 }); await settle();
   assert.deepEqual(globe.calls, [['g', false]]);
+});
+
+test('den riktiga raden forntida-kust (#51): osynlig, bara i jordens läge, en skiva per kartsteg i källans egna steg', () => {
+  const bildlager = JSON.parse(readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8'));
+  const steg = JSON.parse(readFileSync(new URL('../data/forntida-kartsteg.json', import.meta.url), 'utf8')).steps;
+  const rows = baseRows(bildlager);
+  const r = rows.find(x => x.id === 'forntida-kust');
+  assert.ok(r, 'raden finns och räknas som en hel grundkarta');
+  assert.deepEqual(r.domains, ['geologic']);
+  assert.deepEqual(r.slices.map(x => x.from), steg, 'samma steg som data/forntida-kartsteg.json');
+  for (const x of r.slices) {
+    assert.equal(x.from, x.to);
+    assert.ok(existsSync(new URL(`../${x.file}`, import.meta.url)), x.file);
+    assert.deepEqual(x.sources, ['paleocoastlines-v7-3']);
+  }
+  // Aldrig i människans historia, hur året än är; i jordens läge bara vid ett kartsteg
+  for (const year of [-100000, -3000, 0, 1500, 2025]) assert.equal(baseSliceAt(rows, year, 'human'), null);
+  assert.equal(baseSliceAt(rows, 65, 'geologic')?.slice.id, 'forntida-kust-65ma');
+  assert.equal(baseSliceAt(rows, 100, 'geologic')?.slice.id, 'forntida-kust-95ma', 'källan har inget steg för 100 Ma: det närmaste, och vid lika avstånd det yngre');
+  assert.equal(baseSliceAt(rows, 540, 'geologic')?.slice.id, 'forntida-kust-535ma');
+  assert.equal(baseSliceAt(rows, 541, 'geologic'), null, 'äldre än källan: ingen karta');
+  assert.equal(baseSliceAt(rows, null, 'geologic'), null);
+  for (let ma = 0; ma <= 545; ma += 0.5) assert.equal(baseSliceAt(rows, ma, 'geologic')?.slice.from ?? null, mapStepAt({ mapSteps: steg }, ma)?.ma ?? null, `samma steg som reglaget säger vid ${ma} Ma`);
+  assert.ok(r.badge?.sv && r.label.sv.startsWith('Rekonstruktion.'), 'etiketten och märkningen');
+});
+
+test('nearestSlice: närmaste skivan, den yngre vid lika avstånd, null utan tid och för tid äldre än kartorna', () => {
+  const list = [slice('a', 0, 0), slice('b', 10, 10), slice('c', 20, 20)];
+  assert.equal(nearestSlice(list, 4).id, 'a');
+  assert.equal(nearestSlice(list, 5).id, 'a');
+  assert.equal(nearestSlice(list, 5.1).id, 'b');
+  assert.equal(nearestSlice(list, 25).id, 'c');
+  assert.equal(nearestSlice(list, 25.1), null);
+  assert.equal(nearestSlice(list, undefined), null);
+});
+
+/** Jordens läge med hämtningar som släpps fram en i taget, i valfri ordning. */
+function earth(opts = {}) {
+  const globe = fakeGlobe(), files = [], waiting = {}, bases = [];
+  const rows = [row('e', [0, 10, 20, 30, 40].map(n => slice(`e${n}`, n, n)), { domains: ['geologic'] })];
+  const made = entry({ globe, data: { imageLayers: doc(rows), land: today, srcById: {} }, refreshSoon() {}, onBase: b => bases.push(b?.slice.id ?? null), ...opts },
+    file => { files.push(file.slice(5, -5)); return new Promise((ok, no) => { waiting[file.slice(5, -5)] = { ok: () => ok({ name: file.slice(5, -5), width: 4096, height: 2048, path: 'M0 0' }), no: () => no(new Error('404')) }; }); });
+  const at = ma => made.update({ domain: 'geologic', year: 2000, ma });
+  return { globe, files, waiting, bases, made, at };
+}
+
+test('jordens läge: den yngre grannen hämtas i förväg och ritas direkt när tiden når dit', async () => {
+  const e = earth();
+  e.at(30); e.waiting.e30.ok(); await settle();
+  assert.deepEqual(e.files, ['e30', 'e20']);
+  e.waiting.e20.ok(); await settle();
+  assert.deepEqual(e.globe.calls.map(c => c[0]), ['e30'], 'grannen ritas inte förrän tiden är där');
+  e.at(21);
+  assert.deepEqual(e.globe.calls.map(c => c[0]), ['e30', 'e20'], 'ingen väntan');
+  assert.deepEqual(e.files, ['e30', 'e20', 'e10']);
+  e.made.update({ domain: 'human', year: 2000, ma: null });
+  assert.deepEqual(e.globe.calls.at(-1), ['dagens', true]);
+  assert.deepEqual(e.bases, ['e30', 'e20', null], 'märkningen följer det som ritas');
+});
+
+test('jordens läge: en sen skiva ritas bara om den ligger närmare tiden än den som visas', async () => {
+  const e = earth();
+  e.at(40); e.waiting.e40.ok(); await settle();
+  e.at(20); e.at(10); // uppspelningen hinner förbi 20 innan den är hämtad
+  e.waiting.e20.ok(); await settle();
+  assert.equal(e.globe.calls.at(-1)[0], 'e20', 'närmare 10 än 40 är');
+  e.waiting.e30.ok(); await settle();
+  assert.equal(e.globe.calls.at(-1)[0], 'e20', '30 ligger längre bort och ritas inte');
+  e.waiting.e10.ok(); await settle();
+  assert.equal(e.globe.calls.at(-1)[0], 'e10');
+});
+
+test('jordens läge: en misslyckad hämtning i förväg försöks igen när skivan behövs', async () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    const e = earth();
+    e.at(30); e.waiting.e30.ok(); await settle(); e.waiting.e20.no(); await settle();
+    e.at(20);
+    assert.deepEqual(e.files, ['e30', 'e20', 'e20']);
+  } finally { console.warn = warn; }
+});
+
+test('utan provläget (earthMap: false) finns inga forntida kartor, ens i jordens läge', () => {
+  assert.deepEqual(entry({ globe: fakeGlobe(), data: { imageLayers: doc([row('e', [slice('e0', 0, 0)], { domains: ['geologic'] })]) }, earthMap: false }), []);
 });

@@ -132,6 +132,13 @@
       ]
     }
   },
+  "story": {
+    "prova": "berattelse",
+    "layers": [
+      "events",
+      "spread"
+    ]
+  },
   "steps": [
     {
       "id": "neandertalare",
@@ -170,6 +177,130 @@
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
         "sumer-2025-ranis-genomes"
+      ],
+      "storyStatus": "belagt"
+    },
+    {
+      "id": "homo-floresiensis",
+      "prova": "berattelse",
+      "at": -97999,
+      "camera": {
+        "lat": -8.5,
+        "lon": 120.5,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Människor i flera delar av världen",
+        "en": "People in many parts of the world",
+        "de": "Menschen in vielen Teilen der Welt",
+        "es": "Personas en muchas partes del mundo",
+        "fr": "Des humains dans de nombreuses régions du monde"
+      },
+      "title": {
+        "sv": "Homo floresiensis på Flores",
+        "en": "Homo floresiensis on Flores",
+        "de": "Homo floresiensis auf Flores",
+        "es": "Homo floresiensis en Flores",
+        "fr": "Homo floresiensis à Florès"
+      },
+      "text": {
+        "sv": "Homo floresiensis var en kortvuxen människoart på ön Flores. Fynden i grottan Liang Bua är 100 000–60 000 år gamla. Förfäder med ännu mindre käkar och tänder levde på samma ö för cirka 700 000 år sedan, enligt fynd vid Mata Menge.",
+        "en": "Homo floresiensis was a short human species on the island of Flores. The finds in the cave of Liang Bua are 100,000–60,000 years old. Ancestors with even smaller jaws and teeth lived on the same island about 700,000 years ago, according to finds at Mata Menge.",
+        "de": "Homo floresiensis war eine kleinwüchsige Menschenart auf der Insel Flores. Die Funde in der Höhle Liang Bua sind 100.000–60.000 Jahre alt. Vorfahren mit noch kleineren Kiefern und Zähnen lebten nach Funden bei Mata Menge vor etwa 700.000 Jahren auf derselben Insel.",
+        "es": "Homo floresiensis fue una especie humana de baja estatura en la isla de Flores. Los hallazgos de la cueva de Liang Bua tienen entre 100 000 y 60 000 años. Antepasados con mandíbulas y dientes aún más pequeños vivieron en la misma isla hace unos 700 000 años, según hallazgos de Mata Menge.",
+        "fr": "Homo floresiensis était une espèce humaine de petite taille sur l’île de Florès. Les découvertes de la grotte de Liang Bua ont entre 100 000 et 60 000 ans. Des ancêtres aux mâchoires et aux dents encore plus petites vivaient sur la même île il y a environ 700 000 ans, d’après des découvertes à Mata Menge."
+      },
+      "storyStatus": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "homo-floresiensis",
+      "sources": [
+        "curnoe-2025-gua-dagang",
+        "kaifu-2024-mata-menge",
+        "harvati-2022-homo-mlp",
+        "sutikna-2016-liang-bua"
+      ]
+    },
+    {
+      "id": "al-wusta",
+      "prova": "berattelse",
+      "at": -87999,
+      "camera": {
+        "lat": 27.4,
+        "lon": 39.4,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Människor i flera delar av världen",
+        "en": "People in many parts of the world",
+        "de": "Menschen in vielen Teilen der Welt",
+        "es": "Personas en muchas partes del mundo",
+        "fr": "Des humains dans de nombreuses régions du monde"
+      },
+      "title": {
+        "sv": "Ett tidigt fynd av Homo sapiens i Arabien",
+        "en": "An early find of Homo sapiens in Arabia",
+        "de": "Ein früher Fund des Homo sapiens in Arabien",
+        "es": "Un hallazgo temprano de Homo sapiens en Arabia",
+        "fr": "Une découverte ancienne d’Homo sapiens en Arabie"
+      },
+      "text": {
+        "sv": "Vid Al Wusta i Saudiarabien har man hittat ett litet ben från ett finger eller en tå som är cirka 90 000 år gammalt. Källan räknar det till de tidiga fynden av Homo sapiens utanför Afrika.",
+        "en": "At Al Wusta in Saudi Arabia a small bone from a finger or toe has been found that is about 90,000 years old. The source counts it among the early finds of Homo sapiens outside Africa.",
+        "de": "In Al Wusta in Saudi-Arabien wurde ein kleiner Finger- oder Zehenknochen gefunden, der etwa 90.000 Jahre alt ist. Die Quelle zählt ihn zu den frühen Funden des Homo sapiens außerhalb Afrikas.",
+        "es": "En Al Wusta (Arabia Saudí) se ha hallado un pequeño hueso de un dedo de la mano o del pie de unos 90 000 años. La fuente lo cuenta entre los hallazgos tempranos de Homo sapiens fuera de África.",
+        "fr": "À Al Wusta, en Arabie saoudite, on a trouvé un petit os de doigt ou d’orteil d’environ 90 000 ans. La source le compte parmi les découvertes anciennes d’Homo sapiens hors d’Afrique."
+      },
+      "storyStatus": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "al-wusta",
+      "sources": [
+        "freidline-2023-tam-pa-ling",
+        "groucutt-2018-al-wusta"
+      ]
+    },
+    {
+      "id": "panga-ya-saidi",
+      "prova": "berattelse",
+      "at": -75999,
+      "camera": {
+        "lat": -3.7,
+        "lon": 39.7,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Människor i flera delar av världen",
+        "en": "People in many parts of the world",
+        "de": "Menschen in vielen Teilen der Welt",
+        "es": "Personas en muchas partes del mundo",
+        "fr": "Des humains dans de nombreuses régions du monde"
+      },
+      "title": {
+        "sv": "Den äldsta kända graven i Afrika",
+        "en": "The oldest known burial in Africa",
+        "de": "Die älteste bekannte Bestattung in Afrika",
+        "es": "El enterramiento más antiguo conocido de África",
+        "fr": "La plus ancienne sépulture connue d’Afrique"
+      },
+      "text": {
+        "sv": "I grottan Panga ya Saidi i Kenya har forskare hittat delar av skelettet av ett barn på 2,5–3 år. Barnet låg ihopkrupet i en grop som hade grävts med avsikt och fyllts igen. Graven är cirka 78 000 år gammal och den äldsta kända begravningen i Afrika. Skelettet stämmer enligt källan med Homo sapiens, men tänderna har några ålderdomliga drag.",
+        "en": "In the cave of Panga ya Saidi in Kenya, researchers have found part of the skeleton of a child aged 2.5–3 years. The child lay curled up in a pit that had been dug on purpose and filled in again. The grave is about 78,000 years old and the oldest known burial in Africa. According to the source the skeleton is consistent with Homo sapiens, but the teeth have some archaic features.",
+        "de": "In der Höhle Panga ya Saidi in Kenia haben Forschende Teile des Skeletts eines 2,5–3 Jahre alten Kindes gefunden. Das Kind lag mit angezogenen Beinen in einer Grube, die absichtlich ausgehoben und wieder verfüllt worden war. Das Grab ist etwa 78.000 Jahre alt und die älteste bekannte Bestattung in Afrika. Das Skelett passt nach der Quelle zum Homo sapiens, doch die Zähne zeigen einige altertümliche Merkmale.",
+        "es": "En la cueva de Panga ya Saidi, en Kenia, los investigadores han hallado parte del esqueleto de una criatura de entre 2,5 y 3 años. Estaba en posición encogida en una fosa excavada a propósito y vuelta a rellenar. La tumba tiene unos 78 000 años y es el enterramiento más antiguo conocido de África. Según la fuente, el esqueleto concuerda con Homo sapiens, aunque los dientes conservan algunos rasgos arcaicos.",
+        "fr": "Dans la grotte de Panga ya Saidi, au Kenya, des chercheurs ont trouvé une partie du squelette d’un enfant de 2,5 à 3 ans. L’enfant reposait en position repliée dans une fosse creusée intentionnellement puis comblée. La tombe a environ 78 000 ans et c’est la plus ancienne sépulture connue d’Afrique. Selon la source, le squelette concorde avec Homo sapiens, mais les dents présentent quelques caractères archaïques."
+      },
+      "storyStatus": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "panga-ya-saidi-grav",
+      "sources": [
+        "martinon-torres-2021-panga-ya-saidi",
+        "fuentes-2025-naledi-elife",
+        "wd-q53443604"
       ]
     },
     {
@@ -207,7 +338,8 @@
       "open": "tam-pa-ling",
       "sources": [
         "freidline-2023-tam-pa-ling"
-      ]
+      ],
+      "storyStatus": "belagt"
     },
     {
       "id": "blombosgrottan",
@@ -251,7 +383,8 @@
         "de": "Warum glauben die Forschenden, dass die eingeritzten Ockerstücke und die Perlen zeigen, dass die Menschen symbolisch dachten?",
         "es": "¿Por qué creen los investigadores que los trozos de ocre grabados y las cuentas muestran que la gente pensaba de forma simbólica?",
         "fr": "Pourquoi les chercheurs pensent-ils que les morceaux d’ocre gravés et les perles montrent que ces humains pensaient de façon symbolique ?"
-      }
+      },
+      "storyStatus": "belagt"
     },
     {
       "id": "madjedbebe",
@@ -289,6 +422,89 @@
       "sources": [
         "curnoe-2025-gua-dagang",
         "florin-2020-madjedbebe"
+      ],
+      "storyStatus": "omtvistat"
+    },
+    {
+      "id": "leang-karampuang",
+      "prova": "berattelse",
+      "at": -49199,
+      "camera": {
+        "lat": -5.0,
+        "lon": 119.7,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Människor i flera delar av världen",
+        "en": "People in many parts of the world",
+        "de": "Menschen in vielen Teilen der Welt",
+        "es": "Personas en muchas partes del mundo",
+        "fr": "Des humains dans de nombreuses régions du monde"
+      },
+      "title": {
+        "sv": "Grottmålningar med en berättelse på Sulawesi",
+        "en": "Cave paintings that tell a story on Sulawesi",
+        "de": "Höhlenmalerei mit einer Geschichte auf Sulawesi",
+        "es": "Pinturas rupestres que cuentan una historia en Célebes",
+        "fr": "Des peintures rupestres qui racontent une histoire à Célèbes"
+      },
+      "text": {
+        "sv": "I grottan Leang Karampuang på ön Sulawesi finns en målning av människoliknande figurer som tycks samspela med en vild gris. Ett tunt lager kalk har bildats ovanpå färgen, och det är enligt uranseriedatering minst 51 200 år gammalt. Målningen är alltså minst så gammal, och den är ett av de äldsta kända exemplen på bilder som berättar något. Det var troligen Homo sapiens som målade.",
+        "en": "In the cave of Leang Karampuang on the island of Sulawesi there is a painting of human-like figures that appear to interact with a wild pig. A thin layer of calcite has formed on top of the paint, and it is at least 51,200 years old according to uranium-series dating. The painting is therefore at least that old, and it is one of the oldest known examples of pictures that tell something. The painters were probably Homo sapiens.",
+        "de": "In der Höhle Leang Karampuang auf der Insel Sulawesi gibt es eine Malerei menschenähnlicher Figuren, die mit einem Wildschwein zu interagieren scheinen. Auf der Farbe hat sich eine dünne Kalkschicht gebildet, die nach der Uran-Serien-Datierung mindestens 51.200 Jahre alt ist. Die Malerei ist also mindestens so alt und eines der ältesten bekannten Beispiele für Bilder, die etwas erzählen. Gemalt hat wahrscheinlich der Homo sapiens.",
+        "es": "En la cueva de Leang Karampuang, en la isla de Célebes, hay una pintura de figuras de aspecto humano que parecen interactuar con un cerdo salvaje. Sobre la pintura se ha formado una fina capa de calcita que, según la datación por series de uranio, tiene al menos 51 200 años. La pintura tiene, por tanto, como mínimo esa edad, y es uno de los ejemplos más antiguos que se conocen de imágenes que cuentan algo. Los pintores fueron probablemente Homo sapiens.",
+        "fr": "Dans la grotte de Leang Karampuang, sur l’île de Célèbes, une peinture montre des figures d’allure humaine qui semblent interagir avec un cochon sauvage. Une fine couche de calcite s’est formée sur la peinture ; elle a au moins 51 200 ans selon la datation par les séries de l’uranium. La peinture a donc au moins cet âge, et c’est l’un des plus anciens exemples connus d’images qui racontent quelque chose. Les peintres étaient probablement des Homo sapiens."
+      },
+      "storyStatus": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "leang-karampuang",
+      "sources": [
+        "oktaviana-2024-karampuang",
+        "brumm-2021-tedongnge",
+        "oktaviana-2026-muna",
+        "wp-maros-pangkep"
+      ]
+    },
+    {
+      "id": "ranis",
+      "prova": "berattelse",
+      "at": -47590,
+      "camera": {
+        "lat": 50.7,
+        "lon": 11.6,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Människor i flera delar av världen",
+        "en": "People in many parts of the world",
+        "de": "Menschen in vielen Teilen der Welt",
+        "es": "Personas en muchas partes del mundo",
+        "fr": "Des humains dans de nombreuses régions du monde"
+      },
+      "title": {
+        "sv": "Homo sapiens i Ranis och Zlatý kůň",
+        "en": "Homo sapiens at Ranis and Zlatý kůň",
+        "de": "Homo sapiens in Ranis und Zlatý kůň",
+        "es": "Homo sapiens en Ranis y Zlatý kůň",
+        "fr": "Homo sapiens à Ranis et Zlatý kůň"
+      },
+      "text": {
+        "sv": "Ben från grottan Ilsenhöhle i Ranis i Tyskland kommer från Homo sapiens och är cirka 45 000 år gamla (kol-14-daterade till 49 540–42 200 kalibrerade år före 1950). Arvsmassan visar att flera av dem var släkt, bland dem en mor och hennes dotter, och att en människa från Zlatý kůň i Tjeckien var en släkting i femte eller sjätte led. De tillhörde en liten, isolerad grupp som enligt källan inte har några ättlingar bland människor i dag.",
+        "en": "Bones from the Ilsenhöhle cave at Ranis in Germany come from Homo sapiens and are about 45,000 years old (radiocarbon dated to 49,540–42,200 calibrated years before 1950). Their genomes show that several of them were related, among them a mother and her daughter, and that a person from Zlatý kůň in Czechia was a fifth- or sixth-degree relative. They belonged to a small, isolated group that according to the source has no descendants among people today.",
+        "de": "Knochen aus der Ilsenhöhle in Ranis in Deutschland stammen vom Homo sapiens und sind etwa 45.000 Jahre alt (mit der Radiokarbonmethode auf 49.540–42.200 kalibrierte Jahre vor 1950 datiert). Das Erbgut zeigt, dass mehrere von ihnen verwandt waren, darunter eine Mutter und ihre Tochter, und dass ein Mensch aus Zlatý kůň in Tschechien ein Verwandter fünften oder sechsten Grades war. Sie gehörten zu einer kleinen, isolierten Gruppe, die nach der Quelle keine Nachkommen unter den heutigen Menschen hat.",
+        "es": "Los huesos de la cueva de Ilsenhöhle, en Ranis (Alemania), pertenecen a Homo sapiens y tienen unos 45 000 años (datados por radiocarbono entre 49 540 y 42 200 años calibrados antes de 1950). Su genoma muestra que varios eran parientes, entre ellos una madre y su hija, y que una persona de Zlatý kůň (Chequia) era un pariente de quinto o sexto grado. Formaban parte de un grupo pequeño y aislado que, según la fuente, no tiene descendientes entre las personas actuales.",
+        "fr": "Des os de la grotte d’Ilsenhöhle, à Ranis (Allemagne), appartiennent à Homo sapiens et ont environ 45 000 ans (datés au carbone 14 de 49 540 à 42 200 ans calibrés avant 1950). Leur génome montre que plusieurs d’entre eux étaient apparentés, dont une mère et sa fille, et qu’une personne de Zlatý kůň (Tchéquie) était un parent au cinquième ou sixième degré. Ils appartenaient à un petit groupe isolé qui, selon la source, n’a pas de descendants parmi les humains actuels."
+      },
+      "storyStatus": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "ranis-zlaty-kun",
+      "sources": [
+        "sumer-2025-ranis-genomes",
+        "wp-before-present"
       ]
     },
     {
@@ -334,7 +550,8 @@
         "de": "Was können Malereien über die Menschen erzählen, die sie gemacht haben? Was können sie nicht erzählen?",
         "es": "¿Qué pueden contarnos las pinturas sobre las personas que las hicieron? ¿Qué no pueden contarnos?",
         "fr": "Que peuvent nous apprendre les peintures sur les personnes qui les ont faites ? Que ne peuvent-elles pas nous apprendre ?"
-      }
+      },
+      "storyStatus": "belagt"
     },
     {
       "id": "white-sands-fotspar",
@@ -373,7 +590,8 @@
         "springer-2026-white-sands",
         "bennett-2021-white-sands",
         "pigati-2023-white-sands"
-      ]
+      ],
+      "storyStatus": "belagt"
     },
     {
       "id": "monte-verde",
@@ -419,7 +637,8 @@
         "de": "Zwei Forschungsgruppen kommen zu unterschiedlichen Ergebnissen über denselben Ort. Wie kann man herausfinden, welche recht hat?",
         "es": "Dos grupos de investigación obtienen respuestas distintas sobre el mismo lugar. ¿Cómo se puede averiguar cuál tiene razón?",
         "fr": "Deux groupes de chercheurs obtiennent des réponses différentes sur le même site. Comment savoir lequel a raison ?"
-      }
+      },
+      "storyStatus": "omtvistat"
     },
     {
       "id": "jordbrukets-borjan",
@@ -464,7 +683,8 @@
         "de": "Was, glaubst du, wurde für die Menschen anders, als sie anfingen, Ackerbau zu betreiben, statt nur zu sammeln und zu jagen?",
         "es": "¿Qué crees que cambió para las personas cuando empezaron a cultivar en lugar de solo recolectar y cazar?",
         "fr": "À ton avis, qu’est-ce qui a changé pour les humains quand ils ont commencé à cultiver au lieu de seulement cueillir et chasser ?"
-      }
+      },
+      "storyStatus": "belagt"
     }
   ]
 }

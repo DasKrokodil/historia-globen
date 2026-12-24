@@ -10878,5 +10878,213 @@
     "license": "Public domain",
     "source": "commons-bild-early-bird-intelsat-i-1965",
     "id": "early-bird-intelsat-i-1965"
+  },
+  {
+    "file": "laika-sputnik-2-1957.webp",
+    "id": "laika-sputnik-2-1957",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rumänskt frimärke med hunden Laika och Sputnik 2, utgivet den 10 december 1957 enligt filsidan. En teckning från tiden, inte ett foto. Licens: Public domain.",
+      "en": "Romanian postage stamp showing the dog Laika and Sputnik 2, issued on 10 December 1957 according to the file page. A drawing from the time, not a photo. Licence: Public domain.",
+      "de": "Rumänische Briefmarke mit der Hündin Laika und Sputnik 2, laut Dateiseite am 10. Dezember 1957 ausgegeben. Eine Zeichnung aus der Zeit, kein Foto. Lizenz: gemeinfrei.",
+      "es": "Sello rumano con la perra Laika y el Sputnik 2, emitido el 10 de diciembre de 1957 según la página del archivo. Un dibujo de la época, no una foto. Licencia: dominio público.",
+      "fr": "Timbre roumain montrant la chienne Laïka et Spoutnik 2, émis le 10 décembre 1957 selon la page du fichier. Un dessin d’époque, pas une photo. Licence : domaine public."
+    },
+    "credit": "Colectivul Dumitrana / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-laika-sputnik-2-1957"
+  },
+  {
+    "file": "hubble-skjuts-upp-1990.webp",
+    "id": "hubble-skjuts-upp-1990",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdteleskopet Hubble i Discoverys robotarm före utsättningen, fotograferat från rymdfärjan den 25 april 1990 (NASA, bild s31-10-019). Licens: Public domain.",
+      "en": "The Hubble Space Telescope held by Discovery’s robotic arm before deployment, photographed from the shuttle on 25 April 1990 (NASA, image s31-10-019). Licence: Public domain.",
+      "de": "Das Weltraumteleskop Hubble am Roboterarm der Discovery vor dem Aussetzen, am 25. April 1990 aus der Raumfähre fotografiert (NASA, Bild s31-10-019). Lizenz: gemeinfrei.",
+      "es": "El telescopio espacial Hubble sujeto por el brazo robótico del Discovery antes de su despliegue, fotografiado desde el transbordador el 25 de abril de 1990 (NASA, imagen s31-10-019). Licencia: dominio público.",
+      "fr": "Le télescope spatial Hubble tenu par le bras robotique de Discovery avant son déploiement, photographié depuis la navette le 25 avril 1990 (NASA, image s31-10-019). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-hubble-skjuts-upp-1990"
+  },
+  {
+    "file": "jwst-skjuts-upp-2021.webp",
+    "id": "jwst-skjuts-upp-2021",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Ariane 5-raketen med rymdteleskopet James Webb lyfter från Kourou i Franska Guyana den 25 december 2021. Foto: NASA/Bill Ingalls (NHQ202112250010). Licens: Public domain.",
+      "en": "The Ariane 5 rocket carrying the James Webb Space Telescope lifts off from Kourou, French Guiana, on 25 December 2021. Photo: NASA/Bill Ingalls (NHQ202112250010). Licence: Public domain.",
+      "de": "Die Ariane-5-Rakete mit dem James-Webb-Weltraumteleskop hebt am 25. Dezember 2021 in Kourou, Französisch-Guayana, ab. Foto: NASA/Bill Ingalls (NHQ202112250010). Lizenz: gemeinfrei.",
+      "es": "El cohete Ariane 5 con el telescopio espacial James Webb despega de Kourou, en la Guayana Francesa, el 25 de diciembre de 2021. Foto: NASA/Bill Ingalls (NHQ202112250010). Licencia: dominio público.",
+      "fr": "La fusée Ariane 5 emportant le télescope spatial James-Webb décolle de Kourou, en Guyane, le 25 décembre 2021. Photo : NASA/Bill Ingalls (NHQ202112250010). Licence : domaine public."
+    },
+    "credit": "NASA/Bill Ingalls",
+    "license": "Public domain",
+    "source": "nasa-bild-jwst-skjuts-upp-2021"
+  },
+  {
+    "file": "mir-skjuts-upp-1986.webp",
+    "id": "mir-skjuts-upp-1986",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdstationen Mir sedd från rymdfärjan Atlantis den 18 november 1995, nio år efter uppskjutningen av kärnmodulen (NASA, bild sts074-716-021). Licens: Public domain.",
+      "en": "The Mir space station seen from the space shuttle Atlantis on 18 November 1995, nine years after the launch of the core module (NASA, image sts074-716-021). Licence: Public domain.",
+      "de": "Die Raumstation Mir, am 18. November 1995 von der Raumfähre Atlantis aus gesehen, neun Jahre nach dem Start des Kernmoduls (NASA, Bild sts074-716-021). Lizenz: gemeinfrei.",
+      "es": "La estación espacial Mir vista desde el transbordador Atlantis el 18 de noviembre de 1995, nueve años después del lanzamiento del módulo central (NASA, imagen sts074-716-021). Licencia: dominio público.",
+      "fr": "La station spatiale Mir vue depuis la navette Atlantis le 18 novembre 1995, neuf ans après le lancement du module central (NASA, image sts074-716-021). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-mir-skjuts-upp-1986"
+  },
+  {
+    "file": "sts-1-columbia-forsta-rymdfarjan-1981.webp",
+    "id": "sts-1-columbia-forsta-rymdfarjan-1981",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rymdfärjan Columbia lyfter på STS-1 den 12 april 1981 (NASA, bild 8111969). Ett foto från händelsen. Licens: Public domain.",
+      "en": "The space shuttle Columbia lifts off on STS-1 on 12 April 1981 (NASA, image 8111969). A photo of the event. Licence: Public domain.",
+      "de": "Die Raumfähre Columbia hebt am 12. April 1981 zur Mission STS-1 ab (NASA, Bild 8111969). Ein Foto des Ereignisses. Lizenz: gemeinfrei.",
+      "es": "El transbordador espacial Columbia despega en la misión STS-1 el 12 de abril de 1981 (NASA, imagen 8111969). Una foto del acontecimiento. Licencia: dominio público.",
+      "fr": "La navette spatiale Columbia décolle pour la mission STS-1 le 12 avril 1981 (NASA, image 8111969). Une photo de l’événement. Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981"
+  },
+  {
+    "file": "chandrayaan-1-skjuts-upp-2008.webp",
+    "id": "chandrayaan-1-skjuts-upp-2008",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Jorden sedd över månens yta av NASA:s instrument Moon Mineralogy Mapper ombord på Chandrayaan-1 den 22 juli 2009, i falska färger (NASA/JPL/Brown, bild PIA12158). Licens: Public domain.",
+      "en": "The Earth seen over the Moon’s surface by NASA’s Moon Mineralogy Mapper instrument on board Chandrayaan-1 on 22 July 2009, in false colour (NASA/JPL/Brown, image PIA12158). Licence: Public domain.",
+      "de": "Die Erde über der Mondoberfläche, am 22. Juli 2009 aufgenommen vom NASA-Instrument Moon Mineralogy Mapper an Bord von Chandrayaan-1, in Falschfarben (NASA/JPL/Brown, Bild PIA12158). Lizenz: gemeinfrei.",
+      "es": "La Tierra sobre la superficie de la Luna, vista por el instrumento Moon Mineralogy Mapper de la NASA a bordo de la Chandrayaan-1 el 22 de julio de 2009, en falso color (NASA/JPL/Brown, imagen PIA12158). Licencia: dominio público.",
+      "fr": "La Terre au-dessus de la surface de la Lune, vue par l’instrument Moon Mineralogy Mapper de la NASA à bord de Chandrayaan-1 le 22 juillet 2009, en fausses couleurs (NASA/JPL/Brown, image PIA12158). Licence : domaine public."
+    },
+    "credit": "NASA/JPL/Brown",
+    "license": "Public domain",
+    "source": "nasa-bild-chandrayaan-1-skjuts-upp-2008"
+  },
+  {
+    "file": "zarya-forsta-modulen-till-iss-1998.webp",
+    "id": "zarya-forsta-modulen-till-iss-1998",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Modulen Zarya närmar sig rymdfärjan Endeavour och modulen Unity den 6 december 1998 (NASA, bild sts088-719-059). Licens: Public domain.",
+      "en": "The Zarya module approaches the space shuttle Endeavour and the Unity module on 6 December 1998 (NASA, image sts088-719-059). Licence: Public domain.",
+      "de": "Das Modul Zarya nähert sich am 6. Dezember 1998 der Raumfähre Endeavour und dem Modul Unity (NASA, Bild sts088-719-059). Lizenz: gemeinfrei.",
+      "es": "El módulo Zarya se acerca al transbordador Endeavour y al módulo Unity el 6 de diciembre de 1998 (NASA, imagen sts088-719-059). Licencia: dominio público.",
+      "fr": "Le module Zarya s’approche de la navette Endeavour et du module Unity le 6 décembre 1998 (NASA, image sts088-719-059). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-zarya-forsta-modulen-till-iss-1998"
+  },
+  {
+    "file": "apollo-12.webp",
+    "id": "apollo-12",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Charles Conrad vid månlandaren Intrepid den 19 november 1969, med en utfälld antenn till höger (NASA, bild AS12-47-6988). Licens: Public domain.",
+      "en": "Charles Conrad at the lunar module Intrepid on 19 November 1969, with a deployed antenna on the right (NASA, image AS12-47-6988). Licence: Public domain.",
+      "de": "Charles Conrad an der Mondlandefähre Intrepid am 19. November 1969, rechts eine ausgeklappte Antenne (NASA, Bild AS12-47-6988). Lizenz: gemeinfrei.",
+      "es": "Charles Conrad junto al módulo lunar Intrepid el 19 de noviembre de 1969, con una antena desplegada a la derecha (NASA, imagen AS12-47-6988). Licencia: dominio público.",
+      "fr": "Charles Conrad près du module lunaire Intrepid le 19 novembre 1969, avec une antenne déployée à droite (NASA, image AS12-47-6988). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-apollo-12"
+  },
+  {
+    "file": "apollo-14.webp",
+    "id": "apollo-14",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Månlandaren Antares på månen den 5 februari 1971, fotograferad under den första månpromenaden (NASA, bild AS14-66-9277). Licens: Public domain.",
+      "en": "The lunar module Antares on the Moon on 5 February 1971, photographed during the first moonwalk (NASA, image AS14-66-9277). Licence: Public domain.",
+      "de": "Die Mondlandefähre Antares am 5. Februar 1971 auf dem Mond, fotografiert während des ersten Mondspaziergangs (NASA, Bild AS14-66-9277). Lizenz: gemeinfrei.",
+      "es": "El módulo lunar Antares en la Luna el 5 de febrero de 1971, fotografiado durante el primer paseo lunar (NASA, imagen AS14-66-9277). Licencia: dominio público.",
+      "fr": "Le module lunaire Antares sur la Lune le 5 février 1971, photographié pendant la première sortie lunaire (NASA, image AS14-66-9277). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-apollo-14"
+  },
+  {
+    "file": "apollo-15.webp",
+    "id": "apollo-15",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "James Irwin gör honnör vid USA:s flagga den 1 augusti 1971. I mitten står månlandaren Falcon och till höger månbilen (NASA, bild AS15-88-11866). Licens: Public domain.",
+      "en": "James Irwin salutes beside the US flag on 1 August 1971. The lunar module Falcon is in the centre and the lunar rover on the right (NASA, image AS15-88-11866). Licence: Public domain.",
+      "de": "James Irwin salutiert am 1. August 1971 neben der US-Flagge. In der Mitte steht die Mondlandefähre Falcon, rechts das Mondauto (NASA, Bild AS15-88-11866). Lizenz: gemeinfrei.",
+      "es": "James Irwin saluda junto a la bandera de Estados Unidos el 1 de agosto de 1971. En el centro está el módulo lunar Falcon y a la derecha el vehículo lunar (NASA, imagen AS15-88-11866). Licencia: dominio público.",
+      "fr": "James Irwin salue près du drapeau des États-Unis le 1er août 1971. Au centre se trouve le module lunaire Falcon et à droite le véhicule lunaire (NASA, image AS15-88-11866). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-apollo-15"
+  },
+  {
+    "file": "apollo-16.webp",
+    "id": "apollo-16",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "John Young hoppar och gör honnör vid USA:s flagga den 21 april 1972. Till vänster står månlandaren Orion. Foto: Charles Duke (NASA, bild AS16-113-18339). Licens: Public domain.",
+      "en": "John Young leaps and salutes the US flag on 21 April 1972. The lunar module Orion is on the left. Photo: Charles Duke (NASA, image AS16-113-18339). Licence: Public domain.",
+      "de": "John Young springt hoch und salutiert am 21. April 1972 vor der US-Flagge. Links steht die Mondlandefähre Orion. Foto: Charles Duke (NASA, Bild AS16-113-18339). Lizenz: gemeinfrei.",
+      "es": "John Young salta y saluda a la bandera de Estados Unidos el 21 de abril de 1972. A la izquierda está el módulo lunar Orion. Foto: Charles Duke (NASA, imagen AS16-113-18339). Licencia: dominio público.",
+      "fr": "John Young saute et salue le drapeau des États-Unis le 21 avril 1972. À gauche se trouve le module lunaire Orion. Photo : Charles Duke (NASA, image AS16-113-18339). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-apollo-16"
+  },
+  {
+    "file": "apollo-17.webp",
+    "id": "apollo-17",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Eugene Cernan provkör månbilen den 11 december 1972, med månlandaren i bakgrunden. Foto: Harrison Schmitt (NASA, bild AS17-147-22527). Licens: Public domain.",
+      "en": "Eugene Cernan test-drives the lunar rover on 11 December 1972, with the lunar module in the background. Photo: Harrison Schmitt (NASA, image AS17-147-22527). Licence: Public domain.",
+      "de": "Eugene Cernan macht am 11. Dezember 1972 eine Probefahrt mit dem Mondauto, im Hintergrund die Mondlandefähre. Foto: Harrison Schmitt (NASA, Bild AS17-147-22527). Lizenz: gemeinfrei.",
+      "es": "Eugene Cernan prueba el vehículo lunar el 11 de diciembre de 1972, con el módulo lunar al fondo. Foto: Harrison Schmitt (NASA, imagen AS17-147-22527). Licencia: dominio público.",
+      "fr": "Eugene Cernan essaie le véhicule lunaire le 11 décembre 1972, avec le module lunaire à l’arrière-plan. Photo : Harrison Schmitt (NASA, image AS17-147-22527). Licence : domaine public."
+    },
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "nasa-bild-apollo-17"
+  },
+  {
+    "file": "chandrayaan-3-landar-nara-sydpolen.webp",
+    "id": "chandrayaan-3-landar-nara-sydpolen",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Landningsplatsen sedd från NASA:s månsond LRO fyra dagar efter landningen 2023. Landaren står i mitten av rutan (NASA Goddard Space Flight Center/Arizona State University). Licens: Public domain.",
+      "en": "The landing site seen from NASA’s lunar orbiter LRO four days after the landing in 2023. The lander is in the centre of the box (NASA Goddard Space Flight Center/Arizona State University). Licence: Public domain.",
+      "de": "Die Landestelle, vier Tage nach der Landung 2023 von der NASA-Mondsonde LRO aus gesehen. Der Lander steht in der Mitte des Kastens (NASA Goddard Space Flight Center/Arizona State University). Lizenz: gemeinfrei.",
+      "es": "El lugar de aterrizaje visto desde la sonda lunar LRO de la NASA cuatro días después del aterrizaje de 2023. El módulo está en el centro del recuadro (NASA Goddard Space Flight Center/Arizona State University). Licencia: dominio público.",
+      "fr": "Le site d’atterrissage vu depuis la sonde lunaire LRO de la NASA quatre jours après l’atterrissage de 2023. L’atterrisseur se trouve au centre du cadre (NASA Goddard Space Flight Center/Arizona State University). Licence : domaine public."
+    },
+    "credit": "NASA Goddard Space Flight Center / Arizona State University",
+    "license": "Public domain",
+    "source": "nasa-bild-chandrayaan-3-landar-nara-sydpolen"
   }
 ]

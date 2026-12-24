@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: ord till språklabbet (#4200)",
+  "description": "data/ord.json. Ord med samma group räknas av källan till samma ursprung. Det schemat inte kan uttrycka (att group och loanFrom finns, att varje grupp används, att källor finns, ljudets licens och fil) kontrolleras i scripts/validate-site.py (ord_problems).",
+  "type": "object",
+  "required": ["schema", "words"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"type": "string", "pattern": "^historia-globen/ord@1$"},
+    "notes": {"type": "string"},
+    "words": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/word"}}
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["sv", "en", "de", "es", "fr"],
+      "additionalProperties": false,
+      "properties": {
+        "sv": {"type": "string", "pattern": "\\S"},
+        "en": {"type": "string", "pattern": "\\S"},
+        "de": {"type": "string", "pattern": "\\S"},
+        "es": {"type": "string", "pattern": "\\S"},
+        "fr": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "word": {
+      "type": "object",
+      "required": ["id", "review", "meaning", "forms", "groups"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "review": {"enum": ["draft", "source-checked", "two-sources"]},
+        "meaning": {"$ref": "#/$defs/text"},
+        "forms": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/form"}},
+        "groups": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/group"}}
+      }
+    },
+    "form": {
+      "type": "object",
+      "required": ["lang", "word", "group"],
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "description": "Språkkod (BCP 47). Språkets namn skrivs ut av webbläsaren."
+        },
+        "word": {"type": "string", "pattern": "\\S", "description": "Ordet med språkets egen skrift."},
+        "translit": {"type": "string", "pattern": "\\S", "description": "Omskrift med latinska bokstäver när skriften är en annan."},
+        "group": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "audio": {"$ref": "#/$defs/audio"}
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "note", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "loanFrom": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Gruppen är ett lån ur en annan grupps ordfamilj: orden är släkt på en omväg."},
+        "note": {"$ref": "#/$defs/text"},
+        "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9-]+$"}}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["file", "source", "speaker"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": "string", "pattern": "^audio/ord/[a-z0-9-]+\\.mp3$"},
+        "source": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Filsidan i data/sources.json. Bara public domain, CC0 och CC BY."},
+        "speaker": {"type": "string", "pattern": "\\S"}
+      }
+    }
+  }
+}

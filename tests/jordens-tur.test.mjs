@@ -1,0 +1,75 @@
+// Turerna i jordens läge (#1520): formatet, källorna, språken och vägen mellan stegen.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { earthTourProblems, maBetween } from '../js/ui/jordens-tur.js';
+
+const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+const src = json('data/sources.json');
+const sources = new Set((Array.isArray(src) ? src : Array.isArray(src.sources) ? src.sources : Object.values(src.sources)).map(s => s.id));
+const dir = new URL('../data/turer/jordens/', import.meta.url);
+
+for (const f of fs.readdirSync(dir)) {
+  const tour = json(`data/turer/jordens/${f}`);
+  test(`${f}: hel på fem språk, med källor som finns`, () => {
+    assert.deepEqual(earthTourProblems(tour, { sources }), []);
+    assert.equal(`${tour.id}.json`, f);
+  });
+  test(`${f}: förbjudna formuleringar (#1518) och fast mellanslag på franska`, () => {
+    const all = JSON.stringify(tour);
+    assert.doesNotMatch(all, /här levde|inga fynd/i);
+    const fr = [];
+    JSON.stringify(tour, (k, v) => { if (k === 'fr') fr.push(v); return v; });
+    for (const s of fr) assert.doesNotMatch(s, /[^\u00a0\u202f][;?!]|[ ][:;?!»]/, s);
+  });
+}
+
+test('en trasig tur ger problem: källa som saknas, tid som går bakåt och språk som saknas', () => {
+  const tour = structuredClone(json('data/turer/jordens/pangea.json'));
+  tour.steps[1].sources = ['finns-inte'];
+  tour.steps[2].ma = 400;
+  delete tour.steps[0].text.fr;
+  const p = earthTourProblems(tour, { sources }).join('\n');
+  assert.match(p, /finns-inte finns inte/);
+  assert.match(p, /tiden går inte framåt/);
+  assert.match(p, /text saknas på fr/);
+});
+
+test('vägen mellan två steg börjar och slutar exakt', () => {
+  assert.equal(maBetween(300, 252, 0), 300);
+  assert.equal(maBetween(300, 252, 0.5), 276);
+  assert.equal(maBetween(300, 251.5, 1), 251.5);
+  assert.equal(maBetween(300, 252, -1), 300);
+});
+
+test('Dinosaurernas tid (#4702): tiderna, spannen, källorna och kameran är datans, inget är skrivet för hand vid sidan av', () => {
+  const tour = json('data/turer/jordens/dinosaurernas-tid.json');
+  const genera = json('data/jordens/slakten.json').items.filter(g => g.group === 'Dinosauria');
+  const places = json('data/utkast/jordens-historia/forntida-plats.json').items;
+  const steps = tour.steps.slice(0, -1), used = [];
+  assert.ok(tour.steps.every(s => s.ma % 5 === 0), 'reglaget avrundar till fem miljoner år här: tiden i filen ska vara den som visas');
+  for (const s of steps) {
+    const found = genera.filter(g => s.title.sv.includes(g.scientificName));
+    assert.ok(found.length, `${s.id}: inget släkte ur slakten.json i rubriken`);
+    for (const g of found) {
+      used.push(g.id);
+      assert.equal(g.review, 'source-checked');
+      assert.ok(s.ma <= g.span.oldest && s.ma >= g.span.youngest, `${g.id}: ${s.ma} ligger utanför ${g.span.oldest}–${g.span.youngest}`);
+      for (const l of ['sv', 'en', 'de', 'es', 'fr']) {
+        const nums = s.text[l].replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g).map(Number);
+        for (const n of [g.span.oldest, g.span.youngest]) assert.ok(nums.includes(n), `${g.id} ${l}: ${n} saknas i texten`);
+      }
+      // Där PBDB och Wikidata skiljer sig (anmärkningen i slakten.json) står Wikidatas tid i texten
+      if (/Wikidata/.test(g.note?.sv ?? '')) { assert.match(s.text.sv, /Wikidata/, g.id); assert.ok(s.sources.includes('wikidata'), g.id); }
+    }
+    // Kameran: första fyndplatsen i den forntida platsen vid släktets närmaste kartsteg, avrundad till hel grad
+    const at = places[found[0].id].steg, ma = Object.keys(at).map(Number).sort((a, b) => Math.abs(a - s.ma) - Math.abs(b - s.ma))[0];
+    const [lon, lat] = at[ma][0];
+    assert.ok(Math.abs(s.camera.lat - lat) <= 1 && Math.abs(s.camera.lon - lon) <= 1, `${s.id}: kameran ${JSON.stringify(s.camera)}, platsen ${lat}, ${lon}`);
+  }
+  assert.equal(new Set(used).size, 11);
+  // Sista steget säger att inget av släktena når längre fram än krita–paleogen-gränsen
+  const end = tour.steps.at(-1);
+  assert.match(end.text.sv, new RegExp(`för ${genera.length} dinosaurieläkten`));
+  assert.ok(genera.every(g => g.span.youngest >= 66));
+});

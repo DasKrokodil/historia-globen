@@ -186,6 +186,8 @@ export class FlatMap {
     // Ytan mäts om när fönstret, knapparna, rubrikytan eller tidslinjen ändrar storlek (#2696)
     const ro = new ResizeObserver(() => { if (!this.hidden) this._layout(); });
     for (const sel of ['#app', '.top-actions', '.masthead', '.timebar']) ro.observe(document.querySelector(sel));
+    // Rutan blir bredare när hjälpraderna fälls ut och kan då möta en knapp på andra raden
+    new ResizeObserver(() => { if (!this.hidden) this.clearTopButtons(); }).observe(document.getElementById('flat-region'));
   }
 
   get hidden() { return this.root.hidden; }
@@ -292,7 +294,10 @@ export class FlatMap {
     const free = getComputedStyle(actions).visibility === 'hidden' && !!actions.closest('.app.region-view');
     // I datorns platskarta når årtal och tidsrad ibland längre ned än knapparna (#2696).
     const headingBottom = this._region && innerWidth > 760 ? document.querySelector('.masthead').getBoundingClientRect().bottom : 0;
-    let top = free ? 0 : Math.max(actions.getBoundingClientRect().bottom, headingBottom) + 8;
+    // Platsens karta i telefonbredd börjar under knapparnas första rad, så att andra raden (#4261) inte tar 46 px av kartan;
+    // det som står överst i kartan går undan för den (clearTopButtons).
+    const buttonsBottom = (this._region && innerWidth <= 760 && firstButtonRowBottom()) || actions.getBoundingClientRect().bottom;
+    let top = free ? 0 : Math.max(buttonsBottom, headingBottom) + 8;
     // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
     // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
     if (this._region && !free && innerWidth <= 760) {
@@ -307,6 +312,21 @@ export class FlatMap {
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
 
+  /**
+   * Platsens karta i telefonbredd: rutan och zoomknapparna flyttas ned under en knapp på andra raden (#4261) bara när de möts i
+   * sidled. Annars står de kvar där css/style.css har dem.
+   */
+  clearTopButtons() {
+    for (const el of [document.getElementById('flat-region'), this.box.querySelector('.flat-zoom')]) {
+      el.style.top = '';
+      if (!this._region || innerWidth > 760) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width) continue;
+      const hit = topButtons().filter(b => b.left < r.right && b.right > r.left && b.bottom + 8 > r.top);
+      if (hit.length) el.style.top = `${el.offsetTop + Math.ceil(Math.max(...hit.map(b => b.bottom)) + 8 - r.top)}px`;
+    }
+  }
+
   /** Mät ytan mellan knapparna uppe och tidslinjens knappar nere. Pausraden och fokusraden ligger
    *  ovanpå kartan, så att kartan inte hoppar när de visas. */
   _layout() {
@@ -314,6 +334,7 @@ export class FlatMap {
     this._span = `${top},${height}`;
     this.box.style.top = `${top}px`;
     this.box.style.height = `${height}px`;
+    this.clearTopButtons(); // före ramen: rutans och zoomknapparnas läge räknas bort från den fria ytan
     const r = this.box.getBoundingClientRect();
     const keep = this._region && this.w ? this.scale : 0; // regionvyns skala före, för en karta man har flyttat själv
     this.dpr = Math.min(3, window.devicePixelRatio || 1);
@@ -479,6 +500,7 @@ export class FlatMap {
     const before = this._region;
     this._region = { id, bounds, free, fitScale: 0, moved: false };
     this.relayout();
+    this.clearTopButtons(); // också när ytan var densamma och inte mättes om
     if (!this.w || !this.h) { this._region = before; return; }
     this._sharp = null;
     this.fitRegion();
@@ -532,6 +554,7 @@ export class FlatMap {
     this.onZoom?.();
     this.onRegion?.(null, id, { quiet });
     this.relayout(); // klassen region-view är borta nu: kartan går tillbaka till sin vanliga yta (#1952)
+    this.clearTopButtons(); // zoomknapparna tillbaka till sin vanliga plats
   }
 
   _scheduleSharp() {
@@ -891,6 +914,22 @@ export class FlatMap {
     }
     for (const [id, el] of this._labelPool) if (!seen.has(id)) el.hidden = true;
   }
+}
+
+/**
+ * Rutorna för knapparna överst som syns. I telefonbredd står de på två rader (#4261): första raden bredvid årtalet, andra raden
+ * (Meny, på några språk också Turer) längst till höger.
+ */
+export function topButtons() {
+  return ['btn-lang', 'btn-panel', 'btn-events', 'btn-tour', 'more-toggle'].map(id => document.getElementById(id))
+    .filter(el => el && getComputedStyle(el).visibility !== 'hidden')
+    .map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+}
+/** Underkanten på knapparnas första rad, eller 0 när ingen syns. */
+function firstButtonRowBottom() {
+  const rects = topButtons();
+  const top = Math.min(...rects.map(r => r.top));
+  return Math.max(0, ...rects.filter(r => r.top < top + r.height / 2).map(r => r.bottom));
 }
 
 // Färgerna hämtas ur CSS-variablerna i :root (en gång per namn)

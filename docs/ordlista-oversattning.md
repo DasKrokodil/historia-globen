@@ -105,7 +105,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
 | Upptäcktsresor (lagret; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
 | Gammal karta (kartstilen som hette Upptäcktsresor, #4261) | Old map (de: *Alte Karte*) | Mapa antiguo | Carte ancienne |
-| Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
+| Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*; raden ovanför dem är *Välj vad kartan ska visa*, #4356) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
 | Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |

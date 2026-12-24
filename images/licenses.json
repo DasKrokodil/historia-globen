@@ -921,6 +921,81 @@
       "source": null
     },
     {
+      "eventId": "apollo-12",
+      "eventTitle": "Apollo 12 landar på månen",
+      "file": "images/events/apollo-12.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-12",
+        "title": "NASA Image and Video Library: Astronaut Charles Conrad stands at Modular Equipment Stowage Assemble (as12-47-6988)",
+        "url": "https://images.nasa.gov/details/as12-47-6988",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-14",
+      "eventTitle": "Apollo 14 landar på månen",
+      "file": "images/events/apollo-14.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-14",
+        "title": "NASA Image and Video Library: View of Apollo 14 Lunar Module on the Moon (as14-66-09277)",
+        "url": "https://images.nasa.gov/details/as14-66-09277",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-15",
+      "eventTitle": "Apollo 15 landar på månen",
+      "file": "images/events/apollo-15.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-15",
+        "title": "NASA Image and Video Library: Astronaut James Irwin gives salute beside U.S. flag during EVA (as15-88-11866)",
+        "url": "https://images.nasa.gov/details/as15-88-11866",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-16",
+      "eventTitle": "Apollo 16 landar på månen",
+      "file": "images/events/apollo-16.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-16",
+        "title": "NASA Image and Video Library: Astronaut John Young leaps from lunar surface to salute flag (as16-113-18339)",
+        "url": "https://images.nasa.gov/details/as16-113-18339",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-17",
+      "eventTitle": "Apollo 17 landar på månen",
+      "file": "images/events/apollo-17.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-17",
+        "title": "NASA Image and Video Library: Astronaut Eugene Cernan drives the Lunar Roving Vehicle during first EVA (as17-147-22527)",
+        "url": "https://images.nasa.gov/details/as17-147-22527",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "arabforbundet-grundas-1945",
       "eventTitle": "Arabförbundet grundas",
       "file": "images/events/arabforbundet-grundas-1945.webp",
@@ -3201,6 +3276,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chan_Chan,_2023_(32).jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "chandrayaan-1-skjuts-upp-2008",
+      "eventTitle": "Chandrayaan-1, Indiens första månsond, skjuts upp",
+      "file": "images/events/chandrayaan-1-skjuts-upp-2008.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL/Brown",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-1-skjuts-upp-2008",
+        "title": "NASA Image and Video Library: Moon Mapper Looks Homeward (PIA12158)",
+        "url": "https://images.nasa.gov/details/PIA12158",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "chandrayaan-3-landar-nara-sydpolen",
+      "eventTitle": "Chandrayaan-3 landar nära månens sydpol",
+      "file": "images/events/chandrayaan-3-landar-nara-sydpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA Goddard Space Flight Center / Arizona State University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
+        "title": "NASA: NASA’s LRO Observes Chandrayaan-3 Landing Site (M1447750764LR)",
+        "url": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -7488,6 +7593,21 @@
       }
     },
     {
+      "eventId": "hubble-skjuts-upp-1990",
+      "eventTitle": "Rymdteleskopet Hubble skjuts upp",
+      "file": "images/events/hubble-skjuts-upp-1990.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-hubble-skjuts-upp-1990",
+        "title": "NASA Image and Video Library: Hubble Space Telescope (HST) grappled by OV-103's RMS during STS-31 checkout (s31-10-019)",
+        "url": "https://images.nasa.gov/details/s31-10-019",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "hudiksvall-grundas",
       "eventTitle": "Hudiksvall grundas",
       "file": "images/events/hudiksvall-grundas.webp",
@@ -8535,6 +8655,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yersinia_pestis_wayson.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jwst-skjuts-upp-2021",
+      "eventTitle": "Rymdteleskopet James Webb skjuts upp",
+      "file": "images/events/jwst-skjuts-upp-2021.webp",
+      "kind": "historisk",
+      "credit": "NASA/Bill Ingalls",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-jwst-skjuts-upp-2021",
+        "title": "NASA Image and Video Library: James Webb Space Telescope Launch (NHQ202112250010)",
+        "url": "https://images.nasa.gov/details/NHQ202112250010",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -10215,6 +10350,21 @@
       }
     },
     {
+      "eventId": "laika-sputnik-2-1957",
+      "eventTitle": "Laika, första djuret i omloppsbana",
+      "file": "images/events/laika-sputnik-2-1957.webp",
+      "kind": "historisk",
+      "credit": "Colectivul Dumitrana / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laika-sputnik-2-1957",
+        "title": "Posta Romana - 1959 - Laika 120 B – rumänskt frimärke, Colectivul Dumitrana (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Posta_Romana_-_1959_-_Laika_120_B.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "lakekonst-i-mawangdui",
       "eventTitle": "Läkekonst i gravarna vid Mawangdui",
       "file": "images/events/lakekonst-i-mawangdui.webp",
@@ -11665,6 +11815,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "mir-skjuts-upp-1986",
+      "eventTitle": "Rymdstationen Mir skjuts upp",
+      "file": "images/events/mir-skjuts-upp-1986.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mir-skjuts-upp-1986",
+        "title": "NASA Image and Video Library: Mir space station as seen from shuttle Atlantis (sts074-716-021)",
+        "url": "https://images.nasa.gov/details/sts074-716-021",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
     },
     {
       "eventId": "misliya",
@@ -19137,9 +19302,9 @@
       }
     },
     {
-      "eventId": "slaget-vid-vertieres-1803",
+      "eventId": "slaget-vid-vertieres",
       "eventTitle": "Slaget vid Vertières",
-      "file": "images/events/slaget-vid-vertieres-1803.webp",
+      "file": "images/events/slaget-vid-vertieres.webp",
       "kind": "historisk",
       "credit": "Kitanago / Wikimedia Commons",
       "license": "CC BY-SA 4.0",
@@ -20136,6 +20301,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Latrun-Police-Building.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sts-1-columbia-forsta-rymdfarjan-1981",
+      "eventTitle": "Rymdfärjan Columbia gör den första färden",
+      "file": "images/events/sts-1-columbia-forsta-rymdfarjan-1981.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981",
+        "title": "NASA Image and Video Library: Space Shuttle Projects (uppskjutningen av STS-1) (8111969)",
+        "url": "https://images.nasa.gov/details/8111969",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -23127,6 +23307,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Emiliano_Zapata4.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "zarya-forsta-modulen-till-iss-1998",
+      "eventTitle": "Zarya, första modulen till Internationella rymdstationen, skjuts upp",
+      "file": "images/events/zarya-forsta-modulen-till-iss-1998.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-zarya-forsta-modulen-till-iss-1998",
+        "title": "NASA Image and Video Library: Zenith (-ZA/Plane III) side of the FGB/Zarya (sts088-719-059)",
+        "url": "https://images.nasa.gov/details/sts088-719-059",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {

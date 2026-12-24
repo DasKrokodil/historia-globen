@@ -443,7 +443,10 @@ function isValidDate(y, m, d) {
   return d >= 1 && d <= maxDays[m - 1];
 }
 
-export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
+/** Språk där snedstreck skrivs dag före månad (14/07/1789). Engelskan har inget: 07/04/1776 betyder olika dagar i Storbritannien och USA (#4612). */
+const SLASH_DATE_LANGS = ['fr', 'es'];
+
+export function parseYearInput(text, defaultEra = 'ce', now = new Date(), lang = LANG) {
   const value = String(text ?? '').trim();
   if (!value) return { type: 'invalid', year: null, date: null, error: ui('time.error.input') };
   // Ett inledande minustecken (#4265, ändrar #1075) betyder f.Kr., som besökaren menar: −2500 är 2500 f.Kr. (astronomiskt 1 − 2500 = −2499),
@@ -466,6 +469,15 @@ export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
     const [y, mo, d] = value.split('-').map(Number);
     if (!isValidDate(y, mo, d)) return { type: 'invalid', year: null, date: null, error: ui('time.error.date') };
     return { type: 'date', year: y, date: value };
+  }
+
+  // Dag.månad.år på alla språk och dag/månad/år på franska och spanska (#4612). Året skrivs med fyra siffror, som i ISO-datumet.
+  const dmy = /^(\d{1,2})([./])(\d{1,2})\2(\d{4})$/.exec(value);
+  if (dmy) {
+    if (dmy[2] === '/' && !SLASH_DATE_LANGS.includes(lang)) return { type: 'invalid', year: null, date: null, error: ui('time.error.slashDate') };
+    const d = Number(dmy[1]), mo = Number(dmy[3]), y = Number(dmy[4]);
+    if (!isValidDate(y, mo, d)) return { type: 'invalid', year: null, date: null, error: ui('time.error.date') };
+    return { type: 'date', year: y, date: `${dmy[4]}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
   }
 
   const full = /^\d{8}$/.exec(value);
@@ -1004,9 +1016,14 @@ export function loadSpread() {
 }
 
 /** Schematiska banor runt jorden (data/rymd-banor.json, #3742) och källregistret, när lagret slås på eller Om källorna öppnas. */
-let orbitsPromise = null;
+let orbitsPromise = null, orbitDocPromise = null;
+/** Bara bandatan, utan källregistret: rymdobjekten i rörelse (#4670) hämtar den direkt efter starten. */
+export function loadOrbitObjects() {
+  orbitDocPromise ??= getJSON('data/rymd-banor.json').catch(err => { orbitDocPromise = null; throw err; });
+  return orbitDocPromise;
+}
 export function loadOrbits() {
-  orbitsPromise ??= Promise.all([getJSON('data/rymd-banor.json'), loadSources()]).then(([doc]) => (DATA.orbits = doc))
+  orbitsPromise ??= Promise.all([loadOrbitObjects(), loadSources()]).then(([doc]) => (DATA.orbits = doc))
     .catch(err => { orbitsPromise = null; throw err; });
   return orbitsPromise;
 }

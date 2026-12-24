@@ -1,0 +1,183 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 15,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 98,
+ "sista_mått": {
+  "vyn": "360×740",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 44,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"10 händelser nära varandra: 5 kulturhänd\"",
+    "tacks_av": "button.gorigin \"Buddhism uppstod här: Buddha grundar bud\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "button.gorigin.gempire \"Kungariket Benin, stat utan känd gräns, \"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"46 händelser nära varandra: 9 kulturhänd\"",
+    "tacks_av": "p.rl-hint \"Klicka på ett färgat område för att se r\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "button.gorigin.gempire \"Sultanatet Kilwa, stat utan känd gräns, \"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Tysk-romerska riket: rikets symbol. Öppn\"",
+    "tacks_av": "span \"Klicka på ett färgat område för att se r\"",
+    "rutor": "26×26"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"10 händelser nära varandra: 5 kulturhänd\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 religiösa h\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 händelser i\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"46 händelser nära varandra: 9 kulturhänd\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 upptäcktsre\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 upptäcktsre\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Ilkhanatet: rikets symbol. Öppnar faktar\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Chagatai-khanatet: rikets symbol. Öppnar\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Gyllene horden: rikets symbol. Öppnar fa\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Tysk-romerska riket: rikets symbol. Öppn\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Kristendom uppstod här: Jesus korsfästs,\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Islam uppstod här: Islams början: Muhamm\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Buddhism uppstod här: Buddha grundar bud\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.rl-hint-close \"Stäng\"",
+    "storlek": "36×36"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "span.rl-more \"+2\"",
+    "storlek": "10 px",
+    "text": "+2"
+   },
+   {
+    "var": "span \"Klicka på ett färgat område för att se r\"",
+    "storlek": "11.5 px",
+    "text": "Klicka på ett färgat område fö"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 51
+ }
+}

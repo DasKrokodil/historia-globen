@@ -45,10 +45,10 @@ BASE_LANG = 'sv'
 # Datafilerna med innehåll som sidan visar. Utkast (data/utkast/), de byggda filerna (data/genererat/,
 # data/events.json) och gränssnittets texter (data/ui/, som tests/i18n.test.mjs kontrollerar) ingår inte.
 FILES = [
-    'data/handelser/*.json', 'data/empires/*.json', 'data/routes/*.json', 'data/turer/*.json',
+    'data/handelser/*.json', 'data/empires/*.json', 'data/routes/*.json', 'data/turer/*.json', 'data/turer/jordens/*.json',
     'data/funfacts.json', 'data/religions.json', 'data/intro.json', 'data/upptackt.json', 'data/vyer.json',
     'data/bildlager.json', 'data/styles.json', 'data/missuppfattningar.json', 'data/perioder.json', 'data/teman.json',
-    'data/spridning.json', 'data/arter.json', 'data/rymd.json', 'data/nytt.json', 'data/geologi.json', 'data/jordens/*.json',
+    'data/spridning.json', 'data/arter.json', 'data/rymd.json', 'data/nytt.json', 'data/geologi.json', 'data/geologi-forklaringar.json', 'data/jordens/*.json',
 ]
 NOTE = ('Genereras av tools/oversattning.py (#675). baseline: oöversatta texter per fil och språk, som bara får '
         'minska. register: kontrollsummor "svenska:översättning" per språk, som visar när en översättning har '
