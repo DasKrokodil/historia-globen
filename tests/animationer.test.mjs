@@ -189,7 +189,7 @@ test('Krakatau 1883: Stracheys klockslag, stegen följer dem, och den utjämnade
   const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: tr.places.some(p => p.row === i) ? 6 : 1 }));
   const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })), 25);
   for (const [i, p] of platser.entries()) assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (p.vikt > 1 ? 0.25 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(2)} mot ${p.h.toFixed(2)} h`);
-  const mitt = fart.map(f => Math.PI / f), steg = (m.steps[2].at - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours; // "knappt 18 timmar" till motpunkten
+  const mitt = fart.map(f => Math.PI / f), steg = (m.steps[2].at - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours; // "ungefär 18 timmar" till motpunkten
   assert.ok(Math.abs(mitt.reduce((a, b) => a + b) / 360 - steg) < 0.25, `${mitt.reduce((a, b) => a + b) / 360}`);
 });
 
