@@ -36,6 +36,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
@@ -101,6 +102,13 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `point` är en plats vars tid inte räknas in i farten (motpunkten), `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
+
+## Nedfallet: `nedfall`
+Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tjernobyl 1986 är förlagan.
+
+- `columns`: `["lat", "lon", "from", "to"]`. `from` och `to` är dagar efter `start` (0 = samma dag); två olika tal är ett spann i källan. Rad 0 är platsen där det började. `hours`, `play`, `camera` och `places` betyder samma sak som i `vag`, men varje plats har `row`.
+- Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
+- `utanSken: true` i en scen släcker händelsernas färgade sken på kartan så länge animationen visas. Använd det för katastrofer.
 
 ## Prov att den syns
 

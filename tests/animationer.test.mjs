@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, bage, underBanan } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -253,4 +253,26 @@ test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => 
 test('Lindbergh: det är natt när texten säger det', () => {
   const natt = timmeVid(flygning.steps, flygning.steps[2].at);
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});
+
+test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i rätt ordning och stegen följer datumen', () => {
+  const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), tr = las(post.track);
+  assert.deepEqual(tr.columns, ['lat', 'lon', 'from', 'to']);
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5); // rad 0 är kraftverket
+  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row].slice(2);
+  assert.deepEqual(['Polen', 'Sverige', 'Österrike', 'Grekland', 'Storbritannien'].map(rad), [[1, 1], [1, 1], [3, 3], [6, 6], [6, 6]]); // 27 april, 29 april och 2 maj
+  const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: i ? (r[2] + r[3]) / 2 + 0.5 : 0 }));
+  for (const p of platser) assert.ok(Math.abs(dagVid(platser, p.at).dag - p.dag) < 0.5, String(p.at)); // utjämningen flyttar ingen plats mer än ett halvt dygn
+  assert.equal(dagVid(platser, [30.1, 51.39]).tat, 1);
+  assert.equal(dagVid(platser, [60, 60]).tat, 0); // långt från alla platser finns ingen slöja
+  const dag = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
+  assert.equal(dag(post.steps[1].at), 1.5); // steget om den 27 april
+  assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
+});
+
+test('katastroferna: sista steget säger att det var en tragedi, och ett spann av dödsoffer har sin källa', () => {
+  const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), slut = post.steps.at(-1).text;
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(slut[l].includes(ord), l);
+  for (const k of ['who-2005-tjernobyl', 'iarc-2006-tjernobyl']) assert.ok(post.sources.includes(k));
 });

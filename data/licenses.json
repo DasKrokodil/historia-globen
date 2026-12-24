@@ -15,15 +15,20 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "iaea-1991-tjernobyl-oversikt",
+        "iaea-2006-tjernobyl-miljo",
+        "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
         "nikolov-solnitsata-2016",
-        "wang-2021-dickinsonia"
+        "wang-2021-dickinsonia",
+        "who-2005-tjernobyl"
       ]
     },
     {
       "license": "Bara länkad källa",
       "sourceIds": [
-        "hawc-2022-hunga-tryckvag"
+        "hawc-2022-hunga-tryckvag",
+        "osti-hull-1987-tjernobyl"
       ]
     },
     {
