@@ -66,12 +66,13 @@
             "askmoln",
             "balte",
             "strid",
-            "serie"
+            "serie",
+            "samtidighet"
           ], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
           "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
           "caption": { "$ref": "#/$defs/text", "description": "Vad som är belagt och vad som är förenklat. Texten Illustration, inte skalenlig visas alltid före (data/ui/)." },
-          "events": { "type": "array", "minItems": 3, "maxItems": 30, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "Bara scenen serie: händelserna som tänds, i årsordning. Plats, år och osäkerhet kommer ur händelserna." },
+          "events": { "type": "array", "minItems": 3, "maxItems": 30, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "Scenerna serie och samtidighet: händelserna som tänds, i årsordning. Plats, år och osäkerhet kommer ur händelserna." },
           "steps": {
             "description": "Raderna som visas medan animationen går, i tidsordning. at: millisekunder från start; det första är 0. event: händelsen vars plats märks ut när steget börjar.",
             "type": "array", "minItems": 1, "maxItems": 8,

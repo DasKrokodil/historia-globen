@@ -27,6 +27,7 @@ const SCENER = {
   strid: () => import('./animationer/strid.js'),
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),
+  samtidighet: () => import('./animationer/samtidighet.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -70,7 +71,7 @@ export async function createAnimationer(app) {
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
   $('labels').after(etiketter);
 
-  let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
+  let nu = null; // { post, grupp, scen, lappar, matt, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag, rymd: en punkt ovanför klotet, som scenen flyttar); tand(true) när animationen har nått dit. */
   function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false, punkt = null } = {}) {
@@ -205,7 +206,8 @@ export async function createAnimationer(app) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
     // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
-    const lag = smalt.matches && (innerHeight < 720 || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
+    // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
+    const lag = smalt.matches && (innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
@@ -235,7 +237,7 @@ export async function createAnimationer(app) {
     if (timeline.playing) timeline.pause();
     const forraZoom = nu?.forraZoom ?? globe.zoom, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
     nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
     slack(!!nu.scen.utanSken);
@@ -311,7 +313,7 @@ export async function createAnimationer(app) {
       const p = ogonblick.progress();
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
-    }
+    } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
     if (nu) placeraLappar();
   }, () => ogonblick.state === 'playing' && !!nu);
 
