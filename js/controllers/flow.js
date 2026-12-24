@@ -11,6 +11,8 @@
 //
 // Flödets klocka går bara medan uppspelningen spelar, och står still när den är pausad, när Lugn rörelse är vald och när webbläsaren
 // säger prefers-reduced-motion (villkor 3 i beslutet). Prickarna ritas då på sina platser utan att röra sig.
+import { loadSources } from '../model.js';
+
 export const FLOW_PARAM = 'flodesprov';
 export const FLOW_WIDTH_PARAM = 'flodesbredd';
 export const FLOW_PROV_URL = 'data/prov/flodesprov.json';
@@ -61,6 +63,7 @@ export function createFlow(app, { search = location.search } = {}) {
   }
 
   routes.flowOn = true;
+  loadSources().then(() => app.refresh()).catch(() => {}); // källänkarna i teckenförklaringen (#3750)
   fetch(FLOW_PROV_URL)
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${FLOW_PROV_URL}: ${r.status}`))))
     .then(prov => { routes.setFlowOverlay(prov); app.refresh(); })

@@ -939,7 +939,7 @@ export class Panel {
   /**
    * Panelens höjd. Den ligger under knappgruppen uppe till höger (som i smal skärm kan ha flera rader) och slutar ovanför reglagen:
    * i dator ovanför stegknapparna (#4202, MD-16: på iPad stående täckte den dem, eftersom 150 px reserv inte räckte), i mobil ett kompakt ark
-   * (22 dvh, men minst så högt att rubrik och flikar ryms) eller stort (högst 60 procent). Anropas vid öppning, lägesbyte och storleksändring.
+   * (22 dvh, men minst så högt att rubrik, flikar och en hel rad ryms) eller stort (högst 60 procent). Anropas vid öppning, lägesbyte och storleksändring.
    */
   fit() {
     const { root } = this;
@@ -957,7 +957,12 @@ export class Panel {
     const reserve = Math.max(150, controls && controls.height > 0 ? Math.ceil(innerHeight - controls.top) + 10 : 0);
     if (!narrow) root.style.maxHeight = `calc(100dvh - ${r.bottom + reserve}px)`; // i dator går lådan ner till stegknapparna
     else if (root.dataset.size === 'full') root.style.maxHeight = `min(60vh, calc(100dvh - ${r.bottom + reserve}px))`;
-    else root.style.maxHeight = 'max(168px, 22dvh)';
+    else {
+      // Kompakt ark: minst en hel rad ska synas (#4610), men aldrig mer än 60 procent av skärmen
+      const row = [...(this.list?.querySelectorAll('li.event-item') ?? [])].find(li => li.getClientRects().length);
+      const need = row ? Math.ceil(row.getBoundingClientRect().bottom + this.list.scrollTop - root.getBoundingClientRect().top) + 2 : 0;
+      root.style.maxHeight = `max(168px, 22dvh, min(${need}px, 60vh))`;
+    }
   }
 
   /** Öppna eller stäng listan "Samtidigt i världen". */
@@ -1211,6 +1216,7 @@ export class Panel {
       if (focusedTab) this.tabs.querySelector(`[data-tab="${focusedTab}"]`)?.focus({ preventScroll: true });
     }
     // Riktiga knappar: Enter och mellanslag fungerar av sig själva
+    this.fit(); // det kompakta arkets höjd följer första radens höjd (#4610)
     for (const b of this.list.querySelectorAll('.event-btn')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     for (const b of this.list.querySelectorAll('[data-region]')) b.addEventListener('click', () => { const key = `${b.dataset.region}|${b.dataset.kind}`; this.expandedRegions.has(key) ? this.expandedRegions.delete(key) : this.expandedRegions.add(key); this.render(visible, year, window, eventsOn, labels); });
   }
