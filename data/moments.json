@@ -365,6 +365,69 @@
         } }
       ],
       "track": "data/animationer/formorkelsen-i-sobral-1919.json"
+    },
+    {
+      "event": "southern-cross-over-stilla-havet-1928", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hawaii-aviation-kingsford-smith", "swopes-southern-cross-1928", "china-mail-1928-06-11", "wp-southern-cross-aircraft", "ourairports"],
+      "caption": {
+        "sv": "Sträckorna ritas raka och i jämn fart; den verkliga vägen visas inte. Planet är förstorat. Den sista starten skedde från stranden Naselai nära Suva. Datum i världstid (UTC).",
+        "en": "The legs are drawn straight and at a steady speed; the actual course is not shown. The plane is enlarged. The last take-off was from Naselai beach near Suva. Dates in universal time (UTC).",
+        "de": "Die Etappen sind gerade und gleichmäßig gezeichnet; der tatsächliche Kurs ist nicht gezeigt. Das Flugzeug ist vergrößert. Der letzte Start erfolgte vom Strand Naselai bei Suva. Daten in Weltzeit (UTC).",
+        "es": "Los tramos se dibujan rectos y a velocidad constante; no se muestra el recorrido real. El avión está ampliado. El último despegue fue desde la playa de Naselai, cerca de Suva. Fechas en tiempo universal (UTC).",
+        "fr": "Les étapes sont tracées droites et à vitesse constante ; le trajet réel n’est pas montré. L’avion est agrandi. Le dernier décollage eut lieu de la plage de Naselai, près de Suva. Dates en temps universel (UTC)."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "Den 31 maj 1928 lyfter fyra flygare från Oakland i planet Southern Cross.",
+          "en": "On 31 May 1928, four airmen take off from Oakland in the Southern Cross.",
+          "de": "Am 31. Mai 1928 starten vier Flieger in der Southern Cross von Oakland.",
+          "es": "El 31 de mayo de 1928, cuatro aviadores despegan de Oakland en el Southern Cross.",
+          "fr": "Le 31 mai 1928, quatre aviateurs décollent d’Oakland à bord du Southern Cross."
+        } },
+        { "at": 4100, "hour": 0, "text": {
+          "sv": "De ska till Australien. Först väntar Hawaii.",
+          "en": "They are bound for Australia. First comes Hawaii.",
+          "de": "Das Ziel ist Australien. Erste Station: Hawaii.",
+          "es": "Van a Australia. La primera escala es Hawái.",
+          "fr": "Ils vont en Australie. Première étape : Hawaï."
+        } },
+        { "at": 7000, "hour": 27.45, "text": {
+          "sv": "Efter 27 timmar når de Hawaii, där de vilar.",
+          "en": "After 27 hours they reach Hawaii, where they rest.",
+          "de": "Nach 27 Stunden erreichen sie Hawaii und ruhen aus.",
+          "es": "Tras 27 horas llegan a Hawái, donde descansan.",
+          "fr": "Après 27 heures, ils se reposent à Hawaï."
+        } },
+        { "at": 9800, "hour": 70.9, "text": {
+          "sv": "Nu kommer den längsta sträckan: över 34 timmar till Fiji.",
+          "en": "Now comes the longest leg: more than 34 hours to Fiji.",
+          "de": "Nun folgt die längste Etappe: über 34 Stunden bis Fidschi.",
+          "es": "Ahora viene el tramo más largo: más de 34 horas hasta Fiyi.",
+          "fr": "Puis l’étape la plus longue : plus de 34 heures jusqu’aux Fidji."
+        } },
+        { "at": 13000, "hour": 105.5, "text": {
+          "sv": "De landar på en kricketplan i Suva.",
+          "en": "They land on a cricket ground in Suva.",
+          "de": "Sie landen auf einem Kricketplatz in Suva.",
+          "es": "Aterrizan en un campo de críquet en Suva.",
+          "fr": "Ils se posent sur un terrain de cricket."
+        } },
+        { "at": 15100, "hour": 178.4, "text": {
+          "sv": "På sista sträckan driver en storm dem ur kurs.",
+          "en": "On the last leg a storm blows them off course.",
+          "de": "Zuletzt treibt sie ein Sturm vom Kurs ab.",
+          "es": "Al final, una tormenta los desvía del rumbo.",
+          "fr": "À la fin, une tempête les dévie de leur route."
+        } },
+        { "at": 17500, "hour": 199.95, "text": {
+          "sv": "Den 9 juni landar Southern Cross i Brisbane. Det är den första flygningen från USA:s fastland till Australien.",
+          "en": "On 9 June the Southern Cross lands in Brisbane. It is the first flight from the US mainland to Australia.",
+          "de": "Am 9. Juni landet die Southern Cross in Brisbane. Es ist der erste Flug vom US-Festland nach Australien.",
+          "es": "El 9 de junio, el Southern Cross aterriza en Brisbane. Es el primer vuelo del territorio continental de Estados Unidos a Australia.",
+          "fr": "Le 9 juin, le Southern Cross atterrit à Brisbane. C’est le premier vol des États-Unis continentaux vers l’Australie."
+        } }
+      ],
+      "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     }
   ],
   "journeys": [
