@@ -1,6 +1,6 @@
 # Animationer på globen: så bygger du en till (#4739)
 
-Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
+Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Delarna
 

@@ -3394,7 +3394,7 @@ async function run(browser, vp) {
       await tp.goto(`${BASE}?prova=${prova}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `manskugga:${l}`, { timeout: T.load });
-      if (!hash) { await prov(tp, lage); if (errs.length) throw new Error(errs.join(' | ')); return; }
+      if (!hash.includes('events')) { await prov(tp, lage); if (errs.length) throw new Error(errs.join(' | ')); return; }
       await tp.locator(`#event-list .event-btn[data-id="${animId}"]`).waitFor({ state: 'attached', timeout: T.step });
       await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), animId);
       await tp.locator(`#detail[data-event-id="${animId}"]`).waitFor({ state: 'visible', timeout: T.step });
@@ -3457,7 +3457,7 @@ async function run(browser, vp) {
   });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
     const steg = await animSteg(), matt = [];
-    // #4772: från startvyn, där lagret Händelser är av, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget
+    // #4772: med lagret Händelser av, som i startvyn, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget
     const startaFranBorjan = async tp => {
       const oppna = tp.locator('#animation-oppna');
       await oppna.waitFor({ timeout: T.load });
@@ -3487,7 +3487,7 @@ async function run(browser, vp) {
       await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="formorkelsen-i-sobral-1919"]').click());
       await tp.locator('#detail[data-event-id="formorkelsen-i-sobral-1919"] [data-moment]').click({ timeout: T.step });
       await lage('playing');
-    }, '');
+    }, '#y=1919&l=funfacts,moments');
     await animKor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
       await startaFranBorjan(tp);
       await lage('still');
@@ -3496,7 +3496,7 @@ async function run(browser, vp) {
       await tp.locator('#animation-stang').click();
       await lage('');
       syns('banan vid lugn rörelse', linje, await animFarg(tp, '--lamp', 30), 300);
-    }, '');
+    }, '#y=1919&l=funfacts,moments');
     return matt.join(', ');
   });
   await check('Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)', async () => {
