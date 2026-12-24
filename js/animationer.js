@@ -12,6 +12,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  vag: () => import('./animationer/vag.js'),
   rutt: () => import('./animationer/rutt.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
@@ -87,7 +88,7 @@ export async function createAnimationer(app) {
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
     const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
-    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); }
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
@@ -111,6 +112,9 @@ export async function createAnimationer(app) {
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
     globe.setViewLift(Math.max(0, globe.centerY() - (topp + botten) / 2));
   }
+  // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
+  const matare = new ResizeObserver(() => lyft());
+  for (const el of [ruta, document.querySelector('.masthead')]) matare.observe(el);
   function stada() {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });

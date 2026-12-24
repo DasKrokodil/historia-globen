@@ -3333,14 +3333,14 @@ async function run(browser, vp) {
       if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=musik${vy}`);
       await oppna();
-      const ruta = tp.locator('#detail .detail-musik'), ljud = ruta.locator('audio');
+      const ruta = tp.locator('#detail .detail-musik').filter({ has: tp.locator('audio') }), ljud = ruta.locator('audio');
       await ruta.waitFor({ timeout: T.load });
       if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
       if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
       const kalla = ruta.locator('details.musik-kalla');
-      if (await kalla.locator('a').isVisible()) throw new Error('källan ska ligga bakom knappen');
+      if (await kalla.locator('a').first().isVisible()) throw new Error('källan ska ligga bakom knappen');
       await kalla.locator('summary').click();
-      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
+      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').first().getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
       if ((await kalla.locator('summary').boundingBox()).height < 44) throw new Error('källknappen är lägre än 44 px');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik.png`) });
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
@@ -3822,6 +3822,62 @@ async function run(browser, vp) {
       await animSlut(tp, steg);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
+  });
+  // Syns animationen? Skärmbilden med dess 3D-objekt jämförs med samma vy utan dem (#4772). gruppen fångas när den läggs på klotet.
+  const fangaAnimation = tp => tp.evaluate(async () => {
+    const { THREE } = await import(new URL('js/globe.js', document.baseURI).href), lagg = THREE.Object3D.prototype.add;
+    THREE.Object3D.prototype.add = function (...o) { for (const x of o) if (x.material?.uniforms?.runt) window.__vag = x; return lagg.apply(this, o); };
+  });
+  const animationSyns = async (tp, minst) => {
+    const bild = async synlig => {
+      await tp.evaluate(v => { window.__vag.visible = v; document.dispatchEvent(new Event('visibilitychange')); }, synlig);
+      await tp.waitForTimeout(400);
+      return PNG.sync.read(await tp.screenshot());
+    };
+    const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
+    let med = await bild(true), brus = Infinity; // vänta tills två bilder i rad är lika (etiketter och glöd tonas in)
+    for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
+    const n = skilda(med, await bild(false));
+    await bild(true);
+    if (n < minst || n < brus * 3) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
+    return `${n} bildpunkter, brus ${brus}`;
+  };
+  await check('Provläget Animationer: tsunamin 1960 startar bara när besökaren trycker, når Hilo vid källans tid och slutar med texten om tragedin (#4739)', async () => {
+    const id = 'jordbavningen-i-valdivia-1960';
+    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
+      await kort.click();
+      await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[2].text.sv, { timeout: T.load });
+      const hilo = tp.locator('.animation-etikett', { hasText: 'Hilo' });
+      if (!(await hilo.innerText()).includes('09:58')) throw new Error(`etiketten vid Hilo: ${await hilo.innerText()}`);
+      // Skyltarna följer sina platser: den fria ytan mäts om när sidhuvudets notiser har försvunnit, och klockan får plats i rutan
+      const trangt = await tp.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect(), topp = r('.masthead').bottom, y = [...document.querySelectorAll('.animation-etikett')].filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().top);
+        const k = document.querySelector('.animation-klocka');
+        return k.scrollWidth > k.clientWidth ? 'klockan får inte plats i rutan' : innerWidth <= 760 && Math.min(...y) > topp + 60 ? `skyltarna ligger för lågt: ${y} mot ${topp}` : '';
+      });
+      if (trangt) throw new Error(trangt);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tsunami.png`) });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
+      const text = await tp.locator('#animation').innerText();
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes('23 maj 19:11') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
+    } finally { await tctx.close(); }
   });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
     const steg = await animSteg(), matt = [];
@@ -30413,9 +30469,9 @@ async function run(browser, vp) {
     return 'Cheopspyramiden och Eiffeltornet: två led med källa och uträkningen 300 m ÷ 146,6 m ≈ 2 gånger';
   });
 
-  // Samma krig, andra namn (#558, #2608, #2610): andra världskriget har fältet perspectives med en rad per sida, märkt experiment.
+  // Namnspåret (#558, #2608, #2610): andra världskriget har fältet perspectives med ett namn och ett tidsband per sida, märkt experiment.
   // Ett krig utan fältet får ingen ruta. Riktig data: inget styrs om i minnet.
-  await check('faktarutan visar "Samma krig, andra namn" märkt experiment, med källa per sida (#2610)', async () => {
+  await check('faktarutan visar Namnspåret "Kriget har flera namn" märkt experiment, med källa per sida (#558, #2610)', async () => {
     const pPage = await context.newPage();
     const msgs = [];
     pPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
@@ -30443,7 +30499,7 @@ async function run(browser, vp) {
       await pPage.waitForSelector('#detail .detail-perspectives', { timeout: T.step });
       const box = pPage.locator('#detail .detail-perspectives');
       const text = (await box.textContent()).replace(/\s+/g, ' ');
-      if (!/Samma krig, andra namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Kriget har flera namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
       if (!/Experiment/.test(text)) throw new Error('märkningen Experiment saknas');
       if (!/Великая Отечественная война/.test(text)) throw new Error('Rysslands namn saknas');
       const rows = await box.locator('[data-perspective]').count();
@@ -30453,7 +30509,40 @@ async function run(browser, vp) {
       const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
       if (await box.evaluate(el => !!el.closest('.story'))) throw new Error('perspektiven ska stå utanför krigets berättelse');
+      // I den vanliga faktarutan avgör året vilka namn som räknar in det: samma svar i bandet, i texten för skärmläsare och i raden under.
+      // Året flyttas med tidsreglaget medan rutan är öppen, så att den följer med utan att ritas om
       await pPage.click('#focus-exit');
+      await pPage.goto(`${BASE}#y=1940`);
+      await pPage.reload();
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const rad = pPage.locator('#event-list .event-btn[data-id="andra-varldskriget"]').first();
+      await rad.waitFor({ state: 'attached', timeout: T.step });
+      await rad.evaluate(el => el.click());
+      await box.waitFor({ state: 'attached', timeout: T.step });
+      for (const [y, antal] of [[1940, 3], [1938, 2], [1946, 0]]) {
+        await pPage.focus('#track');
+        for (let i = 0; i < 40; i++) {
+          const nu = Number(await pPage.getAttribute('#track', 'aria-valuenow'));
+          if (nu === y) break;
+          await pPage.keyboard.press(nu < y ? 'ArrowRight' : 'ArrowLeft');
+        }
+        await pPage.waitForFunction(v => document.querySelector('#detail [data-names-year]')?.textContent.startsWith(`${v}:`), y, { timeout: T.step });
+        const m = await box.evaluate(el => ({ year: el.querySelector('[data-names-year]').textContent, inne: el.querySelectorAll('[data-state="during"]').length,
+          text: [...el.querySelectorAll('[data-name-state]')].filter(x => / räknas in\)/.test(x.textContent)).length, streck: el.querySelectorAll('[data-name-year]:not([hidden])').length,
+          ordning: [...el.querySelectorAll('[data-perspective]')].map(x => Number(x.dataset.start)) }));
+        if (m.inne !== antal || m.text !== antal || !m.year.startsWith(`${y}: ${antal} av ${rows}`)) throw new Error(`${y}: väntade ${antal} namn, fick ${JSON.stringify(m)}`);
+        if (m.streck !== (y > 1945 ? 0 : rows)) throw new Error(`${y}: fel antal årsstreck (${m.streck})`);
+        if (m.ordning.some((v, i, a) => i && v < a[i - 1])) throw new Error(`namnen står inte efter startår: ${m.ordning}`);
+      }
+      // Tangentbord: Enter öppnar ett namn och visar originalnamnet i egen skrift; året ändras inte
+      const ry = box.locator('[data-perspective]', { hasText: 'Stora fosterländska kriget' });
+      const hash = await pPage.evaluate(() => location.hash);
+      await ry.locator('summary').focus();
+      await pPage.keyboard.press('Enter');
+      await ry.locator('[lang="ru"]').waitFor({ state: 'visible', timeout: T.step });
+      if (await pPage.evaluate(() => location.hash) !== hash) throw new Error('ett öppnat namn ändrade läget');
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await open('koreakriget', 'war:koreakriget', /Koreakriget/i);
       if (await pPage.locator('#detail .detail-perspectives').count()) throw new Error('Koreakriget har inga perspektiv men fick en ruta');
       await pPage.click('#focus-exit');

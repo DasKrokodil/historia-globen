@@ -245,7 +245,8 @@ copy data/musik.json
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
 for piece in json.load(open('data/musik.json'))['pieces']:
-    print(piece['file'])
+    if piece.get('file'):
+        print(piece['file'])
 PY
 )
 

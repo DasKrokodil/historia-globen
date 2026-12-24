@@ -1392,11 +1392,6 @@ async function start() {
     try { await (await import('./animationer.js')).createAnimationer(app); }
     catch (err) { console.error('Provläget Animationer kunde inte startas', err); }
   }
-  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
-  if (isProva('perspektiv')) {
-    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
-    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
-  }
   // Rymdobjekt i rörelse (#60, #4670): på som standard, av med valet i Lager. Väntas inte in, så att resten av starten inte fördröjs.
   import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
     .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
