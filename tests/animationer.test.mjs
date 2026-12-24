@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, bage } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -107,6 +107,19 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 12200 + 4800 * (sken[6] - sken[5]) / (sken[7] - sken[5]), steg = post.steps.map(s => s.at);
   assert.ok(steg[2] <= skenMs && skenMs < steg[3]);
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
+});
+
+test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och stegen följer flykten', () => {
+  const post = animationer.find(m => m.event === 'goddards-raket-auburn-1926'), [t, hojd, avstand, vag] = las(post.track).rows.at(-1);
+  assert.deepEqual([t, hojd, avstand, vag], [2.5, 12.5, 56, 67]);
+  const b = bage({ hojd, avstand, vag });
+  assert.ok(Math.abs(b.langd - vag) < 0.01 && Math.abs(b.topp.y - hojd) < 0.01);
+  assert.deepEqual(b.at(0), { x: 0, y: 0 });
+  assert.ok(Math.abs(b.at(1).x - avstand) < 1e-6 && Math.abs(b.at(1).y) < 1e-6);
+  // TAND och LYFT i raket.js; nedslaget är 2,5 sekunder efter lyftet, i verklig tid
+  const steg = post.steps.map(s => s.at);
+  assert.equal(steg[2], 8600); assert.equal(steg[3], 11900);
+  assert.equal(steg[4], 11900 + t * 1000);
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {

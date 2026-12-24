@@ -2378,6 +2378,8 @@
   "animation.illustration": "Ilustración, no a escala.",
   "animation.clock": "{time} hora universal",
   "animation.after": "{time} tras el destello",
+  "animation.sketch": "Dibujo ampliado",
+  "animation.engine": "Motor",
   "animation.about": "hacia las {time}",
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
   "animation.sayDone": "El instante ha terminado. {text}",
