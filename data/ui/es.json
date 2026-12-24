@@ -2393,6 +2393,7 @@
   "animation.height": "a unos {km} km de altura",
   "animation.reach": "Anillo: a unos {km} km",
   "animation.sketch": "Dibujo ampliado",
+  "animation.schematic": "Esquema · N ↑",
   "animation.engine": "Motor",
   "animation.moonEnlarged": "La Luna, ampliada",
   "animation.about": "hacia las {time}",

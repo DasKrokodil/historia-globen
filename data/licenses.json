@@ -15,6 +15,8 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "auschwitz-museet-antalet-offer",
+        "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
         "de-jong-boers-1995-tambora",
@@ -33,7 +35,8 @@
         "rerf-faq-dodstal",
         "thony-2017-eratosthenes",
         "wang-2021-dickinsonia",
-        "who-2005-tjernobyl"
+        "who-2005-tjernobyl",
+        "yad-vashem-fragor"
       ]
     },
     {
@@ -384,6 +387,7 @@
         "unesco-douro-1046",
         "unesco-mafra-1573",
         "ut-austin-nixtamalisering-san-bartolo",
+        "uw-silk-road-shiji-123",
         "valla-2021-alps",
         "vic-gov-bringing-them-home",
         "visitgreenland-myths-legends",
@@ -11053,6 +11057,7 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "un-a-res-60-7",
         "un-news-eccc-2018"
       ]
     },
@@ -12382,6 +12387,7 @@
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
+        "hirth-1917-chang-kien",
         "hsg-cypern",
         "hsg-malta",
         "ia-bushman-folklore-1911",
@@ -14399,7 +14405,9 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "faulkner-mhm-crecy",
         "fordham-oau-charter",
+        "froissart-crecy-fordham",
         "jta-operation-solomon",
         "jvl-operation-solomon",
         "loc-law-abolition-slavery-ethiopia",
@@ -15036,7 +15044,8 @@
         "snl-walt-disney",
         "snl-william-shakespeare",
         "snl-winston-churchill",
-        "snl-wolfgang-amadeus-mozart"
+        "snl-wolfgang-amadeus-mozart",
+        "snl-zhang-qian"
       ]
     },
     {
