@@ -186,6 +186,18 @@ test('vågen: fälten som scenen behöver finns, och platsernas rader finns', ()
   }
 });
 
+test('Storeggaskredet: tiden räknas från skredet, inget klockslag ges och stegen följer modellens tider', () => {
+  const post = animationer.find(m => m.event === 'storeggaskredet'), tr = las(post.track), fran = byId[post.event].location.coordinates;
+  assert.equal(tr.start, undefined); // ingen källa vet dagen eller klockslaget
+  assert.deepEqual(tr.rows.slice(3, 5).map(r => r[2]), [90, 90]); // Shetland och Färöarna efter 1,5 timmar
+  assert.ok(tr.rows.every(r => r[2] <= tr.hours * 60));
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / (tr.hours * 60));
+  assert.deepEqual(post.steps.slice(1).map(s => s.at), [at(35), at(90), at(120)]);
+  const fart = tr.rows.map(([lat, lon, min]) => vinkel(fran, [lon, lat]) * 6371 / (min / 60)); // km/h: en rimlig fart för en våg i öppet hav och på sockeln
+  assert.ok(fart.every(v => v > 200 && v < 800), fart.map(Math.round).join());
+  assert.match(post.steps.at(-1).text.sv, /tragedi.*uppskattning/);
+});
+
 test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar när vågen är framme', () => {
   const { m, tr } = vagor.find(v => v.m.event === 'jordbavningen-i-valdivia-1960');
   const rad = namn => tr.rows[tr.places.find(p => p.name.sv.startsWith(namn)).row];
@@ -585,6 +597,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'storeggaskredet',
     'tambora-1815',
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',

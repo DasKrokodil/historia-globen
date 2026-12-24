@@ -4076,6 +4076,7 @@ async function run(browser, vp) {
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
+      { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
