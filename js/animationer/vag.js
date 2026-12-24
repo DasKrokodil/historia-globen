@@ -50,7 +50,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
         a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
         if (hav > 0.5 && d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
-        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO.toFixed(1)}, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
+        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO.toFixed(2)}, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
         gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
         #include <colorspace_fragment>
@@ -60,14 +60,15 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => { runt.dispose(); landbild.dispose(); });
   grupp.add(skal);
 
-  // Utan start (vittnen före världstiden): tiden sedan skalvet, avrundad till tio minuter, till exempel "4 tim 20 min"
+  // Utan start (vittnen före världstiden): tiden sedan skalvet, avrundad till tio minuter, till exempel "4 tim 20 min"; till fem när allt sker på några timmar
+  const STEG = tr.hours > 3 ? 10 : 5, skred = !borjan && !!tr.clock; // skred: utan klockslag och med en egen text för klockan (clock)
   const enhet = unit => new Intl.NumberFormat(LANG === 'en' ? 'en-GB' : LANG, { style: 'unit', unit }), tim = enhet('hour'), min = enhet('minute');
-  const efter = h => { const m = Math.round(h * 6) * 10, hela = Math.floor(m / 60); return [hela && tim.format(hela), (m % 60 || !hela) && min.format(m % 60)].filter(Boolean).join(' '); };
+  const efter = h => { const m = Math.round(h * 60 / STEG) * STEG, hela = Math.floor(m / 60); return [hela && tim.format(hela), (m % 60 || !hela) && min.format(m % 60)].filter(Boolean).join(' '); };
   // En plats utan row är där vågen började; point är en plats vars tid inte ska påverka farten (motpunkten)
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row];
-    const nar = borjan ? klockslag(borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60)) : r.h ? ui('animation.aboutDistance', { distance: efter(r.h) }) : null; // en längd, inte ett klockslag: "environ 40 min", inte "vers"
-    return { ...r, etikett: etikett(r.at, text(p.name), p.time ? text(p.time) : nar, { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: !!borjan && !p.time }) };
+    const nar = borjan ? klockslag(borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60)) : r.h && !(skred && smal()) ? ui('animation.aboutDistance', { distance: efter(r.h) }) : null; // en längd, inte ett klockslag: "environ 40 min", inte "vers"
+    return { ...r, namn: p.name, etikett: etikett(r.at, text(p.name), p.time && !(skred && smal()) ? text(p.time) : nar, { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: !!borjan && !p.time }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
@@ -84,20 +85,21 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 
   return {
     egenKlocka: !!tr.clock || !borjan, langKlocka: !!tr.clock, // ett skalv utan säkert klockslag: rutan räknar tiden efteråt
-    utanKort: !!tr.quiet, utanSken: !!tr.quiet,
+    utanKort: !!tr.quiet, utanSken: !!tr.quiet || skred,
     rita(ms) {
       const h = timme(ms), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
       for (const p of platser) p.etikett.tand(h >= p.h);
-      if (tr.clock) return text(tr.clock).replace('{time}', formatDecimal(Math.floor(h + 1e-6)));
+      if (tr.clock) return text(tr.clock).replace('{time}', skred ? efter(h) : formatDecimal(Math.floor(h + 1e-6)));
       if (!borjan) return ui('animation.afterQuake', { time: efter(h) });
       const nu = new Date(borjan.getTime() + h * 3600e3);
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
     },
+    platser: skred ? platser.map(p => `${text(p.namn)}${p.h ? ` ${ui('animation.aboutDistance', { distance: efter(p.h) })}` : ''}`).join(', ') : '', // för skärmläsare och Platt karta
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
     kamera(ms) {
       const { lat, lon, zoom } = kameraVid(tr.camera, timme(ms));
-      return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1) };
+      return { lat, lon, zoom: zoom * (smal() && !skred ? 0.8 : 1), utanMarkorer: skred };
     },
     platt(ctx, W, H, u) {
       const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H;
