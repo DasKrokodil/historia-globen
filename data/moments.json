@@ -726,6 +726,52 @@
       ]
     },
     {
+      "event": "atlantiska-slavhandeln",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "slavevoyages-oversikt",
+        "wp-atlantic-slave-trade",
+        "wp-luanda",
+        "wp-ouidah",
+        "wp-bonny-nigeria"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tre av många hamnar. Ingen resa visas. Från de tre fördes omkring 2,2 miljoner människor bort, varav 1,3 miljoner från Luanda. Antalen är SlaveVoyages uppskattningar; en annan är 12,75 miljoner ombord. Den första kända direkta resan gick 1519, den sista 1867; en källa nämner 1873. På ungefär var tionde resa gjorde de fångna ett stort uppror.",
+        "en": "The dots show only three of many ports. No voyage is shown. About 2.2 million people were taken away from these three, 1.3 million of them from Luanda. The numbers are SlaveVoyages’ estimates; another is 12.75 million on board. The first known direct voyage was in 1519, the last in 1867; one source mentions 1873. On about one voyage in ten the captives rose in a major revolt.",
+        "de": "Die Punkte zeigen nur drei von vielen Häfen. Keine Fahrt wird gezeigt. Aus diesen drei wurden rund 2,2 Millionen Menschen verschleppt, davon 1,3 Millionen aus Luanda. Die Zahlen sind Schätzungen von SlaveVoyages; eine andere nennt 12,75 Millionen an Bord. Die erste bekannte direkte Fahrt war 1519, die letzte 1867; eine Quelle nennt 1873. Auf etwa jeder zehnten Fahrt gab es einen großen Aufstand der Gefangenen.",
+        "es": "Los puntos muestran solo tres de muchos puertos. No se muestra ningún viaje. Desde esos tres se llevaron a unos 2,2 millones de personas, 1,3 millones desde Luanda. Las cifras son estimaciones de SlaveVoyages; otra da 12,75 millones a bordo. El primer viaje directo conocido fue en 1519 y el último en 1867; una fuente menciona 1873. En cerca de uno de cada diez viajes hubo una gran rebelión de los cautivos.",
+        "fr": "Les points montrent seulement trois ports parmi beaucoup d’autres. Aucun voyage n’est montré. Environ 2,2 millions de personnes ont été emmenées de ces trois ports, dont 1,3 million de Luanda. Les chiffres sont des estimations de SlaveVoyages ; une autre donne 12,75 millions à bord. Le premier voyage direct connu date de 1519, le dernier de 1867 ; une source cite 1873. Environ un voyage sur dix a connu une grande révolte des captifs."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I över 300 år för slavhandlare från Europa och Amerika förslavade människor från Afrika till Amerika. Luanda, Bonny och Ouidah är de tre hamnar som flest tvingas lämna.",
+            "en": "For over 300 years, slave traders from Europe and the Americas take enslaved people from Africa to the Americas. Luanda, Bonny and Ouidah are the three largest ports of departure.",
+            "de": "Über 300 Jahre lang verschleppen Sklavenhändler aus Europa und Amerika versklavte Menschen aus Afrika nach Amerika. Luanda, Bonny und Ouidah sind die drei größten Abfahrtshäfen.",
+            "es": "Durante más de 300 años, traficantes de Europa y América llevan a personas esclavizadas de África a América. Luanda, Bonny y Ouidah son los tres mayores puertos de salida.",
+            "fr": "Pendant plus de 300 ans, des négriers d’Europe et d’Amérique déportent des Africains réduits en esclavage vers l’Amérique. Luanda, Bonny et Ouidah sont les trois premiers ports de départ."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 12,5 miljoner människor tvingades ombord. Nästan två miljoner dog under resan. Omkring 10,7 miljoner kom fram, och nästan alla hölls i slaveri. Mer än var fjärde ombord var barn.",
+            "en": "About 12.5 million people were forced on board. Nearly two million died on the voyage. About 10.7 million arrived, and almost all were held in slavery. More than one in four on board were children.",
+            "de": "Rund 12,5 Millionen Menschen wurden an Bord gezwungen. Fast zwei Millionen starben auf der Fahrt. Rund 10,7 Millionen kamen an, fast alle wurden versklavt. Mehr als jeder Vierte an Bord war ein Kind.",
+            "es": "Unos 12,5 millones de personas fueron obligadas a embarcar. Casi dos millones murieron en el viaje. Llegaron unos 10,7 millones, casi todos a la esclavitud. Más de uno de cada cuatro a bordo era menor.",
+            "fr": "Environ 12,5 millions de personnes ont été embarquées de force. Près de 2 millions sont mortes en mer. Environ 10,7 millions sont arrivées, presque toutes asservies. Plus d’une sur quatre était un enfant."
+          }
+        }
+      ],
+      "track": "data/animationer/atlantiska-slavhandeln.json"
+    },
+    {
       "event": "folkmordet-i-kambodja",
       "type": "animation",
       "tragedy": true,
