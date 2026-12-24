@@ -3314,6 +3314,43 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Musik (?prova=musik, #4723): spelare och källknapp på tonsättarens kort, inget ljud av sig självt, tyst när kortet stängs, inget utan parametern', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto('about:blank'); await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const hamtat = m => tp.evaluate(x => performance.getEntriesByType('resource').some(e => new RegExp(x).test(e.name)), m);
+      const vy = '#y=1824&c=48.208,16.372,3';
+      // Kortet öppnas från figuren på globen; utan provläget finns ingen figur
+      const oppna = async () => {
+        await tp.waitForFunction(() => /beethovens-nionde-symfoni:/.test(document.getElementById('globe-canvas').dataset.stillaPunkter ?? ''), null, { timeout: T.load });
+        await tp.waitForTimeout(3500); // figuren har rest sig
+        const g = await tp.locator('#globe-canvas').boundingBox();
+        const [x, y] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/beethovens-nionde-symfoni:(-?\d+),(-?\d+)/).slice(1).map(Number);
+        await tp.mouse.click(g.x + x, g.y + y - 10);
+      };
+      await ladda(`${BASE}?prova=av${vy}`);
+      if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=musik${vy}`);
+      await oppna();
+      const ruta = tp.locator('#detail .detail-musik'), ljud = ruta.locator('audio');
+      await ruta.waitFor({ timeout: T.load });
+      if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
+      if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
+      const kalla = ruta.locator('details.musik-kalla');
+      if (await kalla.locator('a').isVisible()) throw new Error('källan ska ligga bakom knappen');
+      await kalla.locator('summary').click();
+      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
+      if ((await kalla.locator('summary').boundingBox()).height < 44) throw new Error('källknappen är lägre än 44 px');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      // Chromium i provet kan sakna mp3-stöd, så pausen räknas i stället för att filen spelas
+      await ljud.evaluate(a => { window.__pauser = 0; const pausa = a.pause.bind(a); a.pause = () => { window.__pauser++; pausa(); }; });
+      await tp.locator('#detail [data-close]').click();
+      await tp.waitForFunction(() => window.__pauser > 0, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3491,7 +3528,7 @@ async function run(browser, vp) {
     };
     const slutbild = async tp => {
       const text = await tp.locator('#animation').innerText();
-      if (!text.includes(steg.at(-1).text.sv) || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if ((await tp.locator('.animation-text').innerText()) !== steg.at(-1).text.sv || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
     };
     await kor('av', {}, async tp => {
       if (await tp.locator('#animation, #detail [data-moment]').count()) throw new Error('animationen finns utan provläget');
@@ -3539,6 +3576,69 @@ async function run(browser, vp) {
       await slutbild(tp);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
+  });
+  await check('Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)', async () => {
+    const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
+    const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
+    for (const { event: id, steps } of poster) {
+      const ar = events.find(e => e.id === id).start;
+      for (const extra of [{}, { reducedMotion: 'reduce' }]) {
+        const { tp, tctx, errs } = await touchPage(vp, extra);
+        try {
+          await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+          await tp.addInitScript(() => { const nu = performance.now.bind(performance); performance.now = () => window.frysTid ?? nu(); });
+          // Länken som står i pull requesten: vanliga inställningar, och händelsens kort öppnas med en synlig spelknapp
+          await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+          await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
+          await tp.waitForFunction(y => location.hash.includes(`y=${y}`), ar, { timeout: T.step }); // länken gick till rätt år
+          const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `rutt:${l}`, { timeout: T.load });
+          const slut = async var_ => {
+            const text = await tp.locator('#animation').innerText();
+            if ((await tp.locator('.animation-text').innerText()) !== steps.at(-1).text.sv) throw new Error(`${id}, ${var_}: fel sluttext`);
+            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || text.includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
+          };
+          await tp.locator('#detail [data-moment]').click({ timeout: T.load });
+          if (!extra.reducedMotion) {
+            await lage('playing');
+            await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steps[1].text.sv, { timeout: T.load });
+            if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
+            // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
+            // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            await tp.evaluate(() => { window.frysTid = performance.now(); });
+            await tp.waitForTimeout(500);
+            const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
+            if (!(fx >= 30 && fy >= 30 && fx <= vp.width - 30 && fy <= vp.height - 30)) throw new Error(`${id}: figuren är utanför bilden (${fx},${fy})`);
+            const over = await tp.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y); return el?.id === 'globe-canvas' ? '' : `${el?.tagName}#${el?.id}`; }, [fx, fy]);
+            if (over) throw new Error(`${id}: figuren vid ${fx},${fy} ligger under ${over}`);
+            const bild = (await tp.screenshot({ clip: { x: fx - 30, y: fy - 30, width: 60, height: 60 } })).toString('base64');
+            const antal = await tp.evaluate(async b64 => {
+              const b = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])), g = new OffscreenCanvas(b.width, b.height).getContext('2d');
+              g.drawImage(b, 0, 0);
+              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, alla: b.width * b.height };
+              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; }
+              return n;
+            }, bild);
+            await tp.evaluate(() => { window.frysTid = null; });
+            if (antal.morkt < antal.alla * 0.08 || antal.ljust < antal.alla * 0.015) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
+            await tp.locator('#animation-spela').click();
+          }
+          await lage('still');
+          await slut('globen');
+          if (extra.reducedMotion) {
+            await tp.locator('#animation-stang').click();
+            await lage('');
+            await tp.evaluate(() => document.getElementById('btn-flat').click());
+            await tp.locator('#flat-view').waitFor({ state: 'visible', timeout: T.step });
+            await tp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+            await lage('still');
+            await slut('Platt karta');
+          }
+          await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}${extra.reducedMotion ? '-platt' : ''}.png`) });
+          if (errs.length) throw new Error(errs.join(' | '));
+        } finally { await tctx.close(); }
+      }
+    }
   });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
@@ -3603,6 +3703,11 @@ async function run(browser, vp) {
       await tp.locator('.prova-ord-gor button').nth(1).click();
       const fork = tp.locator('.prova-ord-under .forklaring');
       if (/chien/.test(await fork.textContent())) throw new Error('förklaringen avslöjar ett ord som inte är framme');
+      // Läs mer visar ordet, svaret och förklaringen tillsammans, flyttar fokus dit och döljs när texten syns
+      await tp.locator('.prova-ord-remsa button').click();
+      await tp.locator('.prova-ord-remsa.framme').waitFor({ timeout: T.step });
+      await tp.waitForFunction(() => { const y = s => document.querySelector(s).getBoundingClientRect(), a = y('.prova-ord-remsa h3'), b = y('.prova-ord-under .forklaring');
+        return document.activeElement.matches('.prova-ord-under') && a.top >= 0 && b.top > a.bottom && b.top < innerHeight - 60; }, null, { timeout: T.step });
       await fork.locator('button').click();
       if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
       await tp.locator('.prova-ord-gor button').first().click();
@@ -29901,14 +30006,23 @@ async function run(browser, vp) {
       if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('vändpunkten ska stå i egen ruta, inte under Om uppgifterna');
       const w = await tpPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      // Randnoten (beslut 2026-12-24): raden om källans bedömning, asterisken, och knappen högt upp som leder dit med tangentbordet
+      if (!/Källans bedömning, inte en del av förloppet/.test(text)) throw new Error(`raden om källans bedömning saknas: ${text.slice(0, 160)}`);
+      const jump = tpPage.locator('#detail [data-turning-jump]');
+      if (await jump.getAttribute('aria-controls') !== await box.getAttribute('id')) throw new Error('knappen pekar inte på noten');
+      if ((await jump.boundingBox()).height < 43.5) throw new Error('hoppknappen är lägre än 44 px');
+      const before = await tpPage.locator('#detail').evaluate(el => el.scrollTop);
+      await jump.focus();
+      await tpPage.keyboard.press('Enter');
+      await tpPage.waitForFunction(b => document.activeElement?.id === 'detail-turning-title' && document.querySelector('#detail').scrollTop > b, before, { timeout: T.step });
       await tpPage.keyboard.press('Escape');
       await open('pompeji');
-      if (await tpPage.locator('#detail .detail-turning').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta');
+      if (await tpPage.locator('#detail .detail-turning, #detail [data-turning-jump]').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta eller knapp');
       if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
     } finally {
       await stangSida(tpPage);
     }
-    return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
+    return 'provfältet på Machu Picchu ger randnoten med rubrik, text, källa och hoppknapp; Pompeji får varken';
   });
 
   // Ljudklipp (#2407, #2628, beslut 2026-12-19): en händelse med fältet audio får en ruta med webbläsarens spelare (ingen

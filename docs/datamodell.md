@@ -906,10 +906,11 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
   - `year`: astronomisk årsräkning som händelserna; `edtf` vid osäkert eller ungefärligt datum.
   - `event`: valfritt id i `events.json`. Ett klick på citatet hoppar till året och öppnar faktarutan.
   - `sources[]`: minst en `{ id, locator }`. `id` finns i `sources.json`, och `locator` är den exakta platsen i källan (sida, vers, rad, tidpunkt i inspelningen, avsnitt).
-  - `rights`: `public-domain` (verket är fritt) eller `short-quote` (kort citat med källhänvisning enligt citaträtten, högst 300 tecken i `original.text`).
+  - `rights`: `public-domain` (verket är fritt) eller `short-quote` (kort citat med källhänvisning enligt citaträtten, högst 300 tecken i `original.text`). Poster med `short-quote` omfattas inte av CC BY 4.0, varken originalet eller översättningen, och kortet säger det ([beslut 2026-12-24](beslut/2026-12-24-korta-citat-licens-och-langd.md)).
+  - `song`: `true` när citatet är ur en låttext. Ett kort citat (`short-quote`) ur en låttext är högst två rader och 100 tecken. Fältet krävs när `rights` är `short-quote` och `work.sv` säger "sång" eller "låt".
   - `attributed`: `{ reason }`, bara när citatet tillskrivs personen men inte kan beläggas. Det visas öppet som "tillskrivs" med skälet och kan inte få `two-sources`. Hellre utesluts citatet.
   - `note`: öppen not om osäker ordalydelse eller datum, till exempel "Källorna skiljer sig".
-  - `context`: en kort kontextrad. Den krävs för citat från en omstridd person.
+  - `context`: en kort kontextrad. Den krävs för alla `short-quote` och för citat från en omstridd person.
   - `review`: `draft`, `source-checked` eller `two-sources`, som övrig data. `draft` visas inte.
 
 ## `ord.json`: språklabbets ord (#4200)
@@ -945,11 +946,12 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
-  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`).
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga` och `rutt`).
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
   - `track`: sökvägen till filen med källans mätvärden, `data/animationer/<händelsens id>.json` (schema `schemas/animation-track.schema.json`). Filen hämtas först när animationen spelas och har `notes`, `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
+  - Scenen `rutt` (figurer som följer en väg, [beslut 2026-12-24](beslut/2026-12-24-animation-rutt-4739.md)): kolumnerna i `rows` är `figure` (numret i `figures`), `hour` (timmar från start), `lat`, `lon` och valfritt `signal` (1 = linjen lever, 0 = tyst). Filen har också `figures` (i dag bara `ship`), `start` (UTC för timme 0, för klockan) och `places[]` (`row` med läget, `name` på fem språk, valfritt `side` och `dy`). Ett steg i `steps[]` kan ha `hour`: källans timme när steget börjar. Mellan två sådana steg går tiden jämnt.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.

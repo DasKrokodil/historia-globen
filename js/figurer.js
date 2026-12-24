@@ -83,6 +83,35 @@ const halvklot = r => new THREE.SphereGeometry(r, 14, 7, 0, Math.PI * 2, 0, Math
  * ungefär 1. Formerna är förenklade efter händelsernas egna foton och är illustrationer, inga rekonstruktioner.
  */
 const FORMER = {
+  // Åttondelsnot (#4723): snett ovalt nothuvud, skaft och flagga
+  'music-note'(fig) {
+    const mork = 0x33261a;
+    const huvud = stenDel(fig, new THREE.SphereGeometry(0.24, 16, 10), mork, -0.12, 0.2, 0, false);
+    huvud.scale.set(1.25, 0.8, 0.6);
+    huvud.rotation.z = 0.35;
+    stenDel(fig, stolpe(0.035, 0.035, 0.95, 8), mork, 0.14, 0.7, 0, false);
+    const flagga = new THREE.Shape();
+    flagga.moveTo(0, 0); flagga.quadraticCurveTo(0.06, -0.22, 0.3, -0.34); flagga.quadraticCurveTo(0.42, -0.5, 0.28, -0.7);
+    flagga.quadraticCurveTo(0.32, -0.5, 0.18, -0.42); flagga.quadraticCurveTo(0.06, -0.34, 0, -0.32);
+    const geo = new THREE.ExtrudeGeometry(flagga, { depth: 0.06, bevelEnabled: false });
+    geo.translate(0, 0, -0.03);
+    stenDel(fig, geo, mork, 0.15, 1.17, 0, false);
+  },
+  // Flygel (#4723): svängd kropp med uppfällt lock, klaviatur framtill och tre ben
+  'grand-piano'(fig) {
+    const lack = 0x3a2a1c;
+    const form = new THREE.Shape(); // sedd uppifrån, klaviaturen vid y = 0
+    form.moveTo(-0.5, 0); form.lineTo(0.5, 0); form.lineTo(0.5, 0.35); form.quadraticCurveTo(0.42, 0.62, 0.12, 0.72);
+    form.quadraticCurveTo(-0.04, 0.98, -0.28, 1.0); form.quadraticCurveTo(-0.5, 0.98, -0.5, 0.8);
+    const skiva = h => { const g = new THREE.ExtrudeGeometry(form, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; };
+    stenDel(fig, skiva(0.16), lack, 0, 0.34, 0.35);
+    const lock = stenDel(fig, skiva(0.03), 0x5a3f28, 0.02, 0.52, 0.35); // uppfällt från den raka långsidan till vänster
+    lock.geometry.translate(0.5, 0, 0); lock.children[0].geometry.translate(0.5, 0, 0);
+    lock.position.x = -0.5; lock.rotation.z = 0.6;
+    stenDel(fig, lada(0.94, 0.06, 0.16), 0xf6f0e2, 0, 0.42, 0.43);
+    for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
+    for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
+  },
   pyramid(fig) {
     const geo = new THREE.ConeGeometry(Math.SQRT1_2, 0.64, 4, 1);
     geo.rotateY(Math.PI / 4);
@@ -518,7 +547,8 @@ function slang(objekt) {
   objekt.removeFromParent();
 }
 
-export function createFigurer(app) {
+/** bara: id för de händelser som får en figur, när bara de ska visas (provläget Musik, #4723): då inga skepp och inga pärlor. */
+export function createFigurer(app, { bara = null } = {}) {
   const { globe, registry, layers, timeline, state, flatMap } = app;
   const linjer = registry.get('routes');
   const handelser = registry.get('events');
@@ -585,7 +615,7 @@ export function createFigurer(app) {
   /** År per sekund medan en följd resa spelas (tidslinjen frågar), eller null för vald fart. */
   timeline.pace = () => {
     const f = state.focus;
-    if (lugn() || f?.type !== 'route' || !f.fine) return null;
+    if (bara || lugn() || f?.type !== 'route' || !f.fine) return null;
     const ar = timeline.year, sjo = f.route.legs.filter(l => l.mode === 'ship' && l.to > l.from);
     const pagar = sjo.filter(l => l.from <= ar && ar < l.to);
     if (pagar.length) return Math.min(...pagar.map(l => (l.to - l.from) / LEG_SECONDS)); // delad flotta: den långsammaste
@@ -599,7 +629,7 @@ export function createFigurer(app) {
   /** Alla skepp med belagd sjöfärd i linjelagrets nuvarande bild, med färdriktningen ur etappens sista bit. */
   function lasSkepp() {
     const ut = [];
-    if (!linjer.enabled) return ut;
+    if (!linjer.enabled || bara) return ut;
     for (const { route, legs, ships } of linjer.active) {
       for (const ship of ships) {
         const [lon, lat, , mode] = ship;
@@ -669,7 +699,7 @@ export function createFigurer(app) {
     if (sig === bagar) return;
     bagar = sig;
     while (parlor.length) slang(parlor.pop().mesh);
-    if (lugn()) return;
+    if (lugn() || bara) return;
     for (const [a, b] of pairs ?? []) {
       const va = latLonToVec3(a[0], a[1]).normalize(), vb = latLonToVec3(b[0], b[1]).normalize();
       const vinkel = va.angleTo(vb);
@@ -688,7 +718,7 @@ export function createFigurer(app) {
   /** En pixel på skärmen vid klotets yta, i världsenheter. */
   const pxVidYtan = () => 2 * Math.tan(globe.camera.fov * Math.PI / 360) * Math.max(0.3, globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
 
-  const stilla = app.data.events.filter(e => FORMER[e.figure]).map(e => ({ e, mesh: null, aktiv: false, t0: 0 }));
+  const stilla = app.data.events.filter(e => FORMER[e.figure] && (!bara || bara.includes(e.id))).map(e => ({ e, mesh: null, aktiv: false, t0: 0 }));
   const reser = () => stilla.some(s => s.mesh?.visible && performance.now() - s.t0 < RISE_MS);
 
   const radiePaSkarmen = () => R * (globe.canvas.clientHeight || 1) / (2 * Math.tan(globe.camera.fov * Math.PI / 360) * globe.camera.position.z);
