@@ -4096,6 +4096,7 @@ async function run(browser, vp) {
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
+      { id: 'hokulea-seglar-till-tahiti-1976', scen: 'rutt' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
