@@ -4072,7 +4072,7 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
-      { id: 'vesuvius-79', scen: 'askmoln' },
+      { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
     ];
