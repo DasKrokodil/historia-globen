@@ -5398,27 +5398,47 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px) { .geo-preview #geo-slider { max-height: 46vh; } }
 .geo-preview #year-jump, .geo-preview #year-jump-2 { visibility: hidden; }
 @media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
-/* Provläget ?prova=jorden (#397): låg panel så att globen får plats. De minsta och största stegen är dolda (dra i reglaget i stället),
-   och tidsspannet och översiktsraden ligger i Om kartan. Märkningen: etiketten syns alltid, resten fälls ut. */
-.geo-compact { gap: 4px; padding-top: 4px; }
-.geo-compact .geo-track, .geo-compact .geo-segs { height: 64px; }
-.geo-compact .geo-range { inset: 24px 0 0 0; }
-.geo-compact .geo-seg { display: block; writing-mode: horizontal-tb; padding: 5px 2px 0; text-align: center; } /* ett namn som inte ryms får …, hela står i title och i brödsmulan */
+/* Provläget ?prova=jorden (#397, #4677): låg panel så att globen är det viktiga. Tre rader: nivåerna, tidsskalan och knapparna. De minsta och
+   största stegen är dolda (dra i reglaget i stället). Fart, tur och Om kartan ligger i .geo-more, som i smal skärm fälls ut med Mer. */
+.geo-compact { gap: 0; padding-top: 2px; padding-bottom: 6px; }
+.geo-compact .geo-track { height: 58px; }
+.geo-compact .geo-segs { inset: 18px 0 auto 0; height: 34px; }
+.geo-compact .geo-seg { display: block; padding: 0; }
+.geo-compact .geo-range { inset: 15px 0 0 0; }
+.geo-names { position: absolute; inset: 0 0 auto 0; height: 18px; font-size: var(--fs-1); line-height: 18px; color: var(--parchment-dim); pointer-events: none; }
+.geo-names span { position: absolute; white-space: nowrap; }
+.geo-names .geo-name-now { color: var(--brass-light); }
+.geo-compact .geo-path { flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.geo-compact .geo-path::-webkit-scrollbar { display: none; }
+.geo-compact .geo-crumb { flex: none; min-width: 32px; padding: 0 6px; }
+.geo-compact .geo-crumb:focus-visible { outline-offset: -2px; }
 .geo-compact :is([data-step="0.1"], [data-step="-0.1"], [data-step="100"], [data-step="-100"]) { display: none; }
 .geo-compact .geo-about .geo-ov { margin: 8px 0; }
-.geo-mark { pointer-events: auto; }
-.geo-mark summary { cursor: pointer; }
-.geo-mark summary:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
-.geo-mark details p { margin: 6px 0 0; }
+.geo-compact .geo-mark { display: block; margin: 0 0 8px; max-width: 76ch; }
+.geo-mark p { margin: 0; }
+.geo-mark p + p { margin-top: 6px; }
+.geo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.geo-more .geo-tour-start { order: 1; }
+.geo-more .geo-about { order: 2; }
+.geo-more .geo-about[open] { flex: 1 1 100%; }
+.geo-more-btn { margin-left: auto; font-family: 'Instrument Sans', sans-serif; }
+.geo-more-open .geo-more-btn { border-color: var(--brass-light); color: var(--brass-light); }
+@media (max-width: 760px) {
+  .geo-compact:not(.geo-more-open) > .geo-more { display: none; }
+  .geo-compact .geo-controls { flex-wrap: nowrap; gap: 4px; }
+  .geo-compact .geo-play { padding: 0 10px; }
+  .geo-more { padding-top: 6px; }
+}
 @media (min-width: 761px) {
-  .geo-compact { grid-template-columns: 1fr auto; }
-  .geo-compact > :is(.geo-track, .geo-nomap, .geo-about) { grid-column: 1 / -1; }
+  .geo-compact { grid-template-columns: minmax(0, 1fr) auto; }
+  .geo-compact > :is(.geo-track, .geo-nomap, .geo-more) { grid-column: 1 / -1; }
   .geo-compact > .geo-controls { grid-row: 1; grid-column: 2; }
   .geo-compact > .geo-path { grid-row: 1; grid-column: 1; }
+  .geo-more-btn { display: none; }
 }
 /* Turen i jordens läge (#1520): kortet tar reglagets plats i panelen; texten rullar, knapparna står kvar */
 .geo-tour[hidden] { display: none; }
-.geo-touring > :not(.geo-tour) { display: none; }
+.geo-slider.geo-touring > :not(.geo-tour) { display: none; }
 .geo-slider.geo-touring { display: block; overflow: hidden; }
 .geo-tour { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; margin: 0 auto; }
 .geo-tour-body { max-height: min(30vh, 260px); overflow-y: auto; }
@@ -6192,3 +6212,16 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .rymd-note .link-btn { min-height: 32px; font: inherit; }
 @media (max-width: 760px) { .rymd-note { max-width: min(210px, calc(100vw - 190px)); } .rymd-note .link-btn { min-height: 44px; } }
 @media print { .rymd-note, #rymd-skyltar { display: none; } }
+
+/* Provläget teman (#4611): en enda ruta när temat börjar; resten ligger hopfällt eller döljs så länge rutan är öppen. */
+.app:has(#detail.theme-start:not([hidden])) :is(#focus-bar, .religion-legend, #jump-back, .just-nu, #next-pause) { display: none !important; }
+#detail.theme-start .theme-start-picture:empty { display: none; }
+#app.app #detail.theme-start .theme-start-picture .detail-fig { display: block; }
+#app.app #detail.theme-start .theme-start-picture .detail-fig img { aspect-ratio: auto; height: clamp(80px, 15dvh, 170px); }
+#detail.theme-start .detail-image-about { display: none; }
+@media (min-width: 761px) { .app.app.focusing:has(#detail.theme-start:not([hidden])) #detail.theme-start { max-height: calc(100dvh - 240px); } }
+#detail.theme-start .story > .focus-action { min-width: 160px; min-height: 44px; }
+@media (max-width: 760px) {
+  #app.app.app.focusing:has(#detail.theme-start:not([hidden])) #detail.theme-start { bottom: 76px; max-height: calc(100dvh - 76px - 180px); }
+  #app.app #detail.theme-start .theme-start-picture .detail-fig img { height: clamp(70px, 11dvh, 110px); }
+}

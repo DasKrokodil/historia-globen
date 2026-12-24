@@ -161,6 +161,7 @@
   "map.gapNote": "Zona en blanco: suelen faltar fuentes, no gente",
   "time.error.input": "Escriba un año o una fecha válida.",
   "time.error.date": "Fecha no válida: esa fecha no existe.",
+  "time.error.slashDate": "Escriba la fecha como 14/07/1789 o 1789-07-14.",
   "globe.role": "globo interactivo",
   "globe.label": "Globo giratorio. Arrastre para girarlo, desplace o pellizque para hacer zoom. Con el teclado: las flechas giran, más y menos hacen zoom, Escape va al control del año. Intro sigue el lugar del centro de la vista, si tiene ficha. Los acontecimientos también están en la lista Al mismo tiempo en el mundo.",
   "flat.role": "mapa",
@@ -173,7 +174,7 @@
   "jump.title": "Ir a un año",
   "jump.form": "Ir a un año o una fecha",
   "jump.label": "Año o fecha",
-  "jump.placeholder": "por ejemplo 1986 o 1986-04-26",
+  "jump.placeholder": "1789 o 14/07/1789",
   "jump.bceTitle": "El año es antes de nuestra era (a. C.)",
   "jump.go": "Ir",
   "top.presentationExit": "Salir del modo presentación",
@@ -1840,6 +1841,8 @@
   "geo.switch.earth": "Historia de la Tierra",
   "geo.crumbs.label": "Nivel de la historia de la Tierra",
   "geo.crumbs.root": "Historia de la Tierra",
+  "geo.crumbs.rootShort": "Tierra",
+  "geo.more": "Más",
   "geo.crumbs.show": "Mostrar {name}",
   "geo.span": "Intervalo de tiempo: {from} → {to}",
   "geo.mark.today": "El globo muestra la costa actual, no cómo era la Tierra entonces. Los continentes estaban en otros lugares.",
@@ -2211,5 +2214,6 @@
   "rymd.rocket": "El cohete y su trayectoria son ilustraciones",
   "layer.spaceObjects": "Objetos espaciales en movimiento",
   "layer.spaceObjectsNote": "satélites y estaciones espaciales que giran alrededor del globo, desde el año de su lanzamiento, y el cohete en los lanzamientos",
-  "rymd.open": "{name}, objeto espacial: ver el lanzamiento"
+  "rymd.open": "{name}, objeto espacial: ver el lanzamiento",
+  "theme.start.more": "Más sobre el tema"
 }

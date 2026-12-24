@@ -73,6 +73,7 @@
   "map.gapNote": "Tom yta är ofta källbrist, inte tomt land",
   "time.error.input": "Skriv ett år eller ett giltigt datum.",
   "time.error.date": "Ogiltigt datum: datumet finns inte.",
+  "time.error.slashDate": "Skriv datumet som 1776-07-04 (år-månad-dag).",
   "share.button": "Dela",
   "share.title": "Kopiera en länk till den här vyn",
   "share.copied": "Länken är kopierad. Klistra in den i ett meddelande.",
@@ -1715,6 +1716,8 @@
   "geo.switch.earth": "Jordens historia",
   "geo.crumbs.label": "Nivå i jordens historia",
   "geo.crumbs.root": "Jordens historia",
+  "geo.crumbs.rootShort": "Jorden",
+  "geo.more": "Mer",
   "geo.crumbs.show": "Visa {name}",
   "geo.span": "Tidsspann: {from} → {to}",
   "geo.mark.today": "Globen visar dagens kust, inte hur jorden såg ut då. Kontinenterna låg på andra ställen.",
@@ -2085,6 +2088,7 @@
   "rymd.start": "Starta banorna",
   "rymd.rocket": "Raketen och färdvägen är illustrationer",
   "layer.spaceObjects": "Rymdobjekt i rörelse",
-  "layer.spaceObjectsNote": "satelliter och rymdstationer som kretsar runt globen, från året de sköts upp och raketen vid uppskjutningar",
-  "rymd.open": "{name}, rymdobjekt: visa uppsändningen"
+  "layer.spaceObjectsNote": "satelliter och rymdstationer som kretsar runt globen, från året de sköts upp, och raketen vid uppskjutningar",
+  "rymd.open": "{name}, rymdobjekt: visa uppsändningen",
+  "theme.start.more": "Mer om temat"
 }

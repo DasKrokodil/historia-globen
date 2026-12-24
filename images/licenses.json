@@ -10215,6 +10215,21 @@
       }
     },
     {
+      "eventId": "laika-sputnik-2-1957",
+      "eventTitle": "Laika, första djuret i omloppsbana",
+      "file": "images/events/laika-sputnik-2-1957.webp",
+      "kind": "historisk",
+      "credit": "Colectivul Dumitrana / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laika-sputnik-2-1957",
+        "title": "Posta Romana - 1959 - Laika 120 B – rumänskt frimärke, Colectivul Dumitrana (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Posta_Romana_-_1959_-_Laika_120_B.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "lakekonst-i-mawangdui",
       "eventTitle": "Läkekonst i gravarna vid Mawangdui",
       "file": "images/events/lakekonst-i-mawangdui.webp",

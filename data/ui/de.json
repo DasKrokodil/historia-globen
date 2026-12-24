@@ -161,6 +161,7 @@
   "map.gapNote": "Leere Flächen: oft fehlen Quellen, nicht Menschen",
   "time.error.input": "Geben Sie ein Jahr oder ein gültiges Datum ein.",
   "time.error.date": "Ungültiges Datum: Dieses Datum gibt es nicht.",
+  "time.error.slashDate": "Schreiben Sie das Datum als 14.07.1789 oder 1789-07-14.",
   "globe.role": "interaktiver Globus",
   "globe.label": "Drehbarer Globus. Ziehen zum Drehen, scrollen oder mit zwei Fingern zoomen. Mit der Tastatur: Pfeiltasten drehen, Plus und Minus zoomen, Escape springt zur Jahressteuerung. Die Eingabetaste folgt dem Ort in der Bildmitte, wenn er eine Infokarte hat. Die Ereignisse stehen auch in der Liste Gleichzeitig auf der Welt.",
   "flat.role": "Karte",
@@ -173,7 +174,7 @@
   "jump.title": "Zu einem Jahr springen",
   "jump.form": "Zu einem Jahr oder Datum springen",
   "jump.label": "Jahr oder Datum",
-  "jump.placeholder": "zum Beispiel 1986 oder 1986-04-26",
+  "jump.placeholder": "1789 oder 14.07.1789",
   "jump.bceTitle": "Das Jahr liegt vor unserer Zeitrechnung (v. Chr.)",
   "jump.go": "Los",
   "top.presentationExit": "Präsentationsmodus beenden",
@@ -1840,6 +1841,8 @@
   "geo.switch.earth": "Erdgeschichte",
   "geo.crumbs.label": "Ebene der Erdgeschichte",
   "geo.crumbs.root": "Erdgeschichte",
+  "geo.crumbs.rootShort": "Erde",
+  "geo.more": "Mehr",
   "geo.crumbs.show": "{name} anzeigen",
   "geo.span": "Zeitspanne: {from} → {to}",
   "geo.mark.today": "Der Globus zeigt die heutige Küste, nicht die Erde, wie sie damals aussah. Die Kontinente lagen an anderen Stellen.",
@@ -2211,5 +2214,6 @@
   "rymd.rocket": "Rakete und Flugbahn sind Illustrationen",
   "layer.spaceObjects": "Bewegte Raumfahrtobjekte",
   "layer.spaceObjectsNote": "Satelliten und Raumstationen, die um den Globus kreisen, ab dem Jahr ihres Starts und die Rakete beim Start",
-  "rymd.open": "{name}, Raumfahrtobjekt: den Start anzeigen"
+  "rymd.open": "{name}, Raumfahrtobjekt: den Start anzeigen",
+  "theme.start.more": "Mehr zum Thema"
 }

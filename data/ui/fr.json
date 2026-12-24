@@ -161,6 +161,7 @@
   "map.gapNote": "Zone vide : souvent faute de sources, non d’habitants",
   "time.error.input": "Saisissez une année ou une date valide.",
   "time.error.date": "Date non valide : cette date n’existe pas.",
+  "time.error.slashDate": "Écrivez la date sous la forme 14/07/1789 ou 1789-07-14.",
   "globe.role": "globe interactif",
   "globe.label": "Globe qui tourne. Faites glisser pour le faire tourner, défilez ou pincez pour zoomer. Au clavier : les flèches font tourner, plus et moins zooment, Échap va au réglage de l’année. Entrée suit le lieu au centre de la vue, s’il a une fiche. Les événements figurent aussi dans la liste Au même moment dans le monde.",
   "flat.role": "carte",
@@ -173,7 +174,7 @@
   "jump.title": "Aller à une année",
   "jump.form": "Aller à une année ou une date",
   "jump.label": "Année ou date",
-  "jump.placeholder": "par exemple 1986 ou 1986-04-26",
+  "jump.placeholder": "1789 ou 14/07/1789",
   "jump.bceTitle": "L’année est avant notre ère (av. J.-C.)",
   "jump.go": "Aller",
   "top.presentationExit": "Quitter le mode présentation",
@@ -1840,6 +1841,8 @@
   "geo.switch.earth": "Histoire de la Terre",
   "geo.crumbs.label": "Niveau de l’histoire de la Terre",
   "geo.crumbs.root": "Histoire de la Terre",
+  "geo.crumbs.rootShort": "Terre",
+  "geo.more": "Plus",
   "geo.crumbs.show": "Afficher {name}",
   "geo.span": "Intervalle de temps : {from} → {to}",
   "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs.",
@@ -2211,5 +2214,6 @@
   "rymd.rocket": "La fusée et sa trajectoire sont des illustrations",
   "layer.spaceObjects": "Objets spatiaux en mouvement",
   "layer.spaceObjectsNote": "des satellites et des stations spatiales qui tournent autour du globe, depuis l’année de leur lancement, et la fusée lors des lancements",
-  "rymd.open": "{name}, objet spatial : voir le lancement"
+  "rymd.open": "{name}, objet spatial : voir le lancement",
+  "theme.start.more": "En savoir plus sur le thème"
 }
