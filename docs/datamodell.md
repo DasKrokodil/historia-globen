@@ -946,7 +946,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
-  - `track`: källans mätvärden: `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
+  - `track`: sökvägen till filen med källans mätvärden, `data/animationer/<händelsens id>.json` (schema `schemas/animation-track.schema.json`). Filen hämtas först när animationen spelas och har `notes`, `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.
