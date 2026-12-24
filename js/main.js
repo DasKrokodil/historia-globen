@@ -1389,6 +1389,11 @@ async function start() {
     try { await (await import('./sprakbord.js')).createSprakbord(app); }
     catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
   }
+  // Provläget Språkens historia (#4725): bara med ?prova=sprakhistoria i dev-bygget
+  if (isProva('sprakhistoria')) {
+    try { await (await import('./sprakhistoria.js')).createSprakhistoria(app); }
+    catch (err) { console.error('Provläget Språkens historia kunde inte startas', err); }
+  }
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {
     try { await (await import('./skojlatin.js')).createSkojlatin(); }

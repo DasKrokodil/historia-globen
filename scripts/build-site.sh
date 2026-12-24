@@ -117,6 +117,8 @@ copy data/watch-kanaler.json
 copy data/overraska.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
+# Språkens historia (#4725): läses bara med ?prova=sprakhistoria
+copy data/sprak.json
 # Språklabbet (#4200): orden och deras uttal; läses bara med ?prova=sprakbord
 copy data/ord.json
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
