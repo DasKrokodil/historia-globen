@@ -923,24 +923,33 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 
 ## `sprak.json`: Språkens historia (#4725)
 
-När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses bara i provläget `?prova=sprakhistoria`. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.
+När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses först när någon öppnar läget i Lager. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.
 
 - `languages[]`: `id`, `review` (aldrig `draft`), `glottocode`, `name`, `place` (`[longitud, latitud]`), `placeName` (vad punkten visar), `textsFrom` (första kända text), `textsTo` (sista, `null` = skrivs än), `spokenTo` (`null` = talas än), `text`, `after`, `note`. Ett år har alltid en etikett bredvid (`textsFromLabel` med flera) som bär "cirka". `textsFrom` är första belägg, aldrig språkets ålder.
 - `links[]`: släktskap mellan två språk (`from`, `to`), `status` `accepted` eller `disputed` (streckad tråd), och tidsspann om en källa anger det.
 - `meetings[]`: ett nytt språk (`language`), när det växte fram och `parts[]`, språken eller grupperna som bidrog.
 - `isolates[]`: språk utan känd släkting. `dark[]`: platser i mörkret, där språk talades men inga texter finns, till och med `yearTo`.
+- `spokenLabel`: ersätter "i dag" när ett språk används men knappast som modersmål (sanskrit).
+- `silentFrom`, `silentTo` och `silentLabel`: tiden då språket inte talades, innan det väcktes igen (hebreiska).
+- `own` på ett språk: `title` och `url` till talarnas egen organisation eller språkcenter. `swedish`: svaret på raden Var är svenskan? (`text`, `sources`).
 
 ## `moments.json`: ögonblick (#454, #2605)
 
-Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
+Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. `pulse` och `launch` innehåller **inga fakta och inga texter** (det gör däremot `animation` och `journeys`, se nedan): plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
 
 - `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
 - `moments[]`, högst en post per händelse och typ (`pulse` är en ring; `launch` är ringen och en raket, #454, #4670; valfritt `from` är en annan händelse vars plats är uppskjutningsplatsen):
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
-  - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `reveal` och `portrait` finns inte än.
-  - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.
+  - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `animation` är en scen med egen rörelse, se nedan. `reveal` och `portrait` finns inte än.
+  - `duration`: hur länge ringen spelas, i millisekunder (500–4000, för `animation` upp till 20 000). Efter tiden står en stilla markering kvar.
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
+- **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
+  - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`).
+  - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
+  - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
+  - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
+  - `track`: källans mätvärden: `source`, `columns` (kolumnernas namn) och `rows` (en rad per mätpunkt). För månskuggan: minut på dygnet (världstid), latitud, longitud, solens höjd och riktning samt skuggans bredd i km.
 - `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
   - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
   - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.
