@@ -3468,7 +3468,7 @@
    "review": "source-checked"
   },
   {
-   "id": "taj-mahal",
+   "id": "taj-mahal", "figure": "white-dome",
    "category": "kultur",
    "icon": "dome",
    "start": 1632,

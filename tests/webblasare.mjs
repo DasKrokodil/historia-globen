@@ -3219,10 +3219,10 @@ async function run(browser, vp) {
       // Cheopspyramiden (#4681): stilla figur på Giza, och ett klick på den öppnar samma kort som markören
       await tp.goto('about:blank'); // bara nytt hashvärde skulle inte ladda om sidan
       await ladda(`${BASE}?prova=figurer#y=-2599&c=29.979,31.134,3`);
-      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stilla === '1', null, { timeout: T.load });
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.stilla) >= 1, null, { timeout: T.load });
       await tp.waitForTimeout(3500); // figuren har rest sig
       const ruta = await tp.locator('#globe-canvas').boundingBox();
-      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkt')).split(',').map(Number);
+      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/cheopspyramiden:(-?\d+),(-?\d+)/).slice(1).map(Number);
       await tp.mouse.click(ruta.x + px, ruta.y + py);
       await tp.locator('#detail').waitFor({ timeout: T.step });
       if (!/Cheops|Khufu/.test(await tp.locator('#detail').innerText())) throw new Error('klicket på pyramiden öppnade inte Cheopspyramiden');
