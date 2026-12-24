@@ -2883,9 +2883,10 @@ details.used-by summary:hover { color: var(--parchment); }
 #funfact.ff-s-closed #prova-par-start { display: none; }
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
-#prova-folj { min-height: 32px; font: inherit; }
+#prova-folj, #prova-resa { min-height: 32px; font: inherit; }
+#prova-resa[hidden] { display: none; }
 #prova-folj[aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 2px; }
-@media (max-width: 760px) { #prova-folj { min-height: 44px; } .prova-note { max-width: 260px; } }
+@media (max-width: 760px) { #prova-folj, #prova-resa { min-height: 44px; } .prova-note { max-width: 260px; } }
 /* Provläget Överraska mig (#4459): allt här finns bara när js/overraska.js har startat (#app.prova-overraska). */
 .prova-knapp { min-height: 36px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 999px; background: var(--brass); color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
 .prova-overraska #ff-surprise { display: none; }
@@ -5405,10 +5406,28 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-compact .geo-segs { inset: 18px 0 auto 0; height: 34px; }
 .geo-compact .geo-seg { display: block; padding: 0; }
 .geo-compact .geo-range { inset: 15px 0 0 0; }
+.geo-levels { display: flex; align-items: center; min-width: 0; }
+.geo-words-btn { flex: none; width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
+.geo-words-btn[aria-expanded="true"] { border-color: var(--brass-light); color: var(--brass-light); }
+.geo-words { grid-column: 1 / -1; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+.geo-words[hidden], .geo-words [hidden] { display: none; }
+.geo-words-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.geo-words-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-4); }
+.geo-words-title:focus { outline: none; }
+.geo-words-list { max-height: min(20vh, 200px); overflow-y: auto; font-size: var(--fs-2); line-height: 1.45; }
+.geo-words-list:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-words-list > :is(p, dl, h3) { max-width: 76ch; }
+.geo-words p { margin: 4px 0 8px; color: var(--parchment-dim); }
+.geo-words h3 { margin: 12px 0 4px; font: 600 var(--fs-2)/1.3 'Instrument Sans', sans-serif; color: var(--brass-light); }
+.geo-words dl { margin: 0; }
+.geo-words dt strong { color: var(--brass-light); }
+.geo-words dt span { color: var(--parchment-dim); }
+.geo-words dd { margin: 0 0 10px; }
+.geo-words-src { font-family: 'Instrument Sans', sans-serif; }
 .geo-names { position: absolute; inset: 0 0 auto 0; height: 18px; font-size: var(--fs-1); line-height: 18px; color: var(--parchment-dim); pointer-events: none; }
 .geo-names span { position: absolute; white-space: nowrap; }
 .geo-names .geo-name-now { color: var(--brass-light); }
-.geo-compact .geo-path { flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.geo-compact .geo-path { flex: 0 1 auto; flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .geo-compact .geo-path::-webkit-scrollbar { display: none; }
 .geo-compact .geo-crumb { flex: none; min-width: 32px; padding: 0 6px; }
 .geo-compact .geo-crumb:focus-visible { outline-offset: -2px; }
@@ -5425,6 +5444,7 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-more-open .geo-more-btn { border-color: var(--brass-light); color: var(--brass-light); }
 @media (max-width: 760px) {
   .geo-compact:not(.geo-more-open) > .geo-more { display: none; }
+  .geo-compact .geo-crumb { padding: 0 4px; }
   .geo-compact .geo-controls { flex-wrap: nowrap; gap: 4px; }
   .geo-compact .geo-play { padding: 0 10px; }
   .geo-more { padding-top: 6px; }
@@ -5432,8 +5452,8 @@ span.theme-event:hover { background: none; outline: none; }
 @media (min-width: 761px) {
   .geo-compact { grid-template-columns: minmax(0, 1fr) auto; }
   .geo-compact > :is(.geo-track, .geo-nomap, .geo-more) { grid-column: 1 / -1; }
-  .geo-compact > .geo-controls { grid-row: 1; grid-column: 2; }
-  .geo-compact > .geo-path { grid-row: 1; grid-column: 1; }
+  .geo-compact > .geo-controls { grid-row: 2; grid-column: 2; }
+  .geo-compact > .geo-levels { grid-row: 2; grid-column: 1; }
   .geo-more-btn { display: none; }
 }
 /* Turen i jordens läge (#1520): kortet tar reglagets plats i panelen; texten rullar, knapparna står kvar */
@@ -6139,12 +6159,12 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .app.prova-svarar[data-epok="samtid"] { --prova-sky: var(--sky-samtid); }
 .app.prova-svarar.prova-lugn { transition: none; }
 .prova-svarar #year-big { display: inline-block; }
-.prova-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.prova-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
-.prova-namn[hidden] { display: none; }
+.prova-namn-lager, .rymd-namn-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.prova-namn, .rymd-namn { position: absolute; left: 0; top: 0; pointer-events: auto; box-sizing: border-box; min-height: 32px; max-width: min(240px, 70vw); display: flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--night); color: var(--parchment); font: 500 var(--fs-1)/1.4 var(--f-body); cursor: pointer; white-space: nowrap; }
+.prova-namn[hidden], .rymd-namn-lager[hidden] { display: none; }
 .prova-namn b { flex: none; font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
-.prova-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) .prova-namn-lager, .app:has(#flat-view:not([hidden])) .prova-namn-lager { display: none; }
+.prova-namn span, .rymd-namn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.app:is(.touring, .focusing, .lesson, .comparing, .duk, .region-view) :is(.prova-namn-lager, .rymd-namn-lager), .app:has(#flat-view:not([hidden])) :is(.prova-namn-lager, .rymd-namn-lager) { display: none; }
 
 /* Provläget Medaljer med trådar (#4456): allt här finns bara när js/medaljer.js har startat (#app.prova-medaljer). */
 .prova-medaljer-lager { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -6205,6 +6225,13 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
+
+/* Rymdobjekt i rörelse (#4670): raden under årtalet med bildtexten och Stanna banorna */
+.rymd-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; max-width: 340px; margin: 4px 0 0; pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+.rymd-note[hidden], .app.duk .rymd-note { display: none; }
+.rymd-note .link-btn { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .rymd-note { max-width: min(210px, calc(100vw - 190px)); } .rymd-note .link-btn { min-height: 44px; } }
+@media print { .rymd-note, #rymd-skyltar { display: none; } }
 
 /* Provläget teman (#4611): en enda ruta när temat börjar; resten ligger hopfällt eller döljs så länge rutan är öppen. */
 .app:has(#detail.theme-start:not([hidden])) :is(#focus-bar, .religion-legend, #jump-back, .just-nu, #next-pause) { display: none !important; }
