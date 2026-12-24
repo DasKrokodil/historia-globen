@@ -12,6 +12,7 @@ DasKrokodil: "ja, kör på dina rekommendationer för språklistan", och samma d
 4. **Engelska, svenska och latin får inga egna kort.** Raden "Var är svenskan?" säger varför och leder till Släktingar.
 5. **Ainu och haida får stå som ensamma**, med texten att de har nära syskonspråk men ingen annan känd släkt.
 6. **Yámana är struket så länge, så det är 69 språk.** DasKrokodil: "Vi stryker Yamana sa länge". Yagánfolkets eget protokoll från 2017 kräver deras tillstånd för att berätta om dem ([protokollet](https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-09/FolletoProtocolo_Yag%C3%A1n.pdf)). Språket kan tas upp igen om folkets organisation säger ja.
+7. **Vyn Röster heter Första texterna.** DasKrokodil: "när jag läser röster så tänker jag att jag förväntar mig att jag ska höra någon som pratar språket". Namnet ska inte lova ljud. Förstudierna och pilotbeslutet använder det gamla namnet, och i koden heter vyn fortfarande `roster`.
 
 Ersätter punkt 7 (provläge) i [pilotbeslutet](2026-12-24-sprakens-historia-pilot-4725.md).
 
