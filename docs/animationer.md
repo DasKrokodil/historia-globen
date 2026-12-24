@@ -34,8 +34,8 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
-| Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919 |
-| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Hunga Tonga 2022, Krakatau 1883 |
+| Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919, Sobral 1919 |
+| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Lissabon 1755, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
@@ -57,7 +57,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 - `radVid(rader, i, vinklar)` ger läget mellan två rader. Skicka med longitudens kolumn i `vinklar` om banan passerar datumlinjen, annars går den åt fel håll runt jorden. `vinkel` ger avståndet mellan två platser längs jordytan, `narmast` raden närmast en plats.
 - **Datumlinjen i Platt karta:** en linje från 179 till −179 grader dras tvärs över hela kartan om den inte delas. `manskugga` delar den inte. Gäller tsunamin 1960 och Hōkūleʻa.
 - **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
-- **`manskugga` är inte helt generell:** kamerans läge är satt för förmörkelsen 1919 och tabellen måste ha en rad per minut. En annan förmörkelse behöver få kameran räknad ur `track`.
+- **`manskugga` har två lägen:** utan `frame` visas hela banan, med kameran satt för förmörkelsen 1919. Med `frame` (väst, syd, öst, nord) i `track` visas ett litet område stilla, bandet ritas som en svag yta och skylten visar när skuggan når och lämnar platsen, räknat med `skuggtid` i `bana.js`. `play` är millisekunderna för första och sista raden. Sobral 1919 är förlagan. Tabellen måste ha en rad per minut.
 
 ## Scenens gränssnitt
 
