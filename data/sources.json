@@ -11652,6 +11652,23 @@
     {"id": "commons-bild-spinosaurus-rekonstruktion", "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg", "license": "CC BY-SA 3.0", "checked": "2026-12-18"},
     {"id": "commons-bild-velociraptor-rekonstruktion", "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg", "license": "CC BY-SA 3.0", "checked": "2026-12-18"},
     {"id": "commons-bild-tyrannosaurus-rekonstruktion", "title": "Tyrannosaurus mcraeensis – Ddinodan (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_mcraeensis.png", "license": "CC BY 4.0", "checked": "2026-12-18"},
-    {"id": "usgs-dinosaurs-together", "title": "Did All the Dinosaurs Live Together, and At the Same Time? (U.S. Geological Survey)", "url": "https://pubs.usgs.gov/gip/dinosaurs/together.html", "license": "Public domain (USGS)", "checked": "2026-12-24"}
+    {"id": "usgs-dinosaurs-together", "title": "Did All the Dinosaurs Live Together, and At the Same Time? (U.S. Geological Survey)", "url": "https://pubs.usgs.gov/gip/dinosaurs/together.html", "license": "Public domain (USGS)", "checked": "2026-12-24"},
+    {"id": "wp-takht-i-sangin", "title": "Takht-i Sangin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Takht-i_Sangin", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-baalbek", "title": "Baalbek – Wikipedia", "url": "https://en.wikipedia.org/wiki/Baalbek", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-jerash", "title": "Jerash – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jerash", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-panjakent", "title": "Panjakent – Wikipedia", "url": "https://en.wikipedia.org/wiki/Panjakent", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-gelati-monastery", "title": "Gelati Monastery – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gelati_Monastery", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-maiden-tower-baku", "title": "Maiden Tower (Baku) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Maiden_Tower_(Baku)", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-punakha-dzong", "title": "Punakha Dzong – Wikipedia", "url": "https://en.wikipedia.org/wiki/Punakha_Dzong", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-male-friday-mosque", "title": "Malé Friday Mosque – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mal%C3%A9_Friday_Mosque", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-la-matanza", "title": "La Matanza – Wikipedia", "url": "https://en.wikipedia.org/wiki/La_Matanza", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-izalco", "title": "Izalco – Wikipedia", "url": "https://en.wikipedia.org/wiki/Izalco", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-jose-figueres-ferrer", "title": "José Figueres Ferrer – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Figueres_Ferrer", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-costa-rican-civil-war", "title": "Costa Rican Civil War – Wikipedia", "url": "https://en.wikipedia.org/wiki/Costa_Rican_Civil_War", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-1972-nicaragua-earthquake", "title": "1972 Nicaragua earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1972_Nicaragua_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-nurek-dam", "title": "Nurek Dam – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nurek_Dam", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-santa-cruz-massacre", "title": "Santa Cruz massacre – Wikipedia", "url": "https://en.wikipedia.org/wiki/Santa_Cruz_massacre", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-al-jazeera-media-network", "title": "Al Jazeera Media Network – Wikipedia", "url": "https://en.wikipedia.org/wiki/Al_Jazeera_Media_Network", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "wp-doha", "title": "Doha – Wikipedia", "url": "https://en.wikipedia.org/wiki/Doha", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
   ]
 }
