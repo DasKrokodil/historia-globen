@@ -449,6 +449,7 @@
         "commonwealth-franchise-act-1902-lagtext",
         "representation-of-the-people-act-1918-lagtext",
         "riksdagen-kampen-om-rostratten",
+        "nara-19th-amendment",
         "hrw-saudiarabien-kvinnor-2015",
         "nippon-women-politics-milestones"
       ],
@@ -463,9 +464,11 @@
         "kvinnlig-rostratt-tyskland-1918",
         "kvinnors-rostratt-tillagg-19-1920",
         "kvinnor-rostar-1921",
+        "donoughmoreforfattningen-ceylon-1931",
         "kvinnlig-rostratt-i-brasilien-1932",
         "kvinnor-far-full-rostratt-i-turkiet-1934",
         "kvinnor-rostar-1946",
+        "bolivianska-revolutionen-1952",
         "kvinnor-far-rosta-i-mexiko-1953",
         "kvinnor-far-rosta-i-egypten-1956",
         "kvinnor-far-rosta-i-iran-1963",
@@ -474,11 +477,11 @@
         "kvinnor-rostar-i-saudiarabien-2015"
       ],
       "caption": {
-        "sv": "Punkterna är händelserna på Historia-globen, inte alla länder. Året är när rätten beslutades; i Sverige, Japan och Saudiarabien när kvinnor först röstade. Rätten kom ofta stegvis, så källorna anger ibland andra år: IPU har även Turkiet 1930, Mexiko 1947 och Japan 1945. Wyoming var ett territorium, inte ett land. Åren går olika fort.",
-        "en": "The dots are the events on Historia-globen, not every country. The year is when the right was decided; in Sweden, Japan and Saudi Arabia, when women first voted. The right often came in stages, so sources sometimes give other years: the IPU also has Turkey 1930, Mexico 1947 and Japan 1945. Wyoming was a territory, not a country. The years pass at varying speed.",
-        "de": "Die Punkte sind die Ereignisse auf Historia-globen, nicht alle Länder. Das Jahr nennt den Beschluss; in Schweden, Japan und Saudi-Arabien die erste Wahl mit Frauen. Das Recht kam oft in Schritten, daher nennen Quellen teils andere Jahre: die IPU auch Türkei 1930, Mexiko 1947 und Japan 1945. Wyoming war ein Territorium, kein Land. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son los acontecimientos de Historia-globen, no todos los países. El año es el de la decisión; en Suecia, Japón y Arabia Saudí, el de la primera vez que votaron mujeres. El derecho llegó a menudo por etapas y las fuentes dan a veces otros años: la UIP indica también Turquía 1930, México 1947 y Japón 1945. Wyoming era un territorio, no un país. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont les événements de Historia-globen, pas tous les pays. L’année est celle de la décision ; en Suède, au Japon et en Arabie saoudite, celle du premier vote des femmes. Le droit est souvent venu par étapes, et les sources donnent parfois d’autres années : l’UIP indique aussi la Turquie 1930, le Mexique 1947 et le Japon 1945. Le Wyoming était un territoire, pas un pays. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla länder. Året är när rätten beslutades; i Sverige och Japan när kvinnor först röstade till parlamentet, i Saudiarabien när de först röstade i kommunalval. Rätten kom ofta stegvis, så källorna anger ibland andra år: IPU har även Turkiet 1930, Mexiko 1947 och Japan 1945. Wyoming var ett territorium, inte ett land. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every country. The year is when the right was decided; in Sweden and Japan, when women first voted for parliament, and in Saudi Arabia, when they first voted in local elections. The right often came in stages, so sources sometimes give other years: the IPU also has Turkey 1930, Mexico 1947 and Japan 1945. Wyoming was a territory, not a country. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Länder. Das Jahr nennt den Beschluss; in Schweden und Japan die erste Parlamentswahl mit Frauen, in Saudi-Arabien die erste Kommunalwahl mit ihnen. Das Recht kam oft in Schritten, daher nennen Quellen teils andere Jahre: die IPU auch Türkei 1930, Mexiko 1947 und Japan 1945. Wyoming war ein Territorium, kein Land. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los países. El año es el de la decisión; en Suecia y Japón, el de la primera vez que votaron al Parlamento; en Arabia Saudí, en elecciones municipales. El derecho llegó a menudo por etapas y las fuentes dan a veces otros años: la UIP indica también Turquía 1930, México 1947 y Japón 1945. Wyoming era un territorio, no un país. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les pays. L’année est celle de la décision ; en Suède et au Japon, celle du premier vote des femmes au Parlement ; en Arabie saoudite, aux municipales. Le droit est souvent venu par étapes, et les sources donnent parfois d’autres années : l’UIP indique aussi la Turquie 1930, le Mexique 1947 et le Japon 1945. Le Wyoming était un territoire, pas un pays. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -488,31 +491,31 @@
             "en": "In 1869 women get the vote in Wyoming Territory in the USA, and in 1893 in all of New Zealand.",
             "de": "1869 erhalten Frauen im Wyoming-Territorium in den USA das Wahlrecht, 1893 in ganz Neuseeland.",
             "es": "En 1869 las mujeres obtienen el voto en el Territorio de Wyoming (EE. UU.) y en 1893 en toda Nueva Zelanda.",
-            "fr": "En 1869, les femmes obtiennent le vote dans le Territoire du Wyoming (États-Unis) et, en 1893, en Nouvelle-Zélande."
+            "fr": "1869 : les femmes obtiennent le vote dans le Territoire du Wyoming (USA) ; 1893 : dans toute la Nouvelle-Zélande."
           }
         },
         {
-          "at": 6000,
+          "at": 5400,
           "text": {
             "sv": "Australien 1902: lagen stänger ute de flesta aboriginer.",
             "en": "Australia 1902: the law shuts out most Aboriginal people.",
-            "de": "Australien 1902: Das Gesetz schließt die meisten Aborigines aus.",
+            "de": "Australien 1902: Das Gesetz schließt die meisten Indigenen aus.",
             "es": "Australia, 1902: la ley excluye a la mayoría de los aborígenes.",
-            "fr": "Australie, 1902 : la loi exclut la plupart des Aborigènes."
+            "fr": "Australie, 1902 : la loi exclut la plupart des Aborigènes."
           }
         },
         {
-          "at": 8900,
+          "at": 8500,
           "text": {
-            "sv": "Fler länder följer på kort tid. I Storbritannien och Irland måste kvinnor 1918 ha fyllt 30.",
-            "en": "More countries follow within a few years. In Great Britain and Ireland in 1918, women must be 30.",
-            "de": "Weitere Länder folgen rasch. In Großbritannien und Irland müssen Frauen 1918 mindestens 30 sein.",
-            "es": "Pronto siguen más países. En Gran Bretaña e Irlanda, en 1918, las mujeres deben tener 30 años.",
-            "fr": "D’autres pays suivent vite. En Grande-Bretagne et en Irlande, en 1918, il faut avoir 30 ans."
+            "sv": "Fler länder följer på kort tid. I Storbritannien och Irland måste kvinnor 1918 ha fyllt 30 och uppfylla krav på bostad.",
+            "en": "More countries follow within a few years. In Great Britain and Ireland in 1918, women must be 30 and meet a property test.",
+            "de": "Weitere Länder folgen. In Großbritannien und Irland müssen Frauen 1918 mindestens 30 sein und Wohn- oder Besitzauflagen erfüllen.",
+            "es": "Pronto siguen más países. En Gran Bretaña e Irlanda, en 1918, deben tener 30 años y cumplir requisitos de vivienda.",
+            "fr": "D’autres pays suivent. Au Royaume-Uni, en 1918, les femmes doivent avoir au moins 30 ans et remplir des conditions de logement."
           }
         },
         {
-          "at": 15000,
+          "at": 14700,
           "text": {
             "sv": "Från 1930-talet tänds platser i Sydamerika, Asien och Afrika.",
             "en": "From the 1930s, places light up in South America, Asia and Africa.",
@@ -522,7 +525,7 @@
           }
         },
         {
-          "at": 21600,
+          "at": 22000,
           "text": {
             "sv": "Schweiz dröjer till 1971. I Saudiarabien röstar kvinnor 2015, i kommunalval.",
             "en": "Switzerland waits until 1971. In Saudi Arabia women vote in 2015, in local elections.",
@@ -532,13 +535,13 @@
           }
         },
         {
-          "at": 26200,
+          "at": 27000,
           "text": {
-            "sv": "På över hundra år fick kvinnor i land efter land rösträtt, ofta med villkor.",
-            "en": "Over more than a hundred years, women in country after country got the vote, often with conditions.",
-            "de": "In mehr als hundert Jahren erhielten Frauen in einem Land nach dem anderen das Wahlrecht, oft mit Bedingungen.",
-            "es": "A lo largo de más de cien años, las mujeres obtuvieron el voto en un país tras otro, a menudo con condiciones.",
-            "fr": "En plus de cent ans, les femmes ont obtenu le droit de vote dans un pays après l’autre, souvent sous conditions."
+            "sv": "På över hundra år fick kvinnor i land efter land rösträtt, ofta med villkor. I USA hindrades många kvinnor från att rösta långt efter 1920.",
+            "en": "Over more than a hundred years, women in country after country got the vote, often with conditions. In the USA many women were kept from voting long after 1920.",
+            "de": "In mehr als hundert Jahren erhielten Frauen in einem Land nach dem anderen das Wahlrecht, oft mit Bedingungen. In den USA wurden viele Frauen noch lange nach 1920 am Wählen gehindert.",
+            "es": "A lo largo de más de cien años, las mujeres obtuvieron el voto en un país tras otro, a menudo con condiciones. En EE. UU. a muchas se les impidió votar hasta mucho después de 1920.",
+            "fr": "En plus de cent ans, les femmes ont obtenu le droit de vote dans un pays après l’autre, souvent sous conditions. Aux États-Unis, beaucoup ont été empêchées de voter longtemps après 1920."
           }
         }
       ],

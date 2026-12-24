@@ -146,6 +146,7 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
   - `labels`: korta namn. Två skyltar visas samtidigt; sätt `side` (`west`) och `dy` så att grannar inte krockar. `keep` (`all` eller `wide`) står kvar i slutbilden: välj få, långt från varandra.
 - En händelse med ett ungefärligt spann (`~` eller `?` i `edtf`) tonas in under hela spannet, och skylten visar spannet med "cirka".
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
+- Ge varje plats minst cirka 1,1 sekund i `clock`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
 
 ## Prov att den syns
 

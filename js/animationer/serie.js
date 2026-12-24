@@ -10,7 +10,7 @@ import { skiss } from './skiss.js';
 const RUTA = [-180, -57, 180, 80]; // världskartan utan polerna: väst, syd, öst, nord
 const PUNKT = 4.6, SMAL = 3.4, KANT = 1.6; // pricken, pricken på smal skärm och den mörka kanten, i bildpunkter
 const TONA = 700;                  // millisekunder för tändningen, och för ringen runt en plats som nyss har tänts
-const SENASTE = 2, KVAR = 2600;    // så många skyltar visas samtidigt, och så länge
+const SENASTE = 2, KVAR = 2600;    // så många skyltar visas samtidigt (en på smal skärm, där de annars täcker varandra), och så länge
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const tr = post.track, varld = tr.view === 'world', [vast, syd, ost, nord] = tr.frame ?? RUTA;
@@ -67,7 +67,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
         prick.material.opacity = inne * u; kant.material.opacity = inne * Math.min(1, u * 1.4);
         vag.material.opacity = ms >= p.start ? inne * 0.9 * (1 - ny) : 0;
         // De senaste platserna har skylt; när alla är tända står några få kvar, som årtal att jämföra
-        const senaste = tanda.indexOf(p) >= tanda.length - SENASTE && ms >= p.start && ms < p.start + KVAR;
+        const senaste = tanda.indexOf(p) >= tanda.length - (smal() ? 1 : SENASTE) && ms >= p.start && ms < p.start + KVAR;
         p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar === 'all' || (p.kvar === 'wide' && !smal()) : senaste));
       }
       return formatYear(Math.floor(arVid(tr.clock, ms) + 1e-6));

@@ -1,27 +1,29 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Serien om kvinnlig rösträtt. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: clock säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Att Storbritannien tänds före Tyskland 1918 följer datumen i händelserna (februari och 12 november). Urvalet är de händelser om rätten att rösta i ett helt land som finns på Historia-globen, samt Wyomingterritoriet och Saudiarabiens kommunalval. Utelämnat: folkomröstningen i Cerro Chato 1927 och Matilde Hidalgos röst 1924 (en ort, en person) och Azerbajdzjan 1918, där IPU anger 1921.",
+  "notes": "Serien om kvinnlig rösträtt. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: clock säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Att Storbritannien tänds före Tyskland 1918 följer datumen i händelserna (februari och 12 november). Urvalet är händelser om rätten att rösta i ett helt land, samt Wyomingterritoriet och Saudiarabiens kommunalval. Bolivia 1952 är med för rösträtten samma år, inte för upproret. Utelämnat: Tyskösterrike 1918 (samma dag och nästan samma plats som Tyskland), Costa Rica 1948 (händelsen handlar om armén, och IPU anger 1949), folkomröstningen i Cerro Chato 1927 och Matilde Hidalgos röst 1924 (en ort, en person) och Azerbajdzjan 1918, där IPU anger 1921.",
   "view": "world",
-  "clock": [[1500, 1869], [2300, 1869.94], [4600, 1893.72], [6300, 1902.45], [7900, 1906], [9500, 1913.45], [10500, 1915.43], [11700, 1918.1], [12600, 1918.87], [13500, 1920.63], [14300, 1921.67], [15600, 1932], [16700, 1934.93], [17900, 1946.28], [19000, 1953], [20000, 1956], [21100, 1963], [22300, 1971.1], [23400, 1984.5], [24800, 2015.95]],
+  "clock": [[900, 1869], [1500, 1869.94], [4200, 1893.72], [5800, 1902.45], [7100, 1906], [8200, 1913.45], [9300, 1915.43], [10400, 1918.1], [11500, 1918.87], [12600, 1920.63], [13700, 1921.67], [14800, 1931], [15900, 1932], [17000, 1934.93], [18100, 1946.28], [19200, 1952.27], [20300, 1953], [21400, 1956], [22500, 1963], [23600, 1971.1], [24700, 1984.5], [25800, 2015.95]],
   "labels": [
     {"event": "kvinnor-far-rosta-i-wyoming-1869", "name": {"sv": "Wyoming, USA", "en": "Wyoming, USA", "de": "Wyoming, USA", "es": "Wyoming, EE. UU.", "fr": "Wyoming, États-Unis"}},
-    {"event": "kvinnlig-rostratt-nya-zeeland", "name": {"sv": "Nya Zeeland", "en": "New Zealand", "de": "Neuseeland", "es": "Nueva Zelanda", "fr": "Nouvelle-Zélande"}, "side": "west", "dy": 8, "keep": "all"},
+    {"event": "kvinnlig-rostratt-nya-zeeland", "name": {"sv": "Nya Zeeland", "en": "New Zealand", "de": "Neuseeland", "es": "Nueva Zelanda", "fr": "Nouvelle-Zélande"}, "side": "west", "dy": 22, "keep": "all"},
     {"event": "kvinnor-far-rostratt-1902", "name": {"sv": "Australien", "en": "Australia", "de": "Australien", "es": "Australia", "fr": "Australie"}, "side": "west"},
     {"event": "lantdagsreformen-i-finland-1906", "name": {"sv": "Finland", "en": "Finland", "de": "Finnland", "es": "Finlandia", "fr": "Finlande"}, "dy": -18, "keep": "wide"},
     {"event": "kvinnlig-rostratt-norge-1913", "name": {"sv": "Norge", "en": "Norway", "de": "Norwegen", "es": "Noruega", "fr": "Norvège"}, "side": "west", "dy": -20},
     {"event": "kvinnlig-rostratt-danmark-1915", "name": {"sv": "Danmark", "en": "Denmark", "de": "Dänemark", "es": "Dinamarca", "fr": "Danemark"}, "dy": 6},
-    {"event": "rostratt-for-kvinnor-i-storbritannien-1918", "name": {"sv": "Storbritannien och Irland", "en": "Great Britain and Ireland", "de": "Großbritannien und Irland", "es": "Gran Bretaña e Irlanda", "fr": "Grande-Bretagne et Irlande"}, "side": "west"},
+    {"event": "rostratt-for-kvinnor-i-storbritannien-1918", "name": {"sv": "Storbritannien", "en": "Great Britain", "de": "Großbritannien", "es": "Gran Bretaña", "fr": "Grande-Bretagne"}, "side": "west"},
     {"event": "kvinnlig-rostratt-tyskland-1918", "name": {"sv": "Tyskland", "en": "Germany", "de": "Deutschland", "es": "Alemania", "fr": "Allemagne"}, "dy": 6},
     {"event": "kvinnors-rostratt-tillagg-19-1920", "name": {"sv": "USA", "en": "United States", "de": "USA", "es": "Estados Unidos", "fr": "États-Unis"}, "keep": "wide"},
     {"event": "kvinnor-rostar-1921", "name": {"sv": "Sverige", "en": "Sweden", "de": "Schweden", "es": "Suecia", "fr": "Suède"}, "dy": -18},
-    {"event": "kvinnlig-rostratt-i-brasilien-1932", "name": {"sv": "Brasilien", "en": "Brazil", "de": "Brasilien", "es": "Brasil", "fr": "Brésil"}, "side": "west", "keep": "all"},
+    {"event": "donoughmoreforfattningen-ceylon-1931", "name": {"sv": "Ceylon (Sri Lanka)", "en": "Ceylon (Sri Lanka)", "de": "Ceylon (Sri Lanka)", "es": "Ceilán (Sri Lanka)", "fr": "Ceylan (Sri Lanka)"}},
+    {"event": "kvinnlig-rostratt-i-brasilien-1932", "name": {"sv": "Brasilien", "en": "Brazil", "de": "Brasilien", "es": "Brasil", "fr": "Brésil"}, "side": "west", "dy": 10, "keep": "all"},
     {"event": "kvinnor-far-full-rostratt-i-turkiet-1934", "name": {"sv": "Turkiet", "en": "Turkey", "de": "Türkei", "es": "Turquía", "fr": "Turquie"}},
     {"event": "kvinnor-rostar-1946", "name": {"sv": "Japan", "en": "Japan", "de": "Japan", "es": "Japón", "fr": "Japon"}, "side": "west", "keep": "wide"},
+    {"event": "bolivianska-revolutionen-1952", "name": {"sv": "Bolivia", "en": "Bolivia", "de": "Bolivien", "es": "Bolivia", "fr": "Bolivie"}, "side": "west"},
     {"event": "kvinnor-far-rosta-i-mexiko-1953", "name": {"sv": "Mexiko", "en": "Mexico", "de": "Mexiko", "es": "México", "fr": "Mexique"}},
     {"event": "kvinnor-far-rosta-i-egypten-1956", "name": {"sv": "Egypten", "en": "Egypt", "de": "Ägypten", "es": "Egipto", "fr": "Égypte"}, "side": "west"},
     {"event": "kvinnor-far-rosta-i-iran-1963", "name": {"sv": "Iran", "en": "Iran", "de": "Iran", "es": "Irán", "fr": "Iran"}},
     {"event": "kvinnlig-rostratt-i-schweiz-1971", "name": {"sv": "Schweiz", "en": "Switzerland", "de": "Schweiz", "es": "Suiza", "fr": "Suisse"}, "side": "west"},
     {"event": "kvinnor-far-rosta-i-liechtenstein-1984", "name": {"sv": "Liechtenstein", "en": "Liechtenstein", "de": "Liechtenstein", "es": "Liechtenstein", "fr": "Liechtenstein"}, "dy": 6},
-    {"event": "kvinnor-rostar-i-saudiarabien-2015", "name": {"sv": "Saudiarabien", "en": "Saudi Arabia", "de": "Saudi-Arabien", "es": "Arabia Saudí", "fr": "Arabie saoudite"}, "dy": 10, "keep": "all"}
+    {"event": "kvinnor-rostar-i-saudiarabien-2015", "name": {"sv": "Saudiarabien", "en": "Saudi Arabia", "de": "Saudi-Arabien", "es": "Arabia Saudí", "fr": "Arabie saoudite"}, "side": "west", "dy": 20, "keep": "all"}
   ]
 }
