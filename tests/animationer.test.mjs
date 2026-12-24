@@ -662,6 +662,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
+    'vulkanutbrottet-pa-thera',
   ]);
 });
 
