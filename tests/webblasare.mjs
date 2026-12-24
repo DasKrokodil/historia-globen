@@ -3879,8 +3879,10 @@ async function run(browser, vp) {
       return syns;
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: tryckvågen från Hunga Tonga 2022 startar bara när besökaren trycker, når Tokyo vid källans tid och går att stoppa och stänga (#4739)', async () => {
-    const id = 'utbrottet-i-hunga-tonga-2022';
+  for (const { id, namn, plats, tid, slut } of [
+    { id: 'utbrottet-i-hunga-tonga-2022', namn: 'Hunga Tonga 2022', plats: 'Tokyo', tid: '11:27', slut: '16 januari 11:29' },
+    { id: 'krakatau-1883', namn: 'Krakatau 1883', plats: 'London', tid: '13:45', slut: '28 augusti 10:32' },
+  ]) await check(`Provläget Animationer: tryckvågen från ${namn} startar bara när besökaren trycker, når ${plats} vid källans tid och går att stoppa och stänga (#4739)`, async () => {
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
@@ -3894,13 +3896,13 @@ async function run(browser, vp) {
       await fangaAnimation(tp);
       await kort.click();
       await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[1].text.sv, { timeout: T.load });
-      const tokyo = tp.locator('.animation-etikett', { hasText: 'Tokyo' });
-      if (!(await tokyo.innerText()).includes('11:27')) throw new Error(`etiketten i Tokyo: ${await tokyo.innerText()}`);
-      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag.png`) });
+      const skylt = await tp.locator('.animation-etikett', { hasText: plats }).innerText();
+      if (!skylt.includes(tid)) throw new Error(`etiketten i ${plats}: ${skylt}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag-${id}.png`) });
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
       const text = await tp.locator('#animation').innerText();
-      if (!text.includes(steg.at(-1).text.sv) || !text.includes('16 januari 11:29') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes(slut) || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       const syns = await animationSyns(tp, 500);
       await tp.locator('#animation-stang').click();

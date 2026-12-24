@@ -1,0 +1,26 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tiden då tryckvågen passerade 40 väderstationer första gången, i minuter efter 03.32 GMT den 27 augusti 1883, ur R. Strachey, On the Air Waves and Sounds, i Royal Societys rapport om Krakatau (Symons, red., 1888), tabell II (läge, s. 62) och III (klockslag, s. 65–66), avlästa ur sidbilderna 2026-12-24. Klockslagen är tryckets lägsta punkt, som Strachey valde eftersom den syns tydligast. Han räknade ut att den lämnade Krakatau 03.32 GMT och att själva explosionen, som börjar med en tryckstegring, kom 36 minuter tidigare: 02.56 GMT, klockan 9.58 lokal tid. Samma rapport anger på andra ställen 10.02 lokal tid. Krakatau har därför tiden 02.56 (minus 36 minuter). Stationerna som rapporten själv sätter frågetecken för är inte med: Leipzig, Palermo, Serra da Estrela, Hastings-on-Hudson och Havanna. Mexico och Córdoba saknar tid. London är observatoriet i Greenwich. De flesta stationerna ligger i Europa. I Sydamerika, Stilla havet och större delen av Afrika finns ingen, så där är fronten utjämnad ur grannarna. Raderna i ordning: Melbourne; Sydney; Dunedin; Wellington; Sydgeorgien; Luanda; Mauritius; Bombay; Calcutta; Zikawei (Shanghai); Tokyo; Pavlovsk; Sankt Petersburg; Budapest; Wien; Berlin; Magdeburg; München; Modena; Rom; San Fernando; Lissabon; Coimbra; Paris (Parc Saint-Maur); Paris (Montsouris); Bryssel; Greenwich; Kew; Geldeston; Oxford; Falmouth; Valentia; Armagh; Liverpool; Stonyhurst; Glasgow; Aberdeen; Toronto; New York; Washington.",
+  "source": "symons-1888-krakatoa",
+  "medium": "air",
+  "start": "1883-08-27T03:32Z",
+  "hours": 31,
+  "play": [1000, 18000],
+  "camera": [[0, 0, 114, 1.2], [3, 8, 98, 1.1], [10.2, 30, 12, 1.05], [17.5, 18, -58, 1.05], [18.5, 18, -58, 1.05], [31, 10, 90, 1.0]],
+  "places": [
+    {"point": [-6.102, 105.423, -36], "name": {"sv": "Krakatau", "en": "Krakatoa", "de": "Krakatau", "es": "Krakatoa", "fr": "Krakatoa"}, "side": "west", "dy": -24},
+    {"row": 6, "name": {"sv": "Mauritius", "en": "Mauritius", "de": "Mauritius", "es": "Mauricio", "fr": "Maurice"}, "dy": 16},
+    {"row": 26, "name": {"sv": "London", "en": "London", "de": "London", "es": "Londres", "fr": "Londres"}, "dy": -20},
+    {"row": 38, "name": {"sv": "New York", "en": "New York", "de": "New York", "es": "Nueva York", "fr": "New York"}, "dy": 18}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [-37.833, 144.967, 282], [-33.9, 151.233, 292], [-45.867, 170.617, 403], [-41.267, 174.783, 408], [-54.517, -36.1, 712], [-8.817, 13.117, 526],
+    [-20.1, 57.55, 285], [18.9, 72.817, 234], [22.55, 88.35, 195], [31.2, 121.433, 235], [35.683, 139.767, 319], [59.683, 30.483, 526],
+    [59.933, 30.3, 522], [47.5, 19.033, 538], [48.2, 16.367, 542], [52.5, 13.317, 560], [52.15, 11.633, 567], [48.15, 11.567, 543],
+    [44.633, 10.917, 559], [41.9, 12.483, 568], [36.467, -6.217, 590], [38.7, -9.133, 645], [40.217, -8.433, 648], [48.8, 2.517, 609],
+    [48.817, 2.333, 602], [50.867, 4.35, 596], [51.483, 0.0, 613], [51.467, -0.317, 616], [52.467, 1.533, 607], [51.767, -1.267, 621],
+    [50.15, -5.067, 632], [51.917, -10.3, 653], [54.35, -6.65, 643], [53.4, -3.067, 626], [53.85, -2.467, 623], [55.883, -4.3, 630],
+    [57.167, -2.1, 620], [43.65, -79.383, 841], [40.717, -74.0, 861], [38.9, -77.033, 868]
+  ]
+}

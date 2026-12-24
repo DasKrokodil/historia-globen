@@ -205,6 +205,23 @@ test('Hunga Tonga 2022: källans ankomsttider, stegen följer dem, och farten ä
   }
 });
 
+test('Krakatau 1883: Stracheys klockslag, stegen följer dem, och den utjämnade fronten når stationerna i tid', () => {
+  const { m, tr, fran } = vagor.find(v => v.m.event === 'krakatau-1883');
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv === namn).row], kl = (h, min) => (h - 3) * 60 + min - 32;
+  assert.equal(tr.start, '1883-08-27T03:32Z');
+  assert.deepEqual(rad('London'), [51.483, 0, kl(13, 45)]); // tabell III: Greenwich 13 h 45 min
+  assert.deepEqual(rad('New York'), [40.717, -74, kl(17, 53)]);
+  assert.deepEqual(rad('Mauritius'), [-20.1, 57.55, kl(8, 17)]);
+  assert.equal(tr.places[0].point[2], -36); // explosionen 02.56, 36 minuter före tryckets lägsta punkt
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
+  assert.deepEqual([m.steps[1].at, m.steps[3].at], [at(rad('London')[2]), tr.play[1]]);
+  const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: tr.places.some(p => p.row === i) ? 6 : 1 }));
+  const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })), 25);
+  for (const [i, p] of platser.entries()) assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (p.vikt > 1 ? 0.25 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(2)} mot ${p.h.toFixed(2)} h`);
+  const mitt = fart.map(f => Math.PI / f), steg = (m.steps[2].at - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours; // "ungefär 18 timmar" till motpunkten
+  assert.ok(Math.abs(mitt.reduce((a, b) => a + b) / 360 - steg) < 0.25, `${mitt.reduce((a, b) => a + b) / 360}`);
+});
+
 const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
 const agamemnon = kabelTrack.rows.filter(r => r[0] === 0), niagara = kabelTrack.rows.filter(r => r[0] === 1);
 const sjomil = v => v * 180 / Math.PI * 60;
