@@ -29,7 +29,7 @@ const SKOTT = {
 };
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friKarta }) {
-  const { era, frame: [vanster, botten, hoger, topp], sides, units, rows, clock } = post.track, terrain = post.track.terrain.filter(t => !(t.wide && smal())), skott = SKOTT[era];
+  const { era, frame: [vanster, botten, hoger, topp], sides, units, rows, times } = post.track, terrain = post.track.terrain.filter(t => !(t.wide && smal())), skott = SKOTT[era];
   // På mobil står den ena sidans namn i en remsa ovanför skissen och den andras under, så att långa namn får plats
   const remsa = smal() ? 7 : 0, upp = topp + remsa, ner = botten - remsa, namnet = i => remsa ? [vanster + 4, i ? ner + 5 : upp - 5] : [...sides[i].at];
   const plats = data.byId[post.event].location.coordinates;
@@ -131,7 +131,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       units.forEach((u, i) => { const { former, los } = trupp(u, i, ms); trupper[i].rita(former); trupper[i].material.opacity = inne * (1 - BLEK * los) * syns(u, ms); });
       pilar.rita(flyttar.flatMap(r => pil(r, ms)));
       flykt.forEach((f, i) => f.rita(skotten(i, ms)));
-      return text(stegVid(clock, ms).text);
+      return text(stegVid(times, ms).text);
     },
     kamera: s.kamera,
     /** Platt karta: samma skiss, i den del av kartan som inget täcker, med en linje från platsen. */
