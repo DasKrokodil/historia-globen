@@ -112,6 +112,22 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
   assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
+test('Tebbutts komet 1861: samma klockslag varje dag, och väderstreck och höjd från Windsor stämmer med Horizons', () => {
+  const post = animationer.find(m => m.event === 'tebbutts-komet-1861'), { rows, camera } = las(post.track);
+  assert.ok(rows.every(r => r[2] === 8)); // samma klockslag: annars vore vägen jordens vridning, inte kometens
+  const dagar = rows.map(r => Date.UTC(1861, r[0] - 1, r[1]));
+  assert.ok(dagar.every((d, i) => !i || d > dagar[i - 1]));
+  assert.ok(camera.every(c => c[0] <= rows.length - 1));
+  const windsor = byId[post.event].location.coordinates;
+  // Azimut och höjd för Windsor direkt ur Horizons (kolumn 4), en egen körning som inte ligger i datan
+  for (const [manad, dag, azimut, hojd] of [[5, 13, 246.56, 21.46], [5, 25, 241.51, 12.98], [6, 30, 303, -24.27], [7, 5, 349.92, -12.36], [8, 15, 355.91, 10.67]]) {
+    const r = rows.find(x => x[0] === manad && x[1] === dag), a = riktning(windsor, [r[4], r[3]]), h = 90 - vinkel(windsor, [r[4], r[3]]) * 180 / Math.PI;
+    assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag}/${manad}: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
+  }
+  // Steget om den 29 juni börjar när kometen är vid den raden (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps[2].at, Math.round(1200 + 17100 * rows.findIndex(r => r[0] === 6 && r[1] === 29) / (rows.length - 1)));
+});
+
 test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {
   const post = animationer.find(m => m.event === 'tjeljabinskmeteoren-2013'), { rows } = las(post.track), a = rows[0], b = rows.at(-1);
   assert.equal(rows.length, 6);
@@ -523,6 +539,19 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+test('Samalas 1257: spannet visas i stället för ett datum, askan går från vulkanen och ut, och takten sägs vara ritad (#4739)', () => {
+  const m = animationer.find(x => x.event === 'samalas-utbrottet-1257'), tr = las(m.track);
+  assert.ok(tr.when.sv.includes('maj–oktober 1257') && m.tragedy);
+  const vulkan = byId[m.event].location.coordinates, km = r => vinkel(vulkan, [r[1], r[0]]) * 6371;
+  assert.ok(km(tr.rows[0]) < 5); // rad 0 är vulkanen
+  const ordning = [...tr.rows].sort((a, b) => a[2] - b[2]).map(km);
+  assert.ok(ordning.every((d, i) => !i || d >= ordning[i - 1]));
+  const merapi = tr.places.find(p => p.name.sv === 'Merapi');
+  assert.ok(Math.abs(km(tr.rows[merapi.row]) - 660) < 15); // Vidal m.fl. 2016: aska känd upp till 660 km bort
+  assert.ok(tr.places.slice(1).every(p => p.time.sv.endsWith('cm')));
+  for (const ord of ['takten är ritad', '1258', 'maj–juli', 'september']) assert.ok(m.caption.sv.includes(ord), ord);
+});
+
 const { dagMitt } = await import('../js/animationer/bana.js');
 test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
   const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
@@ -617,6 +646,7 @@ test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'armeniska-folkmordet',
     'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
@@ -627,6 +657,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'samalas-utbrottet-1257',
     'storeggaskredet',
     'tambora-1815',
     'titanic-sjunker',
