@@ -1,11 +1,11 @@
-// Månen och Mars som små klot i rymddialogen (?prova=rymden, #4685, #3743, #59, #83; beslut 2026-12-24-manen-och-mars-som-klot-4685.md). Klotet är en egen
+// Månen och Mars som små klot i rymddialogen (#4685, #4692, #3743, #59, #83; beslut 2026-12-24-manen-och-mars-som-klot-4685.md). Klotet är en egen
 // liten three.js-scen: kartan i data/rymd.json (ekvirektangulär) läggs som bild på en sfär, landningsplatserna är 3D-prickar ovanpå, och ett tryck
 // öppnar händelsen om landningen. Jordens klot, dess bilder och lager rörs inte. Ett klot åt gången: det skapas när dialogen öppnas och allt frigörs,
 // även WebGL-kontexten, när den stängs. Jordklotet ritas inte medan dialogen är öppen.
 // Bilden ritas bara när något ändras. Lugn rörelse och prefers-reduced-motion: klotet hoppar till en plats i stället för att vridas dit.
-// Kan klotet inte visas står landningarna i listan ändå, och den platta kartan finns kvar. Utan provläget hämtas inte ens modulen.
+// Kan klotet inte visas står landningarna i listan ändå, och den platta kartan finns kvar.
 import { THREE, latLonToVec3 } from './globe.js';
-import { t, formatYear, pluralUi, spaceKey, loadSources, isVisibleReview } from './model.js';
+import { t, formatYear, pluralUi, spaceKey, loadSources, loadSpace, isVisibleReview } from './model.js';
 import { ui } from './i18n.js';
 import { formatCoord } from './ui/moon.js';
 
@@ -198,7 +198,7 @@ class Klot {
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 const knapp = (klass, text) => { const b = el('button', klass, text); b.type = 'button'; return b; };
 
-/** Kopplar klotet till rymddialogen (js/ui/moon.js) och lägger en knapp per himlakropp i provmärkningen. */
+/** Kopplar klotet till rymddialogen (js/ui/moon.js) och lägger en knapp per himlakropp i Lager. */
 export function createHimlaklot(app, moon) {
   const { data, globe, timeline, layers, $ } = app;
   const lugn = () => layers.calm || reducerad.matches;
@@ -226,7 +226,7 @@ export function createHimlaklot(app, moon) {
     fokus();
   }
 
-  /** Klotet, listan och valen i dialogens innehåll. item: händelsens egen plats, eller null när dialogen öppnas från provmärkningen. */
+  /** Klotet, listan och valen i dialogens innehåll. item: händelsens egen plats, eller null när dialogen öppnas från Lager. */
   function bygg({ body, map, year, item = null }) {
     stang();
     const min = omgang, k = bas => spaceKey(bas, body), ar = Math.floor(year);
@@ -236,28 +236,28 @@ export function createHimlaklot(app, moon) {
     const figur = el('figure', 'moon-map himlaklot'), ram = el('div', 'klot-ram'), canvas = el('canvas'), skyltar = el('div', 'klot-skyltar');
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'region');
-    canvas.setAttribute('aria-roledescription', ui('prova.klot.role'));
-    canvas.setAttribute('aria-label', ui(k('prova.klot.canvas')));
+    canvas.setAttribute('aria-roledescription', ui('klot.role'));
+    canvas.setAttribute('aria-label', ui(k('klot.canvas')));
     skyltar.setAttribute('aria-hidden', 'true'); // samma platser står i listan
     const zoom = el('div', 'klot-zoom');
-    for (const [tecken, namn, f] of [['+', 'prova.klot.zoomIn', 1.5], ['−', 'prova.klot.zoomOut', 1 / 1.5]]) {
+    for (const [tecken, namn, f] of [['+', 'klot.zoomIn', 1.5], ['−', 'klot.zoomOut', 1 / 1.5]]) {
       const b = knapp('chip-btn', tecken);
       b.setAttribute('aria-label', ui(namn));
       b.addEventListener('click', () => klot?.zooma(klot.zoom * f));
       zoom.append(b);
     }
     ram.append(canvas, skyltar, zoom);
-    const laddar = el('p', 'moon-loading', ui('prova.klot.loading')), saknas = el('p', 'moon-missing', ui('prova.klot.missing'));
+    const laddar = el('p', 'moon-loading', ui('klot.loading')), saknas = el('p', 'moon-missing', ui('klot.missing'));
     saknas.hidden = true;
-    figur.append(ram, laddar, saknas, el('figcaption', '', ui(k('prova.klot.caption'))));
+    figur.append(ram, laddar, saknas, el('figcaption', '', ui(k('klot.caption'))));
 
-    const del = el('section', 'klot-lista'), tom = el('p', 'moon-note', ui('prova.klot.none', { year: formatYear(ar) })), ul = el('ul', 'moon-places');
-    del.append(el('h3', 'moon-places-title', ui(k('prova.klot.places'))));
+    const del = el('section', 'klot-lista'), tom = el('p', 'moon-note', ui('klot.none', { year: formatYear(ar) })), ul = el('ul', 'moon-places');
+    del.append(el('h3', 'moon-places-title', ui(k('klot.places'))));
     // Klotet följer jordens år: senare landningar är ett val. På från början när inget annat skulle synas, och på månen (#4685: alla sex Apollo)
     const val = el('label', 'klot-val'), ruta = el('input');
     ruta.type = 'checkbox';
     ruta.checked = body === 'moon' || !nagon;
-    val.append(ruta, ui('prova.klot.later', { year: formatYear(ar) }));
+    val.append(ruta, ui('klot.later', { year: formatYear(ar) }));
     if (senare) del.append(val);
     del.append(tom, ul);
 
@@ -288,7 +288,7 @@ export function createHimlaklot(app, moon) {
       ram.hidden = laddar.hidden = true;
       figur.querySelector('figcaption').hidden = true;
       saknas.hidden = false;
-      moon.say(ui('prova.klot.missing'));
+      moon.say(ui('klot.missing'));
     };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (klot) fel(new Error('WebGL-kontexten försvann')); });
     const bild = new Image();
@@ -308,8 +308,8 @@ export function createHimlaklot(app, moon) {
   moon.onOpen = ({ item, map, year }) => {
     if (!KROPPAR.includes(item.body)) return;
     const { figur, del } = bygg({ body: item.body, map, year, item });
-    const byt = knapp('chip-btn klot-byt', ui('prova.klot.flat'));
-    byt.addEventListener('click', () => { byt.textContent = ui(moon.body.classList.toggle('klot-pa') ? 'prova.klot.flat' : 'prova.klot.globe'); });
+    const byt = knapp('chip-btn klot-byt', ui('klot.flat'));
+    byt.addEventListener('click', () => { byt.textContent = ui(moon.body.classList.toggle('klot-pa') ? 'klot.flat' : 'klot.globe'); });
     moon.body.classList.add('klot-pa');
     moon.body.querySelector('.moon-map').before(byt, figur);
     moon.body.querySelector('.moon-places-title').before(del);
@@ -317,11 +317,12 @@ export function createHimlaklot(app, moon) {
   moon.onClose = () => { moon.body.classList.remove('klot-pa'); stang(); };
 
   async function oversikt(body, opener) {
+    await loadSpace().catch(err => console.warn(err));
     const map = data.space?.maps?.[body];
     if (!map) return;
     timeline.pause();
     await loadSources().catch(err => console.warn(err));
-    moon.openPlain({ title: ui(spaceKey('prova.klot.title', body)), band: ui(spaceKey('space.band', body)), opener });
+    moon.openPlain({ title: ui(spaceKey('klot.title', body)), band: ui(spaceKey('space.band', body)), opener });
     const year = timeline.year, { figur, del } = bygg({ body, map, year });
     const ids = [...new Set([map.source, ...landningar(data.space, data.byId, body).flatMap(p => p.item.sources)])].filter(id => data.srcById[id]);
     const kallor = el('details', 'detail-about'), src = el('div', 'src');
@@ -336,10 +337,15 @@ export function createHimlaklot(app, moon) {
     moon.body.classList.add('klot-pa');
     moon.body.replaceChildren(arRad, figur, del, kallor);
   }
+  // Valen i Lager: klotet utan att först leta upp en landning
+  const rad = el('div', 'klot-oppnare');
   for (const body of KROPPAR) {
-    const b = knapp('link-btn prova-klot-oppna', ui(spaceKey('prova.klot.open', body)));
+    const b = knapp('link-btn', ui(spaceKey('klot.open', body)));
     b.dataset.klotOppna = body;
-    b.addEventListener('click', () => oversikt(body, b));
-    $('prova-note')?.append(b);
+    // Lager-menyn stängs när dialogen öppnas. Knappen Lager ligger i Meny, så fokus går tillbaka till den av de två knapparna som syns
+    b.addEventListener('click', () => oversikt(body, () => [$('btn-layers'), $('more-toggle')].find(e => e?.offsetParent)));
+    rad.append(b);
   }
+  const symboler = $('layer-symbols');
+  if (symboler?.parentElement === $('layer-menu')) symboler.before(rad); else $('layer-menu').append(rad);
 }
