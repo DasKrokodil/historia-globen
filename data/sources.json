@@ -12530,6 +12530,8 @@
     {"id": "wp-gagaku", "title": "Gagaku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gagaku", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-tokyo-imperial-palace", "title": "Tokyo Imperial Palace (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-san-lorenzo-rome", "title": "San Lorenzo (Rome) – Wikipedia", "url": "https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
+    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "symons-1888-krakatoa", "title": "G. J. Symons (red.), The Eruption of Krakatoa and Subsequent Phenomena, Report of the Krakatoa Committee of the Royal Society (1888), med R. Stracheys tabeller över luftvågen (Internet Archive)", "url": "https://archive.org/details/eruptionofkrakat00roya", "license": "Public domain", "checked": "2026-12-24"},
+    {"id": "ncei-krakatau-1883", "title": "On This Day: Historic Krakatau Eruption of 1883 (NOAA National Centers for Environmental Information)", "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883", "license": "Public domain (NOAA)", "checked": "2026-12-24"}
   ]
 }

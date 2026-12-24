@@ -12293,6 +12293,7 @@
         "pigafetta-blair-robertson-34",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
+        "symons-1888-krakatoa",
         "us-historian-kosovo",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
@@ -12345,6 +12346,7 @@
     {
       "license": "Public domain (NOAA)",
       "sourceIds": [
+        "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
         "noaa-sos-chile-1960"
