@@ -2,16 +2,19 @@
 // (data/animationer/): när vågen nådde uppmätta platser (rows), över hav eller luft (medium), hur många timmar som visas (hours), när i
 // animationen de visas (play), kameran och platserna med namn. Farten åt varje håll räknas ur platsernas tider, så mellan platserna är
 // fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
+// Valfritt: iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
+// sig självt) och quiet (för katastrofer: faktarutan och
+// händelsernas färgade sken döljs medan animationen visas).
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
-  const ISO = post.track.isoHours ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
-  const fran = data.byId[post.event].location.coordinates, borjan = tr.start ? new Date(tr.start) : null, // utan start vet ingen källa klockslaget: då visas tiden efter början
-      [START, STOPP] = tr.play;
+  const fran = data.byId[post.event].location.coordinates, [START, STOPP] = tr.play,
+    borjan = tr.start ? new Date(tr.start) : null, // utan start vet ingen källa klockslaget: då visas tiden efter början
+    ISO = tr.iso ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
   const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
   const fart = fartRunt(rader, hav ? 3 : 25), // luftvågens fart skiljer sig lite åt olika håll, så den jämnas ut mer
@@ -28,6 +31,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const punkter = kc.getImageData(0, 0, karta.width, karta.height).data;
   const arLand = ([lon, lat]) => punkter[(Math.min(719, Math.floor((90 - lat) * 4)) * 1440 + Math.floor((lon + 180) * 4) % 1440) * 4 + 3] > 127;
   const langst = fart.map((_, az) => (hav ? rackvidd(fran, az, arLand) : Math.PI));
+  for (const [a, b, km] of tr.stop ?? []) for (let az = a; az <= (b < a ? b + 360 : b); az++) langst[az % 360] = Math.min(langst[az % 360], km / 6371);
 
   const runt = new THREE.DataTexture(new Uint16Array(fart.flatMap((f, i) => [f, langst[i], 0, 1].map(THREE.DataUtils.toHalfFloat))), 360, 1, THREE.RGBAFormat, THREE.HalfFloatType);
   runt.wrapS = THREE.RepeatWrapping; runt.magFilter = runt.minFilter = THREE.LinearFilter; runt.needsUpdate = true;
@@ -77,6 +81,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 
   return {
+    utanKort: !!tr.quiet, utanSken: !!tr.quiet || !borjan,
     rita(ms) {
       const h = timme(ms), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
@@ -86,7 +91,6 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
     },
     egenKlocka: !borjan,
-    utanSken: !borjan,
     platser: borjan ? '' : platser.map(p => `${text(p.namn)}${p.h ? ` ${ui('animation.hoursAbout', { time: efter(p.h) })}` : ''}`).join(', '), // för skärmläsare och Platt karta
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
     kamera(ms) {

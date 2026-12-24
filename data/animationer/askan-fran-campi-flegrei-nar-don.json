@@ -7,13 +7,13 @@
   "camera": [
     [0, 41, 19, 1.6],
     [900, 41, 22, 1.5],
-    [2200, 43, 25, 1.45]
+    [2200, 43, 26, 1.45]
   ],
   "places": [
-    {"row": 0, "name": {"sv": "Campi Flegrei", "en": "Campi Flegrei", "de": "Phlegräische Felder", "es": "Campos Flégreos", "fr": "Champs Phlégréens"}, "side": "west"},
-    {"row": 9, "name": {"sv": "Medelhavets botten", "en": "Mediterranean seabed", "de": "Grund des Mittelmeers", "es": "Fondo del Mediterráneo", "fr": "Fond de la Méditerranée"}, "dy": 22},
+    {"row": 0, "name": {"sv": "Campi Flegrei", "en": "Campi Flegrei", "de": "Phlegräische Felder", "es": "Campos Flégreos", "fr": "Champs Phlégréens"}, "dy": 10},
+    {"row": 9, "name": {"sv": "Havsbotten", "en": "Seabed", "de": "Meeresgrund", "es": "Fondo marino", "fr": "Fond marin"}, "dy": 22},
     {"row": 11, "name": {"sv": "Urluia", "en": "Urluia", "de": "Urluia", "es": "Urluia", "fr": "Urluia"}},
-    {"row": 12, "name": {"sv": "Kostjonki", "en": "Kostyonki", "de": "Kostjonki", "es": "Kostionki", "fr": "Kostienki"}, "side": "west"}
+    {"row": 12, "name": {"sv": "Kostjonki", "en": "Kostyonki", "de": "Kostjonki", "es": "Kostionki", "fr": "Kostienki"}, "side": "west", "dy": -26}
   ],
   "columns": ["lat", "lon", "from", "to"],
   "rows": [

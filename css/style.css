@@ -2891,6 +2891,7 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
+body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: none; } /* annars täcks raden om att figuren inte är en verklig person (#4695) */
 #prova-folj, #prova-resa { min-height: 32px; font: inherit; }
 #prova-resa[hidden] { display: none; }
 #prova-folj[aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 2px; }
@@ -6566,7 +6567,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
 .animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
-.animation-klocka.lang { font-size: clamp(14px, 4.2vw, var(--fs-4)); } /* datum och klockslag på en rad, även på franska */
+.animation-klocka.lang { font-size: clamp(13px, 3.85vw, 16px); } /* datum och klockslag på en rad, även på spanska (36 tecken) */
 .animation-text { margin-top: 4px !important; min-height: 2.8em; font: 400 var(--fs-3)/1.4 var(--f-body); }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
