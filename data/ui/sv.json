@@ -1848,6 +1848,7 @@
   "prova.gissa.answer": "Först: {name}.",
   "prova.gissa.gap": "{n} år senare: {name}.",
   "prova.gissa.gapApprox": "Cirka {n} år senare: {name}.",
+  "prova.lander.button": "Länder",
   "prova.platsruta.read": "Läs om {name}",
   "prova.platsruta.open": "Öppna {place}",
   "prova.platsruta.today": "I dag",

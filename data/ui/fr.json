@@ -1973,6 +1973,7 @@
   "prova.gissa.answer": "En premier : {name}.",
   "prova.gissa.gap": "{n} ans plus tard : {name}.",
   "prova.gissa.gapApprox": "Environ {n} ans plus tard : {name}.",
+  "prova.lander.button": "Pays",
   "prova.platsruta.read": "En savoir plus : {name}",
   "prova.platsruta.open": "Ouvrir : {place}",
   "prova.platsruta.today": "Aujourd’hui",

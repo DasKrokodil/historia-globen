@@ -59,6 +59,7 @@ js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblic
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/lander.js              knappen Länder i menyn Visa (?prova=lander, på som standard i dev): öppnar listan världsdel, land, region (#4767)
 js/platsruta.js           platsrutan (?prova=platsruta, på som standard i dev): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)

@@ -856,8 +856,9 @@ async function start() {
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
     if (!isOpen()) return;
+    const opener = id === 'focus' ? app.focusMenu.opener : $(button); // listan kan ha öppnats med knappen Länder (#4767)
     close();
-    if (refocus) $(button).focus({ preventScroll: true });
+    if (refocus) opener.focus({ preventScroll: true });
   }, { isOpen, central: true });
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
@@ -1354,6 +1355,11 @@ async function start() {
         rikenVid: (ll, pointerType) => (!areas.enabled || state.faded.has('areas') ? null : empireChoicesAt(ll, flatMap.hidden ? null : flatTol(pointerType))), visaRike: val => showEmpireChoice(val, true),
       });
     } catch (err) { console.error('Platsrutan kunde inte startas', err); }
+  }
+  // Länder (#4767): en egen knapp i menyn Visa till listan med länder och regioner. På som standard i dev (PA_PA_DEV)
+  if (isProva('lander')) {
+    try { (await import('./lander.js')).createLander(app); }
+    catch (err) { console.error('Knappen Länder kunde inte startas', err); }
   }
   // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
   if (isProva('tryck')) {

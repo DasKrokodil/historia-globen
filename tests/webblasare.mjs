@@ -3430,6 +3430,37 @@ async function run(browser, vp) {
       return `rutan: ${s.text.replace(/\s+/g, ' ')}`;
     } finally { await tctx.close(); }
   });
+  await check('Länder (?prova=lander): knappen i menyn öppnar listan med hopfällda världsdelar, ett land går att välja och Escape ger fokus tillbaka (#4767)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=lander#y=1700`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#btn-lander').waitFor({ state: 'attached', timeout: T.step });
+      await oppnaMenyval(tp, '#btn-lander');
+      if ((await tp.locator('#btn-lander').innerText()).trim() !== 'Länder') throw new Error(`knappen heter ${await tp.locator('#btn-lander').innerText()}`);
+      await tp.click('#btn-lander');
+      await tp.waitForSelector('#focus-menu [data-node^="r:"]', { timeout: T.load });
+      const s = await tp.evaluate(() => ({ niva: [...document.querySelectorAll('#focus-menu [data-node^="r:"]')].map(b => b.getAttribute('aria-expanded')), flik: document.querySelector('#focus-menu [data-tab="Platser"]').getAttribute('aria-pressed'),
+        ut: document.getElementById('btn-lander').getAttribute('aria-expanded'), sid: document.documentElement.scrollWidth > innerWidth }));
+      if (s.niva.length < 5 || s.niva.some(x => x !== 'false') || s.flik !== 'true' || s.ut !== 'true' || s.sid) throw new Error(JSON.stringify(s));
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-lander.png`) });
+      // Escape stänger och lägger fokus på en knapp som syns
+      await tp.focus('#focus-menu [data-node^="r:"]');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#focus-menu', { state: 'hidden', timeout: T.step });
+      const f = await tp.evaluate(() => ({ id: document.activeElement.id, syns: document.activeElement.getClientRects().length > 0, ut: document.getElementById('btn-lander').getAttribute('aria-expanded') }));
+      if (!['btn-lander', 'more-toggle'].includes(f.id) || !f.syns || f.ut !== 'false') throw new Error(`fokus efter Escape: ${JSON.stringify(f)}`);
+      // Välj Danmark under Europa
+      await oppnaMenyval(tp, '#btn-lander');
+      await tp.click('#btn-lander');
+      await tp.click('#focus-menu [data-node="r:Europa"]');
+      await tp.click('#focus-menu [data-key="place:danmark"]');
+      await tp.waitForFunction(() => /Danmark/.test(document.getElementById('focus-title').textContent) && !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${s.niva.length} hopfällda världsdelar`;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer (?prova=animationer): månskuggan spelas, stoppas och stängs med knapparna och Escape, slutbild vid minskad rörelse och i Platt karta, inget utan parametern (#4739)', async () => {
     const id = 'eddingtons-formorkelse-pa-principe';
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
