@@ -236,6 +236,7 @@ export function createFocus(app) {
   // Tillbaka lämnar fokus och går till året man stod på, eftersom det ligger utanför spannet
   $('focus-moved-back').addEventListener('click', () => {
     const y = movedBack?.prevYear;
+    if (state.focus?.fore) { leaveFocus(y); return; } // en plats med platsrutan på: också kameran och vyn (#4767)
     endFocus(false);
     if (y != null) timeline.year = y;
     app.refresh();
@@ -256,9 +257,9 @@ export function createFocus(app) {
    * Besökaren lämnar fokus (Tillbaka till hela tiden, Avsluta temat, Escape). Ett tema som började i en meny lämnar året från före temat (#3647),
    * inte året där temat råkade stå; övriga fokus lämnar året som det är.
    */
-  function leaveFocus() {
+  function leaveFocus(year = null) {
     const fore = state.focus?.fore;
-    const y = fore?.year ?? state.focus?.yearBefore;
+    const y = year ?? fore?.year ?? state.focus?.yearBefore;
     endFocus(y == null);
     if (fore) {
       // Vyn först: den som stänger platsens karta har redan återställt sin egen, och det här är vyn från före platsen

@@ -3602,6 +3602,135 @@ async function run(browser, vp) {
       return `rutan: ${s.text.replace(/\s+/g, ' ')}`;
     } finally { await tctx.close(); }
   });
+  await check('Platsrutan: knapparna går att nå lågt i bild, ett tidigt Enter öppnar inte platsen, och alla vägar ut ställer tillbaka vyn (#4767)', async () => {
+    const del = async prov => {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        const svar = await prov(tp, tp.locator('#platsruta'));
+        if (errs.length) throw new Error(errs.join(' | '));
+        return svar;
+      } finally { await tctx.close(); }
+    };
+    const ladda = async (tp, mitt) => {
+      await tp.goto(`${BASE}?prova=platsruta#y=2020&c=${mitt},3&l=areas`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+    };
+    const lagt = async (tp, ruta) => {
+      // Rutans modul kommer sent, som på en långsam enhet
+      let slapp; const vanta = new Promise(r => { slapp = r; });
+      await tp.route(u => u.pathname.endsWith('/js/platsruta.js'), async r => { await vanta; await r.continue(); });
+      try {
+        await ladda(tp, '56.5,25'); // Lettland: land under mitten och ända ner till tidsraden
+        await tp.focus('#globe-canvas');
+        await tp.keyboard.press('Enter');
+        await tp.waitForTimeout(1200);
+        if (!(await tp.locator('#focus-bar').isHidden())) throw new Error('ett tidigt Enter öppnade platsen');
+      } finally { slapp(); }
+      await ruta.waitFor({ state: 'visible', timeout: T.load });
+      if ((await tp.locator('#platsruta-rubrik').innerText()).trim() !== 'Här år 2020') throw new Error(`rubriken: ${await tp.locator('#platsruta-rubrik').innerText()}`);
+      await tp.keyboard.press('Escape');
+      await ruta.waitFor({ state: 'hidden', timeout: T.step });
+      // Längst ner på globen: varje knapp i rutan tar emot trycket, och rutan täcker inte punkten
+      const nere = await tp.evaluate(() => {
+        const kant = document.querySelector('.timebar').getBoundingClientRect().top;
+        // 44 px upp: ett fingertryck tätt intill tidsradens knappar styr webbläsaren om till dem
+        for (let y = kant - 44; y > kant - 260; y -= 12) for (const dx of [0, 40, -40, 80, -80, 120, -120]) {
+          const x = innerWidth / 2 + dx;
+          if (document.elementFromPoint(x, y)?.id === 'globe-canvas') return { x, y };
+        }
+        return null;
+      });
+      let provade = 0; const missar = [];
+      // Bara platser vars gräns har laddats går att trycka på (#4255): försök igen tills den har kommit
+      for (const slut = Date.now() + 2 * T.step; !provade && Date.now() < slut;) for (const [dx, dy] of [[0, 0], [50, 0], [-50, 0], [0, -30], [50, -30], [-50, -30], [0, -60], [50, -60], [-50, -60]]) {
+        if (provade === 2) break;
+        const [x, y] = [nere.x + dx, nere.y + dy];
+        if (!(await tp.evaluate(p => document.elementFromPoint(...p)?.id === 'globe-canvas', [x, y]))) continue;
+        await tp.touchscreen.tap(x, y);
+        if (!(await ruta.waitFor({ state: 'visible', timeout: 2500 }).then(() => true, () => false))) {
+          missar.push(`${Math.round(x)},${Math.round(y)}: ${await tp.evaluate(() => `${location.hash} kort ${!document.getElementById('detail').hidden} ${document.querySelector('#detail:not([hidden]) h2')?.textContent ?? ''}`)}`);
+          await tp.evaluate(() => document.querySelector('#detail:not([hidden]) [data-close]')?.click());
+          await tp.waitForTimeout(1000);
+          continue;
+        }
+        const skymda = await tp.evaluate(() => [...document.querySelectorAll('#platsruta button')].filter(b => { const r = b.getBoundingClientRect(); return !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).map(b => b.textContent));
+        if (skymda.length) throw new Error(`tryck på ${x},${y}: skymda knappar ${skymda.join(', ')}`);
+        const over = await tp.evaluate(() => document.getElementById('platsruta').getBoundingClientRect().bottom - document.querySelector('.timebar').getBoundingClientRect().top);
+        if (over > 0) throw new Error(`tryck på ${x},${y}: rutan går ${Math.round(over)} px ner över tidsraden`);
+        provade++;
+        await tp.keyboard.press('Escape');
+        await ruta.waitFor({ state: 'hidden', timeout: T.step });
+      }
+      if (!provade) throw new Error(`ingen ruta öppnades lågt i bild: ${missar.join(' | ')}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-platsruta-lagt.png`) });
+      // Liggande telefon: rutan ligger mellan knapparna och tidsraden, och krysset går att nå
+      await tp.setViewportSize({ width: 800, height: 360 });
+      await tp.waitForTimeout(800);
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await ruta.waitFor({ state: 'visible', timeout: T.step });
+      if (!(await tp.evaluate(() => { const b = document.querySelector('#platsruta .detail-close'), r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }))) throw new Error('liggande telefon: krysset är skymt');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-platsruta-liggande.png`) });
+      return `${provade} tryck lågt i bild`;
+    };
+    const utgangar = async (tp, ruta) => {
+      await ladda(tp, '50,11');
+      const lage = () => tp.evaluate(() => {
+        const [la, lo, z] = (/[#&]c=([^&]+)/.exec(location.hash)?.[1] ?? '').split(',').map(Number);
+        return { ar: document.getElementById('year-big').textContent.trim(), la, lo, z, platt: !document.getElementById('flat-view').hidden };
+      });
+      const samma = (a, b) => a.ar === b.ar && a.platt === b.platt && (a.platt || (Math.abs(a.z - b.z) < 0.02 && Math.abs(a.la - b.la) < 0.2 && Math.abs(a.lo - b.lo) < 0.2));
+      // Adressen skrivs en stund efter att kameran har landat: vänta tills den stämmer, eller lämna det sista läget
+      const vantaPa = async fore => {
+        let nu = await lage();
+        for (const slut = Date.now() + T.step; !samma(fore, nu) && Date.now() < slut; nu = await lage()) await tp.waitForTimeout(250);
+        return nu;
+      };
+      // "Läs om …" och Escape: fokus tillbaka till globen
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await ruta.waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('#platsruta .empire-area-choice').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('detail').contains(document.activeElement), null, { timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('detail').hidden && document.activeElement?.id === 'globe-canvas', null, { timeout: T.step });
+      const oppna = async kanvas => {
+        await tp.focus(kanvas);
+        await tp.keyboard.press('Enter');
+        await ruta.waitFor({ state: 'visible', timeout: T.load });
+        await tp.locator('#platsruta .empire-area-choices').last().locator('button').last().click();
+        await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /f=place:/.test(location.hash), null, { timeout: T.step });
+      };
+      // Tillbaka till 2020 i fokusraden
+      await tp.waitForTimeout(1200);
+      let fore = await lage();
+      await oppna('#globe-canvas');
+      await tp.evaluate(() => document.getElementById('focus-moved-back').click());
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      let efter = await vantaPa(fore);
+      if (!samma(fore, efter)) throw new Error(`Tillbaka till året: ${JSON.stringify({ fore, efter })}`);
+      // Escape i Platt karta lämnar platsen men inte kartan
+      await tp.evaluate(() => document.getElementById('btn-flat').click());
+      await tp.waitForFunction(() => !document.getElementById('flat-view').hidden, null, { timeout: T.step });
+      await tp.waitForTimeout(1500);
+      // Mitten av kartan ligger i havet: zooma in och gå norrut tills raden Länder och landskap här säger att en plats ligger under mitten
+      await tp.focus('#flat-canvas');
+      for (let i = 0; i < 4; i++) await tp.keyboard.press('+');
+      for (let i = 0; i < 12 && !(await tp.locator('#places-here button').first().isVisible()); i++) { await tp.keyboard.press('ArrowUp'); await tp.waitForTimeout(400); }
+      await tp.waitForTimeout(800);
+      const karta = () => tp.evaluate(() => [...document.querySelectorAll('#places-here button')].map(b => b.textContent).join());
+      const harFore = await karta();
+      fore = await lage();
+      await oppna('#flat-canvas');
+      for (let i = 0; i < 4 && !(await tp.locator('#focus-bar').isHidden()); i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(600); }
+      efter = await vantaPa(fore);
+      if (!samma(fore, efter) || (await karta()) !== harFore) throw new Error(`Escape i Platt karta: ${JSON.stringify({ fore, efter, harFore, har: await karta() })}`);
+    };
+    return (await Promise.all([del(lagt), del(utgangar)]))[0];
+  });
   await check('Länder (?prova=lander): knappen i menyn öppnar listan med hopfällda världsdelar, ett land går att välja och Escape ger fokus tillbaka (#4767)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3623,6 +3752,19 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-menu', { state: 'hidden', timeout: T.step });
       const f = await tp.evaluate(() => ({ id: document.activeElement.id, syns: document.activeElement.getClientRects().length > 0, ut: document.getElementById('btn-lander').getAttribute('aria-expanded') }));
       if (!['btn-lander', 'more-toggle'].includes(f.id) || !f.syns || f.ut !== 'false') throw new Error(`fokus efter Escape: ${JSON.stringify(f)}`);
+      // Sökning: ett land leder vidare till sina regioner, och Enter väljer träffen, inte landet ovanför
+      await oppnaMenyval(tp, '#btn-lander');
+      await tp.click('#btn-lander');
+      if (!/Länder/.test(await tp.locator('#focus-menu .layer-heading').first().innerText()) || await tp.locator('#focus-menu .focus-tabs').isVisible()) throw new Error('listan har Söks rubrik eller flikar');
+      if ((await tp.getAttribute('#focus-menu .focus-search', 'placeholder')) !== 'Sök land eller region' || (await tp.getAttribute('#focus-menu .focus-search', 'aria-label')) !== 'Sök land eller region') throw new Error('sökrutan har Söks text');
+      await tp.fill('#focus-menu .focus-search', 'Tyskland');
+      await tp.waitForSelector('#focus-menu [data-node^="c:tyskland"][aria-expanded="false"]', { timeout: T.step });
+      await tp.fill('#focus-menu .focus-search', 'Bayern');
+      await tp.waitForSelector('#focus-menu [data-key="place:bayern"]', { timeout: T.step });
+      await tp.press('#focus-menu .focus-search', 'Enter');
+      await tp.waitForFunction(() => /Bayern/.test(document.getElementById('focus-title').textContent) && !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.evaluate(() => document.getElementById('focus-exit').click());
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       // Välj Danmark under Europa
       await oppnaMenyval(tp, '#btn-lander');
       await tp.click('#btn-lander');
