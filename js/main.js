@@ -1400,11 +1400,15 @@ async function start() {
     try { await (await import('./sprakbord.js')).createSprakbord(app); }
     catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
   }
-  // Provläget Språkens historia (#4725): bara med ?prova=sprakhistoria i dev-bygget
-  if (isProva('sprakhistoria')) {
-    try { await (await import('./sprakhistoria.js')).createSprakhistoria(app); }
-    catch (err) { console.error('Provläget Språkens historia kunde inte startas', err); }
-  }
+  // Språkens historia (#4725): en knapp bredvid Månen som klot i Lager. Modulen och datan hämtas först när man trycker
+  let sprakhistoria = null;
+  const oppnaSprakhistoria = async () => {
+    try { (await (sprakhistoria ??= import('./sprakhistoria.js').then(m => m.createSprakhistoria(app)))).oppna(); }
+    catch (err) { sprakhistoria = null; console.error('Språkens historia kunde inte öppnas', err); }
+  };
+  const sprakKnapp = Object.assign(document.createElement('button'), { type: 'button', id: 'sprak-oppna', className: 'link-btn', textContent: ui('prova.sprak.heading'), onclick: oppnaSprakhistoria });
+  document.querySelector('.klot-oppnare')?.append(sprakKnapp);
+  if (isProva('sprakhistoria')) await oppnaSprakhistoria(); // länken från provet öppnar läget direkt
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {
     try { await (await import('./skojlatin.js')).createSkojlatin(); }

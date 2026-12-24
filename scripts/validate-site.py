@@ -530,9 +530,15 @@ def sprak_problems(doc, sources_by_id):
                 if x.get(a) is not None and x.get(b) is not None and x[a] > x[b]:
                     found.append(f'{where}: {a} är senare än {b}')
             if kind == 'languages':
+                silent = [k in x for k in ('silentFrom', 'silentTo', 'silentLabel')]
+                if any(silent) and not all(silent) or all(silent) and (x['silentFrom'] >= x['silentTo'] or x.get('spokenTo') is not None):
+                    found.append(f'{where}: silentFrom, silentTo och silentLabel hör ihop, går framåt och kräver att språket talas i dag')
                 for year in ('textsFrom', 'textsTo', 'spokenTo'):
                     if (x.get(year) is None) != (f'{year}Label' not in x):
                         found.append(f'{where}: {year} och {year}Label ska finnas tillsammans')
+    for ref in (doc.get('swedish') or {}).get('sources') or []:
+        if ref not in sources_by_id:
+            found.append(f'data/sprak.json (swedish): källan {ref} finns inte i sources.json')
     return found
 
 
