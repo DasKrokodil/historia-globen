@@ -114,7 +114,7 @@ export async function createAnimationer(app) {
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel) lyft(); }
+    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel) lyft(); }
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------
@@ -262,7 +262,7 @@ export async function createAnimationer(app) {
     const id = ogonblick.eventId;
     if (!nu && !arAnimation(id)) return forutLage(lage);
     const e = data.byId[$('detail').dataset.eventId];
-    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true });
+    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy });
     globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
     synkaKnappar();
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
