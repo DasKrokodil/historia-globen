@@ -1,0 +1,101 @@
+// Animationen spridning (#4739): en sjukdom som når plats efter plats. Varje rad i track är en plats, månaden då källan säger att den nåddes och, bara när
+// källan anger det, raden den kom ifrån. Skenet runt en plats har ingen kant och visar inte hur långt smittan nådde. Den streckade bågen går i luften:
+// den visar varifrån smittan kom, inte vägen. Ett föreslaget ursprung är en tom ring. Scenen är till för katastrofer: inga siffror över döda och inget som blinkar.
+import { THREE, R, latLonToVec3 } from '../globe.js';
+import { t as text } from '../model.js';
+import { LANG } from '../i18n.js';
+import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
+
+const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
+const SKEN = 0.06, STRECK = 0.03; // skenets radie och ett strecks längd, i radianer (samma för alla platser)
+
+export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+  const tr = post.track, k = Object.fromEntries(tr.columns.map((c, i) => [c, i])), [startar, startman] = tr.start.split('-').map(Number);
+  const platser = tr.rows.map(r => ({ at: [r[k.lon], r[k.lat]], fran: tr.rows[r[k.from]] && [tr.rows[r[k.from]][k.lon], tr.rows[r[k.from]][k.lat]], forslag: r[k.proposed] === 1,
+    ms: tidForTimme(post.steps, r[k.month], 'month'), manad: r[k.month], precision: r[k.precision] }));
+  const sprak = LANG === 'en' ? 'en-GB' : LANG, manadsnamn = new Intl.DateTimeFormat(sprak, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const datum = m => new Date(Date.UTC(startar, startman - 1 + Math.floor(m), 1));
+  /** Datumet så noga som källan anger det: 9 är ett år och 10 en månad (Wikidatas skala, som i händelserna). */
+  const nar = (p, kort) => (p.precision < 10 || kort ? String(datum(p.manad).getUTCFullYear()) : manadsnamn.format(datum(p.manad)));
+
+  const yta = (geo, uniforms, varying, alfa) => {
+    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { u: { value: 0 }, ...uniforms },
+      vertexShader: 'varying vec2 k; void main(){ k = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform float u; uniform vec3 farg; ${varying} varying vec2 k; void main(){ float a = ${alfa}; if (a < 0.004) discard; gl_FragColor = vec4(farg, a);
+        #include <colorspace_fragment>
+      }`,
+    }));
+    grupp.add(m);
+    return m;
+  };
+  const delar = platser.map(p => {
+    const mitt = latLonToVec3(p.at[1], p.at[0], R * 1.004), ut = mitt.clone().normalize();
+    if (p.forslag) { // en tom ring, lika stor på skärmen i alla zoomlägen
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.78, 1, 40), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+      ring.position.copy(mitt); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut); ring.renderOrder = 6;
+      grupp.add(ring);
+      return { p, ring };
+    }
+    const sken = yta(new THREE.CircleGeometry(R * SKEN, 48), { farg: { value: farg('--ice-edge') } }, '', 'u * 0.8 * pow(max(0.0, 1.0 - 2.0 * distance(k, vec2(0.5))), 1.4)');
+    sken.position.copy(mitt); sken.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut); sken.renderOrder = 3;
+    if (!p.fran) return { p, sken };
+    const langd = vinkel(p.fran, p.at);
+    const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + 0.22 * langd * Math.sin(Math.PI * i / 48))); }));
+    const bage = yta(new THREE.TubeGeometry(kurva, 96, R * (smal() ? 0.0036 : 0.0026), 5), { farg: { value: farg('--lamp') }, antal: { value: Math.max(3, Math.round(langd / STRECK)) } },
+      'uniform float antal;', 'step(k.x, u) * step(0.0001, u) * step(fract(k.x * antal), 0.6) * 0.95');
+    bage.renderOrder = 4;
+    return { p, sken, bage };
+  });
+  const skyltar = tr.places.map(s => {
+    const p = platser[s.row];
+    return { p, sen: s.reveal === 'reached', bred: !!s.wide, lapp: etikett(p.at, text(s.name), p.forslag ? null : nar(p, smal()), { dx: (smal() && s.sideSmall ? s.sideSmall : s.side) === 'west' ? -12 : 12, dy: s.dy ?? -14, ungefar: false, overst: true }) };
+  });
+  const forsta = Math.min(...platser.filter(p => !p.forslag).map(p => p.ms)); // i smal skärm lämnar de föreslagna ursprungen plats när sjukdomen är daterad
+  // Platserna utan skylt får bara en prick
+  const prickar = platser.flatMap((p, i) => (p.forslag || tr.places.some(s => s.row === i) ? [] : [{ p, lapp: etikett(p.at, '', null, { overst: true }) }]));
+  for (const { p, lapp } of [...skyltar, ...prickar]) if (p.forslag) lapp.tack(true);
+
+  return {
+    egenKlocka: true, utanSken: true, utanKort: true,
+    platser: tr.places.map(s => (platser[s.row].forslag ? text(s.name) : `${text(s.name)} ${nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    rita(ms) {
+      for (const { p, sken, bage, ring } of delar) {
+        if (ring) { ring.scale.setScalar(8 * globe._pxWorld()); ring.material.opacity = mjuk(p.ms - 1, p.ms + TON, ms); continue; }
+        sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
+        if (bage) bage.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
+      }
+      for (const { p, lapp, sen, bred } of skyltar) { lapp.visa(!(smal() && (bred || (p.forslag && ms > forsta))) && (!sen || ms >= p.ms)); lapp.tand(ms >= p.ms); }
+      for (const { p, lapp } of prickar) { lapp.visa(ms >= p.ms); lapp.tand(ms >= p.ms); }
+      const m = timmeVid(post.steps, ms, 'month'), fart = m - timmeVid(post.steps, Math.max(0, ms - 100), 'month');
+      return fart > 1 || !fart ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m)); // går tiden fort, eller står den, visas bara året
+    },
+    /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
+    kamera(ms) {
+      const m = timmeVid(post.steps, ms, 'month'), c = tr.camera, i = Math.max(0, c.findLastIndex(r => r[0] <= m)), a = c[i], b = c[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], m);
+      const lo = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [, la, , zoom] = a.map((x, j) => x + (b[j] - x) * del);
+      return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.9 : 1), utanMarkorer: true };
+    },
+    platt(ctx, W, H, u) {
+      const x = lo => (lo + 180) / 360 * W, y = la => (90 - la) / 180 * H, [r, g, b] = farg('--ice-edge').getStyle().match(/\d+/g);
+      for (const { p, sken } of delar) if (sken) {
+        const rad = SKEN / Math.PI * H, f = ctx.createRadialGradient(x(p.at[0]), y(p.at[1]), 0, x(p.at[0]), y(p.at[1]), rad);
+        f.addColorStop(0, `rgba(${r},${g},${b},0.8)`); f.addColorStop(0.5, `rgba(${r},${g},${b},0.3)`); f.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = f; ctx.fillRect(x(p.at[0]) - rad, y(p.at[1]) - rad, 2 * rad, 2 * rad);
+      }
+      ctx.setLineDash([5 * u, 4 * u]);
+      for (const { p } of delar) if (p.fran) {
+        ctx.beginPath();
+        for (const bit of bitarUtanDatumlinje(Array.from({ length: 41 }, (_, i) => { const [lon, lat] = storcirkel(p.fran, p.at, i / 40); return { lon, lat }; }))) bit.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](x(q.lon), y(q.lat)));
+        ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 4 * u; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2 * u; ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const { p } of delar) {
+        ctx.beginPath(); ctx.arc(x(p.at[0]), y(p.at[1]), (p.forslag ? 6 : 4) * u, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(12,24,44,0.85)'; ctx.lineWidth = 4 * u; ctx.stroke();
+        if (p.forslag) { ctx.strokeStyle = 'rgba(255,226,140,1)'; ctx.lineWidth = 2 * u; ctx.stroke(); } else { ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill(); }
+      }
+    },
+  };
+}

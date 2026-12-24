@@ -23,6 +23,7 @@ const SCENER = {
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
+  spridning: () => import('./animationer/spridning.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,6 +73,7 @@ export async function createAnimationer(app) {
   function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
+    if (!namn) el.style.display = 'none'; // bara en prick
     el.append(b, span); etiketter.append(el);
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side, transparent: overst })); // overst: ovanpå scenens genomskinliga ytor
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);

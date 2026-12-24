@@ -68,19 +68,19 @@ export function rackvidd(fran, az, arLand, stopp = 0.06, steg = 0.005) {
 // ---------- Rutter (js/animationer/rutt.js). En rad i track: figur, timme, latitud, longitud och ibland signal ----------
 const [TIMME, LAT, LON] = [1, 2, 3];
 const lonlat = r => [r[LON], r[LAT]];
-/** Källans timme vid ms: rät linje mellan de steg som har hour, stilla före det första och efter det sista. */
-export function timmeVid(steps, ms) {
-  const fasta = steps.filter(s => s.hour !== undefined), i = fasta.findLastIndex(s => s.at <= ms);
-  if (i < 0) return fasta[0].hour;
+/** Källans timme vid ms: rät linje mellan de steg som har hour, stilla före det första och efter det sista. falt: month i spridning.js. */
+export function timmeVid(steps, ms, falt = 'hour') {
+  const fasta = steps.filter(s => s[falt] !== undefined), i = fasta.findLastIndex(s => s.at <= ms);
+  if (i < 0) return fasta[0][falt];
   const a = fasta[i], b = fasta[i + 1];
-  return b ? a.hour + (b.hour - a.hour) * (ms - a.at) / (b.at - a.at) : a.hour;
+  return b ? a[falt] + (b[falt] - a[falt]) * (ms - a.at) / (b.at - a.at) : a[falt];
 }
 /** Den första tiden (ms) då källans timme är nådd. */
-export function tidForTimme(steps, timme) {
-  const fasta = steps.filter(s => s.hour !== undefined), i = fasta.findIndex(s => s.hour >= timme);
+export function tidForTimme(steps, timme, falt = 'hour') {
+  const fasta = steps.filter(s => s[falt] !== undefined), i = fasta.findIndex(s => s[falt] >= timme);
   if (i <= 0) return i ? Infinity : fasta[0].at;
   const a = fasta[i - 1], b = fasta[i];
-  return a.at + (b.at - a.at) * (timme - a.hour) / (b.hour - a.hour);
+  return a.at + (b.at - a.at) * (timme - a[falt]) / (b[falt] - a[falt]);
 }
 /** Punkten andelen u av vägen längs storcirkeln mellan två platser [lon, lat]. */
 export function storcirkel(a, b, u) {

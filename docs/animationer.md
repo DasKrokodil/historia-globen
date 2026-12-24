@@ -3,7 +3,7 @@
 Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Knappens text vid katastrofer
-En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
+En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag Vesuvius 79, Krakatau 1883, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945, tsunamin i Indiska oceanen 2004 och digerdöden. Knappen som stoppar heter som förut.
 
 ## Delarna
 
@@ -30,7 +30,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln` och `satellit` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `satellit` och `spridning` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
-| Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
+| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
 
@@ -157,3 +157,12 @@ Satelliter i bana, en i taget, med banor i samma skala som jorden. Sputnik 1 är
 - Banan ligger stilla i rymden och jorden vrider sig under den. Banor med kortare varv än tio timmar har samma tidsskala (`FART`). En bana som tar ett dygn ska vara sist: då backar kameran, och varvet tar den tid som är kvar.
 - Källorna anger sällan banans läge i rymden. Scenen låter den gå mot nordost från startplatsen med lägsta punkten där; skriv i `caption` att det är antaget.
 - En scen kan be om en mindre zoom än den vanliga med `min` i `kamera`, och `rymd: true` i `etikett` ger en skylt vid en punkt ovanför klotet, som flyttas med `flytta(punkt)`.
+
+## Spridningen: `spridning`
+En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`).
+
+- `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
+- `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Går det mer än tio månader på en sekund visar klockan bara året.
+- Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
+- `camera` har månad, latitud, longitud och zoom. `places` med `wide` syns bara på bred skärm, och på smal skärm visar skyltarna bara året.
+- Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.

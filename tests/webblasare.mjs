@@ -4080,6 +4080,7 @@ async function run(browser, vp) {
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },
+      { id: 'digerdoden', scen: 'spridning', ar: 1346 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
@@ -4091,7 +4092,7 @@ async function run(browser, vp) {
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
         await kort.waitFor({ state: 'visible', timeout: T.load });
         // Katastroferna säger inte Spela (beslut 2026-12-24)
-        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
+        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki', 'digerdoden'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: knappen heter ${await kort.innerText()}`);
         if (!(await kort.getAttribute('aria-label')).startsWith(`${knapptext}: `)) throw new Error(`${id}: skärmläsarnamnet är ${await kort.getAttribute('aria-label')}`);
         /** Antalet bildpunkter i animationens gula färg (--lamp) där klotets yta ligger överst. */

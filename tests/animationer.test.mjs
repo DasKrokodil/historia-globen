@@ -399,7 +399,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'digerdoden', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans mått, och Early Bird står stilla över Atlanten', () => {
@@ -418,4 +418,21 @@ test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans
   const eb = banor[2];
   for (let t = 0; t < eb.varv; t += 60) { const [lon, lat] = satellitVid(eb, t); assert.ok(vinkel([lon - jordvridning(t), lat], [-28, 0]) * 180 / Math.PI < 2, `${t}`); }
   assert.deepEqual(m.steps.filter(s => s.event).map(s => byId[s.event].start), rows.map(r => r[0]));
+});
+
+test('Digerdöden: varje plats har källans månad eller år, stegen följer dem, och bågarna går framåt i tiden', () => {
+  const m = animationer.find(x => x.event === 'digerdoden'), { rows, places, columns, start } = las(m.track);
+  assert.deepEqual(columns, ['month', 'lat', 'lon', 'from', 'precision', 'proposed']);
+  const namn = Object.fromEntries(places.map(p => [p.name.sv, rows[p.row]])), manad = r => new Date(Date.UTC(Number(start.slice(0, 4)), Math.floor(r[0]), 1)).toISOString().slice(0, r[4] === 10 ? 7 : 4);
+  assert.deepEqual(['Kaffa', 'Konstantinopel', 'Sicilien', 'England', 'Kairo', 'Bergen', 'Stockholm', 'Moskva'].map(n => manad(namn[n])), ['1346', '1347', '1347-10', '1348-06', '1348-09', '1349', '1350-08', '1353']);
+  for (const r of rows) {
+    assert.ok(r[3] === -1 || (r[3] >= 0 && rows[r[3]][0] < r[0] && !rows[r[3]][5]), `${r}: smittan kan inte komma från en plats som inte är nådd`);
+    assert.ok(r[4] === 9 || r[4] === 10);
+    assert.ok(tidForTimme(m.steps, r[0], 'month') <= m.duration);
+  }
+  assert.deepEqual(rows.filter(r => r[5]).map(r => r[3]), [-1, -1]); // de föreslagna ursprungen har ingen båge
+  assert.ok(rows.filter(r => r[5]).every(r => !rows.some(q => q[3] === rows.indexOf(r)))); // och ingen båge utgår från dem
+  assert.equal(timmeVid(m.steps, m.duration, 'month'), Math.max(...rows.map(r => r[0])));
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(!m.steps.some(s => /procent|percent|Prozent|por ciento|pour cent|miljon|million/i.test(s.text[l]))); // inga dödstal i rutan
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(m.steps.at(-1).text[l].includes(ord), l);
 });
