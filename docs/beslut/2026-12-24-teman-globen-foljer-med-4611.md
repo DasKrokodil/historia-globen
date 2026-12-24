@@ -11,3 +11,7 @@
 - Bara teman. Platser, krig, resor och turer är oförändrade.
 
 **Kvar att avgöra:** om provläget blir standard (DasKrokodil provar på dev).
+
+## Färre rutor vid temastart (samma provläge, egen pull request)
+
+När temat börjar visas en enda ruta: rubrik, inledningens första mening (ingen ny text), en bild med bildtext och kredit från en av temats första händelser, och Nästa. Resten ligger hopfällt under Mer om temat. Raden Följer, Lager medan du följer, raden Tillbaka till, märkena under Just nu och Nästa paus döljs så länge rutan är öppen. Nästa öppnar första kapitlet; Nästa, Stäng (×) och Om temat ger den vanliga vyn. Artstemat är oförändrat.

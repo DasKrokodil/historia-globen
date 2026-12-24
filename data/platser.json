@@ -760793,7 +760793,16 @@
    },
    "thin": {
     "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
-   }
+   },
+   "includeEvents": [
+    "karl-den-store-krons",
+    "sixtinska-kapellets-tak",
+    "rafael-malar-skolan-i-aten",
+    "forsta-vatikankonciliet",
+    "andra-vatikankonciliet",
+    "person-franciskus",
+    "pavevalet-2013"
+   ]
   },
   {
    "id": "ryssland",
