@@ -6,7 +6,7 @@
 // sig självt) och quiet (för katastrofer: faktarutan och
 // händelsernas färgade sken döljs medan animationen visas).
 import { THREE, R, latLonToVec3 } from '../globe.js';
-import { t as text } from '../model.js';
+import { t as text, formatDecimal } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
 
@@ -67,7 +67,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row];
     const nar = borjan ? klockslag(borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60)) : r.h ? ui('animation.aboutDistance', { distance: efter(r.h) }) : null; // en längd, inte ett klockslag: "environ 40 min", inte "vers"
-    return { ...r, etikett: etikett(r.at, text(p.name), nar, { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: !!borjan }) };
+    return { ...r, etikett: etikett(r.at, text(p.name), p.time ? text(p.time) : nar, { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: !!borjan && !p.time }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
@@ -83,11 +83,13 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 
   return {
-    egenKlocka: !borjan, utanKort: !!tr.quiet, utanSken: !!tr.quiet,
+    egenKlocka: !!tr.clock || !borjan, langKlocka: !!tr.clock, // ett skalv utan säkert klockslag: rutan räknar tiden efteråt
+    utanKort: !!tr.quiet, utanSken: !!tr.quiet,
     rita(ms) {
       const h = timme(ms), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
       for (const p of platser) p.etikett.tand(h >= p.h);
+      if (tr.clock) return text(tr.clock).replace('{time}', formatDecimal(Math.floor(h + 1e-6)));
       if (!borjan) return ui('animation.afterQuake', { time: efter(h) });
       const nu = new Date(borjan.getTime() + h * 3600e3);
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;

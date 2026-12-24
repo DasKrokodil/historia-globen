@@ -4787,6 +4787,7 @@
         "wp-guam-national-wildlife-refuge",
         "wp-guaman-poma",
         "wp-guanabara-bay",
+        "wp-guanahani",
         "wp-guangdong",
         "wp-guangsheng-temple",
         "wp-guano-era",
@@ -7615,6 +7616,7 @@
         "wp-san-marcos",
         "wp-san-marino",
         "wp-san-salvador",
+        "wp-san-salvador-island",
         "wp-sanaa-manuscript",
         "wp-sandawe-language",
         "wp-sandline-affair",
@@ -14001,6 +14003,12 @@
       "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "ws-id-proklamasi-1945"
+      ]
+    },
+    {
+      "license": "Public domain i USA (NOAA, federal myndighet)",
+      "sourceIds": [
+        "noaa-ncei-tsunami-1700"
       ]
     },
     {
