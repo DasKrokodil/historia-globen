@@ -127,6 +127,8 @@ export function raknaUt(km, riktning, bak, az) {
 }
 
 // ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** Tiden då en plats nås: mitt i spannet. Hela tal är dygn, och då räknas mitt på dagen; decimaltal är klockslag och räknas som de står. Rad 0 är där det började. */
+export const dagMitt = (fran, till, rad) => (fran + till) / 2 + (rad && Number.isInteger(fran) && Number.isInteger(till) ? 0.5 : 0);
 /** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
 export function dagVid(platser, at, nara = 250, borta = 600) {
   let summa = 0, vikt = 0, minst = Infinity;
@@ -181,4 +183,20 @@ export function skuggtid(rader, plats) {
     if (!inne && fran !== null) return [fran, r[0]];
   }
   return null;
+}
+
+// ---------- En serie händelser i årsordning (js/animationer/serie.js) ----------
+/** Året (decimaltal) vid ms ur klockans hållpunkter [ms, år]: rät linje mellan dem, stilla före den första och efter den sista. */
+export function arVid(klocka, ms) {
+  const i = klocka.findLastIndex(k => k[0] <= ms);
+  if (i < 0) return klocka[0][1];
+  const a = klocka[i], b = klocka[i + 1];
+  return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
+}
+/** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
+export function tidForAr(klocka, ar) {
+  const i = klocka.findIndex(k => k[1] >= ar);
+  if (i <= 0) return i ? Infinity : klocka[0][0];
+  const a = klocka[i - 1], b = klocka[i];
+  return a[0] + (b[0] - a[0]) * (ar - a[1]) / (b[1] - a[1]);
 }
