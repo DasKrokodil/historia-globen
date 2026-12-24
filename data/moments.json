@@ -111,6 +111,7 @@
       ],
       "track": "data/animationer/krakatau-1883.json"
     },
+    {"event": "tambora-1815", "type": "animation", "tragedy": true, "scene": "nedfall", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["raffles-1830-tambora", "de-jong-boers-1995-tambora", "klingaman-2013-tambora", "marshall-2018-tambora", "wp-1815-tambora"], "caption": {"sv": "Slöjan visar när askan gjorde det mörkt på olika orter, enligt breven som Stamford Raffles samlade in 1815. Den visar inte hur mycket aska som föll. Mellan orterna är den utjämnad, och askan nådde längre än slöjan. Dagen för Bima och Makassar är en tolkning: rapporten från Makassar skriver den 12 april, men dess egna tider pekar på den 11.", "en": "The veil shows when the ash turned the day dark in different towns, according to the letters Stamford Raffles collected in 1815. It does not show how much ash fell. It is smoothed between the towns, and the ash reached further than the veil. The day for Bima and Makassar is an interpretation: the report from Makassar says 12 April, but its own times point to the 11th.", "de": "Der Schleier zeigt, wann es durch die Asche in verschiedenen Orten dunkel wurde, nach den Briefen, die Stamford Raffles 1815 sammelte. Er zeigt nicht, wie viel Asche fiel. Zwischen den Orten ist er geglättet, und die Asche reichte weiter als der Schleier. Der Tag für Bima und Makassar ist eine Deutung: Der Bericht aus Makassar nennt den 12. April, seine eigenen Zeitangaben sprechen aber für den 11.", "es": "El velo muestra cuándo la ceniza oscureció el día en distintas poblaciones, según las cartas que reunió Stamford Raffles en 1815. No muestra cuánta ceniza cayó. Entre las poblaciones está suavizado, y la ceniza llegó más lejos que el velo. El día de Bima y de Macasar es una interpretación: el informe de Macasar dice 12 de abril, pero sus propias horas apuntan al 11.", "fr": "Le voile montre quand la cendre a obscurci le jour dans différentes localités, d’après les lettres réunies par Stamford Raffles en 1815. Il ne montre pas la quantité de cendre tombée. Il est lissé entre les localités, et la cendre est allée plus loin que le voile. Le jour retenu pour Bima et Makassar est une interprétation : le rapport de Makassar dit le 12 avril, mais ses propres horaires indiquent le 11."}, "steps": [{"at": 0, "text": {"sv": "I april 1815 får vulkanen Tambora ett utbrott. Smällarna hörs ända till Java och tas för kanoner.", "en": "In April 1815 the volcano Tambora erupts. The blasts are heard as far as Java and taken for cannon.", "de": "Im April 1815 bricht der Vulkan Tambora aus. Noch auf Java hält man die Schläge für Kanonen.", "es": "En abril de 1815 el volcán Tambora entra en erupción. En Java toman los estallidos por cañonazos.", "fr": "En avril 1815, le volcan Tambora entre en éruption. Jusqu’à Java, on croit entendre des canons."}}, {"at": 4980, "text": {"sv": "På kvällen den 10 april blir utbrottet våldsamt. Dagen efter gör askan det mörkt i Makassar och på östra Java.", "en": "On the evening of 10 April the eruption turns violent. The next day ash brings darkness to Makassar and eastern Java.", "de": "Am Abend des 10. April wird der Ausbruch heftig. Tags darauf verdunkelt Asche Makassar und den Osten Javas.", "es": "La noche del 10 de abril la erupción se vuelve violenta. Al día siguiente la ceniza oscurece Macasar y el este de Java.", "fr": "Le soir du 10 avril, l’éruption devient violente. Le lendemain, la cendre plonge Makassar et l’est de Java dans le noir."}}, {"at": 10740, "text": {"sv": "Den 12 april är det ännu mörkt på östra Java. En brevskrivare äter frukost vid ljus klockan elva.", "en": "On 12 April it is still dark in eastern Java. One letter writer has breakfast by candlelight at eleven.", "de": "Am 12. April ist es im Osten Javas noch dunkel. Ein Briefschreiber frühstückt um elf bei Kerzenlicht.", "es": "El 12 de abril sigue a oscuras el este de Java. El autor de una carta desayuna a las once con velas.", "fr": "Le 12 avril, il fait encore noir dans l’est de Java. À 11 h, un témoin petit-déjeune à la bougie."}}, {"at": 15500, "text": {"sv": "Det var en tragedi. Uppskattningarna går från omkring 60 000 till minst 117 000 döda, de flesta av svält och sjukdomar under åren efteråt på Sumbawa, Lombok och Bali. En tunn dimma högt uppe i luften kylde sedan jorden, och 1816 kallas året utan sommar.", "en": "It was a tragedy. Estimates range from about 60,000 to at least 117,000 dead, most from hunger and disease in the years that followed, on Sumbawa, Lombok and Bali. A thin haze high in the air then cooled the Earth, and 1816 is called the year without a summer.", "de": "Es war eine Tragödie. Schätzungen reichen von etwa 60.000 bis mindestens 117.000 Toten, die meisten durch Hunger und Krankheiten in den Jahren danach auf Sumbawa, Lombok und Bali. Ein dünner Dunst hoch in der Luft kühlte danach die Erde, und 1816 heißt das Jahr ohne Sommer.", "es": "Fue una tragedia. Las estimaciones van de unos 60 000 a al menos 117 000 muertos, la mayoría por hambre y enfermedades en los años siguientes, en Sumbawa, Lombok y Bali. Una fina bruma en lo alto de la atmósfera enfrió después la Tierra, y a 1816 se lo llama el año sin verano.", "fr": "Ce fut une tragédie. Les estimations vont d’environ 60 000 à au moins 117 000 morts, la plupart de faim et de maladie dans les années suivantes, à Sumbawa, Lombok et Bali. Une fine brume en haute atmosphère a ensuite refroidi la Terre, et 1816 est appelée l’année sans été."}}], "track": "data/animationer/tambora-1815.json"},
     {
       "event": "jordbavningen-i-valdivia-1960",
       "type": "animation",
@@ -279,6 +280,76 @@
         }
       ],
       "track": "data/animationer/saltmarschen.json"
+    },
+    {
+      "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
+      "caption": {
+        "sv": "Vägen är ungefärlig: källorna anger bara länder och några landmärken. Var han först hölls fången är okänt, andra gången anger Hirth trakten av Lop Nor; punkterna är valda. Ryttaren är förstorad. Källorna skiljer sig om hemkomståret.",
+        "en": "The route is approximate: the sources give only countries and a few landmarks. Where he was first held is unknown; the second time Hirth gives the Lop Nor area; the points are chosen. The rider is enlarged. The sources differ on the year of his return.",
+        "de": "Der Weg ist ungefähr: Die Quellen nennen nur Länder und einige Landmarken. Wo er zuerst gefangen war, ist unbekannt, beim zweiten Mal nennt Hirth die Gegend des Lop Nor; die Punkte sind gewählt. Der Reiter ist vergrößert. Das Rückkehrjahr ist umstritten.",
+        "es": "La ruta es aproximada: las fuentes solo dan países y algunos puntos de referencia. No se sabe dónde estuvo preso primero; la segunda vez, Hirth señala la zona de Lop Nor; los puntos son una elección. El jinete está ampliado. Las fuentes difieren sobre el año del regreso.",
+        "fr": "Le trajet est approximatif : les sources ne citent que des pays et quelques repères. On ignore où il fut d’abord détenu ; la seconde fois, Hirth indique la région du Lop Nor ; les points sont choisis. Le cavalier est agrandi. Les sources divergent sur l’année du retour."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "År 138 f.Kr. skickas Zhang Qian att söka yuezhis hjälp mot xiongnu.",
+          "en": "In 138 BC Zhang Qian is sent to seek the Yuezhi’s help against the Xiongnu.",
+          "de": "138 v. Chr. soll Zhang Qian die Yuezhi um Hilfe gegen die Xiongnu bitten.",
+          "es": "En 138 a. C. Zhang Qian parte a pedir ayuda a los yuezhi contra los xiongnu.",
+          "fr": "En 138 av. J.-C., Zhang Qian part demander l’aide des Yuezhi contre les Xiongnu."
+        } },
+        { "at": 4100, "hour": 0.3, "text": {
+          "sv": "Xiongnu håller honom fången i mer än tio år.",
+          "en": "The Xiongnu hold him captive for over ten years.",
+          "de": "Die Xiongnu halten ihn über zehn Jahre gefangen.",
+          "es": "Los xiongnu lo tienen preso más de diez años.",
+          "fr": "Les Xiongnu le retiennent plus de dix ans."
+        } },
+        { "at": 6700, "hour": 10.4, "text": {
+          "sv": "Han flyr västerut till Fergana och Baktrien.",
+          "en": "He escapes west to Fergana and Bactria.",
+          "de": "Er flieht westwärts nach Fergana und Baktrien.",
+          "es": "Huye al oeste, a Fergana y Bactriana.",
+          "fr": "Il fuit vers l’ouest : Ferghana, puis Bactriane."
+        } },
+        { "at": 9300, "hour": 10.6, "text": {
+          "sv": "Yuezhi vill inte strida. Han stannar i väster ett år.",
+          "en": "The Yuezhi will not fight. He stays in the west for a year.",
+          "de": "Die Yuezhi wollen nicht kämpfen. Er bleibt ein Jahr im Westen.",
+          "es": "Los yuezhi no quieren luchar. Se queda un año en el oeste.",
+          "fr": "Les Yuezhi refusent la guerre. Il reste un an à l’ouest."
+        } },
+        { "at": 12500, "hour": 11.6, "text": {
+          "sv": "Han vänder hem längs bergen i söder.",
+          "en": "He heads home along the southern mountains.",
+          "de": "Er kehrt an den Bergen im Süden zurück.",
+          "es": "Regresa junto a las montañas del sur.",
+          "fr": "Il rentre le long des monts du sud."
+        } },
+        { "at": 14650, "hour": 11.75, "text": {
+          "sv": "Xiongnu håller honom fången igen, över ett år.",
+          "en": "The Xiongnu hold him again, for over a year.",
+          "de": "Wieder halten ihn die Xiongnu fest, über ein Jahr.",
+          "es": "Los xiongnu lo retienen otro año largo.",
+          "fr": "Les Xiongnu le reprennent, plus d’un an."
+        } },
+        { "at": 17100, "hour": 12.8, "text": {
+          "sv": "När deras härskare dör flyr han.",
+          "en": "When their ruler dies, he escapes.",
+          "de": "Als ihr Herrscher stirbt, flieht er.",
+          "es": "Cuando muere su soberano, huye.",
+          "fr": "À la mort de leur chef, il s’enfuit."
+        } },
+        { "at": 19100, "hour": 12.95, "text": {
+          "sv": "Zhang Qian, utsänd 138 f.Kr., är hemma 126 eller 125 f.Kr. med kunskap om länderna i väster. Av drygt hundra män återvänder två.",
+          "en": "Zhang Qian, sent out in 138 BC, is home in 126 or 125 BC with knowledge of the lands to the west. Of more than a hundred men, two return.",
+          "de": "Zhang Qian, 138 v. Chr. entsandt, ist 126 oder 125 v. Chr. zurück, mit Wissen über die Länder im Westen. Von über hundert Männern kehren zwei heim.",
+          "es": "Zhang Qian, enviado en 138 a. C., vuelve en 126 o 125 a. C. con conocimientos sobre los países del oeste. De más de cien hombres regresan dos.",
+          "fr": "Zhang Qian, envoyé en 138 av. J.-C., revient en 126 ou 125 av. J.-C. avec des connaissances sur les pays de l’ouest. Sur plus de cent hommes, deux reviennent."
+        } }
+      ],
+      "track": "data/animationer/zhang-qian-sidenvagen.json"
     },
     {
       "event": "zheng-hes-resor",
