@@ -1,4 +1,4 @@
-// Länder (#4767, beslut 2026-12-24, prov: ?prova=lander, på som standard i dev): en egen knapp i menyn Visa som öppnar den sökbara listan
+// Länder (#4767, beslut 2026-12-24, prov: ?prova=lander, av som standard): en egen knapp i menyn Visa som öppnar den sökbara listan
 // världsdel → land → landskap, regioner och delstater. Det är samma lista som fliken Länder och landskap i Sök (js/ui/focusmenu.js),
 // med världsdelarna hopfällda från början så att listan ryms i mobil. Utan provläget hämtas inte modulen.
 import { ui } from './i18n.js';

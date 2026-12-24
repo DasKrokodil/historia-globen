@@ -1,6 +1,6 @@
 # Animationer på globen: så bygger du en till (#4739)
 
-Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?prova=animationer&visa=eddingtons-formorkelse-pa-principe` och tryck **Spela ögonblick**. `visa=<händelsens id>` går till året och öppnar händelsens kort; skriv den länken i pull requesten. Utan `visa` måste man själv gå till året och öppna händelsen.
+Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Delarna
 
@@ -71,6 +71,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Märkningen "Illustration, inte skalenlig"** läggs dit av uppspelaren. Ta inte bort den. Skriv i `caption` vad som är beräknat, hur mycket tiden är förkortad och vad som är tillagt.
 - **Inget startar av sig självt**, inget blinkar och inget ljud spelas. Kameran rör sig mjukt.
 - **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder.
+- **Startvyn är provet.** Lagret Händelser är av när sidan öppnas utan `l=` i adressen. Prova därför alltid från bara `?prova=animationer`, inte bara från en länk med lagren på.
+- **Slutbilden ska visa något tydligt** på egen hand: den som har lugn rörelse på ser bara den. Webbläsarprovet mäter skärmbilden.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.
 - **Katastrofer** (Tjernobyl, Hiroshima, Nagasaki med flera): inga människor som skadas, ingen explosion som effekt, dämpade färger och en text som säger att det var en tragedi. Antal offer bara ur öppnade källor och som spann. Granskas av `historiker` före ihopslagning. Alla regler står i #4739.
 

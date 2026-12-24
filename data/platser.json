@@ -610756,9 +610756,6 @@
     },
     "neighbourKm": 30,
     "neighbours": []
-   },
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 8 händelser (minst 12)."
    }
   },
   {

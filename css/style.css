@@ -684,6 +684,7 @@ body {
 .focus-node-body .focus-node-body { margin-left: 26px; border-left: 1px solid var(--line); }
 @media (max-width: 760px), (pointer: coarse) { .focus-node-toggle { min-height: 44px; } }
 @media (max-width: 760px) { .focus-node-toggle { font-size: var(--fs-1); } .focus-node-kids { font-size: var(--fs-2); } }
+.focus-menu.lander :is(.focus-tabs, .focus-sort) { display: none; } /* Länder (#4767) är en egen lista, utan Söks flikar */
 .focus-active {
   display: flex; align-items: center; gap: 10px; margin: 0 4px 4px; padding: 8px 10px;
   background: var(--night-3); border: 1px solid var(--line); border-radius: 8px;
@@ -3492,13 +3493,20 @@ details.used-by summary:hover { color: var(--parchment); }
   font: inherit; text-align: left; cursor: pointer;
 }
 .empire-area-choice:hover { background: var(--night-3); }
-.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; } /* innanför kanten: listan rullar och klipper annars ramen (#4767) */
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 /* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
 .empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
 .empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
-.platsruta .detail-close { min-width: 44px; min-height: 44px; }
-.platsruta .platsruta-idag { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+/* Över raden Länder och landskap här, som annars tar emot trycken (#4767) */
+.platsruta { z-index: var(--z-fokus); overflow-y: auto; padding-right: 12px; }
+.platsruta .detail-close.detail-close { position: absolute; top: 4px; right: 4px; float: none; margin: 0; min-width: 44px; min-height: 44px; }
+.platsruta .rp-head { display: block; }
+.platsruta #platsruta-rubrik { min-height: 38px; margin-right: 44px; padding-top: 6px; box-sizing: border-box; }
+.platsruta-ar { font: 500 15px/1.2 var(--f-mono); }
+.platsruta .rp-note { font-size: 12px; }
+.platsruta .empire-area-choice { margin-top: 4px; border-color: var(--line); }
+.platsruta .platsruta-idag { margin: 10px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
@@ -6559,9 +6567,17 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
+/* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
+.animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
+.animation-oppna { min-height: 32px; margin: 4px 0; }
+.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--night); border-radius: 0; background: none; }
+.detail .moment-btn.is-animation[data-state="playing"] .moment-btn-icon { width: 11px; height: 11px; border: 0; background: var(--night); }
+.app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
   .animation-knappar button { flex: 1; justify-content: center; }
   .app.animerar .detail-card { visibility: hidden; }
+  .animation-oppna { min-height: 44px; }
+  .app.animerar #jump-back { display: none; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
