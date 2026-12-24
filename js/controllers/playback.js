@@ -32,9 +32,9 @@ export function createPlayback(app) {
   const placeSequence = focus => {
     if (!focus || app.store.active('tur') || app.store.active('lektion')) return null;
     if (focus.type === 'place') {
-      // Lokala pauser gäller också i kort med färre än tolv händelser (#3751).
+      // Lokala pauser gäller också i glesa kort (#3751).
       if (focus.place?.localStops?.length) return themeSequence(placeStops(focus.place, focus.themeEvents));
-      return sparsePlaceEvents(focus.themeEvents, { byDensity: isProva('gles') });
+      return sparsePlaceEvents(focus.themeEvents);
     }
     return focus.type === 'theme' && !scrubbing ? themeSequence(focus.themeEvents) : null;
   };
