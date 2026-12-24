@@ -1,0 +1,15 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Skuggans mittpunkt varje minut 11.52–12.10 (minuter från midnatt, UT) ur NASA:s bantabell (Courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov), öppnad 2026-12-24: samma rader som i eddingtons-formorkelse-pa-principe.json. Ur dem räknas att skuggan når Sobral 11.58 och lämnar staden 12.03 (skuggtid i js/animationer/bana.js). Expeditionens rapport (Dyson, Eddington och Davidson 1920, s. 299–300) räknar med att totaliteten började 28 maj 23 h 58 min 18 s i den astronomiska Greenwichtiden, som då räknades från middag: alltså 11.58.18 den 29 maj. Rapporten skriver att kontakten inte observerades och att de verkliga tiderna var något tidigare än de beräknade.",
+  "columns": ["minute", "lat", "lon", "sunAltitude", "sunAzimuth", "widthKm"],
+  "source": "nasa-espenak-se1919-bantabell",
+  "play": [2600, 17600],
+  "frame": [-46.5, -7.5, -35.5, -0.5],
+  "rows": [
+    [712,-5.837,-45.038,37,57,216], [713,-5.55,-44.46,38,57,217], [714,-5.273,-43.897,39,57,218], [715,-5.003,-43.347,40,57,218],
+    [716,-4.74,-42.812,40,56,219], [717,-4.485,-42.287,41,56,220], [718,-4.235,-41.773,42,56,220], [719,-3.992,-41.272,43,56,221],
+    [720,-3.755,-40.778,43,55,222], [721,-3.523,-40.297,44,55,222], [722,-3.297,-39.822,45,55,223], [723,-3.077,-39.357,46,55,223],
+    [724,-2.86,-38.9,46,54,224], [725,-2.65,-38.45,47,54,225], [726,-2.443,-38.007,48,54,225], [727,-2.242,-37.572,48,53,226],
+    [728,-2.043,-37.142,49,53,226], [729,-1.85,-36.72,50,53,227], [730,-1.662,-36.302,50,53,227]
+  ]
+}
