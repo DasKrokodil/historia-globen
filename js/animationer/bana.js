@@ -162,3 +162,23 @@ export function underBanan([lon, lat], lutning, varv, t, norrut = true) {
   const lo = lon + (langd(u) - langd(u0)) / RAD - 360 * t / DYGN;
   return [((lo + 540) % 360 + 360) % 360 - 180, Math.asin(Math.sin(i) * Math.sin(u)) / RAD];
 }
+
+// ---------- Skuggan under en solförmörkelse (manskugga.js). En rad i track: minut, latitud, longitud, solens höjd och riktning, bandets bredd ----------
+const enhet = ([lon, lat]) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+const prick = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], kryss = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const minus = (a, b, k = 1) => a.map((v, i) => v - k * b[i]), norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+/** Minuterna då kärnskuggan når och lämnar platsen [lon, lat], på en sekund när, räknat ur bantabellen. Null om platsen ligger utanför bandet. */
+export function skuggtid(rader, plats) {
+  const q = enhet(plats);
+  let fran = null;
+  for (let i = 0; i < rader.length - 1; i++) for (let sek = 0; sek < 60; sek++) {
+    const r = radVid(rader, i + sek / 60, [4]), p = enhet([r[2], r[1]]), h = r[3] * RAD, a = r[4] * RAD;
+    const ost = norm(kryss([0, 0, 1], p)), norr = kryss(p, ost), sol = [0, 1, 2].map(k => norr[k] * Math.cos(h) * Math.cos(a) + ost[k] * Math.cos(h) * Math.sin(a) + p[k] * Math.sin(h));
+    const fart = norm(minus(enhet([rader[i + 1][2], rader[i + 1][1]]), enhet([rader[i][2], rader[i][1]])));
+    const c = prick(norm(kryss(p, fart)), norm(minus(sol, p, prick(sol, p)))), radie = r[5] / 2 / 6371 / Math.sqrt(1 - c * c + c * c / Math.sin(h) ** 2);
+    const v = minus(q, p), inne = Math.hypot(...minus(v, sol, prick(v, sol))) < radie;
+    if (inne && fran === null) fran = r[0];
+    if (!inne && fran !== null) return [fran, r[0]];
+  }
+  return null;
+}
