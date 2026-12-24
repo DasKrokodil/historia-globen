@@ -1,0 +1,113 @@
+// Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
+// ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
+// storcirkeln. Används för Atlantkabeln 1858; en ny rutt behöver bara en post och en fil med lägen.
+import { THREE, R, latLonToVec3 } from '../globe.js';
+import { t as text, formatDate } from '../model.js';
+import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje } from './bana.js';
+
+const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
+const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal runt det som är ritat, och minsta utsnitt (radianer)
+
+/** Figurernas siluetter i en ruta från -1 till 1, sedda från sidan med fören åt höger. */
+const SILUETTER = {
+  ship: [
+    [[-0.62, -0.18], [0.72, -0.18], [0.52, -0.46], [-0.52, -0.46]], // skrovet
+    [[-0.44, -0.12], [-0.39, -0.12], [-0.39, 0.5], [-0.44, 0.5]], [[0.34, -0.12], [0.39, -0.12], [0.39, 0.5], [0.34, 0.5]], // masterna
+    [[-0.12, -0.12], [0.1, -0.12], [0.1, 0.24], [-0.12, 0.24]], // skorstenen
+    [[-0.36, -0.02], [-0.36, 0.44], [-0.16, 0.06]], [[0.42, -0.04], [0.42, 0.44], [0.7, -0.06]], // seglen
+  ],
+};
+
+export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+  const { rows, figures, places = [], start } = post.track, slut = post.duration;
+  const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
+  const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
+
+  const rutter = figures.map((sort, nr) => {
+    const rader = rows.filter(r => r[FIGUR] === nr), langd = ruttLangd(rader);
+    const framme = rader.findLast((r, i) => i && (r[LAT] !== rader[i - 1][LAT] || r[LON] !== rader[i - 1][LON]))[TIMME];
+    const punkter = Array.from({ length: 161 }, (_, i) => ruttVid(rader, null, langd * i / 160));
+    const kurva = new THREE.CatmullRomCurve3(punkter.map(p => latLonToVec3(p.lat, p.lon, HOJD)));
+    const linje = new THREE.Mesh(new THREE.TubeGeometry(kurva, 320, 0.0026, 6), material(farger.linje.clone(), { opacity: 0.95 }));
+    linje.renderOrder = 3;
+    // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
+    const bricka = new THREE.Group();
+    const siluett = new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
+    const delar = [[new THREE.CircleGeometry(1.12, 40), '--brass-light'], [new THREE.CircleGeometry(1, 40), '--night'], [siluett, '--parchment']]
+      .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
+    grupp.add(linje, bricka);
+    const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
+    return { rader, langd, linje, bricka, delar, borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
+  });
+  const skyltar = places.map(p => {
+    const r = rows[p.row], vast = p.side === 'west';
+    return { ms: tidForTimme(post.steps, r[TIMME]), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
+  });
+
+  const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
+  /** De två ändarna av det som är ritat: två figurer, eller startplatsen och den enda figuren. */
+  const andar = timme => {
+    const lagen = rutter.map(r => punkt(ruttVid(r.rader, timme)));
+    return lagen.length > 1 ? lagen : [punkt(ruttVid(rutter[0].rader, 0)), lagen[0]];
+  };
+
+  return {
+    egenKlocka: true,
+    rita(ms) {
+      const timme = timmeVid(post.steps, ms), px = globe._pxWorld(), radie = 17 * px;
+      for (const r of rutter) {
+        const lage = ruttVid(r.rader, timme);
+        r.linje.geometry.setDrawRange(0, Math.floor(r.linje.geometry.index.count * lage.langd / r.langd / 36) * 36);
+        // Linjen bleknar när förbindelsen gör det (kolumnen signal: 1 fungerar, 0 tyst)
+        r.linje.material.color.copy(farger.tyst).lerp(farger.linje, lage.rad[SIGNAL] ?? 1);
+        // Figurer som startar på samma plats ritas intill varandra, så att båda syns
+        const ritad = rutter.length > 1 ? ruttVid(r.rader, null, Math.max(lage.langd, 19 * px / R)) : lage;
+        const p = latLonToVec3(ritad.lat, ritad.lon, R * 1.012), upp = p.clone().normalize();
+        const ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
+        r.bricka.matrixAutoUpdate = false;
+        r.bricka.matrix.makeBasis(ost, norr, upp).scale(new THREE.Vector3(radie, radie, radie)).setPosition(p);
+        r.delar[2].scale.x = ritad.ostut ? 1 : -1;
+        const syns = 1 - mjuk(r.borta + 600, r.borta + 1500, ms);
+        r.bricka.visible = syns > 0;
+        for (const d of r.delar) d.material.opacity = syns;
+      }
+      for (const s of skyltar) s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
+      return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
+    },
+    /** De synliga figurernas lägen på klotet, för proven. */
+    figurer: () => rutter.filter(r => r.bricka.visible).map(r => new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
+    /** Kameran visar det som är ritat hittills och backar när linjen växer. */
+    kamera(ms) {
+      const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;
+      // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
+      const { aspect, fov } = globe.camera, fri = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
+      const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
+      const zoom = Math.max(0.8, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
+      return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
+    },
+    /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */
+    platt(ctx, W, H, u) {
+      const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H, timme = timmeVid(post.steps, slut);
+      for (const r of rutter) {
+        const tyst = r.rader.at(-1)[SIGNAL] === 0, hit = ruttVid(r.rader, timme).langd;
+        ctx.setLineDash(tyst ? [7 * u, 5 * u] : []);
+        ctx.beginPath();
+        for (const bit of bitarUtanDatumlinje(Array.from({ length: 81 }, (_, i) => ruttVid(r.rader, null, hit * i / 80)))) bit.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x(p.lon), y(p.lat)));
+        ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2.5 * u; ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const { row } of places) {
+        ctx.beginPath(); ctx.arc(x(rows[row][LON]), y(rows[row][LAT]), 8 * u, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2.5 * u; ctx.stroke();
+      }
+    },
+  };
+}
+
+/** Longituden för en punkt på klotet (omvändningen av latLonToVec3). */
+function lonAv(v) {
+  const o = latLonToVec3(0, 0).normalize(), n = latLonToVec3(0, 90).normalize();
+  return Math.atan2(v.dot(n), v.dot(o)) * 180 / Math.PI;
+}

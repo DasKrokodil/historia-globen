@@ -60,9 +60,10 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
         m.material.opacity = 0.85 * syns; m.visible = syns > 0.01;
       });
       lapp.tand(f >= forsta - 1e-6);
-      return { text: dag(rader[Math.floor(f + 1e-6)]) };
+      return dag(rader[Math.floor(f + 1e-6)]);
     },
     /** Kameran följer kometen och drar sig mot platsen, så att båda syns när händelsen börjar. */
+    egenKlocka: true, // ett datum, inte ett klockslag
     kamera(ms) {
       const f = kl((ms - START) / (STOPP - START)) * sista, n = Math.min(sista - 1, Math.floor(f)), k = mjuk(START, STOPP * 0.55, ms);
       const kometLon = rader[n][LON] + (rader[n + 1][LON] - rader[n][LON]) * (f - n);
