@@ -3603,6 +3603,11 @@ async function run(browser, vp) {
       await tp.locator('.prova-ord-gor button').nth(1).click();
       const fork = tp.locator('.prova-ord-under .forklaring');
       if (/chien/.test(await fork.textContent())) throw new Error('förklaringen avslöjar ett ord som inte är framme');
+      // Läs mer visar ordet, svaret och förklaringen tillsammans, flyttar fokus dit och döljs när texten syns
+      await tp.locator('.prova-ord-remsa button').click();
+      await tp.locator('.prova-ord-remsa.framme').waitFor({ timeout: T.step });
+      await tp.waitForFunction(() => { const y = s => document.querySelector(s).getBoundingClientRect(), a = y('.prova-ord-remsa h3'), b = y('.prova-ord-under .forklaring');
+        return document.activeElement.matches('.prova-ord-under') && a.top >= 0 && b.top > a.bottom && b.top < innerHeight - 60; }, null, { timeout: T.step });
       await fork.locator('button').click();
       if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
       await tp.locator('.prova-ord-gor button').first().click();
