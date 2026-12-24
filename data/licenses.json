@@ -1280,6 +1280,12 @@
       ]
     },
     {
+      "license": "CC BY-NC 4.0 (webbutgåvan bara länkad); den latinska texten är ett fritt verk",
+      "sourceIds": [
+        "hildegard-society-karitas"
+      ]
+    },
+    {
       "license": "CC BY-NC 4.0: länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "brumm-2021-tedongnge"
@@ -3070,6 +3076,7 @@
         "wp-blue-horde",
         "wp-bluebuck",
         "wp-bluefields",
+        "wp-bn-hirak-rajar-deshe",
         "wp-bock-luxembourg",
         "wp-bodh-gaya",
         "wp-bodinga",
@@ -3684,6 +3691,7 @@
         "wp-de-al-raschid",
         "wp-de-albania-kaukasus",
         "wp-de-alkmaion",
+        "wp-de-an-die-freude",
         "wp-de-bad-blankenburg",
         "wp-de-hogsbyn",
         "wp-de-khanat-buchara",
@@ -4028,6 +4036,7 @@
         "wp-engaruka",
         "wp-engis-2",
         "wp-england",
+        "wp-enheduanna",
         "wp-eniac",
         "wp-enkapune-ya-muto",
         "wp-enriquillo",
@@ -4050,6 +4059,7 @@
         "wp-es-distrito-de-chilca",
         "wp-es-gracias-a-la-vida",
         "wp-es-kanato-de-jiva",
+        "wp-es-strassera",
         "wp-esa",
         "wp-esagil-kin-apli",
         "wp-eskaleut-languages",
@@ -4773,6 +4783,7 @@
         "wp-hatshepsut",
         "wp-hattusa",
         "wp-haudenosaunee",
+        "wp-havamal",
         "wp-havana",
         "wp-hawaii",
         "wp-hawaiian-islands",
@@ -4836,6 +4847,7 @@
         "wp-hinduism-nepal",
         "wp-hippo-regius",
         "wp-hiragana",
+        "wp-hirak-rajar-deshe",
         "wp-hiroshima-nagasaki",
         "wp-hisar-city",
         "wp-hisarlik",
@@ -5278,6 +5290,7 @@
         "wp-jamshid-al-kashi",
         "wp-jamtland",
         "wp-janaki-ammal",
+        "wp-jane-eyre",
         "wp-janissaries",
         "wp-jankau",
         "wp-jantar-mantar-jaipur",
@@ -5331,6 +5344,7 @@
         "wp-jiuquan",
         "wp-joao-i-portugal",
         "wp-jodensavanne",
+        "wp-joe-hill",
         "wp-joel-of-dotawo",
         "wp-johann-georg-palitzsch",
         "wp-johann-sebastian-bach",
@@ -5370,6 +5384,7 @@
         "wp-judaism",
         "wp-judenplatz",
         "wp-jugurthine-war",
+        "wp-julian-of-norwich",
         "wp-julien-fedon",
         "wp-juma-mosque-khiva",
         "wp-june-deportation",
@@ -6129,6 +6144,7 @@
         "wp-maseru",
         "wp-mashpee",
         "wp-masjed-soleyman",
+        "wp-masnavi",
         "wp-masovian-voivodeship",
         "wp-masp",
         "wp-massachusett-language",
@@ -6694,6 +6710,7 @@
         "wp-on-your-knees-cave",
         "wp-one-child-policy",
         "wp-one-hundred-years-of-solitude",
+        "wp-ono-no-komachi",
         "wp-onondaga-nation",
         "wp-ontario",
         "wp-opec",
@@ -7001,6 +7018,7 @@
         "wp-prambanan",
         "wp-pratihara-dynasty",
         "wp-pre-columbian-cultures-of-colombia",
+        "wp-preacher-and-slave",
         "wp-prehistoric-egypt",
         "wp-prehistoric-korea",
         "wp-prehistory-of-australia",
@@ -7461,6 +7479,7 @@
         "wp-second-taiwan-strait-crisis",
         "wp-second-vatican-council",
         "wp-sehlabathebe-national-park",
+        "wp-seikilos-epitaph",
         "wp-seki-takakazu",
         "wp-selam",
         "wp-seleucia",
@@ -7819,6 +7838,7 @@
         "wp-storming-of-the-bastille",
         "wp-storsjoodjuret",
         "wp-storting-building",
+        "wp-story-of-an-african-farm",
         "wp-story-of-sinuhe",
         "wp-story-of-the-kelly-gang",
         "wp-stratford",
@@ -7834,6 +7854,7 @@
         "wp-sukhothai-historical-park",
         "wp-sukhothai-kingdom",
         "wp-sultan-agung",
+        "wp-sultanas-dream",
         "wp-sultanate-of-banjar",
         "wp-sultanate-of-darfur",
         "wp-sultanate-of-ifat",
@@ -8292,6 +8313,7 @@
         "wp-the-jazz-singer",
         "wp-the-night-watch",
         "wp-the-peony-pavilion",
+        "wp-the-pillow-book",
         "wp-the-potato-eaters",
         "wp-the-school-of-athens",
         "wp-theater-am-karntnertor",
@@ -8459,6 +8481,7 @@
         "wp-treaty-yothu-yindi",
         "wp-trencin-castle",
         "wp-trepanning",
+        "wp-trial-of-the-juntas",
         "wp-triangular-trade",
         "wp-trier",
         "wp-trieste-bathyscaphe",
@@ -8977,6 +9000,7 @@
         "wp-zeno-of-citium",
         "wp-zenobia",
         "wp-zh-chuiwan",
+        "wp-zh-chunwang",
         "wp-zh-dazhangjia",
         "wp-zh-shuishenmiao-bihua",
         "wp-zhang-heng",
@@ -10719,6 +10743,16 @@
       ]
     },
     {
+      "license": "Fritt verk; webbutgåvan bara länkad",
+      "sourceIds": [
+        "ganjoor-masnavi-1-1",
+        "heimskringla-havamal",
+        "jti-kokinshu-2",
+        "jti-makura-no-soshi",
+        "upenn-sultanas-dream"
+      ]
+    },
+    {
       "license": "Förenta nationerna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-untaet"
@@ -10790,6 +10824,13 @@
       "license": "Ingen licens angiven: länkad källa för årtal och plats, ingen text kopierad",
       "sourceIds": [
         "uni-potsdam-tupaias-map"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven; bara länkad",
+      "sourceIds": [
+        "humanities-institute-hirak",
+        "stust-wulingchun"
       ]
     },
     {
@@ -11086,9 +11127,7 @@
         "citat-liliuokalani-kronjorden",
         "citat-nya-zeeland-petitionen",
         "citat-plaatje-jordlagen",
-        "citat-schreiner-arbete",
         "citat-seacole-viljan-att-resa",
-        "citat-sei-vardagningen",
         "citat-spence-om-rostratt",
         "citat-vergilius-minnet",
         "citat-wells-southern-horrors",
@@ -11920,6 +11959,10 @@
         "gebco-2026",
         "grey-1855-polynesian-mythology",
         "groeneveldt-1876-mingshi",
+        "gutenberg-african-farm",
+        "gutenberg-christine-de-pisan-1",
+        "gutenberg-jane-eyre",
+        "gutenberg-julian-revelations",
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
         "hsg-cypern",
@@ -11974,6 +12017,7 @@
         "nf-snapphanekrig",
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
+        "nps-new-colossus",
         "park-1799-travels",
         "pg-don-quijote",
         "pg-frankenstein",
@@ -11987,8 +12031,12 @@
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
+        "werner-mwana-kupona-1917",
         "whe-chinese-diamond-sutra",
         "wilber-1886",
+        "ws-preacher-and-slave",
+        "ws-zh-chunwang",
+        "ws-zh-wulingchun-li-qingzhao",
         "yule-1858-mission-ava"
       ]
     },
@@ -13947,6 +13995,12 @@
       "license": "© ESPNcricinfo (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "cricinfo-barbados-british-guiana-1865"
+      ]
+    },
+    {
+      "license": "© ETCSL, University of Oxford; bara länkad, en rad ur ett fritt verk citerad",
+      "sourceIds": [
+        "etcsl-inana-b"
       ]
     },
     {
