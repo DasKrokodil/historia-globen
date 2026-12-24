@@ -371,6 +371,69 @@
       ],
       "track": "data/animationer/formorkelsen-i-sobral-1919.json"
     },
+    {
+      "event": "southern-cross-over-stilla-havet-1928", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hawaii-aviation-kingsford-smith", "swopes-southern-cross-1928", "china-mail-1928-06-11", "wp-southern-cross-aircraft", "ourairports"],
+      "caption": {
+        "sv": "Sträckorna ritas raka och i jämn fart; den verkliga vägen visas inte. Planet är förstorat. Den sista starten skedde från stranden Naselai nära Suva. Datum i världstid (UTC).",
+        "en": "The legs are drawn straight and at a steady speed; the actual course is not shown. The plane is enlarged. The last take-off was from Naselai beach near Suva. Dates in universal time (UTC).",
+        "de": "Die Etappen sind gerade und gleichmäßig gezeichnet; der tatsächliche Kurs ist nicht gezeigt. Das Flugzeug ist vergrößert. Der letzte Start erfolgte vom Strand Naselai bei Suva. Daten in Weltzeit (UTC).",
+        "es": "Los tramos se dibujan rectos y a velocidad constante; no se muestra el recorrido real. El avión está ampliado. El último despegue fue desde la playa de Naselai, cerca de Suva. Fechas en tiempo universal (UTC).",
+        "fr": "Les étapes sont tracées droites et à vitesse constante ; le trajet réel n’est pas montré. L’avion est agrandi. Le dernier décollage eut lieu de la plage de Naselai, près de Suva. Dates en temps universel (UTC)."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "Den 31 maj 1928 lyfter fyra flygare från Oakland i planet Southern Cross.",
+          "en": "On 31 May 1928, four airmen take off from Oakland in the Southern Cross.",
+          "de": "Am 31. Mai 1928 starten vier Flieger in der Southern Cross von Oakland.",
+          "es": "El 31 de mayo de 1928, cuatro aviadores despegan de Oakland en el Southern Cross.",
+          "fr": "Le 31 mai 1928, quatre aviateurs décollent d’Oakland à bord du Southern Cross."
+        } },
+        { "at": 4100, "hour": 0, "text": {
+          "sv": "De ska till Australien. Först väntar Hawaii.",
+          "en": "They are bound for Australia. First comes Hawaii.",
+          "de": "Das Ziel ist Australien. Erste Station: Hawaii.",
+          "es": "Van a Australia. La primera escala es Hawái.",
+          "fr": "Ils vont en Australie. Première étape : Hawaï."
+        } },
+        { "at": 7000, "hour": 27.45, "text": {
+          "sv": "Efter 27 timmar når de Hawaii, där de vilar.",
+          "en": "After 27 hours they reach Hawaii, where they rest.",
+          "de": "Nach 27 Stunden erreichen sie Hawaii und ruhen aus.",
+          "es": "Tras 27 horas llegan a Hawái, donde descansan.",
+          "fr": "Après 27 heures, ils se reposent à Hawaï."
+        } },
+        { "at": 9800, "hour": 70.9, "text": {
+          "sv": "Nu kommer den längsta sträckan: över 34 timmar till Fiji.",
+          "en": "Now comes the longest leg: more than 34 hours to Fiji.",
+          "de": "Nun folgt die längste Etappe: über 34 Stunden bis Fidschi.",
+          "es": "Ahora viene el tramo más largo: más de 34 horas hasta Fiyi.",
+          "fr": "Puis l’étape la plus longue : plus de 34 heures jusqu’aux Fidji."
+        } },
+        { "at": 13000, "hour": 105.5, "text": {
+          "sv": "De landar på en kricketplan i Suva.",
+          "en": "They land on a cricket ground in Suva.",
+          "de": "Sie landen auf einem Kricketplatz in Suva.",
+          "es": "Aterrizan en un campo de críquet en Suva.",
+          "fr": "Ils se posent sur un terrain de cricket."
+        } },
+        { "at": 15100, "hour": 178.4, "text": {
+          "sv": "På sista sträckan driver en storm dem ur kurs.",
+          "en": "On the last leg a storm blows them off course.",
+          "de": "Zuletzt treibt sie ein Sturm vom Kurs ab.",
+          "es": "Al final, una tormenta los desvía del rumbo.",
+          "fr": "À la fin, une tempête les dévie de leur route."
+        } },
+        { "at": 17500, "hour": 199.95, "text": {
+          "sv": "Den 9 juni landar Southern Cross i Brisbane. Det är den första flygningen från USA:s fastland till Australien.",
+          "en": "On 9 June the Southern Cross lands in Brisbane. It is the first flight from the US mainland to Australia.",
+          "de": "Am 9. Juni landet die Southern Cross in Brisbane. Es ist der erste Flug vom US-Festland nach Australien.",
+          "es": "El 9 de junio, el Southern Cross aterriza en Brisbane. Es el primer vuelo del territorio continental de Estados Unidos a Australia.",
+          "fr": "Le 9 juin, le Southern Cross atterrit à Brisbane. C’est le premier vol des États-Unis continentaux vers l’Australie."
+        } }
+      ],
+      "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
+    },
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"}
   ],
   "journeys": [
