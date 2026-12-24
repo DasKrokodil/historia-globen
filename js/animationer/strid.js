@@ -86,6 +86,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       return form;
     });
   });
+  /** 0-1: ett förband med show syns bara mellan de två tiderna (flygplan som lyfter och landar). */
+  const syns = (u, ms) => u.show ? mjuk(u.show[0], u.show[0] + 300, ms) * (1 - mjuk(u.show[1] - 300, u.show[1], ms)) : 1;
   const flyttar = rows.filter(r => r[ART] === GA || r[ART] === VIK), slut = post.duration;
 
   // ---------- På globen ----------
@@ -126,7 +128,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       const inne = mjuk(1000, 2000, ms);
       s.tona(inne);
       for (const l of skyltar) l.visa(inne > 0.5);
-      units.forEach((u, i) => { const { former, los } = trupp(u, i, ms); trupper[i].rita(former); trupper[i].material.opacity = inne * (1 - BLEK * los); });
+      units.forEach((u, i) => { const { former, los } = trupp(u, i, ms); trupper[i].rita(former); trupper[i].material.opacity = inne * (1 - BLEK * los) * syns(u, ms); });
       pilar.rita(flyttar.flatMap(r => pil(r, ms)));
       flykt.forEach((f, i) => f.rita(skotten(i, ms)));
       return text(stegVid(times, ms).text);
@@ -160,7 +162,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     ctx.fillStyle = stil('--night'); ctx.fillRect(x0, y0, bredd, hojd); ctx.strokeRect(x0, y0, bredd, hojd);
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, bredd, hojd); ctx.clip();
     fyll(ytor, '--ocean'); fyll(sluttning, '--control-line', 0.55); fyll(mark, '--control-line'); fyll(orter, '--brass'); fyll(flyttar.flatMap(r => pil(r, slut)), '--lamp', 0.9);
-    units.forEach((e, i) => { const { former, los } = trupp(e, i, slut); fyll(former, SIDOR[e.side], 1 - BLEK * los); });
+    units.forEach((e, i) => { const { former, los } = trupp(e, i, slut); fyll(former, SIDOR[e.side], (1 - BLEK * los) * syns(e, slut)); });
     ctx.font = `600 ${12 * u}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     // Står namnen på samma rad och det vänstra är för långt flyttas det högra åt höger
     let forra = null;
