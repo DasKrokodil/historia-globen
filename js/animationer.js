@@ -112,7 +112,7 @@ export async function createAnimationer(app) {
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; if (nu.nara) lyft(); }
+    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel) lyft(); }
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------
@@ -163,7 +163,8 @@ export async function createAnimationer(app) {
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
     // Nära en skiss är det skissens mitt på klotets yta som ska dit, inte klotets mitt: kameran står lite under mitten, så de skiljer sig
     globe.camera.updateMatrixWorld();
-    const mitt = nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
+    // axel: scenen har själv vridit klotet så att platsen ligger mitt i kamerans bild, och lyftet är då lika stort från start till slut
+    const mitt = nu.axel ? globe.canvas.clientHeight / 2 : nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
     globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel

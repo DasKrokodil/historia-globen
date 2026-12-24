@@ -16,6 +16,9 @@ import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
+import { restSaknade } from './figurer-rest-saknade.js';
+import { kanda } from './figurer-kanda.js';
+import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { krigare } from './figurer-krigare.js';
@@ -533,7 +536,7 @@ const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
 
