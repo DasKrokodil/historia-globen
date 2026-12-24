@@ -43,13 +43,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         vec4 r = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 / 360.0, 0.5));
         if (hav > 0.5 && (d > r.y || texture2D(land, k).a > 0.5)) discard;
         float a = 0.0, kant = 0.0, mot = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 + 0.5 / 360.0, 0.5)).x;
-        for (int i = 0; i < 3; i++) { if (i > 0 && hav < 0.5) break; // bara havsvågen har efterföljare
-          float s = r.x * (t - float(i) * 0.8); if (s <= 0.0) continue;
-          float styrka = i == 0 ? 1.0 : 0.5 / float(i), avst = mod(floor(s / PI), 2.0) < 0.5 ? abs(d - mod(s, PI)) : 9.0;
-          float s2 = mot * (t - float(i) * 0.8); // en våg som har passerat motpunkten kommer från andra hållet
-          if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
-          a = max(a, styrka * linje(avst, i == 0 ? 3.0 : 1.6)); kant = max(kant, styrka * 0.55 * linje(avst, i == 0 ? 7.0 : 4.0)); }
-        if (hav > 0.5) { float s = r.x * t; if (d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d)); }
+        float s = r.x * t, avst = mod(floor(s / PI), 2.0) < 0.5 ? abs(d - mod(s, PI)) : 9.0, s2 = mot * t; // en våg som har passerat motpunkten kommer från andra hållet
+        if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
+        a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
+        if (hav > 0.5 && d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
         for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
         gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
