@@ -25,3 +25,7 @@ Sexton verk till i tavelram, ur historikerrollens lista i #4695. Urfolks hällko
 ## Målningar, del 3
 
 Tjugo platta verk till ur listan i #4695 där händelsens bild visar verket. Hälsingegårdarna (bilden visar ett rum), Guru Nanak och Konstantinopels fall (kräver eget ställningstagande) är inte med. Senare konstverk som skildrar en händelse väntar på DasKrokodils beslut.
+
+## Uppfinningar och teknik (#4695, DasKrokodil: "bygg de tekniska uppfinningarna")
+
+Tjugosju figurer i `js/figurer-uppfinningar.js`: hjulet, tryckpressen, teleskopet (ersätter månteckningarnas tavelram vid samma händelse), telefonen, papperet, kompassen, snabbtåget, mobiltelefonen, motorvagnen, ångmaskinen, radion och radiomasterna, filmprojektorn, ENIAC, mikroskopet, kon (kokopporna), tre observatorier och urtorn, Rundetårn, kugghjulen, radio- och optiska teleskop, ballongen och två flygplan. Flera händelser saknar bild; där följer formen händelsens sammanfattning och är en förenkling. Glödlampan har fått en egen händelse (`glodlampan-menlo-park-1879`), eftersom Edisons personhändelse inte visas på globen.
