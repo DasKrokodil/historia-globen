@@ -30469,9 +30469,9 @@ async function run(browser, vp) {
     return 'Cheopspyramiden och Eiffeltornet: två led med källa och uträkningen 300 m ÷ 146,6 m ≈ 2 gånger';
   });
 
-  // Samma krig, andra namn (#558, #2608, #2610): andra världskriget har fältet perspectives med en rad per sida, märkt experiment.
+  // Namnspåret (#558, #2608, #2610): andra världskriget har fältet perspectives med ett namn och ett tidsband per sida, märkt experiment.
   // Ett krig utan fältet får ingen ruta. Riktig data: inget styrs om i minnet.
-  await check('faktarutan visar "Samma krig, andra namn" märkt experiment, med källa per sida (#2610)', async () => {
+  await check('faktarutan visar Namnspåret "Kriget har flera namn" märkt experiment, med källa per sida (#558, #2610)', async () => {
     const pPage = await context.newPage();
     const msgs = [];
     pPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
@@ -30499,7 +30499,7 @@ async function run(browser, vp) {
       await pPage.waitForSelector('#detail .detail-perspectives', { timeout: T.step });
       const box = pPage.locator('#detail .detail-perspectives');
       const text = (await box.textContent()).replace(/\s+/g, ' ');
-      if (!/Samma krig, andra namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Kriget har flera namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
       if (!/Experiment/.test(text)) throw new Error('märkningen Experiment saknas');
       if (!/Великая Отечественная война/.test(text)) throw new Error('Rysslands namn saknas');
       const rows = await box.locator('[data-perspective]').count();
@@ -30509,7 +30509,40 @@ async function run(browser, vp) {
       const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
       if (await box.evaluate(el => !!el.closest('.story'))) throw new Error('perspektiven ska stå utanför krigets berättelse');
+      // I den vanliga faktarutan avgör året vilka namn som räknar in det: samma svar i bandet, i texten för skärmläsare och i raden under.
+      // Året flyttas med tidsreglaget medan rutan är öppen, så att den följer med utan att ritas om
       await pPage.click('#focus-exit');
+      await pPage.goto(`${BASE}#y=1940`);
+      await pPage.reload();
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const rad = pPage.locator('#event-list .event-btn[data-id="andra-varldskriget"]').first();
+      await rad.waitFor({ state: 'attached', timeout: T.step });
+      await rad.evaluate(el => el.click());
+      await box.waitFor({ state: 'attached', timeout: T.step });
+      for (const [y, antal] of [[1940, 3], [1938, 2], [1946, 0]]) {
+        await pPage.focus('#track');
+        for (let i = 0; i < 40; i++) {
+          const nu = Number(await pPage.getAttribute('#track', 'aria-valuenow'));
+          if (nu === y) break;
+          await pPage.keyboard.press(nu < y ? 'ArrowRight' : 'ArrowLeft');
+        }
+        await pPage.waitForFunction(v => document.querySelector('#detail [data-names-year]')?.textContent.startsWith(`${v}:`), y, { timeout: T.step });
+        const m = await box.evaluate(el => ({ year: el.querySelector('[data-names-year]').textContent, inne: el.querySelectorAll('[data-state="during"]').length,
+          text: [...el.querySelectorAll('[data-name-state]')].filter(x => / räknas in\)/.test(x.textContent)).length, streck: el.querySelectorAll('[data-name-year]:not([hidden])').length,
+          ordning: [...el.querySelectorAll('[data-perspective]')].map(x => Number(x.dataset.start)) }));
+        if (m.inne !== antal || m.text !== antal || !m.year.startsWith(`${y}: ${antal} av ${rows}`)) throw new Error(`${y}: väntade ${antal} namn, fick ${JSON.stringify(m)}`);
+        if (m.streck !== (y > 1945 ? 0 : rows)) throw new Error(`${y}: fel antal årsstreck (${m.streck})`);
+        if (m.ordning.some((v, i, a) => i && v < a[i - 1])) throw new Error(`namnen står inte efter startår: ${m.ordning}`);
+      }
+      // Tangentbord: Enter öppnar ett namn och visar originalnamnet i egen skrift; året ändras inte
+      const ry = box.locator('[data-perspective]', { hasText: 'Stora fosterländska kriget' });
+      const hash = await pPage.evaluate(() => location.hash);
+      await ry.locator('summary').focus();
+      await pPage.keyboard.press('Enter');
+      await ry.locator('[lang="ru"]').waitFor({ state: 'visible', timeout: T.step });
+      if (await pPage.evaluate(() => location.hash) !== hash) throw new Error('ett öppnat namn ändrade läget');
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await open('koreakriget', 'war:koreakriget', /Koreakriget/i);
       if (await pPage.locator('#detail .detail-perspectives').count()) throw new Error('Koreakriget har inga perspektiv men fick en ruta');
       await pPage.click('#focus-exit');
