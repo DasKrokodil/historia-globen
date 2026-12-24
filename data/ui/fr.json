@@ -2400,6 +2400,8 @@
   "animation.proposed": "{place} (origine proposée)",
   "animation.aboutDistance": "environ {distance}",
   "animation.fromVolcano": "à environ {distance} du volcan",
+  "animation.atVolcano": "Au volcan",
+  "animation.findsUpTo": "Découvertes jusqu’à environ {distance}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",
   "animation.elapsed": "{time} h après le décollage",
