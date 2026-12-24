@@ -48,7 +48,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
-| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346 |
+| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
@@ -136,6 +136,7 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - Säger ingen källa när ämnet kom fram används `distance` (km) i stället för `hours` och `start`. Då är `from` och `to` avståndet från rad 0 i km, kameran räknas i km, och rutan visar avståndet i stället för datum. `caption` ska säga att ordningen är avståndet, inte tiden. Askan från Campi Flegrei är förlagan. Den har knappen **Visa tid och plats** av försiktighet: ingen öppnad källa anger dödsoffer.
 - Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
+- `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
 
 ## Bältet: `balte`
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.

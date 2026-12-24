@@ -5456,6 +5456,7 @@
         "wp-iznik-pottery",
         "wp-ja-kemari",
         "wp-ja-kogyoku",
+        "wp-ja-nagashino",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
@@ -14407,6 +14408,7 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "aichi-nagashino-bafusaku",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
