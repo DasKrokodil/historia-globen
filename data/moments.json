@@ -192,6 +192,76 @@
       "track": "data/animationer/atlantkabeln-1858.json"
     },
     {
+      "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
+      "caption": {
+        "sv": "Vägen är ungefärlig: källorna anger bara länder och några landmärken. Var han först hölls fången är okänt, andra gången anger Hirth trakten av Lop Nor; punkterna är valda. Ryttaren är förstorad. Källorna skiljer sig om hemkomståret.",
+        "en": "The route is approximate: the sources give only countries and a few landmarks. Where he was first held is unknown; the second time Hirth gives the Lop Nor area; the points are chosen. The rider is enlarged. The sources differ on the year of his return.",
+        "de": "Der Weg ist ungefähr: Die Quellen nennen nur Länder und einige Landmarken. Wo er zuerst gefangen war, ist unbekannt, beim zweiten Mal nennt Hirth die Gegend des Lop Nor; die Punkte sind gewählt. Der Reiter ist vergrößert. Das Rückkehrjahr ist umstritten.",
+        "es": "La ruta es aproximada: las fuentes solo dan países y algunos puntos de referencia. No se sabe dónde estuvo preso primero; la segunda vez, Hirth señala la zona de Lop Nor; los puntos son una elección. El jinete está ampliado. Las fuentes difieren sobre el año del regreso.",
+        "fr": "Le trajet est approximatif : les sources ne citent que des pays et quelques repères. On ignore où il fut d’abord détenu ; la seconde fois, Hirth indique la région du Lop Nor ; les points sont choisis. Le cavalier est agrandi. Les sources divergent sur l’année du retour."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "År 138 f.Kr. skickas Zhang Qian att söka yuezhis hjälp mot xiongnu.",
+          "en": "In 138 BC Zhang Qian is sent to seek the Yuezhi’s help against the Xiongnu.",
+          "de": "138 v. Chr. soll Zhang Qian die Yuezhi um Hilfe gegen die Xiongnu bitten.",
+          "es": "En 138 a. C. Zhang Qian parte a pedir ayuda a los yuezhi contra los xiongnu.",
+          "fr": "En 138 av. J.-C., Zhang Qian part demander l’aide des Yuezhi contre les Xiongnu."
+        } },
+        { "at": 4100, "hour": 0.3, "text": {
+          "sv": "Xiongnu håller honom fången i mer än tio år.",
+          "en": "The Xiongnu hold him captive for over ten years.",
+          "de": "Die Xiongnu halten ihn über zehn Jahre gefangen.",
+          "es": "Los xiongnu lo tienen preso más de diez años.",
+          "fr": "Les Xiongnu le retiennent plus de dix ans."
+        } },
+        { "at": 6700, "hour": 10.4, "text": {
+          "sv": "Han flyr västerut till Fergana och Baktrien.",
+          "en": "He escapes west to Fergana and Bactria.",
+          "de": "Er flieht westwärts nach Fergana und Baktrien.",
+          "es": "Huye al oeste, a Fergana y Bactriana.",
+          "fr": "Il fuit vers l’ouest : Ferghana, puis Bactriane."
+        } },
+        { "at": 9300, "hour": 10.6, "text": {
+          "sv": "Yuezhi vill inte strida. Han stannar i väster ett år.",
+          "en": "The Yuezhi will not fight. He stays in the west for a year.",
+          "de": "Die Yuezhi wollen nicht kämpfen. Er bleibt ein Jahr im Westen.",
+          "es": "Los yuezhi no quieren luchar. Se queda un año en el oeste.",
+          "fr": "Les Yuezhi refusent la guerre. Il reste un an à l’ouest."
+        } },
+        { "at": 12500, "hour": 11.6, "text": {
+          "sv": "Han vänder hem längs bergen i söder.",
+          "en": "He heads home along the southern mountains.",
+          "de": "Er kehrt an den Bergen im Süden zurück.",
+          "es": "Regresa junto a las montañas del sur.",
+          "fr": "Il rentre le long des monts du sud."
+        } },
+        { "at": 14650, "hour": 11.75, "text": {
+          "sv": "Xiongnu håller honom fången igen, över ett år.",
+          "en": "The Xiongnu hold him again, for over a year.",
+          "de": "Wieder halten ihn die Xiongnu fest, über ein Jahr.",
+          "es": "Los xiongnu lo retienen otro año largo.",
+          "fr": "Les Xiongnu le reprennent, plus d’un an."
+        } },
+        { "at": 17100, "hour": 12.8, "text": {
+          "sv": "När deras härskare dör flyr han.",
+          "en": "When their ruler dies, he escapes.",
+          "de": "Als ihr Herrscher stirbt, flieht er.",
+          "es": "Cuando muere su soberano, huye.",
+          "fr": "À la mort de leur chef, il s’enfuit."
+        } },
+        { "at": 19100, "hour": 12.95, "text": {
+          "sv": "Zhang Qian, utsänd 138 f.Kr., är hemma 126 eller 125 f.Kr. med kunskap om länderna i väster. Av drygt hundra män återvänder två.",
+          "en": "Zhang Qian, sent out in 138 BC, is home in 126 or 125 BC with knowledge of the lands to the west. Of more than a hundred men, two return.",
+          "de": "Zhang Qian, 138 v. Chr. entsandt, ist 126 oder 125 v. Chr. zurück, mit Wissen über die Länder im Westen. Von über hundert Männern kehren zwei heim.",
+          "es": "Zhang Qian, enviado en 138 a. C., vuelve en 126 o 125 a. C. con conocimientos sobre los países del oeste. De más de cien hombres regresan dos.",
+          "fr": "Zhang Qian, envoyé en 138 av. J.-C., revient en 126 ou 125 av. J.-C. avec des connaissances sur les pays de l’ouest. Sur plus de cent hommes, deux reviennent."
+        } }
+      ],
+      "track": "data/animationer/zhang-qian-sidenvagen.json"
+    },
+    {
       "event": "zheng-hes-resor",
       "type": "animation",
       "scene": "rutt",
