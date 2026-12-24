@@ -4079,6 +4079,7 @@ async function run(browser, vp) {
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
+      { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
