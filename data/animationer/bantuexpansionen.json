@@ -1,0 +1,202 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden, inga vägar eller gränser. Allt är en tolkning av språkens släktskap, fynd och arvsmassa. År med astronomisk årsräkning; BP är räknat som 1950 minus BP. Radien är vald för att synas och är ingen uppgift ur källorna. Rad 0: ursprunget, händelsens punkt (Mambillaplatån, Wikipedia: höglandet mellan Kamerun och Nigeria), 5 110 BP med spannet 5 770 till 4 640 (Koile m.fl. 2022). Rad 1: där språken delar sig i eller vid regnskogen, nod 2 i Koile m.fl., 3 890 BP med spannet 4 370 till 3 590; läget är avläst ur deras figur 3, på någon grad när. Rad 2: väster om Victoriasjön omkring 500 f.Kr. (Wikipedia, ur urewekeramiken). Rad 3: mellersta Angola omkring 500 f.Kr. (Wikipedia). Rad 4: Kwale i Kenya 100 f.Kr. till 300 e.Kr. (Wikipedia; koordinaten är orten Kwale). Rad 5: KwaZulu-Natal omkring 300 e.Kr., rad 6: Limpopo omkring 500 e.Kr. (Wikipedia). Lägena i rad 2, 3 och 6 är ungefärliga mittpunkter. Källorna skiljer sig: starten anges till 6 000 till 4 000 år sedan (Fortes-Lima m.fl. 2024), cirka 5 000 år sedan (Grollemund m.fl. 2015) och 5 110 BP (Koile m.fl.). Koile m.fl. daterar den östra grenens delning till 3 150 BP, tidigare än Wikipedias 500 f.Kr. vid Victoriasjön. Grollemund m.fl. menar att spridningen följde savannkorridorer, Koile m.fl. att den gick genom regnskogen. Seidensticker m.fl. 2021 menar att folkmängden i Kongos regnskog rasade från 400 e.Kr. och att området befolkades på nytt; det visas inte. Alla sidor öppnade 2026-12-24.",
+  "source": "koile-2022-bantu",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [
+      0,
+      -3899
+    ],
+    [
+      4500,
+      -3799
+    ],
+    [
+      8300,
+      -2499
+    ],
+    [
+      11500,
+      -999
+    ],
+    [
+      14500,
+      -399
+    ],
+    [
+      19200,
+      500
+    ],
+    [
+      20000,
+      500
+    ]
+  ],
+  "camera": [
+    [
+      0,
+      -8,
+      17,
+      1.35
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Kamerun och Nigeria",
+        "en": "Cameroon and Nigeria",
+        "de": "Kamerun und Nigeria",
+        "es": "Camerún y Nigeria",
+        "fr": "Cameroun et Nigeria"
+      },
+      "time": {
+        "sv": "3800–2700 f.Kr.",
+        "en": "3800–2700 BC",
+        "de": "3800–2700 v. Chr.",
+        "es": "3800–2700 a. C.",
+        "fr": "3800–2700 av. J.-C."
+      },
+      "keep": true,
+      "dy": -22
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Regnskogen",
+        "en": "The rainforest",
+        "de": "Regenwald",
+        "es": "La selva tropical",
+        "fr": "Forêt tropicale"
+      },
+      "time": {
+        "sv": "2400–1600 f.Kr.",
+        "en": "2400–1600 BC",
+        "de": "2400–1600 v. Chr.",
+        "es": "2400–1600 a. C.",
+        "fr": "2400–1600 av. J.-C."
+      },
+      "dy": -20
+    },
+    {
+      "row": 2,
+      "name": {
+        "sv": "Victoriasjön",
+        "en": "Lake Victoria",
+        "de": "Victoriasee",
+        "es": "Lago Victoria",
+        "fr": "Lac Victoria"
+      },
+      "time": {
+        "sv": "ca 500 f.Kr.",
+        "en": "c. 500 BC",
+        "de": "ca. 500 v. Chr.",
+        "es": "hacia 500 a. C.",
+        "fr": "vers 500 av. J.-C."
+      },
+      "sideSmall": "west",
+      "dy": 0
+    },
+    {
+      "row": 3,
+      "name": {
+        "sv": "Angola",
+        "en": "Angola",
+        "de": "Angola",
+        "es": "Angola",
+        "fr": "Angola"
+      },
+      "time": {
+        "sv": "ca 500 f.Kr.",
+        "en": "c. 500 BC",
+        "de": "ca. 500 v. Chr.",
+        "es": "hacia 500 a. C.",
+        "fr": "vers 500 av. J.-C."
+      },
+      "sideSmall": "west",
+      "dy": 6
+    },
+    {
+      "row": 4,
+      "name": {
+        "sv": "Kwale",
+        "en": "Kwale",
+        "de": "Kwale",
+        "es": "Kwale",
+        "fr": "Kwale"
+      },
+      "time": {
+        "sv": "100 f.Kr.–300 e.Kr.",
+        "en": "100 BC–AD 300",
+        "de": "100 v. Chr.–300 n. Chr.",
+        "es": "100 a. C.–300 d. C.",
+        "fr": "100 av. J.-C.–300 apr. J.-C."
+      },
+      "wide": true,
+      "dy": 20
+    },
+    {
+      "row": 5,
+      "name": {
+        "sv": "KwaZulu-Natal",
+        "en": "KwaZulu-Natal",
+        "de": "KwaZulu-Natal",
+        "es": "KwaZulu-Natal",
+        "fr": "KwaZulu-Natal"
+      },
+      "time": {
+        "sv": "ca 300 e.Kr.",
+        "en": "c. AD 300",
+        "de": "ca. 300 n. Chr.",
+        "es": "hacia 300 d. C.",
+        "fr": "vers 300 apr. J.-C."
+      },
+      "keep": true,
+      "sideSmall": "west",
+      "dy": 14
+    },
+    {
+      "row": 6,
+      "name": {
+        "sv": "Limpopo",
+        "en": "Limpopo",
+        "de": "Limpopo",
+        "es": "Limpopo",
+        "fr": "Limpopo"
+      },
+      "time": {
+        "sv": "ca 500 e.Kr.",
+        "en": "c. AD 500",
+        "de": "ca. 500 n. Chr.",
+        "es": "hacia 500 d. C.",
+        "fr": "vers 500 apr. J.-C."
+      },
+      "wide": true,
+      "side": "west",
+      "dy": -12
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to"
+  ],
+  "rows": [
+    [7.33, 11.72, 450, -3820, -2690],
+    [3, 19.5, 650, -2420, -1640],
+    [-2, 30.5, 550, -549, -449],
+    [-12.4, 17.4, 600, -549, -449],
+    [-4.17, 39.46, 400, -99, 300],
+    [-29, 31, 400, 250, 300],
+    [-23.8, 29.5, 350, 400, 500]
+  ]
+}

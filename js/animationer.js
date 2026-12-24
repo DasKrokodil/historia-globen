@@ -23,6 +23,7 @@ const SCENER = {
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
   balte: () => import('./animationer/balte.js'),
+  omraden: () => import('./animationer/omraden.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');

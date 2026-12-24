@@ -25,10 +25,11 @@
     "approx": { "type": "boolean", "description": "Scenen minne: klockslagen är ungefärliga och skrivs med cirka." },
     "origin": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "Scenen vag: latitud och longitud där vågen började, när det inte är händelsens plats." },
     "clockUnit": { "enum": ["hours", "minutes"], "description": "Scenen vag med clock: minutes visar minuter i femtal i stället för hela timmar." },
-    "clock": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": "\\{time\\}" } }, "description": "Scenen vag: rutan visar hela timmar efter starten med den här texten i stället för världstid, för en händelse utan säkert klockslag." },
+    "years": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } }, "description": "Scenen omraden: klockans hållpunkter, [millisekund, år] med astronomisk årsräkning. Mellan dem går tiden jämnt." },
+    "clock": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": "\\{time\\}" } }, "description": "Scenen omraden: {time} är århundradet. Scenen vag: rutan visar hela timmar efter starten med den här texten i stället för världstid, för en händelse utan säkert klockslag." },
     "figures": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "enum": ["ship", "caravel", "plane", "walker"] }, "description": "Scenen rutt: figuren för varje rutt, i nummerordning (kolumnen figure). ship är ett ångfartyg med segel, caravel ett segelfartyg från 1400- och 1500-talen, walker en gående med stav." },
     "places": {
-      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken (dySmall: på smal skärm, bara minne). reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
+      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag och omraden): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken (dySmall: på smal skärm, bara minne). reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 8,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
@@ -36,6 +37,7 @@
           "row": { "type": "integer", "minimum": 0 },
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
+          "keep": { "type": "boolean", "description": "Scenen omraden: skylten står kvar i slutbilden också på smal skärm." },
           "side": { "enum": ["west", "east"] },
           "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },

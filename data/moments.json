@@ -729,6 +729,81 @@
         }
       ],
       "track": "data/animationer/tsunamin-365-alexandria.json"
+    },
+    {
+      "event": "bantuexpansionen",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "koile-2022-bantu",
+        "fortes-lima-2024-bantu",
+        "grollemund-2015-bantu",
+        "seidensticker-2021-kongo",
+        "wp-bantu-expansion"
+      ],
+      "caption": {
+        "sv": "En tolkning av språk, fynd och arvsmassa. Områdena är ungefärliga: inga gränser, och de säger inte hur många som bodde där. Forskarna är oense om när det började och om vägen gick genom regnskogen eller längs savanner.",
+        "en": "An interpretation of languages, finds and DNA. The areas are approximate: they are not borders, and they do not show how many people lived there. Scholars disagree on when it began and whether the way led through the rainforest or along savannahs.",
+        "de": "Eine Deutung aus Sprachen, Funden und Erbgut. Die Gebiete sind ungefähr: Sie sind keine Grenzen und sagen nicht, wie viele Menschen dort lebten. Die Forschung ist uneins, wann es begann und ob der Weg durch den Regenwald oder entlang von Savannen führte.",
+        "es": "Una interpretación a partir de lenguas, hallazgos y ADN. Las zonas son aproximadas: no son fronteras ni indican cuánta gente vivía allí. Los investigadores discrepan sobre cuándo empezó y si el camino pasó por la selva o por sabanas.",
+        "fr": "Une interprétation à partir des langues, des vestiges et de l’ADN. Les zones sont approximatives : ce ne sont pas des frontières, et elles ne disent pas combien de gens y vivaient. Les chercheurs divergent sur le début et sur le chemin, par la forêt ou par des savanes."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning: bantuspråken sprids över Afrika under flera tusen år.",
+            "en": "An interpretation: the Bantu languages spread across Africa over several thousand years.",
+            "de": "Eine Deutung: Die Bantusprachen breiten sich über mehrere Tausend Jahre in Afrika aus.",
+            "es": "Una interpretación: las lenguas bantúes se extienden por África durante miles de años.",
+            "fr": "Une interprétation : les langues bantoues se répandent en Afrique sur plusieurs millénaires."
+          }
+        },
+        {
+          "at": 4500,
+          "text": {
+            "sv": "Det börjar i trakten av Kamerun och Nigeria, för ungefär 5 000 år sedan.",
+            "en": "It begins around Cameroon and Nigeria, roughly 5,000 years ago.",
+            "de": "Es beginnt in der Gegend von Kamerun und Nigeria, vor etwa 5000 Jahren.",
+            "es": "Empieza en la zona de Camerún y Nigeria, hace unos 5000 años.",
+            "fr": "Tout commence vers le Cameroun et le Nigeria, il y a environ 5 000 ans."
+          }
+        },
+        {
+          "at": 8300,
+          "text": {
+            "sv": "Språken når regnskogen. Hur de tog sig förbi den är omstritt.",
+            "en": "The languages reach the rainforest. How they got past it is disputed.",
+            "de": "Die Sprachen erreichen den Regenwald. Ihr Weg ist umstritten.",
+            "es": "Las lenguas llegan a la selva. Se discute cómo la atravesaron.",
+            "fr": "Les langues atteignent la forêt. Comment l’ont-elles franchie ? On en débat."
+          }
+        },
+        {
+          "at": 11500,
+          "text": {
+            "sv": "Omkring 500 f.Kr. når de Victoriasjön och Angola.",
+            "en": "Around 500 BC they reach Lake Victoria and Angola.",
+            "de": "Um 500 v. Chr. erreichen sie den Victoriasee und Angola.",
+            "es": "Hacia 500 a. C. llegan al lago Victoria y a Angola.",
+            "fr": "Vers 500 av. J.-C., elles atteignent le lac Victoria et l’Angola."
+          }
+        },
+        {
+          "at": 15000,
+          "text": {
+            "sv": "Omkring 500 e.Kr. finns de i Sydafrika. På vägen fick många barn med folk som redan bodde där.",
+            "en": "By about AD 500 they are in South Africa. Along the way many had children with people already there.",
+            "de": "Um 500 n. Chr. sind sie in Südafrika. Unterwegs bekamen viele Kinder mit Menschen, die schon dort lebten.",
+            "es": "Hacia 500 d. C. están en Sudáfrica. Por el camino, muchos tuvieron hijos con gente que ya vivía allí.",
+            "fr": "Vers 500 apr. J.-C., elles sont en Afrique du Sud. En chemin, beaucoup eurent des enfants avec les habitants."
+          }
+        }
+      ],
+      "track": "data/animationer/bantuexpansionen.json"
     }
   ],
   "journeys": [

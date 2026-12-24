@@ -208,6 +208,17 @@ function frontenFoljer({ tr, fran }) {
 /** Millisekunden i animationen då vågen är framme efter min minuter. */
 const framme = (tr, min) => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
 
+test('Bantuexpansionen: ungefärliga områden med spann ur källorna, märkta som tolkning, utan vägar', () => {
+  const m = animationer.find(a => a.event === 'bantuexpansionen'), tr = las(m.track), bp = y => 1950 - y;
+  assert.equal(m.scene, 'omraden');
+  assert.deepEqual(tr.rows[0].slice(3), [bp(5770), bp(4640)]); // Koile m.fl. 2022: 1950 − BP, som i data/spridning.json
+  assert.deepEqual(tr.rows[1].slice(3), [bp(4370), bp(3590)]);
+  assert.deepEqual(tr.rows[0].slice(0, 2).toReversed(), byId[m.event].location.coordinates);
+  assert.ok(tr.rows.every(([, , km, fran, till]) => km > 0 && fran < till && fran > tr.years[0][1] && till <= tr.years.at(-1)[1]));
+  for (const s of [m.steps[0].text, m.caption]) for (const [l, ord] of Object.entries({ sv: 'tolkning', en: 'interpretation', de: 'Deutung', es: 'interpretación', fr: 'interprétation' })) assert.ok(s[l].includes(ord), l);
+  assert.ok(m.caption.sv.includes('inga gränser') && m.caption.sv.includes('oense'));
+});
+
 test('tsunamin 365: vågen börjar vid Kreta, når Alexandria och Sicilien vid modellernas tider, och stegen säger inte mer än källorna', () => {
   const v = vagor.find(x => x.m.event === 'tsunamin-365-alexandria'), { m, tr, fran } = v, sv = m.steps.map(s => s.text.sv);
   assert.deepEqual(fran, [23, 35]);

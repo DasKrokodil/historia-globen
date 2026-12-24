@@ -4085,6 +4085,7 @@ async function run(browser, vp) {
       { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
       { id: 'berlinmurens-fall', scen: 'minne', ar: 1989 },
       { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
+      { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
