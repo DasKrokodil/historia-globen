@@ -948,6 +948,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
   - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard`, `askmoln`, `balte`, `satellit` och `serie`).
+    `strid` finns också i listan.
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
   - `caption`: vad som är beräknat, hur tiden är förkortad och vad som är tillagt, på alla fem språken.
   - `steps[]`: `at` (millisekunder från start, i stigande ordning), `text` på fem språk och valfritt `event` (händelsen steget handlar om).
@@ -957,6 +958,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - Scenen `manskugga` kan ha `frame` (`[väst, syd, öst, nord]`, ett litet område som visas stilla) och `play`; utan dem visas hela banan.
   - Scenen `satellit` (satelliter i bana runt jorden): `year`, `month`, `day` (0 = okänd dag), `lat`, `lon`, `lowest` och `highest` (höjd i km), `inclination` (grader) och `minutes` (per varv), en rad per satellit, och `places[]` med skyltarna.
   - Scenen `askmoln` (ett vulkanutbrott) har också `hours`, `play`, `places` och `frame`, se [animationer.md](animationer.md).
+  - Scenen `strid` (ett slag som schematisk skiss, [beslut 2026-12-24](beslut/2026-12-24-krigsanimationer-forsok-4739.md)) har också `era`, `frame`, `sides`, `terrain`, `units` och `times`, och `rows` med `unit`, `action`, `from`, `to`, `x`, `y` och `facing`, se [animationer.md](animationer.md).
   - Scenen `raket` (en kort flykt från sidan): `seconds`, `height`, `distance`, `path` och `rocketLength` i sekunder och meter; första raden är starten, den andra hela flykten.
   - Scenen `manfard` (från jorden till månen): `hour`, `km`, `lat` och `lon`, med `start`, `hours` och `places`, se [animationer.md](animationer.md).
   - Scenen `serie` (platser som tänds i årsordning, [beslut 2026-12-24](beslut/2026-12-24-animation-serie.md)) har `events` i posten: händelsernas id i årsordning, 3–30 stycken, med händelsen själv bland dem. Plats, år och osäkerhet läses ur händelserna. `duration` får vara upp till 30 000. Filen i `track` har inga `rows`, `columns` eller `source`, utan `view` (`world` eller `globe`), `years` (`[millisekund, år]`, hur fort åren går), `labels` (en skylt per händelse: `event`, `name` på fem språk och valfritt `side`, `dy` och `keep`) och för `globe` även `camera` (`[millisekund, latitud, longitud, zoom]`).
