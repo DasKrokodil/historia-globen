@@ -17,6 +17,63 @@
     "es": "Moáis, cascos vikingos, pirámides, Napoleón, Machu Picchu y Marco Polo: seis cosas que mucha gente cree, y cómo puedes averiguar de dónde vienen.",
     "fr": "Moaï, casques vikings, pyramides, Napoléon, Machu Picchu et Marco Polo : six choses auxquelles beaucoup de gens croient, et comment tu peux découvrir d’où elles viennent."
   },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Moai på Påskön är statyer av hela kroppar, inte bara huvuden. Många är nedgrävda till axlarna.",
+        "en": "The moai on Easter Island are statues of whole bodies, not just heads. Many are buried up to their shoulders.",
+        "de": "Die Moai auf der Osterinsel sind Statuen ganzer Körper, nicht nur Köpfe. Viele sind bis zu den Schultern eingegraben.",
+        "es": "Los moái de la isla de Pascua son estatuas de cuerpo entero, no solo cabezas. Muchos están enterrados hasta los hombros.",
+        "fr": "Les moaï de l’île de Pâques sont des statues de corps entiers, pas seulement des têtes. Beaucoup sont enterrés jusqu’aux épaules."
+      },
+      "sources": ["wp-moai"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Ingen bevarad vikingahjälm har horn. Hornen dök upp som kostymdetalj på 1800-talet.",
+        "en": "No preserved Viking helmet has horns. The horns appeared as a costume detail in the 19th century.",
+        "de": "Kein erhaltener Wikingerhelm hat Hörner. Die Hörner tauchten im 19. Jahrhundert als Kostümdetail auf.",
+        "es": "Ningún casco vikingo conservado tiene cuernos. Los cuernos aparecieron como detalle de vestuario en el siglo XIX.",
+        "fr": "Aucun casque viking conservé n’a de cornes. Les cornes sont apparues comme détail de costume au XIXe siècle."
+      },
+      "sources": ["wp-vikings", "history-vikings-horns"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Folk i trakten kände till Machu Picchu innan Hiram Bingham kom dit 1911. En bybo visade honom vägen.",
+        "en": "People in the area knew about Machu Picchu before Hiram Bingham came there in 1911. A villager led him there.",
+        "de": "Die Menschen in der Gegend kannten Machu Picchu, bevor Hiram Bingham 1911 dorthin kam. Ein Dorfbewohner führte ihn hin.",
+        "es": "La gente de la zona conocía Machu Picchu antes de que Hiram Bingham llegara en 1911. Un aldeano lo guio hasta allí.",
+        "fr": "Les habitants de la région connaissaient le Machu Picchu avant l’arrivée de Hiram Bingham en 1911. Un villageois l’y a conduit."
+      },
+      "sources": ["wp-machu-picchu", "smithsonian-machu-picchu"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var kommer berättelsen om Marco Polo och pastan ifrån? En källa pekar på en tidskrift i USA, en annan på en reklam för ett spaghettiföretag.",
+        "en": "Where does the story about Marco Polo and pasta come from? One source points to a magazine in the United States, another to an advertisement for a spaghetti company.",
+        "de": "Woher stammt die Geschichte von Marco Polo und der Pasta? Eine Quelle verweist auf eine Zeitschrift in den USA, eine andere auf eine Werbeanzeige für eine Spaghetti-Firma.",
+        "es": "¿De dónde viene la historia de Marco Polo y la pasta? Una fuente apunta a una revista de Estados Unidos; otra, a un anuncio de una empresa de espaguetis.",
+        "fr": "D’où vient l’histoire de Marco Polo et des pâtes ? Une source désigne un magazine aux États-Unis, une autre une publicité pour une entreprise de spaghettis."
+      },
+      "sources": ["wp-marco-polo", "smithsonian-marco-polo"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vi vet inte säkert vilka som byggde Cheopspyramiden. Fynd nära Giza tyder på att det var tusentals inkallade arbetare och inte slavar.",
+        "en": "We do not know for certain who built the Great Pyramid. Finds near Giza suggest that it was thousands of conscripted workers and not slaves.",
+        "de": "Wir wissen nicht sicher, wer die Cheops-Pyramide gebaut hat. Funde bei Gizeh deuten darauf hin, dass es Tausende dienstverpflichtete Arbeiter waren und keine Sklaven.",
+        "es": "No sabemos con certeza quiénes construyeron la Gran Pirámide. Los hallazgos cerca de Guiza indican que fueron miles de trabajadores reclutados y no esclavos.",
+        "fr": "Nous ne savons pas avec certitude qui a construit la grande pyramide. Les découvertes faites près de Gizeh indiquent que c’étaient des milliers d’ouvriers réquisitionnés, et non des esclaves."
+      },
+      "sources": ["wp-great-pyramid", "history-pyramids"]
+    }
+  ],
   "review": "source-checked",
   "audience": {"sv":"Cirka 12–13 år","en":"About ages 12–13","de":"Etwa 12–13 Jahre","es":"Aproximadamente 12–13 años","fr":"Environ 12–13 ans"},
   "steps": [
