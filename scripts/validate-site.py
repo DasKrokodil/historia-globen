@@ -1121,7 +1121,7 @@ if moments:
         # Animationer (#4739): fakta med källor, till skillnad från ringen och raketen
         extra = ('scene', 'review', 'sources', 'caption', 'steps')
         if m.get('type') != 'animation':
-            if any(k in m for k in (*extra, 'track')) or m.get('duration', 0) > 4000:
+            if any(k in m for k in (*extra, 'track', 'tragedy')) or m.get('duration', 0) > 4000:
                 err(f'data/moments.json: {mid} ({m.get("type")}) har fält eller en längd som bara typen animation får ha')
             continue
         if missing := [k for k in extra if k not in m]:
