@@ -15,11 +15,13 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
         "bulletin-2020-dodstal",
+        "chatfield-kometen-1861",
         "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
@@ -34,6 +36,7 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "thony-2017-eratosthenes",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -69,6 +72,12 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9"
       ]
     },
     {
@@ -793,6 +802,7 @@
         "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
         "biome6000",
+        "bita-forsythe-2023-gedi",
         "bolliger-ploca-micov-grad",
         "bondevik-2024-storegga",
         "boualam-2021-malaria-europa",
@@ -1250,6 +1260,7 @@
         "ucdp-prio-acd-261",
         "uee-old-nubian-2024",
         "vallebueno-2023-majs-paredones",
+        "vidal-2016-samalas",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
         "vinther-2016-psittacosaurus",
@@ -1388,6 +1399,7 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
+        "carter-2019-angkor-wat",
         "doronzo-2022-vesuvius",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
@@ -5458,6 +5470,7 @@
         "wp-iznik-pottery",
         "wp-ja-kemari",
         "wp-ja-kogyoku",
+        "wp-ja-nagashino",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
@@ -11225,7 +11238,9 @@
       "sourceIds": [
         "jpl-fireball-2013",
         "jpl-horizons-1p-1066",
+        "jpl-horizons-c1861j1",
         "jpl-horizons-sol-1066",
+        "jpl-horizons-sol-1861",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
         "jpl-sbdb-c1577-v1",
@@ -12396,6 +12411,7 @@
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
+        "kleomedes-botsford-sihler-1915",
         "ks-lag-nationalparken-bjeshket-e-nemuna",
         "la-loubere-1693-siam",
         "lacaille-stjarnkatalog-1847",
@@ -12457,6 +12473,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "plinius-naturalis-historia-2-eratosthenes",
         "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
@@ -14418,6 +14435,8 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "aichi-nagashino-bafusaku",
+        "chadwick-isandlwana",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
@@ -14427,7 +14446,8 @@
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
-        "tepapa-kalaniopuu-2020"
+        "tepapa-kalaniopuu-2020",
+        "thompson-isandlwana-2007"
       ]
     },
     {
@@ -14454,6 +14474,12 @@
       ]
     },
     {
+      "license": "© AAAS (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "shady-2001-caral"
+      ]
+    },
+    {
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
@@ -14466,9 +14492,21 @@
       ]
     },
     {
+      "license": "© Agência Brasil (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "agencia-brasil-pelo-telefone-100-ar"
+      ]
+    },
+    {
       "license": "© All India Football Federation (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "aiff-history"
+      ]
+    },
+    {
+      "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "chirikure-2013-stora-zimbabwe"
       ]
     },
     {
@@ -14529,6 +14567,12 @@
       ]
     },
     {
+      "license": "© Elsevier (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "dinapoli-2020-rapa-nui"
+      ]
+    },
+    {
       "license": "© Empire State Realty Trust (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "esbnyc-history"
@@ -14544,6 +14588,12 @@
         "iranica-elamite-language",
         "iranica-golbadan-begom",
         "iranica-nader-shah"
+      ]
+    },
+    {
+      "license": "© English Heritage (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "english-heritage-building-stonehenge"
       ]
     },
     {
@@ -14603,6 +14653,12 @@
       ]
     },
     {
+      "license": "© Intendencia de Montevideo (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "montevideo-100-ar-la-cumparsita"
+      ]
+    },
+    {
       "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ipu-1994-sydafrika",
@@ -14628,6 +14684,7 @@
         "lex-gronlands-selvstyre",
         "lex-hans-egede",
         "lex-kielerfreden",
+        "lex-mohenjo-daro",
         "lex-nuuk",
         "lex-ostgronlandssagen",
         "lex-saqqaq-kulturen",
@@ -14910,7 +14967,9 @@
       "license": "© Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-gronland",
-        "snl-gronlands-historie-til-1500"
+        "snl-gronlands-historie-til-1500",
+        "snl-kheopspyramiden",
+        "snl-original-dixieland-jazz-band"
       ]
     },
     {
@@ -15162,6 +15221,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",
@@ -15181,6 +15241,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "uct-timbuktu-historia"
       ]
     },
     {
@@ -15210,6 +15276,12 @@
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författarna och Cambridge University Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "covey-quave-2025-cuzco"
       ]
     },
     {

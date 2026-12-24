@@ -4072,12 +4072,16 @@ async function run(browser, vp) {
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
     const synliga = [
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
+      { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
+      { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
+      { id: 'tebbutts-komet-1861', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'berlinmurens-fall', scen: 'minne', ar: 1989 },
@@ -4090,6 +4094,7 @@ async function run(browser, vp) {
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
+      { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
@@ -4098,6 +4103,8 @@ async function run(browser, vp) {
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
+      { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
+      { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
