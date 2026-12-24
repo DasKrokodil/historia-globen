@@ -342,3 +342,8 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   const kod = fs.readFileSync(new URL('../js/animationer/minne.js', import.meta.url), 'utf8');
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
+
+test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
+});
