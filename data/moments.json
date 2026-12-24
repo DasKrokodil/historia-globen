@@ -503,6 +503,55 @@
         } }
       ],
       "track": "data/animationer/zhang-qian-sidenvagen.json"
+    },
+    {
+      "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "fenner-memoar-wha-1980", "geonames-cities15000"],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats. I Merca vaccinerades 54 777 personer på två veckor. I Birmingham visas dödsdagen; den sista kända sjuka var fotografens mor, som blev frisk.",
+        "en": "The dots show only time and place. In Merca 54,777 people were vaccinated in two weeks. For Birmingham the date is that of the death; the last known patient was the photographer’s mother, who recovered.",
+        "de": "Die Punkte zeigen nur Zeit und Ort. In Merca wurden in zwei Wochen 54.777 Menschen geimpft. Für Birmingham gilt der Todestag; die letzte bekannte Kranke war die Mutter der Fotografin, sie wurde gesund.",
+        "es": "Los puntos muestran solo la fecha y el lugar. En Merca se vacunó a 54 777 personas en dos semanas. En Birmingham se indica el día de la muerte; la última enferma conocida fue la madre de la fotógrafa, que se recuperó.",
+        "fr": "Les points montrent seulement la date et le lieu. À Merca, 54 777 personnes furent vaccinées en deux semaines. Pour Birmingham, la date est celle du décès ; la dernière malade connue fut la mère de la photographe, qui guérit."
+      },
+      "steps": [
+        { "at": 0, "text": {
+          "sv": "Den 26 oktober 1977 får kocken Ali Maow Maalin utslag av smittkoppor. Han blir frisk.",
+          "en": "On 26 October 1977 the cook Ali Maow Maalin develops a smallpox rash. He recovers.",
+          "de": "Am 26. Oktober 1977 bekommt der Koch Ali Maow Maalin Pockenausschlag. Er wird gesund.",
+          "es": "El 26 de octubre de 1977, brota la viruela en el cocinero Ali Maow Maalin. Se recupera.",
+          "fr": "Le 26 octobre 1977, l’éruption de la variole apparaît chez le cuisinier Ali Maow Maalin. Il guérit."
+        } },
+        { "at": 4400, "text": {
+          "sv": "En fotograf i Birmingham dör 1978, smittad från ett laboratorium.",
+          "en": "A photographer in Birmingham dies in 1978, infected from a laboratory.",
+          "de": "Eine Fotografin in Birmingham stirbt 1978, infiziert aus einem Labor.",
+          "es": "Una fotógrafa de Birmingham muere en 1978, contagiada desde un laboratorio.",
+          "fr": "Une photographe de Birmingham meurt en 1978, infectée depuis un laboratoire."
+        } },
+        { "at": 8300, "text": {
+          "sv": "Den 26 oktober 1979 förklaras Afrikas horn fritt från smittkoppor.",
+          "en": "On 26 October 1979 the Horn of Africa is declared free of smallpox.",
+          "de": "Am 26. Oktober 1979 wird das Horn von Afrika für pockenfrei erklärt.",
+          "es": "El 26 de octubre de 1979, el Cuerno de África es declarado libre de viruela.",
+          "fr": "Le 26 octobre 1979, la Corne de l’Afrique est déclarée exempte de variole."
+        } },
+        { "at": 12300, "text": {
+          "sv": "Den 8 maj 1980 förklarar WHO:s medlemsländer hela världen fri från smittkoppor.",
+          "en": "On 8 May 1980 the WHO’s member states declare the whole world free of smallpox.",
+          "de": "Am 8. Mai 1980 erklären die Mitgliedstaaten der WHO die ganze Welt für pockenfrei.",
+          "es": "El 8 de mayo de 1980, los países de la OMS declaran el mundo libre de viruela.",
+          "fr": "Le 8 mai 1980, les États membres de l’OMS déclarent le monde libéré de la variole."
+        } },
+        { "at": 16500, "text": {
+          "sv": "1980 förklaras världen fri från smittkoppor, den enda smittsamma sjukdom hos människor som har utrotats. Ali Maow Maalin var 1977 den sista som smittades naturligt.",
+          "en": "In 1980 the world is declared free of smallpox, the only infectious human disease to have been eradicated. Ali Maow Maalin was the last person infected naturally, in 1977.",
+          "de": "1980 wird die Welt für pockenfrei erklärt. Keine andere Infektionskrankheit des Menschen wurde ausgerottet. Ali Maow Maalin war 1977 der Letzte, der sich natürlich ansteckte.",
+          "es": "En 1980 el mundo es declarado libre de viruela, la única enfermedad infecciosa humana erradicada. Ali Maow Maalin fue en 1977 la última persona contagiada de forma natural.",
+          "fr": "En 1980, le monde est déclaré libéré de la variole, seule maladie infectieuse humaine éradiquée. Ali Maow Maalin fut en 1977 la dernière personne infectée naturellement."
+        } }
+      ],
+      "track": "data/animationer/smittkoppor-utrotas.json"
     }
   ],
   "journeys": [

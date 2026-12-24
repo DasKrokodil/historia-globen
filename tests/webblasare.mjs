@@ -4080,6 +4080,7 @@ async function run(browser, vp) {
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
+      { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

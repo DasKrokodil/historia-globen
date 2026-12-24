@@ -289,6 +289,7 @@
         "fao-giahs-chinampas",
         "fapesp-vls-1-v03",
         "fcp-arte-coa",
+        "fenner-memoar-wha-1980",
         "fjellstrom-2021-skidfynd",
         "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
@@ -908,6 +909,7 @@
         "geonames-786712",
         "geonames-786714",
         "geonames-864994",
+        "geonames-cities15000",
         "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
@@ -13729,6 +13731,7 @@
     {
       "license": "Public domain (USA:s federala myndighet)",
       "sourceIds": [
+        "cdc-smallpox-history",
         "commons-bild-ghanas-sjalvstandighet",
         "nara-day-of-infamy-1941",
         "nara-japanese-surrender",
@@ -14990,6 +14993,15 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© WHO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "who-fenner-1988-kap-22",
+        "who-fenner-1988-kap-23",
+        "who-fenner-1988-kap-27",
+        "who-smallpox-amnessida"
       ]
     },
     {
