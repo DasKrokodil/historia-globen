@@ -801,6 +801,7 @@ async function start() {
   // popoverna; #3495 ersatte den handskrivna listan, som saknade Språk, Meny, Mer och Turer) och faktarutan, som inte är anmäld
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || flatMap.hidden) return;
+    if (e.defaultPrevented && isProva('platsruta')) return; // samma Escape lämnade nyss platsen (controllers/focus.js): Platt karta står kvar (#4767)
     const open = app.surfaces.anyOpen() || !$('detail').hidden;
     // Escape i turens kort avslutar turen (js/ui/tour.js), inte Platt vy
     if (open || $('app').classList.contains('panel-open') || $('tour-card').contains(document.activeElement)) return;
@@ -1354,15 +1355,16 @@ async function start() {
     try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
-  // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. På som standard i dev (PA_PA_DEV)
+  // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. Av som standard
   if (isProva('platsruta')) {
     try {
       (await import('./platsruta.js')).createPlatsruta(app, {
         rikenVid: (ll, pointerType) => (!areas.enabled || state.faded.has('areas') ? null : empireChoicesAt(ll, flatMap.hidden ? null : flatTol(pointerType))), visaRike: val => showEmpireChoice(val, true),
       });
     } catch (err) { console.error('Platsrutan kunde inte startas', err); }
+    app.places.rutaKlar(); // tryck som kom innan rutan var laddad
   }
-  // Länder (#4767): en egen knapp i menyn Visa till listan med länder och regioner. På som standard i dev (PA_PA_DEV)
+  // Länder (#4767): en egen knapp i menyn Visa till listan med länder och regioner. Av som standard
   if (isProva('lander')) {
     try { (await import('./lander.js')).createLander(app); }
     catch (err) { console.error('Knappen Länder kunde inte startas', err); }
@@ -1389,11 +1391,6 @@ async function start() {
   if (isProva('animationer')) {
     try { await (await import('./animationer.js')).createAnimationer(app); }
     catch (err) { console.error('Provläget Animationer kunde inte startas', err); }
-  }
-  // Provläget Perspektiv (#558): bara med ?prova=perspektiv i dev-bygget
-  if (isProva('perspektiv')) {
-    try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
-    catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
   }
   // Rymdobjekt i rörelse (#60, #4670): på som standard, av med valet i Lager. Väntas inte in, så att resten av starten inte fördröjs.
   import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))

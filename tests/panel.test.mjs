@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, turningJumpHtml, perspectivesHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, turningJumpHtml, perspectivesHtml, nameScale, nameState, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -90,10 +90,10 @@ test('knappen till randnoten finns bara när noten finns, och pekar på den (#46
   assert.equal(turningJumpHtml(turningPointHtml(turn, srcs, false, true)), '');
 });
 
-// Samma krig, andra namn (#2610): påhittat testexempel, ingen riktig data
+// Namnspåret (#558): påhittat testexempel, ingen riktig data
 
 const war = { id: 'prov-krig', kind: 'war', perspectives: [
-  { side: { sv: 'Sida <b>A</b>' }, title: { sv: 'Namn A' }, start: 1941, end: 1945, note: { sv: 'Not A' }, sources: ['a', 'saknas'] },
+  { side: { sv: 'Sida <b>A</b>' }, title: { sv: 'Namn A' }, original: { lang: 'ru', names: ['Имя'] }, scope: { sv: 'bara en del' }, start: 1941, end: 1945, note: { sv: 'Not A' }, sources: ['a', 'saknas'] },
   { side: { sv: 'Sida B' }, title: { sv: 'Namn B' }, end: 1945, sources: ['a'] },
 ] };
 
@@ -101,13 +101,37 @@ test('perspektiven står i en egen ruta märkt experiment, en rad per sida med k
   const html = perspectivesHtml(war, srcs);
   assert.match(html, /class="detail-note detail-perspectives" data-perspectives/);
   assert.match(html, /experiment-badge/);
-  assert.equal((html.match(/data-perspective>/g) ?? []).length, 2);
+  assert.equal((html.match(/data-perspective /g) ?? []).length, 2);
   assert.match(html, /Sida &lt;b&gt;A&lt;\/b&gt;/);
   assert.ok(!html.includes('<b>A</b>'), 'texten ska inte tolkas som HTML');
   assert.match(html, /1941–1945/);
   assert.match(html, /till 1945/, 'en sida utan startår visar bara slutet');
   assert.match(html, /Not A/);
   assert.match(html, /href="https:\/\/example\.org\/a"/);
+});
+
+test('Namnspåret: ordnat efter startår, med originalnamn, omfattning och band på samma skala', () => {
+  const list = [
+    { side: { sv: 'Sen' }, title: { sv: 'Sent namn' }, start: 1941, end: 1945, sources: ['a'] },
+    { side: { sv: 'Tidig' }, title: { sv: 'Tidigt namn' }, start: 1931, end: 1945, sources: ['a'] },
+  ];
+  const html = perspectivesHtml({ ...war, perspectives: list }, srcs);
+  assert.ok(html.indexOf('Tidigt namn') < html.indexOf('Sent namn'));
+  assert.equal(list[0].start, 1941, 'datan sorteras inte om');
+  assert.match(html, /left:0\.00%;width:100\.00%/);
+  assert.match(html, /left:66\.67%;width:33\.33%/);
+  const a = perspectivesHtml(war, srcs);
+  assert.match(a, /lang="ru">Имя</);
+  assert.match(a, /bara en del/);
+});
+
+test('Namnspåret: skalan räknar hela år, årtalen krockar inte, och läget är före, under eller efter', () => {
+  const scale = nameScale([{ start: 1939, end: 1945 }, { start: 1941, end: 1945 }, { start: 1937, end: 1945 }, { start: 1931, end: 1945 }]);
+  assert.deepEqual(scale.ticks.map(k => k.year), [1931, 1937, 1941, 1945]);
+  assert.equal(scale.at(1938, .5), 50);
+  assert.equal(nameScale([{}]), null);
+  assert.deepEqual([1940, 1941, 1945, 1946].map(y => nameState({ start: 1941, end: 1945 }, y)), ['before', 'during', 'during', 'after']);
+  assert.equal(nameState({ end: 1945 }, 1000), 'during', 'utan startår är början öppen');
 });
 
 test('perspektiven ritas inte utan fält, på något som inte är krig, medan källorna laddas eller i en lektion för åk 4–6', () => {

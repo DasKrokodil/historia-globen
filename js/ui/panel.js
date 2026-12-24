@@ -42,7 +42,7 @@ function momentHint(m) {
 }
 function momentButton(e, m) {
   const v = momentView(e, m);
-  return `<button type="button" class="chip-btn moment-btn" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
+  return `<button type="button" class="chip-btn moment-btn${m.animation ? ' is-animation' : ''}" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
 }
 // Gränssnittets texter hämtas med ui() ur data/ui/<språk>.json (#670). Ett antal [en, flera] väljs med plural().
 const plural = (key, n, vars = {}) => String(ui(key)[n === 1 ? 0 : 1]).replace(/\{(\w+)\}/g, (m, k) => (k === 'count' ? n : vars[k] ?? m));
@@ -120,35 +120,78 @@ export function ledToHtml(e, byId, srcById, pending = false, young = false) {
   }).join('');
   return rows ? `<aside class="detail-note detail-ledto" data-led-to><h4>${esc(ui('detail.ledTo.title'))}</h4>${rows}</aside>` : '';
 }
+/** Räknar sidan in året i kriget? before, during eller after. Saknas start eller slut är den änden öppen. */
+export const nameState = (p, year) => Number.isFinite(p.start) && year < p.start ? 'before' : Number.isFinite(p.end) && year > p.end ? 'after' : 'during';
 /**
- * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
- * Märkt som experiment. Bara namn och datum, aldrig anspråk eller förskjutna fakta (beslutet 2026-11-03 punkt 2).
+ * Den gemensamma skalan för Namnspåret (#558): hela kalenderår från det första årtalet till och med det sista bland sidorna.
+ * at(år, del) ger läget i procent; ticks är årtalen under banden, utan dem som skulle krocka. null när inget årtal finns.
+ */
+export function nameScale(list) {
+  const years = list.flatMap(p => [p.start, p.end]).filter(Number.isFinite);
+  if (!years.length) return null;
+  const from = Math.min(...years), to = Math.max(...years), at = (year, part = 0) => (year + part - from) / (to + 1 - from) * 100;
+  const ticks = [{ year: from, at: 0 }];
+  for (const year of [...new Set(years)].sort((a, b) => a - b)) {
+    const x = at(year, .5);
+    if (year > from && year < to && x - ticks.at(-1).at >= 20 && x <= 80) ticks.push({ year, at: x });
+  }
+  if (to > from) ticks.push({ year: to, at: 100 });
+  return { from, to, at, ticks };
+}
+/**
+ * Namnspåret (#558, beslut 2026-12-24): alla namn på kriget samtidigt, vart och ett med ett tidsband på samma skala och egen källa.
+ * Ordningen är startåret, aldrig en värdering. Bara namn och datum, aldrig anspråk eller förskjutna fakta (beslutet 2026-11-03 punkt 2);
+ * kartan, listorna och tidslinjen rörs inte. Året som visas sätts av syncPerspectives utan att rutan ritas om.
  * Tom text när kriget saknar fältet, när källregistret laddas (pending) eller i en lektion för åk 4–6 (young): experimentet är
  * inte prövat för den åldern.
  */
 export function perspectivesHtml(e, srcById, pending = false, young = false) {
   const list = e?.kind === 'war' ? e.perspectives : null;
   if (pending || young || !list?.length) return '';
+  const scale = nameScale(list);
   const span = p => {
     const a = Number.isFinite(p.start), b = Number.isFinite(p.end);
     return a && b ? `${formatYear(p.start)}–${formatYear(p.end)}`
       : a ? ui('detail.perspectives.from', { start: formatYear(p.start) })
         : b ? ui('detail.perspectives.to', { end: formatYear(p.end) }) : '';
   };
-  const rows = list.map(p => {
+  const rows = [...list].sort((a, b) => (a.start ?? -Infinity) - (b.start ?? -Infinity) || 0).map((p, i) => {
     const srcs = (p.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
-    const when = span(p);
-    return `<li class="perspective" data-perspective>
-        <p class="perspective-head"><b${langAttr(p.side)}>${esc(t(p.side))}</b>: <i${langAttr(p.title)}>${esc(t(p.title))}</i>${when ? ` <span class="perspective-when">${esc(when)}</span>` : ''}</p>
+    const when = span(p), left = scale?.at(p.start ?? scale.from), right = scale?.at(p.end ?? scale.to, 1);
+    return `<li class="perspective" data-perspective data-start="${p.start ?? ''}" data-end="${p.end ?? ''}"><details data-name="${i}">
+        <summary><span class="perspective-name"${langAttr(p.title)}>${esc(t(p.title))}</span>
+          <span class="perspective-side">${when ? `<span class="perspective-when">${esc(when)}</span> · ` : ''}<span${langAttr(p.side)}>${esc(t(p.side))}</span>${p.scope ? ` · <span${langAttr(p.scope)}>${esc(t(p.scope))}</span>` : ''} <span class="sr-only" data-name-state></span></span>
+          ${when ? `<span class="perspective-band" aria-hidden="true"><i style="left:${left.toFixed(2)}%;width:${(right - left).toFixed(2)}%"></i><b data-name-year hidden></b></span>` : ''}</summary>
+        ${p.original ? `<p class="perspective-original" lang="${esc(p.original.lang)}">${p.original.names.map(esc).join(' · ')}</p>` : ''}
         ${p.note ? `<p class="perspective-note"${langAttr(p.note)}>${esc(t(p.note))}</p>` : ''}
         ${srcLine(srcs, false)}
-      </li>`;
+      </details></li>`;
   }).join('');
-  return `<aside class="detail-note detail-perspectives" data-perspectives aria-labelledby="perspectives-title-${esc(e.id)}">
+  return `<section class="detail-note detail-perspectives" data-perspectives${scale ? ` data-from="${scale.from}" data-to="${scale.to}"` : ''} aria-labelledby="perspectives-title-${esc(e.id)}">
       <h4 id="perspectives-title-${esc(e.id)}">${esc(ui('detail.perspectives.title'))} <span class="experiment-badge">${esc(ui('detail.perspectives.experiment'))}</span></h4>
       <p class="perspectives-intro">${esc(ui('detail.perspectives.intro'))}</p>
-      <ul class="perspective-list">${rows}</ul>
-    </aside>`;
+      <ol class="perspective-list">${rows}</ol>
+      ${scale ? `<div class="perspective-axis" aria-hidden="true">${scale.ticks.map(k => `<span style="left:${k.at.toFixed(2)}%">${esc(formatYear(k.year))}</span>`).join('')}</div>` : ''}
+      <p class="perspectives-foot"><span data-names-year></span> ${esc(ui('detail.perspectives.hint'))}</p>
+      <p class="perspectives-foot">${esc(ui('detail.perspectives.gap'))}</p>
+    </section>`;
+}
+/** Flyttar Namnspårets årsstreck och säger för varje namn om året räknas in. Ingen live-region: en uppspelning skulle annars läsas upp varje år. */
+export function syncPerspectives(root, yearNow) {
+  const box = root.querySelector?.('[data-perspectives]');
+  if (!box || !Number.isFinite(yearNow)) return;
+  const year = Math.floor(yearNow), label = formatYear(year), num = v => v === '' || v == null ? undefined : Number(v);
+  const from = num(box.dataset.from), to = num(box.dataset.to), rows = [...box.querySelectorAll('[data-perspective]')];
+  let n = 0;
+  for (const row of rows) {
+    const state = nameState({ start: num(row.dataset.start), end: num(row.dataset.end) }, year);
+    if (state === 'during') n++;
+    row.dataset.state = state;
+    row.querySelector('[data-name-state]').textContent = `(${ui(`detail.perspectives.${state}`, { year: label })})`;
+    const mark = row.querySelector('[data-name-year]');
+    if (mark) { mark.hidden = !(year >= from && year <= to); mark.style.left = `${(year + .5 - from) / (to + 1 - from) * 100}%`; }
+  }
+  box.querySelector('[data-names-year]').textContent = ui('detail.perspectives.year', { year: label, n, total: rows.length });
 }
 /**
  * Filmtips (#2620, fältet watch från #2619): en vanlig länk i ny flik, ingen inbäddad spelare (inga externa skript eller kakor).
@@ -1312,6 +1355,7 @@ export class Panel {
       </div>`;
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
+    syncPerspectives(this.detail, this.yearNow);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     this.bindReport(war.start);
     this.bindLinks();
@@ -1799,6 +1843,7 @@ export class Panel {
   setDetailYear(year) {
     this.yearNow = year;
     this.syncYearNote();
+    syncPerspectives(this.detail, year);
   }
   syncYearNote() {
     const note = this.detail.querySelector?.('[data-year-note]'), e = this.detailEvent;
@@ -1868,6 +1913,8 @@ export class Panel {
     const same = this.detail.dataset.eventId === e.id;
     const keepChapterFocus = chapter && same && document.activeElement === this.detail.querySelector('h3');
     const keepOpen = same ? [...this.detail.querySelectorAll('details.tag-mark[open]')].map(d => d.dataset.tag) : [];
+    const keepNames = same ? [...this.detail.querySelectorAll('[data-name][open]')].map(d => d.dataset.name) : []; // Namnspåret (#558)
+    const focusName = same ? document.activeElement?.closest?.('[data-name]')?.dataset.name : undefined;
     // Noten och Om uppgifterna (#1571) står kvar öppna när samma händelse ritas om
     const noteOpen = same && !!this.detail.querySelector('details.detail-note[open]');
     const aboutOpen = same && !!this.detail.querySelector('details.detail-about[open]');
@@ -1920,10 +1967,10 @@ export class Panel {
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}
+      ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${turning}
       ${loading || !isProva('foljder') ? '' : ledToHtml(e, this.byId, this.srcById, pending, !!this.youngReaders?.())}
-      ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : (this.musicFor?.(e) ?? '')}
       ${loading ? '' : audioHtml(e, this.srcById, pending)}
@@ -1951,10 +1998,14 @@ export class Panel {
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
+    for (const name of keepNames) this.detail.querySelector(`[data-name="${name}"]`)?.setAttribute('open', '');
+    const refocusName = () => { if (focusName !== undefined) this.detail.querySelector(`[data-name="${focusName}"] > summary`)?.focus({ preventScroll: true }); };
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
     this.syncYearNote();
+    syncPerspectives(this.detail, this.yearNow);
+    refocusName();
     this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
     if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
