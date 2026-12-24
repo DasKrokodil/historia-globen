@@ -40,6 +40,7 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
     }
     for (const f of s.figures ?? []) if (!f.form || !(Math.abs(f.lat) <= 90) || !(Math.abs(f.lon) <= 180)) out.push(`${where}: figuren ${f.form}`);
     if (s.figures?.length) full(tour.figureNote, 'figureNote');
+    if (s.figureNote) full(s.figureNote, `${where} figureNote`);
   });
   if (!tour.steps?.length) out.push('turen har inga steg');
   const { lesson } = tour;
@@ -53,7 +54,7 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
 export class EarthTour {
   /**
    * @param {{ tour: object, labels: object, root: HTMLElement, host: HTMLElement, player: object, store: object, globe?: object,
-   *   figures?: { visa: (figures: object[], wait?: number) => void }, openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
+   *   figures?: { visa: (figures: object[], wait?: number) => void, igen: () => void, vyLutning: (figures?: object[]) => number }, openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
    */
   constructor({ tour, labels, root, host, player, store, globe = null, figures = null, openSources = null, onShow = null }) {
     Object.assign(this, { tour, labels, root, player, store, globe, figures, openSources, onShow, i: -1, _raf: 0 });
@@ -84,7 +85,7 @@ export class EarthTour {
     this.card.hidden = false;
     this._draw(step);
     if (opened) this.onShow?.();
-    this.globe?.flyTo(step.camera.lat, step.camera.lon, jump ? 0 : MOVE_MS);
+    this.globe?.flyTo(step.camera.lat - (this.figures?.vyLutning(step.figures) ?? 0), step.camera.lon, jump ? 0 : MOVE_MS);
     this.figures?.visa(step.figures ?? [], jump ? 0 : MOVE_MS); // figuren reser sig när kartan är framme (#4709)
     this._move(step.ma, jump);
   }
@@ -130,13 +131,15 @@ export class EarthTour {
     if (step.question) parts.push(ask(word('question'), step.question, step.answer.text));
     if (last) parts.push(ask(`${ui('duk.exitTicket')}:`, tour.lesson.exitTicket, tour.lesson.exitAnswer.text));
     const text = el('div', 'geo-tour-body');
-    if (this.figures && step.figures?.length) parts.push(el('p', 'geo-tour-note', t(tour.figureNote)));
+    if (this.figures && step.figures?.length) parts.push(el('p', 'geo-tour-note', t(step.figureNote ?? tour.figureNote)));
     text.append(...parts, this._teacher());
     const nav = el('div', 'geo-tour-nav');
     const back = button('geo-step', word('back'), () => this.go(this.i - 1));
     back.disabled = i === 0;
     nav.append(back, button('geo-play', word(last ? 'done' : 'next'), () => (last ? this.end() : this.go(this.i + 1))));
     if (this.openSources) nav.append(button('geo-step', word('sources'), () => this.openSources(this._sources(step, last))));
+    // Nedslaget (#4719) går att spela om; i lugnt läge och med minskad rörelse visas bara slutbilden, och då finns inget att spela
+    if (this.figures && step.figures?.some(f => f.form === 'asteroid') && !this.globe?.calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) nav.append(button('geo-step geo-tour-replay', ui('time.replay'), () => this.figures.igen()));
     if (!last) nav.append(button('geo-step', word('end'), () => this.end()));
     const main = el('div', 'geo-tour-main');
     main.append(text);

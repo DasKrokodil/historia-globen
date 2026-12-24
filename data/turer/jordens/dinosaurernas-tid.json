@@ -892,26 +892,26 @@
    }
   },
   {
-   "id": "kritas-slut",
+   "id": "nedslaget",
    "ma": 65,
    "camera": {
-    "lat": 20,
-    "lon": -50
+    "lat": 18,
+    "lon": -68
    },
    "status": "belagt",
    "title": {
-    "sv": "Slutet på krita",
-    "en": "The end of the Cretaceous",
-    "de": "Das Ende der Kreide",
-    "es": "El final del Cretácico",
-    "fr": "La fin du Crétacé"
+    "sv": "Nedslaget och slutet på krita",
+    "en": "The impact and the end of the Cretaceous",
+    "de": "Der Einschlag und das Ende der Kreide",
+    "es": "El impacto y el final del Cretácico",
+    "fr": "L’impact et la fin du Crétacé"
    },
    "text": {
-    "sv": "För cirka 66 miljoner år sedan, vid slutet av krita, skedde ett av de fem stora massutdöendena. Föreslagen orsak: ett asteroidnedslag. Kratern ligger vid Chicxulub i Mexiko. Historia-globen har spann från PBDB för 29 dinosaurieläkten, och inget av dem når längre fram än hit.",
-    "en": "About 66 million years ago, at the end of the Cretaceous, one of the “Big Five” mass extinctions took place. Proposed cause: an asteroid impact. The crater is at Chicxulub in Mexico. Historia-globen has PBDB spans for 29 dinosaur genera, and none of them reaches beyond this point.",
-    "de": "Vor etwa 66 Millionen Jahren, am Ende der Kreide, ereignete sich eines der fünf großen Massenaussterben. Vorgeschlagene Ursache: ein Asteroideneinschlag. Der Krater liegt bei Chicxulub in Mexiko. Historia-globen hat PBDB-Zeitspannen für 29 Dinosauriergattungen, und keine davon reicht über diesen Zeitpunkt hinaus.",
-    "es": "Hace unos 66 millones de años, al final del Cretácico, se produjo una de las cinco grandes extinciones masivas. Causa propuesta: el impacto de un asteroide. El cráter está en Chicxulub, en México. Historia-globen tiene intervalos de la PBDB para 29 géneros de dinosaurios, y ninguno va más allá de este momento.",
-    "fr": "Il y a environ 66 millions d’années, à la fin du Crétacé, s’est produite l’une des cinq grandes extinctions massives. Cause proposée : l’impact d’un astéroïde. Le cratère se trouve à Chicxulub, au Mexique. Historia-globen dispose des intervalles de la PBDB pour 29 genres de dinosaures, et aucun ne va au-delà de ce moment."
+    "sv": "För cirka 66 miljoner år sedan, vid slutet av krita, skedde ett av de fem stora massutdöendena. Föreslagen orsak: ett asteroidnedslag. Globen är vänd mot kratern vid Chicxulub i Mexiko, som är cirka 200 km bred. Nedslaget och utdöendet skedde samtidigt, så långt dateringarna kan visa. Historia-globen har spann från PBDB för 29 dinosaurieläkten, och inget av dem når längre fram än hit.",
+    "en": "About 66 million years ago, at the end of the Cretaceous, one of the “Big Five” mass extinctions took place. Proposed cause: an asteroid impact. The globe is turned to the crater at Chicxulub in Mexico, which is about 200 km wide. The impact and the extinction happened at the same time, as far as the dating can show. Historia-globen has PBDB spans for 29 dinosaur genera, and none of them reaches beyond this point.",
+    "de": "Vor etwa 66 Millionen Jahren, am Ende der Kreide, ereignete sich eines der fünf großen Massenaussterben. Vorgeschlagene Ursache: ein Asteroideneinschlag. Der Globus ist auf den Krater bei Chicxulub in Mexiko gerichtet, der etwa 200 km breit ist. Einschlag und Aussterben geschahen, soweit die Datierungen es zeigen können, gleichzeitig. Historia-globen hat PBDB-Zeitspannen für 29 Dinosauriergattungen, und keine davon reicht über diesen Zeitpunkt hinaus.",
+    "es": "Hace unos 66 millones de años, al final del Cretácico, se produjo una de las cinco grandes extinciones masivas. Causa propuesta: el impacto de un asteroide. El globo está orientado hacia el cráter de Chicxulub, en México, que mide unos 200 km de ancho. El impacto y la extinción coincidieron, hasta donde permiten saber las dataciones. Historia-globen tiene intervalos de la PBDB para 29 géneros de dinosaurios, y ninguno va más allá de este momento.",
+    "fr": "Il y a environ 66 millions d’années, à la fin du Crétacé, s’est produite l’une des cinq grandes extinctions massives. Cause proposée : l’impact d’un astéroïde. Le globe est tourné vers le cratère de Chicxulub, au Mexique, large d’environ 200 km. L’impact et l’extinction ont eu lieu en même temps, pour autant que les datations permettent de le dire. Historia-globen dispose des intervalles de la PBDB pour 29 genres de dinosaures, et aucun ne va au-delà de ce moment."
    },
    "sources": [
     "marshall-2023-big-five",
@@ -919,7 +919,21 @@
     "ics-chart-2026-06",
     "pbdb",
     "paleocoastlines-v7-3"
-   ]
+   ],
+   "figures": [
+    {
+     "form": "asteroid",
+     "lat": 26.59,
+     "lon": -70.47
+    }
+   ],
+   "figureNote": {
+    "sv": "Illustration, inte skalenlig. Asteroidens storlek, väg och fart, explosionen och hur dammet sprids är påhittade för bilden.",
+    "en": "Illustration, not to scale. The asteroid’s size, path and speed, the explosion and the way the dust spreads are invented for the picture.",
+    "de": "Illustration, nicht maßstabsgetreu. Größe, Bahn und Tempo des Asteroiden, die Explosion und die Ausbreitung des Staubs sind für das Bild erfunden.",
+    "es": "Ilustración, no a escala. El tamaño, la trayectoria y la velocidad del asteroide, la explosión y la forma en que se extiende el polvo están inventados para la imagen.",
+    "fr": "Illustration, pas à l’échelle. La taille, la trajectoire et la vitesse de l’astéroïde, l’explosion et la façon dont la poussière se répand sont inventées pour l’image."
+   }
   }
  ],
  "figureNote": {
