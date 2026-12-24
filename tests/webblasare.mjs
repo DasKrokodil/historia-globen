@@ -3926,6 +3926,7 @@ async function run(browser, vp) {
   await check('Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)', async () => {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
+    const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -3971,6 +3972,13 @@ async function run(browser, vp) {
           }
           await lage('still');
           await slut('globen');
+          const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
+            const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];
+            const over = (tal ? texter.map(x => x.replace('{time}', tal)) : [visas]).filter(x => { el.textContent = x; return el.scrollWidth > el.clientWidth; });
+            el.textContent = visas;
+            return over;
+          }, elapsed);
+          if (klocka.length) throw new Error(`${id}: klockan ryms inte: ${klocka.join(' | ')}`);
           if (extra.reducedMotion) {
             await tp.locator('#animation-stang').click();
             await lage('');
