@@ -8,7 +8,7 @@
 // (6) Det platta skeppstecknet döljs för de skepp som ritas i 3D (inte i Platt karta, där inga 3D-skepp finns).
 // (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { CAT, edtfHasDays } from './model.js';
+import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
@@ -196,6 +196,23 @@ const FORMER = {
       stenDel(plan, stolpe(0.075, 0.075, 0.04, 12), tra, x, -0.22, 0.16, false).rotation.z = Math.PI / 2;
     }
   },
+  // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
+  painting(fig, e, klar) {
+    const guld = 0xc79a4b, b = 1.3, h = b * 0.75, y = 0.12 + h / 2;
+    stenDel(fig, lada(0.5, 0.06, 0.2), 0x5a3b1e, 0, 0.03, 0);
+    stenDel(fig, lada(0.08, 0.1, 0.06), 0x5a3b1e, 0, 0.09, 0, false);
+    for (const dy of [-1, 1]) stenDel(fig, lada(b + 0.16, 0.08, 0.1), guld, 0, y + dy * (h / 2 + 0.04), 0);
+    for (const dx of [-1, 1]) stenDel(fig, lada(0.08, h, 0.1), guld, dx * (b / 2 + 0.04), y, 0);
+    const duk = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: 0x3b2813 }));
+    duk.position.set(0, y, 0.02);
+    fig.add(duk);
+    // Bildens fil hör till händelsens långa fält, som hämtas per period när den behövs
+    loadEventDetails([e]).then(() => e.image && new THREE.TextureLoader().load(e.image.file, bild => {
+      bild.colorSpace = THREE.SRGBColorSpace;
+      duk.material.map = bild; duk.material.color.set(0xffffff); duk.material.needsUpdate = true;
+      klar();
+    })).catch(() => {}); // utan bild står ramen med mörk duk
+  },
   // Latte: pelare med halvklotformad toppsten, i två rader
   'latte-stones'(fig) {
     for (const z of [-0.22, 0.22]) {
@@ -296,7 +313,7 @@ const FORMER = {
 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
-const VRIDNING = { 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, stele: 0.3 };
+const VRIDNING = { 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, stele: 0.3 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
@@ -504,7 +521,7 @@ export function createFigurer(app) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
       markor.material.visible = i >= tak;
       if (i >= tak) continue;
-      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh); s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y; grupp.add(s.mesh); }
+      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate()); s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y; grupp.add(s.mesh); }
       s.mesh.visible = true;
       const normal = s.e._pos.clone().normalize();
       const upp = normal.clone().multiplyScalar(0.45).add(skarmUpp.clone().multiplyScalar(0.9)).normalize();
