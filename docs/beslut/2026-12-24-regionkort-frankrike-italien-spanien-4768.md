@@ -13,7 +13,7 @@
 | Hauts-de-France | 7 |
 | Grand Est | 5 |
 | Provence-Alpes-Côte d’Azur | 5 |
-| Lazio | 21 |
+| Lazio | 22 |
 | Toscana | 11 |
 | Sicilien | 10 |
 | Veneto | 7 |
