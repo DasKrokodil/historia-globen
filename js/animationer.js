@@ -1,10 +1,10 @@
 // Animationerna på globen (#4739, bara ?prova=animationer): spelaren för ögonblick med typen animation i data/moments.json. Hur man bygger en ny
 // står i docs/animationer.md. Rörelsen, texterna och källorna står i datan; scenen i js/animationer/ ritar 3D-objekt ovanpå klotet
 // (arkitekturbeslut 4), och lagerbilden ritas inte om medan den spelas.
-// Inget startar av sig självt. Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
+// Inget startar av sig självt. Knappen i provmärkningen går till året, öppnar händelsen och spelar (#4772). Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
 // visar slutbilden. Lugn rörelse, prefers-reduced-motion och Platt karta: slutbilden direkt. Byter man år, händelse eller läge stängs animationen.
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { loadMoments, loadSources, loadTrack, isVisibleReview, t } from './model.js';
+import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
@@ -12,6 +12,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  vag: () => import('./animationer/vag.js'),
   rutt: () => import('./animationer/rutt.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
@@ -32,7 +33,7 @@ function farg(namn) {
 }
 
 export async function createAnimationer(app) {
-  const { $, data, globe, panel, registry, state, store, timeline, surfaces } = app;
+  const { $, data, globe, layers, panel, registry, state, store, timeline, surfaces } = app;
   const ogonblick = registry.get('moments');
   const doc = await loadMoments();
   const poster = doc.moments.filter(m => m.type === 'animation' && SCENER[m.scene] && isVisibleReview(m.review));
@@ -88,7 +89,7 @@ export async function createAnimationer(app) {
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
     const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
-    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); }
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
@@ -106,11 +107,15 @@ export async function createAnimationer(app) {
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
     if (!nu || !smalt.matches) return;
-    const topp = document.querySelector('.top-actions').getBoundingClientRect().bottom;
+    // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
+    const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
     const botten = ruta.getBoundingClientRect().top;
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
     globe.setViewLift(Math.max(0, globe.centerY() - (topp + botten) / 2));
   }
+  // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
+  const matare = new ResizeObserver(() => lyft());
+  for (const el of [ruta, document.querySelector('.masthead')]) matare.observe(el);
   function stada() {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
@@ -123,6 +128,7 @@ export async function createAnimationer(app) {
     mark.textContent = ui('animation.illustration');
     om.replaceChildren(mark, ` ${t(post.caption)} `);
     if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
+    else if (lugn()) om.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     om.append(`${ui('detail.source')} `);
     const antal = {};
     post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
@@ -150,7 +156,6 @@ export async function createAnimationer(app) {
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
     nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches });
-    klocka.classList.toggle('lang', !!nu.scen.langKlocka);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
@@ -217,7 +222,7 @@ export async function createAnimationer(app) {
     if (nu) placeraLappar();
   }, () => ogonblick.state === 'playing' && !!nu);
 
-  spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[nu.post.event]); });
+  spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });
   stang.addEventListener('click', stangAllt);
   // Escape stoppar först och stänger sedan; en öppnad dialog eller ett annat läge stoppar också
   surfaces.register('animation', 'uppdrag', () => { if (ogonblick.state === 'playing') stoppa(); else stangAllt(); }, { isOpen: () => !ruta.hidden });
@@ -226,7 +231,7 @@ export async function createAnimationer(app) {
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
   new MutationObserver(() => { if (!nu) return; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
-  for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (nu && lugn()) stoppa(); if (nu) synkaKnappar(); });
+  for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
 
   ogonblick.animationer = true;
@@ -234,5 +239,34 @@ export async function createAnimationer(app) {
   ogonblick.onToggle(); // en faktaruta som redan är öppen får knappen
   // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
   const visa = new URLSearchParams(location.search).get('visa');
-  if (poster.some(p => p.event === visa)) app.select(visa);
+  // Året sätts här: app.select byter bara år när händelsen ligger mer än 400 år bort
+  if (poster.some(p => p.event === visa) && data.byId[visa]) { timeline.year = data.byId[visa].start; app.refresh(); app.select(visa); }
+
+  // ---------- Knappen i provmärkningen (#4772): utan den måste man veta vilken händelse som har en animation, och i startvyn är
+  // lagret Händelser av, så att året inte ens har en markör att trycka på ----------
+  const oppna = rad('button', 'chip-btn animation-oppna');
+  oppna.type = 'button'; oppna.id = 'animation-oppna';
+  const spelbara = poster.filter(m => data.byId[m.event]);
+  if (!spelbara.length) return;
+  /** Animationen som ligger närmast året på tidslinjen. */
+  const narmaste = () => spelbara.reduce((a, b) => (Math.abs(data.byId[b.event].start - timeline.year) < Math.abs(data.byId[a.event].start - timeline.year) ? b : a));
+  const synkaOppna = () => {
+    oppna.hidden = store.state.domain === 'geologic'; // jordens läge har inga människoår
+    if (oppna.hidden) return;
+    const e = data.byId[narmaste().event], text = ui('animation.open', { year: formatYear(e.start) });
+    if (oppna.dataset.event === e.id) return;
+    oppna.dataset.event = e.id; oppna.textContent = text;
+    oppna.setAttribute('aria-label', `${text}, ${t(e.title)}`);
+  };
+  oppna.addEventListener('click', () => {
+    const e = data.byId[oppna.dataset.event];
+    timeline.pause();
+    for (const namn of ['events', 'moments']) if (!layers.on[namn]) { layers.set(namn, true); layers.onChange(namn, true); }
+    app.jumpBack.run(() => { timeline.year = e.start; app.refresh(); app.select(e.id); }, oppna);
+    starta(e);
+  });
+  timeline.addEventListener('change', synkaOppna);
+  store.subscribe(synkaOppna);
+  synkaOppna();
+  $('prova-note')?.append(oppna);
 }

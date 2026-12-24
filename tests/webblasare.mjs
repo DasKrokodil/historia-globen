@@ -3509,6 +3509,41 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  // Provläget Animationer (#4739): hjälpare för de två kontrollerna nedan
+  const animId = 'eddingtons-formorkelse-pa-principe';
+  /** Bildpunkter i skärmbilden med färgen i en CSS-variabel. Skuggans ring är --brass-light, banans linje --lamp. */
+  const animFarg = async (tp, namn, tolerans) => {
+    const [r, g, b] = await tp.evaluate(n => {
+      const c = document.createElement('canvas').getContext('2d'), el = document.createElement('i');
+      el.style.color = `var(${n})`; document.body.append(el); c.fillStyle = getComputedStyle(el).color; el.remove();
+      c.fillRect(0, 0, 1, 1);
+      return [...c.getImageData(0, 0, 1, 1).data];
+    }, namn);
+    const { data } = PNG.sync.read(await tp.screenshot());
+    let antal = 0;
+    for (let i = 0; i < data.length; i += 4) if (Math.max(Math.abs(data[i] - r), Math.abs(data[i + 1] - g), Math.abs(data[i + 2] - b)) <= tolerans) antal++;
+    return antal;
+  };
+  const animKor = async (prova, extra, prov, hash = '#y=1919&l=events,moments') => {
+    const { tp, tctx, errs } = await touchPage(vp, extra);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=${prova}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `manskugga:${l}`, { timeout: T.load });
+      if (!hash.includes('events')) { await prov(tp, lage); if (errs.length) throw new Error(errs.join(' | ')); return; }
+      await tp.locator(`#event-list .event-btn[data-id="${animId}"]`).waitFor({ state: 'attached', timeout: T.step });
+      await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), animId);
+      await tp.locator(`#detail[data-event-id="${animId}"]`).waitFor({ state: 'visible', timeout: T.step });
+      await prov(tp, lage);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  };
+  const animSteg = async () => (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === animId).steps;
+  const animSlut = async (tp, steg) => {
+    const text = await tp.locator('#animation').innerText();
+    if ((await tp.locator('.animation-text').innerText()) !== steg.at(-1).text.sv || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+  };
   await check('Platsrutan (?prova=platsruta): ett tryck och Enter visar riket då och platsen i dag utan att ändra år, zoom eller läge, och Lämna Följ återställer (#4767)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3567,6 +3602,135 @@ async function run(browser, vp) {
       return `rutan: ${s.text.replace(/\s+/g, ' ')}`;
     } finally { await tctx.close(); }
   });
+  await check('Platsrutan: knapparna går att nå lågt i bild, ett tidigt Enter öppnar inte platsen, och alla vägar ut ställer tillbaka vyn (#4767)', async () => {
+    const del = async prov => {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        const svar = await prov(tp, tp.locator('#platsruta'));
+        if (errs.length) throw new Error(errs.join(' | '));
+        return svar;
+      } finally { await tctx.close(); }
+    };
+    const ladda = async (tp, mitt) => {
+      await tp.goto(`${BASE}?prova=platsruta#y=2020&c=${mitt},3&l=areas`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+    };
+    const lagt = async (tp, ruta) => {
+      // Rutans modul kommer sent, som på en långsam enhet
+      let slapp; const vanta = new Promise(r => { slapp = r; });
+      await tp.route(u => u.pathname.endsWith('/js/platsruta.js'), async r => { await vanta; await r.continue(); });
+      try {
+        await ladda(tp, '56.5,25'); // Lettland: land under mitten och ända ner till tidsraden
+        await tp.focus('#globe-canvas');
+        await tp.keyboard.press('Enter');
+        await tp.waitForTimeout(1200);
+        if (!(await tp.locator('#focus-bar').isHidden())) throw new Error('ett tidigt Enter öppnade platsen');
+      } finally { slapp(); }
+      await ruta.waitFor({ state: 'visible', timeout: T.load });
+      if ((await tp.locator('#platsruta-rubrik').innerText()).trim() !== 'Här år 2020') throw new Error(`rubriken: ${await tp.locator('#platsruta-rubrik').innerText()}`);
+      await tp.keyboard.press('Escape');
+      await ruta.waitFor({ state: 'hidden', timeout: T.step });
+      // Längst ner på globen: varje knapp i rutan tar emot trycket, och rutan täcker inte punkten
+      const nere = await tp.evaluate(() => {
+        const kant = document.querySelector('.timebar').getBoundingClientRect().top;
+        // 44 px upp: ett fingertryck tätt intill tidsradens knappar styr webbläsaren om till dem
+        for (let y = kant - 44; y > kant - 260; y -= 12) for (const dx of [0, 40, -40, 80, -80, 120, -120]) {
+          const x = innerWidth / 2 + dx;
+          if (document.elementFromPoint(x, y)?.id === 'globe-canvas') return { x, y };
+        }
+        return null;
+      });
+      let provade = 0; const missar = [];
+      // Bara platser vars gräns har laddats går att trycka på (#4255): försök igen tills den har kommit
+      for (const slut = Date.now() + 2 * T.step; !provade && Date.now() < slut;) for (const [dx, dy] of [[0, 0], [50, 0], [-50, 0], [0, -30], [50, -30], [-50, -30], [0, -60], [50, -60], [-50, -60]]) {
+        if (provade === 2) break;
+        const [x, y] = [nere.x + dx, nere.y + dy];
+        if (!(await tp.evaluate(p => document.elementFromPoint(...p)?.id === 'globe-canvas', [x, y]))) continue;
+        await tp.touchscreen.tap(x, y);
+        if (!(await ruta.waitFor({ state: 'visible', timeout: 2500 }).then(() => true, () => false))) {
+          missar.push(`${Math.round(x)},${Math.round(y)}: ${await tp.evaluate(() => `${location.hash} kort ${!document.getElementById('detail').hidden} ${document.querySelector('#detail:not([hidden]) h2')?.textContent ?? ''}`)}`);
+          await tp.evaluate(() => document.querySelector('#detail:not([hidden]) [data-close]')?.click());
+          await tp.waitForTimeout(1000);
+          continue;
+        }
+        const skymda = await tp.evaluate(() => [...document.querySelectorAll('#platsruta button')].filter(b => { const r = b.getBoundingClientRect(); return !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).map(b => b.textContent));
+        if (skymda.length) throw new Error(`tryck på ${x},${y}: skymda knappar ${skymda.join(', ')}`);
+        const over = await tp.evaluate(() => document.getElementById('platsruta').getBoundingClientRect().bottom - document.querySelector('.timebar').getBoundingClientRect().top);
+        if (over > 0) throw new Error(`tryck på ${x},${y}: rutan går ${Math.round(over)} px ner över tidsraden`);
+        provade++;
+        await tp.keyboard.press('Escape');
+        await ruta.waitFor({ state: 'hidden', timeout: T.step });
+      }
+      if (!provade) throw new Error(`ingen ruta öppnades lågt i bild: ${missar.join(' | ')}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-platsruta-lagt.png`) });
+      // Liggande telefon: rutan ligger mellan knapparna och tidsraden, och krysset går att nå
+      await tp.setViewportSize({ width: 800, height: 360 });
+      await tp.waitForTimeout(800);
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await ruta.waitFor({ state: 'visible', timeout: T.step });
+      if (!(await tp.evaluate(() => { const b = document.querySelector('#platsruta .detail-close'), r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }))) throw new Error('liggande telefon: krysset är skymt');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-platsruta-liggande.png`) });
+      return `${provade} tryck lågt i bild`;
+    };
+    const utgangar = async (tp, ruta) => {
+      await ladda(tp, '50,11');
+      const lage = () => tp.evaluate(() => {
+        const [la, lo, z] = (/[#&]c=([^&]+)/.exec(location.hash)?.[1] ?? '').split(',').map(Number);
+        return { ar: document.getElementById('year-big').textContent.trim(), la, lo, z, platt: !document.getElementById('flat-view').hidden };
+      });
+      const samma = (a, b) => a.ar === b.ar && a.platt === b.platt && (a.platt || (Math.abs(a.z - b.z) < 0.02 && Math.abs(a.la - b.la) < 0.2 && Math.abs(a.lo - b.lo) < 0.2));
+      // Adressen skrivs en stund efter att kameran har landat: vänta tills den stämmer, eller lämna det sista läget
+      const vantaPa = async fore => {
+        let nu = await lage();
+        for (const slut = Date.now() + T.step; !samma(fore, nu) && Date.now() < slut; nu = await lage()) await tp.waitForTimeout(250);
+        return nu;
+      };
+      // "Läs om …" och Escape: fokus tillbaka till globen
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await ruta.waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('#platsruta .empire-area-choice').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('detail').contains(document.activeElement), null, { timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('detail').hidden && document.activeElement?.id === 'globe-canvas', null, { timeout: T.step });
+      const oppna = async kanvas => {
+        await tp.focus(kanvas);
+        await tp.keyboard.press('Enter');
+        await ruta.waitFor({ state: 'visible', timeout: T.load });
+        await tp.locator('#platsruta .empire-area-choices').last().locator('button').last().click();
+        await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /f=place:/.test(location.hash), null, { timeout: T.step });
+      };
+      // Tillbaka till 2020 i fokusraden
+      await tp.waitForTimeout(1200);
+      let fore = await lage();
+      await oppna('#globe-canvas');
+      await tp.evaluate(() => document.getElementById('focus-moved-back').click());
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      let efter = await vantaPa(fore);
+      if (!samma(fore, efter)) throw new Error(`Tillbaka till året: ${JSON.stringify({ fore, efter })}`);
+      // Escape i Platt karta lämnar platsen men inte kartan
+      await tp.evaluate(() => document.getElementById('btn-flat').click());
+      await tp.waitForFunction(() => !document.getElementById('flat-view').hidden, null, { timeout: T.step });
+      await tp.waitForTimeout(1500);
+      // Mitten av kartan ligger i havet: zooma in och gå norrut tills raden Länder och landskap här säger att en plats ligger under mitten
+      await tp.focus('#flat-canvas');
+      for (let i = 0; i < 4; i++) await tp.keyboard.press('+');
+      for (let i = 0; i < 12 && !(await tp.locator('#places-here button').first().isVisible()); i++) { await tp.keyboard.press('ArrowUp'); await tp.waitForTimeout(400); }
+      await tp.waitForTimeout(800);
+      const karta = () => tp.evaluate(() => [...document.querySelectorAll('#places-here button')].map(b => b.textContent).join());
+      const harFore = await karta();
+      fore = await lage();
+      await oppna('#flat-canvas');
+      for (let i = 0; i < 4 && !(await tp.locator('#focus-bar').isHidden()); i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(600); }
+      efter = await vantaPa(fore);
+      if (!samma(fore, efter) || (await karta()) !== harFore) throw new Error(`Escape i Platt karta: ${JSON.stringify({ fore, efter, harFore, har: await karta() })}`);
+    };
+    return (await Promise.all([del(lagt), del(utgangar)]))[0];
+  });
   await check('Länder (?prova=lander): knappen i menyn öppnar listan med hopfällda världsdelar, ett land går att välja och Escape ger fokus tillbaka (#4767)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3588,6 +3752,19 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-menu', { state: 'hidden', timeout: T.step });
       const f = await tp.evaluate(() => ({ id: document.activeElement.id, syns: document.activeElement.getClientRects().length > 0, ut: document.getElementById('btn-lander').getAttribute('aria-expanded') }));
       if (!['btn-lander', 'more-toggle'].includes(f.id) || !f.syns || f.ut !== 'false') throw new Error(`fokus efter Escape: ${JSON.stringify(f)}`);
+      // Sökning: ett land leder vidare till sina regioner, och Enter väljer träffen, inte landet ovanför
+      await oppnaMenyval(tp, '#btn-lander');
+      await tp.click('#btn-lander');
+      if (!/Länder/.test(await tp.locator('#focus-menu .layer-heading').first().innerText()) || await tp.locator('#focus-menu .focus-tabs').isVisible()) throw new Error('listan har Söks rubrik eller flikar');
+      if ((await tp.getAttribute('#focus-menu .focus-search', 'placeholder')) !== 'Sök land eller region' || (await tp.getAttribute('#focus-menu .focus-search', 'aria-label')) !== 'Sök land eller region') throw new Error('sökrutan har Söks text');
+      await tp.fill('#focus-menu .focus-search', 'Tyskland');
+      await tp.waitForSelector('#focus-menu [data-node^="c:tyskland"][aria-expanded="false"]', { timeout: T.step });
+      await tp.fill('#focus-menu .focus-search', 'Bayern');
+      await tp.waitForSelector('#focus-menu [data-key="place:bayern"]', { timeout: T.step });
+      await tp.press('#focus-menu .focus-search', 'Enter');
+      await tp.waitForFunction(() => /Bayern/.test(document.getElementById('focus-title').textContent) && !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.evaluate(() => document.getElementById('focus-exit').click());
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       // Välj Danmark under Europa
       await oppnaMenyval(tp, '#btn-lander');
       await tp.click('#btn-lander');
@@ -3599,30 +3776,11 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   await check('Provläget Animationer (?prova=animationer): månskuggan spelas, stoppas och stängs med knapparna och Escape, slutbild vid minskad rörelse och i Platt karta, inget utan parametern (#4739)', async () => {
-    const id = 'eddingtons-formorkelse-pa-principe';
-    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
-    const kor = async (prova, extra, prov) => {
-      const { tp, tctx, errs } = await touchPage(vp, extra);
-      try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        await tp.goto(`${BASE}?prova=${prova}&lang=sv#y=1919&l=events,moments`, { waitUntil: 'domcontentloaded' });
-        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-        await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
-        await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
-        await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ state: 'visible', timeout: T.step });
-        const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `manskugga:${l}`, { timeout: T.load });
-        await prov(tp, lage);
-        if (errs.length) throw new Error(errs.join(' | '));
-      } finally { await tctx.close(); }
-    };
-    const slutbild = async tp => {
-      const text = await tp.locator('#animation').innerText();
-      if ((await tp.locator('.animation-text').innerText()) !== steg.at(-1).text.sv || !text.includes('14:47') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
-    };
-    await kor('av', {}, async tp => {
-      if (await tp.locator('#animation, #detail [data-moment]').count()) throw new Error('animationen finns utan provläget');
+    const steg = await animSteg();
+    await animKor('av', {}, async tp => {
+      if (await tp.locator('#animation, #animation-oppna, #detail [data-moment]').count()) throw new Error('animationen finns utan provläget');
     });
-    await kor('animationer', {}, async (tp, lage) => {
+    await animKor('animationer', {}, async (tp, lage) => {
       const kort = tp.locator('#detail [data-moment]'), spela = tp.locator('#animation-spela'), stang = tp.locator('#animation-stang');
       await kort.waitFor({ timeout: T.load });
       await tp.waitForTimeout(500);
@@ -3631,12 +3789,11 @@ async function run(browser, vp) {
       await lage('playing');
       if ((await spela.innerText()) !== 'Stoppa ögonblicket') throw new Error(`knappen heter ${await spela.innerText()}`);
       for (const k of [spela, stang]) { const b = await k.boundingBox(); if (b.height < 43.5) throw new Error(`en knapp är ${b.height} px hög`); }
-      await tp.waitForFunction(t => document.querySelector('.animation-text').textContent === t, steg[1].text.sv, { timeout: T.load }); // skuggan är vid Sobral
-      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga.png`) });
+      // Stoppa trycks direkt: på en långsam maskin hinner animationen annars ta slut, och då betyder samma knapp Spela om
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       await spela.click();
       await lage('still');
-      await slutbild(tp);
+      await animSlut(tp, steg);
       await spela.click(); // Spela om
       await lage('playing');
       await tp.keyboard.press('Escape');
@@ -3651,10 +3808,10 @@ async function run(browser, vp) {
       await tp.locator('button[data-step="1"]').first().click();
       await lage('');
     });
-    await kor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
+    await animKor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
       await tp.locator('#detail [data-moment]').click({ timeout: T.load });
       await lage('still');
-      await slutbild(tp);
+      await animSlut(tp, steg);
       if (await tp.locator('#animation-spela').isVisible()) throw new Error('Spela om visas vid minskad rörelse');
       await tp.locator('#animation-stang').click();
       await lage('');
@@ -3662,9 +3819,109 @@ async function run(browser, vp) {
       await tp.locator('#flat-view').waitFor({ state: 'visible', timeout: T.step });
       await tp.evaluate(() => document.querySelector('#detail [data-moment]').click());
       await lage('still');
-      await slutbild(tp);
+      await animSlut(tp, steg);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga-platt.png`) });
     });
+  });
+  // Syns animationen? Skärmbilden med dess 3D-objekt jämförs med samma vy utan dem (#4772). gruppen fångas när den läggs på klotet.
+  const fangaAnimation = tp => tp.evaluate(async () => {
+    const { THREE } = await import(new URL('js/globe.js', document.baseURI).href), lagg = THREE.Object3D.prototype.add;
+    THREE.Object3D.prototype.add = function (...o) { for (const x of o) if (x.material?.uniforms?.runt) window.__vag = x; return lagg.apply(this, o); };
+  });
+  const animationSyns = async (tp, minst) => {
+    const bild = async synlig => {
+      await tp.evaluate(v => { window.__vag.visible = v; document.dispatchEvent(new Event('visibilitychange')); }, synlig);
+      await tp.waitForTimeout(400);
+      return PNG.sync.read(await tp.screenshot());
+    };
+    const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
+    let med = await bild(true), brus = Infinity; // vänta tills två bilder i rad är lika (etiketter och glöd tonas in)
+    for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
+    const n = skilda(med, await bild(false));
+    await bild(true);
+    if (n < minst || n < brus * 3) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
+    return `${n} bildpunkter, brus ${brus}`;
+  };
+  await check('Provläget Animationer: tsunamin 1960 startar bara när besökaren trycker, når Hilo vid källans tid och slutar med texten om tragedin (#4739)', async () => {
+    const id = 'jordbavningen-i-valdivia-1960';
+    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
+      await kort.click();
+      await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[2].text.sv, { timeout: T.load });
+      const hilo = tp.locator('.animation-etikett', { hasText: 'Hilo' });
+      if (!(await hilo.innerText()).includes('09:58')) throw new Error(`etiketten vid Hilo: ${await hilo.innerText()}`);
+      // Skyltarna följer sina platser: den fria ytan mäts om när sidhuvudets notiser har försvunnit, och klockan får plats i rutan
+      const trangt = await tp.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect(), topp = r('.masthead').bottom, y = [...document.querySelectorAll('.animation-etikett')].filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().top);
+        const k = document.querySelector('.animation-klocka');
+        return k.scrollWidth > k.clientWidth ? 'klockan får inte plats i rutan' : innerWidth <= 760 && Math.min(...y) > topp + 60 ? `skyltarna ligger för lågt: ${y} mot ${topp}` : '';
+      });
+      if (trangt) throw new Error(trangt);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tsunami.png`) });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
+      const text = await tp.locator('#animation').innerText();
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes('23 maj 19:11') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
+    const steg = await animSteg(), matt = [];
+    // #4772: med lagret Händelser av, som i startvyn, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget
+    const startaFranBorjan = async tp => {
+      const oppna = tp.locator('#animation-oppna');
+      await oppna.waitFor({ timeout: T.load });
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      if (!(await oppna.innerText()).includes('1919')) throw new Error(`startknappen heter ${await oppna.innerText()}`);
+      await oppna.click();
+    };
+    const syns = (vad, med, utan, minst) => { matt.push(`${vad} ${med - utan}`); if (med - utan < minst) throw new Error(`${vad} syns inte: ${med} bildpunkter mot ${utan} utan`); };
+    await animKor('animationer', {}, async (tp, lage) => {
+      await startaFranBorjan(tp);
+      await lage('playing');
+      const ringar = [];
+      for (const n of [1, 2]) { // vid Sobral och mitt över Atlanten, där skuggan låg bakom sidhuvudet på mobil
+        await tp.waitForFunction(([t, kl]) => document.querySelector('.animation-text').textContent === t && document.querySelector('.animation-klocka').dataset.tid >= kl, [steg[n].text.sv, n === 2 ? '13:00' : '12:01'], { timeout: T.load });
+        ringar.push(await animFarg(tp, '--brass-light', 12));
+        if (n === 1) await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-manskugga.png`) });
+      }
+      await lage('still');
+      await animSlut(tp, steg);
+      const utan = await animFarg(tp, '--brass-light', 12), linje = await animFarg(tp, '--lamp', 30);
+      syns('skuggan vid Sobral', ringar[0], utan, 60);
+      syns('skuggan över Atlanten', ringar[1], utan, 60);
+      await tp.locator('#animation-stang').click();
+      await lage('');
+      syns('banan i slutbilden', linje, await animFarg(tp, '--lamp', 30), 300);
+      // Sobral är ett steg i samma animation och har samma knapp
+      await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="formorkelsen-i-sobral-1919"]').click());
+      await tp.locator('#detail[data-event-id="formorkelsen-i-sobral-1919"] [data-moment]').click({ timeout: T.step });
+      await lage('playing');
+    }, '#y=1919&l=funfacts,moments');
+    await animKor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
+      await startaFranBorjan(tp);
+      await lage('still');
+      const linje = await animFarg(tp, '--lamp', 30);
+      if (!(await tp.locator('#animation').innerText()).includes('Du har lugn rörelse på')) throw new Error('rutan säger inte varför inget rör sig');
+      await tp.locator('#animation-stang').click();
+      await lage('');
+      syns('banan vid lugn rörelse', linje, await animFarg(tp, '--lamp', 30), 300);
+    }, '#y=1919&l=funfacts,moments');
+    return matt.join(', ');
   });
   await check('Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)', async () => {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');

@@ -1985,10 +1985,13 @@
   "prova.gissa.gap": "{n} years later: {name}.",
   "prova.gissa.gapApprox": "About {n} years later: {name}.",
   "prova.lander.button": "Countries",
+  "prova.lander.search": "Search for a country or region",
+  "prova.platsruta.title": "Here in {year}",
+  "prova.platsruta.hereKey": "{place}: press Enter to see what is here.",
   "prova.platsruta.read": "Read about {name}",
   "prova.platsruta.open": "Open {place}",
   "prova.platsruta.today": "Today",
-  "prova.platsruta.noEmpire": "No state in our data here this year.",
+  "prova.platsruta.noEmpire": "Our data has no state here in this year.",
   "prova.tryck.title": "Near here, around {year}",
   "prova.tryck.none": "Nothing in our data here right now ({year})",
   "prova.tryck.close": "Close",
@@ -2365,5 +2368,7 @@
   "animation.about": "about {time}",
   "animation.flat": "The movement is shown on the globe; this is the final image.",
   "animation.sayDone": "The moment is over. {text}",
-  "animation.elapsed": "{time} h after take-off"
+  "animation.elapsed": "{time} h after take-off",
+  "animation.open": "Play the animation: {year}",
+  "animation.calm": "Calm motion is on, so the final image is shown straight away."
 }

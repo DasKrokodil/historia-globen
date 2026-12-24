@@ -1985,6 +1985,9 @@
   "prova.gissa.gap": "{n} Jahre später: {name}.",
   "prova.gissa.gapApprox": "Etwa {n} Jahre später: {name}.",
   "prova.lander.button": "Länder",
+  "prova.lander.search": "Land oder Region suchen",
+  "prova.platsruta.title": "Hier im Jahr {year}",
+  "prova.platsruta.hereKey": "{place}: Drücken Sie die Eingabetaste, um zu sehen, was es hier gibt.",
   "prova.platsruta.read": "Mehr über {name}",
   "prova.platsruta.open": "{place} öffnen",
   "prova.platsruta.today": "Heute",
@@ -2365,5 +2368,7 @@
   "animation.about": "ca. {time}",
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
   "animation.sayDone": "Der Augenblick ist vorbei. {text}",
-  "animation.elapsed": "{time} Std. nach dem Start"
+  "animation.elapsed": "{time} Std. nach dem Start",
+  "animation.open": "Animation abspielen: {year}",
+  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
 }
