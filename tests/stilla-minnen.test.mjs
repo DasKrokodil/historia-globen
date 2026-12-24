@@ -10,6 +10,7 @@ const { moments } = las('data/moments.json'), byId = Object.fromEntries(las('dat
 // rows: radernas tid (kolumnerna efter lat och lon). annanPlats: minnet visar andra platser än händelsens egen.
 const MINNEN = {
   'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
+  'folkmordet-i-rwanda': { rows: [[1994, 4, 7]], period: [1994, 1994], forst: ['folkmordet på tutsier'], sist: ['kanske fler än en miljon', 'tutsier', 'hutuer'] },
 };
 
 for (const [id, { rows, period, annanPlats, forst, sist }] of Object.entries(MINNEN)) {

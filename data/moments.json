@@ -498,6 +498,51 @@
       ]
     },
     {
+      "event": "folkmordet-i-rwanda",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-a-res-74-273",
+        "ictr-folkmordet-rwanda",
+        "ictr-akayesu-dom-1998",
+        "wp-rwandan-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats; morden skedde i hela landet. Antalet är osäkert: FN:s tribunal för Rwanda anger 800 000 till en miljon, FN:s generalförsamling över en miljon och forskare ofta 520 000 till 700 000. Också twa dödades. Tribunalen slog 1998 fast att det var ett folkmord på tutsier. Den 7 april är FN:s minnesdag.",
+        "en": "The dot shows only time and place; the killings took place across the country. The number is uncertain: the UN tribunal for Rwanda gives 800,000 to one million, the UN General Assembly more than one million and scholars often 520,000 to 700,000. Twa were also killed. In 1998 the tribunal found that it was a genocide against the Tutsi. 7 April is the UN day of reflection.",
+        "de": "Der Punkt zeigt nur Zeit und Ort; gemordet wurde im ganzen Land. Die Zahl ist unsicher: Das UN-Tribunal für Ruanda nennt 800.000 bis eine Million, die UN-Generalversammlung über eine Million, die Forschung oft 520.000 bis 700.000. Auch Twa wurden getötet. 1998 stellte das Tribunal fest, dass es ein Völkermord an den Tutsi war. Der 7. April ist UN-Gedenktag.",
+        "es": "El punto muestra solo la fecha y el lugar; los asesinatos ocurrieron en todo el país. La cifra es incierta: el tribunal de la ONU para Ruanda da entre 800 000 y un millón, la Asamblea General de la ONU más de un millón y los investigadores a menudo entre 520 000 y 700 000. También mataron a twa. En 1998 el tribunal estableció que fue un genocidio contra los tutsis. El 7 de abril es el día de reflexión de la ONU.",
+        "fr": "Le point montre seulement la date et le lieu ; les meurtres ont eu lieu dans tout le pays. Le nombre est incertain : le tribunal de l’ONU pour le Rwanda donne 800 000 à un million, l’Assemblée générale de l’ONU plus d’un million, les chercheurs souvent 520 000 à 700 000. Des Twa ont aussi été tués. En 1998, le tribunal a établi qu’il s’agissait d’un génocide contre les Tutsi. Le 7 avril est la journée de réflexion de l’ONU."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 7 april 1994 börjar folkmordet på tutsier i Rwanda. Det pågår i omkring hundra dagar. Soldater, milis, politiker och vanliga medborgare deltar i morden.",
+            "en": "On 7 April 1994 the genocide against the Tutsi in Rwanda begins. It lasts about a hundred days. Soldiers, militias, politicians and ordinary citizens take part in the killing.",
+            "de": "Am 7. April 1994 beginnt der Völkermord an den Tutsi in Ruanda. Er dauert etwa hundert Tage. Soldaten, Milizen, Politiker und einfache Bürger beteiligen sich an den Morden.",
+            "es": "El 7 de abril de 1994 comienza en Ruanda el genocidio contra los tutsis. Dura unos cien días. Soldados, milicias, políticos y ciudadanos comunes participan en los asesinatos.",
+            "fr": "Le 7 avril 1994 commence au Rwanda le génocide contre les Tutsi. Il dure une centaine de jours. Soldats, milices, politiciens et simples citoyens participent aux meurtres."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Hundratusentals människor mördades, kanske fler än en miljon. De allra flesta var tutsier. Också hutuer och andra som motsatte sig folkmordet dödades.",
+            "en": "Hundreds of thousands of people were murdered, perhaps more than a million. The great majority were Tutsi. Hutu and others who opposed the genocide were also killed.",
+            "de": "Hunderttausende Menschen wurden ermordet, vielleicht mehr als eine Million. Die allermeisten waren Tutsi. Auch Hutu und andere, die sich dem Völkermord widersetzten, wurden getötet.",
+            "es": "Fueron asesinadas cientos de miles de personas, quizá más de un millón. La gran mayoría eran tutsis. También mataron a hutus y a otros que se oponían al genocidio.",
+            "fr": "Des centaines de milliers de personnes ont été assassinées, peut-être plus d’un million. La grande majorité étaient tutsi. Des Hutu et d’autres opposés au génocide ont aussi été tués."
+          }
+        }
+      ],
+      "track": "data/animationer/folkmordet-i-rwanda.json"
+    },
+    {
       "event": "attackerna-11-september-2001",
       "type": "animation",
       "tragedy": true,
