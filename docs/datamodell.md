@@ -895,7 +895,7 @@ Rymden, etapp 1 ([beslut 2026-11-14](beslut/2026-11-14-rymden-forsta-steget.md))
 
 ## `citat.json`: Dagens citat (#566, #2616)
 
-Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-citat-datamodell.md)). **Filen finns inte än:** rutan byggs i #2617 och de första citaten skrivs i #2618. Schema: `schemas/citat.schema.json`. När filen finns kontrollerar `scripts/validate-site.py` schemat och reglerna nedan (`citat_problems`).
+Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-citat-datamodell.md)). Rutan byggdes i #2617 och de första citaten skrevs i #2618. Schema: `schemas/citat.schema.json`. `scripts/validate-site.py` kontrollerar schemat och reglerna nedan (`citat_problems`). **Rollfigurer, filmer och sånger** (DasKrokodil 2026-12-24, #566) skrivs med samma fält: `person` är den som skrev eller sa orden på riktigt, och `work` säger verket, vilket slags verk det är och vem i verket som talar, till exempel "Ett dockhem, tredje akten (Nora till Helmer)".
 
 - `schema`: `historia-globen/citat@1`. `notes`: valfri text om filen.
 - `citat[]`, en post per citat:

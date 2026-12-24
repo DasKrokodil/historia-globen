@@ -1,0 +1,17 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skiss 2: Registret</title><link rel="stylesheet" href="skiss.css"><style>
+.reg{position:absolute;left:12px;top:12px;bottom:12px;width:380px;display:flex;flex-direction:column;overflow:hidden}.reg header{padding:14px}.reg h1{margin-bottom:10px}.reg .rulla{flex:1}.vd{padding:14px 12px 6px;color:var(--brass);font:500 var(--fs-1) var(--f-m);text-transform:uppercase}
+.rad.l{font:var(--fs-4) var(--f-d)}.rad.r{padding-left:36px}.pil{width:12px;color:var(--brass);font:14px var(--f-b)}.inf{padding:10px 12px 10px 36px;border-bottom:1px solid var(--line);font-size:var(--fs-2)}
+@media(max-width:700px){.reg{inset:0;width:auto;border:0;border-radius:0}}
+</style></head><body><div class=app>
+<header class="topp"><span class="ar">1700</span><button class="k p" aria-pressed="true">Länder och regioner</button><button class="k">Meny</button></header>
+<div class="scen"><canvas id="c" aria-hidden="true"></canvas><section class="reg panel"><header><h1 class="rub">Länder och regioner</h1><input class="sok" id="q" type="search" placeholder="Sök, till exempel Skåne eller Bayern" aria-label="Sök land eller region"></header><div class="rulla" id="l"></div></section></div></div><script src="skiss-data.js"></script><script src="skiss.js"></script><script>
+const qs=new URLSearchParams(location.search);let opp=new Set((qs.get('land')||'sverige').split(',')),hov=qs.get('hov');$('#q').value=qs.get('q')||'';
+const k=new Karta($('#c'),{lon:2,lat:52,skala:2.6,visa:p=>p.typ==='country'?{fyll:'#c8b48a',kant:p.id===hov?'#d6b06a':'#7d6c48',tjock:p.id===hov?4:1,under:p.id===hov?'#0b1219':null,z:p.id===hov?2:0}:p.id===hov?{fyll:'#ecdfc2',kant:'#d6b06a',tjock:3,under:'#0b1219',namn:true,tvinga:true,z:4}:null});
+const DEL=['Europa','Asien','Afrika','Amerika','Oceanien'];
+function rita(){const q=$('#q').value.trim().toLowerCase(),tr=p=>p.namn.toLowerCase().includes(q);let h='';for(const d of DEL){let x='';for(const L of lander().filter(p=>p.del===d)){const b=barn(L.id),kb=b.filter(harKort),t=q?kb.filter(tr):kb;if(q&&!tr(L)&&!t.length)continue;const o=q?t.length>0:opp.has(L.id);
+ x+=`<button class="rad l" data-l="${L.id}" ${b.length?`aria-expanded="${o}"`:''}><span class="pil">${b.length?(o?'▾':'▸'):''}</span><span>${esc(L.namn)}</span><span class="n">${L.n} händelser${kb.length?`<br>${kb.length} ${typ(kb[0],kb.length)}`:''}</span></button>`;
+ if(o){if(!q)x+=`<button class="rad r" data-p="${L.id}"><span>Hela ${esc(L.namn)}</span><span class="n">öppna</span></button>`;x+=t.map(p=>`<button class="rad r" data-p="${p.id}"><span>${esc(p.namn)}</span><span class="n">${p.n} händelser</span></button>`).join('');const u=b.length-kb.length;if(u&&!q)x+=`<p class="inf dim">${kb.length} av ${b.length} regioner har egna kort än.</p>`}}
+ if(x)h+=`<h2 class="vd">${d}</h2>`+x}$('#l').innerHTML=h||'<p class="notis" style="margin:12px">Inget land och ingen region matchar.</p>'}
+$('#q').oninput=rita;$('#l').onclick=e=>{const t=e.target.closest('[data-l]');if(t){const i=t.dataset.l;opp.has(i)?opp.delete(i):opp.add(i);rita()}};
+$('#l').addEventListener('pointerover',e=>{const t=e.target.closest('[data-p],[data-l]');if(t){hov=t.dataset.p||t.dataset.l;k.rita()}});rita();$('[data-p="'+hov+'"]')?.classList.add('vald');const f=$('[data-l="'+[...opp][0]+'"]');if(f)f.scrollIntoView({block:'start'});
+</script></body></html>
