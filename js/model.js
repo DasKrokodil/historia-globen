@@ -1004,9 +1004,14 @@ export function loadSpread() {
 }
 
 /** Schematiska banor runt jorden (data/rymd-banor.json, #3742) och källregistret, när lagret slås på eller Om källorna öppnas. */
-let orbitsPromise = null;
+let orbitsPromise = null, orbitDocPromise = null;
+/** Bara bandatan, utan källregistret: rymdobjekten i rörelse (#4670) hämtar den direkt efter starten. */
+export function loadOrbitObjects() {
+  orbitDocPromise ??= getJSON('data/rymd-banor.json').catch(err => { orbitDocPromise = null; throw err; });
+  return orbitDocPromise;
+}
 export function loadOrbits() {
-  orbitsPromise ??= Promise.all([getJSON('data/rymd-banor.json'), loadSources()]).then(([doc]) => (DATA.orbits = doc))
+  orbitsPromise ??= Promise.all([loadOrbitObjects(), loadSources()]).then(([doc]) => (DATA.orbits = doc))
     .catch(err => { orbitsPromise = null; throw err; });
   return orbitsPromise;
 }

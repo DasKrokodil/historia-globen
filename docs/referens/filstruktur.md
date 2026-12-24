@@ -54,7 +54,7 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
-js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
+js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
 js/uppskjutning.js        uppskjutningar i provläget Rymden: raket med ljusspår när ett ögonblick av typen launch spelas (#454)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)

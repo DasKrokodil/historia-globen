@@ -6185,3 +6185,10 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 /* Provläget Skojspråk (#1166) */
 .prova-latin-note { flex-basis: 100%; max-width: 300px; }
 @media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
+
+/* Rymdobjekt i rörelse (#4670): raden under årtalet med bildtexten och Stanna banorna */
+.rymd-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; max-width: 340px; margin: 4px 0 0; pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+.rymd-note[hidden], .app.duk .rymd-note { display: none; }
+.rymd-note .link-btn { min-height: 32px; font: inherit; }
+@media (max-width: 760px) { .rymd-note { max-width: min(210px, calc(100vw - 190px)); } .rymd-note .link-btn { min-height: 44px; } }
+@media print { .rymd-note, #rymd-skyltar { display: none; } }

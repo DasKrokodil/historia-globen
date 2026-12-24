@@ -3141,29 +3141,49 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Rymden (?prova=rymden): objekten i bana följer året, rör sig, går att stanna och öppnar händelsen', async () => {
+  await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
-      await ladda(`${BASE}#y=1995`);
-      if (await tp.locator('#prova-rymden').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /js\/rymden/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=rymden#y=1995`);
-      const objekt = () => tp.locator('#prova-rymden .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
-      await tp.locator('#prova-rymden .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      const antal = n => tp.locator(`#globe-canvas[data-rymdobjekt="${n}"]`).waitFor({ state: 'attached', timeout: T.load });
+      const objekt = () => tp.locator('#rymd-skyltar .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      const lage = () => tp.locator('#rymd-skyltar').evaluate(e => [...e.children].map(c => c.style.transform).join());
+      await ladda(`${BASE}#y=1956`);
+      await antal(0);
+      if (await objekt() || await tp.locator('#rymd-note').isVisible()) throw new Error('objekt eller bildtext före första uppsändningen');
+      await ladda(`${BASE}?lugnt=nej#y=1995`); // annan adress, så att sidan laddas om
+      await antal(2);
       if (await objekt() !== 'hubble,mir') throw new Error(`1995: ${await objekt()}`);
-      const lage = () => tp.locator('#prova-rymden').evaluate(e => [...e.children].map(c => c.style.transform).join());
       const fore = await lage();
-      await tp.waitForFunction(f => [...document.getElementById('prova-rymden').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
+      await tp.waitForFunction(f => [...document.getElementById('rymd-skyltar').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-rymden.png`) });
-      await tp.locator('#prova-banor-stopp').click();
+      await tp.locator('#rymd-stopp').click();
       await tp.waitForTimeout(1200); // klotet kan glida klart
       const still = await lage();
       await tp.waitForTimeout(600);
       if (await lage() !== still) throw new Error('banorna rör sig efter Stanna banorna');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
-      await tp.locator('#prova-rymden [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
+      await tp.locator('#rymd-skyltar [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
       await tp.locator('#detail[data-event-id="hubble-skjuts-upp-1990"]').waitFor({ state: 'visible', timeout: T.step });
+      // Valet i Lager: med tangentbordet, döljer allt och kommer ihåg till nästa besök
+      await ladda(`${BASE}?lugnt=val#y=1995`);
+      await antal(2);
+      await oppnaMenyval(tp, '#btn-layers');
+      await tp.click('#btn-layers');
+      const ruta = tp.getByRole('checkbox', { name: /Rymdobjekt i rörelse/ });
+      if (!await ruta.isChecked()) throw new Error('valet är inte på som standard');
+      await ruta.focus();
+      await tp.keyboard.press('Space');
+      await antal(0);
+      if (await tp.locator('#rymd-skyltar').isVisible() || await tp.locator('#rymd-note').isVisible()) throw new Error('skyltar eller bildtext syns avstängda');
+      await ladda(`${BASE}?lugnt=igen#y=1999`);
+      await tp.locator('#rymd-skyltar .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      await antal(0);
+      if (await tp.locator('#rymd-val').isChecked()) throw new Error('valet kommer inte ihåg');
+      await oppnaMenyval(tp, '#btn-layers');
+      await tp.click('#btn-layers');
+      await tp.locator('#rymd-val').check();
+      await antal(3);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
