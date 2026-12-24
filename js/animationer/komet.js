@@ -4,12 +4,12 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, bortFran } from './bana.js';
+import { kl, mjuk, radVid, kameraKurva, bortFran } from './bana.js';
 import { kurva, spar, kropp } from './kropp.js';
 
 const [MANAD, DAG, LAT, LON, SOLLAT, SOLLON] = [0, 1, 3, 4, 5, 6]; // kolumnerna i track
 const HOJD = 1.24; // klotradier från jordens mitt: bara för att kometen ska synas fri från kartan
-/** Kometen rör sig mellan de här tiderna (millisekunder), lika lång tid för varje dygn. */
+/** Kometen rör sig mellan de här tiderna (millisekunder), lika lång tid för varje rad. */
 export const START = 1200, STOPP = 18300;
 export const tidForRad = (i, antal) => START + (STOPP - START) * i / (antal - 1);
 
@@ -36,7 +36,7 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
 
   const steg = post.steps.find(s => s.event), e = data.byId[steg?.event ?? post.event], at = e.location.coordinates;
   const forsta = kl((steg.at - START) / (STOPP - START)) * sista; // kvällen då händelsen börjar
-  const lapp = etikett(at, text(e.place).split(' (')[0], dag(rader[Math.round(forsta)]), { dx: smal() ? 12 : -14, dy: smal() ? -30 : -22, ungefar: false });
+  const lapp = etikett(at, text(e.place).split(/ \(|, /)[0], dag(rader[Math.round(forsta)]), { dx: smal() ? 12 : -14, dy: smal() ? -30 : -22, ungefar: false });
   // Riktningen från platsen: prickar längs storcirkeln mot punkten under kometen
   const fran = latLonToVec3(at[1], at[0], 1), PRICKAR = 26;
   /** Punkten andelen u av vägen längs storcirkeln från platsen till enhetsvektorn till. */
@@ -60,6 +60,7 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
         m.material.opacity = 0.85 * syns; m.visible = syns > 0.01;
       });
       lapp.tand(f >= forsta - 1e-6);
+      if (post.track.camera) lapp.visa(!smal() || f < 6); // på en smal skärm hamnar platsen snart bakom rutan
       return dag(rader[Math.floor(f + 1e-6)]);
     },
     /** Kameran följer kometen och drar sig mot platsen, så att båda syns när händelsen börjar. */
@@ -67,6 +68,11 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
     /** Smal skärm: ytan mellan sidhuvudet och rutan är låg, så klotet är mindre och vänt mer mot norr; annars hamnar England bakom sidhuvudet. */
     kamera(ms) {
       const f = kl((ms - START) / (STOPP - START)) * sista, n = Math.min(sista - 1, Math.floor(f)), k = mjuk(START, STOPP * 0.55, ms);
+      const fasta = post.track.camera; // [rad, latitud, longitud, zoom]: när kometen far över stora delar av himlen
+      if (fasta) {
+        const [, lat, lon, zoom] = kameraKurva(fasta, f);
+        return { lat: smal() ? lat + (radVid(rader, f, [LON])[LAT] - lat) * 0.6 : lat, lon, zoom: zoom * (smal() ? 0.74 : 1) }; // smal skärm: den fria ytan är låg, så kameran går närmare kometen
+      }
       const kometLon = rader[n][LON] + (rader[n + 1][LON] - rader[n][LON]) * (f - n);
       return { lat: smal() ? 24 : 16, lon: at[0] + (kometLon - at[0]) * (0.88 - 0.14 * k), zoom: smal() ? 0.68 : 0.92 };
     },
