@@ -17,6 +17,63 @@
     "es": "Los dientes de madera de Washington, la Gran Muralla vista desde el espacio, la nariz de la Esfinge, «Que coman pasteles», la Tierra plana y El Dorado: seis cosas que mucha gente ha oído, y cómo una afirmación se difunde y se convierte en «verdad».",
     "fr": "Les dents en bois de Washington, la Grande Muraille vue de l’espace, le nez du Sphinx, « Qu’ils mangent de la brioche », la Terre plate et l’Eldorado : six choses que beaucoup ont entendues, et comment une affirmation se répand et devient « la vérité »."
   },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "George Washingtons löständer innehöll inget trä. De var gjorda av bland annat mässing, bly, guld, djurtänder och människotänder.",
+        "en": "George Washington’s false teeth contained no wood. They were made of brass, lead, gold, animal teeth and human teeth, among other things.",
+        "de": "George Washingtons Zahnprothesen enthielten kein Holz. Sie bestanden unter anderem aus Messing, Blei, Gold, Tierzähnen und Menschenzähnen.",
+        "es": "La dentadura postiza de George Washington no tenía madera. Estaba hecha, entre otras cosas, de latón, plomo, oro, dientes de animales y dientes humanos.",
+        "fr": "Le dentier de George Washington ne contenait pas de bois. Il était fait, entre autres, de laiton, de plomb, d’or, de dents d’animaux et de dents humaines."
+      },
+      "sources": ["wp-george-washingtons-teeth", "smithsonian-washington-teeth"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Medeltidens lärda visste att jorden är rund. Striden om Columbus resa 1492 gällde hur stor den är.",
+        "en": "Medieval scholars knew that the Earth is round. The dispute over Columbus’s voyage in 1492 was about how big it is.",
+        "de": "Die Gelehrten des Mittelalters wussten, dass die Erde rund ist. Beim Streit um die Fahrt des Kolumbus 1492 ging es darum, wie groß sie ist.",
+        "es": "Los sabios medievales sabían que la Tierra es redonda. La disputa sobre el viaje de Colón en 1492 trataba de su tamaño.",
+        "fr": "Les savants du Moyen Âge savaient que la Terre est ronde. Le débat sur le voyage de Colomb en 1492 portait sur sa taille."
+      },
+      "sources": ["wp-flat-earth-myth"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Det finns inga belägg för att Marie Antoinette sa ”Låt dem äta kakor”. Orden tillskrevs henne först ett halvt sekel efter hennes död.",
+        "en": "There is no evidence that Marie Antoinette said “Let them eat cake”. The words were first attributed to her half a century after her death.",
+        "de": "Es gibt keine Belege dafür, dass Marie Antoinette „Sollen sie doch Kuchen essen“ sagte. Die Worte wurden ihr erst ein halbes Jahrhundert nach ihrem Tod zugeschrieben.",
+        "es": "No hay pruebas de que María Antonieta dijera «Que coman pasteles». Las palabras no se le atribuyeron hasta medio siglo después de su muerte.",
+        "fr": "Rien ne prouve que Marie-Antoinette ait dit « Qu’ils mangent de la brioche ». Ces mots ne lui ont été attribués qu’un demi-siècle après sa mort."
+      },
+      "sources": ["wp-let-them-eat-cake", "history-marie-antoinette"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vem tog bort Sfinxens näsa? Den var skadad flera hundra år före Napoleon, och spår tyder på att det gjordes med avsikt. Men olika författare har skyllt på olika personer.",
+        "en": "Who removed the Sphinx’s nose? It was damaged several hundred years before Napoleon, and there are signs that it was done on purpose. But different writers have blamed different people.",
+        "de": "Wer hat die Nase der Sphinx entfernt? Sie war schon mehrere hundert Jahre vor Napoleon beschädigt, und Spuren deuten auf Absicht hin. Doch verschiedene Autoren gaben verschiedenen Personen die Schuld.",
+        "es": "¿Quién quitó la nariz de la Esfinge? Ya estaba dañada varios cientos de años antes de Napoleón, y hay indicios de que se hizo a propósito. Pero distintos autores han culpado a personas distintas.",
+        "fr": "Qui a retiré le nez du Sphinx ? Il était endommagé plusieurs centaines d’années avant Napoléon, et des indices suggèrent un geste délibéré. Mais différents auteurs ont accusé des personnes différentes."
+      },
+      "sources": ["wp-great-sphinx"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Washington betalade förslavade människor för tänder. Vi vet inte om just de tänderna satt i hans egna proteser.",
+        "en": "Washington paid enslaved people for teeth. We do not know whether those teeth ended up in his own dentures.",
+        "de": "Washington bezahlte versklavte Menschen für Zähne. Wir wissen nicht, ob gerade diese Zähne in seinen eigenen Prothesen saßen.",
+        "es": "Washington pagó a personas esclavizadas por dientes. No sabemos si esos dientes acabaron en sus propias prótesis.",
+        "fr": "Washington a payé des personnes réduites en esclavage pour des dents. Nous ne savons pas si ces dents ont fini dans ses propres prothèses."
+      },
+      "sources": ["wp-george-washingtons-teeth"]
+    }
+  ],
   "review": "source-checked",
   "audience": {"sv":"Gymnasiet","en":"Swedish upper secondary school","de":"Gymnasium","es":"Bachillerato","fr":"Lycée"},
   "steps": [

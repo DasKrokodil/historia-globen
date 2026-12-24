@@ -268,15 +268,15 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
-Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare, tidig sapiens (Jebel Irhoud), Harbin och LB1 (`ARTBILDER_SOK` i skriptet) och hämtar de främsta träffarna per art:
+Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:
 
 ```bash
-python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
+python3 tools/hamta_lokalt.py --namn artbilder-2 --artbilder --push
 ```
 
 - **Resultat:** `artbilder.json` har per art alla kandidater med licensklass, upphovsperson, kredit, beskrivning och filsida, och vilka som hämtades (`--per-art N`, standard 6). Hittades inget, står arten där utan kandidater, och det betyder inte att en fri bild saknas; en sökning som stoppades står under `ej_sokt` och tas om nästa gång.
 - **Skriptet godkänner ingen bild.** Agenten öppnar varje filsida och kontrollerar både fotografens licens och **skulptörens rätt** (uppladdad av skulptören själv, en VRTS-bekräftelse som namnger skulptören och täcker verket, eller fritt av ålder; fotografens licens räcker inte), att motivet är en grå omålad approximation och vilken skalle den bygger på. `forhistoriker` granskar varje bild före release.
-- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-1` finns".
+- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-2` finns".
 
 ## Terräng till platsens karta (#3018)
 

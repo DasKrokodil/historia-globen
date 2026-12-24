@@ -13,6 +13,8 @@ import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
 import { setIconLabel } from '../ui/icons.js';
+import { isProva } from '../prova.js';
+import { hasPoint } from '../global-events.js';
 import { themeStops, themeSequence, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
 
 export function createPlayback(app) {
@@ -32,12 +34,20 @@ export function createPlayback(app) {
     if (focus.type === 'place') {
       // Lokala pauser gäller också i kort med färre än tolv händelser (#3751).
       if (focus.place?.localStops?.length) return themeSequence(placeStops(focus.place, focus.themeEvents));
-      return sparsePlaceEvents(focus.themeEvents);
+      return sparsePlaceEvents(focus.themeEvents, { byDensity: isProva('gles') });
     }
     return focus.type === 'theme' && !scrubbing ? themeSequence(focus.themeEvents) : null;
   };
   const PLACE_ROLL_MS = 1800; // Följ plats (#4181): så lång tid rullar Spela fram till nästa händelse
   const placeCalm = () => layers.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Provläget teman (#4611, ?prova=teman): temats stopp vrider globen till händelsen. Föregående och Nästa flyger som turerna,
+  // uppspelningen lugnare, och med Lugn rörelse eller prefers-reduced-motion byter vyn utan flygning. Global händelse: kameran står kvar.
+  const THEME_STEP_MS = 900, THEME_PLAY_MS = 2200;
+  function turnToThemeStop(hit, stepped) {
+    if (!isProva('teman') || state.focus?.type !== 'theme' || !hasPoint(hit)) return;
+    globe.flyTo(hit._lat, hit._lon, placeCalm() ? 1 : stepped ? THEME_STEP_MS : THEME_PLAY_MS);
+    app.flatMap?.reveal(hit._lat, hit._lon);
+  }
   const activePlaceSequence = () => layers.pause.theme ? placeSequence(state.focus) : null;
   function nextPlaceEvent(events = activePlaceSequence()) {
     return events?.find(e => !shownStops.has(themeKey(e)) && e.start >= timeline.year) ?? null;
@@ -162,7 +172,7 @@ export function createPlayback(app) {
    * Platsens eller temats stopp (#1255): tiden står på händelsens år, så nästa Spela fortsätter till nästa. Stoppet väntar alltid på Fortsätt
    * (beslut 2026-12-13, #3563; ersätter de två sekundernas nedräkning i glesa platser från #2554): pausrutan och skärmläsaren säger det.
    */
-  function showThemeStop(hit) {
+  function showThemeStop(hit, { stepped = false } = {}) {
     // Stoppet sparas som visat, så att en omritning under pausen inte ger samma stopp igen vid Fortsätt.
     // stopping hindrar att tidsflytten nedan tömmer shownStops och kön (change-lyssnaren).
     shownStops.add(themeKey(hit));
@@ -178,6 +188,7 @@ export function createPlayback(app) {
     timeline.year = hit.start;
     stopping = false;
     app.store.setSelected(hit.id);
+    turnToThemeStop(hit, stepped);
     panel.showDetail(hit, matchMedia('(min-width: 761px)').matches);
     // Som krigens och resornas stopp: faktarutans plats och raden "Nästa paus" (nästa i kön, aldrig stoppet man står på)
     $('app').classList.toggle('has-detail', !$('detail').hidden);
@@ -229,7 +240,7 @@ export function createPlayback(app) {
     shownStops = new Set(events.slice(0, index + 1).map(themeKey));
     themeQueue = events.slice(index + 1).filter(e => e.start === target.start);
     finishing = false;
-    showThemeStop(target);
+    showThemeStop(target, { stepped: true });
     app.address?.flush({ push: true });
   }
   // Växeln Spola tiden (#3650): av = hoppa mellan händelserna, på = tiden spolar med paus vid varje händelse och stegraden kommer tillbaka

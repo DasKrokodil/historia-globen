@@ -212,7 +212,9 @@ export function createSurfaces(closes = CLOSES) {
       const left = others.slice(), drop = [];
       const take = pick => { const i = left.findIndex(pick); if (i < 0) return false; drop.push(left.splice(i, 1)[0][1]); return true; };
       if (las(self)) while (left.filter(([, m]) => las(m)).length + 1 > rule.las && take(([, m]) => las(m)));
-      while (left.length + 1 > rule.max && take(() => true));
+      // En modal dialog (förslagsformuläret) stängs aldrig för att något annat öppnas ovanpå den (S-01, #4656): det ifyllda skulle gå förlorat.
+      // En yta som öppnas av sig själv (passive) viker däremot för den som förut.
+      while (left.length + 1 > rule.max && take(([, m]) => passive || !m.modal));
       if (passive && drop.length) self.close(false, id);
       else for (const m of drop) m.close(false, id);
     },

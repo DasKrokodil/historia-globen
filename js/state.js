@@ -9,6 +9,8 @@
 // Tidslinjens gränser (#1141): de bor här, och inte i timeline.js, så att adressformatet (js/url-state.js) och andra moduler
 // kan läsa dem utan att dra med tidsreglaget, modellen och språkfilerna. timeline.js exporterar dem vidare.
 // Människans läge går cirka 100 000 år bakåt (beslut 2026-11-10, #1088): 100 000 f.Kr. är astronomiskt år -99999
+import { PROVLAGE } from './prova-bygge.js';
+import { provaNamn } from './prova.js';
 export const MIN_YEAR = -99999;
 // Tidslinjen slutar i dag enligt datorns klocka, men aldrig före 2026 då datan senast kontrollerades (#229)
 export const MAX_YEAR = Math.max(2026, new Date().getFullYear());
@@ -125,7 +127,8 @@ export const GEOLOGIC_ENABLED = false;
 const PREVIEW_FLAG = /(?:^|[?&])geologi=1(?:&|$)/;
 export const geologicPreview = search => PREVIEW_FLAG.test(String(search ?? ''));
 /** Får adressen läsa och skriva jordens läge (`d` och `ma`)? Ja när det är slaget på för alla (GEOLOGIC_ENABLED) eller förhandsvisningen är begärd. */
-export const geologicAllowed = (search = globalThis.location?.search) => GEOLOGIC_ENABLED || geologicPreview(search);
+export const geologicAllowed = (search = globalThis.location?.search, byggt = PROVLAGE) =>
+  GEOLOGIC_ENABLED || geologicPreview(search) || provaNamn(search, byggt).has('jorden'); // provläget ?prova=jorden (#397), bara i dev-bygget
 /** Jordens läge, tiden i miljoner år före nutid (`ma`): 0 är i dag. Övre gränsen är rund och generös; de riktiga gränserna kommer ur data/geologi.json i #3778. */
 export const GEOLOGIC_MIN_MA = 0;
 export const GEOLOGIC_MAX_MA = 4600;

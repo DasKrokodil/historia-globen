@@ -2,11 +2,14 @@
 """Visar att JSON Schema-kontrollen stoppar ett avsiktligt fel (#391)."""
 import copy
 import json
+import os
+import queue
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -21,24 +24,71 @@ FOOTPRINT_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-footprint.json
 if not DIST.is_dir():
     subprocess.run(['bash', 'scripts/build-site.sh'], cwd=ROOT, check=True)
 
-def rejects(fixture, *expected):
+# Snabbheten (#4581): varje fall startar validate-site.py utan de två långsamma stegen (platsgränserna och omräkningen av de
+# genererade filerna), flera i taget, på kopior av dist/ med hårda länkar. FIXTURE och testposten i empires kör hela skriptet.
+QUICK = '--hoppa=platser,genererat'
+
+
+def link_or_copy(src, dst):
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def copy_site(tmp):
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site, copy_function=link_or_copy)
+    return site
+
+
+def put(path, data):
+    """Byter en fil i kopian. Filen tas bort först: en hård länk delar innehåll med dist/, som aldrig får skrivas över."""
+    path.unlink(missing_ok=True)
+    path.write_bytes(data)
+
+
+def put_json(path, doc):
+    put(path, json.dumps(doc, ensure_ascii=False).encode('utf-8'))
+
+
+def validate(site, *args):
+    return subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site), *args],
+                          cwd=ROOT, text=True, capture_output=True)
+
+
+def run_cases(relpath, docs):
+    """Kör validate-site.py en gång per dokument, parallellt, och ger resultaten i samma ordning."""
+    workers = min(len(docs), os.cpu_count() or 2)
     with tempfile.TemporaryDirectory() as tmp:
-        broken = Path(tmp) / 'dist'
-        shutil.copytree(DIST, broken)
-        shutil.copyfile(fixture, broken / 'data' / 'events.json')
-        result = subprocess.run(
-            [sys.executable, '-I', 'scripts/validate-site.py', str(broken)],
-            cwd=ROOT,
-            text=True,
-            capture_output=True,
-        )
+        free = queue.Queue()
+        for i in range(workers):
+            free.put(copy_site(Path(tmp) / str(i)))
+
+        def one(doc):
+            site = free.get()
+            try:
+                put_json(site / relpath, doc)
+                return validate(site, QUICK)
+            finally:
+                free.put(site)
+
+        with ThreadPoolExecutor(workers) as pool:
+            return list(pool.map(one, docs))
+
+
+def rejects(fixture, *expected, args=(QUICK,)):
+    with tempfile.TemporaryDirectory() as tmp:
+        broken = copy_site(tmp)
+        put(broken / 'data' / 'events.json', fixture.read_bytes())
+        result = validate(broken, *args)
     if result.returncode == 0:
         raise SystemExit(f'Förväntade att {fixture.name} underkänns.')
     for one in expected:
         if one not in result.stderr:
             raise SystemExit(f'{fixture.name} underkändes av fel skäl (saknar {one!r}):\n{result.stderr}')
 
-rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
+rejects(FIXTURE, "obligatoriska fältet 'title' saknas", args=())  # hela skriptet: ett fel ger underkänd kontroll
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
 # Hela jorden (#3386): bara scope "global" får sakna plats, och en global händelse har ingen punkt
 rejects(GLOBAL_FIXTURE, "medvetet-utan-plats): location saknas (bara en global händelse",
@@ -51,26 +101,15 @@ rejects(FOOTPRINT_FIXTURE, "medvetet-oppen-ring): footprint: ringen är inte slu
         "medvetet-global-med-yta): footprint får inte stå på en global händelse")
 
 # Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
-with tempfile.TemporaryDirectory() as tmp:
-    site = Path(tmp) / 'dist'
-    shutil.copytree(DIST, site)
-    route_path = site / 'data' / 'routes' / 'columbus.json'
-    original = json.loads(route_path.read_text(encoding='utf-8'))
-
-    doc = copy.deepcopy(original)
-    legs = doc['routes'][0]['legs']
-    legs[0]['mode'] = 'ship'
-    legs[1]['mode'] = 'camel'
-    route_path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
-    result = subprocess.run(
-        [sys.executable, '-I', 'scripts/validate-site.py', str(site)],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-    )
-    if result.returncode == 0 or "'camel' finns inte i enum" not in result.stderr \
-            or "'ship' finns inte i enum" in result.stderr:
-        raise SystemExit(f'ruttens mode "ship" ska godkännas och okänt värde underkännas:\n{result.stderr}')
+original = json.loads((DIST / 'data' / 'routes' / 'columbus.json').read_text(encoding='utf-8'))
+doc = copy.deepcopy(original)
+legs = doc['routes'][0]['legs']
+legs[0]['mode'] = 'ship'
+legs[1]['mode'] = 'camel'
+result, = run_cases('data/routes/columbus.json', [doc])
+if result.returncode == 0 or "'camel' finns inte i enum" not in result.stderr \
+        or "'ship' finns inte i enum" in result.stderr:
+    raise SystemExit(f'ruttens mode "ship" ska godkännas och okänt värde underkännas:\n{result.stderr}')
 
 # Bildlager (#1325): exempelfilen övar hela formatet (grund, vektor, bounds), som riktig data ännu inte gör.
 # Den ska godkännas, och varje avsiktligt fel ska underkännas av rätt skäl.
@@ -119,35 +158,31 @@ def image_layer_cases():
     ]
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    site = Path(tmp) / 'dist'
-    shutil.copytree(DIST, site)
-    target = site / 'data' / 'bildlager.json'
-
-    def run(doc):
-        target.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
-        return subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site)],
-                              cwd=ROOT, text=True, capture_output=True)
-
-    good = json.loads(IMAGE_FIXTURE.read_text(encoding='utf-8'))
-    result = run(good)
-    if result.returncode != 0:
-        raise SystemExit(f'{IMAGE_FIXTURE.name} ska godkännas:\n{result.stderr}')
-    # Delvis överlapp i tid och på kartan är tillåtet för en kartbotten (#3018, beslut 2026-12-11): grannländer som Danmark och Polen
+def changed(good, change):
     doc = copy.deepcopy(good)
-    doc['layers'][1]['slices'][2]['bounds'] = [14, 55.5, 17, 57]
-    result = run(doc)
-    if result.returncode != 0:
-        raise SystemExit(f'Bildlager, grund-skivor med delvis överlapp ska godkännas:\n{result.stderr}')
-    cases = image_layer_cases()
-    for name, change, expected in cases:
-        doc = copy.deepcopy(good)
-        change(doc)
-        result = run(doc)
+    change(doc)
+    return doc
+
+
+def check_rejected(label, cases, results):
+    for (name, _, expected), result in zip(cases, results):
         if result.returncode == 0:
-            raise SystemExit(f'Bildlager, {name}: förväntade att filen underkänns.')
+            raise SystemExit(f'{label}, {name}: förväntade att filen underkänns.')
         if expected not in result.stderr:
-            raise SystemExit(f'Bildlager, {name}: underkändes av fel skäl:\n{result.stderr}')
+            raise SystemExit(f'{label}, {name}: underkändes av fel skäl:\n{result.stderr}')
+
+
+good = json.loads(IMAGE_FIXTURE.read_text(encoding='utf-8'))
+# Delvis överlapp i tid och på kartan är tillåtet för en kartbotten (#3018, beslut 2026-12-11): grannländer som Danmark och Polen
+overlap = copy.deepcopy(good)
+overlap['layers'][1]['slices'][2]['bounds'] = [14, 55.5, 17, 57]
+cases = image_layer_cases()
+results = run_cases('data/bildlager.json', [good, overlap] + [changed(good, change) for _, change, _ in cases])
+if results[0].returncode != 0:
+    raise SystemExit(f'{IMAGE_FIXTURE.name} ska godkännas:\n{results[0].stderr}')
+if results[1].returncode != 0:
+    raise SystemExit(f'Bildlager, grund-skivor med delvis överlapp ska godkännas:\n{results[1].stderr}')
+check_rejected('Bildlager', cases, results[2:])
 
 # Ortnamn för regionvyn (#1643): de riktiga filerna godkänns ovan (dist/ är byggd), och en fil som bryter mot schemat underkänns.
 def ortnamn_cases():
@@ -168,20 +203,9 @@ def ortnamn_cases():
     ]
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    site = Path(tmp) / 'dist'
-    shutil.copytree(DIST, site)
-    target = site / 'data' / 'ortnamn' / 'skane.json'
-    good = json.loads(target.read_text(encoding='utf-8'))
-    for name, change, expected in ortnamn_cases():
-        doc = copy.deepcopy(good)
-        change(doc)
-        target.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
-        result = subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site)], cwd=ROOT, text=True, capture_output=True)
-        if result.returncode == 0:
-            raise SystemExit(f'Ortnamn, {name}: förväntade att filen underkänns.')
-        if expected not in result.stderr:
-            raise SystemExit(f'Ortnamn, {name}: underkändes av fel skäl:\n{result.stderr}')
+good = json.loads((DIST / 'data' / 'ortnamn' / 'skane.json').read_text(encoding='utf-8'))
+cases_on = ortnamn_cases()
+check_rejected('Ortnamn', cases_on, run_cases('data/ortnamn/skane.json', [changed(good, change) for _, change, _ in cases_on]))
 
 validator_source = (ROOT / 'scripts' / 'validate-site.py').read_text(encoding='utf-8')
 helpers = {'date': date, 're': re, 'urlsplit': urlsplit}
@@ -368,14 +392,13 @@ for name, g, expected in capital_point_cases:
         raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl: {problems}')
 # Hela valideraren på en kopia av dist/ med testposten: en grupp utan fil godtas när den har capitalPoint, och källorna kontrolleras
 with tempfile.TemporaryDirectory() as tmp:
-    site = Path(tmp) / 'dist'
-    shutil.copytree(DIST, site)
+    site = copy_site(tmp)
     target = site / 'data' / 'empires' / 'index.json'
     doc = json.loads(target.read_text(encoding='utf-8'))
     for name, g, expected in [('godkänd', test_state(), None),
                               ('okänd källa', test_state(cp_sources=['finns-inte-2930']), 'källan finns-inte-2930 finns inte')]:
-        target.write_text(json.dumps({**doc, 'groups': doc['groups'] + [g]}, ensure_ascii=False), encoding='utf-8')
-        result = subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site)], cwd=ROOT, text=True, capture_output=True)
+        put_json(target, {**doc, 'groups': doc['groups'] + [g]})
+        result = validate(site)  # hela skriptet, så att även en godkänd körning av alla steg provas
         if expected is None and (result.returncode != 0 or 'teststat-2930' in result.stderr):
             raise SystemExit(f'Stat utan känd gräns, {name}: testposten ska godkännas av valideraren:\n{result.stderr}')
         if expected is not None and (result.returncode == 0 or expected not in result.stderr):
