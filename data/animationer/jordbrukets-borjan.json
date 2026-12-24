@@ -4,14 +4,14 @@
   "view": "world",
   "years": [[1500, -9999], [5000, -8349], [8300, -7049], [10800, -6999], [15700, -4999], [18800, -3499], [21200, -2499], [24000, -1799]],
   "labels": [
-    {"event": "jordbrukets-borjan", "name": {"sv": "Bördiga halvmånen", "en": "Fertile Crescent", "de": "Fruchtbarer Halbmond", "es": "Creciente Fértil", "fr": "Croissant fertile"}, "dy": -18, "side": "west", "keep": "all"},
-    {"event": "hirs-i-cishan", "name": {"sv": "Norra Kina: hirs", "en": "Northern China: millet", "de": "Nordchina: Hirse", "es": "Norte de China: mijo", "fr": "Chine du Nord : millet"}, "dy": -16},
-    {"event": "ris-borjar-tamjas-vid-huxi", "name": {"sv": "Yangtze: ris", "en": "Yangtze: rice", "de": "Jangtse: Reis", "es": "Yangtsé: arroz", "fr": "Yangtsé : riz"}, "dy": 8, "keep": "all"},
-    {"event": "majsen-tams-i-balsasdalen", "name": {"sv": "Mexiko: majs", "en": "Mexico: maize", "de": "Mexiko: Mais", "es": "México: maíz", "fr": "Mexique : maïs"}, "side": "west", "dy": 10, "keep": "all"},
+    {"event": "jordbrukets-borjan", "name": {"sv": "Bördiga halvmånen", "en": "Fertile Crescent", "de": "Fruchtbarer Halbmond", "es": "Creciente Fértil", "fr": "Croissant fertile"}, "dy": -34, "keep": "all"},
+    {"event": "hirs-i-cishan", "name": {"sv": "Norra Kina: hirs", "en": "Northern China: millet", "de": "Nordchina: Hirse", "es": "Norte de China: mijo", "fr": "Chine du Nord : millet"}, "dy": -22},
+    {"event": "ris-borjar-tamjas-vid-huxi", "name": {"sv": "Yangtze: ris", "en": "Yangtze: rice", "de": "Jangtse: Reis", "es": "Yangtsé: arroz", "fr": "Yangtsé : riz"}, "dy": 24, "keep": "all"},
+    {"event": "majsen-tams-i-balsasdalen", "name": {"sv": "Mexiko: majs", "en": "Mexico: maize", "de": "Mexiko: Mais", "es": "México: maíz", "fr": "Mexique : maïs"}, "dy": 32, "keep": "all"},
     {"event": "kuk-jordbruk", "name": {"sv": "Nya Guinea: odling", "en": "New Guinea: farming", "de": "Neuguinea: Anbau", "es": "Nueva Guinea: cultivo", "fr": "Nouvelle-Guinée : culture"}, "dy": 28, "side": "west"},
-    {"event": "lamor-och-alpackor-tams", "name": {"sv": "Anderna: lamor", "en": "Andes: llamas", "de": "Anden: Lamas", "es": "Andes: llamas", "fr": "Andes : lamas"}, "dy": 10, "keep": "all"},
+    {"event": "lamor-och-alpackor-tams", "name": {"sv": "Anderna: lamor", "en": "Andes: llamas", "de": "Anden: Lamas", "es": "Andes: llamas", "fr": "Andes : lamas"}, "dy": 10, "keep": "wide"},
     {"event": "durran-tams-i-ostra-sudan", "name": {"sv": "Sudan: durra", "en": "Sudan: sorghum", "de": "Sudan: Sorghum", "es": "Sudán: sorgo", "fr": "Soudan : sorgho"}, "dy": 14},
-    {"event": "parlhirs-tams-i-norra-mali", "name": {"sv": "Mali: pärlhirs", "en": "Mali: pearl millet", "de": "Mali: Perlhirse", "es": "Malí: mijo perla", "fr": "Mali : mil"}, "side": "west", "dy": -4},
+    {"event": "parlhirs-tams-i-norra-mali", "name": {"sv": "Mali: pärlhirs", "en": "Mali: pearl millet", "de": "Mali: Perlhirse", "es": "Malí: mijo perla", "fr": "Mali : mil"}, "side": "west", "dy": -24},
     {"event": "odlade-vaxter-vid-riverton", "name": {"sv": "Illinois: solros", "en": "Illinois: sunflower", "de": "Illinois: Sonnenblume", "es": "Illinois: girasol", "fr": "Illinois : tournesol"}, "side": "west", "dy": -10}
   ]
 }
