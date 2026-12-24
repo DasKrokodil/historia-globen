@@ -1849,6 +1849,7 @@
   "geo.about.dug": "A map of finds shows where people have dug, not where life existed. That nothing has been found does not mean nothing was there.",
   "geo.about.dating": "Ages are given as about N million years ago. The boundaries between periods follow the international time scale from the ICS (table version 2026-06), which is revised continuously.",
   "geo.about.source": "Coastlines for earlier times, where available, come from Kocsis and Scotese: PaleoMAP PaleoCoastlines v7.3 (CC BY 4.0). Position east–west is less certain than north–south, and other models give other positions.",
+  "geo.about.measure": "Trial mode measurement: {n} map changes, {avg} ms on average and {max} ms at most from change to drawn picture.",
   "geo.overview.label": "Overview: the whole of Earth’s history",
   "geo.overview.phan": "The Phanerozoic, where the maps are, is the most recent {ma} million years or so, about {pct}% of the row.",
   "geo.overview.human": "Human history on the globe, about {years} years, is about {pct}% of the row and does not fit in a single pixel. That is why it is not drawn.",

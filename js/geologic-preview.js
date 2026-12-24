@@ -59,6 +59,7 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   const show = () => { const on = store.state.domain === 'geologic'; body.classList.toggle('geo-preview', on); root.hidden = !on; if (!on) player.pause(); };
   store.subscribe(({ type }) => { if (type === 'domain') show(); });
   show();
+  if (prova) app?.globe?.canvas.addEventListener('hg:base', e => slider.addSwap(e.detail.frame)); // mätningen #1521
   if (prova && app?.globe) fitGlobe({ app, store, root, masthead, first });
   return { scale, player, slider, root, modeSwitch };
 }

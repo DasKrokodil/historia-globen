@@ -1849,6 +1849,7 @@
   "geo.about.dug": "Un mapa de hallazgos muestra dónde se ha excavado, no dónde había vida. Que no se haya encontrado nada no significa que no hubiera nada.",
   "geo.about.dating": "Las edades se dan como «hace unos N millones de años». Los límites entre períodos siguen la escala de tiempo internacional de la ICS (versión de la tabla 2026-06), que se revisa de forma continua.",
   "geo.about.source": "Las costas de épocas anteriores, cuando existen, proceden de Kocsis y Scotese: PaleoMAP PaleoCoastlines v7.3 (CC BY 4.0). La posición este–oeste es menos segura que la norte–sur, y otros modelos dan otras posiciones.",
+  "geo.about.measure": "Medición en el modo de prueba: {n} cambios de mapa, {avg} ms de media y {max} ms como máximo desde el cambio hasta la imagen dibujada.",
   "geo.overview.label": "Resumen: toda la historia de la Tierra",
   "geo.overview.phan": "El Fanerozoico, para el que hay mapas, son los últimos {ma} millones de años aproximadamente, cerca del {pct} % de la fila.",
   "geo.overview.human": "La historia humana en el globo, unos {years} años, es cerca del {pct} % de la fila y no cabe en un píxel. Por eso no está dibujada.",

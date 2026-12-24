@@ -181,6 +181,14 @@ export class GeologicSlider {
     this._drawMark();
   }
 
+  /** Mätraden i Om kartan (#1521), bara i provläget: antal kartbyten och tiden från byte till ritad bild, så att den går att läsa av i en telefon. */
+  addSwap(ms) {
+    const m = this.swaps ??= { n: 0, sum: 0, max: 0 };
+    m.n++; m.sum += ms; m.max = Math.max(m.max, ms);
+    if (!this.measure) this.about.append(this.measure = el('p', 'geo-measure'));
+    this.measure.textContent = ui('geo.about.measure', { n: fmtNum(m.n), avg: fmtNum(Math.round(m.sum / m.n)), max: fmtNum(Math.round(m.max)) });
+  }
+
   _drawMark() {
     const { base } = this;
     if (!base) { this.mark.textContent = ui('geo.mark.today'); return; }
