@@ -272,12 +272,16 @@ export function placeEvents(place, events) {
  * Knyter ihop platsernas `includeEvents` (#2333): varje plats av typen `country` får `_claimedElsewhere`, id för händelser som ett
  * annat land listar, så att placeEvents inte räknar dem till det här landet. Landskap får ingen sådan lista, men `_siblings`
  * (#1847): de andra landskapen med samma `partOf`, som inPlace använder så att kustmarginalen inte tar land i ett syskonlandskap.
+ * En region (`region` med `partOf`, #4768) får samma lista som sitt land, så att Vatikanstatens händelser inte räknas till Lazio.
  * Andra typer får ingenting och påverkas inte. Anropas av loadPlaces i js/model.js (och av testerna) med alla platser; ger samma lista tillbaka.
  */
 export function linkIncludeEvents(places) {
   const countries = places.filter(p => p?.type === 'country');
   for (const p of countries) {
     p._claimedElsewhere = new Set(countries.filter(q => q !== p).flatMap(q => q.includeEvents ?? []));
+  }
+  for (const p of places.filter(p => p?.type === 'region' && p.partOf)) {
+    p._claimedElsewhere = new Set(countries.filter(q => q.id !== p.partOf).flatMap(q => q.includeEvents ?? []));
   }
   for (const p of places.filter(p => p?.type === 'landskap')) {
     p._siblings = places.filter(q => q !== p && q?.type === 'landskap' && q.partOf === p.partOf && hasBoundary(q));

@@ -221,6 +221,8 @@ def link(places):
     for p in all_linked.values():
         if p.type == 'country':
             p.elsewhere = set().union(*[q.include for q in countries if q.id != p.id])
+        if p.type == 'region' and p.place.get('partOf'):   # en region räknas som sitt land (#4768)
+            p.elsewhere = set().union(*[q.include for q in countries if q.id != p.place['partOf']])
         if p.type == 'landskap':
             p.siblings = [q for q in shown if q.id != p.id and q.type == 'landskap' and q.place.get('partOf') == p.place.get('partOf')]
     return all_linked, shown
