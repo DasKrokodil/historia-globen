@@ -4086,6 +4086,7 @@ async function run(browser, vp) {
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
+      { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
