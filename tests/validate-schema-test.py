@@ -302,7 +302,7 @@ citat_problems = helpers['citat_problems']
 citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))
 quote = {'id': 'testcitat', 'original': {'lang': 'en', 'text': 'Example words.'}, 'translation': {'sv': 'Exempelord.'},
          'person': {'sv': 'Exempelperson'}, 'year': -99, 'event': event_doc['events'][0]['id'],
-         'sources': [{'id': known, 'locator': 's. 1'}], 'rights': 'short-quote', 'review': 'draft'}
+         'sources': [{'id': known, 'locator': 's. 1'}], 'rights': 'short-quote', 'context': {'sv': 'Sammanhang.'}, 'review': 'draft'}
 quote_doc = {'schema': 'historia-globen/citat@1', 'citat': [quote]}
 if schema_errors(quote_doc, citat_schema) or citat_problems(quote_doc, src_ids, {e['id'] for e in event_doc['events']}):
     raise SystemExit('Ett giltigt citat ska godkännas av schemat och valideringen.')
@@ -314,6 +314,9 @@ def quote_variant(**changes):
         else:
             q[key] = value
     return {'schema': 'historia-globen/citat@1', 'citat': [q]}
+for ok in (quote_variant(song=True, original={'lang': 'en', 'text': 'x' * 100}), quote_variant(rights='public-domain', context=None, song=True, original={'lang': 'en', 'text': 'a\nb\nc\nd'})):
+    if schema_errors(ok, citat_schema) or citat_problems(ok, src_ids, {e['id'] for e in event_doc['events']}):
+        raise SystemExit('En kort låtrad och en fri låttext ska godkännas.')
 quote_ev_ids = {e['id'] for e in event_doc['events']}
 citat_cases = [
     ('utan källa', schema_errors(quote_variant(sources=[]), citat_schema), 'minst 1 post'),
@@ -323,6 +326,10 @@ citat_cases = [
     ('okänd källa', citat_problems(quote_variant(sources=[{'id': 'finns-inte', 'locator': 's. 1'}]), src_ids, quote_ev_ids), 'källan finns-inte'),
     ('okänd händelse', citat_problems(quote_variant(event='finns-inte'), src_ids, quote_ev_ids), 'händelsen finns-inte'),
     ('för långt kort citat', citat_problems(quote_variant(original={'lang': 'en', 'text': 'x' * 301}), src_ids, quote_ev_ids), 'högst 300 tecken'),
+    ('kort citat utan sammanhang', schema_errors(quote_variant(context=None), citat_schema), "'context' saknas"),
+    ('för lång låttext', citat_problems(quote_variant(song=True, original={'lang': 'en', 'text': 'x' * 101}), src_ids, quote_ev_ids), '2 rader och 100 tecken'),
+    ('låttext med tre rader', citat_problems(quote_variant(song=True, original={'lang': 'en', 'text': 'a\nb\nc'}), src_ids, quote_ev_ids), '2 rader och 100 tecken'),
+    ('omärkt låttext', citat_problems(quote_variant(work={'sv': 'Exempel (sång)'}), src_ids, quote_ev_ids), 'song: true'),
     ('översättning på originalspråket', citat_problems(quote_variant(translation={'sv': 'Exempelord.', 'en': 'Example.'}), src_ids, quote_ev_ids), 'originalets språk'),
     ('tillskrivet utan skäl', schema_errors(quote_variant(attributed={}), citat_schema), "obligatoriska fältet 'reason' saknas"),
     ('tillskrivet med two-sources', citat_problems(quote_variant(attributed={'reason': {'sv': 'Skäl.'}}, review='two-sources'), src_ids, quote_ev_ids), 'two-sources'),
