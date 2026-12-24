@@ -1352,6 +1352,9 @@ async function start() {
     catch (err) { console.error('Provläget Ditt år kunde inte startas', err); }
   }
   // Provläget Spela ett par (#4224): bara med ?prova=par i dev-bygget
+  if (isProva('platt')) {
+    try { (await import('./platt-prov.js')).createPlattProv(app); } catch (err) { console.warn('Provet platt kunde inte laddas', err); }
+  }
   if (isProva('par')) {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
@@ -1360,6 +1363,11 @@ async function start() {
   if (isProva('perspektiv')) {
     try { await (await import('./perspektivlage.js')).createPerspektivlage(app); }
     catch (err) { console.error('Provläget Perspektiv kunde inte startas', err); }
+  }
+  // Provläget Rymden (#60): bara med ?prova=rymden i dev-bygget
+  if (isProva('rymden')) {
+    try { await (await import('./rymden.js')).createRymden(app); }
+    catch (err) { console.error('Provläget Rymden kunde inte startas', err); }
   }
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {

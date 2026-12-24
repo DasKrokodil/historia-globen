@@ -1290,6 +1290,7 @@
   "time.year1": "1 n. Chr.",
   "start.here": "Hier beginnen!",
   "start.line": "Lesen Sie die Karte darunter.",
+  "start.lineTap": "Tippen Sie auf die Karte darunter.",
   "ff.surpriseTarget": "Zu {year} springen",
   "ff.next": "Nächste Karte",
   "jumpBack.from": "Aus dem Jahr {year}",
@@ -2196,5 +2197,8 @@
   "resa.extraAge": "Wann war das? {title}",
   "resa.extraDone": "{n} von {goal} richtig! +{pay} Münzen",
   "resa.backToMachine": "Zur Zeitmaschine",
-  "resa.tick.extra": "Keine Münzen für Treibstoff? Hier gibt es einen Nebenjob. Lohn bekommst du immer!"
+  "resa.tick.extra": "Keine Münzen für Treibstoff? Hier gibt es einen Nebenjob. Lohn bekommst du immer!",
+  "prova.rymden.note": "Schematische Bahnen, keine echten Positionen oder Höhen",
+  "prova.rymden.stop": "Bahnen anhalten",
+  "prova.rymden.start": "Bahnen starten"
 }

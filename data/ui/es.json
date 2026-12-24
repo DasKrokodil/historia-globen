@@ -1290,6 +1290,7 @@
   "time.year1": "1 d. C.",
   "start.here": "¡Empiece aquí!",
   "start.line": "Lea la tarjeta de abajo.",
+  "start.lineTap": "Toque la tarjeta de abajo.",
   "ff.surpriseTarget": "Ir a {year}",
   "ff.next": "Siguiente tarjeta",
   "jumpBack.from": "Desde {year}",
@@ -2196,5 +2197,8 @@
   "resa.extraAge": "¿Cuándo fue esto? {title}",
   "resa.extraDone": "¡{n} de {goal} bien! +{pay} monedas",
   "resa.backToMachine": "A la máquina del tiempo",
-  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!"
+  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!",
+  "prova.rymden.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
+  "prova.rymden.stop": "Detener las órbitas",
+  "prova.rymden.start": "Iniciar las órbitas"
 }

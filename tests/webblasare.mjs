@@ -3140,6 +3140,32 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Rymden (?prova=rymden): objekten i bana följer året, rör sig, går att stanna och öppnar händelsen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(`${BASE}#y=1995`);
+      if (await tp.locator('#prova-rymden').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /js\/rymden/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=rymden#y=1995`);
+      const objekt = () => tp.locator('#prova-rymden .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      await tp.locator('#prova-rymden .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      if (await objekt() !== 'hubble,mir') throw new Error(`1995: ${await objekt()}`);
+      const lage = () => tp.locator('#prova-rymden').evaluate(e => [...e.children].map(c => c.style.transform).join());
+      const fore = await lage();
+      await tp.waitForFunction(f => [...document.getElementById('prova-rymden').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-rymden.png`) });
+      await tp.locator('#prova-banor-stopp').click();
+      await tp.waitForTimeout(1200); // klotet kan glida klart
+      const still = await lage();
+      await tp.waitForTimeout(600);
+      if (await lage() !== still) throw new Error('banorna rör sig efter Stanna banorna');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      await tp.locator('#prova-rymden [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
+      await tp.locator('#detail[data-event-id="hubble-skjuts-upp-1990"]').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -5935,7 +5961,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -9083,7 +9109,9 @@ async function run(browser, vp) {
         const [cx, cy, b] = centers[i], z = zones[i]?.getBoundingClientRect();
         out.box = out.box ?? [Math.round(b.width), Math.round(b.height)];
         if (!z) return;
-        if (z.width < 23.5 || z.height < 23.5) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
+        // Klungans yta i smal skärm (#4576) är 24 × 18 px: högre ryms inte mellan växlaren och linjen (docs/beslut/2026-12-23-klungans-tryckyta-4576.md)
+        const minH = zones[i].classList.contains('tz-cluster') ? 17.5 : 23.5;
+        if (z.width < 23.5 || z.height < minH) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
         if (Math.abs(z.left + z.width / 2 - cx) > 2) out.off.push(`${i}: yta ${Math.round(z.left + z.width / 2)} märke ${Math.round(cx)}`);
         // Märket ligger alltid över ytorna: mitten på märket får aldrig tas av en yta
         const top = document.elementFromPoint(cx, cy);
@@ -9290,7 +9318,8 @@ async function run(browser, vp) {
       await tp.mouse.move(at.x, at.y + 8); await tp.mouse.down(); await tp.mouse.move(at.x + 100, at.y + 8, { steps: 8 }); await tp.mouse.up();
       if (await list.isVisible()) throw new Error('ett drag från en klunga öppnar listan');
       if (await year() === before) throw new Error('ett drag från en klunga flyttar inte året');
-      await tp.mouse.click(at.x, at.y);
+      const flyttad = await mark.boundingBox(); // tidsraden kan ha ändrat höjd när draget flyttade året
+      await tp.mouse.click(flyttad.x + flyttad.width / 2, flyttad.y + flyttad.height / 2);
       const row = list.locator('li button').nth(1);
       const id = await row.getAttribute('data-id');
       await row.click();
@@ -17198,6 +17227,8 @@ async function run(browser, vp) {
       const before = await page.getAttribute('#track', 'aria-valuenow');
       const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || String(e.className) || e.tagName) : null; }, [box.x + box.width * f, box.y + box.height * h]);
       if (hit === 'timebar') { skipped++; continue; } // raden bakom reglaget, inte reglaget
+      // En klunga (#4409) öppnar sin lista i stället för att hoppa. Det får den bara göra ovanför linjen (#4576): längre ner ska trycket hoppa.
+      if (/tff-cluster|tz-cluster/.test(hit) && h * box.height < 14) { skipped++; continue; }
       await page.mouse.click(box.x + box.width * f, box.y + box.height * h);
       await page.waitForFunction(v => document.getElementById('track').getAttribute('aria-valuenow') !== v, before, { timeout: 800 }).catch(() => {}); // året skrivs om vid nästa bildruta
       const after = await page.getAttribute('#track', 'aria-valuenow');
