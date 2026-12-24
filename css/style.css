@@ -2883,9 +2883,10 @@ details.used-by summary:hover { color: var(--parchment); }
 #funfact.ff-s-closed #prova-par-start { display: none; }
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
-#prova-folj { min-height: 32px; font: inherit; }
+#prova-folj, #prova-resa { min-height: 32px; font: inherit; }
+#prova-resa[hidden] { display: none; }
 #prova-folj[aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 2px; }
-@media (max-width: 760px) { #prova-folj { min-height: 44px; } .prova-note { max-width: 260px; } }
+@media (max-width: 760px) { #prova-folj, #prova-resa { min-height: 44px; } .prova-note { max-width: 260px; } }
 /* Provläget Överraska mig (#4459): allt här finns bara när js/overraska.js har startat (#app.prova-overraska). */
 .prova-knapp { min-height: 36px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 999px; background: var(--brass); color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
 .prova-overraska #ff-surprise { display: none; }
