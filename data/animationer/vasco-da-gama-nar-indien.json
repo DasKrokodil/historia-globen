@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Timmar efter avfärden från Restello (Belém) vid Lissabon lördagen den 8 juli 1497 (julianska kalendern, som i källan; klockslaget kl. 8 är antaget). Källa: skeppsjournalen från resan i E. G. Ravensteins utgåva (Hakluyt Society 1898) med hans noter och bilaga F, The Voyage, öppnad 2026-12-24. Dagar ur journalen: Lanzarote natten efter 15 juli, Rio do Ouro 16 juli, Sal 22 juli, Santiago på Kap Verde 27 juli–3 augusti, land i sikte på cirka 30° S 4 november, Sankt Helenabukten 8–16 november, Godahoppsudden siktad 18 november och rundad 22 november, São Brás (Mossel Bay) 25 november–8 december, fågelöarna i Algoabukten 15 december, tillbaka vid korsön 20 december efter motström, fiske vid kusten 28 december (Durnford Point enligt Ravenstein), en liten flod 11–16 januari 1498 (Zavora, 34°25′ Ö, enligt Ravenstein), Quelimane 24 januari–24 februari, Moçambique 2–29 mars, Quirimbas 1 april, söder om Mafia 4 april, på grund vid Mtangata 6 april, Mombasa 7–13 april, Malindi 14–24 april, land i sikte (troligen Ezhimala, Mount Eli) 18 maj och ankring vid Kappad (Capua) 20 maj. OSÄKERT: vägen över södra Atlanten. Journalen ger bara att de for österut från Santiago, 800 leguas till havs den 22 oktober (handskriften har 'samma månad', det vill säga augusti, vilket Ravenstein visar är omöjligt) och land den 4 november. Bågen följer Ravensteins antagande: ekvatorn vid cirka 19° V, inom 600 sjömil från Brasiliens kust och 30° S 15° V den 22 oktober. Han skriver själv att vägen är hypotetisk; punkterna däremellan är utplacerade efter hans beskrivning och utjämnade till en båge. Journalen säger inte på vilken sida Lanzarote passerades; här på den östra. Från Moçambique gjorde flottan ett försök norrut 11–15 mars som visas som stillaliggande. Mellan daterade lägen är farten jämn, och punkter utan datum (till exempel söder om Kap Agulhas) finns för att linjen inte ska gå över land. Hamnarnas lägen ur Wikipedia, flyttade någon mil ut till havs där flottan låg på redden.",
+  "notes": "Timmar efter avfärden från Restello (Belém) vid Lissabon lördagen den 8 juli 1497 (julianska kalendern, som i källan; klockslaget kl. 8 är antaget). Källa: skeppsjournalen från resan i E. G. Ravensteins utgåva (Hakluyt Society 1898) med hans noter och bilaga F, The Voyage, öppnad 2026-12-24. Dagar ur journalen: Lanzarote natten efter 15 juli, Rio do Ouro 16 juli, Sal 22 juli, Santiago på Kap Verde 27 juli–3 augusti, land i sikte på cirka 30° S 4 november, Sankt Helenabukten 8–16 november, Godahoppsudden siktad 18 november och rundad 22 november, São Brás (Mossel Bay) 25 november–8 december, fågelöarna i Algoabukten 15 december, tillbaka vid korsön 20 december efter motström, fiske vid kusten 28 december (Durnford Point enligt Ravenstein), en liten flod 11–16 januari 1498 (Zavora, cirka 24°50′ S 34°25′ Ö, enligt Ravenstein), Quelimane 24 januari–24 februari, Moçambique 2–29 mars, Quirimbas 1 april, söder om Mafia 4 april, på grund vid Mtangata 6 april, Mombasa 7–13 april, Malindi 14–24 april, land i sikte (troligen Ezhimala, Mount Eli) 18 maj och ankring vid Kappad (Capua) 20 maj. RÄTTADE OCH OMSTRIDDA DATUM: Ravenstein har rättat två dagar efter veckodagen (handskriften har 10 januari, torsdagen var den 11, och 17 maj, fredagen var den 18). Källorna skiljer sig om Godahoppsudden: journalen har onsdagen den 22 november, Castanheda och Barros den 20. Flottan var skild åt 17–26 juli; här visas journalskrivarens fartyg, och den orimligt snabba färden från Lanzarote till Rio do Ouro följer av Ravensteins datering (journalen skriver bara 'följande natt'). OSÄKERT: vägen över södra Atlanten. Journalen ger bara att de for österut från Santiago, var cirka 200 leguas därifrån på väg söderut den 18 augusti (två dygns stopp för en bruten rå, som inte visas), 800 leguas till havs på kurs S till V den 22 oktober (handskriften har 'samma månad', det vill säga augusti, vilket Ravenstein visar är omöjligt) och land den 4 november. Bågen följer Ravensteins antagande: ekvatorn vid cirka 19° V, inom 600 sjömil från Brasiliens kust och 30° S 15° V den 22 oktober. Han skriver själv att vägen är hypotetisk; punkterna däremellan är utplacerade efter hans beskrivning och utjämnade till en båge. Journalen säger att de passerade i lä om Lanzarote men anger inget väderstreck; här är vägen ritad öster om ön, vilket är en förenkling. Vägen från Malindi till Indien är ritad som en rak linje; journalen säger bara att de inte såg land på 23 dagar, och Ravenstein skriver att den afrikanska kusten syntes de första dagarna. Från Moçambique gjorde flottan ett försök norrut 11–15 mars som visas som stillaliggande. Mellan daterade lägen är farten jämn, och punkter utan datum (till exempel söder om Kap Agulhas) finns för att linjen inte ska gå över land. Hamnarnas lägen ur registret i Ravensteins utgåva (till exempel Mossel Bay 34°10′ S 22°10′ Ö, Malindi 3°12′ S 40°10′ Ö, Capua 11°20′ N 75°44′ Ö), vid behov flyttade några kilometer ut till havs där flottan låg på redden.",
   "columns": [
     "figure",
     "hour",
@@ -15,15 +15,15 @@
   "camera": [
     [
       0,
-      34,
+      36,
       -12,
-      2.6
+      1.7
     ],
     [
       460,
-      22,
-      -17,
-      2.2
+      24,
+      -16,
+      1.6
     ],
     [
       2548,
@@ -34,7 +34,7 @@
     [
       3292,
       -16,
-      2,
+      9,
       1.2
     ],
     [
@@ -57,16 +57,16 @@
     ],
     [
       7594,
-      3,
-      36,
-      0.88
+      10,
+      40,
+      0.84
     ]
   ],
   "places": [
     {
       "row": 0,
-      "side": "west",
-      "dy": -34,
+      "side": "east",
+      "dy": 0,
       "name": {
         "sv": "Lissabon",
         "en": "Lisbon",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "row": 37,
+      "row": 40,
       "side": "east",
       "dy": 30,
       "reveal": "reached",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "row": 61,
+      "row": 74,
       "side": "west",
       "dy": -20,
       "reveal": "reached",
@@ -102,7 +102,7 @@
       }
     },
     {
-      "row": 64,
+      "row": 77,
       "side": "west",
       "dy": -38,
       "reveal": "reached",
@@ -117,6 +117,7 @@
   ],
   "rows": [
     [0, 0, 38.69, -9.22],
+    [0, 3, 38.62, -9.45],
     [0, 184, 29.1, -13.2],
     [0, 203, 23.6, -16.4],
     [0, 334, 16.8, -22.7],
@@ -152,24 +153,35 @@
     [0, 2857, -30.5, 16.8],
     [0, 2956, -32.65, 17.95],
     [0, 3148, -32.65, 17.95],
+    [0, 3156, -32.65, 17.6],
+    [0, 3170, -33.2, 17.6],
     [0, 3202, -34.4, 18.1],
     [0, 3292, -34.5, 18.35],
-    [0, 3325, -35.0, 20.0],
+    [0, 3324, -35.1, 20.0],
+    [0, 3358, -34.7, 21.8],
     [0, 3370, -34.25, 22.2],
     [0, 3672, -34.25, 22.2],
+    [0, 3774, -34.5, 24.8],
     [0, 3838, -33.95, 26.3],
     [0, 3962, -33.85, 25.75],
-    [0, 3996, -33.7, 27.3],
+    [0, 3978, -34.0, 26.5],
+    [0, 4004, -33.6, 27.6],
+    [0, 4050, -32.4, 29.2],
+    [0, 4098, -31.0, 30.7],
     [0, 4156, -29.1, 32.1],
     [0, 4363, -27.0, 36.0],
     [0, 4492, -24.9, 34.45],
     [0, 4612, -24.9, 34.45],
-    [0, 4659, -23.9, 36.2],
+    [0, 4629, -25.05, 35.2],
+    [0, 4652, -24.3, 35.9],
+    [0, 4677, -23.3, 36.0],
     [0, 4804, -18.1, 37.05],
     [0, 5548, -18.1, 37.05],
-    [0, 5643, -16.6, 40.1],
+    [0, 5640, -16.6, 40.1],
+    [0, 5678, -15.5, 40.95],
     [0, 5692, -15.04, 40.8],
     [0, 6340, -15.04, 40.8],
+    [0, 6359, -14.4, 41.15],
     [0, 6412, -12.4, 40.9],
     [0, 6450, -10.5, 41.0],
     [0, 6490, -8.7, 40.1],
@@ -177,6 +189,7 @@
     [0, 6524, -5.4, 39.3],
     [0, 6556, -4.1, 39.75],
     [0, 6694, -4.1, 39.75],
+    [0, 6723, -3.4, 40.3],
     [0, 6730, -3.22, 40.18],
     [0, 6960, -3.22, 40.18],
     [0, 7536, 12.0, 74.9],
