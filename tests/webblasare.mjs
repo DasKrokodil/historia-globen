@@ -4102,6 +4102,8 @@ async function run(browser, vp) {
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
+      { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
+      { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

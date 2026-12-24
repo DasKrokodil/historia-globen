@@ -32,7 +32,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `stjarnfall`, `raket`, `manfard`, `askmoln`, `balte` och `serie` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 `strid` (ett slag som schematisk skiss) är också byggd, se "Slaget: strid" längre ned.
 
@@ -51,6 +51,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
+| Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -111,7 +112,7 @@ Kometen visas över den plats som hade den rakt ovanför sig. Halley 1066 (varje
 
 - `camera` (valfri) låter kameran följa med: radens nummer, latitud, longitud, zoom. Använd den när kometen far över en stor del av himlen.
 
-## Meteorskuren: `stjarnfall`
+## Meteorskuren: `stjarnfall` (byggd)
 Meteorerna faller som parallella streck över den del av jorden där det är natt. Leoniderna 1833 är förlagan.
 
 - `rows`: minut i världstid, punkten under radianten (latitud, longitud) och punkten under solen (latitud, longitud). `peak` är första, tätaste och sista minuten: strecken blir fler fram till den tätaste och färre efteråt.
@@ -166,7 +167,7 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - `utanKort: true` i en scen döljer faktarutan, och därmed dess bild, så länge animationen visas. Rutans knappar styr då allt.
 - `stilla: true` i en scen betyder att inget rör sig: Spela om visas inte, Platt karta hänvisar inte till en rörelse på jordgloben, och rutan har samma höjd hela tiden så att kartan står still även på mobil.
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
-- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916.
+- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
 - Lägg inte till ringar, sken, skakningar eller moln här.
@@ -177,12 +178,31 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - `events` i posten är händelsernas id i årsordning. **Skriv inga fakta i serien:** plats, år, osäkerhet och källor kommer ur händelserna. Saknas en händelse i serien, lägg den som ett issue och inte som en rad här.
 - **Samma definition för alla** händelser i serien, och skriv den i `caption`. Skriv aldrig vem som var först.
 - `track` har `view`, `years`, `labels` och för jordgloben `camera`:
-  - `view: "world"` är en platt världskarta framför jordgloben, för en serie i flera världsdelar. `view: "globe"` är jordgloben, för en serie som ryms på ena halvan.
+  - `view: "world"` är en platt världskarta framför jordgloben, för en serie i flera världsdelar. `view: "globe"` är jordgloben, för en serie som ryms på ena halvan. Med `frame` (`[väst, syd, öst, nord]`) visar `world` bara en del av världen; en karta över datumgränsen har ett östvärde över 180.
   - `years` är `[millisekund, år]`. Ge täta år mer tid och tomma årtionden mindre, och skriv i `caption` att åren går olika fort.
   - `labels`: korta namn. Två skyltar visas samtidigt; sätt `side` (`west`) och `dy` så att grannar inte krockar. `keep` (`all` eller `wide`) står kvar i slutbilden: välj få, långt från varandra.
 - En händelse med ett ungefärligt spann (`~` eller `?` i `edtf`) tonas in under hela spannet, och skylten visar spannet med "cirka".
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
 - Ge varje plats minst cirka 1,1 sekund i `years`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
+
+**Så gör du en ny serie, steg för steg:**
+1. Välj händelser som redan finns i `data/events.json` och bestäm en definition som gäller alla (till exempel "när rätten beslutades"). Minst 3, högst 30. Saknade händelser blir ett issue, inte en rad i serien.
+2. Öppna källan till varje årtal. Wikipedia och Wikidata räcker inte ensamma. Svarar en sida 403: välj en annan källa, eller lämna ur händelsen.
+3. Skriv banfilen `data/animationer/<id>.json` och posten i `data/moments.json`. Posten ligger på den händelse som bäst representerar serien. Lägg den bredvid de andra serierna och inte sist i filen, så krockar inte öppna pull requests.
+4. `events` och `labels` ska ha samma ordning, efter händelsernas `start`. Har två händelser samma startår tänds de samtidigt.
+5. Ligger platserna i en del av världen: sätt `frame`, så blir kartan större. Välj högst fem skyltar med `keep`, för franska och tyska är längre än svenska.
+6. Skriv i `caption`: att det är ett urval, vad året betyder, var källorna är oense och att åren går olika fort. Stegtexterna ska gå att läsa i högst cirka 20 tecken per sekund på alla fem språk.
+7. Titta på bilder mitt i spelningen och i slutbilden, i 1280 och 400 px, på svenska och franska. Leta efter skyltar som täcker varandra, en punkt eller sidhuvudet.
+8. Kör `python3 tools/license_manifests.py`, `python3 tools/oversattning.py` och proven i [testa.md](referens/testa.md). Scenen finns redan i `synliga`, så en ny serie behöver ingen egen rad där.
+
+## Samtidigheten: `samtidighet`
+Ett kort tidsfönster där kameran står still och händelser lyser upp på flera håll i världen. Åren 1000–1300 (`angkor-wat`) är förlagan. Den delar kod med `serie`, och posten har samma fält. Skillnaderna:
+
+- `years` har exakt två hållpunkter, fönstrets början och slut, så att tiden går lika fort hela vägen. Annars är det inte samtidigt.
+- En punkt lyser under den tid händelsen har i `data/events.json`, och står sedan kvar svagare. I slutbilden lyser alla. Skriv i `caption` att punkterna är ett urval och att spannet ibland är byggtiden och ibland osäkerheten.
+- En händelse som började före fönstret lyser från början. Alla händelser ska pågå någon gång i fönstret (`scripts/validate-site.py`).
+- Skylten visar händelsens tid på dator och bara namnet på smal skärm.
+- Välj minst tre händelser, helst från flera världsdelar. Ställ dem bredvid varandra utan rangordning: aldrig störst, först eller mest utvecklad.
 
 ## Prov att den syns
 
