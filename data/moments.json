@@ -52,6 +52,24 @@
       "track": "data/animationer/tjeljabinskmeteoren-2013.json"
     },
     {
+      "event": "tunguskaexplosionen",
+      "type": "animation",
+      "scene": "meteor",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["nasa-tunguska-115-ar", "nasa-tunguska-workshop-2018", "wp-tunguska-event", "olchovatov-evenki-2024", "olchovatov-forestfalls-2021", "olchovatov-ogonvittnen-2023"],
+      "caption": {"sv": "Ingen mätte banan: linjen är en beräkning. Kilen visar håll som flera undersökningar pekar på; de äldsta pekade mer mot söder. Den mörka cirkeln är lika stor som den fällda skogen, som i verkligheten var formad som en fjäril. Ringens fart är inte verklig.", "en": "No one measured the path: the line is a calculation. The wedge shows directions that several studies point to; the oldest pointed more to the south. The dark circle is as large as the felled forest, which in reality was shaped like a butterfly. The speed of the ring is not real.", "de": "Niemand hat die Bahn gemessen: Die Linie ist berechnet. Der Keil zeigt Richtungen, auf die mehrere Untersuchungen deuten; die ältesten wiesen weiter nach Süden. Der dunkle Kreis ist so groß wie der umgestürzte Wald, der in Wirklichkeit die Form eines Schmetterlings hatte. Das Tempo des Rings ist nicht echt.", "es": "Nadie midió la trayectoria: la línea es un cálculo. La cuña muestra direcciones que señalan varios estudios; los más antiguos apuntaban más al sur. El círculo oscuro es tan grande como el bosque derribado, que en realidad tenía forma de mariposa. La velocidad del anillo no es real.", "fr": "Personne n’a mesuré la trajectoire : la ligne est un calcul. Le secteur montre des directions qu’indiquent plusieurs études ; les plus anciennes pointaient davantage vers le sud. Le cercle sombre a la taille de la forêt abattue, qui avait en réalité la forme d’un papillon. La vitesse de l’anneau n’est pas réelle."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Strax efter sju på morgonen den 30 juni 1908 faller en himlakropp mot Sibirien.", "en": "Just after seven on the morning of 30 June 1908 an object from space falls towards Siberia.", "de": "Kurz nach sieben am Morgen des 30. Juni 1908 stürzt ein Himmelskörper auf Sibirien zu.", "es": "Poco después de las siete del 30 de junio de 1908, un cuerpo celeste cae hacia Siberia.", "fr": "Peu après sept heures, le 30 juin 1908, un corps céleste tombe vers la Sibérie."}},
+        {"at": 4600, "text": {"sv": "De flesta forskare tror att det var en asteroid. Från vilket håll den kom är osäkert.", "en": "Most scientists believe it was an asteroid. The direction it came from is uncertain.", "de": "Die meisten Forscher halten ihn für einen Asteroiden. Die Richtung ist ungewiss.", "es": "La mayoría de los científicos cree que era un asteroide. Su dirección es incierta.", "fr": "Pour la plupart des chercheurs, c’est un astéroïde. Sa direction reste incertaine."}},
+        {"at": 9000, "text": {"sv": "Den exploderar i luften, 6–13 km upp enligt olika modeller.", "en": "It explodes in the air, 6–13 km up according to different models.", "de": "Er explodiert in der Luft, je nach Modell in 6–13 km Höhe.", "es": "Explota en el aire, a 6–13 km de altura según los modelos.", "fr": "Il explose en l’air, à 6–13 km d’altitude selon les modèles."}},
+        {"at": 12600, "text": {"sv": "De evenkiska bröderna Chuchancha och Chekaren berättade 1926: träden föll, barren brann och en andra sol lyste.", "en": "The Evenki brothers Chuchancha and Chekaren recalled in 1926: trees fell, needles burned and a second sun shone.", "de": "Die ewenkischen Brüder Tschutschantscha und Tschekaren erzählten 1926: Bäume fielen, Nadeln brannten, eine zweite Sonne.", "es": "Los hermanos evenkis Chuchancha y Chekaren contaron en 1926: árboles caídos, agujas en llamas y un segundo sol.", "fr": "Les frères évenks Tchoutchantcha et Tchekaren racontèrent en 1926 : arbres abattus, aiguilles en feu, un second soleil."}},
+        {"at": 18200, "text": {"sv": "Omkring 2 150 km² skog fälldes. Enligt evenkerna dog minst tre människor.", "en": "About 2,150 km² of forest was felled. According to the Evenki, at least three people died.", "de": "Rund 2.150 km² Wald wurden umgeworfen. Laut den Ewenken starben mindestens drei Menschen.", "es": "Cayeron unos 2150 km² de bosque. Según los evenkis, murieron al menos tres personas.", "fr": "Environ 2 150 km² de forêt furent abattus. Selon les Évenks, au moins trois personnes moururent."}}
+      ],
+      "track": "data/animationer/tunguskaexplosionen.json"
+    },
+    {
       "event": "eddingtons-formorkelse-pa-principe",
       "type": "animation",
       "scene": "manskugga",
