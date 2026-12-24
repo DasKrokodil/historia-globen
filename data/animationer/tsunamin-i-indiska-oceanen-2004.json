@@ -1,0 +1,29 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Restiden för tsunamins första våg till 28 tidvattenmätare, i minuter efter skalvet (26 december 2004 kl. 00.58 UTC, 07.58 på Sumatra), ur NOAA NCEI:s Global Historical Tsunami Database, händelse 2439 (fälten travHours och travMins, mättyp tidvattenmätare), öppnad 2026-12-24. Används: mätare minst 500 km från epicentrum som nåddes inom tolv timmar, spridda i alla riktningar. Utelämnade: Port Blair (15 min), som ligger intill den del av havsbottnen som brast; mätare som ligger i lä bakom land eller långt inne i vikar och sund (bland annat Belawan i Malackasundet, Colombo, Tuticorin, Kochi, Mormugao, Okha, Port Hedland, Broome och Thevenard); och platser som nåddes senare än efter tolv timmar. Havsbottnen brast från epicentrum minst 1 200 km norrut under ungefär åtta minuter (NOAA SOS), men här börjar vågen i en enda punkt, epicentrum. Farten mot Indiens östkust, räknad från epicentrum, är därför något för hög. Raderna i ordning: Phuket; Chennai (Madras); Visakhapatnam; Paradip, Orissa; Cocos Island (Keeling); Male; Hanimaadhoo, Haa Dhaalu; Gan; Diego Garcia, Chagos Islands; Exmouth; Geraldton; Jurien Bay; Fremantle; Albany; Esperance; Portland; Ile Saint-Paul; Kerguelen; Casey Station (Australia); Rodrigues Island, Port Mathurin; Port Louis Harbour; Reunion; Pointe La Rue, Mahe Island; Lamu; Zanzibar; Salalah; Richards Bay; East London. iso: timmar mellan linjerna. stop: hållen mot Malackasundet och Malackahalvön, där vågen inte ritas längre in, eftersom källan inte har någon mätare bortom halvön. camera: timme, latitud, longitud, zoom. places: platserna med namn.",
+  "source": "noaa-ncei-tsunami-2004",
+  "medium": "sea",
+  "start": "2004-12-26T00:58Z",
+  "hours": 12,
+  "play": [2400, 16000],
+  "iso": 2,
+  "quiet": true,
+  "stop": [[18, 56, 600], [57, 105, 130]],
+  "camera": [[0, 4, 88, 1.4], [3, 2, 82, 1.2], [7, -8, 72, 1.05], [12, -14, 68, 1.0]],
+  "places": [
+    {"name": {"sv": "Epicentrum", "en": "Epicentre", "de": "Epizentrum", "es": "Epicentro", "fr": "Épicentre"}, "side": "west", "dy": 14},
+    {"row": 0, "name": {"sv": "Phuket", "en": "Phuket", "de": "Phuket", "es": "Phuket", "fr": "Phuket"}, "dy": -40},
+    {"row": 1, "name": {"sv": "Chennai", "en": "Chennai", "de": "Chennai", "es": "Chennai", "fr": "Chennai"}, "side": "west", "dy": 0},
+    {"row": 5, "name": {"sv": "Malé", "en": "Malé", "de": "Malé", "es": "Malé", "fr": "Malé"}, "side": "west", "wide": true},
+    {"row": 22, "name": {"sv": "Seychellerna", "en": "Seychelles", "de": "Seychellen", "es": "Seychelles", "fr": "Seychelles"}, "side": "west", "dy": 28},
+    {"row": 26, "name": {"sv": "Richards Bay", "en": "Richards Bay", "de": "Richards Bay", "es": "Richards Bay", "fr": "Richards Bay"}, "side": "east", "dy": 14}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [7.83, 98.42, 116], [13.083, 80.3, 154], [17.65, 83.28, 156], [20.26, 86.7, 148], [-12.117, 96.892, 138], [4.18, 73.52, 195],
+    [6.767, 73.167, 211], [-0.687, 73.152, 197], [-7.283, 72.4, 226], [-21.955, 114.141, 326], [-28.763, 114.565, 391], [-30.287, 115.043, 371],
+    [-32.056, 115.739, 396], [-35.033, 117.883, 451], [-33.871, 121.895, 480], [-38.343, 141.613, 589], [-38.72, 77.54, 390], [-49.35, 70.22, 540],
+    [-66.27, 110.52, 661], [-19.68, 63.421, 341], [-20.157, 57.504, 407], [-20.935, 55.285, 416], [-4.676, 55.529, 437], [-2.282, 40.909, 533],
+    [-6.15, 39.18, 581], [16.941, 54.008, 429], [-28.8, 32.083, 667], [-33.02, 27.92, 689]
+  ]
+}
