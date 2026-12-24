@@ -1,0 +1,80 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar efter starten från Oakland den 31 maj 1928 kl. 8.53 (kl. 16.53 UTC). Källa för tiderna på Hawaii: Hawaiis luftfartsmyndighet, öppnad 2026-12-24: 27 timmar och 27 minuter till Wheeler Field, landning kl. 9.50 den 1 juni, flytt till Barking Sands på Kauai kl. 16.30–17.57 den 2 juni, start kl. 5.20 den 3 juni. Hawaiis tid var då UTC−10.30; landningen kl. 9.50 stämmer med starten och flygtiden. Etappernas längd, 34 timmar 33 minuter till Suva och 21 timmar 35 minuter till Brisbane, och landningen kl. 10.50 den 9 juni är ur Bryan R. Swopes artikel; starten från Fiji är räknad bakåt från landningen. Källorna skiljer sig: starten anges till kl. 8.48 eller 8.53 (det första försöket avbröts, enligt Hawaiis sida), Hawaiis sida säger 34 timmar till Suva och att planet lämnade Fiji den 9 juni, vilket inte går ihop med landningen samma dag. Reuters telegram i Hongkongs tidningar (juni 1928) säger att planet var framme i Suva 4 juni; med flygtiden och Fijis tid blir det 5 juni. Telegrammet om landningen är daterat Brisbane 8 juni; 9 juni följer Swopes och Wikipedia. Datumen i klockan är uträknade i UTC ur starttiden och flygtiderna; därför skrivs inget datum för Suva i texten. Swopes kallar radiooperatören James Warren, de andra källorna Warner. Besättningens egen bok och Australiens arkiv gick inte att öppna. Planet lyfte från stranden Naselai, 20 engelska mil från Suva enligt Hawaiis sida; på kartan ritas starten i Suva. Platserna ur OurAirports, Suva och Eagle Farm ur rutten southern-cross-linje. Mellan punkterna ritas storcirkeln i jämn fart; den verkliga vägen, även avdriften i stormen, visas inte.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "hawaii-aviation-kingsford-smith",
+  "figures": [
+    "plane"
+  ],
+  "start": "1928-05-31T16:53Z",
+  "places": [
+    {
+      "row": 0,
+      "side": "west",
+      "sideSmall": "east",
+      "dy": -20,
+      "name": {
+        "sv": "Oakland",
+        "en": "Oakland",
+        "de": "Oakland",
+        "es": "Oakland",
+        "fr": "Oakland"
+      }
+    },
+    {
+      "row": 1,
+      "reveal": "reached",
+      "side": "east",
+      "dy": 14,
+      "name": {
+        "sv": "Hawaii",
+        "en": "Hawaii",
+        "de": "Hawaii",
+        "es": "Hawái",
+        "fr": "Hawaï"
+      }
+    },
+    {
+      "row": 5,
+      "reveal": "reached",
+      "side": "east",
+      "dy": -10,
+      "name": {
+        "sv": "Suva, Fiji",
+        "en": "Suva, Fiji",
+        "de": "Suva, Fidschi",
+        "es": "Suva, Fiyi",
+        "fr": "Suva, Fidji"
+      }
+    },
+    {
+      "row": 7,
+      "reveal": "reached",
+      "side": "east",
+      "sideSmall": "west",
+      "dy": 22,
+      "name": {
+        "sv": "Brisbane",
+        "en": "Brisbane",
+        "de": "Brisbane",
+        "es": "Brisbane",
+        "fr": "Brisbane"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, 37.72, -122.221],
+    [0, 27.45, 21.482, -158.037],
+    [0, 58.1, 21.482, -158.037],
+    [0, 59.6, 22.023, -159.785],
+    [0, 70.9, 22.023, -159.785],
+    [0, 105.5, -18.147, 178.425],
+    [0, 178.4, -18.147, 178.425],
+    [0, 199.95, -27.425, 153.084]
+  ]
+}
