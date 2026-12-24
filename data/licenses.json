@@ -212,6 +212,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text kopierad (upphovsrättsskyddad)",
+      "sourceIds": [
+        "smithsonian-laika"
+      ]
+    },
+    {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
         "geneste-2010-slipad-yxa",
@@ -5204,6 +5210,7 @@
         "wp-lahainaluna-high-school",
         "wp-lahore-resolution",
         "wp-lahuradewa",
+        "wp-laika",
         "wp-lake-agassiz",
         "wp-lake-chad",
         "wp-lake-chichancanab",
@@ -7102,6 +7109,7 @@
         "wp-spqr",
         "wp-springfield-college",
         "wp-sputnik",
+        "wp-sputnik-2",
         "wp-sri-jayawardenepura-kotte",
         "wp-sri-lanka",
         "wp-srivijaya",
@@ -10658,6 +10666,7 @@
         "commons-bild-kvinnor-forbjuds-i-kabuki-1629",
         "commons-bild-kyrkomotet-i-clermont",
         "commons-bild-lagen-om-rostratt-1965",
+        "commons-bild-laika-sputnik-2-1957",
         "commons-bild-landstigningen-vid-alhucemas",
         "commons-bild-landstigningen-vid-inchon",
         "commons-bild-lantingji-xu-orkidepaviljongen-353",
@@ -12804,11 +12813,13 @@
       "license": "Public domain i USA enligt NASA:s riktlinjer för media",
       "sourceIds": [
         "nasa-1p-halley",
+        "nasa-animals-in-space",
         "nasa-blog-crew-dragon-docks",
         "nasa-chandrayaan-1",
         "nasa-demo-2-top-10",
         "nasa-eol-iss-bana",
         "nasa-explorer-1-info",
+        "nasa-first-animal-in-orbit",
         "nasa-hayabusa",
         "nasa-hubble-fakta",
         "nasa-hubble-faq",
