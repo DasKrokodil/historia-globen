@@ -1965,6 +1965,12 @@
   "quote.original": "Original ({lang}) :",
   "quote.originalPlain": "Original :",
   "quote.about": "À propos de la citation",
+  "quote.lang.frm": "moyen français",
+  "quote.lang.grc": "grec ancien",
+  "quote.lang.non": "vieux norrois",
+  "quote.lang.pi": "pali",
+  "quote.lang.pra": "prakrit",
+  "quote.lang.sux": "sumérien",
   "quote.rights": "Courte citation au titre du droit de citation. Elle n’est pas couverte par CC BY 4.0.",
   "place.jumpTo": "Aller à {time}",
   "prova.label": "Mode essai : {name}",
@@ -2375,6 +2381,7 @@
   "animation.about": "vers {time}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",
+  "animation.elapsed": "{time} h après le décollage",
   "animation.open": "Lancer l’animation : {year}",
   "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement."
 }

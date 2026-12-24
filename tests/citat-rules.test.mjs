@@ -88,3 +88,15 @@ test('gränserna är desamma i valideringen, och de riktiga korta citaten följe
   assert.ok(quotes.some(isShortQuote));
   for (const q of quotes) assert.ok(shortQuoteOk(q), q.id);
 });
+
+test('varje originalspråk har ett namn: webbläsarens eget eller en text i data/ui', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async p => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8'));
+  // Språk som Chromium kan namnge på alla fem sidspråken (kontrollerat 2026-12-24); övriga behöver quote.lang.<kod>
+  const known = new Set(['bn', 'de', 'en', 'es', 'fa', 'fr', 'id', 'it', 'ja', 'la', 'mi', 'no', 'pa', 'pt', 'sa', 'sw', 'ta', 'vi', 'xh', 'zh']);
+  const codes = new Set((await read('data/citat.json')).citat.map(q => q.original.lang.split('-')[0]));
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+    const texts = await read(`data/ui/${lang}.json`);
+    for (const code of codes) assert.ok(known.has(code) || texts[`quote.lang.${code}`], `${lang}: ${code} saknar namn`);
+  }
+});

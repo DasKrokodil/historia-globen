@@ -1465086,9 +1465086,13 @@
    "sources": [
     "natural-earth-admin1",
     "wikidata",
-    "wp-ile-de-france"
+    "wp-ile-de-france",
+    "wp-saint-clair-sur-epte"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "includeEvents": [
+    "fordraget-i-saint-clair-sur-epte"
+   ]
   },
   {
    "id": "auvergne-rhone-alpes",
@@ -1526689,6 +1526693,7 @@
     "tolvtavellagen-449-fkr",
     "caesar-mordas",
     "colosseum-byggs",
+    "commedia-dellarte-i-rom-1551",
     "montessoris-barnhus-i-rom-1907",
     "razzian-i-roms-getto-1943",
     "romfordraget-1957",

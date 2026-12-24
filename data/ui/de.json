@@ -1965,6 +1965,12 @@
   "quote.original": "Original ({lang}):",
   "quote.originalPlain": "Original:",
   "quote.about": "Über das Zitat",
+  "quote.lang.frm": "Mittelfranzösisch",
+  "quote.lang.grc": "Altgriechisch",
+  "quote.lang.non": "Altnordisch",
+  "quote.lang.pi": "Pali",
+  "quote.lang.pra": "Prakrit",
+  "quote.lang.sux": "Sumerisch",
   "quote.rights": "Kurzes Zitat nach dem Zitatrecht. Es fällt nicht unter CC BY 4.0.",
   "place.jumpTo": "Zu {time} springen",
   "prova.label": "Testmodus: {name}",
@@ -2375,6 +2381,7 @@
   "animation.about": "ca. {time}",
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
   "animation.sayDone": "Der Augenblick ist vorbei. {text}",
+  "animation.elapsed": "{time} Std. nach dem Start",
   "animation.open": "Animation abspielen: {year}",
   "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
 }

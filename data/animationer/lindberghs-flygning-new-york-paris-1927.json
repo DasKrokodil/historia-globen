@@ -1,0 +1,59 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar efter starten från Roosevelt Field den 20 maj 1927 kl. 7.52. Källa för tiderna: tidslinjen på charleslindbergh.com, efter Lindberghs bok The Spirit of St. Louis, öppnad 2026-12-24. Kl. 15.52 (8 timmar) är planet över Cape Bretons östra kant, kl. 10.52 dagen därpå (27 timmar) ser Lindbergh Irlands sydvästra kust. Lindbergh skriver själv att han kände igen \"Cape Valencia\" och Dingle Bay (charleslindbergh.com); punkten är händelsen atlantkabeln-1858:s läge på Valentia. Minnesota Historical Society anger också 27 timmar. Landningen är kl. 17.22 New York-tid, 22.22 i Paris, efter 33 timmar, 30 minuter och 29,8 sekunder. PBS har samma tidslinje men med fel på landningsraden (kl. 16.22 och \"30 hrs, 30 min\"), så den används inte som källa. Tiden vid Cherbourg (kl. 14.52) är utelämnad, eftersom solnedgången som nämns där inte stämmer med klockslaget. Läget för Roosevelt Field ur Wikipedia, för Cape Bretons östra kant avläst på kartan. Mellan punkterna ritas storcirkeln i jämn fart; Time skriver att han följde storcirkeln.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "charleslindbergh-tidslinje",
+  "figures": [
+    "plane"
+  ],
+  "places": [
+    {
+      "row": 0,
+      "side": "west",
+      "name": {
+        "sv": "New York",
+        "en": "New York",
+        "de": "New York",
+        "es": "Nueva York",
+        "fr": "New York"
+      }
+    },
+    {
+      "row": 2,
+      "reveal": "reached",
+      "side": "west",
+      "dy": -38,
+      "name": {
+        "sv": "Irland",
+        "en": "Ireland",
+        "de": "Irland",
+        "es": "Irlanda",
+        "fr": "Irlande"
+      }
+    },
+    {
+      "row": 3,
+      "reveal": "reached",
+      "side": "east",
+      "dy": 30,
+      "name": {
+        "sv": "Paris",
+        "en": "Paris",
+        "de": "Paris",
+        "es": "París",
+        "fr": "Paris"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, 40.7403, -73.6133],
+    [0, 8, 46.0, -59.7],
+    [0, 27, 51.9, -10.35],
+    [0, 33.5, 48.96, 2.435]
+  ]
+}

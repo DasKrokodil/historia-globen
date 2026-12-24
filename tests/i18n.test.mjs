@@ -202,6 +202,8 @@ const identicalUiExceptions = {
   'geo.level.eon': ['en'], // Eon stavas lika (#4677).
   'geo.level.era': ['en', 'es'], // Era stavas lika (#4677).
   'geo.level.period': ['en'], // Period stavas lika (#4677).
+  'quote.lang.pi': ['es', 'fr'], // Språket pali stavas lika (#566).
+  'quote.lang.pra': ['fr'], // Språket prakrit stavas lika (#566).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 
