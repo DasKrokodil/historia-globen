@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { earthTourProblems, maBetween } from '../js/ui/jordens-tur.js';
+import { kedja, kropp, skulptera } from '../js/jordens-skulptur.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const src = json('data/sources.json');
@@ -68,7 +69,7 @@ test('Dinosaurernas tid (#4702): tiderna, spannen, källorna och kameran är dat
     for (const f of s.figures) {
       const at = places[f.form].steg, ma = Object.keys(at).map(Number).sort((a, b) => Math.abs(a - s.ma) - Math.abs(b - s.ma))[0];
       assert.ok(at[ma].some(([lon, lat]) => lon === f.lon && lat === f.lat), `${s.id}: figuren ${JSON.stringify(f)} står inte på en fyndplats`);
-      assert.ok(figurer.includes(`\n  ${f.form}: v =>`), `${f.form}: ingen form i js/jordens-figurer.js`);
+      assert.ok(figurer.includes(`\n  ${f.form}: () =>`), `${f.form}: ingen form i js/jordens-figurer.js`);
     }
     for (const k of ['lat', 'lon']) {
       const mitt = s.figures.reduce((n, f) => n + f[k], 0) / s.figures.length;
@@ -99,4 +100,18 @@ test('Visste du? om Stegosaurus och Tyrannosaurus (#4709): siffrorna går att r�
   assert.match(text('stegosaurus'), /Wikidata bara 155–150/);
   assert.match(text('tyrannosaurus-triceratops'), /68–66 för Tyrannosaurus/);
   assert.ok(Math.abs(150 - 68 - 80) <= 5 && 150 - 68 > 66);
+});
+
+test('skulpturen (#4709): en sluten yta med normaler utåt, färg per punkt och två kedjor som smält ihop', () => {
+  const f = kropp([kedja([[0, 0, -0.1, 0.05], [0, 0, 0.1, 0.05]]), kedja([[0, 0, 0, 0.03], [0, 0.12, 0, 0.03]], { del: 'arm' })]);
+  assert.ok(f(0, 0, 0) < 0 && f(0, 0.1, 0) < 0 && f(0, 0.2, 0) > 0);
+  assert.equal(f.del(0, 0.12, 0), 'arm');
+  const g = skulptera(f, () => [0.5, 0.5, 0.5], { steg: 0.012 });
+  let r; do r = g.next(); while (!r.done);
+  const { pos, norm, farg, index } = r.value;
+  assert.ok(pos.length > 300 && pos.length === norm.length && pos.length === farg.length);
+  const kanter = new Map();
+  for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3]; kanter.set(`${a},${b}`, (kanter.get(`${a},${b}`) ?? 0) + 1); }
+  for (const [k, n] of kanter) { const [a, b] = k.split(','); assert.equal(kanter.get(`${b},${a}`), n, 'ytan har ett hål'); }
+  for (let i = 0; i < pos.length; i += 3) assert.ok(f(pos[i] + norm[i] * 0.01, pos[i + 1] + norm[i + 1] * 0.01, pos[i + 2] + norm[i + 2] * 0.01) > 0, 'normalen pekar inåt');
 });
