@@ -6,12 +6,11 @@
   "start": "1883-08-27T03:32Z",
   "hours": 31,
   "play": [1000, 18000],
-  "camera": [[0, 0, 114, 1.2], [3, 8, 98, 1.1], [10.2, 26, 38, 1.05], [17.5, 18, -58, 1.05], [18.5, 18, -58, 1.05], [31, 10, 90, 1.0]],
+  "camera": [[0, 0, 114, 1.2], [3, 8, 98, 1.1], [10.2, 30, 12, 1.05], [17.5, 18, -58, 1.05], [18.5, 18, -58, 1.05], [31, 10, 90, 1.0]],
   "places": [
     {"point": [-6.102, 105.423, -36], "name": {"sv": "Krakatau", "en": "Krakatoa", "de": "Krakatau", "es": "Krakatoa", "fr": "Krakatoa"}, "side": "west", "dy": -24},
-    {"row": 1, "name": {"sv": "Sydney", "en": "Sydney", "de": "Sydney", "es": "Sídney", "fr": "Sydney"}, "wide": true},
     {"row": 6, "name": {"sv": "Mauritius", "en": "Mauritius", "de": "Mauritius", "es": "Mauricio", "fr": "Maurice"}, "dy": 16},
-    {"row": 26, "name": {"sv": "London", "en": "London", "de": "London", "es": "Londres", "fr": "Londres"}, "side": "west", "dy": -30},
+    {"row": 26, "name": {"sv": "London", "en": "London", "de": "London", "es": "Londres", "fr": "Londres"}, "dy": -20},
     {"row": 38, "name": {"sv": "New York", "en": "New York", "de": "New York", "es": "Nueva York", "fr": "New York"}, "dy": 18}
   ],
   "columns": ["lat", "lon", "minutes"],
