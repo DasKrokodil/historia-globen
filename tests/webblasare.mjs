@@ -30685,6 +30685,14 @@ async function run(browser, vp) {
       if (await pPage.evaluate(() => location.hash) !== hash) throw new Error('ett öppnat namn ändrade läget');
       await pPage.goto(BASE);
       await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Paraguaykriget: tre namn med samma år, alltså samma band; vid lika startår gäller datans ordning (bokstavsordning på sidan)
+      await open('paraguaykriget', 'war:paraguaykriget', /Paraguaykriget/i);
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      const pNamn = await box.locator('.perspective-name').allTextContents();
+      if (pNamn.join('|') !== 'Trippelallianskriget|Paraguaykriget|Stora kriget (Guerra Guasu)') throw new Error(`Paraguaykrigets namn: ${pNamn.join('|')}`);
+      if (await box.locator('[data-perspective]').evaluateAll(els => els.some(el => !el.querySelector('.src a[href^="http"]')))) throw new Error('ett av Paraguaykrigets namn saknar källänk');
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await open('koreakriget', 'war:koreakriget', /Koreakriget/i);
       if (await pPage.locator('#detail .detail-perspectives').count()) throw new Error('Koreakriget har inga perspektiv men fick en ruta');
       await pPage.click('#focus-exit');
