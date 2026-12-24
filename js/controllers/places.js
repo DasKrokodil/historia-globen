@@ -19,6 +19,7 @@ import { showPlaceCard, visibleEvents, warmVisibleEvents, ensurePlaceFacts, isBa
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
 import { createPlacesHere } from '../ui/places-here.js';
+import { isProva } from '../prova.js';
 
 /** Hur länge ett tryck med finger väntar på ett eventuellt dubbeltryck (som zoomar, #233) innan det öppnar platsen. */
 const TOUCH_WAIT_MS = 380;
@@ -88,10 +89,23 @@ export function createPlaces(app) {
   }
   const canTapAt = ll => inFollowed(ll) || (!app.region?.place && allowed() && hintsOn() && !!at(ll));
   const follow = place => app.startFocus(`place:${place.id}`);
+  // Platsrutan (js/platsruta.js, #4767) laddas sist i main.js. Ett tryck före dess väntar på den, i stället för att öppna platsen som förut
+  const medRuta = isProva('platsruta');
+  let rutaKlar, senast = 0;
+  const ruta = medRuta ? new Promise(r => { rutaKlar = r; }) : null;
+  /** Ett tryck eller Enter på en plats: platsrutan när den är på, annars följs platsen direkt som förut (också om rutan inte gick att ladda). */
+  async function open(place, ll, ...at) {
+    const nr = ++senast;
+    if (medRuta && !app.visaPlatsruta) {
+      await ruta;
+      if (nr !== senast || !allowed()) return;
+    }
+    if (!app.visaPlatsruta?.(ll, ...at)) follow(place);
+  }
 
   // ---- tryck -----------------------------------------------------------------------------------------------------
   /** Ett tryck på globen eller kartan som inte träffade något annat. touch: tryck med finger eller penna. */
-  function tap(ll, touch = false) {
+  function tap(ll, touch = false, x = null, y = null) {
     clearTimeout(pending);
     // Följer man platsen öppnar ett tryck på den kortet igen (som knappen Om platsen); statusraden läser upp kortets rubrik (main.js)
     if (inFollowed(ll)) {
@@ -108,8 +122,9 @@ export function createPlaces(app) {
     if (!place) return false;
     // Med finger kan trycket vara första halvan av ett dubbeltryck som zoomar: vänta lite (globe.onDoubleTap avbryter). Platt vy har inget
     // dubbeltryck, och där följs platsen direkt som förut (bara det som öppnar kortet för platsen man följer väntar, se ovan)
-    if (touch && !flatOpen()) pending = setTimeout(() => { if (allowed()) follow(place); }, TOUCH_WAIT_MS);
-    else follow(place);
+    // Platsrutan (#4767) väntar i båda vyerna, så att webbläsarens klick efter trycket inte träffar en knapp i den
+    if (touch && (!flatOpen() || medRuta)) pending = setTimeout(() => { if (allowed()) open(place, ll, x, y, 'touch'); }, TOUCH_WAIT_MS);
+    else open(place, ll, x, y);
     return true;
   }
   globe.onDoubleTap = () => clearTimeout(pending);
@@ -158,7 +173,7 @@ export function createPlaces(app) {
     await ensure();
     await loadAt(centre());
     const place = at(centre());
-    if (place) follow(place);
+    if (place) open(place, centre());
     else say(ui('place.noneHere'), 'plats', { priority: 1 });
   }
   globe.onActivate = flatMap.onActivate = activate;
@@ -172,7 +187,7 @@ export function createPlaces(app) {
     const place = at(centre());
     if (place?.id === lastSaid) return;
     lastSaid = place?.id ?? null;
-    if (place) say(ui('place.hereKey', { place: t(place.name) }), 'plats');
+    if (place) say(ui(medRuta ? 'prova.platsruta.hereKey' : 'place.hereKey', { place: t(place.name) }), 'plats');
   }
   for (const canvas of [$('globe-canvas'), $('flat-canvas')]) {
     canvas.addEventListener('keydown', e => {
@@ -246,7 +261,7 @@ export function createPlaces(app) {
     }
   }
 
-  const api = { allowed, ensure, loadVisible, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, cards: () => cards };
+  const api = { allowed, ensure, loadVisible, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, rutaKlar: () => rutaKlar?.(), cards: () => cards };
   // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
   if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
   return api;

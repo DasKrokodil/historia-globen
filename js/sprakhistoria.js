@@ -1,5 +1,5 @@
 // Språkens historia (#4725), öppnas i Lager: när, var och hur språk hörs i historien. En mörk jordglob i en egen dialog med fyra
-// sätt att titta: Röster (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
+// sätt att titta: Första texterna (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
 // känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
 // jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
 import { formatYear, loadSources, t } from './model.js';
@@ -7,7 +7,7 @@ import { ui } from './i18n.js';
 import { NattKlot } from './sprakhistoria-klot.js';
 
 export const LAGEN = ['roster', 'slakt', 'moten', 'ensamma'];
-const SENAST_ROST = 1800; // Röster visar språk som först skrevs före 1800; senare tänds nästan allt på en gång
+const SENAST_ROST = 1800; // Första texterna visar språk som först skrevs före 1800; senare tänds nästan allt på en gång
 const I_DAG = new Date().getFullYear();
 /** Tidsreglaget: 5 000 år fram till 1500 på sju tiondelar, resten på tre, så att mötenas tid går att träffa. */
 const BROTT = 1500, DEL = 700, MAX = 1000;
@@ -17,7 +17,7 @@ export const TILL_LAGE = (ar, forst) => Math.round(ar <= BROTT ? DEL * (ar - for
 /** Talas språket inte ett år? Antingen för gott (spokenTo) eller tills det väcktes igen (silentFrom till silentTo). */
 const tystnat = (s, ar) => (s.spokenTo !== null && ar > s.spokenTo) || (s.silentFrom !== undefined && ar >= s.silentFrom && ar < s.silentTo);
 
-/** Hur ett språk hörs ett år i Röster: 'inte' (inga texter än), 'laser' (går att läsa), 'skrivs' (skrivs men talas inte), 'slut'. */
+/** Hur ett språk hörs ett år i Första texterna: 'inte' (inga texter än), 'laser' (går att läsa), 'skrivs' (skrivs men talas inte), 'slut'. */
 export function rost(s, ar) {
   if (s.textsFrom === null || ar < s.textsFrom) return 'inte';
   if (s.textsTo !== null && ar > s.textsTo) return 'slut';

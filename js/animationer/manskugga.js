@@ -35,8 +35,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform vec3 p0, sol, natt, kant; uniform float r, px, a; varying vec3 p;
       void main(){ vec3 q = normalize(p), v = q - p0; float d = length(v - sol * dot(v, sol)); if (dot(q, sol) < -0.02 || dot(q, p0) < 0.5) discard;
-        float inne = 1.0 - smoothstep(r - px, r + px * 0.5, d), ring = 1.0 - smoothstep(px * 0.8, px * 1.8, abs(d - r - px * 1.6));
-        gl_FragColor = vec4(mix(natt, kant, ring * (1.0 - inne)), a * max(inne * 0.94, ring * 0.95));
+        float inne = 1.0 - smoothstep(r - px, r + px * 0.5, d), ring = 1.0 - smoothstep(px * 1.4, px * 2.4, abs(d - r - px * 2.2)), sken = 0.45 * (1.0 - smoothstep(r, r + px * 16.0, d));
+        gl_FragColor = vec4(mix(natt, kant, 1.0 - inne), a * max(max(inne * 0.94, ring), sken));
         #include <colorspace_fragment>
       }`,
   }));
@@ -45,7 +45,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const kurva = new THREE.CatmullRomCurve3(rader.filter((_, i) => i % 3 === 0 || i === sista).map(r => plats(r).multiplyScalar(R * 1.004)));
   const spar = new THREE.Mesh(new THREE.TubeGeometry(kurva, 300, 0.0022, 5), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, opacity: 0.85, depthWrite: false }));
   spar.renderOrder = 3;
-  grupp.add(skal, spar);
+  // Slutbilden: hela mittlinjen, tydligare än spåret, så att den syns även för den som bara ser slutbilden (lugn rörelse, #4772)
+  const bana = new THREE.Mesh(new THREE.TubeGeometry(kurva, 300, 0.0055, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, opacity: 0, depthWrite: false }));
+  bana.renderOrder = 3;
+  grupp.add(skal, spar, bana);
   const langder = [0];
   for (let i = 1; i <= sista; i++) langder.push(langder[i - 1] + plats(rader[i]).distanceTo(plats(rader[i - 1])));
 
@@ -61,20 +64,24 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       u.a.value = mjuk(200, START, ms) * (1 - mjuk(STOPP, STOPP + 800, ms));
       const andel = (langder[i] + (langder[i + 1] - langder[i]) * (f - i)) / langder[sista];
       spar.geometry.setDrawRange(0, Math.floor(spar.geometry.index.count * andel / 30) * 30);
+      bana.material.opacity = 0.9 * mjuk(STOPP, STOPP + 800, ms); bana.visible = bana.material.opacity > 0;
       for (const p of platser) p.etikett.tand(f >= p.rad);
       return klockslag(rader[0][MIN] + f);
     },
     /** Kameran följer skuggan inzoomad och slutar med hela bandet i bild. */
     kamera(ms) {
       const nara = mjuk(0, 1200, ms) * (1 - mjuk(9000, 10400, ms)), f = mjuk(START, STOPP, ms);
-      return { lat: -4 - 2 * nara, lon: -17 + (76 * f - 43) * nara * 0.62, zoom: 1.05 + 0.7 * nara };
+      // Smal skärm: den fria ytan mellan sidhuvudet och rutan är låg, så där följer kameran också skuggans latitud (#4772)
+      const lat = smal() ? -4 + (vid(kl((ms - START) / (STOPP - START)) * sista)[LAT] + 4) * 0.85 * nara : -4 - 2 * nara;
+      return { lat, lon: -17 + (76 * f - 43) * nara * 0.62, zoom: 1.05 + 0.7 * nara };
     },
     /** Slutbilden i Platt karta: mittlinjen och en ring vid varje plats. */
     platt(ctx, W, H, u) {
       const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H;
       ctx.beginPath();
       rader.forEach((r, i) => ctx[i ? 'lineTo' : 'moveTo'](x(r[LON]), y(r[LAT])));
-      ctx.strokeStyle = 'rgba(255,226,140,0.9)'; ctx.lineWidth = 2 * u; ctx.stroke();
+      ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 7 * u; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 3.5 * u; ctx.stroke();
       for (const p of platser) {
         ctx.beginPath(); ctx.arc(x(p.at[0]), y(p.at[1]), 13 * u, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
