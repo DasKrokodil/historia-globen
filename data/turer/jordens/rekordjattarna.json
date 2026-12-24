@@ -1,0 +1,500 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "rekordjattarna",
+ "domain": "geologic",
+ "title": {
+  "sv": "Rekordjättarna",
+  "en": "The record giants",
+  "de": "Die Rekordriesen",
+  "es": "Los gigantes de récord",
+  "fr": "Les géants records"
+ },
+ "start": {
+  "sv": "Tur: Rekordjättarna",
+  "en": "Tour: The record giants",
+  "de": "Tour: Die Rekordriesen",
+  "es": "Recorrido: Los gigantes de récord",
+  "fr": "Visite : les géants records"
+ },
+ "summary": {
+  "sv": "Fem steg om några av de största dinosaurierna, och om varför deras storlek är uppskattningar.",
+  "en": "Five steps on some of the largest dinosaurs, and on why their sizes are estimates.",
+  "de": "Fünf Schritte zu einigen der größten Dinosaurier und dazu, warum ihre Größe geschätzt ist.",
+  "es": "Cinco pasos sobre algunos de los dinosaurios más grandes y sobre por qué sus tamaños son estimaciones.",
+  "fr": "Cinq étapes sur quelques-uns des plus grands dinosaures, et sur les raisons pour lesquelles leur taille est estimée."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 15,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans och skriv upp längd och vikt för varje dinosaurie. Låt klassen jämföra hur breda spannen är och fundera på varför. Figurerna på globen är ungefär lika stora och kan inte jämföras. Förslag på tid: 10 minuter tur och 5 minuter för den avslutande frågan.",
+   "en": "Go through the tour together and write down the length and weight of each dinosaur. Let the class compare how wide the spans are and think about why. The figures on the globe are about the same size and cannot be compared. Suggested time: 10 minutes for the tour and 5 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen und Länge und Gewicht jedes Dinosauriers aufschreiben. Die Klasse vergleichen lassen, wie weit die Spannen sind, und überlegen lassen, warum. Die Figuren auf dem Globus sind etwa gleich groß und lassen sich nicht vergleichen. Zeitvorschlag: 10 Minuten Tour und 5 Minuten für die Abschlussfrage.",
+   "es": "Hacer el recorrido en grupo y anotar la longitud y el peso de cada dinosaurio. Dejar que la clase compare la amplitud de los intervalos y piense por qué. Las figuras del globo tienen un tamaño parecido y no se pueden comparar. Tiempo sugerido: 10 minutos de recorrido y 5 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble et noter la longueur et le poids de chaque dinosaure. Laisser la classe comparer l’ampleur des intervalles et réfléchir aux raisons. Les figures du globe ont à peu près la même taille et ne sont pas comparables. Durée suggérée : 10 minutes de visite et 5 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Varför är det svårt att säga vilken dinosaurie som var störst?",
+   "en": "Why is it difficult to say which dinosaur was the largest?",
+   "de": "Warum ist es schwer zu sagen, welcher Dinosaurier der größte war?",
+   "es": "¿Por qué es difícil decir qué dinosaurio fue el más grande?",
+   "fr": "Pourquoi est-il difficile de dire quel dinosaure était le plus grand ?"
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "Många skelett är ofullständiga, och olika sätt att räkna ger olika vikt. Nya fynd kan också ändra listan: 2017 beskrevs Patagotitan som den största arten dittills.",
+    "en": "Many skeletons are incomplete, and different methods give different weights. New finds can also change the list: in 2017, Patagotitan was described as the largest species so far.",
+    "de": "Viele Skelette sind unvollständig, und verschiedene Methoden ergeben verschiedene Gewichte. Auch neue Funde können die Liste ändern: 2017 wurde Patagotitan als bis dahin größte Art beschrieben.",
+    "es": "Muchos esqueletos están incompletos y cada método da un peso distinto. Los nuevos hallazgos también pueden cambiar la lista: en 2017 se describió Patagotitan como la especie más grande hasta entonces.",
+    "fr": "Beaucoup de squelettes sont incomplets, et des méthodes différentes donnent des poids différents. De nouvelles découvertes peuvent aussi changer la liste : en 2017, Patagotitan a été décrit comme la plus grande espèce connue jusque-là."
+   },
+   "sources": [
+    "nhm-dino-argentinosaurus",
+    "benson-2014-dinosaur-mass",
+    "sellers-2013-argentinosaurus",
+    "carballido-2017-patagotitan"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "giraffatitan",
+   "ma": 150,
+   "camera": {
+    "lat": -30,
+    "lon": 17
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Giraffatitan: cirka 23 meter lång",
+    "en": "Giraffatitan: about 23 metres long",
+    "de": "Giraffatitan: etwa 23 Meter lang",
+    "es": "Giraffatitan: unos 23 metros de largo",
+    "fr": "Giraffatitan : environ 23 mètres de long"
+   },
+   "text": {
+    "sv": "Alla mått i turen är uppskattningar. Växtätaren Giraffatitan har hittats i Tanzania, och globen är vänd mot en fyndplats där. Den var cirka 23 meter lång. Vikten är osäkrare: en studie från 2012 räknade fram cirka 23 ton, medan andra nyare beräkningar når nästan 40 ton. PBDB anger cirka 161,5–143,1 miljoner år sedan, Wikidata 150–145.",
+    "en": "All measurements in this tour are estimates. The plant-eater Giraffatitan has been found in Tanzania, and the globe is turned to a find site there. It was about 23 metres long. Its weight is less certain: a study from 2012 arrived at about 23 tonnes, while other recent calculations reach almost 40 tonnes. PBDB gives about 161.5–143.1 million years ago, Wikidata 150–145.",
+    "de": "Alle Maße in dieser Tour sind Schätzungen. Der Pflanzenfresser Giraffatitan wurde in Tansania gefunden, und der Globus ist auf einen Fundort dort gerichtet. Er war etwa 23 Meter lang. Das Gewicht ist unsicherer: Eine Studie von 2012 kam auf etwa 23 Tonnen, andere neuere Berechnungen erreichen fast 40 Tonnen. Die PBDB nennt etwa 161,5–143,1 Millionen Jahre vor heute, Wikidata 150–145.",
+    "es": "Todas las medidas de este recorrido son estimaciones. El herbívoro Giraffatitan se ha encontrado en Tanzania, y el globo está orientado hacia un yacimiento de ese país. Medía unos 23 metros de largo. El peso es menos seguro: un estudio de 2012 calculó unas 23 toneladas, mientras que otros cálculos recientes llegan a casi 40 toneladas. La PBDB indica hace unos 161,5–143,1 millones de años, Wikidata 150–145.",
+    "fr": "Toutes les mesures de cette visite sont des estimations. L’herbivore Giraffatitan a été trouvé en Tanzanie, et le globe est tourné vers un site de ce pays. Il mesurait environ 23 mètres de long. Son poids est moins sûr : une étude de 2012 a abouti à environ 23 tonnes, tandis que d’autres calculs récents atteignent presque 40 tonnes. La PBDB indique il y a environ 161,5 à 143,1 millions d’années, Wikidata 150 à 145."
+   },
+   "sources": [
+    "nhm-dino-giraffatitan",
+    "sellers-2012-giraffatitan",
+    "wp-giraffatitan",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "giraffatitan",
+     "lat": -29.72,
+     "lon": 16.93
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/giraffatitan.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion: konstnärlig bild av Giraffatitan i livet, inte ett fynd. Bild: Dmitry Bogdanov. Licens: Public domain.",
+      "en": "Reconstruction: artist’s image of Giraffatitan in life, not a find. Image: Dmitry Bogdanov. Licence: Public domain.",
+      "de": "Rekonstruktion: künstlerische Darstellung von Giraffatitan zu Lebzeiten, kein Fund. Bild: Dmitry Bogdanov. Lizenz: Public domain.",
+      "es": "Reconstrucción: imagen artística de Giraffatitan en vida, no un hallazgo. Imagen: Dmitry Bogdanov. Licencia: Public domain.",
+      "fr": "Reconstitution : image d’artiste de Giraffatitan de son vivant, pas une découverte. Image : Dmitry Bogdanov. Licence : Public domain."
+     },
+     "credit": "Dmitry Bogdanov / Wikimedia Commons",
+     "license": "Public domain",
+     "source": "commons-bild-giraffatitan"
+    }
+   ]
+  },
+  {
+   "id": "giganotosaurus",
+   "ma": 100,
+   "camera": {
+    "lat": -46,
+    "lon": -46
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "Giganotosaurus: 6 eller 14 ton?",
+    "en": "Giganotosaurus: 6 or 14 tonnes?",
+    "de": "Giganotosaurus: 6 oder 14 Tonnen?",
+    "es": "Giganotosaurus: ¿6 o 14 toneladas?",
+    "fr": "Giganotosaurus : 6 ou 14 tonnes ?"
+   },
+   "text": {
+    "sv": "Köttätaren Giganotosaurus hittades i Argentina 1993. Inget helt skelett är känt. Den var kanske 13 meter lång, och vikten har uppskattats till allt mellan cirka 6 och 14 ton. Källorna skiljer sig också om tiden: PBDB anger cirka 113,2–106,3 miljoner år sedan, Wikidata 98–97 och Natural History Museum i London 100–95.",
+    "en": "The meat-eater Giganotosaurus was discovered in Argentina in 1993. No complete skeleton is known. It was perhaps 13 metres long, and its weight has been estimated at anything from about 6 to 14 tonnes. The sources also differ on the time: PBDB gives about 113.2–106.3 million years ago, Wikidata 98–97 and the Natural History Museum in London 100–95.",
+    "de": "Der Fleischfresser Giganotosaurus wurde 1993 in Argentinien entdeckt. Ein vollständiges Skelett ist nicht bekannt. Er war vielleicht 13 Meter lang, und sein Gewicht wurde auf etwa 6 bis 14 Tonnen geschätzt. Auch bei der Zeit weichen die Quellen voneinander ab: Die PBDB nennt etwa 113,2–106,3 Millionen Jahre vor heute, Wikidata 98–97 und das Natural History Museum in London 100–95.",
+    "es": "El carnívoro Giganotosaurus se descubrió en Argentina en 1993. No se conoce ningún esqueleto completo. Medía quizá 13 metros de largo, y su peso se ha estimado entre unas 6 y 14 toneladas. Las fuentes también discrepan sobre la época: la PBDB indica hace unos 113,2–106,3 millones de años, Wikidata 98–97 y el Natural History Museum de Londres 100–95.",
+    "fr": "Le carnivore Giganotosaurus a été découvert en Argentine en 1993. On ne connaît aucun squelette complet. Il mesurait peut-être 13 mètres de long, et son poids a été estimé entre environ 6 et 14 tonnes. Les sources divergent aussi sur l’époque : la PBDB indique il y a environ 113,2 à 106,3 millions d’années, Wikidata 98 à 97 et le Natural History Museum de Londres 100 à 95."
+   },
+   "sources": [
+    "nhm-dino-giganotosaurus",
+    "benson-2014-dinosaur-mass",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "giganotosaurus",
+     "lat": -46.45,
+     "lon": -46.07
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/giganotosaurus-skelett.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Giganotosaurus på Fernbank Museum i Atlanta. Foto: Jonathan Chen. Licens: CC BY-SA 4.0.",
+      "en": "Mounted skeleton of Giganotosaurus at the Fernbank Museum in Atlanta. Photo: Jonathan Chen. Licence: CC BY-SA 4.0.",
+      "de": "Skelettmontage von Giganotosaurus im Fernbank Museum in Atlanta. Foto: Jonathan Chen. Lizenz: CC BY-SA 4.0.",
+      "es": "Esqueleto montado de Giganotosaurus en el Fernbank Museum de Atlanta. Foto: Jonathan Chen. Licencia: CC BY-SA 4.0.",
+      "fr": "Squelette monté de Giganotosaurus au Fernbank Museum d’Atlanta. Photo : Jonathan Chen. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Jonathan Chen / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-giganotosaurus-skelett"
+    },
+    {
+     "file": "images/jordens/giganotosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skalle",
+      "en": "Skull",
+      "de": "Schädel",
+      "es": "Cráneo",
+      "fr": "Crâne"
+     },
+     "caption": {
+      "sv": "Skalle av Giganotosaurus. Foto: Barracuda1983 (antagen upphovsperson enligt Commons). Licens: Public domain.",
+      "en": "Skull of Giganotosaurus. Photo: Barracuda1983 (assumed author according to Commons). Licence: Public domain.",
+      "de": "Schädel von Giganotosaurus. Foto: Barracuda1983 (laut Commons vermuteter Urheber). Lizenz: Public domain.",
+      "es": "Cráneo de Giganotosaurus. Foto: Barracuda1983 (autor supuesto según Commons). Licencia: Public domain.",
+      "fr": "Crâne de Giganotosaurus. Photo : Barracuda1983 (auteur présumé selon Commons). Licence : Public domain."
+     },
+     "credit": "Barracuda1983 (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+     "license": "Public domain",
+     "source": "commons-bild-giganotosaurus"
+    }
+   ]
+  },
+  {
+   "id": "spinosaurus",
+   "ma": 95,
+   "camera": {
+    "lat": 18,
+    "lon": -5
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "Spinosaurus: längst av köttätarna",
+    "en": "Spinosaurus: the longest meat-eater",
+    "de": "Spinosaurus: der längste Fleischfresser",
+    "es": "Spinosaurus: el carnívoro más largo",
+    "fr": "Spinosaurus : le plus long des carnivores"
+   },
+   "text": {
+    "sv": "Spinosaurus är den längsta kända köttätande dinosaurien. En modell från 2022 är knappt 14 meter lång och väger cirka 7,4 ton; en tidigare var mer än en meter längre. Forskare är oense om hur mycket den levde i vattnet. Globen är vänd mot en fyndplats i Marocko. PBDB anger cirka 125,77–72,2 miljoner år sedan, men de flesta fynden ligger i 100,5–93,9. Wikidata anger 130,03–93,5.",
+    "en": "Spinosaurus is the longest known meat-eating dinosaur. A model from 2022 is just under 14 metres long and weighs about 7.4 tonnes; an earlier one was more than a metre longer. Researchers disagree on how much it lived in the water. The globe is turned to a find site in Morocco. PBDB gives about 125.77–72.2 million years ago, but most of the finds fall within 100.5–93.9. Wikidata gives 130.03–93.5.",
+    "de": "Spinosaurus ist der längste bekannte fleischfressende Dinosaurier. Ein Modell von 2022 ist knapp 14 Meter lang und wiegt etwa 7,4 Tonnen; ein früheres war mehr als einen Meter länger. Die Forschenden sind sich uneinig, wie viel er im Wasser lebte. Der Globus ist auf einen Fundort in Marokko gerichtet. Die PBDB nennt etwa 125,77–72,2 Millionen Jahre vor heute, die meisten Funde liegen aber in 100,5–93,9. Wikidata nennt 130,03–93,5.",
+    "es": "Spinosaurus es el dinosaurio carnívoro más largo que se conoce. Un modelo de 2022 mide algo menos de 14 metros de largo y pesa unas 7,4 toneladas; uno anterior medía más de un metro más. Los investigadores no se ponen de acuerdo sobre cuánto vivía en el agua. El globo está orientado hacia un yacimiento de Marruecos. La PBDB indica hace unos 125,77–72,2 millones de años, pero la mayoría de los hallazgos están entre 100,5 y 93,9. Wikidata indica 130,03–93,5.",
+    "fr": "Spinosaurus est le plus long dinosaure carnivore connu. Un modèle de 2022 mesure un peu moins de 14 mètres de long et pèse environ 7,4 tonnes ; un modèle précédent mesurait plus d’un mètre de plus. Les chercheurs ne s’accordent pas sur le temps qu’il passait dans l’eau. Le globe est tourné vers un site du Maroc. La PBDB indique il y a environ 125,77 à 72,2 millions d’années, mais la plupart des découvertes se situent entre 100,5 et 93,9. Wikidata indique 130,03 à 93,5."
+   },
+   "sources": [
+    "nhm-dino-spinosaurus",
+    "nhm-dino-giganotosaurus",
+    "sereno-2022-spinosaurus",
+    "ibrahim-2014-spinosaurus",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "spinosaurus",
+     "lat": 18.13,
+     "lon": -5.32
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av huvudet på Spinosaurus: en konstnärs tolkning, ingen avbildning. Illustration: Steveoc 86. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of the head of Spinosaurus: an artist’s interpretation, not a likeness. Illustration: Steveoc 86. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von dem Kopf von Spinosaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Steveoc 86. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de la cabeza de Spinosaurus: la interpretación de un artista, no un retrato. Ilustración: Steveoc 86. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution de la tête de Spinosaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Steveoc 86. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Steveoc 86 / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-spinosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/spinosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skalle",
+      "en": "Skull",
+      "de": "Schädel",
+      "es": "Cráneo",
+      "fr": "Crâne"
+     },
+     "caption": {
+      "sv": "Skalle av Spinosaurus. Foto: Mike Bowler from Canada. Licens: CC BY 2.0.",
+      "en": "Skull of Spinosaurus. Photo: Mike Bowler from Canada. Licence: CC BY 2.0.",
+      "de": "Schädel von Spinosaurus. Foto: Mike Bowler from Canada. Lizenz: CC BY 2.0.",
+      "es": "Cráneo de Spinosaurus. Foto: Mike Bowler from Canada. Licencia: CC BY 2.0.",
+      "fr": "Crâne de Spinosaurus. Photo : Mike Bowler from Canada. Licence : CC BY 2.0."
+     },
+     "credit": "Mike Bowler from Canada / Wikimedia Commons",
+     "license": "CC BY 2.0",
+     "source": "commons-bild-spinosaurus"
+    }
+   ]
+  },
+  {
+   "id": "argentinosaurus",
+   "ma": 90,
+   "camera": {
+    "lat": -45,
+    "lon": -48
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "Argentinosaurus: kanske 70–90 ton",
+    "en": "Argentinosaurus: perhaps 70–90 tonnes",
+    "de": "Argentinosaurus: vielleicht 70–90 Tonnen",
+    "es": "Argentinosaurus: quizá 70–90 toneladas",
+    "fr": "Argentinosaurus : peut-être 70 à 90 tonnes"
+   },
+   "text": {
+    "sv": "Växtätaren Argentinosaurus är ett av de största landdjur som hittats. Bara delar av skelettet är kända. Uppskattningarna är cirka 35–40 meter och 70–90 ton. Globen är vänd mot fyndplatsen i Neuquén i Argentina. Källorna skiljer sig om tiden: PBDB anger cirka 110,1–106,3 miljoner år sedan, Natural History Museum i London 90. En studie från 2022 räknar samma berglager till yngre krita, så kartan visar 90.",
+    "en": "The plant-eater Argentinosaurus is one of the largest land animals ever found. Only parts of the skeleton are known. The estimates are about 35–40 metres and 70–90 tonnes. The globe is turned to the find site in Neuquén in Argentina. The sources differ on the time: PBDB gives about 110.1–106.3 million years ago, the Natural History Museum in London 90. A study from 2022 assigns the same rock formation to the Late Cretaceous, so the map shows 90.",
+    "de": "Der Pflanzenfresser Argentinosaurus ist eines der größten Landtiere, die je gefunden wurden. Nur Teile des Skeletts sind bekannt. Die Schätzungen liegen bei etwa 35–40 Metern und 70–90 Tonnen. Der Globus ist auf den Fundort in Neuquén in Argentinien gerichtet. Die Quellen weichen bei der Zeit voneinander ab: Die PBDB nennt etwa 110,1–106,3 Millionen Jahre vor heute, das Natural History Museum in London 90. Eine Studie von 2022 ordnet dieselbe Gesteinsschicht der Oberkreide zu, deshalb zeigt die Karte 90.",
+    "es": "El herbívoro Argentinosaurus es uno de los animales terrestres más grandes que se han encontrado. Solo se conocen partes del esqueleto. Las estimaciones son de unos 35–40 metros y 70–90 toneladas. El globo está orientado hacia el yacimiento de Neuquén, en Argentina. Las fuentes discrepan sobre la época: la PBDB indica hace unos 110,1–106,3 millones de años, el Natural History Museum de Londres 90. Un estudio de 2022 sitúa la misma formación rocosa en el Cretácico Superior, así que el mapa muestra 90.",
+    "fr": "L’herbivore Argentinosaurus est l’un des plus grands animaux terrestres jamais trouvés. On ne connaît que des parties du squelette. Les estimations sont d’environ 35 à 40 mètres et de 70 à 90 tonnes. Le globe est tourné vers le site de Neuquén, en Argentine. Les sources divergent sur l’époque : la PBDB indique il y a environ 110,1 à 106,3 millions d’années, le Natural History Museum de Londres 90. Une étude de 2022 rattache la même formation rocheuse au Crétacé supérieur, la carte montre donc 90."
+   },
+   "sources": [
+    "nhm-dino-argentinosaurus",
+    "sellers-2013-argentinosaurus",
+    "benson-2014-dinosaur-mass",
+    "canale-2022-meraxes",
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "argentinosaurus",
+     "lat": -44.97,
+     "lon": -47.84
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/argentinosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Argentinosaurus: en konstnärs tolkning, ingen avbildning. Illustration: Nobu Tamura. Licens: CC BY 3.0.",
+      "en": "Reconstruction of Argentinosaurus: an artist’s interpretation, not a likeness. Illustration: Nobu Tamura. Licence: CC BY 3.0.",
+      "de": "Rekonstruktion von Argentinosaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Nobu Tamura. Lizenz: CC BY 3.0.",
+      "es": "Reconstrucción de Argentinosaurus: la interpretación de un artista, no un retrato. Ilustración: Nobu Tamura. Licencia: CC BY 3.0.",
+      "fr": "Reconstitution de Argentinosaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Nobu Tamura. Licence : CC BY 3.0."
+     },
+     "credit": "Nobu Tamura / Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-bild-argentinosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/argentinosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Lårben",
+      "en": "Thigh bone",
+      "de": "Oberschenkelknochen",
+      "es": "Fémur",
+      "fr": "Fémur"
+     },
+     "caption": {
+      "sv": "Ofullständigt lårben (femur) av Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Licens: CC BY 2.0.",
+      "en": "Incomplete thigh bone (femur) of Argentinosaurus. Photo: Beatrice Murch from Buenos Aires, Argentina. Licence: CC BY 2.0.",
+      "de": "Unvollständiger Oberschenkelknochen (Femur) von Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Lizenz: CC BY 2.0.",
+      "es": "Fémur incompleto de Argentinosaurus. Foto: Beatrice Murch from Buenos Aires, Argentina. Licencia: CC BY 2.0.",
+      "fr": "Fémur incomplet d’Argentinosaurus. Photo : Beatrice Murch from Buenos Aires, Argentina. Licence : CC BY 2.0."
+     },
+     "credit": "Beatrice Murch from Buenos Aires, Argentina / Wikimedia Commons",
+     "license": "CC BY 2.0",
+     "source": "commons-bild-argentinosaurus"
+    }
+   ],
+   "question": {
+    "sv": "Varför skiljer sig uppskattningarna av hur stor Argentinosaurus var?",
+    "en": "Why do the estimates of the size of Argentinosaurus differ?",
+    "de": "Warum unterscheiden sich die Schätzungen zur Größe von Argentinosaurus?",
+    "es": "¿Por qué difieren las estimaciones del tamaño de Argentinosaurus?",
+    "fr": "Pourquoi les estimations de la taille d’Argentinosaurus diffèrent-elles ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Fossilen är ofullständiga, så resten av djuret måste rekonstrueras. Dessutom räknar forskare på olika sätt: från ett enda ben eller från en modell av hela kroppen.",
+     "en": "The fossils are incomplete, so the rest of the animal has to be reconstructed. Researchers also calculate in different ways: from a single bone or from a model of the whole body.",
+     "de": "Die Fossilien sind unvollständig, der Rest des Tieres muss also rekonstruiert werden. Außerdem rechnen Forschende unterschiedlich: anhand eines einzigen Knochens oder anhand eines Modells des ganzen Körpers.",
+     "es": "Los fósiles están incompletos, así que hay que reconstruir el resto del animal. Además, los investigadores calculan de distintas maneras: a partir de un solo hueso o de un modelo de todo el cuerpo.",
+     "fr": "Les fossiles sont incomplets, il faut donc reconstituer le reste de l’animal. De plus, les chercheurs calculent de différentes façons : à partir d’un seul os ou d’un modèle du corps entier."
+    },
+    "sources": [
+     "nhm-dino-argentinosaurus",
+     "sellers-2013-argentinosaurus",
+     "benson-2014-dinosaur-mass"
+    ]
+   }
+  },
+  {
+   "id": "tyrannosaurus",
+   "ma": 70,
+   "camera": {
+    "lat": 55,
+    "lon": -77
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Tyrannosaurus: tung men inte längst",
+    "en": "Tyrannosaurus: heavy but not the longest",
+    "de": "Tyrannosaurus: schwer, aber nicht der längste",
+    "es": "Tyrannosaurus: pesado, pero no el más largo",
+    "fr": "Tyrannosaurus : lourd, mais pas le plus long"
+   },
+   "text": {
+    "sv": "Rovdjuret Tyrannosaurus var cirka 12 meter lång, och de största nästan 13. En studie från 2011 mätte flera välbevarade skelett och kom fram till 6–8 ton för vuxna djur, och kanske 9,5 ton för det största i studien. Globen är vänd mot en fyndplats i Montana i USA. PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66.",
+    "en": "The predator Tyrannosaurus was about 12 metres long, and the largest almost 13. A study from 2011 measured several well-preserved skeletons and arrived at 6–8 tonnes for adult animals, and perhaps 9.5 tonnes for the largest in the study. The globe is turned to a find site in Montana in the USA. PBDB gives about 83.6–66 million years ago, Wikidata 68–66.",
+    "de": "Das Raubtier Tyrannosaurus war etwa 12 Meter lang, die größten fast 13. Eine Studie von 2011 vermaß mehrere gut erhaltene Skelette und kam auf 6–8 Tonnen für ausgewachsene Tiere und vielleicht 9,5 Tonnen für das größte der Studie. Der Globus ist auf einen Fundort in Montana in den USA gerichtet. Die PBDB nennt etwa 83,6–66 Millionen Jahre vor heute, Wikidata 68–66.",
+    "es": "El depredador Tyrannosaurus medía unos 12 metros de largo, y los más grandes casi 13. Un estudio de 2011 midió varios esqueletos bien conservados y obtuvo 6–8 toneladas para los adultos, y quizá 9,5 toneladas para el más grande del estudio. El globo está orientado hacia un yacimiento de Montana, en Estados Unidos. La PBDB indica hace unos 83,6–66 millones de años, Wikidata 68–66.",
+    "fr": "Le prédateur Tyrannosaurus mesurait environ 12 mètres de long, et les plus grands presque 13. Une étude de 2011 a mesuré plusieurs squelettes bien conservés et a abouti à 6 à 8 tonnes pour les adultes, et peut-être 9,5 tonnes pour le plus grand de l’étude. Le globe est tourné vers un site du Montana, aux États-Unis. La PBDB indique il y a environ 83,6 à 66 millions d’années, Wikidata 68 à 66."
+   },
+   "sources": [
+    "nhm-dino-tyrannosaurus",
+    "hutchinson-2011-trex",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "tyrannosaurus",
+     "lat": 55.16,
+     "lon": -77.26
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/tyrannosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Tyrannosaurus. Foto: ScottRobertAnselmo. Licens: CC BY-SA 3.0.",
+      "en": "Mounted skeleton of Tyrannosaurus. Photo: ScottRobertAnselmo. Licence: CC BY-SA 3.0.",
+      "de": "Skelettmontage von Tyrannosaurus. Foto: ScottRobertAnselmo. Lizenz: CC BY-SA 3.0.",
+      "es": "Esqueleto montado de Tyrannosaurus. Foto: ScottRobertAnselmo. Licencia: CC BY-SA 3.0.",
+      "fr": "Squelette monté de Tyrannosaurus. Photo : ScottRobertAnselmo. Licence : CC BY-SA 3.0."
+     },
+     "credit": "ScottRobertAnselmo / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-tyrannosaurus"
+    }
+   ],
+   "fact": {
+    "text": {
+     "sv": "Med de här uppskattningarna vägde Argentinosaurus, 70–90 ton, mer än åtta gånger så mycket som en vuxen Tyrannosaurus på 6–8 ton.",
+     "en": "By these estimates, Argentinosaurus, at 70–90 tonnes, weighed more than eight times as much as an adult Tyrannosaurus of 6–8 tonnes.",
+     "de": "Nach diesen Schätzungen wog Argentinosaurus mit 70–90 Tonnen mehr als achtmal so viel wie ein ausgewachsener Tyrannosaurus mit 6–8 Tonnen.",
+     "es": "Según estas estimaciones, Argentinosaurus, con 70–90 toneladas, pesaba más de ocho veces lo que un Tyrannosaurus adulto de 6–8 toneladas.",
+     "fr": "D’après ces estimations, Argentinosaurus, avec 70 à 90 tonnes, pesait plus de huit fois plus qu’un Tyrannosaurus adulte de 6 à 8 tonnes."
+    },
+    "sources": [
+     "nhm-dino-argentinosaurus",
+     "benson-2014-dinosaur-mass",
+     "hutchinson-2011-trex"
+    ]
+   }
+  }
+ ],
+ "figureNote": {
+  "sv": "3D-figuren är en förenklad illustration. Färger och hudmönster är påhittade. Alla figurer visas ungefär lika stora, så storlekarna går inte att jämföra på globen.",
+  "en": "The 3D figure is a simplified illustration. Colours and skin patterns are invented. All figures are shown at about the same size, so their sizes cannot be compared on the globe.",
+  "de": "Die 3D-Figur ist eine vereinfachte Illustration. Farben und Hautmuster sind erfunden. Alle Figuren werden etwa gleich groß gezeigt, ihre Größen lassen sich auf dem Globus also nicht vergleichen.",
+  "es": "La figura en 3D es una ilustración simplificada. Los colores y los dibujos de la piel son inventados. Todas las figuras se muestran con un tamaño parecido, así que no se pueden comparar los tamaños en el globo.",
+  "fr": "La figure en 3D est une illustration simplifiée. Les couleurs et les motifs de la peau sont inventés. Toutes les figures ont à peu près la même taille, leurs tailles ne sont donc pas comparables sur le globe."
+ }
+}

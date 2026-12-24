@@ -23850,6 +23850,261 @@
         "license": "CC BY 3.0",
         "checked": "2026-12-19"
       }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx-rekonstruktion",
+        "title": "Archaeopteryx lithographica (flipped) – Pedro José Salas Fontelles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_-_Pedro_Jos%C3%A9_Salas_Fontelles_(flipped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx.webp",
+      "kind": "historisk",
+      "credit": "Emily Willoughby / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx",
+        "title": "Berlin Archaeopteryx – Emily Willoughby (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Archaeopteryx.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus-rekonstruktion",
+        "title": "Psittacosaurus mongoliensis whole BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_whole_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus.webp",
+      "kind": "historisk",
+      "credit": "Rauantiques / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus",
+        "title": "Psittacosaurus Dinosaur Fossil Skeleton – Rauantiques (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "tyrannosaurus",
+      "file": "images/jordens/tyrannosaurus.webp",
+      "kind": "historisk",
+      "credit": "ScottRobertAnselmo / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus",
+        "title": "Tyrannosaurus Rex Holotype – ScottRobertAnselmo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Durbed / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor-rekonstruktion",
+        "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor",
+        "title": "Velociraptor skeleton white background – Eduard Solà Vázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "yutyrannus",
+      "file": "images/jordens/yutyrannus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Tomopteryx / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-yutyrannus-rekonstruktion",
+        "title": "Yutyrannus huali – Tomopteryx (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yutyrannus_huali.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "yutyrannus",
+      "file": "images/jordens/yutyrannus.webp",
+      "kind": "historisk",
+      "credit": "Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-yutyrannus",
+        "title": "Fig 6 yutyrannus – Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fig_6_yutyrannus.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "argentinosaurus",
+      "file": "images/jordens/argentinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-argentinosaurus-rekonstruktion",
+        "title": "Argentinosaurus BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "argentinosaurus",
+      "file": "images/jordens/argentinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Beatrice Murch from Buenos Aires, Argentina / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-argentinosaurus",
+        "title": "Museo de La Plata - Argentinosaurus (fémur) – Beatrice Murch from Buenos Aires, Argentina (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Museo_de_La_Plata_-_Argentinosaurus_(f%C3%A9mur).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giganotosaurus",
+      "file": "images/jordens/giganotosaurus-skelett.webp",
+      "kind": "historisk",
+      "credit": "Jonathan Chen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-giganotosaurus-skelett",
+        "title": "Giganotosaurus at Fernbank – Jonathan Chen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_at_Fernbank.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giganotosaurus",
+      "file": "images/jordens/giganotosaurus.webp",
+      "kind": "historisk",
+      "credit": "Barracuda1983 (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-giganotosaurus",
+        "title": "Giganotosaurus skull (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_skull.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giraffatitan",
+      "file": "images/jordens/giraffatitan.webp",
+      "kind": "illustration",
+      "credit": "Dmitry Bogdanov / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-giraffatitan",
+        "title": "Giraffatitan DB – Dmitry Bogdanov (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giraffatitan_DB.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-spinosaurus-rekonstruktion",
+        "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Mike Bowler from Canada / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-spinosaurus",
+        "title": "Spinosaurus new skull – Mike Bowler from Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_new_skull.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "tyrannosaurus",
+      "file": "images/jordens/tyrannosaurus.webp",
+      "kind": "historisk",
+      "credit": "ScottRobertAnselmo / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus",
+        "title": "Tyrannosaurus Rex Holotype – ScottRobertAnselmo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
     }
   ]
 }

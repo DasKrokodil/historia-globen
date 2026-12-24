@@ -217,6 +217,16 @@ Omgångarna blev 17 till 18 språk i stället för 15. Vill du ha exakt 15 kan d
 - Alla andra säkra trådar går mellan språk som Glottolog räknar till samma familj. Ketiska och tlingit gör det inte.
 - Släktskapet mellan malagassiska, romani, navajo och deras motparter följer Glottolog. Piloten kan ha valt ett annat nordligt språk än dena'ina som navajos motpart.
 
+## Rättelser när datan källkontrollerades
+
+`data/sprak.json` gäller före tabellerna ovan. Det här visade sig vara annorlunda:
+
+- Jupik: rätt kod är `cent2127`, inte `cent2128` (sibirisk jupik).
+- Fornjavanska: första text 763, inte 804.
+- Nordsamiska: ABC-boken från 1638 pekar mot Lule lappmark. Första belagda text är Leems grammatik 1748.
+- Tupinambá: ordlista från 1540-talet, inte texter från 1575.
+- Yámana väntar: folkets egna riktlinjer från 2017 kräver tillstånd för att berätta om dem.
+
 ## Källor, öppnade 2026-12-24
 
 Alla koder i tabellerna och reservlistan finns i Glottologs språklista, och tabellernas koder är även prövade en och en mot webbplatsen. Där svarade inte sidorna för forntida hebreiska (`anci1244`), yámana (`yama1264`) och gammalkanembu (`tarj1235`), så de tre är bara kontrollerade i listan.
