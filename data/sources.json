@@ -12634,6 +12634,7 @@
     {"id": "wp-black-death-england", "title": "Black Death in England – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_England", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-black-death-tysk-romerska", "title": "Black Death in the Holy Roman Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_the_Holy_Roman_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-sv-digerdoden-i-sverige", "title": "Digerdöden i Sverige – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Digerd%C3%B6den_i_Sverige", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-black-death-spain", "title": "Black Death in Spain – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_Spain", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
+    {"id": "wp-black-death-spain", "title": "Black Death in Spain – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_Spain", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "cdc-influensan-1918", "title": "CDC: 1918 Pandemic Influenza Historic Timeline (arkiverad sida)", "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm", "license": "Public domain (CDC)", "checked": "2026-12-24"}
   ]
 }

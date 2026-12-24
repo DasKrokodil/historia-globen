@@ -440,7 +440,7 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'digerdoden', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'digerdoden', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'spanska-sjukan', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
@@ -494,5 +494,17 @@ test('Digerdöden: varje plats har källans månad eller år, stegen följer dem
   assert.ok(rows.filter(r => r[5]).every(r => !rows.some(q => q[3] === rows.indexOf(r)))); // och ingen båge utgår från dem
   assert.equal(timmeVid(m.steps, m.duration, 'month'), Math.max(...rows.map(r => r[0])));
   for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(!m.steps.some(s => /procent|percent|Prozent|por ciento|pour cent|miljon|million/i.test(s.text[l]))); // inga dödstal i rutan
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(m.steps.at(-1).text[l].includes(ord), l);
+});
+
+test('Spanska sjukan: ursprunget är föreslaget, inte utpekat, och platserna har källans månader', () => {
+  const m = animationer.find(x => x.event === 'spanska-sjukan'), { rows, places, start } = las(m.track);
+  assert.equal(start.slice(0, 7), '1918-01');
+  assert.deepEqual(places.filter(p => rows[p.row][5]).map(p => p.name.sv), ['Norra Kina?', 'Österrike?', 'Étaples?', 'Kansas?']);
+  const manad = namn => Math.floor(rows[places.find(p => p.name.sv === namn).row][0]) + 1;
+  assert.deepEqual(['Frankrike', 'Indien', 'Boston', 'Freetown', 'Sydafrika', 'Lima', 'Nairobi'].map(manad), [4, 5, 8, 8, 9, 11, 11]);
+  for (const r of rows) assert.ok(r[3] === -1 || (rows[r[3]][0] < r[0] && !rows[r[3]][5] && !r[5]), String(r));
+  assert.match(m.steps[0].text.sv, /okänt/);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(!m.steps.some(s => /miljon|million|Million|millón/i.test(s.text[l]))); // inga dödstal i rutan
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(m.steps.at(-1).text[l].includes(ord), l);
 });

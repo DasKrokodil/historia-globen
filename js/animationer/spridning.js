@@ -47,7 +47,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     sken.position.copy(mitt); sken.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut); sken.renderOrder = 3;
     if (!p.fran) return { p, sken };
     const langd = vinkel(p.fran, p.at);
-    const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + 0.22 * langd * Math.sin(Math.PI * i / 48))); }));
+    const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + Math.min(0.12, 0.22 * langd) * Math.sin(Math.PI * i / 48))); }));
     const bage = [['--night', 2, 0.55], ['--lamp', 1, 0.95]].map(([namn, tjock, alfa], i) => { // mörk kant under strecken
       const m = yta(new THREE.TubeGeometry(kurva, 96, R * (smal() ? 0.0036 : 0.0026) * tjock, 5), { farg: { value: farg(namn) }, antal: { value: Math.max(3, Math.round(langd / STRECK)) } },
         'uniform float antal;', `step(k.x, u) * step(0.0001, u) * step(fract(k.x * antal), 0.6) * ${alfa}`);

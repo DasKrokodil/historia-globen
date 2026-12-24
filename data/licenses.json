@@ -12399,6 +12399,12 @@
       ]
     },
     {
+      "license": "Public domain (CDC)",
+      "sourceIds": [
+        "cdc-influensan-1918"
+      ]
+    },
+    {
       "license": "Public domain (Commons: PD-Art, PD-old-auto-expired; Library of Congress: public domain, free to use and reuse)",
       "sourceIds": [
         "ortelius-1570-typus"
