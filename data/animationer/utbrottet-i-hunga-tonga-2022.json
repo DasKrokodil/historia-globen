@@ -1,0 +1,23 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tiden då tryckvågen (Lambvågen) hade sitt högsta tryck vid 17 markstationer, i hela minuter efter 04.28.48 UTC den 15 januari 2022, ur Wright m.fl. 2022 (SurfaceStationData.txt, CC BY 4.0), öppnad 2026-12-24. Tabellen har 35 stationer. Fem är inte med eftersom avståndet, koordinaterna eller namnet i tabellen inte går ihop (Concepción, Kahuku, Travis, Learmonth, Boston), och stationen i Tonga ligger för nära. Av de övriga är de flesta australiska, och urvalet är glesat där. Ingen station ligger i Sydamerika eller Afrika, så där är fronten bara utjämnad ur grannarna. Även Davis i Kalifornien är utelämnad, eftersom två andra stationer i Kalifornien är med. Starten, 04.28 plus eller minus 2 minuter, är räknad bakåt ur tryckdata av Wright m.fl.; Matoza m.fl. anger 04.14.45 för huvudutbrottet och en följd av explosioner mellan 04.00 och cirka 04.30. Motpunkten i Algeriet är tiden ur artikeln: 18,1 timmar, plus eller minus 7,5 minuter, mätt med satellit. Raderna i ordning: American Samoa; Auckland NZ; Papeete; Brisbane; Tokyo Japan; Solvang; Manhattan Beach, Kalifornien; Anchorage; Colorado; Glenn Dale; Broome; Adelaide; Perth; Darwin; Thursday; Wegener; Lauder.",
+  "source": "zenodo-wright-2022-hunga-tryck",
+  "medium": "air",
+  "start": "2022-01-15T04:29Z",
+  "hours": 31,
+  "play": [800, 16800],
+  "camera": [[0, -20, -175, 1.2], [2, 9, -180, 1.1], [18, 26, 6, 1.05], [19, 26, 6, 1.05], [31, -10, -172, 1.0]],
+  "places": [
+    {"name": {"sv": "Hunga Tonga", "en": "Hunga Tonga", "de": "Hunga Tonga", "es": "Hunga Tonga", "fr": "Hunga Tonga"}, "dy": -30},
+    {"row": 1, "name": {"sv": "Auckland", "en": "Auckland", "de": "Auckland", "es": "Auckland", "fr": "Auckland"}, "wide": true, "dy": 16},
+    {"row": 4, "name": {"sv": "Tokyo", "en": "Tokyo", "de": "Tokio", "es": "Tokio", "fr": "Tokyo"}},
+    {"row": 15, "name": {"sv": "Österrike", "en": "Austria", "de": "Österreich", "es": "Austria", "fr": "Autriche"}, "dy": -24},
+    {"point": [20.55, 4.615, 1086], "name": {"sv": "Motpunkten", "en": "Antipode", "de": "Antipode", "es": "Antípoda", "fr": "Antipode"}, "dy": 16}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [-14.3, -170.7, 46], [-36.841, 174.74, 107.4], [-17.535, -149.57, 148], [-27.468, 153.028, 171], [35.69, 139.692, 418], [34.594, -120.14, 444],
+    [33.889, -118.405, 447], [61.217, -149.9, 485], [38.834, -104.825, 517], [38.983, -76.807, 639], [-17.949, 122.228, 339], [-34.928, 138.6, 248],
+    [-31.94, 115.967, 352], [-12.343, 130.715, 301], [-10.555, 142.253, 241], [46.933, 15.907, 916], [-45.053, 169.672, 158]
+  ]
+}

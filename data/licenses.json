@@ -21,6 +21,18 @@
       ]
     },
     {
+      "license": "Bara länkad källa",
+      "sourceIds": [
+        "hawc-2022-hunga-tryckvag"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (American Association for the Advancement of Science)",
+      "sourceIds": [
+        "matoza-2022-hunga-science"
+      ]
+    },
+    {
       "license": "Bara länkad källa (Det Kongelige Bibliotek, licens inte läst)",
       "sourceIds": [
         "kb-guaman-poma"
@@ -1204,10 +1216,12 @@
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
+        "wright-2022-hunga-nature",
         "wurster-2021-girraween",
         "yang-2015-shangshan",
         "yang-2025-neoproterozoic-timescale",
         "yermokhin-lin-3",
+        "zenodo-wright-2022-hunga-tryck",
         "zhang-2025-lome-tempo",
         "zheng-2016-ris-huxi",
         "zhu-2015-india-asia",

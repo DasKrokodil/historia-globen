@@ -3879,6 +3879,36 @@ async function run(browser, vp) {
       return syns;
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: tryckvågen från Hunga Tonga 2022 startar bara när besökaren trycker, når Tokyo vid källans tid och går att stoppa och stänga (#4739)', async () => {
+    const id = 'utbrottet-i-hunga-tonga-2022';
+    const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+      await kort.waitFor({ timeout: T.load });
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
+      await kort.click();
+      await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[1].text.sv, { timeout: T.load });
+      const tokyo = tp.locator('.animation-etikett', { hasText: 'Tokyo' });
+      if (!(await tokyo.innerText()).includes('11:27')) throw new Error(`etiketten i Tokyo: ${await tokyo.innerText()}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-tryckvag.png`) });
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.load });
+      const text = await tp.locator('#animation').innerText();
+      if (!text.includes(steg.at(-1).text.sv) || !text.includes('16 januari 11:29') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)', async () => {
     const steg = await animSteg(), matt = [];
     // #4772: med lagret Händelser av, som i startvyn, ska en synlig knapp räcka för att se skuggan. Skärmbilden mäts, inte bara läget

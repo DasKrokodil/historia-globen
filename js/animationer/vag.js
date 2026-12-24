@@ -5,16 +5,17 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, veck, klockslag } from './bana.js';
+import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
 
-const ISO = 5; // timmar mellan de svaga linjerna som en havsvåg lämnar efter sig
+const ISO = 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
   const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play;
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
   const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
-  const fart = fartRunt(rader), timme = ms => kl((ms - START) / (STOPP - START)) * tr.hours;
+  const fart = fartRunt(rader, hav ? 3 : 25), // luftvågens fart skiljer sig lite åt olika håll, så den jämnas ut mer
+     timme = ms => kl((ms - START) / (STOPP - START)) * tr.hours;
 
   // Land som en liten bild: 1 grad är 4 bildpunkter. Den stoppar havsvågen och döljer den på öarna
   const karta = document.createElement('canvas'), kc = karta.getContext('2d', { willReadFrequently: true });
@@ -37,15 +38,16 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     uniforms: { runt: { value: runt }, land: { value: landbild }, o: { value: upp }, n: { value: norr }, e: { value: ost }, t: { value: 0 }, px: { value: 0 }, hav: { value: hav ? 1 : 0 }, natt: { value: farg('--night') }, ljus: { value: farg('--parchment') } },
     vertexShader: 'varying vec3 p; varying vec2 k; void main(){ p = position; k = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform sampler2D runt, land; uniform vec3 o, n, e, natt, ljus; uniform float t, px, hav; varying vec3 p; varying vec2 k;
-      float veck(float s){ return abs(mod(s + PI, 2.0 * PI) - PI); }
       float linje(float d, float b){ return 1.0 - smoothstep(px * b * 0.5, px * (b * 0.5 + 1.0), d); }
       void main(){ vec3 q = normalize(p); float d = acos(clamp(dot(q, o), -1.0, 1.0));
         vec4 r = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 / 360.0, 0.5));
         if (hav > 0.5 && (d > r.y || texture2D(land, k).a > 0.5)) discard;
-        float a = 0.0, kant = 0.0;
-        float avst = abs(d - veck(r.x * t)); a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
-        if (hav > 0.5) { float s = r.x * t; if (d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
-          for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0; if (iso < t) a = max(a, 0.42 * linje(abs(d - r.x * iso), 1.0)); } }
+        float a = 0.0, kant = 0.0, mot = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 + 0.5 / 360.0, 0.5)).x;
+        float s = r.x * t, avst = mod(floor(s / PI), 2.0) < 0.5 ? abs(d - mod(s, PI)) : 9.0, s2 = mot * t; // en våg som har passerat motpunkten kommer från andra hållet
+        if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
+        a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
+        if (hav > 0.5 && d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
+        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
         gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
         #include <colorspace_fragment>
@@ -55,9 +57,9 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => { runt.dispose(); landbild.dispose(); });
   grupp.add(skal);
 
-  // En plats utan row är där vågen började
+  // En plats utan row är där vågen började; point är en plats vars tid inte ska påverka farten (motpunkten)
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
-    const r = p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
+    const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
     return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -65,8 +67,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const front = h => {
     const bitar = [[]];
     for (let az = 0; az <= 360; az += 1) {
-      const i = az % 360, d = veck(fart[i] * h), at = flytta(fran, i, d), forra = bitar.at(-1).at(-1);
-      if (d > langst[i] || (hav && arLand(at))) { if (forra) bitar.push([]); continue; }
+      const i = az % 360, d = fart[i] * h, at = flytta(fran, i, d), forra = bitar.at(-1).at(-1);
+      if (hav && (d > langst[i] || arLand(at))) { if (forra) bitar.push([]); continue; }
       if (forra && Math.abs(forra[0] - at[0]) > 180) bitar.push([]);
       bitar.at(-1).push(at);
     }
@@ -93,7 +95,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         ctx.strokeStyle = `rgba(12,24,44,${alfa * 0.7})`; ctx.lineWidth = (bredd + 2.5) * u; ctx.stroke();
         ctx.strokeStyle = `rgba(238,225,196,${alfa})`; ctx.lineWidth = bredd * u; ctx.stroke();
       } };
-      if (hav) for (let h = ISO; h < tr.hours; h += ISO) dra(h, 1, 0.6);
+      for (let h = ISO; h < tr.hours && (hav || fart[0] * h < Math.PI); h += ISO) dra(h, 1, 0.6);
       dra(tr.hours, 2.5, 0.95);
       for (const p of platser) {
         ctx.beginPath(); ctx.arc(x(p.at[0]), y(p.at[1]), 5 * u, 0, Math.PI * 2);

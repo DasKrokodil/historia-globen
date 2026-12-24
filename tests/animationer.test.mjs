@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, veck, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -123,12 +123,29 @@ test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme fr�
   }
 });
 
-test('vågens räkning: riktning och avstånd går ihop, vågen viks i motpunkten, och brett land stoppar men öar inte', () => {
+test('vågens räkning: riktning och avstånd går ihop, vågen fortsätter förbi motpunkten, och brett land stoppar men öar inte', () => {
   const a = [-73.4, -38.1], b = [141.9, 39.3], c = flytta(a, riktning(a, b), vinkel(a, b));
   assert.ok(vinkel(b, c) < 1e-6);
-  assert.ok(Math.abs(veck(Math.PI * 1.5) - Math.PI / 2) < 1e-9 && Math.abs(veck(Math.PI * 2.5) - Math.PI / 2) < 1e-9);
+  assert.ok(vinkel(flytta(a, 40, Math.PI * 1.5), flytta(a, 220, Math.PI / 2)) < 1e-6); // förbi motpunkten och tillbaka från andra hållet
   assert.ok(Math.abs(rackvidd([0, 0], 90, ([lon]) => lon > 20 && lon < 40) * 180 / Math.PI - 20) < 0.5);
   assert.equal(rackvidd([0, 0], 90, ([lon]) => lon > 20 && lon < 22), Math.PI);
+});
+
+test('Hunga Tonga 2022: källans ankomsttider, stegen följer dem, och farten är 305 till 330 meter i sekunden', () => {
+  const { m, tr, fran } = vagor.find(v => v.m.event === 'utbrottet-i-hunga-tonga-2022');
+  const tokyo = tr.rows[tr.places.find(p => p.name.sv === 'Tokyo').row], mot = tr.places.find(p => p.point).point;
+  assert.equal(tokyo[2], 418); // 11:27:18 minus 04:28:48
+  assert.equal(mot[2], 18.1 * 60);
+  assert.ok(vinkel(fran, [mot[1], mot[0]]) > Math.PI - 1e-3);
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
+  assert.deepEqual([m.steps[1].at, m.steps[2].at], [at(tokyo[2]), at(mot[2])]);
+  const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: tr.places.some(p => p.row === i) ? 6 : 1 }));
+  const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })), 25);
+  for (const [i, p] of platser.entries()) {
+    const ms = p.d * 6371000 / p.h / 3600;
+    assert.ok(ms > 305 && ms < 330, `rad ${i}: ${ms.toFixed(0)} m/s`);
+    assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < 1 / 3, `rad ${i}`);
+  }
 });
 
 const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
