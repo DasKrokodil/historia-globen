@@ -1,5 +1,6 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
+import { isProva } from '../prova.js';
 import { buildAreaCurve } from './areacurve.js';
 import { captionLine as captionLineFor, placeLine } from './bildtext.js';
 import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, isLocal, localDemotion, importanceOrder, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
@@ -90,6 +91,22 @@ export function turningPointHtml(e, srcById, pending = false, young = false) {
       <p${langAttr(tp.text)}>${esc(t(tp.text))}</p>
       ${srcLine(srcs, false)}
     </aside>`;
+}
+/**
+ * Följder (#927, provläget ?prova=foljder): vad händelsen enligt källan ledde till, med en knapp till den senare händelsen och
+ * källan under. Aldrig i en lektion för åk 4–6 (young), som vändpunkterna.
+ */
+export function ledToHtml(e, byId, srcById, pending = false, young = false) {
+  if (pending || young || !e?.ledTo?.length) return '';
+  const rows = e.ledTo.map(f => {
+    const to = byId?.[f.event];
+    if (!to) return '';
+    const srcs = (f.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
+    return `<p${langAttr(f.text)}>${esc(t(f.text))}</p>
+      <p class="war-link"><button type="button" class="link-btn" data-goto="${esc(to.id)}">${esc(t(to.title))}</button> <span class="meta">${esc(formatEventTime(to))}</span></p>
+      ${srcLine(srcs, false)}`;
+  }).join('');
+  return rows ? `<aside class="detail-note detail-turning" data-led-to><h4>${esc(ui('detail.ledTo.title'))}</h4>${rows}</aside>` : '';
 }
 /**
  * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
@@ -702,8 +719,8 @@ function metreRow(year) {
 }
 
 export class Panel {
-  constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
-    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, srcById, styles, empireLegend, uncertainty });
+  constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
+    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, byId, srcById, styles, empireLegend, uncertainty });
     // Taggar (#555): texterna ur data/vyer.json, taggen som vyn visar och hur många synliga händelser som har varje tagg
     this.tags = tags ?? {};
     this.tag = null;
@@ -1891,6 +1908,7 @@ export class Panel {
       ${loading ? '' : (this.humorFor?.(e) ?? '')}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
+      ${loading || !isProva('foljder') ? '' : ledToHtml(e, this.byId, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : audioHtml(e, this.srcById, pending)}

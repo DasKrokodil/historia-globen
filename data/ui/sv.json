@@ -658,6 +658,7 @@
   "detail.showRouteLabel": "Visa linjen på kartan: {title}",
   "detail.partOf": "Del av:",
   "detail.fromYear": "Från {when} · du står nu på {now}",
+  "detail.ledTo.title": "Det här fick följder",
   "detail.turningPoint.title": "Vändpunkt enligt källan",
   "detail.myth.title": "Vanlig missuppfattning",
   "detail.myth.claim": "Många tror:",

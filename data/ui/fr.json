@@ -884,6 +884,7 @@
   "detail.showRouteLabel": "Montrer la ligne sur la carte : {title}",
   "detail.partOf": "Fait partie de :",
   "detail.fromYear": "De {when} · vous êtes maintenant en {now}",
+  "detail.ledTo.title": "Ce qui s’ensuivit",
   "detail.turningPoint.title": "Tournant selon la source",
   "detail.myth.title": "Idée fausse courante",
   "detail.myth.claim": "Beaucoup croient :",
