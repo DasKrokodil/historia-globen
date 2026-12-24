@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Verdi_-_Rigoletto_-_Smirnov.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "verdi-smirnov.ogg",
+   "bytes": 2629479,
+   "sha256": "7b6a4c96f181db7ce4340d4f9c2fb4da5e701a0b5e70f0d4520e78320bae3c7d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Verdi_-_Rigoletto_-_Smirnov.ogg",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
