@@ -54,7 +54,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
   });
   const skyltar = places.map(p => {
-    const r = rows[p.row], vast = p.side === 'west';
+    const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
     return { ms: tidForTimme(post.steps, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
   });
 
