@@ -344,3 +344,14 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
     ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
 });
+
+test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
+  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
+  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
+  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
+  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
+  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
+  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
+  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
+  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
+});

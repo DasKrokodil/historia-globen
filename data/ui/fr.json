@@ -2381,6 +2381,8 @@
   "animation.clock": "{time} temps universel",
   "animation.after": "{time} après l’éclat",
   "animation.day": "Jour {day}, {time}",
+  "animation.height": "à environ {km} km d’altitude",
+  "animation.reach": "Anneau : à environ {km} km",
   "animation.sketch": "Croquis agrandi",
   "animation.engine": "Moteur",
   "animation.moonEnlarged": "La Lune, agrandie",

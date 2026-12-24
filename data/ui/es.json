@@ -2381,6 +2381,8 @@
   "animation.clock": "{time} hora universal",
   "animation.after": "{time} tras el destello",
   "animation.day": "Día {day}, {time}",
+  "animation.height": "a unos {km} km de altura",
+  "animation.reach": "Anillo: a unos {km} km",
   "animation.sketch": "Dibujo ampliado",
   "animation.engine": "Motor",
   "animation.moonEnlarged": "La Luna, ampliada",

@@ -13986,6 +13986,12 @@
       ]
     },
     {
+      "license": "Public domain i USA (NASA)",
+      "sourceIds": [
+        "nasa-tunguska-workshop-2018"
+      ]
+    },
+    {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
         "noaa-ncei-tsunami-1700"
@@ -14263,6 +14269,14 @@
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
         "unoosa-borovicka-chelyabinsk-2014"
+      ]
+    },
+    {
+      "license": "arXiv:s licens (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "olchovatov-evenki-2024",
+        "olchovatov-forestfalls-2021",
+        "olchovatov-ogonvittnen-2023"
       ]
     },
     {

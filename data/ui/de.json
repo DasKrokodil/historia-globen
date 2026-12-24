@@ -2381,6 +2381,8 @@
   "animation.clock": "{time} Weltzeit",
   "animation.after": "{time} nach dem Leuchten",
   "animation.day": "Tag {day}, {time} Uhr",
+  "animation.height": "ca. {km} km hoch",
+  "animation.reach": "Ring: ca. {km} km entfernt",
   "animation.sketch": "Vergrößerte Skizze",
   "animation.engine": "Triebwerk",
   "animation.moonEnlarged": "Der Mond, vergrößert",
