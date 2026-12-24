@@ -6177,3 +6177,6 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-ring-oense { border-style: dotted; }
 @media (max-width: 760px) { .prova-kallkritik { max-width: 200px; } }
 .app.duk .prova-kallkritik { display: none; }
+/* Provläget Skojspråk (#1166) */
+.prova-latin-note { flex-basis: 100%; max-width: 300px; }
+@media (max-width: 760px) { .prova-latin-note { max-width: 180px; } }
