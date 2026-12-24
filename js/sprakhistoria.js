@@ -24,7 +24,7 @@ export function rost(s, ar) {
   return tystnat(s, ar) ? 'skrivs' : 'laser';
 }
 /** Ett ensamt språk ett år: 'inga' (inga belägg från tiden), 'talas' eller 'tyst'. */
-export const ensamt = (s, ar) => tystnat(s, ar) ? 'tyst' : s.textsFrom === null || ar < s.textsFrom ? 'inga' : 'talas';
+export const ensamt = (s, ar) => tystnat(s, ar) ? 'tyst' : ar < (s.textsFrom ?? I_DAG) ? 'inga' : 'talas'; // utan belagd första text vet vi bara att det talas i dag
 
 const SORT = { laser: 'ljus', skrivs: 'ring', slut: 'glod', talas: 'ljus', inga: 'ring', tyst: 'glod', fott: 'ljus' };
 
@@ -48,7 +48,7 @@ export function vy(data, lage, ar, vald = null) {
     }
     for (const p of punkter) { const l = data.links.find(x => `l-${x.id}` === vald && [x.from, x.to].includes(p.nyckel)); if (l) { p.val = vald; p.vald = true; } }
   } else if (lage === 'moten') {
-    for (const m of data.meetings) {
+    for (const m of [...data.meetings].sort((a, b) => a.yearFrom - b.yearFrom)) {
       const s = sprak[m.language], fott = ar >= m.yearFrom;
       poster.push({ nyckel: s.id, typ: 'mote', namn: s.name, status: fott ? 'fott' : 'ofott', ar: m.yearFrom });
       if (!fott) continue;
@@ -103,6 +103,7 @@ export async function createSprakhistoria(app) {
   const kort = el('section', { class: 'prova-sprak-kort', tabindex: '-1', 'aria-labelledby': 'prova-sprak-kortrubrik' });
   const lista = el('ul', { class: 'prova-sprak-lista' }), sagt = el('p', { class: 'sr-only', role: 'status' });
   const tid = el('div', { class: 'prova-sprak-tid' }, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad), reglage, hopp);
+  const kallor = ids => el('p', { class: 'prova-sprak-kalla' }, `${ui('detail.source')} `, ids.map(id => kallregister[id]).filter(Boolean).map((s, i) => [i ? ', ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)]));
   // Svenskan har inget eget kort (#4725): raden säger varför och leder till släktingen
   function svenskan() {
     const x = data.swedish, l = data.links.find(y => [y.from, y.to].includes('swedish'));
@@ -119,7 +120,6 @@ export async function createSprakhistoria(app) {
   const sag = s => { clearTimeout(klocka); sagt.textContent = ''; klocka = setTimeout(() => { sagt.textContent = s; }, 60); };
 
   /* ---------- Kortet ---------- */
-  const kallor = ids => el('p', { class: 'prova-sprak-kalla' }, `${ui('detail.source')} `, ids.map(id => kallregister[id]).filter(Boolean).map((s, i) => [i ? ', ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)]));
   const faktarad = (rubrik, text) => text && el('div', {}, el('dt', {}, u(rubrik)), el('dd', {}, text));
   const rubrik = (text, status, klass) => [el('h3', { id: 'prova-sprak-kortrubrik' }, text), status && el('p', { class: `prova-sprak-status is-${klass}` }, status)];
   const osaker = n => n && el('p', { class: 'prova-sprak-not' }, el('b', {}, `${u('uncertain')} `), t(n));
@@ -127,7 +127,7 @@ export async function createSprakhistoria(app) {
   const tillAr = y => y !== null && y !== undefined && y !== ar && knapp('prova-sprak-lank', u('goto', { year: formatYear(y) }), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); });
   function sprakfakta(s) {
     return el('dl', {}, faktarad('first', s.textsFromLabel && t(s.textsFromLabel)), faktarad('last', s.textsToLabel && t(s.textsToLabel)),
-      s.spokenTo === null ? faktarad('spoken', u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
+      s.spokenTo === null ? faktarad('spoken', s.spokenLabel ? t(s.spokenLabel) : u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
       s.own && faktarad('own', el('a', { href: s.own.url, target: '_blank', rel: 'noopener' }, s.own.title)));
   }
   function ritaKort(poster) {

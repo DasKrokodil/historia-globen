@@ -11,6 +11,7 @@ DasKrokodil: "ja, kör på dina rekommendationer för språklistan", och samma d
 3. **Språk där talarna bör tillfrågas** visas med allmänna uppgifter och källa, och med länk till folkets egen sida när en sådan har öppnats. Inga ord eller ljud från dem visas förrän talarna har sagt ja. Därför är ordet på guugu yimithirr borttaget. DasKrokodil avgör om och när någon hör av sig.
 4. **Engelska, svenska och latin får inga egna kort.** Raden "Var är svenskan?" säger varför och leder till Släktingar.
 5. **Ainu och haida får stå som ensamma**, med texten att de har nära syskonspråk men ingen annan känd släkt.
+6. **Yámana väntar, så det blir 69 språk tills vidare.** Yagánfolkets eget protokoll från 2017 kräver deras tillstånd för att berätta om dem ([protokollet](https://www.pueblosoriginarios.gob.cl/sites/www.pueblosoriginarios.gob.cl/files/2021-09/FolletoProtocolo_Yag%C3%A1n.pdf)). DasKrokodil avgör om någon ska fråga.
 
 Ersätter punkt 7 (provläge) i [pilotbeslutet](2026-12-24-sprakens-historia-pilot-4725.md).
 

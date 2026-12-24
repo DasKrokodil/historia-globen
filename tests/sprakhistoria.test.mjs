@@ -62,3 +62,7 @@ test('ett språk som väcktes igen skrivs men talas inte under tystnaden', () =>
   assert.deepEqual([399, 400, 1879, 1880].map(y => rost(d, y)), ['laser', 'skrivs', 'skrivs', 'laser']);
   assert.equal(ensamt(d, 1000), 'tyst');
 });
+
+test('ett ensamt språk utan känd första text talas i dag, men vi säger inget om tidigare', () => {
+  assert.deepEqual([1900, new Date().getFullYear()].map(y => ensamt(s(null, null, null), y)), ['inga', 'talas']);
+});

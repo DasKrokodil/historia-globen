@@ -929,6 +929,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
 - `links[]`: släktskap mellan två språk (`from`, `to`), `status` `accepted` eller `disputed` (streckad tråd), och tidsspann om en källa anger det.
 - `meetings[]`: ett nytt språk (`language`), när det växte fram och `parts[]`, språken eller grupperna som bidrog.
 - `isolates[]`: språk utan känd släkting. `dark[]`: platser i mörkret, där språk talades men inga texter finns, till och med `yearTo`.
+- `spokenLabel`: ersätter "i dag" när ett språk används men knappast som modersmål (sanskrit).
 - `silentFrom`, `silentTo` och `silentLabel`: tiden då språket inte talades, innan det väcktes igen (hebreiska).
 - `own` på ett språk: `title` och `url` till talarnas egen organisation eller språkcenter. `swedish`: svaret på raden Var är svenskan? (`text`, `sources`).
 

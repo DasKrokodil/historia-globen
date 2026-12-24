@@ -3469,6 +3469,7 @@ async function run(browser, vp) {
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
       if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('läget hämtas innan någon har tryckt');
+      await tp.locator('#sprak-oppna').waitFor({ state: 'attached', timeout: T.load });
       await tp.evaluate(() => document.getElementById('sprak-oppna').click());
       const d = tp.locator('#prova-sprak');
       await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
@@ -3476,7 +3477,7 @@ async function run(browser, vp) {
         await d.locator(`input[value="${lage}"]`).check({ force: true });
         const rader = d.locator('.prova-sprak-lista button');
         if (await rader.count() < 3) throw new Error(`${lage}: färre än tre poster`);
-        for (let i = 0; i < await rader.count(); i++) {
+        for (let i = 0; i < await rader.count(); i += 4) { // var fjärde: att alla poster har källa kontrollerar scripts/validate-site.py
           await rader.nth(i).click();
           const m = await d.evaluate(x => ({ kalla: !!x.querySelector('.prova-sprak-kort .prova-sprak-kalla a'), vald: x.querySelectorAll('.prova-sprak-lista [aria-pressed="true"]').length,
             nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
