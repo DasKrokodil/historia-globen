@@ -160,7 +160,8 @@
       },
       "keep": true,
       "sideSmall": "west",
-      "dy": 14
+      "dy": 14,
+      "dySmall": -24
     },
     {
       "row": 6,

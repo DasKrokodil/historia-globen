@@ -112,7 +112,7 @@
           "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
           "time": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } },
-          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }, "dySmall": { "type": "integer", "minimum": -60, "maximum": 60, "description": "nedfall: dy på smal skärm" },
+          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }, "dySmall": { "type": "integer", "minimum": -60, "maximum": 60, "description": "nedfall, minne och omraden: dy på smal skärm" },
           "name": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
         }
       }
