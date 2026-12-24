@@ -2390,6 +2390,8 @@
   "animation.clock": "{time} Universal Time",
   "animation.after": "{time} after the flash",
   "animation.day": "Day {day}, {time}",
+  "animation.height": "about {km} km up",
+  "animation.reach": "Ring: about {km} km away",
   "animation.sketch": "Enlarged sketch",
   "animation.engine": "Engine",
   "animation.moonEnlarged": "The Moon, enlarged",
