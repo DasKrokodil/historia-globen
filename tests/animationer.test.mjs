@@ -303,6 +303,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
   assert.equal(ruttVid(agamemnon, 10).ostut, true);
@@ -326,6 +341,25 @@ test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => 
 test('Lindbergh: det är natt när texten säger det', () => {
   const natt = timmeVid(flygning.steps, flygning.steps[2].at);
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});
+
+test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tvivlen står i texten (#4739)', () => {
+  const m = animationer.find(x => x.event === 'ibn-battuta-resa'), tr = las(m.track);
+  const ben = new Set(las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.path.map(p => p.join())));
+  assert.ok(tr.rows.every(r => ben.has([r[3], r[2]].join())));
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  assert.equal(tr.dates, 'year'); // åren är ungefärliga
+  // varje skylt står på sin ort i ruttdatan (Kilwa Kisiwani, Zaitun och Konstantinopel har längre namn där)
+  const orter = las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.places), ruttnamn = { Kilwa: 'Kilwa Kisiwani', 'Quanzhou?': 'Zaitun (Quanzhou)', Konstantinopel: 'Konstantinopel (Istanbul)' };
+  for (const p of tr.places) assert.deepEqual([tr.rows[p.row][3], tr.rows[p.row][2]], orter.find(o => o.name.sv === (ruttnamn[p.name.sv] ?? p.name.sv)).at, p.name.sv);
+  const [[a, b]] = tr.doubt, kina = tr.places.find(p => p.name.sv === 'Quanzhou?').row;
+  assert.deepEqual(tr.rows[a].slice(2), tr.rows[b].slice(2)); // ut från Sumatra och tillbaka dit
+  assert.ok(a < kina && kina < b);
+  const ar = ms => new Date(Date.parse(tr.start) + timmeVid(tr.pace.map(([at, hour]) => ({ at, hour })), ms) * 3600e3).getUTCFullYear();
+  const steg = del => m.steps.find(s => s.text.sv.includes(del)).at;
+  assert.equal(ar(0), 1325);
+  assert.ok([1344, 1345].includes(ar(steg('Kina?'))) && ar(steg('hemma igen')) === 1349 && ar(m.duration) === 1354);
+  for (const ord of ['ur minnet', 'Forskare tror inte', 'Streckat', 'Sanaa och Bolghar är utelämnade']) assert.ok(m.caption.sv.includes(ord), ord);
 });
 
 const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
@@ -440,39 +474,24 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
-test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
-  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
-  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
-  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
-  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
-  const at = m.steps.map(s => s.at);
-  assert.equal(dag(at[0]), '1431-01-19');
-  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
-  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
-  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
-  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
-  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
-  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
-});
-
-test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tvivlen står i texten (#4739)', () => {
-  const m = animationer.find(x => x.event === 'ibn-battuta-resa'), tr = las(m.track);
-  const ben = new Set(las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.path.map(p => p.join())));
-  assert.ok(tr.rows.every(r => ben.has([r[3], r[2]].join())));
-  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
-  assert.equal(tr.dates, 'year'); // åren är ungefärliga
-  // varje skylt står på sin ort i ruttdatan (Kilwa Kisiwani, Zaitun och Konstantinopel har längre namn där)
-  const orter = las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.places), ruttnamn = { Kilwa: 'Kilwa Kisiwani', 'Quanzhou?': 'Zaitun (Quanzhou)', Konstantinopel: 'Konstantinopel (Istanbul)' };
-  for (const p of tr.places) assert.deepEqual([tr.rows[p.row][3], tr.rows[p.row][2]], orter.find(o => o.name.sv === (ruttnamn[p.name.sv] ?? p.name.sv)).at, p.name.sv);
-  const [[a, b]] = tr.doubt, kina = tr.places.find(p => p.name.sv === 'Quanzhou?').row;
-  assert.deepEqual(tr.rows[a].slice(2), tr.rows[b].slice(2)); // ut från Sumatra och tillbaka dit
-  assert.ok(a < kina && kina < b);
-  const ar = ms => new Date(Date.parse(tr.start) + timmeVid(tr.pace.map(([at, hour]) => ({ at, hour })), ms) * 3600e3).getUTCFullYear();
-  const steg = del => m.steps.find(s => s.text.sv.includes(del)).at;
-  assert.equal(ar(0), 1325);
-  assert.ok([1344, 1345].includes(ar(steg('Kina?'))) && ar(steg('hemma igen')) === 1349 && ar(m.duration) === 1354);
-  for (const ord of ['ur minnet', 'Forskare tror inte', 'Streckat', 'Sanaa och Bolghar är utelämnade']) assert.ok(m.caption.sv.includes(ord), ord);
+test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
+  const post = animationer.find(m => m.event === 'pinatubos-utbrott-1991'), tr = las(post.track);
+  assert.deepEqual(tr.columns, ['day', 'front', 'tail', 'south', 'north']);
+  assert.ok(tr.rows.every((r, i) => r[1] < r[2] && r[3] < r[4] && (!i || (r[0] > tr.rows[i - 1][0] && r[1] < tr.rows[i - 1][1]))));
+  assert.deepEqual(tr.rows.map(r => r[0]), [0, 1, 2, 3, 4, 8, 15, 22]); // 15, 16, 17, 18, 19, 23 och 30 juni samt 7 juli
+  const [lon, lat] = byId[post.event].location.coordinates, slut = tr.rows.at(-1);
+  assert.ok(Math.abs(slut[1] - (lon - 360)) < 1e-6 && slut[0] * 24 === tr.hours);
+  assert.deepEqual(tr.places[0].point, [lat, lon, 0]);
+  for (const p of tr.places.slice(1)) { // fronten är vid platsen den dagen, och platsen ligger i bältet
+    const r = tr.rows.find(x => x[0] === p.point[2] / 1440);
+    assert.ok(Math.abs(r[1] - p.point[1]) < 0.2 && p.point[0] > r[3] && p.point[0] < r[4], p.name.sv);
+  }
+  const at = d => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * d * 24 / tr.hours);
+  assert.equal(post.steps[1].at, at(3)); assert.equal(post.steps.at(-1).at, at(22));
+  assert.ok(post.steps[2].at > at(110 / 24)); // askan var borta efter 110 timmar
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(post.steps.at(-1).text[l].includes(ord), l);
+  assert.match(post.steps.at(-1).text.sv, /200–300.*USGS.*847.*Wikipedia/);
 });

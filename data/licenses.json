@@ -15,7 +15,10 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
+        "guo-2004-pinatubo-partiklar",
+        "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
         "hiroshima-stad-dodstal",
         "iaea-1991-tjernobyl-oversikt",
@@ -13791,11 +13794,13 @@
     {
       "license": "Public domain (USGS)",
       "sourceIds": [
+        "usgs-casadevall-1996-pinatubo-flyg",
         "usgs-circular-1187",
         "usgs-dinosaurs-together",
         "usgs-fs-113-97-pinatubo",
         "usgs-gazetteer-statio-shiv-shakti",
-        "usgs-himalaya"
+        "usgs-himalaya",
+        "usgs-punongbayan-1996-pinatubo"
       ]
     },
     {
