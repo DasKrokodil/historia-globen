@@ -17,6 +17,7 @@
       "sourceIds": [
         "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
+        "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
@@ -25,6 +26,7 @@
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
+        "klingaman-2013-tambora",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
@@ -375,7 +377,8 @@
         "wamuseum-hougoumont",
         "washu-feeding-cahokia",
         "wikisource-constitution-empire-of-japan",
-        "wright-dickinson-2009-mui-keramik"
+        "wright-dickinson-2009-mui-keramik",
+        "wyohistory-kvinnors-rostratt-1869"
       ]
     },
     {
@@ -1092,6 +1095,7 @@
         "manning-liu-2020-jwsr",
         "manning-liu-slavvag-jwsr",
         "marin-aguilera-2023-shay",
+        "marshall-2018-tambora",
         "marshall-2023-big-five",
         "marti-2016-kampanska-utbrottet",
         "martinez-loriente-lissabon-2021",
@@ -11463,6 +11467,12 @@
       ]
     },
     {
+      "license": "Open Government Licence v3.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "representation-of-the-people-act-1918-lagtext"
+      ]
+    },
+    {
       "license": "PNAS-licens (öppen via PMC, ingen CC-licens bekräftad; bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pmc-braun-2019-ledi-geraru"
@@ -12426,6 +12436,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
@@ -13879,6 +13890,12 @@
       ]
     },
     {
+      "license": "Public domain (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nara-19th-amendment"
+      ]
+    },
+    {
       "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bressani-new-france-1657"
@@ -14309,6 +14326,12 @@
       ]
     },
     {
+      "license": "Sveriges riksdag (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "riksdagen-kampen-om-rostratten"
+      ]
+    },
+    {
       "license": "U.S. National Library of Medicine, bild från Smithsonian American Art Museum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nlm-native-voices-tullockchisko"
@@ -14442,6 +14465,7 @@
     {
       "license": "© Commonwealth of Australia (bara länkad som källa, ingen text eller bild kopierad)",
       "sourceIds": [
+        "commonwealth-franchise-act-1902-lagtext",
         "parksaustralia-tjukurpa"
       ]
     },
@@ -14534,6 +14558,18 @@
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historyhit-sheffield-fc-1857"
+      ]
+    },
+    {
+      "license": "© Human Rights Watch (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hrw-saudiarabien-kvinnor-2015"
+      ]
+    },
+    {
+      "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ipu-kvinnors-rostratt"
       ]
     },
     {
