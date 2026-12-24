@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid, kameraVid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -122,6 +122,17 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 12200 + 4800 * (sken[6] - sken[5]) / (sken[7] - sken[5]), steg = post.steps.map(s => s.at);
   assert.ok(steg[2] <= skenMs && skenMs < steg[3]);
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
+});
+
+test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
+  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
+  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
+  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
+  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
+  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
+  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
+  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
+  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
 });
 
 test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och stegen följer flykten', () => {
@@ -303,6 +314,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
   assert.equal(ruttVid(agamemnon, 10).ostut, true);
@@ -344,6 +370,32 @@ test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, oc
   const steg = columbus.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour));
   assert.deepEqual(steg, ['1492-08-03', '1492-08-09', '1492-09-08', '1492-10-07', '1492-10-12']);
   assert.equal(columbus.steps.findLast(s => s.hour !== undefined).hour, rows.at(-1)[1]);
+});
+
+const gama = animationer.find(m => m.event === 'vasco-da-gama-nar-indien'), gamaTrack = las(gama.track);
+
+test('Vasco da Gama 1498: journalens dagar, lotsens väg över Arabiska havet och kameran', () => {
+  const { rows, start, places, camera } = gamaTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
+  const vid = (dag, lat, lon, km) => { // figuren är nära platsen den dagen
+    const timme = (Date.parse(`${dag}T12:00Z`) - Date.parse(start)) / 3600e3, p = ruttVid(rows, timme), d = vinkel([p.lon, p.lat], [lon, lat]) * 6371;
+    assert.ok(d < km, `${dag}: ${Math.round(d)} km från platsen`);
+  };
+  vid('1497-07-30', 14.92, -23.51, 40);   // Santiago, Kap Verde
+  vid('1497-11-12', -32.76, 18.03, 40);   // Sankt Helenabukten
+  vid('1497-11-22', -34.36, 18.48, 40);   // Godahoppsudden
+  vid('1497-12-01', -34.18, 22.13, 40);   // Mossel Bay
+  vid('1498-02-01', -17.88, 36.89, 40);   // Quelimane
+  vid('1498-03-15', -15.04, 40.73, 40);   // Moçambiqueön
+  vid('1498-04-10', -4.05, 39.67, 40);    // Mombasa
+  vid('1498-04-20', -3.22, 40.13, 40);    // Malindi
+  vid('1498-05-20', 11.38, 75.72, 60);    // Kappad vid Calicut
+  // Ravenstein: 2 220 miles (sjömil) från Malindi till Mount Eli
+  const malindi = rows[places.find(p => p.name.sv === 'Malindi').row], land = rows.at(-2);
+  assert.ok(Math.abs(sjomil(vinkel([malindi[3], malindi[2]], [land[3], land[2]])) - 2220) < 60);
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]));
+  assert.deepEqual(gama.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour)), ['1497-07-08', '1497-08-03', '1497-11-22', '1498-03-02', '1498-04-24', '1498-05-20']);
+  assert.ok(camera.every((k, i) => !i || k[0] > camera[i - 1][0]));
+  assert.deepEqual(kameraVid([[0, 0, 170, 1], [10, 10, -170, 2]], 5), { lat: 5, lon: 180, zoom: 1.5 });
 });
 
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
@@ -414,31 +466,24 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
-test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
-  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
-  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
-  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
-  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
-  const at = m.steps.map(s => s.at);
-  assert.equal(dag(at[0]), '1431-01-19');
-  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
-  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
-  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
-  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
-  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
-  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
-});
-
-test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
-  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
-  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
-  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
-  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
-  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
-  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
-  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
-  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
+test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
+  const post = animationer.find(m => m.event === 'pinatubos-utbrott-1991'), tr = las(post.track);
+  assert.deepEqual(tr.columns, ['day', 'front', 'tail', 'south', 'north']);
+  assert.ok(tr.rows.every((r, i) => r[1] < r[2] && r[3] < r[4] && (!i || (r[0] > tr.rows[i - 1][0] && r[1] < tr.rows[i - 1][1]))));
+  assert.deepEqual(tr.rows.map(r => r[0]), [0, 1, 2, 3, 4, 8, 15, 22]); // 15, 16, 17, 18, 19, 23 och 30 juni samt 7 juli
+  const [lon, lat] = byId[post.event].location.coordinates, slut = tr.rows.at(-1);
+  assert.ok(Math.abs(slut[1] - (lon - 360)) < 1e-6 && slut[0] * 24 === tr.hours);
+  assert.deepEqual(tr.places[0].point, [lat, lon, 0]);
+  for (const p of tr.places.slice(1)) { // fronten är vid platsen den dagen, och platsen ligger i bältet
+    const r = tr.rows.find(x => x[0] === p.point[2] / 1440);
+    assert.ok(Math.abs(r[1] - p.point[1]) < 0.2 && p.point[0] > r[3] && p.point[0] < r[4], p.name.sv);
+  }
+  const at = d => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * d * 24 / tr.hours);
+  assert.equal(post.steps[1].at, at(3)); assert.equal(post.steps.at(-1).at, at(22));
+  assert.ok(post.steps[2].at > at(110 / 24)); // askan var borta efter 110 timmar
+  for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(post.steps.at(-1).text[l].includes(ord), l);
+  assert.match(post.steps.at(-1).text.sv, /200–300.*USGS.*847.*Wikipedia/);
 });
