@@ -2207,7 +2207,8 @@ async function run(browser, vp) {
             throw new Error(`${bredd}: handtaget syns inte`);
           }
           const kompakt = await nu();
-          if (kompakt.size !== 'compact' || kompakt.h > Math.max(168, size.height * 0.22) + 4) throw new Error(`${bredd}: arket är inte kompakt: ${JSON.stringify(kompakt)}`);
+          // Kompakt är lågt, men får växa så att en hel rad syns (#4610)
+          if (kompakt.size !== 'compact' || kompakt.h > size.height * 0.45) throw new Error(`${bredd}: arket är inte kompakt: ${JSON.stringify(kompakt)}`);
           await fresh.click('#panel-handle');
           await fresh.waitForFunction(() => document.getElementById('panel').dataset.size === 'full', null, { timeout: T.step });
           const stor = await nu();
@@ -9125,6 +9126,30 @@ async function run(browser, vp) {
       if (shown.some(id => !theme.events.includes(id))) throw new Error(`listan visar händelser utanför temat: ${shown.filter(id => !theme.events.includes(id)).join(', ')}`);
       return `${theme.events.length} händelser i temat, ${shown.length} i listan`;
     } finally { await tctx.close(); }
+  });
+
+  // #4610: det kompakta arket Samtidigt visar minst en hel rad, också på en kort telefonskärm, och globen syns under det.
+  await check('Samtidigt i mobil: det kompakta arket visar minst en hel rad (#4610)', async () => {
+    if (vp.width > 760) return 'bara smal skärm';
+    const out = [];
+    for (const [width, height, lang] of [[390, 664, 'sv'], [400, 800, 'sv'], [360, 640, 'fr']]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel li.event-item', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const panel = document.getElementById('panel').getBoundingClientRect(), list = document.getElementById('event-list').getBoundingClientRect();
+          const rows = [...document.querySelectorAll('#panel li.event-item')].map(li => li.getBoundingClientRect()).filter(r => r.height && r.top >= list.top - 1 && r.bottom <= Math.min(list.bottom, panel.bottom) + 1);
+          return { rows: rows.length, size: document.getElementById('panel').dataset.size, under: document.querySelector('.timebar').getBoundingClientRect().top - panel.bottom };
+        });
+        if (m.size !== 'compact' || m.rows < 1 || m.under < 40) throw new Error(`${width}×${height}: ${JSON.stringify(m)}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width}×${height}: ${m.rows}`);
+      } finally { await tctx.close(); }
+    }
+    return `hela rader: ${out.join(', ')}`;
   });
 
   // #3464 (del av #3460): temamärkena (6 × 6 px) och Visste du?-märkena (cirka 13 × 13 px) i tidslinjen får osynliga träffytor på minst 24 px under
