@@ -684,6 +684,7 @@ body {
 .focus-node-body .focus-node-body { margin-left: 26px; border-left: 1px solid var(--line); }
 @media (max-width: 760px), (pointer: coarse) { .focus-node-toggle { min-height: 44px; } }
 @media (max-width: 760px) { .focus-node-toggle { font-size: var(--fs-1); } .focus-node-kids { font-size: var(--fs-2); } }
+.focus-menu.lander :is(.focus-tabs, .focus-sort) { display: none; } /* Länder (#4767) är en egen lista, utan Söks flikar */
 .focus-active {
   display: flex; align-items: center; gap: 10px; margin: 0 4px 4px; padding: 8px 10px;
   background: var(--night-3); border: 1px solid var(--line); border-radius: 8px;
@@ -1298,13 +1299,13 @@ body {
 .quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .quote-fig { margin: 0; }
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
-.quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rights, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
 .quote-label { color: var(--brass); font-weight: 600; }
 .quote-original-label { margin: 0 0 4px; font-size: var(--fs-2); }
 .quote-card .help-head { margin-bottom: 14px; } /* luft mellan rubriken och citatet (#4360, T-21) */
 .quote-card .explain { padding: 0; margin: 8px 0 0; }
 .quote-by { margin-top: 6px; font-family: var(--f-mono); font-size: var(--fs-2); opacity: .85; }
-.quote-note, .quote-context, .quote-rule, .quote-source { font-size: var(--fs-2); opacity: .9; }
+.quote-note, .quote-context, .quote-rule, .quote-source, .quote-rights { font-size: var(--fs-2); opacity: .9; }
 .quote-go { margin-top: 8px; }
 
 /* Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Citatet på sidans språk (högst två rader tills originalet visas),
@@ -2881,6 +2882,13 @@ details.used-by summary:hover { color: var(--parchment); }
 .prova-par-slut { margin-left: auto; }
 .app.prova-spelar #funfact, .app.prova-spelar #ff-tab { visibility: hidden; }
 #funfact.ff-s-closed #prova-par-start { display: none; }
+/* Provläget Musik (#4723): spelaren i tonsättarens faktaruta (js/musik.js) */
+.detail-musik audio { display: block; width: 100%; height: 44px; margin: 6px 0; }
+.detail-musik p { margin: 2px 0; }
+.musik-titel { font: 400 var(--fs-3)/1.35 var(--f-display); }
+.musik-kalla summary { min-height: 44px; padding: 10px 0; box-sizing: border-box; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.musik-kalla p { overflow-wrap: anywhere; font-size: var(--fs-2); }
+
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
 #prova-folj, #prova-resa { min-height: 32px; font: inherit; }
@@ -3210,9 +3218,26 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-myth .myth-origin summary { cursor: pointer; font-weight: 600; }
 .detail-myth .myth-origin p { margin-top: 4px; }
 .detail-myth .src { margin-top: 8px; }
-/* Vändpunkt enligt källan (#2612): samma ruta som missuppfattningen, källan direkt under texten */
-.detail-turning p { margin: 4px 0 0; }
-.detail-turning .src { margin-top: 8px; }
+/* Följder (provläget foljder): källan direkt under texten */
+.detail-ledto p { margin: 4px 0 0; }
+.detail-ledto .src { margin-top: 8px; }
+/* Vändpunkt enligt källan (#465, beslut 2026-12-24): randnot med asterisk och tunna linjer, ingen platta, så att bedömningen
+   skiljs från noterna om uppgifterna. --card-accent, eftersom --card-line är genomskinlig i den antika ramen. */
+.detail .detail-turning { display: grid; grid-template-columns: calc(24px * var(--ui-scale)) minmax(0, 1fr); gap: 0 12px; margin: 20px 0; padding: 14px 0 2px; border-block: 1px solid var(--card-accent, var(--brass)); color: var(--card-ink, var(--parchment)); }
+.detail .detail-turning h4 { margin: 0; padding-right: 36px; font: 400 var(--fs-4)/1.2 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--card-accent, var(--brass)); }
+.detail .detail-turning h4:focus { outline: none; }
+.detail .detail-turning h4:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 3px; border-radius: 2px; }
+.detail .detail-turning p { margin: 0; }
+.detail .detail-turning .turning-basis { margin-top: 3px; font: 400 var(--fs-2)/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
+.detail .detail-turning .turning-text { margin-top: 10px; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.detail .detail-turning .src { margin-top: 4px; }
+.detail .detail-turning .src a { display: inline-block; padding: 14px 0; text-underline-offset: 3px; }
+.detail .detail-turning .src a:focus-visible, .detail .turning-jump:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; border-radius: 3px; }
+.turning-mark { flex: none; display: block; width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale)); color: var(--card-accent, var(--brass)); }
+.detail .turning-jump { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--card-accent, var(--brass)); font: 600 var(--fs-2)/1.3 var(--f-body); text-align: left; cursor: pointer; }
+.turning-jump .turning-mark { width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); }
+.turning-jump > span:not(.turning-arrow) { text-decoration: underline; text-underline-offset: 3px; }
+.turning-arrow { width: 7px; height: 7px; margin: -4px 0 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 /* Ljudklipp (#2407, #2627): webbläsarens egen spelare, texten alltid synlig; märket skiljer inspelning från rekonstruktion */
 .detail-audio { padding-bottom: 4px; }
 .detail-audio h4 { margin: 8px 0 4px; }
@@ -3326,7 +3351,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
-.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
+.religion-legend[data-low-right] { left: auto; right: var(--gut); } /* js/ui/legend.js: i låg liggande yta täcks källan annars av stegknapparna (#399) */
+.religion-legend .rl-pinned { padding: 0 0 6px; } /* flödets enhet och källa (#3750), syns även hopfällt */
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 50%; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 /* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */
@@ -3466,11 +3493,20 @@ details.used-by summary:hover { color: var(--parchment); }
   font: inherit; text-align: left; cursor: pointer;
 }
 .empire-area-choice:hover { background: var(--night-3); }
-.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; } /* innanför kanten: listan rullar och klipper annars ramen (#4767) */
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 /* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
 .empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
 .empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
+/* Över raden Länder och landskap här, som annars tar emot trycken (#4767) */
+.platsruta { z-index: var(--z-fokus); overflow-y: auto; padding-right: 12px; }
+.platsruta .detail-close.detail-close { position: absolute; top: 4px; right: 4px; float: none; margin: 0; min-width: 44px; min-height: 44px; }
+.platsruta .rp-head { display: block; }
+.platsruta #platsruta-rubrik { min-height: 38px; margin-right: 44px; padding-top: 6px; box-sizing: border-box; }
+.platsruta-ar { font: 500 15px/1.2 var(--f-mono); }
+.platsruta .rp-note { font-size: 12px; }
+.platsruta .empire-area-choice { margin-top: 4px; border-color: var(--line); }
+.platsruta .platsruta-idag { margin: 10px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
@@ -3506,6 +3542,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.panel-open .religion-legend { display: none; }
   /* Hopfälld (#309): rubriken och en rad färgprickar för religionerna som syns, ett tryck fäller ut hela förklaringen */
   .religion-legend .rl-toggle { flex-wrap: wrap; row-gap: 0; }
+  .religion-legend .rl-title { flex: 1; min-width: 0; } /* pilen står kvar på rubrikens rad (#399) */
   .religion-legend .rl-dots { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; flex-basis: 100%; margin: -6px 0 0; padding-bottom: 9px; overflow: hidden; }
   .religion-legend .rl-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .religion-legend .rl-dot-pale { opacity: .55; }
@@ -6235,7 +6272,9 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 @media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
 .app.duk .prova-perspektiv { display: none; }
 
-/* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
+/* Provet ?prova=platt (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
+.platt-prov { position: fixed; overflow: hidden; touch-action: none; }
+.platt-prov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* som .labels, men eget namn: globens etiketter döljs när Platt vy är öppen */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
 /* Provläget Källkritisk karta (#365) */
 .prova-kallkritik { display: grid; gap: 4px; width: fit-content; max-width: 300px; margin: 4px 0 0; padding: 6px 8px; list-style: none; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); font: 400 var(--fs-1)/1.3 var(--f-mono); color: var(--parchment); pointer-events: auto; }
@@ -6269,6 +6308,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-ord-stang { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--night); color: inherit; font-size: 24px; cursor: pointer; }
 .prova-ord-huvud { display: grid; padding: 14px var(--kant) 0; background: linear-gradient(var(--night), var(--night-2)); }
 .prova-ord-huvud h2 { margin-right: 36px; font: 400 22px/1.4 var(--f-display); }
+.prova-ord-huvud h2 small { margin-left: 6px; color: var(--parchment-dim); }
 .prova-ord-val { display: flex; flex-wrap: wrap; gap: 0 21px; }
 .prova-ord-val label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 48px; padding-bottom: 6px; box-sizing: border-box; font: 400 21px/1 var(--f-display); cursor: pointer; }
 .prova-ord-val input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
@@ -6327,24 +6367,32 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord-spets .lucka { width: 62px; height: calc(var(--ordstorlek) * 1.15); background: radial-gradient(circle at 2px 2px, var(--parchment-dim) 1.1px, transparent 1.6px) 0 72% / 7px 4px repeat-x; }
 .prova-ord-spets:is(button:hover, [aria-pressed=true]) .ord { color: var(--brass-light); }
 .prova-ord-spets[aria-pressed=true] .sp { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.prova-ord-tecken { display: flex; flex-flow: column; gap: 4px 26px; font-size: var(--fs-2); }
-.prova-ord .prova-ord-tecken { padding: 4px var(--kant) 14px; }
+.prova-ord-nyckel { display: grid; gap: 8px 32px; padding: 4px var(--kant) 14px; font-size: var(--fs-2); }
+.prova-ord-nyckel p { color: var(--parchment-dim); }
+.prova-ord-tecken { display: flex; flex-flow: column; gap: 4px 26px; }
 .prova-ord-tecken li { display: flex; align-items: center; gap: 9px; }
 .prova-ord-tecken svg { flex: none; overflow: visible; }
-.prova-ord-remsa { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 6px var(--kant); border-top: 1px solid var(--brass-deep); background: var(--night); }
+.prova-ord-remsa { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 8px var(--kant); border-top: 1px solid var(--brass-deep); background: var(--night); }
+.prova-ord-remsa .vem { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .prova-ord-remsa h3 { color: var(--brass-light); font: 400 30px/1.15 var(--f-display); }
 .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-family: var(--f-skrift); font-size: 25px; }
-.prova-ord-remsa .slakt { order: 3; flex: 1 1 100%; font-weight: 600; font-size: var(--fs-2); line-height: 1.4; }
-.prova-ord-remsa .prova-ord-lank { margin-left: auto; }
-.prova-ord-under { display: grid; gap: 28px 56px; padding: 24px var(--kant) 30px; }
-.prova-ord h4 { margin-bottom: 6px; font: 400 22px/1.25 var(--f-display); }
-.prova-ord-under .forst { font-size: 18px; }
+.prova-ord-remsa .slakt { grid-column: 1 / -1; grid-row: 2; font: 400 20px/1.25 var(--f-display); }
+.prova-ord-remsa .slakt :is([lang=ru], [lang=hi]) { font-family: var(--f-skrift); font-size: .84em; }
+.prova-ord-remsa.framme .prova-ord-lank { visibility: hidden; }
+.prova-ord-under { display: grid; gap: 28px 48px; padding: 12px var(--kant) 32px; scroll-margin-top: 96px; }
+.prova-ord h4 { margin-bottom: 6px; font: 400 18px/1.35 var(--f-display); }
+.prova-ord-under .forst { max-width: 54ch; font-size: 18px; line-height: 1.55; }
 .prova-ord-under p + p { margin-top: 10px; }
-.prova-ord-under .liten, .prova-ord .prova-ord-kalla { font-size: var(--fs-2); overflow-wrap: anywhere; }
-.prova-ord-ljud { margin-top: 10px; }
-.prova-ord-ljud audio { display: block; width: 260px; max-width: 100%; height: 44px; }
+.prova-ord-under .liten { max-width: 62ch; color: var(--parchment-dim); font-size: var(--fs-2); }
+.prova-ord-kalla { margin-top: 16px; color: var(--parchment-dim); font-size: var(--fs-2); overflow-wrap: anywhere; }
+.prova-ord-kalla li { margin-top: 4px; }
+.prova-ord-kalla a { text-decoration-color: var(--brass-deep); }
+.prova-ord-ljud { color: var(--parchment-dim); }
+.prova-ord-ljud audio { display: block; width: 260px; max-width: 100%; height: 44px; margin-bottom: 4px; }
+.prova-ord-under .ibilden { padding-left: 20px; border-left: 1px solid var(--line); }
+.prova-ord-lasa { display: grid; gap: 10px; max-width: 66ch; padding-bottom: 24px; }
 .prova-ord details { margin: 0 var(--kant); border-top: 1px solid var(--line); }
-.prova-ord summary { display: flex; align-items: center; gap: 12px; min-height: 56px; font: 400 22px/1.2 var(--f-display); cursor: pointer; list-style: none; }
+.prova-ord summary { display: flex; align-items: center; gap: 12px; min-height: 48px; font: 400 18px/1.3 var(--f-display); cursor: pointer; list-style: none; }
 .prova-ord summary::-webkit-details-marker { display: none; }
 .prova-ord summary::before { content: '+'; width: 14px; color: var(--brass); font: 400 20px/1 var(--f-mono); }
 .prova-ord details[open] > summary::before { content: '−'; }
@@ -6352,7 +6400,7 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord-lista ul ul { padding-left: 20px; }
 .prova-ord-grupp { margin-bottom: 20px; break-inside: avoid; }
 .prova-ord-fot { display: grid; gap: 8px; margin: 0 var(--kant); padding: 16px 0 20px; border-top: 1px solid var(--line); font-size: var(--fs-2); }
-.prova-ord-fot p { max-width: 86ch; }
+.prova-ord-fot p { max-width: 72ch; color: var(--parchment-dim); }
 .prova-ord-tema { justify-self: start; min-height: 44px; }
 .prova-ord-oppna { min-height: 32px; font: inherit; }
 .prova-ord.bred .prova-ord-huvud { grid-template-columns: 1fr auto; align-items: center; gap: 0 40px; padding-right: 60px; }
@@ -6361,15 +6409,22 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord.bred .prova-ord-val { justify-content: flex-end; gap: 0 24px; }
 .prova-ord.bred .prova-ord-val label { font-size: 22px; }
 .prova-ord.bred .prova-ord-gor { justify-content: flex-end; }
-.prova-ord.bred .prova-ord-tecken { flex-flow: row wrap; justify-content: flex-end; }
-.prova-ord.bred .prova-ord-remsa { align-items: center; gap: 0 22px; min-height: 64px; }
-.prova-ord.bred .prova-ord-remsa h3 { font-size: 38px; }
-.prova-ord.bred .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-size: 31px; }
-.prova-ord.bred .prova-ord-remsa .slakt { order: 0; flex: 0 1 auto; font-size: var(--fs-3); }
-.prova-ord.bred .prova-ord-under { grid-template-columns: 1.25fr 1fr 1fr; }
+.prova-ord.bred .prova-ord-nyckel { grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
+.prova-ord.bred .prova-ord-tecken { flex-flow: row wrap; }
+.prova-ord.bred .prova-ord-remsa { grid-template-columns: 208px minmax(0, 1fr) auto; align-items: center; gap: 0 48px; min-height: 72px; box-sizing: border-box; }
+.prova-ord.bred .prova-ord-remsa .vem { display: grid; }
+.prova-ord.bred .prova-ord-remsa h3 { font-size: 36px; }
+.prova-ord.bred .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-size: 28px; }
+.prova-ord.bred .prova-ord-remsa .slakt { grid-column: auto; grid-row: auto; font-size: 26px; }
+.prova-ord.bred .prova-ord-under { grid-template-columns: 208px minmax(0, 1fr) 288px; padding-block: 20px 36px; }
+.prova-ord.bred .prova-ord-under .forklaring { grid-area: 1 / 2; }
+.prova-ord.bred .prova-ord-under .prova-ord-ljud { grid-area: 1 / 1; }
+.prova-ord.bred .prova-ord-under .ibilden { grid-area: 1 / 3; align-self: start; }
+.prova-ord.bred .prova-ord-under .forst { font-size: 19px; }
 .prova-ord.bred .prova-ord-lista { grid-template-columns: 1fr 2fr; }
 .prova-ord.bred .prova-ord-lista > div { columns: 2; column-gap: 56px; }
 @media (max-width: 760px) {
+  .prova-ord-under .forklaring { padding-right: 44px; } /* fritt för stängknappen */
   .prova-ord { --kant: 16px; width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
   .prova-ord-oppna { min-height: 44px; }
 }
@@ -6498,7 +6553,8 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); }
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
-.animation-klocka { font: 500 var(--fs-5)/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
+.animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
+.animation-klocka.lang { font-size: clamp(14px, 4.2vw, var(--fs-4)); } /* datum och klockslag på en rad, även på franska */
 .animation-text { margin-top: 4px !important; min-height: 2.8em; font: 400 var(--fs-3)/1.4 var(--f-body); }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
@@ -6508,14 +6564,22 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .animation-etikett { position: absolute; left: 0; top: 0; padding: 4px 9px; white-space: nowrap; font: 400 var(--fs-2)/1.3 var(--f-body); color: var(--parchment); background: color-mix(in srgb, var(--night) 88%, transparent); border: 1px solid var(--line); border-radius: 6px; }
-.animation-etikett.tand { border-color: var(--brass); }
+.animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab) { visibility: hidden; }
+/* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
+.animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
+.animation-oppna { min-height: 32px; margin: 4px 0; }
+.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--night); border-radius: 0; background: none; }
+.detail .moment-btn.is-animation[data-state="playing"] .moment-btn-icon { width: 11px; height: 11px; border: 0; background: var(--night); }
+.app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
-  .animation-klocka { font-size: var(--fs-4); }
+  .animation-klocka:not(.lang) { font-size: var(--fs-4); }
   .animation-knappar button { flex: 1; justify-content: center; }
   .app.animerar .detail-card { visibility: hidden; }
+  .animation-oppna { min-height: 44px; }
+  .app.animerar #jump-back { display: none; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }

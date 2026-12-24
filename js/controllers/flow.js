@@ -2,12 +2,12 @@
 // ekvirektangulär flödesbild (js/globe.js, enableFlow), som ensam ritas om och laddas upp medan flödet rör sig. Lagerbilden ritas som
 // förut bara vid refresh. Lagren ritar sitt flöde med drawFlow i registret (js/layers/registry.js); i dag bara linjelagret.
 //
-// Flödet är AV för besökare. Det finns inga källbelagda siffror för hur många människor som fördes längs varje väg och period, och
-// inga påhittade siffror får ligga i data/. Därför slås flödet bara på med provparametern ?flodesprov=1 i adressen, och då med
-// provdatan i data/prov/flodesprov.json: syntetiska värden, tydligt märkta, som appen inte läser annars. Filen är en kopia av
-// tests/fixtures/flodesprov.json som bygget för dev lägger i dist/ (scripts/flodesprov.py, #3868) och som aldrig publiceras i
-// produktion; lokalt serveras den ur källträdet av tests, som stubbar sökvägen. Utan parametern skapas ingenting: ingen flödesbild, ingen sfär, ingen hämtning. Se
-// docs/flodesmotor.md.
+// Flödet är på för besökare (beslut 2026-12-24, docs/beslut/2026-12-24-flodet-pa-for-besokare-399.md): när Linjer är på och året har en
+// etapp med källbelagda siffror i data/routes/ (Manning och Liu 2020) syns prickarna. Flödesbilden och sfären skapas först då. Provläget
+//   ?flodesprov=1    byter siffrorna mot provdatan i data/prov/flodesprov.json: påhittade värden, tydligt märkta, för mätningar av tekniken.
+//                    Filen är en kopia av tests/fixtures/flodesprov.json som bygget för dev lägger i dist/ (scripts/flodesprov.py, #3868),
+//                    aldrig i produktion. Saknas den visas de källbelagda siffrorna.
+// Se docs/flodesmotor.md.
 //
 // Flödets klocka går bara medan uppspelningen spelar, och står still när den är pausad, när Lugn rörelse är vald och när webbläsaren
 // säger prefers-reduced-motion (villkor 3 i beslutet). Prickarna ritas då på sina platser utan att röra sig.
@@ -15,6 +15,7 @@ import { loadSources } from '../model.js';
 
 export const FLOW_PARAM = 'flodesprov';
 export const FLOW_WIDTH_PARAM = 'flodesbredd';
+const WIDE = '(min-width: 900px) and (pointer: fine)'; // dator: en större flödesbild, så att prickarna är skarpa. Mobilen har den mindre, som är mätt på telefon
 export const FLOW_PROV_URL = 'data/prov/flodesprov.json';
 
 /** Är provläget för flödet påslaget i adressen (?flodesprov=1)? */
@@ -23,23 +24,35 @@ export function flowProvOn(search = location.search) {
 }
 
 /**
- * Kopplar flödet till klotet, Platt vy och uppspelningen. Returnerar null utan provparametern (då görs ingenting alls), annars
- * { update() }, som render.js anropar efter varje refresh.
+ * Kopplar flödet till klotet, Platt vy och uppspelningen. Returnerar { update() }, som render.js anropar efter varje refresh, och
+ * hidden(), som säger om flödet är dolt just nu.
  */
 export function createFlow(app, { search = location.search } = {}) {
-  if (!flowProvOn(search)) return null;
+  const prov = flowProvOn(search);
   const { registry, globe, flatMap, timeline, state } = app;
   const routes = registry.get('routes');
-  const width = new URLSearchParams(search).get(FLOW_WIDTH_PARAM);
-  const canvas = globe.enableFlow(width ? Number(width) : undefined);
-  flatMap.enableFlow(canvas);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let clock = 0, last = null, raf = 0, frames = 0, particles = 0, paintMs = 0;
-  const moving = () => timeline.playing && !state.calm && !reduce.matches && registry.flowing();
+  let canvas = null, clock = 0, last = null, raf = 0, frames = 0, particles = 0, paintMs = 0;
+  /** Prickarna hör till ett enda år och ligger på hela klotet: de döljs i jämförelsen av två tider och i regionvyn, där linjerna inte ritas. */
+  const hidden = () => !!(state.compare || app.region?.globeOpen || (!flatMap.hidden && flatMap.region));
+  const flowing = () => !hidden() && registry.flowing();
+  const moving = () => timeline.playing && !state.calm && !reduce.matches && flowing();
+
+  /** Flödesbilden, sfären och Platt vys yta skapas första gången ett år har ett flöde, så att andra år inte kostar något. */
+  function ensure() {
+    if (canvas) return;
+    const width = new URLSearchParams(search).get(FLOW_WIDTH_PARAM);
+    canvas = globe.enableFlow(width ? Number(width) : matchMedia(WIDE).matches ? 2048 : undefined);
+    flatMap.enableFlow(canvas);
+    loadSources().then(() => app.refresh()).catch(() => {}); // källänken i teckenförklaringen (#3750)
+  }
 
   function paint() {
+    if (!flowing() && !particles) return; // inget att rita och inget att sudda
+    ensure();
     const t0 = performance.now();
-    particles = registry.drawFlow(globe.flowContext(), canvas.width, canvas.height, state, clock);
+    const ctx = globe.flowContext(); // tömd
+    particles = flowing() ? registry.drawFlow(ctx, canvas.width, canvas.height, state, clock) : 0;
     globe.commitFlow(particles > 0);
     flatMap.drawFlow(particles > 0);
     paintMs += performance.now() - t0;
@@ -62,12 +75,13 @@ export function createFlow(app, { search = location.search } = {}) {
     if (moving() && !raf) raf = requestAnimationFrame(tick);
   }
 
-  routes.flowOn = true;
-  loadSources().then(() => app.refresh()).catch(() => {}); // källänkarna i teckenförklaringen (#3750)
-  fetch(FLOW_PROV_URL)
-    .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${FLOW_PROV_URL}: ${r.status}`))))
-    .then(prov => { routes.setFlowOverlay(prov); app.refresh(); })
-    .catch(err => console.warn('Flödets provdata kunde inte laddas (bara i provläget ?flodesprov=1)', err));
+  // Med provdatan slås flödet på först när den är laddad, så att källbelagda och påhittade siffror aldrig blandas
+  if (prov) {
+    fetch(FLOW_PROV_URL)
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${FLOW_PROV_URL}: ${r.status}`))))
+      .then(doc => { routes.setFlowOverlay(doc); routes.flowOn = true; app.refresh(); })
+      .catch(err => { console.warn('Flödets provdata kunde inte laddas (bara i provläget ?flodesprov=1)', err); routes.flowOn = true; app.refresh(); });
+  } else routes.flowOn = true;
   reduce.addEventListener?.('change', update);
-  return { update, get particles() { return particles; }, get clock() { return clock; } };
+  return { update, hidden, get particles() { return particles; }, get clock() { return clock; } };
 }

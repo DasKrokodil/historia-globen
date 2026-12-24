@@ -45,7 +45,7 @@
             "properties": {
               "source": { "type": "string", "pattern": "^[a-z0-9-]+$" },
               "ne": { "type": "string", "pattern": "^([0-9]+|KOS)$", "description": "Landets numeriska id i Natural Earth, eller KOS för Kosovos namngivna polygon utan id." },
-              "admin1": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]+$", "description": "Län eller delstat: adm1_code i Natural Earth 1:10m admin 1." },
+              "admin1": { "type": "string", "pattern": "^[A-Z]{3}(-[0-9]+|:.+)$", "description": "Län eller delstat: adm1_code i Natural Earth 1:10m admin 1. Sammanslagen region (#4768): landets ADM0_A3, kolon och fältet region, till exempel ITA:Lazio." },
               "note": { "$ref": "#/$defs/text", "description": "Extra rad på kortet om vad konturen är, när den inte är platsens egen gräns (länet för landskapet Skåne)." },
               "exclude": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } } },
               "frameExclude": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Rutor [väst, syd, öst, nord]: polygoner vars första punkt ligger i en ruta räknas som platsens (händelserna) men styr inte platskartans ram (#4574)." },

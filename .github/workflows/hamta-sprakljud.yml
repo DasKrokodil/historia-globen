@@ -1,5 +1,6 @@
 # Hämta språkljud (#472): ljudklippen till språkspelet, ur listan data/utkast/ljud/sprak-resa.json, på GitHubs servrar.
-# Startas för hand: Actions, "Hämta språkljud", "Run workflow". Bara från main, ingen schedule och ingen push-trigger.
+# Körs av "Hämta allt kvar" (hamta-kvar.yml), och kan också startas för sig: Actions, "Hämta språkljud", "Run workflow".
+# Bara från main, ingen schedule och ingen push-trigger.
 # Allt läggs på en ny gren sprakljud/<körning> med en pull request; main rörs aldrig. Licens (PD, CC0, CC BY, CC BY-SA)
 # läses ur filsidans uppgifter av tools/ljud_sprak.py. Inga hemligheter används. Stoppar Wikimedia (429) sparas det som
 # hann hämtas, och nästa körning efter sammanslagning fortsätter där den slutade.
@@ -10,6 +11,12 @@ on:
     inputs:
       per_sprak:
         description: Antal klipp per språk
+        required: false
+        default: '3'
+        type: string
+  workflow_call:
+    inputs:
+      per_sprak:
         required: false
         default: '3'
         type: string
@@ -35,12 +42,28 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Finns en tidigare hämtning som inte är inläst?
+        id: vantar
+        run: |
+          set -euo pipefail
+          # Annars hämtas samma klipp en gång till, eftersom de ännu inte finns i main
+          for gren in $(git ls-remote --heads origin 'refs/heads/sprakljud/*' | sed 's|.*refs/heads/||'); do
+            stangda=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=closed&head=${GITHUB_REPOSITORY_OWNER}:${gren}" --jq length)
+            if [ "$stangda" = 0 ]; then   # ingen sammanslagen eller stängd pull request: klippen väntar
+              { echo "### Hämta språkljud"; echo; echo "Hoppades över: de här klippen väntar på att slås ihop först."; echo; echo '```'; echo "$gren"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+              echo "ja=1" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - uses: actions/setup-python@v5
+        if: steps.vantar.outputs.ja != '1'
         with:
           python-version: '3.12'
       - name: Installera ffmpeg
+        if: steps.vantar.outputs.ja != '1'
         run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Hämta
+        if: steps.vantar.outputs.ja != '1'
         run: |
           set -euo pipefail
           [[ "$PER_SPRAK" =~ ^[1-9]$ ]] || { echo "::error::per_sprak ska vara 1-9"; exit 1; }
@@ -48,7 +71,7 @@ jobs:
           python3 tools/license_manifests.py
           { echo "### Hämta språkljud"; echo '```'; sed -n '/^Sammanfattning:/,$p' "$RUNNER_TEMP/hamta.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Lägg klippen på en gren och öppna en pull request
-        if: always()
+        if: ${{ !cancelled() && steps.vantar.outcome == 'success' && steps.vantar.outputs.ja != '1' }}
         run: |
           set -euo pipefail
           if [ -z "$(git status --porcelain -- audio/resa data/resa-ljud.json data/sources.json)" ]; then
@@ -63,5 +86,5 @@ jobs:
           git commit -m "Språkljud till Tidsresenären (#472)"
           git push origin "$gren"
           tekst="Klipp hämtade av arbetsflödet Hämta språkljud (del av #472). Licens och talare är lästa ur filsidornas uppgifter; stickprova några filsidor (länkarna finns i data/sources.json) och lyssna på klippen före sammanslagning."
-          gh pr create --base main --head "$gren" --title "Språkljud till Tidsresenären" --body "$tekst" \
+          gh pr create --base main --head "$gren" --title "Språkljud till Tidsresenären" --body "$tekst" >> "$GITHUB_STEP_SUMMARY" \
             || echo "Grenen ligger kvar: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${gren}?expand=1" >> "$GITHUB_STEP_SUMMARY"

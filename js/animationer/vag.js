@@ -58,7 +58,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   // En plats utan row är där vågen började
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
-    return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.left ? -12 : 12, dy: p.dy ?? -14 }) };
+    return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen

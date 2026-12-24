@@ -63,3 +63,51 @@ export function rackvidd(fran, az, arLand, stopp = 0.06, steg = 0.005) {
   }
   return Math.PI;
 }
+
+// ---------- Rutter (js/animationer/rutt.js). En rad i track: figur, timme, latitud, longitud och ibland signal ----------
+const [TIMME, LAT, LON] = [1, 2, 3];
+const lonlat = r => [r[LON], r[LAT]];
+/** Källans timme vid ms: rät linje mellan de steg som har hour, stilla före det första och efter det sista. */
+export function timmeVid(steps, ms) {
+  const fasta = steps.filter(s => s.hour !== undefined), i = fasta.findLastIndex(s => s.at <= ms);
+  if (i < 0) return fasta[0].hour;
+  const a = fasta[i], b = fasta[i + 1];
+  return b ? a.hour + (b.hour - a.hour) * (ms - a.at) / (b.at - a.at) : a.hour;
+}
+/** Den första tiden (ms) då källans timme är nådd. */
+export function tidForTimme(steps, timme) {
+  const fasta = steps.filter(s => s.hour !== undefined), i = fasta.findIndex(s => s.hour >= timme);
+  if (i <= 0) return i ? Infinity : fasta[0].at;
+  const a = fasta[i - 1], b = fasta[i];
+  return a.at + (b.at - a.at) * (timme - a.hour) / (b.hour - a.hour);
+}
+/** Punkten andelen u av vägen längs storcirkeln mellan två platser [lon, lat]. */
+export function storcirkel(a, b, u) {
+  const v = vinkel(a, b);
+  if (v < 1e-9) return a;
+  const [p, q] = [a, b].map(([lo, la]) => [Math.cos(la * RAD) * Math.cos(lo * RAD), Math.cos(la * RAD) * Math.sin(lo * RAD), Math.sin(la * RAD)]);
+  const s = Math.sin((1 - u) * v) / Math.sin(v), t = Math.sin(u * v) / Math.sin(v), [x, y, z] = p.map((c, k) => c * s + q[k] * t);
+  return [Math.atan2(y, x) / RAD, Math.atan2(z, Math.hypot(x, y)) / RAD];
+}
+/** Ruttens längd i radianer. */
+export const ruttLangd = rader => rader.slice(1).reduce((sum, r, i) => sum + vinkel(lonlat(rader[i]), lonlat(r)), 0);
+/** Läget på rutten vid en timme, eller (timme null) efter sträckan langd i radianer. ostut: färden går åt öster. rad: raden, även dess signal, mellan två rader. */
+export function ruttVid(rader, timme, langd = 0) {
+  let fore = 0, u = 0, i = 0, bit = 0;
+  for (; i < rader.length - 1; i++) {
+    bit = vinkel(lonlat(rader[i]), lonlat(rader[i + 1]));
+    u = timme === null ? (bit ? (langd - fore) / bit : 1) : (timme - rader[i][TIMME]) / (rader[i + 1][TIMME] - rader[i][TIMME]);
+    if (u < 1 || i === rader.length - 2) break;
+    fore += bit;
+  }
+  u = kl(u);
+  const [lon, lat] = storcirkel(lonlat(rader[i]), lonlat(rader[i + 1]), u);
+  const fram = rader.slice(0, i + 2).findLast((r, k) => k && r[LON] !== rader[k - 1][LON]), bak = rader[rader.indexOf(fram) - 1];
+  return { lat, lon, langd: fore + bit * u, ostut: !fram || (fram[LON] - bak[LON] + 540) % 360 - 180 > 0, rad: radVid(rader, i + u, [LON]) };
+}
+/** Delar en linje där den passerar datumlinjen, så att Platt karta inte får ett streck tvärs över. */
+export function bitarUtanDatumlinje(punkter) {
+  const bitar = [[]];
+  punkter.forEach((p, i) => { if (i && Math.abs(p.lon - punkter[i - 1].lon) > 180) bitar.push([]); bitar.at(-1).push(p); });
+  return bitar;
+}

@@ -2,27 +2,31 @@
 
 Animerade flöden längs vägarna i linjelagret, först slavhandelns vägar. Byggd enligt [beslutet om flödesmotorn](beslut/2026-12-11-flodesmotor-ritvag.md) (ja av DasKrokodil 2026-12-11, [batch 2](beslut/2026-12-11-batch-2-och-flodesmotorn.md)). Mätningen: [docs/granskningar/2026-12-11-flodesmotor-matning.md](granskningar/2026-12-11-flodesmotor-matning.md).
 
-## Flödet är av för besökare
+## Flödet är på för besökare
 
-**Inget flöde visas på globen i dag.** Det finns källbelagda siffror för sex etapper. Underlaget för övriga vägar är ofullständigt. SlaveVoyages-databasen har licensen CC BY-NC och får inte användas som data här (bara som länkad källa för att kontrollera årtal och plats, beslut 2026-10-29). Inga siffror får tas ur minnet. Därför:
+Prickarna visas när lagret Linjer är på och året har källbelagda siffror ([beslutet 2026-12-24](beslut/2026-12-24-flodet-pa-for-besokare-399.md)): tio vägar ur [Manning och Liu (2020)](https://jwsr.pitt.edu/ojs/jwsr/article/view/971), en etapp per källväg, 1650–1849. Hur siffrorna är framtagna och vad som saknas: [rapporten 2026-12-24](granskningar/2026-12-24-flodet-tio-vagar-399.md). Flödet är dolt i jämförelsen av två tider (prickarna hör till ett enda år), i regionvyn och på nedtonade linjer.
 
-- Ouidah–Kingston har flöde för 1650–1869 (väg 5-2, [första granskningen](granskningar/2026-12-15-flodesmotor-kallor-399.md)). Luanda–Salvador företräder hela väg 7-4. Den och fyra [nya regionpar](granskningar/2026-12-16-flodesvagar-3749.md) använder hela årtionden till och med 1849. Provläget läser enbart provvärden även när en etapp saknas i provfilen.
-- Flödet slås bara på med provparametern **`?flodesprov=1`** i adressen. Då läses **provdata** ur `data/prov/flodesprov.json`: syntetiska värden (alla etapper har samma runda tal, 500 000 människor, och en prick står för 1 000), tydligt märkta `"provdata": true`. Källan är `tests/fixtures/flodesprov.json`. `scripts/build-site.sh` kopierar den till `dist/data/prov/flodesprov.json` **bara i bygget för dev** (Cloudflares `CF_PAGES_BRANCH` är `main`) eller när `INKLUDERA_FLODESPROV=1` är satt, aldrig i produktionsbygget (`CF_PAGES_BRANCH=production`); `scripts/flodesprov.py` gör kopieringen och `scripts/validate-site.py` underkänner ett bygge där filen finns på fel ställe eller inte är märkt som provdata ([beslutet 2026-12-17](beslut/2026-12-17-provdata-for-flodet-pa-dev-aldrig-i-produktion.md)). Appen läser den bara med parametern. På historiagloben.se svarar sökvägen därför 404, och appen skriver en varning i konsolen utan att något syns.
-- Teckenförklaringen säger i provläget "PROVDATA: siffrorna är påhittade för att prova tekniken" (`legend.flowProv` i `data/ui/`).
-- Valet av etapper i provdatan (triangelns etapp Ouidah–Kingston, båda etapperna Luanda–Brasilien och Zanzibar–Muskat) följer bara i vilken ordning punkterna står i vägens `path`. Riktningen är inte kontrollerad av en historiker.
+Ett provläge finns kvar, bara i bygget för dev:
 
-**Innan flödet visas för besökare** (villkoren i beslutet): källbelagd omfattning per väg och period med spann, en fast siffra per prick som förklaras i teckenförklaringen, flödet bara tillsammans med källan, `historiker` granskar före release, och en mätning på en riktig telefon. Ett sätt att slå på flödet utan provparametern (`LinesLayer.flowOn`) är ett eget beslut när siffrorna finns.
+- **`?flodesprov=1`** visar **provdata** ur `data/prov/flodesprov.json`: påhittade värden för mätningar av tekniken, tydligt märkta `"provdata": true`. Källan är `tests/fixtures/flodesprov.json`. `scripts/build-site.sh` kopierar den till `dist/data/prov/flodesprov.json` **bara i bygget för dev** (Cloudflares `CF_PAGES_BRANCH` är `main`) eller när `INKLUDERA_FLODESPROV=1` är satt, aldrig i produktionsbygget; `scripts/flodesprov.py` gör kopieringen och `scripts/validate-site.py` underkänner ett bygge där filen finns på fel ställe eller inte är märkt som provdata ([beslutet 2026-12-17](beslut/2026-12-17-provdata-for-flodet-pa-dev-aldrig-i-produktion.md)). Flödet slås på först när provdatan är laddad, så att påhittade och källbelagda siffror aldrig blandas.
 
-Prova på dev (till exempel på telefonen, utan lokal server): öppna dev-adressen med parametern.
+SlaveVoyages-databasen har licensen CC BY-NC och används inte som data, bara som länkad källa för regionernas gränser (beslut 2026-10-29).
+
+**Teckenförklaringen** (#3750): enheten ("En prick står för 1000 människor som kom fram under ett årtionde.") och källan med länk står utanför den hopfällbara listan (`pinned` i `js/ui/legend.js`), så att de syns så länge prickarna syns, även i mobil. Hopfällt under dem: riktningen, att siffrorna är uppskattningar, att de som dog under överfarten inte syns, vilka vägar och år som visas och alla källor. I låg liggande yta läggs rutan till höger, så att stegknapparna inte täcker källan.
+
+**Nya vägar** får flöde först när de har källbelagd omfattning per period med spann och `historiker` har granskat dem.
+
+Prova på dev (till exempel på telefonen, utan lokal server): öppna adressen.
 
 ```
+https://dev.historiagloben.se/#y=1785&l=routes
 https://dev.historiagloben.se/?flodesprov=1#y=1750&l=routes
 ```
 
 Prova lokalt (källträdet har ingen `data/prov/`, så bygg först):
 
 ```
-INKLUDERA_FLODESPROV=1 bash scripts/build-site.sh
+INKLUDERA_FLODESPROV=1 INKLUDERA_PROVLAGE=1 bash scripts/build-site.sh
 python3 -m http.server 8000 --directory dist
 ```
 
@@ -34,12 +38,12 @@ Tryck på Spela. Prickarna rör sig bara medan uppspelningen spelar. `&flodesbre
 
 ## Hur det ritas
 
-- **Flödesbilden** (`Globe.enableFlow`, `js/globe.js`): en egen ekvirektangulär canvas, 1024 × 512 (högst 2048 × 1024), som läggs som en andra genomskinlig textur på en egen sfär strax utanför lagerbildens och det skarpa utsnittets (`R · 1,0035`, `renderOrder` 1). Texturen laddas upp utan mipmaps. Bilden och sfären skapas bara när flödet slås på; annars finns de inte.
+- **Flödesbilden** (`Globe.enableFlow`, `js/globe.js`): en egen ekvirektangulär canvas, 1024 × 512 i mobil och 2048 × 1024 på dator, som läggs som en andra genomskinlig textur på en egen sfär strax utanför lagerbildens och det skarpa utsnittets (`R · 1,0035`, `renderOrder` 1). Texturen laddas upp utan mipmaps. Bilden och sfären skapas först när ett år har ett flöde; annars finns de inte.
 - **Platt vy** (`FlatMap.enableFlow` och `drawFlow`, `js/ui/flatmap.js`): flödesbilden ritas i kartans vy (samma `_blit` som grundkartan och lagerbilden, med bildens storlek omräknad mot 4096) på en egen genomskinlig canvas `.flat-flow` ovanpå kartan och under etiketterna. Bara den ritas om medan flödet rör sig; kartan, medaljerna och etiketterna står kvar. Medan Platt vy är öppen ritas klotet inte om för flödets skull.
 - **Lagerbilden** (4096 × 2048) ritas som förut bara vid `refresh`. Flödet gör inte att `registry.animating()` blir sant.
 - **Registret** (`js/layers/registry.js`): en post kan ha `drawFlow(ctx, W, H, t)` och `flowing()` (valfria, bakåtkompatibla). `registry.flowing()` och `registry.drawFlow(ctx, W, H, state, t)` ritar lagren i z-ordning; ett dämpat lager (#235) ritas med `FADE`. I dag anmäler bara linjelagret ett flöde.
-- **Linjelagret** (`js/layers/lines.js`): `update` väljer för varje väg som syns de etapper vars `flow` har en period som året ligger i. Antalet prickar = periodens `people` / vägens `flowUnit`, avrundat; ett spann ger det **lägsta** värdet, så att flödet aldrig visar mer än källorna säger säkert. `drawFlow` lägger prickarna jämnt längs etappen (lite oregelbundet, samma varje bildruta) och flyttar dem 4 grader per sekund flödesklocka, i den ordning vägens punkter står. Allt i två `fill`: en mörk kant och en ljus prick (pergament). Inga 3D-objekt (arkitekturbeslut 1 och 4).
-- **Klockan** (`js/controllers/flow.js`): går bara medan uppspelningen spelar. Den står still när uppspelningen är pausad, när Lugn rörelse är vald och när webbläsaren säger `prefers-reduced-motion: reduce`; prickarna ritas då på sina platser. Renderingsstatus för proven: `data-flow` på `#globe-canvas` = prickar, bildrutor med rörelse, klockan, bildens storlek och sammanlagd ritningstid (bara i provläget).
+- **Linjelagret** (`js/layers/lines.js`): `update` väljer för varje väg som syns de etapper vars `flow` har en period som året ligger i. Antalet prickar = periodens `people` / vägens `flowUnit`, avrundat; ett spann ger det **lägsta** värdet, så att flödet aldrig visar mer än källorna säger säkert. `drawFlow` ger varje prick en fast plats längs etappen (gyllene snittet, så att inga prickar hoppar när antalet ändras), sprider täta flöden mer åt sidan och flyttar dem 4 grader per sekund flödesklocka, i den ordning vägens punkter står. Allt i två `fill`: en mörk kant och en ljus prick (pergament). Inga 3D-objekt (arkitekturbeslut 1 och 4).
+- **Klockan** (`js/controllers/flow.js`): går bara medan uppspelningen spelar. Den står still när uppspelningen är pausad, när Lugn rörelse är vald och när webbläsaren säger `prefers-reduced-motion: reduce`; prickarna ritas då på sina platser. Renderingsstatus för proven: `data-flow` på `#globe-canvas` = prickar, bildrutor med rörelse, klockan, bildens storlek och sammanlagd ritningstid.
 
 ## Datafältet
 
@@ -55,6 +59,6 @@ Se [datamodell.md](datamodell.md), avsnittet om `routes/`. I korthet, på vägen
 
 ## Prov
 
-- `node --test tests/flodesmotor.test.mjs`: antalet prickar ur datan, spannets lägsta värde, av tills det slås på, registrets ordning och dämpning, provläget bara med parametern och provdatan utanför `data/`.
-- Webbläsarkontrollen "flödesprovet (#399)" i `tests/webblasare.mjs` (dator och mobil): utan parametern finns ingen flödesbild och ingen hämtning; med den syns prickar och teckenförklaringen, flödet rör sig bara under uppspelning, står still efter paus och med `prefers-reduced-motion`, och Platt vy visar prickarna.
+- `node --test tests/flodesmotor.test.mjs`: antalet prickar ur datan, spannets lägsta värde, registrets ordning och dämpning, provläget bara med parametern och provdatan utanför `data/`.
+- Webbläsarkontrollen "flödesprovet (#399)" i `tests/webblasare.mjs` (dator och mobil): ett år utan siffror har ingen flödesbild; med provdatan syns prickar och teckenförklaringen, flödet rör sig bara under uppspelning, står still efter paus och med `prefers-reduced-motion`, och Platt vy visar prickarna.
 - Mätningen: `tests/flodesmatning.mjs` (ingen kontroll).

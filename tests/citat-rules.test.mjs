@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dayNumber, quoteForDay, quoteOrder } from '../js/citat-rules.js';
+import { SHORT_QUOTE_MAX, SONG_QUOTE_LINES, SONG_QUOTE_MAX, dayNumber, isShortQuote, quoteForDay, quoteOrder, shortQuoteOk } from '../js/citat-rules.js';
 
 const q = (id, year, group) => ({ id, year, group });
 const groupOf = x => x.group;
@@ -66,4 +66,25 @@ test('de riktiga citaten: aldrig samma två dagar i rad under ett år, och flera
     const week = Array.from({ length: 7 }, (_, i) => where(quoteForDay(quotes, d + i, where)) ?? '');
     assert.ok(new Set(week).size >= 4, `veckan från dag ${d} har bara ${[...new Set(week)].join(', ')}`);
   }
+});
+
+test('korta citat: längd, lägre gräns för låttexter och krav på sammanhang (beslut 2026-12-24)', () => {
+  const short = (text, more) => ({ rights: 'short-quote', original: { lang: 'en', text }, context: { sv: 'Sammanhang.' }, ...more });
+  assert.ok(shortQuoteOk(short('x'.repeat(SHORT_QUOTE_MAX))));
+  assert.ok(!shortQuoteOk(short('x'.repeat(SHORT_QUOTE_MAX + 1))));
+  assert.ok(!shortQuoteOk(short('x', { context: undefined })));
+  assert.ok(shortQuoteOk(short('x'.repeat(SONG_QUOTE_MAX), { song: true })));
+  assert.ok(!shortQuoteOk(short('x'.repeat(SONG_QUOTE_MAX + 1), { song: true })));
+  assert.ok(!shortQuoteOk(short('a\nb\nc', { song: true })));
+  assert.ok(shortQuoteOk({ rights: 'public-domain', song: true, original: { lang: 'en', text: 'a\nb\nc\nd' } }), 'fria verk har ingen gräns');
+});
+
+test('gränserna är desamma i valideringen, och de riktiga korta citaten följer dem', () => {
+  const py = fs.readFileSync(new URL('../scripts/validate-site.py', import.meta.url), 'utf8');
+  for (const [name, value] of [['QUOTE_SHORT_MAX', SHORT_QUOTE_MAX], ['QUOTE_SONG_MAX', SONG_QUOTE_MAX], ['QUOTE_SONG_LINES', SONG_QUOTE_LINES]]) {
+    assert.match(py, new RegExp(`^${name} = ${value}\\b`, 'm'));
+  }
+  const quotes = JSON.parse(fs.readFileSync(new URL('../data/citat.json', import.meta.url), 'utf8')).citat;
+  assert.ok(quotes.some(isShortQuote));
+  for (const q of quotes) assert.ok(shortQuoteOk(q), q.id);
 });

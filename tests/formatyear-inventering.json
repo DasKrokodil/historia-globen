@@ -3,6 +3,8 @@
  "filer": {
     "js/medaljer.js": "Provläget ?prova=medaljer, bara i dev-bygget: medaljerna följer Visste du?-kortet, som inte gäller i jordens läge.",
   "js/ui/resa-games.js": "Tidsresenären (#472): årtalsreglaget och tidslinjen i småspelen, i människans tid; visar inte jordens läge",
+    "js/animationer.js": "startknappen i provläget ?prova=animationer visar händelsens år; knappen är dold i jordens läge (#4772)",
+    "js/platsruta.js": "Platsrutan (#4767), bara i människans tid: rubriken är året som rikena ritas för (areaYear).",
     "js/tryck.js": "Provläget ?prova=tryck, bara i dev-bygget: bubblan öppnas av ett tryck på klotet i människans tid och anger det året.",
     "js/himlaklot.js": "klotet i rymddialogen: landningarnas år ur händelserna och tidslinjens år när dialogen öppnas, i människans läge",
     "js/sprakhistoria.js": "Provläget Språkens historia (?prova=sprakhistoria, #4725): en egen dialog med eget tidsreglage i människans år; den läser aldrig jordens tid.",

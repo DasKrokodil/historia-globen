@@ -1,6 +1,6 @@
 # Animationer på globen: så bygger du en till (#4739)
 
-Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?prova=animationer`, gå till 1919, öppna "Eddington prövar Einsteins teori under en solförmörkelse" och tryck **Spela ögonblick**.
+Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Delarna
 
@@ -22,6 +22,34 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?pr
 
 En ny animation av en sort som redan finns behöver ofta bara en post och en befintlig scen.
 
+## Rörelsetyper
+En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
+
+`manskugga` och `rutt` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+
+| Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
+|---|---|---|---|---|
+| Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919 |
+| Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
+| Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
+| Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
+
+**Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
+
+### Så lägger du till en rörelsetyp
+1. Skriv `js/animationer/<scene>.js` med gränssnittet nedan. `manskugga.js` är förlagan.
+2. Lägg raden i `SCENER` i `js/animationer.js` och namnet i `scene` i `schemas/moments.schema.json`.
+3. Beskriv kolumnerna i `track` här och i [datamodell.md](datamodell.md).
+4. Lägg beräkningar som fler scener kan ha nytta av i `bana.js`, som rena funktioner med prov.
+
+### Bra att veta
+- `radVid(rader, i, vinklar)` ger läget mellan två rader. Skicka med longitudens kolumn i `vinklar` om banan passerar datumlinjen, annars går den åt fel håll runt jorden. `vinkel` ger avståndet mellan två platser längs jordytan, `narmast` raden närmast en plats.
+- **Datumlinjen i Platt karta:** en linje från 179 till −179 grader dras tvärs över hela kartan om den inte delas. `manskugga` delar den inte. Gäller tsunamin 1960 och Hōkūleʻa.
+- **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
+- **`manskugga` är inte helt generell:** kamerans läge är satt för förmörkelsen 1919 och tabellen måste ha en rad per minut. En annan förmörkelse behöver få kameran räknad ur `track`.
+
 ## Scenens gränssnitt
 
 ```js
@@ -42,17 +70,21 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Källa för rörelsen**, högst `source-checked`. Är källorna oense står det i `caption` eller i stegets text.
 - **Märkningen "Illustration, inte skalenlig"** läggs dit av uppspelaren. Ta inte bort den. Skriv i `caption` vad som är beräknat, hur mycket tiden är förkortad och vad som är tillagt.
 - **Inget startar av sig självt**, inget blinkar och inget ljud spelas. Kameran rör sig mjukt.
-- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med minst två sekunder.
+- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder.
+- **Startvyn är provet.** Lagret Händelser är av när sidan öppnas utan `l=` i adressen. Prova därför alltid från bara `?prova=animationer`, inte bara från en länk med lagren på.
+- **Slutbilden ska visa något tydligt** på egen hand: den som har lugn rörelse på ser bara den. Webbläsarprovet mäter skärmbilden.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.
 - **Katastrofer** (Tjernobyl, Hiroshima, Nagasaki med flera): inga människor som skadas, ingen explosion som effekt, dämpade färger och en text som säger att det var en tragedi. Antal offer bara ur öppnade källor och som spann. Granskas av `historiker` före ihopslagning. Alla regler står i #4739.
 
 ## Testa
 ```
 node --test tests/animationer.test.mjs
-python3 scripts/validate-site.py
+bash scripts/build-site.sh
 ENDAST="Animationer" BREDD=dator node tests/webblasare.mjs 8000
 ENDAST="Animationer" BREDD=mobil node tests/webblasare.mjs 8000
 ```
+`build-site.sh` bygger `dist/` och kör valideringen på den. Kör inte `python3 scripts/validate-site.py` ensam: den granskar den `dist/` som råkar ligga kvar och kan ge falska fel.
+
 Titta själv på globen, i Platt karta och med lugn rörelse.
 
 ## Vågen: `vag`
@@ -60,6 +92,6 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 
 - `columns`: `["lat", "lon", "minutes"]`, en rad per uppmätt plats. `minutes` räknas från `start` (UTC).
 - `hours` är hur många timmar som visas och `play` mellan vilka millisekunder. En plats som nås efter *h* timmar tänds vid `play[0] + (play[1] − play[0]) · h / hours`; använd samma tal i `steps`.
-- `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `wide` visas bara på bred skärm.
+- `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
 - Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.

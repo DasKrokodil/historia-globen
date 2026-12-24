@@ -177,6 +177,7 @@ export function createLabels(app) {
           el = document.createElement('button');
           el.type = 'button'; el.className = 'glabel';
           el.addEventListener('click', () => app.select(e.id));
+          el._event = e; // för övergången till Platt karta (platt-prov.js)
           labelsEl.append(el); pool.set(e.id, el);
         }
         fillLabel(el, e, text);

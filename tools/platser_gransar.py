@@ -11,6 +11,7 @@ skriver en GeoJSON-geometri till standardutmatningen utan att ändra platser.jso
 Ett län eller en delstat väljs med adm1_code (boundary.admin1, till exempel SWE-3429 för Skåne län) ur Natural Earth 1:10m admin 1
 version 5.1.2; koordinaterna avrundas där till tre decimaler (cirka 100 m). Filen är cirka 40 MB; en nedladdad kopia kan ges som
 argument: python3 tools/platser_gransar.py ne_10m_admin_1_states_provinces.geojson
+En sammanslagen region (#4768) skrivs som LAND:region i samma fält (boundary.admin1, till exempel ITA:Lazio) och måste finnas i REGION_COUNTS.
 Ett landskap (#1847, beslut 2026-11-27) väljs med namnet i boundary.landskap (till exempel "Uppland") ur svenska-landskap.geo.json i
 perliedman/svenska-landskap (Lantmäteriets Distriktsindelning, CC0), fastlåst till en commit (LANDSKAP_URL); filen är cirka 1 MB och en
 nedladdad kopia kan ges med --landskap=<fil>. Landskapet klipps mot Natural Earth 1:10m (data/land-10m.json, public domain),
@@ -347,7 +348,18 @@ def region_geometry(collection, key):
     return mapping(shapely.normalize(merged))
 
 
+def region_members(collection, code):
+    """adm1_code för enheterna i en sammanslagen region ('ITA:Lazio'), eller bara koden själv för en enskild enhet ('SWE-3429')."""
+    if ':' not in code:
+        return {code}
+    country, region = code.split(':', 1)
+    return {f['properties'].get('adm1_code') for f in collection['features']
+            if f['properties'].get('adm0_a3') == country and f['properties'].get('region') == region}
+
+
 def admin1_geometry(collection, code):
+    if ':' in code:   # sammanslagen region (#3760, #4768): tupler blir listor, som i de andra gränserna
+        return json.loads(json.dumps(region_geometry(collection, code)))
     f = next(f for f in collection['features'] if f['properties'].get('adm1_code') == code)
     g = f['geometry']
     polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
@@ -508,9 +520,10 @@ def nearby_regions(collection, code):
     """Samma lands övriga admin 1-ytor, även när de ännu saknar kort (#3751).
     Klipps i clip_neighbours så att kustmarginalen inte tar punkter på andra sidan en landgräns.
     """
+    own = region_members(collection, code)
     for feature in collection['features']:
         props = feature['properties']
-        if props['adm0_a3'] != code.split('-')[0] or props['adm1_code'] == code:
+        if props['adm0_a3'] != code[:3] or props['adm1_code'] in own:
             continue
         geometry = feature['geometry']
         polygons = geometry['coordinates'] if geometry['type'] == 'MultiPolygon' else [geometry['coordinates']]
