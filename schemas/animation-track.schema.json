@@ -13,6 +13,7 @@
     "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
     "dark": { "type": "boolean", "description": "Bara scenen nedfall: mörk slöja, när källorna berättar att det blev mörkt på dagen." },
     "fade": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5, "description": "Bara scenen nedfall: hur stor del av hela tiden det tar för slöjan att tona fram på en plats (annars 0,07)." },
+    "when": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } }, "description": "Scenen nedfall: när händelsen troligen var, i stället för dagens datum, när dagarna är okända. Då är from och to bara ordningen, skyltarna har time och caption säger att takten är ritad. Visa ett litet område med frame." },
     "reach": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "Bara scenen nedfall: avstånden i km från närmaste plats där slöjan börjar tunnas ut och tar slut (annars 250 och 600)." },
     "reached": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "minLength": 1 } }, "description": "Bara scenen nedfall: orden före platserna dit ämnet nådde, i listan för skärmläsare." },
     "source": { "type": "string", "pattern": ".+" },
@@ -95,7 +96,7 @@
     "dates": { "enum": ["month", "year"], "description": "Scenen rutt: klockan visar bara månad och år (month) eller ett ungefärligt år (year), när källans datum är för glesa för dagar. Kräver start." },
     "period": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" }, "description": "Bara scenen minne: första och sista året som sluttexten handlar om. Står i rubriken under den, så att antalet offer inte läses som om alla dog samma dag. Saknas den står året i den sista raden." },
     "places": {
-      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken (over: mitt över den, bara minne). dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
+      "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag och nedfall): skyltens egen text i stället för klockslaget eller datumet. side: skyltens sida om pricken (over: mitt över den, bara minne). dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 8,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
