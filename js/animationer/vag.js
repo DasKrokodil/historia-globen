@@ -43,9 +43,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         vec4 r = texture2D(runt, vec2(atan(dot(q, e), dot(q, n)) / (2.0 * PI) + 0.5 / 360.0, 0.5));
         if (hav > 0.5 && (d > r.y || texture2D(land, k).a > 0.5)) discard;
         float a = 0.0, kant = 0.0;
-        for (int i = 0; i < 3; i++) { float s = r.x * (t - float(i) * 0.8); if (s <= 0.0) continue;
-          float styrka = i == 0 ? 1.0 : 0.5 / float(i), avst = abs(d - veck(s));
-          a = max(a, styrka * linje(avst, i == 0 ? 3.0 : 1.6)); kant = max(kant, styrka * 0.55 * linje(avst, i == 0 ? 7.0 : 4.0)); }
+        float avst = abs(d - veck(r.x * t)); a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
         if (hav > 0.5) { float s = r.x * t; if (d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
           for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0; if (iso < t) a = max(a, 0.42 * linje(abs(d - r.x * iso), 1.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
