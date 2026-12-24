@@ -22,7 +22,7 @@
 // får regionvyn på globen i stället: globen flyger in med ett smalt synfält och lägger platsen mitt i den fria ytan (Globe.setRegion),
 // med samma ruta, markörer, bricka, högar, ortnamn, lista och vägar ut som i Platt vy (js/ui/globe-region.js). Sverige väntar på
 // DasKrokodils bedömning och ramas in i Platt vy som förut (beslut 2026-11-15).
-import { placeBounds, hasBoundary } from '../place-geo.js';
+import { placeBounds, hasBoundary, frameGeometry } from '../place-geo.js';
 import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, MIN_FREE, hasRoom, regionButtonKey, autoOpensRegion } from '../region-frame.js';
 import { GlobeRegion } from '../ui/globe-region.js';
 import { topButtons } from '../ui/flatmap.js';
@@ -471,11 +471,11 @@ export function createRegion(app) {
     showChip(p, 'globe');
     foldCard('globe');
     $('app').classList.add('globe-region-view');
-    const b = placeBounds(p), geom = p.boundary.geometry;
+    const b = placeBounds(p), geom = p.boundary.geometry, ramGeom = frameGeometry(p);
     globeView.open(p.id, b, geom);
     syncShortcut();
     globe.markerGroup.visible = globe.arcGroup.visible = false; // händelsernas medaljer och bågarna: markörerna ersätter dem
-    globe.setRegion(() => globeFrame(geom, b, globeFree()));
+    globe.setRegion(() => globeFrame(ramGeom, b, globeFree()));
     const events = fill(p);
     app.refresh(); // lagerbilden utan världslagren, och platsens linje med omgivningen nedtonad
     clearTimeout(refit);

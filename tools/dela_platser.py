@@ -148,12 +148,23 @@ def raw_box(geometry):
     return w, e, s, n, (e - w) * (n - s)
 
 
+def frame_geometry(place):
+    """frameGeometry(place) i js/place-geo.js: gränsen utan polygonerna i boundary.frameExclude (#4574)."""
+    boxes = place['boundary'].get('frameExclude') or []
+    geometry = place['boundary']['geometry']
+    if not boxes:
+        return geometry
+    return {'type': 'MultiPolygon', 'coordinates': [
+        poly for poly in polygons(geometry)
+        if not any(w <= poly[0][0][0] <= e and s <= poly[0][0][1] <= n for w, s, e, n in boxes)]}
+
+
 def place_bounds(place):
     """placeBounds(place) i js/place-geo.js (boundsOf kring view.center[1]); % i JavaScript är fmod."""
     center = (place.get('view') or {}).get('center') or []
     c = center[1] if len(center) > 1 and center[1] is not None else 0
     w, e, s, n = math.inf, -math.inf, math.inf, -math.inf
-    for poly in polygons(place['boundary']['geometry']):
+    for poly in polygons(frame_geometry(place)):
         for p in poly[0]:
             lon, lat = p[0], p[1]
             x = c + math.fmod(math.fmod(lon - c + 180, 360) + 360, 360) - 180

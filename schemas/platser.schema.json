@@ -48,6 +48,7 @@
               "admin1": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]+$", "description": "Län eller delstat: adm1_code i Natural Earth 1:10m admin 1." },
               "note": { "$ref": "#/$defs/text", "description": "Extra rad på kortet om vad konturen är, när den inte är platsens egen gräns (länet för landskapet Skåne)." },
               "exclude": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } } },
+              "frameExclude": { "type": "array", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Rutor [väst, syd, öst, nord]: polygoner vars första punkt ligger i en ruta räknas som platsens (händelserna) men styr inte platskartans ram (#4574)." },
               "geometry": {
                 "type": "object",
                 "required": ["type", "coordinates"],
