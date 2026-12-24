@@ -1,0 +1,39 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "nattvarden-1495__tavla.jpg",
+   "bytes": 23766563,
+   "sha256": "8f3d7c207df086093bcba2ec5cb7190bf72487a01072dbfaeaeac0e19bf65229",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "arnolfinis-trolovning-1434__tavla.jpg",
+   "bytes": 5659182,
+   "sha256": "8f36d6ec3f9c7355d74d8136d401dec704a0067797dee809c9dda485486bfed5",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Eyck_-_Arnolfini_Portrait.jpg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&iiurlwidth=960&titles=File%3ALeonardo+da+Vinci+%281452-1519%29+-+The+Last+Supper+%281495-1498%29.jpg%7CFile%3AVan+Eyck+-+Arnolfini+Portrait.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "api.json",
+   "bytes": 17154,
+   "sha256": "158c71ea182f1f4f996b1740e61d3e18ffcc1b7317642036d8fd33c3e2e424b1",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&iiurlwidth=960&titles=File%3ALeonardo+da+Vinci+%281452-1519%29+-+The+Last+Supper+%281495-1498%29.jpg%7CFile%3AVan+Eyck+-+Arnolfini+Portrait.jpg",
+   "datum": "2026-12-24"
+  }
+ ],
+ "stoppad": null
+}
