@@ -225,6 +225,7 @@
     { "id": "wp-gustav-vasa", "title": "Gustav I of Sweden – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gustav_I_of_Sweden", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
     { "id": "eb1911-sweden", "title": "Sweden – Encyclopædia Britannica, 11:e upplagan 1911 (Wikisource)", "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Sweden", "license": "Public domain", "checked": "2026-10-29" },
     { "id": "wp-spanish-flu", "title": "Spanish flu – Wikipedia", "url": "https://en.wikipedia.org/wiki/Spanish_flu", "license": "CC BY-SA 4.0", "checked": "2026-11-13" },
+    {"id": "cdc-influensan-1918", "title": "CDC: 1918 Pandemic Influenza Historic Timeline (arkiverad sida)", "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm", "license": "Public domain (CDC)", "checked": "2026-12-24"},
     { "id": "wp-www", "title": "World Wide Web – Wikipedia", "url": "https://en.wikipedia.org/wiki/World_Wide_Web", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
     { "id": "wp-armenia-antiquity", "title": "Kingdom of Armenia (antiquity) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Armenia_(antiquity)", "license": "CC BY-SA 4.0", "checked": "2026-11-20" },
     { "id": "wp-christianization-iberia", "title": "Christianization of the Kingdom of Iberia – Wikipedia (källorna skiljer sig: historikernas förslag ligger mellan 312 och 337, och många föredrar i dag 326; religionslagret visar Kaukasiska Iberien som kristet från 337, det senaste förslaget, #2138)", "url": "https://en.wikipedia.org/wiki/Christianization_of_the_Kingdom_of_Iberia", "license": "CC BY-SA 4.0", "checked": "2026-11-26" },
@@ -12634,7 +12635,6 @@
     {"id": "wp-black-death-england", "title": "Black Death in England – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_England", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-black-death-tysk-romerska", "title": "Black Death in the Holy Roman Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_the_Holy_Roman_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-sv-digerdoden-i-sverige", "title": "Digerdöden i Sverige – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Digerd%C3%B6den_i_Sverige", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-black-death-spain", "title": "Black Death in Spain – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_Spain", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "cdc-influensan-1918", "title": "CDC: 1918 Pandemic Influenza Historic Timeline (arkiverad sida)", "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm", "license": "Public domain (CDC)", "checked": "2026-12-24"}
+    {"id": "wp-black-death-spain", "title": "Black Death in Spain – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death_in_Spain", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }
