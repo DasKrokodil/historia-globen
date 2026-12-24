@@ -3,7 +3,7 @@
 // Originalet visas alltid exakt som i källan; översättningen är Historia-globens egen och märks så (beslut 2026-12-03).
 import { formatEventTime, loadSources, region, t } from '../model.js';
 import { LANG, textLang, ui } from '../i18n.js';
-import { dayNumber, quoteForDay } from '../citat-rules.js';
+import { dayNumber, isShortQuote, quoteForDay } from '../citat-rules.js';
 import { explainEl } from './explain.js';
 
 async function getJSON(path) {
@@ -267,6 +267,8 @@ export class QuoteCard {
       src.append(`, ${s.locator}`);
     });
     out.push(src);
+    // Korta citat ur skyddade verk omfattas inte av datans licens (beslut 2026-12-24): säg det där citatet visas
+    if (isShortQuote(q)) out.push(el('p', 'quote-rights', ui('quote.rights')));
     // Källnoten (vilken utgåva, vad som är utelämnat) och regeln om dagens citat ligger bakom en fällbar rad (#4360, T-21): kortet visar citatet, vem och källan
     out.push(explainEl('quote-explain', [...(q.note ? [el('p', 'quote-note', t(q.note))] : []), el('p', 'quote-rule', ui('quote.rule'))], ui('quote.about')));
     // Osäkert datum (spann eller ~ i edtf): knappen säger "cirka", så att året inte ser exakt ut

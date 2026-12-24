@@ -237,6 +237,10 @@ export async function createAnimationer(app) {
   ogonblick.animationer = true;
   ogonblick.load(doc);
   ogonblick.onToggle(); // en faktaruta som redan är öppen får knappen
+  // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
+  const visa = new URLSearchParams(location.search).get('visa');
+  // Året sätts här: app.select byter bara år när händelsen ligger mer än 400 år bort
+  if (poster.some(p => p.event === visa) && data.byId[visa]) { timeline.year = data.byId[visa].start; app.refresh(); app.select(visa); }
 
   // ---------- Knappen i provmärkningen (#4772): utan den måste man veta vilken händelse som har en animation, och i startvyn är
   // lagret Händelser av, så att året inte ens har en markör att trycka på ----------
@@ -265,8 +269,4 @@ export async function createAnimationer(app) {
   store.subscribe(synkaOppna);
   synkaOppna();
   $('prova-note')?.append(oppna);
-
-  // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
-  const visa = new URLSearchParams(location.search).get('visa');
-  if (poster.some(p => p.event === visa) && data.byId[visa]) { timeline.year = data.byId[visa].start; app.refresh(); app.select(visa); } // året först: ett snabbt tryck på Spela stoppade annars resan dit halvvägs
 }
