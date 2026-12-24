@@ -374,6 +374,38 @@ def audio_problems(event, sources_by_id, audio_root=None):
     return found
 
 
+MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
+
+
+def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
+    """Provläget Musik (#4723): händelserna finns och har ett enda stycke var, inspelningens källa (filsidan) finns och har en tillåten
+    licens (PD, CC0, CC BY, CC BY-SA, aldrig NC eller ND), och ljudfilen finns och är inte för stor."""
+    found, seen = [], set()
+    for index, p in enumerate((doc or {}).get('pieces') or []):
+        if not isinstance(p, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/musik.json ({p.get('id', f'[{index}]')})"
+        for key in [('id', p.get('id')), *(('händelsen', e) for e in p.get('events') or [])]:
+            if key in seen:
+                found.append(f'{where}: {key[0]} {key[1]} finns flera gånger')
+            seen.add(key)
+        for e in p.get('events') or []:
+            if e not in event_ids:
+                found.append(f'{where}: händelsen {e} finns inte i events.json')
+        record = sources_by_id.get(p.get('source'))
+        lic = str((record or {}).get('license', '')).strip()
+        if record is None:
+            found.append(f"{where}: källan {p.get('source')} finns inte i sources.json")
+        elif not AUDIO_LICENSE_OK.match(lic) or re.search(r'\bNC\b|\bND\b|-NC|-ND|rights reserved', lic, re.I):
+            found.append(f'{where}: licensen {lic!r} är inte tillåten för musik (PD, CC0, CC BY, CC BY-SA)')
+        path = audio_root / str(p.get('file')) if audio_root is not None else None
+        if path is not None and not path.is_file():
+            found.append(f"{where}: {p.get('file')} saknas i dist/")
+        elif path is not None and path.stat().st_size > MUSIC_MAX_BYTES:
+            found.append(f"{where}: {p.get('file')} är över gränsen på cirka 500 kB")
+    return found
+
+
 HUMOR_FORBIDDEN_CATEGORIES = {'krig', 'halsa', 'katastrofer'}  # krig, sjukdom, död och katastrofer får aldrig en humorvariant (#924)
 
 
@@ -1262,6 +1294,12 @@ words_doc = load('data/ord.json')
 if words_doc is not None:
     validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
     for problem in ord_problems(words_doc, sources_by_id, DIST):
+        err(problem)
+# Provläget Musik (#4723): data/musik.json läses av js/musik.js bara med ?prova=musik
+music_doc = load('data/musik.json')
+if music_doc is not None:
+    validate_schema_file('data/musik.json', music_doc, 'musik.schema.json')
+    for problem in musik_problems(music_doc, sources_by_id, ev_ids, DIST):
         err(problem)
 # Språkens historia (#4725): data/sprak.json läses av js/sprakhistoria.js i provläget ?prova=sprakhistoria
 languages_doc = load('data/sprak.json')

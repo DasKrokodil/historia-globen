@@ -1,0 +1,54 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Figur 0 är Agamemnon, figur 1 Niagara. Läge och tid för skarvningen (52°09′N 32°27′V, 29 juli kl. 13), Niagaras ankomst till Trinity Bays mynning (4 augusti kl. 12.30) och ankring (5 augusti kl. 1.45) ur Cyrus Fields dagbok, och Agamemnons ankring vid Valentia (5 augusti cirka kl. 6) ur The Times, båda återgivna i Henry M. Field, The Story of the Atlantic Telegraph, öppnad 2026-12-24. Källorna skiljer sig om skarvningen: The Times anger cirka kl. 12.30, dagbokens kl. 13 används. Klockslagen antas vara skeppstid; timmarna är räknade efter skarvningen med 15 grader longitud per timme. Mynningens läge är avläst mitt emellan uddarna på kartan. Avstånden stämmer med dagboken: 813 sjömil till Valentia och cirka 820 till mynningen (dagboken 822). Inne i viken ritas en rak linje, 47 sjömil mot dagbokens 60. Ankringarna räknas som framkomst; kabeln drogs i land samma dag, kl. 5.15 i Newfoundland och cirka kl. 15 på Valentia. Landningsplatsen i Newfoundland är Sunnyside (då Bay Bulls Arm). signal: 1 när kabeln fungerar, 0 när den har tystnat. 16 augusti (första officiella meddelandet) och 1 september (sista antecknade meddelandet) har inget klockslag i källan och är satta till mitt på dagen vid skarvplatsen; blekningen däremellan är en förenkling. Korta avbrott under färden (29 juli och 2 augusti) visas inte. Källorna är oense om slutet: Field anger 1 september, Wikipedias artikel om Sunnyside 20 oktober.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon",
+    "signal"
+  ],
+  "source": "field-story-atlantic-telegraph",
+  "start": "1858-07-29T15:10Z",
+  "figures": [
+    "ship",
+    "ship"
+  ],
+  "places": [
+    {
+      "row": 1,
+      "side": "west",
+      "dy": -38,
+      "name": {
+        "sv": "Valentia",
+        "en": "Valentia",
+        "de": "Valentia",
+        "es": "Valentia",
+        "fr": "Valentia"
+      }
+    },
+    {
+      "row": 6,
+      "side": "east",
+      "dy": 44,
+      "name": {
+        "sv": "Trinity Bay",
+        "en": "Trinity Bay",
+        "de": "Trinity Bay",
+        "es": "Trinity Bay",
+        "fr": "Trinity Bay"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, 52.15, -32.45, 1],
+    [0, 159.5, 51.9, -10.35, 1],
+    [0, 428.8, 51.9, -10.35, 1],
+    [0, 812.8, 51.9, -10.35, 0],
+    [1, 0, 52.15, -32.45, 1],
+    [1, 144.9, 48.34, -53.0, 1],
+    [1, 158.2, 47.867, -53.933, 1],
+    [1, 428.8, 47.867, -53.933, 1],
+    [1, 812.8, 47.867, -53.933, 0]
+  ]
+}

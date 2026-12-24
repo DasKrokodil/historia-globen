@@ -1342,9 +1342,15 @@ async function start() {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
   }
-  // Provläget 3D-figurer (#4494): bara med ?prova=figurer i dev-bygget
-  if (isProva('figurer')) {
-    try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
+  // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
+  let musik = null;
+  if (isProva('musik')) {
+    try { musik = await (await import('./musik.js')).createMusik(app); }
+    catch (err) { console.error('Provläget Musik kunde inte startas', err); }
+  }
+  // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
+  if (isProva('figurer') || musik) {
+    try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
   // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
