@@ -58,7 +58,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity };
+    return { rader, langd, antal, linje, bricka, delar, vrids: VRIDS.has(sort), borta: kvar ? tidForTimme(post.steps, framme) : Infinity,
+      ivag: tidForTimme(post.steps, rader.findLast((r, i) => rader.slice(0, i + 1).every(x => x[LAT] === rader[0][LAT] && x[LON] === rader[0][LON]))[TIMME]) };
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
@@ -95,7 +96,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
           const kurs = punkt(ruttVid(r.rader, null, Math.min(r.langd, ritad.langd + 0.01))).sub(punkt(ruttVid(r.rader, null, Math.max(0, ritad.langd - 0.01))));
           r.delar[2].rotation.z = Math.atan2(kurs.dot(norr), kurs.dot(ost));
         } else r.delar[2].scale.x = ritad.ostut ? 1 : -1;
-        const syns = r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms);
+        const syns = (r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms)) * (mots ? mjuk(r.ivag - 3200, r.ivag - 2400, ms) : 1); // figurer som möts syns först strax innan de ger sig av
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
       }
