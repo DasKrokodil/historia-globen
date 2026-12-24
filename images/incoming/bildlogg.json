@@ -10878,5 +10878,21 @@
     "license": "Public domain",
     "source": "commons-bild-early-bird-intelsat-i-1965",
     "id": "early-bird-intelsat-i-1965"
+  },
+  {
+    "file": "laika-sputnik-2-1957.webp",
+    "id": "laika-sputnik-2-1957",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Rumänskt frimärke med hunden Laika och Sputnik 2, utgivet den 10 december 1957 enligt filsidan. En teckning från tiden, inte ett foto. Licens: Public domain.",
+      "en": "Romanian postage stamp showing the dog Laika and Sputnik 2, issued on 10 December 1957 according to the file page. A drawing from the time, not a photo. Licence: Public domain.",
+      "de": "Rumänische Briefmarke mit der Hündin Laika und Sputnik 2, laut Dateiseite am 10. Dezember 1957 ausgegeben. Eine Zeichnung aus der Zeit, kein Foto. Lizenz: gemeinfrei.",
+      "es": "Sello rumano con la perra Laika y el Sputnik 2, emitido el 10 de diciembre de 1957 según la página del archivo. Un dibujo de la época, no una foto. Licencia: dominio público.",
+      "fr": "Timbre roumain montrant la chienne Laïka et Spoutnik 2, émis le 10 décembre 1957 selon la page du fichier. Un dessin d’époque, pas une photo. Licence : domaine public."
+    },
+    "credit": "Colectivul Dumitrana / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-laika-sputnik-2-1957"
   }
 ]
