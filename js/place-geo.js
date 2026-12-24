@@ -110,12 +110,27 @@ function boundsOf(geometry, centerLon = 0) {
 }
 
 /**
+ * Den del av gränsen som styr platskartans ram (#4574): utan de polygoner vars första punkt ligger i en ruta i `boundary.frameExclude`
+ * ([väst, syd, öst, nord]). Öarna ligger kvar i gränsen, så deras händelser räknas; bara ramen bortser från dem (Aldabra, Bikini).
+ * Samma regel finns i tools/dela_platser.py, tools/ortnamn.py och tools/terrang.py (frame_geometry).
+ */
+export function frameGeometry(place) {
+  const { geometry, frameExclude } = place.boundary;
+  if (!frameExclude?.length) return geometry;
+  const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return { type: 'MultiPolygon', coordinates: polys.filter(([ring]) => {
+    const [lon, lat] = ring[0];
+    return !frameExclude.some(([w, s, e, n]) => lon >= w && lon <= e && lat >= s && lat <= n);
+  }) };
+}
+
+/**
  * Rutan runt platsens yttre gräns, för att rama in den i Platt vy (#1161). Longituderna viks upp kring centerLon
  * (platsens `view.center`), så att Aotearoa med Chathamöarna (över datumgränsen) blir 18 grader bred och inte 340.
  */
 export function placeBounds(place, centerLon) {
   if (centerLon === undefined && place.bounds) return { ...place.bounds }; // räknad av tools/dela_platser.py (#4255)
-  return boundsOf(place.boundary.geometry, centerLon ?? place.view?.center?.[1] ?? 0);
+  return boundsOf(frameGeometry(place), centerLon ?? place.view?.center?.[1] ?? 0);
 }
 
 const boxCache = new WeakMap();

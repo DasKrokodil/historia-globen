@@ -1422,6 +1422,25 @@ if geo_path.is_file():
             for problem in geologi_ics.kontrollera_skala(geo):
                 err(f'data/geologi.json: {problem}')
 
+# 8d2b. Förklaringarna av tidsåldrarna (#4677): en per enhet i tidsskalan, på alla fem språk, källkontrollerad och med källor som finns
+words_path = ROOT / 'data' / 'geologi-forklaringar.json'
+if words_path.is_file() and geo_path.is_file():
+    try:
+        words, unit_ids = json.loads(words_path.read_text(encoding='utf-8'))['units'], {u['id'] for u in json.loads(geo_path.read_text(encoding='utf-8'))['units']}
+    except (ValueError, KeyError, TypeError) as e:
+        err(f'data/geologi-forklaringar.json: går inte att läsa ({e!r})')
+    else:
+        for uid in sorted(unit_ids ^ set(words)):
+            err(f'data/geologi-forklaringar.json: {uid} finns inte i både förklaringarna och data/geologi.json')
+        for uid, w in words.items():
+            if any(not str(w.get('text', {}).get(lang, '')).strip() for lang in ('sv', 'en', 'de', 'es', 'fr')):
+                err(f'data/geologi-forklaringar.json ({uid}): text saknas på något språk')
+            if w.get('review') not in ('source-checked', 'two-sources') or not w.get('sources'):
+                err(f'data/geologi-forklaringar.json ({uid}): inte källkontrollerad eller utan källa')
+            for src in w.get('sources', []):
+                if src not in src_ids:
+                    err(f'data/geologi-forklaringar.json ({uid}): källan {src} finns inte i sources.json')
+
 # 8d3. Händelser och släkten i jordens historia (#3773, #53): data/jordens/*.json läses inte av appen än och publiceras inte;
 # de kontrolleras ur repot mot schemas/jordens-historia.schema.json. Spannet är Ma (äldst före yngst) och gäller samma tabellversion
 # som data/geologi.json; varje källa finns i sources.json och ett id förekommer bara en gång per fil.
