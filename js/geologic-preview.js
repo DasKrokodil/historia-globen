@@ -7,6 +7,7 @@
 import { buildGeologicScale } from './jordens-skala.js';
 import { GeologicPlayer } from './jordens-spelare.js';
 import { GeologicSlider } from './ui/jordens-reglage.js';
+import { EarthTour } from './ui/jordens-tur.js';
 import { mountModeSwitch } from './ui/mode-switch.js';
 import { GEOLOGIC_MIN_MA, GEOLOGIC_MAX_MA, geologicPreview as inPreview, geologicMa } from './state.js';
 
@@ -40,8 +41,9 @@ export function startsInGeologic(search) {
  * står tiden kvar; annars får förhandsvisningen sin tid ur &ma= i frågesträngen. Reglaget visas bara medan domänen är jordens: ett
  * Bakåt till en länk i människans läge döljer det (klassen på body), och Framåt visar det igen.
  */
-export async function mountGeologicPreview({ store, host, app = null, prova = false, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
-  const [geologi, kartsteg] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json')]);
+export async function mountGeologicPreview({ store, host, app = null, prova = false, openSources = null, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
+  const [geologi, kartsteg, tur, turord] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
+    ...(prova ? [load('data/turer/jordens/pangea.json'), load('data/turer/index.json')] : [])]);
   const scale = buildGeologicScale(geologi, kartsteg);
   const root = document.createElement('section');
   root.id = 'geo-slider';
@@ -60,8 +62,10 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   store.subscribe(({ type }) => { if (type === 'domain') show(); });
   show();
   if (prova) app?.globe?.canvas.addEventListener('hg:base', e => slider.addSwap(e.detail.frame)); // mätningen #1521
-  if (prova && app?.globe) fitGlobe({ app, store, root, masthead, first });
-  return { scale, player, slider, root, modeSwitch };
+  const fit = prova && app?.globe ? fitGlobe({ app, store, root, masthead, first }) : null;
+  // Turen om Pangea (#1520): startknappen står i reglagets rad, och kortet ersätter reglaget medan turen pågår
+  const tour = tur ? new EarthTour({ tour: tur, labels: turord.labels, root, host: slider.controls, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }) : null;
+  return { scale, player, slider, root, modeSwitch, tour };
 }
 
 /**
@@ -83,8 +87,10 @@ function fitGlobe({ app, store, root, masthead, first }) {
   new ResizeObserver(lift).observe(root);
   store.subscribe(({ type }) => { if (type === 'domain') { if (store.state.domain === 'geologic') lift(); else globe.setViewLift(0); } });
   lift();
+  const zoom = () => globe.setZoom(Math.min(1, area().h / (globe.canvas.clientHeight * 0.87))); // hela klotet ryms i den fria ytan
   if (first) {
     globe.flyTo(PROVA_START.lat, PROVA_START.lon, 0);
-    globe.setZoom(Math.min(1, area().h / (globe.canvas.clientHeight * 0.87))); // hela klotet ryms i den fria ytan
+    zoom();
   }
+  return zoom; // turen (#1520) anpassar globen när kortet öppnas och stängs
 }

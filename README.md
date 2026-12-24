@@ -97,6 +97,7 @@ js/geologic-preview.js  den dolda förhandsvisningen av jordens läge (?geologi=
 js/jordens-spelare.js   jordens spelare: sätta, stega och spela upp tiden (`ma`) i jordens läge, med skalpostens upplösning och fart per nivå; utan DOM och egen klocka; läses inte av appen än (#3778)
 js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte förrän jordens läge slås på (#3778, #1517)
 js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
+js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid
@@ -247,6 +248,7 @@ data/perioder.json         epoker i fyra indelningar: Lgr22 (fem perioder), Nord
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
 data/forntida-kust/       81 kustskivor (NNNMa.json, samma form som data/land.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json; syns bara i provläget ?prova=jorden (#51)
+data/turer/jordens/pangea.json  turen om Pangea i jordens läge: steg med ma, källor, frågor och lärarfält (#1520)
 data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53, format: beslut 2026-12-17)
 data/jordens/slakten.json  54 släkten ur PBDB (36 från trias till krita och kambrium, 18 tidiga djur från ediacara till perm): spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
 data/intro.json       introduktionens startår, texter och referenser till befintliga händelser/fun facts (#363, #516)
