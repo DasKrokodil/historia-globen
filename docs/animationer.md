@@ -112,6 +112,12 @@ Kometen visas över den plats som hade den rakt ovanför sig. Halley 1066 (varje
 
 - `camera` (valfri) låter kameran följa med: radens nummer, latitud, longitud, zoom. Använd den när kometen far över en stor del av himlen.
 
+## Meteorskuren: `stjarnfall` (byggd)
+Meteorerna faller som parallella streck över den del av jorden där det är natt. Leoniderna 1833 är förlagan.
+
+- `rows`: minut i världstid, punkten under radianten (latitud, longitud) och punkten under solen (latitud, longitud). `peak` är första, tätaste och sista minuten: strecken blir fler fram till den tätaste och färre efteråt.
+- Riktningen och natten är räknade. Var strecken faller, hur långa de är och hur många som syns är tecknat, och det ska stå i `caption`.
+
 ## Vågen: `vag`
 En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Hunga Tonga 2022 och Krakatau 1883 är förlagor.
 

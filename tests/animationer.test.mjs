@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, kameraVid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -126,6 +126,22 @@ test('Tebbutts komet 1861: samma klockslag varje dag, och väderstreck och höjd
   }
   // Steget om den 29 juni börjar när kometen är vid den raden (START 1200, STOPP 18300 i komet.js)
   assert.equal(post.steps[2].at, Math.round(1200 + 17100 * rows.findIndex(r => r[0] === 6 && r[1] === 29) / (rows.length - 1)));
+});
+
+test('Leoniderna 1833: radianten är Olmsteds, natten ligger över platserna och skuren är tätast mellan källornas tider', () => {
+  const post = animationer.find(m => m.event === 'leoniderna-1833'), { rows, peak, places, play } = las(post.track);
+  assert.ok(rows.every((r, i) => !i || r[0] - rows[i - 1][0] === 30)); // scenen räknar med lika långa steg
+  assert.ok(rows.every(r => r[1] === 21)); // deklinationen 21 grader; longituden går ett varv på ett stjärndygn, 7,52 grader på en halvtimme
+  assert.ok(rows.every((r, i) => !i || Math.abs(rows[i - 1][2] - r[2] - 7.52) < 0.02));
+  for (const { name, point: [lat, lon, minut] } of places) {
+    const r = rows[Math.round((minut - rows[0][0]) / 30)], hojd = p => 90 - vinkel([lon, lat], p) * 180 / Math.PI;
+    assert.ok(hojd([r[4], r[3]]) < -6 && hojd([r[2], r[1]]) > 30, `${name.sv}: solen ${hojd([r[4], r[3]]).toFixed(1)}°, radianten ${hojd([r[2], r[1]]).toFixed(1)}°`);
+  }
+  assert.equal(skurtid(peak, 0), peak[0]); assert.equal(skurtid(peak, 1), peak[2]);
+  assert.ok(Math.abs(skurtid(peak, (peak[1] - peak[0]) / (peak[2] - peak[0])) - peak[1]) < 1e-6);
+  // Steget om det tätaste börjar när klockan är 4 i New Haven (Olmsted) och pågår när den är 9.36 världstid (Brown)
+  const ms = minut => play[0] + (play[1] - play[0]) * (minut - rows[0][0]) / (rows.at(-1)[0] - rows[0][0]);
+  assert.equal(post.steps[2].at, Math.round(ms(532))); assert.ok(ms(peak[1]) < post.steps[3].at);
 });
 
 test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {

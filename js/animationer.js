@@ -18,6 +18,7 @@ const SCENER = {
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
+  stjarnfall: () => import('./animationer/stjarnfall.js'),
   askmoln: () => import('./animationer/askmoln.js'),
   nedfall: () => import('./animationer/nedfall.js'),
   minne: () => import('./animationer/minne.js'),

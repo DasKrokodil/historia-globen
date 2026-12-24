@@ -4077,6 +4077,7 @@ async function run(browser, vp) {
       { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tebbutts-komet-1861', scen: 'komet' },
+      { id: 'leoniderna-1833', scen: 'stjarnfall' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
