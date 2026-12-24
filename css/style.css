@@ -3346,7 +3346,9 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
-.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
+.religion-legend[data-low-right] { left: auto; right: var(--gut); } /* js/ui/legend.js: i låg liggande yta täcks källan annars av stegknapparna (#399) */
+.religion-legend .rl-pinned { padding: 0 0 6px; } /* flödets enhet och källa (#3750), syns även hopfällt */
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 50%; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 /* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */
@@ -3526,6 +3528,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   .app.panel-open .religion-legend { display: none; }
   /* Hopfälld (#309): rubriken och en rad färgprickar för religionerna som syns, ett tryck fäller ut hela förklaringen */
   .religion-legend .rl-toggle { flex-wrap: wrap; row-gap: 0; }
+  .religion-legend .rl-title { flex: 1; min-width: 0; } /* pilen står kvar på rubrikens rad (#399) */
   .religion-legend .rl-dots { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; flex-basis: 100%; margin: -6px 0 0; padding-bottom: 9px; overflow: hidden; }
   .religion-legend .rl-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .religion-legend .rl-dot-pale { opacity: .55; }
@@ -6247,7 +6250,9 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
-/* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
+/* Provet ?prova=platt (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
+.platt-prov { position: fixed; overflow: hidden; touch-action: none; }
+.platt-prov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* som .labels, men eget namn: globens etiketter döljs när Platt vy är öppen */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
 /* Provläget Källkritisk karta (#365) */
 .prova-kallkritik { display: grid; gap: 4px; width: fit-content; max-width: 300px; margin: 4px 0 0; padding: 6px 8px; list-style: none; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); font: 400 var(--fs-1)/1.3 var(--f-mono); color: var(--parchment); pointer-events: auto; }
@@ -6281,6 +6286,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-ord-stang { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--night); color: inherit; font-size: 24px; cursor: pointer; }
 .prova-ord-huvud { display: grid; padding: 14px var(--kant) 0; background: linear-gradient(var(--night), var(--night-2)); }
 .prova-ord-huvud h2 { margin-right: 36px; font: 400 22px/1.4 var(--f-display); }
+.prova-ord-huvud h2 small { margin-left: 6px; color: var(--parchment-dim); }
 .prova-ord-val { display: flex; flex-wrap: wrap; gap: 0 21px; }
 .prova-ord-val label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 48px; padding-bottom: 6px; box-sizing: border-box; font: 400 21px/1 var(--f-display); cursor: pointer; }
 .prova-ord-val input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
@@ -6339,24 +6345,32 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord-spets .lucka { width: 62px; height: calc(var(--ordstorlek) * 1.15); background: radial-gradient(circle at 2px 2px, var(--parchment-dim) 1.1px, transparent 1.6px) 0 72% / 7px 4px repeat-x; }
 .prova-ord-spets:is(button:hover, [aria-pressed=true]) .ord { color: var(--brass-light); }
 .prova-ord-spets[aria-pressed=true] .sp { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.prova-ord-tecken { display: flex; flex-flow: column; gap: 4px 26px; font-size: var(--fs-2); }
-.prova-ord .prova-ord-tecken { padding: 4px var(--kant) 14px; }
+.prova-ord-nyckel { display: grid; gap: 8px 32px; padding: 4px var(--kant) 14px; font-size: var(--fs-2); }
+.prova-ord-nyckel p { color: var(--parchment-dim); }
+.prova-ord-tecken { display: flex; flex-flow: column; gap: 4px 26px; }
 .prova-ord-tecken li { display: flex; align-items: center; gap: 9px; }
 .prova-ord-tecken svg { flex: none; overflow: visible; }
-.prova-ord-remsa { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 6px var(--kant); border-top: 1px solid var(--brass-deep); background: var(--night); }
+.prova-ord-remsa { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 8px var(--kant); border-top: 1px solid var(--brass-deep); background: var(--night); }
+.prova-ord-remsa .vem { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .prova-ord-remsa h3 { color: var(--brass-light); font: 400 30px/1.15 var(--f-display); }
 .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-family: var(--f-skrift); font-size: 25px; }
-.prova-ord-remsa .slakt { order: 3; flex: 1 1 100%; font-weight: 600; font-size: var(--fs-2); line-height: 1.4; }
-.prova-ord-remsa .prova-ord-lank { margin-left: auto; }
-.prova-ord-under { display: grid; gap: 28px 56px; padding: 24px var(--kant) 30px; }
-.prova-ord h4 { margin-bottom: 6px; font: 400 22px/1.25 var(--f-display); }
-.prova-ord-under .forst { font-size: 18px; }
+.prova-ord-remsa .slakt { grid-column: 1 / -1; grid-row: 2; font: 400 20px/1.25 var(--f-display); }
+.prova-ord-remsa .slakt :is([lang=ru], [lang=hi]) { font-family: var(--f-skrift); font-size: .84em; }
+.prova-ord-remsa.framme .prova-ord-lank { visibility: hidden; }
+.prova-ord-under { display: grid; gap: 28px 48px; padding: 12px var(--kant) 32px; scroll-margin-top: 96px; }
+.prova-ord h4 { margin-bottom: 6px; font: 400 18px/1.35 var(--f-display); }
+.prova-ord-under .forst { max-width: 54ch; font-size: 18px; line-height: 1.55; }
 .prova-ord-under p + p { margin-top: 10px; }
-.prova-ord-under .liten, .prova-ord .prova-ord-kalla { font-size: var(--fs-2); overflow-wrap: anywhere; }
-.prova-ord-ljud { margin-top: 10px; }
-.prova-ord-ljud audio { display: block; width: 260px; max-width: 100%; height: 44px; }
+.prova-ord-under .liten { max-width: 62ch; color: var(--parchment-dim); font-size: var(--fs-2); }
+.prova-ord-kalla { margin-top: 16px; color: var(--parchment-dim); font-size: var(--fs-2); overflow-wrap: anywhere; }
+.prova-ord-kalla li { margin-top: 4px; }
+.prova-ord-kalla a { text-decoration-color: var(--brass-deep); }
+.prova-ord-ljud { color: var(--parchment-dim); }
+.prova-ord-ljud audio { display: block; width: 260px; max-width: 100%; height: 44px; margin-bottom: 4px; }
+.prova-ord-under .ibilden { padding-left: 20px; border-left: 1px solid var(--line); }
+.prova-ord-lasa { display: grid; gap: 10px; max-width: 66ch; padding-bottom: 24px; }
 .prova-ord details { margin: 0 var(--kant); border-top: 1px solid var(--line); }
-.prova-ord summary { display: flex; align-items: center; gap: 12px; min-height: 56px; font: 400 22px/1.2 var(--f-display); cursor: pointer; list-style: none; }
+.prova-ord summary { display: flex; align-items: center; gap: 12px; min-height: 48px; font: 400 18px/1.3 var(--f-display); cursor: pointer; list-style: none; }
 .prova-ord summary::-webkit-details-marker { display: none; }
 .prova-ord summary::before { content: '+'; width: 14px; color: var(--brass); font: 400 20px/1 var(--f-mono); }
 .prova-ord details[open] > summary::before { content: '−'; }
@@ -6364,7 +6378,7 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord-lista ul ul { padding-left: 20px; }
 .prova-ord-grupp { margin-bottom: 20px; break-inside: avoid; }
 .prova-ord-fot { display: grid; gap: 8px; margin: 0 var(--kant); padding: 16px 0 20px; border-top: 1px solid var(--line); font-size: var(--fs-2); }
-.prova-ord-fot p { max-width: 86ch; }
+.prova-ord-fot p { max-width: 72ch; color: var(--parchment-dim); }
 .prova-ord-tema { justify-self: start; min-height: 44px; }
 .prova-ord-oppna { min-height: 32px; font: inherit; }
 .prova-ord.bred .prova-ord-huvud { grid-template-columns: 1fr auto; align-items: center; gap: 0 40px; padding-right: 60px; }
@@ -6373,15 +6387,22 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-ord.bred .prova-ord-val { justify-content: flex-end; gap: 0 24px; }
 .prova-ord.bred .prova-ord-val label { font-size: 22px; }
 .prova-ord.bred .prova-ord-gor { justify-content: flex-end; }
-.prova-ord.bred .prova-ord-tecken { flex-flow: row wrap; justify-content: flex-end; }
-.prova-ord.bred .prova-ord-remsa { align-items: center; gap: 0 22px; min-height: 64px; }
-.prova-ord.bred .prova-ord-remsa h3 { font-size: 38px; }
-.prova-ord.bred .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-size: 31px; }
-.prova-ord.bred .prova-ord-remsa .slakt { order: 0; flex: 0 1 auto; font-size: var(--fs-3); }
-.prova-ord.bred .prova-ord-under { grid-template-columns: 1.25fr 1fr 1fr; }
+.prova-ord.bred .prova-ord-nyckel { grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
+.prova-ord.bred .prova-ord-tecken { flex-flow: row wrap; }
+.prova-ord.bred .prova-ord-remsa { grid-template-columns: 208px minmax(0, 1fr) auto; align-items: center; gap: 0 48px; min-height: 72px; box-sizing: border-box; }
+.prova-ord.bred .prova-ord-remsa .vem { display: grid; }
+.prova-ord.bred .prova-ord-remsa h3 { font-size: 36px; }
+.prova-ord.bred .prova-ord-remsa h3:is([lang=ru], [lang=hi]) { font-size: 28px; }
+.prova-ord.bred .prova-ord-remsa .slakt { grid-column: auto; grid-row: auto; font-size: 26px; }
+.prova-ord.bred .prova-ord-under { grid-template-columns: 208px minmax(0, 1fr) 288px; padding-block: 20px 36px; }
+.prova-ord.bred .prova-ord-under .forklaring { grid-area: 1 / 2; }
+.prova-ord.bred .prova-ord-under .prova-ord-ljud { grid-area: 1 / 1; }
+.prova-ord.bred .prova-ord-under .ibilden { grid-area: 1 / 3; align-self: start; }
+.prova-ord.bred .prova-ord-under .forst { font-size: 19px; }
 .prova-ord.bred .prova-ord-lista { grid-template-columns: 1fr 2fr; }
 .prova-ord.bred .prova-ord-lista > div { columns: 2; column-gap: 56px; }
 @media (max-width: 760px) {
+  .prova-ord-under .forklaring { padding-right: 44px; } /* fritt för stängknappen */
   .prova-ord { --kant: 16px; width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
   .prova-ord-oppna { min-height: 44px; }
 }
