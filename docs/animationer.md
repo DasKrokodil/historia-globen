@@ -50,7 +50,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
-| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879 |
+| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
@@ -113,6 +113,12 @@ Kometen visas över den plats som hade den rakt ovanför sig. Halley 1066 (varje
 
 - `camera` (valfri) låter kameran följa med: radens nummer, latitud, longitud, zoom. Använd den när kometen far över en stor del av himlen.
 
+## Meteorskuren: `stjarnfall` (byggd)
+Meteorerna faller som parallella streck över den del av jorden där det är natt. Leoniderna 1833 är förlagan.
+
+- `rows`: minut i världstid, punkten under radianten (latitud, longitud) och punkten under solen (latitud, longitud). `peak` är första, tätaste och sista minuten: strecken blir fler fram till den tätaste och färre efteråt.
+- Riktningen och natten är räknade. Var strecken faller, hur långa de är och hur många som syns är tecknat, och det ska stå i `caption`.
+
 ## Vågen: `vag`
 En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Hunga Tonga 2022 och Krakatau 1883 är förlagor.
 
@@ -162,10 +168,12 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - `utanKort: true` i en scen döljer faktarutan, och därmed dess bild, så länge animationen visas. Rutans knappar styr då allt.
 - `stilla: true` i en scen betyder att inget rör sig: Spela om visas inte, Platt karta hänvisar inte till en rörelse på jordgloben, och rutan har samma höjd hela tiden så att kartan står still även på mobil.
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
-- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908.
+- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908, Holodomor 1932–1933.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
 - Lägg inte till ringar, sken, skakningar eller moln här.
+
+Med `frame` i `track` visas ett litet område nära i scenen `minne` i stället för en del av världen, och då kan `line` rita en stilla linje (`js/animationer/linje.js`) och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.
 
 ## Serien: `serie`
 Platser som tänds i årsordning och förblir tända, medan rutan räknar åren. Kvinnlig rösträtt (`kvinnlig-rostratt-nya-zeeland`) är förlagan. Skillnaden mot `spridning` är att ordningen är känd men inte vägen: här ritas aldrig linjer mellan platserna.
@@ -227,7 +235,7 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 - `frame`: skissens kanter `[väst, syd, öst, nord]` i egna enheter, med händelsens plats i nollpunkten. Norr är alltid uppåt. Håll den cirka 100 × 64, annars ryms den inte på en mobil.
 - `sides`: två sidor med namn och platsen för namnet. Den första är pergament med fyllda tecken och den andra ljusblå med ihåliga, så att de skiljs åt utan färg; de väger lika. På mobil står det ena namnet i en remsa ovanför skissen och det andra under.
 - `terrain`: `river`, `line`, `fence`, `slope` (strecken pekar nedför, åt höger om linjen), `area` (vatten, konvex yta) och `place`. `wide` visas bara på bred skärm.
-- `units`: `side`, `kind` (`foot`, `bow`, `horse`, `gun`, `cannon`, `ship`, `plane`), `at`, `facing` (grader från norr) och `size` (tecken i bredd och djup, inte ett antal soldater).
+- `units`: `side`, `kind` (`foot`, `bow`, `horse`, `gun`, `cannon`, `ship`, `plane`), `at`, `facing` (grader från norr) och `size` (tecken i bredd och djup, inte ett antal soldater). `show` gör att förbandet bara syns mellan två tider, till exempel flygplan som lyfter; då räcker det att det står på startplatsen när det visas.
 - `rows`: `unit` (numret i `units`), `action` (0 går, 1 skjuter mot `x`, `y`, 2 viker, 3 slås ut på platsen), `from` och `to` i **animationens millisekunder**, `x`, `y` och `facing`. Raderna för en trupp står i tidsordning. Den som viker eller slås ut glesnar och bleknar, och pilen blir streckad.
 - `times`: texten i rutans klocka. Skriv klockslag bara när källan har dem, annars dygnets del. Byt den samtidigt som ett steg, så att klockan och texten hör ihop.
 

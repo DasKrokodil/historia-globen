@@ -22,6 +22,7 @@ test('slagen: trupperna håller sig i skissen, raderna är i ordning, och ingen 
       if (action !== 1) assert.ok(x >= v && x <= o && y >= s && y <= n, `${namn}: ${unit} går utanför skissen`);
     }
     units.forEach((u, i) => {
+      if (u.show) for (const r of rows.filter(q => q[0] === i)) assert.ok(u.show[0] <= r[2] && u.show[1] >= r[3], `${namn}: trupp ${i} rör sig när den inte syns`);
       const flytt = rows.filter(r => r[0] === i && r[1] !== 1);
       flytt.forEach((r, k) => assert.ok(!k || r[2] >= flytt[k - 1][3], `${namn}: trupp ${i} gör två saker samtidigt`));
     });
