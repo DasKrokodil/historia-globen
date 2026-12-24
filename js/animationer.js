@@ -100,7 +100,7 @@ export async function createAnimationer(app) {
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
-    const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
+    const tid = nu.scen.rita(ms), text = nu.scen.stilla && lugn() && !(smalt.matches && innerHeight < 720) ? nu.post.steps.map(s => t(s.text)).join(' ') : t(stegVid(nu.post.steps, ms).text); // en stilla scen utan förlopp visar hela texten, annars syns bara det sista steget (på en låg mobil skulle den täcka platsen)
     if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     if (!$('flat-view').hidden) return;
@@ -179,8 +179,8 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    // På en låg mobil skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
-    const lag = smalt.matches && innerHeight < 720, resten = document.createElement(lag ? 'details' : 'span');
+    // På en låg mobil skulle bildtexten och källorna täcka kartan: där fälls de ihop (och i en stilla scen som visar hela texten direkt), märkningen syns alltid
+    const lag = smalt.matches && (innerHeight < 720 || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
@@ -257,7 +257,7 @@ export async function createAnimationer(app) {
     const id = ogonblick.eventId;
     if (!nu && !arAnimation(id)) return forutLage(lage);
     const e = data.byId[$('detail').dataset.eventId];
-    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true });
+    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy });
     globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
     synkaKnappar();
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });

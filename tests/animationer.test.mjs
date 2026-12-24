@@ -384,6 +384,26 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+// De stilla minnena (#4739, DasKrokodil 2026-12-24: "Gör dem utan rörelse"): raderna ur källorna, åren i rubriken under offren och ord som måste stå där
+const MINNEN = {
+  'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
+};
+
+for (const [id, { rows, period, forst, sist }] of Object.entries(MINNEN)) {
+  test(`Stilla minne, ${id}: händelsens plats, källans datum, inget klockslag, och offren står under åren, inte under dagen`, () => {
+    const post = animationer.find(m => m.event === id), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
+    assert.equal(post.scene, 'minne');
+    assert.equal(post.tragedy, true);
+    assert.ok(!tr.columns.includes('minute'));
+    assert.deepEqual(tr.rows.map(r => r.slice(2)), rows);
+    assert.ok(tr.rows.some(r => vinkel(byId[id].location.coordinates, [r[1], r[0]]) * 6371 < 5));
+    assert.deepEqual(tr.period, period);
+    assert.equal(tr.camera.length, 1); // kameran står stilla
+    for (const o of forst) assert.ok(sv[0].includes(o), o);
+    for (const o of sist) assert.ok(sv.at(-1).includes(o), o);
+  });
+}
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -399,5 +419,5 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'auschwitz-befrias', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
