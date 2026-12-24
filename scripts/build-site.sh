@@ -117,6 +117,16 @@ copy data/watch-kanaler.json
 copy data/overraska.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
+# Språklabbet (#4200): orden och deras uttal; läses bara med ?prova=sprakbord
+copy data/ord.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for word in json.load(open('data/ord.json'))['words']:
+    for form in word['forms']:
+        if form.get('audio'):
+            print(form['audio']['file'])
+PY
+)
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
 copy data/humor/humor.json
 copy data/licenses.json

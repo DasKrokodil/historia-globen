@@ -11494,6 +11494,24 @@
     {"id": "wp-national-museum-of-afghanistan", "title": "National Museum of Afghanistan – Wikipedia", "url": "https://en.wikipedia.org/wiki/National_Museum_of_Afghanistan", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "wp-atbara", "title": "Atbara – Wikipedia", "url": "https://en.wikipedia.org/wiki/Atbara", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
     {"id": "wp-dallol-ethiopia", "title": "Dallol, Ethiopia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dallol,_Ethiopia", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
-    {"id": "wp-bilibino-nuclear-power-plant", "title": "Bilibino Nuclear Power Plant – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bilibino_Nuclear_Power_Plant", "license": "CC BY-SA 4.0", "checked": "2026-12-23"}
+    {"id": "wp-bilibino-nuclear-power-plant", "title": "Bilibino Nuclear Power Plant – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bilibino_Nuclear_Power_Plant", "license": "CC BY-SA 4.0", "checked": "2026-12-23"},
+    {"id": "iecor-data", "title": "IE-CoR, Indo-European Cognate Relationships database, CLDF-datamängd v1.2.1 (Heggarty, Anderson och Scarborough, Zenodo)", "url": "https://zenodo.org/records/23183358", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "iecor-water", "title": "IE-CoR: ordens grupper för betydelsen water (Heggarty, Anderson och Scarborough)", "url": "https://iecor.clld.org/parameters/water", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "iecor-dog", "title": "IE-CoR: ordens grupper för betydelsen dog (Heggarty, Anderson och Scarborough)", "url": "https://iecor.clld.org/parameters/dog", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "iecor-night", "title": "IE-CoR: ordens grupper för betydelsen night (Heggarty, Anderson och Scarborough)", "url": "https://iecor.clld.org/parameters/night", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "iecor-hand", "title": "IE-CoR: ordens grupper för betydelsen hand (Heggarty, Anderson och Scarborough)", "url": "https://iecor.clld.org/parameters/hand", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "iecor-star", "title": "IE-CoR: ordens grupper för betydelsen star (Heggarty, Anderson och Scarborough)", "url": "https://iecor.clld.org/parameters/star", "license": "CC BY 4.0", "checked": "2026-12-24"},
+    {"id": "hellquist-bjorn", "title": "björn – Elof Hellquist, Svensk etymologisk ordbok (1922), Projekt Runeberg", "url": "https://runeberg.org/svetym/0133.html", "license": "Public domain", "checked": "2026-12-24"},
+    {"id": "cnrtl-ours", "title": "ours – Trésor de la langue française, etymologi, CNRTL", "url": "https://www.cnrtl.fr/etymologie/ours", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-24"},
+    {"id": "wiktionary-bear", "title": "bear – Wiktionary (engelska), engelska", "url": "https://en.wiktionary.org/wiki/bear#English", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-medved", "title": "медведь – Wiktionary (engelska), ryska", "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C#Russian", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-karhu", "title": "karhu – Wiktionary (engelska), finska", "url": "https://en.wiktionary.org/wiki/karhu#Finnish", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-mor", "title": "mor – Wiktionary (engelska), svenska", "url": "https://en.wiktionary.org/wiki/mor#Swedish", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-mother", "title": "mother – Wiktionary (engelska), engelska", "url": "https://en.wiktionary.org/wiki/mother#English", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-madre", "title": "madre – Wiktionary (engelska), spanska", "url": "https://en.wiktionary.org/wiki/madre#Spanish", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-mat", "title": "мать – Wiktionary (engelska), ryska", "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%8C#Russian", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-aiti", "title": "äiti – Wiktionary (engelska), finska", "url": "https://en.wiktionary.org/wiki/%C3%A4iti#Finnish", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-rat", "title": "रात – Wiktionary (engelska), hindi", "url": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%A4#Hindi", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wiktionary-hath", "title": "हाथ – Wiktionary (engelska), hindi", "url": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%BE%E0%A4%A5#Hindi", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }
