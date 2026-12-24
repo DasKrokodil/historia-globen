@@ -144,8 +144,8 @@
       "id": "neandertalare",
       "at": -99999,
       "camera": {
-        "lat": 46.9,
-        "lon": 34.6,
+        "lat": 34.6,
+        "lon": 46.9,
         "zoom": 1.6
       },
       "chapter": {
