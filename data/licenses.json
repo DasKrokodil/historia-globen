@@ -15,14 +15,18 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
         "de-jong-boers-1995-tambora",
+        "guo-2004-pinatubo-partiklar",
+        "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
         "hiroshima-stad-dodstal",
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
+        "klingaman-2013-tambora",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
@@ -12379,6 +12383,7 @@
         "pigafetta-blair-robertson-34",
         "plinius-naturalis-historia-2-eratosthenes",
         "raffles-1830-tambora",
+        "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
         "symons-1888-krakatoa",
@@ -12434,10 +12439,12 @@
     {
       "license": "Public domain (NOAA)",
       "sourceIds": [
+        "ncei-japan-2011",
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
         "noaa-ncei-tsunami-2004",
+        "noaa-ncei-tsunami-2011",
         "noaa-sos-chile-1960",
         "noaa-sos-sumatra-2004"
       ]
@@ -13796,11 +13803,13 @@
     {
       "license": "Public domain (USGS)",
       "sourceIds": [
+        "usgs-casadevall-1996-pinatubo-flyg",
         "usgs-circular-1187",
         "usgs-dinosaurs-together",
         "usgs-fs-113-97-pinatubo",
         "usgs-gazetteer-statio-shiv-shakti",
-        "usgs-himalaya"
+        "usgs-himalaya",
+        "usgs-punongbayan-1996-pinatubo"
       ]
     },
     {
@@ -14004,6 +14013,12 @@
       "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "ws-id-proklamasi-1945"
+      ]
+    },
+    {
+      "license": "Public domain i USA (NOAA, federal myndighet)",
+      "sourceIds": [
+        "noaa-ncei-tsunami-1700"
       ]
     },
     {

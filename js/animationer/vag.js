@@ -2,17 +2,17 @@
 // (data/animationer/): när vågen nådde uppmätta platser (rows), över hav eller luft (medium), hur många timmar som visas (hours), när i
 // animationen de visas (play), kameran och platserna med namn. Farten åt varje håll räknas ur platsernas tider, så mellan platserna är
 // fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
-// Valfritt: iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
+// Valfritt: origin (startpunkten, om händelsens markör ligger någon annanstans), iso (timmar mellan linjerna) och stop (håll där vågen inte ritas längre, eftersom landet är för smalt för att stoppa den av
 // sig självt) och quiet (för katastrofer: faktarutan och
 // händelsernas färgade sken döljs medan animationen visas).
 import { THREE, R, latLonToVec3 } from '../globe.js';
-import { t as text } from '../model.js';
+import { t as text, formatDecimal } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
+import { kl, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag, kameraVid } from './bana.js';
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
-  const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play,
+  const fran = tr.origin ? [tr.origin[1], tr.origin[0]] : data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play,
     ISO = tr.iso ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
   const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
@@ -63,7 +63,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   // En plats utan row är där vågen började; point är en plats vars tid inte ska påverka farten (motpunkten)
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
-    return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
+    return { ...r, etikett: etikett(r.at, text(p.name), p.time ? text(p.time) : klockslag(minuter), { ungefar: !p.time, dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
@@ -79,17 +79,18 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 
   return {
+    egenKlocka: !!tr.clock, langKlocka: !!tr.clock, // ett skalv utan säkert klockslag: rutan räknar timmarna efteråt
     utanKort: !!tr.quiet, utanSken: !!tr.quiet,
     rita(ms) {
       const h = timme(ms), nu = new Date(borjan.getTime() + h * 3600e3), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
       for (const p of platser) p.etikett.tand(h >= p.h);
+      if (tr.clock) return text(tr.clock).replace('{time}', formatDecimal(Math.floor(h + 1e-6)));
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
     },
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
     kamera(ms) {
-      const h = timme(ms), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
-      const [, lat, lon, zoom] = a.map((v, j) => v + (j === 2 ? (b[2] - v + 540) % 360 - 180 : b[j] - v) * del);
+      const { lat, lon, zoom } = kameraVid(tr.camera, timme(ms));
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1) };
     },
     platt(ctx, W, H, u) {
