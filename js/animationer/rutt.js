@@ -1,10 +1,10 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927 och Columbus 1492; en ny rutt behöver bara en post och en fil med lägen.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927, Columbus 1492 och Vasco da Gama 1498; en ny rutt behöver bara en post och en fil med lägen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
-import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje } from './bana.js';
+import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid } from './bana.js';
 
 const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
 const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal runt det som är ritat, och minsta utsnitt (radianer)
@@ -32,7 +32,7 @@ const SILUETTER = {
 const VRIDS = new Set(['plane']);
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
-  const { rows, figures, places = [], start } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
+  const { rows, figures, places = [], start, camera } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 
@@ -98,8 +98,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     },
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
-    /** Kameran visar det som är ritat hittills och backar när linjen växer. */
+    /** Kameran visar det som är ritat hittills och backar när linjen växer. En lång rutt med stora svängar har egna lägen i camera. */
     kamera(ms) {
+      if (camera) {
+        const k = kameraVid(camera, timmeVid(post.steps, ms));
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom };
+      }
       const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
       const { aspect, fov } = globe.camera, fri = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);

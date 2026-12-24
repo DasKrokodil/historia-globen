@@ -5,7 +5,7 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
+import { kl, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag, kameraVid } from './bana.js';
 
 const ISO = 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
 
@@ -84,8 +84,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     },
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
     kamera(ms) {
-      const h = timme(ms), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
-      const [, lat, lon, zoom] = a.map((v, j) => v + (j === 2 ? (b[2] - v + 540) % 360 - 180 : b[j] - v) * del);
+      const { lat, lon, zoom } = kameraVid(tr.camera, timme(ms));
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1) };
     },
     platt(ctx, W, H, u) {
