@@ -23,6 +23,7 @@ import { Panel } from './ui/panel.js';
 import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
+import { createHimlaklot } from './himlaklot.js';
 import { QrSheet } from './ui/qr-sheet.js';
 import { LineageSheet } from './ui/lineage-sheet.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
@@ -1251,6 +1252,7 @@ async function start() {
   const moon = new MoonView({ root: $('moon-dialog'), title: $('moon-title'), body: $('moon-body'), back: $('moon-back'), live: $('moon-live'), app: $('app') }, data);
   const moonButton = () => $('detail').querySelector('[data-moon]');
   panel.moonFor = e => spaceFor(e.id); // en himlakropp i taget per händelse: månen eller Mars (#3738)
+  createHimlaklot(app, moon); // himlakroppen som klot i dialogen (#4685, standard sedan #4692)
   // Byter eller stängs faktarutan medan månvyn är öppen (Bakåt och Framåt, en länk), stängs månvyn utan att flytta fokus
   const detailChanged = panel.onDetailChange;
   panel.onDetailChange = open => {
@@ -1372,11 +1374,6 @@ async function start() {
   import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
     .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
     .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
-  // Månen och Mars som klot i rymddialogen (#4685): bara med ?prova=rymden i dev-bygget
-  if (isProva('rymden')) {
-    try { await loadSpace(); (await import('./himlaklot.js')).createHimlaklot(app, moon); }
-    catch (err) { console.error('Månen och Mars i provläget Rymden kunde inte startas', err); }
-  }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
   // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
   if (geologicPreview(location.search) || isProva('jorden')) {

@@ -133,6 +133,120 @@ const FORMER = {
     stenDel(fig, lada(0.08, 0.22, 0.12), 0xa89a85, 0, 0.71, 0.16);
     stenDel(fig, lada(0.22, 0.07, 0.08), 0x8a7d6a, 0, 0.53, 0.14);
   },
+  // Stora Zimbabwe: koniskt stentorn innanför en böjd mur
+  'conical-tower'(fig) {
+    stenDel(fig, stolpe(0.13, 0.22, 0.7, 12), 0x9a917f, 0, 0.35, 0);
+    for (let i = 0; i < 11; i++) {
+      const v = Math.PI * 0.55 + i / 11 * Math.PI * 1.75; // muren går nästan runt, öppen snett framåt
+      stenDel(fig, lada(0.24, 0.26, 0.09), 0x877e6c, Math.sin(v) * 0.47, 0.13, Math.cos(v) * 0.47).rotation.y = v;
+    }
+  },
+  // Aksum: hög, smal stele med rundad topp och falsk dörr nertill
+  stele(fig) {
+    stenDel(fig, lada(0.66, 0.1, 0.42), 0x8d8478, 0, 0.05, 0);
+    stenDel(fig, lada(0.26, 1.18, 0.14), 0xc9c2b2, 0, 0.69, 0);
+    const topp = stenDel(fig, new THREE.CylinderGeometry(0.13, 0.13, 0.14, 14, 1, false, -Math.PI / 2, Math.PI), 0xc9c2b2, 0, 1.28, 0);
+    topp.rotation.x = -Math.PI / 2;
+    stenDel(fig, lada(0.12, 0.2, 0.02), 0x6f665a, 0, 0.2, 0.075, false);
+    for (const y of [0.5, 0.72, 0.94]) stenDel(fig, lada(0.2, 0.05, 0.02), 0x8d8478, 0, y, 0.075, false);
+  },
+  // Teotihuacan: bred trappstegspyramid med platt topp och en trappa framtill
+  'step-pyramid'(fig) {
+    for (const [i, b] of [1.1, 0.86, 0.64, 0.44].entries()) stenDel(fig, lada(b, 0.14, b), i % 2 ? 0xa48a68 : 0x8f7656, 0, 0.07 + i * 0.14, 0);
+    for (let i = 0; i < 8; i++) stenDel(fig, lada(0.18, 0.07, 0.07), 0xd8c39a, 0, 0.035 + i * 0.07, 0.57 - i * 0.048, false);
+  },
+  // Machu Picchu: terrasser med små hus framför en brant, grön bergstopp
+  'mountain-terraces'(fig) {
+    stenDel(fig, new THREE.ConeGeometry(0.3, 0.95, 7), 0x5f7a45, 0.1, 0.475, -0.22);
+    stenDel(fig, new THREE.ConeGeometry(0.22, 0.55, 6), 0x6d8850, -0.32, 0.275, -0.16);
+    for (let i = 0; i < 3; i++) stenDel(fig, lada(1.05 - i * 0.2, 0.09, 0.62 - i * 0.16), 0xb7a380, 0, 0.045 + i * 0.09, 0.16 - i * 0.07);
+    for (const x of [-0.24, 0.02, 0.26]) {
+      stenDel(fig, lada(0.17, 0.11, 0.13), 0xcfc4ac, x, 0.325, 0.02);
+      stenDel(fig, new THREE.ConeGeometry(0.12, 0.09, 4), 0x8a6a42, x, 0.425, 0.02).rotation.y = Math.PI / 4;
+    }
+  },
+  // Dubbeldäckat plan: en förenklad, klassisk form (inte en rekonstruktion av Wright Flyer), så att den läses som ett flygplan
+  // (DasKrokodil 2026-12-24). Två vingpar, kropp, stjärt, hjul och propeller i nosen, på en smal stolpe.
+  biplane(fig) {
+    const duk = 0xf6ead0, kropp = 0xa9432f, tra = 0x3b2813;
+    stenDel(fig, stolpe(0.014, 0.02, 0.3, 6), tra, 0, 0.15, 0, false);
+    const plan = new THREE.Group();
+    plan.position.y = 0.48;
+    plan.rotation.set(0.28, 0, -0.12, 'YXZ'); // nosen lite nedåt och en svag lutning, så att vingarna syns uppifrån
+    fig.add(plan);
+    const vinge = () => { // rundade vingspetsar
+      const form = new THREE.Shape();
+      form.moveTo(-0.52, -0.13); form.lineTo(0.52, -0.13); form.absarc(0.52, 0, 0.13, -Math.PI / 2, Math.PI / 2);
+      form.lineTo(-0.52, 0.13); form.absarc(-0.52, 0, 0.13, Math.PI / 2, Math.PI * 1.5);
+      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.035, bevelEnabled: false, curveSegments: 6 });
+      geo.rotateX(Math.PI / 2);
+      return geo;
+    };
+    stenDel(plan, vinge(), duk, 0, 0.2, 0.1);
+    stenDel(plan, vinge(), duk, 0, -0.07, 0.07);
+    for (const x of [-0.42, 0.42]) stenDel(plan, stolpe(0.014, 0.014, 0.26, 5), tra, x, 0.05, 0.09, false);
+    const skrov = stenDel(plan, stolpe(0.11, 0.035, 0.98, 10), kropp, 0, 0, -0.16); // bred fram, smal bak
+    skrov.rotation.x = Math.PI / 2;
+    stenDel(plan, stolpe(0.095, 0.11, 0.08, 10), 0x8d8478, 0, 0, 0.36).rotation.x = Math.PI / 2; // motorhuven
+    stenDel(plan, lada(0.04, 0.46, 0.025), tra, 0, 0, 0.42, false).rotation.z = 0.6;             // propellern
+    stenDel(plan, lada(0.52, 0.025, 0.17), duk, 0, 0.02, -0.6);                                  // stabilisatorn
+    stenDel(plan, lada(0.025, 0.26, 0.17), kropp, 0, 0.14, -0.62);                               // fenan
+    for (const x of [-0.14, 0.14]) {
+      stenDel(plan, stolpe(0.012, 0.012, 0.16, 4), tra, x * 0.7, -0.14, 0.16, false);
+      stenDel(plan, stolpe(0.075, 0.075, 0.04, 12), tra, x, -0.22, 0.16, false).rotation.z = Math.PI / 2;
+    }
+  },
+  // Latte: pelare med halvklotformad toppsten, i två rader
+  'latte-stones'(fig) {
+    for (const z of [-0.22, 0.22]) {
+      for (const x of [-0.36, 0.04, 0.44]) {
+        stenDel(fig, stolpe(0.065, 0.1, 0.42, 6), 0x8f887a, x, 0.21, z);
+        stenDel(fig, halvklot(0.16), 0xb4ad9c, x, 0.56, z).rotation.x = Math.PI;
+      }
+    }
+  },
+  // Borobudur: trappade fyrkantiga plattformar, runda plattformar med små stupor och en stor kupol överst
+  stupa(fig) {
+    for (const [i, b] of [1.15, 0.94, 0.76].entries()) stenDel(fig, lada(b, 0.11, b), i % 2 ? 0x84807a : 0x6f6c66, 0, 0.055 + i * 0.11, 0);
+    for (const [r, y, n] of [[0.3, 0.37, 10], [0.21, 0.45, 7]]) {
+      stenDel(fig, stolpe(r, r, 0.08, 18), 0x8d8982, 0, y, 0);
+      for (let i = 0; i < n; i++) stenDel(fig, new THREE.ConeGeometry(0.045, 0.11, 8), 0xa8a39a, Math.sin(i / n * Math.PI * 2) * (r - 0.045), y + 0.095, Math.cos(i / n * Math.PI * 2) * (r - 0.045), false);
+    }
+    stenDel(fig, halvklot(0.13), 0xbbb5aa, 0, 0.49, 0, false).scale.y = 1.2;
+    stenDel(fig, stolpe(0.008, 0.035, 0.22, 8), 0xbbb5aa, 0, 0.73, 0, false);
+  },
+  // Colosseum som det står i dag: oval med rader av bågöppningar, ena sidan högre
+  amphitheatre(fig) {
+    const n = 22, rx = 0.56, rz = 0.44;
+    for (let i = 0; i < n; i++) {
+      const v = i / n * Math.PI * 2, x = Math.sin(v) * rx, z = Math.cos(v) * rz;
+      const vinkel = Math.atan2(Math.sin(v) / rx, Math.cos(v) / rz), bit = new THREE.Group();
+      const vaningar = i >= 9 && i <= 19 ? 3 : 2; // den höga yttermuren står bara kvar på ena sidan
+      const h = vaningar * 0.15 + 0.04;
+      stenDel(bit, lada(0.15, h, 0.07), 0xd8b98c, 0, h / 2, 0);
+      for (let k = 0; k < vaningar; k++) stenDel(bit, lada(0.06, 0.09, 0.012), 0x4a3320, 0, 0.08 + k * 0.15, 0.037, false);
+      bit.position.set(x, 0, z);
+      bit.rotation.y = vinkel;
+      fig.add(bit);
+    }
+    stenDel(fig, stolpe(0.3, 0.3, 0.03, 20), 0x9c8566, 0, 0.015, 0, false).scale.set(1.25, 1, 0.95);
+  },
+  // Osebergsskeppet: öppet skrov med höga stävar som rullar in sig, mast utan segel, på en sockel
+  'viking-ship'(fig) {
+    const tra = 0x4d3018;
+    stenDel(fig, lada(0.5, 0.08, 0.3), 0x8d8478, 0, 0.04, 0);
+    const skrov = new THREE.Shape();
+    skrov.moveTo(-0.6, 0.34); skrov.quadraticCurveTo(0, -0.02, 0.6, 0.34); skrov.quadraticCurveTo(0, 0.2, -0.6, 0.34);
+    const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.2, bevelEnabled: false });
+    geo.translate(0, 0, -0.1);
+    stenDel(fig, geo, tra, 0, 0.02, 0);
+    for (const s of [-1, 1]) {
+      const stav = new THREE.CatmullRomCurve3([[0.56, 0.34], [0.66, 0.46], [0.67, 0.62], [0.6, 0.68], [0.54, 0.64], [0.57, 0.59]].map(([x, y]) => new THREE.Vector3(s * x, y, 0)));
+      stenDel(fig, new THREE.TubeGeometry(stav, 20, 0.032, 6), 0x6e4a26, 0, 0, 0, false);
+    }
+    stenDel(fig, stolpe(0.015, 0.02, 0.62, 6), 0x3b2813, 0, 0.5, 0, false);
+    stenDel(fig, lada(0.4, 0.035, 0.035), 0xf1e3c0, 0, 0.72, 0);
+  },
   // Järntorn: fyra böjda ben med valv emellan, två avsatser och ett smalnande torn med fackverk (omgjord efter DasKrokodils prov)
   'iron-tower'(fig) {
     const farg = 0x7a5c41;
@@ -180,6 +294,9 @@ const FORMER = {
     stenDel(fig, stolpe(0.006, 0.016, 0.2, 6), farg, 0, 1.6, 0, false);
   },
 };
+
+// Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
+const VRIDNING = { 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, stele: 0.3 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
@@ -396,7 +513,7 @@ export function createFigurer(app) {
       fram.normalize();
       const sida = upp.clone().cross(fram);
       s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
-      s.mesh.rotateY(0.5); // två sidor syns, så att den läses som en pyramid
+      s.mesh.rotateY(VRIDNING[s.e.figure] ?? 0.5); // två sidor syns, så att formen går att läsa
       s.mesh.position.copy(s.e._pos);
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
