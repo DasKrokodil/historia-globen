@@ -8,17 +8,17 @@
 
 Vill du gå ett steg till: visa Waterloos två bedömningar var för sig, som i Rösterna (3). Det kräver ändrad datamodell och därmed ditt ja.
 
-| Ordning | Förslag | Styrka | Största risk | Byggkostnad | Höjd i mobil* |
+| Plats | Förslag (skiss) | Styrka | Största risk | Byggkostnad | Höjd i mobil* |
 |---|---|---|---|---|---|
-| **1** | Randnoten | ärlig för alla fem texterna | diskret | liten | 242–314 px |
-| **2** | Rösterna | visar vem som säger vad, bäst i klassrum | Marathon och Salamis har ingen namngiven röst | medel, ny datamodell | 265–352 px |
-| **3** | Vägskälet | känns igen direkt | symbolen lovar två utgångar, som bara Salamis text beskriver | liten | 249–321 px |
-| **4** | Hopfälld | tar minst plats | texten göms, och få öppnar den | liten–medel | 104 px stängd |
-| **5** | Om och då | går snabbast att läsa | ser ut som alternativhistoria | medel–stor, ny datamodell | 218–388 px |
+| **1** | Randnoten (skiss 1) | ärlig för alla fem texterna | diskret | liten | 242–314 px |
+| **2** | Rösterna (skiss 3) | visar vem som säger vad, bäst i klassrum | Marathon och Salamis har ingen namngiven röst | medel, ny datamodell | 265–352 px |
+| **3** | Vägskälet (skiss 2) | känns igen direkt | symbolen lovar två utgångar, som bara Salamis text beskriver | liten | 249–321 px |
+| **4** | Hopfälld (skiss 5) | tar minst plats | texten göms, och få öppnar den | liten–medel | 104 px stängd |
+| **5** | Om och då (skiss 4) | går snabbast att läsa | ser ut som alternativhistoria | medel–stor, ny datamodell | 218–388 px |
 
 \* Uppmätt i skisserna, svensk text. Byggkostnaden är en bedömning efter läsning av koden.
 
-Svara till exempel **"Bygg 1"**, **"Bygg 1 med vägskälet som tecken"** eller **"Bygg 1, och 3 för Waterloo"**. Numren är skissernas nummer nedan.
+Svara till exempel **"Bygg 1"**, **"Bygg 1 med vägskälet som tecken"** eller **"Bygg 1, och 3 för Waterloo"**. Numren är skissernas nummer.
 
 ## Så ser det ut i dag
 
@@ -58,6 +58,7 @@ Alla fem har rubriken "Vändpunkt enligt källan" kvar, källan direkt under och
 **Det man ser:** en väg som delar sig, centrerad över rubriken. Grenarna är exakt lika och har inga etiketter, så att ingen utgång pekas ut.
 
 - **Passar bäst för:** Salamis, där källan själv nämner två utgångar. Svagast för Adwa (kriget efter slaget) och Kubakrisen (en risk).
+- **Läraren avråder:** elever kan tro att det bara fanns två möjligheter.
 - **Bygge:** som 1. Tecknet kan också ersätta asterisken i 1.
 
 | Dator 1280 px | Mobil 400 px |
