@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -23429,6 +23429,276 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
         "license": "CC0 1.0",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx-rekonstruktion",
+        "title": "Archaeopteryx lithographica (flipped) – Pedro José Salas Fontelles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_-_Pedro_Jos%C3%A9_Salas_Fontelles_(flipped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx.webp",
+      "kind": "historisk",
+      "credit": "Emily Willoughby / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx",
+        "title": "Berlin Archaeopteryx – Emily Willoughby (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Archaeopteryx.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "herrerasaurus",
+      "file": "images/jordens/herrerasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-herrerasaurus-rekonstruktion",
+        "title": "Herrerasaurus ischigualastensis Illustration – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-mamenchisaurus-rekonstruktion",
+        "title": "Mamenchisaurus youngi steveoc 86 – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_youngi_steveoc_86.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus.webp",
+      "kind": "historisk",
+      "credit": "James St. John / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-mamenchisaurus",
+        "title": "Mamenchisaurus hochuanensis sauropod dinosaur (Shangshaximiao Formation, Upper Jurassic; Gushushan, NW of Hechuan, southwestern Chongqing Municipality, south-central China) 2 (15407361402) – James St. John (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_hochuanensis_sauropod_dinosaur_(Shangshaximiao_Formation,_Upper_Jurassic;_Gushushan,_NW_of_Hechuan,_southwestern_Chongqing_Municipality,_south-central_China)_2_(15407361402).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus-rekonstruktion",
+        "title": "Muttaburrasaurus NT – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_NT.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus.webp",
+      "kind": "historisk",
+      "credit": "Casliber (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus",
+        "title": "Muttaburrasaurus skel QM email (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_skel_QM_email.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "plateosaurus",
+      "file": "images/jordens/plateosaurus.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-plateosaurus",
+        "title": "Plateo Leiden – Eduard Solà (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plateo_Leiden.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus-rekonstruktion",
+        "title": "Psittacosaurus mongoliensis whole BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_whole_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus.webp",
+      "kind": "historisk",
+      "credit": "Rauantiques / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus",
+        "title": "Psittacosaurus Dinosaur Fossil Skeleton – Rauantiques (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-spinosaurus-rekonstruktion",
+        "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Mike Bowler from Canada / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-spinosaurus",
+        "title": "Spinosaurus new skull – Mike Bowler from Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_new_skull.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus-rekonstruktion",
+        "title": "Stegosaurus stenops Life Reconstruction – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus.webp",
+      "kind": "historisk",
+      "credit": "Susannah Maidment et al. & Natural History Museum, London / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus",
+        "title": "Journal.pone.0138352.g001A – Susannah Maidment et al. & Natural History Museum, London (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/tyrannosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Ddinodan / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus-rekonstruktion",
+        "title": "Tyrannosaurus mcraeensis – Ddinodan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_mcraeensis.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/triceratops.webp",
+      "kind": "historisk",
+      "credit": "Allie Caulfield (original), User:MathKnight (bearbetning) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-triceratops",
+        "title": "LA-Triceratops mount-2 – Allie Caulfield, bearbetning User:MathKnight (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LA-Triceratops_mount-2.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Durbed / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor-rekonstruktion",
+        "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor",
+        "title": "Velociraptor skeleton white background – Eduard Solà Vázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-19"
       }
     }
   ]

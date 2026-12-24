@@ -5463,6 +5463,30 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-tour { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; margin: 0 auto; }
 .geo-tour-body { max-height: min(30vh, 260px); overflow-y: auto; }
 .geo-tour-body p { margin: 0 0 8px; line-height: 1.45; }
+/* Bilderna i turens steg (#4709): bredvid texten på dator, en rad ovanför den i smal skärm */
+.geo-tour-main { display: flex; gap: 16px; }
+.geo-tour-main .geo-tour-body { flex: 1 1 auto; min-width: 0; }
+.geo-tour-pics { flex: 0 0 190px; display: flex; flex-direction: column; gap: 8px; }
+.geo-tour-pic { display: flex; flex-direction: column; min-height: 44px; padding: 0; overflow: hidden; font: inherit; font-size: var(--fs-2); color: var(--parchment); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.geo-tour-pic:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-tour-pic img { width: 100%; height: 88px; object-fit: cover; background: #f2efe6; }
+.geo-tour-pic img[src*="-rekonstruktion"] { object-fit: contain; }
+.geo-tour-pic span { padding: 3px 6px; text-align: left; }
+.geo-tour-fact { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.geo-tour-fact strong { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-4); color: var(--brass-light); }
+.geo-tour-fact p { margin: 2px 0 0; }
+.geo-tour-note { font-size: var(--fs-2); color: var(--parchment-dim); }
+.geo-tour-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 14px; overflow-y: auto; color: var(--parchment); background: var(--night-2); border: 1px solid var(--brass); border-radius: 10px; }
+.geo-tour-dialog::backdrop { background: rgb(0 0 0 / .6); }
+.geo-tour-dialog img { display: block; width: 100%; max-height: 62dvh; object-fit: contain; background: #f2efe6; border-radius: 6px; }
+.geo-tour-dialog p { margin: 10px 0; line-height: 1.45; }
+@media (max-width: 760px) {
+  .geo-tour-main { flex-direction: column; gap: 8px; }
+  .geo-tour-pics { order: -1; flex: none; flex-direction: row; }
+  .geo-tour-pic { flex: 0 1 50%; }
+  .geo-tour-pic img { height: 64px; }
+  .geo-tour-main:has(.geo-tour-pics) .geo-tour-body { max-height: min(24vh, 220px); }
+}
 .geo-tour-step, .geo-tour-status { font-size: var(--fs-2); color: var(--parchment-dim); }
 .geo-tour-title { margin: 0 0 4px; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-5); color: var(--parchment); }
 .geo-tour-title:focus { outline: none; }

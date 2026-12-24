@@ -66,7 +66,9 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   if (prova) app?.globe?.canvas.addEventListener('hg:base', e => slider.addSwap(e.detail.frame)); // mätningen #1521
   const fit = prova && app?.globe ? fitGlobe({ app, store, root, masthead, first }) : null;
   // Turerna (#1520, #4702): startknapparna står i reglagets rad, och kortet ersätter reglaget medan en tur pågår
-  const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, openSources, onShow: () => fit?.() }));
+  // Dinosauriefigurerna (#4709) hämtas bara när det finns ett klot att ställa dem på
+  const figures = prova && app?.globe ? (await import('./jordens-figurer.js')).createJordensFigurer(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) : null;
+  const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, figures, openSources, onShow: () => fit?.() }));
   return { scale, player, slider, root, modeSwitch, tours };
 }
 

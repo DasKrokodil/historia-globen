@@ -183,6 +183,12 @@ PY
 copy data/turer/index.json
 copy data/turer/jordens/pangea.json
 copy data/turer/jordens/dinosaurernas-tid.json
+# Bilderna i jordens turer (#4709): steps[].images[].file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import glob, json
+print('\n'.join(sorted({i['file'] for p in glob.glob('data/turer/jordens/*.json') for s in json.load(open(p))['steps'] for i in s.get('images', [])})))
+PY
+)
 while IFS= read -r f; do copy "data/turer/$f.json"; done < <(python3 -I - <<'PY'
 import json
 for t in json.load(open('data/turer/index.json')).get('tours', []):

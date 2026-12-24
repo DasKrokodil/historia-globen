@@ -102,6 +102,25 @@ def build_manifests(root):
                 'source': sources_by_id[source_id],
             })
 
+    # Bilderna i jordens turer (steps[].images, #4709): flera bilder per steg
+    for path in sorted((root / 'data/turer/jordens').glob('*.json')):
+        relative_path = path.relative_to(root).as_posix()
+        for step in read_json(root, relative_path).get('steps', []):
+            for image in step.get('images', []):
+                where = f'{relative_path} ({step.get("id")}, images)'
+                source_id = required_text(image, 'source', where)
+                if source_id not in sources_by_id:
+                    raise ValueError(f'{where}: bildkällan {source_id} saknas i sources.json')
+                tour_images.append({
+                    'tourId': path.stem,
+                    'stepId': required_text(step, 'id', relative_path),
+                    'file': required_text(image, 'file', where),
+                    'kind': required_text(image, 'kind', where),
+                    'credit': image_text(image, 'credit', where),
+                    'license': image_text(image, 'license', where),
+                    'source': sources_by_id[source_id],
+                })
+
     data_manifest = {
         'schema': 'historia-globen/data-licenses@1',
         'projectDataLicense': DATA_LICENSE,
@@ -112,7 +131,7 @@ def build_manifests(root):
     }
     image_manifest = {
         'schema': 'historia-globen/event-image-licenses@1',
-        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image',
+        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images',
         'images': sorted(images, key=lambda image: image['eventId']),
         'tourImages': sorted(tour_images, key=lambda image: (image['tourId'], image['stepId'])),
     }
