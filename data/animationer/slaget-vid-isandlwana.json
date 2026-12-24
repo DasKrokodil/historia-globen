@@ -53,7 +53,7 @@
     [3, 3, 13800, 15600, 14, 0, 45],
     [5, 3, 13800, 15600, 10, -12, 265]
   ],
-  "clock": [
+  "times": [
     {"at": 0, "text": {"sv": "Isandlwana, 22 januari 1879", "en": "Isandlwana, 22 January 1879", "de": "Isandlwana, 22. Januar 1879", "es": "Isandlwana, 22 de enero de 1879", "fr": "Isandlwana, 22 janvier 1879"}},
     {"at": 4500, "text": {"sv": "Omkring klockan 12", "en": "Around midday", "de": "Gegen 12 Uhr", "es": "Hacia el mediodía", "fr": "Vers midi"}},
     {"at": 9200, "text": {"sv": "Tidig eftermiddag", "en": "Early afternoon", "de": "Früher Nachmittag", "es": "Primeras horas de la tarde", "fr": "Début d’après-midi"}},
