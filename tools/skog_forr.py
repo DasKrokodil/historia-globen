@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skog förr: pollenskogen i Europa som en liten bild per tidsfönster (#3797, del av #3667).
+"""Skog förr: pollenskogen i Europa och Nordamerika som en liten bild per tidsfönster (#3797, #3799, del av #3667).
 
 Underlag: LandClimII REVEALS för Europa (Fyfe, Githumbi m.fl. 2021, PANGAEA doi:10.1594/PANGAEA.937075, CC BY 4.0; källpost
 landclim2-reveals-europa) i data/utkast/skog-forr/, hämtad med tools/hamta_lokalt.py --naturdata (#3796). Per tidsfönster (25 st, från
@@ -14,9 +14,17 @@ Verktyget gör så här per fönster:
   * osäkra rutor är randiga: kvalitet 2, eller medelfelet (medelfelet för ET plus det för ST, ett övre mått på felet i summan) är
     större än noll och minst lika stort som andelen träd,
   * rutor utan koordinater i underlaget (#N/A, saknas också i kvalitetsbladet) kan inte placeras och utelämnas; antalet skrivs ut,
-  * en palett-PNG per fönster i images/lager/skog-forr-NN.png över rutan [-25, 30, 60, 75] (väst, syd, öst, nord; 85 x 45 rutor;
-    artikeln anger 50° Ö som östgräns, men fyra rutor i underlaget ligger vid 54-57° Ö),
-    varje ruta faktor x faktor bildpunkter (standard 12, alltså 1020 x 540), och data/utkast/skog-forr/fonster.json med fönstrens år.
+  * en palett-PNG per fönster i images/lager/skog-forr-NN.png över rutan [-165, 10, 60, 80] (väst, syd, öst, nord; 225 x 70 rutor; Europa
+    ligger inom 25° V-60° Ö, 30-75° N: artikeln anger 50° Ö som östgräns, men fyra rutor i underlaget ligger vid 54-57° Ö),
+    varje ruta faktor x faktor bildpunkter (standard 12, alltså 2700 x 840), och data/utkast/skog-forr/fonster.json med fönstrens år.
+
+Nordamerika (#3799): LegacyVegetation (Herzschuh, Ewald, Schild m.fl. 2025, PANGAEA doi:10.1594/PANGAEA.963612, CC BY 4.0; källpost
+legacyvegetation-nordamerika). Filen (182 MB) har ett prov per rad med andelen träd ("forest", REVEALS) och spridningen. Den ligger inte i
+repot; "--na-ur <fil>" gör sammandraget data/utkast/skog-forr/legacyvegetation-nordamerika.csv, och det är det som bilderna ritas ur:
+  * varje prov hör till det tidsfönster där provets medelålder ligger (samma 25 fönster som i Europa),
+  * först medelvärdet per plats och fönster, sedan medelvärdet av platserna i varje ruta om 1° (som artikeln råder för små sjöar och myrar),
+  * samma fyra klasser; en ruta är osäker (randig) om den har en enda plats som inte är en stor sjö (valid_as_site, minst 50 hektar), eller om
+    spridningen är minst lika stor som värdet. Prov utan värde för träd hoppas över.
 
 Åren: fönstret "äldre-yngre år före 1950" ger from = 1950 - äldre och to = 1950 - yngre - 1 (astronomisk årsräkning, 0 = 1 f.Kr.); första
 fönstret (0-100) slutar alltså 1949, därefter gäller "Skog i dag (2021)". Bilden gäller hela fönstret, inte ett enskilt år.
@@ -25,10 +33,12 @@ Bara Pythons standardbibliotek (som tools/hyde_odling.py), och samma indata ger 
     python3 tools/skog_forr.py                   (alla 25 fönster)
     python3 tools/skog_forr.py --fonster 14      (ett fönster)
     python3 tools/skog_forr.py --in <mapp> --ut <mapp>
+    python3 tools/skog_forr.py --na-ur <fil>     (gör om sammandraget för Nordamerika ur PANGAEA-filen, sedan alla fönster)
 """
 import argparse
 import csv
 import json
+import math
 import re
 import struct
 import sys
@@ -41,10 +51,12 @@ ROOT = Path(__file__).resolve().parent.parent
 IN_DIR = ROOT / 'data' / 'utkast' / 'skog-forr'
 UT_DIR = ROOT / 'images' / 'lager'
 
-# väst, syd, öst, nord, grader. Artikeln anger 25° V-50° Ö, men fyra rutor i underlaget ligger vid 54-57° Ö (Uralområdet), så kartan går till 60° Ö
-RUTA = (-25, 30, 60, 75)
-BRED = RUTA[2] - RUTA[0]  # 85 rutor
-HOG = RUTA[3] - RUTA[1]  # 45 rutor
+# väst, syd, öst, nord, grader: Nordamerikas platser (162° V-50° V, 14-78° N) och Europas rutor (25° V-57° Ö, 30-75° N) i samma bild
+RUTA = (-165, 10, 60, 80)
+BRED = RUTA[2] - RUTA[0]  # 225 rutor
+HOG = RUTA[3] - RUTA[1]  # 70 rutor
+NA_FIL = 'legacyvegetation-nordamerika.csv'
+NA_KOLUMNER = ['fonster', 'lon', 'lat', 'trad', 'spridning', 'platser', 'storaSjoar']
 FAKTOR = 12
 # Fönstrens gränser i år före 1950, (yngre, äldre) som kolumnrubrikerna i kvalitetsbladet ("0-100"), TW1 först
 GRANSER = [(0, 100), (100, 350), (350, 700), (700, 1200), (1200, 1700)] + [(a, a + 500) for a in range(1700, 11700, 500)]
@@ -180,6 +192,51 @@ def rakna_fonster(nr, andelar, medelfel, kvalitet):
     return grid, utan, med_data, randiga
 
 
+def sammandrag_nordamerika(rader):
+    """[(fönster, lon, lat, andel träd, spridning, antal platser, antal stora sjöar)] per ruta om 1° (lon och lat är rutans mitt) ur PANGAEA-filens
+    rader (dict). Medelvärde per plats först, sedan av platserna, så att en tätt provtagen sjö inte väger mer än de andra."""
+    prov = {}
+    for r in rader:
+        trad, alder = tal(r['forest [mean of cover in %]'].replace('NA', '')), tal(r['Age_mean [yrs BP]'].replace('NA', ''))
+        if trad is None or alder is None:
+            continue
+        nr = next((i + 1 for i, (yngre, aldre) in enumerate(GRANSER) if yngre <= alder < aldre), None)
+        if nr is None:
+            continue
+        plats = (float(r['Longitude']), float(r['Latitude']))
+        p = prov.setdefault((nr, plats), [[], [], False])
+        p[0].append(trad)
+        p[1].append(tal(r['forest [sd of cover in %]'].replace('NA', '')) or 0.0)
+        p[2] = p[2] or r['valid_as_site'] == 'TRUE'
+    rutor = {}
+    for (nr, (lon, lat)), (trad, spr, stor) in prov.items():
+        rutor.setdefault((nr, math.floor(lon) + 0.5, math.floor(lat) + 0.5), []).append((sum(trad) / len(trad), sum(spr) / len(spr), stor))
+    return [(nr, lon, lat, round(sum(p[0] for p in pl) / len(pl), 2), round(sum(p[1] for p in pl) / len(pl), 2), len(pl), sum(p[2] for p in pl))
+            for (nr, lon, lat), pl in sorted(rutor.items())]
+
+
+def las_nordamerika(sokvag):
+    """{fönster: [(lon, lat, trad, spridning, platser, storaSjoar)]} ur sammandraget."""
+    ut = {}
+    with open(sokvag, encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            ut.setdefault(int(r['fonster']), []).append((float(r['lon']), float(r['lat']), float(r['trad']), float(r['spridning']),
+                                                         int(r['platser']), int(r['storaSjoar'])))
+    return ut
+
+
+def lagg_in_nordamerika(grid, rutor):
+    """Ritar in Nordamerikas rutor i rutnätet; (antal rutor med data, antal randiga). En ruta som redan har ett värde är ett fel."""
+    randiga = 0
+    for lon, lat, trad, spridning, platser, stora in rutor:
+        kol, rad = int((lon - RUTA[0]) // 1), int((RUTA[3] - lat) // 1)
+        if not (0 <= kol < BRED and 0 <= rad < HOG) or grid[rad][kol]:
+            raise ValueError(f'rutan ({lon}, {lat}) ligger utanför {RUTA} eller är upptagen')
+        grid[rad][kol] = ruta_kod(trad, 0, 100 - trad, spridning, 0, 1 if stora or platser > 1 else 2)
+        randiga += grid[rad][kol] > 4
+    return len(rutor), randiga
+
+
 def _png_chunk(typ, data):
     return struct.pack('>I', len(data)) + typ + data + struct.pack('>I', zlib.crc32(typ + data) & 0xFFFFFFFF)
 
@@ -234,8 +291,18 @@ def main(argv=None):
     ap.add_argument('--in', dest='in_dir', default=str(IN_DIR), help='mapp med landclim2-*-filerna')
     ap.add_argument('--ut', default=str(UT_DIR), help='mapp för bilderna (fonster.json hamnar i --in)')
     ap.add_argument('--faktor', type=int, default=FAKTOR, help=f'bildpunkter per ruta (standard {FAKTOR})')
+    ap.add_argument('--na-ur', metavar='FIL', help='PANGAEA.963612 som text: gör om sammandraget för Nordamerika i --in först')
     a = ap.parse_args(argv)
     mapp = Path(a.in_dir)
+    if a.na_ur:
+        with open(a.na_ur, encoding='utf-8', newline='') as f:
+            na = sammandrag_nordamerika(csv.DictReader(f))
+        with open(mapp / NA_FIL, 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(NA_KOLUMNER)
+            w.writerows(na)
+        print(f'{NA_FIL}: {len(na)} rader')
+    nordamerika = las_nordamerika(mapp / NA_FIL)
     kvalitet = las_kvalitet(mapp / 'landclim2-kvalitet.xlsx')
     Path(a.ut).mkdir(parents=True, exist_ok=True)
     rader = []
@@ -243,13 +310,15 @@ def main(argv=None):
         andelar = las_andelar(mapp / f'landclim2-tw{nr:02d}-andel.csv')
         medelfel = las_medelfel(mapp / f'landclim2-tw{nr:02d}-medelfel.csv')
         grid, utan, med_data, randiga = rakna_fonster(nr, andelar, medelfel, kvalitet)
+        na_data, na_randiga = lagg_in_nordamerika(grid, nordamerika.get(nr, []))
         png = rita_png(grid, a.faktor)
         (Path(a.ut) / bildnamn(nr)).write_bytes(png)
         fr, to = fonster_ar(nr)
         yngre, aldre = GRANSER[nr - 1]
         rader.append({'fonster': nr, 'arForeNutid': [yngre, aldre], 'from': fr, 'to': to, 'bild': bildnamn(nr),
-                      'rutorMedData': med_data, 'varavRandiga': randiga, 'utanKoordinater': utan})
-        print(f'TW{nr:02d} {fr}..{to}: {med_data} rutor med data, {randiga} randiga, {utan} utan koordinater; {bildnamn(nr)} {len(png)} byte')
+                      'rutorMedData': med_data, 'varavRandiga': randiga, 'utanKoordinater': utan,
+                      'nordamerikaRutor': na_data, 'nordamerikaRandiga': na_randiga})
+        print(f'TW{nr:02d} {fr}..{to}: {med_data} rutor med data, {randiga} randiga, {utan} utan koordinater; Nordamerika {na_data} rutor, {na_randiga} randiga; {bildnamn(nr)} {len(png)} byte')
     if not a.fonster:
         (mapp / 'fonster.json').write_text(json.dumps({'ruta': list(RUTA), 'faktor': a.faktor, 'klasser': KLASSNAMN, 'fonster': rader},
                                                       ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
