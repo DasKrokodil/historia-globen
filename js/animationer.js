@@ -73,6 +73,7 @@ export async function createAnimationer(app) {
   }
   function placeraLappar() {
     const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
+    if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     for (const l of nu.lappar) {
       const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
@@ -226,4 +227,7 @@ export async function createAnimationer(app) {
   ogonblick.animationer = true;
   ogonblick.load(doc);
   ogonblick.onToggle(); // en faktaruta som redan är öppen får knappen
+  // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
+  const visa = new URLSearchParams(location.search).get('visa');
+  if (poster.some(p => p.event === visa)) app.select(visa);
 }
