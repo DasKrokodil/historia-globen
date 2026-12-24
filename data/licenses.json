@@ -18,6 +18,7 @@
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
+        "bondevik-2005-storegga",
         "bulletin-2020-dodstal",
         "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
@@ -34,6 +35,7 @@
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
         "wang-2021-dickinsonia",
+        "weninger-2008-storegga",
         "who-2005-tjernobyl",
         "yad-vashem-fragor"
       ]
@@ -299,6 +301,7 @@
         "fao-giahs-chinampas",
         "fapesp-vls-1-v03",
         "fcp-arte-coa",
+        "fenner-memoar-wha-1980",
         "fjellstrom-2021-skidfynd",
         "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
@@ -791,6 +794,7 @@
         "bergfeldt-2024-patogener",
         "biome6000",
         "bolliger-ploca-micov-grad",
+        "bondevik-2024-storegga",
         "boualam-2021-malaria-europa",
         "bouzouggar-2018-aterian",
         "brielle-2023-swahili",
@@ -923,6 +927,7 @@
         "geonames-786712",
         "geonames-786714",
         "geonames-864994",
+        "geonames-cities15000",
         "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
@@ -3484,6 +3489,7 @@
         "wp-cheomseongdae",
         "wp-chepo-district",
         "wp-chera-dynasty",
+        "wp-cherbourg",
         "wp-chernobyl-disaster",
         "wp-chernyakhov-culture",
         "wp-cherokee-syllabary",
@@ -3603,6 +3609,7 @@
         "wp-coat-of-arms-russia",
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
+        "wp-cobh",
         "wp-cocoa-bean",
         "wp-cocoa-production-in-sao-tome-and-principe",
         "wp-cocoliztli",
@@ -4267,6 +4274,7 @@
         "wp-farim",
         "wp-fasil-ghebbi",
         "wp-fasilides",
+        "wp-fastnet-lighthouse",
         "wp-fatehpur-sikri",
         "wp-fatimid-caliphate",
         "wp-fax",
@@ -8025,6 +8033,7 @@
         "wp-south-tarawa",
         "wp-south-vietnam",
         "wp-south-yemen",
+        "wp-southampton",
         "wp-southern-cross-aircraft",
         "wp-southern-han",
         "wp-southern-liang-sixteen-kingdoms",
@@ -11045,7 +11054,10 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ictr-akayesu-dom-1998",
+        "ictr-folkmordet-rwanda",
         "un-a-res-60-7",
+        "un-a-res-74-273",
         "un-news-eccc-2018"
       ]
     },
@@ -11497,6 +11509,7 @@
         "baring-gould-pyrenees-lourdes",
         "bourne-northmen-columbus-1906",
         "britannica-1911-cattaro",
+        "brittiska-titanicutredningen-1912",
         "citat-barak-coranderrk",
         "citat-cavendish-egen-varld",
         "citat-dante-skogen",
@@ -12451,6 +12464,9 @@
         "usa-911-kommissionen-kap1",
         "usa-911-kommissionen-kap9",
         "usa-911-kommissionen-noter",
+        "usa-senaten-titanic-1912-is",
+        "usa-senaten-titanic-1912-kollisionen",
+        "usa-senaten-titanic-1912-resan",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
@@ -13812,6 +13828,7 @@
     {
       "license": "Public domain (USA:s federala myndighet)",
       "sourceIds": [
+        "cdc-smallpox-history",
         "commons-bild-ghanas-sjalvstandighet",
         "nara-day-of-infamy-1941",
         "nara-japanese-surrender",
@@ -15149,6 +15166,15 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© WHO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "who-fenner-1988-kap-22",
+        "who-fenner-1988-kap-23",
+        "who-fenner-1988-kap-27",
+        "who-smallpox-amnessida"
       ]
     },
     {
