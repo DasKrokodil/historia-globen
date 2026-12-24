@@ -28,10 +28,11 @@ export async function createMusik(app) {
   const { data, panel } = app;
   const [svar] = await Promise.all([fetch('data/musik.json'), loadSources()]);
   if (!svar.ok) throw new Error(`data/musik.json: ${svar.status}`);
-  const stycken = new Map((await svar.json()).pieces.flatMap(p => p.events.filter(id => data.byId[id]).map(id => [id, p])));
+  const alla = (await svar.json()).pieces, stycken = new Map(); // en händelse kan ha flera stycken
+  for (const p of alla) for (const id of p.events) if (data.byId[id]) stycken.set(id, [...(stycken.get(id) ?? []), p]);
   // Figuren sätts bara i minnet, så att datan för händelsen är oförändrad utanför provläget
-  const figurer = [...new Set(stycken.values())].filter(p => data.byId[p.events[0]]).map(p => { data.byId[p.events[0]].figure ??= p.figure; return p.events[0]; });
-  panel.musicFor = e => { const p = stycken.get(e.id); return musikHtml(p, p && data.srcById[p.source]); };
+  const figurer = [...new Set(alla.filter(p => data.byId[p.events[0]]).map(p => { data.byId[p.events[0]].figure ??= p.figure; return p.events[0]; }))];
+  panel.musicFor = e => (stycken.get(e.id) ?? []).map(p => musikHtml(p, data.srcById[p.source])).join('');
   const kort = panel.detail;
   new MutationObserver(() => { if (kort.hidden) for (const a of kort.querySelectorAll('audio')) a.pause(); }).observe(kort, { attributeFilter: ['hidden'] });
   // En länk rakt till händelsen öppnar kortet innan modulen är hämtad
