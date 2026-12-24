@@ -15,8 +15,11 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "auschwitz-museet-antalet-offer",
+        "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
         "bulletin-2020-dodstal",
+        "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
@@ -25,12 +28,14 @@
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
+        "klingaman-2013-tambora",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
         "wang-2021-dickinsonia",
-        "who-2005-tjernobyl"
+        "who-2005-tjernobyl",
+        "yad-vashem-fragor"
       ]
     },
     {
@@ -369,6 +374,7 @@
         "unesco-douro-1046",
         "unesco-mafra-1573",
         "ut-austin-nixtamalisering-san-bartolo",
+        "uw-silk-road-shiji-123",
         "valla-2021-alps",
         "vic-gov-bringing-them-home",
         "visitgreenland-myths-legends",
@@ -1094,6 +1100,7 @@
         "manning-liu-2020-jwsr",
         "manning-liu-slavvag-jwsr",
         "marin-aguilera-2023-shay",
+        "marshall-2018-tambora",
         "marshall-2023-big-five",
         "marti-2016-kampanska-utbrottet",
         "martinez-loriente-lissabon-2021",
@@ -11038,6 +11045,7 @@
     {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "un-a-res-60-7",
         "un-news-eccc-2018"
       ]
     },
@@ -12367,6 +12375,7 @@
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
+        "hirth-1917-chang-kien",
         "hsg-cypern",
         "hsg-malta",
         "ia-bushman-folklore-1911",
@@ -12433,6 +12442,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
@@ -15019,7 +15029,8 @@
         "snl-walt-disney",
         "snl-william-shakespeare",
         "snl-winston-churchill",
-        "snl-wolfgang-amadeus-mozart"
+        "snl-wolfgang-amadeus-mozart",
+        "snl-zhang-qian"
       ]
     },
     {
