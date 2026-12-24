@@ -1245,3 +1245,10 @@ Beslut: [2026-12-22-kortare-texter-och-platskortet-4360](beslut/2026-12-22-korta
 | Om citatet (raden som fäller ut källa och regel) | About the quote | Über das Zitat | Sobre la cita | À propos de la citation | |
 
 I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); Källor-sidan följer i #4340.
+
+## 26. Slavhandeln (#399, 2026-12-24)
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
+| Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
