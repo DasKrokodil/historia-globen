@@ -607,6 +607,49 @@
       ]
     },
     {
+      "event": "herero-och-nama-folkmordet",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "bundesregierung-herero-nama",
+        "wp-herero-nama-genocide"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara landet, inte en enskild plats. 100 000 är siffran som den tyska regeringen anger. Andra räknar med 40 000–80 000 herero och omkring 10 000 nama. Tysklands regering erkände folkmordet 2021. En gemensam förklaring med Namibia är inte färdig, och många herero- och namaorganisationer avvisar den.",
+        "en": "The dot shows only the country, not a particular place. 100,000 is the figure given by the German government. Others count 40,000–80,000 Herero and about 10,000 Nama. Germany’s government recognised the genocide in 2021. A joint declaration with Namibia is not finished, and many Herero and Nama organisations reject it.",
+        "de": "Der Punkt zeigt nur das Land, keinen einzelnen Ort. 100.000 ist die Zahl, die die deutsche Regierung angibt. Andere nennen 40.000–80.000 Herero und rund 10.000 Nama. Die deutsche Regierung erkannte den Völkermord 2021 an. Eine Gemeinsame Erklärung mit Namibia ist nicht fertig, und viele Organisationen der Herero und Nama lehnen sie ab.",
+        "es": "El punto muestra solo el país, no un lugar concreto. 100 000 es la cifra que da el Gobierno alemán. Otros calculan entre 40 000 y 80 000 herero y unos 10 000 nama. El Gobierno alemán reconoció el genocidio en 2021. Una declaración conjunta con Namibia no está terminada, y muchas organizaciones de los herero y los nama la rechazan.",
+        "fr": "Le point montre seulement le pays, pas un lieu précis. 100 000 est le chiffre donné par le gouvernement allemand. D’autres comptent 40 000 à 80 000 Héréros et environ 10 000 Namas. Le gouvernement allemand a reconnu le génocide en 2021. Une déclaration commune avec la Namibie n’est pas achevée, et de nombreuses organisations de Héréros et de Namas la rejettent."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I oktober 1904 beordrar den tyske generalen Lothar von Trotha att hererofolket ska förintas. I april 1905 ger han en liknande order om namafolket. Landet, i dag Namibia, är en tysk koloni.",
+            "en": "In October 1904 the German general Lothar von Trotha orders the destruction of the Herero people. In April 1905 he gives a similar order about the Nama. Today’s Namibia is a German colony.",
+            "de": "Im Oktober 1904 befiehlt der deutsche General Lothar von Trotha die Vernichtung der Herero, im April 1905 die der Nama. Das Land, heute Namibia, ist eine deutsche Kolonie.",
+            "es": "En octubre de 1904 el general alemán Lothar von Trotha ordena exterminar al pueblo herero, y en abril de 1905, al pueblo nama. El país, hoy Namibia, es una colonia alemana.",
+            "fr": "En octobre 1904, le général allemand Lothar von Trotha ordonne l’anéantissement des Héréros, puis, en avril 1905, celui des Namas. Le pays, aujourd’hui la Namibie, est une colonie allemande."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 100 000 herero och nama dog 1904–1908. De dödades av tyska soldater, dog av törst eller dog i koncentrationsläger. Namibia minns dem den 28 maj.",
+            "en": "About 100,000 Herero and Nama died in 1904–1908. They were killed by German soldiers, died of thirst or died in concentration camps. Namibia remembers them on 28 May.",
+            "de": "Rund 100.000 Herero und Nama starben 1904–1908. Sie wurden von deutschen Soldaten getötet, verdursteten oder starben in Konzentrationslagern. Namibia gedenkt ihrer am 28. Mai.",
+            "es": "Unos 100 000 herero y nama murieron entre 1904 y 1908. Los mataron soldados alemanes, murieron de sed o murieron en campos de concentración. Namibia los recuerda el 28 de mayo.",
+            "fr": "Environ 100 000 Héréros et Namas sont morts de 1904 à 1908. Ils ont été tués par des soldats allemands, sont morts de soif ou dans des camps de concentration. La Namibie leur rend hommage le 28 mai."
+          }
+        }
+      ],
+      "track": "data/animationer/herero-och-nama-folkmordet.json"
+    },
+    {
       "event": "armeniska-folkmordet",
       "type": "animation",
       "tragedy": true,
