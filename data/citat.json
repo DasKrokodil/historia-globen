@@ -1014,17 +1014,17 @@
       "review": "source-checked"
     },
     {
-      "id": "sei-vardagningen",
+      "id": "sei-det-som-bara-far-forbi",
       "original": {
         "lang": "ja",
-        "text": "春はあけぼの。"
+        "text": "ただすぎにすぐるもの\n帆をあげたる舟。人のよはひ。春夏秋冬。"
       },
       "translation": {
-        "sv": "På våren är det gryningen.",
-        "en": "In spring, it is the dawn.",
-        "de": "Im Frühling ist es die Morgendämmerung.",
-        "es": "En primavera, el alba.",
-        "fr": "Au printemps, c’est l’aube."
+        "sv": "Det som bara far förbi:\nen båt med hissat segel. En människas ålder. Vår, sommar, höst, vinter.",
+        "en": "Things that simply pass by:\na boat with its sail raised. A person’s age. Spring, summer, autumn, winter.",
+        "de": "Was nur so vorüberzieht:\nein Boot mit gehisstem Segel. Das Alter eines Menschen. Frühling, Sommer, Herbst, Winter.",
+        "es": "Lo que pasa sin más:\nuna barca con la vela izada. La edad de una persona. Primavera, verano, otoño, invierno.",
+        "fr": "Ce qui ne fait que passer :\nun bateau à la voile hissée. L’âge d’une personne. Printemps, été, automne, hiver."
       },
       "person": {
         "sv": "Sei Shōnagon",
@@ -1044,17 +1044,21 @@
       "edtf": "1000~",
       "sources": [
         {
-          "id": "citat-sei-vardagningen",
-          "locator": "第一段, 1"
+          "id": "jti-makura-no-soshi",
+          "locator": "Avsnitt 260"
+        },
+        {
+          "id": "wp-the-pillow-book",
+          "locator": "Inledningen: skriven på 990-talet och början av 1000-talet"
         }
       ],
       "rights": "public-domain",
       "note": {
-        "sv": "Så börjar Kuddbokens första avsnitt om årstiderna. Årtalet är ungefärligt.",
-        "en": "The first section of The Pillow Book opens with the seasons. The year is approximate.",
-        "de": "So beginnt der erste Abschnitt des Kopfkissenbuchs über die Jahreszeiten. Das Jahr ist eine Annäherung.",
-        "es": "Así comienza el primer pasaje del Libro de la almohada sobre las estaciones. El año es aproximado.",
-        "fr": "Ainsi commence le premier passage des Notes de chevet, consacré aux saisons. L’année est approximative."
+        "sv": "Hovdamen Sei Shōnagon fyllde sin bok med listor. Ordalydelsen och numreringen skiljer sig mellan utgåvor, och årtalet är ungefärligt.",
+        "en": "The court lady Sei Shōnagon filled her book with lists. Wording and numbering differ between editions, and the year is approximate.",
+        "de": "Die Hofdame Sei Shōnagon füllte ihr Buch mit Listen. Wortlaut und Nummerierung weichen zwischen den Ausgaben ab, und das Jahr ist ungefähr.",
+        "es": "La dama de la corte Sei Shōnagon llenó su libro de listas. El texto y la numeración varían entre ediciones, y el año es aproximado.",
+        "fr": "La dame de cour Sei Shōnagon remplit son livre de listes. Le texte et la numérotation varient selon les éditions, et l’année est approximative."
       },
       "review": "source-checked"
     },
@@ -1645,16 +1649,16 @@
       "review": "source-checked"
     },
     {
-      "id": "schreiner-arbete",
+      "id": "schreiner-jorden-och-manen",
       "original": {
         "lang": "en",
-        "text": "Give us labour and the training which fits for labour!"
+        "text": "Men are like the earth, and we are the moon; we turn always one side to them, and they think there is no other, because they don’t see it--but there is."
       },
       "translation": {
-        "sv": "Ge oss arbete och den utbildning som rustar oss för det!",
-        "de": "Gebt uns Arbeit und die Ausbildung, die uns darauf vorbereitet!",
-        "es": "¡Dennos trabajo y la formación que nos prepare para él!",
-        "fr": "Donnez-nous du travail et la formation qui nous y prépare !"
+        "sv": "Männen är som jorden, och vi är månen. Vi vänder alltid samma sida mot dem, och de tror att det inte finns någon annan, eftersom de inte ser den. Men det gör det.",
+        "de": "Männer sind wie die Erde, und wir sind der Mond. Wir wenden ihnen immer nur eine Seite zu, und sie glauben, es gebe keine andere, weil sie sie nicht sehen. Doch es gibt sie.",
+        "es": "Los hombres son como la Tierra, y nosotras somos la Luna. Siempre les mostramos una sola cara, y creen que no hay otra porque no la ven. Pero la hay.",
+        "fr": "Les hommes sont comme la Terre, et nous sommes la Lune. Nous leur présentons toujours la même face, et ils croient qu’il n’y en a pas d’autre, parce qu’ils ne la voient pas. Mais elle existe."
       },
       "person": {
         "sv": "Olive Schreiner",
@@ -1664,26 +1668,31 @@
         "fr": "Olive Schreiner"
       },
       "work": {
-        "sv": "Woman and Labour",
-        "en": "Woman and Labour",
-        "de": "Woman and Labour",
-        "es": "Woman and Labour",
-        "fr": "Woman and Labour"
+        "sv": "The Story of an African Farm (Lyndall talar)",
+        "en": "The Story of an African Farm (Lyndall speaking)",
+        "de": "The Story of an African Farm (Lyndall spricht)",
+        "es": "The Story of an African Farm (habla Lyndall)",
+        "fr": "The Story of an African Farm (Lyndall parle)"
       },
-      "year": 1911,
+      "year": 1883,
+      "edtf": "1883",
       "sources": [
         {
-          "id": "citat-schreiner-arbete",
-          "locator": "Ch. I, Parasitism, opening paragraph"
+          "id": "gutenberg-african-farm",
+          "locator": "Del 2, kapitel IV, Lyndall"
+        },
+        {
+          "id": "wp-story-of-an-african-farm",
+          "locator": "Faktarutan: utgiven 1883 under namnet Ralph Iron"
         }
       ],
       "rights": "public-domain",
       "note": {
-        "sv": "Schreiner formulerar kvinnors krav på arbete och utbildning i bokens första kapitel.",
-        "en": "In the first chapter Schreiner voices women’s demand for work and training.",
-        "de": "Im ersten Kapitel formuliert Schreiner die Forderung von Frauen nach Arbeit und Ausbildung.",
-        "es": "En el primer capítulo, Schreiner expresa la demanda de trabajo y formación de las mujeres.",
-        "fr": "Dans le premier chapitre, Schreiner formule la revendication des femmes en matière de travail et de formation."
+        "sv": "Romanen utspelar sig i Sydafrika och gavs ut under det manliga namnet Ralph Iron.",
+        "en": "The novel is set in South Africa and was published under the male name Ralph Iron.",
+        "de": "Der Roman spielt in Südafrika und erschien unter dem männlichen Namen Ralph Iron.",
+        "es": "La novela transcurre en Sudáfrica y se publicó con el nombre masculino Ralph Iron.",
+        "fr": "Le roman se déroule en Afrique du Sud et parut sous le nom masculin de Ralph Iron."
       },
       "review": "source-checked"
     },
@@ -1826,13 +1835,13 @@
       "id": "lazarus-trotta-fattiga-fria",
       "original": {
         "lang": "en",
-        "text": "\"Give me your tired, your poor,\nYour huddled masses yearning to be free,\nThe wretched refuse of your teeming shore.\nSend these, the homeless, tempest-tost to me,\nI lift my lamp beside the golden door!\""
+        "text": "\"Give me your tired, your poor,\nYour huddled masses yearning to breathe free, […]\""
       },
       "translation": {
-        "sv": "”Ge mig era trötta, era fattiga,\nera hopträngda massor som längtar efter att vara fria,\ndet usla avskrädet från er myllrande kust.\nSkicka dem, de hemlösa, stormdrabbade, till mig,\njag lyfter min lampa vid den gyllene dörren!”",
-        "de": "„Gebt mir eure Müden, eure Armen,\neure zusammengedrängten Massen, die sich danach sehnen, frei zu sein,\nden elenden Abfall eurer wimmelnden Küste.\nSchickt sie mir, die Heimatlosen, die vom Sturm Gebeutelten,\nich hebe meine Lampe neben der goldenen Tür!“",
-        "es": "«Dadme a vuestros cansados, a vuestros pobres,\na vuestras masas hacinadas que anhelan ser libres,\nel desecho miserable de vuestras costas abarrotadas.\nEnviadme a estos, los sin hogar, zarandeados por la tempestad,\n¡yo alzo mi lámpara junto a la puerta dorada!»",
-        "fr": "« Donnez-moi vos fatigués, vos pauvres,\nvos masses entassées qui aspirent à être libres,\nle rebut misérable de vos rivages grouillants.\nEnvoyez-moi ceux-là, les sans-abri, ballottés par la tempête,\nje lève ma lampe près de la porte d’or ! »"
+        "sv": "”Ge mig era trötta, era fattiga,\nera hopträngda massor som längtar efter att andas fritt, […]”",
+        "de": "„Gebt mir eure Müden, eure Armen,\neure zusammengedrängten Massen, die sich danach sehnen, frei zu atmen, […]“",
+        "es": "«Dadme a vuestros cansados, a vuestros pobres,\na vuestras masas hacinadas que anhelan respirar en libertad, […]»",
+        "fr": "« Donnez-moi vos fatigués, vos pauvres,\nvos masses entassées qui aspirent à respirer librement, […] »"
       },
       "person": {
         "sv": "Emma Lazarus",
@@ -1842,19 +1851,23 @@
         "fr": "Emma Lazarus"
       },
       "work": {
-        "sv": "The New Colossus (dikten om Frihetsgudinnan), sista fem raderna",
-        "en": "The New Colossus (the poem on the Statue of Liberty), last five lines",
-        "de": "The New Colossus (das Gedicht zur Freiheitsstatue), die letzten fünf Zeilen",
-        "es": "The New Colossus (el poema sobre la Estatua de la Libertad), los cinco últimos versos",
-        "fr": "The New Colossus (le poème sur la statue de la Liberté), les cinq derniers vers"
+        "sv": "The New Colossus (dikten om Frihetsgudinnan), rad 10–11",
+        "en": "The New Colossus (the poem on the Statue of Liberty), lines 10–11",
+        "de": "The New Colossus (das Gedicht zur Freiheitsstatue), Zeile 10–11",
+        "es": "The New Colossus (el poema sobre la Estatua de la Libertad), versos 10-11",
+        "fr": "The New Colossus (le poème sur la statue de la Liberté), vers 10-11"
       },
       "year": 1883,
       "edtf": "1883",
       "event": "frihetsgudinnan-invigs",
       "sources": [
         {
+          "id": "nps-new-colossus",
+          "locator": "Dikten, raderna 10–11"
+        },
+        {
           "id": "citat-lazarus-new-colossus",
-          "locator": "The New Colossus, raderna 10–14 (fotnoten: skriven 1883 till förmån för Bartholdi-piedestalens insamling)"
+          "locator": "Fotnoten: skriven 1883 till förmån för Bartholdi-piedestalens insamling (den här utgåvan har ”to be free”)"
         }
       ],
       "rights": "public-domain",
@@ -2955,6 +2968,839 @@
         "de": "Das Lied eröffnet das letzte Album, das Parra veröffentlichte, und wurde als humanistische Hymne bezeichnet. Sie gehörte zu den Wegbereitern des Neuen Chilenischen Liedes.",
         "es": "La canción abre el último álbum que publicó Parra y ha sido calificada de himno humanista. Ella ayudó a sentar las bases de la Nueva Canción Chilena.",
         "fr": "La chanson ouvre le dernier album publié par Parra et a été qualifiée d’hymne humaniste. Elle a contribué à poser les bases de la Nouvelle Chanson chilienne."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "seikilos-sa-lange-du-lever",
+      "original": {
+        "lang": "grc",
+        "text": "ὅσον ζῇς, φαίνου"
+      },
+      "translation": {
+        "sv": "Så länge du lever, lys",
+        "en": "As long as you live, shine",
+        "de": "Solange du lebst, leuchte",
+        "es": "Mientras vivas, brilla",
+        "fr": "Tant que tu vis, brille"
+      },
+      "person": {
+        "sv": "Seikilos",
+        "en": "Seikilos",
+        "de": "Seikilos",
+        "es": "Seikilos",
+        "fr": "Seikilos"
+      },
+      "work": {
+        "sv": "Seikilosepitafiet (sång på en gravsten)",
+        "en": "Seikilos epitaph (song on a gravestone)",
+        "de": "Seikilos-Epitaph (Lied auf einem Grabstein)",
+        "es": "Epitafio de Seikilos (canción en una lápida)",
+        "fr": "Épitaphe de Seikilos (chanson sur une stèle funéraire)"
+      },
+      "year": 100,
+      "edtf": "0001~/0200~",
+      "sources": [
+        {
+          "id": "wp-seikilos-epitaph",
+          "locator": "Avsnittet Epitaph: sångens första rad; inledningen: 1:a eller 2:a århundradet, Tralles"
+        }
+      ],
+      "rights": "public-domain",
+      "song": true,
+      "note": {
+        "sv": "Sången är det äldsta kompletta musikstycke med noter som finns bevarat. Stenen kommer från Tralles i dagens Turkiet och brukar dateras till första eller andra århundradet e.Kr.",
+        "en": "The song is the oldest surviving complete piece of music with notation. The stone comes from Tralles in present-day Turkey and is usually dated to the 1st or 2nd century.",
+        "de": "Das Lied ist das älteste vollständig erhaltene Musikstück mit Noten. Der Stein stammt aus Tralleis in der heutigen Türkei und wird meist ins 1. oder 2. Jahrhundert datiert.",
+        "es": "La canción es la pieza musical completa con notación más antigua que se conserva. La piedra procede de Trales, en la actual Turquía, y suele datarse en el siglo I o II.",
+        "fr": "La chanson est la plus ancienne composition musicale complète avec notation qui soit conservée. La stèle vient de Tralles, dans l’actuelle Turquie, et est généralement datée du Ier ou du IIe siècle."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "joe-hill-paj-i-himlen",
+      "original": {
+        "lang": "en",
+        "text": "You'll get pie in the sky when you die."
+      },
+      "translation": {
+        "sv": "Du får paj i himlen när du dör.",
+        "de": "Du kriegst Kuchen im Himmel, wenn du stirbst.",
+        "es": "Tendrás pastel en el cielo cuando mueras.",
+        "fr": "Tu auras de la tarte au ciel quand tu mourras."
+      },
+      "person": {
+        "sv": "Joe Hill",
+        "en": "Joe Hill",
+        "de": "Joe Hill",
+        "es": "Joe Hill",
+        "fr": "Joe Hill"
+      },
+      "work": {
+        "sv": "The Preacher and the Slave (sång, refrängen)",
+        "en": "The Preacher and the Slave (song, chorus)",
+        "de": "The Preacher and the Slave (Lied, Refrain)",
+        "es": "The Preacher and the Slave (canción, estribillo)",
+        "fr": "The Preacher and the Slave (chanson, refrain)"
+      },
+      "year": 1911,
+      "edtf": "1911",
+      "sources": [
+        {
+          "id": "ws-preacher-and-slave",
+          "locator": "Refrängens sista rad"
+        },
+        {
+          "id": "wp-preacher-and-slave",
+          "locator": "Inledningen: skriven och först tryckt 1911; uttrycket ”pie in the sky”"
+        },
+        {
+          "id": "wp-joe-hill",
+          "locator": "Inledningen: född i Gävle, utvandrade till USA"
+        }
+      ],
+      "rights": "public-domain",
+      "song": true,
+      "note": {
+        "sv": "Joe Hill föddes i Gävle och utvandrade till USA. Sången driver med predikanter som lovar hungriga mat i himlen, och den gav engelskan uttrycket ”pie in the sky” om tomma löften.",
+        "en": "Joe Hill was born in Gävle, Sweden, and emigrated to the United States. The song mocks preachers who promise hungry people food in heaven, and it gave English the phrase “pie in the sky”.",
+        "de": "Joe Hill wurde im schwedischen Gävle geboren und wanderte in die USA aus. Das Lied verspottet Prediger, die Hungrigen Essen im Himmel versprechen, und prägte im Englischen den Ausdruck „pie in the sky“ für leere Versprechen.",
+        "es": "Joe Hill nació en Gävle (Suecia) y emigró a Estados Unidos. La canción se burla de los predicadores que prometen comida en el cielo a los hambrientos, y de ella viene la expresión inglesa «pie in the sky», una promesa vacía.",
+        "fr": "Joe Hill naquit à Gävle, en Suède, et émigra aux États-Unis. La chanson se moque des prédicateurs qui promettent aux affamés de la nourriture au ciel ; l’anglais lui doit l’expression « pie in the sky », une promesse creuse."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "strassera-aldrig-mer",
+      "original": {
+        "lang": "es",
+        "text": "Señores jueces: Nunca más."
+      },
+      "translation": {
+        "sv": "Herrar domare: Aldrig mer.",
+        "en": "Your Honours: Never again.",
+        "de": "Meine Herren Richter: Nie wieder.",
+        "fr": "Messieurs les juges : Plus jamais."
+      },
+      "person": {
+        "sv": "Julio César Strassera",
+        "en": "Julio César Strassera",
+        "de": "Julio César Strassera",
+        "es": "Julio César Strassera",
+        "fr": "Julio César Strassera"
+      },
+      "work": {
+        "sv": "Slutordet i åtalet mot militärjuntorna, Buenos Aires",
+        "en": "Closing words of the prosecution of the military juntas, Buenos Aires",
+        "de": "Schlusswort der Anklage gegen die Militärjuntas, Buenos Aires",
+        "es": "Final de la acusación contra las juntas militares, Buenos Aires",
+        "fr": "Derniers mots du réquisitoire contre les juntes militaires, Buenos Aires"
+      },
+      "year": 1985,
+      "edtf": "1985-09-18",
+      "sources": [
+        {
+          "id": "wp-es-strassera",
+          "locator": "Det citerade slutet av åtalstalet"
+        },
+        {
+          "id": "wp-trial-of-the-juntas",
+          "locator": "Slutanförandena 18 september 1985"
+        }
+      ],
+      "rights": "short-quote",
+      "context": {
+        "sv": "Åklagaren Strassera avslutade så åtalet mot dem som lett Argentinas militärdiktatur. Han sa att orden inte var hans egna utan tillhörde hela det argentinska folket.",
+        "en": "Prosecutor Strassera ended his case against the leaders of Argentina’s military dictatorship with these words. He said they were not his own but belonged to all the Argentine people.",
+        "de": "So beendete Staatsanwalt Strassera die Anklage gegen die Führer der argentinischen Militärdiktatur. Er sagte, die Worte seien nicht seine eigenen, sondern gehörten dem ganzen argentinischen Volk.",
+        "es": "Así cerró el fiscal Strassera la acusación contra los jefes de la dictadura militar argentina. Dijo que la frase no era suya, sino de todo el pueblo argentino.",
+        "fr": "Le procureur Strassera conclut ainsi son réquisitoire contre les chefs de la dictature militaire argentine. Il précisa que ces mots n’étaient pas les siens, mais ceux de tout le peuple argentin."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "ray-dra-i-repet",
+      "original": {
+        "lang": "bn",
+        "text": "দড়ি ধরে মারো টান, রাজা হবে খানখান"
+      },
+      "translation": {
+        "sv": "Ta tag i repet och dra, kungen ska gå i bitar",
+        "en": "Take the rope and pull, the king will fall to pieces",
+        "de": "Packt das Seil und zieht, der König geht in Stücke",
+        "es": "Agarren la cuerda y tiren, el rey se hará pedazos",
+        "fr": "Saisissez la corde et tirez, le roi volera en éclats"
+      },
+      "person": {
+        "sv": "Satyajit Ray",
+        "en": "Satyajit Ray",
+        "de": "Satyajit Ray",
+        "es": "Satyajit Ray",
+        "fr": "Satyajit Ray"
+      },
+      "work": {
+        "sv": "Hirak Rajar Deshe (I diamantkungens rike, film, slagordet när statyn rivs)",
+        "en": "Hirak Rajar Deshe (Kingdom of Diamonds, film, the slogan as the statue is pulled down)",
+        "de": "Hirak Rajar Deshe (Im Reich des Diamantenkönigs, Film, Parole beim Sturz der Statue)",
+        "es": "Hirak Rajar Deshe (En el reino de los diamantes, película, lema al derribar la estatua)",
+        "fr": "Hirak Rajar Deshe (Au royaume des diamants, film, slogan lancé quand on abat la statue)"
+      },
+      "year": 1980,
+      "edtf": "1980-12-19",
+      "sources": [
+        {
+          "id": "wp-bn-hirak-rajar-deshe",
+          "locator": "Tabellen över filmens ramsor, nummer 9: kungen"
+        },
+        {
+          "id": "wp-hirak-rajar-deshe",
+          "locator": "Handlingen (slutet) och faktarutan: premiär 19 december 1980"
+        },
+        {
+          "id": "humanities-institute-hirak",
+          "locator": "Handlingen, slutscenen: Udayan ropar slagordet vid statyn"
+        }
+      ],
+      "rights": "short-quote",
+      "note": {
+        "sv": "Källorna skiljer sig om vem som säger orden: bengaliska Wikipedia anger kungen, en genomgång av handlingen läraren Udayan.",
+        "en": "Sources differ on who says the words: Bengali Wikipedia gives the king, a plot summary the teacher Udayan.",
+        "de": "Die Quellen sind uneins, wer die Worte spricht: Die bengalische Wikipedia nennt den König, eine Inhaltsangabe den Lehrer Udayan.",
+        "es": "Las fuentes discrepan sobre quién dice las palabras: la Wikipedia en bengalí señala al rey; un resumen del argumento, al maestro Udayan.",
+        "fr": "Les sources divergent sur la personne qui prononce ces mots : Wikipédia en bengali indique le roi, un résumé de l’intrigue le maître d’école Udayan."
+      },
+      "context": {
+        "sv": "I Satyajit Rays filmsatir hjärntvättar en tyrann sitt folk med rimmade slagord. Till slut hjärntvättas han själv och hjälper folket att riva hans egen staty.",
+        "en": "In Satyajit Ray’s film satire a tyrant brainwashes his people with rhyming slogans. In the end he is brainwashed himself and helps the people pull down his own statue.",
+        "de": "In Satyajit Rays Filmsatire unterzieht ein Tyrann sein Volk mit gereimten Parolen einer Gehirnwäsche. Am Ende trifft es ihn selbst, und er hilft dem Volk, seine eigene Statue zu stürzen.",
+        "es": "En la sátira de Satyajit Ray, un tirano lava el cerebro a su pueblo con lemas rimados. Al final se lo lavan a él y ayuda al pueblo a derribar su propia estatua.",
+        "fr": "Dans la satire de Satyajit Ray, un tyran fait subir à son peuple un lavage de cerveau à coups de slogans rimés. À la fin, il en subit un lui-même et aide le peuple à abattre sa propre statue."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "enheduanna-jag-ar-enheduanna",
+      "original": {
+        "lang": "sux-Latn",
+        "text": "en-me-en en-ḫe2-du7-an-na-me-en"
+      },
+      "translation": {
+        "sv": "Översteprästinnan är jag, jag är Enheduanna",
+        "en": "I am the high priestess, I am Enheduanna",
+        "de": "Die Hohepriesterin bin ich, ich bin Enheduanna",
+        "es": "Soy la gran sacerdotisa, soy Enheduanna",
+        "fr": "Je suis la grande prêtresse, je suis Enheduanna"
+      },
+      "person": {
+        "sv": "Enheduanna",
+        "en": "Enheduanna",
+        "de": "Enheduanna",
+        "es": "Enheduanna",
+        "fr": "Enheduanna"
+      },
+      "work": {
+        "sv": "Inannas upphöjelse (sumerisk hymn)",
+        "en": "The Exaltation of Inanna (Sumerian hymn)",
+        "de": "Inannas Erhöhung (sumerische Hymne)",
+        "es": "La exaltación de Inanna (himno sumerio)",
+        "fr": "L’Exaltation d’Inanna (hymne sumérien)"
+      },
+      "year": -2299,
+      "edtf": "-2299~",
+      "sources": [
+        {
+          "id": "etcsl-inana-b",
+          "locator": "Rad 67"
+        },
+        {
+          "id": "wp-enheduanna",
+          "locator": "Inledningen och avsnittet om upphovet: cirka 2300 f.Kr.; avskrifterna är gammalbabyloniska"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Enheduanna var översteprästinna i Ur och brukar kallas världens första namngivna författare. Forskarna är oense om hon själv skrev hymnen: avskrifterna är mer än femhundra år yngre än hon. Årtalet är hennes verksamma tid.",
+        "en": "Enheduanna was high priestess in Ur and is often called the world’s first named author. Scholars disagree on whether she wrote the hymn herself: the copies are more than five hundred years younger than she was. The year is when she was active.",
+        "de": "Enheduanna war Hohepriesterin in Ur und gilt oft als erste namentlich bekannte Autorin der Welt. Die Forschung ist uneins, ob sie die Hymne selbst schrieb: Die Abschriften sind mehr als fünfhundert Jahre jünger. Das Jahr gibt ihre Wirkungszeit an.",
+        "es": "Enheduanna fue gran sacerdotisa en Ur y suele considerarse la primera autora conocida por su nombre. Los investigadores discrepan sobre si escribió ella misma el himno: las copias son más de cinco siglos posteriores. El año corresponde a su época de actividad.",
+        "fr": "Enheduanna était grande prêtresse à Ur et passe souvent pour la première autrice connue par son nom. Les chercheurs ne s’accordent pas sur la question de savoir si elle a écrit l’hymne : les copies lui sont postérieures de plus de cinq siècles. L’année correspond à sa période d’activité."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "du-fu-riket-ar-krossat",
+      "original": {
+        "lang": "zh-Hant",
+        "text": "國破山河在，城春草木深。"
+      },
+      "translation": {
+        "sv": "Riket är krossat, men berg och floder finns kvar. Det är vår i staden, och gräs och träd växer täta.",
+        "en": "The state is shattered, but mountains and rivers remain. It is spring in the city, and grass and trees grow thick.",
+        "de": "Das Reich ist zerschlagen, doch Berge und Flüsse bleiben. In der Stadt ist Frühling, Gras und Bäume stehen dicht.",
+        "es": "El reino está destrozado, pero quedan los montes y los ríos. Es primavera en la ciudad, y la hierba y los árboles crecen espesos.",
+        "fr": "Le pays est brisé, mais les monts et les fleuves demeurent. C’est le printemps dans la ville, herbes et arbres poussent dru."
+      },
+      "person": {
+        "sv": "Du Fu",
+        "en": "Du Fu",
+        "de": "Du Fu",
+        "es": "Du Fu",
+        "fr": "Du Fu"
+      },
+      "work": {
+        "sv": "Vårutsikt (Chunwang, dikt)",
+        "en": "Spring View (Chunwang, poem)",
+        "de": "Frühlingsblick (Chunwang, Gedicht)",
+        "es": "Vista de primavera (Chunwang, poema)",
+        "fr": "Vue de printemps (Chunwang, poème)"
+      },
+      "year": 757,
+      "edtf": "0757",
+      "sources": [
+        {
+          "id": "ws-zh-chunwang",
+          "locator": "Diktens två första rader"
+        },
+        {
+          "id": "wp-zh-chunwang",
+          "locator": "Inledningen och bakgrunden: skriven i Chang’an våren 757"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Du Fu skrev dikten i Chang’an våren 757, under An Lushans uppror, när rebellerna höll honom kvar i staden. En annan läsart har 荒 (öde) i stället för 春 (vår).",
+        "en": "Du Fu wrote the poem in Chang’an in the spring of 757, during the An Lushan rebellion, when the rebels held him in the city. Another reading has 荒 (desolate) in place of 春 (spring).",
+        "de": "Du Fu schrieb das Gedicht im Frühjahr 757 in Chang’an, während des An-Lushan-Aufstands, als die Rebellen ihn in der Stadt festhielten. Eine andere Lesart hat 荒 (öde) statt 春 (Frühling).",
+        "es": "Du Fu escribió el poema en Chang’an en la primavera de 757, durante la rebelión de An Lushan, cuando los rebeldes lo retenían en la ciudad. Otra lectura tiene 荒 (desolado) en lugar de 春 (primavera).",
+        "fr": "Du Fu écrivit le poème à Chang’an au printemps 757, pendant la révolte d’An Lushan, alors que les rebelles le retenaient dans la ville. Une autre leçon donne 荒 (désolé) au lieu de 春 (printemps)."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "komachi-blommornas-farg",
+      "original": {
+        "lang": "ja",
+        "text": "花の色はうつりにけりないたづらにわが身世にふるながめせしまに"
+      },
+      "translation": {
+        "sv": "Blommornas färg har bleknat, till ingen nytta, medan jag blev äldre och såg ut i det långa regnet.",
+        "en": "The colour of the flowers has faded, in vain, while I grew old and gazed at the long rain.",
+        "de": "Die Farbe der Blüten ist verblasst, vergebens, während ich alterte und in den langen Regen blickte.",
+        "es": "El color de las flores se ha desvaído, en vano, mientras yo envejecía mirando la larga lluvia.",
+        "fr": "La couleur des fleurs a passé, en vain, tandis que je vieillissais en regardant la longue pluie."
+      },
+      "person": {
+        "sv": "Ono no Komachi",
+        "en": "Ono no Komachi",
+        "de": "Ono no Komachi",
+        "es": "Ono no Komachi",
+        "fr": "Ono no Komachi"
+      },
+      "work": {
+        "sv": "Kokin wakashū, dikt 113",
+        "en": "Kokin wakashū, poem 113",
+        "de": "Kokin wakashū, Gedicht 113",
+        "es": "Kokin wakashū, poema 113",
+        "fr": "Kokin wakashū, poème 113"
+      },
+      "year": 850,
+      "edtf": "0850~",
+      "sources": [
+        {
+          "id": "jti-kokinshu-2",
+          "locator": "Dikt 113"
+        },
+        {
+          "id": "wp-ono-no-komachi",
+          "locator": "Avsnitten om livet och dikterna: verksam vid mitten av 800-talet; orden har flera betydelser. Sidan anger numret 133"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Komachi var verksam vid mitten av 800-talet, och året är ungefärligt. Nästan varje ord i dikten har mer än en betydelse, så en översättning fångar bara en av dem.",
+        "en": "Komachi was active around the middle of the 9th century, and the year is approximate. Almost every word in the poem has more than one meaning, so a translation captures only one of them.",
+        "de": "Komachi wirkte um die Mitte des 9. Jahrhunderts, das Jahr ist ungefähr. Fast jedes Wort des Gedichts hat mehr als eine Bedeutung; eine Übersetzung erfasst nur eine davon.",
+        "es": "Komachi estuvo activa hacia mediados del siglo IX y el año es aproximado. Casi cada palabra del poema tiene más de un sentido, y una traducción solo recoge uno.",
+        "fr": "Komachi fut active vers le milieu du IXe siècle, et l’année est approximative. Presque chaque mot du poème a plus d’un sens ; une traduction n’en rend qu’un."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "li-qingzhao-sa-mycket-sorg",
+      "original": {
+        "lang": "zh-Hant",
+        "text": "只恐雙溪舴艋舟，載不動許多愁。"
+      },
+      "translation": {
+        "sv": "Jag är bara rädd att den lilla båten på Shuangxi inte kan bära så mycket sorg.",
+        "en": "I only fear that the little boat on Shuangxi cannot carry so much sorrow.",
+        "de": "Ich fürchte nur, das kleine Boot auf dem Shuangxi kann so viel Kummer nicht tragen.",
+        "es": "Solo temo que la barquita del Shuangxi no pueda cargar con tanta pena.",
+        "fr": "Je crains seulement que la petite barque du Shuangxi ne puisse porter tant de chagrin."
+      },
+      "person": {
+        "sv": "Li Qingzhao",
+        "en": "Li Qingzhao",
+        "de": "Li Qingzhao",
+        "es": "Li Qingzhao",
+        "fr": "Li Qingzhao"
+      },
+      "work": {
+        "sv": "Vår i Wuling (Wuling chun, dikt till melodi)",
+        "en": "Spring in Wuling (Wuling chun, song lyric)",
+        "de": "Frühling in Wuling (Wuling chun, Lieddichtung)",
+        "es": "Primavera en Wuling (Wuling chun, poema para cantar)",
+        "fr": "Printemps à Wuling (Wuling chun, poème à chanter)"
+      },
+      "year": 1135,
+      "edtf": "1135~",
+      "event": "person-li-qingzhao",
+      "sources": [
+        {
+          "id": "ws-zh-wulingchun-li-qingzhao",
+          "locator": "Diktens två sista rader"
+        },
+        {
+          "id": "stust-wulingchun",
+          "locator": "Om diktens tillkomst: tredje månaden Shaoxing 5 (1135), i Jinhua i Zhejiang"
+        },
+        {
+          "id": "wp-li-qingzhao",
+          "locator": "Kaifengs fall 1127 och makens död 1129"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Året är ungefärligt: dikten knyts till våren 1135, när Li Qingzhao var i Jinhua i östra Kina. Hon hade flytt söderut efter Kaifengs fall 1127 och förlorat sin man 1129.",
+        "en": "The year is approximate: the poem is linked to the spring of 1135, when Li Qingzhao was in Jinhua in eastern China. She had fled south after the fall of Kaifeng in 1127 and lost her husband in 1129.",
+        "de": "Das Jahr ist ungefähr: Das Gedicht wird mit dem Frühjahr 1135 verbunden, als Li Qingzhao in Jinhua in Ostchina war. Sie war nach dem Fall Kaifengs 1127 nach Süden geflohen und hatte 1129 ihren Mann verloren.",
+        "es": "El año es aproximado: el poema se vincula a la primavera de 1135, cuando Li Qingzhao estaba en Jinhua, en el este de China. Había huido al sur tras la caída de Kaifeng en 1127 y perdido a su marido en 1129.",
+        "fr": "L’année est approximative : le poème est rattaché au printemps 1135, quand Li Qingzhao se trouvait à Jinhua, dans l’est de la Chine. Elle avait fui vers le sud après la chute de Kaifeng en 1127 et perdu son mari en 1129."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "hildegard-karleken-flodar",
+      "original": {
+        "lang": "la",
+        "text": "Karitas habundat in omnia"
+      },
+      "translation": {
+        "sv": "Kärleken flödar över i allt",
+        "en": "Love overflows into all things",
+        "de": "Die Liebe strömt über in alles",
+        "es": "El amor se desborda en todas las cosas",
+        "fr": "L’amour déborde en toutes choses"
+      },
+      "person": {
+        "sv": "Hildegard av Bingen",
+        "en": "Hildegard of Bingen",
+        "de": "Hildegard von Bingen",
+        "es": "Hildegarda de Bingen",
+        "fr": "Hildegarde de Bingen"
+      },
+      "work": {
+        "sv": "Karitas habundat (kyrkosång, antifon)",
+        "en": "Karitas habundat (sacred song, antiphon)",
+        "de": "Karitas habundat (geistlicher Gesang, Antiphon)",
+        "es": "Karitas habundat (canto sacro, antífona)",
+        "fr": "Karitas habundat (chant sacré, antienne)"
+      },
+      "year": 1150,
+      "edtf": "1136~/1179",
+      "event": "person-hildegard-av-bingen",
+      "sources": [
+        {
+          "id": "hildegard-society-karitas",
+          "locator": "Den latinska textens början"
+        },
+        {
+          "id": "wp-hildegard-of-bingen",
+          "locator": "Avsnittet om musiken: osäkert när sångerna kom till; ledare för klostret från 1136"
+        }
+      ],
+      "rights": "public-domain",
+      "song": true,
+      "note": {
+        "sv": "Hildegard skrev både ord och musik. Det är osäkert när sången kom till; spannet går från 1136, då hon blev ledare för nunnorna, till hennes död 1179.",
+        "en": "Hildegard wrote both words and music. It is uncertain when the song was composed; the span runs from 1136, when she became head of the nuns, to her death in 1179.",
+        "de": "Hildegard schrieb Text und Musik. Wann der Gesang entstand, ist unsicher; die Spanne reicht von 1136, als sie Leiterin der Nonnen wurde, bis zu ihrem Tod 1179.",
+        "es": "Hildegarda escribió la letra y la música. No se sabe con certeza cuándo compuso el canto; el intervalo va de 1136, cuando pasó a dirigir a las monjas, a su muerte en 1179.",
+        "fr": "Hildegarde écrivit les paroles et la musique. La date du chant est incertaine ; la fourchette va de 1136, quand elle prit la tête des moniales, à sa mort en 1179."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "havamal-domen-over-den-dode",
+      "original": {
+        "lang": "non",
+        "text": "Deyr fé,\ndeyja frændr,\ndeyr sjalfr it sama,\nek veit einn,\nat aldrei deyr:\ndómr um dauðan hvern."
+      },
+      "translation": {
+        "sv": "Boskap dör,\nfränder dör,\nsjälv dör man likaså.\nEtt vet jag\nsom aldrig dör:\ndomen över var och en som är död.",
+        "en": "Cattle die,\nkinsmen die,\nyou yourself die likewise.\nOne thing I know\nthat never dies:\nthe judgement on each one dead.",
+        "de": "Vieh stirbt,\nVerwandte sterben,\nman selbst stirbt ebenso.\nEines weiß ich,\ndas niemals stirbt:\ndas Urteil über jeden Toten.",
+        "es": "Muere el ganado,\nmueren los parientes,\nuno mismo muere igual.\nUna cosa sé\nque nunca muere:\nel juicio sobre cada muerto.",
+        "fr": "Le bétail meurt,\nles parents meurent,\nsoi-même on meurt de même.\nJe sais une chose\nqui jamais ne meurt :\nle jugement porté sur chaque mort."
+      },
+      "work": {
+        "sv": "Hávamál, strof 77 (dikt i Den poetiska Eddan)",
+        "en": "Hávamál, stanza 77 (poem in the Poetic Edda)",
+        "de": "Hávamál, Strophe 77 (Gedicht der Lieder-Edda)",
+        "es": "Hávamál, estrofa 77 (poema de la Edda poética)",
+        "fr": "Hávamál, strophe 77 (poème de l’Edda poétique)"
+      },
+      "year": 950,
+      "edtf": "0900~/1000~",
+      "sources": [
+        {
+          "id": "heimskringla-havamal",
+          "locator": "Strof 77"
+        },
+        {
+          "id": "wp-havamal",
+          "locator": "Inledningen och avsnittet om textens historia: dikten brukar dateras till 900-talet; handskriften Codex Regius från 1200-talet"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Författaren är okänd. Dikten brukar dateras till 900-talet men finns nästan bara i en handskrift från 1200-talet, Codex Regius.",
+        "en": "The author is unknown. The poem is usually dated to the 10th century but survives almost only in a 13th-century manuscript, the Codex Regius.",
+        "de": "Der Verfasser ist unbekannt. Das Gedicht wird meist ins 10. Jahrhundert datiert, ist aber fast nur in einer Handschrift des 13. Jahrhunderts erhalten, dem Codex Regius.",
+        "es": "El autor es desconocido. El poema suele datarse en el siglo X, pero casi solo se conserva en un manuscrito del siglo XIII, el Codex Regius.",
+        "fr": "L’auteur est inconnu. Le poème est généralement daté du Xe siècle, mais il n’est presque conservé que dans un manuscrit du XIIIe siècle, le Codex Regius."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "rumi-hor-vassflojten",
+      "original": {
+        "lang": "fa",
+        "text": "بشنو این نی چون شکایت می‌کند\nاز جدایی‌ها حکایت می‌کند"
+      },
+      "translation": {
+        "sv": "Hör hur denna vassflöjt klagar,\nden berättar om skilsmässor.",
+        "en": "Listen how this reed flute laments,\nit tells of separations.",
+        "de": "Höre, wie diese Rohrflöte klagt,\nsie erzählt von Trennungen.",
+        "es": "Escucha cómo se queja esta flauta de caña,\ncuenta historias de separación.",
+        "fr": "Écoute comme cette flûte de roseau se plaint,\nelle raconte les séparations."
+      },
+      "person": {
+        "sv": "Rumi",
+        "en": "Rumi",
+        "de": "Rumi",
+        "es": "Rumi",
+        "fr": "Rumi"
+      },
+      "work": {
+        "sv": "Masnavi, bok 1, inledningen",
+        "en": "Masnavi, book 1, opening lines",
+        "de": "Masnavi, Buch 1, Anfang",
+        "es": "Masnavi, libro 1, inicio",
+        "fr": "Masnavi, livre 1, début"
+      },
+      "year": 1258,
+      "edtf": "1258~",
+      "sources": [
+        {
+          "id": "ganjoor-masnavi-1-1",
+          "locator": "Den första dubbelversen"
+        },
+        {
+          "id": "wp-masnavi",
+          "locator": "Avsnittet om tillkomsten: bok 1 påbörjad omkring 1258"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Vassflöjten är skuren ur vassen och längtar tillbaka. Ordalydelsen skiljer sig mellan handskrifter och utgåvor; här följs källans.",
+        "en": "The flute was cut from the reed bed and longs to return. The wording differs between manuscripts and editions; this follows the source.",
+        "de": "Die Flöte wurde aus dem Schilf geschnitten und sehnt sich zurück. Der Wortlaut weicht zwischen Handschriften und Ausgaben ab; hier folgt er der Quelle.",
+        "es": "La flauta fue cortada del cañaveral y anhela volver. El texto varía entre manuscritos y ediciones; aquí se sigue la fuente.",
+        "fr": "La flûte a été coupée de la roselière et rêve d’y retourner. Le texte varie selon les manuscrits et les éditions ; on suit ici la source."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "julian-allt-ska-bli-val",
+      "original": {
+        "lang": "en",
+        "text": "all shall be well, and all shall be well, and all manner of thing shall be well."
+      },
+      "translation": {
+        "sv": "allt ska bli väl, och allt ska bli väl, och allting ska bli väl.",
+        "de": "alles wird gut sein, und alles wird gut sein, und alle Dinge werden gut sein.",
+        "es": "todo irá bien, y todo irá bien, y toda clase de cosas irá bien.",
+        "fr": "tout ira bien, et tout ira bien, et toute chose ira bien."
+      },
+      "person": {
+        "sv": "Julian av Norwich",
+        "en": "Julian of Norwich",
+        "de": "Juliana von Norwich",
+        "es": "Juliana de Norwich",
+        "fr": "Julienne de Norwich"
+      },
+      "work": {
+        "sv": "Uppenbarelser av den gudomliga kärleken, kapitel 27 (Jesus talar i synen)",
+        "en": "Revelations of Divine Love, chapter XXVII (Jesus speaking in the vision)",
+        "de": "Offenbarungen von göttlicher Liebe, Kapitel 27 (Jesus spricht in der Vision)",
+        "es": "Revelaciones del amor divino, capítulo 27 (habla Jesús en la visión)",
+        "fr": "Révélations de l’amour divin, chapitre 27 (Jésus parle dans la vision)"
+      },
+      "year": 1393,
+      "edtf": "1393~/1429~",
+      "sources": [
+        {
+          "id": "gutenberg-julian-revelations",
+          "locator": "Kapitel XXVII; inledningen: tidigast färdig 1393"
+        },
+        {
+          "id": "wp-julian-of-norwich",
+          "locator": "Avsnittet om livet och skrifterna: synerna i maj 1373; den långa texten kanske påbörjad i början av 1390-talet, kanske klar på 1410- eller 1420-talet"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Julian fick sina syner under en svår sjukdom i maj 1373 och skrev ut den långa texten decennier senare. Skrifterna är de äldsta bevarade på engelska som tillskrivs en kvinna. Stavningen är moderniserad av utgivaren. Den långa texten var färdig tidigast 1393.",
+        "en": "Julian had her visions during a grave illness in May 1373 and wrote the long text decades later. Her writings are the earliest surviving in English attributed to a woman. The spelling is modernised by the editor. The long text was finished in 1393 at the earliest.",
+        "de": "Juliana hatte ihre Visionen während einer schweren Krankheit im Mai 1373 und schrieb den langen Text Jahrzehnte später. Ihre Schriften sind die ältesten erhaltenen englischen, die einer Frau zugeschrieben werden. Die Schreibung ist von der Herausgeberin modernisiert. Der lange Text war frühestens 1393 fertig.",
+        "es": "Juliana tuvo sus visiones durante una grave enfermedad en mayo de 1373 y escribió el texto largo décadas después. Sus escritos son los más antiguos conservados en inglés atribuidos a una mujer. La editora modernizó la ortografía. El texto largo se terminó como muy pronto en 1393.",
+        "fr": "Julienne eut ses visions lors d’une grave maladie en mai 1373 et rédigea le texte long des décennies plus tard. Ses écrits sont les plus anciens conservés en anglais qui soient attribués à une femme. L’orthographe a été modernisée par l’éditrice. Le texte long fut achevé au plus tôt en 1393."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "christine-ensam-ar-jag",
+      "original": {
+        "lang": "frm",
+        "text": "Seulete suy et seulete vueil estre,"
+      },
+      "translation": {
+        "sv": "Ensam är jag och ensam vill jag vara,",
+        "en": "Alone am I and alone I wish to be,",
+        "de": "Allein bin ich und allein will ich sein,",
+        "es": "Sola estoy y sola quiero estar,",
+        "fr": "Seule je suis et seule je veux être,"
+      },
+      "person": {
+        "sv": "Christine de Pizan",
+        "en": "Christine de Pizan",
+        "de": "Christine de Pizan",
+        "es": "Christine de Pizan",
+        "fr": "Christine de Pizan"
+      },
+      "work": {
+        "sv": "Cent balades, ballad 11",
+        "en": "Cent balades, ballade 11",
+        "de": "Cent balades, Ballade 11",
+        "es": "Cent balades, balada 11",
+        "fr": "Cent balades, ballade 11"
+      },
+      "year": 1394,
+      "edtf": "1394~/1399~",
+      "sources": [
+        {
+          "id": "gutenberg-christine-de-pisan-1",
+          "locator": "Ballad XI, första raden; utgivarens inledning om dateringen, 1394–1399"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Christine skrev balladen som änka; nästan varje rad börjar med ”seulete”, ensam. Utgivaren Maurice Roy daterar de flesta av de hundra balladerna till åren omkring 1394–1399.",
+        "en": "Christine wrote the ballade as a widow; almost every line begins with “seulete”, alone. The editor Maurice Roy dates most of the hundred ballades to about 1394–1399.",
+        "de": "Christine schrieb die Ballade als Witwe; fast jede Zeile beginnt mit „seulete“, allein. Der Herausgeber Maurice Roy datiert die meisten der hundert Balladen auf etwa 1394–1399.",
+        "es": "Christine escribió la balada siendo viuda; casi todos los versos empiezan por «seulete», sola. El editor Maurice Roy data la mayoría de las cien baladas hacia 1394-1399.",
+        "fr": "Christine écrivit cette ballade après son veuvage ; presque chaque vers commence par « seulete », seule. L’éditeur Maurice Roy date la plupart des cent ballades des années 1394-1399 environ."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "schiller-var-omfamnade-miljoner",
+      "original": {
+        "lang": "de",
+        "text": "Seid umschlungen Millionen!\nDiesen Kuß der ganzen Welt!"
+      },
+      "translation": {
+        "sv": "Var omfamnade, miljoner!\nDenna kyss åt hela världen!",
+        "en": "Be embraced, you millions!\nThis kiss to all the world!",
+        "es": "¡Abrazaos, millones!\n¡Este beso al mundo entero!",
+        "fr": "Soyez enlacés, millions !\nCe baiser au monde entier !"
+      },
+      "person": {
+        "sv": "Friedrich Schiller",
+        "en": "Friedrich Schiller",
+        "de": "Friedrich Schiller",
+        "es": "Friedrich Schiller",
+        "fr": "Friedrich Schiller"
+      },
+      "work": {
+        "sv": "Till glädjen (dikt, första kören)",
+        "en": "Ode to Joy (poem, first chorus)",
+        "de": "An die Freude (Gedicht, erster Chor)",
+        "es": "Oda a la alegría (poema, primer coro)",
+        "fr": "Ode à la joie (poème, premier chœur)"
+      },
+      "year": 1785,
+      "edtf": "1785",
+      "sources": [
+        {
+          "id": "wp-de-an-die-freude",
+          "locator": "Avsnittet Frühe Fassung (1785), den första kören; inledningen: skriven sommaren 1785"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Schiller skrev dikten sommaren 1785. Beethoven tonsatte delar av den i sin nionde symfoni, som uruppfördes 1824.",
+        "en": "Schiller wrote the poem in the summer of 1785. Beethoven set parts of it to music in his Ninth Symphony, first performed in 1824.",
+        "de": "Schiller schrieb das Gedicht im Sommer 1785. Beethoven vertonte Teile davon in seiner neunten Sinfonie, die 1824 uraufgeführt wurde.",
+        "es": "Schiller escribió el poema en el verano de 1785. Beethoven puso música a partes de él en su novena sinfonía, estrenada en 1824.",
+        "fr": "Schiller écrivit le poème à l’été 1785. Beethoven en mit des parties en musique dans sa neuvième symphonie, créée en 1824."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "jane-eyre-jag-ar-ingen-fagel",
+      "original": {
+        "lang": "en",
+        "text": "I am no bird; and no net ensnares me; I am a free human being with an independent will"
+      },
+      "translation": {
+        "sv": "Jag är ingen fågel, och inget nät snärjer mig. Jag är en fri människa med en egen vilja",
+        "de": "Ich bin kein Vogel, und kein Netz umgarnt mich. Ich bin ein freier Mensch mit einem eigenen Willen",
+        "es": "No soy un pájaro, y ninguna red me atrapa. Soy un ser humano libre con voluntad propia",
+        "fr": "Je ne suis pas un oiseau, et aucun filet ne me retient. Je suis un être humain libre, doué d’une volonté indépendante"
+      },
+      "person": {
+        "sv": "Charlotte Brontë",
+        "en": "Charlotte Brontë",
+        "de": "Charlotte Brontë",
+        "es": "Charlotte Brontë",
+        "fr": "Charlotte Brontë"
+      },
+      "work": {
+        "sv": "Jane Eyre (Jane till Rochester)",
+        "en": "Jane Eyre (Jane to Rochester)",
+        "de": "Jane Eyre (Jane zu Rochester)",
+        "es": "Jane Eyre (Jane a Rochester)",
+        "fr": "Jane Eyre (Jane à Rochester)"
+      },
+      "year": 1847,
+      "edtf": "1847",
+      "sources": [
+        {
+          "id": "gutenberg-jane-eyre",
+          "locator": "Kapitel XXIII; meningen fortsätter ”which I now exert to leave you”"
+        },
+        {
+          "id": "wp-jane-eyre",
+          "locator": "Faktarutan: utgiven 1847"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Guvernanten Jane säger det till sin arbetsgivare. I boken fortsätter meningen: hon använder sin vilja till att lämna honom.",
+        "en": "The governess Jane says this to her employer. In the book the sentence goes on: she uses her will to leave him.",
+        "de": "Die Gouvernante Jane sagt dies zu ihrem Arbeitgeber. Im Buch geht der Satz weiter: Sie nutzt ihren Willen, um ihn zu verlassen.",
+        "es": "La institutriz Jane se lo dice a su patrón. En el libro la frase continúa: usa su voluntad para dejarlo.",
+        "fr": "La gouvernante Jane le dit à son employeur. Dans le livre, la phrase se poursuit : elle use de sa volonté pour le quitter."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "mwana-kupona-varlden-ar-inte-var",
+      "original": {
+        "lang": "sw",
+        "text": "Mwanadamu si kitu\nna ulimwengu si wetu\nwalau hakuna mtu\nambao atasalia"
+      },
+      "translation": {
+        "sv": "Människan är ingenting,\noch världen är inte vår,\noch det finns ingen\nsom blir kvar.",
+        "en": "A human being is nothing,\nand the world is not ours,\nnor is there anyone\nwho will remain.",
+        "de": "Der Mensch ist nichts,\nund die Welt gehört uns nicht,\nund es gibt niemanden,\nder bleiben wird.",
+        "es": "El ser humano no es nada,\ny el mundo no es nuestro,\ny no hay nadie\nque vaya a quedarse.",
+        "fr": "L’être humain n’est rien,\net le monde n’est pas à nous,\net il n’est personne\nqui demeurera."
+      },
+      "person": {
+        "sv": "Mwana Kupona",
+        "en": "Mwana Kupona",
+        "de": "Mwana Kupona",
+        "es": "Mwana Kupona",
+        "fr": "Mwana Kupona"
+      },
+      "work": {
+        "sv": "Utendi wa Mwana Kupona, strof 6 (dikt till dottern)",
+        "en": "Utendi wa Mwana Kupona, stanza 6 (poem to her daughter)",
+        "de": "Utendi wa Mwana Kupona, Strophe 6 (Gedicht an die Tochter)",
+        "es": "Utendi wa Mwana Kupona, estrofa 6 (poema a su hija)",
+        "fr": "Utendi wa Mwana Kupona, strophe 6 (poème à sa fille)"
+      },
+      "year": 1858,
+      "edtf": "1858~",
+      "event": "utendi-wa-mwana-kupona-1858",
+      "sources": [
+        {
+          "id": "werner-mwana-kupona-1917",
+          "locator": "Sidan 151, strof 6"
+        },
+        {
+          "id": "wp-mwana-kupona",
+          "locator": "Avsnittet om dikten: cirka 1858, till den fjortonåriga dottern"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Mwana Kupona, från ön Pate i dagens Kenya, skrev dikten med råd till sin dotter. Dialekt och stavning följer Alice Werners utgåva från 1917.",
+        "en": "Mwana Kupona, from the island of Pate in present-day Kenya, wrote the poem as advice to her daughter. Dialect and spelling follow Alice Werner’s edition of 1917.",
+        "de": "Mwana Kupona von der Insel Pate im heutigen Kenia schrieb das Gedicht mit Ratschlägen für ihre Tochter. Dialekt und Schreibung folgen Alice Werners Ausgabe von 1917.",
+        "es": "Mwana Kupona, de la isla de Pate, en la actual Kenia, escribió el poema con consejos para su hija. El dialecto y la grafía siguen la edición de Alice Werner de 1917.",
+        "fr": "Mwana Kupona, de l’île de Pate, dans l’actuel Kenya, écrivit ce poème de conseils pour sa fille. Le dialecte et la graphie suivent l’édition d’Alice Werner de 1917."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "rokeya-var-ar-mannen",
+      "original": {
+        "lang": "en",
+        "text": "'Where are the men?' I asked her.\n'In their proper places, where they ought to be.'"
+      },
+      "translation": {
+        "sv": "”Var är männen?” frågade jag henne.\n”På sin rätta plats, där de bör vara.”",
+        "de": "„Wo sind die Männer?“, fragte ich sie.\n„An ihrem richtigen Platz, wo sie sein sollen.“",
+        "es": "«¿Dónde están los hombres?», le pregunté.\n«En su debido lugar, donde deben estar».",
+        "fr": "« Où sont les hommes ? » lui demandai-je.\n« À leur juste place, là où ils doivent être. »"
+      },
+      "person": {
+        "sv": "Rokeya Sakhawat Hossain",
+        "en": "Rokeya Sakhawat Hossain",
+        "de": "Rokeya Sakhawat Hossain",
+        "es": "Rokeya Sakhawat Hossain",
+        "fr": "Rokeya Sakhawat Hossain"
+      },
+      "work": {
+        "sv": "Sultana’s Dream (novell)",
+        "en": "Sultana’s Dream (short story)",
+        "de": "Sultana’s Dream (Erzählung)",
+        "es": "Sultana’s Dream (relato)",
+        "fr": "Sultana’s Dream (nouvelle)"
+      },
+      "year": 1905,
+      "edtf": "1905",
+      "sources": [
+        {
+          "id": "upenn-sultanas-dream",
+          "locator": "Samtalet under promenaden, frågan ”Where are the men?”"
+        },
+        {
+          "id": "wp-sultanas-dream",
+          "locator": "Inledningen: utgiven i Madras 1905"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Den bengaliska författaren vänder på rollerna: i drömlandet styr kvinnorna, och männen hålls inomhus.",
+        "en": "The Bengali writer turns the roles around: in the dreamland women govern and the men are kept indoors.",
+        "de": "Die bengalische Autorin kehrt die Rollen um: Im Traumland regieren die Frauen, und die Männer bleiben im Haus.",
+        "es": "La escritora bengalí invierte los papeles: en el país soñado gobiernan las mujeres y los hombres permanecen encerrados en casa.",
+        "fr": "L’autrice bengalie inverse les rôles : au pays du rêve, les femmes gouvernent et les hommes restent enfermés à la maison."
       },
       "review": "source-checked"
     }
