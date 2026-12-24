@@ -407,6 +407,9 @@
     {
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "snl-empire-state-building",
+        "snl-kolossen-pa-rhodos",
+        "snl-mausoleet-halikarnassos",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
@@ -1092,6 +1095,7 @@
         "manning-liu-slavvag-jwsr",
         "marin-aguilera-2023-shay",
         "marshall-2023-big-five",
+        "martinez-loriente-lissabon-2021",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
         "mayapan-blaspipor-2020",
@@ -2591,6 +2595,7 @@
         "wp-algic-languages",
         "wp-algiers",
         "wp-algiers-putsch-1961",
+        "wp-alhambra",
         "wp-alhucemas-landing",
         "wp-ali-ibn-ridwan",
         "wp-ali-maow-maalin",
@@ -2611,6 +2616,7 @@
         "wp-alpine-wsc-1954",
         "wp-alsace-lorraine",
         "wp-altai-flood",
+        "wp-altair-8800",
         "wp-altamira-gathering",
         "wp-althing",
         "wp-altun-ha",
@@ -2789,6 +2795,7 @@
         "wp-asmara",
         "wp-assassination-kabila",
         "wp-assassination-of-julius-caesar",
+        "wp-assembly-line",
         "wp-assur",
         "wp-assyria",
         "wp-assyrian-eclipse",
@@ -2930,6 +2937,7 @@
         "wp-barbar-temple",
         "wp-barbarossa",
         "wp-barbegal-aqueduct-and-mills",
+        "wp-barthelemy-thimonnier",
         "wp-bartolina-sisa",
         "wp-bartolomeu-dias",
         "wp-barus",
@@ -3118,6 +3126,7 @@
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
+        "wp-big-ben",
         "wp-big-delta",
         "wp-big-hole",
         "wp-bight-of-benin",
@@ -3616,6 +3625,7 @@
         "wp-colony-of-fiji",
         "wp-colony-of-new-zealand",
         "wp-colosseum",
+        "wp-colossus-of-rhodes",
         "wp-columbia-park-tri-cities",
         "wp-columbian-exchange",
         "wp-columbus",
@@ -3763,6 +3773,7 @@
         "wp-dan-no-ura",
         "wp-dance-of-the-sugar-plum-fairy",
         "wp-dandi",
+        "wp-dandy-horse",
         "wp-danger-cave",
         "wp-danish-colonial-empire",
         "wp-danish-ec-referendum-1972",
@@ -3894,6 +3905,7 @@
         "wp-dolores-cacuango",
         "wp-dolores-hidalgo",
         "wp-dome-of-soltaniyeh",
+        "wp-domelre",
         "wp-domestication-of-the-horse",
         "wp-dominica",
         "wp-dominican-republic",
@@ -4065,6 +4077,7 @@
         "wp-empire-of-china-1915",
         "wp-empire-of-japan",
         "wp-empire-of-nicaea",
+        "wp-empire-state-building",
         "wp-empress-suiko",
         "wp-emu-war",
         "wp-en-1899-famine-central-kenya",
@@ -4475,6 +4488,7 @@
         "wp-flat-earth-myth",
         "wp-flemish-beguinages",
         "wp-flemish-movement",
+        "wp-flight-93-national-memorial",
         "wp-flight-recorder",
         "wp-flims",
         "wp-flimsskredet",
@@ -4537,6 +4551,7 @@
         "wp-friedland",
         "wp-friedrichsruh",
         "wp-froebel",
+        "wp-froelich-iowa",
         "wp-froso-runestone",
         "wp-fucine-lake",
         "wp-fujiwara-kyo",
@@ -4665,6 +4680,7 @@
         "wp-glasgow-green",
         "wp-glasgow-royal-infirmary",
         "wp-glasnost",
+        "wp-glasses",
         "wp-globalization",
         "wp-globe-of-gottorf",
         "wp-glorious-revolution",
@@ -4687,6 +4703,7 @@
         "wp-gold-coast-colony",
         "wp-gold-cyanidation",
         "wp-golden-bay-mohua",
+        "wp-golden-gate-bridge",
         "wp-golden-horde",
         "wp-golden-rhinoceros-of-mapungubwe",
         "wp-golden-temple",
@@ -4900,6 +4917,7 @@
         "wp-hanaoka-seishu",
         "wp-hand-of-irulegi",
         "wp-hang-son-doong",
+        "wp-hanging-gardens",
         "wp-hangul",
         "wp-hannibal-alps",
         "wp-hanno",
@@ -4982,6 +5000,7 @@
         "wp-hierakonpolis",
         "wp-high-authority-ecsc",
         "wp-highfield-sheffield",
+        "wp-highland-park-ford-plant",
         "wp-hiiumaa",
         "wp-hijrah",
         "wp-hildegard-of-bingen",
@@ -5510,10 +5529,12 @@
         "wp-johann-sebastian-bach",
         "wp-johannesburg",
         "wp-john-calvin",
+        "wp-john-froelich",
         "wp-john-hawkins",
         "wp-john-herschel",
         "wp-john-i-of-trebizond",
         "wp-john-lawson-explorer",
+        "wp-john-logie-baird",
         "wp-john-r-swanton",
         "wp-john-tebbutt",
         "wp-johnny-mullagh",
@@ -5634,6 +5655,7 @@
         "wp-kargaly",
         "wp-kariba-dam",
         "wp-karim-khan-zand",
+        "wp-karl-drais",
         "wp-karlowitz",
         "wp-karlshorst-museum",
         "wp-karnataka",
@@ -6360,6 +6382,7 @@
         "wp-mauritania",
         "wp-mauritius",
         "wp-maurya-empire",
+        "wp-mausoleum-halicarnassus",
         "wp-mauthausen",
         "wp-mawangdui",
         "wp-mawangdui-silk-texts",
@@ -6660,6 +6683,7 @@
         "wp-narrabeen-man",
         "wp-narva-1700",
         "wp-nasa-silver-mine",
+        "wp-nashtifan",
         "wp-nassau-bahamas",
         "wp-natalia-republic",
         "wp-nataruk",
@@ -6804,6 +6828,7 @@
         "wp-north-korea",
         "wp-north-macedonia",
         "wp-north-rhine-westphalia",
+        "wp-north-river-steamboat",
         "wp-north-sea-empire",
         "wp-north-sea-flood-of-1953",
         "wp-north-vietnam",
@@ -7035,6 +7060,7 @@
         "wp-panjakent",
         "wp-pannonhalma-archabbey",
         "wp-pannonian-avars",
+        "wp-pantheon-rome",
         "wp-paoay-church",
         "wp-papal-states",
         "wp-papeete",
@@ -7117,6 +7143,7 @@
         "wp-persepolis",
         "wp-persian-constitutional-revolution",
         "wp-persian-gulf",
+        "wp-personal-computer",
         "wp-perth",
         "wp-peru",
         "wp-peru-bolivian-confederation",
@@ -7392,6 +7419,7 @@
         "wp-red-turban-rebellions",
         "wp-reform-and-opening-up",
         "wp-reformation-denmark-norway",
+        "wp-refrigerator",
         "wp-rei-amador",
         "wp-reich-chancellery",
         "wp-reichsgau-sudetenland",
@@ -7565,11 +7593,13 @@
         "wp-safavid-shia",
         "wp-safed",
         "wp-saffarid-dynasty",
+        "wp-sagrada-familia",
         "wp-sahachiro-hata",
         "wp-sahelanthropus",
         "wp-sahul",
         "wp-said-bin-sultan",
         "wp-saimaa",
+        "wp-saint-basils-cathedral",
         "wp-saint-boniface",
         "wp-saint-clair-sur-epte",
         "wp-saint-domingue-expedition",
@@ -7746,6 +7776,7 @@
         "wp-seventeen-article-constitution",
         "wp-seventeenth-dynasty-of-egypt",
         "wp-seveso-disaster",
+        "wp-sewing-machine",
         "wp-seychelles",
         "wp-shaanxi",
         "wp-shabaka-stone",
@@ -7907,6 +7938,7 @@
         "wp-skara-brae",
         "wp-skibbereen",
         "wp-skopje-aqueduct",
+        "wp-skylab",
         "wp-slave-trade-act-1807",
         "wp-slavery-abolition-act-1833",
         "wp-slavery-in-brazil",
@@ -8056,6 +8088,7 @@
         "wp-state-university-of-tetova",
         "wp-statherian",
         "wp-statue-of-liberty",
+        "wp-statue-of-zeus",
         "wp-statute-of-kalisz",
         "wp-statute-of-westminster-adoption-act-1942",
         "wp-statute-of-westminster-adoption-act-1947",
@@ -8522,7 +8555,9 @@
         "wp-tell-leilan",
         "wp-telstar-1",
         "wp-temple-inscriptions",
+        "wp-temple-of-artemis",
         "wp-temple-of-bel",
+        "wp-temple-of-heaven",
         "wp-temple-of-the-feathered-serpent",
         "wp-temple-of-the-tooth",
         "wp-templo-mayor",
@@ -8570,6 +8605,7 @@
         "wp-the-little-mermaid-statue",
         "wp-the-night-watch",
         "wp-the-nutcracker",
+        "wp-the-pentagon",
         "wp-the-peony-pavilion",
         "wp-the-pillow-book",
         "wp-the-potato-eaters",
@@ -8616,6 +8652,7 @@
         "wp-tiananmen",
         "wp-tiananmen-1989",
         "wp-tiangong-kaiwu",
+        "wp-tiangong-space-station",
         "wp-tianjin",
         "wp-tianjing-incident",
         "wp-tianwen-1",
@@ -9101,6 +9138,7 @@
         "wp-weimar-republic",
         "wp-weio",
         "wp-wellington",
+        "wp-wenchang-space-launch-site",
         "wp-wenchang-spacecraft-launch-site",
         "wp-wenshang-county",
         "wp-wessex",
@@ -9145,6 +9183,7 @@
         "wp-william-rowan-hamilton",
         "wp-willibrord",
         "wp-wilma-mankiller",
+        "wp-windmill",
         "wp-windover",
         "wp-windward-coast",
         "wp-winged-victory-of-samothrace",
@@ -11035,6 +11074,12 @@
       ]
     },
     {
+      "license": "Fri återanvändning enligt artikeln (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "snl-artemistemplet"
+      ]
+    },
+    {
       "license": "Fritt tillgänglig (PNAS open access), ingen CC-licens; bara länkad för årtal och plats, ingen text kopierad",
       "sourceIds": [
         "wilmshurst-2011-ostpolynesien"
@@ -12292,6 +12337,7 @@
         "commons-musik-morgonstamning",
         "commons-musik-nkosi-plaatje",
         "commons-musik-strauss-donau",
+        "commons-musik-verdi-smirnov",
         "commons-prager-fenstersturz-1618",
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
@@ -12393,6 +12439,9 @@
         "rockhill-1915-toung-pao",
         "symons-1888-krakatoa",
         "us-historian-kosovo",
+        "usa-911-kommissionen-kap1",
+        "usa-911-kommissionen-kap9",
+        "usa-911-kommissionen-noter",
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
@@ -12447,10 +12496,12 @@
         "ncei-japan-2011",
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
+        "noaa-ncei-tsunami-1755",
         "noaa-ncei-tsunami-1960",
         "noaa-ncei-tsunami-2004",
         "noaa-ncei-tsunami-2011",
         "noaa-sos-chile-1960",
+        "noaa-sos-lissabon-1755",
         "noaa-sos-sumatra-2004"
       ]
     },
@@ -14027,6 +14078,12 @@
       ]
     },
     {
+      "license": "Public domain i USA (NASA)",
+      "sourceIds": [
+        "nasa-tunguska-workshop-2018"
+      ]
+    },
+    {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
         "noaa-ncei-tsunami-1700"
@@ -14315,6 +14372,14 @@
       ]
     },
     {
+      "license": "arXiv:s licens (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "olchovatov-evenki-2024",
+        "olchovatov-forestfalls-2021",
+        "olchovatov-ogonvittnen-2023"
+      ]
+    },
+    {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
         "fordham-oau-charter",
@@ -14447,6 +14512,12 @@
       "license": "© Elsevier (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "dinapoli-2020-rapa-nui"
+      ]
+    },
+    {
+      "license": "© Empire State Realty Trust (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "esbnyc-history"
       ]
     },
     {
@@ -14648,13 +14719,15 @@
         "lex-vasterbotten",
         "lex-vastergotland",
         "lex-vastmanland",
-        "lex-vaxjo"
+        "lex-vaxjo",
+        "lex-zeusstatuen"
       ]
     },
     {
       "license": "© Livius.org (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "livius-leptis-magna-circus"
+        "livius-leptis-magna-circus",
+        "livius-rhodes"
       ]
     },
     {
@@ -15054,12 +15127,16 @@
     {
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "unesco-1018",
         "unesco-1081",
         "unesco-1402",
         "unesco-1499",
         "unesco-1680",
         "unesco-255",
+        "unesco-278",
         "unesco-326",
+        "unesco-426",
+        "unesco-438",
         "unesco-576",
         "unesco-613",
         "unesco-707",
