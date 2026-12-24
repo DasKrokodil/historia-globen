@@ -422,7 +422,9 @@ def humor_problems(doc, events_by_id):
     return found
 
 
-QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
+QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566); samma gränser i js/citat-rules.js
+QUOTE_SONG_MAX = 100  # låttexter (song) med short-quote, beslut 2026-12-24
+QUOTE_SONG_LINES = 2
 
 
 def perspektiv_problems(doc, src_ids, event_ids):
@@ -493,6 +495,12 @@ def citat_problems(doc, src_ids, event_ids):
         text = original.get('text')
         if q.get('rights') == 'short-quote' and isinstance(text, str) and len(text) > QUOTE_SHORT_MAX:
             found.append(f'{where}: ett kort citat (short-quote) får vara högst {QUOTE_SHORT_MAX} tecken, är {len(text)}')
+        if q.get('rights') == 'short-quote':
+            work = q.get('work').get('sv') if isinstance(q.get('work'), dict) else None
+            if q.get('song') is True and isinstance(text, str) and (len(text) > QUOTE_SONG_MAX or len(text.strip().splitlines()) > QUOTE_SONG_LINES):
+                found.append(f'{where}: ett kort citat ur en låttext får vara högst {QUOTE_SONG_LINES} rader och {QUOTE_SONG_MAX} tecken')
+            if q.get('song') is not True and isinstance(work, str) and re.search(r'\b(sång|låt)\b', work, re.I):
+                found.append(f'{where}: work säger sång eller låt, då krävs song: true')
         lang = original.get('lang')
         translation = q.get('translation')
         if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:

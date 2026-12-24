@@ -906,10 +906,11 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
   - `year`: astronomisk årsräkning som händelserna; `edtf` vid osäkert eller ungefärligt datum.
   - `event`: valfritt id i `events.json`. Ett klick på citatet hoppar till året och öppnar faktarutan.
   - `sources[]`: minst en `{ id, locator }`. `id` finns i `sources.json`, och `locator` är den exakta platsen i källan (sida, vers, rad, tidpunkt i inspelningen, avsnitt).
-  - `rights`: `public-domain` (verket är fritt) eller `short-quote` (kort citat med källhänvisning enligt citaträtten, högst 300 tecken i `original.text`).
+  - `rights`: `public-domain` (verket är fritt) eller `short-quote` (kort citat med källhänvisning enligt citaträtten, högst 300 tecken i `original.text`). Poster med `short-quote` omfattas inte av CC BY 4.0, varken originalet eller översättningen, och kortet säger det ([beslut 2026-12-24](beslut/2026-12-24-korta-citat-licens-och-langd.md)).
+  - `song`: `true` när citatet är ur en låttext. Ett kort citat (`short-quote`) ur en låttext är högst två rader och 100 tecken. Fältet krävs när `rights` är `short-quote` och `work.sv` säger "sång" eller "låt".
   - `attributed`: `{ reason }`, bara när citatet tillskrivs personen men inte kan beläggas. Det visas öppet som "tillskrivs" med skälet och kan inte få `two-sources`. Hellre utesluts citatet.
   - `note`: öppen not om osäker ordalydelse eller datum, till exempel "Källorna skiljer sig".
-  - `context`: en kort kontextrad. Den krävs för citat från en omstridd person.
+  - `context`: en kort kontextrad. Den krävs för alla `short-quote` och för citat från en omstridd person.
   - `review`: `draft`, `source-checked` eller `two-sources`, som övrig data. `draft` visas inte.
 
 ## `ord.json`: språklabbets ord (#4200)
