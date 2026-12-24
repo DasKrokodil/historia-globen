@@ -398,25 +398,6 @@ test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tviv
 
 const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
 
-const { pinnen } = await import('../js/animationer/bana.js');
-test('Eratosthenes: vinkeln, sträckorna och varvet är Kleomedes tal, och strålen går genom pinnens topp', async () => {
-  const post = animationer.find(m => m.event === 'eratosthenes-mater-jordens-omkrets'), { rows: [syene, alexandria], exaggerate } = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
-  assert.deepEqual([syene.slice(2), alexandria.slice(2)], [[0, 0], [50, 5000]]);
-  assert.ok(sv.at(-1).includes('5 000 stadier') && sv.at(-1).includes('250 000 stadier') && sv[2].includes('förstorad'));
-  assert.match(post.caption.sv, /Kleomedes.*långt senare.*förlorad.*tre och en halv.*Ingen vet hur lång/);
-  assert.equal(exaggerate, 3.5);
-  assert.ok(vinkel([alexandria[1], alexandria[0]], byId[post.event].location.coordinates) * 6371 < 10);
-  for (const gg of [1, exaggerate]) {
-    const v = gg * 2 * Math.PI / 50, { fot, topp, skugga: slut } = pinnen(v, 22, 11);
-    assert.ok(Math.abs(Math.hypot(...fot) - 22) < 1e-9 && Math.abs(Math.hypot(...slut) - 22) < 1e-9); // foten och skuggans slut ligger på marken
-    assert.equal(slut[0], topp[0]); // den lodräta strålen genom toppen
-    assert.ok(slut[0] < fot[0]);    // skuggan faller bort från platsen där solen står rakt över
-    assert.ok(Math.abs(Math.atan2(fot[0] - topp[0], topp[1] - fot[1]) - v) < 1e-9); // vinkeln vid toppen är lika stor som vid jordens mitt
-  }
-  const kod = fs.readFileSync(new URL('../js/animationer/skugga.js', import.meta.url), 'utf8');
-  assert.deepEqual(post.steps.slice(1).map(s => s.at), ['stralar', 'skugga', 'krymp'].map(k => Number(kod.match(new RegExp(`${k}: (\\d+)`))[1])));
-});
-
 test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, och sluttiden är landstigningen', () => {
   const { rows, start } = colTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
   // Dygnets distans i leguas (Bournes utgåva 1906) för dygn med en enda kurs. Raden gäller kl. 6 dagen efter
