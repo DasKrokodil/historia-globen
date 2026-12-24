@@ -45,6 +45,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
+# Bara för tests/validate-schema-test.py (#4581): --hoppa=platser,genererat hoppar över de två långsamma stegen (8f och 10),
+# som de medvetna felen inte rör. Bygget (scripts/build-site.sh) och CI:s kontroll av dist/ anger aldrig flaggan.
+SKIP = {name for a in sys.argv[2:] if a.startswith('--hoppa=') for name in a.split('=', 1)[1].split(',')}
 ROOT = Path(__file__).resolve().parent.parent
 
 # Får aldrig publiceras. Mappar anges med / på slutet.
@@ -932,9 +935,9 @@ if moments:
     events_by_id = {e.get('id'): e for e in events['events']}
     for m in moments.get('moments', []):
         mid = m.get('event')
-        if mid in seen_moments:
-            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
-        seen_moments.add(mid)
+        if (mid, m.get('type')) in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick av samma typ')
+        seen_moments.add((mid, m.get('type')))
         if mid not in ev_ids:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
@@ -1063,6 +1066,8 @@ if orbits:
         if oid in seen_orbits:
             err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
         seen_orbits.add(oid)
+        if o.get('event') is not None and o['event'] not in ev_ids:
+            err(f"data/rymd-banor.json ({oid}): händelsen {o['event']} finns inte i events.json")
         own = set(o.get('sources', []))
         for s in own:
             if s not in src_ids:
@@ -1525,7 +1530,7 @@ def country_warnings(inside):
 
 # 8f. Platser (#579): kurerade kort om platsers historia med dagens gräns som kontur. Händelserna ligger inom gränsen
 # (räknas vid körning i js/place-geo.js), så här kontrolleras källor, gräns och att det finns något att visa.
-if places_doc is not None:
+if places_doc is not None and 'platser' not in SKIP:
     validate_schema_file('data/platser.json', places_doc, 'platser.schema.json')
     # partOf är landets id (#1947, beslut 2026-11-18): landet finns, är ett land, har nameIn (frasen på kortet) och pekar inte vidare
     places_by_id = {p.get('id'): p for p in places_doc.get('places', [])}
@@ -1914,7 +1919,7 @@ for e in events['events']:
 TOOL = ROOT / 'tools' / 'dela_data.py'
 if not TOOL.is_file():
     err(f'{TOOL} saknas: data/events.json och de uppdelade filerna i data/genererat/ kan inte kontrolleras')
-elif (ROOT / 'data/empires/index.json').is_file():
+elif 'genererat' not in SKIP and (ROOT / 'data/empires/index.json').is_file():
     import importlib.util
     spec = importlib.util.spec_from_file_location('dela_data', TOOL)
     dela_data = importlib.util.module_from_spec(spec)
