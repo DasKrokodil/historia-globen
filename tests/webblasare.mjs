@@ -4077,11 +4077,11 @@ async function run(browser, vp) {
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
+      { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'pinatubos-utbrott-1991', scen: 'balte' },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
-      { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
