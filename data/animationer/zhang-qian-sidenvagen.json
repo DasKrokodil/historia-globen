@@ -1,0 +1,119 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "hour räknas här i år (startYear): år 0 är 138 f.Kr. Årtalen följer Hirths tidtavla 1917: avfärd och fångenskap 138 f.Kr., flykten, Ta-yüan (Fergana), K'ang-kü (Sogdiana), yuezhi och Ta-hia (Baktrien) 128, hemväg och ny fångenskap nära Lop Nor 127, hemma 126. Shiji 123 säger att han hölls kvar mer än tio år, nådde Fergana efter några tiotal dagar, stannade ett helt år i Baktrien, hölls kvar mer än ett år andra gången, och att två av över hundra män återvände efter tretton år. Källorna skiljer sig om hemkomsten: Store norske leksikon och Wikipedia anger 125 f.Kr. Andelen av året (till exempel 10,6) är vald så att uppehållen blir så långa som källan säger; den står inte i källan. Källorna anger bara länder och några landmärken: vägen är ungefärlig och följer Sidenvägens orter i data/routes/sidenvagen.json. Orternas lägen är ur Wikidata. Shiji låter honom avresa från Lung-si (Gansu); starten i Chang’an, huvudstaden, är vald. Första gången fördes han till shanyun, xiongnus härskare, på okänd plats; punkten i Hexikorridoren (Wuwei) är vald på vägen, och Miran står för Hirths \"nära Lop Nor\". Kokand står för Fergana (Ta-yüan), Balkh för Baktrien (Ta-hia) och Samarkand (Natural Earth) för Sogdiana (K'ang-kü), som inte nämns i texten. Att han gick norr om Tarimbäckenet på utvägen är ett antagande; källan säger bara västerut.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "hirth-1917-chang-kien",
+  "figures": [
+    "rider"
+  ],
+  "startYear": -137,
+  "doubt": [[0, 33]],
+  "places": [
+    {
+      "row": 0,
+      "side": "west",
+      "dy": 30,
+      "name": {
+        "sv": "Chang’an",
+        "en": "Chang’an",
+        "de": "Chang’an",
+        "es": "Chang’an",
+        "fr": "Chang’an"
+      }
+    },
+    {
+      "row": 2,
+      "reveal": "reached",
+      "side": "east",
+      "dy": -30,
+      "name": {
+        "sv": "Fånge",
+        "en": "Captive",
+        "de": "Gefangen",
+        "es": "Preso",
+        "fr": "Captif"
+      }
+    },
+    {
+      "row": 13,
+      "reveal": "reached",
+      "side": "west",
+      "sideSmall": "east",
+      "dy": -28,
+      "name": {
+        "sv": "Fergana",
+        "en": "Fergana",
+        "de": "Fergana",
+        "es": "Fergana",
+        "fr": "Ferghana"
+      }
+    },
+    {
+      "row": 16,
+      "reveal": "reached",
+      "side": "east",
+      "dy": 26,
+      "name": {
+        "sv": "Baktrien",
+        "en": "Bactria",
+        "de": "Baktrien",
+        "es": "Bactriana",
+        "fr": "Bactriane"
+      }
+    },
+    {
+      "row": 25,
+      "reveal": "reached",
+      "side": "east",
+      "dy": -32,
+      "name": {
+        "sv": "Lop Nor",
+        "en": "Lop Nor",
+        "de": "Lop Nor",
+        "es": "Lop Nor",
+        "fr": "Lop Nor"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0.0, 34.308, 108.858],
+    [0, 0.207, 36.1, 103.8],
+    [0, 0.3, 37.9, 102.6],
+    [0, 10.4, 37.9, 102.6],
+    [0, 10.412, 38.9, 100.5],
+    [0, 10.423, 39.7, 98.5],
+    [0, 10.436, 40.5, 95.8],
+    [0, 10.465, 40.5, 89.8],
+    [0, 10.483, 41.8, 86.2],
+    [0, 10.498, 41.6, 82.9],
+    [0, 10.511, 41.2, 80.2],
+    [0, 10.534, 39.5, 76.0],
+    [0, 10.541, 40.6, 75.4],
+    [0, 10.562, 40.5, 70.9],
+    [0, 10.581, 39.67, 66.94],
+    [0, 10.597, 37.2, 67.3],
+    [0, 10.6, 36.8, 66.9],
+    [0, 11.6, 36.8, 66.9],
+    [0, 11.604, 37.2, 67.3],
+    [0, 11.644, 39.7, 73.0],
+    [0, 11.662, 39.5, 76.0],
+    [0, 11.673, 38.4, 77.2],
+    [0, 11.692, 37.1, 79.9],
+    [0, 11.711, 37.8, 82.8],
+    [0, 11.728, 38.1, 85.5],
+    [0, 11.75, 39.2, 88.9],
+    [0, 12.8, 39.2, 88.9],
+    [0, 12.838, 40.1, 94.7],
+    [0, 12.846, 40.5, 95.8],
+    [0, 12.864, 39.7, 98.5],
+    [0, 12.879, 38.9, 100.5],
+    [0, 12.895, 37.9, 102.6],
+    [0, 12.912, 36.1, 103.8],
+    [0, 12.95, 34.308, 108.858]
+  ]
+}
