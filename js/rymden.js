@@ -33,6 +33,7 @@ export async function createRymden(app) {
   $('labels').before(skyltar); // före markörerna: händelserna ligger överst och får trycket
   let aktiva = [], tid = 0, forra = null, stoppad = false, pxNu = 0, pa = true;
   try { pa = localStorage.getItem(NYCKEL) !== '0'; } catch { /* utan lagring */ }
+  app.rymdPa = () => pa; // raketen vid uppskjutningen följer samma val (js/uppskjutning.js)
   const lugn = () => layers.calm || reducerad.matches;
   const visas = () => pa && !globe.regionOpen && !$('app').matches(LAGEN) && store.state.domain !== 'geologic' && !store.state.range;
   const synlig = () => visas() && $('flat-view').hidden;
@@ -62,6 +63,7 @@ export async function createRymden(app) {
   if (symboler?.parentElement === $('layer-menu')) symboler.before(val); else $('layer-menu').append(val);
   ruta.addEventListener('change', () => {
     pa = ruta.checked;
+    if (!pa) app.stoppaRaket?.();
     try { localStorage.setItem(NYCKEL, pa ? '1' : '0'); } catch { /* utan lagring */ }
     synka();
   });

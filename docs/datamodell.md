@@ -913,7 +913,7 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
 Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
 
 - `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
-- `moments[]`, högst en post per händelse och typ (`pulse` visas för alla, `launch` bara i provläget Rymden, #454):
+- `moments[]`, högst en post per händelse och typ (`pulse` är en ring; `launch` är ringen och en raket, #454, #4670; valfritt `from` är en annan händelse vars plats är uppskjutningsplatsen):
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
   - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `reveal` och `portrait` finns inte än.
   - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.

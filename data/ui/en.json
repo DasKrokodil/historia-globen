@@ -2208,8 +2208,8 @@
   "rymd.note": "Schematic orbits, not real positions or heights",
   "rymd.stop": "Stop the orbits",
   "rymd.start": "Start the orbits",
-  "prova.rymden.rocket": "The rocket and its path are illustrations",
+  "rymd.rocket": "The rocket and its path are illustrations",
   "layer.spaceObjects": "Moving space objects",
-  "layer.spaceObjectsNote": "satellites and space stations circling the globe, from the year they were launched",
+  "layer.spaceObjectsNote": "satellites and space stations circling the globe, from the year they were launched, and the rocket at launches",
   "rymd.open": "{name}, space object: show the launch"
 }

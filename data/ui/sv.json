@@ -2083,8 +2083,8 @@
   "rymd.note": "Schematiska banor, inte verkliga positioner eller höjder",
   "rymd.stop": "Stanna banorna",
   "rymd.start": "Starta banorna",
-  "prova.rymden.rocket": "Raketen och färdvägen är illustrationer",
+  "rymd.rocket": "Raketen och färdvägen är illustrationer",
   "layer.spaceObjects": "Rymdobjekt i rörelse",
-  "layer.spaceObjectsNote": "satelliter och rymdstationer som kretsar runt globen, från året de sköts upp",
+  "layer.spaceObjectsNote": "satelliter och rymdstationer som kretsar runt globen, från året de sköts upp och raketen vid uppskjutningar",
   "rymd.open": "{name}, rymdobjekt: visa uppsändningen"
 }

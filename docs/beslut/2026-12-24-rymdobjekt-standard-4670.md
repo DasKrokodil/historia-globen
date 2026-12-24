@@ -12,7 +12,8 @@ DasKrokodil, 2026-12-24: "De flyter på bra och de är intressanta och går att 
 4. **Visas inte** i turer, lektioner, på duken, i fokus, jämförelse, tidsintervall, regionvyn, jordens historia och Platt karta.
 5. **Stanna banorna** står i en rad under årtalet tillsammans med "Schematiska banor, inte verkliga positioner eller höjder". Lugn rörelse och `prefers-reduced-motion` håller allt stilla.
 6. Händelsernas markörer ligger överst: skyltarna ritas under dem och tar inte deras tryck. När bara banorna rör sig ritas cirka 30 bilder i sekunden.
-7. Raketen vid uppskjutningen (#454) ligger kvar bakom `?prova=rymden`.
+7. **Raketen vid uppskjutningen (#454) är också standard** (DasKrokodil gillade den, tillägg i #4670). Valet i Lager döljer raketen; ringen och knappen Spela ögonblick hör till lagret Ögonblick och finns kvar.
+8. **Gagarin (1961) blir en sjunde uppskjutning** (DasKrokodil sa ja, tillägg i #4670). Händelsens plats är landningen, så ögonblicket har det nya valfria fältet `from: sputnik` och spelas vid Sputniks plats, Bajkonur. Båda händelserna säger att starten skedde i Bajkonur; inga nya fakta eller koordinater.
 
 ## Berör
-`js/rymden.js`, `js/main.js`, `js/model.js` (`loadOrbitObjects`), `css/style.css`, `data/ui/*.json`, `tests/webblasare.mjs`.
+`js/rymden.js`, `js/uppskjutning.js`, `js/layers/moments.js`, `data/moments.json`, `schemas/moments.schema.json`, `scripts/validate-site.py`, `js/main.js`, `js/model.js` (`loadOrbitObjects`), `css/style.css`, `data/ui/*.json`, `tests/webblasare.mjs`.

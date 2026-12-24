@@ -3187,32 +3187,28 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Uppskjutningen i provläget Rymden: Spela ögonblick lyfter en raket, Lugn rörelse visar ingen, inget utan parametern', async () => {
-    for (const lugn of [false, true]) {
-      const { tp, tctx, errs } = await touchPage(vp, lugn ? { reducedMotion: 'reduce' } : {});
+  await check('Uppskjutningen (#454, #4670): Spela ögonblick lyfter en raket utan parameter, Lugn rörelse och avstängt val i Lager visar ingen', async () => {
+    for (const lage of ['på', 'lugn', 'avstängd']) {
+      const { tp, tctx, errs } = await touchPage(vp, lage === 'lugn' ? { reducedMotion: 'reduce' } : {});
       try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        const oppna = async sok => {
-          await tp.goto(`${BASE}${sok}#y=1957&l=events,moments`, { waitUntil: 'domcontentloaded' });
+        if (lage === 'avstängd') await tp.addInitScript(() => localStorage.setItem('hg-rymdobjekt', '0'));
+        for (const [id, ar] of lage === 'på' ? [['sputnik', 1957], ['gagarin-vostok-1', 1961]] : [['sputnik', 1957]]) {
+          await tp.goto(`${BASE}?lugnt=${id}#y=${ar}&l=events,moments`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-          await tp.locator('#event-list .event-btn[data-id="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
-          await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="sputnik"]').click());
-          await tp.locator('#detail[data-event-id="sputnik"]').waitFor({ state: 'visible', timeout: T.step });
-        };
-        if (!lugn) {
-          await oppna('');
-          await tp.waitForTimeout(500);
-          if (await tp.locator('#detail [data-moment]').count()) throw new Error('knappen finns utan parametern');
-        }
-        await oppna('?prova=rymden');
-        await tp.locator('#detail [data-moment]').click();
-        if (lugn) {
-          await tp.waitForTimeout(500);
-          if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error('raketen syns i Lugn rörelse');
-        } else {
-          await tp.locator('#globe-canvas[data-raket="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
-          await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning.png`) });
-          await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+          await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+          await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
+          await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ state: 'visible', timeout: T.step });
+          await tp.locator('#rymd-val').waitFor({ state: 'attached', timeout: T.load });
+          await tp.locator('#raket-note').waitFor({ state: 'attached', timeout: T.load });
+          await tp.locator('#detail [data-moment]').click();
+          if (lage !== 'på') {
+            await tp.waitForTimeout(500);
+            if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error(`raketen syns (${lage})`);
+          } else {
+            await tp.locator(`#globe-canvas[data-raket="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+            await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning-${id}.png`) });
+            await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+          }
         }
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }

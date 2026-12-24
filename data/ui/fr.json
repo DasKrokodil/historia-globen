@@ -2208,8 +2208,8 @@
   "rymd.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "rymd.stop": "Arrêter les orbites",
   "rymd.start": "Relancer les orbites",
-  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "rymd.rocket": "La fusée et sa trajectoire sont des illustrations",
   "layer.spaceObjects": "Objets spatiaux en mouvement",
-  "layer.spaceObjectsNote": "des satellites et des stations spatiales qui tournent autour du globe, depuis l’année de leur lancement",
+  "layer.spaceObjectsNote": "des satellites et des stations spatiales qui tournent autour du globe, depuis l’année de leur lancement, et la fusée lors des lancements",
   "rymd.open": "{name}, objet spatial : voir le lancement"
 }

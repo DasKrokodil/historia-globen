@@ -2208,8 +2208,8 @@
   "rymd.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
   "rymd.stop": "Detener las órbitas",
   "rymd.start": "Iniciar las órbitas",
-  "prova.rymden.rocket": "El cohete y su trayectoria son ilustraciones",
+  "rymd.rocket": "El cohete y su trayectoria son ilustraciones",
   "layer.spaceObjects": "Objetos espaciales en movimiento",
-  "layer.spaceObjectsNote": "satélites y estaciones espaciales que giran alrededor del globo, desde el año de su lanzamiento",
+  "layer.spaceObjectsNote": "satélites y estaciones espaciales que giran alrededor del globo, desde el año de su lanzamiento, y el cohete en los lanzamientos",
   "rymd.open": "{name}, objeto espacial: ver el lanzamiento"
 }

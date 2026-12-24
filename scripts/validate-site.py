@@ -964,6 +964,8 @@ if moments:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
+        if 'from' in m and not isinstance((events_by_id.get(m['from']) or {}).get('location', {}).get('coordinates'), list):
+            err(f'data/moments.json: händelsen {mid} hämtar platsen från {m["from"]}, som saknas i events.json eller saknar punkt')
     # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
     seen_journeys = set()
     for jn in moments.get('journeys', []):
