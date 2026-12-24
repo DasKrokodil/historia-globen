@@ -34,6 +34,7 @@
         "type": "object", "required": ["name"], "additionalProperties": false,
         "properties": {
           "row": { "type": "integer", "minimum": 0 },
+          "step": { "type": "integer", "minimum": 0, "description": "Bara scenen minne: steget då punkten tänds, om det inte är samma nummer som raden." },
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east", "over"], "description": "over (minne): mitt över pricken, för en lång skylt på smal skärm." },

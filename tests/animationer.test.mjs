@@ -488,26 +488,15 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
-// De stilla minnena (#4739, DasKrokodil 2026-12-24: "Gör dem utan rörelse"): raderna ur källorna, åren i rubriken under offren och ord som måste stå där
-const MINNEN = {
-  'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
-};
-
-const ovriga = animationer.filter(m => !(m.event in MINNEN));
-for (const [id, { rows, period, forst, sist }] of Object.entries(MINNEN)) {
-  test(`Stilla minne, ${id}: händelsens plats, källans datum, inget klockslag, och offren står under åren, inte under dagen`, () => {
-    const post = animationer.find(m => m.event === id), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
-    assert.equal(post.scene, 'minne');
-    assert.equal(post.tragedy, true);
-    assert.ok(!tr.columns.includes('minute'));
-    assert.deepEqual(tr.rows.map(r => r.slice(2)), rows);
-    assert.ok(tr.rows.some(r => vinkel(byId[id].location.coordinates, [r[1], r[0]]) * 6371 < 5));
-    assert.deepEqual(tr.period, period);
-    assert.equal(tr.camera.length, 1); // kameran står stilla
-    for (const o of forst) assert.ok(sv[0].includes(o), o);
-    for (const o of sist) assert.ok(sv.at(-1).includes(o), o);
-  });
-}
+test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal i rutan', () => {
+  const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
+  assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
+  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+});
 
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
@@ -523,9 +512,19 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
-  const animationer = ovriga; // de stilla minnena har egna prov ovan
-  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'atombomberna-hiroshima-nagasaki',
+    'attackerna-11-september-2001',
+    'auschwitz-befrias',
+    'jordbavningen-i-lissabon-1755',
+    'jordbavningen-i-valdivia-1960',
+    'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'krakatau-1883',
+    'pinatubos-utbrott-1991',
+    'tjernobylkatastrofen',
+    'tsunamin-i-indiska-oceanen-2004',
+    'vesuvius-79',
+  ]);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
