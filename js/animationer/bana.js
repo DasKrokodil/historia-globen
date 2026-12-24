@@ -37,10 +37,34 @@ export const klockslag = min => `${String(Math.floor(min / 60) % 24).padStart(2,
 /** Enhetsvektorn vid riktningen p som pekar bort från s längs himlen: så syns en komets svans (p och s är enhetsvektorer med clone, dot och addScaledVector). */
 export const bortFran = (p, s) => p.clone().multiplyScalar(p.dot(s)).addScaledVector(s, -1).normalize();
 
-/** Väderstrecket (grader, 0 = norr, 90 = öster) från platsen a mot platsen b, båda [lon, lat], längs storcirkeln. */
+// ---------- Vågor från en punkt (vag.js): avstånd i radianer längs jordytan, riktning i grader från norr medsols ----------
+/** Riktningen från a mot b, båda [lon, lat]. */
 export function riktning([lo1, la1], [lo2, la2]) {
-  const d = (lo2 - lo1) * RAD, a = la1 * RAD, b = la2 * RAD;
-  return (Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d)) / RAD + 360) % 360;
+  const d = (lo2 - lo1) * RAD, y = Math.sin(d) * Math.cos(la2 * RAD);
+  return (Math.atan2(y, Math.cos(la1 * RAD) * Math.sin(la2 * RAD) - Math.sin(la1 * RAD) * Math.cos(la2 * RAD) * Math.cos(d)) / RAD + 360) % 360;
+}
+/** Platsen [lon, lat] på avståndet d (radianer) från a i riktningen az (grader). */
+export function flytta([lon, lat], az, d) {
+  const s = Math.sin(lat * RAD) * Math.cos(d) + Math.cos(lat * RAD) * Math.sin(d) * Math.cos(az * RAD);
+  const dl = Math.atan2(Math.sin(az * RAD) * Math.sin(d) * Math.cos(lat * RAD), Math.cos(d) - Math.sin(lat * RAD) * s);
+  return [((lon + dl / RAD + 540) % 360) - 180, Math.asin(kl(s, -1, 1)) / RAD];
+}
+/** Vågens fart (radianer per timme) i varje hel riktning 0–359, vägd ur platserna { az, fart, vikt }: de som ligger åt samma håll väger mest. */
+export const fartRunt = platser => Array.from({ length: 360 }, (_, az) => {
+  let summa = 0, vikt = 0;
+  for (const p of platser) { const d = Math.abs((p.az - az + 540) % 360 - 180), v = (p.vikt ?? 1) / (1 + (d / 3) ** 2); summa += p.fart * v; vikt += v; }
+  return summa / vikt;
+});
+/** En våg som har gått sträckan s (radianer) runt klotet är s, 2π − s … från platsen: den samlas i motpunkten och kommer tillbaka. */
+export const veck = s => Math.abs((s + Math.PI) % (2 * Math.PI) - Math.PI);
+/** Hur långt (radianer) en havsvåg når i riktningen az innan den möter land som är bredare än stopp. Öar passeras. arLand([lon, lat]) */
+export function rackvidd(fran, az, arLand, stopp = 0.06, steg = 0.005) {
+  let land = 0;
+  for (let d = steg; d < Math.PI; d += steg) {
+    land = arLand(flytta(fran, az, d)) ? land + steg : 0;
+    if (land > stopp) return d - land;
+  }
+  return Math.PI;
 }
 
 // ---------- Rutter (js/animationer/rutt.js). En rad i track: figur, timme, latitud, longitud och ibland signal ----------

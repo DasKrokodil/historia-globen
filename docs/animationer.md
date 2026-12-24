@@ -90,6 +90,15 @@ ENDAST="Animationer" BREDD=mobil node tests/webblasare.mjs 8000
 
 Titta själv på globen, i Platt karta och med lugn rörelse.
 
+## Vågen: `vag`
+En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960 är förlagan.
+
+- `columns`: `["lat", "lon", "minutes"]`, en rad per uppmätt plats. `minutes` räknas från `start` (UTC).
+- `hours` är hur många timmar som visas och `play` mellan vilka millisekunder. En plats som nås efter *h* timmar tänds vid `play[0] + (play[1] − play[0]) · h / hours`; använd samma tal i `steps`.
+- `camera`: rader med timme, latitud, longitud och zoom. `places`: platserna med namn (högst fyra eller fem); utan `row` är det startplatsen, `wide` visas bara på bred skärm, `side` (`west`) sätter namnet till vänster och `dy` flyttar det i höjdled.
+- Farten åt varje håll vägs ihop ur platsernas tider (`fartRunt`), så fronten är utjämnad. Provet i `tests/animationer.test.mjs` kräver att den når varje plats inom en timme från den uppmätta tiden, och de namngivna platserna, som väger tyngre, inom en halvtimme. Utelämna mätare inne i vikar och skriv i `notes` vilka som är borta och varför.
+- En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
+
 ## Prov att den syns
 
 Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.

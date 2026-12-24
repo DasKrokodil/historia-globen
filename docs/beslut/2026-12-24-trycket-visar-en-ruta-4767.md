@@ -11,7 +11,9 @@
 Punkt 1 ersätter "ett tryck öppnar kortet" i [2026-11-13-tryck-pa-plats.md](2026-11-13-tryck-pa-plats.md). Företrädet för markörer, vägar och religioner är oförändrat, och ett tryck på platsen man redan följer öppnar fortfarande dess kort. Raden "Länder och landskap här" är kvar.
 
 ## Var det gäller
-Byggt som provlägena `platsruta` och `lander`, som står i `PA_PA_DEV` (`js/prova.js`): på utan parameter på dev, av i produktion tills DasKrokodil säger till. `?prova=av` visar hur det var förut.
+Byggt som provlägena `platsruta` och `lander`: **av som standard**, också på dev, tills DasKrokodil har bedömt dem (ändrat samma dag; de stod först i `PA_PA_DEV` i `js/prova.js`). Prova båda med `https://dev.historiagloben.se/?prova=platsruta,lander`. Namnet `tryck` är upptaget av #4495.
+
+Innan de släpps för alla ska globens namn för skärmläsare (`globe.label`) och hjälptexterna `help.s4t` och `help.s4k` skrivas om: de beskriver fortfarande att Enter och ett tryck öppnar platsen.
 
 ## Varför
 Inzoomat över Europa öppnade 40–83 % av den synliga globen en plats vid ett tryck, och vägen ut ledde till zoom 1. Mätning och skisser: [regioner-2026-12-24](../ux-review/regioner-2026-12-24/README.md).

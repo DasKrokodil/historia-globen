@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, veck, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -101,6 +101,48 @@ test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg v
   const steg = [{ at: 0 }, { at: 100 }];
   assert.equal(stegVid(steg, 99), steg[0]);
   assert.equal(stegVid(steg, 100), steg[1]);
+});
+
+// ---------- Vågen (js/animationer/vag.js) ----------
+const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(m.track), fran: byId[m.event].location.coordinates }));
+
+test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
+  for (const { m, tr } of vagor) {
+    assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
+    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    assert.ok(tr.play[1] <= m.duration);
+    assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
+  }
+});
+
+test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar när vågen är framme', () => {
+  const { m, tr } = vagor.find(v => v.m.event === 'jordbavningen-i-valdivia-1960');
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv.startsWith(namn)).row];
+  assert.deepEqual(rad('Hilo'), [19.73, -155.055, 14 * 60 + 47]);
+  assert.deepEqual(rad('Kamaishi'), [39.267, 141.883, 22 * 60 + 24]);
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / 60 / tr.hours);
+  assert.equal(m.steps[2].at, at(rad('Hilo')[2]));
+  assert.equal(m.steps[3].at, at(rad('Kamaishi')[2]));
+});
+
+test('tsunamin 1960: den utjämnade fronten når varje mätare inom en timme från den uppmätta tiden, och de namngivna inom en halvtimme', () => {
+  const { tr, fran } = vagor.find(v => v.m.event === 'jordbavningen-i-valdivia-1960');
+  const namn = i => tr.places.some(p => p.row === i);
+  const platser = tr.rows.map(([lat, lon, min]) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60 }));
+  const fart = fartRunt(platser.map(p => ({ az: p.az, fart: p.d / p.h, vikt: namn(platser.indexOf(p)) ? 6 : 1 })));
+  for (const [i, p] of platser.entries()) {
+    assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (namn(i) ? 0.5 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(1)} mot ${p.h.toFixed(1)} h`);
+    const km = p.d * 6371 / p.h;
+    assert.ok(km > 595 && km < 805, `rad ${i}: ${km.toFixed(0)} km/h`); // "600 till 800 kilometer i timmen" i texten
+  }
+});
+
+test('vågens räkning: riktning och avstånd går ihop, vågen viks i motpunkten, och brett land stoppar men öar inte', () => {
+  const a = [-73.4, -38.1], b = [141.9, 39.3], c = flytta(a, riktning(a, b), vinkel(a, b));
+  assert.ok(vinkel(b, c) < 1e-6);
+  assert.ok(Math.abs(veck(Math.PI * 1.5) - Math.PI / 2) < 1e-9 && Math.abs(veck(Math.PI * 2.5) - Math.PI / 2) < 1e-9);
+  assert.ok(Math.abs(rackvidd([0, 0], 90, ([lon]) => lon > 20 && lon < 40) * 180 / Math.PI - 20) < 0.5);
+  assert.equal(rackvidd([0, 0], 90, ([lon]) => lon > 20 && lon < 22), Math.PI);
 });
 
 const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
