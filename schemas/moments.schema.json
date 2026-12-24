@@ -66,15 +66,7 @@
               }
             }
           },
-          "track": {
-            "description": "Rörelsens tal ur en öppnad källa, en rad per tidpunkt. columns namnger talen i varje rad.",
-            "type": "object", "required": ["columns", "source", "rows"], "additionalProperties": false,
-            "properties": {
-              "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-zA-Z]+$" } },
-              "source": { "type": "string", "pattern": ".+" },
-              "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } }
-            }
-          }
+          "track": { "type": "string", "pattern": "^data/animationer/[a-z0-9-]+\\.json$", "description": "Filen med rörelsens mätvärden, hämtas när animationen spelas (schemas/animation-track.schema.json)." }
         }
       }
     }

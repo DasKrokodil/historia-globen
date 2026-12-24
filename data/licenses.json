@@ -7,6 +7,12 @@
   },
   "sourcesByLicense": [
     {
+      "license": "Alla rättigheter förbehållna (Rutgers); bara länkad för kontroll",
+      "sourceIds": [
+        "edison-papers-electric-lamp"
+      ]
+    },
+    {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "jungers-2016-body-size",
@@ -5132,6 +5138,7 @@
         "wp-inca-civil-war",
         "wp-inca-empire",
         "wp-inca-road-system",
+        "wp-incandescent-light-bulb",
         "wp-incas-in-central-chile",
         "wp-incas-parakeet",
         "wp-incoherence-of-the-philosophers",
@@ -6177,6 +6184,7 @@
         "wp-memphis-egypt",
         "wp-menehune-fishpond",
         "wp-mengo-hospital",
+        "wp-menlo-park",
         "wp-merca",
         "wp-mercenary-war",
         "wp-mercia",
@@ -10757,6 +10765,12 @@
       "license": "Ingen licens angiven på sidan (CDC-tidskrift; bara länkad, ingen text kopierad)",
       "sourceIds": [
         "eid-megadrought-mexico"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven på sidan; bara länkad för kontroll",
+      "sourceIds": [
+        "doe-history-light-bulb"
       ]
     },
     {

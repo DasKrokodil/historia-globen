@@ -102,6 +102,7 @@ js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tid
 js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
+js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
@@ -348,7 +349,8 @@ data/upptackt.json    upptäcktsvyn: perspektivraden, den åldrade kartstilen, d
 data/spridning.json   människans spridning: antagna områden och vågor som tolkningar av källorna (#1094)
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
 data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
-data/moments.json     ögonblick: händelser som har ett kort sken på kartan (#2605), och animationer med källor, texter och mätvärden (#4739)
+data/moments.json     ögonblick: händelser som har ett kort sken på kartan (#2605), och animationer med källor och texter (#4739)
+data/animationer/     animationernas mätvärden, en fil per händelse, hämtas när animationen spelas (#4739)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)

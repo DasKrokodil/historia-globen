@@ -8,13 +8,22 @@ import { MomentsLayer } from '../js/layers/moments.js';
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
-const skugga = animationer.find(m => m.scene === 'manskugga');
+const skugga = animationer.find(m => m.scene === 'manskugga'), skuggaTrack = las(skugga.track);
 
 test('varje animation har en scen som finns och som spelaren känner till', () => {
   const spelare = fs.readFileSync(new URL('../js/animationer.js', import.meta.url), 'utf8');
   for (const m of animationer) {
     assert.ok(fs.existsSync(new URL(`../js/animationer/${m.scene}.js`, import.meta.url)), m.scene);
     assert.match(spelare, new RegExp(`^  ${m.scene}: \\(\\) => import\\(`, 'm'));
+  }
+});
+
+test('mätvärdena ligger i egna filer: varje track finns och har rader enligt columns', () => {
+  for (const m of animationer.filter(x => x.track)) {
+    assert.equal(m.track, `data/animationer/${m.event}.json`);
+    const { columns, rows, source } = las(m.track);
+    assert.ok(rows.every(r => r.length === columns.length), m.event);
+    assert.ok(m.sources.includes(source), m.event);
   }
 });
 
@@ -41,7 +50,7 @@ test('en animation ritar inte om lagerbilden medan den spelas och går att stopp
 });
 
 test('månskuggan: en rad per minut, 11:30 till 14:47, och skuggan börjar i Stilla havet och slutar i Afrika', () => {
-  const { rows } = skugga.track;
+  const { rows } = skuggaTrack;
   assert.equal(rows.length, 198);
   rows.forEach((r, i) => assert.equal(r[0], 690 + i));
   assert.deepEqual([klockslag(rows[0][0]), klockslag(rows.at(-1)[0])], ['11:30', '14:47']);
@@ -52,7 +61,7 @@ test('månskuggan: en rad per minut, 11:30 till 14:47, och skuggan börjar i Sti
 });
 
 test('månskuggan: stegen vid Sobral och Príncipe börjar när skuggan är som närmast, inom bandet', () => {
-  const { rows } = skugga.track, tider = [];
+  const { rows } = skuggaTrack, tider = [];
   for (const s of skugga.steps.filter(x => x.event)) {
     const plats = byId[s.event].location.coordinates, i = narmast(rows, plats, [2, 1]);
     assert.equal(s.at, Math.round(800 + 8600 * i / (rows.length - 1)), s.event);
