@@ -3468,7 +3468,9 @@ async function run(browser, vp) {
       return PNG.sync.read(await tp.screenshot());
     };
     const skilda = (a, b) => { let n = 0; for (let i = 0; i < a.data.length; i += 4) if (Math.abs(a.data[i] - b.data[i]) > 24) n++; return n; };
-    const med = await bild(true), brus = skilda(med, await bild(true)), n = skilda(med, await bild(false));
+    let med = await bild(true), brus = Infinity; // vänta tills två bilder i rad är lika (etiketter och glöd tonas in)
+    for (let i = 0; i < 8 && brus > 50; i++) { const ny = await bild(true); brus = skilda(med, ny); med = ny; }
+    const n = skilda(med, await bild(false));
     await bild(true);
     if (n < minst || n < brus * 5) throw new Error(`animationen syns inte: ${n} bildpunkter skiljer (minst ${minst}), brus ${brus}`);
     return `${n} bildpunkter, brus ${brus}`;
@@ -3511,7 +3513,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-      await tp.goto(`${BASE}?prova=animationer&lang=sv#y=2022&l=events,moments`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?prova=animationer&lang=sv#y=2022&c=-20.55,-175.39,1`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
       await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
@@ -3519,6 +3521,7 @@ async function run(browser, vp) {
       await kort.waitFor({ timeout: T.load });
       await tp.waitForTimeout(500);
       if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
+      await fangaAnimation(tp);
       await kort.click();
       await tp.waitForFunction(t => document.querySelector('.animation-text')?.textContent === t, steg[1].text.sv, { timeout: T.load });
       const tokyo = tp.locator('.animation-etikett', { hasText: 'Tokyo' });
@@ -3529,9 +3532,11 @@ async function run(browser, vp) {
       const text = await tp.locator('#animation').innerText();
       if (!text.includes(steg.at(-1).text.sv) || !text.includes('16 januari 11:29') || !text.includes('Illustration, inte skalenlig.')) throw new Error(`slutbildens text: ${text}`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      const syns = await animationSyns(tp, 500);
       await tp.locator('#animation-stang').click();
       await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
+      return syns;
     } finally { await tctx.close(); }
   });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
