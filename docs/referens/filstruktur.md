@@ -60,6 +60,8 @@ js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landn
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
+js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
+js/animationer/           en fil per scen (manskugga.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
@@ -248,7 +250,7 @@ tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
 data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
-data/moments.json     ögonblick (händelse, typ pulse, längd, replay), inga fakta eller texter, schema i schemas/moments.schema.json (#2605)
+data/moments.json     ögonblick (händelse, typ, längd, replay); typen animation har också scen, källor, texter och mätvärden (#4739); schema i schemas/moments.schema.json (#2605)
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor

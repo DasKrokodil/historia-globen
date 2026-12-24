@@ -524,6 +524,14 @@ export class Globe {
     this.invalidate();
   }
 
+  /** Vrider klotet direkt, utan flygning, för en rörelse som räknas ut bild för bild (#4739). */
+  turnTo(lat, lon) {
+    this.autoRotate = false; this._fly = null; this._vel = { x: 0, y: 0 };
+    this.group.rotation.x = this._tilt(lat * DEG);
+    this.group.rotation.y = Math.PI / 2 - (lon + 180) * DEG;
+    this.invalidate();
+  }
+
   /**
    * Var kameran tittar, som { lat, lon, zoom } (#403): omvändningen av flyTo, för tillståndet som JSON.
    * Under en flygning är det målet som räknas, så att ett sparat läge blir dit globen är på väg.
