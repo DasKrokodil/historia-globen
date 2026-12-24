@@ -16,9 +16,10 @@ export function skapa({ post, etikett, smal }) {
     return `${har('toDay') ? form.formatRange(datum(r), datum(r, 'toDay')) : form.format(datum(r))}${har('minute') ? ` ${klockslag(r[kolumn.minute])}` : ''}`;
   };
   const sammaDag = har('minute') && tr.rows.every(r => +datum(r) === +datum(tr.rows[0])); // då räcker klockslaget på skyltarna, och datumet står i rubriken
+  const olikaAr = har('day') && !tr.period && new Set(tr.rows.map(r => r[kolumn.year])).size > 1; // då räcker året på skylten, och hela datumet står i rubriken
   const platser = [];
   for (const p of tr.places) {
-    const r = tr.rows[p.row], steg = p.step ?? p.row, egen = sammaDag ? klockslag(r[kolumn.minute]) : tid(r, tr.period ? lang : kort);
+    const r = tr.rows[p.row], steg = p.step ?? p.row, egen = sammaDag ? klockslag(r[kolumn.minute]) : olikaAr ? String(r[kolumn.year]) : tid(r, tr.period ? lang : kort);
     // Två klockslag på samma plats: den senare skylten visar båda och ersätter den första
     const forra = platser.findLast(q => q.at[0] === r[LON] && q.at[1] === r[LAT]), nar = forra ? `${forra.nar}, ${egen}` : egen;
     // Steget med samma nummer som raden (eller step) berättar om platsen: punkten tänds strax efter att texten har kommit
