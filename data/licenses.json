@@ -372,7 +372,8 @@
         "wamuseum-hougoumont",
         "washu-feeding-cahokia",
         "wikisource-constitution-empire-of-japan",
-        "wright-dickinson-2009-mui-keramik"
+        "wright-dickinson-2009-mui-keramik",
+        "wyohistory-kvinnors-rostratt-1869"
       ]
     },
     {
@@ -11411,6 +11412,12 @@
       ]
     },
     {
+      "license": "Open Government Licence v3.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "representation-of-the-people-act-1918-lagtext"
+      ]
+    },
+    {
       "license": "PNAS-licens (öppen via PMC, ingen CC-licens bekräftad; bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pmc-braun-2019-ledi-geraru"
@@ -14234,6 +14241,12 @@
       ]
     },
     {
+      "license": "Sveriges riksdag (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "riksdagen-kampen-om-rostratten"
+      ]
+    },
+    {
       "license": "U.S. National Library of Medicine, bild från Smithsonian American Art Museum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nlm-native-voices-tullockchisko"
@@ -14359,6 +14372,7 @@
     {
       "license": "© Commonwealth of Australia (bara länkad som källa, ingen text eller bild kopierad)",
       "sourceIds": [
+        "commonwealth-franchise-act-1902-lagtext",
         "parksaustralia-tjukurpa"
       ]
     },
@@ -14445,6 +14459,18 @@
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historyhit-sheffield-fc-1857"
+      ]
+    },
+    {
+      "license": "© Human Rights Watch (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hrw-saudiarabien-kvinnor-2015"
+      ]
+    },
+    {
+      "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ipu-kvinnors-rostratt"
       ]
     },
     {

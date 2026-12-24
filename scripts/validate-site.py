@@ -1121,7 +1121,7 @@ if moments:
         # Animationer (#4739): fakta med källor, till skillnad från ringen och raketen
         extra = ('scene', 'review', 'sources', 'caption', 'steps')
         if m.get('type') != 'animation':
-            if any(k in m for k in (*extra, 'track', 'tragedy')) or m.get('duration', 0) > 4000:
+            if any(k in m for k in (*extra, 'track', 'tragedy', 'events')) or m.get('duration', 0) > 4000:
                 err(f'data/moments.json: {mid} ({m.get("type")}) har fält eller en längd som bara typen animation får ha')
             continue
         if missing := [k for k in extra if k not in m]:
@@ -1140,6 +1140,23 @@ if moments:
         ats = [s.get('at', 0) for s in m.get('steps', [])]
         if ats and (ats[0] != 0 or ats != sorted(set(ats)) or ats[-1] > m.get('duration', 0)):
             err(f'data/moments.json: animationen {mid}: stegens at ska börja på 0, stiga och rymmas i duration')
+        # Scenen serie: händelserna finns, står i årsordning, har varsin skylt och tänds medan klockan går
+        serie = m.get('events', [])
+        if (m.get('scene') == 'serie') != bool(serie) or (m.get('duration', 0) > 20000 and not serie):
+            err(f'data/moments.json: animationen {mid}: events hör till scenen serie, och bara den får vara längre än 20 000 millisekunder')
+        if serie:
+            starts = [(events_by_id.get(i) or {}).get('start') for i in serie]
+            if None in starts or any(not isinstance((events_by_id.get(i) or {}).get('location', {}).get('coordinates'), list) for i in serie):
+                err(f'data/moments.json: serien {mid} har en händelse som saknas i events.json eller saknar punkt')
+            elif starts != sorted(starts) or len(set(serie)) != len(serie) or mid not in serie:
+                err(f'data/moments.json: serien {mid}: events ska stå i årsordning, utan dubbletter, och innehålla händelsen själv')
+            if any((events_by_id.get(i) or {}).get('review') not in ('source-checked', 'two-sources') for i in serie):
+                err(f'data/moments.json: serien {mid} har en händelse som inte är källkontrollerad')
+            if [l.get('event') for l in track.get('labels', [])] != serie:
+                err(f'data/moments.json: serien {mid}: labels i track ska ha samma händelser i samma ordning som events')
+            clock = track.get('clock', [])
+            if clock != sorted(clock) or any(b[1] < a[1] for a, b in zip(clock, clock[1:])) or (clock and clock[-1][0] > m.get('duration', 0)):
+                err(f'data/moments.json: serien {mid}: clock i track ska stiga och rymmas i duration')
         for s in m.get('steps', []):
             if 'event' in s and not isinstance((events_by_id.get(s['event']) or {}).get('location', {}).get('coordinates'), list):
                 err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')
