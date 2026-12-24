@@ -153,6 +153,7 @@
         "louis-riel-institute-languages",
         "macedo-catecismo-kikongo",
         "majewicz-ainu",
+        "mec-uy-triple-alianza",
         "mit-tr-wopanaak-2008",
         "mit-wopanaak",
         "naa-ms104b-navajo",
@@ -187,6 +188,7 @@
         "unesco-cidade-velha",
         "unesco-ich-garifuna",
         "unesco-ich-vedic-chanting",
+        "usp-guerra-do-paraguai",
         "utexas-hittite-online",
         "whitehouse-2004-kusunda",
         "whowaswho-phillips",
@@ -232,6 +234,7 @@
     {
       "license": "Bara länkad källa (tidningsartikel)",
       "sourceIds": [
+        "china-mail-1928-06-11",
         "elcomercio-senora-de-cao-2006",
         "gestion-kene-2008"
       ]
@@ -764,6 +767,7 @@
         "apics-survey-74",
         "apics-survey-75",
         "apics-zamboanga-chabacano",
+        "armada-ar-triple-alianza",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -12359,6 +12363,7 @@
         "nist-fall-parity-reversal",
         "nps-goddard-launching-site",
         "nps-new-colossus",
+        "ourairports",
         "park-1799-travels",
         "pg-don-quijote",
         "pg-frankenstein",
@@ -13840,6 +13845,12 @@
       ]
     },
     {
+      "license": "Public domain (publicerad 1920)",
+      "sourceIds": [
+        "dyson-eddington-davidson-1920"
+      ]
+    },
+    {
       "license": "Public domain (sångens text); webbplatsens licens ej granskad, bara länkad",
       "sourceIds": [
         "gov-za-national-anthem"
@@ -14262,6 +14273,8 @@
         "cbet-3423-chelyabinsk",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
+        "hawaii-aviation-kingsford-smith",
+        "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
     },
@@ -14686,6 +14699,12 @@
       ]
     },
     {
+      "license": "© Secretaría Nacional de Cultura 2021, alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "snc-py-sesquicentenario"
+      ]
+    },
+    {
       "license": "© Singapore Cricket Club (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "scc-humble-beginnings"
@@ -14915,6 +14934,12 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© UNAM, alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "makaran-paraguay-nacionalismo"
       ]
     },
     {
