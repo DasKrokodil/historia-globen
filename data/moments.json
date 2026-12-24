@@ -237,14 +237,15 @@
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "rerf-faq-dodstal",
-        "bulletin-2020-dodstal"
+        "bulletin-2020-dodstal",
+        "wp-hiroshima-nagasaki"
       ],
       "caption": {
-        "sv": "Punkterna visar bara tid och plats. Klockslagen är japansk tid. Dödstalen gäller till slutet av 1945 och skiljer sig mellan källorna; äldre beräkningar är lägre, omkring 110 000 för båda städerna.",
-        "en": "The dots show only time and place. The times are Japanese time. The numbers of deaths run to the end of 1945 and differ between sources; older estimates are lower, about 110,000 for the two cities together.",
-        "de": "Die Punkte zeigen nur Zeit und Ort. Die Uhrzeiten sind japanische Zeit. Die Opferzahlen gelten bis Ende 1945 und unterscheiden sich je nach Quelle; ältere Schätzungen liegen niedriger, bei rund 110.000 für beide Städte zusammen.",
-        "es": "Los puntos muestran solo la hora y el lugar. Las horas son las de Japón. Las cifras de muertos llegan hasta finales de 1945 y varían según la fuente; las estimaciones más antiguas son más bajas, unas 110 000 para ambas ciudades.",
-        "fr": "Les points montrent seulement l’heure et le lieu. Les heures sont celles du Japon. Les nombres de morts vont jusqu’à la fin de 1945 et diffèrent selon les sources ; les estimations plus anciennes sont plus basses, environ 110 000 pour les deux villes."
+        "sv": "Punkterna visar bara tid och plats, i japansk tid. Spannen är RERF:s och gäller två till fyra månader. Städerna själva anger omkring 140 000 och 74 000 till slutet av 1945. Beräkningar från 1940-talet är lägre, omkring 110 000 tillsammans.",
+        "en": "The dots show only time and place, in Japanese time. The ranges are RERF’s and cover two to four months. The cities themselves give about 140,000 and 74,000 by the end of 1945. Estimates from the 1940s are lower, about 110,000 in total.",
+        "de": "Die Punkte zeigen nur Zeit und Ort, in japanischer Zeit. Die Spannen stammen von der RERF und gelten für zwei bis vier Monate. Die Städte selbst nennen rund 140.000 und 74.000 bis Ende 1945. Schätzungen aus den 1940er-Jahren liegen niedriger, bei zusammen rund 110.000.",
+        "es": "Los puntos muestran solo la hora y el lugar, en hora de Japón. Los intervalos son de la RERF y abarcan de dos a cuatro meses. Las propias ciudades dan unas 140 000 y 74 000 hasta finales de 1945. Las estimaciones de la década de 1940 son más bajas, unas 110 000 en total.",
+        "fr": "Les points montrent seulement l’heure et le lieu, à l’heure du Japon. Les fourchettes sont celles de la RERF, sur deux à quatre mois. Les villes elles-mêmes donnent environ 140 000 et 74 000 jusqu’à la fin de 1945. Les estimations des années 1940 sont plus basses, environ 110 000 au total."
       },
       "steps": [
         {
@@ -260,21 +261,21 @@
         {
           "at": 6500,
           "text": {
-            "sv": "Tre dagar senare, klockan 11.02, faller en andra atombomb, över Nagasaki.",
-            "en": "Three days later, at 11.02 a.m., a second atomic bomb falls, on Nagasaki.",
-            "de": "Drei Tage später, um 11.02 Uhr, fällt eine zweite Atombombe, auf Nagasaki.",
-            "es": "Tres días después, a las 11:02, cae una segunda bomba atómica, sobre Nagasaki.",
-            "fr": "Trois jours plus tard, à 11 h 02, une seconde bombe atomique tombe sur Nagasaki."
+            "sv": "Tre dagar senare fäller USA en andra atombomb, över Nagasaki. Den exploderar klockan 11.02.",
+            "en": "Three days later the United States drops a second atomic bomb, on Nagasaki. It explodes at 11.02 a.m.",
+            "de": "Drei Tage später werfen die USA eine zweite Atombombe auf Nagasaki ab. Sie explodiert um 11.02 Uhr.",
+            "es": "Tres días después, Estados Unidos lanza una segunda bomba atómica, sobre Nagasaki. Explota a las 11:02.",
+            "fr": "Trois jours plus tard, les États-Unis larguent une seconde bombe atomique, sur Nagasaki. Elle explose à 11 h 02."
           }
         },
         {
           "at": 13000,
           "text": {
-            "sv": "Det var en tragedi. Ingen vet exakt hur många som dog. Forskningsstiftelsen RERF räknar med 90 000–166 000 i Hiroshima och 60 000–80 000 i Nagasaki. Städernas egna tal är omkring 140 000 och 73 884.",
-            "en": "It was a tragedy. No one knows exactly how many died. The research foundation RERF estimates 90,000–166,000 in Hiroshima and 60,000–80,000 in Nagasaki. The cities’ own figures are about 140,000 and 73,884.",
-            "de": "Es war eine Tragödie. Niemand weiß genau, wie viele starben. Die Forschungsstiftung RERF schätzt 90.000–166.000 in Hiroshima und 60.000–80.000 in Nagasaki. Die Städte selbst nennen rund 140.000 und 73.884.",
-            "es": "Fue una tragedia. Nadie sabe con exactitud cuántas personas murieron. La fundación de investigación RERF calcula entre 90 000 y 166 000 en Hiroshima y entre 60 000 y 80 000 en Nagasaki. Las propias ciudades dan unas 140 000 y 73 884.",
-            "fr": "Ce fut une tragédie. Personne ne sait exactement combien de personnes sont mortes. La fondation de recherche RERF estime leur nombre à 90 000–166 000 à Hiroshima et 60 000–80 000 à Nagasaki. Les villes elles-mêmes donnent environ 140 000 et 73 884."
+            "sv": "Det var en tragedi. Ingen vet exakt hur många som dog; de flesta var civila. Under de första månaderna beräknas 90 000–166 000 ha dött i Hiroshima och 60 000–80 000 i Nagasaki.",
+            "en": "It was a tragedy. No one knows exactly how many died; most were civilians. In the first months, an estimated 90,000–166,000 people died in Hiroshima and 60,000–80,000 in Nagasaki.",
+            "de": "Es war eine Tragödie. Niemand weiß genau, wie viele starben; die meisten waren Zivilisten. In den ersten Monaten starben schätzungsweise 90.000–166.000 Menschen in Hiroshima und 60.000–80.000 in Nagasaki.",
+            "es": "Fue una tragedia. Nadie sabe con exactitud cuántas personas murieron; la mayoría eran civiles. Se calcula que en los primeros meses murieron entre 90 000 y 166 000 en Hiroshima y entre 60 000 y 80 000 en Nagasaki.",
+            "fr": "Ce fut une tragédie. Personne ne sait exactement combien de personnes sont mortes ; la plupart étaient des civils. Dans les premiers mois, on estime qu’il y eut 90 000–166 000 morts à Hiroshima et 60 000–80 000 à Nagasaki."
           }
         }
       ],

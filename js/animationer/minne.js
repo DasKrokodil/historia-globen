@@ -17,7 +17,9 @@ export function skapa({ post, etikett, smal }) {
   const [, lat, lon, zoom] = tr.camera[0];
   return {
     rita(ms) {
+      const slut = post.steps[platser.length]?.at; // sluttexten handlar om hela året: då står året i rubriken, inte ett klockslag
       for (const p of platser) { p.etikett.visa(ms >= p.fran); p.etikett.tand(ms >= p.fran); }
+      if (ms >= slut) return String(tr.rows.at(-1)[AR]);
       return (platser.findLast(p => ms >= p.fran - 1200) ?? platser[0]).klocka;
     },
     kamera: () => ({ lat, lon: lon + (smal() ? 3.5 : 0), zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true }), // står stilla; på mobil lite åt öster så att skyltarna får plats till höger om punkterna
