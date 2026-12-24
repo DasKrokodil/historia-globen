@@ -1,7 +1,7 @@
-// Uppskjutningar i provläget Rymden (?prova=rymden, #454): händelser med typen launch i data/moments.json får knappen Spela ögonblick,
-// och utöver ringen på kartan (js/layers/moments.js) lyfter en liten raket med ett ljusspår från uppskjutningsplatsen. Raketen är en
-// enkel form byggd i koden, alltså en illustration, och färdvägen är densamma för alla. 3D-objekt ovanpå klotet (arkitekturbeslut 4);
-// Platt karta visar bara ringen. Lugn rörelse och prefers-reduced-motion: bara den stilla markeringen. Utan provläget läses typen inte.
+// Uppskjutningar (#454, #4670): händelser med typen launch i data/moments.json har knappen Spela ögonblick, och utöver ringen på kartan
+// (js/layers/moments.js) lyfter en liten raket med ett ljusspår från uppskjutningsplatsen. Raketen är en enkel form byggd i koden, alltså
+// en illustration, och färdvägen är densamma för alla. 3D-objekt ovanpå klotet (arkitekturbeslut 4); Platt karta visar bara ringen.
+// Lugn rörelse och prefers-reduced-motion: bara den stilla markeringen. Valet Rymdobjekt i rörelse i Lager döljer även raketen.
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments } from './model.js';
 import { ui } from './i18n.js';
@@ -30,13 +30,11 @@ function byggRaket() {
 export async function createUppskjutning(app) {
   const { $, data, globe, panel, registry } = app;
   const ogonblick = registry.get('moments');
-  const doc = await loadMoments();
-  const poster = new Map(doc.moments.filter(m => m.type === 'launch' && ogonblick.at(m.event)).map(m => [m.event, m]));
-  for (const [id, m] of poster) ogonblick.items.set(id, m); // knappen och ringen sköts av lagret som för de andra ögonblicken
-  const info = document.createElement('span');
-  info.className = 'prova-figur-info'; info.hidden = true;
-  info.textContent = ui('prova.rymden.rocket');
-  $('prova-note')?.append(info);
+  await loadMoments(); // lagret har då läst in filen (main.js väntar på samma löfte före den här modulen)
+  const info = document.createElement('p');
+  info.id = 'raket-note'; info.className = 'rymd-note'; info.hidden = true;
+  info.textContent = ui('rymd.rocket');
+  $('year-segment').after(info);
   let fard = null; // { grupp, raket, spar, vag }
 
   function stada() {
@@ -66,13 +64,16 @@ export async function createUppskjutning(app) {
   const forut = ogonblick.onChange;
   ogonblick.onChange = lage => {
     forut(lage);
-    const id = ogonblick.eventId, raket = poster.has(id);
-    info.hidden = !(raket && lage === 'playing' && !reducerad.matches);
-    if (raket && lage === 'playing' && !reducerad.matches && $('flat-view').hidden) {
-      if (smal.matches) panel.onShowPlace?.(data.byId[id]); // som Visa på globen: faktarutan fälls ned, annars täcker den raketen
+    const id = ogonblick.eventId, post = ogonblick.items.get(id);
+    const raket = post?.type === 'launch' && lage === 'playing' && !reducerad.matches && (app.rymdPa?.() ?? true) && $('flat-view').hidden;
+    info.hidden = !raket;
+    if (raket) {
+      // Som Visa på globen: faktarutan fälls ned, annars täcker den raketen. Kameran går till uppskjutningsplatsen.
+      if (smal.matches) panel.onShowPlace?.({ ...data.byId[id], location: data.byId[post.from ?? id].location });
       starta(id);
     } else stada();
   };
+  app.stoppaRaket = () => { info.hidden = true; stada(); }; // valet i Lager stängs av medan raketen flyger (js/rymden.js)
   globe.onFrame(() => {
     if (!fard) return;
     const p = ogonblick.progress(), f = 1 - (1 - p) ** 1.5;

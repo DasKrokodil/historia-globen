@@ -3043,6 +3043,8 @@ async function run(browser, vp) {
         await tp.goto('about:blank');
         await tp.goto(url, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#detail [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
+        if (url.includes('prova=teman')) await tp.locator('#detail [data-close]').click(); // startrutan döljer raden Följer
         await tp.locator('#focus-next-event').waitFor({ state: 'visible', timeout: T.load });
         await tp.waitForTimeout(1500);
       };
@@ -3061,6 +3063,39 @@ async function run(browser, vp) {
         await tryck('#focus-prev-event', 'Anderna');
         if (!nara(await kamera(), [-15.8, -69.3])) throw new Error(`${motion}: Föregående gav ${await kamera()}, inte Anderna`);
       }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget teman (#4611): temat börjar med en enda ruta, och Nästa, Mer om temat och Stäng tar tillbaka resten', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async () => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?prova=teman&lang=sv#y=-7999&f=theme:mat`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#detail.theme-start [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
+      };
+      const syns = () => tp.evaluate(() => ['focus-bar', 'jump-back'].filter(id => document.getElementById(id).getClientRects().length));
+      await ladda();
+      await tp.locator('#detail.theme-start .theme-start-picture img').waitFor({ state: 'visible', timeout: T.step });
+      if ((await syns()).length) throw new Error(`annat syns bredvid rutan: ${await syns()}`);
+      const matt = await tp.evaluate(() => {
+        const box = document.getElementById('detail').getBoundingClientRect(), next = document.querySelector('#detail [data-scope-start]');
+        return { bred: document.documentElement.scrollWidth > innerWidth, utanfor: next.getBoundingClientRect().bottom > box.bottom,
+          fokus: document.activeElement === next, oppen: document.querySelector('#detail .theme-start-more').open };
+      });
+      if (matt.bred || matt.utanfor || !matt.fokus || matt.oppen) throw new Error(`fel startruta: ${JSON.stringify(matt)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-tema-startruta.png`) });
+      await tp.locator('#detail .theme-start-more > summary').click();
+      if (!await tp.locator('#detail .theme-start-more [data-theme-event]').first().isVisible()) throw new Error('Mer om temat visar inte innehållet');
+      await ladda();
+      await tp.keyboard.press('Enter'); // Nästa har fokus
+      await tp.locator('#detail [data-book-chapter]').waitFor({ state: 'visible', timeout: T.step });
+      if (!(await syns()).includes('focus-bar')) throw new Error('raden Följer kom inte tillbaka efter Nästa');
+      await ladda();
+      await tp.locator('#detail [data-close]').click();
+      if (!(await syns()).includes('focus-bar')) throw new Error('raden Följer kom inte tillbaka efter Stäng');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
@@ -3175,62 +3210,84 @@ async function run(browser, vp) {
       if (await tp.locator('#prova-folj').getAttribute('aria-pressed') !== 'true') throw new Error('Följ skeppet slogs inte på');
       await tp.waitForTimeout(1000);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-figurer.png`) });
+      // Spela resan (#4679): resan följs, tiden går långsamt genom etappen (inte hela år) och klotet visar fortfarande ett skepp
+      await tp.locator('#prova-resa').click();
+      await tp.locator('#app.focusing').waitFor({ timeout: T.step });
+      const kamera = await tp.locator('#globe-canvas').getAttribute('data-camera');
+      await tp.waitForFunction(k => document.getElementById('globe-canvas').dataset.camera !== k, kamera, { timeout: T.step });
+      if (Number(await tp.locator('#globe-canvas').getAttribute('data-figurer')) !== 1) throw new Error('Spela resan visar inte ett skepp');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Rymden (?prova=rymden): objekten i bana följer året, rör sig, går att stanna och öppnar händelsen', async () => {
+  await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
-      await ladda(`${BASE}#y=1995`);
-      if (await tp.locator('#prova-rymden').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /js\/rymden/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=rymden#y=1995`);
-      const objekt = () => tp.locator('#prova-rymden .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
-      await tp.locator('#prova-rymden .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      const antal = n => tp.locator(`#globe-canvas[data-rymdobjekt="${n}"]`).waitFor({ state: 'attached', timeout: T.load });
+      const objekt = () => tp.locator('#rymd-skyltar .rymd-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      const lage = () => tp.locator('#rymd-skyltar').evaluate(e => [...e.children].map(c => c.style.transform).join());
+      await ladda(`${BASE}#y=1956`);
+      await antal(0);
+      if (await objekt() || await tp.locator('#rymd-note').isVisible()) throw new Error('objekt eller bildtext före första uppsändningen');
+      await ladda(`${BASE}?lugnt=nej#y=1995`); // annan adress, så att sidan laddas om
+      await antal(2);
       if (await objekt() !== 'hubble,mir') throw new Error(`1995: ${await objekt()}`);
-      const lage = () => tp.locator('#prova-rymden').evaluate(e => [...e.children].map(c => c.style.transform).join());
       const fore = await lage();
-      await tp.waitForFunction(f => [...document.getElementById('prova-rymden').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
+      await tp.waitForFunction(f => [...document.getElementById('rymd-skyltar').children].map(c => c.style.transform).join() !== f, fore, { timeout: T.step });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-rymden.png`) });
-      await tp.locator('#prova-banor-stopp').click();
+      await tp.locator('#rymd-stopp').click();
       await tp.waitForTimeout(1200); // klotet kan glida klart
       const still = await lage();
       await tp.waitForTimeout(600);
       if (await lage() !== still) throw new Error('banorna rör sig efter Stanna banorna');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
-      await tp.locator('#prova-rymden [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
+      await tp.locator('#rymd-skyltar [data-objekt="hubble"]').dispatchEvent('click'); // pricken kan ligga bakom klotet
       await tp.locator('#detail[data-event-id="hubble-skjuts-upp-1990"]').waitFor({ state: 'visible', timeout: T.step });
+      // Valet i Lager: med tangentbordet, döljer allt och kommer ihåg till nästa besök
+      await ladda(`${BASE}?lugnt=val#y=1995`);
+      await antal(2);
+      await oppnaMenyval(tp, '#btn-layers');
+      await tp.click('#btn-layers');
+      const ruta = tp.getByRole('checkbox', { name: /Rymdobjekt i rörelse/ });
+      if (!await ruta.isChecked()) throw new Error('valet är inte på som standard');
+      await ruta.focus();
+      await tp.keyboard.press('Space');
+      await antal(0);
+      if (await tp.locator('#rymd-skyltar').isVisible() || await tp.locator('#rymd-note').isVisible()) throw new Error('skyltar eller bildtext syns avstängda');
+      await ladda(`${BASE}?lugnt=igen#y=1999`);
+      await tp.locator('#rymd-skyltar .rymd-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      await antal(0);
+      if (await tp.locator('#rymd-val').isChecked()) throw new Error('valet kommer inte ihåg');
+      await oppnaMenyval(tp, '#btn-layers');
+      await tp.click('#btn-layers');
+      await tp.locator('#rymd-val').check();
+      await antal(3);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Uppskjutningen i provläget Rymden: Spela ögonblick lyfter en raket, Lugn rörelse visar ingen, inget utan parametern', async () => {
-    for (const lugn of [false, true]) {
-      const { tp, tctx, errs } = await touchPage(vp, lugn ? { reducedMotion: 'reduce' } : {});
+  await check('Uppskjutningen (#454, #4670): Spela ögonblick lyfter en raket utan parameter, Lugn rörelse och avstängt val i Lager visar ingen', async () => {
+    for (const lage of ['på', 'lugn', 'avstängd']) {
+      const { tp, tctx, errs } = await touchPage(vp, lage === 'lugn' ? { reducedMotion: 'reduce' } : {});
       try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        const oppna = async sok => {
-          await tp.goto(`${BASE}${sok}#y=1957&l=events,moments`, { waitUntil: 'domcontentloaded' });
+        if (lage === 'avstängd') await tp.addInitScript(() => localStorage.setItem('hg-rymdobjekt', '0'));
+        for (const [id, ar] of lage === 'på' ? [['sputnik', 1957], ['gagarin-vostok-1', 1961]] : [['sputnik', 1957]]) {
+          await tp.goto(`${BASE}?lugnt=${id}#y=${ar}&l=events,moments`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-          await tp.locator('#event-list .event-btn[data-id="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
-          await tp.evaluate(() => document.querySelector('#event-list .event-btn[data-id="sputnik"]').click());
-          await tp.locator('#detail[data-event-id="sputnik"]').waitFor({ state: 'visible', timeout: T.step });
-        };
-        if (!lugn) {
-          await oppna('');
-          await tp.waitForTimeout(500);
-          if (await tp.locator('#detail [data-moment]').count()) throw new Error('knappen finns utan parametern');
-        }
-        await oppna('?prova=rymden');
-        await tp.locator('#detail [data-moment]').click();
-        if (lugn) {
-          await tp.waitForTimeout(500);
-          if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error('raketen syns i Lugn rörelse');
-        } else {
-          await tp.locator('#globe-canvas[data-raket="sputnik"]').waitFor({ state: 'attached', timeout: T.step });
-          await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning.png`) });
-          await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+          await tp.locator(`#event-list .event-btn[data-id="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+          await tp.evaluate(i => document.querySelector(`#event-list .event-btn[data-id="${i}"]`).click(), id);
+          await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ state: 'visible', timeout: T.step });
+          await tp.locator('#rymd-val').waitFor({ state: 'attached', timeout: T.load });
+          await tp.locator('#raket-note').waitFor({ state: 'attached', timeout: T.load });
+          await tp.locator('#detail [data-moment]').click();
+          if (lage !== 'på') {
+            await tp.waitForTimeout(500);
+            if (await tp.locator('#globe-canvas[data-raket]').count()) throw new Error(`raketen syns (${lage})`);
+          } else {
+            await tp.locator(`#globe-canvas[data-raket="${id}"]`).waitFor({ state: 'attached', timeout: T.step });
+            await tp.screenshot({ path: path.join(OUT, `${vp.name}-uppskjutning-${id}.png`) });
+            await tp.locator('#globe-canvas[data-raket]').waitFor({ state: 'detached', timeout: T.load });
+          }
         }
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
@@ -20854,14 +20911,30 @@ async function run(browser, vp) {
         if (await cp.locator('#geo-slider').count()) throw new Error('jordens läge finns i ett bygge utan provlägen');
         return 'bygget har inte provlägen: ?prova=jorden gör ingenting';
       }
-      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark summary strong')?.textContent ?? ''), ma, { timeout: T.step });
+      const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark strong')?.textContent ?? ''), ma, { timeout: T.step });
       await shows(250);
-      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); return { text: e.querySelector('summary').innerText, all: e.textContent, border: getComputedStyle(e).borderTopStyle, open: e.querySelector('details').open }; });
-      if (!/Rekonstruktion/.test(mark.text) || mark.border !== 'dashed' || mark.open) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
-      for (const w of ['Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
-      // Globen syns: reglagets panel tar högst halva höjden, och inget går ur sidled
-      const ytor = await cp.evaluate(() => ({ top: document.getElementById('geo-slider').getBoundingClientRect().top, h: innerHeight, over: document.documentElement.scrollWidth - innerWidth }));
-      if (ytor.top < ytor.h / 2 || ytor.over > 0) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      // Rutan om kustlinjen ligger inte på globen (#4677): märkningen med modell, version, licens och osäkerhet står i Om kartan
+      const mark = await cp.evaluate(() => { const e = document.querySelector('#geo-slider .geo-about .geo-mark'); return { huvud: document.querySelectorAll('.masthead .geo-mark').length, all: e?.textContent ?? '', about: document.querySelector('.geo-about').textContent, border: e && getComputedStyle(e).borderTopStyle }; });
+      if (mark.huvud || mark.border !== 'dashed') throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      for (const w of ['Rekonstruktion (PaleoMAP v7.3)', 'Kocsis & Scotese', 'CC BY 4.0', 'andra modeller']) if (!mark.all.includes(w)) throw new Error(`märkningen saknar "${w}"`);
+      if (!/PaleoMAP PaleoCoastlines v7\.3 \(CC BY 4\.0\)/.test(mark.about)) throw new Error('källan saknas i Om kartan');
+      // Globen är det viktiga (#4677): panelen var 319 px i 400 px bredd och ska vara under hälften; nivåerna och knapparna står på var sin rad
+      const ytor = await cp.evaluate(() => {
+        const rad = sel => new Set([...document.querySelectorAll(sel)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().top))).size;
+        const names = [...document.querySelectorAll('.geo-names span')].map(e => e.getBoundingClientRect());
+        return { hojd: document.getElementById('geo-slider').getBoundingClientRect().height, over: document.documentElement.scrollWidth - innerWidth, nivarader: rad('.geo-crumb'), knapprader: rad('.geo-controls button'), names: document.querySelector('.geo-names').innerText.replace(/\s+/g, ' ').trim() || [...document.querySelectorAll('.geo-names span')].map(e => e.textContent).join(' '), krock: names.some((n, i) => i && n.left < names[i - 1].right), under44: [...document.querySelectorAll('#geo-slider button')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43).length };
+      });
+      if (ytor.hojd >= 160 || ytor.over > 0 || ytor.nivarader !== 1 || ytor.knapprader !== 1 || ytor.krock || ytor.under44) throw new Error(`ytan: ${JSON.stringify(ytor)}`);
+      for (const w of ['Paleozoikum', 'Mesozoikum', 'Kenozoikum']) if (!ytor.names.includes(w)) throw new Error(`namnet ${w} saknas över skalan: ${ytor.names}`);
+      // Fart, tur och Om kartan: bakom Mer i smal skärm (nås med tangentbordet), synliga i bred
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) {
+        if (await cp.locator('.geo-speed select').isVisible()) throw new Error('farten syns innan Mer är öppnat');
+        await mer.focus();
+        await cp.keyboard.press('Enter');
+        if (await mer.getAttribute('aria-expanded') !== 'true') throw new Error('Mer säger inte att det är öppet');
+      }
+      for (const sel of ['.geo-speed select', '.geo-tour-start', '.geo-about summary']) if (!(await cp.locator(sel).isVisible())) throw new Error(`${sel} syns inte`);
       // 100 miljoner år saknar kartsteg i källan: det närmaste (95) visas och namnges
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=100'; });
       await shows(95);
@@ -20879,9 +20952,43 @@ async function run(browser, vp) {
       // Äldre än kartorna: dagens kust och en märkning som säger det
       await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
       await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('.geo-mark')?.textContent ?? ''), null, { timeout: T.step });
+      if (!/dagens kust/.test(await cp.locator('#geo-slider .geo-nomap').innerText())) throw new Error('det står inte synligt att globen visar dagens kust');
       if (kartor.size > 8) throw new Error(`för många kartor hämtades: ${[...kartor].join(', ')}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `250 och 95 miljoner år märkta Rekonstruktion, dagens kust för 2 000; ${kartor.size} kartor hämtade; kartbyte ${Math.round(byte.m[0].frame)} ms`;
+    } finally { await cp.close(); }
+  });
+
+  // "Vad betyder orden?" (#4677): namnen på tidsåldrarna förklaras, med tangentbordet, och följer tiden och nivån
+  await check('jordens läge: "Vad betyder orden?" förklarar namnen på tidsåldrarna och följer tiden (#4677)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: inga förklaringar';
+      const btn = cp.locator('.geo-words-btn'), box = cp.locator('#geo-words');
+      await btn.waitFor({ state: 'visible', timeout: T.step });
+      if (await box.isVisible() || !(await btn.getAttribute('aria-label'))) throw new Error('rutan är öppen från start, eller knappen saknar namn');
+      await btn.focus();
+      await cp.keyboard.press('Enter');
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      const text = await box.textContent();
+      for (const w of ['Fanerozoikum', 'Mesozoikum', 'Trias', 'Paleozoikum', 'Kenozoikum', '252–66 miljoner år sedan', 'ICS (version 2026-06)']) if (!text.includes(w)) throw new Error(`rutan saknar "${w}"`);
+      const yta = await cp.evaluate(() => { const g = document.getElementById('geo-slider'), p = document.querySelector('.geo-play').getBoundingClientRect(); return { fokus: document.activeElement?.className, spela: p.bottom <= g.getBoundingClientRect().bottom + 1 && p.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, titel: document.querySelector('.geo-crumb[data-unit="mesozoic"]').title }; });
+      if (yta.fokus !== 'geo-words-title' || !yta.spela || yta.over > 0 || !/dinosaurie/.test(yta.titel)) throw new Error(`rutan: ${JSON.stringify(yta)}`);
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=150'; });
+      await cp.waitForFunction(() => /Jura/.test(document.querySelector('#geo-words dl').textContent), null, { timeout: T.step });
+      await cp.keyboard.press('Escape');
+      const efter = await cp.evaluate(() => ({ dold: document.getElementById('geo-words').hidden, fokus: document.activeElement?.classList.contains('geo-words-btn'), exp: document.querySelector('.geo-words-btn').getAttribute('aria-expanded') }));
+      if (!efter.dold || !efter.fokus || efter.exp !== 'false') throw new Error(`Esc: ${JSON.stringify(efter)}`);
+      await btn.click();
+      await cp.locator('.geo-words-src').click({ timeout: T.step });
+      await cp.waitForFunction(() => /National Park Service/.test(document.getElementById('sources-dialog')?.textContent ?? ''), null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'namnen förklaras med nivå och årtal ur ICS, rutan följer tiden, Esc stänger och Källor visar källorna';
     } finally { await cp.close(); }
   });
 
@@ -20896,9 +21003,11 @@ async function run(browser, vp) {
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const at = (n, ma) => cp.waitForFunction(([i, m]) => {
-        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark summary strong')?.textContent ?? '';
+        const kort = document.querySelector('.geo-tour'), karta = document.querySelector('.geo-mark strong')?.textContent ?? '';
         return !kort.hidden && kort.querySelector('.geo-tour-step').textContent.includes(`${i} av 6`) && (m === 0 ? /i dag/.test(karta) : new RegExp(`(^|\\D)${m} miljoner`).test(karta));
       }, [n, ma], { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn'); // i smal skärm ligger turen bakom Mer (#4677)
+      if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start').click({ timeout: T.step });
       for (const [i, ma] of [300, 250, 200, 180, 65, 0].entries()) {
         await at(i + 1, ma);

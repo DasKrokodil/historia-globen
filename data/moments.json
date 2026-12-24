@@ -1,11 +1,12 @@
 {
   "schema": "historia-globen/moments@1",
-  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visas bara i provläget Rymden (?prova=rymden).",
+  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visar ringen och raketen; raketen döljs när Rymdobjekt i rörelse är avstängt i Lager (#4670). from är valfritt: en annan händelse vars plats är uppskjutningsplatsen, när händelsens egen plats är en annan.",
   "moments": [
     { "event": "cheopspyramiden", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "terrakottaarmen", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "apollo-11", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "sputnik", "type": "launch", "duration": 3600, "replay": true },
+    { "event": "gagarin-vostok-1", "type": "launch", "duration": 3600, "replay": true, "from": "sputnik" },
     { "event": "apollo-11", "type": "launch", "duration": 3600, "replay": true },
     { "event": "sts-1-columbia-forsta-rymdfarjan-1981", "type": "launch", "duration": 3600, "replay": true },
     { "event": "shenzhou-5-kinas-forsta-bemannade-farden-2003", "type": "launch", "duration": 3600, "replay": true },

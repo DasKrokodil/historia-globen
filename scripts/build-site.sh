@@ -133,6 +133,7 @@ copy data/licenses.json
 # Jordens läge (#3778): skalan och kartstegen som den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js) hämtar. De saknades
 # i dist/ och gav 404 i CI (webbläsartestet serverar dist/, #4100); utan flaggan hämtas de aldrig.
 copy data/geologi.json
+copy data/geologi-forklaringar.json
 copy data/forntida-kartsteg.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py

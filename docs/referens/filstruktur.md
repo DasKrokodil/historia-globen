@@ -54,8 +54,8 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
-js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
-js/uppskjutning.js        uppskjutningar i provläget Rymden: raket med ljusspår när ett ögonblick av typen launch spelas (#454)
+js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
+js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
@@ -71,6 +71,7 @@ js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för
 js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, ur data/geologi.json och data/forntida-kartsteg.json; läses inte av appen än
 js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting; provläget ?prova=jorden (#397, bara i dev-bygget) visar dessutom de forntida kartorna, med start vid 250 miljoner år (#51)
 js/jordens-spelare.js jordens spelare (#3778): sätta, stega och spela upp `ma` i jordens läge; utan DOM och egen klocka; läses inte av appen än
+js/ui/jordens-ord.js     "Vad betyder orden?": förklaringarna av tidsåldrarna, ur data/geologi-forklaringar.json (#4677)
 js/ui/jordens-reglage.js jordens tidsreglage (#3778, #1517): segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
 js/ui/jordens-oversikt.js översiktsraden i jordens läge (#1519): hela jordens historia på en rad i ärlig skala
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)

@@ -5,7 +5,8 @@
 import { ui } from '../i18n.js';
 import { formatMa, t } from '../model.js';
 import { buildOverview } from './jordens-oversikt.js';
-import { stepAt, viewOf, viewPos, viewMa, keepView } from '../jordens-skala.js';
+import { GeologicWords } from './jordens-ord.js';
+import { stepAt, viewOf, viewPos, viewMa, keepView, placeLabels } from '../jordens-skala.js';
 
 const RES = 1000; // reglagets upplösning: 6 segment på 1 000 lägen räcker för dragning; de små stegen tas med stegknapparna
 const fmtNum = n => new Intl.NumberFormat(document.documentElement.lang || 'sv', { maximumFractionDigits: 1 }).format(n);
@@ -15,9 +16,9 @@ export class GeologicSlider {
    * @param {HTMLElement} root elementet som fylls (rör inget annat)
    * @param {import('../jordens-spelare.js').GeologicPlayer} player
    * @param {{ subscribe: Function }} store tillståndet; reglaget ritar om när `ma` eller `domain` ändras
-   * @param {{ bigHost?: HTMLElement, compact?: boolean }} [opts] bigHost: huvudet, där den stora avläsningen och märkningen står
+   * @param {{ bigHost?: HTMLElement, compact?: boolean, words?: object }} [opts] words: förklaringarna av namnen, som GeologicWords tar dem (#4677); bigHost: huvudet, där den stora avläsningen och märkningen står
    */
-  constructor(root, player, store, { bigHost = null, compact = false } = {}) {
+  constructor(root, player, store, { bigHost = null, compact = false, words = null } = {}) {
     this.root = root;
     this.compact = compact; // provläget ?prova=jorden (#397): låg panel så att globen får plats; översiktsraden ligger i Om kartan
     root.classList.toggle('geo-compact', compact);
@@ -90,13 +91,35 @@ export class GeologicSlider {
     this.overview = buildOverview({ scale: this.scale, player, onJump: () => this._sync() });
     this.noMap = el('p', 'geo-nomap'); // förklaringen står synlig när ingen karta finns, inte bara i "Om kartan"
 
-    controls.append(this.speedLabel);
-    // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
-    if (bigHost) bigHost.append(this.mark);
-    else root.append(this.mark);
     this.about.firstChild.after(this.mapNote);
-    root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.noMap, ...(bigHost ? [] : [this.mark]), this.overview.root, this.about);
-    if (compact) { this.about.firstChild.after(this.ends, this.overview.root); }
+    if (compact) {
+      // Låg panel (#4677): tidsskalan och knapparna syns; fart, tur och Om kartan ligger i raden under, som i smal skärm fälls ut med Mer.
+      // Märkningen av kartan (modell, version, licens, rekonstruktion) står först i Om kartan i stället för på globen.
+      this.names = el('div', 'geo-names');
+      this.names.setAttribute('aria-hidden', 'true');
+      track.prepend(this.names);
+      new ResizeObserver(() => this._placeNames()).observe(track);
+      this.more = el('div', 'geo-more');
+      this.more.id = 'geo-more';
+      this.more.append(this.speedLabel, this.about);
+      this.moreBtn = el('button', 'geo-step geo-more-btn');
+      this.moreBtn.type = 'button';
+      this.moreBtn.textContent = ui('geo.more');
+      this.moreBtn.setAttribute('aria-controls', this.more.id);
+      this.moreBtn.setAttribute('aria-expanded', 'false');
+      this.moreBtn.addEventListener('click', () => this.moreBtn.setAttribute('aria-expanded', String(root.classList.toggle('geo-more-open'))));
+      controls.append(this.moreBtn);
+      this.about.firstChild.after(this.mark, this.mapNote, this.ends, this.overview.root);
+      this.words = words && new GeologicWords(words); // "Vad betyder orden?": knappen står efter nivåerna, rutan överst
+      const levels = el('div', 'geo-levels');
+      levels.append(this.path, ...(this.words ? [this.words.btn] : []));
+      root.replaceChildren(this.readout, ...(this.words ? [this.words.box] : []), levels, track, controls, this.noMap, this.more);
+    } else {
+      controls.append(this.speedLabel);
+      // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
+      if (bigHost) bigHost.append(this.mark);
+      root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.noMap, ...(bigHost ? [] : [this.mark]), this.overview.root, this.about);
+    }
     this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
     player.onChange = () => this._sync();
     this._sync();
@@ -125,17 +148,44 @@ export class GeologicSlider {
     this._sync();
   }
 
+  /** Raden där turens startknapp läggs: bredvid farten i den låga panelen, annars bland knapparna. */
+  get tourHost() { return this.more ?? this.controls; }
+
   _drawSegments() {
     const narrow = c => c.b - c.a;
     this.segs.replaceChildren(...this.view.children.map(c => {
       const d = el('div', 'geo-seg');
       d.style.width = `${(c.b - c.a) * 100}%`;
-      d.textContent = d.title = t(this.scale.units.find(u => u.id === c.id).name);
+      d.title = t(this.scale.units.find(u => u.id === c.id).name);
+      if (!this.compact) d.textContent = d.title;
       if (narrow(c) < 0.1) d.classList.add('geo-seg-narrow');
       else if (narrow(c) < 0.24) d.classList.add('geo-seg-mid');
       return d;
     }));
     this.segsFor = this.viewId;
+    this._placeNames();
+  }
+
+  /** Den låga panelen: namnen i en egen rad över skalan, aldrig kapade. Ett namn får gå utanför sitt segment; ett som inte ryms alls utelämnas (placeLabels). */
+  _placeNames() {
+    if (!this.names) return;
+    const width = this.names.clientWidth;
+    const nodes = this.view.children.map(c => {
+      const s = el('span');
+      s.dataset.unit = c.id;
+      s.textContent = t(this.scale.units.find(u => u.id === c.id).name);
+      return s;
+    });
+    this.names.replaceChildren(...nodes);
+    if (!width) return; // panelen är dold; ResizeObserver placerar namnen när den visas
+    const at = placeLabels(this.view.children, nodes.map(n => n.offsetWidth), width);
+    nodes.forEach((n, i) => { if (at[i] == null) n.remove(); else n.style.left = `${at[i]}px`; });
+    this._markName();
+  }
+
+  _markName() {
+    const ids = new Set(this.player.units.map(u => u.id));
+    for (const n of this.names?.children ?? []) n.classList.toggle('geo-name-now', ids.has(n.dataset.unit));
   }
 
   /** Ritar om allt som beror på tiden: texten, reglagets läge, knapparnas läge, farten och kartraden. */
@@ -153,6 +203,7 @@ export class GeologicSlider {
     this.range.value = String(Math.round(viewPos(this.scale, this.view, ma) * RES));
     this.range.setAttribute('aria-valuetext', text);
     this._drawCrumbs(units);
+    this.words?.sync(this.scale, units, this.view);
     this.ends.textContent = ui('geo.span', { from: formatMa(this.view.oldest), to: formatMa(this.view.youngest) });
     this.playBtn.textContent = ui(p.playing ? 'geo.pause' : 'geo.play');
     this.playBtn.setAttribute('aria-pressed', p.playing ? 'true' : 'false');
@@ -168,11 +219,12 @@ export class GeologicSlider {
       return o;
     }));
     this._drawMark();
+    this._markName();
     this.overview.sync(this.view);
     const map = p.mapStep;
-    this.noMap.textContent = map ? '' : ui('geo.map.none');
+    this.noMap.textContent = map ? '' : ui(this.compact ? 'geo.mark.today' : 'geo.map.none'); // låg panel: det viktigaste kort, skälet i Om kartan
     this.noMap.hidden = !!map;
-    this.mapNote.textContent = !map ? '' : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
+    this.mapNote.textContent = !map ? (this.compact ? ui('geo.map.none') : '') : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
   }
 
   /** Kartan som globen ritar har bytts: { row, slice } ur data/bildlager.json, eller null för dagens kust. */
@@ -192,18 +244,11 @@ export class GeologicSlider {
   _drawMark() {
     const { base } = this;
     if (!base) { this.mark.textContent = ui('geo.mark.today'); return; }
-    const title = el('strong');
+    const title = el('strong'), what = el('p'), more = el('p');
     title.textContent = t(base.slice.title);
-    // Etiketten (Rekonstruktion och modellens version) och kartsteget syns alltid; källa, licens och osäkerhet fälls ut
-    let box = this.mark.querySelector('details');
-    if (!box) {
-      box = el('details');
-      const more = el('p');
-      more.textContent = t(base.row.label);
-      box.append(el('summary'), more);
-      this.mark.replaceChildren(box);
-    }
-    box.firstChild.replaceChildren(title, ' · ', t(base.row.badge ?? base.row.name));
+    what.append(title, ' · ', t(base.row.badge ?? base.row.name));
+    more.textContent = t(base.row.label);
+    this.mark.replaceChildren(what, more);
   }
 
   /** "Om kartan" (#1518): de tre nivåerna Fynd, Rekonstruktion och Omstritt som text, hur åldrar anges och var kustlinjerna kommer ifrån. */
@@ -227,7 +272,7 @@ export class GeologicSlider {
 
   /** Brödsmulan: hela jorden och enheterna tiden ligger i. Ett tryck på en nivå visar den nivån; den som visas är markerad. */
   _drawCrumbs(units) {
-    const items = [{ id: null, label: ui('geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name) }))];
+    const items = [{ id: null, label: ui(this.compact ? 'geo.crumbs.rootShort' : 'geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name), hint: this.words?.hint(u) }))];
     const nodes = [];
     items.forEach((it, i) => {
       if (i) { const sep = el('span', 'geo-crumb-sep'); sep.setAttribute('aria-hidden', 'true'); sep.textContent = '›'; nodes.push(sep); }
@@ -235,12 +280,19 @@ export class GeologicSlider {
       b.type = 'button';
       b.dataset.unit = it.id ?? '';
       b.textContent = it.label;
+      if (it.hint) b.title = it.hint;
       if (it.id === this.viewId) b.setAttribute('aria-current', 'true');
-      else b.setAttribute('aria-label', ui('geo.crumbs.show', { name: it.label }));
+      else b.setAttribute('aria-label', ui('geo.crumbs.show', { name: it.id ? it.label : ui('geo.crumbs.root') }));
       b.addEventListener('click', () => this.setView(it.id));
       nodes.push(b);
     });
+    const key = [this.viewId, ...items.map(it => it.id)].join();
+    if (key === this.pathKey) return; // samma nivåer: knapparna (och fokus i dem) står kvar medan tiden går
+    this.pathKey = key;
+    const focused = this.path.contains(document.activeElement) ? document.activeElement.dataset.unit : null;
     this.path.replaceChildren(...nodes);
+    if (focused != null) (nodes.find(n => n.dataset.unit === focused) ?? nodes.at(-1)).focus({ preventScroll: true });
+    this.path.scrollLeft = this.path.scrollWidth; // en rad (låg panel): ryms den inte syns den finaste nivån
   }
 
   destroy() {
