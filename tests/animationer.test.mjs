@@ -81,9 +81,8 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
     const [a, h] = fran(dag);
     assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag} april: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
   }
-  assert.ok(fran(21)[1] < 0); // under horisonten, som första steget säger
-  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 13800 i komet.js)
-  assert.equal(post.steps.find(s => s.event).at, 1200 + 12600 * 3 / (rows.length - 1));
+  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {

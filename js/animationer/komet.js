@@ -10,23 +10,23 @@ import { kurva, spar, kropp } from './kropp.js';
 const [MANAD, DAG, LAT, LON, SOLLAT, SOLLON] = [0, 1, 3, 4, 5, 6]; // kolumnerna i track
 const HOJD = 1.24; // klotradier från jordens mitt: bara för att kometen ska synas fri från kartan
 /** Kometen rör sig mellan de här tiderna (millisekunder), lika lång tid för varje dygn. */
-export const START = 1200, STOPP = 13800;
+export const START = 1200, STOPP = 18300;
 export const tidForRad = (i, antal) => START + (STOPP - START) * i / (antal - 1);
 
 const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export function skapa({ grupp, post, data, farg, etikett, smal }) {
   const rader = post.track.rows, sista = rader.length - 1;
-  const mark = kurva(rader.map(r => latLonToVec3(r[LAT], r[LON], R * 1.004))), himmel = kurva(rader.map(r => latLonToVec3(r[LAT], r[LON], R * HOJD)));
+  const himmel = kurva(rader.map(r => latLonToVec3(r[LAT], r[LON], R * HOJD)));
   const solar = kurva(rader.map(r => latLonToVec3(r[SOLLAT], r[SOLLON], R)));
   const dag = r => datum.format(new Date(Date.UTC(2000, r[MANAD] - 1, r[DAG])));
 
-  const vag = spar(himmel, { color: farg('--lamp'), radie: 0.0022, opacity: 0.7 }), skuggvag = spar(mark, { color: farg('--brass-light'), radie: 0.0022, opacity: 0.55 });
+  const vag = spar(himmel, { color: farg('--lamp'), radie: 0.0022, opacity: 0.7 });
   const komet = kropp({ karna: farg('--parchment'), glod: farg('--brass-light'), svans: farg('--parchment'), radie: smal() ? 0.026 : 0.019, langd: 0.55, bredd: smal() ? 0.13 : 0.1 });
   // Lodlinjen från kometen ner till punkten på jorden som har den i zenit
   const lod = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, R * (HOJD - 1.004), 6), new THREE.MeshBasicMaterial({ color: farg('--brass-light'), transparent: true, opacity: 0.5, depthWrite: false }));
   const UPP = new THREE.Vector3(0, 1, 0);
-  grupp.add(vag, skuggvag, lod, komet);
+  grupp.add(vag, lod, komet);
   // En liten kula för varje kväll på kometens väg
   const kvallar = rader.map((_, i) => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 12, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp') }));
@@ -39,6 +39,8 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
   const lapp = etikett(at, text(e.place).split(' (')[0], dag(rader[Math.round(forsta)]), { dx: smal() ? 12 : -14, dy: smal() ? -30 : -22, ungefar: false });
   // Riktningen från platsen: prickar längs storcirkeln mot punkten under kometen
   const fran = latLonToVec3(at[1], at[0], 1), PRICKAR = 26;
+  /** Punkten andelen u av vägen längs storcirkeln från platsen till enhetsvektorn till. */
+  const langs = (till, u) => { const v = fran.angleTo(till); return fran.clone().multiplyScalar(Math.sin((1 - u) * v)).addScaledVector(till, Math.sin(u * v)).divideScalar(Math.sin(v)); };
   const prickar = Array.from({ length: PRICKAR }, () => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 8, 6), new THREE.MeshBasicMaterial({ color: farg('--parchment'), transparent: true, depthWrite: false }));
     m.renderOrder = 3; grupp.add(m);
@@ -50,12 +52,11 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
       const f = kl((ms - START) / (STOPP - START)) * sista, p = himmel.vid(f), under = p.clone().normalize();
       komet.flytta(p, bortFran(under, solar.vid(f).normalize()), mjuk(0, 700, ms));
       lod.position.copy(under).multiplyScalar(R * (HOJD + 1.004) / 2); lod.quaternion.setFromUnitVectors(UPP, under);
-      vag.fram(f / sista); skuggvag.fram(f / sista);
+      vag.fram(f / sista);
       kvallar.forEach((m, i) => { m.visible = f >= i - 1e-6 && f - i > 0.12; });
       const v = fran.angleTo(under), syns = 1 - mjuk(82, 88, v * 180 / Math.PI); // över horisonten på platsen
       prickar.forEach((m, i) => {
-        const u = (i + 1) / (PRICKAR + 1);
-        m.position.copy(fran).multiplyScalar(Math.sin((1 - u) * v)).addScaledVector(under, Math.sin(u * v)).divideScalar(Math.sin(v)).multiplyScalar(R * 1.006);
+        m.position.copy(langs(under, (i + 1) / (PRICKAR + 1))).multiplyScalar(R * 1.006);
         m.material.opacity = 0.85 * syns; m.visible = syns > 0.01;
       });
       lapp.tand(f >= forsta - 1e-6);
@@ -72,11 +73,14 @@ export function skapa({ grupp, post, data, farg, etikett, smal }) {
       const xy = ([lon, lat]) => [(lon + 180) / 360 * W, (90 - lat) / 180 * H], p = rader.map(r => xy([r[LON], r[LAT]]));
       const slut = latLonToVec3(rader[sista][LAT], rader[sista][LON], 1), bort = bortFran(slut, solar.vid(sista).normalize());
       const spets = slut.clone().addScaledVector(bort, 0.32).normalize(), [hx, hy] = p[sista];
-      const [sx, sy] = xy([Math.atan2(spets.z, -spets.x) * 180 / Math.PI - 180, Math.asin(spets.y) * 180 / Math.PI].map((v, i) => i ? v : (v + 540) % 360 - 180));
+      const lonLat = v => [(Math.atan2(v.z, -v.x) * 180 / Math.PI + 360) % 360 - 180, Math.asin(v.y) * 180 / Math.PI];
+      const [sx, sy] = xy(lonLat(spets));
       ctx.beginPath(); p.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](...q));
       ctx.strokeStyle = 'rgba(255,226,140,0.8)'; ctx.lineWidth = 1.6 * u; ctx.stroke();
       ctx.fillStyle = 'rgba(255,226,140,1)';
       for (const q of p) { ctx.beginPath(); ctx.arc(...q, 2.6 * u, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = 'rgba(243,232,207,0.9)'; // väderstrecket från platsen, som på klotet
+      for (let i = 1; i < 20; i++) { ctx.beginPath(); ctx.arc(...xy(lonLat(langs(slut, i / 20))), 1.5 * u, 0, Math.PI * 2); ctx.fill(); }
       const g = ctx.createLinearGradient(hx, hy, sx, sy);
       g.addColorStop(0, 'rgba(255,246,214,0.95)'); g.addColorStop(1, 'rgba(255,246,214,0)');
       const tx = -(sy - hy), ty = sx - hx, l = Math.hypot(tx, ty) || 1;
