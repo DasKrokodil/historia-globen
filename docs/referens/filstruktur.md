@@ -66,6 +66,7 @@ js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per 
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/           en fil per scen (manskugga.js, rutt.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
+js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json; figurerna ritas av js/figurer.js (#4723)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
@@ -207,6 +208,7 @@ data/platser.json          platser: kort om platsers historia med dagens gräns 
 data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivna av tools/dela_platser.py ur data/platser.json (#4255); redigeras inte
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
+data/musik.json       musikutdragen i provläget Musik, ljudfiler i audio/musik/, klipps av tools/musik_in.py (#4723)
 data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)
 tools/ljud_sprak.py   hämtar språkspelets ljudklipp, körs av arbetsflödet Hämta språkljud (#472)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth

@@ -3314,6 +3314,43 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Musik (?prova=musik, #4723): spelare och källknapp på tonsättarens kort, inget ljud av sig självt, tyst när kortet stängs, inget utan parametern', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto('about:blank'); await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const hamtat = m => tp.evaluate(x => performance.getEntriesByType('resource').some(e => new RegExp(x).test(e.name)), m);
+      const vy = '#y=1824&c=48.208,16.372,3';
+      // Kortet öppnas från figuren på globen; utan provläget finns ingen figur
+      const oppna = async () => {
+        await tp.waitForFunction(() => /beethovens-nionde-symfoni:/.test(document.getElementById('globe-canvas').dataset.stillaPunkter ?? ''), null, { timeout: T.load });
+        await tp.waitForTimeout(3500); // figuren har rest sig
+        const g = await tp.locator('#globe-canvas').boundingBox();
+        const [x, y] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/beethovens-nionde-symfoni:(-?\d+),(-?\d+)/).slice(1).map(Number);
+        await tp.mouse.click(g.x + x, g.y + y - 10);
+      };
+      await ladda(`${BASE}?prova=av${vy}`);
+      if (await tp.locator('.detail-musik').count() || await hamtat('musik')) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=musik${vy}`);
+      await oppna();
+      const ruta = tp.locator('#detail .detail-musik'), ljud = ruta.locator('audio');
+      await ruta.waitFor({ timeout: T.load });
+      if (!/Gaodifan/.test(await ruta.innerText())) throw new Error('utövaren syns inte');
+      if (!await ljud.getAttribute('aria-label') || !await ljud.evaluate(a => a.paused && !a.autoplay) || await hamtat('audio/musik')) throw new Error('ljudet saknar namn, spelar eller hämtas innan besökaren trycker');
+      const kalla = ruta.locator('details.musik-kalla');
+      if (await kalla.locator('a').isVisible()) throw new Error('källan ska ligga bakom knappen');
+      await kalla.locator('summary').click();
+      if (!/CC0/.test(await kalla.innerText()) || !/commons\.wikimedia\.org/.test(await kalla.locator('a').getAttribute('href'))) throw new Error('licens eller filsida saknas bakom knappen');
+      if ((await kalla.locator('summary').boundingBox()).height < 44) throw new Error('källknappen är lägre än 44 px');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik.png`) });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      // Chromium i provet kan sakna mp3-stöd, så pausen räknas i stället för att filen spelas
+      await ljud.evaluate(a => { window.__pauser = 0; const pausa = a.pause.bind(a); a.pause = () => { window.__pauser++; pausa(); }; });
+      await tp.locator('#detail [data-close]').click();
+      await tp.waitForFunction(() => window.__pauser > 0, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
