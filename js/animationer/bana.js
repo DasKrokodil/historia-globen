@@ -112,3 +112,11 @@ export function bitarUtanDatumlinje(punkter) {
   punkter.forEach((p, i) => { if (i && Math.abs(p.lon - punkter[i - 1].lon) > 180) bitar.push([]); bitar.at(-1).push(p); });
   return bitar;
 }
+
+// ---------- Nedfall (js/animationer/nedfall.js) ----------
+/** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
+export function dagVid(platser, at, nara = 250, borta = 600) {
+  let summa = 0, vikt = 0, minst = Infinity;
+  for (const p of platser) { const d = vinkel(p.at, at) * 6371, v = 1 / (d + 20) ** 3; summa += p.dag * v; vikt += v; minst = Math.min(minst, d); }
+  return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
+}

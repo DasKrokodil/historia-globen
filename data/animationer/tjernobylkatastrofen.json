@@ -1,0 +1,128 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Dagen då ämnen från Tjernobyl först mättes i varje land, ur Hull 1986 (BNL-38550, tabell 2, 4, 5 och 6), öppnad 2026-12-24. from och to är dagar efter den 26 april 1986 (1 = 27 april); två olika tal betyder att källan anger ett spann. Tabellen gäller länder, ibland en landsända. Platsen i raden är vald här för att stå för landet: orten i källan när en sådan nämns, annars huvudstaden eller en stad i landsändan. De fyra sista raderna (Homel, Brjansk, Sumy, Poltava) är inte mätningar utan IAEA:s beräknade vindar (Pub. 1239, s. 21): från den 27 april kl. 12 till den 29 april mot Homel och Brjansk, och 29–30 april mot Sumy och Poltava. Där gäller dagarna utsläppet, så ankomsten kan vara något senare. Utelämnat: Tjeckoslovakien, Moskva och Leningrad (frågetecken i källan) samt länder utanför Europa och Turkiet. Norra Storbritannien har den 5 maj som första dag men mätvärden från Skottland redan den 4 maj i samma rad; här används den 4 maj. Rad 0 är kraftverket, där slöjan börjar den 26 april. Städernas lägen är Natural Earths (public domain) och platslistans. Raderna i ordning: Tjernobyl; Bialystok (nordöstra Polen); Stockholm (östra Sverige); Köpenhamn; Helsingfors; Oslo; Wien; Budapest; München (Bayern); Zürich (norra Schweiz); Sankt Gallen (östra Schweiz); Belgrad; Zagreb; Bukarest; Rom; Aten; Tirana; Köln (Jülich i nordvästra Tyskland); Bryssel; Amsterdam; Paris; Dublin; London (södra Storbritannien); Edinburgh (Skottland); Madrid; Lissabon; Ankara; Kiev; Homel; Brjansk; Sumy; Poltava.",
+  "source": "osti-hull-1987-tjernobyl",
+  "start": "1986-04-26T00:00Z",
+  "hours": 240,
+  "play": [3000, 18000],
+  "camera": [
+    [0, 53, 29, 2.2],
+    [60, 54, 25, 2.0],
+    [150, 49, 17, 1.75],
+    [240, 49, 17, 1.75]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Tjernobyl",
+        "en": "Chernobyl",
+        "de": "Tschernobyl",
+        "es": "Chernóbil",
+        "fr": "Tchernobyl"
+      },
+      "side": "west",
+      "dy": 26
+    },
+    {
+      "row": 2,
+      "name": {
+        "sv": "Sverige",
+        "en": "Sweden",
+        "de": "Schweden",
+        "es": "Suecia",
+        "fr": "Suède"
+      },
+      "side": "west"
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Polen",
+        "en": "Poland",
+        "de": "Polen",
+        "es": "Polonia",
+        "fr": "Pologne"
+      },
+      "side": "west",
+      "wide": true
+    },
+    {
+      "row": 6,
+      "name": {
+        "sv": "Österrike",
+        "en": "Austria",
+        "de": "Österreich",
+        "es": "Austria",
+        "fr": "Autriche"
+      },
+      "side": "west",
+      "wide": true,
+      "dy": 8
+    },
+    {
+      "row": 15,
+      "name": {
+        "sv": "Grekland",
+        "en": "Greece",
+        "de": "Griechenland",
+        "es": "Grecia",
+        "fr": "Grèce"
+      },
+      "side": "west",
+      "dy": 10
+    },
+    {
+      "row": 22,
+      "name": {
+        "sv": "Storbritannien",
+        "en": "United Kingdom",
+        "de": "Vereinigtes Königreich",
+        "es": "Reino Unido",
+        "fr": "Royaume-Uni"
+      },
+      "side": "west",
+      "wide": true
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "from",
+    "to"
+  ],
+  "rows": [
+    [51.39, 30.099, 0, 0],
+    [53.15, 23.17, 1, 1],
+    [59.324, 18.066, 1, 1],
+    [55.681, 12.562, 1, 1],
+    [60.178, 24.932, 1, 2],
+    [59.919, 10.748, 3, 3],
+    [48.202, 16.365, 3, 3],
+    [47.502, 19.081, 3, 4],
+    [48.132, 11.573, 3, 4],
+    [47.382, 8.548, 4, 4],
+    [47.423, 9.362, 4, 4],
+    [44.821, 20.466, 5, 5],
+    [45.8, 16.0, 5, 5],
+    [44.4325, 26.1039, 5, 6],
+    [41.898, 12.481, 5, 6],
+    [37.985, 23.731, 6, 6],
+    [41.328, 19.819, 6, 6],
+    [50.932, 6.948, 6, 7],
+    [50.835, 4.331, 6, 6],
+    [52.352, 4.915, 6, 6],
+    [48.858, 2.353, 6, 6],
+    [53.347, -6.257, 6, 6],
+    [51.502, -0.119, 6, 6],
+    [55.948, -3.219, 8, 8],
+    [40.402, -3.685, 7, 7],
+    [38.725, -9.147, 9, 9],
+    [39.929, 32.862, 9, 9],
+    [50.435, 30.515, 5, 5],
+    [52.43, 31.0, 1, 3],
+    [53.26, 34.43, 1, 3],
+    [50.924, 34.781, 3, 4],
+    [49.574, 34.57, 3, 4]
+  ]
+}

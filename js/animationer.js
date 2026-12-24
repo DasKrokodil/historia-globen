@@ -16,6 +16,7 @@ const SCENER = {
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
+  nedfall: () => import('./animationer/nedfall.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,6 +76,8 @@ export async function createAnimationer(app) {
     return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
+    etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats
+    if (etiketter.hidden) return;
     const vy = globe.camera, bredd = globe.canvas.clientWidth, varld = new THREE.Vector3();
     // En pixel vid prickens avstånd, inte vid klotets mitt: annars växer prickarna när kameran går nära (1,3 håller storleken i den vanliga vyn)
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
@@ -108,6 +111,13 @@ export async function createAnimationer(app) {
     spela.textContent = ui(spelar ? 'animation.stop' : 'moment.replay');
     spela.dataset.state = ogonblick.state;
     spela.hidden = !spelar && lugn();
+  }
+  /** Händelsernas färgade sken på kartan släcks för en scen som vill det (utanSken), och tänds igen efteråt. */
+  function slack(pa) {
+    const handelser = registry.get('events');
+    if (!!handelser.utanSken === pa) return;
+    handelser.utanSken = pa;
+    requestAnimationFrame(() => app.refresh()); // efter den pågående uppdateringen, som kan vara den som stänger animationen
   }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
@@ -162,6 +172,7 @@ export async function createAnimationer(app) {
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
     nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches });
+    slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
@@ -211,6 +222,7 @@ export async function createAnimationer(app) {
     if (lage === 'idle') {
       if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
       stada();
+      slack(false);
       ruta.hidden = true;
       $('app').classList.remove('animerar');
       app.relift?.();
