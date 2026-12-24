@@ -12451,6 +12451,8 @@
     {"id": "wp-enta-omri", "title": "Enta Omri (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enta_Omri", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "unesco-gagaku", "title": "Gagaku (Unescos lista över immateriellt kulturarv)", "url": "https://ich.unesco.org/en/RL/gagaku-00265", "license": "© UNESCO (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-24"},
     {"id": "wp-gagaku", "title": "Gagaku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gagaku", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
-    {"id": "wp-tokyo-imperial-palace", "title": "Tokyo Imperial Palace (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
+    {"id": "wp-tokyo-imperial-palace", "title": "Tokyo Imperial Palace (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-san-lorenzo-rome", "title": "San Lorenzo (Rome) – Wikipedia", "url": "https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }
