@@ -3489,6 +3489,7 @@
         "wp-en-grande-seca",
         "wp-en-great-famine-1876-1878",
         "wp-en-gujin-tushu-jicheng",
+        "wp-en-gulistan",
         "wp-en-hermannsdenkmal",
         "wp-en-holocene",
         "wp-en-irish-famine-1740",
@@ -12631,6 +12632,12 @@
       ]
     },
     {
+      "license": "Public domain (verket)",
+      "sourceIds": [
+        "ganjoor-saadi-golestan-1-10"
+      ]
+    },
+    {
       "license": "Public domain (verket); Darwin Online: citat med hänvisning kräver inget tillstånd",
       "sourceIds": [
         "darwin-online-origin-1859"
@@ -12649,6 +12656,8 @@
         "bellows-1923-voluspo",
         "wikisource-asc-giles-1066",
         "wikisource-lee-1829-ibn-batuta",
+        "ws-es-marti-nuestra-america",
+        "ws-es-morelos-sentimientos",
         "ws-es-respuesta-sor-filotea",
         "ws-fr-de-gouges-1791",
         "ws-ja-oku-no-hosomichi",
