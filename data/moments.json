@@ -388,6 +388,24 @@
         {"at": 17800, "text": {"sv": "Först 1996 pekar forskare ut Kaskadiazonen som vågens källa.", "en": "Only in 1996 do researchers trace the wave to Cascadia.", "de": "Erst 1996 führen Forscher die Welle auf Cascadia zurück.", "es": "Solo en 1996 unos investigadores sitúan su origen en Cascadia.", "fr": "Ce n’est qu’en 1996 que des chercheurs la relient à Cascadia."}}
       ],
       "track": "data/animationer/jordbavningen-i-kaskadiazonen-1700.json"
+    },
+    {
+      "event": "samalas-utbrottet-1257",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "nedfall",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-1257-samalas-eruption", "lavigne-2013-samalas", "vidal-2016-samalas"],
+      "caption": {"sv": "Ingen vet när askan nådde varje plats: takten är ritad för att visa riktningen, och slöjans kant är inte uppmätt. Dagen är okänd. Vissa forskare anger maj–juli, andra omkring september, och 1258 är också möjligt.", "en": "No one knows when the ash reached each place: the pace is drawn to show the direction, and the edge of the veil is not measured. The day is unknown. Some scholars say May–July, others around September, and 1258 is also possible.", "de": "Niemand weiß, wann die Asche welchen Ort erreichte: Das Tempo ist gezeichnet, um die Richtung zu zeigen, und der Rand des Schleiers ist nicht gemessen. Der Tag ist unbekannt. Manche Forscher nennen Mai–Juli, andere etwa September, und auch 1258 ist möglich.", "es": "Nadie sabe cuándo llegó la ceniza a cada lugar: el ritmo está dibujado para mostrar la dirección, y el borde del velo no está medido. El día se desconoce. Unos investigadores indican mayo–julio, otros hacia septiembre, y 1258 también es posible.", "fr": "Nul ne sait quand la cendre a atteint chaque lieu : le rythme est dessiné pour montrer la direction, et le bord du voile n’est pas mesuré. Le jour est inconnu. Certains chercheurs indiquent mai–juillet, d’autres vers septembre, et 1258 est aussi possible."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Vulkanen Samalas på Lombok får ett av de största utbrotten på tusentals år.", "en": "The volcano Samalas on Lombok has one of the largest eruptions in thousands of years.", "de": "Der Vulkan Samalas auf Lombok hat einen der größten Ausbrüche seit Jahrtausenden.", "es": "El volcán Samalas, en Lombok, tiene una de las mayores erupciones en milenios.", "fr": "Le volcan Samalas, à Lombok, connaît l’une des plus grandes éruptions depuis des millénaires."}},
+        {"at": 4600, "text": {"sv": "Utbrottet pågår i tiotals timmar. Vinden för det mesta av askan västerut. Siffrorna visar hur tjockt lagret av aska är.", "en": "It goes on for tens of hours. The wind carries most of the ash west. The figures show how thick the ash layer is.", "de": "Er dauert Dutzende Stunden. Der Wind trägt die meiste Asche nach Westen. Die Zahlen zeigen, wie dick die Schicht ist.", "es": "Dura decenas de horas. El viento lleva la mayor parte de la ceniza al oeste. Las cifras indican el grosor de la capa.", "fr": "Elle dure des dizaines d’heures. Le vent pousse l’essentiel des cendres vers l’ouest. Les chiffres donnent l’épaisseur."}},
+        {"at": 11000, "text": {"sv": "På Lombok når strömmar av het gas och aska kusten, 25 km bort. Enligt krönikan Babad Lombok förstörs huvudstaden Pamatan.", "en": "On Lombok, currents of hot gas and ash reach the coast 25 km away. The chronicle Babad Lombok says the capital, Pamatan, is destroyed.", "de": "Auf Lombok erreichen Ströme aus heißem Gas und Asche die 25 km entfernte Küste. Laut der Chronik Babad Lombok wird die Hauptstadt Pamatan zerstört.", "es": "En Lombok, corrientes de gas y ceniza ardientes llegan a la costa, a 25 km. Según la crónica Babad Lombok, la capital, Pamatan, queda destruida.", "fr": "À Lombok, des coulées de gaz et de cendres brûlants atteignent la côte, à 25 km. Selon la chronique Babad Lombok, la capitale, Pamatan, est détruite."}},
+        {"at": 18200, "text": {"sv": "Det var en tragedi. Krönikan säger att många människor dog. Spår av utbrottet finns i isen både i Arktis och i Antarktis.", "en": "It was a tragedy. The chronicle says many people died. Traces of the eruption are found in the ice of both the Arctic and Antarctica.", "de": "Es war eine Tragödie. Laut der Chronik starben viele Menschen. Spuren des Ausbruchs finden sich im Eis der Arktis und der Antarktis.", "es": "Fue una tragedia. La crónica dice que murieron muchas personas. Hay huellas de la erupción en el hielo del Ártico y de la Antártida.", "fr": "Ce fut une tragédie. La chronique dit que beaucoup de gens moururent. Des traces de l’éruption se trouvent dans les glaces de l’Arctique et de l’Antarctique."}}
+      ],
+      "track": "data/animationer/samalas-utbrottet-1257.json"
     }
   ],
   "journeys": [

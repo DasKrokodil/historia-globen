@@ -357,5 +357,18 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'samalas-utbrottet-1257', 'tjernobylkatastrofen', 'vesuvius-79']);
+});
+
+test('Samalas 1257: spannet visas i stället för ett datum, askan går från vulkanen och ut, och takten sägs vara ritad (#4739)', () => {
+  const m = animationer.find(x => x.event === 'samalas-utbrottet-1257'), tr = las(m.track);
+  assert.ok(tr.when.sv.includes('maj–oktober 1257') && m.tragedy);
+  const vulkan = byId[m.event].location.coordinates, km = r => vinkel(vulkan, [r[1], r[0]]) * 6371;
+  assert.ok(km(tr.rows[0]) < 5); // rad 0 är vulkanen
+  const ordning = [...tr.rows].sort((a, b) => a[2] - b[2]).map(km);
+  assert.ok(ordning.every((d, i) => !i || d >= ordning[i - 1]));
+  const merapi = tr.places.find(p => p.name.sv === 'Merapi');
+  assert.ok(Math.abs(km(tr.rows[merapi.row]) - 660) < 15); // Vidal m.fl. 2016: aska känd upp till 660 km bort
+  assert.ok(tr.places.slice(1).every(p => p.time.sv.endsWith('cm')));
+  for (const ord of ['takten är ritad', '1258', 'maj–juli', 'september']) assert.ok(m.caption.sv.includes(ord), ord);
 });

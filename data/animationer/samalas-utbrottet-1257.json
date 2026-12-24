@@ -1,0 +1,28 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Askan från Samalas 1257. Tidpunkten: Lavigne m.fl. 2013 (PMC3801080, öppnad 2026-12-24) maj–oktober 1257; Vidal m.fl. 2016 (PMC5056521, öppnad 2026-12-24) troligare maj–juli 1257; Wikipedia omkring september med 2–3 månaders marginal och 1258 som möjligt. when följer Lavigne. Tusentals människor dog enligt Lavigne och Wikipedia, men Wikipedia skriver också att en del av befolkningen kan ha flytt före utbrottet; därför står bara krönikans \"många\" i texten. Tjocklekarna i skyltarna är Wikipedias (1257 Samalas eruption, öppnad 2026-12-24): Sumbawa upp till 7 cm och 61 km österut, Agung 12–17 cm, Ijen 22 cm, Bromo 15 cm, Merapi 2–3 cm. Bromo har ingen skylt, eftersom lagret vid sjön Logung nära Bromo bara är 3 cm. På Sumbawa är lagret pimpsten. Vidal m.fl. 2016 har känt igen askan upp till 660 km bort, vilket stämmer med Merapi. Ingen källa anger när askan nådde varje plats. from och to är därför bara avståndet från vulkanen delat med 72, så att slöjan går utåt i jämn takt, och start är ett tekniskt datum som aldrig visas. Lägen: Samalas ur händelsen, en punkt på västra Sumbawa 61 km från vulkanen, vald på land (källan anger bara avståndet och riktningen öster), vulkanerna ur Wikipedias artiklar Mount Agung, Ijen, Mount Bromo och Mount Merapi (öppnade 2026-12-24). Den sista raden är ingen mätning utan mitten mellan Bromo och Merapi, så att slöjan inte får ett hål där.",
+  "source": "wp-1257-samalas-eruption",
+  "start": "1257-01-01T00:00Z",
+  "when": {"sv": "Troligen maj–oktober 1257", "en": "Probably May–October 1257", "de": "Wohl Mai–Oktober 1257", "es": "Probablemente mayo–octubre de 1257", "fr": "Sans doute mai–octobre 1257"},
+  "hours": 240,
+  "play": [2500, 15000],
+  "fade": [50, 190],
+  "frame": [109.6, -10.4, 121, -6.2],
+  "columns": ["lat", "lon", "from", "to"],
+  "places": [
+    {"row": 0, "name": {"sv": "Samalas", "en": "Samalas", "de": "Samalas", "es": "Samalas", "fr": "Samalas"}, "dy": -22},
+    {"row": 1, "name": {"sv": "Sumbawa", "en": "Sumbawa", "de": "Sumbawa", "es": "Sumbawa", "fr": "Sumbawa"}, "time": {"sv": "max 7 cm", "en": "max. 7 cm", "de": "max. 7 cm", "es": "máx. 7 cm", "fr": "max. 7 cm"}, "dy": 24},
+    {"row": 2, "name": {"sv": "Agung", "en": "Agung", "de": "Agung", "es": "Agung", "fr": "Agung"}, "time": {"sv": "12–17 cm", "en": "12–17 cm", "de": "12–17 cm", "es": "12–17 cm", "fr": "12–17 cm"}, "dy": -50},
+    {"row": 3, "name": {"sv": "Ijen", "en": "Ijen", "de": "Ijen", "es": "Ijen", "fr": "Ijen"}, "time": {"sv": "22 cm", "en": "22 cm", "de": "22 cm", "es": "22 cm", "fr": "22 cm"}, "side": "west", "dy": 26},
+    {"row": 5, "name": {"sv": "Merapi", "en": "Merapi", "de": "Merapi", "es": "Merapi", "fr": "Merapi"}, "time": {"sv": "2–3 cm", "en": "2–3 cm", "de": "2–3 cm", "es": "2–3 cm", "fr": "2–3 cm"}, "dy": -22}
+  ],
+  "rows": [
+    [-8.41, 116.408, 0.0, 0.0],
+    [-8.6, 116.93, 0.8, 0.8],
+    [-8.341, 115.503, 1.4, 1.4],
+    [-8.063, 114.262, 3.3, 3.3],
+    [-7.942, 112.95, 5.3, 5.3],
+    [-7.541, 110.446, 9.2, 9.2],
+    [-7.74, 111.698, 7.3, 7.3]
+  ]
+}
