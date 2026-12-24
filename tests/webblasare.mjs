@@ -4084,6 +4084,7 @@ async function run(browser, vp) {
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
+      { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
