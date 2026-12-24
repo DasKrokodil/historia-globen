@@ -1668,10 +1668,12 @@
   "space.show": "Show on the Moon",
   "space.showLabel": "Show on the Moon: {title}",
   "moment.play": "Play moment",
+  "moment.show": "Show time and place",
   "moment.playing": "Moment playing",
   "moment.replay": "Play moment again",
   "moment.played": "Moment played",
   "moment.playLabel": "Play moment: {title}",
+  "moment.showLabel": "Show time and place: {title}",
   "moment.sayPlaying": "The moment is playing on the map: {title}",
   "moment.sayDone": "The moment is over. The place stays marked on the map: {title}",
   "moment.hint": "The ring shows where it happened. Choose another event or close the card to remove it.",
@@ -2397,5 +2399,6 @@
   "animation.sayDone": "The moment is over. {text}",
   "animation.elapsed": "{time} h after take-off",
   "animation.open": "Play the animation: {year}",
+  "animation.openShow": "Show time and place: {year}",
   "animation.calm": "Calm motion is on, so the final image is shown straight away."
 }
