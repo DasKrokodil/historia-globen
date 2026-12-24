@@ -209,6 +209,8 @@ const FORMER = {
     // Bildens fil hör till händelsens långa fält, som hämtas per period när den behövs
     loadEventDetails([e]).then(() => e.image && new THREE.TextureLoader().load(e.image.file, bild => {
       bild.colorSpace = THREE.SRGBColorSpace;
+      const del = BESKARNING[e.id]; // bilder med tomma kanter visas med mitten inzoomad
+      if (del) { bild.repeat.set(del, del); bild.offset.set((1 - del) / 2, (1 - del) / 2); }
       duk.material.map = bild; duk.material.color.set(0xffffff); duk.material.needsUpdate = true;
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
@@ -489,6 +491,9 @@ const FORMER = {
   },
 };
 
+// Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
+const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6 };
+
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
 const VRIDNING = { 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
 
@@ -693,7 +698,7 @@ export function createFigurer(app) {
     }
     valda.sort((a, b) => b.vand - a.vand);
     const tak = narrow.matches ? MAX_STILLA_NARROW : MAX_STILLA;
-    const punkter = [];
+    const punkter = [], upptagna = [];
     for (const [i, { s, markor }] of valda.entries()) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
       markor.material.visible = i >= tak;
@@ -713,7 +718,14 @@ export function createFigurer(app) {
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
       s.bredd = bredd / px;
-      const p = globe.project(s.mesh.position);
+      // Två figurer på nästan samma plats (till exempel två verk i samma byggnad) ställs bredvid varandra, så att båda går att trycka på
+      const hoger = skarmUpp.clone().cross(normal).normalize();
+      let p = globe.project(s.mesh.position);
+      for (let k = 0; k < 3 && upptagna.some(q => Math.hypot(q.x - p.x, q.y - p.y) < s.bredd * 0.8); k++) {
+        s.mesh.position.addScaledVector(hoger, bredd * 1.5).setLength(s.e._pos.length());
+        p = globe.project(s.mesh.position);
+      }
+      upptagna.push(p);
       punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }
     stillaInfo.hidden = !punkter.length;
@@ -722,7 +734,7 @@ export function createFigurer(app) {
   }
 
   /** Figurerna på skärmen: fotpunkten (x, y) och bredd och höjd i px. */
-  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.e._pos), b: s.bredd, h: s.bredd * s.hojd }));
+  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.mesh.position), b: s.bredd, h: s.bredd * s.hojd }));
   // Klustren (controllers/labels.js): en händelse med figur slås aldrig ihop, och en klusterring som skulle täcka en figur flyttas ner
   app.figurer = { har: id => stilla.some(s => s.e.id === id && s.mesh?.visible), rutor };
   // Hela figuren går att trycka på och öppnar samma kort som markören

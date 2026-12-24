@@ -17,3 +17,7 @@ Figuren `painting` visar händelsens egen fria bild i en ram. Tre prov: Nattvakt
 ## Omgång B (#4695, DasKrokodil samma dag: "Bygg klart resten av dem")
 
 Sjutton figurer till: Akropolis, Förbjudna staden, Lalibela, Sydneyoperan, Saturn V, ångloket Rocket, Hadrianus mur, Persepolis, Shwezigon, Haʻamonga, Göbekli Tepe, Vasa, Jellingestenen, Sputnik, Frihetsgudinnan, Faros fyr och Burj Khalifa. Formerna följer händelsernas bilder och sammanfattningar (Burj Khalifa har ingen bild: avsatserna i spiral står i sammanfattningen). Faros fyr följer en senare teckning; ingen vet säkert hur den såg ut. Runstenen har streck i stället för runor. Byggnaders och varumärkens rättigheter (främst Sydneyoperan) är inte kontrollerade; figurerna finns bara i provläget och rättigheten ska kontrolleras före publicering.
+
+## Målningar, del 2 (#4695, DasKrokodil: "börja med att ta fram och skapa det som vi redan vet idag")
+
+Sexton verk till i tavelram, ur historikerrollens lista i #4695. Urfolks hällkonst som hör till levande tro eller kulturarv är inte med. Sixtinska taket och Codex Zouche-Nuttall visas beskurna.
