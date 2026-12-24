@@ -2335,5 +2335,11 @@
   "klot.canvasMars": "Marte como globo con los lugares de aterrizaje. Arrastre o use las teclas de flecha para girarlo, y más y menos para acercar o alejar. Los lugares también están en la lista.",
   "klot.captionMars": "Coloreado por la NASA Ames, no es el color real, procesado. La mancha blanca junto a la cuenca Hellas es clima o escarcha en las imágenes Viking, no un accidente del terreno. Marte y la Tierra no se muestran a la misma escala. Arrastre para girarlo y toque un lugar para leer sobre el aterrizaje.",
   "klot.placesMars": "Aterrizajes en Marte en nuestros datos",
-  "theme.start.more": "Más sobre el tema"
+  "theme.start.more": "Más sobre el tema",
+  "prova.musik.heading": "Música del compositor",
+  "prova.musik.performer": "Interpretación: {performer}",
+  "prova.musik.excerpt": "fragmento, {n} segundos",
+  "prova.musik.source": "Fuente y licencia",
+  "prova.musik.license": "Licencia de la grabación: {license}",
+  "prova.musik.edited": "recortada y convertida a MP3"
 }

@@ -1,0 +1,54 @@
+{
+  "schema": "historia-globen/musik@1",
+  "note": "Musikutdrag till provläget Musik (?prova=musik, #4723). Licens, verk och utövare är lästa på filsidan (source i data/sources.json). Ljudfilerna behåller sin egen licens; data/LICENSE gäller inte dem. Filerna görs av tools/musik_in.py.",
+  "pieces": [
+    {
+      "id": "bach-air",
+      "events": ["bach-blir-thomaskantor", "person-johann-sebastian-bach"],
+      "figure": "music-note",
+      "ref": "File:Air (Bach).ogg",
+      "file": "audio/musik/bach-air.mp3",
+      "source": "commons-musik-bach-air",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Air på G-strängen ur BWV 1068, i arrangemang för violin och piano",
+        "en": "Air on the G String from BWV 1068, arranged for violin and piano",
+        "de": "Air auf der G-Saite aus BWV 1068, bearbeitet für Violine und Klavier",
+        "es": "Aria para la cuerda de sol, de la BWV 1068, en arreglo para violín y piano",
+        "fr": "Air sur la corde de sol, extrait de la BWV 1068, arrangement pour violon et piano"
+      },
+      "performer": {
+        "sv": "Joel Belov, violin, och Robert Gayler, piano (utgiven 1920)",
+        "en": "Joel Belov, violin, and Robert Gayler, piano (released in 1920)",
+        "de": "Joel Belov, Violine, und Robert Gayler, Klavier (veröffentlicht 1920)",
+        "es": "Joel Belov, violín, y Robert Gayler, piano (publicado en 1920)",
+        "fr": "Joel Belov, violon, et Robert Gayler, piano (paru en 1920)"
+      }
+    },
+    {
+      "id": "beethoven-fur-elise",
+      "events": ["beethovens-nionde-symfoni", "person-ludwig-van-beethoven"],
+      "figure": "grand-piano",
+      "ref": "File:FurElise.ogg",
+      "file": "audio/musik/beethoven-fur-elise.mp3",
+      "source": "commons-musik-fur-elise",
+      "start": 2,
+      "seconds": 50,
+      "title": {
+        "sv": "Für Elise, bagatell i a-moll, WoO 59",
+        "en": "Für Elise, Bagatelle in A minor, WoO 59",
+        "de": "Für Elise, Bagatelle in a-Moll, WoO 59",
+        "es": "Para Elisa, bagatela en la menor, WoO 59",
+        "fr": "La Lettre à Élise, bagatelle en la mineur, WoO 59"
+      },
+      "performer": {
+        "sv": "Gaodifan (användare på Wikipedia, 2006)",
+        "en": "Gaodifan (Wikipedia user, 2006)",
+        "de": "Gaodifan (Wikipedia-Benutzerkonto, 2006)",
+        "es": "Gaodifan (cuenta de Wikipedia, 2006)",
+        "fr": "Gaodifan (compte Wikipédia, 2006)"
+      }
+    }
+  ]
+}
