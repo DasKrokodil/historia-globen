@@ -441,7 +441,7 @@
       "type": "animation",
       "tragedy": true,
       "scene": "minne",
-      "duration": 20000,
+      "duration": 26000,
       "replay": true,
       "review": "source-checked",
       "sources": [
@@ -449,15 +449,16 @@
         "usa-911-kommissionen-noter",
         "usa-911-kommissionen-kap9",
         "wp-september-11-attacks",
+        "wp-world-trade-center-1973-2001",
         "wp-the-pentagon",
         "wp-flight-93-national-memorial"
       ],
       "caption": {
-        "sv": "Punkterna visar bara tid och plats, i östamerikansk sommartid. Planens väg visas inte. De startade från Boston klockan 7.59 och 8.14, Dulles utanför Washington 8.20 och Newark 8.42. En seismisk studie anger 10.06 för Shanksville. Kommissionen som utredde attackerna bedömde den som för osäker och anger 10.03.",
-        "en": "The dots show only time and place, in US Eastern Daylight Time. The planes’ routes are not shown. They took off from Boston at 7.59 and 8.14 a.m., Dulles near Washington at 8.20 and Newark at 8.42. A seismic study gives 10.06 for Shanksville. The commission that investigated the attacks judged it too uncertain and gives 10.03.",
-        "de": "Die Punkte zeigen nur Zeit und Ort, in Sommerzeit der US-Ostküste. Die Flugwege sind nicht gezeigt. Die Flugzeuge starteten in Boston um 7.59 und 8.14 Uhr, in Dulles bei Washington um 8.20 Uhr und in Newark um 8.42 Uhr. Eine seismische Studie nennt für Shanksville 10.06 Uhr. Die Kommission, die die Anschläge untersuchte, hielt sie für zu unsicher und nennt 10.03 Uhr.",
-        "es": "Los puntos muestran solo la hora y el lugar, en hora de verano del este de Estados Unidos. No se muestra la ruta de los aviones. Despegaron de Boston a las 7:59 y a las 8:14, de Dulles, cerca de Washington, a las 8:20 y de Newark a las 8:42. Un estudio sísmico indica las 10:06 para Shanksville. La comisión que investigó los atentados lo consideró demasiado incierto e indica las 10:03.",
-        "fr": "Les points montrent seulement l’heure et le lieu, à l’heure d’été de l’Est des États-Unis. Le trajet des avions n’est pas montré. Ils ont décollé de Boston à 7 h 59 et 8 h 14, de Dulles, près de Washington, à 8 h 20 et de Newark à 8 h 42. Une étude sismique donne 10 h 06 pour Shanksville. La commission d’enquête l’a jugée trop incertaine et donne 10 h 03."
+        "sv": "Punkterna visar bara tid och plats, i östamerikansk sommartid. Planens väg visas inte. De startade från Boston klockan 7.59 och 8.14, Dulles utanför Washington 8.20 och Newark 8.42. En seismisk studie anger 10.06 för Shanksville. Kommissionen som utredde attackerna anger 10.03, efter färdskrivare och radar, och bedömde studien som för osäker.",
+        "en": "The dots show only time and place, in US Eastern Daylight Time. The planes’ routes are not shown. They took off from Boston at 7.59 and 8.14 a.m., Dulles near Washington at 8.20 and Newark at 8.42. A seismic study gives 10.06 for Shanksville. The commission that investigated the attacks gives 10.03, from flight recorders and radar, and judged the study too uncertain.",
+        "de": "Die Punkte zeigen nur Zeit und Ort, in Sommerzeit der US-Ostküste. Die Flugwege sind nicht gezeigt. Die Flugzeuge starteten in Boston um 7.59 und 8.14 Uhr, in Dulles bei Washington um 8.20 Uhr und in Newark um 8.42 Uhr. Eine seismische Studie nennt für Shanksville 10.06 Uhr. Die Kommission, die die Anschläge untersuchte, nennt nach Flugschreibern und Radar 10.03 Uhr und hielt die Studie für zu unsicher.",
+        "es": "Los puntos muestran solo la hora y el lugar, en hora de verano del este de Estados Unidos. No se muestra la ruta de los aviones. Despegaron de Boston a las 7:59 y a las 8:14, de Dulles, cerca de Washington, a las 8:20 y de Newark a las 8:42. Un estudio sísmico indica las 10:06 para Shanksville. La comisión que investigó los atentados indica las 10:03, según los registradores de vuelo y el radar, y consideró el estudio demasiado incierto.",
+        "fr": "Les points montrent seulement l’heure et le lieu, à l’heure d’été de l’Est des États-Unis. Le trajet des avions n’est pas montré. Ils ont décollé de Boston à 7 h 59 et 8 h 14, de Dulles, près de Washington, à 8 h 20 et de Newark à 8 h 42. Une étude sismique donne 10 h 06 pour Shanksville. La commission d’enquête donne 10 h 03, d’après les enregistreurs de vol et les radars, et a jugé l’étude trop incertaine."
       },
       "steps": [
         {
@@ -471,7 +472,7 @@
           }
         },
         {
-          "at": 7700,
+          "at": 8500,
           "text": {
             "sv": "Klockan 9.03 flygs ett andra plan in i det södra tornet.",
             "en": "At 9.03 a second plane is flown into the south tower.",
@@ -481,33 +482,33 @@
           }
         },
         {
-          "at": 10600,
+          "at": 13000,
           "text": {
             "sv": "Klockan 9.37 flygs ett tredje in i Pentagon i Arlington.",
             "en": "At 9.37 a third is flown into the Pentagon in Arlington.",
             "de": "Um 9.37 Uhr wird ein drittes in das Pentagon in Arlington gesteuert.",
-            "es": "A las 9:37, un tercero, contra el Pentágono, en Arlington.",
+            "es": "A las 9:37, un tercero es estrellado contra el Pentágono, en Arlington.",
             "fr": "À 9 h 37, un troisième est précipité sur le Pentagone, à Arlington."
           }
         },
         {
-          "at": 13900,
+          "at": 17500,
           "text": {
-            "sv": "På det fjärde gör passagerarna uppror. Det störtar vid Shanksville klockan 10.03.",
-            "en": "On the fourth, the passengers fight back. It crashes near Shanksville at 10.03.",
-            "de": "Im vierten wehren sich die Passagiere. Es stürzt um 10.03 Uhr bei Shanksville ab.",
-            "es": "En el cuarto, los pasajeros se rebelan. Se estrella cerca de Shanksville a las 10:03.",
-            "fr": "Dans le quatrième, les passagers se révoltent. Il s’écrase près de Shanksville à 10 h 03."
+            "sv": "På det fjärde gör de ombord uppror. Kaparna störtar planet vid Shanksville klockan 10.03.",
+            "en": "On the fourth, those on board fight back. The hijackers crash it near Shanksville at 10.03.",
+            "de": "Im vierten wehren sich die Menschen. Die Entführer lassen es um 10.03 Uhr bei Shanksville abstürzen.",
+            "es": "En el cuarto, las personas a bordo se rebelan. Los secuestradores lo estrellan en Shanksville a las 10:03.",
+            "fr": "Dans le quatrième, les occupants se révoltent. Les pirates l’écrasent près de Shanksville à 10 h 03."
           }
         },
         {
-          "at": 18000,
+          "at": 23000,
           "text": {
-            "sv": "Det var en tragedi. Passagerare och besättningar dödades, liksom människor i tornen och i Pentagon, och brandmän, poliser och andra som kom för att hjälpa.",
-            "en": "It was a tragedy. Passengers and crews were killed, as were people in the towers and the Pentagon, and firefighters, police officers and others who came to help.",
-            "de": "Es war eine Tragödie. Passagiere und Besatzungen wurden getötet, Menschen in den Türmen und im Pentagon sowie Feuerwehrleute, Polizisten und andere, die helfen wollten.",
-            "es": "Fue una tragedia. Murieron pasajeros y tripulantes, personas que estaban en las torres y en el Pentágono, y bomberos, policías y otros que acudieron a ayudar.",
-            "fr": "Ce fut une tragédie. Des passagers et des équipages ont été tués, ainsi que des personnes présentes dans les tours et au Pentagone, et des pompiers, des policiers et d’autres venus porter secours."
+            "sv": "Det var en tragedi. Alla passagerare och besättningar dödades, liksom människor i tornen och i Pentagon, och brandmän, poliser och andra som kom för att hjälpa.",
+            "en": "It was a tragedy. All the passengers and crews were killed, as were people in the towers and the Pentagon, and firefighters, police officers and others who came to help.",
+            "de": "Es war eine Tragödie. Alle Passagiere und Besatzungen wurden getötet, ebenso Menschen in den Türmen und im Pentagon sowie Feuerwehrleute, Polizisten und andere, die zu Hilfe kamen.",
+            "es": "Fue una tragedia. Mataron a todos los pasajeros y tripulantes, a personas que estaban en las torres y en el Pentágono, y a bomberos, policías y otros que acudieron a ayudar.",
+            "fr": "Ce fut une tragédie. Tous les passagers et les équipages ont été tués, ainsi que des personnes présentes dans les tours et au Pentagone, et des pompiers, des policiers et d’autres venus porter secours."
           }
         }
       ],
