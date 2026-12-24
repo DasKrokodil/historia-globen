@@ -1,0 +1,25 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Restider för tsunamins första våg efter skalvet på förmiddagen den 1 november 1755, i minuter. Alla tider bygger på vittnen (mättyp 1 i NOAA:s databas), inga mätare fanns. Ur NOAA NCEI:s Global Historical Tsunami Database, händelse 456 (fälten travHours och travMins), öppnad 2026-12-24, utom Lissabon. Raderna i ordning: Lissabon; Lagos; Huelva; Cádiz; Corcubión; Newlyn; Kinsale; Funchal; Barbados (Carlisle Bay). Lissabon: databasen har ingen tid för själva staden (Carnaxide 23 minuter och fyren Bugio 30, båda vid Tejos mynning). 40 minuter står i Wikipedia, som i händelsens faktaruta, och NOAA Science On a Sphere säger ungefär en timme; därför säger bildtexten båda. Tabell 3 i tillägget till Martínez-Loriente m.fl. 2021 (nedan tabell 3) har också 473 minuter för Barbados; Blanc 2011 ger ungefär sju och en halv till drygt åtta timmar. Funchal: 90 minuter bygger på Heberdens brev (Blanc 2011, avsnitt 6.2). Tabell 3 har samma tid, plus eller minus 15, men märker den som inte trovärdig. Porto Santo, cirka 50 km bort, har 60 minuter utan märkning. Tiderna går inte ihop (Barkan m.fl. 2009), så steget säger en till en och en halv timme och bara Funchal styr vågen. Huelva: databasen 55 minuter, tabell 3 45. Corcubión: databasen 135 minuter, men Blanc skriver att det kan ha varit en och en halv timme. Newlyn: databasen 234 minuter, tabell 3 279. Kinsale: databasen 260 minuter, men Blanc 2011 (The Tsunami Threat, InTech) räknar med klockan 15 lokal tid, drygt fem timmar efter skalvet; därför säger steget omkring fyra till fem timmar. Utelämnade: Porto Santo (se ovan); Angra på Azorerna (80 minuter, skulle kräva över 1 100 km/h; tabell 3 har 102, märkt som inte trovärdig); Antigua (598 minuter, två timmar efter Barbados trots att avståndet är lika långt); Penzance, Hayle, Mount's Bay och Plymouth (255 till 390 minuter, senare än Newlyn); samt fler orter i Portugal och Spanien intill dem som är med. origin: läget i databasen, 37 N 10 V. Var skalvet började är omstritt, därför kallas platsen ungefärlig startpunkt (Barkan m.fl. 2009 prickar in den 130 till 170 km längre åt sydväst). start saknas, så rutan visar tiden efter skalvet i stället för världstid: klockorna gick efter lokal soltid. stop: håll där ingen källa ger en användbar ankomsttid ritas vågen bara nära startpunkten. Safi i Marocko har 26 till 34 minuter i tabell 3, men tabellen märker tiden som inte trovärdig. För Newfoundland finns ingen tid, och förbi Funchal och norr om Irland ritas den inte vidare. quiet: faktarutan och skenet döljs. camera: timme, latitud, longitud, zoom. places: platserna med namn.",
+  "source": "noaa-ncei-tsunami-1755",
+  "medium": "sea",
+  "origin": [37, -10],
+  "hours": 8,
+  "iso": 2,
+  "play": [2800, 15422],
+  "quiet": true,
+  "stop": [[100, 222, 420], [223, 243, 1000], [244, 277, 5900], [278, 344, 600], [345, 20, 1750]],
+  "camera": [[0, 38, -12, 1.5], [1.5, 40, -14, 1.35], [4, 38, -24, 1.15], [7, 34, -38, 1.0], [8, 34, -38, 1.0]],
+  "places": [
+    {"name": {"sv": "Ungefärlig startpunkt", "en": "Approximate starting point", "de": "Ungefährer Ausgangspunkt", "es": "Origen aproximado", "fr": "Origine approximative"}, "side": "west", "dy": 10},
+    {"row": 0, "name": {"sv": "Lissabon", "en": "Lisbon", "de": "Lissabon", "es": "Lisboa", "fr": "Lisbonne"}, "dy": -6},
+    {"row": 7, "name": {"sv": "Madeira", "en": "Madeira", "de": "Madeira", "es": "Madeira", "fr": "Madère"}, "dy": 26},
+    {"row": 6, "name": {"sv": "Kinsale, Irland", "en": "Kinsale, Ireland", "de": "Kinsale, Irland", "es": "Kinsale, Irlanda", "fr": "Kinsale, Irlande"}, "side": "west", "dy": -22},
+    {"row": 8, "name": {"sv": "Barbados", "en": "Barbados", "de": "Barbados", "es": "Barbados", "fr": "Barbade"}, "dy": 26}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [38.708, -9.139, 40], [37.1, -8.667, 23], [37.25, -6.95, 55], [36.533, -6.3, 78], [42.94, -9.19, 135], [50.1, -5.554, 234],
+    [51.7, -8.533, 260], [32.64, -16.94, 90], [13.083, -59.617, 473]
+  ]
+}
