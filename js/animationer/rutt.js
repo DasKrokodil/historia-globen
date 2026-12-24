@@ -60,7 +60,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
-    return { ms: tidForTimme(post.steps, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
+    return { ms: tidForTimme(post.steps, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: (vast ? -1 : 1) * (quiet ? 24 : 12), dy: p.dy ?? -18 }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -91,8 +91,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
           r.delar[2].rotation.z = Math.atan2(kurs.dot(norr), kurs.dot(ost));
         } else r.delar[2].scale.x = ritad.ostut ? 1 : -1;
         if (quiet && !r.vrids) { // vågrätt i bilden: nära klotets kant skulle fartyget annars luta, och se ut att sjunka
-          const hoger = new THREE.Vector3().setFromMatrixColumn(globe.camera.matrixWorld, 0).transformDirection(globe.group.matrixWorld.clone().invert());
-          r.delar[2].rotation.z = Math.atan2(hoger.dot(norr), hoger.dot(ost));
+          const y = v => globe.group.localToWorld(p.clone().addScaledVector(v, radie)).project(globe.camera).y, y0 = globe.group.localToWorld(p.clone()).project(globe.camera).y;
+          r.delar[2].rotation.z = Math.atan2(y0 - y(ost), y(norr) - y0);
         }
         const syns = r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms);
         r.bricka.visible = syns > 0;

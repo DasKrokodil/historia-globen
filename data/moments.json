@@ -530,11 +530,11 @@
         "wp-titanic"
       ],
       "caption": {
-        "sv": "Skeppet är förstorat. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån.",
-        "en": "The ship is enlarged. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away.",
-        "de": "Das Schiff ist vergrößert. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden.",
-        "es": "El barco está ampliado. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros.",
-        "fr": "Le navire est agrandi. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres."
+        "sv": "Skeppet är förstorat. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån, uträknat ur lägena.",
+        "en": "The ship is enlarged. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away, calculated from the positions.",
+        "de": "Das Schiff ist vergrößert. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden, berechnet aus den Positionen.",
+        "es": "El barco está ampliado. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros, según el cálculo a partir de las posiciones.",
+        "fr": "Le navire est agrandi. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres, distance calculée d’après les positions."
       },
       "steps": [
         {
@@ -571,18 +571,18 @@
           }
         },
         {
-          "at": 14200,
+          "at": 13800,
           "hour": 92.75,
           "text": {
-            "sv": "Den 14 april kommer flera varningar om is. Farten sänks inte.",
-            "en": "On 14 April several ice warnings arrive. The speed is not reduced.",
-            "de": "Am 14. April gehen mehrere Eiswarnungen ein. Das Tempo wird nicht verringert.",
-            "es": "El 14 de abril llegan varios avisos de hielo. No se reduce la velocidad.",
-            "fr": "Le 14 avril, plusieurs alertes signalent des glaces. La vitesse n’est pas réduite."
+            "sv": "Den 14 april kommer flera varningar om is. Farten hålls, som var brukligt i klart väder.",
+            "en": "On 14 April several ice warnings arrive. The speed is kept up, as was customary in clear weather.",
+            "de": "Am 14. April gehen mehrere Eiswarnungen ein. Das Tempo bleibt, wie bei klarem Wetter üblich.",
+            "es": "El 14 de abril llegan varios avisos de hielo. Se mantiene la velocidad, como era habitual con tiempo claro.",
+            "fr": "Le 14 avril, plusieurs alertes signalent des glaces. La vitesse est maintenue, selon l’usage par temps clair."
           }
         },
         {
-          "at": 19000,
+          "at": 19300,
           "hour": 107.42,
           "text": {
             "sv": "Klockan 23.40 kolliderar Titanic med ett isberg.",
@@ -593,7 +593,7 @@
           }
         },
         {
-          "at": 23000,
+          "at": 23200,
           "hour": 107.42,
           "text": {
             "sv": "Klockan 2.20 den 15 april sjunker fartyget.",
@@ -607,11 +607,11 @@
           "at": 26500,
           "hour": 110.08,
           "text": {
-            "sv": "Det var en tragedi. Livbåtarna hade bara plats för drygt hälften av dem ombord. Människorna i livbåtarna togs upp av fartyget Carpathia på morgonen.",
-            "en": "It was a tragedy. The lifeboats had room for only just over half of those on board. The people in the lifeboats were picked up by the ship Carpathia in the morning.",
-            "de": "Es war eine Tragödie. Die Rettungsboote boten nur gut der Hälfte der Menschen an Bord Platz. Die Menschen in den Booten nahm am Morgen das Schiff Carpathia auf.",
-            "es": "Fue una tragedia. En los botes salvavidas solo cabía algo más de la mitad de las personas a bordo. Por la mañana, el barco Carpathia recogió a quienes estaban en los botes.",
-            "fr": "Ce fut une tragédie. Les canots de sauvetage n’avaient de place que pour un peu plus de la moitié des personnes à bord. Au matin, le navire Carpathia recueillit les occupants des canots."
+            "sv": "Det var en tragedi. De flesta ombord omkom, både passagerare och besättning. Livbåtarna hade bara plats för drygt hälften. Fartyget Carpathia tog upp människorna i båtarna på morgonen.",
+            "en": "It was a tragedy. Most of those on board died, passengers and crew alike. The lifeboats had room for only just over half. The ship Carpathia picked up the people in the boats in the morning.",
+            "de": "Es war eine Tragödie. Die meisten Menschen an Bord starben, Passagiere wie Besatzung. Die Rettungsboote boten nur gut der Hälfte Platz. Das Schiff Carpathia nahm am Morgen die Menschen in den Booten auf.",
+            "es": "Fue una tragedia. Murió la mayoría de las personas a bordo, tanto pasajeros como tripulantes. En los botes salvavidas solo cabía algo más de la mitad. Por la mañana, el barco Carpathia recogió a quienes estaban en los botes.",
+            "fr": "Ce fut une tragédie. La plupart des personnes à bord périrent, passagers comme membres d’équipage. Les canots de sauvetage n’avaient de place que pour un peu plus de la moitié. Au matin, le navire Carpathia recueillit les personnes des canots."
           }
         }
       ],
