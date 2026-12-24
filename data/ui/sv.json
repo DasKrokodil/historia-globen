@@ -2093,9 +2093,12 @@
   "resa.extraDone": "{n} av {goal} rätt! +{pay} mynt",
   "resa.backToMachine": "Till tidsmaskinen",
   "resa.tick.extra": "Inga mynt till bränsle? Här finns ett extrajobb. Lön får du alltid!",
-  "prova.rymden.note": "Schematiska banor, inte verkliga positioner eller höjder",
-  "prova.rymden.stop": "Stanna banorna",
-  "prova.rymden.start": "Starta banorna",
-  "prova.rymden.rocket": "Raketen och färdvägen är illustrationer",
+  "rymd.note": "Schematiska banor, inte verkliga positioner eller höjder",
+  "rymd.stop": "Stanna banorna",
+  "rymd.start": "Starta banorna",
+  "rymd.rocket": "Raketen och färdvägen är illustrationer",
+  "layer.spaceObjects": "Rymdobjekt i rörelse",
+  "layer.spaceObjectsNote": "satelliter och rymdstationer som kretsar runt globen, från året de sköts upp, och raketen vid uppskjutningar",
+  "rymd.open": "{name}, rymdobjekt: visa uppsändningen",
   "theme.start.more": "Mer om temat"
 }

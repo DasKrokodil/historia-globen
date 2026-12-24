@@ -871,7 +871,7 @@ Lagret **Banor runt jorden** (`js/layers/orbits.js`, gruppen Rymden i Lager, **a
 
 - `schema`: `historia-globen/rymd-banor@1`. `about`: fri text om filen.
 - `caption`: den fasta bildtexten på alla fem språken ("schematisk bana, inte verklig position …"); den står först i lagrets teckenförklaring.
-- `objects[]`: `id`, valfritt `event` (händelsen om uppsändningen i `events.json`; skylten i provläget Rymden, `js/rymden.js`, öppnar den), `name` (fem språk), `kind` (`earth-orbit` ritas, `card-only` ritas aldrig; Webb kretsar kring solen vid L2), `launch` och valfritt `end` (`{ edtf, precision }`, ur öppnade källor; saknas `end` pågår objektet), `orbit` (bara för `earth-orbit`: `inclinationDeg` och `periodMin` är obligatoriska, `periapsisKm` och `apoapsisKm` tas med bara när en källa anger båda; varje värde är `{ value, source }` med en egen källa som också står i objektets `sources`), `note` (valfri, fem språk: där källorna skiljer sig), `sources`, `review`.
+- `objects[]`: `id`, valfritt `event` (händelsen om uppsändningen i `events.json`; skylten för rymdobjekten i rörelse, `js/rymden.js`, öppnar den), `name` (fem språk), `kind` (`earth-orbit` ritas, `card-only` ritas aldrig; Webb kretsar kring solen vid L2), `launch` och valfritt `end` (`{ edtf, precision }`, ur öppnade källor; saknas `end` pågår objektet), `orbit` (bara för `earth-orbit`: `inclinationDeg` och `periodMin` är obligatoriska, `periapsisKm` och `apoapsisKm` tas med bara när en källa anger båda; varje värde är `{ value, source }` med en egen källa som också står i objektets `sources`), `note` (valfri, fem språk: där källorna skiljer sig), `sources`, `review`.
 - **Ritningen** (`js/orbit-track.js`): ett varv av en sinuskurva ur lutningen, utan jordens rotation och utan höjd, förskjutet i längd så att banorna inte ligger ovanpå varandra (`shiftFor`). Det är en schematisk kurva, inte en position. Ett objekt syns hela år från uppsändningsåret till slutåret; delårsmekanismen (#204) används inte. Banorna står stilla, så Lugn rörelse behöver ingen särbehandling.
 - Ett `card-only`-objekt får bara en rad i teckenförklaringen, aldrig en kurva.
 
@@ -925,7 +925,7 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
 
 - `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
-- `moments[]`, högst en post per händelse och typ (`pulse` visas för alla, `launch` bara i provläget Rymden, #454):
+- `moments[]`, högst en post per händelse och typ (`pulse` är en ring; `launch` är ringen och en raket, #454, #4670; valfritt `from` är en annan händelse vars plats är uppskjutningsplatsen):
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
   - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `reveal` och `portrait` finns inte än.
   - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.

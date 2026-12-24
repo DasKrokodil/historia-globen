@@ -2218,9 +2218,12 @@
   "resa.extraDone": "{n} of {goal} right! +{pay} coins",
   "resa.backToMachine": "To the time machine",
   "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!",
-  "prova.rymden.note": "Schematic orbits, not real positions or heights",
-  "prova.rymden.stop": "Stop the orbits",
-  "prova.rymden.start": "Start the orbits",
-  "prova.rymden.rocket": "The rocket and its path are illustrations",
+  "rymd.note": "Schematic orbits, not real positions or heights",
+  "rymd.stop": "Stop the orbits",
+  "rymd.start": "Start the orbits",
+  "rymd.rocket": "The rocket and its path are illustrations",
+  "layer.spaceObjects": "Moving space objects",
+  "layer.spaceObjectsNote": "satellites and space stations circling the globe, from the year they were launched, and the rocket at launches",
+  "rymd.open": "{name}, space object: show the launch",
   "theme.start.more": "More about the theme"
 }

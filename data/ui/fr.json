@@ -2218,9 +2218,12 @@
   "resa.extraDone": "{n} bonnes réponses sur {goal} ! +{pay} pièces",
   "resa.backToMachine": "Vers la machine à remonter le temps",
   "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !",
-  "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
-  "prova.rymden.stop": "Arrêter les orbites",
-  "prova.rymden.start": "Relancer les orbites",
-  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "rymd.note": "Orbites schématiques, ni positions ni altitudes réelles",
+  "rymd.stop": "Arrêter les orbites",
+  "rymd.start": "Relancer les orbites",
+  "rymd.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "layer.spaceObjects": "Objets spatiaux en mouvement",
+  "layer.spaceObjectsNote": "des satellites et des stations spatiales qui tournent autour du globe, depuis l’année de leur lancement, et la fusée lors des lancements",
+  "rymd.open": "{name}, objet spatial : voir le lancement",
   "theme.start.more": "En savoir plus sur le thème"
 }

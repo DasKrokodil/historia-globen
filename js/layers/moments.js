@@ -42,11 +42,15 @@ export class MomentsLayer {
   /** Läser in data/moments.json; poster vars händelse saknas eller inte har en punkt tas inte med. */
   load(doc) {
     this.items = new Map();
-    for (const m of doc?.moments ?? []) if (m.type === 'pulse' && this.at(m.event)) this.items.set(m.event, m);
+    // launch (raketen, js/uppskjutning.js) står efter pulse i filen och går före för samma händelse
+    for (const m of doc?.moments ?? []) if ((m.type === 'pulse' || m.type === 'launch') && this.coords(m.from ?? m.event)) this.items.set(m.event, m);
   }
 
+  /** Ögonblickets plats: händelsens, eller platsen för händelsen i `from` (uppskjutningsplatsen när händelsen ligger vid landningen). */
+  at(id) { return this.coords(this.items.get(id)?.from ?? id); }
+
   /** Händelsens plats [längd, bredd] eller null. */
-  at(id) {
+  coords(id) {
     const c = this.data.byId?.[id]?.location?.coordinates;
     return Array.isArray(c) && c.length >= 2 ? c : null;
   }
