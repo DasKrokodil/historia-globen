@@ -425,6 +425,17 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('Sydafrikas val 1994: källornas dagar utan klockslag, valets siffror i sluttexten, och ingen rörelse', () => {
+  const post = animationer.find(m => m.event === 'sydafrikas-forsta-fria-val'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
+  assert.deepEqual(tr.rows.map(r => r.slice(2)), [[1994, 4, 27], [1994, 5, 10]]);
+  assert.ok(!tr.columns.includes('minute') && !post.tragedy);
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[1][1], tr.rows[1][0]]) * 6371 < 1); // Unionsbyggnaderna
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv[0].includes('27 april') && sv[1].includes('10 maj'));
+  for (const t of ['26–29 april', '19,7 miljoner', '87 procent', 'apartheid']) assert.ok(sv.at(-1).includes(t), t);
+  assert.ok(post.caption.sv.includes('uppskattat')); // ingen röstlängd fanns
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
