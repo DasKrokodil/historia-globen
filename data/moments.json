@@ -355,6 +355,124 @@
       "track": "data/animationer/zhang-qian-sidenvagen.json"
     },
     {
+      "event": "asokas-inskrifter",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "dhammika-asoka-1993",
+        "gandhari-texts-kanishkaskrinet",
+        "archaeology-bamiyan-2011",
+        "jpsearch-horyuji",
+        "iwamoto-1981-borobudur",
+        "banglapedia-somapura",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon",
+        "unesco-av-haeinsa",
+        "iseas-that-luang",
+        "rubin-erdeni-juu",
+        "rubin-taktsang",
+        "wp-shwezigon-pagoda",
+        "wp-kanishka-stupa"
+      ],
+      "events": [
+        "asokas-inskrifter",
+        "kanishkas-stupa-peshawar",
+        "bamiyans-buddhastatyer-huggs-ut",
+        "horyu-ji-byggs-607",
+        "borobudur-byggs",
+        "somapura-mahavihara",
+        "diamantsutran-trycks",
+        "shwezigonpagoden",
+        "tripitaka-koreana",
+        "pha-that-luang-1566",
+        "erdene-zuu-klostret-1585",
+        "klostret-taktsang-1692"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval: ett daterat buddhistiskt verk per land, utan vägar emellan. Året är när arbetet tidigast började, för texten från Dunhuang när den blev klar. Buddhismen är ofta äldre i landet: att Sri Lanka, Nepal och Tibet saknas och att Kina kommer sent beror på urvalet. Asoka styrde från 268 f.Kr.; inskrifterna i Girnar dateras till 257–256 f.Kr. Osäkert är om fyndplatsen i Peshawar är Kanishkas stupa, när Horyu-ji öppnade, om Shwezigon i Bagan blev klar 1086 eller 1102 och om Erdene Zuu grundades 1582 eller 1585. Åren går olika fort.",
+        "en": "The dots are a selection: one dated Buddhist work per country, with no routes between them. The year is the earliest that work began, or for the text from Dunhuang when it was finished. Buddhism is often older in the country: that Sri Lanka, Nepal and Tibet are missing and that China comes late is due to the selection. Ashoka ruled from 268 BC; the Girnar inscriptions are dated to 257–256 BC. It is uncertain whether the site in Peshawar is Kanishka’s stupa, when Horyu-ji opened, whether Shwezigon in Bagan was finished in 1086 or 1102 and whether Erdene Zuu was founded in 1582 or 1585. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl: ein datiertes buddhistisches Werk pro Land, ohne Wege dazwischen. Das Jahr nennt den frühesten Beginn der Arbeit, beim Text aus Dunhuang die Fertigstellung. Der Buddhismus ist im Land oft älter: Dass Sri Lanka, Nepal und Tibet fehlen und China spät erscheint, liegt an der Auswahl. Ashoka herrschte ab 268 v. Chr.; die Inschriften in Girnar werden auf 257–256 v. Chr. datiert. Unsicher ist, ob der Fundort in Peschawar Kanischkas Stupa ist, wann Horyu-ji eröffnet wurde, ob Shwezigon in Bagan 1086 oder 1102 fertig wurde und ob Erdene Zuu 1582 oder 1585 gegründet wurde. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección: una obra budista fechada por país, sin rutas entre ellas. El año es el del comienzo más temprano de la obra o, en el texto de Dunhuang, el de su terminación. El budismo suele ser más antiguo en el país: que falten Sri Lanka, Nepal y el Tíbet y que China aparezca tarde se debe a la selección. Ashoka reinó desde 268 a. C.; las inscripciones de Girnar se fechan en 257–256 a. C. No es seguro que el yacimiento de Peshawar sea la estupa de Kanishka, ni cuándo se abrió Horyu-ji, ni si Shwezigon, en Bagan, se terminó en 1086 o 1102, ni si Erdene Zuu se fundó en 1582 o 1585. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection : une œuvre bouddhique datée par pays, sans itinéraire entre elles. L’année est celle du début le plus ancien des travaux ou, pour le texte de Dunhuang, celle de son achèvement. Le bouddhisme est souvent plus ancien dans le pays : l’absence du Sri Lanka, du Népal et du Tibet et l’arrivée tardive de la Chine tiennent à la sélection. Ashoka règne à partir de 268 av. J.-C. ; les inscriptions de Girnar sont datées de 257–256 av. J.-C. On ne sait pas avec certitude si le site de Peshawar est le stupa de Kanishka, quand le Horyu-ji a ouvert, si Shwezigon, à Bagan, fut achevé en 1086 ou en 1102, ni si Erdene Zuu fut fondé en 1582 ou en 1585. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Kejsar Asoka låter hugga in inskrifter på klippor och pelare. En av platserna är Girnar i Indien.",
+            "en": "Emperor Ashoka has inscriptions carved on rocks and pillars. One of the places is Girnar in India.",
+            "de": "Kaiser Ashoka lässt Inschriften in Felsen und Säulen hauen. Einer der Orte ist Girnar in Indien.",
+            "es": "El emperador Ashoka hace grabar inscripciones en rocas y pilares. Uno de los lugares es Girnar, en la India.",
+            "fr": "L’empereur Ashoka fait graver des inscriptions sur des rochers et des piliers, notamment à Girnar, en Inde."
+          }
+        },
+        {
+          "at": 6000,
+          "text": {
+            "sv": "Under 100-talet byggs en stupa för buddhistiska reliker i dagens Peshawar.",
+            "en": "In the 2nd century a stupa for Buddhist relics is built in what is now Peshawar.",
+            "de": "Im 2. Jahrhundert entsteht im heutigen Peschawar ein Stupa für buddhistische Reliquien.",
+            "es": "En el siglo II se construye una estupa para reliquias budistas en la actual Peshawar.",
+            "fr": "Au IIe siècle, un stupa destiné à des reliques bouddhiques est bâti dans l’actuelle Peshawar."
+          }
+        },
+        {
+          "at": 10800,
+          "text": {
+            "sv": "I Bamiyan huggs Buddhastatyer ut ur klippan. I Japan grundas Horyu-ji.",
+            "en": "In Bamiyan, Buddha statues are carved from the cliff. In Japan, Horyu-ji is founded.",
+            "de": "In Bamiyan werden Buddhastatuen aus dem Fels gehauen. In Japan entsteht Horyu-ji.",
+            "es": "En Bamiyán se tallan budas en el acantilado. En Japón se funda Horyu-ji.",
+            "fr": "À Bamiyan, on taille des bouddhas dans la falaise. Au Japon naît le Horyu-ji."
+          }
+        },
+        {
+          "at": 15000,
+          "text": {
+            "sv": "På Java byggs Borobudur, och i Bengalen klostret Somapura.",
+            "en": "Borobudur is built on Java, and the Somapura monastery in Bengal.",
+            "de": "Auf Java entsteht Borobudur, in Bengalen das Kloster Somapura.",
+            "es": "En Java se alza Borobudur; en Bengala, el monasterio de Somapura.",
+            "fr": "À Java, on bâtit Borobudur ; au Bengale, le monastère Somapura."
+          }
+        },
+        {
+          "at": 18300,
+          "text": {
+            "sv": "En tryckt text, funnen i Dunhuang, är daterad 868.",
+            "en": "A printed text found at Dunhuang is dated 868.",
+            "de": "Ein gedruckter Text aus Dunhuang ist auf 868 datiert.",
+            "es": "Un texto impreso hallado en Dunhuang data de 868.",
+            "fr": "Un texte imprimé trouvé à Dunhuang est daté de 868."
+          }
+        },
+        {
+          "at": 21000,
+          "text": {
+            "sv": "I Bagan byggs en stupa. I Korea skärs texter i trä.",
+            "en": "A stupa rises in Bagan. In Korea, texts are carved in wood.",
+            "de": "In Bagan entsteht ein Stupa. In Korea werden Texte in Holz geschnitten.",
+            "es": "En Bagan se alza una estupa. En Corea se tallan textos en madera.",
+            "fr": "À Bagan s’élève un stupa. En Corée, on grave des textes sur bois."
+          }
+        },
+        {
+          "at": 24600,
+          "text": {
+            "sv": "Senare byggs en stupa i Laos och kloster i Mongoliet och Bhutan.",
+            "en": "Later come a stupa in Laos and monasteries in Mongolia and Bhutan.",
+            "de": "Später entstehen ein Stupa in Laos und Klöster in der Mongolei und in Bhutan.",
+            "es": "Después se construyen una estupa en Laos y monasterios en Mongolia y Bután.",
+            "fr": "Plus tard : un stupa au Laos, des monastères en Mongolie et au Bhoutan."
+          }
+        }
+      ],
+      "track": "data/animationer/asokas-inskrifter.json"
+    },
+    {
       "event": "zheng-hes-resor",
       "type": "animation",
       "scene": "rutt",
