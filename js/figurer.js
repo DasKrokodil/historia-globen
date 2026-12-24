@@ -4,13 +4,17 @@
 // byggda i koden, alltså illustrationer och inga rekonstruktioner. Utan provläget hämtas inte ens modulen.
 // Läget räknas ur vägen och året (linjelagret), inte ur en egen klocka. Lugn rörelse och prefers-reduced-motion: skeppet står
 // stilla, ingen puls och ingen pärla, och kameran hoppar direkt.
+// (5) Spela resan (#4679): följer resan, så att tiden räknas i dagar, och ger varje sjöetapp LEG_SECONDS sekunder.
+// (6) Det platta skeppstecknet döljs för de skepp som ritas i 3D (inte i Platt karta, där inga 3D-skepp finns).
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { CAT } from './model.js';
+import { CAT, edtfHasDays } from './model.js';
 import { ui } from './i18n.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
 const PULSE_MS = 1400, BEAD_MS = 1800;
+const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetapp, oberoende av vald fart
+const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,7 +63,7 @@ function slang(objekt) {
 }
 
 export function createFigurer(app) {
-  const { globe, registry, layers, timeline } = app;
+  const { globe, registry, layers, timeline, state, flatMap } = app;
   const linjer = registry.get('routes');
   const grupp = new THREE.Group();
   globe.group.add(grupp);
@@ -82,14 +86,53 @@ export function createFigurer(app) {
   folj.className = 'link-btn';
   folj.textContent = ui('prova.figurer.follow');
   folj.setAttribute('aria-pressed', 'false');
-  info.hidden = folj.hidden = true;
-  rad?.append(info, folj);
+  const resa = document.createElement('button');
+  resa.type = 'button';
+  resa.id = 'prova-resa';
+  resa.className = 'link-btn';
+  resa.textContent = ui('prova.figurer.play');
+  info.hidden = folj.hidden = resa.hidden = true;
+  rad?.append(info, resa, folj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
     folj.setAttribute('aria-pressed', String(pa));
     globe.invalidate();
   };
   folj.addEventListener('click', () => sattFolj(!foljer));
+  resa.addEventListener('click', spelaResan);
+
+  /** Knappen finns när ett skepp syns, resan har dagdatum (annars räknar tidslinjen hela år och skeppet hoppar) och rörelsen inte är lugn. */
+  const visaResa = () => { resa.hidden = lugn() || !skepp.length || !edtfHasDays(skepp[0].route.edtf); };
+
+  /** Följ det första skeppets resa och spela den: från början av etappen det året, eller från där tiden står om resan redan följs. */
+  async function spelaResan() {
+    const route = skepp[0]?.route;
+    if (!route) return;
+    const foljs = () => state.focus?.type === 'route' && state.focus.id === route.id;
+    if (!foljs()) {
+      const ar = Math.floor(timeline.year);
+      const sjo = route.legs.filter(l => l.mode === 'ship');
+      const etapp = sjo.find(l => l.to > ar) ?? sjo[0];
+      if (!await app.startFocus(`route:${route.id}`) || !foljs()) return;
+      app.playback.startAt(etapp.from);
+      timeline.year = etapp.from;
+      app.refresh();
+    }
+    sattFolj(true);
+    if (!timeline.playing) timeline.play({ byUser: true });
+  }
+
+  /** År per sekund medan en följd resa spelas (tidslinjen frågar), eller null för vald fart. */
+  timeline.pace = () => {
+    const f = state.focus;
+    if (lugn() || f?.type !== 'route' || !f.fine) return null;
+    const ar = timeline.year, sjo = f.route.legs.filter(l => l.mode === 'ship' && l.to > l.from);
+    const pagar = sjo.filter(l => l.from <= ar && ar < l.to);
+    if (pagar.length) return Math.min(...pagar.map(l => (l.to - l.from) / LEG_SECONDS)); // delad flotta: den långsammaste
+    const nasta = Math.min(...sjo.filter(l => l.from > ar).map(l => l.from));
+    const forra = Math.max(...sjo.filter(l => l.to <= ar).map(l => l.to));
+    return Number.isFinite(nasta) && Number.isFinite(forra) && nasta > forra ? (nasta - forra) / GAP_SECONDS : null;
+  };
   // Den som själv vrider på klotet tar över kameran
   for (const typ of ['pointerdown', 'keydown']) globe.canvas.addEventListener(typ, () => { if (foljer) sattFolj(false); });
 
@@ -98,14 +141,21 @@ export function createFigurer(app) {
     const ut = [];
     if (!linjer.enabled) return ut;
     for (const { route, legs, ships } of linjer.active) {
-      for (const [lon, lat, , mode] of ships) {
+      for (const ship of ships) {
+        const [lon, lat, , mode] = ship;
         if (mode !== 'ship') continue;
         const etapp = [...legs].reverse().find(l => l.pts.at(-1)[0] === lon && l.pts.at(-1)[1] === lat);
-        if (etapp) ut.push({ lat, lon, fran: etapp.pts.at(-2), farg: CAT[route.category]?.color ?? '#d6b06a' });
+        if (etapp) ut.push({ tecken: ship, route, lat, lon, fran: etapp.pts.at(-2), farg: CAT[route.category]?.color ?? '#d6b06a' });
       }
     }
     return ut.slice(0, narrow.matches ? MAX_SHIPS_NARROW : MAX_SHIPS);
   }
+
+  // Det platta tecknet döljs bara för skepp som verkligen ritas i 3D (samma urval, samma gräns för antalet)
+  linjer.figureShips = () => flatMap?.hidden === false ? null : new Set(lasSkepp().map(s => s.tecken));
+  // Platt karta använder samma lagerbild: rita om när den öppnas eller stängs
+  const platt = document.getElementById('flat-view');
+  if (platt) new MutationObserver(() => app.refresh()).observe(platt, { attributeFilter: ['hidden'] });
 
   function byggOm() {
     senast = linjer.active;
@@ -123,6 +173,7 @@ export function createFigurer(app) {
     ankomster();
     info.hidden = folj.hidden = !skepp.length;
     if (!skepp.length && foljer) sattFolj(false);
+    visaResa();
     globe.canvas.dataset.figurer = String(skepp.length);
   }
 
@@ -211,11 +262,13 @@ export function createFigurer(app) {
       p.mesh.scale.setScalar(px * 4.5);
     }
     globe.canvas.dataset.parlor = String(parlor.length);
+    visaResa();
     if (foljer && skepp.length && !globe.regionOpen) {
       const s = skepp[0], nyckel = `${s.lat.toFixed(2)},${s.lon.toFixed(2)}`;
       if (nyckel !== foljd) {
         foljd = nyckel;
-        globe.flyTo(Math.max(-70, s.lat - TILT_DEG), s.lon, lugn() ? 1 : 500);
+        // Under uppspelning flyttas skeppet varje bildruta: kameran sätts direkt, annars hinner flygningen aldrig börja
+        globe.flyTo(Math.max(-70, s.lat - TILT_DEG), s.lon, lugn() || timeline.playing ? 1 : 500);
       }
     }
   }
