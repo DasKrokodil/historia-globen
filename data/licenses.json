@@ -13846,12 +13846,6 @@
       ]
     },
     {
-      "license": "© PBS / WGBH (bara länkad, ingen text kopierad)",
-      "sourceIds": [
-        "pbs-lindbergh-tidslinje"
-      ]
-    },
-    {
       "license": "© PNAS, fri att läsa (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "buckley-2010-angkor",
@@ -14201,7 +14195,8 @@
     {
       "license": "© charleslindbergh.com (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "charleslindbergh-flygningen"
+        "charleslindbergh-flygningen",
+        "charleslindbergh-tidslinje"
       ]
     },
     {
