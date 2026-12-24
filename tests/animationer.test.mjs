@@ -683,7 +683,6 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'auschwitz-befrias',
     'challenger-olyckan-1986',
     'folkmordet-i-kambodja',
-    'challenger-olyckan-1986',
     'folkmordet-i-rwanda',
     'herero-och-nama-folkmordet',
     'holodomor',
