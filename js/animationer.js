@@ -103,7 +103,7 @@ export async function createAnimationer(app) {
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
-    const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
+    const tid = nu.scen.rita(ms), text = nu.scen.stilla && lugn() && !(smalt.matches && innerHeight < 720) ? nu.post.steps.map(s => t(s.text)).join(' ') : t(stegVid(nu.post.steps, ms).text); // en stilla scen utan förlopp visar hela texten, annars syns bara det sista steget (på en låg mobil skulle den täcka platsen)
     if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     if (!$('flat-view').hidden) return;
@@ -114,7 +114,7 @@ export async function createAnimationer(app) {
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
-    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel) lyft(); }
+    if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
   // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------
@@ -198,8 +198,8 @@ export async function createAnimationer(app) {
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
-    // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid
-    const lag = smalt.matches && (innerHeight < 720 || !$('flat-view').hidden), resten = document.createElement(lag ? 'details' : 'span');
+    // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
+    const lag = smalt.matches && (innerHeight < 720 || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
