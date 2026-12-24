@@ -3180,6 +3180,106 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Mjuk övergång (?prova=platt): markörer, etiketter och båge följer med, tryck går till rätt yta, direkt byte med minskad rörelse', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      // Långsam klocka för rörelsen: bildrutornas tid går tjugo gånger saktare, så att proven hinner titta mitt i
+      await tp.addInitScript(() => {
+        const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = cb => raf(t => cb(window.__sakta ? t / 20 : t));
+      });
+      await tp.goto(`${BASE}?prova=platt#y=-2599&c=45,90,0.9`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.querySelector('#labels :is(.glabel, .gcluster):not([hidden])'), null, { timeout: T.step });
+      const byt = id => tp.evaluate(i => { const b = document.getElementById(i); b.focus(); b.click(); }, id);
+      const lage = () => tp.evaluate(() => ({ ruta: !!document.querySelector('.platt-prov'), platt: !document.getElementById('flat-view').hidden,
+        valt: [document.getElementById('btn-globe'), document.getElementById('btn-flat')].map(b => b.getAttribute('aria-pressed')).join() }));
+      const borta = () => tp.waitForFunction(() => !document.querySelector('.platt-prov') && !document.getElementById('app').classList.contains('platt-prov-moving'), null, { timeout: T.step });
+      const krav = (ok, vad, x) => { if (!ok) throw new Error(`${vad}: ${JSON.stringify(x)}`); };
+      await tp.evaluate(() => { window.__sakta = true; });
+      await byt('btn-flat');
+      const mitt = await tp.evaluate(() => {
+        const o = document.querySelector('.platt-prov'), c = o?.querySelector('.platt-prov-over');
+        const px = c?.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let malade = 0;
+        for (let i = 3; i < (px?.length ?? 0); i += 4) if (px[i]) malade++;
+        const syns = [...(o?.querySelectorAll('.platt-prov-labels > *') ?? [])].filter(e => Number(e.style.opacity) > 0.5 && getComputedStyle(e).visibility === 'visible').length;
+        return { malade, syns, dold: o?.getAttribute('aria-hidden'), inert: o?.querySelector('.platt-prov-labels')?.inert, fokus: document.activeElement?.id };
+      });
+      krav(mitt.malade > 200 && mitt.syns > 0, 'markörer eller etiketter saknas under övergången', mitt);
+      krav(mitt.dold === 'true' && mitt.inert, 'kopiorna ska vara dolda för skärmläsare och tangentbord', mitt);
+      let l = await lage();
+      krav(l.ruta && l.valt === 'false,true', 'Platt karta ska vara markerad direkt', l);
+      // Ett nytt tryck under rörelsen vänder den
+      await byt('btn-globe');
+      l = await lage(); krav(l.ruta && l.valt === 'true,false', 'vändningen', l);
+      await tp.evaluate(() => { window.__sakta = false; });
+      await borta();
+      l = await lage(); krav(!l.platt && l.valt === 'true,false', 'globen ska vara tillbaka', l);
+      // Ett drag under rörelsen avslutar den och flyttar kartan, som är den yta som tar över
+      await tp.evaluate(() => { window.__sakta = true; });
+      await byt('btn-flat');
+      const fri = await tp.evaluate(() => {
+        for (let y = 200; y < innerHeight - 250; y += 20) for (let x = 60; x < innerWidth - 60; x += 20) if (document.elementFromPoint(x, y)?.closest('.platt-prov')) return { x, y };
+        return null;
+      });
+      krav(fri, 'ingen fri yta att trycka på', fri);
+      const flygande = await tp.evaluate(({ x, y }) => { // tom punkt: inget synligt inom 60 px, så att trycket säkert är ett drag
+        const c = document.querySelector('.platt-prov-over'), k = c.width / c.clientWidth;
+        for (let yy = y; yy < innerHeight - 250; yy += 10) for (let xx = x; xx < innerWidth - 60; xx += 10) {
+          if (!document.elementFromPoint(xx, yy)?.closest('.platt-prov')) continue;
+          const d = c.getContext('2d').getImageData((xx - 30) * k, (yy - 30) * k, 60 * k, 60 * k).data;
+          const r = [...document.querySelectorAll('.platt-prov-labels > *')].map(e => e.getBoundingClientRect());
+          if (!d.some((v, i) => i % 4 === 3 && v) && !r.some(b => xx > b.left - 5 && xx < b.right + 5 && yy > b.top - 5 && yy < b.bottom + 5)) return { x: xx, y: yy };
+        }
+        return null;
+      }, fri);
+      krav(flygande, 'ingen tom punkt', flygande);
+      await tp.mouse.move(flygande.x, flygande.y); await tp.mouse.down();
+      l = await lage(); krav(!l.ruta && l.platt, 'trycket ska avsluta övergången', l);
+      await tp.waitForTimeout(100);
+      const fore = await tp.evaluate(() => document.getElementById('flat-view').dataset.view);
+      await tp.mouse.move(flygande.x - 90, flygande.y, { steps: 4 }); await tp.mouse.up();
+      await tp.waitForFunction(f => document.getElementById('flat-view').dataset.view !== f, fore, { timeout: T.step });
+      // Ett tryck på en etikett under rörelsen öppnar händelsens faktaruta
+      await byt('btn-globe');
+      const etikett = await tp.evaluate(() => {
+        for (const e of document.querySelectorAll('.platt-prov-labels > .glabel')) {
+          const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          if (Number(e.style.opacity) > 0.5 && document.elementFromPoint(x, y)?.closest('.platt-prov')) return { x, y };
+        }
+        return null;
+      });
+      if (etikett) {
+        // Fingret får bara ge ett tryck: klicket som webbläsaren skickar vid släppet når inget på sidan
+        await tp.evaluate(() => { window.__klick = 0; document.addEventListener('click', e => { if (e.isTrusted) window.__klick++; }); });
+        await tp.touchscreen.tap(etikett.x, etikett.y);
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(500);
+        const klick = await tp.evaluate(() => window.__klick);
+        krav(klick === 0, 'klicket vid släppet nådde sidan', klick);
+        l = await lage(); krav(!l.ruta && !l.platt, 'globen ska ta över efter trycket', l);
+        await tp.evaluate(() => document.querySelector('#detail [data-close]').click());
+      } else { await tp.evaluate(() => { window.__sakta = false; }); await borta(); }
+      // Ett nytt år under rörelsen avslutar den, så att markörerna aldrig hör till ett annat år än det som visas
+      await tp.evaluate(() => { window.__sakta = true; });
+      await byt('btn-flat');
+      l = await lage(); krav(l.ruta, 'övergången startade inte', l);
+      await tp.evaluate(() => document.querySelector('button[data-step="100"]').click());
+      await borta();
+      l = await lage(); krav(l.platt, 'Platt karta efter årsbytet', l);
+      await tp.evaluate(() => { window.__sakta = false; });
+      await byt('btn-globe'); await borta();
+      // Minskad rörelse: direkt byte
+      await tp.evaluate(() => { window.__sakta = true; });
+      await tp.emulateMedia({ reducedMotion: 'reduce' });
+      await byt('btn-flat');
+      l = await lage(); krav(!l.ruta && l.platt && l.valt === 'false,true', 'minskad rörelse ska ge ett direkt byte', l);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${mitt.syns} etiketter och klungor, tryck på etikett: ${etikett ? 'ja' : 'ingen fri'}`;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

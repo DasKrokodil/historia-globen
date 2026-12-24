@@ -841,7 +841,7 @@ export class FlatMap {
         ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 3, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.drawImage(tex.image, p.x - px / 2, p.y - px / 2, px, px);
-      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2 });
+      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2, event: e, image: tex.image, opacity: ctx.globalAlpha }); // de tre sista för övergången (platt-prov.js)
     }
     ctx.globalAlpha = 1;
 
@@ -904,6 +904,7 @@ export class FlatMap {
         el = document.createElement('button');
         el.type = 'button'; el.className = 'glabel';
         el.addEventListener('click', () => this.onSelect?.(e.id));
+        el._event = e;
         this.labels.append(el); this._labelPool.set(e.id, el);
       }
       this.fillLabel(el, e, text);
