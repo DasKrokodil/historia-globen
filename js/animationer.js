@@ -111,7 +111,9 @@ export async function createAnimationer(app) {
     const spelar = ogonblick.state === 'playing';
     spela.textContent = ui(spelar ? 'animation.stop' : 'moment.replay');
     spela.dataset.state = ogonblick.state;
-    spela.hidden = !spelar && lugn();
+    const fokus = spela === document.activeElement;
+    spela.hidden = !spelar && (lugn() || !!nu?.scen.stilla); // en stilla scen visas en gång, utan Spela om
+    if (spela.hidden && fokus) stang.focus({ preventScroll: true });
   }
   /** Händelsernas färgade sken på kartan släcks för en scen som vill det (utanSken), och tänds igen efteråt. */
   function slack(pa) {
@@ -187,13 +189,14 @@ export async function createAnimationer(app) {
     rubrik.style.minHeight = '';
     const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
     // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
-    if (smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop();
+    if (!nu.scen.stilla && smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop(); // en stilla scen har ingen rörelse att skymma: där ska kartan stå still
     rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (forstaGang && fokusIKort && (utanKort.matches || nu.scen.utanKort)) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+    // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
+    if (forstaGang && (document.activeElement === document.body || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
   const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
