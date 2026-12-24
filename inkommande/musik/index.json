@@ -1,0 +1,67 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Air (Bach).ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "Air_(Bach).ogg",
+   "bytes": 2758350,
+   "sha256": "94b703db3b1485f1a8ddbca16f0536305ecde64f27e51e831479f673ca43b613",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Air_%28Bach%29.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:FurElise.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "FurElise.ogg",
+   "bytes": 2144088,
+   "sha256": "8deefb57df989a2b53a6bdd3e59813b6c34d61dca666caa39e53fa9597b378e3",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/FurElise.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Mozart K525 Serenade in G Major 1 - Allegro.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+   "bytes": 2003796,
+   "sha256": "c0bd9e48d7b7c60ead7ebad4d147f8dbe1e1a9f8ba4a89cde97966cc8afd5394",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+   "id": null,
+   "status": "ok",
+   "fil": "Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.ogg",
+   "bytes": 4299414,
+   "sha256": "67ada06f97697196d67ce26c06e5c61700e7b79b0321b7f04571a4eb7435d4d3",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Musopen - Morning.ogg",
+   "id": null,
+   "status": "ok",
+   "fil": "Musopen_-_Morning.ogg",
+   "bytes": 3453888,
+   "sha256": "3207072ffef9f65f9a4a78c2ddc5afdd1c5b4c61b83ab092da3d6a87852e4996",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Musopen_-_Morning.ogg",
+   "datum": "2026-12-24"
+  },
+  {
+   "ref": "File:Chopin - Nocturne No. 2 in E-flat major, Op. 9 No. 2 (Frank Levy).flac",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: filen är större än 50 MB"
+  }
+ ],
+ "stoppad": null
+}
