@@ -3,7 +3,7 @@
 Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer#y=1919` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Knappens text vid katastrofer
-En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Det gäller i dag jordbävningen i Lissabon 1755, jordbävningen och tsunamin i Tōhoku 2011, Vesuvius 79, Krakatau 1883, Pinatubo 1991, tsunamin 1960, Tjernobyl 1986, Hiroshima och Nagasaki 1945 och tsunamin i Indiska oceanen 2004. Knappen som stoppar heter som förut.
+En animation över en händelse där människor dog i stort antal får `"tragedy": true` i sin post i `data/moments.json` ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)). Då heter knappen **Visa tid och plats** i stället för **Spela ögonblick**, på kortet (även efter visningen), på rutans knapp för att visa igen och på knappen under årtalet (**Visa tid och plats: 1945**). Vilka händelser det gäller står i provet "Katastroferna har tragedy" i `tests/animationer.test.mjs`, en rad per händelse. Knappen som stoppar heter som förut.
 
 ## Delarna
 
@@ -14,7 +14,8 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer.js` | Uppspelaren: rutan, knapparna, klockan, stegtexterna, etiketterna, lugn rörelse, Escape. Samma för alla animationer |
 | `js/animationer/<scen>.js` | Scenen: ritar just den här rörelsen. Hämtas först när den spelas |
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
-| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js` och `meteor.js` |
+| `js/animationer/luftexplosion.js` | Varianten av `meteor` för en explosion som ingen mätte (`burst` i track): beräknad bana, en kil för hållen som källorna ger, en cirkel lika stor som den fällda skogen och avstånd i stället för klockslag (Tunguska 1908) |
+| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js`, `meteor.js` och `luftexplosion.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `manfard.js` och `skugga.js` |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
@@ -38,10 +39,10 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Lissabon 1755, Hunga Tonga 2022, Krakatau 1883, Kaskadiazonen 1700 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
-| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Zheng He 1431–1433, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Southern Cross 1928, Hōkūleʻa 1976, Atlantkabeln 1858, Ibn Battuta 1325–1354, Zheng He 1431–1433, Columbus 1492, Vasco da Gama 1498, Magellan–Elcano 1519–1522 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986 |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
-| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945 |
+| Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, minut | datum och klockslag på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001 |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
@@ -83,7 +84,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Källa för rörelsen**, högst `source-checked`. Är källorna oense står det i `caption` eller i stegets text.
 - **Märkningen "Illustration, inte skalenlig"** läggs dit av uppspelaren. Ta inte bort den. Skriv i `caption` vad som är beräknat, hur mycket tiden är förkortad och vad som är tillagt.
 - **Inget startar av sig självt**, inget blinkar och inget ljud spelas. Kameran rör sig mjukt.
-- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder.
+- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder. En animation är högst 20 sekunder; en stilla scen eller en katastrof får ta upp till 30, med minst 4,5 sekunder per steg, så att inget känns hetsigt.
 - **Startvyn är provet.** Lagret Händelser är av när sidan öppnas utan `l=` i adressen. Prova därför alltid från bara `?prova=animationer`, inte bara från en länk med lagren på.
 - **Slutbilden ska visa något tydligt** på egen hand: den som har lugn rörelse på ser bara den. Webbläsarprovet mäter skärmbilden.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.
@@ -125,6 +126,7 @@ Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas o
 Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tjernobyl 1986 är förlagan.
 
 - `columns`: `["lat", "lon", "from", "to"]`. `from` och `to` är dagar efter `start` (0 = samma dag); två olika tal är ett spann i källan. Hela tal är dygn; ger källan klockslag skrivs decimaltal (Tambora 1815: `start` är den 10 april kl. 12 och 1,17 är kl. 16 nästa dag). Rad 0 är platsen där det började. `hours`, `play`, `camera` och `places` betyder samma sak som i `vag`, men varje plats har `row`.
+- Säger ingen källa när ämnet kom fram används `distance` (km) i stället för `hours` och `start`. Då är `from` och `to` avståndet från rad 0 i km, kameran räknas i km, och rutan visar avståndet i stället för datum. `caption` ska säga att ordningen är avståndet, inte tiden. Askan från Campi Flegrei är förlagan. Den har knappen **Visa tid och plats** av försiktighet: ingen öppnad källa anger dödsoffer.
 - Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats. Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
 
@@ -138,6 +140,7 @@ Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. P
 ## Stillheten: `minne`
 För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag tänds när texten kommer dit, och kameran står stilla. Hiroshima och Nagasaki 1945 är förlagan.
 
+- Har alla rader samma dag står bara klockslaget på skyltarna, och datumet i rubriken. Den 11 september 2001 är förlagan; två klockslag på samma plats är två rader och två poster i `places` med samma namn, och skylten visar då båda.
 - En rad i `rows` per plats, med platsens egen tid. Steget med samma nummer som raden berättar om platsen, och de sista stegen är fria.
 - `utanKort: true` i en scen döljer faktarutan, och därmed dess bild, så länge animationen visas. Rutans knappar styr då allt.
 - `stilla: true` i en scen betyder att inget rör sig: Spela om visas inte, Platt karta hänvisar inte till en rörelse på jordgloben, och rutan har samma höjd hela tiden så att kartan står still även på mobil.
