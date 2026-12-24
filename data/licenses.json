@@ -1047,6 +1047,7 @@
         "lu-2016-te-sidenvagen",
         "macrostrat-intervals",
         "manning-liu-2020-jwsr",
+        "manning-liu-slavvag-jwsr",
         "marin-aguilera-2023-shay",
         "marshall-2023-big-five",
         "martiniano-2016-york",
@@ -3244,6 +3245,7 @@
         "wp-cape-canaveral-space-launch-complex-41",
         "wp-cape-dezhnev",
         "wp-cape-guardafui",
+        "wp-cape-mesurado",
         "wp-cape-route",
         "wp-cape-town",
         "wp-cape-verde",
@@ -8649,6 +8651,7 @@
         "wp-valentina-tereshkova",
         "wp-valletta",
         "wp-valley-of-tears",
+        "wp-valongo-wharf",
         "wp-valparaiso-region",
         "wp-vandal-kingdom",
         "wp-vandenberg-space-force-base",
@@ -8835,6 +8838,7 @@
         "wp-willibrord",
         "wp-wilma-mankiller",
         "wp-windover",
+        "wp-windward-coast",
         "wp-winter-count",
         "wp-winter-palace",
         "wp-wittenberg",
@@ -10884,6 +10888,12 @@
       "license": "Länkad källa: bara läst, ingen text kopierad (artikeln är CC BY-NC 4.0)",
       "sourceIds": [
         "schmidt-2023-amazon-dark-earth"
+      ]
+    },
+    {
+      "license": "Länkad källa: bara regionernas gränser lästa, inga siffror och ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "slavevoyages-regioner"
       ]
     },
     {
