@@ -6,7 +6,8 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?pr
 
 | Del | Ansvar |
 |---|---|
-| `data/moments.json` | Vad som visas: händelse, tider, texter, källor och mätvärden. Fälten står i [datamodell.md](datamodell.md) |
+| `data/moments.json` | Vad som visas: händelse, tider, texter och källor. Laddas av alla besökare, så håll den liten. Fälten står i [datamodell.md](datamodell.md) |
+| `data/animationer/<händelse>.json` | Källans mätvärden (`track`), en fil per animation. Hämtas först när den spelas |
 | `js/animationer.js` | Uppspelaren: rutan, knapparna, klockan, stegtexterna, etiketterna, lugn rörelse, Escape. Samma för alla animationer |
 | `js/animationer/<scen>.js` | Scenen: ritar just den här rörelsen. Hämtas först när den spelas |
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
@@ -15,7 +16,7 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?pr
 ## Lägga till en animation
 1. **Händelsen** ska redan finnas i `data/handelser/` med tid och plats.
 2. **Öppna källan till rörelsen** (väg, fart, tider) och lägg den i `data/sources.json`. Finns ingen källa till rörelsen byggs animationen inte.
-3. **Ny post i `data/moments.json`** med `type: "animation"`. Källans värden läggs i `track`, inte i koden. Uträknade värden förklaras i `caption`.
+3. **Ny post i `data/moments.json`** med `type: "animation"`. Källans värden läggs i `data/animationer/<händelsens id>.json` (`schema`, `notes`, `source`, `columns`, `rows`), och `track` är sökvägen dit. Aldrig i koden. Scenen får innehållet som `post.track`. Uträknade värden förklaras i `caption`.
 4. **Ny scen** i `js/animationer/<scen>.js`. Lägg namnet i `SCENER` i `js/animationer.js` och i `scene` i `schemas/moments.schema.json`.
 5. **Prov** i `tests/` för det som går att räkna, till exempel att figuren är på rätt plats vid källans klockslag. Webbläsarprovet i `tests/webblasare.mjs` finns redan för uppspelaren.
 
