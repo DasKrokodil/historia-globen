@@ -1,0 +1,56 @@
+/* Skissernas egen form. Färger, typsnitt och ramar kommer ur appens css/style.css: rutan använder bara --card-accent, --card-ink och --card-dim. */
+html, body { height: auto; min-height: 100%; margin: 0; overflow: auto; background: var(--night); }
+.vp-val { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 8px 16px; color: var(--parchment); font: 400 var(--fs-2)/1.4 var(--f-body); }
+.vp-val select { min-height: 44px; margin-left: 6px; padding: 0 10px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--night-2); color: var(--parchment); font: 500 var(--fs-2)/1.2 var(--f-body); }
+.vp-val select:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.vp-scen { position: relative; width: 1280px; height: 800px; margin: 0 auto; background: 0 0 / 100% 100% no-repeat; overflow: hidden; }
+.vp-scen > .detail-card { position: absolute; right: auto; bottom: auto; max-height: none; box-sizing: border-box; overflow: auto; }
+.vp-alla { display: grid; grid-template-columns: repeat(3, 392px); gap: 20px; justify-content: center; align-items: start; padding: 20px 0 28px; }
+.vp-alla > .detail-card { position: static; width: auto; max-height: none; box-sizing: border-box; padding: 14px 16px 16px; overflow: visible; }
+@media (max-width: 760px) {
+  .vp-scen { width: 400px; height: 860px; max-width: none; } .vp-alla { grid-template-columns: minmax(0, 368px); }
+  .vp-val { gap: 6px; padding: 6px 12px; } .vp-val select { max-width: 250px; }
+}
+
+/* ---------- Gemensamt för rutan (det här skulle in i appen) ---------- */
+.detail .vp { margin: 20px 0; color: var(--card-ink); }
+.detail .vp :is(h4, .vp-h) { display: block; margin: 0; font: 400 20px/1.2 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--card-accent); }
+.detail .vp h4:focus { outline: none; } .detail .vp h4:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 3px; border-radius: 2px; }
+.detail .vp p { margin: 0; }
+.detail .vp .vp-stod { margin-top: 3px; font: 400 var(--fs-2)/1.4 var(--f-body); color: var(--card-dim); }
+.detail .vp .vp-text { margin-top: 10px; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.detail .vp .vp-kalla { margin-top: 4px; font: 400 var(--fs-2)/1.4 var(--f-body); color: var(--card-dim); }
+.detail .vp .vp-kalla a { display: inline-block; padding: 12px 0; color: var(--card-accent); text-underline-offset: 3px; }
+.vp a:focus-visible, .vp summary:focus-visible, .detail .vp-hopp:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 2px; border-radius: 3px; }
+.vp-tecken { flex: none; display: block; color: var(--card-accent); }
+
+/* 1. Randnoten */
+.detail .vp-rand { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 14px 0 2px; border-block: 1px solid var(--card-accent); }
+.detail .vp-hopp { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--card-accent); font: 600 var(--fs-2)/1.3 var(--f-body); text-align: left; cursor: pointer; }
+.vp-hopp .vp-tecken { width: 16px; height: 16px; } .vp-hopp > span:not(.vp-pil) { text-decoration: underline; text-underline-offset: 3px; }
+.vp-pil { width: 7px; height: 7px; margin: -4px 0 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* 2. Vägskälet */
+.detail .vp-vag { margin: 24px 0; }
+.vp-vag .vp-hal { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } .vp-vag .vp-hal::before, .vp-vag .vp-hal::after { content: ""; flex: 1; border-top: 1px solid var(--card-accent); }
+.detail .vp-vag :is(h4, .vp-stod) { text-align: center; } .detail .vp-vag .vp-kalla { border-bottom: 1px solid var(--card-accent); }
+
+/* 3. Rösterna */
+.detail .vp-rost { padding: 14px 16px 2px; border: 1px solid var(--card-accent); }
+.vp-rost ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.vp-rost li { position: relative; padding-left: 14px; font: 400 var(--fs-3)/1.5 var(--f-body); } .vp-rost li::before { content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; border-left: 2px solid var(--card-accent); }
+.vp-rost strong { display: block; font: 400 var(--fs-4)/1.25 var(--f-display); }
+
+/* 4. Om och då */
+.detail .vp-om { padding: 14px 0 2px; border-block: 1px solid var(--card-accent); }
+.vp-par { display: grid; gap: 8px; margin: 14px 0 4px; }
+.vp-par > div { display: grid; grid-template-columns: minmax(0, 5fr) 20px minmax(0, 6fr); align-items: center; font: 400 var(--fs-2)/1.35 var(--f-body); }
+.vp-par span { color: var(--card-dim); } .vp-par > div::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: 7px; height: 7px; border: solid var(--card-accent); border-width: 2px 2px 0 0; transform: rotate(45deg) translate(-2px, 2px); }
+.vp-par span { grid-column: 1; grid-row: 1; } .vp-par b { grid-column: 3; grid-row: 1; font-weight: 600; }
+
+/* 5. Hopfälld */
+.detail .vp-fall { margin: 14px 0; border-block: 1px solid var(--card-accent); }
+.vp-fall summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0 0; cursor: pointer; list-style: none; } .vp-fall summary::-webkit-details-marker { display: none; }
+.vp-fall summary > span { flex: 1; } .vp-fall .vp-vem { display: block; font: 400 var(--fs-2)/1.4 var(--f-body); color: var(--card-ink); }
+.vp-fall summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--card-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); } .vp-fall [open] summary::after { transform: rotate(-135deg) translate(-4px, -4px); }
+.detail .vp-fall :is(.vp-stod, .vp-text, .vp-kalla) { padding-left: 36px; }
