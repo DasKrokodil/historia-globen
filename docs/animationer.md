@@ -106,6 +106,11 @@ ENDAST="Animationer" BREDD=mobil node tests/webblasare.mjs 8000
 
 Titta själv på globen, i Platt karta och med lugn rörelse.
 
+## Kometen: `komet`
+Kometen visas över den plats som hade den rakt ovanför sig. Halley 1066 (varje kväll) och Tebbutt 1861 (utvalda dagar, tätare när kometen rör sig fort) är förlagorna.
+
+- `camera` (valfri) låter kameran följa med: radens nummer, latitud, longitud, zoom. Använd den när kometen far över en stor del av himlen.
+
 ## Vågen: `vag`
 En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Hunga Tonga 2022 och Krakatau 1883 är förlagor.
 

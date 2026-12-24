@@ -21,6 +21,7 @@
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
         "bulletin-2020-dodstal",
+        "chatfield-kometen-1861",
         "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
@@ -11232,7 +11233,9 @@
       "sourceIds": [
         "jpl-fireball-2013",
         "jpl-horizons-1p-1066",
+        "jpl-horizons-c1861j1",
         "jpl-horizons-sol-1066",
+        "jpl-horizons-sol-1861",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
         "jpl-sbdb-c1577-v1",
