@@ -1716,7 +1716,7 @@
   "geo.crumbs.root": "Jordens historia",
   "geo.crumbs.show": "Visa {name}",
   "geo.span": "Tidsspann: {from} → {to}",
-  "geo.mark.today": "Globen visar dagens kust, inte hur jorden såg ut då. Kontinenterna låg på andra ställen. Kartor för jordens tid är under arbete.",
+  "geo.mark.today": "Globen visar dagens kust, inte hur jorden såg ut då. Kontinenterna låg på andra ställen.",
   "geo.about.find": "Fynd: något som faktiskt har hittats. Det visas som en hel markör med texten ”här har fossil hittats”, aldrig ”här levde”, och åldern anges som ett spann.",
   "geo.about.recon": "Rekonstruktion: en modells uppskattning, inte något som har setts. Den visas streckad eller tonad, med modellens namn och version.",
   "geo.about.disputed": "Omstritt: källorna skiljer sig. Kortet säger ”Källorna skiljer sig” och visar vad var och en säger.",
@@ -1724,6 +1724,7 @@
   "geo.about.dug": "En karta över fynd visar var man har grävt, inte var livet fanns. Att inget har hittats betyder inte att inget fanns.",
   "geo.about.dating": "Åldrar anges som cirka N miljoner år sedan. Gränserna mellan perioderna följer den internationella tidsskalan från ICS (tabellversion 2026-06), som revideras löpande.",
   "geo.about.source": "Kustlinjerna för äldre tid, när de finns, kommer från Kocsis och Scotese: PaleoMAP PaleoCoastlines v7.3 (CC BY 4.0). Läget i öst–väst är osäkrare än i nord–syd, och andra modeller ger andra lägen.",
+  "geo.about.measure": "Mätning i provläget: {n} kartbyten, i snitt {avg} ms och som längst {max} ms från byte till ritad bild.",
   "geo.overview.label": "Översikt: hela jordens historia",
   "geo.overview.phan": "Fanerozoikum, där kartorna finns, är de senaste cirka {ma} miljoner åren, ungefär {pct} % av raden.",
   "geo.overview.human": "Människans historia på globen, cirka {years} år, är cirka {pct} % av raden och ryms inte i en bildpunkt. Därför är den inte utritad.",
@@ -2079,5 +2080,6 @@
   "resa.tick.extra": "Inga mynt till bränsle? Här finns ett extrajobb. Lön får du alltid!",
   "prova.rymden.note": "Schematiska banor, inte verkliga positioner eller höjder",
   "prova.rymden.stop": "Stanna banorna",
-  "prova.rymden.start": "Starta banorna"
+  "prova.rymden.start": "Starta banorna",
+  "prova.rymden.rocket": "Raketen och färdvägen är illustrationer"
 }

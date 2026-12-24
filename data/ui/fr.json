@@ -1841,7 +1841,7 @@
   "geo.crumbs.root": "Histoire de la Terre",
   "geo.crumbs.show": "Afficher {name}",
   "geo.span": "Intervalle de temps : {from} → {to}",
-  "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs. Les cartes de l’histoire de la Terre sont en préparation.",
+  "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs.",
   "geo.about.find": "Découverte : quelque chose qui a réellement été trouvé. Elle est montrée par un repère plein avec le texte « des fossiles ont été trouvés ici », jamais « ici vivait », et l’âge est donné sous forme de fourchette.",
   "geo.about.recon": "Reconstitution : l’estimation d’un modèle, pas quelque chose qu’on a vu. Elle est montrée en pointillés ou estompée, avec le nom et la version du modèle.",
   "geo.about.disputed": "Contesté : les sources divergent. La fiche indique « Les sources divergent » et montre ce que dit chacune.",
@@ -1849,6 +1849,7 @@
   "geo.about.dug": "Une carte des découvertes montre où l’on a fouillé, pas où la vie existait. Que rien n’ait été trouvé ne signifie pas qu’il n’y avait rien.",
   "geo.about.dating": "Les âges sont donnés sous la forme « il y a environ N millions d’années ». Les limites entre les périodes suivent l’échelle des temps internationale de l’ICS (version du tableau 2026-06), révisée en continu.",
   "geo.about.source": "Les côtes des époques anciennes, lorsqu’elles existent, proviennent de Kocsis et Scotese : PaleoMAP PaleoCoastlines v7.3 (CC BY 4.0). La position est–ouest est moins sûre que la position nord–sud, et d’autres modèles donnent d’autres positions.",
+  "geo.about.measure": "Mesure en mode d’essai : {n} changements de carte, {avg} ms en moyenne et {max} ms au maximum entre le changement et l’image dessinée.",
   "geo.overview.label": "Aperçu : toute l’histoire de la Terre",
   "geo.overview.phan": "Le Phanérozoïque, pour lequel il existe des cartes, couvre les {ma} derniers millions d’années environ, soit près de {pct} % de la ligne.",
   "geo.overview.human": "L’histoire de l’humanité sur le globe, environ {years} ans, représente environ {pct} % de la ligne et ne tient pas dans un pixel. C’est pourquoi elle n’est pas dessinée.",
@@ -2204,5 +2205,6 @@
   "resa.tick.extra": "Pas de pièces pour le carburant ? Voici un petit boulot. Tu es toujours payé !",
   "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "prova.rymden.stop": "Arrêter les orbites",
-  "prova.rymden.start": "Relancer les orbites"
+  "prova.rymden.start": "Relancer les orbites",
+  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations"
 }
