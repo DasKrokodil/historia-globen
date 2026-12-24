@@ -1,8 +1,9 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Fyndplatser för askan från utbrottet på Thera. from och to är avståndet från vulkanen i km, inte en dag: ingen öppnad källa säger när askan nådde de enskilda platserna, så animationen visar avståndet. Avstånden är uträknade längs storcirkeln ur lägena, avrundade till tiotal km. Rad 0 är vulkanen (händelsens plats). Rad 1–15 är ett urval ur Karstens m.fl. 2023, bilaga 2, som har drygt hundra platser: MAR03-25, LC21, MC22, Pelekitagrottan på Kreta (nr 101), Kos (nr 77), Rhodos (nr 97), MAR03-28, Köyceğiz (nr 81), Gölcük (nr 83), Gölhisar (nr 82), TR172-21, TR172-18, GeoB 7622-2, GGC79 och M72/5-25-GC1. Urvalet är vårt: spridda platser åt alla håll där askan har hittats, så att slöjan inte ritas längre än fynden. Asklagren är 9 cm i Köyceğiz, 12 cm i Gölcük och 4 cm i Gölhisar, och 0,1 cm i Svarta havet. Fyndet i Nildeltat (nr 100) är utelämnat, eftersom Wikipedia (Minoan eruption) uppger att senare forskning ser det som en feltolkning. Källor öppnade 2026-12-24.",
+  "notes": "Fyndplatser för askan från utbrottet på Thera. from och to är avståndet från vulkanen i km, inte en dag: ingen öppnad källa säger när askan nådde de enskilda platserna, så animationen visar avståndet. Avstånden är uträknade längs storcirkeln ur lägena, avrundade till tiotal km. Rad 0 är vulkanen (händelsens plats). Rad 1–15 är ett urval ur Karstens m.fl. 2023, bilaga 2, som har drygt hundra platser: MAR03-25, LC21, MC22, Pelekitagrottan på Kreta (nr 101), Kos (nr 77), Rhodos (nr 97), MAR03-28, Köyceğiz (nr 81), Gölcük (nr 83), Gölhisar (nr 82), TR172-21, TR172-18, GeoB 7622-2, GGC79 och M72/5-25-GC1. Urvalet är vårt: spridda platser åt alla håll där askan har hittats, så att slöjan inte ritas längre än fynden. Asklagren är 9 cm i Köyceğiz, 12 cm i Gölcük (tabellens summa; dellagren är 2 och 8 cm) och 4 cm i Gölhisar, och 0,1 cm i Svarta havet. Källorna skiljer sig om Nildeltat: Karstens m.fl. (nr 100) och Aydar m.fl. räknar med fynd i Egypten, medan Wikipedia (Minoan eruption) uppger att senare forskning ser det som en feltolkning. Därför är det utelämnat. Karstens m.fl. skriver att data saknas i nordvästra Turkiet, så slöjan är utjämnad över den luckan. reach håller den nära fynden. Källor öppnade 2026-12-24.",
   "source": "karstens-2023-minoiska-utbrottet",
   "distance": 1150,
+  "reach": [150, 300],
   "play": [
     2500,
     16000
@@ -84,7 +85,7 @@
   "rows": [
     [36.41, 25.4, 0, 0],
     [37.173, 26.443, 130, 130],
-    [35.667, 26.583, 140, 140],
+    [35.667, 26.583, 130, 130],
     [35.845, 24.043, 140, 140],
     [35.1198, 26.2779, 160, 160],
     [36.871, 27.315, 180, 180],
