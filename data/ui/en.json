@@ -1290,6 +1290,7 @@
   "time.year1": "1 AD",
   "start.here": "Start here!",
   "start.line": "Read the card below.",
+  "start.lineTap": "Tap the card below.",
   "ff.surpriseTarget": "Jump to {year}",
   "ff.next": "Next card",
   "jumpBack.from": "From {year}",
