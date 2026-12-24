@@ -53,7 +53,7 @@
     [3, 0, 15600, 17800, -28, 18, 80],
     [4, 0, 15600, 17800, -28, 5, 80]
   ],
-  "clock": [
+  "times": [
     {"at": 0, "text": {"sv": "Nagashino, juni 1575", "en": "Nagashino, June 1575", "de": "Nagashino, Juni 1575", "es": "Nagashino, junio de 1575", "fr": "Nagashino, juin 1575"}},
     {"at": 4200, "text": {"sv": "Natt och gryning", "en": "Night and dawn", "de": "Nacht und Morgengrauen", "es": "Noche y amanecer", "fr": "Nuit et aube"}},
     {"at": 9400, "text": {"sv": "Morgon till middag", "en": "Morning to midday", "de": "Morgen bis Mittag", "es": "De la mañana al mediodía", "fr": "Du matin à midi"}},
