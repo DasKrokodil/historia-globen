@@ -1,0 +1,16 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En rad per satellit. lowest och highest är banans lägsta och högsta höjd i km, inclination lutningen mot ekvatorn i grader: Jonathan McDowells katalog GCAT, filen satcat.tsv, öppnad 2026-12-24 (S00002, S00004 och S01317). GCAT anger Early Birds bana för den 7 september 1966. minutes är minuter per varv ur Wikipedias artiklar om satelliterna; höjderna ger nästan samma tal (Keplers tredje lag, provet i tests/animationer.test.mjs). Källorna skiljer sig om Sputnik 1: NASA:s historiesidor anger 90 (65 Years Ago), 96 (Launius, sputorig.html), 96,17 (Siddiqi, siddiqi.html) och cirka 98 minuter (Dawn of the Space Age). Wikipedia har något andra mått för Explorer 1 (358 x 2 550 km, 33,24 grader) och Early Bird (35 768 x 35 855 km, 3,13 grader). Datumen är i världstid (GCAT, launch.tsv: 4 oktober 1957 kl. 19.28.34 och 1 februari 1958 kl. 3.47.56). lat och lon är händelsernas uppskjutningsplatser; för Early Bird platsen över ekvatorn vid 28 grader väst, dit den kom efter manövrer (Wikipedia, Intelsat I). month och day är 0 där dagen då den nådde sin plats inte är känd. Antaget i scenen: banan går mot nordost från starten, och dess lägsta punkt ligger vid uppskjutningsplatsen; GCAT anger inte banans läge.",
+  "columns": ["year", "month", "day", "lat", "lon", "lowest", "highest", "inclination", "minutes"],
+  "source": "gcat-mcdowell",
+  "places": [
+    { "row": 0, "dy": -22, "name": {"sv": "Sputnik 1", "en": "Sputnik 1", "de": "Sputnik 1", "es": "Sputnik 1", "fr": "Spoutnik 1"} },
+    { "row": 1, "dy": 22, "name": {"sv": "Explorer 1", "en": "Explorer 1", "de": "Explorer 1", "es": "Explorer 1", "fr": "Explorer 1"} },
+    { "row": 2, "dy": -22, "name": {"sv": "Early Bird", "en": "Early Bird", "de": "Early Bird", "es": "Early Bird", "fr": "Early Bird"} }
+  ],
+  "rows": [
+    [1957, 10, 4, 45.92, 63.34, 214, 938, 65.1, 96.2],
+    [1958, 2, 1, 28.4442, -80.5713, 359, 2542, 33.18, 114.8],
+    [1965, 0, 0, 0, -28, 35785, 35808, 1.39, 1437]
+  ]
+}
