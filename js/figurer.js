@@ -16,6 +16,8 @@ import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
+import { restSaknade } from './figurer-rest-saknade.js';
+import { kanda } from './figurer-kanda.js';
 import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
@@ -533,7 +535,7 @@ const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
