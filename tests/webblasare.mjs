@@ -4077,6 +4077,7 @@ async function run(browser, vp) {
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
+      { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
