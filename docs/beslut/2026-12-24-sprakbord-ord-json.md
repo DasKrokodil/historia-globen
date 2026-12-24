@@ -17,4 +17,4 @@ DasKrokodil sa ja 2026-12-24 i [#4200](https://github.com/DasKrokodil/historia-g
 Etymologi är påståenden och ska kunna spåras. Grupper följer hur forskningsdatan själv är uppbyggd och är enklast att kontrollera.
 
 ## Berör
-`data/ord.json`, `schemas/ord.schema.json`, `data/utkast/ord/`, `data/utkast/hamta-kvar/sprakbord.txt`; #4200, #2407, #2628, #471. Skojspråken (#1166) är ett annat ämne.
+`data/ord.json`, `schemas/ord.schema.json`, `data/utkast/ord/`, `data/utkast/hamta-kvar/sprakbord-2.txt`; #4200, #2407, #2628, #471. Skojspråken (#1166) är ett annat ämne.
