@@ -131,11 +131,22 @@ def names(props, upper):
     return out, fallback
 
 
+def frame_geometry(place):
+    """frameGeometry(place) i js/place-geo.js: gränsen utan polygonerna i boundary.frameExclude (#4574)."""
+    boxes = place['boundary'].get('frameExclude') or []
+    geometry = place['boundary']['geometry']
+    if not boxes:
+        return geometry
+    return {'type': 'MultiPolygon', 'coordinates': [
+        poly for poly in geometry['coordinates']
+        if not any(w <= poly[0][0][0] <= e and s <= poly[0][0][1] <= n for w, s, e, n in boxes)]}
+
+
 def frame(place, share=PAD_SHARE):
     """Ramen [väst, syd, öst, nord] i grader, utvikt så att väst < öst (öst kan vara över 180), platsens egen ruta utan
     marginal och marginalen i km. Marginalen i längdgrad räknas med cos(mittbredden), som regionvyns lokala skala (#1627).
     share är marginalens andel av rutans längsta sida: PAD_SHARE för ramen, LAND_PAD_SHARE för landsramen (#1690)."""
-    pts = [p for poly in place['boundary']['geometry']['coordinates'] for ring in poly for p in ring]
+    pts = [p for poly in frame_geometry(place)['coordinates'] for ring in poly for p in ring]
     xs = [p[0] for p in pts]
     if max(xs) - min(xs) > 180:  # gränsen korsar datumlinjen: lägg de västra längdgraderna efter 180
         xs = [x + 360 if x < 0 else x for x in xs]
@@ -303,7 +314,7 @@ def own_iso(place, countries, country_ne):
 
 def boundary_points(place):
     """Platsens gränspunkter som numpy-fält [lon, lat] i radianer (alla ringar)."""
-    pts = [p for poly in place['boundary']['geometry']['coordinates'] for ring in poly for p in ring]
+    pts = [p for poly in frame_geometry(place)['coordinates'] for ring in poly for p in ring]
     return np.radians(np.asarray(pts, dtype=float))
 
 
