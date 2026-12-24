@@ -1,0 +1,439 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "dinosaurernas-tid",
+ "domain": "geologic",
+ "title": {
+  "sv": "Dinosaurernas tid",
+  "en": "The age of the dinosaurs",
+  "de": "Die Zeit der Dinosaurier",
+  "es": "La época de los dinosaurios",
+  "fr": "Le temps des dinosaures"
+ },
+ "start": {
+  "sv": "Tur: Dinosaurernas tid",
+  "en": "Tour: The age of the dinosaurs",
+  "de": "Tour: Die Zeit der Dinosaurier",
+  "es": "Recorrido: La época de los dinosaurios",
+  "fr": "Visite : le temps des dinosaures"
+ },
+ "summary": {
+  "sv": "Elva steg genom trias, jura och krita: elva dinosaurier, var deras fossil har hittats och hur kontinenterna låg.",
+  "en": "Eleven steps through the Triassic, Jurassic and Cretaceous: eleven dinosaurs, where their fossils have been found and how the continents lay.",
+  "de": "Elf Schritte durch Trias, Jura und Kreide: elf Dinosaurier, wo ihre Fossilien gefunden wurden und wie die Kontinente lagen.",
+  "es": "Once pasos por el Triásico, el Jurásico y el Cretácico: once dinosaurios, dónde se han encontrado sus fósiles y cómo estaban situados los continentes.",
+  "fr": "Onze étapes à travers le Trias, le Jurassique et le Crétacé : onze dinosaures, les lieux où leurs fossiles ont été trouvés et la position des continents."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 25,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans och låt klassen följa hur kartan ändras. Två steg har en fråga som besvaras genom att läsa kartan. Prata om vad en fyndplats säger: den visar var någon har hittat fossil. Prata också om varför två källor kan ange olika tid för samma dinosaurie. Tiderna gäller hela släktet och är spann, inte exakta år. Förslag på tid: 5 minuter start, 15 minuter tur med frågor och 5 minuter för den avslutande frågan.",
+   "en": "Go through the tour together and let the class follow how the map changes. Two steps have a question that is answered by reading the map. Talk about what a find site tells us: it shows where someone has found fossils. Also talk about why two sources can give different times for the same dinosaur. The times apply to the whole genus and are spans, not exact years. Suggested time: 5 minutes to start, 15 minutes for the tour with questions and 5 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse verfolgen lassen, wie sich die Karte verändert. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Darüber sprechen, was ein Fundort aussagt: Er zeigt, wo jemand Fossilien gefunden hat. Auch darüber sprechen, warum zwei Quellen für denselben Dinosaurier verschiedene Zeiten nennen können. Die Zeiten gelten für die ganze Gattung und sind Zeitspannen, keine genauen Jahre. Zeitvorschlag: 5 Minuten Einstieg, 15 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage.",
+   "es": "Recorrer la visita en grupo y dejar que la clase siga cómo cambia el mapa. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de lo que dice un yacimiento: muestra dónde alguien ha encontrado fósiles. Hablar también de por qué dos fuentes pueden dar épocas distintas para el mismo dinosaurio. Las épocas corresponden a todo el género y son intervalos, no años exactos. Tiempo sugerido: 5 minutos de introducción, 15 minutos de recorrido con preguntas y 5 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble et laisser la classe suivre l’évolution de la carte. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de ce que dit un site de découverte : il montre où quelqu’un a trouvé des fossiles. Parler aussi des raisons pour lesquelles deux sources peuvent donner des époques différentes pour le même dinosaure. Les époques valent pour tout le genre et sont des intervalles, pas des années exactes. Durée suggérée : 5 minutes d’introduction, 15 minutes de visite avec les questions et 5 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Vad kan fyndplatserna berätta om var dinosaurierna fanns, och vad kan de inte berätta?",
+   "en": "What can the find sites tell us about where the dinosaurs were, and what can they not tell us?",
+   "de": "Was können die Fundorte darüber aussagen, wo es die Dinosaurier gab, und was nicht?",
+   "es": "¿Qué pueden decirnos los yacimientos sobre dónde había dinosaurios y qué no pueden decirnos?",
+   "fr": "Que peuvent nous dire les sites de découverte sur les endroits où se trouvaient les dinosaures, et que ne peuvent-ils pas nous dire ?"
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "De visar var fossil har hittats. De visar inte hela området där djuren fanns, och en plats utan fynd kan ha haft dinosaurier ändå. Fynden i databasen är ojämnt fördelade: Nordamerika är överrepresenterat.",
+    "en": "They show where fossils have been found. They do not show the whole area where the animals existed, and a place without finds may still have had dinosaurs. The finds in the database are unevenly distributed: North America is over-represented.",
+    "de": "Sie zeigen, wo Fossilien gefunden wurden. Sie zeigen nicht das ganze Gebiet, in dem es die Tiere gab, und auch an einem Ort ohne Funde kann es Dinosaurier gegeben haben. Die Funde in der Datenbank sind ungleich verteilt: Nordamerika ist überrepräsentiert.",
+    "es": "Muestran dónde se han encontrado fósiles. No muestran toda la zona donde existieron los animales, y en un lugar sin hallazgos pudo haber dinosaurios de todos modos. Los hallazgos de la base de datos están repartidos de forma desigual: Norteamérica está sobrerrepresentada.",
+    "fr": "Ils montrent où des fossiles ont été trouvés. Ils ne montrent pas toute la zone où les animaux existaient, et un lieu sans découverte a pu abriter des dinosaures malgré tout. Les découvertes de la base de données sont inégalement réparties : l’Amérique du Nord est surreprésentée."
+   },
+   "sources": [
+    "pbdb"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "herrerasaurus",
+   "ma": 230,
+   "camera": {
+    "lat": -47,
+    "lon": -36
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Herrerasaurus, i trias",
+    "en": "Herrerasaurus, in the Triassic",
+    "de": "Herrerasaurus, in der Trias",
+    "es": "Herrerasaurus, en el Triásico",
+    "fr": "Herrerasaurus, au Trias"
+   },
+   "text": {
+    "sv": "Turen börjar i trias, när kontinenterna satt ihop i Pangea. Dinosaurien Herrerasaurus är känd från cirka 237–227,3 miljoner år sedan. Fossil har hittats i San Juan i Argentina. Vid varje dinosaurie vänds globen mot en fyndplats, där kartans modell lägger den. Den visar var fossil har hittats, inte hela området där djuren fanns.",
+    "en": "The tour begins in the Triassic, when the continents were joined in Pangea. The dinosaur Herrerasaurus is known from about 237–227.3 million years ago. Fossils have been found in San Juan in Argentina. For each dinosaur, the globe turns to a place where fossils have been found, in the position given by the map’s model. It shows where fossils have been found, not the whole area where the animals existed.",
+    "de": "Die Tour beginnt in der Trias, als die Kontinente in Pangäa zusammenhingen. Der Dinosaurier Herrerasaurus ist von vor etwa 237 bis 227,3 Millionen Jahren bekannt. Fossilien wurden in San Juan in Argentinien gefunden. Bei jedem Dinosaurier dreht sich der Globus zu einem Fundort, an der Stelle, die das Modell der Karte angibt. Er zeigt, wo Fossilien gefunden wurden, nicht das ganze Gebiet, in dem es die Tiere gab.",
+    "es": "El recorrido empieza en el Triásico, cuando los continentes estaban unidos en Pangea. El dinosaurio Herrerasaurus se conoce de hace unos 237–227,3 millones de años. Se han encontrado fósiles en San Juan, en Argentina. Con cada dinosaurio, el globo gira hacia un yacimiento, en la posición que le da el modelo del mapa. Muestra dónde se han encontrado fósiles, no toda la zona donde existieron los animales.",
+    "fr": "La visite commence au Trias, quand les continents étaient réunis dans la Pangée. Le dinosaure Herrerasaurus est connu d’il y a environ 237 à 227,3 millions d’années. Des fossiles ont été trouvés à San Juan, en Argentine. Pour chaque dinosaure, le globe se tourne vers un site de découverte, à la position donnée par le modèle de la carte. Il montre où des fossiles ont été trouvés, pas toute la zone où les animaux existaient."
+   },
+   "sources": [
+    "pbdb",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06",
+    "nance-2022-supercontinent-cycle"
+   ]
+  },
+  {
+   "id": "plateosaurus",
+   "ma": 205,
+   "camera": {
+    "lat": 38,
+    "lon": 11
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Plateosaurus: fynd i fyra världsdelar",
+    "en": "Plateosaurus: finds on four continents",
+    "de": "Plateosaurus: Funde auf vier Kontinenten",
+    "es": "Plateosaurus: hallazgos en cuatro continentes",
+    "fr": "Plateosaurus : des découvertes sur quatre continents"
+   },
+   "text": {
+    "sv": "Växtätaren Plateosaurus har hittats i Europa, Nordamerika, Sydamerika och Afrika. Globen är vänd mot en fyndplats i Bayern i Tyskland. Källorna skiljer sig om tiden: fossildatabasen PBDB anger cirka 227,3–199,5 miljoner år sedan, Wikidata 214–204.",
+    "en": "The plant-eater Plateosaurus has been found in Europe, North America, South America and Africa. The globe is turned to a find in Bavaria in Germany. The sources differ on the time: the fossil database PBDB gives about 227.3–199.5 million years ago, Wikidata 214–204.",
+    "de": "Der Pflanzenfresser Plateosaurus wurde in Europa, Nordamerika, Südamerika und Afrika gefunden. Der Globus ist auf einen Fundort in Bayern in Deutschland gerichtet. Die Quellen weichen bei der Zeit voneinander ab: Die Fossildatenbank PBDB nennt etwa 227,3–199,5 Millionen Jahre vor heute, Wikidata 214–204.",
+    "es": "El herbívoro Plateosaurus se ha encontrado en Europa, Norteamérica, Sudamérica y África. El globo está orientado hacia un yacimiento de Baviera, en Alemania. Las fuentes discrepan sobre la época: la base de datos de fósiles PBDB indica hace unos 227,3–199,5 millones de años, Wikidata 214–204.",
+    "fr": "L’herbivore Plateosaurus a été trouvé en Europe, en Amérique du Nord, en Amérique du Sud et en Afrique. Le globe est tourné vers un site de Bavière, en Allemagne. Les sources divergent sur l’époque : la base de données de fossiles PBDB indique il y a environ 227,3 à 199,5 millions d’années, Wikidata 214 à 204."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3",
+    "nance-2022-supercontinent-cycle"
+   ],
+   "question": {
+    "sv": "Hur ligger de fyra världsdelarna i förhållande till varandra på kartan?",
+    "en": "How do the four continents lie in relation to each other on the map?",
+    "de": "Wie liegen die vier Kontinente auf der Karte zueinander?",
+    "es": "¿Cómo están situados los cuatro continentes entre sí en el mapa?",
+    "fr": "Comment les quatre continents sont-ils placés les uns par rapport aux autres sur la carte ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "De sitter ihop i Pangea. Kartan är en rekonstruktion: en modells uppskattning.",
+     "en": "They are joined in Pangea. The map is a reconstruction: a model’s estimate.",
+     "de": "Sie hängen in Pangäa zusammen. Die Karte ist eine Rekonstruktion: die Schätzung eines Modells.",
+     "es": "Están unidos en Pangea. El mapa es una reconstrucción: la estimación de un modelo.",
+     "fr": "Ils sont réunis dans la Pangée. La carte est une reconstitution : l’estimation d’un modèle."
+    },
+    "sources": [
+     "paleocoastlines-v7-3",
+     "nance-2022-supercontinent-cycle"
+    ]
+   }
+  },
+  {
+   "id": "mamenchisaurus",
+   "ma": 160,
+   "camera": {
+    "lat": 47,
+    "lon": 93
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Mamenchisaurus, i jura",
+    "en": "Mamenchisaurus, in the Jurassic",
+    "de": "Mamenchisaurus, im Jura",
+    "es": "Mamenchisaurus, en el Jurásico",
+    "fr": "Mamenchisaurus, au Jurassique"
+   },
+   "text": {
+    "sv": "Nu är det jura. Mamenchisaurus är känd från cirka 168,2–113,2 miljoner år sedan, så spannet räcker in i nästa period, krita. Fossil har hittats i Kina, Mongoliet och Thailand. PBDB anger att den åt växter och levde i grupp.",
+    "en": "Now it is the Jurassic. Mamenchisaurus is known from about 168.2–113.2 million years ago, so the span reaches into the next period, the Cretaceous. Fossils have been found in China, Mongolia and Thailand. PBDB states that it ate plants and lived in groups.",
+    "de": "Jetzt ist Jurazeit. Mamenchisaurus ist von vor etwa 168,2 bis 113,2 Millionen Jahren bekannt, die Zeitspanne reicht also bis in die nächste Periode, die Kreide. Fossilien wurden in China, der Mongolei und Thailand gefunden. Laut PBDB fraß er Pflanzen und lebte in Gruppen.",
+    "es": "Ahora estamos en el Jurásico. Mamenchisaurus se conoce de hace unos 168,2–113,2 millones de años, así que el intervalo llega hasta el período siguiente, el Cretácico. Se han encontrado fósiles en China, Mongolia y Tailandia. La PBDB indica que comía plantas y vivía en grupo.",
+    "fr": "Nous voici au Jurassique. Mamenchisaurus est connu d’il y a environ 168,2 à 113,2 millions d’années : l’intervalle s’étend donc jusqu’à la période suivante, le Crétacé. Des fossiles ont été trouvés en Chine, en Mongolie et en Thaïlande. La PBDB indique qu’il mangeait des plantes et vivait en groupe."
+   },
+   "sources": [
+    "pbdb",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06"
+   ]
+  },
+  {
+   "id": "stegosaurus",
+   "ma": 155,
+   "camera": {
+    "lat": 36,
+    "lon": -60
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Stegosaurus: källorna skiljer sig mycket",
+    "en": "Stegosaurus: the sources differ widely",
+    "de": "Stegosaurus: Die Quellen weichen stark ab",
+    "es": "Stegosaurus: las fuentes discrepan mucho",
+    "fr": "Stegosaurus : les sources divergent nettement"
+   },
+   "text": {
+    "sv": "Växtätaren Stegosaurus har hittats i Nordamerika, Europa och Asien. Globen är vänd mot en fyndplats i Utah i USA. PBDB anger cirka 161,5–93,9 miljoner år sedan, Wikidata bara 155–150. Ett så långt spann gäller hela släktet, alltså alla fynd som förs dit, inte en enda art.",
+    "en": "The plant-eater Stegosaurus has been found in North America, Europe and Asia. The globe is turned to a find in Utah in the USA. PBDB gives about 161.5–93.9 million years ago, Wikidata only 155–150. Such a long span applies to the whole genus, that is, all finds assigned to it, not to a single species.",
+    "de": "Der Pflanzenfresser Stegosaurus wurde in Nordamerika, Europa und Asien gefunden. Der Globus ist auf einen Fundort in Utah in den USA gerichtet. Die PBDB nennt etwa 161,5–93,9 Millionen Jahre vor heute, Wikidata nur 155–150. Eine so lange Zeitspanne gilt für die ganze Gattung, also für alle Funde, die ihr zugeordnet werden, nicht für eine einzelne Art.",
+    "es": "El herbívoro Stegosaurus se ha encontrado en Norteamérica, Europa y Asia. El globo está orientado hacia un yacimiento de Utah, en Estados Unidos. La PBDB indica hace unos 161,5–93,9 millones de años, Wikidata solo 155–150. Un intervalo tan largo corresponde a todo el género, es decir, a todos los hallazgos que se le atribuyen, no a una sola especie.",
+    "fr": "L’herbivore Stegosaurus a été trouvé en Amérique du Nord, en Europe et en Asie. Le globe est tourné vers un site de l’Utah, aux États-Unis. La PBDB indique il y a environ 161,5 à 93,9 millions d’années, Wikidata seulement 155 à 150. Un intervalle aussi long vaut pour tout le genre, c’est-à-dire toutes les découvertes qui lui sont attribuées, pas pour une seule espèce."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "archaeopteryx",
+   "ma": 145,
+   "camera": {
+    "lat": 40,
+    "lon": 19
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Archaeopteryx: en flygande dinosaurie",
+    "en": "Archaeopteryx: a flying dinosaur",
+    "de": "Archaeopteryx: ein fliegender Dinosaurier",
+    "es": "Archaeopteryx: un dinosaurio volador",
+    "fr": "Archaeopteryx : un dinosaure volant"
+   },
+   "text": {
+    "sv": "I PBDB står Archaeopteryx bland dinosaurierna, och levnadssättet anges som flygande. Födan anges som fisk och insekter. Fossil har hittats i Tyskland och Spanien. PBDB anger cirka 149,2–121,4 miljoner år sedan, Wikidata 150,8–148,5.",
+    "en": "In PBDB, Archaeopteryx is listed among the dinosaurs, and its way of life is given as flying. Its food is given as fish and insects. Fossils have been found in Germany and Spain. PBDB gives about 149.2–121.4 million years ago, Wikidata 150.8–148.5.",
+    "de": "In der PBDB steht Archaeopteryx bei den Dinosauriern, und seine Lebensweise wird als fliegend angegeben. Als Nahrung werden Fische und Insekten genannt. Fossilien wurden in Deutschland und Spanien gefunden. Die PBDB nennt etwa 149,2–121,4 Millionen Jahre vor heute, Wikidata 150,8–148,5.",
+    "es": "En la PBDB, Archaeopteryx figura entre los dinosaurios y su modo de vida se indica como volador. Como alimento se indican peces e insectos. Se han encontrado fósiles en Alemania y España. La PBDB indica hace unos 149,2–121,4 millones de años, Wikidata 150,8–148,5.",
+    "fr": "Dans la PBDB, Archaeopteryx figure parmi les dinosaures et son mode de vie est décrit comme volant. Son alimentation indiquée se compose de poissons et d’insectes. Des fossiles ont été trouvés en Allemagne et en Espagne. La PBDB indique il y a environ 149,2 à 121,4 millions d’années, Wikidata 150,8 à 148,5."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "psittacosaurus",
+   "ma": 125,
+   "camera": {
+    "lat": 41,
+    "lon": 99
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Psittacosaurus, i krita",
+    "en": "Psittacosaurus, in the Cretaceous",
+    "de": "Psittacosaurus, in der Kreide",
+    "es": "Psittacosaurus, en el Cretácico",
+    "fr": "Psittacosaurus, au Crétacé"
+   },
+   "text": {
+    "sv": "Nu har krita börjat. Växtätaren Psittacosaurus har hittats i Kina, Mongoliet, Ryssland och Thailand. Globen är vänd mot en fyndplats i Gansu i Kina. PBDB anger cirka 137,05–100,5 miljoner år sedan, Wikidata 126–101.",
+    "en": "The Cretaceous has now begun. The plant-eater Psittacosaurus has been found in China, Mongolia, Russia and Thailand. The globe is turned to a find in Gansu in China. PBDB gives about 137.05–100.5 million years ago, Wikidata 126–101.",
+    "de": "Jetzt hat die Kreide begonnen. Der Pflanzenfresser Psittacosaurus wurde in China, der Mongolei, Russland und Thailand gefunden. Der Globus ist auf einen Fundort in Gansu in China gerichtet. Die PBDB nennt etwa 137,05–100,5 Millionen Jahre vor heute, Wikidata 126–101.",
+    "es": "Ya ha empezado el Cretácico. El herbívoro Psittacosaurus se ha encontrado en China, Mongolia, Rusia y Tailandia. El globo está orientado hacia un yacimiento de Gansu, en China. La PBDB indica hace unos 137,05–100,5 millones de años, Wikidata 126–101.",
+    "fr": "Le Crétacé a maintenant commencé. L’herbivore Psittacosaurus a été trouvé en Chine, en Mongolie, en Russie et en Thaïlande. Le globe est tourné vers un site du Gansu, en Chine. La PBDB indique il y a environ 137,05 à 100,5 millions d’années, Wikidata 126 à 101."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06"
+   ]
+  },
+  {
+   "id": "muttaburrasaurus",
+   "ma": 105,
+   "camera": {
+    "lat": -54,
+    "lon": 133
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Muttaburrasaurus: bara tre fynd",
+    "en": "Muttaburrasaurus: only three finds",
+    "de": "Muttaburrasaurus: nur drei Funde",
+    "es": "Muttaburrasaurus: solo tres hallazgos",
+    "fr": "Muttaburrasaurus : trois découvertes seulement"
+   },
+   "text": {
+    "sv": "Växtätaren Muttaburrasaurus är känd från Australien för cirka 106,3–93,9 miljoner år sedan. PBDB har bara tre fynd av släktet (december 2026). Globen är vänd mot ett av dem, i Queensland. Så lite kan kunskapen om en dinosaurie bygga på.",
+    "en": "The plant-eater Muttaburrasaurus is known from Australia about 106.3–93.9 million years ago. PBDB has only three finds of the genus (December 2026). The globe is turned to one of them, in Queensland. Knowledge of a dinosaur can rest on as little as that.",
+    "de": "Der Pflanzenfresser Muttaburrasaurus ist aus Australien von vor etwa 106,3 bis 93,9 Millionen Jahren bekannt. Die PBDB verzeichnet nur drei Funde der Gattung (Dezember 2026). Der Globus ist auf einen davon gerichtet, in Queensland. Auf so wenig kann das Wissen über einen Dinosaurier beruhen.",
+    "es": "El herbívoro Muttaburrasaurus se conoce en Australia de hace unos 106,3–93,9 millones de años. La PBDB solo tiene tres hallazgos del género (diciembre de 2026). El globo está orientado hacia uno de ellos, en Queensland. Lo que se sabe de un dinosaurio puede basarse en tan poco.",
+    "fr": "L’herbivore Muttaburrasaurus est connu en Australie d’il y a environ 106,3 à 93,9 millions d’années. La PBDB ne compte que trois découvertes du genre (décembre 2026). Le globe est tourné vers l’une d’elles, dans le Queensland. Ce que l’on sait d’un dinosaure peut reposer sur aussi peu."
+   },
+   "sources": [
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "spinosaurus",
+   "ma": 95,
+   "camera": {
+    "lat": 18,
+    "lon": -5
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Spinosaurus: ett rovdjur i Afrika",
+    "en": "Spinosaurus: a predator in Africa",
+    "de": "Spinosaurus: ein Raubtier in Afrika",
+    "es": "Spinosaurus: un depredador en África",
+    "fr": "Spinosaurus : un prédateur en Afrique"
+   },
+   "text": {
+    "sv": "Rovdjuret Spinosaurus har hittats i bland annat Marocko, Algeriet, Tunisien, Egypten och Niger. Globen är vänd mot en fyndplats i Marocko. PBDB anger cirka 125,77–72,2 miljoner år sedan, Wikidata 130,03–93,5.",
+    "en": "The predator Spinosaurus has been found in Morocco, Algeria, Tunisia, Egypt and Niger, among other countries. The globe is turned to a find in Morocco. PBDB gives about 125.77–72.2 million years ago, Wikidata 130.03–93.5.",
+    "de": "Das Raubtier Spinosaurus wurde unter anderem in Marokko, Algerien, Tunesien, Ägypten und Niger gefunden. Der Globus ist auf einen Fundort in Marokko gerichtet. Die PBDB nennt etwa 125,77–72,2 Millionen Jahre vor heute, Wikidata 130,03–93,5.",
+    "es": "El depredador Spinosaurus se ha encontrado en Marruecos, Argelia, Túnez, Egipto y Níger, entre otros países. El globo está orientado hacia un yacimiento de Marruecos. La PBDB indica hace unos 125,77–72,2 millones de años, Wikidata 130,03–93,5.",
+    "fr": "Le prédateur Spinosaurus a été trouvé notamment au Maroc, en Algérie, en Tunisie, en Égypte et au Niger. Le globe est tourné vers un site du Maroc. La PBDB indique il y a environ 125,77 à 72,2 millions d’années, Wikidata 130,03 à 93,5."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "question": {
+    "sv": "Vad har hänt mellan Afrika och Sydamerika sedan Plateosaurus steg?",
+    "en": "What has happened between Africa and South America since the Plateosaurus step?",
+    "de": "Was ist zwischen Afrika und Südamerika seit dem Schritt mit Plateosaurus geschehen?",
+    "es": "¿Qué ha pasado entre África y Sudamérica desde el paso de Plateosaurus?",
+    "fr": "Que s’est-il passé entre l’Afrique et l’Amérique du Sud depuis l’étape de Plateosaurus ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "De har glidit isär, och på kartan ligger det hav mellan dem. Kartan är en rekonstruktion: en modells uppskattning.",
+     "en": "They have drifted apart, and on the map there is sea between them. The map is a reconstruction: a model’s estimate.",
+     "de": "Sie sind auseinandergedriftet, und auf der Karte liegt Meer zwischen ihnen. Die Karte ist eine Rekonstruktion: die Schätzung eines Modells.",
+     "es": "Se han separado, y en el mapa hay mar entre ellos. El mapa es una reconstrucción: la estimación de un modelo.",
+     "fr": "Ils se sont éloignés, et sur la carte la mer les sépare. La carte est une reconstitution : l’estimation d’un modèle."
+    },
+    "sources": [
+     "paleocoastlines-v7-3"
+    ]
+   }
+  },
+  {
+   "id": "velociraptor",
+   "ma": 75,
+   "camera": {
+    "lat": 42,
+    "lon": 92
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Velociraptor: fynd i Asien och Nordamerika",
+    "en": "Velociraptor: finds in Asia and North America",
+    "de": "Velociraptor: Funde in Asien und Nordamerika",
+    "es": "Velociraptor: hallazgos en Asia y Norteamérica",
+    "fr": "Velociraptor : des découvertes en Asie et en Amérique du Nord"
+   },
+   "text": {
+    "sv": "Rovdjuret Velociraptor har hittats i Mongoliet, Kina, Kazakstan och Kanada. Globen är vänd mot en fyndplats i södra Mongoliet. PBDB anger cirka 89,8–66 miljoner år sedan, Wikidata 75–71.",
+    "en": "The predator Velociraptor has been found in Mongolia, China, Kazakhstan and Canada. The globe is turned to a find in southern Mongolia. PBDB gives about 89.8–66 million years ago, Wikidata 75–71.",
+    "de": "Das Raubtier Velociraptor wurde in der Mongolei, China, Kasachstan und Kanada gefunden. Der Globus ist auf einen Fundort in der südlichen Mongolei gerichtet. Die PBDB nennt etwa 89,8–66 Millionen Jahre vor heute, Wikidata 75–71.",
+    "es": "El depredador Velociraptor se ha encontrado en Mongolia, China, Kazajistán y Canadá. El globo está orientado hacia un yacimiento del sur de Mongolia. La PBDB indica hace unos 89,8–66 millones de años, Wikidata 75–71.",
+    "fr": "Le prédateur Velociraptor a été trouvé en Mongolie, en Chine, au Kazakhstan et au Canada. Le globe est tourné vers un site du sud de la Mongolie. La PBDB indique il y a environ 89,8 à 66 millions d’années, Wikidata 75 à 71."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "tyrannosaurus-triceratops",
+   "ma": 70,
+   "camera": {
+    "lat": 50,
+    "lon": -78
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Tyrannosaurus och Triceratops",
+    "en": "Tyrannosaurus and Triceratops",
+    "de": "Tyrannosaurus und Triceratops",
+    "es": "Tyrannosaurus y Triceratops",
+    "fr": "Tyrannosaurus et Triceratops"
+   },
+   "text": {
+    "sv": "Rovdjuret Tyrannosaurus och växtätaren Triceratops har båda hittats i Nordamerika. Globen är vänd mot en fyndplats för Tyrannosaurus i Wyoming i USA. PBDB har samma spann för båda, cirka 83,6–66 miljoner år sedan. Wikidata anger 68–66 för Tyrannosaurus och 68–65 för Triceratops.",
+    "en": "The predator Tyrannosaurus and the plant-eater Triceratops have both been found in North America. The globe is turned to a Tyrannosaurus find in Wyoming in the USA. PBDB has the same span for both, about 83.6–66 million years ago. Wikidata gives 68–66 for Tyrannosaurus and 68–65 for Triceratops.",
+    "de": "Das Raubtier Tyrannosaurus und der Pflanzenfresser Triceratops wurden beide in Nordamerika gefunden. Der Globus ist auf einen Fundort von Tyrannosaurus in Wyoming in den USA gerichtet. Die PBDB hat für beide dieselbe Zeitspanne, etwa 83,6–66 Millionen Jahre vor heute. Wikidata nennt 68–66 für Tyrannosaurus und 68–65 für Triceratops.",
+    "es": "El depredador Tyrannosaurus y el herbívoro Triceratops se han encontrado en Norteamérica. El globo está orientado hacia un yacimiento de Tyrannosaurus en Wyoming, en Estados Unidos. La PBDB tiene el mismo intervalo para ambos, hace unos 83,6–66 millones de años. Wikidata indica 68–66 para Tyrannosaurus y 68–65 para Triceratops.",
+    "fr": "Le prédateur Tyrannosaurus et l’herbivore Triceratops ont tous deux été trouvés en Amérique du Nord. Le globe est tourné vers un site de Tyrannosaurus dans le Wyoming, aux États-Unis. La PBDB donne le même intervalle pour les deux, il y a environ 83,6 à 66 millions d’années. Wikidata indique 68 à 66 pour Tyrannosaurus et 68 à 65 pour Triceratops."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "kritas-slut",
+   "ma": 65,
+   "camera": {
+    "lat": 20,
+    "lon": -50
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Slutet på krita",
+    "en": "The end of the Cretaceous",
+    "de": "Das Ende der Kreide",
+    "es": "El final del Cretácico",
+    "fr": "La fin du Crétacé"
+   },
+   "text": {
+    "sv": "För cirka 66 miljoner år sedan, vid slutet av krita, skedde ett av de fem stora massutdöendena. Föreslagen orsak: ett asteroidnedslag. Kratern ligger vid Chicxulub i Mexiko. Historia-globen har spann från PBDB för 29 dinosaurieläkten, och inget av dem når längre fram än hit.",
+    "en": "About 66 million years ago, at the end of the Cretaceous, one of the “Big Five” mass extinctions took place. Proposed cause: an asteroid impact. The crater is at Chicxulub in Mexico. Historia-globen has PBDB spans for 29 dinosaur genera, and none of them reaches beyond this point.",
+    "de": "Vor etwa 66 Millionen Jahren, am Ende der Kreide, ereignete sich eines der fünf großen Massenaussterben. Vorgeschlagene Ursache: ein Asteroideneinschlag. Der Krater liegt bei Chicxulub in Mexiko. Historia-globen hat PBDB-Zeitspannen für 29 Dinosauriergattungen, und keine davon reicht über diesen Zeitpunkt hinaus.",
+    "es": "Hace unos 66 millones de años, al final del Cretácico, se produjo una de las cinco grandes extinciones masivas. Causa propuesta: el impacto de un asteroide. El cráter está en Chicxulub, en México. Historia-globen tiene intervalos de la PBDB para 29 géneros de dinosaurios, y ninguno va más allá de este momento.",
+    "fr": "Il y a environ 66 millions d’années, à la fin du Crétacé, s’est produite l’une des cinq grandes extinctions massives. Cause proposée : l’impact d’un astéroïde. Le cratère se trouve à Chicxulub, au Mexique. Historia-globen dispose des intervalles de la PBDB pour 29 genres de dinosaures, et aucun ne va au-delà de ce moment."
+   },
+   "sources": [
+    "marshall-2023-big-five",
+    "pickersgill-2026-chicxulub-hydrothermal",
+    "ics-chart-2026-06",
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ]
+  }
+ ]
+}
