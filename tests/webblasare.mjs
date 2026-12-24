@@ -3026,6 +3026,44 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const kamera = () => tp.evaluate(() => location.hash.match(/c=([-\d.]+),([-\d.]+)/)?.slice(1).map(Number));
+      const nara = (a, b) => a && Math.abs(a[0] - b[0]) < 0.5 && Math.abs(a[1] - b[1]) < 0.5;
+      // Enter i stället för klick: knapparna ska gå att använda med tangentbordet
+      const tryck = async (id, rubrik) => {
+        await tp.locator(id).focus();
+        await tp.keyboard.press('Enter');
+        await tp.waitForFunction(t => document.querySelector('#pause-note')?.textContent.includes(t), rubrik, { timeout: T.step });
+        await tp.waitForTimeout(1500);
+      };
+      const ladda = async url => {
+        await tp.goto('about:blank');
+        await tp.goto(url, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#focus-next-event').waitFor({ state: 'visible', timeout: T.load });
+        await tp.waitForTimeout(1500);
+      };
+      const mat = '#y=-7999&f=theme:mat';
+      // Utan provläget står kameran kvar, som förut
+      await ladda(`${BASE}?prova=av&lang=sv${mat}`);
+      const start = await kamera();
+      await tryck('#focus-next-event', 'Huxi');
+      if (!nara(await kamera(), start)) throw new Error(`kameran rörde sig utan provläget: ${start} -> ${await kamera()}`);
+      for (const motion of ['no-preference', 'reduce']) {
+        await tp.emulateMedia({ reducedMotion: motion });
+        await ladda(`${BASE}?prova=teman&lang=sv${mat}`);
+        await tryck('#focus-next-event', 'Huxi');
+        const huxi = await kamera();
+        if (!nara(huxi, [28.9, 120])) throw new Error(`${motion}: Nästa gav ${huxi}, inte Huxi`);
+        await tryck('#focus-prev-event', 'Anderna');
+        if (!nara(await kamera(), [-15.8, -69.3])) throw new Error(`${motion}: Föregående gav ${await kamera()}, inte Anderna`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Överraska mig (#4459): bara med ?prova=overraska, kort med en mening, Visa mer och Dela', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

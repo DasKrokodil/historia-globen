@@ -73,6 +73,7 @@
   "map.gapNote": "Tom yta är ofta källbrist, inte tomt land",
   "time.error.input": "Skriv ett år eller ett giltigt datum.",
   "time.error.date": "Ogiltigt datum: datumet finns inte.",
+  "time.error.slashDate": "Skriv datumet som 1776-07-04 (år-månad-dag).",
   "share.button": "Dela",
   "share.title": "Kopiera en länk till den här vyn",
   "share.copied": "Länken är kopierad. Klistra in den i ett meddelande.",
