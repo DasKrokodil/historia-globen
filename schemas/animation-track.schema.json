@@ -14,25 +14,27 @@
     "iso": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Bara scenen vag: timmar mellan de svaga linjerna bakom fronten. Saknas den är det 5." },
     "quiet": { "enum": [true], "description": "Bara scenen vag, för katastrofer: faktarutan med sin bild och händelsernas färgade sken döljs medan animationen visas." },
     "stop": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } }, "description": "Bara scenen vag: håll där vågen inte ritas förbi ett smalt land: från och till riktning (grader från norr, medsols) och km från startplatsen." },
-    "hours": { "type": "number", "minimum": 1, "maximum": 400, "description": "Hur många timmar som visas (manfard: landningen)." },
+    "hours": { "type": "number", "minimum": 1, "maximum": 600, "description": "Hur många timmar som visas (manfard: landningen)." },
     "play": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 20000 }, "description": "Millisekunderna i animationen då timme 0 och sista timmen visas (manskugga: första och sista raden)." },
-    "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme (spridning: månad), latitud, longitud, zoom." },
+    "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme (spridning: månad), latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat." },
     "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" } } },
     "frame": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "Scenerna askmoln och manskugga: området som visas: väst, syd, öst och nord i grader. Utan frame visar manskugga hela banan." },
     "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$", "description": "Scenerna rutt, vag och manfard: tidpunkten (UTC) för timme 0, för klockan i rutan. I spridning är det månaden som är 0. minutes i rows räknas härifrån. Saknas start i rutt visar rutan timmar efter starten." },
+    "clock": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": "\\{time\\}" } }, "description": "Scenen vag: rutan visar hela timmar efter starten med den här texten i stället för världstid, för en händelse utan säkert klockslag." },
     "figures": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "enum": ["ship", "caravel", "plane"] }, "description": "Scenen rutt: figuren för varje rutt, i nummerordning (kolumnen figure). ship är ett ångfartyg med segel, caravel ett segelfartyg från 1400- och 1500-talen." },
     "places": {
-      "description": "Scenerna rutt, vag, nedfall, satellit och spridning: platser som får en skylt (satellit: satellitens namn, vid banans kant). row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag, nedfall och spridning): bara på bred skärm. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken. reveal reached (rutt och spridning): skylten syns först när figuren är framme (annars från början).",
+      "description": "Scenerna rutt, vag, nedfall, satellit och spridning: platser som får en skylt (satellit: satellitens namn, vid banans kant). row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag, nedfall och spridning): bara på bred skärm. time (vag): skyltens egen tidstext i stället för klockslaget i världstid. side: skyltens sida om pricken. dy: skyltens höjd i pixlar från pricken. reveal reached (rutt och spridning): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 10,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
         "properties": {
           "row": { "type": "integer", "minimum": 0 },
-          "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen." },
+          "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east"] },
           "sideSmall": { "enum": ["west", "east"], "description": "rutt och spridning: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
+          "time": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } },
           "dy": { "type": "integer", "minimum": -60, "maximum": 60 },
           "name": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
         }
