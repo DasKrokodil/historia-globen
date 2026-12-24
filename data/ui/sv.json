@@ -2254,6 +2254,8 @@
   "animation.clock": "{time} världstid",
   "animation.after": "{time} efter skenet",
   "animation.day": "Dag {day}, kl. {time}",
+  "animation.sketch": "Förstorad skiss",
+  "animation.engine": "Raketmotor",
   "animation.about": "ca {time}",
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
   "animation.sayDone": "Ögonblicket är klart. {text}",

@@ -1,0 +1,10 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Goddards första flygning med flytande bränsle, 16 mars 1926. Källorna, öppnade 2026-12-24: NASA (12,5 m = 41 fot, 56 m = 184 fot, 2,5 sekunder), Clark University (samma tal och hela vägen 220 fot = 67 m) och National Park Service (raketen 10 fot = 3 m; NASA skrev 2026 omkring 11 fot, alltså drygt tre meter). Första raden är starten, den andra hela flykten: height är största höjden, distance avståndet till nedslaget och path vägens längd, i meter. Källorna säger inte när toppen nåddes.",
+  "columns": ["seconds", "height", "distance", "path", "rocketLength"],
+  "source": "clark-goddard-1926",
+  "rows": [
+    [0, 0, 0, 0, 3],
+    [2.5, 12.5, 56, 67, 3]
+  ]
+}
