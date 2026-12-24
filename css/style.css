@@ -3500,13 +3500,13 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
 /* Över raden Länder och landskap här, som annars tar emot trycken (#4767) */
 .platsruta { z-index: var(--z-fokus); overflow-y: auto; padding-right: 12px; }
-.platsruta .detail-close { position: absolute; top: 4px; right: 4px; float: none; margin: 0; min-width: 44px; min-height: 44px; }
+.platsruta .detail-close.detail-close { position: absolute; top: 4px; right: 4px; float: none; margin: 0; min-width: 44px; min-height: 44px; }
 .platsruta .rp-head { display: block; }
 .platsruta #platsruta-rubrik { min-height: 38px; margin-right: 44px; padding-top: 6px; box-sizing: border-box; }
 .platsruta-ar { font: 500 15px/1.2 var(--f-mono); }
 .platsruta .rp-note { font-size: 12px; }
 .platsruta .empire-area-choice { margin-top: 4px; border-color: var(--line); }
-.platsruta .platsruta-idag { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.platsruta .platsruta-idag { margin: 10px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad

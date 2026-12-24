@@ -2,7 +2,7 @@
 // En liten ruta visar i stället riket som fanns där det valda året och platserna i dag, var och en med en knapp. Trycket ändrar aldrig år,
 // zoom eller läge; det gör bara knappen. Enter på globen eller kartan ger samma ruta för mitten av vyn (controllers/places.js).
 // När man lämnar en plats återställs dessutom år, kamera och vy (controllers/focus.js, platsFore). Utan provläget hämtas inte modulen.
-import { t, formatYear } from './model.js';
+import { t, formatYear, loadEmpireFacts } from './model.js';
 import { ui } from './i18n.js';
 import { placesHere } from './ui/places-here.js';
 
@@ -60,7 +60,12 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
     rubrik.append(innan, el('span', 'platsruta-ar', formatYear(state.areaYear)), efter);
     rubrik.id = 'platsruta-rubrik';
     const da = el('ul', 'empire-area-choices');
-    for (const r of riken ?? []) da.append(rad(ui('prova.platsruta.read', { name: r.label }), r.color, r.state, () => visaRike(r)));
+    for (const r of riken ?? []) da.append(rad(ui('prova.platsruta.read', { name: r.label }), r.color, r.state, async () => {
+      // Kortet öppnades från kartan: dit går fokus när det stängs
+      await loadEmpireFacts().catch(() => {}); // annars öppnas kortet först efter att öppnaren har glömts; felet hanteras av visaRike
+      app.detailFocus?.pickFromMenu(true, karta().id);
+      try { await visaRike(r); } finally { app.detailFocus?.pickFromMenu(false); }
+    }));
     const idag = el('ul', 'empire-area-choices');
     for (const p of platser) idag.append(rad(ui('prova.platsruta.open', { place: t(p.name) }), null, false, () => app.places.follow(p)));
     // Är rikena avslagna i Lager säger rutan inget om dem, i stället för att påstå att det inte fanns något
@@ -70,12 +75,14 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
     const host = ruta.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
     // Botten är tidsradens ovankant: under den går knapparna inte att trycka på. Ryms rutan inte under punkten läggs den ovanför
     const botten = Math.min(host.height, (document.querySelector('.timebar')?.getBoundingClientRect().top ?? innerHeight) - host.top) - 8;
-    ruta.style.maxHeight = `${Math.max(120, botten - 8)}px`;
+    // och toppen är knapparnas underkant (Händelser, Meny), som annars täcker krysset, till exempel i liggande telefon
+    const topp = Math.max(0, (document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 0) - host.top) + 8;
+    ruta.style.maxHeight = `${Math.max(120, botten - topp)}px`;
     const k = karta().getBoundingClientRect(), w = ruta.offsetWidth, h = ruta.offsetHeight;
     const px = x ?? k.left + k.width / 2, py = y ?? k.top + k.height / 2;
     ruta.style.left = `${Math.min(Math.max(8, px - host.left - w / 2), host.width - w - 8)}px`;
     const under = py - host.top + 14, over = py - host.top - 14 - h;
-    ruta.style.top = `${under + h <= botten ? Math.max(8, under) : over >= 8 ? over : Math.max(8, botten - h)}px`;
+    ruta.style.top = `${under + h <= botten ? Math.max(topp, under) : over >= topp ? over : Math.max(topp, botten - h)}px`;
     ruta.querySelector('.empire-area-choice').focus({ preventScroll: true });
     return true;
   };

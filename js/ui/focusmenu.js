@@ -250,6 +250,7 @@ export class FocusMenu {
   /** Från en sökning utan land (#1261) till Nära en plats med sökordet med sig. Fokus går till första förslaget, annars till flikens knapp;
    *  sökrutan får det inte, så att tangentbordet på skärmen inte fälls upp. */
   goToNear() {
+    if (this.lander) this.setLander(false); // en annan flik: tillbaka till vanliga Sök, med flikarna synliga (#4767)
     this.tab = PLACE;
     this.place = null;
     for (const b of this.menu.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === this.tab));
@@ -263,7 +264,7 @@ export class FocusMenu {
   render() {
     if (this.tab === PLACE) return this.renderPlace();
     this.input.placeholder = ui(this.lander ? 'prova.lander.search' : 'focus.placeholder');
-    this.input.setAttribute('aria-label', ui('focus.searchLabel'));
+    this.input.setAttribute('aria-label', ui(this.lander ? 'prova.lander.search' : 'focus.searchLabel'));
     // Sorteringen gäller inte trädet Länder och landskap (alltid i namnordning, #1947); raden döljs där och tar ingen plats i mobil
     this.menu.querySelector('.focus-sort').style.display = this.tab === PLACES ? 'none' : '';
     const tm = this.time;
