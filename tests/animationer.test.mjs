@@ -592,6 +592,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
+    'folkmordet-i-rwanda',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
