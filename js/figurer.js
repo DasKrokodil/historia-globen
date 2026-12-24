@@ -11,6 +11,10 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
+import { skulpturer } from './figurer-skulpturer.js';
+import { uppfinningarA } from './figurer-uppf-a.js';
+import { uppfinningarB } from './figurer-uppf-b.js';
+import { uppfinningarC } from './figurer-uppf-c.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -236,12 +240,16 @@ const FORMER = {
     const duk = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: 0x3b2813 }));
     duk.position.set(0, y, 0.02);
     fig.add(duk);
+    // Utan fri bild än: en enkel landskapsskiss, så att ramen inte ser tom ut
+    const skiss = [[0x8fb4d6, b, h, 0, y], [0x6d8850, b, h * 0.36, 0, y - h * 0.32], [0xf2d58a, h * 0.18, h * 0.18, b * 0.25, y + h * 0.22]]
+      .map(([farg, bx, by, x, py], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bx, by), new THREE.MeshBasicMaterial({ color: farg })); m.position.set(x, py, 0.021 + i * 0.001); fig.add(m); return m; });
     // Bildens fil hör till händelsens långa fält, som hämtas per period när den behövs
     loadEventDetails([e]).then(() => e.image && new THREE.TextureLoader().load(e.image.file, bild => {
       bild.colorSpace = THREE.SRGBColorSpace;
       const del = BESKARNING[e.id]; // bilder med tomma kanter visas med mitten inzoomad
       if (del) { bild.repeat.set(del, del); bild.offset.set((1 - del) / 2, (1 - del) / 2); }
       duk.material.map = bild; duk.material.color.set(0xffffff); duk.material.needsUpdate = true;
+      for (const s of skiss) s.visible = false;
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
   },
@@ -521,7 +529,7 @@ const FORMER = {
   },
 };
 
-Object.assign(FORMER, uppfinningar({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,

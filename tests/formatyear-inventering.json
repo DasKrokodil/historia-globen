@@ -10,7 +10,6 @@
     "js/sprakhistoria.js": "Provläget Språkens historia (?prova=sprakhistoria, #4725): en egen dialog med eget tidsreglage i människans år; den läser aldrig jordens tid.",
     "js/dittar.js": "Provläget ?prova=dittar, bara i dev-bygget: rutan frågar efter ett år i människans tid (parseYearInput) och visar det.",
     "js/spela-par.js": "Provläget ?prova=par, bara i dev-bygget: startas från Visste du?-kortet, som inte gäller i jordens läge.",
-    "js/perspektivlage.js": "Provläget ?prova=perspektiv, bara i dev-bygget: väljer en sidas årtal för ett krig i människans tid; i jordens läge visas inga krig.",
     "js/svarar.js": "Provläget ?prova=svarar, bara i dev-bygget: skyltarna ritas när människans år byts (timeline change); i jordens läge byts inget människoår.",
   "js/ui/resa.js": "Tidsresenären (#472): årtalsreglaget i människans tid; spelet nås bara med ?prova=resa och visar inte jordens läge",
   "js/model.js": "definitionen och rena funktioner; anropas inte av sig själv",

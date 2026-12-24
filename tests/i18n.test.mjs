@@ -154,6 +154,7 @@ const identicalUiExceptions = {
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
+  'prova.musik.heading': ['de'], // Musik stavas lika på tyska.
   'prova.lander.button': ['de'], // Länder är också det tyska ordet (#4767).
   'theme.label': ['es'], // Tema är också det spanska ordet.
   'place.typeOf': ['en', 'de', 'es', 'fr'], // Bara platshållare; prepositionen finns i datan.
@@ -201,6 +202,8 @@ const identicalUiExceptions = {
   'geo.level.eon': ['en'], // Eon stavas lika (#4677).
   'geo.level.era': ['en', 'es'], // Era stavas lika (#4677).
   'geo.level.period': ['en'], // Period stavas lika (#4677).
+  'quote.lang.pi': ['es', 'fr'], // Språket pali stavas lika (#566).
+  'quote.lang.pra': ['fr'], // Språket prakrit stavas lika (#566).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 

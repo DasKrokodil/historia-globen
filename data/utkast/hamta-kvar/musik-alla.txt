@@ -1,0 +1,17 @@
+# Inspelningar till provläget Musik (#4723). Filsidorna är öppnade; licens kontrolleras igen när filerna läses in.
+File:Ludwig van Beethoven - symphony no. 5 in c minor, op. 67 - i. allegro con brio.ogg	beethoven-symfoni-5.ogg
+File:Anthem of Europe (US Navy instrumental long version).ogg	beethoven-an-die-freude.ogg
+File:Ludwig van Beethoven - sonata no. 14 in c sharp minor 'moonlight', op. 27 no. 2 - i. adagio sostenuto.ogg	beethoven-manskenssonaten.ogg
+File:Toccata and Fugue in D Minor (ISRC USUAN1100350).mp3	bach-toccata.mp3
+File:"La donna è mobile" - Rigoletto (2016-17).webm	verdi-la-donna-e-mobile.webm
+File:"An der schönen, blauen Donau" performed by the U.S. Marine Band.mp3	strauss-donau.mp3
+File:Dance Of The Sugar Plum Fairy.oga	tjajkovskij-sockerplommonfen.oga
+File:Kevin MacLeod - Canon in D Major.ogg	pachelbel-kanon.ogg
+File:Handel - messiah - 44 hallelujah.ogg	handel-halleluja.ogg
+File:Clair de lune (Claude Debussy) Suite bergamasque.ogg	debussy-clair-de-lune.ogg
+File:"Goin' Home", performed by the United States Air Force Band.oga	dvorak-largo.oga
+File:Maple Leaf Rag by Kevin MacLeod.ogg	joplin-maple-leaf-rag.ogg
+File:Thumari By Gauhar Jaan Recorded in 1905.ogg	gauhar-jaan-thumri.ogg
+File:"Nkosi Sikelel' iAfrika" sung by Sol T. Plaatje in October 1923.mp3	nkosi-plaatje.mp3
+File:La Cumparsita (Tango).ogg	cumparsita-moazen.ogg
+File:Guqin-Yangguan Sandie.ogg	guqin-yangguan.ogg

@@ -1,10 +1,13 @@
 {
   "schema": "historia-globen/musik@1",
-  "note": "Musikutdrag till provläget Musik (?prova=musik, #4723). Licens, verk och utövare är lästa på filsidan (source i data/sources.json). Ljudfilerna behåller sin egen licens; data/LICENSE gäller inte dem. Filerna görs av tools/musik_in.py.",
+  "note": "Musikstycken till provläget Musik (?prova=musik, #4723). about byggs på källorna i sources. Stycken med file har en inspelning: licens och utövare är lästa på filsidan (source i data/sources.json), ljudfilen behåller sin egen licens och görs av tools/musik_in.py.",
   "pieces": [
     {
       "id": "bach-air",
-      "events": ["bach-blir-thomaskantor", "person-johann-sebastian-bach"],
+      "events": [
+        "bach-blir-thomaskantor",
+        "person-johann-sebastian-bach"
+      ],
       "figure": "music-note",
       "ref": "File:Air (Bach).ogg",
       "file": "audio/musik/bach-air.mp3",
@@ -24,11 +27,24 @@
         "de": "Joel Belov, Violine, und Robert Gayler, Klavier (veröffentlicht 1920)",
         "es": "Joel Belov, violín, y Robert Gayler, piano (publicado en 1920)",
         "fr": "Joel Belov, violon, et Robert Gayler, piano (paru en 1920)"
-      }
+      },
+      "about": {
+        "sv": "Originalet är andra satsen i Bachs orkestersvit nr 3 i D-dur, där bara stråkar och basstämma spelar. Violinisten August Wilhelmj arrangerade satsen 1871 och sänkte den till C-dur så att melodin kunde spelas helt på violinens lägsta sträng, G-strängen.",
+        "en": "The original is the second movement of Bach’s Orchestral Suite No. 3 in D major, played by strings and continuo only. The violinist August Wilhelmj arranged it in 1871, moving it down to C major so that the melody could be played entirely on the violin’s lowest string, the G string.",
+        "de": "Das Original ist der zweite Satz aus Bachs Orchestersuite Nr. 3 in D-Dur, in dem nur Streicher und Generalbass spielen. Der Geiger August Wilhelmj bearbeitete ihn 1871 und setzte ihn nach C-Dur, sodass die Melodie ganz auf der tiefsten Saite der Violine, der G-Saite, gespielt werden kann.",
+        "es": "El original es el segundo movimiento de la Suite orquestal n.º 3 en re mayor de Bach, en el que solo tocan las cuerdas y el bajo continuo. El violinista August Wilhelmj lo arregló en 1871 y lo bajó a do mayor para que la melodía pudiera tocarse entera en la cuerda más grave del violín, la de sol.",
+        "fr": "L’original est le deuxième mouvement de la Suite pour orchestre n° 3 en ré majeur de Bach, joué par les seules cordes et la basse continue. Le violoniste August Wilhelmj l’a arrangé en 1871, en le transposant en ut majeur pour que la mélodie tienne entièrement sur la corde la plus grave du violon, la corde de sol."
+      },
+      "sources": [
+        "wp-air-on-the-g-string"
+      ]
     },
     {
       "id": "beethoven-fur-elise",
-      "events": ["beethovens-nionde-symfoni", "person-ludwig-van-beethoven"],
+      "events": [
+        "beethovens-nionde-symfoni",
+        "person-ludwig-van-beethoven"
+      ],
       "figure": "grand-piano",
       "ref": "File:FurElise.ogg",
       "file": "audio/musik/beethoven-fur-elise.mp3",
@@ -48,7 +64,778 @@
         "de": "Gaodifan (Wikipedia-Benutzerkonto, 2006)",
         "es": "Gaodifan (cuenta de Wikipedia, 2006)",
         "fr": "Gaodifan (compte Wikipédia, 2006)"
-      }
+      },
+      "about": {
+        "sv": "Stycket dateras till 1810 men gavs inte ut under Beethovens livstid: Ludwig Nohl publicerade det 1867. Vem Elise var vet man inte säkert, och flera kvinnor har föreslagits. I dag är det ett av hans mest igenkända stycken.",
+        "en": "The piece is dated to 1810 but was not published in Beethoven’s lifetime: Ludwig Nohl printed it in 1867. It is not known for certain who Elise was, and several women have been proposed. Today it is one of his most widely recognised pieces.",
+        "de": "Das Stück wird auf 1810 datiert, erschien aber nicht zu Beethovens Lebzeiten: Ludwig Nohl veröffentlichte es 1867. Wer Elise war, ist nicht sicher bekannt; mehrere Frauen wurden vorgeschlagen. Heute gehört es zu seinen bekanntesten Stücken.",
+        "es": "La pieza se fecha en 1810, pero no se publicó en vida de Beethoven: Ludwig Nohl la dio a conocer en 1867. No se sabe con certeza quién era Elise, y se han propuesto varias mujeres. Hoy es una de sus obras más reconocibles.",
+        "fr": "Ce morceau est daté de 1810 mais n’a pas été publié du vivant de Beethoven : Ludwig Nohl l’a fait paraître en 1867. On ne sait pas avec certitude qui était Élise, et plusieurs femmes ont été proposées. C’est aujourd’hui l’une de ses pièces les plus connues."
+      },
+      "sources": [
+        "wp-fur-elise"
+      ]
+    },
+    {
+      "id": "vivaldi-varen",
+      "events": [
+        "vivaldi-arstiderna-1725"
+      ],
+      "figure": "music-note",
+      "ref": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+      "file": "audio/musik/vivaldi-varen.mp3",
+      "source": "commons-musik-vivaldi-varen",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Våren ur Årstiderna, första satsen",
+        "en": "Spring from The Four Seasons, first movement",
+        "de": "Der Frühling aus den Vier Jahreszeiten, erster Satz",
+        "es": "La primavera de Las cuatro estaciones, primer movimiento",
+        "fr": "Le Printemps des Quatre Saisons, premier mouvement"
+      },
+      "performer": {
+        "sv": "John Harrison, violin, och Wichita State University Chamber Players under Robert Turizziani",
+        "en": "John Harrison, violin, and the Wichita State University Chamber Players under Robert Turizziani",
+        "de": "John Harrison, Violine, und die Wichita State University Chamber Players unter Robert Turizziani",
+        "es": "John Harrison, violín, y Wichita State University Chamber Players dirigidos por Robert Turizziani",
+        "fr": "John Harrison, violon, et les Wichita State University Chamber Players dirigés par Robert Turizziani"
+      },
+      "about": {
+        "sv": "Vivaldi gav ut konserten tillsammans med en sonett om våren, som han kanske skrev själv. Musiken följer dikten och härmar bland annat fågelsång, och i andra satsen skäller en hund medan en getaherde sover. Det är ett tidigt och tydligt exempel på programmusik.",
+        "en": "Vivaldi published the concerto with a sonnet about spring, which he may have written himself. The music follows the poem, imitating birdsong among other things, and in the second movement a dog barks while a goatherd sleeps. It is an early and detailed example of programme music.",
+        "de": "Vivaldi veröffentlichte das Konzert zusammen mit einem Sonett über den Frühling, das er vielleicht selbst geschrieben hat. Die Musik folgt dem Gedicht und ahmt unter anderem Vogelgesang nach; im zweiten Satz bellt ein Hund, während ein Ziegenhirt schläft. Es ist ein frühes und ausführliches Beispiel für Programmmusik.",
+        "es": "Vivaldi publicó el concierto con un soneto sobre la primavera, que quizá escribió él mismo. La música sigue el poema e imita, entre otras cosas, el canto de los pájaros; en el segundo movimiento ladra un perro mientras duerme un cabrero. Es un ejemplo temprano y detallado de música programática.",
+        "fr": "Vivaldi a publié ce concerto avec un sonnet sur le printemps, qu’il a peut-être écrit lui-même. La musique suit le poème et imite notamment le chant des oiseaux ; dans le deuxième mouvement, un chien aboie pendant qu’un chevrier dort. C’est un exemple ancien et détaillé de musique à programme."
+      },
+      "sources": [
+        "wp-the-four-seasons"
+      ]
+    },
+    {
+      "id": "grieg-morgonstamning",
+      "events": [
+        "peer-gynt-uruppforande-1876"
+      ],
+      "figure": "music-note",
+      "ref": "File:Musopen - Morning.ogg",
+      "file": "audio/musik/grieg-morgonstamning.mp3",
+      "source": "commons-musik-morgonstamning",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Morgonstämning ur Peer Gynt",
+        "en": "Morning Mood from Peer Gynt",
+        "de": "Morgenstimmung aus Peer Gynt",
+        "es": "La mañana, de Peer Gynt",
+        "fr": "Au matin, extrait de Peer Gynt"
+      },
+      "performer": {
+        "sv": "Tjeckiska nationella symfoniorkestern (som Musopen Symphony Orchestra)",
+        "en": "Czech National Symphony Orchestra (as Musopen Symphony Orchestra)",
+        "de": "Tschechisches Nationales Sinfonieorchester (als Musopen Symphony Orchestra)",
+        "es": "Orquesta Sinfónica Nacional Checa (como Musopen Symphony Orchestra)",
+        "fr": "Orchestre symphonique national tchèque (sous le nom Musopen Symphony Orchestra)"
+      },
+      "about": {
+        "sv": "Edvard Grieg skrev Morgonstämning som förspel till fjärde akten av musiken till Ibsens Peer Gynt. Senare gjorde han den till första satsen i Peer Gynt-svit nr 1. Sviterna hör till hans mest kända verk.",
+        "en": "Edvard Grieg wrote Morning Mood as the prelude to the fourth act of his music for Ibsen’s Peer Gynt. He later made it the first movement of Peer Gynt Suite No. 1. The suites are among his best-known works.",
+        "de": "Edvard Grieg schrieb die Morgenstimmung als Vorspiel zum vierten Akt seiner Musik zu Ibsens Peer Gynt. Später machte er sie zum ersten Satz der Peer-Gynt-Suite Nr. 1. Die Suiten zählen zu seinen bekanntesten Werken.",
+        "es": "Edvard Grieg compuso La mañana como preludio del cuarto acto de su música para Peer Gynt, de Ibsen. Más tarde la convirtió en el primer movimiento de la Suite n.º 1 de Peer Gynt. Las suites figuran entre sus obras más conocidas.",
+        "fr": "Edvard Grieg a composé Au matin comme prélude du quatrième acte de sa musique pour Peer Gynt d’Ibsen. Il en a fait plus tard le premier mouvement de la Suite n° 1 de Peer Gynt. Les suites comptent parmi ses œuvres les plus connues."
+      },
+      "sources": [
+        "wp-peer-gynt-grieg"
+      ]
+    },
+    {
+      "id": "chopin-nocturne",
+      "events": [
+        "chopin-fods"
+      ],
+      "figure": "grand-piano",
+      "ref": "File:Chopin - Nocturne No. 2 in E-flat major, Op. 9 No. 2 (Frank Levy).flac",
+      "file": "audio/musik/chopin-nocturne.mp3",
+      "source": "commons-musik-chopin-nocturne",
+      "start": 0,
+      "seconds": 50,
+      "title": {
+        "sv": "Nocturne i Ess-dur, op. 9 nr 2",
+        "en": "Nocturne in E-flat major, Op. 9 No. 2",
+        "de": "Nocturne Es-Dur, op. 9 Nr. 2",
+        "es": "Nocturno en mi bemol mayor, op. 9 n.º 2",
+        "fr": "Nocturne en mi bémol majeur, op. 9 n° 2"
+      },
+      "performer": {
+        "sv": "Frank Lévy (Musopen)",
+        "en": "Frank Lévy (Musopen)",
+        "de": "Frank Lévy (Musopen)",
+        "es": "Frank Lévy (Musopen)",
+        "fr": "Frank Lévy (Musopen)"
+      },
+      "about": {
+        "sv": "Nocturnen är en av tre i opus 9, som gavs ut 1832 med en tillägnan till pianisten Marie Pleyel. Chopin skrev den när han var omkring tjugo år. Den räknas ofta som hans mest kända stycke.",
+        "en": "This nocturne is one of three in Op. 9, published in 1832 and dedicated to the pianist Marie Pleyel. Chopin wrote it when he was about twenty. It is often regarded as his most famous piece.",
+        "de": "Diese Nocturne ist eine von dreien aus op. 9, das 1832 mit einer Widmung an die Pianistin Marie Pleyel erschien. Chopin schrieb sie mit etwa zwanzig Jahren. Sie gilt oft als sein berühmtestes Stück.",
+        "es": "Este nocturno es uno de los tres del op. 9, publicado en 1832 y dedicado a la pianista Marie Pleyel. Chopin lo compuso con unos veinte años. A menudo se considera su pieza más famosa.",
+        "fr": "Ce nocturne est l’un des trois de l’opus 9, publié en 1832 et dédié à la pianiste Marie Pleyel. Chopin l’a écrit vers l’âge de vingt ans. On le considère souvent comme son morceau le plus célèbre."
+      },
+      "sources": [
+        "wp-nocturnes-op-9"
+      ]
+    },
+    {
+      "id": "beethoven-symfoni-5",
+      "events": [
+        "beethovens-femte-symfoni-1808"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Symfoni nr 5 i c-moll, första satsen",
+        "en": "Symphony No. 5 in C minor, first movement",
+        "de": "Sinfonie Nr. 5 c-Moll, erster Satz",
+        "es": "Sinfonía n.º 5 en do menor, primer movimiento",
+        "fr": "Symphonie n° 5 en ut mineur, premier mouvement"
+      },
+      "about": {
+        "sv": "Beethoven arbetade på symfonin mellan 1804 och 1808. Den börjar med ett motiv på fyra toner, tre korta och en lång, som ofta beskrivs som att ödet knackar på dörren. I dag är den en av de mest kända och mest spelade symfonierna.",
+        "en": "Beethoven worked on the symphony between 1804 and 1808. It opens with a four-note motif, three short notes and one long, often described as fate knocking at the door. Today it is one of the best-known and most frequently played symphonies.",
+        "de": "Beethoven arbeitete von 1804 bis 1808 an der Sinfonie. Sie beginnt mit einem Motiv aus vier Tönen, drei kurzen und einem langen, das oft als das Schicksal beschrieben wird, das an die Tür klopft. Heute gehört sie zu den bekanntesten und meistgespielten Sinfonien.",
+        "es": "Beethoven trabajó en la sinfonía entre 1804 y 1808. Comienza con un motivo de cuatro notas, tres breves y una larga, que a menudo se describe como el destino que llama a la puerta. Hoy es una de las sinfonías más conocidas e interpretadas.",
+        "fr": "Beethoven a travaillé à cette symphonie de 1804 à 1808. Elle s’ouvre sur un motif de quatre notes, trois brèves et une longue, souvent décrit comme le destin qui frappe à la porte. C’est aujourd’hui l’une des symphonies les plus connues et les plus jouées."
+      },
+      "sources": [
+        "wp-symphony-no-5-beethoven"
+      ]
+    },
+    {
+      "id": "beethoven-an-die-freude",
+      "events": [
+        "beethovens-nionde-symfoni"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Ode till glädjen, instrumentalt arrangemang (Europahymnen)",
+        "en": "Ode to Joy, instrumental arrangement (Anthem of Europe)",
+        "de": "Ode an die Freude, Instrumentalfassung (Europahymne)",
+        "es": "Oda a la alegría, arreglo instrumental (himno de Europa)",
+        "fr": "Ode à la joie, arrangement instrumental (hymne européen)"
+      },
+      "about": {
+        "sv": "Melodin kommer från sista satsen i Beethovens nionde symfoni, där han tonsatte en dikt som Friedrich Schiller skrev 1785. Europarådet antog melodin som Europahymn 1972, och Europeiska unionen har använt den sedan 1985.",
+        "en": "The tune comes from the final movement of Beethoven’s Ninth Symphony, where he set a poem that Friedrich Schiller wrote in 1785. The Council of Europe adopted the melody as the Anthem of Europe in 1972, and the European Union has used it since 1985.",
+        "de": "Die Melodie stammt aus dem Schlusssatz von Beethovens neunter Sinfonie, in dem er ein Gedicht vertonte, das Friedrich Schiller 1785 geschrieben hatte. Der Europarat nahm sie 1972 als Europahymne an, und die Europäische Union verwendet sie seit 1985.",
+        "es": "La melodía procede del último movimiento de la Novena sinfonía de Beethoven, donde puso música a un poema que Friedrich Schiller escribió en 1785. El Consejo de Europa la adoptó como himno de Europa en 1972, y la Unión Europea la utiliza desde 1985.",
+        "fr": "La mélodie vient du dernier mouvement de la Neuvième Symphonie de Beethoven, où il a mis en musique un poème écrit par Friedrich Schiller en 1785. Le Conseil de l’Europe l’a adoptée comme hymne européen en 1972, et l’Union européenne l’utilise depuis 1985."
+      },
+      "sources": [
+        "wp-ode-to-joy"
+      ]
+    },
+    {
+      "id": "beethoven-manskenssonaten",
+      "events": [
+        "manskenssonaten-ges-ut-1802"
+      ],
+      "figure": "grand-piano",
+      "title": {
+        "sv": "Månskenssonaten, första satsen",
+        "en": "Moonlight Sonata, first movement",
+        "de": "Mondscheinsonate, erster Satz",
+        "es": "Claro de luna, primer movimiento",
+        "fr": "Sonate « Clair de lune », premier mouvement"
+      },
+      "about": {
+        "sv": "Beethoven fullbordade sonaten 1801 och tillägnade den sin elev Giulietta Guicciardi. Namnet Månskenssonaten är inte hans: det går tillbaka på att kritikern Ludwig Rellstab 1824 liknade första satsen vid ett månbelyst landskap. Den lågmälda första satsen blev så omtyckt att det störde Beethoven själv.",
+        "en": "Beethoven completed the sonata in 1801 and dedicated it to his pupil Giulietta Guicciardi. The name Moonlight is not his: it goes back to the critic Ludwig Rellstab, who in 1824 likened the first movement to a moonlit scene. The quiet first movement became so popular that it irritated Beethoven himself.",
+        "de": "Beethoven vollendete die Sonate 1801 und widmete sie seiner Schülerin Giulietta Guicciardi. Der Name Mondscheinsonate stammt nicht von ihm: Er geht darauf zurück, dass der Kritiker Ludwig Rellstab 1824 den ersten Satz mit einer Mondlandschaft verglich. Der leise erste Satz wurde so beliebt, dass es Beethoven selbst ärgerte.",
+        "es": "Beethoven terminó la sonata en 1801 y la dedicó a su alumna Giulietta Guicciardi. El nombre Claro de luna no es suyo: se remonta al crítico Ludwig Rellstab, que en 1824 comparó el primer movimiento con un paisaje a la luz de la luna. Ese movimiento tan quedo se hizo tan popular que llegó a irritar al propio Beethoven.",
+        "fr": "Beethoven a achevé cette sonate en 1801 et l’a dédiée à son élève Giulietta Guicciardi. Le nom « Clair de lune » n’est pas de lui : il remonte au critique Ludwig Rellstab, qui compara en 1824 le premier mouvement à un paysage au clair de lune. Ce premier mouvement tout en retenue devint si populaire que Beethoven lui-même s’en agaça."
+      },
+      "sources": [
+        "wp-moonlight-sonata"
+      ]
+    },
+    {
+      "id": "bach-toccata",
+      "events": [
+        "bachs-toccata-och-fuga-trycks-1833"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Toccata och fuga i d-moll, BWV 565",
+        "en": "Toccata and Fugue in D minor, BWV 565",
+        "de": "Toccata und Fuge d-Moll, BWV 565",
+        "es": "Tocata y fuga en re menor, BWV 565",
+        "fr": "Toccata et fugue en ré mineur, BWV 565"
+      },
+      "about": {
+        "sv": "Ett verk för orgel som står under Johann Sebastian Bachs namn, även om en del forskare tvivlar på att han skrev det. Stycket fick stor spridning genom Leopold Stokowskis orkesterarrangemang, som inleder Disneys film Fantasia från 1940. Det har också blivit ett vanligt ljud för skräck och skurkar på film.",
+        "en": "An organ work that stands under Johann Sebastian Bach’s name, although some scholars doubt that he wrote it. It reached a wide audience through Leopold Stokowski’s orchestral arrangement, which opens Disney’s 1940 film Fantasia. It has also become a familiar film sound for horror and villainy.",
+        "de": "Ein Orgelwerk, das unter dem Namen Johann Sebastian Bachs geführt wird, obwohl manche Forscher daran zweifeln, dass er es geschrieben hat. Weit bekannt wurde es durch Leopold Stokowskis Orchesterbearbeitung, die Disneys Film Fantasia von 1940 eröffnet. Im Film ist es außerdem zu einem typischen Klang für Grusel und Schurken geworden.",
+        "es": "Una obra para órgano que figura bajo el nombre de Johann Sebastian Bach, aunque algunos estudiosos dudan de que la escribiera él. Llegó a un público amplio gracias al arreglo orquestal de Leopold Stokowski, que abre la película Fantasía de Disney, de 1940. En el cine se ha convertido además en un sonido habitual para el terror y los villanos.",
+        "fr": "Une œuvre pour orgue placée sous le nom de Jean-Sébastien Bach, même si certains chercheurs doutent qu’il l’ait écrite. Elle a touché un large public grâce à l’arrangement pour orchestre de Leopold Stokowski, qui ouvre le film Fantasia de Disney (1940). Au cinéma, elle est aussi devenue une musique typique de l’épouvante et des méchants."
+      },
+      "sources": [
+        "wp-toccata-fugue-bwv-565"
+      ]
+    },
+    {
+      "id": "verdi-la-donna-e-mobile",
+      "events": [
+        "rigoletto-uruppfors-1851"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "La donna è mobile ur Rigoletto",
+        "en": "La donna è mobile from Rigoletto",
+        "de": "La donna è mobile aus Rigoletto",
+        "es": "La donna è mobile, de Rigoletto",
+        "fr": "La donna è mobile, extrait de Rigoletto"
+      },
+      "about": {
+        "sv": "Hertigen av Mantua, en tenorroll, sjunger arian i början av tredje akten i Verdis Rigoletto. Titeln betyder ungefär ”Kvinnan är nyckfull”. Melodin är så lätt att minnas att den sjöngs på gatorna redan dagen efter premiären 1851.",
+        "en": "The Duke of Mantua, a tenor role, sings the aria at the start of the third act of Verdi’s Rigoletto. The title means roughly “Woman is fickle”. The tune is so catchy that people were singing it in the streets the day after the 1851 premiere.",
+        "de": "Der Herzog von Mantua, eine Tenorpartie, singt die Arie zu Beginn des dritten Akts von Verdis Rigoletto. Der Titel bedeutet ungefähr „Die Frau ist wankelmütig“. Die Melodie ist so eingängig, dass sie schon am Tag nach der Uraufführung 1851 auf den Straßen gesungen wurde.",
+        "es": "El duque de Mantua, un papel de tenor, canta el aria al comienzo del tercer acto de Rigoletto, de Verdi. El título significa aproximadamente «La mujer es voluble». La melodía es tan pegadiza que al día siguiente del estreno, en 1851, ya se cantaba por las calles.",
+        "fr": "Le duc de Mantoue, un rôle de ténor, chante cet air au début du troisième acte de Rigoletto de Verdi. Le titre signifie à peu près « La femme est changeante ». La mélodie est si entêtante qu’on la chantait dans les rues dès le lendemain de la création, en 1851."
+      },
+      "sources": [
+        "wp-la-donna-e-mobile"
+      ]
+    },
+    {
+      "id": "strauss-donau",
+      "events": [
+        "an-der-schonen-blauen-donau-1867"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "An der schönen blauen Donau, för blåsorkester",
+        "en": "The Blue Danube, for wind band",
+        "de": "An der schönen blauen Donau, für Blasorchester",
+        "es": "El Danubio azul, para banda",
+        "fr": "Le Beau Danube bleu, pour orchestre d’harmonie"
+      },
+      "about": {
+        "sv": "Johann Strauss den yngre komponerade valsen 1866, först för en kör med en skämtsam text skriven efter Österrikes förlust i kriget mot Preussen. Den framfördes i februari 1867, och samma år spelades den även i New York och London.",
+        "en": "Johann Strauss II composed the waltz in 1866, first for a choir with satirical words written after Austria had lost a war against Prussia. It was performed in February 1867, and that same year it was also played in New York and London.",
+        "de": "Johann Strauss (Sohn) komponierte den Walzer 1866, zunächst für einen Chor mit einem satirischen Text, der nach Österreichs Niederlage im Krieg gegen Preußen entstand. Er wurde im Februar 1867 aufgeführt und erklang noch im selben Jahr auch in New York und London.",
+        "es": "Johann Strauss hijo compuso el vals en 1866, primero para un coro con una letra satírica escrita después de que Austria perdiera una guerra contra Prusia. Se interpretó en febrero de 1867 y ese mismo año sonó también en Nueva York y Londres.",
+        "fr": "Johann Strauss fils a composé cette valse en 1866, d’abord pour un chœur, avec des paroles satiriques écrites après la défaite de l’Autriche face à la Prusse. Elle a été donnée en février 1867 et jouée la même année à New York et à Londres."
+      },
+      "sources": [
+        "wp-the-blue-danube"
+      ]
+    },
+    {
+      "id": "tjajkovskij-sockerplommonfen",
+      "events": [
+        "notknapparen-uruppfors-1892"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Sockerplommonféns dans ur Nötknäpparen",
+        "en": "Dance of the Sugar Plum Fairy from The Nutcracker",
+        "de": "Tanz der Zuckerfee aus dem Nussknacker",
+        "es": "Danza del Hada de Azúcar, de El cascanueces",
+        "fr": "Danse de la fée Dragée, extraite de Casse-Noisette"
+      },
+      "about": {
+        "sv": "Dansen ur Tjajkovskijs balett Nötknäpparen är känd för celestan, ett klaviaturinstrument med klockliknande klang. Sedan George Balanchines uppsättning i New York 1954 har baletten blivit en fast del av julen, inte minst i Nordamerika.",
+        "en": "This dance from Tchaikovsky’s ballet The Nutcracker is known for the celesta, a keyboard instrument with a bell-like sound. Since George Balanchine’s 1954 production in New York, the ballet has become a fixture of Christmas, especially in North America.",
+        "de": "Dieser Tanz aus Tschaikowskis Ballett Der Nussknacker ist für die Celesta bekannt, ein Tasteninstrument mit glockenartigem Klang. Seit George Balanchines New Yorker Inszenierung von 1954 gehört das Ballett vor allem in Nordamerika fest zur Weihnachtszeit.",
+        "es": "Esta danza del ballet El cascanueces, de Chaikovski, es conocida por la celesta, un instrumento de teclado con un sonido de campanillas. Desde el montaje de George Balanchine en Nueva York en 1954, el ballet se ha convertido en un clásico navideño, sobre todo en Norteamérica.",
+        "fr": "Cette danse du ballet Casse-Noisette de Tchaïkovski est célèbre pour le célesta, un instrument à clavier au son cristallin. Depuis la mise en scène de George Balanchine à New York en 1954, le ballet est devenu un rendez-vous de Noël, surtout en Amérique du Nord."
+      },
+      "sources": [
+        "wp-dance-of-the-sugar-plum-fairy",
+        "wp-the-nutcracker"
+      ]
+    },
+    {
+      "id": "pachelbel-kanon",
+      "events": [
+        "pachelbels-kanon-trycks-1919"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Kanon i D-dur",
+        "en": "Canon in D",
+        "de": "Kanon in D-Dur",
+        "es": "Canon en re mayor",
+        "fr": "Canon en ré majeur"
+      },
+      "about": {
+        "sv": "Tre violiner spelar samma melodi med en kort fördröjning över en basgång som upprepas. När Johann Pachelbel skrev stycket är okänt. En inspelning från 1968 gjorde det på nytt populärt, och i dag spelas det ofta vid bröllop och begravningar.",
+        "en": "Three violins play the same melody a little apart, over a repeating bass line. It is not known when Johann Pachelbel wrote the piece. A 1968 recording brought it new popularity, and today it is often played at weddings and funerals.",
+        "de": "Drei Violinen spielen dieselbe Melodie zeitlich versetzt über einer sich wiederholenden Basslinie. Wann Johann Pachelbel das Stück schrieb, ist unbekannt. Eine Aufnahme von 1968 machte es wieder populär, und heute erklingt es oft bei Hochzeiten und Beerdigungen.",
+        "es": "Tres violines tocan la misma melodía, entrando uno tras otro, sobre un bajo que se repite. No se sabe cuándo escribió Johann Pachelbel la pieza. Una grabación de 1968 la devolvió a la popularidad, y hoy suena a menudo en bodas y funerales.",
+        "fr": "Trois violons jouent la même mélodie en décalé, sur une ligne de basse qui se répète. On ignore quand Johann Pachelbel a écrit ce morceau. Un enregistrement de 1968 lui a rendu sa popularité, et il accompagne aujourd’hui souvent les mariages et les funérailles."
+      },
+      "sources": [
+        "wp-canon-in-d"
+      ]
+    },
+    {
+      "id": "handel-halleluja",
+      "events": [
+        "handels-messias-uruppfors-1742"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Hallelujakören ur Messias",
+        "en": "Hallelujah chorus from Messiah",
+        "de": "Halleluja-Chor aus dem Messias",
+        "es": "Coro del Aleluya, de El Mesías",
+        "fr": "Chœur de l’Alléluia, extrait du Messie"
+      },
+      "about": {
+        "sv": "Händel skrev oratoriet Messias på drygt tre veckor 1741, till bibeltexter som Charles Jennens satt samman. Hallelujakören avslutar den andra delen. Publiken reser sig ofta när den sjungs, enligt en berättelse för att kung Georg II gjorde det, men det saknas övertygande belägg för det.",
+        "en": "Handel wrote the oratorio Messiah in little more than three weeks in 1741, to biblical texts compiled by Charles Jennens. The Hallelujah chorus closes the second part. Audiences often stand for it, supposedly because King George II did, but there is no convincing evidence for that.",
+        "de": "Händel schrieb das Oratorium Messias 1741 in gut drei Wochen auf Bibeltexte, die Charles Jennens zusammengestellt hatte. Der Halleluja-Chor beschließt den zweiten Teil. Das Publikum steht dabei oft auf, angeblich weil König Georg II. es tat, doch dafür gibt es keine überzeugenden Belege.",
+        "es": "Händel escribió el oratorio El Mesías en poco más de tres semanas en 1741, sobre textos bíblicos reunidos por Charles Jennens. El coro del Aleluya cierra la segunda parte. El público suele ponerse en pie, supuestamente porque lo hizo el rey Jorge II, pero no hay pruebas convincentes de ello.",
+        "fr": "Haendel a écrit l’oratorio Le Messie en un peu plus de trois semaines, en 1741, sur des textes bibliques réunis par Charles Jennens. Le chœur de l’Alléluia clôt la deuxième partie. Le public se lève souvent à ce moment, prétendument parce que le roi George II l’aurait fait, mais rien ne le prouve de façon convaincante."
+      },
+      "sources": [
+        "wp-messiah-handel"
+      ]
+    },
+    {
+      "id": "debussy-clair-de-lune",
+      "events": [
+        "debussys-suite-bergamasque-1905"
+      ],
+      "figure": "grand-piano",
+      "title": {
+        "sv": "Clair de lune ur Suite bergamasque",
+        "en": "Clair de lune from Suite bergamasque",
+        "de": "Clair de lune aus der Suite bergamasque",
+        "es": "Clair de lune, de la Suite bergamasque",
+        "fr": "Clair de lune, de la Suite bergamasque"
+      },
+      "about": {
+        "sv": "Clair de lune är tredje satsen i Claude Debussys Suite bergamasque för piano. Han började på sviten omkring 1890 och arbetade om den kraftigt innan den gavs ut 1905. Titeln betyder månsken och knyter an till en dikt av Paul Verlaine.",
+        "en": "Clair de lune is the third movement of Claude Debussy’s Suite bergamasque for piano. He began the suite around 1890 and revised it heavily before it was published in 1905. The title means moonlight and alludes to a poem by Paul Verlaine.",
+        "de": "Clair de lune ist der dritte Satz von Claude Debussys Suite bergamasque für Klavier. Er begann die Suite um 1890 und überarbeitete sie vor der Veröffentlichung 1905 stark. Der Titel bedeutet Mondschein und spielt auf ein Gedicht von Paul Verlaine an.",
+        "es": "Clair de lune es el tercer movimiento de la Suite bergamasque para piano de Claude Debussy. Empezó la suite hacia 1890 y la revisó a fondo antes de publicarla en 1905. El título significa claro de luna y remite a un poema de Paul Verlaine.",
+        "fr": "Clair de lune est le troisième mouvement de la Suite bergamasque pour piano de Claude Debussy. Il commença la suite vers 1890 et la remania profondément avant sa publication en 1905. Le titre renvoie à un poème de Paul Verlaine."
+      },
+      "sources": [
+        "wp-suite-bergamasque"
+      ]
+    },
+    {
+      "id": "dvorak-largo",
+      "events": [
+        "dvoraks-nya-varlden-uruppfors-1893"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Goin’ Home, på temat ur Largo i symfonin Från nya världen",
+        "en": "Goin’ Home, on the Largo theme from the New World Symphony",
+        "de": "Goin’ Home, nach dem Largo-Thema der Sinfonie Aus der Neuen Welt",
+        "es": "Goin’ Home, sobre el tema del Largo de la Sinfonía del Nuevo Mundo",
+        "fr": "Goin’ Home, sur le thème du Largo de la Symphonie du Nouveau Monde"
+      },
+      "about": {
+        "sv": "Antonín Dvořák skrev den långsamma satsen 1893, när han ledde ett musikkonservatorium i USA, och gav temat till engelskt horn. Goin’ Home är ingen äldre folksång: hans elev William Arms Fisher skrev text till melodin 1922.",
+        "en": "Antonín Dvořák wrote the slow movement in 1893, while he headed a music conservatory in the United States, and gave its theme to the cor anglais. Goin’ Home is not an older folk song: his pupil William Arms Fisher put words to the melody in 1922.",
+        "de": "Antonín Dvořák schrieb den langsamen Satz 1893, als er ein Konservatorium in den USA leitete, und gab das Thema dem Englischhorn. Goin’ Home ist kein altes Volkslied: Sein Schüler William Arms Fisher unterlegte der Melodie 1922 einen Text.",
+        "es": "Antonín Dvořák escribió el movimiento lento en 1893, cuando dirigía un conservatorio en Estados Unidos, y confió su tema al corno inglés. Goin’ Home no es una canción popular antigua: su alumno William Arms Fisher puso letra a la melodía en 1922.",
+        "fr": "Antonín Dvořák a écrit ce mouvement lent en 1893, alors qu’il dirigeait un conservatoire aux États-Unis, et en a confié le thème au cor anglais. Goin’ Home n’est pas un chant populaire ancien : son élève William Arms Fisher a mis des paroles sur la mélodie en 1922."
+      },
+      "sources": [
+        "wp-symphony-no-9-dvorak"
+      ]
+    },
+    {
+      "id": "joplin-maple-leaf-rag",
+      "events": [
+        "maple-leaf-rag-ges-ut-1899"
+      ],
+      "figure": "grand-piano",
+      "title": {
+        "sv": "Maple Leaf Rag",
+        "en": "Maple Leaf Rag",
+        "de": "Maple Leaf Rag",
+        "es": "Maple Leaf Rag",
+        "fr": "Maple Leaf Rag"
+      },
+      "about": {
+        "sv": "Scott Joplins pianostycke med synkoperad rytm blev förebilden för många senare ragtimestycken. Framgången gjorde att han kallades ragtimens kung. Intäkterna från noterna gav honom en jämn, om än blygsam, inkomst resten av livet.",
+        "en": "Scott Joplin’s syncopated piano piece became the model for many later rags. Its success earned him the title King of Ragtime. Royalties from the sheet music gave him a steady, if modest, income for the rest of his life.",
+        "de": "Scott Joplins synkopiertes Klavierstück wurde zum Vorbild vieler späterer Rags. Der Erfolg brachte ihm den Titel König des Ragtime ein. Die Tantiemen aus den Noten sicherten ihm für den Rest seines Lebens ein stetiges, wenn auch bescheidenes Einkommen.",
+        "es": "La sincopada pieza para piano de Scott Joplin sirvió de modelo a muchos rags posteriores. Su éxito le valió el título de rey del ragtime. Los derechos de la partitura le dieron unos ingresos estables, aunque modestos, el resto de su vida.",
+        "fr": "Ce morceau syncopé pour piano de Scott Joplin a servi de modèle à de nombreux ragtimes ultérieurs. Son succès valut à Joplin le titre de roi du ragtime. Les droits sur la partition lui assurèrent jusqu’à sa mort un revenu régulier, quoique modeste."
+      },
+      "sources": [
+        "wp-maple-leaf-rag"
+      ]
+    },
+    {
+      "id": "gauhar-jaan-thumri",
+      "events": [
+        "gauhar-jaan-spelar-in-1902"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Thumri, inspelad 1905",
+        "en": "Thumri, recorded in 1905",
+        "de": "Thumri, Aufnahme von 1905",
+        "es": "Thumri, grabado en 1905",
+        "fr": "Thumri, enregistré en 1905"
+      },
+      "about": {
+        "sv": "Thumri är en lättare klassisk sångform från norra Indien, ofta om kärlek och hängivenhet, där sångaren får röra sig friare kring ragan. Gauhar Jaan gjorde genren känd och lärde sig att forma sin sång till skivans korta speltid, omkring tre och en halv minut. Mellan 1902 och 1920 spelade hon in mer än 600 sånger.",
+        "en": "Thumri is a semi-classical vocal form from northern India, often about love and devotion, in which the singer may move more freely around the raga. Gauhar Jaan popularised the genre and learned to fit her singing into the short playing time of a record, about three and a half minutes. Between 1902 and 1920 she recorded more than 600 songs.",
+        "de": "Thumri ist eine halbklassische Gesangsform aus Nordindien, oft über Liebe und Hingabe, bei der die Sängerin freier mit dem Raga umgehen darf. Gauhar Jaan machte die Gattung bekannt und lernte, ihren Gesang an die kurze Spieldauer einer Schallplatte von etwa dreieinhalb Minuten anzupassen. Zwischen 1902 und 1920 nahm sie mehr als 600 Lieder auf.",
+        "es": "El thumri es una forma vocal semiclásica del norte de la India, a menudo sobre el amor y la devoción, en la que quien canta puede moverse con más libertad en torno al raga. Gauhar Jaan popularizó el género y aprendió a ajustar su canto a la corta duración de un disco, unos tres minutos y medio. Entre 1902 y 1920 grabó más de 600 canciones.",
+        "fr": "Le thumri est une forme de chant semi-classique du nord de l’Inde, souvent consacrée à l’amour et à la dévotion, où l’interprète évolue plus librement autour du raga. Gauhar Jaan a popularisé ce genre et appris à adapter son chant à la brève durée d’un disque, environ trois minutes et demie. Entre 1902 et 1920, elle a enregistré plus de 600 chansons."
+      },
+      "sources": [
+        "wp-thumri",
+        "wp-gauhar-jaan"
+      ]
+    },
+    {
+      "id": "nkosi-plaatje",
+      "events": [
+        "nkosi-sikelel-iafrika-1897"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Nkosi Sikelel' iAfrika, inspelad 1923",
+        "en": "Nkosi Sikelel' iAfrika, recorded in 1923",
+        "de": "Nkosi Sikelel' iAfrika, Aufnahme von 1923",
+        "es": "Nkosi Sikelel' iAfrika, grabado en 1923",
+        "fr": "Nkosi Sikelel' iAfrika, enregistré en 1923"
+      },
+      "about": {
+        "sv": "Enoch Sontonga skrev hymnen 1897 som en kristen psalm på isiXhosa. Titeln betyder ”Gud välsigne Afrika”. Melodin har använts i flera länders nationalsånger, och sedan 1997 ingår den i Sydafrikas.",
+        "en": "Enoch Sontonga wrote it in 1897 as a Christian hymn in isiXhosa. The title means “Lord Bless Africa”. The melody has been used for the national anthems of several countries, and since 1997 it has been part of South Africa’s.",
+        "de": "Enoch Sontonga schrieb das Lied 1897 als christliches Kirchenlied in isiXhosa. Der Titel bedeutet „Gott segne Afrika“. Die Melodie diente mehreren Ländern als Nationalhymne und ist seit 1997 Teil der südafrikanischen Hymne.",
+        "es": "Enoch Sontonga lo compuso en 1897 como himno cristiano en isiXhosa. El título significa «Dios bendiga a África». La melodía se ha usado en los himnos nacionales de varios países y desde 1997 forma parte del de Sudáfrica.",
+        "fr": "Enoch Sontonga a écrit ce chant en 1897 : c’était un cantique chrétien en isiXhosa. Le titre signifie « Dieu bénisse l’Afrique ». La mélodie a servi d’hymne national à plusieurs pays et fait partie depuis 1997 de celui de l’Afrique du Sud."
+      },
+      "sources": [
+        "wp-nkosi-sikelel-iafrika"
+      ]
+    },
+    {
+      "id": "cumparsita-moazen",
+      "events": [
+        "la-cumparsita-1916"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "La cumparsita (utdrag)",
+        "en": "La cumparsita (excerpt)",
+        "de": "La cumparsita (Ausschnitt)",
+        "es": "La cumparsita (fragmento)",
+        "fr": "La cumparsita (extrait)"
+      },
+      "about": {
+        "sv": "Gerardo Matos Rodríguez var 18 år och studerade arkitektur när han skrev melodin 1916. Roberto Firpo gjorde om den till tango, och den räknas i dag till de mest kända tangorna. Uruguay gjorde den 1997 till landets folkliga och kulturella hymn.",
+        "en": "Gerardo Matos Rodríguez was an 18-year-old architecture student when he wrote the melody in 1916. Roberto Firpo reworked it into a tango, and it now ranks among the most famous tangos of all. In 1997 Uruguay made it the country’s popular and cultural anthem.",
+        "de": "Gerardo Matos Rodríguez war ein 18-jähriger Architekturstudent, als er 1916 die Melodie schrieb. Roberto Firpo arbeitete sie zum Tango um, und heute zählt sie zu den berühmtesten Tangos überhaupt. Uruguay erklärte sie 1997 zur volkstümlichen und kulturellen Hymne des Landes.",
+        "es": "Gerardo Matos Rodríguez era un estudiante de arquitectura de 18 años cuando compuso la melodía en 1916. Roberto Firpo la convirtió en tango, y hoy es uno de los tangos más famosos. En 1997 Uruguay la declaró himno popular y cultural del país.",
+        "fr": "Gerardo Matos Rodríguez, étudiant en architecture de 18 ans, a écrit cette mélodie en 1916. Roberto Firpo en a fait un tango, aujourd’hui l’un des plus célèbres. En 1997, l’Uruguay en a fait l’hymne populaire et culturel du pays."
+      },
+      "sources": [
+        "wp-la-cumparsita"
+      ]
+    },
+    {
+      "id": "guqin-yangguan",
+      "events": [
+        "guqin-kulturarv-2003"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Yangguan Sandie, för guqin",
+        "en": "Yangguan Sandie, for guqin",
+        "de": "Yangguan Sandie, für Guqin",
+        "es": "Yangguan Sandie, para guqin",
+        "fr": "Yangguan Sandie, pour guqin"
+      },
+      "about": {
+        "sv": "Stycket bygger på Wang Weis dikt från Tangtiden om att ta farväl av en vän som ska resa västerut förbi Yangpasset. Dikten återkommer tre gånger med variationer, därav namnet Sandie. Den spridda versionen bygger på en melodi från slutet av Qingdynastin och trycktes för guqin 1864.",
+        "en": "The piece is based on a Tang dynasty poem by Wang Wei about parting from a friend who is to travel west beyond the Yang Pass. The poem returns three times with variations, hence the name Sandie. The popular version rests on a late Qing tune and was published for guqin in 1864.",
+        "de": "Das Stück beruht auf einem Gedicht von Wang Wei aus der Tang-Zeit über den Abschied von einem Freund, der über den Yang-Pass hinaus nach Westen reist. Das Gedicht kehrt dreimal in Variationen wieder, daher der Name Sandie. Die verbreitete Fassung geht auf eine Melodie der späten Qing-Zeit zurück und erschien 1864 für Guqin.",
+        "es": "La pieza se basa en un poema de la dinastía Tang, de Wang Wei, sobre la despedida de un amigo que va a viajar al oeste, más allá del paso de Yang. El poema vuelve tres veces con variaciones, de ahí el nombre Sandie. La versión más difundida se basa en una melodía de finales de la dinastía Qing y se publicó para guqin en 1864.",
+        "fr": "Ce morceau s’inspire d’un poème de Wang Wei, sous les Tang, sur les adieux à un ami qui part vers l’ouest au-delà de la passe de Yang. Le poème revient trois fois avec des variations, d’où le nom Sandie. La version la plus répandue repose sur une mélodie de la fin des Qing et fut publiée pour le guqin en 1864."
+      },
+      "sources": [
+        "wp-yang-pass"
+      ]
+    },
+    {
+      "id": "sibelius-finlandia",
+      "events": [
+        "finlandia-spelas-forsta-gangen-1899"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Finlandia",
+        "en": "Finlandia",
+        "de": "Finlandia",
+        "es": "Finlandia",
+        "fr": "Finlandia"
+      },
+      "about": {
+        "sv": "Sibelius skrev musiken 1899 till pressens festdagar, en förtäckt protest mot den ryska censuren, och arbetade om den 1900. Under det ryska styret spelades den ibland under andra namn. Hymnen mot slutet har han komponerat själv, och 1941 fick den text av V. A. Koskenniemi.",
+        "en": "Sibelius wrote the music in 1899 for the Press Celebrations, a veiled protest against Russian censorship, and revised it in 1900. Under Russian rule it was sometimes played under other names. He composed the hymn near the end himself, and in 1941 V. A. Koskenniemi gave it words.",
+        "de": "Sibelius schrieb die Musik 1899 für die Pressefeiern, einen verdeckten Protest gegen die russische Zensur, und überarbeitete sie 1900. Unter russischer Herrschaft wurde sie mitunter unter anderen Namen gespielt. Die Hymne gegen Ende hat er selbst komponiert; 1941 erhielt sie einen Text von V. A. Koskenniemi.",
+        "es": "Sibelius compuso la música en 1899 para las Celebraciones de la Prensa, una protesta encubierta contra la censura rusa, y la revisó en 1900. Bajo el dominio ruso se tocó a veces con otros nombres. El himno del final es obra suya, y en 1941 V. A. Koskenniemi le puso letra.",
+        "fr": "Sibelius a écrit cette musique en 1899 pour les Journées de la presse, une protestation voilée contre la censure russe, et l’a remaniée en 1900. Sous la domination russe, elle fut parfois jouée sous d’autres titres. Il a composé lui-même l’hymne qui apparaît vers la fin, auquel V. A. Koskenniemi a donné des paroles en 1941."
+      },
+      "sources": [
+        "wp-finlandia"
+      ]
+    },
+    {
+      "id": "roman-drottningholmsmusiken",
+      "events": [
+        "drottningholmsmusiken-1744"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Drottningholmsmusiken",
+        "en": "The Drottningholm Music",
+        "de": "Die Drottningholm-Musik",
+        "es": "La Música de Drottningholm",
+        "fr": "La Musique de Drottningholm"
+      },
+      "about": {
+        "sv": "Johan Helmich Romans svit har 24 satser och skrevs till Adolf Fredriks och Lovisa Ulrikas bröllop på Drottningholm i augusti 1744. Här finns ceremoniell intågsmusik, taffelmusik och dansmusik som menuetter. År 2025 togs den med i Sveriges kulturkanon.",
+        "en": "Johan Helmich Roman’s suite has 24 movements and was written for the wedding of Adolf Fredrik and Lovisa Ulrika at Drottningholm in August 1744. It contains ceremonial entrance music, dinner music and dances such as minuets. In 2025 it was included in Sweden’s cultural canon.",
+        "de": "Johan Helmich Romans Suite hat 24 Sätze und entstand zur Hochzeit von Adolf Friedrich und Luise Ulrike auf Drottningholm im August 1744. Sie enthält feierliche Einzugsmusik, Tafelmusik und Tänze wie Menuette. 2025 wurde sie in den schwedischen Kulturkanon aufgenommen.",
+        "es": "La suite de Johan Helmich Roman tiene 24 movimientos y se compuso para la boda de Adolfo Federico y Luisa Ulrica en Drottningholm, en agosto de 1744. Incluye música ceremonial de entrada, música para el banquete y danzas como minuetos. En 2025 pasó a formar parte del canon cultural de Suecia.",
+        "fr": "La suite de Johan Helmich Roman compte 24 mouvements et fut écrite pour le mariage d’Adolphe Frédéric et de Louise Ulrique à Drottningholm, en août 1744. On y trouve de la musique d’entrée solennelle, de la musique de table et des danses comme des menuets. En 2025, elle est entrée dans le canon culturel suédois."
+      },
+      "sources": [
+        "wpsv-drottningholmsmusiken"
+      ]
+    },
+    {
+      "id": "pelo-telefone",
+      "events": [
+        "pelo-telefone-registreras"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Pelo Telefone",
+        "en": "Pelo Telefone",
+        "de": "Pelo Telefone",
+        "es": "Pelo Telefone",
+        "fr": "Pelo Telefone"
+      },
+      "about": {
+        "sv": "Sambalåten tillkom 1916 hos Tia Ciata i Rio de Janeiro, med bidrag från flera musiker, och gavs ut i januari 1917. Donga registrerade den först i eget namn och förde senare till journalisten Mauro de Almeida. Vem som egentligen skrev den har varit omstritt.",
+        "en": "This samba took shape in 1916 at Tia Ciata’s house in Rio de Janeiro, with contributions from several musicians, and was released in January 1917. Donga first registered it in his own name and later added the journalist Mauro de Almeida. Who really wrote it has been disputed.",
+        "de": "Dieser Samba entstand 1916 im Haus von Tia Ciata in Rio de Janeiro unter Mitwirkung mehrerer Musiker und erschien im Januar 1917. Donga ließ ihn zunächst allein auf seinen Namen eintragen und nannte später auch den Journalisten Mauro de Almeida. Wer ihn wirklich geschrieben hat, ist umstritten.",
+        "es": "Esta samba surgió en 1916 en casa de Tia Ciata, en Río de Janeiro, con aportaciones de varios músicos, y se publicó en enero de 1917. Donga la registró primero a su nombre y después añadió al periodista Mauro de Almeida. Su verdadera autoría ha sido objeto de disputa.",
+        "fr": "Cette samba est née en 1916 chez Tia Ciata, à Rio de Janeiro, avec la participation de plusieurs musiciens, et parut en janvier 1917. Donga la fit d’abord enregistrer à son seul nom, puis y associa le journaliste Mauro de Almeida. Sa paternité réelle a été contestée."
+      },
+      "sources": [
+        "wp-pelo-telefone"
+      ]
+    },
+    {
+      "id": "aloha-oe",
+      "events": [
+        "hawaiis-monarki-stortas"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Aloha ʻOe",
+        "en": "Aloha ʻOe",
+        "de": "Aloha ʻOe",
+        "es": "Aloha ʻOe",
+        "fr": "Aloha ʻOe"
+      },
+      "about": {
+        "sv": "Liliʻuokalani, då prinsessa och senare drottning av Hawaii, skrev sången omkring 1878. Titeln brukar översättas ”farväl till dig”, och enligt berättelsen inspirerades den av en avskedsomfamning på Oʻahu. Den har blivit en symbol för Hawaii och spelats in av många.",
+        "en": "Liliʻuokalani, then a princess and later queen of Hawaii, wrote the song around 1878. The title is usually translated “Farewell to Thee”, and the story goes that it was inspired by a parting embrace on Oʻahu. It has become a symbol of Hawaii and has been recorded many times.",
+        "de": "Liliʻuokalani, damals Prinzessin und später Königin von Hawaii, schrieb das Lied um 1878. Der Titel wird meist mit „Leb wohl“ übersetzt, und der Überlieferung nach regte eine Abschiedsumarmung auf Oʻahu sie dazu an. Es wurde zu einem Sinnbild Hawaiis und vielfach aufgenommen.",
+        "es": "Liliʻuokalani, entonces princesa y más tarde reina de Hawái, escribió la canción hacia 1878. El título suele traducirse como «Adiós a ti», y se cuenta que la inspiró un abrazo de despedida en Oʻahu. Se ha convertido en un símbolo de Hawái y se ha grabado muchas veces.",
+        "fr": "Liliʻuokalani, alors princesse et plus tard reine d’Hawaï, a écrit cette chanson vers 1878. Le titre se traduit généralement par « Adieu à toi » et, selon le récit, elle fut inspirée par une étreinte d’adieu à Oʻahu. Devenue un symbole d’Hawaï, elle a été enregistrée de nombreuses fois."
+      },
+      "sources": [
+        "wp-aloha-oe"
+      ]
+    },
+    {
+      "id": "javanesisk-hovgamelan",
+      "events": [
+        "gamelan-kulturarv-2021"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Javanesisk hovgamelan",
+        "en": "Javanese court gamelan",
+        "de": "Javanisches Hofgamelan",
+        "es": "Gamelán cortesano de Java",
+        "fr": "Gamelan de cour javanais"
+      },
+      "about": {
+        "sv": "Vid hoven i Yogyakarta och Surakarta på Java spelas gamelan vid ceremonier i palatsen. Den största uppsättningen har gonger, metallofoner och trummor, men också stråk- och blåsinstrument och sångare. Vissa särskilda hovensembler betraktas som heliga och spelas vid till exempel kröningar och kungliga bröllop.",
+        "en": "At the courts of Yogyakarta and Surakarta on Java, gamelan is played at palace ceremonies. The largest set has gongs, metallophones and drums, but also string and wind instruments and singers. Certain special court ensembles are regarded as sacred and are played at coronations and royal weddings, among other occasions.",
+        "de": "An den Höfen von Yogyakarta und Surakarta auf Java wird Gamelan bei Zeremonien in den Palästen gespielt. Der größte Satz umfasst Gongs, Metallophone und Trommeln, dazu Streich- und Blasinstrumente sowie Gesang. Bestimmte besondere Hofensembles gelten als heilig und erklingen etwa bei Krönungen und königlichen Hochzeiten.",
+        "es": "En las cortes de Yogyakarta y Surakarta, en Java, el gamelán se toca en ceremonias de palacio. El conjunto más completo tiene gongs, metalófonos y tambores, además de instrumentos de cuerda y viento y cantantes. Algunos conjuntos especiales de la corte se consideran sagrados y suenan, por ejemplo, en coronaciones y bodas reales.",
+        "fr": "Aux cours de Yogyakarta et de Surakarta, à Java, le gamelan accompagne les cérémonies des palais. L’ensemble le plus complet réunit gongs, métallophones et tambours, mais aussi des instruments à cordes et à vent et des chanteurs. Certains ensembles particuliers de la cour sont tenus pour sacrés et jouent notamment lors des couronnements et des mariages royaux."
+      },
+      "sources": [
+        "wp-gamelan"
+      ]
+    },
+    {
+      "id": "hurritisk-hymn",
+      "events": [
+        "hurritiska-hymnen-fran-ugarit"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Hymnen till Nikkal",
+        "en": "Hymn to Nikkal",
+        "de": "Hymne an Nikkal",
+        "es": "Himno a Nikkal",
+        "fr": "Hymne à Nikkal"
+      },
+      "about": {
+        "sv": "Hymnen, kallad h.6, är riktad till Nikkal, en gudinna för fruktträdgårdar och mångudens hustru. Lertavlan från omkring 1400 f.Kr. grävdes fram i Ugarit på 1950-talet. Hur notationen ska tolkas är oklart: det finns minst fem förslag som ger helt olika musik.",
+        "en": "The hymn, known as h.6, is addressed to Nikkal, a goddess of orchards and wife of the moon god. The clay tablet, from about 1400 BC, was excavated at Ugarit in the 1950s. How to read the notation is uncertain: there are at least five proposals, and they give entirely different music.",
+        "de": "Die als h.6 bezeichnete Hymne richtet sich an Nikkal, eine Göttin der Obstgärten und Gemahlin des Mondgottes. Die Tontafel aus der Zeit um 1400 v. Chr. wurde in den 1950er-Jahren in Ugarit ausgegraben. Wie die Notation zu lesen ist, ist unklar: Es gibt mindestens fünf Vorschläge, die ganz unterschiedliche Musik ergeben.",
+        "es": "El himno, conocido como h.6, está dirigido a Nikkal, diosa de los huertos y esposa del dios de la luna. La tablilla de arcilla, de hacia 1400 a. C., se excavó en Ugarit en la década de 1950. No se sabe con seguridad cómo leer la notación: hay al menos cinco propuestas que dan músicas completamente distintas.",
+        "fr": "Cet hymne, désigné h.6, s’adresse à Nikkal, déesse des vergers et épouse du dieu de la lune. La tablette d’argile, datée d’environ 1400 av. J.-C., a été mise au jour à Ougarit dans les années 1950. La lecture de la notation reste incertaine : au moins cinq propositions existent, qui donnent des musiques entièrement différentes."
+      },
+      "sources": [
+        "wp-hurrian-songs"
+      ]
+    },
+    {
+      "id": "qawwali",
+      "events": [
+        "qawwali-vid-delhisultanatet"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Qawwali",
+        "en": "Qawwali",
+        "de": "Qawwali",
+        "es": "Qawwali",
+        "fr": "Qawwali"
+      },
+      "about": {
+        "sv": "Qawwali är sufisk andaktsmusik som traditionellt framförs vid helgongravar och ska väcka minnet av Gud och närheten till honom. En försångare leder en grupp med sångare, harmonium, trummor och handklapp, och intensiteten stiger efter hand. På senare tid har bland andra Nusrat Fateh Ali Khan gjort musiken känd i hela världen.",
+        "en": "Qawwali is Sufi devotional music, traditionally performed at shrines, meant to awaken remembrance of God and a sense of closeness to him. A lead singer heads a group with other singers, harmonium, drums and handclapping, and the intensity gradually builds. In modern times Nusrat Fateh Ali Khan, among others, brought it to a worldwide audience.",
+        "de": "Qawwali ist sufische Andachtsmusik, die traditionell an Heiligenschreinen erklingt und das Gedenken an Gott und die Nähe zu ihm wecken soll. Ein Vorsänger führt eine Gruppe mit weiteren Sängern, Harmonium, Trommeln und Händeklatschen an, und die Intensität steigt allmählich. In neuerer Zeit machte unter anderem Nusrat Fateh Ali Khan diese Musik weltweit bekannt.",
+        "es": "El qawwali es música devocional sufí que tradicionalmente se interpreta en santuarios y busca despertar el recuerdo de Dios y la cercanía a él. Un cantante principal dirige un grupo con otras voces, armonio, tambores y palmas, y la intensidad va creciendo. En tiempos modernos, Nusrat Fateh Ali Khan, entre otros, lo dio a conocer en todo el mundo.",
+        "fr": "Le qawwali est une musique de dévotion soufie, traditionnellement jouée dans les sanctuaires, qui vise à éveiller le souvenir de Dieu et la proximité avec lui. Un chanteur principal mène un groupe avec d’autres voix, un harmonium, des percussions et des claquements de mains, et l’intensité monte peu à peu. À l’époque moderne, Nusrat Fateh Ali Khan, entre autres, l’a fait connaître dans le monde entier."
+      },
+      "sources": [
+        "wp-qawwali"
+      ]
+    },
+    {
+      "id": "sun-dance-opera",
+      "events": [
+        "zitkala-sas-opera-1913"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "The Sun Dance Opera",
+        "en": "The Sun Dance Opera",
+        "de": "The Sun Dance Opera",
+        "es": "The Sun Dance Opera",
+        "fr": "The Sun Dance Opera"
+      },
+      "about": {
+        "sv": "Zitkala-Ša skrev libretto och sånger och William F. Hanson partituret; hon byggde på traditionella siouxmelodier. Verket har beskrivits som den första operan av en person ur USA:s ursprungsbefolkning. Soldansen, en ceremoni som då var förbjuden, har en framträdande plats i handlingen.",
+        "en": "Zitkala-Ša wrote the libretto and songs and William F. Hanson the score; she drew on traditional Sioux melodies. The work has been described as the first opera by a Native American. The Sun Dance, a ceremony that was outlawed at the time, plays a prominent part in the story.",
+        "de": "Zitkala-Ša schrieb das Libretto und die Lieder, William F. Hanson die Partitur; sie griff dabei auf überlieferte Sioux-Melodien zurück. Das Werk gilt als erste Oper einer indigenen Person aus den USA. Der Sonnentanz, eine damals verbotene Zeremonie, spielt in der Handlung eine wichtige Rolle.",
+        "es": "Zitkala-Ša escribió el libreto y las canciones y William F. Hanson la partitura; ella se basó en melodías tradicionales siux. La obra se ha descrito como la primera ópera de una persona indígena de Estados Unidos. La Danza del Sol, una ceremonia entonces prohibida, ocupa un lugar destacado en la trama.",
+        "fr": "Zitkala-Ša a écrit le livret et les chants, William F. Hanson la partition ; elle s’est appuyée sur des mélodies traditionnelles sioux. L’œuvre est présentée comme le premier opéra signé par une personne autochtone des États-Unis. La Danse du Soleil, cérémonie alors interdite, occupe une place importante dans l’intrigue."
+      },
+      "sources": [
+        "wp-the-sun-dance-opera"
+      ]
+    },
+    {
+      "id": "mozart-eine-kleine-nachtmusik",
+      "events": [
+        "eine-kleine-nachtmusik-1787",
+        "person-wolfgang-amadeus-mozart"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Eine kleine Nachtmusik",
+        "en": "Eine kleine Nachtmusik",
+        "de": "Eine kleine Nachtmusik",
+        "es": "Pequeña serenata nocturna (Eine kleine Nachtmusik)",
+        "fr": "Une petite musique de nuit"
+      },
+      "about": {
+        "sv": "Mozart fullbordade serenaden i Wien den 10 augusti 1787. Den är skriven för fem stråkinstrument men spelas ofta av stråkorkester. Den gavs ut först omkring 1827, decennier efter hans död, och hör nu till de mest spelade klassiska verken.",
+        "en": "Mozart completed the serenade in Vienna on 10 August 1787. It is written for five string instruments but is often played by a string orchestra. It was not published until about 1827, decades after his death, and is now among the most frequently performed classical works.",
+        "de": "Mozart vollendete die Serenade am 10. August 1787 in Wien. Sie ist für fünf Streichinstrumente geschrieben, wird aber oft von Streichorchestern gespielt. Gedruckt wurde sie erst um 1827, Jahrzehnte nach seinem Tod; heute gehört sie zu den meistgespielten klassischen Werken.",
+        "es": "Mozart terminó la serenata en Viena el 10 de agosto de 1787. Está escrita para cinco instrumentos de cuerda, aunque a menudo la toca una orquesta de cuerda. No se publicó hasta hacia 1827, décadas después de su muerte, y hoy figura entre las obras clásicas más interpretadas.",
+        "fr": "Mozart a achevé cette sérénade à Vienne le 10 août 1787. Écrite pour cinq instruments à cordes, elle est souvent jouée par un orchestre à cordes. Elle ne fut publiée que vers 1827, des décennies après sa mort, et compte aujourd’hui parmi les œuvres classiques les plus jouées."
+      },
+      "sources": [
+        "wp-eine-kleine-nachtmusik"
+      ]
+    },
+    {
+      "id": "gagaku-etenraku",
+      "events": [
+        "gagaku-kulturarv-2009"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Etenraku",
+        "en": "Etenraku",
+        "de": "Etenraku",
+        "es": "Etenraku",
+        "fr": "Etenraku"
+      },
+      "about": {
+        "sv": "Etenraku är en melodi i gagaku, den japanska hovmusiken, och namnet betyder ungefär ”musik förd ner från himlen”. Ursprunget är inte helt känt. Den spelas oftast på oboen hichiriki eller flöjten ryūteki med bland annat munorgeln shō, och hörs i dag ofta vid bröllop.",
+        "en": "Etenraku is a melody of gagaku, the Japanese court music, and its name means roughly “music brought from heaven”. Its origin is not fully known. It is usually played on the hichiriki, a double-reed pipe, or the ryūteki flute, accompanied by instruments such as the shō mouth organ, and is often heard at weddings today.",
+        "de": "Etenraku ist eine Melodie des Gagaku, der japanischen Hofmusik; der Name bedeutet ungefähr „vom Himmel gebrachte Musik“. Ihr Ursprung ist nicht vollständig geklärt. Gespielt wird sie meist auf der Hichiriki, einem Doppelrohrblattinstrument, oder der Flöte Ryūteki, begleitet unter anderem von der Mundorgel Shō; heute erklingt sie oft bei Hochzeiten.",
+        "es": "Etenraku es una melodía del gagaku, la música cortesana japonesa, y su nombre significa aproximadamente «música traída del cielo». Su origen no se conoce del todo. Suele tocarse con el hichiriki, de lengüeta doble, o con la flauta ryūteki, acompañados entre otros por el órgano de boca shō, y hoy se oye a menudo en bodas.",
+        "fr": "Etenraku est une mélodie du gagaku, la musique de cour japonaise, et son nom signifie à peu près « musique venue du ciel ». Son origine n’est pas entièrement connue. On la joue le plus souvent au hichiriki, un instrument à anche double, ou à la flûte ryūteki, accompagnés notamment de l’orgue à bouche shō ; on l’entend souvent aujourd’hui aux mariages."
+      },
+      "sources": [
+        "wp-etenraku"
+      ]
+    },
+    {
+      "id": "umm-kulthum-enta-omri",
+      "events": [
+        "enta-omri-1964",
+        "person-umm-kulthum"
+      ],
+      "figure": "music-note",
+      "title": {
+        "sv": "Enta Omri",
+        "en": "Enta Omri",
+        "de": "Enta Omri",
+        "es": "Enta Omri",
+        "fr": "Enta Omri"
+      },
+      "about": {
+        "sv": "Enta Omri, ”du är mitt liv”, var den första sången som Mohamed Abdel Wahab komponerade åt Umm Kulthum, till text av poeten Ahmad Shafik Kamel. Den blev en av hennes mest älskade sånger och har tolkats av många andra.",
+        "en": "Enta Omri, “You are my life”, was the first song Mohamed Abdel Wahab composed for Umm Kulthum, with words by the poet Ahmad Shafik Kamel. It became one of her best-loved songs and has been reinterpreted by many others.",
+        "de": "Enta Omri, „Du bist mein Leben“, war das erste Lied, das Mohamed Abdel Wahab für Umm Kulthum komponierte, auf einen Text des Dichters Ahmad Shafik Kamel. Es wurde eines ihrer beliebtesten Lieder und ist vielfach neu interpretiert worden.",
+        "es": "Enta Omri, «eres mi vida», fue la primera canción que Mohamed Abdel Wahab compuso para Umm Kulthum, con letra del poeta Ahmad Shafik Kamel. Se convirtió en una de sus canciones más queridas y muchos otros la han versionado.",
+        "fr": "Enta Omri, « tu es ma vie », est la première chanson que Mohamed Abdel Wahab composa pour Oum Kalthoum, sur des paroles du poète Ahmad Shafik Kamel. Elle est devenue l’une de ses chansons les plus aimées et a été reprise par beaucoup d’autres."
+      },
+      "sources": [
+        "wp-enta-omri",
+        "wp-umm-kulthum"
+      ]
     }
   ]
 }

@@ -95,6 +95,30 @@
         {"at": 17600, "hour": 812.8, "text": {"sv": "Signalen blir allt sämre. Den 1 september går det sista antecknade meddelandet.", "en": "The signal gets worse and worse. On 1 September the last recorded message is sent.", "de": "Das Signal wird immer schlechter. Am 1. September folgt die letzte verzeichnete Nachricht.", "es": "La señal empeora cada vez más. El 1 de septiembre se envía el último mensaje registrado.", "fr": "Le signal se dégrade de plus en plus. Le 1er septembre passe le dernier message consigné."}}
       ],
       "track": "data/animationer/atlantkabeln-1858.json"
+    },
+    {
+      "event": "lindberghs-flygning-new-york-paris-1927",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 19800,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["charleslindbergh-tidslinje", "charleslindbergh-flygningen", "time-lindbergh-1927"],
+      "caption": {
+        "sv": "Färden ritas i jämn fart längs kortaste vägen mellan belagda platser. Flygplanet är förstorat.",
+        "en": "The flight is drawn at a steady speed along the shortest route between documented places. The plane is enlarged.",
+        "de": "Der Flug ist gleichmäßig auf dem kürzesten Weg zwischen belegten Orten gezeichnet. Das Flugzeug ist vergrößert.",
+        "es": "El vuelo se dibuja a velocidad constante por la ruta más corta entre lugares documentados. El avión está ampliado.",
+        "fr": "Le vol est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. L’avion est agrandi."
+      },
+      "steps": [
+        {"at": 0, "hour": 0, "text": {"sv": "Den 20 maj 1927 kl. 7.52 startar Charles Lindbergh ensam från New York.", "en": "On 20 May 1927 at 7.52 a.m., Charles Lindbergh takes off alone from New York.", "de": "Am 20. Mai 1927 um 7.52 Uhr startet Charles Lindbergh allein in New York.", "es": "El 20 de mayo de 1927, a las 7.52, Charles Lindbergh despega solo de Nueva York.", "fr": "Le 20 mai 1927 à 7 h 52, Charles Lindbergh décolle seul de New York."}},
+        {"at": 4000, "hour": 0, "text": {"sv": "Han följer den kortaste vägen till Paris, längs Nordamerikas kust och ut över havet.", "en": "He follows the shortest route to Paris, along North America’s coast and out to sea.", "de": "Er folgt dem kürzesten Weg nach Paris, erst an Nordamerikas Küste, dann übers Meer.", "es": "Sigue la ruta más corta a París, por la costa de América del Norte y mar adentro.", "fr": "Il suit la route la plus courte vers Paris : la côte nord-américaine, puis la mer."}},
+        {"at": 8800, "text": {"sv": "Under natten flyger han på cirka 3 000 meters höjd, och is fastnar på flygplanet.", "en": "During the night he flies at about 3,000 metres, and ice forms on the plane.", "de": "In der Nacht fliegt er in etwa 3000 Metern Höhe, und am Flugzeug setzt sich Eis an.", "es": "Durante la noche vuela a unos 3000 metros de altura y se forma hielo en el avión.", "fr": "La nuit, il vole à environ 3 000 mètres et du givre se forme sur l’avion."}},
+        {"at": 13700, "hour": 27, "text": {"sv": "Efter cirka 27 timmar ser han Irlands kust.", "en": "After about 27 hours he sights the coast of Ireland.", "de": "Nach etwa 27 Stunden sieht er die Küste Irlands.", "es": "Tras unas 27 horas divisa la costa de Irlanda.", "fr": "Après environ 27 heures, il aperçoit la côte irlandaise."}},
+        {"at": 16500, "hour": 33.5, "text": {"sv": "Han landar på Le Bourget vid Paris efter 33 timmar och 30 minuter.", "en": "He lands at Le Bourget near Paris after 33 hours and 30 minutes.", "de": "Nach 33 Stunden und 30 Minuten landet er in Le Bourget bei Paris.", "es": "Aterriza en Le Bourget, cerca de París, tras 33 horas y 30 minutos.", "fr": "Il se pose au Bourget, près de Paris, après 33 heures et 30 minutes."}}
+      ],
+      "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
     }
   ],
   "journeys": [
