@@ -27,6 +27,8 @@ def las_in(mapp, rot=ROOT, kor=subprocess.run):
     filer = {f['ref']: f['fil'] for f in json.loads((mapp / 'index.json').read_text(encoding='utf-8'))['filer'] if f.get('status') == 'ok'}
     klara = []
     for p in json.loads((rot / 'data/musik.json').read_text(encoding='utf-8'))['pieces']:
+        if not p.get('file'):
+            continue  # stycke som bara har text
         if p['ref'] not in filer:
             print(f"{p['id']}: {p['ref']} finns inte i mappen, hoppas över")
             continue

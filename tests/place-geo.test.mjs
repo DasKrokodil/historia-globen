@@ -294,7 +294,7 @@ test('includeEvents (#2333): en listad händelse räknas till platsen också i g
 
 test('includeEvents (#2333): gränsorterna räknas till sina länder, ligger utanför 1:50m-gränsen och högst INCLUDE_MAX_KM från den', () => {
   const want = { luxemburg: ['klostret-i-echternach', 'schengenavtalet'], belgien: ['moresnet-blir-belgiskt'], estland: ['slaget-vid-narva-1700'],
-    danmark: ['stormningen-av-dybbol'] };
+    danmark: ['stormningen-av-dybbol'], 'ile-de-france': ['fordraget-i-saint-clair-sur-epte'] };
   for (const [pid, ids] of Object.entries(want)) {
     assert.deepEqual(place(pid).includeEvents, ids, `${pid}: listan`);
     for (const id of ids) assert.ok(idsIn(pid).has(id), `${id} saknas i ${pid}`);
@@ -306,7 +306,12 @@ test('includeEvents (#2333): gränsorterna räknas till sina länder, ligger uta
       const e = byId.get(id);
       assert.ok(e && e._lon != null, `${p.id}: ${id} finns inte eller saknar punkt`);
       assert.equal(inGeometry(p.boundary.geometry, e._lon, e._lat), false, `${p.id}: ${id} ligger redan inne i gränsen`);
-      assert.equal(real.filter(q => q.type === 'country' && q.includeEvents?.includes(id)).length, 1, `${id} står i flera länders lista`);
+      const lander = real.filter(q => q.type === 'country' && q.includeEvents?.includes(id)).length;
+      if (p.type === 'country') assert.equal(lander, 1, `${id} står i flera länders lista`);
+      else { // en region (#4768): händelsen ligger inne i landet och behöver ingen rad där
+        assert.ok(lander <= 1, `${id} står i flera länders lista`);
+        assert.ok(idsIn(p.id).has(id) && idsIn(p.partOf).has(id), `${id} saknas i ${p.id} eller ${p.partOf}`);
+      }
       assert.ok(edgeKm(p.boundary.geometry, e._lon, e._lat) <= INCLUDE_MAX_KM, `${p.id}: ${id} ligger mer än ${INCLUDE_MAX_KM} km utanför`);
     }
   }

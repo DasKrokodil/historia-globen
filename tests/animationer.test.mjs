@@ -178,3 +178,19 @@ test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.equal(ruttVid([[0, 0, 0, 170], [0, 10, 0, -170]], 5).ostut, true);
   assert.equal(bitarUtanDatumlinje([{ lon: 178 }, { lon: 179 }, { lon: -179 }]).length, 2);
 });
+
+const flygning = animationer.find(m => m.event === 'lindberghs-flygning-new-york-paris-1927'), flygTrack = las(flygning.track);
+
+test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => {
+  const { rows } = flygTrack, engelska = v => v * 6371 / 1.609344;
+  assert.ok(Math.abs(engelska(ruttLangd(rows)) - 3610) < 20);                                  // charleslindbergh.com: 3,610 miles
+  assert.ok(Math.abs(engelska(ruttVid(rows, 4).langd) - 400) < 20);                             // PBS: 400 miles efter 4 timmar
+  assert.ok(Math.abs(ruttVid(rows, 18).langd / ruttLangd(rows) - 0.5) < 0.05);                  // PBS: halvvägs efter 18 timmar
+  assert.equal(rows.at(-1)[1], 33.5);
+  assert.equal(timmeVid(flygning.steps, flygning.duration), 33.5);
+});
+
+test('Lindbergh: det är natt när texten säger det', () => {
+  const natt = timmeVid(flygning.steps, flygning.steps[2].at);
+  assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});

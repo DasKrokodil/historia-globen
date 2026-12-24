@@ -69,16 +69,17 @@ export async function createAnimationer(app) {
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
-    const lapp = { el, prick, kant, dx, dy, tand: false };
+    const lapp = { el, prick, kant, dx, dy, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
-    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     for (const l of nu.lappar) {
-      const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
+      const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
+      l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
       const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
@@ -89,7 +90,7 @@ export async function createAnimationer(app) {
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
     const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
-    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', klocka.textContent.length > 18); }
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
@@ -130,10 +131,13 @@ export async function createAnimationer(app) {
     if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
     else if (lugn()) om.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     om.append(`${ui('detail.source')} `);
+    const antal = {};
     post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
       a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
+      const nr = antal[a.textContent] = (antal[a.textContent] ?? 0) + 1;
+      if (nr > 1) a.textContent += ` (${nr})`;
       om.append(i ? ', ' : '', a);
     });
   }
