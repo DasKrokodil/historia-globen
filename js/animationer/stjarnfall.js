@@ -4,10 +4,10 @@
 // illustration; hur tätt de kommer följer peak i track: första, tätaste och sista minuten. Inget blinkar: varje streck glider och tonar ut.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
-import { kl, klockslag, mjuk, radVid, skurtid } from './bana.js';
+import { kameraVid, kl, klockslag, mjuk, radVid, skurtid } from './bana.js';
 
 const [MINUT, LAT, LON, SOLLAT, SOLLON] = [0, 1, 2, 3, 4]; // kolumnerna i track
-const ANTAL = 1000, KVAR = 130, FALL = 700, YTA = R * 1.008; // strecken under skuren, de som står kvar i slutbilden, ett strecks tid (ms) och höjden där de slocknar
+const ANTAL = 1000, KVAR = 60, FALL = 700, YTA = R * 1.008; // strecken under skuren, de som står kvar i slutbilden, ett strecks tid (ms) och höjden där de slocknar
 const GYLLENE = Math.PI * (3 - Math.sqrt(5));
 
 export function skapa({ grupp, post, farg, etikett, smal }) {
@@ -81,8 +81,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     platser: tr.places.map(p => text(p.name)).join(', '),
     /** Kameran glider mellan lägena i track.camera: [minut, latitud, longitud, zoom]. */
     kamera(ms) {
-      const minut = minutVid(ms), k = tr.camera, i = Math.max(0, Math.min(k.length - 2, k.findLastIndex(c => c[0] <= minut)));
-      const [, lat, lon, zoom] = radVid(k, i + mjuk(k[i][0], k[i + 1][0], minut), [2]);
+      const [, lat, lon, zoom] = kameraVid(tr.camera, minutVid(ms));
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true };
     },
     /** Slutbilden i Platt karta: strecken som punkter med en kort svans mot radianten. */
