@@ -2221,5 +2221,7 @@
   "animation.clock": "{time} världstid",
   "animation.about": "ca {time}",
   "animation.flat": "Rörelsen visas på jordgloben, här syns slutbilden.",
-  "animation.sayDone": "Ögonblicket är klart. {text}"
+  "animation.sayDone": "Ögonblicket är klart. {text}",
+  "animation.open": "Spela animationen: {year}",
+  "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt."
 }

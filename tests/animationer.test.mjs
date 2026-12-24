@@ -38,6 +38,16 @@ test('animationen finns bara när spelaren har startat, och går då före ring 
   assert.equal(lager.momentFor(skugga.event).type, 'animation');
 });
 
+test('en händelse som är ett steg i animationen får samma knapp, men bara med spelaren (#4772)', () => {
+  const lager = new MomentsLayer({ byId }), sobral = 'formorkelsen-i-sobral-1919';
+  lager.enabled = true;
+  lager.load(doc);
+  assert.equal(lager.momentFor(sobral), null);
+  lager.animationer = true;
+  lager.load(doc);
+  assert.equal(lager.momentFor(sobral), lager.momentFor(skugga.event));
+});
+
 test('en animation ritar inte om lagerbilden medan den spelas och går att stoppa', () => {
   const lager = new MomentsLayer({ byId }), lagen = [];
   Object.assign(lager, { enabled: true, animationer: true, onChange: l => lagen.push(l) });
