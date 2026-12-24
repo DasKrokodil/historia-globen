@@ -48,7 +48,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = p.side === 'west';
-    return { ms: tidForTimme(post.steps, r[TIMME]), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
+    return { ms: tidForTimme(post.steps, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: vast ? -12 : 12, dy: p.dy ?? -18 }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -59,7 +59,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   };
 
   return {
-    egenKlocka: true,
+    egenKlocka: true, langKlocka: !start,
     rita(ms) {
       const timme = timmeVid(post.steps, ms), px = globe._pxWorld(), radie = 17 * px;
       for (const r of rutter) {
@@ -71,6 +71,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         const ritad = rutter.length > 1 ? ruttVid(r.rader, null, Math.max(lage.langd, 19 * px / R)) : lage;
         const p = latLonToVec3(ritad.lat, ritad.lon, R * 1.012), upp = p.clone().normalize();
         const ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
+        r.mitt = upp.clone().multiplyScalar(R);
         r.bricka.matrixAutoUpdate = false;
         r.bricka.matrix.makeBasis(ost, norr, upp).scale(new THREE.Vector3(radie, radie, radie)).setPosition(p);
         if (r.vrids) {
@@ -82,7 +83,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         for (const d of r.delar) d.material.opacity = syns;
       }
       globe.canvas.dataset.figurer = rutter.filter(r => r.bricka.visible).length; // för proven
-      for (const s of skyltar) s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
+      for (const s of skyltar) {
+        if (s.sen) s.lapp.visa(ms >= s.ms); // skylten kommer när figuren är framme, så att den inte hamnar bakom panelerna innan dess
+        s.lapp.tack(rutter.some(r => r.bricka.visible && r.mitt.distanceTo(s.lage) < 20 * px));
+        s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
+      }
       if (!start) return ui('animation.elapsed', { time: formatDecimal(timme >= sist ? sist : Math.floor(timme)) });
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },

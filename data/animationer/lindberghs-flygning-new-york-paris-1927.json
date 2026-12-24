@@ -25,6 +25,7 @@
     },
     {
       "row": 2,
+      "reveal": "reached",
       "side": "west",
       "dy": -38,
       "name": {
@@ -37,6 +38,7 @@
     },
     {
       "row": 3,
+      "reveal": "reached",
       "side": "east",
       "dy": 30,
       "name": {
