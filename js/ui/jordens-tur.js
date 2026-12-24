@@ -33,6 +33,13 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
       full(s.question, `${where} question`); full(s.answer.text, `${where} answer`); src(s.answer.sources, `${where} answer`);
       for (const id of s.answer.sources ?? []) if (!s.sources.includes(id)) out.push(`${where}: svarets källa ${id} står inte i steget`);
     }
+    if (s.fact) { full(s.fact.text, `${where} fact`); src(s.fact.sources, `${where} fact`); }
+    for (const m of s.images ?? []) {
+      full(m.label, `${where} ${m.file} label`); full(m.caption, `${where} ${m.file} caption`); src([m.source].filter(Boolean), `${where} ${m.file}`);
+      if (!m.file || !m.credit || !m.license || !['illustration', 'historisk'].includes(m.kind)) out.push(`${where}: bilden ${m.file} saknar fil, upphov, licens eller sort`);
+    }
+    for (const f of s.figures ?? []) if (!f.form || !(Math.abs(f.lat) <= 90) || !(Math.abs(f.lon) <= 180)) out.push(`${where}: figuren ${f.form}`);
+    if (s.figures?.length) full(tour.figureNote, 'figureNote');
   });
   if (!tour.steps?.length) out.push('turen har inga steg');
   const { lesson } = tour;
@@ -46,10 +53,10 @@ export function earthTourProblems(tour, { sources = null, langs = ['sv', 'en', '
 export class EarthTour {
   /**
    * @param {{ tour: object, labels: object, root: HTMLElement, host: HTMLElement, player: object, store: object, globe?: object,
-   *   openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
+   *   figures?: { visa: (figures: object[], wait?: number) => void }, openSources?: (ids: string[]) => void, onShow?: () => void }} o root: jordens panel (#geo-slider), där kortet ligger; host: raden där startknappen läggs
    */
-  constructor({ tour, labels, root, host, player, store, globe = null, openSources = null, onShow = null }) {
-    Object.assign(this, { tour, labels, root, player, store, globe, openSources, onShow, i: -1, _raf: 0 });
+  constructor({ tour, labels, root, host, player, store, globe = null, figures = null, openSources = null, onShow = null }) {
+    Object.assign(this, { tour, labels, root, player, store, globe, figures, openSources, onShow, i: -1, _raf: 0 });
     this.startBtn = button('geo-tour-start', t(tour.start), () => this.start());
     this.startBtn.dataset.tour = tour.id;
     host.append(this.startBtn);
@@ -78,6 +85,7 @@ export class EarthTour {
     this._draw(step);
     if (opened) this.onShow?.();
     this.globe?.flyTo(step.camera.lat, step.camera.lon, jump ? 0 : MOVE_MS);
+    this.figures?.visa(step.figures ?? [], jump ? 0 : MOVE_MS); // figuren reser sig när kartan är framme (#4709)
     this._move(step.ma, jump);
   }
 
@@ -96,6 +104,8 @@ export class EarthTour {
   end(focus = true) {
     cancelAnimationFrame(this._raf);
     this.i = -1;
+    this.figures?.visa([]);
+    this.dialog?.close();
     this.card.hidden = true;
     this.root.classList.remove('geo-touring');
     if (focus) { this.onShow?.(); this.startBtn.focus(); }
@@ -112,9 +122,15 @@ export class EarthTour {
       el('p', 'geo-tour-status', word(`status-${step.status}`)),
       el('p', 'geo-tour-text', t(step.text)),
     ];
+    if (step.fact) {
+      const fact = el('div', 'geo-tour-fact');
+      fact.append(el('strong', '', ui('ff.kind.funfact')), el('p', '', t(step.fact.text)));
+      parts.splice(3, 0, fact); // före texten, så att den syns utan att rulla
+    }
     if (step.question) parts.push(ask(word('question'), step.question, step.answer.text));
     if (last) parts.push(ask(`${ui('duk.exitTicket')}:`, tour.lesson.exitTicket, tour.lesson.exitAnswer.text));
     const text = el('div', 'geo-tour-body');
+    if (this.figures && step.figures?.length) parts.push(el('p', 'geo-tour-note', t(tour.figureNote)));
     text.append(...parts, this._teacher());
     const nav = el('div', 'geo-tour-nav');
     const back = button('geo-step', word('back'), () => this.go(this.i - 1));
@@ -122,13 +138,46 @@ export class EarthTour {
     nav.append(back, button('geo-play', word(last ? 'done' : 'next'), () => (last ? this.end() : this.go(this.i + 1))));
     if (this.openSources) nav.append(button('geo-step', word('sources'), () => this.openSources(this._sources(step, last))));
     if (!last) nav.append(button('geo-step', word('end'), () => this.end()));
-    this.card.replaceChildren(text, nav);
+    const main = el('div', 'geo-tour-main');
+    main.append(text);
+    if (step.images?.length) main.append(this._images(step.images));
+    this.card.replaceChildren(main, nav);
     text.scrollTop = 0;
     head.focus({ preventScroll: true }); // skärmläsaren läser det nya stegets rubrik
   }
 
   _sources(step, last) {
-    return [...new Set([...step.sources, ...(last ? this.tour.lesson.exitAnswer.sources : []), ...this.tour.lesson.curriculum.flatMap(c => c.sources)])];
+    return [...new Set([...step.sources, ...(step.fact?.sources ?? []), ...(step.images ?? []).map(m => m.source), ...(last ? this.tour.lesson.exitAnswer.sources : []), ...this.tour.lesson.curriculum.flatMap(c => c.sources)])];
+  }
+
+  /** Stegets bilder som små knappar med sort (rekonstruktion, skelett); ett tryck visar hela bilden med bildtext och licens. */
+  _images(images) {
+    const box = el('div', 'geo-tour-pics');
+    box.append(...images.map(m => {
+      const b = button('geo-tour-pic', null, () => this._openImage(m));
+      const img = el('img');
+      img.src = m.file;
+      img.alt = '';
+      b.append(img, el('span', '', t(m.label)));
+      b.setAttribute('aria-haspopup', 'dialog');
+      return b;
+    }));
+    return box;
+  }
+
+  _openImage(m) {
+    this.dialog?.remove();
+    const d = this.dialog = el('dialog', 'geo-tour-dialog');
+    d.setAttribute('aria-label', t(m.label));
+    const img = el('img');
+    img.src = m.file;
+    img.alt = t(m.caption);
+    d.append(img, el('p', '', t(m.caption)), button('geo-step', ui('common.close'), () => d.close()));
+    d.addEventListener('keydown', e => e.stopPropagation()); // Escape och pilarna gäller bara rutan
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    d.showModal();
   }
 
   /** Lärarfälten: målgrupp och tid, kopplingen till kursplanen, förkunskaper och upplägget. Hopfällt i varje steg. */
