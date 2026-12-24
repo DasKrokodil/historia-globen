@@ -60,8 +60,21 @@ VARLDSDEL = {
     'AU': 'Oceanien', 'NZ': 'Oceanien',
     'AQ': 'Antarktis', 'AA': 'Antarktis',
     'AO': 'Afrika', 'CD': 'Afrika', 'CU': 'Nordamerika', 'JO': 'Asien', 'SY': 'Asien', 'NO': 'Europa', 'SJ': 'Europa',
+    'UA': 'Europa', 'BY': 'Europa', 'EE': 'Europa', 'LV': 'Europa', 'LT': 'Europa', 'IE': 'Europa',
+    'VE': 'Sydamerika', 'CO': 'Sydamerika', 'HK': 'Asien',
     'O2': 'Europa',  # PBDB:s kod för Nordsjön (fyndet ligger i en borrkärna i norska Nordsjön)
 }
+
+
+# Ryssland ligger i två världsdelar. Gränsen följer Uralbergen, här förenklad till 60 grader öst.
+URAL_LNG = 60
+
+
+def varldsdel(land, lng):
+    """Världsdelen för ett fynd. Ryska fynd väster om Ural räknas till Europa; utan longitud gäller tabellen."""
+    if land == 'RU' and tal(lng) is not None and tal(lng) < URAL_LNG:
+        return 'Europa'
+    return VARLDSDEL[land]
 
 
 def las(mapp, namn):
@@ -105,6 +118,28 @@ def exempel(fyndlista, max_antal=5):
             for r in valda]
 
 
+def post_av(namn, grupp, r, lista, ps):
+    """Posten för ett släkte: PBDB:s egna värden oförändrade, plus räknad period och världsdel."""
+    lander = Counter(x.get('cc2') for x in lista)
+    delar = Counter(varldsdel(x.get('cc2'), x.get('lng')) for x in lista)
+    tax_id = r['oid'].split(':')[1]
+    return {
+        'namn': namn, 'auktor': r.get('att'), 'grupp': grupp,
+        'pbdb_id': r['oid'], 'status_i_pbdb': r.get('tdf') or 'giltigt',
+        'fynd_i_pbdb': r.get('noc'), 'fynd_i_filen': len(lista),
+        # PBDB: fea/fla = äldre/yngre gräns för intervallet i första förekomsten, lea/lla = samma för sista förekomsten
+        'alder_ma': {'aldst': r.get('fea'), 'yngst': r.get('lla'), 'forsta_intervallets_yngre_grans': r.get('fla'), 'sista_intervallets_aldre_grans': r.get('lea')},
+        'intervall': {'aldst': r.get('tei'), 'yngst': r.get('tli') or r.get('tei')},
+        'period': {'aldst': period_av(ps, r['fea'], True) if r.get('fea') is not None else None,
+                   'yngst': period_av(ps, r['lla'], False) if r.get('lla') is not None else None},
+        'varldsdelar': dict(delar.most_common()), 'lander': dict(lander.most_common()),
+        'exempelfynd': exempel(lista),
+        'kalla': {'pbdb': f'https://paleobiodb.org/data1.2/taxa/single.json?id={r["oid"]}&show=app,attr',
+                  'fynd': f'https://paleobiodb.org/data1.2/occs/list.json?base_name={namn}&show=coords,paleoloc,class,loc,strat',
+                  'taxon_nr': tax_id},
+    }
+
+
 def bygg(mapp):
     ts = las(mapp, 'pbdb-tidsskala.json')
     ps = perioder(ts)
@@ -122,26 +157,7 @@ def bygg(mapp):
         if saknas:
             fel.append(f'{namn}: landskoder utan världsdel i VARLDSDEL: {", ".join(str(s) for s in saknas)}')
             continue
-        lander = Counter(x.get('cc2') for x in lista)
-        delar = Counter()
-        for k, n in lander.items():
-            delar[VARLDSDEL[k]] += n
-        tax_id = r['oid'].split(':')[1]
-        ut.append({
-            'namn': namn, 'auktor': r.get('att'), 'grupp': slakten[grupp]['parameters']['base_name'],
-            'pbdb_id': r['oid'], 'status_i_pbdb': r.get('tdf') or 'giltigt',
-            'fynd_i_pbdb': r.get('noc'), 'fynd_i_filen': len(lista),
-            # PBDB: fea/fla = äldre/yngre gräns för intervallet i första förekomsten, lea/lla = samma för sista förekomsten
-            'alder_ma': {'aldst': r.get('fea'), 'yngst': r.get('lla'), 'forsta_intervallets_yngre_grans': r.get('fla'), 'sista_intervallets_aldre_grans': r.get('lea')},
-            'intervall': {'aldst': r.get('tei'), 'yngst': r.get('tli') or r.get('tei')},
-            'period': {'aldst': period_av(ps, r['fea'], True) if r.get('fea') is not None else None,
-                       'yngst': period_av(ps, r['lla'], False) if r.get('lla') is not None else None},
-            'varldsdelar': dict(delar.most_common()), 'lander': dict(lander.most_common()),
-            'exempelfynd': exempel(lista),
-            'kalla': {'pbdb': f'https://paleobiodb.org/data1.2/taxa/single.json?id={r["oid"]}&show=app,attr',
-                      'fynd': f'https://paleobiodb.org/data1.2/occs/list.json?base_name={namn}&show=coords,paleoloc,class,loc,strat',
-                      'taxon_nr': tax_id},
-        })
+        ut.append(post_av(namn, slakten[grupp]['parameters']['base_name'], r, lista, ps))
     if fel:
         sys.exit('Urvalet stämmer inte med hämtningen:\n  ' + '\n  '.join(fel))
     info = slakten['dinosauria']

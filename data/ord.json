@@ -1,0 +1,118 @@
+{
+ "schema": "historia-globen/ord@1",
+ "notes": "Språklabbet (#4200), bara provläget ?prova=sprakbord. Källsidorna öppnades 2026-12-24.",
+ "words": [
+  {
+   "id": "bjorn", "review": "source-checked",
+   "meaning": {"sv": "björn", "en": "bear", "de": "Bär", "es": "oso", "fr": "ours"},
+   "forms": [
+    {"lang": "sv", "word": "björn", "group": "bjorn"},
+    {"lang": "en", "word": "bear", "group": "bjorn"},
+    {"lang": "fr", "word": "ours", "group": "ours"},
+    {"lang": "ru", "word": "медведь", "translit": "medved'", "group": "medved"},
+    {"lang": "fi", "word": "karhu", "group": "karhu"}
+   ],
+   "groups": [
+    {"id": "bjorn", "note": {"sv": "Björn och bear kommer från samma forngermanska ord. Det förklaras ofta som ”den bruna”, men en annan tolkning är ”vilt djur”. Forskarna är inte överens.", "en": "Björn and bear come from the same early Germanic word. It is often explained as “the brown one”, but another reading is “wild animal”. Researchers do not agree.", "de": "Björn und bear stammen von demselben frühgermanischen Wort. Es wird oft als „der Braune“ erklärt, eine andere Deutung ist „wildes Tier“. Die Forschung ist sich nicht einig.", "es": "Björn y bear vienen de la misma palabra germánica antigua. A menudo se explica como «el pardo», pero otra interpretación es «animal salvaje». Los investigadores no están de acuerdo.", "fr": "Björn et bear viennent du même mot germanique ancien. On l’explique souvent par « le brun », mais une autre lecture est « animal sauvage ». Les chercheurs ne sont pas d’accord."}, "sources": ["hellquist-bjorn", "wiktionary-bear"]},
+    {"id": "ours", "note": {"sv": "Ours kommer från latinets ursus, som också betyder björn.", "en": "Ours comes from Latin ursus, which also means bear.", "de": "Ours kommt vom lateinischen ursus, das ebenfalls Bär bedeutet.", "es": "Ours viene del latín ursus, que también significa oso.", "fr": "Ours vient du latin ursus, qui veut aussi dire ours."}, "sources": ["cnrtl-ours"]},
+    {"id": "medved", "note": {"sv": "Det ryska ordet är sammansatt av gamla ord för honung och äta: ”honungsätaren”.", "en": "The Russian word is made up of old words for honey and eat: “the honey-eater”.", "de": "Das russische Wort ist aus alten Wörtern für Honig und essen zusammengesetzt: „der Honigesser“.", "es": "La palabra rusa se compone de antiguas palabras para miel y comer: «el que come miel».", "fr": "Le mot russe est composé de mots anciens pour miel et manger : « le mangeur de miel »."}, "sources": ["wiktionary-medved"]},
+    {"id": "karhu", "note": {"sv": "Karhu kommer troligen av ett ord för sträv eller grov. Från början var det en omskrivning för ett äldre ord för björn.", "en": "Karhu probably comes from a word for rough or coarse. It began as a way of avoiding an older word for bear.", "de": "Karhu kommt wahrscheinlich von einem Wort für rau oder grob. Anfangs war es eine Umschreibung für ein älteres Wort für Bär.", "es": "Karhu viene probablemente de una palabra que significa áspero o tosco. Al principio era un rodeo para evitar una palabra más antigua para oso.", "fr": "Karhu vient probablement d’un mot signifiant rêche ou grossier. C’était au départ une façon d’éviter un mot plus ancien pour ours."}, "sources": ["wiktionary-karhu"]}
+   ]
+  },
+  {
+   "id": "vatten", "review": "source-checked",
+   "meaning": {"sv": "vatten", "en": "water", "de": "Wasser", "es": "agua", "fr": "eau"},
+   "forms": [
+    {"lang": "sv", "word": "vatten", "group": "vatten"},
+    {"lang": "en", "word": "water", "group": "vatten"},
+    {"lang": "ru", "word": "вода", "translit": "voda", "group": "vatten"},
+    {"lang": "es", "word": "agua", "group": "agua"},
+    {"lang": "hi", "word": "पानी", "translit": "pānī", "group": "pani"}
+   ],
+   "groups": [
+    {"id": "vatten", "note": {"sv": "Vatten, water och voda går tillbaka på samma indoeuropeiska ord för vatten.", "en": "Vatten, water and voda go back to the same Indo-European word for water.", "de": "Vatten, water und voda gehen auf dasselbe indogermanische Wort für Wasser zurück.", "es": "Vatten, water y voda se remontan a la misma palabra indoeuropea para agua.", "fr": "Vatten, water et voda remontent au même mot indo-européen pour l’eau."}, "sources": ["iecor-water"]},
+    {"id": "agua", "note": {"sv": "Agua hör till en annan ordgrupp. Dit räknas också franskans eau, fast orden inte ser lika ut.", "en": "Agua belongs to another group of words. French eau is counted there too, even though the two do not look alike.", "de": "Agua gehört zu einer anderen Wortgruppe. Auch das französische eau zählt dazu, obwohl sich die Wörter nicht ähnlich sehen.", "es": "Agua pertenece a otro grupo de palabras. También se incluye ahí el francés eau, aunque no se parezcan.", "fr": "Agua appartient à un autre groupe de mots. Le français eau en fait aussi partie, même si les deux ne se ressemblent pas."}, "sources": ["iecor-water"]},
+    {"id": "pani", "note": {"sv": "Det hindiska ordet kommer från sanskrit och bygger på ett gammalt ord för att dricka.", "en": "The Hindi word comes from Sanskrit and builds on an old word for drinking.", "de": "Das Hindi-Wort kommt aus dem Sanskrit und beruht auf einem alten Wort für trinken.", "es": "La palabra hindi viene del sánscrito y se basa en una antigua palabra para beber.", "fr": "Le mot hindi vient du sanskrit et repose sur un mot ancien signifiant boire."}, "sources": ["iecor-water"]}
+   ]
+  },
+  {
+   "id": "mor", "review": "source-checked",
+   "meaning": {"sv": "mor", "en": "mother", "de": "Mutter", "es": "madre", "fr": "mère"},
+   "forms": [
+    {"lang": "sv", "word": "mor", "group": "mor"},
+    {"lang": "en", "word": "mother", "group": "mor"},
+    {"lang": "es", "word": "madre", "group": "mor"},
+    {"lang": "ru", "word": "мать", "translit": "mat'", "group": "mor"},
+    {"lang": "fi", "word": "äiti", "group": "aiti"}
+   ],
+   "groups": [
+    {"id": "mor", "note": {"sv": "De fyra orden går tillbaka på samma indoeuropeiska ord för mor.", "en": "These four words go back to the same Indo-European word for mother.", "de": "Die vier Wörter gehen auf dasselbe indogermanische Wort für Mutter zurück.", "es": "Las cuatro palabras se remontan a la misma palabra indoeuropea para madre.", "fr": "Les quatre mots remontent au même mot indo-européen pour mère."}, "sources": ["wiktionary-mor", "wiktionary-mother", "wiktionary-madre", "wiktionary-mat"]},
+    {"id": "aiti", "note": {"sv": "Äiti förklaras oftast som ett gammalt lån från germanska språk, men från ett annat ord än det som blev mor och mother. En annan förklaring är småbarnsspråk. Källorna skiljer sig.", "en": "Äiti is mostly explained as an old loan from Germanic languages, but from a different word than the one that became mor and mother. Another explanation is baby talk. Sources differ.", "de": "Äiti wird meist als altes Lehnwort aus germanischen Sprachen erklärt, aber aus einem anderen Wort als dem, das zu mor und mother wurde. Eine andere Erklärung ist die Kleinkindsprache. Die Quellen unterscheiden sich.", "es": "Äiti suele explicarse como un antiguo préstamo de lenguas germánicas, pero de una palabra distinta de la que dio mor y mother. Otra explicación es el habla infantil. Las fuentes difieren.", "fr": "Äiti est le plus souvent expliqué comme un emprunt ancien aux langues germaniques, mais à un autre mot que celui qui a donné mor et mother. Une autre explication est le langage des tout-petits. Les sources divergent."}, "sources": ["wiktionary-aiti"]}
+   ]
+  },
+  {
+   "id": "hund", "review": "source-checked",
+   "meaning": {"sv": "hund", "en": "dog", "de": "Hund", "es": "perro", "fr": "chien"},
+   "forms": [
+    {"lang": "sv", "word": "hund", "group": "hund"},
+    {"lang": "fr", "word": "chien", "group": "hund"},
+    {"lang": "en", "word": "dog", "group": "dog"},
+    {"lang": "es", "word": "perro", "group": "perro"},
+    {"lang": "ru", "word": "собака", "translit": "sobaka", "group": "sobaka"}
+   ],
+   "groups": [
+    {"id": "hund", "note": {"sv": "Hund och chien ser inte lika ut, men går tillbaka på samma indoeuropeiska ord för hund.", "en": "Hund and chien do not look alike, but they go back to the same Indo-European word for dog.", "de": "Hund und chien sehen sich nicht ähnlich, gehen aber auf dasselbe indogermanische Wort für Hund zurück.", "es": "Hund y chien no se parecen, pero se remontan a la misma palabra indoeuropea para perro.", "fr": "Hund et chien ne se ressemblent pas, mais ils remontent au même mot indo-européen pour chien."}, "sources": ["iecor-dog"]},
+    {"id": "dog", "note": {"sv": "Ingen vet säkert varifrån dog kommer. De första säkra beläggen är från medelengelskan.", "en": "No one knows for certain where dog comes from. The first secure evidence is from Middle English.", "de": "Niemand weiß sicher, woher dog kommt. Die ersten sicheren Belege stammen aus dem Mittelenglischen.", "es": "Nadie sabe con certeza de dónde viene dog. Los primeros testimonios seguros son del inglés medio.", "fr": "Personne ne sait avec certitude d’où vient dog. Les premières attestations sûres datent du moyen anglais."}, "sources": ["iecor-dog"]},
+    {"id": "perro", "note": {"sv": "Perro har inget säkert ursprung. Troligen är det ett härmande eller uttrycksfullt ord.", "en": "Perro has no certain origin. It is probably an imitative or expressive word.", "de": "Perro hat keinen sicheren Ursprung. Wahrscheinlich ist es ein lautmalendes oder ausdrucksstarkes Wort.", "es": "Perro no tiene un origen seguro. Probablemente sea una palabra imitativa o expresiva.", "fr": "Perro n’a pas d’origine certaine. C’est probablement un mot imitatif ou expressif."}, "sources": ["iecor-dog"]},
+    {"id": "sobaka", "loanFrom": "hund", "note": {"sv": "Sobaka anses vara ett lån från iranska språk. Det iranska ordet hör till samma ordfamilj som hund, så orden är släkt på en omväg. Det finns också ett förslag om att ordet kommer från turkspråk.", "en": "Sobaka is considered a loan from Iranian languages. The Iranian word belongs to the same family as hund, so the words are related by a detour. A Turkic origin has also been proposed.", "de": "Sobaka gilt als Lehnwort aus iranischen Sprachen. Das iranische Wort gehört zur selben Wortfamilie wie hund, die Wörter sind also über einen Umweg verwandt. Auch eine Herkunft aus den Turksprachen wurde vorgeschlagen.", "es": "Sobaka se considera un préstamo de lenguas iranias. La palabra irania pertenece a la misma familia que hund, así que están emparentadas por un rodeo. También se ha propuesto un origen túrquico.", "fr": "Sobaka est considéré comme un emprunt aux langues iraniennes. Le mot iranien appartient à la même famille que hund : les mots sont donc parents par un détour. Une origine dans les langues turciques a aussi été proposée."}, "sources": ["iecor-dog", "iecor-data"]}
+   ]
+  },
+  {
+   "id": "natt", "review": "source-checked",
+   "meaning": {"sv": "natt", "en": "night", "de": "Nacht", "es": "noche", "fr": "nuit"},
+   "forms": [
+    {"lang": "sv", "word": "natt", "group": "natt"},
+    {"lang": "en", "word": "night", "group": "natt"},
+    {"lang": "es", "word": "noche", "group": "natt"},
+    {"lang": "ru", "word": "ночь", "translit": "noč'", "group": "natt"},
+    {"lang": "hi", "word": "रात", "translit": "rāt", "group": "rat"}
+   ],
+   "groups": [
+    {"id": "natt", "note": {"sv": "De fyra orden går tillbaka på samma indoeuropeiska ord för natt.", "en": "These four words go back to the same Indo-European word for night.", "de": "Die vier Wörter gehen auf dasselbe indogermanische Wort für Nacht zurück.", "es": "Las cuatro palabras se remontan a la misma palabra indoeuropea para noche.", "fr": "Les quatre mots remontent au même mot indo-européen pour la nuit."}, "sources": ["iecor-night"]},
+    {"id": "rat", "note": {"sv": "Det hindiska ordet kommer från ett annat gammalt ord, som forskare kopplar till att vara lugn.", "en": "The Hindi word comes from another old word, which researchers link to being calm.", "de": "Das Hindi-Wort kommt von einem anderen alten Wort, das Forschende mit Ruhigsein verbinden.", "es": "La palabra hindi viene de otra palabra antigua, que los investigadores relacionan con estar en calma.", "fr": "Le mot hindi vient d’un autre mot ancien, que les chercheurs relient à l’idée d’être calme."}, "sources": ["iecor-night", "wiktionary-rat"]}
+   ]
+  },
+  {
+   "id": "hand", "review": "source-checked",
+   "meaning": {"sv": "hand", "en": "hand", "de": "Hand", "es": "mano", "fr": "main"},
+   "forms": [
+    {"lang": "sv", "word": "hand", "group": "hand"},
+    {"lang": "en", "word": "hand", "group": "hand"},
+    {"lang": "es", "word": "mano", "group": "mano"},
+    {"lang": "ru", "word": "рука", "translit": "ruka", "group": "ruka"},
+    {"lang": "hi", "word": "हाथ", "translit": "hāth", "group": "hath"}
+   ],
+   "groups": [
+    {"id": "hand", "note": {"sv": "Hand kommer från ett forngermanskt ord. Var det i sin tur kommer ifrån är osäkert.", "en": "Hand comes from an early Germanic word. Where that word came from is uncertain.", "de": "Hand stammt von einem frühgermanischen Wort. Woher dieses kommt, ist unsicher.", "es": "Hand viene de una palabra germánica antigua. No se sabe con seguridad de dónde procede esta.", "fr": "Hand vient d’un mot germanique ancien. L’origine de celui-ci est incertaine."}, "sources": ["iecor-hand"]},
+    {"id": "mano", "note": {"sv": "Mano hör ihop med franskans main. Forskarna är osäkra på vilken äldre ordrot de kommer från.", "en": "Mano belongs with French main. Researchers are unsure which older root they come from.", "de": "Mano gehört zum französischen main. Die Forschung ist unsicher, von welcher älteren Wurzel sie stammen.", "es": "Mano está emparentada con el francés main. Los investigadores no están seguros de qué raíz más antigua proceden.", "fr": "Mano est apparenté au français main. Les chercheurs ne savent pas avec certitude de quelle racine plus ancienne ils viennent."}, "sources": ["iecor-hand"]},
+    {"id": "ruka", "note": {"sv": "Ruka har släktingar i slaviska och baltiska språk och bygger på ett ord för att samla.", "en": "Ruka has relatives in Slavic and Baltic languages and builds on a word for gathering.", "de": "Ruka hat Verwandte in slawischen und baltischen Sprachen und beruht auf einem Wort für sammeln.", "es": "Ruka tiene parientes en las lenguas eslavas y bálticas y se basa en una palabra para recoger.", "fr": "Ruka a des parents dans les langues slaves et baltes et repose sur un mot signifiant rassembler."}, "sources": ["iecor-hand"]},
+    {"id": "hath", "note": {"sv": "Det hindiska ordet går tillbaka på ett indoeuropeiskt ord för hand, som kanske hör ihop med att gripa.", "en": "The Hindi word goes back to an Indo-European word for hand, perhaps linked to grasping.", "de": "Das Hindi-Wort geht auf ein indogermanisches Wort für Hand zurück, das vielleicht mit greifen zusammenhängt.", "es": "La palabra hindi se remonta a una palabra indoeuropea para mano, quizá relacionada con agarrar.", "fr": "Le mot hindi remonte à un mot indo-européen pour la main, peut-être lié à l’idée de saisir."}, "sources": ["iecor-hand", "wiktionary-hath"]}
+   ]
+  },
+  {
+   "id": "stjarna", "review": "source-checked",
+   "meaning": {"sv": "stjärna", "en": "star", "de": "Stern", "es": "estrella", "fr": "étoile"},
+   "forms": [
+    {"lang": "sv", "word": "stjärna", "group": "stjarna"},
+    {"lang": "en", "word": "star", "group": "stjarna"},
+    {"lang": "fr", "word": "étoile", "group": "stjarna"},
+    {"lang": "hi", "word": "तारा", "translit": "tārā", "group": "stjarna"},
+    {"lang": "ru", "word": "звезда", "translit": "zvezda", "group": "zvezda"}
+   ],
+   "groups": [
+    {"id": "stjarna", "note": {"sv": "De fyra orden går tillbaka på samma indoeuropeiska ord för stjärna, även det hindiska.", "en": "These four words go back to the same Indo-European word for star, the Hindi one too.", "de": "Die vier Wörter gehen auf dasselbe indogermanische Wort für Stern zurück, auch das aus dem Hindi.", "es": "Las cuatro palabras se remontan a la misma palabra indoeuropea para estrella, también la hindi.", "fr": "Les quatre mots remontent au même mot indo-européen pour étoile, celui du hindi aussi."}, "sources": ["iecor-star"]},
+    {"id": "zvezda", "note": {"sv": "Zvezda hör till en annan ordgrupp, med släktingar i slaviska och baltiska språk.", "en": "Zvezda belongs to another group, with relatives in Slavic and Baltic languages.", "de": "Zvezda gehört zu einer anderen Gruppe mit Verwandten in slawischen und baltischen Sprachen.", "es": "Zvezda pertenece a otro grupo, con parientes en las lenguas eslavas y bálticas.", "fr": "Zvezda appartient à un autre groupe, avec des parents dans les langues slaves et baltes."}, "sources": ["iecor-star"]}
+   ]
+  }
+ ]
+}

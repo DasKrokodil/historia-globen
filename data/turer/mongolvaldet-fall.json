@@ -16,6 +16,63 @@
   "es": "De la muerte de Möngke en 1259 a los últimos kanatos de los siglos XVII y XVIII, y por qué no hay una única fecha para su caída.",
   "fr": "De la mort de Möngke en 1259 aux derniers khanats des XVIIe et XVIIIe siècles, et pourquoi il n’y a pas une seule date pour sa chute."
  },
+ "takeaways": [
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Mongolväldet föll inte på en gång. Det delades i fyra delar, och delarna föll vid olika tidpunkter.",
+    "en": "The Mongol Empire did not fall all at once. It was divided into four parts, and the parts fell at different times.",
+    "de": "Das Mongolische Reich fiel nicht auf einmal. Es zerfiel in vier Teile, und die Teile fielen zu verschiedenen Zeiten.",
+    "es": "El Imperio mongol no cayó de una vez. Se dividió en cuatro partes, y las partes cayeron en momentos distintos.",
+    "fr": "L’Empire mongol n’est pas tombé d’un seul coup. Il s’est divisé en quatre parties, qui sont tombées à des moments différents."
+   },
+   "sources": ["wp-mongol-empire", "wp-kaidu-kublai-war"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "År 1368 flydde den siste Yuankejsaren norrut från dagens Peking. Mingdynastin tog över i Kina.",
+    "en": "In 1368 the last Yuan emperor fled north from present-day Beijing. The Ming dynasty took over in China.",
+    "de": "Im Jahr 1368 floh der letzte Yuan-Kaiser aus dem heutigen Peking nach Norden. Die Ming-Dynastie übernahm die Macht in China.",
+    "es": "En 1368 el último emperador Yuan huyó hacia el norte desde la actual Pekín. La dinastía Ming tomó el poder en China.",
+    "fr": "En 1368, le dernier empereur Yuan s’est enfui vers le nord depuis l’actuelle Pékin. La dynastie Ming a pris le pouvoir en Chine."
+   },
+   "sources": ["wp-yuan-dynasty"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "När delades riket? Källorna pekar på olika tidpunkter: efter 1259, efter 1264 eller senast 1294.",
+    "en": "When was the empire divided? The sources point to different times: after 1259, after 1264 or by 1294 at the latest.",
+    "de": "Wann wurde das Reich geteilt? Die Quellen nennen verschiedene Zeitpunkte: nach 1259, nach 1264 oder spätestens 1294.",
+    "es": "¿Cuándo se dividió el imperio? Las fuentes señalan momentos distintos: después de 1259, después de 1264 o, a más tardar, en 1294.",
+    "fr": "Quand l’empire s’est-il divisé ? Les sources indiquent des moments différents : après 1259, après 1264 ou au plus tard en 1294."
+   },
+   "sources": ["wp-golden-horde", "wp-toluid-civil-war", "wp-kaidu-kublai-war"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Vad betydde mötet vid floden Ugra 1480? I rysk historieskrivning är det slutet på det tatariska oket. Vissa historiker menar att det inte ändrade så mycket.",
+    "en": "What did the stand-off at the River Ugra in 1480 mean? In Russian historiography it is the end of the Tatar yoke. Some historians argue that it did not change much.",
+    "de": "Was bedeutete das Aufeinandertreffen an der Ugra 1480? In der russischen Geschichtsschreibung ist es das Ende des Tatarenjochs. Manche Historiker meinen, dass es nicht viel änderte.",
+    "es": "¿Qué significó el encuentro del río Ugra en 1480? En la historiografía rusa es el fin del yugo tártaro. Algunos historiadores sostienen que no cambió gran cosa.",
+    "fr": "Que signifie la rencontre de l’Ougra en 1480 ? Dans l’historiographie russe, c’est la fin du joug tatar. Certains historiens estiment qu’elle n’a pas changé grand-chose."
+   },
+   "sources": ["wp-great-stand-on-the-ugra-river"]
+  },
+  {
+   "status": "okant",
+   "text": {
+    "sv": "Vi vet inte hur Möngke dog 1259. Källorna säger en pil, en sten från en kanon eller kastmaskin, eller sjukdom.",
+    "en": "We do not know how Möngke died in 1259. The sources say an arrow, a stone from a cannon or trebuchet, or illness.",
+    "de": "Wir wissen nicht, wie Möngke 1259 starb. Die Quellen nennen einen Bolzen, einen Stein aus einer Kanone oder einem Wurfgeschütz oder eine Krankheit.",
+    "es": "No sabemos cómo murió Möngke en 1259. Las fuentes hablan de una flecha, de una piedra lanzada por un cañón o una catapulta, o de una enfermedad.",
+    "fr": "Nous ne savons pas comment Möngke est mort en 1259. Les sources parlent d’un carreau d’arbalète, d’une pierre lancée par un canon ou un trébuchet, ou d’une maladie."
+   },
+   "sources": ["wp-mongke-khan"]
+  }
+ ],
  "empire": "mongolriket",
  "review": "source-checked",
  "steps": [

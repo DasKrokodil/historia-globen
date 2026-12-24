@@ -1,8 +1,288 @@
 {
   "schema": "historia-globen/jordens-historia@1",
   "kind": "events",
-  "note": "Händelser i jordens historia, tiden som spann i miljoner år före nutid (Ma) mot data/geologi.json (tabellversion i span.table). Format: docs/beslut/2026-12-17-jordens-historia-dataformat.md (#3773). Filen läses inte av appen än och visas inte på globen (tidsmodellen i #397). De fem stora massutdöendena (#53); utkast och källkontroll: data/utkast/jordens-historia/urval-handelser.json (#3775). 'De fem stora' är en konvention: Marshall 2023 visar att de inte skiljer sig statistiskt från bakgrundsutdöende, men att de är de fem största sedan tidiga ordovicium.",
+  "note": "Händelser i jordens historia, tiden som spann i miljoner år före nutid (Ma) mot data/geologi.json (tabellversion i span.table), äldst först. Format: docs/beslut/2026-12-17-jordens-historia-dataformat.md (#3773). Filen läses inte av appen än och visas inte på globen (tidsmodellen i #397). De fem stora massutdöendena (#53) och 14 övriga händelser (#4515); källkontroll: data/utkast/jordens-historia/urval-handelser.json (#3775). 'De fem stora' är en konvention: Marshall 2023 visar att de inte skiljer sig statistiskt från bakgrundsutdöende, men att de är de fem största sedan tidiga ordovicium.",
   "items": [
+    {
+      "id": "manens-uppkomst",
+      "name": {
+        "sv": "Månens uppkomst",
+        "en": "Origin of the Moon",
+        "de": "Entstehung des Mondes",
+        "es": "Origen de la Luna",
+        "fr": "Formation de la Lune"
+      },
+      "span": {
+        "oldest": 4510,
+        "youngest": 4350,
+        "table": "2026-06"
+      },
+      "marking": "disputed",
+      "summary": {
+        "sv": "Månen tros ha bildats i den sista jättekollisionen mellan den unga jorden och en annan himlakropp. Det är en hypotes, inte något som har observerats. Uppskattningarna av månens ålder går från cirka 4 510 till cirka 4 350 miljoner år.",
+        "en": "The Moon is thought to have formed in the last giant impact between the young Earth and another body. This is a hypothesis, not something that has been observed. Estimates of the Moon’s age range from about 4,510 to about 4,350 million years.",
+        "de": "Der Mond entstand vermutlich beim letzten Rieseneinschlag, als die junge Erde mit einem anderen Himmelskörper zusammenstieß. Das ist eine Hypothese, keine Beobachtung. Schätzungen zum Alter des Mondes reichen von etwa 4.510 bis etwa 4.350 Millionen Jahren.",
+        "es": "Se cree que la Luna se formó en el último gran impacto entre la Tierra joven y otro cuerpo celeste. Es una hipótesis, no algo que se haya observado. Las estimaciones de la edad de la Luna van de unos 4510 a unos 4350 millones de años.",
+        "fr": "La Lune se serait formée lors du dernier impact géant entre la jeune Terre et un autre corps céleste. C’est une hypothèse, pas une observation. Les estimations de l’âge de la Lune vont d’environ 4 510 à environ 4 350 millions d’années."
+      },
+      "note": {
+        "sv": "Åldern beror på vad som dateras. Många månstenar är cirka 4 350 miljoner år, medan enskilda zirkonkorn är äldre. Nimmo m.fl. 2024 menar att månen är gammal och att den yngre åldern visar en senare omsmältning.",
+        "en": "The age depends on what is dated. Many lunar rocks are about 4,350 million years old, while individual zircon grains are older. Nimmo et al. 2024 argue that the Moon is old and that the younger age records a later remelting.",
+        "de": "Das Alter hängt davon ab, was datiert wird. Viele Mondgesteine sind etwa 4.350 Millionen Jahre alt, einzelne Zirkonkörner sind älter. Nimmo u. a. 2024 argumentieren, dass der Mond alt ist und das jüngere Alter ein späteres Wiederaufschmelzen anzeigt.",
+        "es": "La edad depende de lo que se date. Muchas rocas lunares tienen unos 4350 millones de años, mientras que algunos granos de circón son más antiguos. Nimmo y otros (2024) sostienen que la Luna es antigua y que la edad más reciente refleja una refusión posterior.",
+        "fr": "L’âge dépend de ce que l’on date. De nombreuses roches lunaires ont environ 4 350 millions d’années, alors que des grains de zircon isolés sont plus anciens. Nimmo et al. (2024) soutiennent que la Lune est ancienne et que l’âge plus récent traduit une refusion ultérieure."
+      },
+      "sources": [
+        "nimmo-2024-moon-age"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "stora-syresattningen",
+      "name": {
+        "sv": "Stora syresättningen",
+        "en": "Great Oxidation Event",
+        "de": "Große Sauerstoffkatastrophe",
+        "es": "Gran Oxidación",
+        "fr": "Grande Oxydation"
+      },
+      "span": {
+        "oldest": 2400,
+        "youngest": 2100,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Syre började samlas i jordens atmosfär för cirka 2 400–2 100 miljoner år sedan. Spår i bergarter visar det. Bakterier som bildade syre fanns troligen långt tidigare, men luften förblev nästan syrefri i hundratals miljoner år.",
+        "en": "Oxygen began to build up in Earth’s atmosphere about 2,400–2,100 million years ago. Traces in rocks show this. Bacteria that produced oxygen probably existed long before, but the air stayed almost free of oxygen for hundreds of millions of years.",
+        "de": "Vor etwa 2.400 bis 2.100 Millionen Jahren begann sich Sauerstoff in der Erdatmosphäre anzureichern. Das zeigen Spuren in Gesteinen. Bakterien, die Sauerstoff bildeten, gab es vermutlich schon lange davor, doch die Luft blieb Hunderte Millionen Jahre lang fast sauerstofffrei.",
+        "es": "El oxígeno empezó a acumularse en la atmósfera terrestre hace unos 2400–2100 millones de años. Lo muestran las huellas en las rocas. Es probable que ya existieran mucho antes bacterias que producían oxígeno, pero el aire siguió casi sin oxígeno durante cientos de millones de años.",
+        "fr": "L’oxygène a commencé à s’accumuler dans l’atmosphère terrestre il y a environ 2 400 à 2 100 millions d’années. Des traces dans les roches le montrent. Des bactéries productrices d’oxygène existaient sans doute bien avant, mais l’air est resté presque dépourvu d’oxygène pendant des centaines de millions d’années."
+      },
+      "note": {
+        "sv": "Varför det dröjde är inte klarlagt. Kadoya m.fl. 2020 föreslår att vulkaniska gaser som förbrukade syret minskade. Källan anger både \"cirka 2 400\" och \"mellan 2 400 och 2 100\" miljoner år. En studie som den återger sätter början något tidigare.",
+        "en": "Why it took so long is not settled. Kadoya et al. 2020 propose that volcanic gases that used up the oxygen declined. The source gives both “about 2,400” and “between 2,400 and 2,100” million years. A study it cites places the beginning somewhat earlier.",
+        "de": "Warum es so lange dauerte, ist nicht geklärt. Kadoya u. a. 2020 schlagen vor, dass vulkanische Gase, die den Sauerstoff verbrauchten, abnahmen. Die Quelle nennt sowohl „etwa 2.400“ als auch „zwischen 2.400 und 2.100“ Millionen Jahre. Eine darin zitierte Studie setzt den Beginn etwas früher an.",
+        "es": "No está claro por qué tardó tanto. Kadoya y otros (2020) proponen que disminuyeron los gases volcánicos que consumían el oxígeno. La fuente indica tanto «unos 2400» como «entre 2400 y 2100» millones de años. Un estudio que cita sitúa el inicio algo antes.",
+        "fr": "On ne sait pas bien pourquoi cela a pris autant de temps. Kadoya et al. (2020) proposent que les gaz volcaniques qui consommaient l’oxygène ont diminué. La source indique à la fois « environ 2 400 » et « entre 2 400 et 2 100 » millions d’années. Une étude qu’elle cite place le début un peu plus tôt."
+      },
+      "sources": [
+        "kadoya-2020-mantle-great-oxidation"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "rodinia",
+      "name": {
+        "sv": "Superkontinenten Rodinia",
+        "en": "The supercontinent Rodinia",
+        "de": "Der Superkontinent Rodinia",
+        "es": "El supercontinente Rodinia",
+        "fr": "Le supercontinent Rodinia"
+      },
+      "span": {
+        "oldest": 950,
+        "youngest": 800,
+        "table": "2026-06"
+      },
+      "marking": "reconstruction",
+      "summary": {
+        "sv": "Rodinia var en superkontinent som fanns långt före Pangaea, för cirka 950–800 miljoner år sedan. Det är en rekonstruktion: när den samlades och bröts upp är dåligt känt.",
+        "en": "Rodinia was a supercontinent that existed long before Pangaea, about 950–800 million years ago. This is a reconstruction: when it came together and broke up is poorly known.",
+        "de": "Rodinia war ein Superkontinent, der lange vor Pangaea bestand, vor etwa 950 bis 800 Millionen Jahren. Das ist eine Rekonstruktion: Wann er sich bildete und zerbrach, ist nur schlecht bekannt.",
+        "es": "Rodinia fue un supercontinente que existió mucho antes que Pangea, hace unos 950–800 millones de años. Es una reconstrucción: se sabe poco sobre cuándo se formó y cuándo se fragmentó.",
+        "fr": "Rodinia était un supercontinent qui a existé bien avant la Pangée, il y a environ 950 à 800 millions d’années. C’est une reconstitution : on connaît mal le moment où il s’est assemblé puis disloqué."
+      },
+      "note": {
+        "sv": "Tiderna kommer från Nance 2022, som skriver att både antalet superkontinenter före Pangaea och tiderna för när de samlades och bröts upp är dåligt bestämda.",
+        "en": "The dates come from Nance 2022, who writes that both the number of supercontinents before Pangaea and the times when they came together and broke up are poorly constrained.",
+        "de": "Die Zeiten stammen aus Nance 2022. Dort heißt es, dass sowohl die Zahl der Superkontinente vor Pangaea als auch die Zeiten ihrer Bildung und ihres Zerbrechens schlecht bestimmt sind.",
+        "es": "Las fechas proceden de Nance (2022), que señala que tanto el número de supercontinentes anteriores a Pangea como los momentos en que se formaron y se fragmentaron están mal determinados.",
+        "fr": "Les dates proviennent de Nance (2022), qui précise que le nombre de supercontinents antérieurs à la Pangée et les dates de leur assemblage et de leur dislocation sont mal établis."
+      },
+      "sources": [
+        "nance-2022-supercontinent-cycle"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "snobollsjorden",
+      "name": {
+        "sv": "Snöbollsjorden",
+        "en": "Snowball Earth",
+        "de": "Schneeball Erde",
+        "es": "Tierra bola de nieve",
+        "fr": "Terre boule de neige"
+      },
+      "span": {
+        "oldest": 717.4,
+        "youngest": 635,
+        "table": "2026-06"
+      },
+      "marking": "disputed",
+      "summary": {
+        "sv": "Två gånger för cirka 717–635 miljoner år sedan nådde inlandsisar ända till låga breddgrader. Enligt hypotesen om Snöbollsjorden frös nästan hela planeten till is. Forskarna är oense om havet var helt istäckt eller hade öppet vatten.",
+        "en": "Twice, about 717–635 million years ago, ice sheets reached low latitudes. According to the Snowball Earth hypothesis, almost the whole planet froze over. Researchers disagree on whether the ocean was completely covered by ice or had open water.",
+        "de": "Zweimal reichten vor etwa 717 bis 635 Millionen Jahren Eisschilde bis in niedrige Breiten. Nach der Hypothese der „Schneeball Erde“ fror fast der ganze Planet zu. Die Forschung ist uneins, ob das Meer vollständig mit Eis bedeckt war oder offenes Wasser hatte.",
+        "es": "Dos veces, hace unos 717–635 millones de años, las capas de hielo llegaron a latitudes bajas. Según la hipótesis de la Tierra bola de nieve, casi todo el planeta se congeló. Los investigadores discrepan sobre si el océano quedó totalmente cubierto de hielo o tenía aguas abiertas.",
+        "fr": "À deux reprises, il y a environ 717 à 635 millions d’années, des calottes glaciaires ont atteint les basses latitudes. Selon l’hypothèse de la Terre boule de neige, presque toute la planète a gelé. Les chercheurs ne s’accordent pas sur la question de savoir si l’océan était entièrement couvert de glace ou s’il restait de l’eau libre."
+      },
+      "note": {
+        "sv": "Spannet omfattar två nedisningar med en varmare tid emellan: den sturtiska (cirka 717 till 663–659 Ma) och den marinoiska (slut cirka 635 Ma). När den andra började är osäkert: någon gång mellan cirka 651 och 639 Ma. Nya dateringar i Namibia talar för cirka 639 Ma, alltså en längd på cirka 4 miljoner år.",
+        "en": "The span covers two glaciations with a warmer time between them: the Sturtian (about 717 to 663–659 Ma) and the Marinoan (ending about 635 Ma). When the second began is uncertain: some time between about 651 and 639 Ma. New dates from Namibia point to about 639 Ma, giving a length of about 4 million years.",
+        "de": "Die Zeitspanne umfasst zwei Vereisungen mit einer wärmeren Zeit dazwischen: die Sturtische (etwa 717 bis 663–659 Ma) und die Marinoische (Ende etwa 635 Ma). Wann die zweite begann, ist unsicher: irgendwann zwischen etwa 651 und 639 Ma. Neue Datierungen aus Namibia sprechen für etwa 639 Ma, also eine Dauer von etwa 4 Millionen Jahren.",
+        "es": "El intervalo abarca dos glaciaciones con un período más cálido entre ellas: la sturtiense (de unos 717 a 663–659 Ma) y la marinoense (final hacia 635 Ma). El inicio de la segunda es incierto: en algún momento entre unos 651 y 639 Ma. Nuevas dataciones de Namibia apuntan a unos 639 Ma, es decir, una duración de unos 4 millones de años.",
+        "fr": "L’intervalle couvre deux glaciations séparées par une période plus chaude : la glaciation sturtienne (d’environ 717 à 663–659 Ma) et la glaciation marinoenne (fin vers 635 Ma). Le début de la seconde est incertain : entre environ 651 et 639 Ma. De nouvelles datations en Namibie plaident pour environ 639 Ma, soit une durée d’environ 4 millions d’années."
+      },
+      "sources": [
+        "yang-2025-neoproterozoic-timescale",
+        "tasistro-hart-2025-marinoan",
+        "johnson-2017-snowball-open-water"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "ediacarafaunan",
+      "name": {
+        "sv": "Ediacarafaunan",
+        "en": "Ediacaran biota",
+        "de": "Ediacara-Fauna",
+        "es": "Biota de Ediacara",
+        "fr": "Faune de l’Édiacarien"
+      },
+      "span": {
+        "oldest": 574.17,
+        "youngest": 538.57,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Stora, komplexa och ofta mjuka varelser levde i haven för cirka 574–539 miljoner år sedan. Fossil har hittats bland annat i Kanada, Ryssland och Namibia. Några av dem hör till de äldsta kända djuren.",
+        "en": "Large, complex and often soft-bodied organisms lived in the seas about 574–539 million years ago. Fossils have been found in Canada, Russia and Namibia, among other places. Some of them are among the earliest known animals.",
+        "de": "Große, komplexe und oft weiche Lebewesen lebten vor etwa 574 bis 539 Millionen Jahren in den Meeren. Fossilien wurden unter anderem in Kanada, Russland und Namibia gefunden. Einige von ihnen gehören zu den ältesten bekannten Tieren.",
+        "es": "Organismos grandes, complejos y a menudo de cuerpo blando vivieron en los mares hace unos 574–539 millones de años. Se han hallado fósiles en Canadá, Rusia y Namibia, entre otros lugares. Algunos están entre los animales más antiguos que se conocen.",
+        "fr": "Des organismes grands, complexes et souvent à corps mou vivaient dans les mers il y a environ 574 à 539 millions d’années. On a trouvé des fossiles notamment au Canada, en Russie et en Namibie. Certains comptent parmi les plus anciens animaux connus."
+      },
+      "note": {
+        "sv": "Spannet kommer från daterade lager med fossil (Yang m.fl. 2025), inte från hela perioden ediacarium, som började för cirka 635 miljoner år sedan. Slutet är inte exakt: de yngsta fossilen är yngre än ett lager som är daterat till 538,57 Ma.",
+        "en": "The span comes from dated layers with fossils (Yang et al. 2025), not from the whole Ediacaran Period, which began about 635 million years ago. The end is not exact: the youngest fossils are younger than a layer dated to 538.57 Ma.",
+        "de": "Die Zeitspanne stammt aus datierten Schichten mit Fossilien (Yang u. a. 2025), nicht aus der gesamten Periode Ediacarium, die vor etwa 635 Millionen Jahren begann. Das Ende ist nicht exakt: Die jüngsten Fossilien sind jünger als eine auf 538,57 Ma datierte Schicht.",
+        "es": "El intervalo procede de capas datadas con fósiles (Yang y otros, 2025), no de todo el período Ediacárico, que empezó hace unos 635 millones de años. El final no es exacto: los fósiles más recientes son posteriores a una capa datada en 538,57 Ma.",
+        "fr": "L’intervalle provient de couches datées contenant des fossiles (Yang et al., 2025), et non de toute la période de l’Édiacarien, qui a commencé il y a environ 635 millions d’années. La fin n’est pas exacte : les fossiles les plus récents sont postérieurs à une couche datée de 538,57 Ma."
+      },
+      "sources": [
+        "yang-2025-neoproterozoic-timescale",
+        "ics-chart-2026-06"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "gondwana",
+      "name": {
+        "sv": "Storkontinenten Gondwana",
+        "en": "The great continent Gondwana",
+        "de": "Der Großkontinent Gondwana",
+        "es": "El gran continente Gondwana",
+        "fr": "Le grand continent Gondwana"
+      },
+      "span": {
+        "oldest": 540,
+        "youngest": 177,
+        "table": "2026-06"
+      },
+      "marking": "reconstruction",
+      "summary": {
+        "sv": "Gondwana samlade bland annat det som i dag är Sydamerika, Afrika, Antarktis, Indien och Australien. Det sattes samman genom flera kollisioner. I väster kom de sista för cirka 540–520 miljoner år sedan. Uppbrottet började för cirka 180 miljoner år sedan. Läget är en rekonstruktion.",
+        "en": "Gondwana brought together, among others, what are now South America, Africa, Antarctica, India and Australia. It was assembled through several collisions. In the west, the last came about 540–520 million years ago. The break-up began about 180 million years ago. Its position is a reconstruction.",
+        "de": "Gondwana vereinte unter anderem das heutige Südamerika, Afrika, die Antarktis, Indien und Australien. Es entstand durch mehrere Kollisionen. Im Westen folgten die letzten vor etwa 540 bis 520 Millionen Jahren. Das Zerbrechen begann vor etwa 180 Millionen Jahren. Die Lage ist eine Rekonstruktion.",
+        "es": "Gondwana reunía, entre otras, las actuales Sudamérica, África, Antártida, India y Australia. Se formó mediante varias colisiones. En el oeste, las últimas ocurrieron hace unos 540–520 millones de años. La fragmentación empezó hace unos 180 millones de años. Su posición es una reconstrucción.",
+        "fr": "Le Gondwana réunissait notamment ce qui est aujourd’hui l’Amérique du Sud, l’Afrique, l’Antarctique, l’Inde et l’Australie. Il s’est assemblé au fil de plusieurs collisions. À l’ouest, les dernières ont eu lieu il y a environ 540 à 520 millions d’années. La dislocation a commencé il y a environ 180 millions d’années. Sa position est une reconstitution."
+      },
+      "note": {
+        "sv": "Gondwana fanns alltså även medan det var en del av Pangaea. Slutet på spannet är när uppbrottet började i sydväst (cirka 182–177 Ma, Eagles och Eisermann 2020), inte när det var klart. I öster pågick bergskedjebildningen för cirka 550–500 miljoner år sedan (Daczko m.fl. 2018).",
+        "en": "Gondwana thus also existed while it was part of Pangaea. The end of the span is when the break-up began in the southwest (about 182–177 Ma, Eagles and Eisermann 2020), not when it was complete. In the east, mountain building took place about 550–500 million years ago (Daczko et al. 2018).",
+        "de": "Gondwana bestand also auch, während es Teil von Pangaea war. Das Ende der Zeitspanne ist der Beginn des Zerbrechens im Südwesten (etwa 182–177 Ma, Eagles und Eisermann 2020), nicht dessen Abschluss. Im Osten lief die Gebirgsbildung vor etwa 550–500 Millionen Jahren ab (Daczko u. a. 2018).",
+        "es": "Gondwana existió, por tanto, también mientras formaba parte de Pangea. El final del intervalo es cuando empezó la fragmentación en el suroeste (unos 182–177 Ma, Eagles y Eisermann, 2020), no cuando terminó. En el este, la formación de montañas tuvo lugar hace unos 550–500 millones de años (Daczko y otros, 2018).",
+        "fr": "Le Gondwana a donc aussi existé pendant qu’il faisait partie de la Pangée. La fin de l’intervalle correspond au début de la dislocation au sud-ouest (environ 182 à 177 Ma, Eagles et Eisermann, 2020), et non à son achèvement. À l’est, la formation de montagnes a eu lieu il y a environ 550 à 500 millions d’années (Daczko et al., 2018)."
+      },
+      "sources": [
+        "caxito-2023-western-gondwana",
+        "daczko-2018-kuunga-orogen",
+        "eagles-2020-skytrain-gondwana",
+        "correia-2020-pangaea-a"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "kambriska-explosionen",
+      "name": {
+        "sv": "Kambriska explosionen",
+        "en": "Cambrian explosion",
+        "de": "Kambrische Explosion",
+        "es": "Explosión cámbrica",
+        "fr": "Explosion cambrienne"
+      },
+      "span": {
+        "oldest": 538.8,
+        "youngest": 513,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Under tidig kambrium, för cirka 539–513 miljoner år sedan, dök många olika djur med skelett och skal upp i haven. \"Explosionen\" var ett förlopp på miljontals år, inte ett ögonblick.",
+        "en": "In the early Cambrian, about 539–513 million years ago, many different animals with skeletons and shells appeared in the seas. The “explosion” was a process over millions of years, not a moment.",
+        "de": "Im frühen Kambrium, vor etwa 539 bis 513 Millionen Jahren, tauchten in den Meeren viele verschiedene Tiere mit Skeletten und Schalen auf. Die „Explosion“ war ein Vorgang über Millionen von Jahren, kein Augenblick.",
+        "es": "A comienzos del Cámbrico, hace unos 539–513 millones de años, aparecieron en los mares muchos animales distintos con esqueletos y conchas. La «explosión» fue un proceso de millones de años, no un instante.",
+        "fr": "Au début du Cambrien, il y a environ 539 à 513 millions d’années, de nombreux animaux différents dotés de squelettes et de coquilles sont apparus dans les mers. L’« explosion » fut un processus de plusieurs millions d’années, pas un instant."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om början. ICS sätter kambriums början vid 538,8 ± 0,6 Ma. Zhuravlev och Wood 2018 låter den första fasen börja redan för cirka 542 miljoner år sedan, när möjliga tidiga släktingar till armfotingar och blötdjur med skelett dyker upp i Sibirien. De räknar ett utdöende för cirka 513 miljoner år sedan som slutet på den första av två faser.",
+        "en": "The sources differ on the beginning. ICS places the start of the Cambrian at 538.8 ± 0.6 Ma. Zhuravlev and Wood 2018 begin the first phase already about 542 million years ago, when possible early relatives of brachiopods and molluscs with skeletons appear in Siberia. They count an extinction about 513 million years ago as the end of the first of two phases.",
+        "de": "Die Quellen weichen beim Beginn voneinander ab. Die ICS setzt den Beginn des Kambriums bei 538,8 ± 0,6 Ma an. Zhuravlev und Wood 2018 lassen die erste Phase schon vor etwa 542 Millionen Jahren beginnen, als in Sibirien mögliche frühe Verwandte der Armfüßer und Weichtiere mit Skeletten auftauchen. Ein Aussterben vor etwa 513 Millionen Jahren werten sie als Ende der ersten von zwei Phasen.",
+        "es": "Las fuentes discrepan sobre el inicio. La ICS sitúa el comienzo del Cámbrico en 538,8 ± 0,6 Ma. Zhuravlev y Wood (2018) hacen empezar la primera fase ya hace unos 542 millones de años, cuando aparecen en Siberia posibles parientes tempranos, con esqueleto, de los braquiópodos y los moluscos. Consideran una extinción de hace unos 513 millones de años como el final de la primera de dos fases.",
+        "fr": "Les sources divergent sur le début. L’ICS place le début du Cambrien à 538,8 ± 0,6 Ma. Zhuravlev et Wood (2018) font commencer la première phase dès il y a environ 542 millions d’années, quand apparaissent en Sibérie de possibles parents précoces, dotés d’un squelette, des brachiopodes et des mollusques. Ils considèrent une extinction survenue il y a environ 513 millions d’années comme la fin de la première de deux phases."
+      },
+      "sources": [
+        "ics-chart-2026-06",
+        "zhuravlev-wood-2018-cambrian-explosion"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "ordoviciska-diversifieringen",
+      "name": {
+        "sv": "Ordoviciska diversifieringen",
+        "en": "Great Ordovician Biodiversification Event",
+        "de": "Große ordovizische Biodiversifizierung",
+        "es": "Gran biodiversificación ordovícica",
+        "fr": "Grande biodiversification ordovicienne"
+      },
+      "span": {
+        "oldest": 471.3,
+        "youngest": 458.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Livet i haven blev snabbt mycket rikare under mellersta ordovicium, för cirka 471–458 miljoner år sedan. Antalet släkten av djur blev ungefär fyra gånger så stort fram till tidig sen ordovicium. Orsaken är omdiskuterad.",
+        "en": "Life in the seas quickly became much richer in the Middle Ordovician, about 471–458 million years ago. The number of animal genera grew roughly fourfold by the early Late Ordovician. The cause is debated.",
+        "de": "Das Leben in den Meeren wurde im Mittelordovizium, vor etwa 471 bis 458 Millionen Jahren, schnell viel reicher. Die Zahl der Tiergattungen stieg bis ins frühe Oberordovizium auf etwa das Vierfache. Die Ursache ist umstritten.",
+        "es": "La vida en los mares se volvió rápidamente mucho más rica en el Ordovícico Medio, hace unos 471–458 millones de años. El número de géneros de animales se multiplicó por cuatro, aproximadamente, hasta comienzos del Ordovícico Tardío. La causa es objeto de debate.",
+        "fr": "La vie dans les mers est rapidement devenue beaucoup plus riche à l’Ordovicien moyen, il y a environ 471 à 458 millions d’années. Le nombre de genres d’animaux a été multiplié par quatre environ jusqu’au début de l’Ordovicien supérieur. La cause est débattue."
+      },
+      "note": {
+        "sv": "Spannet är mellersta ordovicium enligt ICS, där den snabbaste ökningen ligger (Del Rey m.fl. 2022). Forskarna är oense om helheten: en del ser en långsam ökning under mer än 40 miljoner år, andra en snabb på några få miljoner år. Ökningen var snabbast i början av spannet och avtog sedan.",
+        "en": "The span is the Middle Ordovician according to ICS, where the steepest rise lies (Del Rey et al. 2022). Researchers disagree on the overall course: some see a slow rise over more than 40 million years, others a rapid one within a few million years. The rise was fastest at the beginning of the span and then slowed.",
+        "de": "Die Zeitspanne ist das Mittelordovizium nach der ICS, in das der steilste Anstieg fällt (Del Rey u. a. 2022). Über den Gesamtverlauf ist die Forschung uneins: Die einen sehen einen langsamen Anstieg über mehr als 40 Millionen Jahre, andere einen schnellen in wenigen Millionen Jahren. Der Anstieg war zu Beginn der Zeitspanne am schnellsten und ließ dann nach.",
+        "es": "El intervalo es el Ordovícico Medio según la ICS, donde se sitúa el aumento más rápido (Del Rey y otros, 2022). Los investigadores discrepan sobre el conjunto: unos ven un aumento lento de más de 40 millones de años y otros uno rápido, de pocos millones de años. El aumento fue más rápido al comienzo del intervalo y después se ralentizó.",
+        "fr": "L’intervalle est l’Ordovicien moyen selon l’ICS, où se situe la hausse la plus rapide (Del Rey et al., 2022). Les chercheurs ne s’accordent pas sur l’ensemble : certains voient une hausse lente sur plus de 40 millions d’années, d’autres une hausse rapide en quelques millions d’années. La hausse a été la plus rapide au début de l’intervalle, puis elle a ralenti."
+      },
+      "sources": [
+        "ics-chart-data",
+        "del-rey-2022-gobe-redox"
+      ],
+      "review": "source-checked"
+    },
     {
       "id": "sen-ordovicisk-utdoende",
       "name": {
@@ -78,6 +358,77 @@
       "review": "source-checked"
     },
     {
+      "id": "pangaea",
+      "name": {
+        "sv": "Superkontinenten Pangaea",
+        "en": "The supercontinent Pangaea",
+        "de": "Der Superkontinent Pangaea",
+        "es": "El supercontinente Pangea",
+        "fr": "Le supercontinent de la Pangée"
+      },
+      "span": {
+        "oldest": 325,
+        "youngest": 200,
+        "table": "2026-06"
+      },
+      "marking": "reconstruction",
+      "summary": {
+        "sv": "För cirka 325–200 miljoner år sedan satt de flesta av jordens kontinenter ihop i superkontinenten Pangaea. Gondwana i söder och Laurasia i norr växte samman till en landmassa. Uppbrottet som sedan följde var ett långt förlopp. Kartan är en rekonstruktion.",
+        "en": "About 325–200 million years ago, most of Earth’s continents were joined in the supercontinent Pangaea. Gondwana in the south and Laurasia in the north grew together into one landmass. The break-up that followed was a long process. The map is a reconstruction.",
+        "de": "Vor etwa 325 bis 200 Millionen Jahren waren die meisten Kontinente der Erde im Superkontinent Pangaea vereint. Gondwana im Süden und Laurasia im Norden wuchsen zu einer Landmasse zusammen. Das anschließende Zerbrechen war ein langer Vorgang. Die Karte ist eine Rekonstruktion.",
+        "es": "Hace unos 325–200 millones de años, la mayoría de los continentes de la Tierra estaban unidos en el supercontinente Pangea. Gondwana, al sur, y Laurasia, al norte, se unieron en una sola masa de tierra. La fragmentación posterior fue un proceso largo. El mapa es una reconstrucción.",
+        "fr": "Il y a environ 325 à 200 millions d’années, la plupart des continents de la Terre étaient réunis dans le supercontinent de la Pangée. Le Gondwana, au sud, et la Laurasie, au nord, se sont soudés en une seule masse continentale. La dislocation qui a suivi fut un long processus. La carte est une reconstitution."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: Nance 2022 anger cirka 325–200 Ma, Correia och Murphy 2020 talar om de senaste 320 miljoner åren och visar att Gondwana och Laurasia satt ihop för 307–299 miljoner år sedan. Hur Gondwana först låg i förhållande till Laurasia har varit omstritt.",
+        "en": "The sources differ: Nance 2022 gives about 325–200 Ma; Correia and Murphy 2020 speak of the last 320 million years and show that Gondwana and Laurasia were joined 307–299 million years ago. How Gondwana first lay in relation to Laurasia has been disputed.",
+        "de": "Die Quellen weichen voneinander ab: Nance 2022 nennt etwa 325–200 Ma; Correia und Murphy 2020 sprechen von den letzten 320 Millionen Jahren und zeigen, dass Gondwana und Laurasia vor 307–299 Millionen Jahren verbunden waren. Wie Gondwana anfangs zu Laurasia lag, war umstritten.",
+        "es": "Las fuentes discrepan: Nance (2022) da unos 325–200 Ma; Correia y Murphy (2020) hablan de los últimos 320 millones de años y muestran que Gondwana y Laurasia estaban unidas hace 307–299 millones de años. La posición inicial de Gondwana respecto a Laurasia ha sido objeto de debate.",
+        "fr": "Les sources divergent : Nance (2022) donne environ 325 à 200 Ma ; Correia et Murphy (2020) parlent des 320 derniers millions d’années et montrent que le Gondwana et la Laurasie étaient réunis il y a 307 à 299 millions d’années. La position initiale du Gondwana par rapport à la Laurasie a été débattue."
+      },
+      "sources": [
+        "nance-2022-supercontinent-cycle",
+        "correia-2020-pangaea-a"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "karbonskogens-kollaps",
+      "name": {
+        "sv": "Karbonskogarnas kollaps",
+        "en": "Carboniferous rainforest collapse",
+        "de": "Zusammenbruch der Karbonwälder",
+        "es": "Colapso de la selva del Carbonífero",
+        "fr": "Effondrement de la forêt carbonifère"
+      },
+      "span": {
+        "oldest": 307,
+        "youngest": 303,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Tropiska regnskogar täckte det som i dag är Europa och Nordamerika, som då låg vid ekvatorn. För cirka 307–303 miljoner år sedan började de försvinna när klimatet blev torrare.",
+        "en": "Tropical rainforests covered what are now Europe and North America, which then lay at the equator. About 307–303 million years ago they began to disappear as the climate became drier.",
+        "de": "Tropische Regenwälder bedeckten das heutige Europa und Nordamerika, die damals am Äquator lagen. Vor etwa 307 bis 303 Millionen Jahren begannen sie zu verschwinden, als das Klima trockener wurde.",
+        "es": "Las selvas tropicales cubrían lo que hoy son Europa y Norteamérica, que entonces estaban en el ecuador. Hace unos 307–303 millones de años empezaron a desaparecer a medida que el clima se volvía más seco.",
+        "fr": "Des forêts tropicales humides couvraient ce qui est aujourd’hui l’Europe et l’Amérique du Nord, alors situées à l’équateur. Il y a environ 307 à 303 millions d’années, elles ont commencé à disparaître quand le climat est devenu plus sec."
+      },
+      "note": {
+        "sv": "Hur djuren på land påverkades är omdiskuterat. En studie från 2023 menar att den ökning av antalet arter som tidigare beskrivits kan bero på hur många fossil som har samlats in. Ordet kollaps är också omdiskuterat: enligt Dunne m.fl. 2018 var övergången gradvis. De största skogarna försvann för cirka 307 miljoner år sedan, men sumpskogar fanns kvar längre på en del håll.",
+        "en": "How land animals were affected is debated. A 2023 study argues that the increase in species described earlier may reflect how many fossils have been collected. The word collapse is also debated: according to Dunne et al. 2018 the transition was gradual. The largest forests disappeared about 307 million years ago, but swamp forests persisted longer in some places.",
+        "de": "Wie die Landtiere betroffen waren, ist umstritten. Eine Studie von 2023 argumentiert, dass der früher beschriebene Anstieg der Artenzahl daran liegen kann, wie viele Fossilien gesammelt wurden. Auch das Wort Zusammenbruch ist umstritten: Nach Dunne u. a. 2018 war der Übergang allmählich. Die größten Wälder verschwanden vor etwa 307 Millionen Jahren, doch mancherorts hielten sich Sumpfwälder länger.",
+        "es": "Se debate cómo afectó a los animales terrestres. Un estudio de 2023 sostiene que el aumento de especies descrito antes puede deberse a la cantidad de fósiles recogidos. También se discute la palabra colapso: según Dunne y otros (2018), la transición fue gradual. Las mayores selvas desaparecieron hace unos 307 millones de años, pero en algunos lugares los bosques pantanosos persistieron más tiempo.",
+        "fr": "Les effets sur les animaux terrestres sont débattus. Une étude de 2023 soutient que la hausse du nombre d’espèces décrite auparavant peut tenir au nombre de fossiles récoltés. Le mot effondrement est lui aussi débattu : selon Dunne et al. (2018), la transition a été graduelle. Les plus grandes forêts ont disparu il y a environ 307 millions d’années, mais des forêts marécageuses ont subsisté plus longtemps par endroits."
+      },
+      "sources": [
+        "dunne-2018-tetrapod-crc",
+        "dunne-2023-tetrapod-diversity",
+        "ics-chart-2026-06"
+      ],
+      "review": "source-checked"
+    },
+    {
       "id": "perm-trias-utdoendet",
       "name": {
         "sv": "Perm–trias-utdöendet",
@@ -149,6 +500,42 @@
       "review": "source-checked"
     },
     {
+      "id": "chicxulubkratern",
+      "name": {
+        "sv": "Chicxulubkratern",
+        "en": "Chicxulub crater",
+        "de": "Chicxulub-Krater",
+        "es": "Cráter de Chicxulub",
+        "fr": "Cratère de Chicxulub"
+      },
+      "span": {
+        "oldest": 66.138,
+        "youngest": 65.966,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "En stor himlakropp slog ner i det som i dag är Yucatán i Mexiko för cirka 66 miljoner år sedan. Kratern är cirka 200 km bred. Nedslaget skedde samtidigt som utdöendet vid slutet av krita, så långt dateringarna kan visa.",
+        "en": "A large body from space struck what is now Yucatán in Mexico about 66 million years ago. The crater is about 200 km wide. The impact happened at the same time as the extinction at the end of the Cretaceous, as far as the dating can show.",
+        "de": "Vor etwa 66 Millionen Jahren schlug im heutigen Yucatán in Mexiko ein großer Himmelskörper ein. Der Krater ist etwa 200 km breit. Der Einschlag geschah, soweit die Datierungen es zeigen können, gleichzeitig mit dem Aussterben am Ende der Kreidezeit.",
+        "es": "Un gran cuerpo celeste cayó en lo que hoy es Yucatán, en México, hace unos 66 millones de años. El cráter mide unos 200 km de ancho. Hasta donde permiten saber las dataciones, el impacto coincidió con la extinción de finales del Cretácico.",
+        "fr": "Un grand corps céleste a frappé l’actuel Yucatán, au Mexique, il y a environ 66 millions d’années. Le cratère mesure environ 200 km de large. Pour autant que les datations permettent de le dire, l’impact a eu lieu en même temps que l’extinction de la fin du Crétacé."
+      },
+      "note": {
+        "sv": "Nedslaget dateras till 66,052 ± 0,086 Ma (återgivet av Pickersgill m.fl. 2026) och utdöendet till 66,043 ± 0,043 Ma (Marshall 2023, efter Sprain m.fl. 2018). Hett vatten cirkulerade i berget under kratern i minst cirka 8 miljoner år efteråt.",
+        "en": "The impact is dated to 66.052 ± 0.086 Ma (as cited by Pickersgill et al. 2026) and the extinction to 66.043 ± 0.043 Ma (Marshall 2023, after Sprain et al. 2018). Hot water circulated in the rock beneath the crater for at least about 8 million years afterwards.",
+        "de": "Der Einschlag wird auf 66,052 ± 0,086 Ma datiert (wiedergegeben bei Pickersgill u. a. 2026), das Aussterben auf 66,043 ± 0,043 Ma (Marshall 2023, nach Sprain u. a. 2018). Danach zirkulierte mindestens etwa 8 Millionen Jahre lang heißes Wasser im Gestein unter dem Krater.",
+        "es": "El impacto se data en 66,052 ± 0,086 Ma (según recogen Pickersgill y otros, 2026) y la extinción en 66,043 ± 0,043 Ma (Marshall, 2023, a partir de Sprain y otros, 2018). Después circuló agua caliente por la roca bajo el cráter durante al menos unos 8 millones de años.",
+        "fr": "L’impact est daté de 66,052 ± 0,086 Ma (valeur reprise par Pickersgill et al., 2026) et l’extinction de 66,043 ± 0,043 Ma (Marshall, 2023, d’après Sprain et al., 2018). De l’eau chaude a ensuite circulé dans la roche sous le cratère pendant au moins 8 millions d’années environ."
+      },
+      "sources": [
+        "pickersgill-2026-chicxulub-hydrothermal",
+        "marshall-2023-big-five",
+        "ics-chart-2026-06"
+      ],
+      "review": "source-checked"
+    },
+    {
       "id": "krita-paleogen-utdoendet",
       "name": {
         "sv": "Krita–paleogen-utdöendet",
@@ -198,6 +585,113 @@
         "license": "Public domain",
         "source": "commons-bild-krita-paleogen-utdoendet"
       }
+    },
+    {
+      "id": "petm",
+      "name": {
+        "sv": "Värmetoppen PETM",
+        "en": "The PETM heat peak",
+        "de": "Das Temperaturmaximum PETM",
+        "es": "El máximo térmico PETM",
+        "fr": "Le maximum thermique PETM"
+      },
+      "span": {
+        "oldest": 56,
+        "youngest": 55.41,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "För cirka 56 miljoner år sedan steg jordens medeltemperatur med 4–5 °C. Mycket kol hamnade i luft och hav. Värmetoppen varade i ungefär 200 000 år. Vad som utlöste den är omdiskuterat.",
+        "en": "About 56 million years ago, Earth’s average temperature rose by 4–5 °C. Large amounts of carbon entered the air and oceans. The heat peak lasted roughly 200,000 years. What triggered it is debated.",
+        "de": "Vor etwa 56 Millionen Jahren stieg die mittlere Temperatur der Erde um 4 bis 5 °C. Große Mengen Kohlenstoff gelangten in Luft und Meere. Das Temperaturmaximum dauerte rund 200.000 Jahre. Was es auslöste, ist umstritten.",
+        "es": "Hace unos 56 millones de años, la temperatura media de la Tierra subió 4–5 °C. Grandes cantidades de carbono pasaron al aire y a los océanos. El máximo térmico duró unos 200 000 años. Se debate qué lo desencadenó.",
+        "fr": "Il y a environ 56 millions d’années, la température moyenne de la Terre a augmenté de 4 à 5 °C. De grandes quantités de carbone sont passées dans l’air et les océans. Ce maximum thermique a duré environ 200 000 ans. On débat de ce qui l’a déclenché."
+      },
+      "note": {
+        "sv": "PETM står för paleocen–eocen-värmemaximum (Paleocene–Eocene Thermal Maximum). Tiden är omstridd: ICS sätter gränsen paleocen–eocen vid 56,00 Ma, medan Li m.fl. 2022 följer studier som ger cirka 55,6 Ma och räknar på tiden 55,66–55,41 Ma. Spannet täcker båda och är längre än själva värmetoppen. Hur länge den varade är också osäkert: studier som Li m.fl. återger ger från cirka 120 000 till drygt 200 000 år.",
+        "en": "PETM stands for Paleocene–Eocene Thermal Maximum. The timing is disputed: ICS places the Paleocene–Eocene boundary at 56.00 Ma, while Li et al. 2022 follow studies that give about 55.6 Ma and model the time 55.66–55.41 Ma. The span covers both and is longer than the heat peak itself. How long it lasted is also uncertain: studies cited by Li et al. give from about 120,000 to just over 200,000 years.",
+        "de": "PETM steht für Paläozän/Eozän-Temperaturmaximum (Paleocene–Eocene Thermal Maximum). Die Zeit ist umstritten: Die ICS setzt die Grenze Paläozän–Eozän bei 56,00 Ma an, während Li u. a. 2022 Studien folgen, die etwa 55,6 Ma ergeben, und die Zeit 55,66–55,41 Ma modellieren. Die Zeitspanne deckt beides ab und ist länger als das Maximum selbst. Auch die Dauer ist unsicher: Von Li u. a. zitierte Studien nennen etwa 120.000 bis gut 200.000 Jahre.",
+        "es": "PETM son las siglas inglesas de máximo térmico del Paleoceno-Eoceno (Paleocene–Eocene Thermal Maximum). La fecha es discutida: la ICS sitúa el límite Paleoceno–Eoceno en 56,00 Ma, mientras que Li y otros (2022) siguen estudios que dan unos 55,6 Ma y modelan el tiempo 55,66–55,41 Ma. El intervalo abarca ambos y es más largo que el propio máximo. Su duración también es incierta: los estudios citados por Li y otros dan desde unos 120 000 hasta algo más de 200 000 años.",
+        "fr": "PETM est le sigle anglais du maximum thermique du passage Paléocène-Éocène (Paleocene–Eocene Thermal Maximum). La date est discutée : l’ICS place la limite Paléocène–Éocène à 56,00 Ma, tandis que Li et al. (2022) suivent des études qui donnent environ 55,6 Ma et modélisent la période 55,66–55,41 Ma. L’intervalle couvre les deux et dépasse la durée du maximum lui-même. Cette durée est elle aussi incertaine : les études citées par Li et al. donnent d’environ 120 000 à un peu plus de 200 000 ans."
+      },
+      "sources": [
+        "ics-chart-2026-06",
+        "li-2022-petm-astrochronology"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "kvartara-istider",
+      "name": {
+        "sv": "Kvartärtidens istider",
+        "en": "Ice ages of the Quaternary",
+        "de": "Eiszeiten des Quartärs",
+        "es": "Glaciaciones del Cuaternario",
+        "fr": "Glaciations du Quaternaire"
+      },
+      "span": {
+        "oldest": 2.58,
+        "youngest": 0,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Under kvartär, de senaste cirka 2,6 miljoner åren, har stora inlandsisar vuxit och smält många gånger, mest på norra halvklotet. Havsnivån har sjunkit och stigit i takt med isarna. Perioden pågår fortfarande.",
+        "en": "During the Quaternary, the last 2.6 million years or so, large ice sheets have grown and melted many times, mostly in the Northern Hemisphere. Sea level has fallen and risen with the ice. The period is still under way.",
+        "de": "Im Quartär, den letzten etwa 2,6 Millionen Jahren, sind große Eisschilde viele Male gewachsen und geschmolzen, vor allem auf der Nordhalbkugel. Der Meeresspiegel sank und stieg mit dem Eis. Die Periode dauert noch an.",
+        "es": "Durante el Cuaternario, los últimos 2,6 millones de años aproximadamente, grandes capas de hielo han crecido y se han derretido muchas veces, sobre todo en el hemisferio norte. El nivel del mar ha bajado y subido con el hielo. El período todavía continúa.",
+        "fr": "Au Quaternaire, au cours des 2,6 derniers millions d’années environ, de grandes calottes glaciaires se sont formées puis ont fondu à de nombreuses reprises, surtout dans l’hémisphère Nord. Le niveau de la mer a baissé et monté au rythme des glaces. Cette période se poursuit encore."
+      },
+      "note": {
+        "sv": "Spannet är perioden kvartär enligt ICS (från 2,58 Ma). När den stora nedisningen på norra halvklotet började beror på spåren: cirka 2,6–2,7 Ma enligt stenar som isberg har fört ut i havet, cirka 2,4–2,5 Ma enligt spår på land (Batchelor m.fl. 2019).",
+        "en": "The span is the Quaternary Period according to ICS (from 2.58 Ma). When major Northern Hemisphere glaciation began depends on the evidence: about 2.6–2.7 Ma from debris that icebergs carried out to sea, about 2.4–2.5 Ma from traces on land (Batchelor et al. 2019).",
+        "de": "Die Zeitspanne ist die Periode Quartär nach der ICS (ab 2,58 Ma). Wann die große Vereisung der Nordhalbkugel begann, hängt von den Spuren ab: etwa 2,6–2,7 Ma nach Gesteinsschutt, den Eisberge ins Meer trugen, etwa 2,4–2,5 Ma nach Spuren an Land (Batchelor u. a. 2019).",
+        "es": "El intervalo es el período Cuaternario según la ICS (desde 2,58 Ma). El inicio de la gran glaciación del hemisferio norte depende de los indicios: unos 2,6–2,7 Ma según los restos de roca que los icebergs llevaron al mar, unos 2,4–2,5 Ma según las huellas en tierra (Batchelor y otros, 2019).",
+        "fr": "L’intervalle est la période du Quaternaire selon l’ICS (à partir de 2,58 Ma). Le début de la grande glaciation de l’hémisphère Nord dépend des indices : environ 2,6 à 2,7 Ma d’après les débris que les icebergs ont transportés en mer, environ 2,4 à 2,5 Ma d’après les traces à terre (Batchelor et al., 2019)."
+      },
+      "sources": [
+        "ics-chart-2026-06",
+        "batchelor-2019-ice-sheets"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "senaste-istidsmaximum",
+      "name": {
+        "sv": "Senaste istidens maximum",
+        "en": "Last Glacial Maximum",
+        "de": "Letzteiszeitliches Maximum",
+        "es": "Último máximo glacial",
+        "fr": "Dernier maximum glaciaire"
+      },
+      "span": {
+        "oldest": 0.0265,
+        "youngest": 0.019,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "För cirka 26 000–19 000 år sedan täckte inlandsisar stora delar av Nordamerika och Europa. Havet låg mer än 130 meter lägre än i dag när perioden började, så land som nu är åtskilt satt ihop.",
+        "en": "About 26,000–19,000 years ago, ice sheets covered large parts of North America and Europe. The sea was more than 130 metres lower than today when the period began, so land that is now separate was joined.",
+        "de": "Vor etwa 26.000 bis 19.000 Jahren bedeckten Eisschilde große Teile Nordamerikas und Europas. Zu Beginn dieser Zeit lag der Meeresspiegel mehr als 130 Meter tiefer als heute, sodass heute getrenntes Land verbunden war.",
+        "es": "Hace unos 26 000–19 000 años, las capas de hielo cubrían gran parte de Norteamérica y Europa. Al comienzo de este período, el mar estaba más de 130 metros por debajo del nivel actual, por lo que había tierras unidas que hoy están separadas.",
+        "fr": "Il y a environ 26 000 à 19 000 ans, des calottes glaciaires couvraient de grandes parties de l’Amérique du Nord et de l’Europe. Au début de cette période, la mer était plus de 130 mètres plus basse qu’aujourd’hui, si bien que des terres aujourd’hui séparées étaient reliées."
+      },
+      "note": {
+        "sv": "Källorna avgränsar tiden olika: cirka 26 500 år sedan (Batchelor m.fl. 2019), start för 26 000 år sedan (De Groeve m.fl. 2022), cirka 21 000 år sedan (Patterson m.fl. 2024) och 23 000–19 000 år sedan (Wharton m.fl. 2026). Spannet täcker alla.",
+        "en": "The sources delimit the time differently: about 26,500 years ago (Batchelor et al. 2019), beginning 26,000 years ago (De Groeve et al. 2022), about 21,000 years ago (Patterson et al. 2024) and 23,000–19,000 years ago (Wharton et al. 2026). The span covers them all.",
+        "de": "Die Quellen grenzen die Zeit unterschiedlich ab: vor etwa 26.500 Jahren (Batchelor u. a. 2019), Beginn vor 26.000 Jahren (De Groeve u. a. 2022), vor etwa 21.000 Jahren (Patterson u. a. 2024) und vor 23.000–19.000 Jahren (Wharton u. a. 2026). Die Zeitspanne deckt alle ab.",
+        "es": "Las fuentes delimitan el tiempo de forma distinta: hace unos 26 500 años (Batchelor y otros, 2019), inicio hace 26 000 años (De Groeve y otros, 2022), hace unos 21 000 años (Patterson y otros, 2024) y hace 23 000–19 000 años (Wharton y otros, 2026). El intervalo los abarca todos.",
+        "fr": "Les sources délimitent cette période différemment : il y a environ 26 500 ans (Batchelor et al., 2019), début il y a 26 000 ans (De Groeve et al., 2022), il y a environ 21 000 ans (Patterson et al., 2024) et il y a 23 000 à 19 000 ans (Wharton et al., 2026). L’intervalle les couvre toutes."
+      },
+      "sources": [
+        "batchelor-2019-ice-sheets",
+        "degroeve-2022-coastline-lgm",
+        "patterson-2024-pgm-lgm",
+        "wharton-2026-lgm-deep-water"
+      ],
+      "review": "source-checked"
     }
   ]
 }
