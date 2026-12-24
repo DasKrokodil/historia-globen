@@ -5436,7 +5436,7 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-compact .geo-mark { display: block; margin: 0 0 8px; max-width: 76ch; }
 .geo-mark p { margin: 0; }
 .geo-mark p + p { margin-top: 6px; }
-.geo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.geo-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .geo-more .geo-tour-start { order: 1; }
 .geo-more .geo-about { order: 2; }
 .geo-more .geo-about[open] { flex: 1 1 100%; }

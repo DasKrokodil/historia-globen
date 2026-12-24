@@ -18,7 +18,7 @@ const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetap
 const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
-const KLUSTER_LYFT = 24;   // px: så långt ovanför ett kluster en stilla figur ställs
+const TRYCK_MIN = 44;      // px: minsta tryckyta för en figur
 const FIGUR_ANDEL = 0.075; // en stilla figurs bredd som andel av klotets radie på skärmen
 const narrow = matchMedia('(max-width: 760px)');
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -387,7 +387,7 @@ export function createFigurer(app) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
       markor.material.visible = i >= tak;
       if (i >= tak) continue;
-      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh); grupp.add(s.mesh); }
+      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh); s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y; grupp.add(s.mesh); }
       s.mesh.visible = true;
       const normal = s.e._pos.clone().normalize();
       const upp = normal.clone().multiplyScalar(0.45).add(skarmUpp.clone().multiplyScalar(0.9)).normalize();
@@ -398,11 +398,10 @@ export function createFigurer(app) {
       s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
       s.mesh.rotateY(0.5); // två sidor syns, så att den läses som en pyramid
       s.mesh.position.copy(s.e._pos);
-      // Hopslagen med grannar: klustrets ring ligger över platsen, så figuren ställs strax ovanför den
-      if (!markor.visible) s.mesh.position.addScaledVector(skarmUpp.clone().addScaledVector(normal, -skarmUpp.dot(normal)), px * KLUSTER_LYFT).setLength(s.e._pos.length());
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
+      s.bredd = bredd / px;
       const p = globe.project(s.mesh.position);
       punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }
@@ -410,6 +409,19 @@ export function createFigurer(app) {
     globe.canvas.dataset.stilla = String(punkter.length);
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }
+
+  /** Figurerna på skärmen: fotpunkten (x, y) och bredd och höjd i px. */
+  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.e._pos), b: s.bredd, h: s.bredd * s.hojd }));
+  // Klustren (controllers/labels.js): en händelse med figur slås aldrig ihop, och en klusterring som skulle täcka en figur flyttas ner
+  app.figurer = { har: id => stilla.some(s => s.e.id === id && s.mesh?.visible), rutor };
+  // Hela figuren går att trycka på och öppnar samma kort som markören
+  const pick = globe.pick.bind(globe);
+  globe.pick = (clientX, clientY, objekt) => {
+    const r = globe.canvas.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    const traff = rutor().find(f => Math.abs(x - f.x) <= Math.max(TRYCK_MIN, f.b) / 2 && y <= f.y + 6 && y >= f.y - Math.max(TRYCK_MIN, f.h));
+    const sprite = traff && handelser.byId.get(traff.s.e.id);
+    return sprite && objekt.includes(sprite) ? sprite : pick(clientX, clientY, objekt);
+  };
 
   function rita(tid) {
     if (senast !== linjer.active || (!linjer.enabled && skepp.length)) byggOm();
