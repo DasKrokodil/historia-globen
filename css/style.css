@@ -3326,7 +3326,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
-.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
+.religion-legend[data-low-right] { left: auto; right: var(--gut); } /* js/ui/legend.js: i låg liggande yta täcks källan annars av stegknapparna (#399) */
+.religion-legend .rl-pinned { padding: 0 0 6px; } /* flödets enhet och källa (#3750), syns även hopfällt */
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 50%; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 /* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */
@@ -3506,6 +3508,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.panel-open .religion-legend { display: none; }
   /* Hopfälld (#309): rubriken och en rad färgprickar för religionerna som syns, ett tryck fäller ut hela förklaringen */
   .religion-legend .rl-toggle { flex-wrap: wrap; row-gap: 0; }
+  .religion-legend .rl-title { flex: 1; min-width: 0; } /* pilen står kvar på rubrikens rad (#399) */
   .religion-legend .rl-dots { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; flex-basis: 100%; margin: -6px 0 0; padding-bottom: 9px; overflow: hidden; }
   .religion-legend .rl-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .religion-legend .rl-dot-pale { opacity: .55; }
@@ -6235,7 +6238,9 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 @media (max-width: 760px) { .prova-perspektiv { max-width: 200px; } .prova-perspektiv select { min-height: 44px; } }
 .app.duk .prova-perspektiv { display: none; }
 
-/* Provet ?prova=platt (#3817): under övergången visas bara den tillfälliga canvasen, inte markörer eller de två ytorna */
+/* Provet ?prova=platt (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
+.platt-prov { position: fixed; overflow: hidden; touch-action: none; }
+.platt-prov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* som .labels, men eget namn: globens etiketter döljs när Platt vy är öppen */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
 /* Provläget Källkritisk karta (#365) */
 .prova-kallkritik { display: grid; gap: 4px; width: fit-content; max-width: 300px; margin: 4px 0 0; padding: 6px 8px; list-style: none; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); font: 400 var(--fs-1)/1.3 var(--f-mono); color: var(--parchment); pointer-events: auto; }
@@ -6498,7 +6503,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); }
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
-.animation-klocka { font: 500 var(--fs-5)/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
+.animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
 .animation-text { margin-top: 4px !important; min-height: 2.8em; font: 400 var(--fs-3)/1.4 var(--f-body); }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
@@ -6512,9 +6517,18 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
+/* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
+.animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
+.animation-oppna { min-height: 32px; margin: 4px 0; }
+.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--night); border-radius: 0; background: none; }
+.detail .moment-btn.is-animation[data-state="playing"] .moment-btn-icon { width: 11px; height: 11px; border: 0; background: var(--night); }
+.app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
   .animation-knappar button { flex: 1; justify-content: center; }
+  .app.animerar .detail-card { visibility: hidden; }
+  .animation-oppna { min-height: 44px; }
+  .app.animerar #jump-back { display: none; }
 }
 @media (max-width: 1200px) { .app.animerar .detail-card { visibility: hidden; } } /* utanKort i js/animationer.js: där ryms inte rutan, faktarutan och rörelsen */
 @media print { .animation-ruta, #animation-etiketter { display: none; } }

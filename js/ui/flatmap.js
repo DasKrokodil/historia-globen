@@ -724,8 +724,8 @@ export class FlatMap {
 
   /**
    * Ritar flödesbilden i kartans vy. on = om det finns ett flöde (annars töms ytan); utan argument som senast. Ytan har en bildpunkt
-   * per CSS-pixel, inte skärmens upplösning: flödesbilden är bara 1024 bred, så fler bildpunkter blir inte skarpare men kostar
-   * mer varje bildruta (i mobilen med devicePixelRatio 2 fyra gånger så många).
+   * per CSS-pixel, inte skärmens upplösning, när flödesbilden är 1024 bred (mobil): fler bildpunkter blir inte skarpare men kostar
+   * mer varje bildruta. Med den större flödesbilden (dator, js/controllers/flow.js) är det högst två per CSS-pixel.
    */
   drawFlow(on = this._flow?.on) {
     const f = this._flow;
@@ -733,7 +733,7 @@ export class FlatMap {
     f.on = !!on;
     if (this.hidden || !this.w) return;
     const { canvas: c, ctx } = f;
-    const k = Math.min(1, 1 / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
+    const k = Math.min(1, (f.source.width > 1024 ? 2 : 1) / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -841,7 +841,7 @@ export class FlatMap {
         ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 3, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.drawImage(tex.image, p.x - px / 2, p.y - px / 2, px, px);
-      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2 });
+      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2, event: e, image: tex.image, opacity: ctx.globalAlpha }); // de tre sista för övergången (platt-prov.js)
     }
     ctx.globalAlpha = 1;
 
@@ -904,6 +904,7 @@ export class FlatMap {
         el = document.createElement('button');
         el.type = 'button'; el.className = 'glabel';
         el.addEventListener('click', () => this.onSelect?.(e.id));
+        el._event = e;
         this.labels.append(el); this._labelPool.set(e.id, el);
       }
       this.fillLabel(el, e, text);

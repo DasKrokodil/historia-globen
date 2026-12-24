@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -36,6 +36,16 @@ test('animationen finns bara när spelaren har startat, och går då före ring 
   lager.animationer = true;
   lager.load(doc);
   assert.equal(lager.momentFor(skugga.event).type, 'animation');
+});
+
+test('en händelse som är ett steg i animationen får samma knapp, men bara med spelaren (#4772)', () => {
+  const lager = new MomentsLayer({ byId }), sobral = 'formorkelsen-i-sobral-1919';
+  lager.enabled = true;
+  lager.load(doc);
+  assert.equal(lager.momentFor(sobral), null);
+  lager.animationer = true;
+  lager.load(doc);
+  assert.equal(lager.momentFor(sobral), lager.momentFor(skugga.event));
 });
 
 test('en animation ritar inte om lagerbilden medan den spelas och går att stoppa', () => {
@@ -105,4 +115,38 @@ test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg v
   const steg = [{ at: 0 }, { at: 100 }];
   assert.equal(stegVid(steg, 99), steg[0]);
   assert.equal(stegVid(steg, 100), steg[1]);
+});
+
+const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
+const agamemnon = kabelTrack.rows.filter(r => r[0] === 0), niagara = kabelTrack.rows.filter(r => r[0] === 1);
+const sjomil = v => v * 180 / Math.PI * 60;
+
+test('Atlantkabeln: avstånden stämmer med Fields dagbok', () => {
+  assert.ok(Math.abs(sjomil(ruttLangd(agamemnon)) - 813) < 2);            // till Valentia
+  assert.ok(Math.abs(sjomil(ruttLangd(niagara.slice(0, 2))) - 822) < 6);  // till Trinity Bays mynning
+});
+
+test('Atlantkabeln: Agamemnon ligger inom 30 sjömil från lägena i The Times', () => {
+  // Störst är skillnaden de två första dygnen, 26 och 28 sjömil: ett stopp för att laga kabeln, sedan hård motvind. Klockan 12 skeppstid, i timmar efter skarvningen; sjömil från skarvplatsen. Den 4 augusti: 89 sjömil kvar till Valentia
+  for (const [timme, mil] of [[22.8, 90], [46.6, 210], [70.4, 360], [94.2, 487.5], [141.8, 813 - 89]]) {
+    const ritad = sjomil(ruttVid(agamemnon, timme).langd);
+    assert.ok(Math.abs(ritad - mil) < 30, `timme ${timme}: ${ritad.toFixed(0)} mot ${mil}`);
+  }
+});
+
+test('Atlantkabeln: klockan och stegen följer källans datum', () => {
+  const datum = ms => new Date(Date.parse(kabelTrack.start) + timmeVid(kabel.steps, ms) * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(kabel.steps.filter(s => s.hour !== undefined).map(s => datum(s.at)), ['1858-07-29', '1858-07-29', '1858-08-05', '1858-08-16', '1858-09-01']);
+  assert.equal(datum(kabel.duration), '1858-09-01');
+  assert.equal(ruttVid(agamemnon, timmeVid(kabel.steps, kabel.duration)).rad[4], 0); // kabeln är tyst i slutbilden
+  assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
+});
+
+test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
+  assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
+  assert.equal(ruttVid(agamemnon, 10).ostut, true);
+  assert.equal(ruttVid(niagara, 10).ostut, false);
+  assert.equal(ruttVid(agamemnon, 500).ostut, true); // figuren vänder inte när den ligger still
+  assert.equal(ruttVid([[0, 0, 0, 170], [0, 10, 0, -170]], 5).ostut, true);
+  assert.equal(bitarUtanDatumlinje([{ lon: 178 }, { lon: 179 }, { lon: -179 }]).length, 2);
 });

@@ -55,8 +55,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const radie = Math.max(0, avstand * (efter - forst) / (mitt - forst));
       ring.visible = radie > 0; ring.scale.setScalar(Math.max(1e-6, Math.tan(radie)));
       stadslapp.tand(efter >= tidigast);
-      if (ms < VAG) return { text: `${Math.round(s)} s · ${Math.round(r[KM])} km` };
-      return { text: ui('animation.after', { time: `+${minut(efter)}` }) };
+      if (ms < VAG) return `${Math.round(s)} s · ${Math.round(r[KM])} km`;
+      return ui('animation.after', { time: `+${minut(efter)}` });
     },
     /** Först ser man var på jorden det är, sedan går kameran ner till banan. */
     kamera(ms) {
@@ -67,6 +67,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const upp = smal() ? 0 : 0.6; // banan ligger ovanför rutan
       return { lat: mitt[1] + under - upp * nara, lon: mitt[0], zoom: globe.baseDist / avst, max: 9, utanMarkorer: nara > 0.4 };
     },
+    egenKlocka: true,
     platt(ctx, W, H, u) {
       const xy = ([lon, lat]) => [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
       ctx.beginPath(); rader.forEach((r, i) => ctx[i ? 'lineTo' : 'moveTo'](...xy([r[LON], r[LAT]])));

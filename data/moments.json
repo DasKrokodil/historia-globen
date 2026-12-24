@@ -21,11 +21,11 @@
       "review": "source-checked",
       "sources": ["nasa-espenak-se1919-bantabell"],
       "caption": {
-        "sv": "Skuggans väg och bredd är beräknade av NASA. Drygt tre timmar visas på nio sekunder. Ringen runt skuggan är tillagd och halvskuggan ritas inte.",
-        "en": "The shadow’s path and width were calculated by NASA. Just over three hours are shown in nine seconds. The ring around the shadow has been added, and the penumbra is not drawn.",
-        "de": "Weg und Breite des Schattens hat die NASA berechnet. Gut drei Stunden laufen in neun Sekunden ab. Der Ring um den Schatten ist hinzugefügt, der Halbschatten ist nicht gezeichnet.",
-        "es": "La NASA calculó la trayectoria y la anchura de la sombra. Algo más de tres horas se muestran en nueve segundos. El anillo alrededor de la sombra es un añadido y la penumbra no se dibuja.",
-        "fr": "Le trajet et la largeur de l’ombre ont été calculés par la NASA. Un peu plus de trois heures défilent en neuf secondes. L’anneau autour de l’ombre est ajouté et la pénombre n’est pas dessinée."
+        "sv": "Skuggans väg och bredd är beräknade av NASA. Drygt tre timmar visas på nio sekunder. Ringen och skenet runt skuggan är tillagda och halvskuggan ritas inte.",
+        "en": "The shadow’s path and width were calculated by NASA. Just over three hours are shown in nine seconds. The ring and glow around the shadow have been added, and the penumbra is not drawn.",
+        "de": "Weg und Breite des Schattens hat die NASA berechnet. Gut drei Stunden laufen in neun Sekunden ab. Ring und Schein um den Schatten sind hinzugefügt, der Halbschatten ist nicht gezeichnet.",
+        "es": "La NASA calculó la trayectoria y la anchura de la sombra. Algo más de tres horas se muestran en nueve segundos. El anillo y el resplandor alrededor de la sombra son un añadido y la penumbra no se dibuja.",
+        "fr": "Le trajet et la largeur de l’ombre ont été calculés par la NASA. Un peu plus de trois heures défilent en neuf secondes. L’anneau et le halo autour de l’ombre sont ajoutés et la pénombre n’est pas dessinée."
       },
       "steps": [
         {"at": 0, "text": {"sv": "Månens kärnskugga når Sydamerika från Stilla havet.", "en": "The Moon’s umbral shadow reaches South America from the Pacific.", "de": "Der Kernschatten des Mondes erreicht Südamerika vom Pazifik her.", "es": "La sombra umbral de la Luna llega a América del Sur desde el Pacífico.", "fr": "L’ombre de la Lune atteint l’Amérique du Sud depuis le Pacifique."}},
@@ -35,6 +35,31 @@
         {"at": 10000, "text": {"sv": "Skuggan har passerat Sobral och Príncipe, två platser i samma prov av Einsteins teori.", "en": "The shadow has passed over Sobral and Príncipe, two places in the same test of Einstein’s theory.", "de": "Der Schatten ist über Sobral und Príncipe gezogen, zwei Orte in derselben Prüfung von Einsteins Theorie.", "es": "La sombra ha pasado por Sobral y Príncipe, dos lugares de una misma prueba de la teoría de Einstein.", "fr": "L’ombre est passée sur Sobral et Principe, deux lieux d’une même mise à l’épreuve de la théorie d’Einstein."}}
       ],
       "track": "data/animationer/eddingtons-formorkelse-pa-principe.json"
+    },
+    {
+      "event": "atlantkabeln-1858",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["field-story-atlantic-telegraph", "wp-sunnyside-newfoundland", "wp-transatlantic-telegraph-cable"],
+      "caption": {
+        "sv": "Färden ritas i jämn fart längs kortaste vägen mellan belagda platser. Fartygen är förstorade. Källorna är oense om när kabeln tystnade: 1 september eller 20 oktober.",
+        "en": "The voyage is drawn at a steady speed along the shortest route between documented places. The ships are enlarged. Sources disagree on when the cable fell silent: 1 September or 20 October.",
+        "de": "Die Fahrt ist gleichmäßig auf dem kürzesten Weg zwischen belegten Orten gezeichnet. Die Schiffe sind vergrößert. Die Quellen nennen für das Verstummen des Kabels den 1. September oder den 20. Oktober.",
+        "es": "El viaje se dibuja a velocidad constante por la ruta más corta entre lugares documentados. Los barcos están ampliados. Las fuentes discrepan sobre cuándo enmudeció el cable: 1 de septiembre o 20 de octubre.",
+        "fr": "Le trajet est dessiné à vitesse constante par la route la plus courte entre des lieux attestés. Les navires sont agrandis. Les sources divergent sur la fin des signaux : 1er septembre ou 20 octobre."
+      },
+      "steps": [
+        {"at": 0, "hour": 0, "text": {"sv": "Den 29 juli skarvar två fartyg ihop var sin halva av kabeln, mitt på Atlanten.", "en": "On 29 July, in mid-Atlantic, two ships splice together their two halves of the cable.", "de": "Am 29. Juli verbinden zwei Schiffe mitten auf dem Atlantik ihre beiden Kabelhälften.", "es": "El 29 de julio, en medio del Atlántico, dos barcos empalman sus dos mitades del cable.", "fr": "Le 29 juillet, au milieu de l’Atlantique, deux navires raccordent leurs deux moitiés du câble."}},
+        {"at": 3600, "hour": 0, "text": {"sv": "Agamemnon går mot Irland och Niagara mot Newfoundland. De lägger ut kabeln bakom sig.", "en": "The Agamemnon heads for Ireland and the Niagara for Newfoundland, paying out the cable behind them.", "de": "Die Agamemnon fährt nach Irland, die Niagara nach Neufundland. Hinter sich legen sie das Kabel aus.", "es": "El Agamemnon va hacia Irlanda y el Niagara hacia Terranova. Tienden el cable tras de sí.", "fr": "L’Agamemnon se dirige vers l’Irlande et le Niagara vers Terre-Neuve. Ils déroulent le câble derrière eux."}},
+        {"at": 7600, "text": {"sv": "Under färden skickar fartygen signaler till varandra genom kabeln.", "en": "During the voyage, the ships send each other signals through the cable.", "de": "Während der Fahrt senden sich die Schiffe Signale durch das Kabel.", "es": "Durante el viaje, los barcos se envían señales a través del cable.", "fr": "Pendant la traversée, les navires échangent des signaux par le câble."}},
+        {"at": 11600, "hour": 159.5, "text": {"sv": "Den 5 augusti förs kabelns båda ändar i land.", "en": "On 5 August both ends of the cable are brought ashore.", "de": "Am 5. August werden beide Kabelenden an Land gebracht.", "es": "El 5 de agosto se llevan a tierra los dos extremos.", "fr": "Le 5 août, les deux extrémités sont amenées à terre."}},
+        {"at": 14600, "hour": 428.8, "text": {"sv": "Den 16 augusti går det första officiella meddelandet.", "en": "On 16 August the first official message is sent.", "de": "Am 16. August folgt die erste offizielle Nachricht.", "es": "El 16 de agosto se envía el primer mensaje oficial.", "fr": "Le 16 août, le premier message officiel est transmis."}},
+        {"at": 17600, "hour": 812.8, "text": {"sv": "Signalen blir allt sämre. Den 1 september går det sista antecknade meddelandet.", "en": "The signal gets worse and worse. On 1 September the last recorded message is sent.", "de": "Das Signal wird immer schlechter. Am 1. September folgt die letzte verzeichnete Nachricht.", "es": "La señal empeora cada vez más. El 1 de septiembre se envía el último mensaje registrado.", "fr": "Le signal se dégrade de plus en plus. Le 1er septembre passe le dernier message consigné."}}
+      ],
+      "track": "data/animationer/atlantkabeln-1858.json"
     },
     {
       "event": "halleys-komet-over-england-1066", "type": "animation", "scene": "komet", "duration": 20000, "replay": true,
