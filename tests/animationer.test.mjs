@@ -272,6 +272,24 @@ test('Lindbergh: det är natt när texten säger det', () => {
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
 });
 
+const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
+
+test('Columbus 1492: vägen är skeppsdagbokens dygnsdistanser i samma skala, och sluttiden är landstigningen', () => {
+  const { rows, start } = colTrack, datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
+  // Dygnets distans i leguas (Bournes utgåva 1906) för dygn med en enda kurs. Raden gäller kl. 6 dagen efter
+  const dagbok = { '1492-09-11': 60, '1492-09-12': 40, '1492-09-17': 39, '1492-09-18': 50, '1492-09-19': 55, '1492-09-20': 25, '1492-10-02': 25, '1492-10-03': 39, '1492-10-04': 47, '1492-10-05': 63, '1492-10-06': 57, '1492-10-07': 40, '1492-10-11': 59 };
+  for (const [dag, leguas] of Object.entries(dagbok)) {
+    const i = rows.findIndex(r => datum(r[1]) === dag);
+    assert.ok(i > 0, dag);
+    const km = vinkel([rows[i - 1][3], rows[i - 1][2]], [rows[i][3], rows[i][2]]) * 6371;
+    assert.ok(Math.abs(km / leguas - 5.29) < 0.08, `${dag}: ${(km / leguas).toFixed(2)} km per legua`);
+  }
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]));
+  const steg = columbus.steps.filter(s => s.hour !== undefined).map(s => datum(s.hour));
+  assert.deepEqual(steg, ['1492-08-03', '1492-08-09', '1492-09-08', '1492-10-07', '1492-10-12']);
+  assert.equal(columbus.steps.findLast(s => s.hour !== undefined).hour, rows.at(-1)[1]);
+});
+
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
   const m = doc.moments.find(x => x.event === 'vesuvius-79'), t = JSON.parse(fs.readFileSync(new URL(`../${m.track}`, import.meta.url)));
   const strommar = t.rows.filter(r => r[0] === 1), [vulkan, ...orter] = t.places, ut = p => [vinkel([vulkan.point[1], vulkan.point[0]], [p.point[1], p.point[0]]) * 6371, riktning([vulkan.point[1], vulkan.point[0]], [p.point[1], p.point[0]])];
