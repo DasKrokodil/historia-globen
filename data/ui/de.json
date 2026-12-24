@@ -1668,10 +1668,12 @@
   "space.show": "Auf dem Mond zeigen",
   "space.showLabel": "Auf dem Mond zeigen: {title}",
   "moment.play": "Augenblick abspielen",
+  "moment.show": "Zeit und Ort anzeigen",
   "moment.playing": "Augenblick läuft",
   "moment.replay": "Augenblick erneut abspielen",
   "moment.played": "Augenblick abgespielt",
   "moment.playLabel": "Augenblick abspielen: {title}",
+  "moment.showLabel": "Zeit und Ort anzeigen: {title}",
   "moment.sayPlaying": "Der Augenblick läuft auf der Karte: {title}",
   "moment.sayDone": "Der Augenblick ist vorbei. Der Ort bleibt auf der Karte markiert: {title}",
   "moment.hint": "Der Ring zeigt, wo es geschah. Wählen Sie ein anderes Ereignis oder schließen Sie das Faktenfeld, um ihn zu entfernen.",
@@ -2389,5 +2391,6 @@
   "animation.elapsed": "{time} Std. nach dem Start",
   "animation.afterQuake": "{time} nach dem Beben",
   "animation.open": "Animation abspielen: {year}",
+  "animation.openShow": "Zeit und Ort anzeigen: {year}",
   "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
 }
