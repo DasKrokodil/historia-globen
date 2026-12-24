@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om lapitafolket och polynesierna. Plats och år kommer ur händelserna. years går fort över den långa tiden mellan 800 f.Kr. och 900 e.Kr., som serien inte har några händelser från.",
+  "view": "world",
+  "frame": [138, -47, 264, 25],
+  "years": [[1500, -1600], [6000, -1200], [11000, -800], [13500, 900], [25500, 1350]],
+  "labels": [
+    {"event": "lapitakulturen-i-bismarckarkipelagen", "name": {"sv": "Bismarckarkipelagen", "en": "Bismarck Archipelago", "de": "Bismarck-Archipel", "es": "Archipiélago Bismarck", "fr": "Archipel Bismarck"}},
+    {"event": "gravfaltet-i-teouma", "name": {"sv": "Vanuatu", "en": "Vanuatu", "de": "Vanuatu", "es": "Vanuatu", "fr": "Vanuatu"}, "side": "east", "dy": 18},
+    {"event": "lapitafolket-nar-samoa", "name": {"sv": "Samoa", "en": "Samoa", "de": "Samoa", "es": "Samoa", "fr": "Samoa"}, "dy": -16, "keep": "wide"},
+    {"event": "lapitafolket-nar-tonga", "name": {"sv": "Tonga", "en": "Tonga", "de": "Tonga", "es": "Tonga", "fr": "Tonga"}, "dy": 14, "keep": "wide"},
+    {"event": "polynesier-nar-hawaii", "name": {"sv": "Hawaii", "en": "Hawaiʻi", "de": "Hawaii", "es": "Hawái", "fr": "Hawaï"}, "keep": "all"},
+    {"event": "polynesier-nar-sallskapsoarna", "name": {"sv": "Sällskapsöarna", "en": "Society Islands", "de": "Gesellschaftsinseln", "es": "Islas de la Sociedad", "fr": "Îles de la Société"}, "side": "east", "dy": 18},
+    {"event": "polynesier-nar-rapa-nui", "name": {"sv": "Rapa Nui", "en": "Rapa Nui", "de": "Rapa Nui", "es": "Rapa Nui", "fr": "Rapa Nui"}, "side": "west", "dy": 14, "keep": "all"},
+    {"event": "polynesier-nar-marquesas", "name": {"sv": "Marquesasöarna", "en": "Marquesas Islands", "de": "Marquesas-Inseln", "es": "Islas Marquesas", "fr": "Îles Marquises"}, "side": "west", "dy": -14},
+    {"event": "polynesier-nar-aotearoa", "name": {"sv": "Aotearoa (Nya Zeeland)", "en": "Aotearoa (New Zealand)", "de": "Aotearoa (Neuseeland)", "es": "Aotearoa (Nueva Zelanda)", "fr": "Aotearoa (Nouvelle-Zélande)"}, "dy": 2, "keep": "all"}
+  ]
+}

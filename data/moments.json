@@ -795,6 +795,104 @@
         }
       ],
       "track": "data/animationer/mohenjo-daro.json"
+    },
+    {
+      "event": "lapitakulturen-i-bismarckarkipelagen",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "petchey-kirch-2019-toaga",
+        "burley-2012-nukuleka",
+        "b4a1a1-2025-stilla-havet",
+        "wilmshurst-2011-ostpolynesien",
+        "ioannidis-2021-polynesien",
+        "snl-new-zealands-historie",
+        "wp-easter-island"
+      ],
+      "events": [
+        "lapitakulturen-i-bismarckarkipelagen",
+        "gravfaltet-i-teouma",
+        "lapitafolket-nar-samoa",
+        "lapitafolket-nar-tonga",
+        "polynesier-nar-hawaii",
+        "polynesier-nar-sallskapsoarna",
+        "polynesier-nar-rapa-nui",
+        "polynesier-nar-marquesas",
+        "polynesier-nar-aotearoa"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval och visar inga resvägar. Åren är ungefärliga: en punkt tonas in under hela spannet, och källorna skiljer sig. Lapitakulturen kan ha börjat först omkring 1300 f.Kr. En stor genomgång från 2011 sätter Hawaii, Rapa Nui, Marquesasöarna och Aotearoa till omkring 1190–1290, och Hawaii kan alltså vara senare än här. Åren går olika fort.",
+        "en": "The dots are a selection and show no routes. The years are approximate: a dot fades in over the whole range, and the sources differ. The Lapita culture may have begun only around 1300 BC. A large 2011 review dates Hawaiʻi, Rapa Nui, the Marquesas and Aotearoa to about 1190–1290, so Hawaiʻi may be later than shown here. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl und zeigen keine Reisewege. Die Jahre sind ungefähr: Ein Punkt wird über die ganze Zeitspanne eingeblendet, und die Quellen weichen voneinander ab. Die Lapita-Kultur begann vielleicht erst um 1300 v. Chr. Eine große Auswertung von 2011 datiert Hawaii, Rapa Nui, die Marquesas und Aotearoa auf etwa 1190–1290; Hawaii könnte also später sein als hier. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección y no muestran rutas. Los años son aproximados: cada punto aparece poco a poco a lo largo de todo el intervalo, y las fuentes difieren. La cultura lapita pudo empezar solo hacia 1300 a. C. Una gran revisión de 2011 fecha Hawái, Rapa Nui, las Marquesas y Aotearoa hacia 1190–1290, así que Hawái podría ser posterior a lo que se ve aquí. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection et ne montrent aucun itinéraire. Les dates sont approximatives : chaque point apparaît peu à peu sur tout l’intervalle, et les sources divergent. La culture lapita n’a peut-être commencé que vers 1300 av. J.-C. Une grande synthèse de 2011 date Hawaï, Rapa Nui, les Marquises et Aotearoa d’environ 1190–1290 ; Hawaï pourrait donc être plus tardif qu’ici. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Lapitakulturen, känd för sin mönstrade keramik, växer fram i Bismarckarkipelagen.",
+            "en": "The Lapita culture, known for its patterned pottery, emerges in the Bismarck Archipelago.",
+            "de": "Die Lapita-Kultur, bekannt für ihre gemusterte Keramik, entsteht im Bismarck-Archipel.",
+            "es": "La cultura lapita, conocida por su cerámica decorada, surge en el archipiélago Bismarck.",
+            "fr": "La culture lapita, connue pour sa poterie décorée, apparaît dans l’archipel Bismarck."
+          }
+        },
+        {
+          "at": 6000,
+          "text": {
+            "sv": "Lapitafolket seglar österut, till Vanuatu, Samoa och Tonga.",
+            "en": "The Lapita people sail east, to Vanuatu, Samoa and Tonga.",
+            "de": "Die Lapita-Leute segeln nach Osten: nach Vanuatu, Samoa und Tonga.",
+            "es": "El pueblo lapita navega hacia el este: a Vanuatu, Samoa y Tonga.",
+            "fr": "Le peuple lapita navigue vers l’est : Vanuatu, Samoa et Tonga."
+          }
+        },
+        {
+          "at": 11200,
+          "text": {
+            "sv": "Sedan dröjer det länge. Polynesisk kultur växer fram i Tonga och Samoa.",
+            "en": "Then a long time passes. Polynesian culture develops in Tonga and Samoa.",
+            "de": "Dann vergeht lange Zeit. In Tonga und Samoa entsteht die polynesische Kultur.",
+            "es": "Después pasa mucho tiempo. En Tonga y Samoa se forma la cultura polinesia.",
+            "fr": "Puis un long temps s’écoule. La culture polynésienne se forme aux Tonga et aux Samoa."
+          }
+        },
+        {
+          "at": 15500,
+          "text": {
+            "sv": "Polynesiska sjöfarare når öarna i öster: Hawaii, Sällskapsöarna, Rapa Nui och Marquesasöarna.",
+            "en": "Polynesian navigators reach the islands of the east: Hawaiʻi, the Society Islands, Rapa Nui and the Marquesas.",
+            "de": "Polynesische Seefahrer erreichen die Inseln im Osten: Hawaii, die Gesellschaftsinseln, Rapa Nui und die Marquesas.",
+            "es": "Los navegantes polinesios alcanzan las islas del este: Hawái, las islas de la Sociedad, Rapa Nui y las Marquesas.",
+            "fr": "Les navigateurs polynésiens atteignent les îles de l’Est : Hawaï, les îles de la Société, Rapa Nui et les Marquises."
+          }
+        },
+        {
+          "at": 22000,
+          "text": {
+            "sv": "Mellan omkring 1250 och 1350 kommer de till Aotearoa, Nya Zeeland.",
+            "en": "Between about 1250 and 1350 they come to Aotearoa, New Zealand.",
+            "de": "Zwischen etwa 1250 und 1350 kommen sie nach Aotearoa, Neuseeland.",
+            "es": "Entre 1250 y 1350, aproximadamente, llegan a Aotearoa, Nueva Zelanda.",
+            "fr": "Entre 1250 et 1350 environ, ils arrivent en Aotearoa, la Nouvelle-Zélande."
+          }
+        },
+        {
+          "at": 26500,
+          "text": {
+            "sv": "Årtalen kommer från arkeologin. Öarnas folk har också egna berättelser, som på Rapa Nui om hövdingen Hotu Matuʻa.",
+            "en": "The dates come from archaeology. The islanders also have their own accounts, such as the one of the chief Hotu Matuʻa on Rapa Nui.",
+            "de": "Die Jahreszahlen stammen aus der Archäologie. Die Inselvölker haben auch eigene Überlieferungen, auf Rapa Nui etwa die vom Häuptling Hotu Matuʻa.",
+            "es": "Las fechas proceden de la arqueología. Los isleños tienen además sus propios relatos, como el del jefe Hotu Matuʻa en Rapa Nui.",
+            "fr": "Les dates viennent de l’archéologie. Les insulaires ont aussi leurs propres récits, comme celui du chef Hotu Matuʻa à Rapa Nui."
+          }
+        }
+      ],
+      "track": "data/animationer/lapitakulturen-i-bismarckarkipelagen.json"
     }
   ],
   "journeys": [
