@@ -12283,6 +12283,8 @@
     {"id": "wp-sicily", "title": "Sicily – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sicily", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
     {"id": "wp-veneto", "title": "Veneto – Wikipedia", "url": "https://en.wikipedia.org/wiki/Veneto", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
     {"id": "wp-campania", "title": "Campania – Wikipedia", "url": "https://en.wikipedia.org/wiki/Campania", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
-    {"id": "wp-andalusia", "title": "Andalusia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Andalusia", "license": "CC BY-SA 4.0", "checked": "2026-12-15"}
+    {"id": "wp-andalusia", "title": "Andalusia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Andalusia", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "wp-san-lorenzo-rome", "title": "San Lorenzo (Rome) – Wikipedia", "url": "https://en.wikipedia.org/wiki/San_Lorenzo_(Rome)", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
+    {"id": "wp-saint-clair-sur-epte", "title": "Saint-Clair-sur-Epte – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint-Clair-sur-Epte", "license": "CC BY-SA 4.0", "checked": "2026-12-24"}
   ]
 }

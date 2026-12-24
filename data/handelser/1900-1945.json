@@ -777,8 +777,8 @@
       "location": {
         "type": "Point",
         "coordinates": [
-          12.4542,
-          41.9028
+          12.515745,
+          41.897102
         ]
       },
       "locationPrecision": "region",
@@ -805,7 +805,7 @@
       },
       "sources": [
         "wp-maria-montessori",
-        "wd-sistine-chapel-ceiling"
+        "wp-san-lorenzo-rome"
       ],
       "review": "source-checked"
     },

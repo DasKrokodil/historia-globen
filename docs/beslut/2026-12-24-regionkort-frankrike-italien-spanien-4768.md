@@ -8,7 +8,7 @@
 
 | Region | Händelser |
 |---|---:|
-| Île-de-France | 38 |
+| Île-de-France | 39 |
 | Auvergne-Rhône-Alpes | 8 |
 | Hauts-de-France | 7 |
 | Grand Est | 5 |
@@ -22,8 +22,9 @@
 
 ## Så byggdes de
 
-- **Gränsen** slås ihop av `tools/platser_gransar.py` ur Natural Earth 5.1.2 och skrivs som `boundary.admin1: "ITA:Lazio"`. De officiella listorna står i [granskningen](../granskningar/2026-12-16-regionniva-3760.md). Två hål är äkta: Vatikanstaten i Lazio och Enclave des Papes (hör till Provence-Alpes-Côte d’Azur) i Auvergne-Rhône-Alpes.
+- **Gränsen** slås ihop av `tools/platser_gransar.py` ur Natural Earth 5.1.2 och skrivs som `boundary.admin1: "ITA:Lazio"`. De officiella listorna står i [granskningen](../granskningar/2026-12-16-regionniva-3760.md). Två hål finns i källan: Enclave des Papes (hör till Provence-Alpes-Côte d’Azur) i Auvergne-Rhône-Alpes, och Vatikanstaten i Lazio. Vatikanhålet är bara en symbol (cirka 110 × 110 m), så det är listan `includeEvents` på Vatikanstaten som håller isär händelserna, inte hålet. En ny händelse i Vatikanen måste därför listas där.
 - **Vatikanstaten och Monaco räknas inte till regionerna.** En region följer nu samma regel som sitt land: det ett annat land listar i `includeEvents` hör inte dit. Monaco listar därför sina två händelser, som förut räknades också till Frankrike och Italien.
+- **Saint-Clair-sur-Epte** (fördraget 911) ligger strax utanför den förenklade gränsen och listas i `includeEvents` på Île-de-France.
 - **Pauser.** Lazio och Toscana har fler än nio händelser utan markering och får egna listor i `localStops`, som [Kalifornien](2026-12-16-lokala-regionpauser-3751.md). Urvalet är ett förslag, spritt över tiden, och kan bytas ut i `data/platser.json`.
 - **Typen** är `region` på alla elva. Andalusien är en autonom region (*comunidad autónoma*); det står i inledningen.
 - **Händelser med ungefärlig plats** står kvar på kortet där markören ligger, på samma sätt som på landskorten. Det gäller till exempel korstågen (Clermont) och revolutionerna 1848 (Palermo).
