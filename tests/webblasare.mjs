@@ -3480,6 +3480,43 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Språkens historia (?prova=sprakhistoria): fyra lägen på ett mörkt klot, kort med källa, bara i provläget, utan sidledsrullning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#prova-sprak').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakhistoria|data\/sprak\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=sprakhistoria`);
+      const d = tp.locator('#prova-sprak');
+      await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
+      for (const lage of ['roster', 'slakt', 'moten', 'ensamma']) {
+        await d.locator(`input[value="${lage}"]`).check({ force: true });
+        const rader = d.locator('.prova-sprak-lista button');
+        if (await rader.count() < 3) throw new Error(`${lage}: färre än tre poster`);
+        for (let i = 0; i < await rader.count(); i++) {
+          await rader.nth(i).click();
+          const m = await d.evaluate(x => ({ kalla: !!x.querySelector('.prova-sprak-kort .prova-sprak-kalla a'), vald: x.querySelectorAll('.prova-sprak-lista [aria-pressed="true"]').length,
+            nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
+          if (!m.kalla || m.vald !== 1 || m.nycklar || m.bred) throw new Error(`${lage}, post ${i}: ${JSON.stringify(m)}`);
+        }
+        if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
+      }
+      // Tiden ändrar vad som lyser: vid tidens början går inget att läsa, senare gör det det
+      await d.locator('input[value="roster"]').check({ force: true });
+      const tid = d.locator('#prova-sprak-tid');
+      await tid.focus(); await tp.keyboard.press('Home');
+      const forst = await d.getAttribute('data-tanda');
+      await tid.fill('600');
+      if (forst !== '0' || !(Number(await d.getAttribute('data-tanda')) > 0)) throw new Error('tiden ändrar inte vilka språk som lyser');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakhistoria.png`) });
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('#prova-sprak-oppna').click(); // en ny WebGL-yta varje gång
+      await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Välj en väg (#4463): introduktionens sista steg erbjuder Överraska mig och en berättelse, bara med ?prova=overraska', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
