@@ -802,6 +802,7 @@
         "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
         "biome6000",
+        "bita-forsythe-2023-gedi",
         "bolliger-ploca-micov-grad",
         "bondevik-2024-storegga",
         "boualam-2021-malaria-europa",
@@ -1398,6 +1399,7 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
+        "carter-2019-angkor-wat",
         "doronzo-2022-vesuvius",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
@@ -6921,6 +6923,7 @@
         "wp-oghuz-yabgu-state",
         "wp-ohalo-ii",
         "wp-ohio",
+        "wp-ohlange-high-school",
         "wp-ohsumi",
         "wp-ohthere",
         "wp-oirat-confederation",
@@ -14471,6 +14474,12 @@
       ]
     },
     {
+      "license": "© AAAS (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "shady-2001-caral"
+      ]
+    },
+    {
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
@@ -14483,9 +14492,21 @@
       ]
     },
     {
+      "license": "© Agência Brasil (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "agencia-brasil-pelo-telefone-100-ar"
+      ]
+    },
+    {
       "license": "© All India Football Federation (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "aiff-history"
+      ]
+    },
+    {
+      "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "chirikure-2013-stora-zimbabwe"
       ]
     },
     {
@@ -14546,6 +14567,12 @@
       ]
     },
     {
+      "license": "© Elsevier (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "dinapoli-2020-rapa-nui"
+      ]
+    },
+    {
       "license": "© Empire State Realty Trust (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "esbnyc-history"
@@ -14564,6 +14591,12 @@
       ]
     },
     {
+      "license": "© English Heritage (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "english-heritage-building-stonehenge"
+      ]
+    },
+    {
       "license": "© Florida Museum of Natural History (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "floridamuseum-andinska-tamdjur"
@@ -14575,6 +14608,7 @@
         "un-member-south-sudan",
         "un-member-tanzania",
         "un-rio-1992",
+        "un-s-1994-717-valet-i-sydafrika",
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
@@ -14619,8 +14653,15 @@
       ]
     },
     {
+      "license": "© Intendencia de Montevideo (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "montevideo-100-ar-la-cumparsita"
+      ]
+    },
+    {
       "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ipu-1994-sydafrika",
         "ipu-kvinnors-rostratt"
       ]
     },
@@ -14643,6 +14684,7 @@
         "lex-gronlands-selvstyre",
         "lex-hans-egede",
         "lex-kielerfreden",
+        "lex-mohenjo-daro",
         "lex-nuuk",
         "lex-ostgronlandssagen",
         "lex-saqqaq-kulturen",
@@ -14812,6 +14854,12 @@
       ]
     },
     {
+      "license": "© Nelson Mandela Foundation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmf-biografi"
+      ]
+    },
+    {
       "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
       "sourceIds": [
         "nmf-prepared-to-die"
@@ -14919,7 +14967,9 @@
       "license": "© Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-gronland",
-        "snl-gronlands-historie-til-1500"
+        "snl-gronlands-historie-til-1500",
+        "snl-kheopspyramiden",
+        "snl-original-dixieland-jazz-band"
       ]
     },
     {
@@ -15194,6 +15244,12 @@
       ]
     },
     {
+      "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "uct-timbuktu-historia"
+      ]
+    },
+    {
       "license": "© WHO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "who-fenner-1988-kap-22",
@@ -15220,6 +15276,12 @@
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författarna och Cambridge University Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "covey-quave-2025-cuzco"
       ]
     },
     {
