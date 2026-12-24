@@ -58,11 +58,11 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     kamera(ms) {
       const h = dagFor(ms) * (iKm ? 1 : 24), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
       const [, la, lo, zoom] = a.map((x, j) => x + (b[j] - x) * del);
-      return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.72 : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
+      return { lat: la, lon: lo, zoom: zoom * (smal() ? (iKm ? 0.86 : 0.72) : 1), utanMarkorer: true }; // andra händelsers märken hör inte till berättelsen
     },
     egenKlocka: true,
     utanSken: true,
-    platser: tr.places.map(p => { const r = platser[p.row]; return `${text(p.name)} ${nar(r)}`; }).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    platser: tr.places.map(p => { const r = platser[p.row]; return `${text(p.name)} ${nar(r)}`.trim(); }).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, BW, BH, u) {
       const x = lo => (lo + 180) / 360 * BW, y = la => (90 - la) / 180 * BH;
       const duk = document.createElement('canvas'), c = duk.getContext('2d'); duk.width = W; duk.height = H;
