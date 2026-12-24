@@ -4073,6 +4073,7 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
+      { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
       { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
