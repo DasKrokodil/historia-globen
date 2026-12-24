@@ -3146,7 +3146,7 @@ async function run(browser, vp) {
     try {
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const antal = n => tp.locator(`#globe-canvas[data-rymdobjekt="${n}"]`).waitFor({ state: 'attached', timeout: T.load });
-      const objekt = () => tp.locator('#rymd-skyltar .prova-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
+      const objekt = () => tp.locator('#rymd-skyltar .rymd-namn').evaluateAll(l => l.map(e => e.dataset.objekt).sort().join());
       const lage = () => tp.locator('#rymd-skyltar').evaluate(e => [...e.children].map(c => c.style.transform).join());
       await ladda(`${BASE}#y=1956`);
       await antal(0);
@@ -3177,7 +3177,7 @@ async function run(browser, vp) {
       await antal(0);
       if (await tp.locator('#rymd-skyltar').isVisible() || await tp.locator('#rymd-note').isVisible()) throw new Error('skyltar eller bildtext syns avstängda');
       await ladda(`${BASE}?lugnt=igen#y=1999`);
-      await tp.locator('#rymd-skyltar .prova-namn').first().waitFor({ state: 'attached', timeout: T.load });
+      await tp.locator('#rymd-skyltar .rymd-namn').first().waitFor({ state: 'attached', timeout: T.load });
       await antal(0);
       if (await tp.locator('#rymd-val').isChecked()) throw new Error('valet kommer inte ihåg');
       await oppnaMenyval(tp, '#btn-layers');

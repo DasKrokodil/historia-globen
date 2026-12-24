@@ -28,7 +28,7 @@ export async function createRymden(app) {
   const grupp = new THREE.Group();
   globe.group.add(grupp);
   const skyltar = document.createElement('div');
-  skyltar.id = 'rymd-skyltar'; skyltar.className = 'prova-namn-lager';
+  skyltar.id = 'rymd-skyltar'; skyltar.className = 'rymd-namn-lager';
   skyltar.setAttribute('role', 'group'); skyltar.setAttribute('aria-label', ui('layer.spaceObjects'));
   $('labels').before(skyltar); // före markörerna: händelserna ligger överst och får trycket
   let aktiva = [], tid = 0, forra = null, stoppad = false, pxNu = 0, pa = true;
@@ -96,7 +96,7 @@ export async function createRymden(app) {
     const event = data.byId[o.obj.event];
     const skylt = document.createElement(event ? 'button' : 'span');
     if (event) { skylt.type = 'button'; skylt.setAttribute('aria-label', ui('rymd.open', { name: t(o.obj.name) })); skylt.addEventListener('click', () => app.select(event.id, false)); }
-    skylt.className = 'prova-namn'; skylt.dataset.objekt = o.obj.id;
+    skylt.className = 'rymd-namn'; skylt.dataset.objekt = o.obj.id;
     const namn = document.createElement('span');
     namn.textContent = t(o.obj.name);
     skylt.append(namn);
