@@ -4029,11 +4029,12 @@ async function run(browser, vp) {
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
-      { id: 'tjernobylkatastrofen', scen: 'nedfall', aret: 1986 },
-      { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', aret: 1945 },
+      { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
+      { id: 'apollo-11', scen: 'manfard', ar: 1969 },
     ];
-    for (const { id, scen, aret = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
+    for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -4069,7 +4070,7 @@ async function run(browser, vp) {
         const efter = await gula();
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${scen}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
-        if (ar !== aret) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
         if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
