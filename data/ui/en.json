@@ -1036,7 +1036,7 @@
   "legend.spreadCoastToday": "Outside 80,000–7,500 years ago there is no coastline model here: Africa follows today’s coast, and the other areas are not clipped.",
   "legend.spreadSources": "Sources:",
   "legend.flowTitle": "Flow (test)",
-  "legend.flowUnit": "One dot stands for {n} people.",
+  "legend.flowUnit": "One dot stands for {n} people over one decade.",
   "legend.flowProv": "TEST DATA: the numbers are made up to test the technology. They do not show how many people were carried along the routes.",
   "legend.spreadDetails": "summary and sources",
   "legend.and": " and ",
@@ -1907,6 +1907,7 @@
   "humor.locked": "Humorous texts are off in lessons and the Same-time Hunt.",
   "humor.langOnly": "Humour versions exist only in Swedish and English.",
   "humor.badge": "SATIRE – not source text",
+  "humor.draftBadge": "SATIRE, draft – not approved and not a source text",
   "humor.statusOn": "Humorous texts on",
   "humor.statusOff": "Humorous texts off",
   "detail.perspectives.title": "The same war, other names",
@@ -2195,5 +2196,8 @@
   "resa.extraAge": "When was this? {title}",
   "resa.extraDone": "{n} of {goal} right! +{pay} coins",
   "resa.backToMachine": "To the time machine",
-  "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!"
+  "resa.tick.extra": "No coins for fuel? Here is an extra job. You always get paid!",
+  "prova.rymden.note": "Schematic orbits, not real positions or heights",
+  "prova.rymden.stop": "Stop the orbits",
+  "prova.rymden.start": "Start the orbits"
 }

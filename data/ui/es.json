@@ -1036,7 +1036,7 @@
   "legend.spreadCoastToday": "Fuera del periodo de hace 80 000–7500 años no hay aquí modelo de la costa: África sigue la costa actual y las demás áreas no se recortan.",
   "legend.spreadSources": "Fuentes:",
   "legend.flowTitle": "Flujo (prueba)",
-  "legend.flowUnit": "Un punto representa a {n} personas.",
+  "legend.flowUnit": "Un punto representa a {n} personas durante una década.",
   "legend.flowProv": "DATOS DE PRUEBA: las cifras son inventadas para probar la técnica. No muestran cuántas personas fueron llevadas por estas rutas.",
   "legend.spreadDetails": "resumen y fuentes",
   "legend.and": " y ",
@@ -1907,6 +1907,7 @@
   "humor.locked": "Los textos de humor están desactivados en las lecciones y en la Caza de la simultaneidad.",
   "humor.langOnly": "Las versiones con humor solo existen en sueco e inglés.",
   "humor.badge": "SÁTIRA – no es texto de la fuente",
+  "humor.draftBadge": "SÁTIRA, borrador: sin aprobar y no es un texto de fuente",
   "humor.statusOn": "Textos de humor activados",
   "humor.statusOff": "Textos de humor desactivados",
   "detail.perspectives.title": "La misma guerra, otros nombres",
@@ -2195,5 +2196,8 @@
   "resa.extraAge": "¿Cuándo fue esto? {title}",
   "resa.extraDone": "¡{n} de {goal} bien! +{pay} monedas",
   "resa.backToMachine": "A la máquina del tiempo",
-  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!"
+  "resa.tick.extra": "¿Sin monedas para combustible? Hay un trabajo extra. ¡Siempre hay paga!",
+  "prova.rymden.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
+  "prova.rymden.stop": "Detener las órbitas",
+  "prova.rymden.start": "Iniciar las órbitas"
 }
