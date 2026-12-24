@@ -3372,6 +3372,64 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Platsrutan (?prova=platsruta): ett tryck och Enter visar riket då och platsen i dag utan att ändra år, zoom eller läge, och Lämna Följ återställer (#4767)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const lage = () => tp.evaluate(() => {
+        const [la, lo, z] = (/[#&]c=([^&]+)/.exec(location.hash)?.[1] ?? '').split(',').map(Number);
+        return { ar: document.getElementById('year-big').textContent.trim(), la, lo, z, fokus: !document.getElementById('focus-bar').hidden, platt: !document.getElementById('flat-view').hidden };
+      });
+      const samma = (a, b) => a.ar === b.ar && a.fokus === b.fokus && a.platt === b.platt && Math.abs(a.z - b.z) < 0.02 && Math.abs(a.la - b.la) < 0.2 && Math.abs(a.lo - b.lo) < 0.2;
+      const ruta = tp.locator('#platsruta');
+      await ladda(`${BASE}?prova=platsruta#y=1700&c=50,11,3&l=areas,events`);
+      // Raden Länder och landskap här visar att gränserna under mitten har laddats; då går trycket att göra
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+      await tp.waitForTimeout(1200); // adressens kamera har landat och adressen är skriven
+      let fore = await lage();
+      // Enter: rutan för mitten av vyn, med riket år 1700 och Tyskland i dag, och inget annat ändras
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await ruta.waitFor({ state: 'visible', timeout: T.step });
+      const s = await tp.evaluate(() => { const r = document.getElementById('platsruta'), b = r.getBoundingClientRect(); return { text: r.innerText, inne: b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight,
+        sid: document.documentElement.scrollWidth > innerWidth, lag: [...r.querySelectorAll('button')].filter(x => x.getBoundingClientRect().height < 44).map(x => x.textContent), fokus: r.contains(document.activeElement) }; });
+      if (!/^\D*1700/.test(s.text) || !/Läs om /.test(s.text) || !/I dag/.test(s.text) || !/Öppna Tyskland/.test(s.text) || /prova\./.test(s.text)) throw new Error(`rutan säger: ${s.text}`);
+      if (!s.inne || s.sid || s.lag.length || !s.fokus) throw new Error(JSON.stringify(s));
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-platsruta.png`) });
+      await tp.keyboard.press('Escape');
+      await ruta.waitFor({ state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.id === 'globe-canvas'))) throw new Error('Escape lade inte fokus på globen');
+      // Ett tryck på land: leta en punkt utan markör, från mitten och utåt
+      const b = await tp.locator('#globe-canvas').boundingBox();
+      let traff = null;
+      for (const [dx, dy] of [[0, 0], [30, -20], [-30, -20], [30, 25], [-30, 25], [0, -45], [55, 0], [-55, 0], [0, 50]]) {
+        const x = b.x + b.width / 2 + dx, y = b.y + b.height / 2 + dy;
+        if (!(await tp.evaluate(([px, py]) => document.elementFromPoint(px, py)?.id === 'globe-canvas', [x, y]))) continue;
+        fore = await lage(); // ett tryck som träffade en markör flyttar globen: jämför med läget just före det här trycket
+        await tp.touchscreen.tap(x, y);
+        if (await ruta.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) { traff = [x, y]; break; }
+        await tp.evaluate(() => document.querySelector('#detail:not([hidden]) [data-close]')?.click());
+        await tp.waitForTimeout(1500);
+      }
+      if (!traff) throw new Error('inget tryck på land visade rutan');
+      await tp.waitForTimeout(700);
+      const efter = await lage();
+      if (!samma(fore, efter)) throw new Error(`trycket ändrade vyn: ${JSON.stringify({ fore, efter })}`);
+      if (!(await tp.locator('#detail').isHidden())) throw new Error('trycket öppnade ett kort');
+      // Knappen öppnar platsen, året flyttas, och Lämna Följ ställer tillbaka år, zoom och läge
+      await tp.locator('#platsruta .empire-area-choices').last().locator('button').last().click();
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /f=place:/.test(location.hash), null, { timeout: T.step });
+      if (await ruta.isVisible()) throw new Error('rutan stod kvar när platsen öppnades');
+      await tp.locator('#detail [data-end-theme]').click({ timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.waitForTimeout(1800); // flygningen tillbaka
+      const ute = await lage();
+      if (!samma(fore, ute)) throw new Error(`Lämna Följ återställde inte: ${JSON.stringify({ fore, ute })}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `rutan: ${s.text.replace(/\s+/g, ' ')}`;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer (?prova=animationer): månskuggan spelas, stoppas och stängs med knapparna och Escape, slutbild vid minskad rörelse och i Platt karta, inget utan parametern (#4739)', async () => {
     const id = 'eddingtons-formorkelse-pa-principe';
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;

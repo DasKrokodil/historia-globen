@@ -723,7 +723,7 @@ async function start() {
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
     // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
-    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
+    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
@@ -747,7 +747,7 @@ async function start() {
     // Provläget ?prova=tryck (#4495) tar platsens och rikets plats: närmaste händelser i en bubbla
     if (!hit && !rh && app.tryck) { app.tryck(ll, x, y, pointerType); return; }
     // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
-    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) pickEmpireArea(ll, x, y);
+    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) pickEmpireArea(ll, x, y);
   };
   // Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.
   // Ett senare klick vinner om laddningen hinner bli klar efter det.
@@ -1346,6 +1346,14 @@ async function start() {
   if (isProva('figurer')) {
     try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+  }
+  // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. På som standard i dev (PA_PA_DEV)
+  if (isProva('platsruta')) {
+    try {
+      (await import('./platsruta.js')).createPlatsruta(app, {
+        rikenVid: (ll, pointerType) => (!areas.enabled || state.faded.has('areas') ? null : empireChoicesAt(ll, flatMap.hidden ? null : flatTol(pointerType))), visaRike: val => showEmpireChoice(val, true),
+      });
+    } catch (err) { console.error('Platsrutan kunde inte startas', err); }
   }
   // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
   if (isProva('tryck')) {
