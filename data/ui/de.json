@@ -1841,6 +1841,8 @@
   "geo.switch.earth": "Erdgeschichte",
   "geo.crumbs.label": "Ebene der Erdgeschichte",
   "geo.crumbs.root": "Erdgeschichte",
+  "geo.crumbs.rootShort": "Erde",
+  "geo.more": "Mehr",
   "geo.crumbs.show": "{name} anzeigen",
   "geo.span": "Zeitspanne: {from} → {to}",
   "geo.mark.today": "Der Globus zeigt die heutige Küste, nicht die Erde, wie sie damals aussah. Die Kontinente lagen an anderen Stellen.",
