@@ -12439,10 +12439,12 @@
     {
       "license": "Public domain (NOAA)",
       "sourceIds": [
+        "ncei-japan-2011",
         "ncei-krakatau-1883",
         "noaa-deepwater-horizon",
         "noaa-ncei-tsunami-1960",
         "noaa-ncei-tsunami-2004",
+        "noaa-ncei-tsunami-2011",
         "noaa-sos-chile-1960",
         "noaa-sos-sumatra-2004"
       ]
