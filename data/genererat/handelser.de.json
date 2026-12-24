@@ -3290,6 +3290,7 @@
 "slaget-vid-kinesiska-farmen":{"place":{"de":"Nördlich des Großen Bittersees, östlich des Suezkanals"},"title":{"de":"Schlacht an der Chinesischen Farm"}},
 "slaget-om-suez-1973":{"place":{"de":"Die Stadt Suez, Ägypten"},"title":{"de":"Schlacht um Suez und die letzte Waffenruhe"}},
 "sputnik":{"place":{"de":"Baikonur, Kasachstan"},"title":{"de":"Sputnik 1, der erste Satellit"}},
+"laika-sputnik-2-1957":{"place":{"de":"Baikonur, Kasachstan (damals Sowjetunion)"},"title":{"de":"Laika, das erste Tier in einer Umlaufbahn"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "apollo-11":{"place":{"de":"Kennedy Space Center, Florida (Start)"},"title":{"de":"Apollo 11 landet auf dem Mond"},"note":{"title":{"de":"Die Quellen unterscheiden sich bei Armstrongs ersten Worten"}}},
 "apollo-12":{"place":{"de":"Kennedy Space Center, Florida (Start)"},"title":{"de":"Apollo 12 landet auf dem Mond"}},
 "apollo-14":{"place":{"de":"Kennedy Space Center, Florida (Start)"},"title":{"de":"Apollo 14 landet auf dem Mond"}},
