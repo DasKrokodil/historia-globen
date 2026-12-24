@@ -54,6 +54,7 @@ js/overraska-urval.js   vilka fun facts som får överraska, första meningen i 
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
+js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
@@ -197,7 +198,7 @@ data/perioder.json    epoker i fyra indelningar: Lgr22 (fem perioder), Nordens f
 data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än
 data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns bara i provläget ?prova=jorden (#51)
-data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
+data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
 data/jordens/slakten.json  36 släkten ur PBDB: spann i Ma, några fyndplatser av i dag, källor, byggd av tools/jordens_slakten.py; läses inte av appen än (#52)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)

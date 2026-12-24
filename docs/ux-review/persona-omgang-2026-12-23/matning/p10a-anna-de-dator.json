@@ -1,0 +1,98 @@
+{
+ "enhet": "dator",
+ "språk": "de",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 24,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 127,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 44,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster.gcluster-list \"3 nahe beieinanderliegende Ereignisse: 2\"",
+    "tacks_av": "footer.timebar \"Tour: Der Holocaust: eine Tour für den U\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Der Spanische Bürgerkrieg, 1936–1939: på\"",
+    "tacks_av": "section#tour-card.tour-card \"Schritt 3 von 20 Vorlesen × Der Holocaus\"",
+    "rutor": "179×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Das Erdbeben von Erzincan, 27. Dezember \"",
+    "tacks_av": "img",
+    "rutor": "299×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Linear-B-Tafeln in Pylos gefunden, 4. Ap\"",
+    "tacks_av": "span.fig-caption-text \"Ein deutscher Reisepass mit rotem J, der\"",
+    "rutor": "333×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Das Dorfmuseum in Bukarest öffnet, 1936:\"",
+    "tacks_av": "img",
+    "rutor": "345×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "summary \"Zeichen\"",
+    "storlek": "56×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#tour-progress.tour-progress \"Schritt 3 von 20\"",
+    "storlek": "11 px",
+    "text": "Schritt 3 von 20"
+   },
+   {
+    "var": "h2#tour-name.tour-name \"Der Holocaust: eine Tour für den Unterri\"",
+    "storlek": "11.5 px",
+    "text": "Der Holocaust: eine Tour für d"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Der Spanische Bürgerkrieg, 1936–1939: på\"",
+    "b": "section#tour-card.tour-card \"Schritt 3 von 20 Vorlesen × Der Holocaus\"",
+    "yta": 2534
+   },
+   {
+    "a": "button.glabel \"Der Spanische Bürgerkrieg, 1936–1939: på\"",
+    "b": "div#tour-bar.tour-bar \"Weiterlesen ↓ Mit einer Aufgabe fortfahr\"",
+    "yta": 2126
+   },
+   {
+    "a": "button.glabel.glabel-near \"Das Erdbeben von Erzincan, 27. Dezember \"",
+    "b": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "yta": 7185
+   },
+   {
+    "a": "button.glabel.glabel-near \"Linear-B-Tafeln in Pylos gefunden, 4. Ap\"",
+    "b": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "yta": 5517
+   },
+   {
+    "a": "button.glabel.glabel-near \"Das Dorfmuseum in Bukarest öffnet, 1936:\"",
+    "b": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "yta": 7156
+   },
+   {
+    "a": "section#detail.detail.detail-card \"Über das Ereignis\"",
+    "b": "footer.timebar \"Tour: Der Holocaust: eine Tour für den U\"",
+    "yta": 9343
+   }
+  ],
+  "fri_glob_procent": 42
+ }
+}
