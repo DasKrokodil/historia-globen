@@ -1387,6 +1387,11 @@ async function start() {
     try { (await import('./kallkritik.js')).createKallkritik(app); }
     catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
   }
+  // Provläget Språklabbet (#4200): bara med ?prova=sprakbord i dev-bygget
+  if (isProva('sprakbord')) {
+    try { await (await import('./sprakbord.js')).createSprakbord(app); }
+    catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
+  }
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
   if (isProva('latin')) {
     try { await (await import('./skojlatin.js')).createSkojlatin(); }

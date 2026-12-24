@@ -3219,10 +3219,10 @@ async function run(browser, vp) {
       // Cheopspyramiden (#4681): stilla figur på Giza, och ett klick på den öppnar samma kort som markören
       await tp.goto('about:blank'); // bara nytt hashvärde skulle inte ladda om sidan
       await ladda(`${BASE}?prova=figurer#y=-2599&c=29.979,31.134,3`);
-      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stilla === '1', null, { timeout: T.load });
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.stilla) >= 1, null, { timeout: T.load });
       await tp.waitForTimeout(3500); // figuren har rest sig
       const ruta = await tp.locator('#globe-canvas').boundingBox();
-      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkt')).split(',').map(Number);
+      const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/cheopspyramiden:(-?\d+),(-?\d+)/).slice(1).map(Number);
       await tp.mouse.click(ruta.x + px, ruta.y + py);
       await tp.locator('#detail').waitFor({ timeout: T.step });
       if (!/Cheops|Khufu/.test(await tp.locator('#detail').innerText())) throw new Error('klicket på pyramiden öppnade inte Cheopspyramiden');
@@ -3414,6 +3414,40 @@ async function run(browser, vp) {
       if ((await tp.evaluate(() => location.search)).includes('ar=')) throw new Error('ar= stod kvar');
       await tp.locator('.prova-dittar-kort li button').first().click();
       await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Språklabbet (?prova=sprakbord): orden grupperas efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#prova-ord').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakbord|ord\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
+      await ladda(`${BASE}?prova=sprakbord`);
+      await tp.locator('#prova-ord[open]').waitFor({ timeout: T.load });
+      await tp.keyboard.press('Escape'); // direkt efter start: panelen är den senast öppnade ytan
+      await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('#more-toggle').click();
+      await tp.locator('#btn-themes').click();
+      await tp.locator('#theme-menu .prova-ord-oppna').click();
+      await tp.locator('#prova-ord[open]').waitFor({ timeout: T.step });
+      if (await tp.locator('#theme-menu').isVisible()) throw new Error('Teman stod kvar');
+      const ord = await tp.locator('.prova-ord-ord').count();
+      for (let i = 0; i < ord; i++) {
+        await tp.locator('.prova-ord-ord').nth(i).click();
+        const s = await tp.evaluate(() => ({ former: document.querySelectorAll('.prova-ord-grupp li').length,
+          utanKalla: [...document.querySelectorAll('.prova-ord-grupp')].filter(g => !g.querySelector('.prova-ord-kalla a')).length,
+          bred: document.querySelector('#prova-ord').scrollWidth > document.querySelector('#prova-ord').clientWidth }));
+        if (s.former !== 5 || s.utanKalla || s.bred) throw new Error(`ord ${i}: ${JSON.stringify(s)}`);
+      }
+      await tp.locator('[data-ord="hund"]').click();
+      if (await tp.locator('.prova-ord-grupp.is-lan').count() !== 1) throw new Error('lånet är inte märkt');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord.png`) });
+      await tp.keyboard.press('Escape');
+      await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('#prova-ord-oppna').click();
+      await tp.locator('#prova-ord[open]').waitFor({ timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
