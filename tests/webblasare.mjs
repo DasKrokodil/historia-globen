@@ -4078,6 +4078,7 @@ async function run(browser, vp) {
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
+      { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
@@ -4132,6 +4133,9 @@ async function run(browser, vp) {
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        await tp.locator('#animation-stang').click();
+        await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
+        if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
         if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
