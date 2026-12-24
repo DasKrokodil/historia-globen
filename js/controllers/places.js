@@ -88,10 +88,12 @@ export function createPlaces(app) {
   }
   const canTapAt = ll => inFollowed(ll) || (!app.region?.place && allowed() && hintsOn() && !!at(ll));
   const follow = place => app.startFocus(`place:${place.id}`);
+  /** Ett tryck eller Enter på en plats: platsrutan när den är på (js/platsruta.js, #4767), annars följs platsen direkt som förut. */
+  const open = (place, ll, ...at) => { if (!app.visaPlatsruta?.(ll, ...at)) follow(place); };
 
   // ---- tryck -----------------------------------------------------------------------------------------------------
   /** Ett tryck på globen eller kartan som inte träffade något annat. touch: tryck med finger eller penna. */
-  function tap(ll, touch = false) {
+  function tap(ll, touch = false, x = null, y = null) {
     clearTimeout(pending);
     // Följer man platsen öppnar ett tryck på den kortet igen (som knappen Om platsen); statusraden läser upp kortets rubrik (main.js)
     if (inFollowed(ll)) {
@@ -108,8 +110,9 @@ export function createPlaces(app) {
     if (!place) return false;
     // Med finger kan trycket vara första halvan av ett dubbeltryck som zoomar: vänta lite (globe.onDoubleTap avbryter). Platt vy har inget
     // dubbeltryck, och där följs platsen direkt som förut (bara det som öppnar kortet för platsen man följer väntar, se ovan)
-    if (touch && !flatOpen()) pending = setTimeout(() => { if (allowed()) follow(place); }, TOUCH_WAIT_MS);
-    else follow(place);
+    // Platsrutan (#4767) väntar i båda vyerna, så att webbläsarens klick efter trycket inte träffar en knapp i den
+    if (touch && (!flatOpen() || app.visaPlatsruta)) pending = setTimeout(() => { if (allowed()) open(place, ll, x, y, 'touch'); }, TOUCH_WAIT_MS);
+    else open(place, ll, x, y);
     return true;
   }
   globe.onDoubleTap = () => clearTimeout(pending);
@@ -158,7 +161,7 @@ export function createPlaces(app) {
     await ensure();
     await loadAt(centre());
     const place = at(centre());
-    if (place) follow(place);
+    if (place) open(place, centre());
     else say(ui('place.noneHere'), 'plats', { priority: 1 });
   }
   globe.onActivate = flatMap.onActivate = activate;
