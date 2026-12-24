@@ -2389,6 +2389,8 @@
   "animation.flat": "The movement is shown on the globe; this is the final image.",
   "animation.sayDone": "The moment is over. {text}",
   "animation.elapsed": "{time} h after take-off",
+  "animation.sinceStart": "{time} h after it began",
+  "animation.hoursAbout": "about {time} h",
   "animation.open": "Play the animation: {year}",
   "animation.openShow": "Show time and place: {year}",
   "animation.calm": "Calm motion is on, so the final image is shown straight away."

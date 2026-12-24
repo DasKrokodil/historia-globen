@@ -2389,6 +2389,8 @@
   "animation.flat": "El movimiento se ve en el globo; aquí aparece la imagen final.",
   "animation.sayDone": "El instante ha terminado. {text}",
   "animation.elapsed": "{time} h desde el despegue",
+  "animation.sinceStart": "{time} h desde el inicio",
+  "animation.hoursAbout": "unas {time} h",
   "animation.open": "Reproducir la animación: {year}",
   "animation.openShow": "Mostrar fecha y lugar: {year}",
   "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final."

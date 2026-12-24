@@ -152,7 +152,7 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => ({ m, tr: las(
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', ...(m.event === 'storeggaskredet' ? [] : ['start']), 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
@@ -327,7 +327,7 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['askan-fran-campi-flegrei-nar-don', 'atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'vesuvius-79']);
+    ['askan-fran-campi-flegrei-nar-don', 'atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'pinatubos-utbrott-1991', 'storeggaskredet', 'tjernobylkatastrofen', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
@@ -358,4 +358,16 @@ test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte t
   assert.equal(tr.rows.at(-1)[2], tr.distance);
   assert.deepEqual([tr.rows.at(-1)[1], tr.rows.at(-1)[0]], byId[post.event].location.coordinates);
   assert.match(post.caption.sv, /efter avståndet/); assert.match(post.caption.sv, /39.300.*39.850/);
+});
+
+test('Storeggaskredet: tiden räknas från skredet, inget klockslag ges och stegen följer modellens tider', () => {
+  const post = animationer.find(m => m.event === 'storeggaskredet'), tr = las(post.track), fran = byId[post.event].location.coordinates;
+  assert.equal(tr.start, undefined); // ingen källa vet dagen eller klockslaget
+  assert.deepEqual(tr.rows.slice(3, 5).map(r => r[2]), [90, 90]); // Shetland och Färöarna efter 1,5 timmar
+  assert.ok(tr.rows.every(r => r[2] <= tr.hours * 60));
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / (tr.hours * 60));
+  assert.deepEqual(post.steps.slice(1).map(s => s.at), [at(35), at(90), at(120)]);
+  const fart = tr.rows.map(([lat, lon, min]) => vinkel(fran, [lon, lat]) * 6371 / (min / 60)); // km/h: en rimlig fart för en våg i öppet hav och på sockeln
+  assert.ok(fart.every(v => v > 200 && v < 800), fart.map(Math.round).join());
+  assert.match(post.steps.at(-1).text.sv, /tragedi.*uppskattning/);
 });

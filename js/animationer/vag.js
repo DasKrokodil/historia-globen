@@ -4,14 +4,14 @@
 // fronten utjämnad. En havsvåg ritas inte på land och stannar vid breda landmassor; en luftvåg går runt klotet och möts i motpunkten.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
-import { LANG } from '../i18n.js';
+import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, vinkel, riktning, flytta, fartRunt, rackvidd, klockslag } from './bana.js';
 
-const ISO = 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
-
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
+  const ISO = post.track.isoHours ?? 5; // timmar mellan de svaga linjerna som vågen lämnar efter sig på vägen ut
   const tr = post.track, hav = tr.medium === 'sea', [LAT, LON, MIN] = ['lat', 'lon', 'minutes'].map(k => tr.columns.indexOf(k));
-  const fran = data.byId[post.event].location.coordinates, borjan = new Date(tr.start), [START, STOPP] = tr.play;
+  const fran = data.byId[post.event].location.coordinates, borjan = tr.start ? new Date(tr.start) : null, // utan start vet ingen källa klockslaget: då visas tiden efter början
+      [START, STOPP] = tr.play;
   const namngiven = i => tr.places.some(p => p.row === i); // där ska fronten synas komma fram när klockslaget tänds
   const rader = tr.rows.map((r, i) => { const at = [r[LON], r[LAT]]; return { at, h: r[MIN] / 60, az: riktning(fran, at), fart: vinkel(fran, at) / (r[MIN] / 60), vikt: namngiven(i) ? 6 : 1 }; });
   const fart = fartRunt(rader, hav ? 3 : 25), // luftvågens fart skiljer sig lite åt olika håll, så den jämnas ut mer
@@ -47,7 +47,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         if (hav < 0.5 && mod(floor(s2 / PI), 2.0) > 0.5) avst = min(avst, abs(d - PI + mod(s2, PI)));
         a = linje(avst, 3.0); kant = 0.55 * linje(avst, 7.0);
         if (hav > 0.5 && d < s) a = max(a, 0.16 * smoothstep(s - 0.4, s, d));
-        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO}.0, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
+        for (int i = 1; i < 10; i++) { float iso = float(i) * ${ISO.toFixed(2)}, l = linje(abs(d - r.x * iso), 1.0); if (iso < t && r.x * iso < PI) { a = max(a, 0.42 * l); kant = max(kant, 0.3 * (1.0 - hav) * linje(abs(d - r.x * iso), 3.0)); } }
         float alfa = max(a, kant); if (alfa < 0.01) discard;
         gl_FragColor = vec4(mix(natt, ljus, a / alfa), alfa * 0.95);
         #include <colorspace_fragment>
@@ -57,10 +57,11 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   skal.geometry.addEventListener('dispose', () => { runt.dispose(); landbild.dispose(); });
   grupp.add(skal);
 
+  const efter = h => klockslag(Math.round(h * 60)).replace(/^0/, ''); // 1:30
   // En plats utan row är där vågen började; point är en plats vars tid inte ska påverka farten (motpunkten)
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
-    const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
-    return { ...r, etikett: etikett(r.at, text(p.name), klockslag(minuter), { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14 }) };
+    const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan && borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
+    return { ...r, namn: p.name, etikett: etikett(r.at, text(p.name), borjan ? klockslag(minuter) : r.h ? ui('animation.hoursAbout', { time: efter(r.h) }) : '', { dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, ungefar: !!borjan }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
@@ -77,16 +78,21 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 
   return {
     rita(ms) {
-      const h = timme(ms), nu = new Date(borjan.getTime() + h * 3600e3), u = skal.material.uniforms;
+      const h = timme(ms), u = skal.material.uniforms;
       u.t.value = h; u.px.value = globe._pxWorld() / R;
       for (const p of platser) p.etikett.tand(h >= p.h);
+      if (!borjan) return ui('animation.sinceStart', { time: efter(Math.floor(h * 12) / 12) });
+      const nu = new Date(borjan.getTime() + h * 3600e3);
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
     },
+    egenKlocka: !borjan,
+    utanSken: !borjan,
+    platser: borjan ? '' : platser.map(p => `${text(p.namn)}${p.h ? ` ${ui('animation.hoursAbout', { time: efter(p.h) })}` : ''}`).join(', '), // för skärmläsare och Platt karta
     /** Kameran glider mellan lägena i track.camera: [timme, latitud, longitud, zoom]. */
     kamera(ms) {
       const h = timme(ms), k = tr.camera, i = Math.max(0, k.findLastIndex(r => r[0] <= h)), a = k[i], b = k[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], h);
       const [, lat, lon, zoom] = a.map((v, j) => v + (j === 2 ? (b[2] - v + 540) % 360 - 180 : b[j] - v) * del);
-      return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1) };
+      return { lat, lon, zoom: zoom * (smal() && borjan ? 0.8 : 1), utanMarkorer: !borjan };
     },
     platt(ctx, W, H, u) {
       const x = lon => (lon + 180) / 360 * W, y = lat => (90 - lat) / 180 * H;
