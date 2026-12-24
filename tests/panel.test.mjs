@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, perspectivesHtml, nameScale, nameState, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, turningJumpHtml, perspectivesHtml, nameScale, nameState, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -69,8 +69,10 @@ const turn = { id: 'prov', turningPoint: { text: { sv: 'Det som stod <i>på spel
 
 test('vändpunkten står i en egen ruta med källan under, och undflyr HTML', () => {
   const html = turningPointHtml(turn, srcs);
-  assert.match(html, /class="detail-note detail-turning" data-turning-point/);
-  assert.match(html, /<h4>/);
+  assert.match(html, /class="detail-turning" role="note" id="detail-turning-note" data-turning-point aria-labelledby="detail-turning-title"/);
+  assert.match(html, /<h4 id="detail-turning-title" tabindex="-1" aria-describedby="detail-turning-basis">/);
+  assert.match(html, /<svg class="turning-mark"[^>]* aria-hidden="true"/);
+  assert.match(html, /id="detail-turning-basis"/);
   assert.match(html, /Det som stod &lt;i&gt;på spel&lt;\/i&gt;/);
   assert.ok(!html.includes('<i>på spel</i>'), 'texten ska inte tolkas som HTML');
   assert.match(html, /href="https:\/\/example\.org\/a"/);
@@ -80,6 +82,12 @@ test('vändpunkten ritas inte utan fält, medan källorna laddas eller i en lekt
   assert.equal(turningPointHtml({ id: 'x' }, srcs), '');
   assert.equal(turningPointHtml(turn, srcs, true), '');
   assert.equal(turningPointHtml(turn, srcs, false, true), '');
+});
+
+test('knappen till randnoten finns bara när noten finns, och pekar på den (#465)', () => {
+  const jump = turningJumpHtml(turningPointHtml(turn, srcs));
+  assert.match(jump, /data-turning-jump aria-controls="detail-turning-note" aria-describedby="detail-turning-basis"/);
+  assert.equal(turningJumpHtml(turningPointHtml(turn, srcs, false, true)), '');
 });
 
 // Namnspåret (#558): påhittat testexempel, ingen riktig data

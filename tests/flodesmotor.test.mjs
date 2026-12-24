@@ -1,5 +1,5 @@
-// Flödesmotorn (#399, beslut 2026-12-11): antalet prickar kommer ur datan (etappens flow och vägens flowUnit), flödet är av tills det
-// slås på, registret ritar bara lager som anmäler drawFlow, och provdatan ligger utanför data/ och är märkt. Webbläsarkontrollen
+// Flödesmotorn (#399, beslut 2026-12-11): antalet prickar kommer ur datan (etappens flow och vägens flowUnit), flödet är av i lagret tills
+// js/controllers/flow.js slår på det, registret ritar bara lager som anmäler drawFlow, och provdatan ligger utanför data/ och är märkt. Webbläsarkontrollen
 // "flödesprovet (#399)" i tests/webblasare.mjs provar ritningen på klotet och i Platt vy, paus och minskad rörelse.
 // node --test tests/flodesmotor.test.mjs
 import assert from 'node:assert/strict';
@@ -59,6 +59,14 @@ test('antalet prickar är periodens människor delat med flowUnit, och spannets 
   l.enabled = false;
   l.update({ year: 1720 });
   assert.equal(l.flowCount(), 0, 'avslaget lager har inget flöde');
+});
+
+test('en nedtonad linje har inga prickar', () => {
+  const l = new LinesLayer([route(PERIODS)]);
+  l.flowOn = true;
+  l.emphasis = new Set(['en-annan-vag']);
+  l.update({ year: 1720 });
+  assert.equal(l.flowCount(), 0);
 });
 
 test('utan flowUnit eller utan flow blir det inga prickar', () => {
@@ -131,13 +139,27 @@ test('registret ritar bara lager med drawFlow och flowing, i z-ordning, och däm
   assert.equal(tom.animating(), false, 'flödet gör inte att lagerbilden ritas om varje bildruta');
 });
 
-test('provläget slås bara på med ?flodesprov=1, och utan det skapas ingenting', () => {
+test('provdatan visas bara med ?flodesprov=1; utan den är de källbelagda siffrorna på, och inget skapas förrän ett år har ett flöde', () => {
   assert.equal(flowProvOn('?flodesprov=1'), true);
   assert.equal(flowProvOn(''), false);
   assert.equal(flowProvOn('?flodesprov=0'), false);
   assert.equal(flowProvOn('?flow=1000'), false);
-  const app = new Proxy({}, { get: () => { throw new Error('createFlow rörde appen utan provparametern'); } });
-  assert.equal(createFlow(app, { search: '' }), null);
+  const gammal = globalThis.matchMedia;
+  globalThis.matchMedia = () => ({ matches: false });
+  try {
+    const routes = new LinesLayer([route(PERIODS)]);
+    const skapad = () => { throw new Error('flödesbilden skapades utan flöde'); };
+    const app = { registry: { get: () => routes, flowing: () => routes.flowCount() > 0 }, globe: { enableFlow: skapad }, flatMap: { region: null, enableFlow: skapad }, timeline: {}, state: {} };
+    const flow = createFlow(app, { search: '' });
+    assert.equal(routes.flowOn, true);
+    routes.update({ year: 1600 });
+    flow.update();
+    assert.equal(flow.hidden(), false);
+    app.state.compare = { year: 1700 };
+    routes.update({ year: 1720 });
+    flow.update();
+    assert.equal(flow.hidden(), true, 'dolt i jämförelsen av två tider');
+  } finally { globalThis.matchMedia = gammal; }
 });
 
 test('provdatan ligger utanför data/ i källträdet, är märkt som provdata och pekar på slavhandelns etapper', () => {

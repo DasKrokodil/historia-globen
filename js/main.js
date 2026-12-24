@@ -465,7 +465,7 @@ async function start() {
   app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
-  // Flödesmotorn (#399): bara i provlägena ?prova=flode och ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
+  // Flödesmotorn (#399): prickarna på vägar med källbelagda siffror; flödesbilden skapas först när ett år har ett flöde (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
   // Jämför två tider (#248, steg 1 #3484, steg 3 #3485): knappen Jämför och provparametern ?jamfor=<år>. Gränssnittet och styrningen hämtas först vid
   // första trycket (eller med parametern), så att startsträckan för besökare är oförändrad; innan dess är app.compare null och render.js ritar inget extra
@@ -723,7 +723,7 @@ async function start() {
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
     // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
-    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
+    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
@@ -747,7 +747,7 @@ async function start() {
     // Provläget ?prova=tryck (#4495) tar platsens och rikets plats: närmaste händelser i en bubbla
     if (!hit && !rh && app.tryck) { app.tryck(ll, x, y, pointerType); return; }
     // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
-    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) pickEmpireArea(ll, x, y);
+    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) pickEmpireArea(ll, x, y);
   };
   // Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.
   // Ett senare klick vinner om laddningen hinner bli klar efter det.
@@ -856,8 +856,9 @@ async function start() {
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
     if (!isOpen()) return;
+    const opener = id === 'focus' ? app.focusMenu.opener : $(button); // listan kan ha öppnats med knappen Länder (#4767)
     close();
-    if (refocus) $(button).focus({ preventScroll: true });
+    if (refocus) opener.focus({ preventScroll: true });
   }, { isOpen, central: true });
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
@@ -1342,10 +1343,29 @@ async function start() {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
   }
-  // Provläget 3D-figurer (#4494): bara med ?prova=figurer i dev-bygget
-  if (isProva('figurer')) {
-    try { (await import('./figurer.js')).createFigurer(app); app.refresh(); }
+  // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
+  let musik = null;
+  if (isProva('musik')) {
+    try { musik = await (await import('./musik.js')).createMusik(app); }
+    catch (err) { console.error('Provläget Musik kunde inte startas', err); }
+  }
+  // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
+  if (isProva('figurer') || musik) {
+    try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+  }
+  // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. På som standard i dev (PA_PA_DEV)
+  if (isProva('platsruta')) {
+    try {
+      (await import('./platsruta.js')).createPlatsruta(app, {
+        rikenVid: (ll, pointerType) => (!areas.enabled || state.faded.has('areas') ? null : empireChoicesAt(ll, flatMap.hidden ? null : flatTol(pointerType))), visaRike: val => showEmpireChoice(val, true),
+      });
+    } catch (err) { console.error('Platsrutan kunde inte startas', err); }
+  }
+  // Länder (#4767): en egen knapp i menyn Visa till listan med länder och regioner. På som standard i dev (PA_PA_DEV)
+  if (isProva('lander')) {
+    try { (await import('./lander.js')).createLander(app); }
+    catch (err) { console.error('Knappen Länder kunde inte startas', err); }
   }
   // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
   if (isProva('tryck')) {
