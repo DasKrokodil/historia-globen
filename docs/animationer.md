@@ -1,6 +1,6 @@
 # Animationer på globen: så bygger du en till (#4739)
 
-Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral.
+Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: öppna `?prova=animationer` och tryck på den gula knappen **Spela animationen: 1919** under årtalet. Knappen går till året, slår på lagren Händelser och Ögonblick, öppnar händelsen och spelar (#4772). Den visar alltid animationen som ligger närmast året på tidslinjen. **Spela ögonblick** finns också på händelsens kort, och på korten för de händelser som är steg i animationen (`event` i `steps`), till exempel Sobral. Direktlänken `&visa=<händelsens id>` går till året och öppnar händelsens kort, utan att spela; skriv den i pull requesten.
 
 ## Delarna
 
@@ -25,7 +25,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-Bara `manskugga` är byggd. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga` och `rutt` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Bara `manskugga` är byggd. Tabellen är ett förslag för de övriga; den som b
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott | `askmoln` | tid, höjd, riktning, räckvidd | molnets höjd och utbredning, med spann | Vesuvius 79, Tambora 1815, Thera |
 | Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
-| Rutt med figur | `rutt` | tid, latitud, longitud | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
+| Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
 | Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -70,7 +70,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Källa för rörelsen**, högst `source-checked`. Är källorna oense står det i `caption` eller i stegets text.
 - **Märkningen "Illustration, inte skalenlig"** läggs dit av uppspelaren. Ta inte bort den. Skriv i `caption` vad som är beräknat, hur mycket tiden är förkortad och vad som är tillagt.
 - **Inget startar av sig självt**, inget blinkar och inget ljud spelas. Kameran rör sig mjukt.
-- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med minst två sekunder.
+- **Texterna** finns på alla fem språken. En stegtext ska hinna läsas: räkna med högst cirka 20 tecken per sekund på alla språk, och minst två sekunder.
 - **Startvyn är provet.** Lagret Händelser är av när sidan öppnas utan `l=` i adressen. Prova därför alltid från bara `?prova=animationer`, inte bara från en länk med lagren på.
 - **Slutbilden ska visa något tydligt** på egen hand: den som har lugn rörelse på ser bara den. Webbläsarprovet mäter skärmbilden.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.

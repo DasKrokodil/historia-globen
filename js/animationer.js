@@ -12,6 +12,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  rutt: () => import('./animationer/rutt.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,7 +49,8 @@ export async function createAnimationer(app) {
   spela.type = stang.type = 'button'; spela.id = 'animation-spela'; stang.id = 'animation-stang';
   stang.textContent = ui('animation.close');
   knappar.append(spela, stang);
-  ruta.append(klocka, rubrik, om, knappar);
+  const stegen = rad('ol', 'sr-only');
+  ruta.append(klocka, rubrik, stegen, om, knappar);
   $('detail').before(ruta);
   const etiketter = document.createElement('div');
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
@@ -56,10 +58,10 @@ export async function createAnimationer(app) {
 
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
-  /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag; tand(true) när animationen har nått dit. */
+  /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
   function etikett(at, namn, tid, { dx = 12, dy = -14 } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
-    b.textContent = namn; span.textContent = ui('animation.about', { time: tid }); span.hidden = true;
+    b.textContent = namn; span.textContent = tid ? ui('animation.about', { time: tid }) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side }));
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
@@ -67,24 +69,25 @@ export async function createAnimationer(app) {
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, tand: false };
     nu.lappar.push(lapp);
-    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     const px = globe._pxWorld(), bredd = globe.canvas.clientWidth;
+    if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     for (const l of nu.lappar) {
       const r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
       const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
-      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(p.y + l.dy - 14)}px)`;
+      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(nu.fri ? kl(p.y + l.dy - 14, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : p.y + l.dy - 14)}px)`;
     }
   }
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
     const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
-    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = ui('animation.clock', { time: tid }); }
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
@@ -104,7 +107,9 @@ export async function createAnimationer(app) {
     if (!nu || !smalt.matches) return;
     // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
     const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
-    globe.setViewLift(Math.max(0, globe.centerY() - (topp + ruta.getBoundingClientRect().top) / 2));
+    const botten = ruta.getBoundingClientRect().top;
+    nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
+    globe.setViewLift(Math.max(0, globe.centerY() - (topp + botten) / 2));
   }
   function stada() {
     if (!nu) return;
@@ -119,11 +124,13 @@ export async function createAnimationer(app) {
     om.replaceChildren(mark, ` ${t(post.caption)} `);
     if (!$('flat-view').hidden) om.append(`${ui('animation.flat')} `);
     else if (lugn()) om.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
-    for (const k of post.sources.map(id => data.srcById?.[id]).filter(Boolean)) {
+    om.append(`${ui('detail.source')} `);
+    post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
-      om.append(`${ui('detail.source')} `, a);
-    }
+      a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
+      om.append(i ? ', ' : '', a);
+    });
   }
 
   let hamtar = false;
@@ -144,6 +151,10 @@ export async function createAnimationer(app) {
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
+    // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
+    stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
+    rubrik.style.minHeight = '';
+    rubrik.style.minHeight = `${Math.max(...post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; }))}px`;
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
@@ -180,6 +191,7 @@ export async function createAnimationer(app) {
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
     if (lage === 'still') {
       rita(nu.post.duration);
+      lyft(); // knappen Spela om kan vara högre än Stoppa
       say(ui('animation.sayDone', { text: rubrik.textContent }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
@@ -217,6 +229,9 @@ export async function createAnimationer(app) {
   ogonblick.animationer = true;
   ogonblick.load(doc);
   ogonblick.onToggle(); // en faktaruta som redan är öppen får knappen
+  // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
+  const visa = new URLSearchParams(location.search).get('visa');
+  if (poster.some(p => p.event === visa)) app.select(visa);
 
   // ---------- Knappen i provmärkningen (#4772): utan den måste man veta vilken händelse som har en animation, och i startvyn är
   // lagret Händelser av, så att året inte ens har en markör att trycka på ----------
