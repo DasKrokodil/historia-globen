@@ -4,14 +4,14 @@
 import { THREE, R } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
-import { kl, mjuk, dagVid } from './bana.js';
+import { kl, mjuk, dagVid, dagMitt } from './bana.js';
 
-const TON = 0.7; // så många dagar tar det för slöjan att tona fram på en plats
 const STEG = 0.25, KANT = 12; // rutnätets steg och marginalen runt platserna, i grader
 
 export function skapa({ grupp, post, farg, etikett, smal }) {
   const tr = post.track, [LAT, LON, FRAN, TILL] = ['lat', 'lon', 'from', 'to'].map(k => tr.columns.indexOf(k)), dagar = tr.hours / 24, [START, STOPP] = tr.play;
-  const platser = tr.rows.map((r, i) => ({ at: [r[LON], r[LAT]], dag: i ? (r[FRAN] + r[TILL]) / 2 + 0.5 : 0, fran: r[FRAN], till: r[TILL] })); // rad 0 är där det började
+  const TON = dagar * 0.07; // så många dagar tar det för slöjan att tona fram på en plats
+  const platser = tr.rows.map((r, i) => ({ at: [r[LON], r[LAT]], dag: dagMitt(r[FRAN], r[TILL], i), fran: r[FRAN], till: r[TILL] })); // rad 0 är där det började
   const borjan = Date.parse(tr.start), dagFor = ms => kl((ms - START) / (STOPP - START)) * dagar;
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' }), aret = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const tid = d => new Date(borjan + d * 864e5);
@@ -29,7 +29,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
     fragmentShader: `uniform sampler2D falt; uniform vec4 ruta; uniform float dag; uniform vec3 dis; varying vec2 k;
       void main(){ vec2 q = (vec2(k.x * 360.0 - 180.0, k.y * 180.0 - 90.0) - ruta.xy) / ruta.zw;
         if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) discard;
-        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON}, f.r, dag) * 0.72;
+        vec4 f = texture2D(falt, q); float a = f.g * smoothstep(f.r - ${TON.toFixed(3)}, f.r, dag) * 0.72;
         if (a < 0.004) discard;
         gl_FragColor = vec4(dis, a);
         #include <colorspace_fragment>

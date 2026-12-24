@@ -435,7 +435,72 @@
       ],
       "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     },
-    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"}
+    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"},
+    {
+      "event": "tambora-1815",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "nedfall",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "raffles-1830-tambora",
+        "de-jong-boers-1995-tambora",
+        "marshall-2018-tambora",
+        "wp-1815-tambora"
+      ],
+      "caption": {
+        "sv": "Slöjan visar när askan gjorde det mörkt på olika orter, enligt breven som Stamford Raffles samlade in 1815. Den visar inte hur mycket aska som föll. Mellan orterna är den utjämnad, och askan nådde längre än slöjan. Lite aska föll på Java redan i början av april. Bimas dag är osäker. Dimman som sedan spreds runt jorden ritas inte. Två och ett halvt dygn på tolv sekunder.",
+        "en": "The veil shows when the ash turned the day dark in different towns, according to the letters Stamford Raffles collected in 1815. It does not show how much ash fell. It is smoothed between the towns, and the ash reached further than the veil. A little ash fell on Java as early as the beginning of April. The day for Bima is uncertain. The haze that later spread around the Earth is not drawn. Two and a half days in twelve seconds.",
+        "de": "Der Schleier zeigt, wann es durch die Asche in verschiedenen Orten dunkel wurde, nach den Briefen, die Stamford Raffles 1815 sammelte. Er zeigt nicht, wie viel Asche fiel. Zwischen den Orten ist er geglättet, und die Asche reichte weiter als der Schleier. Etwas Asche fiel schon Anfang April auf Java. Der Tag für Bima ist unsicher. Der Dunst, der sich später um die Erde legte, ist nicht gezeichnet. Zweieinhalb Tage in zwölf Sekunden.",
+        "es": "El velo muestra cuándo la ceniza oscureció el día en distintas poblaciones, según las cartas que reunió Stamford Raffles en 1815. No muestra cuánta ceniza cayó. Entre las poblaciones está suavizado, y la ceniza llegó más lejos que el velo. A principios de abril ya había caído algo de ceniza en Java. El día de Bima es incierto. La bruma que después se extendió por la Tierra no está dibujada. Dos días y medio en doce segundos.",
+        "fr": "Le voile montre quand la cendre a obscurci le jour dans différentes localités, d’après les lettres réunies par Stamford Raffles en 1815. Il ne montre pas la quantité de cendre tombée. Il est lissé entre les localités, et la cendre est allée plus loin que le voile. Un peu de cendre était tombée sur Java dès le début d’avril. Le jour est incertain pour Bima. La brume qui s’est ensuite répandue autour de la Terre n’est pas dessinée. Deux jours et demi en douze secondes."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I april 1815 får vulkanen Tambora ett utbrott. Smällarna hörs ända till Java och tas för kanoner.",
+            "en": "In April 1815 the volcano Tambora erupts. The blasts are heard as far as Java and taken for cannon.",
+            "de": "Im April 1815 bricht der Vulkan Tambora aus. Noch auf Java hält man die Schläge für Kanonen.",
+            "es": "En abril de 1815 el volcán Tambora entra en erupción. En Java toman los estallidos por cañonazos.",
+            "fr": "En avril 1815, le volcan Tambora entre en éruption. Jusqu’à Java, on croit entendre des canons."
+          }
+        },
+        {
+          "at": 4450,
+          "text": {
+            "sv": "På kvällen den 10 april blir utbrottet mycket våldsammare. Nästa eftermiddag gör askan det mörkt på östra Java.",
+            "en": "On the evening of 10 April the eruption grows far more violent. The next afternoon ash turns eastern Java dark.",
+            "de": "Am Abend des 10. April wird der Ausbruch viel heftiger. Am Nachmittag darauf wird es im Osten Javas dunkel.",
+            "es": "La noche del 10 de abril la erupción se vuelve mucho más violenta. La tarde siguiente oscurece el este de Java.",
+            "fr": "Le soir du 10 avril, l’éruption devient bien plus violente. Le lendemain après-midi, l’est de Java s’obscurcit."
+          }
+        },
+        {
+          "at": 10500,
+          "text": {
+            "sv": "Den 12 april blir det kolsvart mitt på dagen i Makassar, nästan 40 mil från vulkanen.",
+            "en": "On 12 April it is pitch-dark at midday in Makassar, almost 400 km from the volcano.",
+            "de": "Am 12. April ist es in Makassar, fast 400 km vom Vulkan entfernt, mittags stockdunkel.",
+            "es": "El 12 de abril, a mediodía, es noche cerrada en Macasar, a casi 400 km del volcán.",
+            "fr": "Le 12 avril, il fait nuit noire à midi à Makassar, à près de 400 km du volcan."
+          }
+        },
+        {
+          "at": 15500,
+          "text": {
+            "sv": "Det var en tragedi. Uppskattningarna går från omkring 60 000 till minst 117 000 döda, de flesta av svält och sjukdomar på Sumbawa, Lombok och Bali. En tunn dimma i luften kylde sedan jorden, och 1816 kallas året utan sommar.",
+            "en": "It was a tragedy. Estimates range from about 60,000 to at least 117,000 dead, most from hunger and disease on Sumbawa, Lombok and Bali. A thin haze high in the air then cooled the Earth, and 1816 is called the year without a summer.",
+            "de": "Es war eine Tragödie. Schätzungen reichen von etwa 60.000 bis mindestens 117.000 Toten, die meisten durch Hunger und Krankheiten auf Sumbawa, Lombok und Bali. Ein dünner Dunst kühlte danach die Erde, und 1816 heißt das Jahr ohne Sommer.",
+            "es": "Fue una tragedia. Las estimaciones van de unos 60 000 a al menos 117 000 muertos, la mayoría por hambre y enfermedades en Sumbawa, Lombok y Bali. Una fina bruma enfrió después la Tierra, y a 1816 se lo llama el año sin verano.",
+            "fr": "Ce fut une tragédie. Les estimations vont d’environ 60 000 à au moins 117 000 morts, la plupart de faim et de maladie à Sumbawa, Lombok et Bali. Une fine brume a ensuite refroidi la Terre, et 1816 est appelée l’année sans été."
+          }
+        }
+      ],
+      "track": "data/animationer/tambora-1815.json"
+    }
   ],
   "journeys": [
     {
