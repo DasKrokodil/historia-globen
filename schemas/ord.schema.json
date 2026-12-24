@@ -3,11 +3,12 @@
   "title": "Historia-globen: ord till språklabbet (#4200)",
   "description": "data/ord.json. Ord med samma group räknas av källan till samma ursprung. Det schemat inte kan uttrycka (att group och loanFrom finns, att varje grupp används, att källor finns, ljudets licens och fil) kontrolleras i scripts/validate-site.py (ord_problems).",
   "type": "object",
-  "required": ["schema", "words"],
+  "required": ["schema", "tree", "words"],
   "additionalProperties": false,
   "properties": {
     "schema": {"type": "string", "pattern": "^historia-globen/ord@1$"},
     "notes": {"type": "string"},
+    "tree": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/family"}, "description": "Språkens släktträd, förenklat till familj och en gren (Glottolog). Ordningen betyder inget."},
     "words": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/word"}}
   },
   "$defs": {
@@ -21,6 +22,35 @@
         "de": {"type": "string", "pattern": "\\S"},
         "es": {"type": "string", "pattern": "\\S"},
         "fr": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "family": {
+      "type": "object",
+      "required": ["id", "name", "branches"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "name": {"$ref": "#/$defs/text"},
+        "branches": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/branch"}}
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["id", "name", "languages"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "name": {"$ref": "#/$defs/text"},
+        "languages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/language"}}
+      }
+    },
+    "language": {
+      "type": "object",
+      "required": ["lang", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "lang": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+        "source": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Språkets sida i Glottolog, i data/sources.json."}
       }
     },
     "word": {
