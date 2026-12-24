@@ -219,6 +219,10 @@
         {
           "id": "ws-vi-tuyen-ngon-doc-lap-1945",
           "locator": "Förklaringens första stycke (efter Cứu Quốc nr 36, 5 september 1945)"
+        },
+        {
+          "id": "wp-vietnam-declaration-1945",
+          "locator": "Inledningen och bakgrunden: uppläst i Hanoi 2 september 1945; fransk kolonialmakt och japansk ockupation"
         }
       ],
       "rights": "short-quote",
@@ -228,6 +232,13 @@
         "de": "Die Erklärung sagt selbst, dass der Satz aus der Unabhängigkeitserklärung der Vereinigten Staaten von 1776 stammt.",
         "es": "La propia declaración dice que la frase procede de la Declaración de Independencia de Estados Unidos de 1776.",
         "fr": "La déclaration indique elle-même que la phrase vient de la Déclaration d’indépendance des États-Unis de 1776."
+      },
+      "context": {
+        "sv": "Hồ Chí Minh läste upp förklaringen i Hanoi den 2 september 1945. Vietnam hade varit under fransk kolonialmakt och japansk ockupation.",
+        "en": "Hồ Chí Minh read the declaration aloud in Hanoi on 2 September 1945. Vietnam had been under French colonial rule and Japanese occupation.",
+        "de": "Hồ Chí Minh verlas die Erklärung am 2. September 1945 in Hanoi. Vietnam hatte unter französischer Kolonialherrschaft und japanischer Besatzung gestanden.",
+        "es": "Hồ Chí Minh leyó la declaración en Hanói el 2 de septiembre de 1945. Vietnam había estado bajo dominio colonial francés y ocupación japonesa.",
+        "fr": "Hồ Chí Minh lut la déclaration à Hanoï le 2 septembre 1945. Le Viêt Nam avait connu la domination coloniale française et l’occupation japonaise."
       },
       "review": "source-checked"
     },
@@ -356,9 +367,20 @@
         {
           "id": "nmf-prepared-to-die",
           "locator": "Talets avslutande ord, återgivna på sidan, 20 april 1964"
+        },
+        {
+          "id": "wp-rivonia-trial",
+          "locator": "Talet 20 april 1964, risken för dödsstraff och domen 12 juni 1964"
         }
       ],
       "rights": "short-quote",
+      "context": {
+        "sv": "Mandela sa orden inför rätten, där han riskerade dödsstraff. Den 12 juni 1964 dömdes han till livstids fängelse.",
+        "en": "Mandela spoke the words in court, where he risked the death penalty. On 12 June 1964 he was sentenced to life imprisonment.",
+        "de": "Mandela sprach die Worte vor Gericht, wo ihm die Todesstrafe drohte. Am 12. Juni 1964 wurde er zu lebenslanger Haft verurteilt.",
+        "es": "Mandela pronunció estas palabras ante el tribunal, donde se exponía a la pena de muerte. El 12 de junio de 1964 fue condenado a cadena perpetua.",
+        "fr": "Mandela prononça ces mots devant le tribunal, où il risquait la peine de mort. Le 12 juin 1964, il fut condamné à la prison à vie."
+      },
       "review": "source-checked"
     },
     {
@@ -2486,6 +2508,7 @@
         }
       ],
       "rights": "public-domain",
+      "song": true,
       "note": {
         "sv": "Raderna står som i Sydafrikas nationalsång. Enligt källan finns ingen standardversion av sången, och orden varierar.",
         "en": "The lines are given as in South Africa’s national anthem. According to the source there is no standard version of the song, and the words vary.",
@@ -2873,6 +2896,7 @@
         }
       ],
       "rights": "public-domain",
+      "song": true,
       "note": {
         "sv": "Upphovspersonerna är okända. Orden står som i Jubilee Singers utgåva från 1872; de äldsta uppteckningarna skiljer sig något.",
         "en": "The authors are unknown. The wording is that of the Jubilee Singers’ edition of 1872; the earliest records differ slightly.",
@@ -2924,6 +2948,7 @@
         }
       ],
       "rights": "short-quote",
+      "song": true,
       "context": {
         "sv": "Sången inleder det sista albumet som Parra gav ut och har kallats en humanistisk hymn. Hon var en av grundarna av den nya chilenska sången.",
         "en": "The song opens the last album Parra released and has been called a humanist hymn. She helped lay the foundations of the Chilean New Song movement.",
@@ -2933,5 +2958,5 @@
       },
       "review": "source-checked"
     }
-]
+  ]
 }

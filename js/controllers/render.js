@@ -241,7 +241,7 @@ export function createRender(app) {
     const legend = registry.legend(state);
     // Flödet (#399, #3750): hur många människor en prick står för, att siffrorna är uppskattningar och källan med namn och länk. I provläget
     // med provdata står i stället att siffrorna är påhittade. Står med bildlagrens rader
-    const flow = legend.flow, flowSources = (flow?.sources ?? []).map(id => data.srcById[id]).filter(Boolean);
+    const flow = app.flow?.hidden() ? null : legend.flow, flowSources = (flow?.sources ?? []).map(id => data.srcById[id]).filter(Boolean);
     const flowNotes = flow ? [{ id: 'flow', title: ui(flow.prov ? 'legend.flowTitle' : 'legend.flowTitleReal'),
       text: flow.prov ? ui('legend.flowProv') : ui('legend.flowNote'), sources: flowSources.map(s => ({ title: s.title, url: s.url })),
       // Enheten och källan syns även när teckenförklaringen är hopfälld (#3750)
@@ -259,7 +259,7 @@ export function createRender(app) {
     if (!religions.enabled || state.faded.has('religions')) relLegend.hidePop();
     registry.markers(state);
     drawOverlay();
-    app.flow?.update(); // flödesbilden (#399), bara i provlägena; lagerbilden ovan ritas inte om för flödets skull
+    app.flow?.update(); // flödesbilden (#399), när året har ett flöde; lagerbilden ovan ritas inte om för flödets skull
 
     // Korta krig: "22 jan" stort och året där tideräkningen annars står (#204)
     const [num, era] = range ? rangeParts(range.from, range.to) : timeline.formatParts(year);
