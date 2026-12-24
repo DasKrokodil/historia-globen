@@ -1,0 +1,12 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skiss 3: Kalkerarket</title><link rel="stylesheet" href="skiss.css"><style>
+.lage{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-color:var(--brass);white-space:nowrap}.vald{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;width:min(520px,calc(100% - 24px))}.vald .k{margin-left:auto}
+@media(max-width:700px){.lage{left:12px;right:12px;transform:none}.lage .k{margin-left:auto}}
+</style></head><body><div class=app>
+<header class="topp"><span class="ar">1700</span><button class="k" id="pa" aria-pressed="false">Dagens gränser</button><button class="k">Meny</button></header>
+<div class="scen"><canvas id="c"></canvas><div class="lage panel" id="g" hidden><span>Dagens gränser är på</span><button class="k" id="av">Stäng av</button></div><div class="vald panel" id="v" aria-live="polite" hidden></div></div></div><script src="skiss-data.js"></script><script src="skiss.js"></script><script>
+const qs=new URLSearchParams(location.search);let pa=qs.get('pa')==='1',vald=qs.get('vald');
+const k=new Karta($('#c'),{lon:+qs.get('lon')||12,lat:+qs.get('lat')||53,skala:+qs.get('skala')||4,visa(p){const v=p.id===vald;if(p.typ==='country')return{fyll:'#c8b48a',kant:pa?'#1b2833':'#a08c60',tjock:v?4:pa?2:.7,z:v?6:1,namn:pa&&!barn(p.id).some(harKort),font:'600 14px "Instrument Sans"'};if(!pa||!p.byggd)return null;return{fyll:v?'#ecdfc2':null,kant:v?'#9c4a12':'#4d4027',tjock:v?3:1,streck:v?[]:[5,3],z:v?7:3,namn:true,tvinga:v,font:'500 12px "Instrument Sans"'}},
+ tryck(l){if(!pa||!l)return;const t=P.filter(p=>p.byggd&&iPlats(p,...l));vald=(t.find(p=>p.land)||t[0])?.id||null;rita()}});
+function rita(){$('#g').hidden=!pa;$('#pa').setAttribute('aria-pressed',pa);const p=pa&&vald&&plats(vald);$('#v').hidden=!p;if(p)$('#v').innerHTML=`<span><b>${esc(p.namn)}</b><br><span class="liten dim">${p.land?typ(p)+' i '+esc(plats(p.land).namn)+' · ':''}${antal(p.n)}</span></span><button class="k p">Öppna</button>`;k.rita()}
+$('#pa').onclick=()=>{pa=!pa;rita()};$('#av').onclick=()=>{pa=false;rita()};document.fonts.ready.then(rita);
+</script></body></html>

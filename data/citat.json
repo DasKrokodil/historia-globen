@@ -1981,6 +1981,957 @@
         "fr": "Ces vers figurent dans un récit sur un roi. Les éditions diffèrent légèrement ; le texte suit ici la source."
       },
       "review": "source-checked"
+    },
+    {
+      "id": "rigveda-kanske-vet-han-inte",
+      "original": {
+        "lang": "sa-Latn",
+        "text": "iyaṁ visṛṣṭir yata ābabhūva yadi vā dadhe yadi vā na |\nyo asyādhyakṣaḥ parame vyoman so aṅga veda yadi vā na veda ||"
+      },
+      "translation": {
+        "sv": "Varifrån denna skapelse har kommit, om den blev gjord eller inte –\nden som vakar över den i den högsta himlen, han vet det. Eller så vet inte ens han.",
+        "en": "Where this creation came from, whether it was made or not –\nthe one who watches over it in the highest heaven, he knows. Or perhaps even he does not know.",
+        "de": "Woher diese Schöpfung kam, ob sie gemacht wurde oder nicht –\nder über sie wacht im höchsten Himmel, der weiß es. Oder auch er weiß es nicht.",
+        "es": "De dónde vino esta creación, si fue hecha o no:\nquien vela por ella en el cielo más alto, él lo sabe. O quizá tampoco él lo sabe.",
+        "fr": "D’où vient cette création, si elle a été faite ou non –\ncelui qui veille sur elle au plus haut du ciel, lui le sait. Ou peut-être ne le sait-il pas non plus."
+      },
+      "work": {
+        "sv": "Rigveda, hymn 10.129 (skapelsehymnen)",
+        "en": "Rigveda, hymn 10.129 (the Hymn of Creation)",
+        "de": "Rigveda, Hymne 10.129 (Schöpfungshymne)",
+        "es": "Rigveda, himno 10.129 (himno de la creación)",
+        "fr": "Rigveda, hymne 10.129 (hymne de la création)"
+      },
+      "year": -1249,
+      "edtf": "-1499~/-0999~",
+      "event": "rigveda-hymnerna",
+      "sources": [
+        {
+          "id": "gretil-rigveda-aufrecht",
+          "locator": "Bok 10, hymn 129, vers 7 (RV_10,129.07)"
+        },
+        {
+          "id": "wp-rigveda",
+          "locator": "Inledningen: cirka 1500–1000 f.Kr."
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Originalet är sanskrit, här i latinsk omskrift som i källan. Rigvedas datering är omdiskuterad; spannet är det vanligaste.",
+        "en": "The original is Sanskrit, given here in Latin transliteration as in the source. The dating of the Rigveda is debated; the span is the most common one.",
+        "de": "Das Original ist Sanskrit, hier in lateinischer Umschrift wie in der Quelle. Die Datierung des Rigveda ist umstritten; die Spanne ist die gängigste.",
+        "es": "El original es sánscrito, aquí en transcripción latina como en la fuente. La datación del Rigveda es discutida; el intervalo es el más habitual.",
+        "fr": "L’original est en sanskrit, donné ici en translittération latine comme dans la source. La datation du Rigveda est débattue ; l’intervalle est le plus courant."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "dhammapada-hat-upphor",
+      "original": {
+        "lang": "pi-Latn",
+        "text": "Na hi verena verāni,\nsammantīdha kudācanaṁ;\nAverena ca sammanti,\nesa dhammo sanantano."
+      },
+      "translation": {
+        "sv": "Aldrig stillas hat med hat\nhär i världen.\nMed icke-hat stillas det;\ndet är en evig lag.",
+        "en": "Hatred is never stilled by hatred\nhere in this world.\nBy non-hatred it is stilled;\nthis is an eternal law.",
+        "de": "Niemals kommt Hass durch Hass\nhier in der Welt zur Ruhe.\nDurch Nicht-Hass kommt er zur Ruhe;\ndas ist ein ewiges Gesetz.",
+        "es": "Nunca se calma el odio con odio\naquí en el mundo.\nCon el no odio se calma;\nesta es una ley eterna.",
+        "fr": "Jamais la haine ne s’apaise par la haine\nici-bas.\nC’est par la non-haine qu’elle s’apaise ;\ntelle est la loi éternelle."
+      },
+      "work": {
+        "sv": "Dhammapada, vers 5",
+        "en": "Dhammapada, verse 5",
+        "de": "Dhammapada, Vers 5",
+        "es": "Dhammapada, verso 5",
+        "fr": "Dhammapada, verset 5"
+      },
+      "year": -28,
+      "edtf": "-0028~",
+      "sources": [
+        {
+          "id": "suttacentral-dhp-1-20",
+          "locator": "Vers 5 (dhp5:1–dhp5:4)"
+        },
+        {
+          "id": "wp-pali-canon",
+          "locator": "Inledningen: nedskriven på Sri Lanka 29 f.Kr."
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Verserna fördes länge vidare muntligt. Året är när den buddhistiska palikanon enligt traditionen skrevs ned på Sri Lanka, inte när versen kom till.",
+        "en": "The verses were long passed on orally. The year is when the Buddhist Pali Canon was, according to tradition, written down in Sri Lanka, not when the verse was composed.",
+        "de": "Die Verse wurden lange mündlich weitergegeben. Das Jahr gibt an, wann der buddhistische Pali-Kanon der Überlieferung nach auf Sri Lanka niedergeschrieben wurde, nicht wann der Vers entstand.",
+        "es": "Los versos se transmitieron oralmente durante mucho tiempo. El año es el de la puesta por escrito del canon pali budista en Sri Lanka según la tradición, no el de la composición del verso.",
+        "fr": "Les versets ont longtemps été transmis oralement. L’année est celle où le canon bouddhique pali aurait été mis par écrit au Sri Lanka selon la tradition, non celle de la composition du verset."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "kaniyan-varje-ort-ar-min",
+      "original": {
+        "lang": "ta",
+        "text": "யாதும் ஊரே ; யாவரும் கேளிர் ;\nதீதும் நன்றும் பிறர்தர வாரா ;",
+        "transliteration": "yātum ūrē; yāvarum kēḷir; tītum naṉṟum piṟartara vārā"
+      },
+      "translation": {
+        "sv": "Varje ort är min hemort, alla människor är mina släktingar.\nOnt och gott kommer inte till oss från andra.",
+        "en": "Every town is my home town, all people are my kin.\nEvil and good do not come to us from others.",
+        "de": "Jeder Ort ist mein Heimatort, alle Menschen sind meine Verwandten.\nBöses und Gutes kommen nicht von anderen zu uns.",
+        "es": "Cada lugar es mi pueblo, todas las personas son mis parientes.\nEl mal y el bien no nos vienen de otros.",
+        "fr": "Chaque lieu est mon pays, tous les êtres humains sont mes parents.\nLe mal et le bien ne nous viennent pas des autres."
+      },
+      "person": {
+        "sv": "Kaniyan Punkundranar",
+        "en": "Kaniyan Punkundranar",
+        "de": "Kaniyan Punkundranar",
+        "es": "Kaniyan Punkundranar",
+        "fr": "Kaniyan Punkundranar"
+      },
+      "work": {
+        "sv": "Purananuru, dikt 192",
+        "en": "Purananuru, poem 192",
+        "de": "Purananuru, Gedicht 192",
+        "es": "Purananuru, poema 192",
+        "fr": "Purananuru, poème 192"
+      },
+      "year": 200,
+      "edtf": "-0099~/0500~",
+      "sources": [
+        {
+          "id": "pm-purananuru",
+          "locator": "Dikt 192, de två första raderna"
+        },
+        {
+          "id": "wp-purananuru",
+          "locator": "Inledningen: dateras från 100-talet f.Kr. till 400-talet e.Kr."
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Diktsamlingen dateras olika, från det första århundradet f.Kr. till det femte århundradet e.Kr. Året är mitt i spannet.",
+        "en": "The anthology is dated differently, from the 1st century BCE to the 5th century CE. The year is the middle of the span.",
+        "de": "Die Gedichtsammlung wird unterschiedlich datiert, vom 1. Jahrhundert v. Chr. bis zum 5. Jahrhundert n. Chr. Das Jahr liegt in der Mitte der Spanne.",
+        "es": "La antología se data de distintas maneras, del siglo I a. C. al siglo V d. C. El año es el punto medio del intervalo.",
+        "fr": "L’anthologie est datée diversement, du Ier siècle av. J.-C. au Ve siècle apr. J.-C. L’année est le milieu de l’intervalle."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "guru-nanak-vinn-over-sinnet",
+      "original": {
+        "lang": "pa",
+        "text": "ਮਨਿ ਜੀਤੈ ਜਗੁ ਜੀਤੁ",
+        "transliteration": "man jītai jag jīt"
+      },
+      "translation": {
+        "sv": "Den som besegrar sitt sinne besegrar världen.",
+        "en": "Whoever conquers the mind conquers the world.",
+        "de": "Wer seinen Geist besiegt, besiegt die Welt.",
+        "es": "Quien vence su mente vence el mundo.",
+        "fr": "Qui vainc son esprit vainc le monde."
+      },
+      "person": {
+        "sv": "Guru Nanak",
+        "en": "Guru Nanak",
+        "de": "Guru Nanak",
+        "es": "Guru Nanak",
+        "fr": "Guru Nanak"
+      },
+      "work": {
+        "sv": "Japji Sahib, strof 28",
+        "en": "Japji Sahib, stanza 28",
+        "de": "Japji Sahib, Strophe 28",
+        "es": "Japji Sahib, estrofa 28",
+        "fr": "Japji Sahib, strophe 28"
+      },
+      "year": 1504,
+      "edtf": "1469/1539",
+      "event": "guru-nanak",
+      "sources": [
+        {
+          "id": "srigranth-ang-6",
+          "locator": "Sidan 6, Japji, strof 28"
+        },
+        {
+          "id": "wp-guru-nanak",
+          "locator": "Inledningen: levde 1469–1539"
+        },
+        {
+          "id": "wp-japji-sahib",
+          "locator": "Inledningen: till största delen Guru Nanaks ord"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Årtalen är Guru Nanaks livstid; när strofen skrevs är inte känt här.",
+        "en": "The dates are Guru Nanak’s lifetime; when the stanza was written is not given here.",
+        "de": "Die Jahreszahlen sind die Lebenszeit Guru Nanaks; wann die Strophe entstand, ist hier nicht angegeben.",
+        "es": "Las fechas son la vida de Guru Nanak; aquí no se indica cuándo se escribió la estrofa.",
+        "fr": "Les dates sont celles de la vie de Guru Nanak ; la date de composition de la strophe n’est pas indiquée ici."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "antigone-inte-hata-utan-alska",
+      "original": {
+        "lang": "grc",
+        "text": "οὔτοι συνέχθειν, ἀλλὰ συμφιλεῖν ἔφυν."
+      },
+      "translation": {
+        "sv": "Jag är inte född att hata med, utan att älska med.",
+        "en": "I was born not to share in hatred, but to share in love.",
+        "de": "Nicht mitzuhassen, mitzulieben bin ich geboren.",
+        "es": "No nací para compartir el odio, sino para compartir el amor.",
+        "fr": "Je ne suis pas née pour partager la haine, mais pour partager l’amour."
+      },
+      "person": {
+        "sv": "Sofokles",
+        "en": "Sophocles",
+        "de": "Sophokles",
+        "es": "Sófocles",
+        "fr": "Sophocle"
+      },
+      "work": {
+        "sv": "Antigone (Antigone till kung Kreon)",
+        "en": "Antigone (Antigone to King Creon)",
+        "de": "Antigone (Antigone zu König Kreon)",
+        "es": "Antígona (Antígona al rey Creonte)",
+        "fr": "Antigone (Antigone au roi Créon)"
+      },
+      "year": -440,
+      "edtf": "-0440~",
+      "sources": [
+        {
+          "id": "perseus-antigone",
+          "locator": "Vers 523"
+        },
+        {
+          "id": "wp-antigone-sophocles",
+          "locator": "Faktarutan: uruppförd cirka 441 f.Kr."
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Källan är oense med sig själv om året: 442 eller 440 f.Kr. i texten, cirka 441 f.Kr. i faktarutan.",
+        "en": "The source disagrees with itself on the year: 442 or 440 BCE in the text, around 441 BCE in the infobox.",
+        "de": "Die Quelle nennt verschiedene Jahre: 442 oder 440 v. Chr. im Text, um 441 v. Chr. in der Infobox.",
+        "es": "La fuente da años distintos: 442 o 440 a. C. en el texto, hacia 441 a. C. en la ficha.",
+        "fr": "La source donne des années différentes : 442 ou 440 av. J.-C. dans le texte, vers 441 av. J.-C. dans l’infobox."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "hamlet-mer-i-himmel-och-pa-jord",
+      "original": {
+        "lang": "en",
+        "text": "There are more things in heaven and earth, Horatio,\nThan are dreamt of in your philosophy."
+      },
+      "translation": {
+        "sv": "Det finns mer i himlen och på jorden, Horatio,\nän din filosofi har drömt om.",
+        "de": "Es gibt mehr Dinge im Himmel und auf Erden, Horatio,\nals deine Philosophie sich träumen lässt.",
+        "es": "Hay más cosas en el cielo y en la tierra, Horacio,\nde las que sueña tu filosofía.",
+        "fr": "Il y a plus de choses au ciel et sur la terre, Horatio,\nque n’en rêve ta philosophie."
+      },
+      "person": {
+        "sv": "William Shakespeare",
+        "en": "William Shakespeare",
+        "de": "William Shakespeare",
+        "es": "William Shakespeare",
+        "fr": "William Shakespeare"
+      },
+      "work": {
+        "sv": "Hamlet (Hamlet till Horatio)",
+        "en": "Hamlet (Hamlet to Horatio)",
+        "de": "Hamlet (Hamlet zu Horatio)",
+        "es": "Hamlet (Hamlet a Horacio)",
+        "fr": "Hamlet (Hamlet à Horatio)"
+      },
+      "year": 1600,
+      "edtf": "1599~/1601~",
+      "event": "person-william-shakespeare",
+      "sources": [
+        {
+          "id": "pg-hamlet",
+          "locator": "Akt 1, scen 5"
+        },
+        {
+          "id": "wp-hamlet",
+          "locator": "Inledningen: skriven någon gång 1599–1601"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "De tidiga tryckningarna av Hamlet skiljer sig åt; orden står här som i källans utgåva.",
+        "en": "The early printings of Hamlet differ; the wording here follows the source’s edition.",
+        "de": "Die frühen Drucke des Hamlet weichen voneinander ab; der Wortlaut folgt hier der Ausgabe der Quelle.",
+        "es": "Las primeras ediciones de Hamlet difieren entre sí; aquí se sigue la edición de la fuente.",
+        "fr": "Les premières éditions de Hamlet diffèrent ; le texte suit ici l’édition de la source."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "don-quijote-friheten",
+      "original": {
+        "lang": "es",
+        "text": "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos; con ella no pueden igualarse los tesoros que encierra la tierra ni el mar encubre […]"
+      },
+      "translation": {
+        "sv": "Friheten, Sancho, är en av de dyrbaraste gåvor som himlen har gett människorna; med den kan inga skatter mätas som jorden gömmer eller havet döljer […]",
+        "en": "Freedom, Sancho, is one of the most precious gifts that heaven has given to humankind; no treasure that the earth holds or the sea hides can equal it […]",
+        "de": "Die Freiheit, Sancho, ist eine der kostbarsten Gaben, die der Himmel den Menschen gab; kein Schatz, den die Erde birgt oder das Meer verhüllt, kommt ihr gleich […]",
+        "fr": "La liberté, Sancho, est l’un des dons les plus précieux que le ciel ait faits aux hommes ; aucun trésor que la terre renferme ou que la mer cache ne peut l’égaler […]"
+      },
+      "person": {
+        "sv": "Miguel de Cervantes",
+        "en": "Miguel de Cervantes",
+        "de": "Miguel de Cervantes",
+        "es": "Miguel de Cervantes",
+        "fr": "Miguel de Cervantes"
+      },
+      "work": {
+        "sv": "Don Quijote, del II (don Quijote till Sancho)",
+        "en": "Don Quixote, Part Two (Don Quixote to Sancho)",
+        "de": "Don Quijote, zweiter Teil (Don Quijote zu Sancho)",
+        "es": "Don Quijote, segunda parte (don Quijote a Sancho)",
+        "fr": "Don Quichotte, seconde partie (don Quichotte à Sancho)"
+      },
+      "year": 1615,
+      "edtf": "1615",
+      "event": "person-miguel-de-cervantes",
+      "sources": [
+        {
+          "id": "pg-don-quijote",
+          "locator": "Del II, kapitel LVIII, första repliken"
+        },
+        {
+          "id": "wp-don-quixote",
+          "locator": "Faktarutan: del II utgiven 1615"
+        }
+      ],
+      "rights": "public-domain",
+      "review": "source-checked"
+    },
+    {
+      "id": "nora-forst-och-framst-manniska",
+      "original": {
+        "lang": "no",
+        "text": "Jeg tror at jeg er først og fremst et menneske, jeg, likså vel som du, - eller iallfall at jeg skal forsøke på å bli det."
+      },
+      "translation": {
+        "sv": "Jag tror att jag först och främst är en människa, jag, lika väl som du – eller i alla fall att jag ska försöka bli det.",
+        "en": "I believe that I am first and foremost a human being, I, just as much as you – or at any rate that I shall try to become one.",
+        "de": "Ich glaube, dass ich vor allem ein Mensch bin, ich, ebenso wie du – oder jedenfalls, dass ich versuchen will, einer zu werden.",
+        "es": "Creo que soy ante todo un ser humano, yo, igual que tú, o al menos que intentaré llegar a serlo.",
+        "fr": "Je crois que je suis avant tout un être humain, moi, tout autant que toi – ou du moins que je vais essayer de le devenir."
+      },
+      "person": {
+        "sv": "Henrik Ibsen",
+        "en": "Henrik Ibsen",
+        "de": "Henrik Ibsen",
+        "es": "Henrik Ibsen",
+        "fr": "Henrik Ibsen"
+      },
+      "work": {
+        "sv": "Ett dockhem, tredje akten (Nora till Helmer)",
+        "en": "A Doll’s House, Act Three (Nora to Helmer)",
+        "de": "Nora oder Ein Puppenheim, dritter Akt (Nora zu Helmer)",
+        "es": "Casa de muñecas, tercer acto (Nora a Helmer)",
+        "fr": "Une maison de poupée, troisième acte (Nora à Helmer)"
+      },
+      "year": 1879,
+      "edtf": "1879",
+      "sources": [
+        {
+          "id": "ws-no-et-dukkehjem-3",
+          "locator": "Tredje akten, Noras replik efter Helmers ”Du er først og fremst hustru og mor”"
+        },
+        {
+          "id": "wp-a-dolls-house",
+          "locator": "Inledningen: utgiven och uruppförd i december 1879"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Källans text har moderniserad norsk stavning, inte 1879 års.",
+        "en": "The source text uses modernised Norwegian spelling, not that of 1879.",
+        "de": "Der Text der Quelle hat modernisierte norwegische Rechtschreibung, nicht die von 1879.",
+        "es": "El texto de la fuente tiene ortografía noruega modernizada, no la de 1879.",
+        "fr": "Le texte de la source est en orthographe norvégienne modernisée, et non celle de 1879."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "lu-xun-hoppet-ar-som-en-vag",
+      "original": {
+        "lang": "zh-Hant",
+        "text": "希望是本無所謂有，無所謂無的。這正如地上的路，其實地上本沒有路；走的人多了，也便成了路。"
+      },
+      "translation": {
+        "sv": "Hoppet kan man varken säga finns eller inte finns. Det är som vägarna på jorden: egentligen fanns det inga vägar från början, men när många går blir det en väg.",
+        "en": "Hope cannot be said to exist, nor not to exist. It is like the roads on the earth: in truth there were no roads to begin with, but when many people walk, a road is made.",
+        "de": "Von der Hoffnung lässt sich weder sagen, dass es sie gibt, noch dass es sie nicht gibt. Es ist wie mit den Wegen auf der Erde: Eigentlich gab es anfangs keine Wege, doch wo viele gehen, entsteht ein Weg.",
+        "es": "De la esperanza no puede decirse que exista ni que no exista. Es como los caminos de la tierra: en realidad, al principio no había caminos, pero cuando muchos andan, se hace un camino.",
+        "fr": "De l’espoir, on ne peut dire ni qu’il existe ni qu’il n’existe pas. Il en va comme des chemins sur la terre : à vrai dire, il n’y avait pas de chemins au départ, mais quand beaucoup marchent, un chemin se fait."
+      },
+      "person": {
+        "sv": "Lu Xun",
+        "en": "Lu Xun",
+        "de": "Lu Xun",
+        "es": "Lu Xun",
+        "fr": "Lu Xun"
+      },
+      "work": {
+        "sv": "Hembygden (novell, slutorden)",
+        "en": "My Old Home (short story, closing words)",
+        "de": "Heimat (Erzählung, Schlussworte)",
+        "es": "La tierra natal (relato, últimas palabras)",
+        "fr": "Le Pays natal (nouvelle, derniers mots)"
+      },
+      "year": 1921,
+      "edtf": "1921-01",
+      "sources": [
+        {
+          "id": "ws-zh-guxiang",
+          "locator": "Sista stycket; dateringen under texten: januari 1921"
+        }
+      ],
+      "rights": "public-domain",
+      "review": "source-checked"
+    },
+    {
+      "id": "jolson-inte-hort-nagot-an",
+      "original": {
+        "lang": "en",
+        "text": "Wait a minute, wait a minute, you ain't heard nothin' yet"
+      },
+      "translation": {
+        "sv": "Vänta lite, vänta lite, ni har inte hört något än",
+        "de": "Moment mal, Moment mal, ihr habt noch gar nichts gehört",
+        "es": "Esperen un momento, esperen un momento, todavía no han oído nada",
+        "fr": "Attendez un peu, attendez un peu, vous n’avez encore rien entendu"
+      },
+      "person": {
+        "sv": "Al Jolson",
+        "en": "Al Jolson",
+        "de": "Al Jolson",
+        "es": "Al Jolson",
+        "fr": "Al Jolson"
+      },
+      "work": {
+        "sv": "Jazzsångaren (film, Jack Robins första talade ord)",
+        "en": "The Jazz Singer (film, Jack Robin’s first spoken words)",
+        "de": "Der Jazzsänger (Film, Jack Robins erste gesprochene Worte)",
+        "es": "El cantor de jazz (película, primeras palabras habladas de Jack Robin)",
+        "fr": "Le Chanteur de jazz (film, premiers mots parlés de Jack Robin)"
+      },
+      "year": 1927,
+      "edtf": "1927-10-06",
+      "sources": [
+        {
+          "id": "wp-the-jazz-singer",
+          "locator": "Stycket om talet i filmen: repliken vid 17:25 i filmen; premiären 6 oktober 1927"
+        }
+      ],
+      "rights": "short-quote",
+      "note": {
+        "sv": "Repliken var redan Jolsons stående skämt på scenen; 1918 sa han nästan samma sak vid en konsert.",
+        "en": "The line was already Jolson’s stage patter; in 1918 he said almost the same thing at a concert.",
+        "de": "Der Satz gehörte schon zu Jolsons Bühnensprüchen; 1918 sagte er bei einem Konzert fast dasselbe.",
+        "es": "La frase ya era una muletilla de Jolson en el escenario; en 1918 dijo casi lo mismo en un concierto.",
+        "fr": "La réplique faisait déjà partie du répertoire de scène de Jolson ; en 1918, il avait dit presque la même chose lors d’un concert."
+      },
+      "context": {
+        "sv": "En av de första långfilmerna med talade repliker. I filmen uppträder Jolson också i blackface, en rasistisk scentradition.",
+        "en": "One of the first feature films with spoken lines. Jolson also performs in blackface in the film, a racist stage tradition.",
+        "de": "Einer der ersten Langfilme mit gesprochenen Dialogen. Jolson tritt im Film auch in Blackface auf, einer rassistischen Bühnentradition.",
+        "es": "Una de las primeras películas de largometraje con diálogos hablados. Jolson también actúa en ella con blackface, una tradición escénica racista.",
+        "fr": "L’un des premiers longs métrages avec des répliques parlées. Jolson y joue aussi en blackface, une tradition scénique raciste."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "sontonga-nkosi-sikelel-iafrika",
+      "original": {
+        "lang": "xh",
+        "text": "Nkosi Sikelel' iAfrika\nMaluphakanyisw' uphondo lwayo"
+      },
+      "translation": {
+        "sv": "Gud, välsigna Afrika,\nmå dess ära lyftas högt",
+        "en": "God bless Africa,\nmay its glory be raised high",
+        "de": "Gott, segne Afrika,\nsein Ruhm werde hoch erhoben",
+        "es": "Dios, bendice a África,\nque su gloria se alce en alto",
+        "fr": "Dieu, bénis l’Afrique,\nque sa gloire soit élevée"
+      },
+      "person": {
+        "sv": "Enoch Sontonga",
+        "en": "Enoch Sontonga",
+        "de": "Enoch Sontonga",
+        "es": "Enoch Sontonga",
+        "fr": "Enoch Sontonga"
+      },
+      "work": {
+        "sv": "Nkosi Sikelel’ iAfrika",
+        "en": "Nkosi Sikelel’ iAfrika",
+        "de": "Nkosi Sikelel’ iAfrika",
+        "es": "Nkosi Sikelel’ iAfrika",
+        "fr": "Nkosi Sikelel’ iAfrika"
+      },
+      "year": 1897,
+      "edtf": "1897",
+      "sources": [
+        {
+          "id": "gov-za-national-anthem",
+          "locator": "Avsnittet Words, de två första raderna; avsnittet Nkosi Sikelel’ iAfrika: komponerad 1897"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Raderna står som i Sydafrikas nationalsång. Enligt källan finns ingen standardversion av sången, och orden varierar.",
+        "en": "The lines are given as in South Africa’s national anthem. According to the source there is no standard version of the song, and the words vary.",
+        "de": "Die Zeilen stehen wie in der Nationalhymne Südafrikas. Laut der Quelle gibt es keine Standardfassung des Liedes, und der Text variiert.",
+        "es": "Los versos figuran como en el himno nacional de Sudáfrica. Según la fuente no hay una versión estándar de la canción y la letra varía.",
+        "fr": "Les vers sont donnés comme dans l’hymne national sud-africain. Selon la source, il n’existe pas de version standard du chant et les paroles varient."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "ashoka-alla-manniskor-mina-barn",
+      "original": {
+        "lang": "pra-Latn",
+        "text": "save munise pajā mamā"
+      },
+      "translation": {
+        "sv": "Alla människor är mina barn.",
+        "en": "All people are my children.",
+        "de": "Alle Menschen sind meine Kinder.",
+        "es": "Todos los seres humanos son mis hijos.",
+        "fr": "Tous les êtres humains sont mes enfants."
+      },
+      "person": {
+        "sv": "Ashoka",
+        "en": "Ashoka",
+        "de": "Ashoka",
+        "es": "Ashoka",
+        "fr": "Ashoka"
+      },
+      "work": {
+        "sv": "Första separata klippediktet i Dhauli",
+        "en": "First Separate Rock Edict at Dhauli",
+        "de": "Erstes separates Felsenedikt in Dhauli",
+        "es": "Primer edicto separado sobre roca de Dhauli",
+        "fr": "Premier édit séparé sur rocher de Dhauli"
+      },
+      "year": -251,
+      "edtf": "-0260~/-0231~",
+      "event": "asokas-inskrifter",
+      "sources": [
+        {
+          "id": "ia-hultzsch-asoka-1925",
+          "locator": "Sidan 93, Dhauli, rad 4–5, mening E"
+        },
+        {
+          "id": "wp-edicts-of-ashoka",
+          "locator": "Inledningen: Ashoka regerade 268–232 f.Kr.; ångern efter Kalingakriget"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Originalet är prakrit, här i Hultzschs omskrift. Året är Hultzschs ungefärliga datering, 252 f.Kr.; ediktet höggs in efter erövringen av Kalinga och före Ashokas död.",
+        "en": "The original is Prakrit, given here in Hultzsch’s transliteration. The year is Hultzsch’s approximate dating, 252 BCE; the edict was carved after the conquest of Kalinga and before Ashoka’s death.",
+        "de": "Das Original ist Prakrit, hier in der Umschrift von Hultzsch. Das Jahr ist Hultzschs ungefähre Datierung, 252 v. Chr.; das Edikt entstand nach der Eroberung Kalingas und vor Ashokas Tod.",
+        "es": "El original es prácrito, aquí en la transcripción de Hultzsch. El año es la datación aproximada de Hultzsch, 252 a. C.; el edicto se grabó tras la conquista de Kalinga y antes de la muerte de Ashoka.",
+        "fr": "L’original est en prakrit, donné ici dans la translittération de Hultzsch. L’année est la datation approximative de Hultzsch, 252 av. J.-C. ; l’édit fut gravé après la conquête du Kalinga et avant la mort d’Ashoka."
+      },
+      "context": {
+        "sv": "Ashoka lät hugga in orden i Kalinga, landet som han hade erövrat i ett krig vars fasor han ångrade.",
+        "en": "Ashoka had the words carved in Kalinga, the land he had conquered in a war whose horrors he regretted.",
+        "de": "Ashoka ließ die Worte in Kalinga einmeißeln, dem Land, das er in einem Krieg erobert hatte, dessen Schrecken er bereute.",
+        "es": "Ashoka mandó grabar estas palabras en Kalinga, la tierra que había conquistado en una guerra de cuyos horrores se arrepintió.",
+        "fr": "Ashoka fit graver ces mots au Kalinga, le pays qu’il avait conquis lors d’une guerre dont il regretta les horreurs."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "kabbo-en-berattelse-ar-som-vinden",
+      "original": {
+        "lang": "en",
+        "text": "like the wind, it comes from a far-off quarter, and we feel it."
+      },
+      "translation": {
+        "sv": "som vinden, den kommer långt bortifrån, och vi känner den.",
+        "de": "wie der Wind, sie kommt aus weiter Ferne, und wir spüren sie.",
+        "es": "como el viento: viene de un lugar lejano y lo sentimos.",
+        "fr": "comme le vent : il vient d’une contrée lointaine, et nous le sentons."
+      },
+      "person": {
+        "sv": "ǁKabbo",
+        "en": "ǁKabbo",
+        "de": "ǁKabbo",
+        "es": "ǁKabbo",
+        "fr": "ǁKabbo"
+      },
+      "work": {
+        "sv": "om vad en berättelse är, i Specimens of Bushman Folklore",
+        "en": "on what a story is, in Specimens of Bushman Folklore",
+        "de": "darüber, was eine Geschichte ist, in Specimens of Bushman Folklore",
+        "es": "sobre qué es un relato, en Specimens of Bushman Folklore",
+        "fr": "sur ce qu’est un récit, dans Specimens of Bushman Folklore"
+      },
+      "year": 1873,
+      "edtf": "1873",
+      "event": "xam-berattelser-mowbray-1870",
+      "sources": [
+        {
+          "id": "ia-bushman-folklore-1911",
+          "locator": "Sidan 301, fotnot †; berättelsen är enligt boken given i juli och augusti 1873"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "ǁKabbo talade ǀxam, och orden upptecknades av Wilhelm Bleek och Lucy Lloyd. Här finns de bara i bokens engelska översättning från 1911, som visas som original.",
+        "en": "ǁKabbo spoke ǀXam, and the words were recorded by Wilhelm Bleek and Lucy Lloyd. They are given here only in the book’s English translation of 1911, shown as the original.",
+        "de": "ǁKabbo sprach ǀXam; aufgezeichnet wurden die Worte von Wilhelm Bleek und Lucy Lloyd. Hier stehen sie nur in der englischen Übersetzung des Buches von 1911, die als Original gezeigt wird.",
+        "es": "ǁKabbo hablaba ǀxam, y las palabras las recogieron Wilhelm Bleek y Lucy Lloyd. Aquí figuran solo en la traducción inglesa del libro de 1911, que se muestra como original.",
+        "fr": "ǁKabbo parlait le ǀxam ; ses mots furent recueillis par Wilhelm Bleek et Lucy Lloyd. Ils ne figurent ici que dans la traduction anglaise du livre de 1911, présentée comme l’original."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "frankenstein-gor-mig-lycklig",
+      "original": {
+        "lang": "en",
+        "text": "I was benevolent and good; misery made me a fiend. Make me happy, and I shall again be virtuous."
+      },
+      "translation": {
+        "sv": "Jag var välvillig och god; olyckan gjorde mig till en djävul. Gör mig lycklig, så ska jag åter bli dygdig.",
+        "de": "Ich war gütig und gut; das Elend machte mich zum Teufel. Mach mich glücklich, und ich werde wieder tugendhaft sein.",
+        "es": "Yo era benévolo y bueno; la desdicha me convirtió en un demonio. Hazme feliz y volveré a ser virtuoso.",
+        "fr": "J’étais bienveillant et bon ; le malheur a fait de moi un démon. Rends-moi heureux, et je serai de nouveau vertueux."
+      },
+      "person": {
+        "sv": "Mary Shelley",
+        "en": "Mary Shelley",
+        "de": "Mary Shelley",
+        "es": "Mary Shelley",
+        "fr": "Mary Shelley"
+      },
+      "work": {
+        "sv": "Frankenstein (varelsen till sin skapare)",
+        "en": "Frankenstein (the creature to his maker)",
+        "de": "Frankenstein (das Geschöpf zu seinem Schöpfer)",
+        "es": "Frankenstein (la criatura a su creador)",
+        "fr": "Frankenstein (la créature à son créateur)"
+      },
+      "year": 1818,
+      "edtf": "1818",
+      "event": "frankenstein-pa-villa-diodati",
+      "sources": [
+        {
+          "id": "pg-frankenstein",
+          "locator": "Kapitel 10, varelsens första samtal med Victor Frankenstein"
+        },
+        {
+          "id": "wp-frankenstein",
+          "locator": "Inledningen: första utgåvan 1818"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Mary Shelley ändrade romanen till upplagan 1831. Orden står här som i Project Gutenbergs utgåva.",
+        "en": "Mary Shelley revised the novel for the 1831 edition. The wording here is that of the Project Gutenberg edition.",
+        "de": "Mary Shelley überarbeitete den Roman für die Ausgabe von 1831. Der Wortlaut folgt hier der Ausgabe von Project Gutenberg.",
+        "es": "Mary Shelley revisó la novela para la edición de 1831. Aquí se sigue la edición de Project Gutenberg.",
+        "fr": "Mary Shelley remania le roman pour l’édition de 1831. Le texte suit ici l’édition du Project Gutenberg."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "rizal-gryningen-over-mitt-land",
+      "original": {
+        "lang": "es",
+        "text": "¡Muero sin ver la aurora brillar sobre mi patria!... ¡vosotros, que la habéis de ver, saludadla... no os olvidéis de los que han caído durante la noche!"
+      },
+      "translation": {
+        "sv": "Jag dör utan att se gryningen lysa över mitt fosterland! … Ni som ska få se den, hälsa den … glöm inte dem som föll under natten!",
+        "en": "I die without seeing the dawn shine over my homeland! … You who are to see it, greet it … do not forget those who fell during the night!",
+        "de": "Ich sterbe, ohne die Morgenröte über meiner Heimat leuchten zu sehen! … Ihr, die ihr sie sehen werdet, grüßt sie … vergesst nicht die, die in der Nacht gefallen sind!",
+        "fr": "Je meurs sans voir l’aurore briller sur ma patrie ! … Vous qui la verrez, saluez-la … n’oubliez pas ceux qui sont tombés pendant la nuit !"
+      },
+      "person": {
+        "sv": "José Rizal",
+        "en": "José Rizal",
+        "de": "José Rizal",
+        "es": "José Rizal",
+        "fr": "José Rizal"
+      },
+      "work": {
+        "sv": "Noli me tángere (den döende främlingens ord)",
+        "en": "Noli me tángere (the dying stranger’s words)",
+        "de": "Noli me tángere (Worte des sterbenden Fremden)",
+        "es": "Noli me tángere (palabras del desconocido moribundo)",
+        "fr": "Noli me tángere (paroles de l’inconnu mourant)"
+      },
+      "year": 1887,
+      "edtf": "1887",
+      "sources": [
+        {
+          "id": "pg-noli-me-tangere",
+          "locator": "Kapitel LXIII, La Nochebuena, romanens slut: främlingen vänd mot öster (upplagan från Maucci, Barcelona)"
+        },
+        {
+          "id": "wp-noli-me-tangere",
+          "locator": "Faktarutan: utgiven i Berlin 1887"
+        }
+      ],
+      "rights": "public-domain",
+      "context": {
+        "sv": "Romanen skildrar Filippinerna under spanskt styre.",
+        "en": "The novel portrays the Philippines under Spanish rule.",
+        "de": "Der Roman schildert die Philippinen unter spanischer Herrschaft.",
+        "es": "La novela retrata Filipinas bajo el dominio español.",
+        "fr": "Le roman dépeint les Philippines sous domination espagnole."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "yosano-du-far-inte-do",
+      "original": {
+        "lang": "ja",
+        "text": "ああ、弟よ、君を泣く、\n君死にたまふことなかれ。"
+      },
+      "translation": {
+        "sv": "Åh, lillebror, jag gråter över dig,\ndu får inte dö.",
+        "en": "Oh, little brother, I weep for you,\nyou must not die.",
+        "de": "Ach, kleiner Bruder, ich weine um dich,\ndu darfst nicht sterben.",
+        "es": "Ay, hermano pequeño, lloro por ti,\nno debes morir.",
+        "fr": "Ah, petit frère, je pleure pour toi,\ntu ne dois pas mourir."
+      },
+      "person": {
+        "sv": "Yosano Akiko",
+        "en": "Yosano Akiko",
+        "de": "Yosano Akiko",
+        "es": "Yosano Akiko",
+        "fr": "Yosano Akiko"
+      },
+      "work": {
+        "sv": "dikten Kimi shinitamau koto nakare",
+        "en": "the poem Kimi shinitamau koto nakare",
+        "de": "Gedicht Kimi shinitamau koto nakare",
+        "es": "poema Kimi shinitamau koto nakare",
+        "fr": "poème Kimi shinitamau koto nakare"
+      },
+      "year": 1904,
+      "edtf": "1904",
+      "event": "rysk-japanska-kriget",
+      "sources": [
+        {
+          "id": "aozora-yosano-shihen-zenshu",
+          "locator": "Dikten 君死にたまふことなかれ, de två första raderna"
+        },
+        {
+          "id": "wp-yosano-akiko",
+          "locator": "Avsnittet om dikten: tryckt i Myōjō under rysk-japanska kriget"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Källan säger att dikten trycktes mitt under kriget men anger inget exakt datum.",
+        "en": "The source says the poem was printed at the height of the war but gives no exact date.",
+        "de": "Laut der Quelle wurde das Gedicht auf dem Höhepunkt des Krieges gedruckt; ein genaues Datum nennt sie nicht.",
+        "es": "La fuente dice que el poema se publicó en pleno apogeo de la guerra, pero no da la fecha exacta.",
+        "fr": "La source indique que le poème parut au plus fort de la guerre, sans donner de date exacte."
+      },
+      "context": {
+        "sv": "Yosano skrev till sin bror, som var soldat vid belägringen av Port Arthur. Dikten blev mycket omstridd.",
+        "en": "Yosano wrote to her brother, a soldier at the siege of Port Arthur. The poem was highly controversial.",
+        "de": "Yosano schrieb an ihren Bruder, der als Soldat an der Belagerung von Port Arthur teilnahm. Das Gedicht war sehr umstritten.",
+        "es": "Yosano escribió a su hermano, soldado en el sitio de Port Arthur. El poema fue muy controvertido.",
+        "fr": "Yosano s’adressait à son frère, soldat au siège de Port-Arthur. Le poème fut très controversé."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "chaplin-vi-tanker-for-mycket",
+      "original": {
+        "lang": "en",
+        "text": "We think too much and feel too little. More than machinery we need humanity."
+      },
+      "translation": {
+        "sv": "Vi tänker för mycket och känner för lite. Mer än maskiner behöver vi mänsklighet.",
+        "de": "Wir denken zu viel und fühlen zu wenig. Mehr als Maschinen brauchen wir Menschlichkeit.",
+        "es": "Pensamos demasiado y sentimos demasiado poco. Más que máquinas necesitamos humanidad.",
+        "fr": "Nous pensons trop et ressentons trop peu. Plus que de machines, nous avons besoin d’humanité."
+      },
+      "person": {
+        "sv": "Charlie Chaplin",
+        "en": "Charlie Chaplin",
+        "de": "Charlie Chaplin",
+        "es": "Charlie Chaplin",
+        "fr": "Charlie Chaplin"
+      },
+      "work": {
+        "sv": "Diktatorn (film, talet i slutet)",
+        "en": "The Great Dictator (film, the closing speech)",
+        "de": "Der große Diktator (Film, Schlussrede)",
+        "es": "El gran dictador (película, discurso final)",
+        "fr": "Le Dictateur (film, discours final)"
+      },
+      "year": 1940,
+      "edtf": "1940-10-15",
+      "event": "person-charlie-chaplin",
+      "sources": [
+        {
+          "id": "chaplin-great-dictator-speech",
+          "locator": "Talet, andra stycket (som börjar ”Greed has poisoned men’s souls”)"
+        },
+        {
+          "id": "wp-the-great-dictator",
+          "locator": "Inledningen och faktarutan: politisk satir; premiär i New York 15 oktober 1940"
+        }
+      ],
+      "rights": "short-quote",
+      "context": {
+        "sv": "Chaplins film var en politisk satir över Hitler och hade premiär under andra världskriget.",
+        "en": "Chaplin’s film was a political satire on Hitler and premiered during the Second World War.",
+        "de": "Chaplins Film war eine politische Satire auf Hitler und hatte während des Zweiten Weltkriegs Premiere.",
+        "es": "La película de Chaplin era una sátira política de Hitler y se estrenó durante la Segunda Guerra Mundial.",
+        "fr": "Le film de Chaplin était une satire politique d’Hitler, sortie pendant la Seconde Guerre mondiale."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "duras-du-sag-ingenting-i-hiroshima",
+      "original": {
+        "lang": "fr",
+        "text": "Tu n’as rien vu à Hiroshima"
+      },
+      "translation": {
+        "sv": "Du såg ingenting i Hiroshima",
+        "en": "You saw nothing in Hiroshima",
+        "de": "Du hast nichts gesehen in Hiroshima",
+        "es": "No viste nada en Hiroshima"
+      },
+      "person": {
+        "sv": "Marguerite Duras",
+        "en": "Marguerite Duras",
+        "de": "Marguerite Duras",
+        "es": "Marguerite Duras",
+        "fr": "Marguerite Duras"
+      },
+      "work": {
+        "sv": "Hiroshima, min älskade (film, mannens replik; manus av Duras, regi av Alain Resnais)",
+        "en": "Hiroshima mon amour (film, the man’s line; screenplay by Duras, directed by Alain Resnais)",
+        "de": "Hiroshima, mon amour (Film, Worte des Mannes; Drehbuch von Duras, Regie: Alain Resnais)",
+        "es": "Hiroshima mon amour (película, palabras del hombre; guion de Duras, dirección de Alain Resnais)",
+        "fr": "Hiroshima mon amour (film, réplique de l’homme ; scénario de Duras, réalisation d’Alain Resnais)"
+      },
+      "year": 1959,
+      "edtf": "1959",
+      "sources": [
+        {
+          "id": "wp-fr-hiroshima-mon-amour",
+          "locator": "Repliken återgiven i ett kritikercitat; handlingen (inledningen av filmen) och utgivningsåret 1959"
+        }
+      ],
+      "rights": "short-quote",
+      "context": {
+        "sv": "En fransk skådespelare berättar vad hon sett i Hiroshima. Mannen, vars familj dog av bomben, svarar att hon inte har sett någonting.",
+        "en": "A French actress tells what she has seen in Hiroshima. The man, whose family was killed by the bomb, answers that she has seen nothing.",
+        "de": "Eine französische Schauspielerin erzählt, was sie in Hiroshima gesehen hat. Der Mann, dessen Familie durch die Bombe starb, antwortet, sie habe nichts gesehen.",
+        "es": "Una actriz francesa cuenta lo que ha visto en Hiroshima. El hombre, cuya familia murió por la bomba, le responde que no ha visto nada.",
+        "fr": "Une actrice française raconte ce qu’elle a vu à Hiroshima. L’homme, dont la famille a péri dans le bombardement, lui répond qu’elle n’a rien vu."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "go-down-moses-slapp-mitt-folk",
+      "original": {
+        "lang": "en",
+        "text": "Go down, Moses\nWay down in Egypt's land\nTell old Pharaoh\nLet my people go"
+      },
+      "translation": {
+        "sv": "Gå ner, Mose,\nända ner i Egyptens land,\nsäg till gamle farao:\nsläpp mitt folk",
+        "de": "Geh hinab, Mose,\nweit hinab ins Land Ägypten,\nsag dem alten Pharao:\nLass mein Volk ziehen",
+        "es": "Desciende, Moisés,\nhasta la tierra de Egipto,\ndile al viejo faraón:\ndeja ir a mi pueblo",
+        "fr": "Descends, Moïse,\njusqu’au pays d’Égypte,\ndis au vieux Pharaon :\nlaisse partir mon peuple"
+      },
+      "work": {
+        "sv": "Go Down Moses (afroamerikansk spiritual, refrängen)",
+        "en": "Go Down Moses (African American spiritual, refrain)",
+        "de": "Go Down Moses (afroamerikanisches Spiritual, Refrain)",
+        "es": "Go Down Moses (espiritual afroamericano, estribillo)",
+        "fr": "Go Down Moses (negro spiritual afro-américain, refrain)"
+      },
+      "year": 1861,
+      "edtf": "1861",
+      "event": "amerikanska-inbordeskriget",
+      "sources": [
+        {
+          "id": "wp-go-down-moses",
+          "locator": "Refrängen efter Jubilee Singers utgåva 1872; avsnittet ”Oh! Let My People Go”: upptecknad vid Fort Monroe 1861"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Upphovspersonerna är okända. Orden står som i Jubilee Singers utgåva från 1872; de äldsta uppteckningarna skiljer sig något.",
+        "en": "The authors are unknown. The wording is that of the Jubilee Singers’ edition of 1872; the earliest records differ slightly.",
+        "de": "Die Urheber sind unbekannt. Der Wortlaut folgt der Ausgabe der Jubilee Singers von 1872; die ältesten Aufzeichnungen weichen leicht ab.",
+        "es": "Se desconocen los autores. La letra es la de la edición de los Jubilee Singers de 1872; los registros más antiguos difieren un poco.",
+        "fr": "Les auteurs sont inconnus. Le texte est celui de l’édition des Jubilee Singers de 1872 ; les plus anciennes notations diffèrent légèrement."
+      },
+      "context": {
+        "sv": "Förslavade människor som hade flytt till Fort Monroe sjöng sången under inbördeskriget. Berättelsen om Israels uttåg ur Egypten handlade också om deras egen frihet.",
+        "en": "Enslaved people who had fled to Fort Monroe sang the song during the Civil War. The story of Israel leaving Egypt was also about their own freedom.",
+        "de": "Versklavte Menschen, die nach Fort Monroe geflohen waren, sangen das Lied im Bürgerkrieg. Die Erzählung vom Auszug Israels aus Ägypten handelte auch von ihrer eigenen Freiheit.",
+        "es": "Personas esclavizadas que habían huido a Fort Monroe cantaban la canción durante la guerra civil. El relato de la salida de Israel de Egipto hablaba también de su propia libertad.",
+        "fr": "Des personnes réduites en esclavage qui avaient fui jusqu’à Fort Monroe chantaient ce chant pendant la guerre de Sécession. Le récit de la sortie d’Égypte parlait aussi de leur propre liberté."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "violeta-parra-tack-till-livet",
+      "original": {
+        "lang": "es",
+        "text": "Gracias a la vida que me ha dado tanto"
+      },
+      "translation": {
+        "sv": "Tack till livet, som har gett mig så mycket",
+        "en": "Thanks to life, which has given me so much",
+        "de": "Dank an das Leben, das mir so viel gegeben hat",
+        "fr": "Merci à la vie, qui m’a tant donné"
+      },
+      "person": {
+        "sv": "Violeta Parra",
+        "en": "Violeta Parra",
+        "de": "Violeta Parra",
+        "es": "Violeta Parra",
+        "fr": "Violeta Parra"
+      },
+      "work": {
+        "sv": "Gracias a la vida (sång)",
+        "en": "Gracias a la vida (song)",
+        "de": "Gracias a la vida (Lied)",
+        "es": "Gracias a la vida (canción)",
+        "fr": "Gracias a la vida (chanson)"
+      },
+      "year": 1966,
+      "edtf": "1966",
+      "sources": [
+        {
+          "id": "wp-es-gracias-a-la-vida",
+          "locator": "Avsnittet om texten: raden som inleder varje strof; inledningen: 1966, Las últimas composiciones"
+        }
+      ],
+      "rights": "short-quote",
+      "context": {
+        "sv": "Sången inleder det sista albumet som Parra gav ut och har kallats en humanistisk hymn. Hon var en av grundarna av den nya chilenska sången.",
+        "en": "The song opens the last album Parra released and has been called a humanist hymn. She helped lay the foundations of the Chilean New Song movement.",
+        "de": "Das Lied eröffnet das letzte Album, das Parra veröffentlichte, und wurde als humanistische Hymne bezeichnet. Sie gehörte zu den Wegbereitern des Neuen Chilenischen Liedes.",
+        "es": "La canción abre el último álbum que publicó Parra y ha sido calificada de himno humanista. Ella ayudó a sentar las bases de la Nueva Canción Chilena.",
+        "fr": "La chanson ouvre le dernier album publié par Parra et a été qualifiée d’hymne humaniste. Elle a contribué à poser les bases de la Nouvelle Chanson chilienne."
+      },
+      "review": "source-checked"
     }
 ]
 }
