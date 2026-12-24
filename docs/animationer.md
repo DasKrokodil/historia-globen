@@ -11,6 +11,7 @@ Beslut: [2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md). Prova: `?pr
 | `js/animationer.js` | Uppspelaren: rutan, knapparna, klockan, stegtexterna, etiketterna, lugn rörelse, Escape. Samma för alla animationer |
 | `js/animationer/<scen>.js` | Scenen: ritar just den här rörelsen. Hämtas först när den spelas |
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
+| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js` |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
 ## Lägga till en animation
@@ -35,6 +36,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 }
 ```
+
+`rita` returnerar ett klockslag (visas som "12:01 världstid") eller `{ text }` när hela klocktexten är scenens egen, till exempel ett datum. `etikett` tar `ungefar: false` när tiden ska stå utan "ca".
 
 **Allt ska vara en ren funktion av `ms`.** Inget tillstånd mellan bildrutor: då blir slutbilden vid lugn rörelse exakt samma som sista bildrutan, och omspelning fungerar av sig själv. Rita rörelsen som 3D-objekt; lagerbilden ritas inte om medan animationen spelas, för prestandans skull.
 

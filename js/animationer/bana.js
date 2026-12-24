@@ -33,3 +33,12 @@ export const stegVid = (steps, ms) => steps.findLast(s => s.at <= ms) ?? steps[0
 
 /** Minuter från midnatt som klockslag, 721 → "12:01". */
 export const klockslag = min => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(Math.floor(min % 60)).padStart(2, '0')}`;
+
+/** Enhetsvektorn vid riktningen p som pekar bort från s längs himlen: så syns en komets svans (p och s är enhetsvektorer med clone, dot och addScaledVector). */
+export const bortFran = (p, s) => p.clone().multiplyScalar(p.dot(s)).addScaledVector(s, -1).normalize();
+
+/** Väderstrecket (grader, 0 = norr, 90 = öster) från platsen a mot platsen b, båda [lon, lat], längs storcirkeln. */
+export function riktning([lo1, la1], [lo2, la2]) {
+  const d = (lo2 - lo1) * RAD, a = la1 * RAD, b = la2 * RAD;
+  return (Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d)) / RAD + 360) % 360;
+}

@@ -12,6 +12,7 @@ import { kl, mjuk, stegVid } from './animationer/bana.js';
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
+  komet: () => import('./animationer/komet.js'),
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,9 +58,9 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag; tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14 } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, ungefar = true } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
-    b.textContent = namn; span.textContent = ui('animation.about', { time: tid }); span.hidden = true;
+    b.textContent = namn; span.textContent = ungefar ? ui('animation.about', { time: tid }) : tid; span.hidden = true;
     el.append(b, span); etiketter.append(el);
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side }));
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
@@ -83,8 +84,8 @@ export async function createAnimationer(app) {
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
-    const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
-    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = ui('animation.clock', { time: tid }); }
+    const svar = nu.scen.rita(ms), tid = svar.text ?? ui('animation.clock', { time: svar }), text = t(stegVid(nu.post.steps, ms).text);
+    if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = tid; }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
@@ -120,7 +121,7 @@ export async function createAnimationer(app) {
     for (const k of post.sources.map(id => data.srcById?.[id]).filter(Boolean)) {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
-      om.append(`${ui('detail.source')} `, a);
+      om.append(`${ui('detail.source')} `, a, ' ');
     }
   }
 

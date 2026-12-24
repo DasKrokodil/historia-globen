@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -69,6 +69,21 @@ test('månskuggan: stegen vid Sobral och Príncipe börjar när skuggan är som 
     tider.push(klockslag(rows[i][0]));
   }
   assert.deepEqual(tider, ['12:01', '14:16']);
+});
+
+test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från Westminster stämmer med Horizons', () => {
+  const post = animationer.find(m => m.event === 'halleys-komet-over-england-1066'), { rows } = las(post.track);
+  assert.deepEqual(rows.map(r => r[1]), [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+  assert.ok(rows.every(r => r[0] === 4 && r[2] === 20)); // samma klockslag: annars vore vägen jordens vridning, inte kometens
+  const westminster = byId[post.event].location.coordinates, fran = dag => { const r = rows.find(x => x[1] === dag); return [riktning(westminster, [r[4], r[3]]), 90 - vinkel(westminster, [r[4], r[3]]) * 180 / Math.PI]; };
+  // Azimut och höjd för Westminster direkt ur Horizons (kolumn 4), en egen körning som inte ligger i datan
+  for (const [dag, azimut, hojd] of [[23, 288.91, 17.61], [24, 272.68, 29.55], [27, 238.97, 41.67], [30, 226.85, 42.12]]) {
+    const [a, h] = fran(dag);
+    assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag} april: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
+  }
+  assert.ok(fran(21)[1] < 0); // under horisonten, som första steget säger
+  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 13800 i komet.js)
+  assert.equal(post.steps.find(s => s.event).at, 1200 + 12600 * 3 / (rows.length - 1));
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
