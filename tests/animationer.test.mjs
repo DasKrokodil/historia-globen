@@ -124,6 +124,17 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
 });
 
+test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
+  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
+  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
+  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
+  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
+  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
+  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
+  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
+  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
+});
+
 test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och stegen följer flykten', () => {
   const post = animationer.find(m => m.event === 'goddards-raket-auburn-1926'), [t, hojd, avstand, vag] = las(post.track).rows.at(-1);
   assert.deepEqual([t, hojd, avstand, vag], [2.5, 12.5, 56, 67]);
@@ -482,6 +493,7 @@ const MINNEN = {
   'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
 };
 
+const ovriga = animationer.filter(m => !(m.event in MINNEN));
 for (const [id, { rows, period, forst, sist }] of Object.entries(MINNEN)) {
   test(`Stilla minne, ${id}: händelsens plats, källans datum, inget klockslag, och offren står under åren, inte under dagen`, () => {
     const post = animationer.find(m => m.event === id), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
@@ -511,8 +523,9 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  const animationer = ovriga; // de stilla minnena har egna prov ovan
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'auschwitz-befrias', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {

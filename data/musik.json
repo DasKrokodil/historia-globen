@@ -350,7 +350,19 @@
       },
       "sources": [
         "wp-la-donna-e-mobile"
-      ]
+      ],
+      "ref": "File:Verdi_-_Rigoletto_-_Smirnov.ogg",
+      "file": "audio/musik/verdi-la-donna-e-mobile.mp3",
+      "source": "commons-musik-verdi-smirnov",
+      "start": 0,
+      "seconds": 50,
+      "performer": {
+        "sv": "Dmitrij Smirnov, tenor (grammofoninspelning före 1917)",
+        "en": "Dmitri Smirnov, tenor (gramophone recording before 1917)",
+        "de": "Dmitri Smirnow, Tenor (Grammophonaufnahme vor 1917)",
+        "es": "Dmitri Smirnov, tenor (grabación de gramófono anterior a 1917)",
+        "fr": "Dmitri Smirnov, ténor (enregistrement gramophone antérieur à 1917)"
+      }
     },
     {
       "id": "strauss-donau",
