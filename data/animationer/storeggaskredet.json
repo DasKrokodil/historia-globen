@@ -14,7 +14,7 @@
     {"name": {"sv": "Storegga", "en": "Storegga", "de": "Storegga", "es": "Storegga", "fr": "Storegga"}, "dy": -26, "wide": true},
     {"row": 0, "name": {"sv": "Sula", "en": "Sula", "de": "Sula", "es": "Sula", "fr": "Sula"}},
     {"row": 3, "name": {"sv": "Shetland", "en": "Shetland", "de": "Shetland", "es": "Shetland", "fr": "Shetland"}, "dy": 22},
-    {"row": 4, "name": {"sv": "Färöarna", "en": "Faroe Islands", "de": "Färöer", "es": "Islas Feroe", "fr": "Îles Féroé"}, "side": "west"}
+    {"row": 4, "name": {"sv": "Färöarna", "en": "Faroes", "de": "Färöer", "es": "Feroe", "fr": "Féroé"}, "side": "west"}
   ],
   "columns": ["lat", "lon", "minutes"],
   "rows": [
