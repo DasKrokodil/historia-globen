@@ -3279,9 +3279,9 @@ async function run(browser, vp) {
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(`${BASE}#y=1969`);
       if (await tp.locator('[data-klot-oppna]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /himlaklot/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
-      await ladda(`${BASE}?prova=rymden#y=1969`);
       const klar = () => tp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
-      for (const body of ['moon']) {
+      for (const [body, ar] of [['moon', 1969], ['mars', 1976]]) { // årets första landningar: fler kommer senare
+        await ladda(`${BASE}?prova=rymden&kropp=${body}#y=${ar}`);
         const poster = doc.items.filter(i => i.body === body && i.review !== 'draft');
         const oppna = tp.locator(`[data-klot-oppna="${body}"]`);
         await oppna.click({ timeout: T.load });
@@ -3315,7 +3315,9 @@ async function run(browser, vp) {
         const mal = poster.at(-1);
         await oppna.click();
         await klar();
+        await val.check(); // valet börjar om varje gång klotet öppnas
         await tp.locator(`[data-klot-plats="${mal.id}"]`).click();
+        await tp.waitForFunction(id => document.activeElement?.closest(`#detail[data-event-id="${id}"]`), mal.eventId, { timeout: T.step }); // fokus följer med till faktarutan
         await tp.locator(`#detail[data-event-id="${mal.eventId}"] [data-moon]`).click({ timeout: T.step });
         await klar();
         const kant = await tp.locator('.klot-ram canvas').boundingBox();

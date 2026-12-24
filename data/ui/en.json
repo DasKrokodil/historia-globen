@@ -2226,5 +2226,10 @@
   "prova.klot.missing": "The globe could not be shown. The landings are in the list.",
   "prova.klot.zoomIn": "Zoom in",
   "prova.klot.zoomOut": "Zoom out",
+  "prova.klot.openMars": "Mars as a globe",
+  "prova.klot.titleMars": "Mars",
+  "prova.klot.canvasMars": "Mars as a globe with landing sites. Drag or use the arrow keys to turn it, plus and minus to zoom. The sites are also in the list.",
+  "prova.klot.captionMars": "Colourised by NASA Ames, not true colour, processed. The white patch at the Hellas basin is weather or frost in the Viking images, not a landform. Mars and the Earth are not shown at the same scale. Drag to turn, and tap a site to read about the landing.",
+  "prova.klot.placesMars": "Mars landings in our data",
   "theme.start.more": "More about the theme"
 }

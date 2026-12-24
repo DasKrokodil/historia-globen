@@ -2226,5 +2226,10 @@
   "prova.klot.missing": "Der Globus konnte nicht angezeigt werden. Die Landungen stehen in der Liste.",
   "prova.klot.zoomIn": "Vergrößern",
   "prova.klot.zoomOut": "Verkleinern",
+  "prova.klot.openMars": "Mars als Globus",
+  "prova.klot.titleMars": "Mars",
+  "prova.klot.canvasMars": "Mars als Globus mit Landeplätzen. Ziehen oder Pfeiltasten verwenden, um ihn zu drehen, Plus und Minus zum Zoomen. Die Orte stehen auch in der Liste.",
+  "prova.klot.captionMars": "Von der NASA Ames eingefärbt, keine echten Farben, bearbeitet. Der weiße Fleck beim Hellas-Becken ist Wetter oder Frost auf den Viking-Bildern, keine Landform. Mars und Erde sind nicht im selben Maßstab dargestellt. Zum Drehen ziehen; tippen Sie auf einen Ort, um über die Landung zu lesen.",
+  "prova.klot.placesMars": "Marslandungen in unseren Daten",
   "theme.start.more": "Mehr zum Thema"
 }

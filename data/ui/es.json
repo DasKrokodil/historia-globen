@@ -2226,5 +2226,10 @@
   "prova.klot.missing": "No se pudo mostrar el globo. Los aterrizajes están en la lista.",
   "prova.klot.zoomIn": "Acercar",
   "prova.klot.zoomOut": "Alejar",
+  "prova.klot.openMars": "Marte como globo",
+  "prova.klot.titleMars": "Marte",
+  "prova.klot.canvasMars": "Marte como globo con los lugares de aterrizaje. Arrastre o use las teclas de flecha para girarlo, y más y menos para acercar o alejar. Los lugares también están en la lista.",
+  "prova.klot.captionMars": "Coloreado por la NASA Ames, no es el color real, procesado. La mancha blanca junto a la cuenca Hellas es clima o escarcha en las imágenes Viking, no un accidente del terreno. Marte y la Tierra no se muestran a la misma escala. Arrastre para girarlo y toque un lugar para leer sobre el aterrizaje.",
+  "prova.klot.placesMars": "Aterrizajes en Marte en nuestros datos",
   "theme.start.more": "Más sobre el tema"
 }

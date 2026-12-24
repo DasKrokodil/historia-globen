@@ -1375,10 +1375,10 @@ async function start() {
     try { await (await import('./uppskjutning.js')).createUppskjutning(app); } // uppskjutningarna (#454)
     catch (err) { console.error('Uppskjutningarna i provläget Rymden kunde inte startas', err); }
   }
-  // Månen som klot i rymddialogen (#4685): bara med ?prova=rymden i dev-bygget
+  // Månen och Mars som klot i rymddialogen (#4685): bara med ?prova=rymden i dev-bygget
   if (isProva('rymden')) {
     try { await loadSpace(); (await import('./himlaklot.js')).createHimlaklot(app, moon); }
-    catch (err) { console.error('Månklotet i provläget Rymden kunde inte startas', err); }
+    catch (err) { console.error('Månen och Mars i provläget Rymden kunde inte startas', err); }
   }
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
   // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea

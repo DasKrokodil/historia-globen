@@ -2101,5 +2101,10 @@
   "prova.klot.missing": "Klotet kunde inte visas. Landningarna står i listan.",
   "prova.klot.zoomIn": "Zooma in",
   "prova.klot.zoomOut": "Zooma ut",
+  "prova.klot.openMars": "Mars som klot",
+  "prova.klot.titleMars": "Mars",
+  "prova.klot.canvasMars": "Mars som klot med landningsplatser. Dra eller använd piltangenterna för att vrida, plus och minus för att zooma. Platserna står också i listan.",
+  "prova.klot.captionMars": "Färgsatt av NASA Ames, inte verklig färg, bearbetad. Den vita fläcken vid Hellas-bäckenet är väder eller frost i Viking-bilderna, inte en landform. Mars och jorden visas inte i samma skala. Dra för att vrida och tryck på en plats för att läsa om landningen.",
+  "prova.klot.placesMars": "Landningar på Mars i vår data",
   "theme.start.more": "Mer om temat"
 }

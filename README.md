@@ -87,7 +87,7 @@ js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
 js/rymden.js              provläget Rymden (?prova=rymden): rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; hämtas bara med provläget (#60)
 js/uppskjutning.js        uppskjutningar i provläget Rymden: raket med ljusspår när ett ögonblick av typen launch spelas (#454)
-js/himlaklot.js          månen som ett litet klot i rymddialogen, med landningsplatserna (?prova=rymden); hämtas bara med provläget (#4685)
+js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna (?prova=rymden); hämtas bara med provläget (#4685)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år

@@ -1,15 +1,15 @@
-// Månen som ett litet klot i rymddialogen (?prova=rymden, #4685, #3743, #59; beslut 2026-12-24-manen-och-mars-som-klot-4685.md). Klotet är en egen
+// Månen och Mars som små klot i rymddialogen (?prova=rymden, #4685, #3743, #59, #83; beslut 2026-12-24-manen-och-mars-som-klot-4685.md). Klotet är en egen
 // liten three.js-scen: kartan i data/rymd.json (ekvirektangulär) läggs som bild på en sfär, landningsplatserna är 3D-prickar ovanpå, och ett tryck
 // öppnar händelsen om landningen. Jordens klot, dess bilder och lager rörs inte. Ett klot åt gången: det skapas när dialogen öppnas och allt frigörs,
 // även WebGL-kontexten, när den stängs. Jordklotet ritas inte medan dialogen är öppen.
 // Bilden ritas bara när något ändras. Lugn rörelse och prefers-reduced-motion: klotet hoppar till en plats i stället för att vridas dit.
 // Kan klotet inte visas står landningarna i listan ändå, och den platta kartan finns kvar. Utan provläget hämtas inte ens modulen.
 import { THREE, latLonToVec3 } from './globe.js';
-import { t, formatYear, pluralUi, spaceKey, loadSources, loadEventDetails, isVisibleReview } from './model.js';
+import { t, formatYear, pluralUi, spaceKey, loadSources, isVisibleReview } from './model.js';
 import { ui } from './i18n.js';
 import { formatCoord } from './ui/moon.js';
 
-export const KROPPAR = ['moon'];
+export const KROPPAR = ['moon', 'mars'];
 const FOV = 35, MAX_TILT = 85 * Math.PI / 180, MAX_ZOOM = 4;
 const AVSTAND = 1.1 / Math.sin(FOV / 2 * Math.PI / 180); // hela klotet ryms med lite luft
 const PRICK_PX = 6, TRYCK_PX = 26;
@@ -217,10 +217,13 @@ export function createHimlaklot(app, moon) {
     const ar = Math.floor(timeline.year);
     if (ar < event.start || ar > (event.end ?? event.start)) timeline.year = event.start;
     app.select(event.id, false);
-    // Faktarutan ritas om när händelsens detaljer har laddats, och då tappas fokus: sätt det igen
-    const fokus = () => { if (!$('detail').contains(document.activeElement)) ($('detail').querySelector('[data-moon]') ?? $('detail').querySelector('[data-close]'))?.focus({ preventScroll: true }); };
+    // Faktarutan ritas om när händelsens detaljer har laddats, och då tappas fokus: sätt det igen de första sekunderna
+    const ruta = $('detail');
+    const fokus = () => { if (document.activeElement === document.body && ruta.dataset.eventId === event.id) (ruta.querySelector('[data-moon]') ?? ruta.querySelector('[data-close]'))?.focus({ preventScroll: true }); };
+    const vakt = new MutationObserver(fokus);
+    vakt.observe(ruta, { childList: true, subtree: true });
+    setTimeout(() => vakt.disconnect(), 5000);
     fokus();
-    loadEventDetails([event]).then(() => setTimeout(() => { if (document.activeElement === document.body && $('detail').dataset.eventId === event.id) fokus(); }, 50)).catch(() => {});
   }
 
   /** Klotet, listan och valen i dialogens innehåll. item: händelsens egen plats, eller null när dialogen öppnas från provmärkningen. */

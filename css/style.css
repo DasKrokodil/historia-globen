@@ -6219,7 +6219,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   #app.app #detail.theme-start .theme-start-picture .detail-fig img { height: clamp(70px, 11dvh, 110px); }
 }
 
-/* Månen som klot i rymddialogen, provläget Rymden (js/himlaklot.js, #4685). Klotet, listan och valet ersätter den platta kartan tills man byter. */
+/* Månen och Mars som klot i rymddialogen, provläget Rymden (js/himlaklot.js, #4685). Klotet, listan och valet ersätter den platta kartan tills man byter. */
 .klot-ram { position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 1; max-height: min(420px, 52dvh); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--night); }
 .klot-ram[hidden] { display: none; }
 .klot-ram canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
