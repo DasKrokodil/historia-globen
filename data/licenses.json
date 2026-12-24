@@ -262,12 +262,6 @@
       ]
     },
     {
-      "license": "Bara länkad källa, ingen text kopierad",
-      "sourceIds": [
-        "b4a1a1-2025-stilla-havet"
-      ]
-    },
-    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)",
       "sourceIds": [
         "agris-santini-2022-nixtamalisering",
@@ -422,6 +416,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "burley-2012-nukuleka",
         "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
@@ -778,6 +773,7 @@
         "apics-survey-75",
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
+        "b4a1a1-2025-stilla-havet",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -794,7 +790,6 @@
         "brielle-2023-swahili",
         "brown-2022-mortensnes",
         "burgess-2017-siberian-traps",
-        "burley-2012-nukuleka",
         "camperio-2024-efate-taro",
         "caron-aria-2017-lobopodian",
         "caxito-2023-western-gondwana",
@@ -1127,7 +1122,6 @@
         "patterson-2024-pgm-lgm",
         "pecnik-2026-skyter",
         "percival-2018-frasnian-famennian",
-        "petchey-kirch-2019-toaga",
         "pickersgill-2026-chicxulub-hydrothermal",
         "pico-2022-missoula",
         "piliciauskiene-2022-hastar-litauen",
@@ -10939,6 +10933,7 @@
         "commons-vapen-mocambique",
         "kennett-2023-el-gigante",
         "manning-liu-slavvag-dataverse",
+        "petchey-kirch-2019-toaga",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
