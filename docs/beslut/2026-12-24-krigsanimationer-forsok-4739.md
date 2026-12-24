@@ -9,7 +9,7 @@ Hans ja gäller att krig ska animeras med ett bildspråk som följer tidsåldern
 2. **En skiss i en ruta, inte rörelser på kartan.** Källorna säger hur härarna stod och i vilken ordning saker hände, men sällan exakta lägen. Därför ritas slaget i en egen ruta märkt "Schematisk skiss", och rutan säger "Illustration, inte skalenlig".
 3. **Tidsåldern syns i tecknen och skotten:** pilskurar och block (`medieval`), salvor och linjer (`gunpowder`), tät eld och långa linjer (`industrial`), fartyg och flyg (`modern`).
 4. **Båda sidor väger lika.** Samma tecken, lika starka färger, neutrala namn. Den som slås tillbaka glesnar och bleknar.
-5. **Tonen ur #436:** inga människor, inget blod, inga explosioner, inga dödstal i bilden och inget ljud. Slutbilden visar rörelserna och utfallet, och sista texten säger vilka som drabbades.
+5. **Tonen ur #436:** inga människor, inget blod, inga explosioner, inga dödstal i bilden och inget ljud. Slutbilden visar rörelserna och utfallet, och sista texten säger vilka som drabbades. Knappen heter **Visa tid och plats**, som vid katastroferna ([beslut](2026-12-24-knapptext-vid-katastrofer.md)).
 6. **Fyra försök** från olika tidsåldrar och världsdelar: Crécy 1346 (Europa), Nagashino 1575 (Asien), Isandlwana 1879 (Afrika) och Midway 1942 (Stilla havet). En pull request per slag.
 7. **Ingår inte:** folkmord och förintelse.
 

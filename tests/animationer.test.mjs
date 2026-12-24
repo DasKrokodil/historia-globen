@@ -325,12 +325,18 @@ test('Hiroshima och Nagasaki 1945: bara k채llans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('Katastroferna har tragedy, s책 att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  assert.deepEqual(animationer.filter(m => m.tragedy && m.scene !== 'strid').map(m => m.event).sort(),
+    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'krakatau-1883', 'tjernobylkatastrofen', 'vesuvius-79']);
+});
+
 test('slagen: trupperna h책ller sig i skissen, raderna 채r i ordning, och ingen siffra eller plats st책r i scenens kod', () => {
   const slag = animationer.filter(m => m.scene === 'strid');
   assert.ok(slag.length);
   for (const m of slag) {
     const { rows, units, frame: [v, s, o, n], clock, era, sides, columns } = las(m.track), namn = m.event;
     assert.deepEqual(columns, ['unit', 'action', 'from', 'to', 'x', 'y', 'facing']);
+    assert.equal(m.tragedy, true, namn); // knappen heter Visa tid och plats, som vid katastroferna
     assert.ok(era && sides.length === 2 && clock[0].at === 0, namn);
     assert.deepEqual(new Set(units.map(u => u.side)), new Set([0, 1]), namn);
     for (const [unit, action, from, to, x, y, facing] of rows) {

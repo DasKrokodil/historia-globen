@@ -47,6 +47,7 @@
         "properties": {
           "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "type": { "enum": ["pulse", "launch", "animation"], "description": "pulse är en ring; launch är ringen och en raket (js/uppskjutning.js); animation är en scen i js/animationer/ (#4739)." },
+          "tragedy": { "type": "boolean", "description": "Bara animation: många människor dog i händelsen. Knappen heter då Visa tid och plats (beslut 2026-12-24)." },
           "from": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Händelsen vars plats ögonblicket spelas vid, när den inte är den egna (uppskjutningsplatsen för gagarin-vostok-1)." },
           "duration": { "type": "integer", "minimum": 500, "maximum": 20000, "description": "Millisekunder; högst 4000 för pulse och launch (scripts/validate-site.py)." },
           "replay": { "type": "boolean" },

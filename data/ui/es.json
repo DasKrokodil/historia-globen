@@ -1668,10 +1668,12 @@
   "space.show": "Mostrar en la Luna",
   "space.showLabel": "Mostrar en la Luna: {title}",
   "moment.play": "Reproducir instante",
+  "moment.show": "Mostrar fecha y lugar",
   "moment.playing": "Reproduciendo instante",
   "moment.replay": "Reproducir el instante otra vez",
   "moment.played": "Instante reproducido",
   "moment.playLabel": "Reproducir instante: {title}",
+  "moment.showLabel": "Mostrar fecha y lugar: {title}",
   "moment.sayPlaying": "El instante se reproduce en el mapa: {title}",
   "moment.sayDone": "El instante ha terminado. El lugar sigue marcado en el mapa: {title}",
   "moment.hint": "El anillo muestra dónde ocurrió. Elija otro acontecimiento o cierre la ficha para quitarlo.",
@@ -2389,5 +2391,6 @@
   "animation.sayDone": "El instante ha terminado. {text}",
   "animation.elapsed": "{time} h desde el despegue",
   "animation.open": "Reproducir la animación: {year}",
+  "animation.openShow": "Mostrar fecha y lugar: {year}",
   "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final."
 }

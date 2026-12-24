@@ -1086,6 +1086,21 @@
       }
     },
     {
+      "eventId": "arnolfinis-trolovning-1434",
+      "eventTitle": "Jan van Eyck målar Arnolfiniporträttet",
+      "file": "images/events/arnolfinis-trolovning-1434.webp",
+      "kind": "historisk",
+      "credit": "Jan van Eyck / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-arnolfinis-trolovning-1434",
+        "title": "Van Eyck - Arnolfini Portrait – Jan van Eyck (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "arrhenius-koldioxid-och-temperatur",
       "eventTitle": "Arrhenius räknar på koldioxid och jordens temperatur",
       "file": "images/events/arrhenius-koldioxid-och-temperatur.webp",
@@ -12723,6 +12738,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "nattvarden-1495",
+      "eventTitle": "Leonardo målar Nattvarden",
+      "file": "images/events/nattvarden-1495.webp",
+      "kind": "historisk",
+      "credit": "Leonardo da Vinci / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nattvarden-1495",
+        "title": "Leonardo da Vinci (1452-1519) - The Last Supper (1495-1498) – Leonardo da Vinci (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {

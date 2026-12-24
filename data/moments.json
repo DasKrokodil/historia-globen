@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/moments@1",
-  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visar ringen och raketen; raketen döljs när Rymdobjekt i rörelse är avstängt i Lager (#4670). from är valfritt: en annan händelse vars plats är uppskjutningsplatsen, när händelsens egen plats är en annan. Typen animation (#4739, beslut 2026-12-24) är en längre rörelse ritad av scenen i scene (js/animationer/), bara med ?prova=animationer: till skillnad från de andra typerna har den fakta, texter på fem språk och källor, och följer källpolicyn. track är filen med rörelsens mätvärden (data/animationer/), som hämtas först när animationen spelas.",
+  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar. Typen launch (en raket med ljusspår från uppskjutningsplatsen, #454) visar ringen och raketen; raketen döljs när Rymdobjekt i rörelse är avstängt i Lager (#4670). from är valfritt: en annan händelse vars plats är uppskjutningsplatsen, när händelsens egen plats är en annan. Typen animation (#4739, beslut 2026-12-24) är en längre rörelse ritad av scenen i scene (js/animationer/), bara med ?prova=animationer: till skillnad från de andra typerna har den fakta, texter på fem språk och källor, och följer källpolicyn. tragedy: true betyder att många människor dog i händelsen; knappen heter då Visa tid och plats i stället för Spela ögonblick. track är filen med rörelsens mätvärden (data/animationer/), som hämtas först när animationen spelas.",
   "moments": [
     { "event": "cheopspyramiden", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "terrakottaarmen", "type": "pulse", "duration": 1800, "replay": true },
@@ -78,6 +78,7 @@
     {
       "event": "krakatau-1883",
       "type": "animation",
+      "tragedy": true,
       "scene": "vag",
       "duration": 20000,
       "replay": true,
@@ -95,6 +96,7 @@
     {
       "event": "jordbavningen-i-valdivia-1960",
       "type": "animation",
+      "tragedy": true,
       "scene": "vag",
       "duration": 20000,
       "replay": true,
@@ -113,6 +115,7 @@
     {
       "event": "vesuvius-79",
       "type": "animation",
+      "tragedy": true,
       "scene": "askmoln",
       "duration": 20000,
       "replay": true,
@@ -196,6 +199,7 @@
     {
       "event": "tjernobylkatastrofen",
       "type": "animation",
+      "tragedy": true,
       "scene": "nedfall",
       "duration": 20000,
       "replay": true,
@@ -261,6 +265,7 @@
     {
       "event": "atombomberna-hiroshima-nagasaki",
       "type": "animation",
+      "tragedy": true,
       "scene": "minne",
       "duration": 18000,
       "replay": true,
@@ -323,6 +328,7 @@
       "scene": "strid",
       "duration": 20000,
       "replay": true,
+      "tragedy": true,
       "review": "source-checked",
       "sources": ["faulkner-mhm-crecy", "wp-battle-of-crecy", "froissart-crecy-fordham"],
       "caption": {"sv": "Kvadrater: fotfolk. Vinklar: skyttar. Ruter: ryttare. Streckad pil: en trupp som viker. Lägen, antal tecken och takt är schematiska. En källa räknar till 15 eller 16 ryttaranfall, men antalet är omstritt; tre visas. Oenigt är också var bågskyttarna stod och om armborstskyttarna hann skjuta.", "en": "Squares: foot soldiers. Chevrons: archers. Diamonds: horsemen. Dashed arrow: troops falling back. Positions, number of symbols and pace are schematic. One source counts 15 or 16 charges, but the number is disputed; three are shown. Also disputed: where the archers stood and whether the crossbowmen managed to shoot.", "de": "Quadrate: Fußvolk. Winkel: Schützen. Rauten: Reiter. Gestrichelter Pfeil: Truppen, die weichen. Positionen, Zahl der Zeichen und Tempo sind schematisch. Eine Quelle zählt 15 oder 16 Reiterangriffe, doch die Zahl ist umstritten; drei sind zu sehen. Uneins sind die Quellen auch, wo die Bogenschützen standen und ob die Armbrustschützen schossen.", "es": "Cuadrados: infantería. Ángulos: tiradores. Rombos: jinetes. Flecha discontinua: tropas que retroceden. Posiciones, número de signos y ritmo son esquemáticos. Una fuente cuenta 15 o 16 cargas, pero el número es discutido; se muestran tres. También se discute dónde estaban los arqueros y si los ballesteros llegaron a disparar.", "fr": "Carrés : fantassins. Chevrons : tireurs. Losanges : cavaliers. Flèche en tirets : troupes qui reculent. Positions, nombre de signes et rythme sont schématiques. Une source compte 15 ou 16 charges, mais ce nombre est contesté ; trois sont montrées. On discute aussi de la place des archers et de savoir si les arbalétriers ont pu tirer."},
