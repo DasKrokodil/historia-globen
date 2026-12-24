@@ -2208,5 +2208,6 @@
   "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "prova.rymden.stop": "Arrêter les orbites",
   "prova.rymden.start": "Relancer les orbites",
-  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations"
+  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "theme.start.more": "En savoir plus sur le thème"
 }

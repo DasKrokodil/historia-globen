@@ -2208,5 +2208,6 @@
   "prova.rymden.note": "Schematic orbits, not real positions or heights",
   "prova.rymden.stop": "Stop the orbits",
   "prova.rymden.start": "Start the orbits",
-  "prova.rymden.rocket": "The rocket and its path are illustrations"
+  "prova.rymden.rocket": "The rocket and its path are illustrations",
+  "theme.start.more": "More about the theme"
 }
