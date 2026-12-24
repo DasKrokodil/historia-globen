@@ -241,6 +241,7 @@
         "unesco-douro-1046",
         "unesco-mafra-1573",
         "ut-austin-nixtamalisering-san-bartolo",
+        "valla-2021-alps",
         "vic-gov-bringing-them-home",
         "visitgreenland-myths-legends",
         "wamuseum-hougoumont",
@@ -946,6 +947,7 @@
         "roberts-2022-oceanien",
         "rozhdestvenskikh-2026-tjerniachov",
         "saltre-2016-megafauna",
+        "schlunegger-2015-alps",
         "schmieder-kring-2020-kratrar",
         "sirak-2021-kulubnarti",
         "siriman-wang-jordarkitektur",
@@ -973,6 +975,7 @@
         "yermokhin-lin-3",
         "zhang-2025-lome-tempo",
         "zheng-2016-ris-huxi",
+        "zhu-2015-india-asia",
         "zhuravlev-wood-2018-cambrian-explosion",
         "zonneveld-2024-tarantobukten"
       ]
@@ -11507,6 +11510,7 @@
         "nasa-apollo11-sp4029",
         "natural-earth",
         "natural-earth-admin1",
+        "natural-earth-bergskedjor",
         "natural-earth-countries",
         "natural-earth-huvudstader",
         "natural-earth-lander",
@@ -11577,6 +11581,15 @@
       "license": "Public domain (NOAA)",
       "sourceIds": [
         "noaa-deepwater-horizon"
+      ]
+    },
+    {
+      "license": "Public domain (NPS)",
+      "sourceIds": [
+        "nps-collisional-ranges",
+        "nps-geodiversity-appalachian-highlands",
+        "nps-geodiversity-northeast",
+        "nps-great-smoky-geology"
       ]
     },
     {
@@ -12926,7 +12939,8 @@
       "sourceIds": [
         "usgs-dinosaurs-together",
         "usgs-fs-113-97-pinatubo",
-        "usgs-gazetteer-statio-shiv-shakti"
+        "usgs-gazetteer-statio-shiv-shakti",
+        "usgs-himalaya"
       ]
     },
     {

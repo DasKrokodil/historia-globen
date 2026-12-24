@@ -185,6 +185,9 @@ PY
 copy data/turer/index.json
 copy data/turer/jordens/pangea.json
 copy data/turer/jordens/dinosaurernas-tid.json
+copy data/turer/jordens/bergskedjorna.json
+# Bergskedjornas läge per kartsteg (#4720)
+copy data/jordens-bergskedjor.json
 # Bilderna i jordens turer (#4709): steps[].images[].file
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import glob, json

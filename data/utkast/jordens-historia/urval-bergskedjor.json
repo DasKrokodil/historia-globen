@@ -1,0 +1,139 @@
+{
+ "schema": "historia-globen/jordens-historia-urval-bergskedjor@1",
+ "status": "underlag: läses inte av appen, bara av tools/jordens_bergskedjor.py (#4720)",
+ "regler": [
+  "Tider är miljoner år före nutid (Ma) som spann. 'spann' är tiden då figuren växer på klotet; det är en förenkling av vad källorna säger, och skillnaderna mellan källorna står i 'skiljer'.",
+  "Höjder, hastigheter och 'högst' påstås inte. Platta: plattmodellens nummer i PaleoMAP (paleocoastlines-v7-3)."
+ ],
+ "bergskedjor": [
+  {
+   "id": "appalacherna",
+   "qid": "Q93332",
+   "platta": 101,
+   "namn": {
+    "sv": "Appalacherna",
+    "en": "The Appalachians",
+    "de": "Die Appalachen",
+    "es": "Los Apalaches",
+    "fr": "Les Appalaches"
+   },
+   "spann": {
+    "oldest": 325,
+    "youngest": 260
+   },
+   "kallor": [
+    "nps-geodiversity-northeast",
+    "nps-great-smoky-geology",
+    "nps-geodiversity-appalachian-highlands",
+    "nps-collisional-ranges"
+   ],
+   "varden": [
+    {
+     "kalla": "nps-geodiversity-northeast",
+     "oppnad": "2026-12-24",
+     "varde": "tre bergsbildningar: Taconic cirka 470–450 Ma, Acadian 410–360 Ma och Alleghenian 325–260 Ma; den sista var kollisionen mellan Gondwana och Laurentia som ledde till Pangea"
+    },
+    {
+     "kalla": "nps-great-smoky-geology",
+     "oppnad": "2026-12-24",
+     "varde": "kollisionen mellan den nordamerikanska och den afrikanska plattan cirka 310–245 Ma"
+    },
+    {
+     "kalla": "nps-geodiversity-appalachian-highlands",
+     "oppnad": "2026-12-24",
+     "varde": "Alleghenian 300–245 Ma (Taconic 475–405, Acadian 390–350)"
+    },
+    {
+     "kalla": "nps-collisional-ranges",
+     "oppnad": "2026-12-24",
+     "varde": "bildades vid kontinentkollision för 500–300 Ma; hade troligen toppar lika höga som dagens zon från Himalaya till Alperna; har sedan eroderats i 300 miljoner år"
+    }
+   ],
+   "skiljer": "NPS egna sidor anger olika tider för den sista kollisionen: 325–260, 310–245 och 300–245 Ma. Sidan om kollisionsberg anger 500–300 Ma och erosion sedan dess, men figuren växer till 260 Ma. Bergskedjan byggdes i flera omgångar, den första för cirka 470 Ma; figuren visar bara den sista, med hela dagens yta (inte den kollisionens egen utbredning).",
+   "review": "source-checked"
+  },
+  {
+   "id": "himalaya",
+   "qid": "Q5451",
+   "platta": 501,
+   "namn": {
+    "sv": "Himalaya",
+    "en": "The Himalayas",
+    "de": "Der Himalaya",
+    "es": "El Himalaya",
+    "fr": "L’Himalaya"
+   },
+   "spann": {
+    "oldest": 50,
+    "youngest": 0
+   },
+   "kallor": [
+    "usgs-himalaya",
+    "zhu-2015-india-asia",
+    "nps-collisional-ranges"
+   ],
+   "varden": [
+    {
+     "kalla": "usgs-himalaya",
+     "oppnad": "2026-12-24",
+     "varde": "började bildas för 40–50 Ma när Indien och Eurasien kolliderade; fortsätter att höjas i dag"
+    },
+    {
+     "kalla": "zhu-2015-india-asia",
+     "oppnad": "2026-12-24",
+     "varde": "kollisionens början är osäker, förslagen går från 70 till 34 Ma; artikelns eget värde är cirka 55 Ma"
+    },
+    {
+     "kalla": "nps-collisional-ranges",
+     "oppnad": "2026-12-24",
+     "varde": "jordens högsta berg i dag; så höga därför att hela den indiska kontinentens tjocklek skjuts in under Asien. Ingen uppgift om höjden vid 5 Ma"
+    }
+   ],
+   "skiljer": "Kollisionens början: 40–50 Ma (USGS), cirka 55 Ma (Zhu m.fl. 2015); förslag i forskningen 70–34 Ma. Figuren börjar vid kartsteget 50 Ma.",
+   "review": "source-checked",
+   "lage": "Alla tolv punkter ligger på plattan 501 (Indien) i modellen. Vid 50 Ma visar kartan ännu ett smalt hav mellan Indien och Asien; det står i turtexten."
+  },
+  {
+   "id": "alperna",
+   "qid": "Q1286",
+   "platta": 307,
+   "namn": {
+    "sv": "Alperna",
+    "en": "The Alps",
+    "de": "Die Alpen",
+    "es": "Los Alpes",
+    "fr": "Les Alpes"
+   },
+   "spann": {
+    "oldest": 35,
+    "youngest": 15
+   },
+   "kallor": [
+    "valla-2021-alps",
+    "schlunegger-2015-alps",
+    "ics-chart-2026-06"
+   ],
+   "varden": [
+    {
+     "kalla": "valla-2021-alps",
+     "oppnad": "2026-12-24",
+     "varde": "kollision mellan den europeiska och den adriatiska plattan sedan sen eocen; huvudfasen började cirka 35 Ma med snabb uppbyggnad av bergig terräng ('cirka 35 Ma eller tidigare'); Västalperna nådde höjder som liknar dagens redan i tidig oligocen, Centralalpernas höga terräng kom i mellersta miocen"
+    },
+    {
+     "kalla": "schlunegger-2015-alps",
+     "oppnad": "2026-12-24",
+     "varde": "terrängens höjd har enligt uppskattningar inte ökat sedan 20 Ma"
+    },
+    {
+     "kalla": "ics-chart-2026-06",
+     "oppnad": "2026-12-24",
+     "varde": "mellersta miocen: Langhian börjar 15,98 Ma och Tortonian (sen miocen) 11,63 Ma, alltså cirka 16–12 Ma"
+    }
+   ],
+   "skiljer": "När terrängen slutade växa: ingen ökning sedan 20 Ma (Schlunegger & Kissling 2015) mot hög terräng i Centralalperna först i mellersta miocen (Valla m.fl. 2021). Figuren växer till 15 Ma.",
+   "review": "source-checked",
+   "lage": "Alperna byggdes av två plattor. Figuren följer 307 (den adriatiska sidan, tio av tolv punkter); de två västligaste ligger på 305 (den europeiska). Med 305 skulle linjen ligga cirka 300 km bort vid 35 Ma och 100–125 km bort vid 15 Ma. Det står i turens figurtext."
+  }
+ ],
+ "granskning": "2026-12-24: granskat av geograf och historiker (agenter) före bygget; alla åtta källor öppnade och tidsvärdena stämmer. Rättat efter dem: topparna tidsätts inte, Himalaya vid 50 Ma och Alpernas plattval beskrivs, NPS 500–300 Ma tillagt, 'omstritt' ändrat till osäkert, ICS som källa för miocen. Turtexterna ligger i data/turer/jordens/bergskedjorna.json."
+}

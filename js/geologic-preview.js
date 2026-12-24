@@ -16,7 +16,7 @@ export const DEFAULT_PREVIEW_MA = 66;
 // kontinenterna flyttar sig därifrån till i dag. En adress som redan har en vy (hashen) gäller före starttiden.
 export const PROVA_START = { ma: 250, view: 'phanerozoic', speed: 10, lat: 5, lon: 15 }; // lat och lon: mitt över landmassan i kartsteget
 // Turerna i jordens läge (#1520, #4702), i den ordning startknapparna står
-const EARTH_TOURS = ['pangea', 'dinosaurernas-tid'];
+const EARTH_TOURS = ['pangea', 'dinosaurernas-tid', 'bergskedjorna'];
 const START_HASH = globalThis.location?.hash ?? ''; // läses när modulen laddas: sidan skriver själv en hash strax efter starten
 
 /** Ber adressen (location.search) om förhandsvisningen? */
@@ -68,7 +68,9 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   // Turerna (#1520, #4702): startknapparna står i reglagets rad, och kortet ersätter reglaget medan en tur pågår
   // Dinosauriefigurerna (#4709) hämtas bara när det finns ett klot att ställa dem på
   const figures = prova && app?.globe ? (await import('./jordens-figurer.js')).createJordensFigurer(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) : null;
-  const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, figures, openSources, onShow: () => fit?.() }));
+  // Bergskedjorna (#4720) reser sig med tiden i turen Bergskedjorna
+  const ranges = figures ? (await import('./jordens-bergskedjor.js')).createBergskedjor(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, (await load('data/jordens-bergskedjor.json')).items, () => player.ma) : null;
+  const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, figures, ranges, openSources, onShow: () => fit?.() }));
   return { scale, player, slider, root, modeSwitch, tours };
 }
 
