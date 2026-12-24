@@ -21143,7 +21143,7 @@ async function run(browser, vp) {
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
-      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv })));
+      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv, figures: (s.figures ?? []).map(f => f.form).join(' '), images: s.images?.length ?? 0, fact: !!s.fact })));
       const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
       const mer = cp.locator('.geo-more-btn');
       if (await mer.isVisible()) await mer.click();
@@ -21153,6 +21153,17 @@ async function run(browser, vp) {
           && new RegExp(`(^|\\D)${ma} miljoner`).test(document.querySelector('.geo-readout')?.textContent ?? ''), [s.title, s.ma], { timeout: T.step });
         const v = await cp.evaluate(() => { const n = document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-nav').getBoundingClientRect(); return { text: document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-text').textContent, fokus: document.activeElement?.className, inom: n.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth - innerWidth, kort: [...document.querySelectorAll('.geo-tour')].filter(k => !k.hidden).length }; });
         if (v.text !== s.text || v.fokus !== 'geo-tour-title' || !v.inom || v.over > 0 || v.kort !== 1) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        // Figurerna och bilderna (#4709): figuren syns på klotet och varje bild laddas
+        await cp.waitForFunction(f => (document.querySelector('canvas[data-dinosaurier]')?.dataset.dinosaurier ?? '') === f, s.figures, { timeout: T.step });
+        await cp.waitForFunction(n => { const b = [...document.querySelectorAll('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-pic img')]; return b.length === n && b.every(x => x.complete && x.naturalWidth > 0); }, s.images, { timeout: T.step });
+        if (await card.locator('.geo-tour-fact').count() !== (s.fact ? 1 : 0)) throw new Error(`steg ${i + 1}: Visste du?`);
+        if (i === 0) {
+          await card.locator('.geo-tour-pic').first().click({ timeout: T.step });
+          await cp.waitForSelector('.geo-tour-dialog[open] img', { timeout: T.step });
+          await cp.keyboard.press('Escape');
+          await cp.waitForSelector('.geo-tour-dialog', { state: 'detached', timeout: T.step });
+          if (!(await card.isVisible())) throw new Error('Escape i bildrutan stängde turen');
+        }
         if (i < steps.length - 1) await card.locator('.geo-play').click({ timeout: T.step });
       }
       await card.locator('.geo-play').click({ timeout: T.step }); // Klar
