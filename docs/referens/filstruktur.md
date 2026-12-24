@@ -61,11 +61,13 @@ js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå 
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
+js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
+js/animationer/           en fil per scen (manskugga.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
-js/sprakhistoria.js       provläget Språkens historia (?prova=sprakhistoria): röster, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
+js/sprakhistoria.js       Språkens historia, öppnas i Lager: röster, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
 js/perspektivlage.js      provläget Perspektiv (?prova=perspektiv): väljer en sidas namn och årtal för andra världskriget ur fältet perspectives; hämtas bara med provläget (#558)
@@ -215,6 +217,8 @@ data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, by
 data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns bara i provläget ?prova=jorden (#51)
 data/turer/jordens/pangea.json  turen om Pangea i jordens läge: steg med ma, källor, frågor och lärarfält (#1520)
 data/turer/jordens/dinosaurernas-tid.json  turen Dinosaurernas tid i jordens läge: elva släkten ur data/jordens/slakten.json, trias till krita (#4702)
+data/turer/jordens/fjaderdinosaurierna.json  turen Fjäderdinosaurierna: fem släkten med belagda fjädrar, borst, fjäderfästen eller fjäll (#4732)
+data/turer/jordens/rekordjattarna.json  turen Rekordjättarna: fem av de största släktena, längd och vikt som uppskattningar (#4732)
 data/jordens-bergskedjor.json  bergskedjornas mittlinje och bredd per kartsteg, spann och källor; byggd av tools/jordens_bergskedjor.py, inga höjder (#4720)
 data/turer/jordens/bergskedjorna.json  turen Bergskedjorna i jordens läge: Appalacherna, Himalaya och Alperna reser sig, sju steg (#4720)
 data/jordens/handelser.json  19 händelser i jordens historia: de fem stora massutdöendena (#53) och 14 övriga händelser, från månens uppkomst till senaste istidens maximum (#4515): tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53)
@@ -249,7 +253,7 @@ tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
 data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
-data/moments.json     ögonblick (händelse, typ pulse, längd, replay), inga fakta eller texter, schema i schemas/moments.schema.json (#2605)
+data/moments.json     ögonblick (händelse, typ, längd, replay); typen animation har också scen, källor, texter och mätvärden (#4739); schema i schemas/moments.schema.json (#2605)
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor
@@ -259,6 +263,7 @@ data/hyde/            odlad mark över tid ur HYDE 3.2.1 (#3451): odling-<steg>.
 data/utkast/          utkast från massimport (draft), läses inte av appen; data/utkast/minne/ är utkast ur minnet som ska jämföras med källa med tools/kalla_hamta.py innan de flyttas (beslut 2026-12-01); hced.json byggs med tools/hced.py, bildkandidater/ med tools/bildkandidater.py och bildbatch/ med tools/bildbatch.py (granskningslistor, #2183) och fakta/ med tools/faktakandidater.py (#2583); program skriver bara hit (beslut 2026-11-22)
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3, mono, under cirka 100 kB (#2407, beslut 2026-12-19)
+audio/ord/            uttal till språklabbets ord, <ord>-<språk>.mp3, bara public domain, CC0 och CC BY (#4666)
 images/arter/         bilder till artkorten: <id>-fossil.webp och <id>-tolkning.webp (märkt rekonstruktion) (#3728)
 images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600 (#3776); läses inte av appen än
 images/licenses.json  genererat register över händelsebildernas licenser (#393)

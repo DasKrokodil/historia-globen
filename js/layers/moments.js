@@ -36,14 +36,18 @@ export class MomentsLayer {
     this.eventId = null; this.state = 'idle'; this.start = 0; this.duration = 0;
     this.onToggle = () => {}; // main.js: knappen i faktarutan kommer och går med raden i Lager
     this.onChange = () => {}; // main.js: knappen i faktarutan och statusraden följer läget
+    this.animationer = false;       // js/animationer.js: spelaren för typen animation har startat
+    this.drawAnimation = () => {};  // js/animationer.js: slutbilden i Platt karta
     this.now = () => performance.now();
   }
 
   /** Läser in data/moments.json; poster vars händelse saknas eller inte har en punkt tas inte med. */
   load(doc) {
     this.items = new Map();
-    // launch (raketen, js/uppskjutning.js) står efter pulse i filen och går före för samma händelse
-    for (const m of doc?.moments ?? []) if ((m.type === 'pulse' || m.type === 'launch') && this.coords(m.from ?? m.event)) this.items.set(m.event, m);
+    // launch (raketen, js/uppskjutning.js) går före pulse för samma händelse
+    // En animation (#4739) går före båda, men bara när dess spelare har startat (js/animationer.js, ?prova=animationer)
+    const typer = ['pulse', 'launch', ...(this.animationer ? ['animation'] : [])];
+    for (const typ of typer) for (const m of doc?.moments ?? []) if (m.type === typ && this.coords(m.from ?? m.event)) this.items.set(m.event, m);
   }
 
   /** Ögonblickets plats: händelsens, eller platsen för händelsen i `from` (uppskjutningsplatsen när händelsen ligger vid landningen). */
@@ -66,6 +70,9 @@ export class MomentsLayer {
     if (this.state !== 'idle' && (!this.enabled || s.selectedId !== this.eventId)) this.reset();
   }
 
+  /** Är ögonblicket som visas en animation (#4739)? Den ritar inget på lagerbilden i globvyn. */
+  get animation() { return this.items.get(this.eventId)?.type === 'animation'; }
+
   /** Spelar ögonblicket för händelsen id. calm: Lugn rörelse, då visas bara den stilla markeringen. */
   play(id, { calm = false } = {}) {
     const m = this.momentFor(id);
@@ -77,6 +84,14 @@ export class MomentsLayer {
     return true;
   }
 
+  /** Avslutar ögonblicket i förtid eller när tiden är ute: den stilla bilden står kvar. */
+  finish() {
+    if (this.state !== 'playing') return;
+    this.state = 'still';
+    this.onChange('still');
+    this.refresh();
+  }
+
   reset() {
     if (this.state === 'idle') return;
     this.state = 'idle'; this.eventId = null;
@@ -85,7 +100,7 @@ export class MomentsLayer {
   }
 
   /** Sant så länge lagerbilden behöver ritas om varje bildruta (registry.animating). */
-  animating() { return this.enabled && this.state === 'playing'; }
+  animating() { return this.enabled && this.state === 'playing' && !this.animation; }
 
   /** Hur långt ögonblicket har kommit, 0 till 1. */
   progress() { return this.duration ? Math.min(1, (this.now() - this.start) / this.duration) : 1; }
@@ -94,6 +109,7 @@ export class MomentsLayer {
     if (!this.enabled || this.state === 'idle') return;
     const at = this.at(this.eventId);
     if (!at) return;
+    if (this.animation) { this.drawAnimation(ctx, W, H, view?.unit ?? W / 1024); return; }
     let p = 0;
     if (this.state === 'playing') {
       p = this.progress();

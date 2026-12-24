@@ -498,9 +498,15 @@ def sprak_problems(doc, sources_by_id):
                 if x.get(a) is not None and x.get(b) is not None and x[a] > x[b]:
                     found.append(f'{where}: {a} är senare än {b}')
             if kind == 'languages':
+                silent = [k in x for k in ('silentFrom', 'silentTo', 'silentLabel')]
+                if any(silent) and not all(silent) or all(silent) and (x['silentFrom'] >= x['silentTo'] or x.get('spokenTo') is not None):
+                    found.append(f'{where}: silentFrom, silentTo och silentLabel hör ihop, går framåt och kräver att språket talas i dag')
                 for year in ('textsFrom', 'textsTo', 'spokenTo'):
                     if (x.get(year) is None) != (f'{year}Label' not in x):
                         found.append(f'{where}: {year} och {year}Label ska finnas tillsammans')
+    for ref in (doc.get('swedish') or {}).get('sources') or []:
+        if ref not in sources_by_id:
+            found.append(f'data/sprak.json (swedish): källan {ref} finns inte i sources.json')
     return found
 
 
@@ -1064,6 +1070,28 @@ if moments:
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
         if 'from' in m and not isinstance((events_by_id.get(m['from']) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} hämtar platsen från {m["from"]}, som saknas i events.json eller saknar punkt')
+        # Animationer (#4739): fakta med källor, till skillnad från ringen och raketen
+        extra = ('scene', 'review', 'sources', 'caption', 'steps')
+        if m.get('type') != 'animation':
+            if any(k in m for k in (*extra, 'track')) or m.get('duration', 0) > 4000:
+                err(f'data/moments.json: {mid} ({m.get("type")}) har fält eller en längd som bara typen animation får ha')
+            continue
+        if missing := [k for k in extra if k not in m]:
+            err(f'data/moments.json: animationen {mid} saknar {", ".join(missing)}')
+        track = m.get('track') or {}
+        for sid in [*m.get('sources', []), *([track['source']] if 'source' in track else [])]:
+            if sid not in src_ids:
+                err(f'data/moments.json: animationen {mid} har källan {sid}, som inte finns i sources.json')
+        if 'source' in track and track['source'] not in m.get('sources', []):
+            err(f'data/moments.json: animationen {mid} visar inte källan till track ({track["source"]}) i sources')
+        ats = [s.get('at', 0) for s in m.get('steps', [])]
+        if ats and (ats[0] != 0 or ats != sorted(set(ats)) or ats[-1] > m.get('duration', 0)):
+            err(f'data/moments.json: animationen {mid}: stegens at ska börja på 0, stiga och rymmas i duration')
+        for s in m.get('steps', []):
+            if 'event' in s and not isinstance((events_by_id.get(s['event']) or {}).get('location', {}).get('coordinates'), list):
+                err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')
+        if any(len(r) != len(track.get('columns', [])) for r in track.get('rows', [])):
+            err(f'data/moments.json: animationen {mid}: en rad i track har inte lika många tal som columns')
     # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
     seen_journeys = set()
     for jn in moments.get('journeys', []):
