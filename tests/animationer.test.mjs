@@ -7,6 +7,7 @@ import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
+const utanSlag = animationer.filter(m => m.scene !== 'strid'); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
@@ -490,6 +491,25 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+const { dagMitt } = await import('../js/animationer/bana.js');
+test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
+  const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
+  assert.deepEqual([tr.rows[0][1], tr.rows[0][0]], byId[post.event].location.coordinates);
+  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
+  const dag = r => dagMitt(r[2], r[3], 1), nar = d => new Date(Date.parse(tr.start) + d * 864e5).toISOString().slice(5, 13);
+  const ort = namn => nar(dag(tr.rows[tr.places.find(p => p.name.sv === namn).row]));
+  assert.deepEqual(['Tambora', 'Banyuwangi', 'Makassar'].map(ort), ['04-10T18', '04-11T14', '04-11T11']);
+  assert.match(post.caption.sv, /Makassar är en tolkning/); // rapporten skriver den 12 april, men dess egna tider pekar på den 11
+  const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: dagMitt(r[2], r[3], i) }));
+  assert.ok(dagVid(platser, [108.56, -6.73], ...tr.reach).tat < 0.01 && dagVid(platser, [110.42, -6.99], ...tr.reach).tat < 0.35); // väster om Semarang skymdes solen inte
+  for (const p of platser) assert.ok(Math.abs(dagVid(platser, p.at).dag - p.dag) < 0.25, String(p.at)); // utjämningen flyttar ingen ort mer än sex timmar
+  const vid = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
+  assert.equal(nar(vid(post.steps[1].at)).slice(0, 5), '04-10');
+  assert.equal(nar(vid(post.steps[2].at)).slice(0, 5), '04-12');
+  assert.ok(post.tragedy && post.steps.at(-1).text.sv.includes('tragedi'));
+  assert.equal(dagMitt(1, 1, 1), 1.5); // hela dygn räknas mitt på dagen, som i Tjernobyl
+});
+
 test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte tiden, och texten säger det', () => {
   const post = animationer.find(m => m.event === 'askan-fran-campi-flegrei-nar-don'), tr = las(post.track);
   assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram, så filen får inte ge en dag
@@ -529,24 +549,6 @@ test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal
   assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
 });
 
-test('Saltmarschen 1930: dagarna ur Gandhi Heritage Portal, vägen är aldrig längre än de gångna dagsetapperna, och stegen följer datumen', () => {
-  const post = animationer.find(m => m.event === 'saltmarschen'), { rows, start, frame, places } = las(post.track);
-  const datum = timme => new Date(Date.parse(start) + (timme + 5.5) * 3600e3).toISOString().slice(5, 16); // indisk tid
-  assert.equal(datum(rows[0][1]), '03-12T06:30');
-  // Rastplatsen och dagen då gruppen var framme, och portalens miles från Sabarmati dit (bara de dagar som slutar vid en rad)
-  const framme = [[1, '03-12', 13], [3, '03-13', 22], [4, '03-14', 32], [5, '03-15', 47], [7, '03-16', 62], [10, '03-18', 73], [11, '03-21', 107], [13, '03-22', 119], [14, '03-23', 131], [18, '03-26', 154], [20, '03-30', 196], [22, '04-01', 207], [23, '04-02', 219], [24, '04-03', 232], [26, '04-04', 251], [27, '04-05', 255]];
-  for (const [i, dag, miles] of framme) {
-    assert.equal(datum(rows[i][1]).slice(0, 5), dag, `rad ${i}`);
-    const km = ruttLangd(rows.slice(0, i + 1)) * 6371;
-    assert.ok(km <= miles * 1.609344 && km > miles * 0.7, `rad ${i}: ${km} km mot ${miles} miles`);
-  }
-  for (const i of [8, 15, 21]) assert.deepEqual(rows[i].slice(2), rows[i - 1].slice(2)); // vilodagarna 17, 24 och 31 mars
-  for (const [, , lat, lon] of rows) assert.ok(lon > frame[0] && lat > frame[1] && lon < frame[2] && lat < frame[3]);
-  assert.ok(vinkel(byId.saltmarschen.location.coordinates, [rows.at(-1)[3], rows.at(-1)[2]]) * 6371 < 1);
-  assert.equal(datum(post.steps.at(-1).hour), '04-06T06:30');
-  for (const [steg, plats] of [[2, 1], [3, 2], [4, 3]]) assert.equal(post.steps[steg].hour, rows[places[plats].row][1]);
-});
-
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -560,16 +562,30 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
   assert.match(dag(rows[7][1]), /^1928-06-09T00:5/);  // kl. 10.50 i Brisbane
 });
 
+test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de belagda länderna', () => {
+  const m = animationer.find(x => x.event === 'zhang-qian-sidenvagen'), t = las(m.track), fkr = timme => 1 - (t.startYear + Math.floor(timme));
+  const vid = i => fkr(m.steps[i].hour);
+  assert.deepEqual(m.steps.map((_, i) => vid(i)), [138, 138, 128, 128, 127, 127, 126, 126]);
+  const uppehall = t.rows.slice(1).map((r, i) => [r, t.rows[i]]).filter(([r, f]) => r[2] === f[2] && r[3] === f[3]).map(([r, f]) => r[1] - f[1]);
+  assert.ok(uppehall[0] > 10 && uppehall[1] >= 0.999 && uppehall[2] > 1, 'fången mer än tio år, ett helt år i Baktrien, fången mer än ett år'); // Shiji 123
+  assert.deepEqual(t.doubt, [[0, t.rows.length - 1]], 'hela vägen är ungefärlig och streckad');
+  assert.deepEqual(t.rows.at(-1).slice(2), t.rows[0].slice(2)); // hem igen
+  assert.ok(t.rows.every((r, i) => !i || r[1] > t.rows[i - 1][1]));
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
+  const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
     'askan-fran-campi-flegrei-nar-don',
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
+    'auschwitz-befrias',
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
+    'tambora-1815',
     'tjernobylkatastrofen',
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',

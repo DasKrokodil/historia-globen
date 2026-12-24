@@ -111,6 +111,7 @@
       ],
       "track": "data/animationer/krakatau-1883.json"
     },
+    {"event": "tambora-1815", "type": "animation", "tragedy": true, "scene": "nedfall", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["raffles-1830-tambora", "de-jong-boers-1995-tambora", "klingaman-2013-tambora", "marshall-2018-tambora", "wp-1815-tambora"], "caption": {"sv": "Slöjan visar när askan gjorde det mörkt på olika orter, enligt breven som Stamford Raffles samlade in 1815. Den visar inte hur mycket aska som föll. Mellan orterna är den utjämnad, och askan nådde längre än slöjan. Dagen för Bima och Makassar är en tolkning: rapporten från Makassar skriver den 12 april, men dess egna tider pekar på den 11.", "en": "The veil shows when the ash turned the day dark in different towns, according to the letters Stamford Raffles collected in 1815. It does not show how much ash fell. It is smoothed between the towns, and the ash reached further than the veil. The day for Bima and Makassar is an interpretation: the report from Makassar says 12 April, but its own times point to the 11th.", "de": "Der Schleier zeigt, wann es durch die Asche in verschiedenen Orten dunkel wurde, nach den Briefen, die Stamford Raffles 1815 sammelte. Er zeigt nicht, wie viel Asche fiel. Zwischen den Orten ist er geglättet, und die Asche reichte weiter als der Schleier. Der Tag für Bima und Makassar ist eine Deutung: Der Bericht aus Makassar nennt den 12. April, seine eigenen Zeitangaben sprechen aber für den 11.", "es": "El velo muestra cuándo la ceniza oscureció el día en distintas poblaciones, según las cartas que reunió Stamford Raffles en 1815. No muestra cuánta ceniza cayó. Entre las poblaciones está suavizado, y la ceniza llegó más lejos que el velo. El día de Bima y de Macasar es una interpretación: el informe de Macasar dice 12 de abril, pero sus propias horas apuntan al 11.", "fr": "Le voile montre quand la cendre a obscurci le jour dans différentes localités, d’après les lettres réunies par Stamford Raffles en 1815. Il ne montre pas la quantité de cendre tombée. Il est lissé entre les localités, et la cendre est allée plus loin que le voile. Le jour retenu pour Bima et Makassar est une interprétation : le rapport de Makassar dit le 12 avril, mais ses propres horaires indiquent le 11."}, "steps": [{"at": 0, "text": {"sv": "I april 1815 får vulkanen Tambora ett utbrott. Smällarna hörs ända till Java och tas för kanoner.", "en": "In April 1815 the volcano Tambora erupts. The blasts are heard as far as Java and taken for cannon.", "de": "Im April 1815 bricht der Vulkan Tambora aus. Noch auf Java hält man die Schläge für Kanonen.", "es": "En abril de 1815 el volcán Tambora entra en erupción. En Java toman los estallidos por cañonazos.", "fr": "En avril 1815, le volcan Tambora entre en éruption. Jusqu’à Java, on croit entendre des canons."}}, {"at": 4980, "text": {"sv": "På kvällen den 10 april blir utbrottet våldsamt. Dagen efter gör askan det mörkt i Makassar och på östra Java.", "en": "On the evening of 10 April the eruption turns violent. The next day ash brings darkness to Makassar and eastern Java.", "de": "Am Abend des 10. April wird der Ausbruch heftig. Tags darauf verdunkelt Asche Makassar und den Osten Javas.", "es": "La noche del 10 de abril la erupción se vuelve violenta. Al día siguiente la ceniza oscurece Macasar y el este de Java.", "fr": "Le soir du 10 avril, l’éruption devient violente. Le lendemain, la cendre plonge Makassar et l’est de Java dans le noir."}}, {"at": 10740, "text": {"sv": "Den 12 april är det ännu mörkt på östra Java. En brevskrivare äter frukost vid ljus klockan elva.", "en": "On 12 April it is still dark in eastern Java. One letter writer has breakfast by candlelight at eleven.", "de": "Am 12. April ist es im Osten Javas noch dunkel. Ein Briefschreiber frühstückt um elf bei Kerzenlicht.", "es": "El 12 de abril sigue a oscuras el este de Java. El autor de una carta desayuna a las once con velas.", "fr": "Le 12 avril, il fait encore noir dans l’est de Java. À 11 h, un témoin petit-déjeune à la bougie."}}, {"at": 15500, "text": {"sv": "Det var en tragedi. Uppskattningarna går från omkring 60 000 till minst 117 000 döda, de flesta av svält och sjukdomar under åren efteråt på Sumbawa, Lombok och Bali. En tunn dimma högt uppe i luften kylde sedan jorden, och 1816 kallas året utan sommar.", "en": "It was a tragedy. Estimates range from about 60,000 to at least 117,000 dead, most from hunger and disease in the years that followed, on Sumbawa, Lombok and Bali. A thin haze high in the air then cooled the Earth, and 1816 is called the year without a summer.", "de": "Es war eine Tragödie. Schätzungen reichen von etwa 60.000 bis mindestens 117.000 Toten, die meisten durch Hunger und Krankheiten in den Jahren danach auf Sumbawa, Lombok und Bali. Ein dünner Dunst hoch in der Luft kühlte danach die Erde, und 1816 heißt das Jahr ohne Sommer.", "es": "Fue una tragedia. Las estimaciones van de unos 60 000 a al menos 117 000 muertos, la mayoría por hambre y enfermedades en los años siguientes, en Sumbawa, Lombok y Bali. Una fina bruma en lo alto de la atmósfera enfrió después la Tierra, y a 1816 se lo llama el año sin verano.", "fr": "Ce fut une tragédie. Les estimations vont d’environ 60 000 à au moins 117 000 morts, la plupart de faim et de maladie dans les années suivantes, à Sumbawa, Lombok et Bali. Une fine brume en haute atmosphère a ensuite refroidi la Terre, et 1816 est appelée l’année sans été."}}], "track": "data/animationer/tambora-1815.json"},
     {
       "event": "jordbavningen-i-valdivia-1960",
       "type": "animation",
@@ -279,6 +280,76 @@
         }
       ],
       "track": "data/animationer/saltmarschen.json"
+    },
+    {
+      "event": "zhang-qian-sidenvagen", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
+      "review": "source-checked", "sources": ["hirth-1917-chang-kien", "uw-silk-road-shiji-123", "snl-zhang-qian", "wikidata"],
+      "caption": {
+        "sv": "Vägen är ungefärlig: källorna anger bara länder och några landmärken. Var han först hölls fången är okänt, andra gången anger Hirth trakten av Lop Nor; punkterna är valda. Ryttaren är förstorad. Källorna skiljer sig om hemkomståret.",
+        "en": "The route is approximate: the sources give only countries and a few landmarks. Where he was first held is unknown; the second time Hirth gives the Lop Nor area; the points are chosen. The rider is enlarged. The sources differ on the year of his return.",
+        "de": "Der Weg ist ungefähr: Die Quellen nennen nur Länder und einige Landmarken. Wo er zuerst gefangen war, ist unbekannt, beim zweiten Mal nennt Hirth die Gegend des Lop Nor; die Punkte sind gewählt. Der Reiter ist vergrößert. Das Rückkehrjahr ist umstritten.",
+        "es": "La ruta es aproximada: las fuentes solo dan países y algunos puntos de referencia. No se sabe dónde estuvo preso primero; la segunda vez, Hirth señala la zona de Lop Nor; los puntos son una elección. El jinete está ampliado. Las fuentes difieren sobre el año del regreso.",
+        "fr": "Le trajet est approximatif : les sources ne citent que des pays et quelques repères. On ignore où il fut d’abord détenu ; la seconde fois, Hirth indique la région du Lop Nor ; les points sont choisis. Le cavalier est agrandi. Les sources divergent sur l’année du retour."
+      },
+      "steps": [
+        { "at": 0, "hour": 0, "text": {
+          "sv": "År 138 f.Kr. skickas Zhang Qian att söka yuezhis hjälp mot xiongnu.",
+          "en": "In 138 BC Zhang Qian is sent to seek the Yuezhi’s help against the Xiongnu.",
+          "de": "138 v. Chr. soll Zhang Qian die Yuezhi um Hilfe gegen die Xiongnu bitten.",
+          "es": "En 138 a. C. Zhang Qian parte a pedir ayuda a los yuezhi contra los xiongnu.",
+          "fr": "En 138 av. J.-C., Zhang Qian part demander l’aide des Yuezhi contre les Xiongnu."
+        } },
+        { "at": 4100, "hour": 0.3, "text": {
+          "sv": "Xiongnu håller honom fången i mer än tio år.",
+          "en": "The Xiongnu hold him captive for over ten years.",
+          "de": "Die Xiongnu halten ihn über zehn Jahre gefangen.",
+          "es": "Los xiongnu lo tienen preso más de diez años.",
+          "fr": "Les Xiongnu le retiennent plus de dix ans."
+        } },
+        { "at": 6700, "hour": 10.4, "text": {
+          "sv": "Han flyr västerut till Fergana och Baktrien.",
+          "en": "He escapes west to Fergana and Bactria.",
+          "de": "Er flieht westwärts nach Fergana und Baktrien.",
+          "es": "Huye al oeste, a Fergana y Bactriana.",
+          "fr": "Il fuit vers l’ouest : Ferghana, puis Bactriane."
+        } },
+        { "at": 9300, "hour": 10.6, "text": {
+          "sv": "Yuezhi vill inte strida. Han stannar i väster ett år.",
+          "en": "The Yuezhi will not fight. He stays in the west for a year.",
+          "de": "Die Yuezhi wollen nicht kämpfen. Er bleibt ein Jahr im Westen.",
+          "es": "Los yuezhi no quieren luchar. Se queda un año en el oeste.",
+          "fr": "Les Yuezhi refusent la guerre. Il reste un an à l’ouest."
+        } },
+        { "at": 12500, "hour": 11.6, "text": {
+          "sv": "Han vänder hem längs bergen i söder.",
+          "en": "He heads home along the southern mountains.",
+          "de": "Er kehrt an den Bergen im Süden zurück.",
+          "es": "Regresa junto a las montañas del sur.",
+          "fr": "Il rentre le long des monts du sud."
+        } },
+        { "at": 14650, "hour": 11.75, "text": {
+          "sv": "Xiongnu håller honom fången igen, över ett år.",
+          "en": "The Xiongnu hold him again, for over a year.",
+          "de": "Wieder halten ihn die Xiongnu fest, über ein Jahr.",
+          "es": "Los xiongnu lo retienen otro año largo.",
+          "fr": "Les Xiongnu le reprennent, plus d’un an."
+        } },
+        { "at": 17100, "hour": 12.8, "text": {
+          "sv": "När deras härskare dör flyr han.",
+          "en": "When their ruler dies, he escapes.",
+          "de": "Als ihr Herrscher stirbt, flieht er.",
+          "es": "Cuando muere su soberano, huye.",
+          "fr": "À la mort de leur chef, il s’enfuit."
+        } },
+        { "at": 19100, "hour": 12.95, "text": {
+          "sv": "Zhang Qian, utsänd 138 f.Kr., är hemma 126 eller 125 f.Kr. med kunskap om länderna i väster. Av drygt hundra män återvänder två.",
+          "en": "Zhang Qian, sent out in 138 BC, is home in 126 or 125 BC with knowledge of the lands to the west. Of more than a hundred men, two return.",
+          "de": "Zhang Qian, 138 v. Chr. entsandt, ist 126 oder 125 v. Chr. zurück, mit Wissen über die Länder im Westen. Von über hundert Männern kehren zwei heim.",
+          "es": "Zhang Qian, enviado en 138 a. C., vuelve en 126 o 125 a. C. con conocimientos sobre los países del oeste. De más de cien hombres regresan dos.",
+          "fr": "Zhang Qian, envoyé en 138 av. J.-C., revient en 126 ou 125 av. J.-C. avec des connaissances sur les pays de l’ouest. Sur plus de cent hommes, deux reviennent."
+        } }
+      ],
+      "track": "data/animationer/zhang-qian-sidenvagen.json"
     },
     {
       "event": "zheng-hes-resor",
@@ -526,6 +597,53 @@
       "track": "data/animationer/sydafrikas-forsta-fria-val.json"
     },
     {
+      "event": "auschwitz-befrias",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "track": "data/animationer/auschwitz-befrias.json",
+      "sources": [
+        "auschwitz-museet-befrielsen",
+        "auschwitz-museet-antalet-offer",
+        "ushmm-auschwitz",
+        "ushmm-roma-genocide",
+        "yad-vashem-fragor",
+        "un-a-res-60-7"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. Antalen är uppskattningar från Auschwitzmuseet och USHMM; Yad Vashem anger fler i lägret. I hela Förintelsen mördades omkring sex miljoner judar (Yad Vashem: fem till sex). Också romer och sinti utsattes för folkmord. Den 27 januari är FN:s minnesdag för Förintelsens offer.",
+        "en": "The dot shows only time and place. The numbers are estimates by the Auschwitz Museum and the USHMM; Yad Vashem gives more for the camp. In the Holocaust as a whole about six million Jews were murdered (Yad Vashem: five to six). Roma and Sinti were also victims of genocide. 27 January is the UN day of remembrance for the victims of the Holocaust.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. Die Zahlen sind Schätzungen des Auschwitz-Museums und des USHMM; Yad Vashem nennt für das Lager mehr. Im gesamten Holocaust wurden rund sechs Millionen Juden ermordet (Yad Vashem: fünf bis sechs). Auch an Sinti und Roma wurde Völkermord verübt. Der 27. Januar ist der UN-Gedenktag für die Opfer des Holocaust.",
+        "es": "El punto muestra solo la fecha y el lugar. Las cifras son estimaciones del Museo de Auschwitz y del USHMM; Yad Vashem da más para el campo. En todo el Holocausto fueron asesinados unos seis millones de judíos (Yad Vashem: de cinco a seis). También los romaníes y sinti sufrieron un genocidio. El 27 de enero es el día de la ONU en memoria de las víctimas del Holocausto.",
+        "fr": "Le point montre seulement la date et le lieu. Les chiffres sont des estimations du musée d’Auschwitz et de l’USHMM ; Yad Vashem en donne davantage pour le camp. Dans l’ensemble de la Shoah, environ six millions de Juifs ont été assassinés (Yad Vashem : cinq à six). Les Roms et Sinti ont aussi été victimes d’un génocide. Le 27 janvier est la journée de l’ONU à la mémoire des victimes de la Shoah."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 27 januari 1945 når sovjetiska soldater Auschwitz, Nazitysklands koncentrations- och förintelseläger i det ockuperade Polen. Omkring 7 000 fångar är kvar där.",
+            "en": "On 27 January 1945 Soviet soldiers reach Auschwitz, Nazi Germany’s concentration and extermination camp in occupied Poland. About 7,000 prisoners are still there.",
+            "de": "Am 27. Januar 1945 erreichen sowjetische Soldaten Auschwitz, das Konzentrations- und Vernichtungslager NS-Deutschlands im besetzten Polen. Rund 7.000 Häftlinge sind noch dort.",
+            "es": "El 27 de enero de 1945, soldados soviéticos llegan a Auschwitz, campo de concentración y exterminio de la Alemania nazi en la Polonia ocupada. Allí quedan unos 7000 prisioneros.",
+            "fr": "Le 27 janvier 1945, des soldats soviétiques atteignent Auschwitz, camp de concentration et d’extermination de l’Allemagne nazie en Pologne occupée. Environ 7 000 détenus s’y trouvent encore."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Åren 1940–1945 mördade Nazityskland omkring 1,1 miljoner människor i Auschwitz. Omkring en miljon var judar. Bland offren fanns också polacker, romer och sinti samt sovjetiska krigsfångar.",
+            "en": "In 1940–1945 Nazi Germany murdered about 1.1 million people at Auschwitz. About one million were Jews. The victims also included Poles, Roma and Sinti, and Soviet prisoners of war.",
+            "de": "1940–1945 ermordete NS-Deutschland in Auschwitz rund 1,1 Millionen Menschen. Rund eine Million waren Juden. Unter den Opfern waren auch Polen, Sinti und Roma sowie sowjetische Kriegsgefangene.",
+            "es": "Entre 1940 y 1945 la Alemania nazi asesinó en Auschwitz a unos 1,1 millones de personas. Cerca de un millón eran judíos. También hubo víctimas polacas, romaníes y sinti, y prisioneros de guerra soviéticos.",
+            "fr": "De 1940 à 1945, l’Allemagne nazie a assassiné environ 1,1 million de personnes à Auschwitz, dont environ un million de Juifs, mais aussi des Polonais, Roms, Sinti et prisonniers de guerre soviétiques."
+          }
+        }
+      ]
+    },
+    {
       "event": "attackerna-11-september-2001",
       "type": "animation",
       "tragedy": true,
@@ -602,6 +720,24 @@
         }
       ],
       "track": "data/animationer/attackerna-11-september-2001.json"
+    },
+    {
+      "event": "slaget-vid-crecy-1346",
+      "type": "animation",
+      "scene": "strid",
+      "duration": 20000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["faulkner-mhm-crecy", "wp-battle-of-crecy", "froissart-crecy-fordham"],
+      "caption": {"sv": "Kvadrater: fotfolk. Vinklar: skyttar. Ruter: ryttare. Streckad pil: en trupp som viker. Lägen, antal tecken och takt är schematiska. En källa räknar till 15 eller 16 ryttaranfall, men antalet är omstritt; tre visas. Oenigt är också var bågskyttarna stod och om armborstskyttarna hann skjuta.", "en": "Squares: foot soldiers. Chevrons: archers. Diamonds: horsemen. Dashed arrow: troops falling back. Positions, number of symbols and pace are schematic. One source counts 15 or 16 charges, but the number is disputed; three are shown. Also disputed: where the archers stood and whether the crossbowmen managed to shoot.", "de": "Quadrate: Fußvolk. Winkel: Schützen. Rauten: Reiter. Gestrichelter Pfeil: Truppen, die weichen. Positionen, Zahl der Zeichen und Tempo sind schematisch. Eine Quelle zählt 15 oder 16 Reiterangriffe, doch die Zahl ist umstritten; drei sind zu sehen. Uneins sind die Quellen auch, wo die Bogenschützen standen und ob die Armbrustschützen schossen.", "es": "Cuadrados: infantería. Ángulos: tiradores. Rombos: jinetes. Flecha discontinua: tropas que retroceden. Posiciones, número de signos y ritmo son esquemáticos. Una fuente cuenta 15 o 16 cargas, pero el número es discutido; se muestran tres. También se discute dónde estaban los arqueros y si los ballesteros llegaron a disparar.", "fr": "Carrés : fantassins. Chevrons : tireurs. Losanges : cavaliers. Flèche en tirets : troupes qui reculent. Positions, nombre de signes et rythme sont schématiques. Une source compte 15 ou 16 charges, mais ce nombre est contesté ; trois sont montrées. On discute aussi de la place des archers et de savoir si les arbalétriers ont pu tirer."},
+      "steps": [
+        {"at": 0, "text": {"sv": "En engelsk här väntar på en sluttning. En större fransk här kommer från sydost.", "en": "An English army waits on a slope. A larger French army comes from the south-east.", "de": "Ein englisches Heer wartet an einem Hang. Ein größeres französisches Heer kommt von Südosten.", "es": "Un ejército inglés espera en una ladera. Uno francés, mayor, llega desde el sureste.", "fr": "Une armée anglaise attend sur une pente. Une armée française plus nombreuse vient du sud-est."}},
+        {"at": 4600, "text": {"sv": "Genuesiska armborstskyttar går fram för Frankrike. De viker när de engelska långbågarna skjuter tätare.", "en": "Genoese crossbowmen advance for France. They fall back as the English longbows shoot faster.", "de": "Genuesische Armbrustschützen rücken für Frankreich vor. Sie weichen, denn englische Langbogen schießen schneller.", "es": "Ballesteros genoveses avanzan por Francia. Retroceden ante los arcos largos ingleses, más rápidos.", "fr": "Des arbalétriers génois avancent pour la France. Ils reculent devant les arcs longs anglais, plus rapides."}},
+        {"at": 9600, "text": {"sv": "Franska ryttare anfaller uppför sluttningen, gång på gång in i natten. Varje gång slås de tillbaka.", "en": "French horsemen charge up the slope, again and again into the night. Each time they are driven back.", "de": "Französische Reiter greifen hangaufwärts an, immer wieder bis in die Nacht. Jedes Mal müssen sie zurück.", "es": "Jinetes franceses cargan ladera arriba, una y otra vez hasta la noche. Cada vez son rechazados.", "fr": "Des cavaliers français chargent en montant, encore et encore jusqu’à la nuit. Chaque fois, ils sont repoussés."}},
+        {"at": 14600, "text": {"sv": "Den franska hären lämnar fältet. Över 1 500 döda adelsmän räknades, men ingen räknade de döda fotsoldaterna.", "en": "The French army leaves the field. Over 1,500 dead nobles were counted, but no one counted the dead foot soldiers.", "de": "Das französische Heer verlässt das Feld. Über 1.500 tote Adlige wurden gezählt, die toten Fußsoldaten zählte niemand.", "es": "El ejército francés deja el campo. Se contaron más de 1500 nobles muertos, pero nadie contó a los soldados de a pie muertos.", "fr": "L’armée française quitte le champ. On compta plus de 1 500 nobles morts, mais personne ne compta les fantassins morts."}}
+      ],
+      "track": "data/animationer/slaget-vid-crecy-1346.json"
     },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
