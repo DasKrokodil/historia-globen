@@ -1,31 +1,4 @@
 {
   "note": "Stycken som väntar på sin ljudfil (#4723). Flyttas till data/musik.json när filen är hämtad och licensen kontrollerad.",
-  "pieces": [
-    {
-      "id": "verdi-la-donna-e-mobile",
-      "events": [
-        "rigoletto-uruppfors-1851"
-      ],
-      "figure": "music-note",
-      "ref": "File:\"La donna è mobile\" - Rigoletto (2016-17).webm",
-      "file": "audio/musik/verdi-la-donna-e-mobile.mp3",
-      "source": "commons-musik-verdi-la-donna-e-mobile",
-      "start": 0,
-      "seconds": 50,
-      "title": {
-        "sv": "La donna è mobile ur Rigoletto",
-        "en": "La donna è mobile from Rigoletto",
-        "de": "La donna è mobile aus Rigoletto",
-        "es": "La donna è mobile, de Rigoletto",
-        "fr": "La donna è mobile, extrait de Rigoletto"
-      },
-      "performer": {
-        "sv": "Javier Camarena med Gran Teatre del Liceus orkester under Riccardo Frizza (2017)",
-        "en": "Javier Camarena with the Gran Teatre del Liceu Orchestra under Riccardo Frizza (2017)",
-        "de": "Javier Camarena mit dem Orchester des Gran Teatre del Liceu unter Riccardo Frizza (2017)",
-        "es": "Javier Camarena con la orquesta del Gran Teatre del Liceu dirigida por Riccardo Frizza (2017)",
-        "fr": "Javier Camarena avec l’orchestre du Gran Teatre del Liceu dirigé par Riccardo Frizza (2017)"
-      }
-    }
-  ]
+  "pieces": []
 }

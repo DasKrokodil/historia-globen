@@ -52,6 +52,24 @@
       "track": "data/animationer/tjeljabinskmeteoren-2013.json"
     },
     {
+      "event": "tunguskaexplosionen",
+      "type": "animation",
+      "scene": "meteor",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["nasa-tunguska-115-ar", "nasa-tunguska-workshop-2018", "wp-tunguska-event", "olchovatov-evenki-2024", "olchovatov-forestfalls-2021", "olchovatov-ogonvittnen-2023"],
+      "caption": {"sv": "Ingen mätte banan: linjen är en beräkning. Kilen visar håll som flera undersökningar pekar på; de äldsta pekade mer mot söder. Den mörka cirkeln är lika stor som den fällda skogen, som i verkligheten var formad som en fjäril. Ringens fart är inte verklig.", "en": "No one measured the path: the line is a calculation. The wedge shows directions that several studies point to; the oldest pointed more to the south. The dark circle is as large as the felled forest, which in reality was shaped like a butterfly. The speed of the ring is not real.", "de": "Niemand hat die Bahn gemessen: Die Linie ist berechnet. Der Keil zeigt Richtungen, auf die mehrere Untersuchungen deuten; die ältesten wiesen weiter nach Süden. Der dunkle Kreis ist so groß wie der umgestürzte Wald, der in Wirklichkeit die Form eines Schmetterlings hatte. Das Tempo des Rings ist nicht echt.", "es": "Nadie midió la trayectoria: la línea es un cálculo. La cuña muestra direcciones que señalan varios estudios; los más antiguos apuntaban más al sur. El círculo oscuro es tan grande como el bosque derribado, que en realidad tenía forma de mariposa. La velocidad del anillo no es real.", "fr": "Personne n’a mesuré la trajectoire : la ligne est un calcul. Le secteur montre des directions qu’indiquent plusieurs études ; les plus anciennes pointaient davantage vers le sud. Le cercle sombre a la taille de la forêt abattue, qui avait en réalité la forme d’un papillon. La vitesse de l’anneau n’est pas réelle."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Strax efter sju på morgonen den 30 juni 1908 faller en himlakropp mot Sibirien.", "en": "Just after seven on the morning of 30 June 1908 an object from space falls towards Siberia.", "de": "Kurz nach sieben am Morgen des 30. Juni 1908 stürzt ein Himmelskörper auf Sibirien zu.", "es": "Poco después de las siete del 30 de junio de 1908, un cuerpo celeste cae hacia Siberia.", "fr": "Peu après sept heures, le 30 juin 1908, un corps céleste tombe vers la Sibérie."}},
+        {"at": 4600, "text": {"sv": "De flesta forskare tror att det var en asteroid. Från vilket håll den kom är osäkert.", "en": "Most scientists believe it was an asteroid. The direction it came from is uncertain.", "de": "Die meisten Forscher halten ihn für einen Asteroiden. Die Richtung ist ungewiss.", "es": "La mayoría de los científicos cree que era un asteroide. Su dirección es incierta.", "fr": "Pour la plupart des chercheurs, c’est un astéroïde. Sa direction reste incertaine."}},
+        {"at": 9000, "text": {"sv": "Den exploderar i luften, 6–13 km upp enligt olika modeller.", "en": "It explodes in the air, 6–13 km up according to different models.", "de": "Er explodiert in der Luft, je nach Modell in 6–13 km Höhe.", "es": "Explota en el aire, a 6–13 km de altura según los modelos.", "fr": "Il explose en l’air, à 6–13 km d’altitude selon les modèles."}},
+        {"at": 12600, "text": {"sv": "De evenkiska bröderna Chuchancha och Chekaren berättade 1926: träden föll, barren brann och en andra sol lyste.", "en": "The Evenki brothers Chuchancha and Chekaren recalled in 1926: trees fell, needles burned and a second sun shone.", "de": "Die ewenkischen Brüder Tschutschantscha und Tschekaren erzählten 1926: Bäume fielen, Nadeln brannten, eine zweite Sonne.", "es": "Los hermanos evenkis Chuchancha y Chekaren contaron en 1926: árboles caídos, agujas en llamas y un segundo sol.", "fr": "Les frères évenks Tchoutchantcha et Tchekaren racontèrent en 1926 : arbres abattus, aiguilles en feu, un second soleil."}},
+        {"at": 18200, "text": {"sv": "Omkring 2 150 km² skog fälldes. Enligt evenkerna dog minst tre människor.", "en": "About 2,150 km² of forest was felled. According to the Evenki, at least three people died.", "de": "Rund 2.150 km² Wald wurden umgeworfen. Laut den Ewenken starben mindestens drei Menschen.", "es": "Cayeron unos 2150 km² de bosque. Según los evenkis, murieron al menos tres personas.", "fr": "Environ 2 150 km² de forêt furent abattus. Selon les Évenks, au moins trois personnes moururent."}}
+      ],
+      "track": "data/animationer/tunguskaexplosionen.json"
+    },
+    {
       "event": "eddingtons-formorkelse-pa-principe",
       "type": "animation",
       "scene": "manskugga",
@@ -171,6 +189,115 @@
         {"at": 17600, "hour": 812.8, "text": {"sv": "Signalen blir allt sämre. Den 1 september går det sista antecknade meddelandet.", "en": "The signal gets worse and worse. On 1 September the last recorded message is sent.", "de": "Das Signal wird immer schlechter. Am 1. September folgt die letzte verzeichnete Nachricht.", "es": "La señal empeora cada vez más. El 1 de septiembre se envía el último mensaje registrado.", "fr": "Le signal se dégrade de plus en plus. Le 1er septembre passe le dernier message consigné."}}
       ],
       "track": "data/animationer/atlantkabeln-1858.json"
+    },
+    {
+      "event": "saltmarschen",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ghp-dandi-march-1930",
+        "wp-salt-march",
+        "geonames-indien",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Datumen och byarna följer Gandhi Heritage Portal. Mellan rastplatserna är vägen förenklad, och många av byarna är inte med. Figuren står för hela gruppen. Wikipedia anger 385 km; dagsetapperna blir tillsammans cirka 410 km.",
+        "en": "The dates and villages follow the Gandhi Heritage Portal. The route between the halts is simplified, and many of the villages are left out. The figure stands for the whole group. Wikipedia gives 385 km; the daily stages add up to about 410 km.",
+        "de": "Daten und Dörfer folgen dem Gandhi Heritage Portal. Zwischen den Rastorten ist der Weg vereinfacht, und viele der Dörfer fehlen. Die Figur steht für die ganze Gruppe. Wikipedia nennt 385 km; die Tagesetappen ergeben zusammen etwa 410 km.",
+        "es": "Las fechas y las aldeas siguen el Gandhi Heritage Portal. El camino entre las paradas está simplificado y faltan muchas de las aldeas. La figura representa a todo el grupo. Wikipedia da 385 km; las etapas diarias suman unos 410 km.",
+        "fr": "Les dates et les villages suivent le Gandhi Heritage Portal. Entre les haltes, le trajet est simplifié et beaucoup de villages manquent. La figure représente tout le groupe. Wikipédia donne 385 km ; les étapes quotidiennes font au total environ 410 km."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 12 mars 1930 lämnar Gandhi ashramet i Sabarmati med 78 följeslagare.",
+            "en": "On 12 March 1930 Gandhi leaves the ashram at Sabarmati with 78 companions.",
+            "de": "Am 12. März 1930 verlässt Gandhi mit 78 Begleitern den Aschram in Sabarmati.",
+            "es": "El 12 de marzo de 1930, Gandhi sale del ashram de Sabarmati con 78 acompañantes.",
+            "fr": "Le 12 mars 1930, Gandhi quitte l’ashram de Sabarmati avec 78 compagnons."
+          }
+        },
+        {
+          "at": 4100,
+          "hour": 150,
+          "text": {
+            "sv": "De går från by till by i protest mot det brittiska saltmonopolet.",
+            "en": "They walk from village to village in protest against the British salt monopoly.",
+            "de": "Sie gehen von Dorf zu Dorf, aus Protest gegen das britische Salzmonopol.",
+            "es": "Van de aldea en aldea en protesta contra el monopolio británico de la sal.",
+            "fr": "Ils vont de village en village pour protester contre le monopole britannique du sel."
+          }
+        },
+        {
+          "at": 8400,
+          "hour": 341.5,
+          "text": {
+            "sv": "Den 26 mars når de Broach, dagens Bharuch, och korsar floden Narmada.",
+            "en": "On 26 March they reach Broach, today’s Bharuch, and cross the Narmada river.",
+            "de": "Am 26. März erreichen sie Broach, heute Bharuch, und überqueren die Narmada.",
+            "es": "El 26 de marzo llegan a Broach, hoy Bharuch, y cruzan el río Narmada.",
+            "fr": "Le 26 mars, ils arrivent à Broach, l’actuelle Bharuch, et passent la Narmada."
+          }
+        },
+        {
+          "at": 12400,
+          "hour": 491.5,
+          "text": {
+            "sv": "Den 1 april hålls ett stort möte i Surat.",
+            "en": "On 1 April a mass meeting is held in Surat.",
+            "de": "Am 1. April findet in Surat eine große Versammlung statt.",
+            "es": "El 1 de abril se celebra un gran mitin en Surat.",
+            "fr": "Le 1er avril, un grand rassemblement a lieu à Surat."
+          }
+        },
+        {
+          "at": 15400,
+          "hour": 578,
+          "text": {
+            "sv": "Den 5 april är de framme i Dandi vid havet.",
+            "en": "On 5 April they arrive at Dandi, by the sea.",
+            "de": "Am 5. April erreichen sie Dandi am Meer.",
+            "es": "El 5 de abril llegan a Dandi, junto al mar.",
+            "fr": "Le 5 avril, ils arrivent à Dandi, sur la côte."
+          }
+        },
+        {
+          "at": 17800,
+          "hour": 600,
+          "text": {
+            "sv": "Den 6 april bryter Gandhi mot saltlagen. Människor i hela Indien följer efter, och över 60 000 fängslas.",
+            "en": "On 6 April Gandhi breaks the salt law. People across India follow, and more than 60,000 are jailed.",
+            "de": "Am 6. April bricht Gandhi das Salzgesetz. Menschen in ganz Indien folgen ihm, und über 60.000 werden inhaftiert.",
+            "es": "El 6 de abril, Gandhi infringe la ley de la sal. Le siguen personas de toda la India, y más de 60 000 son encarceladas.",
+            "fr": "Le 6 avril, Gandhi enfreint la loi sur le sel. Dans toute l’Inde, on suit son exemple, et plus de 60 000 personnes sont emprisonnées."
+          }
+        }
+      ],
+      "track": "data/animationer/saltmarschen.json"
+    },
+    {
+      "event": "zheng-hes-resor",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-ming-treasure-voyages"],
+      "caption": {"sv": "Årtalet 1405 gäller den första resan. Bara den sjunde av de sju resorna visas: för den finns en färdbeskrivning, nedtecknad omkring 1526, med datum för hamnarna. Vägen till havs är ritad förenklat. Ett skepp står för hela flottan. Mindre eskadrar till bland annat Bengalen är inte ritade.", "en": "The year 1405 is that of the first voyage. Only the seventh of the seven voyages is shown: for this one, an itinerary written down around 1526 gives dates for the ports. The route at sea is simplified. One ship stands for the whole fleet. Smaller squadrons, to Bengal among other places, are not drawn.", "de": "Das Jahr 1405 ist das der ersten Reise. Gezeigt wird nur die siebte der sieben Reisen: Für sie nennt eine um 1526 aufgezeichnete Reiseroute Daten für die Häfen. Der Weg auf See ist vereinfacht. Ein Schiff steht für die ganze Flotte. Kleinere Geschwader, etwa nach Bengalen, sind nicht gezeichnet.", "es": "El año 1405 es el del primer viaje. Solo se muestra el séptimo de los siete viajes: para este, un itinerario recogido hacia 1526 da fechas de los puertos. La ruta por mar está simplificada. Un barco representa a toda la flota. No se dibujan escuadras menores, como la que fue a Bengala.", "fr": "L’année 1405 est celle du premier voyage. Seul le septième des sept voyages est montré : pour celui-ci, un itinéraire consigné vers 1526 donne des dates pour les ports. Le trajet en mer est simplifié. Un navire représente toute la flotte. Les escadres plus petites, vers le Bengale par exemple, ne sont pas dessinées."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Den 19 januari 1431 lämnar Zheng Hes flotta Nanjing. Det är den sjunde resan.", "en": "On 19 January 1431 Zheng He’s fleet leaves Nanjing. It is the seventh voyage.", "de": "Am 19. Januar 1431 verlässt Zheng Hes Flotte Nanjing. Es ist die siebte Reise.", "es": "El 19 de enero de 1431, la flota de Zheng He sale de Nankín. Es el séptimo viaje.", "fr": "Le 19 janvier 1431, la flotte de Zheng He quitte Nankin. C’est le septième voyage."}},
+        {"at": 3800, "text": {"sv": "Kejsaren vill att länder långt borta ska ge tribut. Det gäller diplomati, makt och handel.", "en": "The emperor wants distant lands to pay tribute. It is about diplomacy, power and trade.", "de": "Der Kaiser will Tribut von fernen Ländern. Es geht um Diplomatie, Macht und Handel.", "es": "El emperador quiere tributo de tierras lejanas. Se trata de diplomacia, poder y comercio.", "fr": "L’empereur veut le tribut de pays lointains : diplomatie, puissance et commerce."}},
+        {"at": 8800, "text": {"sv": "På Java ligger flottan i fyra månader. Monsunvindarna styr när den kan segla.", "en": "On Java the fleet stays four months. Monsoon winds decide when it sails.", "de": "Auf Java liegt die Flotte vier Monate. Der Monsun bestimmt die Abfahrt.", "es": "En Java, la flota pasa cuatro meses. Los monzones deciden cuándo zarpa.", "fr": "À Java, la flotte reste quatre mois. La mousson décide du moment du départ."}},
+        {"at": 12200, "text": {"sv": "Från Sumatra går färden över Indiska oceanen till Ceylon och Calicut.", "en": "From Sumatra they cross the Indian Ocean to Ceylon and Calicut.", "de": "Von Sumatra geht es über den Indischen Ozean nach Ceylon und Calicut.", "es": "Desde Sumatra cruzan el océano Índico hasta Ceilán y Calicut.", "fr": "De Sumatra, elle traverse l’océan Indien vers Ceylan et Calicut."}},
+        {"at": 15600, "text": {"sv": "Den 17 januari 1433 når flottan Hormuz, nästan två år efter starten.", "en": "On 17 January 1433 the fleet reaches Hormuz, almost two years on.", "de": "Am 17. Januar 1433 erreicht die Flotte Hormus, nach fast zwei Jahren.", "es": "El 17 de enero de 1433 la flota llega a Ormuz, tras casi dos años.", "fr": "Le 17 janvier 1433, la flotte atteint Ormuz, après presque deux ans."}},
+        {"at": 18800, "text": {"sv": "I juli 1433 är flottan hemma. Det blev den sista resan. Källorna säger att Zheng He dog 1433 eller 1435.", "en": "In July 1433 the fleet is home. It was the last voyage. Sources say Zheng He died in 1433 or 1435.", "de": "Im Juli 1433 ist die Flotte zurück. Es war die letzte Reise. Laut Quellen starb Zheng He 1433 oder 1435.", "es": "En julio de 1433, la flota está de vuelta. Fue el último viaje. Según las fuentes, Zheng He murió en 1433 o 1435.", "fr": "En juillet 1433, la flotte est rentrée. Ce fut le dernier voyage. Selon les sources, Zheng He mourut en 1433 ou 1435."}}
+      ],
+      "track": "data/animationer/zheng-hes-resor.json"
     },
     {
       "event": "lindberghs-flygning-new-york-paris-1927",
@@ -320,10 +447,67 @@
       ],
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
     },
+    {
+      "event": "sydafrikas-forsta-fria-val",
+      "type": "animation",
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "un-s-1994-717-valet-i-sydafrika",
+        "ipu-1994-sydafrika",
+        "nmf-biografi",
+        "wp-ohlange-high-school",
+        "wp-1994-south-african-election",
+        "wp-union-buildings"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara datum och plats. Valet hölls i hela landet, i över 8 000 vallokaler. Det fanns ingen röstlängd, så valdeltagandet är uppskattat.",
+        "en": "The dots show only date and place. The election was held across the whole country, at more than 8,000 polling stations. There was no voters’ roll, so the turnout is an estimate.",
+        "de": "Die Punkte zeigen nur Datum und Ort. Gewählt wurde im ganzen Land, in über 8.000 Wahllokalen. Es gab kein Wählerverzeichnis, daher ist die Wahlbeteiligung geschätzt.",
+        "es": "Los puntos muestran solo la fecha y el lugar. Se votó en todo el país, en más de 8000 colegios electorales. No había censo electoral, por lo que la participación es una estimación.",
+        "fr": "Les points montrent seulement la date et le lieu. On vota dans tout le pays, dans plus de 8 000 bureaux de vote. Il n’y avait pas de liste électorale : la participation est donc estimée."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I april 1994 håller Sydafrika sitt första val där alla folkgrupper får rösta. Den 27 april röstar Nelson Mandela i Inanda.",
+            "en": "In April 1994 South Africa holds its first election in which all population groups may vote. On 27 April Nelson Mandela votes in Inanda.",
+            "de": "Im April 1994 hält Südafrika die erste Wahl ab, bei der alle Bevölkerungsgruppen wählen dürfen. Am 27. April wählt Nelson Mandela in Inanda.",
+            "es": "En abril de 1994, Sudáfrica celebra las primeras elecciones en las que pueden votar todos los grupos de población. El 27 de abril, Nelson Mandela vota en Inanda.",
+            "fr": "En avril 1994, l’Afrique du Sud tient les premières élections où tous les groupes de population peuvent voter. Le 27 avril, Nelson Mandela vote à Inanda."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "Den 10 maj installeras Mandela som president i Pretoria.",
+            "en": "On 10 May Mandela is inaugurated as president in Pretoria.",
+            "de": "Am 10. Mai wird Mandela in Pretoria als Präsident vereidigt.",
+            "es": "El 10 de mayo Mandela toma posesión como presidente en Pretoria.",
+            "fr": "Le 10 mai, Mandela est investi président à Pretoria."
+          }
+        },
+        {
+          "at": 12000,
+          "text": {
+            "sv": "Valet hölls den 26–29 april. Omkring 19,7 miljoner röstade, cirka 87 procent. Det avslutade den process som gjorde slut på apartheid.",
+            "en": "The election was held on 26–29 April. About 19.7 million people voted, some 87 per cent. It concluded the process that ended apartheid.",
+            "de": "Die Wahl fand vom 26. bis 29. April statt. Rund 19,7 Millionen stimmten ab, etwa 87 Prozent. Sie schloss den Prozess ab, der die Apartheid beendete.",
+            "es": "Se votó del 26 al 29 de abril. Votaron unos 19,7 millones de personas, cerca del 87 %. Así culminó el proceso que puso fin al apartheid.",
+            "fr": "Les élections eurent lieu du 26 au 29 avril. Environ 19,7 millions de personnes votèrent (87 % environ). Ce fut l’issue du processus qui mit fin à l’apartheid."
+          }
+        }
+      ],
+      "track": "data/animationer/sydafrikas-forsta-fria-val.json"
+    },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
     {"event": "columbus", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["bourne-northmen-columbus-1906", "wp-columbus", "wp-guanahani", "wp-san-salvador-island"], "caption": {"sv": "Vägen över Atlanten är beräknad ur skeppsdagbokens kurser och distanser och anpassad så att den slutar vid San Salvador. I övrigt är den förenklad. Skeppet står för alla tre och är förstorat.", "en": "The route across the Atlantic is calculated from the courses and distances in the ship’s log and adjusted to end at San Salvador. The rest is simplified. The ship stands for all three and is enlarged.", "de": "Der Weg über den Atlantik ist aus den Kursen und Distanzen des Bordbuchs berechnet und so angepasst, dass er bei San Salvador endet. Der Rest ist vereinfacht. Das Schiff steht für alle drei und ist vergrößert.", "es": "La ruta por el Atlántico está calculada con los rumbos y las distancias del diario de a bordo y ajustada para terminar en San Salvador. El resto está simplificado. El barco representa a los tres y está ampliado.", "fr": "La route à travers l’Atlantique est calculée d’après les caps et les distances du journal de bord, puis ajustée pour finir à San Salvador. Le reste est simplifié. Le navire représente les trois et il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 3 augusti 1492 lämnar Christofer Columbus Palos med tre skepp.", "en": "On 3 August 1492 Christopher Columbus leaves Palos with three ships.", "de": "Am 3. August 1492 verlässt Christoph Kolumbus Palos mit drei Schiffen.", "es": "El 3 de agosto de 1492, Cristóbal Colón zarpa de Palos con tres barcos.", "fr": "Le 3 août 1492, Christophe Colomb quitte Palos avec trois navires."}}, {"at": 3700, "hour": 148, "text": {"sv": "På Kanarieöarna lagas Pinta. Den 6 september seglar de vidare.", "en": "The Pinta is repaired in the Canaries. On 6 September they sail on.", "de": "Auf den Kanaren wird die Pinta repariert. Am 6. September geht es weiter.", "es": "En Canarias se repara la Pinta. El 6 de septiembre siguen viaje.", "fr": "Aux Canaries, on répare la Pinta. Le 6 septembre, ils repartent."}}, {"at": 7400, "hour": 877, "text": {"sv": "I en månad går kursen mest rakt västerut.", "en": "For a month they mostly steer due west.", "de": "Einen Monat lang geht es meist genau nach Westen.", "es": "Durante un mes navegan casi siempre hacia el oeste.", "fr": "Pendant un mois, ils vont surtout plein ouest."}}, {"at": 10000, "hour": 1569, "text": {"sv": "Den 7 oktober svänger de mot västsydväst, efter fåglarna.", "en": "On 7 October they turn west-southwest, following the birds.", "de": "Am 7. Oktober drehen sie nach Westsüdwest, den Vögeln nach.", "es": "El 7 de octubre viran al oeste-suroeste, tras las aves.", "fr": "Le 7 octobre, cap à l’ouest-sud-ouest, à la suite des oiseaux."}}, {"at": 13100, "hour": 1684, "text": {"sv": "Den 12 oktober går de i land på lucayernas ö Guanahaní.", "en": "On 12 October they land on Guanahani, an island of the Lucayans.", "de": "Am 12. Oktober landen sie auf Guanahaní, einer Insel der Lukayer.", "es": "El 12 de octubre desembarcan en Guanahaní, isla de los lucayos.", "fr": "Le 12 octobre, ils débarquent à Guanahaní, île des Lucayens."}}, {"at": 16500, "text": {"sv": "Forskarna är oense om vilken ö det var. San Salvador är vanligast.", "en": "Scholars disagree on which island it was. San Salvador is the usual view.", "de": "Welche Insel es war, ist umstritten. Meist wird San Salvador genannt.", "es": "Se discute qué isla era. La más citada es San Salvador.", "fr": "L’île exacte est débattue. San Salvador est la plus souvent citée."}}], "track": "data/animationer/columbus.json"},
     {"event": "vasco-da-gama-nar-indien", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["ravenstein-da-gama-1898", "wp-vasco-da-gama", "wp-malindi"], "caption": {"sv": "Mellan de belagda platserna är vägen förenklad. Bågen över södra Atlanten är ett antagande av utgivaren Ravenstein. Skeppet står för hela flottan och är förstorat.", "en": "Between the documented places the route is simplified. The arc across the South Atlantic is an assumption by the editor, Ravenstein. The ship stands for the whole fleet and is enlarged.", "de": "Zwischen den belegten Orten ist der Weg vereinfacht. Der Bogen über den Südatlantik ist eine Annahme des Herausgebers Ravenstein. Das Schiff steht für die ganze Flotte und ist vergrößert.", "es": "Entre los lugares documentados la ruta está simplificada. El arco por el Atlántico Sur es una suposición del editor, Ravenstein. El barco representa a toda la flota y está ampliado.", "fr": "Entre les lieux attestés, la route est simplifiée. L’arc à travers l’Atlantique Sud est une hypothèse de l’éditeur, Ravenstein. Le navire représente toute la flotte et il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 8 juli 1497 lämnar Vasco da Gama Lissabon med fyra fartyg.", "en": "On 8 July 1497 Vasco da Gama leaves Lisbon with four ships.", "de": "Am 8. Juli 1497 verlässt Vasco da Gama Lissabon mit vier Schiffen.", "es": "El 8 de julio de 1497, Vasco da Gama zarpa de Lisboa con cuatro barcos.", "fr": "Le 8 juillet 1497, Vasco de Gama quitte Lisbonne avec quatre navires."}}, {"at": 3600, "hour": 628, "text": {"sv": "Från Kap Verde seglar de långt ut på Atlanten. Den exakta vägen är okänd.", "en": "From Cape Verde they sail far out into the Atlantic. The exact route is unknown.", "de": "Von Kap Verde aus segeln sie weit auf den Atlantik. Der genaue Weg ist unbekannt.", "es": "Desde Cabo Verde se adentran en el Atlántico. No se conoce la ruta exacta.", "fr": "Du Cap-Vert, ils s’avancent loin dans l’Atlantique. La route exacte est inconnue."}}, {"at": 7700, "hour": 3292, "text": {"sv": "I november 1497 rundar de Godahoppsudden.", "en": "In November 1497 they round the Cape of Good Hope.", "de": "Im November 1497 umsegeln sie das Kap der Guten Hoffnung.", "es": "En noviembre de 1497 doblan el cabo de Buena Esperanza.", "fr": "En novembre 1497, ils doublent le cap de Bonne-Espérance."}}, {"at": 10600, "hour": 5692, "text": {"sv": "I Östafrikas hamnar ligger redan handelsfartyg, även från Indien.", "en": "Trading ships already lie in East Africa’s ports, some from India.", "de": "In Ostafrikas Häfen liegen schon Handelsschiffe, auch aus Indien.", "es": "En los puertos de África oriental ya hay mercantes, algunos indios.", "fr": "L’Afrique de l’Est a déjà des navires marchands, certains d’Inde."}}, {"at": 14000, "hour": 6960, "text": {"sv": "En lots från Gujarat visar dem vägen från Malindi.", "en": "A pilot from Gujarat shows the way from Malindi.", "de": "Ab Malindi weist ihnen ein Lotse aus Gujarat den Weg.", "es": "Desde Malindi los guía un piloto de Guyarat.", "fr": "À partir de Malindi, un pilote du Gujarat les guide."}}, {"at": 16700, "hour": 7594, "text": {"sv": "Den 20 maj 1498 ankrar de nära Calicut i Indien, dagens Kozhikode.", "en": "On 20 May 1498 they anchor near Calicut in India, today’s Kozhikode.", "de": "Am 20. Mai 1498 ankern sie bei Calicut in Indien, heute Kozhikode.", "es": "El 20 de mayo de 1498 fondean cerca de Calicut, hoy Kozhikode, en la India.", "fr": "Le 20 mai 1498, ils mouillent près de Calicut (Kozhikode), en Inde."}}], "track": "data/animationer/vasco-da-gama-nar-indien.json"},
+    {"event": "magellans-jordenruntsegling", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["pigafetta-blair-robertson-33", "pigafetta-blair-robertson-34", "wp-magellan-expedition"], "caption": {"sv": "Källorna ger hamnar och datum, inte kurser, så vägen över haven är förenklad. Skeppet står först för flottan och till sist för Victoria. Det är förstorat.", "en": "The sources give ports and dates, not courses, so the route across the oceans is simplified. The ship stands first for the fleet and finally for the Victoria. It is enlarged.", "de": "Die Quellen nennen Häfen und Daten, keine Kurse; der Weg über die Meere ist vereinfacht. Das Schiff steht zuerst für die Flotte und zuletzt für die Victoria. Es ist vergrößert.", "es": "Las fuentes dan puertos y fechas, no rumbos, así que la ruta por los océanos está simplificada. El barco representa primero a la flota y al final a la Victoria. Está ampliado.", "fr": "Les sources donnent des ports et des dates, pas des caps : la route sur les océans est simplifiée. Le navire représente d’abord la flotte, puis la Victoria. Il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 10 augusti 1519 lämnar Magellan Sevilla med fem skepp.", "en": "On 10 August 1519 Magellan leaves Seville with five ships.", "de": "Am 10. August 1519 verlässt Magellan Sevilla mit fünf Schiffen.", "es": "El 10 de agosto de 1519, Magallanes zarpa de Sevilla con cinco naves.", "fr": "Le 10 août 1519, Magellan quitte Séville avec cinq navires."}}, {"at": 3300, "hour": 5800, "text": {"sv": "Efter vintern i Patagonien når tre skepp Stilla havet.", "en": "After wintering in Patagonia, three ships reach the Pacific.", "de": "Nach dem Winter in Patagonien erreichen drei Schiffe den Pazifik.", "es": "Tras invernar en Patagonia, tres naves llegan al Pacífico.", "fr": "Après l’hiver en Patagonie, trois navires atteignent le Pacifique."}}, {"at": 6500, "hour": 11428, "text": {"sv": "I mer än tre månader är de utan färsk mat.", "en": "For more than three months they have no fresh food.", "de": "Über drei Monate lang gibt es nichts Frisches.", "es": "Pasan más de tres meses sin alimentos frescos.", "fr": "Ils passent plus de trois mois sans vivres frais."}}, {"at": 9100, "hour": 13780, "text": {"sv": "På Guam dödar de sju chamorrer och bränner deras hus.", "en": "On Guam they kill seven Chamorro and burn their houses.", "de": "Auf Guam töten sie sieben Chamorro und verbrennen Häuser.", "es": "En Guam matan a siete chamorros y queman sus casas.", "fr": "À Guam, ils tuent sept Chamorros et brûlent leurs maisons."}}, {"at": 11850, "hour": 15022, "text": {"sv": "Magellan anfaller Mactan och dödas av Lapu-Lapus folk.", "en": "Magellan attacks Mactan and is killed by Lapulapu’s men.", "de": "Magellan greift Mactan an; Lapu-Lapus Leute töten ihn.", "es": "Magallanes ataca Mactán y la gente de Lapulapu lo mata.", "fr": "Magellan attaque Mactan ; les gens de Lapu-Lapu le tuent."}}, {"at": 14550, "hour": 20740, "text": {"sv": "Från Tidore seglar Victoria hem under Elcano.", "en": "From Tidore the Victoria sails home under Elcano.", "de": "Von Tidore segelt die Victoria unter Elcano heim.", "es": "Desde Tidore, la Victoria vuelve a casa al mando de Elcano.", "fr": "De Tidore, la Victoria rentre sous les ordres d’Elcano."}}, {"at": 18000, "hour": 26956, "text": {"sv": "Den 6 september 1522 är Victoria åter i Spanien, med 18 man ombord.", "en": "On 6 September 1522 the Victoria is back in Spain with 18 men aboard.", "de": "Am 6. September 1522 ist die Victoria mit 18 Mann zurück in Spanien.", "es": "El 6 de septiembre de 1522, la Victoria regresa a España con 18 hombres.", "fr": "Le 6 septembre 1522, la Victoria est de retour en Espagne avec 18 hommes."}}], "track": "data/animationer/magellans-jordenruntsegling.json"},
     {
       "event": "formorkelsen-i-sobral-1919", "type": "animation", "scene": "manskugga", "duration": 19600, "replay": true,
       "review": "source-checked", "sources": ["nasa-espenak-se1919-bantabell", "dyson-eddington-davidson-1920"],
@@ -437,6 +621,7 @@
       "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     },
     {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"},
+    {"event": "jordbavningen-i-lissabon-1755", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-1755", "martinez-loriente-lissabon-2021", "noaa-sos-lissabon-1755", "wp-1755-lisbon-earthquake"], "caption": {"sv": "Vågen ritas långt ut bara åt håll där en rimlig ankomsttid finns, mot Irland och mot Barbados. Den nådde också bland annat Marocko, Azorerna och Newfoundland. Tiderna kommer från vittnen och är osäkra. För Lissabon anger källorna 40 minuter till en timme. En linje för varannan timme. Vågens höjd visas inte.", "en": "The wave is drawn far out only in directions with a plausible arrival time, towards Ireland and towards Barbados. It also reached Morocco, the Azores and Newfoundland, among other places. The times come from witnesses and are uncertain. For Lisbon the sources give 40 minutes to an hour. One line for every two hours. The height of the wave is not shown.", "de": "Die Welle wird nur dort weit hinaus gezeichnet, wo es eine plausible Ankunftszeit gibt: nach Irland und nach Barbados. Sie erreichte unter anderem auch Marokko, die Azoren und Neufundland. Die Zeiten stammen von Zeugen und sind unsicher. Für Lissabon nennen die Quellen 40 Minuten bis eine Stunde. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "La ola solo se traza hasta lejos en las direcciones con una hora de llegada verosímil: hacia Irlanda y hacia Barbados. También llegó, entre otros lugares, a Marruecos, las Azores y Terranova. Los tiempos proceden de testigos y son inciertos. Para Lisboa, las fuentes indican entre 40 minutos y una hora. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "La vague n’est tracée au loin que dans les directions où il existe une heure d’arrivée plausible : vers l’Irlande et vers la Barbade. Elle a aussi atteint, entre autres, le Maroc, les Açores et Terre-Neuve. Les durées viennent de témoins et sont incertaines. Pour Lisbonne, les sources indiquent de 40 minutes à une heure. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 1 november 1755 skakas Lissabon av ett jordskalv i Atlanten.", "en": "On 1 November 1755 an earthquake in the Atlantic shakes Lisbon.", "de": "Am 1. November 1755 erschüttert ein Erdbeben im Atlantik Lissabon.", "es": "El 1 de noviembre de 1755, un terremoto en el Atlántico sacude Lisboa.", "fr": "Le 1er novembre 1755, un séisme dans l’Atlantique secoue Lisbonne."}}, {"at": 3852, "text": {"sv": "Efter omkring 40 minuter når en tsunami staden, och efter en till en och en halv timme Madeira.", "en": "After about 40 minutes a tsunami reaches the city, and after an hour to an hour and a half Madeira.", "de": "Nach etwa 40 Minuten erreicht ein Tsunami die Stadt und nach ein bis anderthalb Stunden Madeira.", "es": "Tras unos 40 minutos, un tsunami llega a la ciudad, y tras una hora u hora y media, a Madeira.", "fr": "Au bout d’environ 40 minutes, un tsunami atteint la ville, et au bout d’une heure à une heure et demie, Madère."}}, {"at": 8953, "text": {"sv": "Efter omkring fyra till fem timmar når vågen Irland och Cornwall. Källorna skiljer sig.", "en": "After about four to five hours the wave reaches Ireland and Cornwall. The sources differ.", "de": "Nach etwa vier bis fünf Stunden erreicht die Welle Irland und Cornwall. Die Quellen weichen voneinander ab.", "es": "Tras unas cuatro o cinco horas, la ola llega a Irlanda y Cornualles. Las fuentes difieren.", "fr": "Après environ quatre à cinq heures, la vague atteint l’Irlande et la Cornouailles. Les sources divergent."}}, {"at": 15238, "text": {"sv": "Efter omkring åtta timmar når den Barbados.", "en": "After about eight hours it reaches Barbados.", "de": "Nach etwa acht Stunden erreicht sie Barbados.", "es": "Tras unas ocho horas, llega a Barbados.", "fr": "Après environ huit heures, elle atteint la Barbade."}}, {"at": 17900, "text": {"sv": "Det var en tragedi. Lissabon låg i ruiner.", "en": "It was a tragedy. Lisbon lay in ruins.", "de": "Es war eine Tragödie. Lissabon lag in Trümmern.", "es": "Fue una tragedia. Lisboa quedó en ruinas.", "fr": "Ce fut une tragédie. Lisbonne était en ruines."}}], "track": "data/animationer/jordbavningen-i-lissabon-1755.json"},
     {
       "event": "jordbavningen-i-kaskadiazonen-1700",
       "type": "animation",
@@ -456,152 +641,7 @@
       "track": "data/animationer/jordbavningen-i-kaskadiazonen-1700.json"
     },
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"},
-    {
-      "event": "saltmarschen",
-      "type": "animation",
-      "scene": "rutt",
-      "duration": 20000,
-      "replay": true,
-      "review": "source-checked",
-      "sources": [
-        "ghp-dandi-march-1930",
-        "wp-salt-march",
-        "geonames-indien",
-        "wikidata"
-      ],
-      "caption": {
-        "sv": "Datumen och byarna följer Gandhi Heritage Portal. Mellan rastplatserna är vägen förenklad, och många av byarna är inte med. Figuren står för hela gruppen. Wikipedia anger 385 km; dagsetapperna blir tillsammans cirka 410 km.",
-        "en": "The dates and villages follow the Gandhi Heritage Portal. The route between the halts is simplified, and many of the villages are left out. The figure stands for the whole group. Wikipedia gives 385 km; the daily stages add up to about 410 km.",
-        "de": "Daten und Dörfer folgen dem Gandhi Heritage Portal. Zwischen den Rastorten ist der Weg vereinfacht, und viele der Dörfer fehlen. Die Figur steht für die ganze Gruppe. Wikipedia nennt 385 km; die Tagesetappen ergeben zusammen etwa 410 km.",
-        "es": "Las fechas y las aldeas siguen el Gandhi Heritage Portal. El camino entre las paradas está simplificado y faltan muchas de las aldeas. La figura representa a todo el grupo. Wikipedia da 385 km; las etapas diarias suman unos 410 km.",
-        "fr": "Les dates et les villages suivent le Gandhi Heritage Portal. Entre les haltes, le trajet est simplifié et beaucoup de villages manquent. La figure représente tout le groupe. Wikipédia donne 385 km ; les étapes quotidiennes font au total environ 410 km."
-      },
-      "steps": [
-        {
-          "at": 0,
-          "hour": 0,
-          "text": {
-            "sv": "Den 12 mars 1930 lämnar Gandhi ashramet i Sabarmati med 78 följeslagare.",
-            "en": "On 12 March 1930 Gandhi leaves the ashram at Sabarmati with 78 companions.",
-            "de": "Am 12. März 1930 verlässt Gandhi mit 78 Begleitern den Aschram in Sabarmati.",
-            "es": "El 12 de marzo de 1930, Gandhi sale del ashram de Sabarmati con 78 acompañantes.",
-            "fr": "Le 12 mars 1930, Gandhi quitte l’ashram de Sabarmati avec 78 compagnons."
-          }
-        },
-        {
-          "at": 4100,
-          "hour": 150,
-          "text": {
-            "sv": "De går från by till by i protest mot det brittiska saltmonopolet.",
-            "en": "They walk from village to village in protest against the British salt monopoly.",
-            "de": "Sie gehen von Dorf zu Dorf, aus Protest gegen das britische Salzmonopol.",
-            "es": "Van de aldea en aldea en protesta contra el monopolio británico de la sal.",
-            "fr": "Ils vont de village en village pour protester contre le monopole britannique du sel."
-          }
-        },
-        {
-          "at": 8400,
-          "hour": 341.5,
-          "text": {
-            "sv": "Den 26 mars når de Broach, dagens Bharuch, och korsar floden Narmada.",
-            "en": "On 26 March they reach Broach, today’s Bharuch, and cross the Narmada river.",
-            "de": "Am 26. März erreichen sie Broach, heute Bharuch, und überqueren die Narmada.",
-            "es": "El 26 de marzo llegan a Broach, hoy Bharuch, y cruzan el río Narmada.",
-            "fr": "Le 26 mars, ils arrivent à Broach, l’actuelle Bharuch, et passent la Narmada."
-          }
-        },
-        {
-          "at": 12400,
-          "hour": 491.5,
-          "text": {
-            "sv": "Den 1 april hålls ett stort möte i Surat.",
-            "en": "On 1 April a mass meeting is held in Surat.",
-            "de": "Am 1. April findet in Surat eine große Versammlung statt.",
-            "es": "El 1 de abril se celebra un gran mitin en Surat.",
-            "fr": "Le 1er avril, un grand rassemblement a lieu à Surat."
-          }
-        },
-        {
-          "at": 15400,
-          "hour": 578,
-          "text": {
-            "sv": "Den 5 april är de framme i Dandi vid havet.",
-            "en": "On 5 April they arrive at Dandi, by the sea.",
-            "de": "Am 5. April erreichen sie Dandi am Meer.",
-            "es": "El 5 de abril llegan a Dandi, junto al mar.",
-            "fr": "Le 5 avril, ils arrivent à Dandi, sur la côte."
-          }
-        },
-        {
-          "at": 17800,
-          "hour": 600,
-          "text": {
-            "sv": "Den 6 april bryter Gandhi mot saltlagen. Människor i hela Indien följer efter, och över 60 000 fängslas.",
-            "en": "On 6 April Gandhi breaks the salt law. People across India follow, and more than 60,000 are jailed.",
-            "de": "Am 6. April bricht Gandhi das Salzgesetz. Menschen in ganz Indien folgen ihm, und über 60.000 werden inhaftiert.",
-            "es": "El 6 de abril, Gandhi infringe la ley de la sal. Le siguen personas de toda la India, y más de 60 000 son encarceladas.",
-            "fr": "Le 6 avril, Gandhi enfreint la loi sur le sel. Dans toute l’Inde, on suit son exemple, et plus de 60 000 personnes sont emprisonnées."
-          }
-        }
-      ],
-      "track": "data/animationer/saltmarschen.json"
-    },
-    {
-      "event": "sydafrikas-forsta-fria-val",
-      "type": "animation",
-      "scene": "minne",
-      "duration": 20000,
-      "replay": true,
-      "review": "source-checked",
-      "sources": [
-        "un-s-1994-717-valet-i-sydafrika",
-        "ipu-1994-sydafrika",
-        "nmf-biografi",
-        "wp-ohlange-high-school",
-        "wp-1994-south-african-election",
-        "wp-union-buildings"
-      ],
-      "caption": {
-        "sv": "Punkterna visar bara datum och plats. Valet hölls i hela landet, i över 8 000 vallokaler. Det fanns ingen röstlängd, så valdeltagandet är uppskattat.",
-        "en": "The dots show only date and place. The election was held across the whole country, at more than 8,000 polling stations. There was no voters’ roll, so the turnout is an estimate.",
-        "de": "Die Punkte zeigen nur Datum und Ort. Gewählt wurde im ganzen Land, in über 8.000 Wahllokalen. Es gab kein Wählerverzeichnis, daher ist die Wahlbeteiligung geschätzt.",
-        "es": "Los puntos muestran solo la fecha y el lugar. Se votó en todo el país, en más de 8000 colegios electorales. No había censo electoral, por lo que la participación es una estimación.",
-        "fr": "Les points montrent seulement la date et le lieu. On vota dans tout le pays, dans plus de 8 000 bureaux de vote. Il n’y avait pas de liste électorale : la participation est donc estimée."
-      },
-      "steps": [
-        {
-          "at": 0,
-          "text": {
-            "sv": "I april 1994 håller Sydafrika sitt första val där alla folkgrupper får rösta. Den 27 april röstar Nelson Mandela i Inanda.",
-            "en": "In April 1994 South Africa holds its first election in which all population groups may vote. On 27 April Nelson Mandela votes in Inanda.",
-            "de": "Im April 1994 hält Südafrika die erste Wahl ab, bei der alle Bevölkerungsgruppen wählen dürfen. Am 27. April wählt Nelson Mandela in Inanda.",
-            "es": "En abril de 1994, Sudáfrica celebra las primeras elecciones en las que pueden votar todos los grupos de población. El 27 de abril, Nelson Mandela vota en Inanda.",
-            "fr": "En avril 1994, l’Afrique du Sud tient les premières élections où tous les groupes de population peuvent voter. Le 27 avril, Nelson Mandela vote à Inanda."
-          }
-        },
-        {
-          "at": 8200,
-          "text": {
-            "sv": "Den 10 maj installeras Mandela som president i Pretoria.",
-            "en": "On 10 May Mandela is inaugurated as president in Pretoria.",
-            "de": "Am 10. Mai wird Mandela in Pretoria als Präsident vereidigt.",
-            "es": "El 10 de mayo Mandela toma posesión como presidente en Pretoria.",
-            "fr": "Le 10 mai, Mandela est investi président à Pretoria."
-          }
-        },
-        {
-          "at": 12000,
-          "text": {
-            "sv": "Valet hölls den 26–29 april. Omkring 19,7 miljoner röstade, cirka 87 procent. Det avslutade den process som gjorde slut på apartheid.",
-            "en": "The election was held on 26–29 April. About 19.7 million people voted, some 87 per cent. It concluded the process that ended apartheid.",
-            "de": "Die Wahl fand vom 26. bis 29. April statt. Rund 19,7 Millionen stimmten ab, etwa 87 Prozent. Sie schloss den Prozess ab, der die Apartheid beendete.",
-            "es": "Se votó del 26 al 29 de abril. Votaron unos 19,7 millones de personas, cerca del 87 %. Así culminó el proceso que puso fin al apartheid.",
-            "fr": "Les élections eurent lieu du 26 au 29 avril. Environ 19,7 millions de personnes votèrent (87 % environ). Ce fut l’issue du processus qui mit fin à l’apartheid."
-          }
-        }
-      ],
-      "track": "data/animationer/sydafrikas-forsta-fria-val.json"
-    }
+    {"event": "jordbavningen-och-tsunamin-i-tohoku-2011", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2011", "ncei-japan-2011"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland flera timmar på andra platser. En linje för var femte timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes several hours elsewhere. One line for every five hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehrere Stunden. Eine Linie je fünf Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces varias horas en otros lugares. Una línea cada cinco horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois de plusieurs heures ailleurs. Une ligne toutes les cinq heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 11 mars 2011 utlöser ett jordskalv en tsunami utanför nordöstra Japan. Den når kusten inom en halvtimme.", "en": "On 11 March 2011 an earthquake sets off a tsunami off north-eastern Japan. It reaches the coast within half an hour.", "de": "Am 11. März 2011 löst ein Erdbeben vor Nordostjapan einen Tsunami aus. Er erreicht die Küste binnen einer halben Stunde.", "es": "El 11 de marzo de 2011, un terremoto provoca un tsunami frente al noreste de Japón. Llega a la costa en menos de media hora.", "fr": "Le 11 mars 2011, un séisme déclenche un tsunami au large du nord-est du Japon. Il atteint la côte en moins d’une demi-heure."}}, {"at": 6896, "text": {"sv": "Efter knappt åtta timmar når vågen Hilo på Hawaii, efter knappt tio timmar Kalifornien.", "en": "After just under eight hours the wave reaches Hilo in Hawaii, after just under ten hours California.", "de": "Nach knapp acht Stunden erreicht die Welle Hilo auf Hawaii, nach knapp zehn Stunden Kalifornien.", "es": "Tras casi ocho horas, la ola llega a Hilo, en Hawái, y tras casi diez, a California.", "fr": "En près de huit heures, la vague atteint Hilo, à Hawaï, et en près de dix heures, la Californie."}}, {"at": 11000, "text": {"sv": "Stilla havet har ett varningssystem. Varningar tros ha räddat många liv.", "en": "The Pacific has a warning system. Warnings are thought to have saved many lives.", "de": "Der Pazifik hat ein Warnsystem. Warnungen haben vermutlich viele Leben gerettet.", "es": "El Pacífico tiene un sistema de alerta. Se cree que los avisos salvaron muchas vidas.", "fr": "Le Pacifique a un système d’alerte. Les alertes auraient sauvé de nombreuses vies."}}, {"at": 14904, "text": {"sv": "Efter drygt 22 timmar når vågen Coquimbo i Chile.", "en": "After just over 22 hours the wave reaches Coquimbo in Chile.", "de": "Nach gut 22 Stunden erreicht die Welle Coquimbo in Chile.", "es": "Tras algo más de 22 horas, la ola llega a Coquimbo, en Chile.", "fr": "Après un peu plus de 22 heures, la vague atteint Coquimbo, au Chili."}}, {"at": 17600, "text": {"sv": "Det var en tragedi. Nästan alla som dog fanns i Japan.", "en": "It was a tragedy. Almost all of those who died were in Japan.", "de": "Es war eine Tragödie. Fast alle, die starben, waren in Japan.", "es": "Fue una tragedia. Casi todas las personas que murieron estaban en Japón.", "fr": "Ce fut une tragédie. Presque toutes les victimes se trouvaient au Japon."}}], "track": "data/animationer/jordbavningen-och-tsunamin-i-tohoku-2011.json"}
   ],
   "journeys": [
     {
