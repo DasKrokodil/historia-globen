@@ -3,17 +3,12 @@
 // och inget dras mellan områdena, eftersom vägen inte är känd. Havet lämnas fritt. Klockan räknar i hela århundraden.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, yearParts } from '../model.js';
-import { mjuk } from './bana.js';
+import { mjuk, arVid } from './bana.js';
 
 const FLEST = 10, TAT = 0.8, JORDRADIE = 6371; // så många områden ryms i skuggningen, hur täta de är i mitten, och km
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const tr = post.track, [LAT, LON, KM, FRAN, TILL] = ['lat', 'lon', 'km', 'from', 'to'].map(k => tr.columns.indexOf(k));
-  /** Året vid ms, ur hållpunkterna i track.years: [ms, år]. */
-  const arVid = ms => {
-    const k = tr.years, i = Math.max(0, Math.min(k.length - 2, k.findLastIndex(r => r[0] <= ms)));
-    return k[i][1] + (k[i + 1][1] - k[i][1]) * Math.max(0, Math.min(1, (ms - k[i][0]) / (k[i + 1][0] - k[i][0])));
-  };
   const omraden = tr.rows.map(r => ({ at: [r[LON], r[LAT]], radie: r[KM] / JORDRADIE, fran: r[FRAN], till: r[TILL] }));
   const styrka = (o, ar) => mjuk(o.fran, Math.max(o.till, o.fran + 100), ar);
 
@@ -54,7 +49,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   return {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
     rita(ms) {
-      const ar = arVid(ms);
+      const ar = arVid(tr.years, ms);
       omraden.forEach((o, i) => { skal.material.uniforms.styrka.value[i] = styrka(o, ar); });
       // Skyltarna visas när språket har nått dit. På smal skärm ryms bara de senaste, och i slutet den första och den sista
       const senaste = Math.max(...skyltar.filter(p => ar >= p.o.fran).map(p => p.o.fran));
