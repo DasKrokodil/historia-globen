@@ -24,8 +24,8 @@
 // Flödet (flödesmotorn, #399, beslut 2026-12-11): etapper med fältet flow (perioder med ett antal människor) och vägar med flowUnit
 // (människor per prick) får prickar som rör sig längs etappen. Prickarna ritas inte på lagerbilden utan på flödesbilden, en egen
 // liten ekvirektangulär bild (drawFlow, js/globe.js och js/ui/flatmap.js), så att bara den ritas om medan flödet rör sig. Antalet
-// prickar kommer ur datan, aldrig ur koden. Flödet är av (flowOn) tills det slås på; i dag bara i provläget ?flodesprov=1
-// (js/controllers/flow.js, docs/flodesmotor.md), eftersom det inte finns några källbelagda siffror än.
+// prickar kommer ur datan, aldrig ur koden. Flödet är av (flowOn) tills det slås på; i dag bara i provlägena ?prova=flode (källbelagda
+// siffror) och ?flodesprov=1 (påhittad provdata), se js/controllers/flow.js och docs/flodesmotor.md.
 import { CAT, edtfHasDays, edtfSpan, isVisibleReview, loadRoutes, stopDate, t } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
@@ -61,7 +61,9 @@ const FADED = 0.4;        // genomskinlighet för en resa som är slut
 const TRADE = 0.6;        // handelsvägarnas dämpade färg
 const DIM = 0.28;         // en linje utanför betoningen (emphasis, #3465): ungefär en fjärdedel av sin vanliga styrka
 const FLOW_DEG_PER_S = 4; // flödets fart längs etappen, i grader (storcirkel) per sekund medan uppspelningen går
-const FLOW_JITTER = 2.2;  // prickarna sprids så här många bildpunkter (på en 1024-bild) åt sidan, så att flödet blir ett band och inte ett pärlband
+const FLOW_JITTER = 2.2;  // prickarna sprids minst så här många bildpunkter (på en 1024-bild) åt sidan, så att flödet blir ett band och inte ett pärlband
+const FLOW_JITTER_MAX = 5; // och högst så här många när prickarna är täta, så att ett stort flöde inte flyter ihop till ett streck
+const GOLDEN = 0.6180339887; // gyllene snittet: prick i får en egen fast plats, jämnt spridd för varje antal, så att inga prickar hoppar när årtiondet byts
 
 /** De redan källbelagda stoppen används både av Fokus-pauser och tidslinjemärken (#376, #378). */
 export function routeStops(route) {
@@ -412,21 +414,24 @@ export class LinesLayer {
   drawFlow(ctx, W, H, t = 0) {
     const n = this.flowCount();
     if (!this.enabled || !n) return 0;
-    const k = W / 1024, r = 1.1 * k, rim = r + 0.6 * k, jit = FLOW_JITTER * k;
+    const k = W / 1024, r = 1.1 * k, rim = r + 0.6 * k;
     const xs = this._flowX?.length >= n ? this._flowX : (this._flowX = new Float32Array(n * 2));
     const ys = this._flowY?.length >= n ? this._flowY : (this._flowY = new Float32Array(n * 2));
     let m = 0;
     for (const { track, count } of this.flow) {
       const shift = (t * FLOW_DEG_PER_S * RAD / (track.length || 1)) % 1;
+      const px = track.length / RAD * 1024 / 360; // etappens längd på en 1024-bild
+      const jit = Math.min(FLOW_JITTER_MAX, Math.max(FLOW_JITTER, count / (px * 0.7))) * k;
       for (let i = 0; i < count; i++) {
         const h = hash(i);
-        let f = (i + 0.8 * h) / count + shift;
+        let f = i * GOLDEN + shift;
         f -= Math.floor(f);
+        const side = 2 * jit * Math.min(1, 0.25 + 10 * Math.min(f, 1 - f)); // smalare vid ändarna, så att prickarna inte hamnar på land
         const [lon, lat] = along(track, f);
         let x = (lon + 180) / 360 * W;
         x -= Math.floor(x / W) * W;
-        xs[m] = x + (hash(i + 7919) - 0.5) * 2 * jit;
-        ys[m] = (90 - lat) / 180 * H + (h - 0.5) * 2 * jit;
+        xs[m] = x + (hash(i + 7919) - 0.5) * side;
+        ys[m] = (90 - lat) / 180 * H + (h - 0.5) * side;
         m++;
       }
     }

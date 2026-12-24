@@ -225,7 +225,7 @@ Omgångarna blev 17 till 18 språk i stället för 15. Vill du ha exakt 15 kan d
 - Fornjavanska: första text 763, inte 804.
 - Nordsamiska: ABC-boken från 1638 pekar mot Lule lappmark. Första belagda text är Leems grammatik 1748.
 - Tupinambá: ordlista från 1540-talet, inte texter från 1575.
-- Yámana väntar: folkets egna riktlinjer från 2017 kräver tillstånd för att berätta om dem.
+- Yámana är struket så länge (DasKrokodil 2026-12-24): folkets egna riktlinjer från 2017 kräver tillstånd för att berätta om dem. Listan har därför 69 språk.
 
 ## Källor, öppnade 2026-12-24
 
