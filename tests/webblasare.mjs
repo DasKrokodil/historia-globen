@@ -9127,6 +9127,21 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #4608: Kom igångs "Gör ett uppdrag" öppnar ett uppdrag.
+  await check('Kom igång: Gör ett uppdrag öppnar ett uppdrag (#4608)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width > 760 ? { width: 810, height: 1080 } : vp, vp.width > 760 ? {} : { isMobile: true });
+    try {
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('btn-intro').click());
+      await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      while (await tp.locator('#intro-next').isVisible()) await tp.click('#intro-next');
+      await tp.locator('.intro-choice').last().click();
+      await tp.waitForSelector('#hunt', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
   // #3464 (del av #3460): temamärkena (6 × 6 px) och Visste du?-märkena (cirka 13 × 13 px) i tidslinjen får osynliga träffytor på minst 24 px under
   // märkena, utseendet är oförändrat, en mening om teman finns i Sök och följ, och "Följer" och "Står still" är minst 12 px.
   await check('tidslinjens temamärken och Visste du?-märken har träffytor på minst 24 px, och teman nämns i Sök och följ (#3464)', async () => {

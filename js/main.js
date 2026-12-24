@@ -1062,7 +1062,8 @@ async function start() {
       onSurprise: () => app.overraska?.slumpa(),
       story: introStory && { title: introStory.title, start: () => app.tour?.open(introStory.id, $('btn-intro')) },
     }),
-    onTask: () => $('track').focus({ preventScroll: true }),
+    // Gör ett uppdrag öppnar standarduppdraget (#4608); går det inte (lektion, inga uppdrag) får tidslinjen fokus
+    onTask: () => { if (!app.hunt?.start(null, $('more-toggle'))) $('track').focus({ preventScroll: true }); },
     fallbackFocus: () => $('more-toggle'),
   });
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Börja om från början i Meny (#3501; knappen i raden Just nu är borttagen, #4363)
