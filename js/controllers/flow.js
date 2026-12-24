@@ -2,17 +2,16 @@
 // ekvirektangulär flödesbild (js/globe.js, enableFlow), som ensam ritas om och laddas upp medan flödet rör sig. Lagerbilden ritas som
 // förut bara vid refresh. Lagren ritar sitt flöde med drawFlow i registret (js/layers/registry.js); i dag bara linjelagret.
 //
-// Flödet är AV för besökare tills DasKrokodil har sett det. Två provlägen finns, båda bara i bygget för dev:
-//   ?prova=flode     de källbelagda siffrorna i data/routes/ (Manning och Liu 2020), alltså det besökarna ska få se
-//   ?flodesprov=1    provdatan i data/prov/flodesprov.json: påhittade värden, tydligt märkta, för mätningar av tekniken. Filen är en kopia
-//                    av tests/fixtures/flodesprov.json som bygget för dev lägger i dist/ (scripts/flodesprov.py, #3868), aldrig i produktion.
-// Utan dem skapas ingenting: ingen flödesbild, ingen sfär, ingen hämtning. Med dem skapas flödesbilden först när ett år har ett flöde.
+// Flödet är på för besökare (beslut 2026-12-24, docs/beslut/2026-12-24-flodet-pa-for-besokare-399.md): när Linjer är på och året har en
+// etapp med källbelagda siffror i data/routes/ (Manning och Liu 2020) syns prickarna. Flödesbilden och sfären skapas först då. Provläget
+//   ?flodesprov=1    byter siffrorna mot provdatan i data/prov/flodesprov.json: påhittade värden, tydligt märkta, för mätningar av tekniken.
+//                    Filen är en kopia av tests/fixtures/flodesprov.json som bygget för dev lägger i dist/ (scripts/flodesprov.py, #3868),
+//                    aldrig i produktion. Saknas den visas de källbelagda siffrorna.
 // Se docs/flodesmotor.md.
 //
 // Flödets klocka går bara medan uppspelningen spelar, och står still när den är pausad, när Lugn rörelse är vald och när webbläsaren
 // säger prefers-reduced-motion (villkor 3 i beslutet). Prickarna ritas då på sina platser utan att röra sig.
 import { loadSources } from '../model.js';
-import { isProva } from '../prova.js';
 
 export const FLOW_PARAM = 'flodesprov';
 export const FLOW_WIDTH_PARAM = 'flodesbredd';
@@ -25,17 +24,19 @@ export function flowProvOn(search = location.search) {
 }
 
 /**
- * Kopplar flödet till klotet, Platt vy och uppspelningen. Returnerar null när flödet är av (då görs ingenting alls), annars
- * { update() }, som render.js anropar efter varje refresh. on = visa de källbelagda siffrorna.
+ * Kopplar flödet till klotet, Platt vy och uppspelningen. Returnerar { update() }, som render.js anropar efter varje refresh, och
+ * hidden(), som säger om flödet är dolt just nu.
  */
-export function createFlow(app, { search = location.search, on = isProva('flode') } = {}) {
+export function createFlow(app, { search = location.search } = {}) {
   const prov = flowProvOn(search);
-  if (!prov && !on) return null;
   const { registry, globe, flatMap, timeline, state } = app;
   const routes = registry.get('routes');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let canvas = null, clock = 0, last = null, raf = 0, frames = 0, particles = 0, paintMs = 0;
-  const moving = () => timeline.playing && !state.calm && !reduce.matches && registry.flowing();
+  /** Prickarna hör till ett enda år och ligger på hela klotet: de döljs i jämförelsen av två tider och i regionvyn, där linjerna inte ritas. */
+  const hidden = () => !!(state.compare || app.region?.globeOpen || (!flatMap.hidden && flatMap.region));
+  const flowing = () => !hidden() && registry.flowing();
+  const moving = () => timeline.playing && !state.calm && !reduce.matches && flowing();
 
   /** Flödesbilden, sfären och Platt vys yta skapas första gången ett år har ett flöde, så att andra år inte kostar något. */
   function ensure() {
@@ -47,10 +48,11 @@ export function createFlow(app, { search = location.search, on = isProva('flode'
   }
 
   function paint() {
-    if (!registry.flowing() && !particles) return; // inget att rita och inget att sudda
+    if (!flowing() && !particles) return; // inget att rita och inget att sudda
     ensure();
     const t0 = performance.now();
-    particles = registry.drawFlow(globe.flowContext(), canvas.width, canvas.height, state, clock);
+    const ctx = globe.flowContext(); // tömd
+    particles = flowing() ? registry.drawFlow(ctx, canvas.width, canvas.height, state, clock) : 0;
     globe.commitFlow(particles > 0);
     flatMap.drawFlow(particles > 0);
     paintMs += performance.now() - t0;
@@ -78,8 +80,8 @@ export function createFlow(app, { search = location.search, on = isProva('flode'
     fetch(FLOW_PROV_URL)
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${FLOW_PROV_URL}: ${r.status}`))))
       .then(doc => { routes.setFlowOverlay(doc); routes.flowOn = true; app.refresh(); })
-      .catch(err => console.warn('Flödets provdata kunde inte laddas (bara i provläget ?flodesprov=1)', err));
+      .catch(err => { console.warn('Flödets provdata kunde inte laddas (bara i provläget ?flodesprov=1)', err); routes.flowOn = true; app.refresh(); });
   } else routes.flowOn = true;
   reduce.addEventListener?.('change', update);
-  return { update, get particles() { return particles; }, get clock() { return clock; } };
+  return { update, hidden, get particles() { return particles; }, get clock() { return clock; } };
 }

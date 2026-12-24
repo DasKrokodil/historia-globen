@@ -24,8 +24,8 @@
 // Flödet (flödesmotorn, #399, beslut 2026-12-11): etapper med fältet flow (perioder med ett antal människor) och vägar med flowUnit
 // (människor per prick) får prickar som rör sig längs etappen. Prickarna ritas inte på lagerbilden utan på flödesbilden, en egen
 // liten ekvirektangulär bild (drawFlow, js/globe.js och js/ui/flatmap.js), så att bara den ritas om medan flödet rör sig. Antalet
-// prickar kommer ur datan, aldrig ur koden. Flödet är av (flowOn) tills det slås på; i dag bara i provlägena ?prova=flode (källbelagda
-// siffror) och ?flodesprov=1 (påhittad provdata), se js/controllers/flow.js och docs/flodesmotor.md.
+// prickar kommer ur datan, aldrig ur koden. flowOn slås på av js/controllers/flow.js; med ?flodesprov=1 (bara dev)
+// visas påhittad provdata i stället, se js/controllers/flow.js och docs/flodesmotor.md.
 import { CAT, edtfHasDays, edtfSpan, isVisibleReview, loadRoutes, stopDate, t } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
@@ -239,7 +239,7 @@ export class LinesLayer {
     this.onlyRoute = null;  // resan i Fokus (#376)
     this.emphasis = null;   // Set med linje-id:n som ritas i full styrka medan övriga dämpas (#3465), eller null: alla i full styrka
     this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir, mode], ...] }]
-    this.flowOn = false; // flödet (#399) ritas bara när det är påslaget (i dag bara i provläget)
+    this.flowOn = false; // flödet (#399) ritas bara när det är påslaget (js/controllers/flow.js)
     this.flow = [];      // [{ route, track, count, unit }]: etapperna med prickar i året, från update
     this.setRoutes(routes);
   }
@@ -383,7 +383,7 @@ export class LinesLayer {
   _updateFlow(year) {
     this.flow = [];
     if (!this.flowOn || !this.enabled) return;
-    const shown = new Set(this.active.map(a => a.route));
+    const shown = new Set(this.active.filter(a => !a.dim).map(a => a.route)) /* en nedtonad linje har inga prickar */;
     for (const { route, legs, flowUnit } of this.routes) {
       if (!shown.has(route) || !(flowUnit > 0)) continue;
       for (const l of legs) {
