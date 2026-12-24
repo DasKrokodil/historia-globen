@@ -6,9 +6,9 @@
 import { THREE, R } from '../globe.js';
 import { t as text, formatYear } from '../model.js';
 import { LANG, ui } from '../i18n.js';
-import { kl, mjuk, dagVid, dagMitt, kameraVid } from './bana.js';
+import { kl, mjuk, dagVid, dagMitt, kameraVid, vinkel } from './bana.js';
 
-const TON_KM = 90; // så många km tar det för slöjan att tona fram på en plats, när raderna är avstånd
+const JORD = 6371, TON_KM = 90; // så många km tar det för slöjan att tona fram på en plats, när raderna är avstånd
 
 export function skapa({ grupp, post, farg, etikett, smal }) {
   const tr = post.track, [LAT, LON, FRAN, TILL] = ['lat', 'lon', 'from', 'to'].map(k => tr.columns.indexOf(k)), iKm = !!tr.distance, dagar = iKm ? tr.distance : tr.hours / 24, [START, STOPP] = tr.play;
@@ -24,7 +24,10 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
   // Rutnätet: dagen då slöjan når rutan, och hur tät den är där
   const lon = platser.map(p => p.at[0]), lat = platser.map(p => p.at[1]);
   const v = Math.min(...lon) - KANT, s = Math.min(...lat) - KANT, W = Math.ceil((Math.max(...lon) + KANT - v) / STEG), H = Math.ceil((Math.max(...lat) + KANT - s) / STEG);
-  const falt = Array.from({ length: W * H }, (_, i) => dagVid(platser, [v + (i % W + 0.5) * STEG, s + (Math.floor(i / W) + 0.5) * STEG], nara, borta));
+  const falt = Array.from({ length: W * H }, (_, i) => {
+    const at = [v + (i % W + 0.5) * STEG, s + (Math.floor(i / W) + 0.5) * STEG], q = dagVid(platser, at, nara, borta);
+    return iKm ? { ...q, dag: vinkel(platser[0].at, at) * JORD } : q; // kanten ska visa samma avstånd som klockan
+  });
   const bild = new THREE.DataTexture(new Uint16Array(falt.flatMap(f => [f.dag, f.tat, 0, 1].map(THREE.DataUtils.toHalfFloat))), W, H, THREE.RGBAFormat, THREE.HalfFloatType);
   bild.magFilter = bild.minFilter = THREE.LinearFilter; bild.needsUpdate = true;
   const skal = new THREE.Mesh(new THREE.SphereGeometry(R * 1.003, 128, 64), new THREE.ShaderMaterial({
@@ -57,7 +60,10 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       skal.material.uniforms.dag.value = d;
       for (const p of skyltar) p.etikett.tand(d >= p.dag);
       if (tr.when) return text(tr.when);
-      if (iKm) return ui('animation.fromVolcano', { distance: km.format(Math.round(d / 50) * 50) });
+      if (iKm) {
+        const distance = km.format(Math.round(d / 50) * 50);
+        return ms >= STOPP ? ui('animation.findsUpTo', { distance }) : d < 25 ? ui('animation.atVolcano') : ui('animation.fromVolcano', { distance });
+      }
       return post.tragedy && ms >= STOPP ? formatYear(new Date(borjan).getUTCFullYear()) : aret.format(tid(Math.min(d, dagar - 0.01))); // bara året vid dödstalen: alla dog inte den sista dagen
     },
     /** Kameran glider mellan lägena i track.camera: [timme eller km, latitud, longitud, zoom]. */

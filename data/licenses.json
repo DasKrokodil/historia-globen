@@ -18,8 +18,10 @@
         "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
+        "aydar-2021-letoon",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
+        "brown-leoniderna-kapitel-5",
         "bulletin-2020-dodstal",
         "chatfield-kometen-1861",
         "de-jong-boers-1995-tambora",
@@ -27,6 +29,7 @@
         "guo-2004-pinatubo-so2",
         "hiroshima-prefektur-atombomben",
         "hiroshima-stad-dodstal",
+        "holodomormuseet-historia",
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
@@ -37,6 +40,7 @@
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
         "thony-2017-eratosthenes",
+        "umn-chgs-holodomor",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -77,7 +81,8 @@
     {
       "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
       "sourceIds": [
-        "riksdagen-2009-10-uu9"
+        "riksdagen-2009-10-uu9",
+        "riksdagen-2022-23-uu14"
       ]
     },
     {
@@ -278,6 +283,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text eller karta kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-finney-1976"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad",
       "sourceIds": [
         "banglapedia-somapura",
@@ -293,6 +304,12 @@
       "license": "Bara länkad källa, ingen text kopierad (får spridas fritt enligt utgivaren)",
       "sourceIds": [
         "dhammika-asoka-1993"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-thompson-1976"
       ]
     },
     {
@@ -455,6 +472,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "burley-2012-nukuleka",
         "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
@@ -811,6 +829,7 @@
         "apics-survey-75",
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
+        "b4a1a1-2025-stilla-havet",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -1112,6 +1131,7 @@
         "johnson-2017-snowball-open-water",
         "kacar-crvena-stijena",
         "kadoya-2020-mantle-great-oxidation",
+        "karstens-2023-minoiska-utbrottet",
         "kavanagh-2026-budj-bim",
         "kennett-2022-mayapan",
         "kieviet-2017-rapa-nui",
@@ -1423,6 +1443,7 @@
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
         "pmc-dennell-2026-japans-paleolitikum",
+        "sahoglu-2021-cesme",
         "zurbuchen-1976-kawi"
       ]
     },
@@ -3229,6 +3250,7 @@
         "wp-boomerang",
         "wp-bora-bora",
         "wp-boris-skossyreff",
+        "wp-bornholmer-strasse-crossing",
         "wp-borno-state",
         "wp-borobudur",
         "wp-borodino",
@@ -6941,6 +6963,7 @@
         "wp-oghuz-yabgu-state",
         "wp-ohalo-ii",
         "wp-ohio",
+        "wp-ohlange-high-school",
         "wp-ohsumi",
         "wp-ohthere",
         "wp-oirat-confederation",
@@ -11019,6 +11042,7 @@
         "commons-vapen-mocambique",
         "kennett-2023-el-gigante",
         "manning-liu-slavvag-dataverse",
+        "petchey-kirch-2019-toaga",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -11256,6 +11280,7 @@
         "jpl-horizons-1p-1066",
         "jpl-horizons-c1861j1",
         "jpl-horizons-sol-1066",
+        "jpl-horizons-sol-1833",
         "jpl-horizons-sol-1861",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
@@ -12481,6 +12506,8 @@
         "nist-fall-parity-reversal",
         "nps-goddard-launching-site",
         "nps-new-colossus",
+        "olmsted-1834-meteorer-25",
+        "olmsted-1834-meteorer-26",
         "ourairports",
         "park-1799-travels",
         "pg-don-quijote",
@@ -14424,11 +14451,18 @@
       "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "apollo11-flight-journal",
+        "berlin-de-gedenktafel-reisefreiheit",
+        "berlin-de-mauerfall",
+        "bpb-1989-11-09",
+        "bpb-mauerfall-hertle",
         "cbet-3423-chelyabinsk",
+        "chronik-der-mauer-1989-11-09",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
         "ghp-dandi-march-1930",
         "hawaii-aviation-kingsford-smith",
+        "landesdenkmalamt-bornholmer-strasse",
+        "spiegel-jaeger-2009",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
@@ -14456,7 +14490,8 @@
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
         "tepapa-kalaniopuu-2020",
-        "thompson-isandlwana-2007"
+        "thompson-isandlwana-2007",
+        "usn-combat-narrative-midway"
       ]
     },
     {
@@ -14623,6 +14658,7 @@
         "un-member-south-sudan",
         "un-member-tanzania",
         "un-rio-1992",
+        "un-s-1994-717-valet-i-sydafrika",
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
@@ -14675,6 +14711,7 @@
     {
       "license": "© Inter-Parliamentary Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ipu-1994-sydafrika",
         "ipu-kvinnors-rostratt"
       ]
     },
@@ -14867,6 +14904,12 @@
       ]
     },
     {
+      "license": "© Nelson Mandela Foundation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmf-biografi"
+      ]
+    },
+    {
       "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
       "sourceIds": [
         "nmf-prepared-to-die"
@@ -14969,6 +15012,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© Springer Nature (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ioannidis-2021-polynesien"
       ]
     },
     {
@@ -15246,6 +15295,7 @@
         "ushmm-einsatzgruppen",
         "ushmm-evian-conference",
         "ushmm-jasenovac",
+        "ushmm-kambodja",
         "ushmm-kindertransport",
         "ushmm-lodz",
         "ushmm-nuremberg-race-laws",
