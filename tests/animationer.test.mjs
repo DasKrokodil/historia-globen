@@ -124,6 +124,17 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
 });
 
+test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
+  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
+  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
+  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
+  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
+  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
+  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
+  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
+  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
+});
+
 test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och stegen följer flykten', () => {
   const post = animationer.find(m => m.event === 'goddards-raket-auburn-1926'), [t, hojd, avstand, vag] = las(post.track).rows.at(-1);
   assert.deepEqual([t, hojd, avstand, vag], [2.5, 12.5, 56, 67]);
@@ -488,6 +499,16 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal i rutan', () => {
+  const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
+  assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
+  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -502,8 +523,19 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
-  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['askan-fran-campi-flegrei-nar-don', 'atombomberna-hiroshima-nagasaki', 'jordbavningen-i-lissabon-1755', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'askan-fran-campi-flegrei-nar-don',
+    'atombomberna-hiroshima-nagasaki',
+    'attackerna-11-september-2001',
+    'jordbavningen-i-lissabon-1755',
+    'jordbavningen-i-valdivia-1960',
+    'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'krakatau-1883',
+    'pinatubos-utbrott-1991',
+    'tjernobylkatastrofen',
+    'tsunamin-i-indiska-oceanen-2004',
+    'vesuvius-79',
+  ]);
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {

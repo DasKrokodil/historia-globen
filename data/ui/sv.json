@@ -2265,6 +2265,8 @@
   "animation.clock": "{time} världstid",
   "animation.after": "{time} efter skenet",
   "animation.day": "Dag {day}, kl. {time}",
+  "animation.height": "ca {km} km upp",
+  "animation.reach": "Ringen: ca {km} km bort",
   "animation.sketch": "Förstorad skiss",
   "animation.engine": "Raketmotor",
   "animation.moonEnlarged": "Månen, förstorad",
