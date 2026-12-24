@@ -927,11 +927,15 @@
       "sources": [
         "zeder-2008-jordbruk",
         "lu-2009-cishan-hirs",
+        "martin-2021-hirs",
         "zheng-2016-ris-huxi",
         "piperno-2009-xihuatoxtla",
         "denham-2003-kuk",
+        "wp-kuk-swamp",
+        "diaz-maroto-2021-kamelider",
         "floridamuseum-andinska-tamdjur",
         "winchell-2018-durra-parlhirs",
+        "fuller-2021-pearl-millet",
         "smith-yarnell-2009-riverton"
       ],
       "events": [
@@ -946,11 +950,11 @@
         "odlade-vaxter-vid-riverton"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av platser där odling eller tama djur uppstod på egen hand, inte dit jordbruket spreds. Alla år är ungefärliga: en punkt tonas in under hela spannet. Ofta odlades vilda växter länge innan de förändrades. Källorna är oense om hur gammal hirsen i norra Kina är, och på Nya Guinea är odling på jordkullar belagd först omkring 5000–4500 f.Kr. Ordningen visar vad som har hittats och daterats. Åren går olika fort.",
-        "en": "The dots are a selection of places where farming or herding arose independently, not where it spread to. All years are approximate: a dot fades in over the whole range. Wild plants were often grown long before they changed. The sources disagree on the age of the millet in northern China, and in New Guinea planting on mounds is only attested from about 5000–4500 BC. The order shows what has been found and dated. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl von Orten, an denen Ackerbau oder Viehhaltung eigenständig entstanden, nicht wohin sie sich ausbreiteten. Alle Jahre sind ungefähr: Ein Punkt wird über die ganze Zeitspanne eingeblendet. Oft wurden Wildpflanzen lange angebaut, bevor sie sich veränderten. Über das Alter der Hirse in Nordchina sind sich die Quellen uneinig, und in Neuguinea ist der Anbau auf Erdhügeln erst für etwa 5000–4500 v. Chr. belegt. Die Reihenfolge zeigt, was gefunden und datiert wurde. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de lugares donde el cultivo o la cría de animales surgieron de forma independiente, no de aquellos a los que se extendieron. Todos los años son aproximados: cada punto aparece poco a poco a lo largo de todo el intervalo. A menudo se cultivaron plantas silvestres mucho antes de que cambiaran. Las fuentes discrepan sobre la antigüedad del mijo del norte de China, y en Nueva Guinea el cultivo en montículos solo está documentado hacia 5000–4500 a. C. El orden muestra lo que se ha hallado y datado. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection de lieux où la culture ou l’élevage sont apparus de façon indépendante, et non de ceux où ils se sont répandus. Toutes les dates sont approximatives : chaque point apparaît peu à peu sur tout l’intervalle. Des plantes sauvages ont souvent été cultivées longtemps avant de se modifier. Les sources divergent sur l’âge du millet de Chine du Nord, et en Nouvelle-Guinée la culture sur buttes n’est attestée que vers 5000–4500 av. J.-C. L’ordre montre ce qui a été trouvé et daté. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av platser där odling eller tama djur uppstod på egen hand, inte dit jordbruket spreds. Alla år är ungefärliga: har händelsen ett spann tonas punkten in under hela det. Ofta odlades vilda växter länge innan de förändrades. Hur gammal hirsen i norra Kina är är omstritt. För Nya Guinea skiljer sig källorna: den första odlingen dateras till omkring 8300–8000 eller 7000 f.Kr., och odling på jordkullar till omkring 5000–4500 f.Kr. Ordningen visar vad som har hittats och daterats. Åren går olika fort.",
+        "en": "The dots are a selection of places where farming or herding arose independently, not where it spread to. All years are approximate: if an event has a range, its dot fades in over all of it. Wild plants were often grown long before they changed. The age of the millet in northern China is disputed. For New Guinea the sources differ: the first cultivation is dated to about 8300–8000 or 7000 BC, and planting on mounds to about 5000–4500 BC. The order shows what has been found and dated. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl von Orten, an denen Ackerbau oder Viehhaltung eigenständig entstanden, nicht wohin sie sich ausbreiteten. Alle Jahre sind ungefähr: Hat ein Ereignis eine Zeitspanne, wird sein Punkt über die ganze Spanne eingeblendet. Oft wurden Wildpflanzen lange angebaut, bevor sie sich veränderten. Das Alter der Hirse in Nordchina ist umstritten. Für Neuguinea weichen die Quellen voneinander ab: Der erste Anbau wird auf etwa 8300–8000 oder 7000 v. Chr. datiert, der Anbau auf Erdhügeln auf etwa 5000–4500 v. Chr. Die Reihenfolge zeigt, was gefunden und datiert wurde. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de lugares donde el cultivo o la cría de animales surgieron de forma independiente, no de aquellos a los que se extendieron. Todos los años son aproximados: si un acontecimiento abarca un intervalo, su punto aparece poco a poco a lo largo de él. A menudo se cultivaron plantas silvestres mucho antes de que cambiaran. La antigüedad del mijo del norte de China es objeto de debate. Sobre Nueva Guinea las fuentes difieren: el primer cultivo se data hacia 8300–8000 o 7000 a. C., y el cultivo en montículos hacia 5000–4500 a. C. El orden muestra lo que se ha hallado y datado. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection de lieux où la culture ou l’élevage sont apparus de façon indépendante, et non de ceux où ils se sont répandus. Toutes les dates sont approximatives : si un événement couvre un intervalle, son point apparaît peu à peu sur toute sa durée. Des plantes sauvages ont souvent été cultivées longtemps avant de se modifier. L’âge du millet de Chine du Nord est contesté. Pour la Nouvelle-Guinée, les sources divergent : les premières cultures sont datées d’environ 8300–8000 ou 7000 av. J.-C., et la culture sur buttes d’environ 5000–4500 av. J.-C. L’ordre montre ce qui a été trouvé et daté. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -966,21 +970,21 @@
         {
           "at": 5300,
           "text": {
-            "sv": "I norra Kina lagras hirs i gropar. Vid Yangtze börjar riset förändras av odlingen.",
-            "en": "In northern China, millet is stored in pits. Near the Yangtze, rice begins to change through cultivation.",
-            "de": "In Nordchina wird Hirse in Gruben gelagert. Am Jangtse verändert sich der Reis durch den Anbau.",
-            "es": "En el norte de China se guarda mijo en fosas. Junto al Yangtsé, el arroz empieza a cambiar con el cultivo.",
-            "fr": "En Chine du Nord, on stocke du millet dans des fosses. Près du Yangtsé, la culture modifie peu à peu le riz."
+            "sv": "Omstridd datering: i norra Kina lagras hirs. Vid Yangtze börjar riset förändras av odlingen.",
+            "en": "Disputed date: millet is stored in northern China. Near the Yangtze, cultivation begins to change rice.",
+            "de": "Umstrittene Datierung: In Nordchina wird Hirse gelagert. Am Jangtse verändert der Anbau den Reis.",
+            "es": "Fecha discutida: en el norte de China se guarda mijo. Junto al Yangtsé, el cultivo cambia el arroz.",
+            "fr": "Date contestée : en Chine du Nord, on stocke du millet. Près du Yangtsé, la culture modifie le riz."
           }
         },
         {
           "at": 10800,
           "text": {
-            "sv": "Omkring 7000 f.Kr. finns majs i Mexiko, och på Nya Guinea odlar man i liten skala.",
-            "en": "Around 7000 BC there is maize in Mexico, and small-scale planting in New Guinea.",
-            "de": "Um 7000 v. Chr. gibt es Mais in Mexiko, und in Neuguinea wird in kleinem Maßstab angebaut.",
-            "es": "Hacia 7000 a. C. hay maíz en México, y en Nueva Guinea se cultiva a pequeña escala.",
-            "fr": "Vers 7000 av. J.-C., il y a du maïs au Mexique, et en Nouvelle-Guinée on cultive à petite échelle."
+            "sv": "I Mexiko finns majs senast omkring 6700 f.Kr. På Nya Guinea odlar man i liten skala.",
+            "en": "Mexico has maize by about 6700 BC. In New Guinea, people grow plants on a small scale.",
+            "de": "In Mexiko gibt es spätestens um 6700 v. Chr. Mais. In Neuguinea baut man in kleinem Maßstab an.",
+            "es": "En México hay maíz hacia 6700 a. C. a más tardar. En Nueva Guinea se cultiva a pequeña escala.",
+            "fr": "Au Mexique, le maïs existe au plus tard vers 6700 av. J.-C. En Nouvelle-Guinée, on cultive un peu."
           }
         },
         {
@@ -996,21 +1000,21 @@
         {
           "at": 18800,
           "text": {
-            "sv": "I Afrika börjar durra odlas i östra Sudan, och senare pärlhirs i Mali.",
-            "en": "In Africa, sorghum is grown in eastern Sudan, and later pearl millet in Mali.",
-            "de": "In Afrika wird im Osten des Sudan Sorghum angebaut, später in Mali Perlhirse.",
-            "es": "En África se cultiva sorgo en el este de Sudán y, más tarde, mijo perla en Malí.",
-            "fr": "En Afrique, on cultive le sorgho dans l’est du Soudan, puis le mil au Mali."
+            "sv": "Durra odlas i östra Sudan. Tam pärlhirs dyker upp senare i Mali.",
+            "en": "Sorghum is grown in eastern Sudan; domesticated pearl millet is found later in Mali.",
+            "de": "Im Osten des Sudan wird Sorghum angebaut. Domestizierte Perlhirse folgt in Mali.",
+            "es": "En el este de Sudán se cultiva sorgo; el mijo perla doméstico aparece luego en Malí.",
+            "fr": "On cultive le sorgho dans l’est du Soudan ; le mil domestiqué suit au Mali."
           }
         },
         {
           "at": 23000,
           "text": {
-            "sv": "I östra Nordamerika odlas solros och målla.",
-            "en": "In eastern North America, sunflower and goosefoot are grown.",
-            "de": "Im östlichen Nordamerika werden Sonnenblumen und Gänsefuß angebaut.",
-            "es": "En el este de Norteamérica se cultivan girasol y quenopodio.",
-            "fr": "Dans l’est de l’Amérique du Nord, on cultive tournesol et chénopode."
+            "sv": "Omkring 1800 f.Kr. odlas flera fröväxter i östra Nordamerika.",
+            "en": "Around 1800 BC, several seed crops are grown in eastern North America.",
+            "de": "Um 1800 v. Chr. baut man im Osten Nordamerikas mehrere Samenpflanzen an.",
+            "es": "Hacia 1800 a. C. se cultivan varias plantas en el este de Norteamérica.",
+            "fr": "Vers 1800 av. J.-C., l’est nord-américain cultive plusieurs plantes."
           }
         },
         {
@@ -1018,9 +1022,9 @@
           "text": {
             "sv": "Jordbruket uppstod på flera håll i världen, var för sig.",
             "en": "Farming arose in several parts of the world, independently.",
-            "de": "Der Ackerbau entstand in mehreren Teilen der Welt, jeweils eigenständig.",
-            "es": "La agricultura surgió en varias partes del mundo, de forma independiente.",
-            "fr": "L’agriculture est apparue dans plusieurs régions du monde, indépendamment."
+            "de": "Die Landwirtschaft entstand in mehreren Weltregionen eigenständig.",
+            "es": "La agricultura surgió por separado en varias partes del mundo.",
+            "fr": "L’agriculture est née séparément dans plusieurs régions du monde."
           }
         }
       ],
