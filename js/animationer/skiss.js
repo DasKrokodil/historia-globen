@@ -2,8 +2,8 @@
 // att visas på jordgloben. Delas av raket.js och manfard.js. Skissen har egna enheter: nollpunkten är platsen, x åt höger och y uppåt.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 
-/** kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. plats: [lon, lat] */
-export function skiss({ globe, grupp, farg, etikett, smal, plats: [lon, lat], kanter: { vanster, hoger, upp, ner }, bredd }) {
+/** kanter: { vanster, hoger, upp, ner } från nollpunkten i skissens enheter. bredd: skissens bredd i klotradier. fri: ytan [topp, botten] mellan sidhuvudet och rutan i mobil. plats: [lon, lat] */
+export function skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat], kanter: { vanster, hoger, upp, ner }, bredd }) {
   const m = bredd * R / (vanster + hoger); // en enhet
   const start = latLonToVec3(lat, lon, 1), UPPAT = new THREE.Vector3(0, 1, 0), [mx, my] = [(hoger - vanster) / 2, (upp - ner) / 2];
   // x åt öster och y åt norr vid skissens mitt, så att den står rakt i bild
@@ -13,7 +13,8 @@ export function skiss({ globe, grupp, farg, etikett, smal, plats: [lon, lat], ka
   /** Den fria bredden: mellan rutan och faktarutan på dator, hela skärmen i mobil. px: skissens bredd, sida: dess mitt från skärmens, i klotradier. */
   const friYta = () => {
     const w = globe.canvas.clientWidth, [v, h] = smal() ? [0, w] : [404, w > 1200 ? w - 420 : w]; // faktarutan är dold upp till 1200 px, som i css/style.css
-    const px = Math.min(640, (h - v) * (smal() ? 0.9 : 0.94));
+    const hojd = smal() && fri?.() ? fri()[1] - fri()[0] - 8 : Infinity; // en lång text i rutan gör ytan låg: då blir skissen något mindre
+    const px = Math.min(640, (h - v) * (smal() ? 0.9 : 0.94), Math.max((h - v) * 0.75, hojd * (vanster + hoger) / (upp + ner)));
     return { px, sida: ((v + h) / 2 - w / 2) / px * bredd };
   };
   // Ligger skissen vid sidan av skärmens mitt lutar norr i bilden: vrid tillbaka så att den står vågrätt
@@ -61,7 +62,7 @@ export function skiss({ globe, grupp, farg, etikett, smal, plats: [lon, lat], ka
     kamera() {
       const { px, sida } = friYta(), avst = bredd * R * globe.canvas.clientHeight / (px * 2 * Math.tan(globe.camera.fov * Math.PI / 360)) + 1.03 * R;
       const [lo, la] = lonlat(mx - sida * (vanster + hoger) / bredd, my);
-      return { lat: la, lon: lo, zoom: globe.baseDist / Math.max(1.2 * R, avst), max: 9, utanMarkorer: true };
+      return { lat: la, lon: lo, zoom: globe.baseDist / Math.max(1.2 * R, avst), max: 9, utanMarkorer: true, skiss: true };
     },
   };
 }

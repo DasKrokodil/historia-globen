@@ -10,11 +10,11 @@ import { skiss } from './skiss.js';
 
 const [TIMME, KM, LAT, LON] = [0, 1, 2, 3]; // kolumnerna i track; lat och lon bara för de tre första raderna
 /** Millisekunder i animationen och källans timme då. Mellan två rader går tiden jämnt. LYFT: uppskjutning, MOT: motorstoppet på väg mot månen, RESA: resan börjar i skissen, FRAMME: vid månen, NER: landaren på väg ner. */
-export const TIDER = { LYFT: 2600, MOT: 8600, RESA: 10400, FRAMME: 13800, NER: 16600, LANDAD: 18200 };
+export const TIDER = { LYFT: 2600, MOT: 7800, RESA: 10400, FRAMME: 13800, NER: 16500, LANDAD: 18200 };
 const LUTNING = 32.521, VARV = 88.18; // banan runt jorden, grader och minuter (SP-4029, samma källa som track)
 const JORD = 6371, MANE = 1737.4; // medelradier i km
-const KANT = { vanster: 37, hoger: 37, upp: 20, ner: 23 }, X0 = -32, X1 = 31, STRECK = 10; // skissen: resan går från X0 till X1 på höjden STRECK
-const SKIVA = { x: 19, y: -8, r: 13 };
+const KANT = { vanster: 37, hoger: 37, upp: 14, ner: 24 }, X0 = -32, X1 = 31, STRECK = 10; // skissen: resan går från X0 till X1 på höjden STRECK
+const SKIVA = { x: 19, y: -10, r: 12 };
 const LOKAL = LANG === 'en' ? 'en-GB' : LANG;
 
 /** Källans timme vid ms. */
@@ -42,7 +42,7 @@ export function varven(rader, antal = 360) {
   });
 }
 
-export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const tr = post.track, rader = tr.rows, start = Date.parse(tr.start.replace('Z', ':00Z')), landad = tr.hours;
   const { LYFT, MOT, RESA, FRAMME, NER, LANDAD } = TIDER;
   const e = data.byId[post.event], [lon, lat] = e.location.coordinates;
@@ -56,7 +56,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const lyftskylt = etikett([lon, lat], text(e.place).split(' (')[0].split(',')[0], '', { dx: -12, dy: -26, ungefar: false });
 
   // ---------- Skissen ----------
-  const mal = rader[2], s = skiss({ globe, grupp, farg, etikett, smal, plats: [mal[LON], mal[LAT]], kanter: KANT, bredd: 0.42 });
+  const mal = rader[2], s = skiss({ globe, grupp, farg, etikett, smal, fri, plats: [mal[LON], mal[LAT]], kanter: KANT, bredd: 0.42 });
   const { plan, yta, ruta } = s, langst = rader.at(-1)[KM] + JORD + MANE; // från jordens mitt till månens
   const skala = (X1 - X0) / langst, x = km => X0 + (JORD + km) * skala;
   const cirkel = (r, cx, cy) => new THREE.CircleGeometry(r, 64).translate(cx, cy, 0);
@@ -66,7 +66,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const resa = s.band(Array.from({ length: 201 }, (_, i) => [X0 + JORD * skala + (X1 - X0 - (JORD + MANE) * skala) * i / 200, STRECK]), '--lamp', 12, 0.3);
   const prick = yta(cirkel(0.7, 0, 0), '--lamp', 13);
   // Månen förstorad: linjerna från den lilla månen till den stora, och kartan på en halvklotsform med mitten av framsidan mot betraktaren
-  for (const sida of [-1, 1]) s.band([[X1 + sida * MANE * skala, STRECK], [SKIVA.x + sida * SKIVA.r * 0.93, SKIVA.y + SKIVA.r * 0.36]], '--brass', 10, 0.08, 0.6);
+  for (const sida of [-1, 1]) s.band([[X1 + sida * MANE * skala, STRECK], [SKIVA.x + sida * SKIVA.r * 0.93, SKIVA.y + SKIVA.r * 0.36]], '--brass-light', 10, 0.1, 0.9);
   yta(cirkel(SKIVA.r + 0.25, SKIVA.x, SKIVA.y), '--brass', 11, 1);
   const mane = new THREE.Mesh(new THREE.SphereGeometry(SKIVA.r, 64, 48).rotateY(-Math.PI / 2).scale(1, 1, 0.02), new THREE.MeshBasicMaterial({ color: farg('--parchment'), transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
   mane.position.set(SKIVA.x, SKIVA.y, 0); mane.renderOrder = 12; plan.add(mane);
@@ -85,21 +85,24 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const landare = yta(cirkel(0.75, 0, 0), '--lamp', 15);
   const mark = yta(new THREE.RingGeometry(1.1, 1.6, 40).translate(...mal2, 0), '--lamp', 14);
 
-  const jord = s.skylt(X0, STRECK, ui('journey.earth'), '', 4, -25, true), luna = s.skylt(X1, STRECK, ui('journey.moon'), '', 0, -25, true);
+  const FASTE = [SKIVA.x - RUNT - 1, SKIVA.y + 5]; // skylten för havet står bredvid månen, med en linje till ringen
+  const visare = s.band([FASTE, [mal2[0] - 1.6, mal2[1] + 0.4]], '--lamp', 14, 0.1);
+  // Skyltarna står under linjen: ovanför skulle de hamna under sidhuvudet i mobil och skjutas ner över jorden och månen
+  const jord = s.skylt(X0, STRECK, ui('journey.earth'), '', 4, 24, true), luna = s.skylt(X1, STRECK, ui('journey.moon'), '', 0, 24, true);
   const km = `${rader.at(-1)[KM].toLocaleString(LOKAL)} km`;
-  const langd = s.skylt((X0 + X1) / 2, STRECK, ui('animation.about', { time: km }), '', 0, 18, true);
-  const stor = s.skylt(-KANT.vanster, -KANT.ner, ui('animation.moonEnlarged'), '', 8, -22);
-  const havet = s.skylt(...mal2, text(plats.name), '', -(smal() ? 60 : 80), 8);
+  const langd = s.skylt((X0 + X1) / 2, STRECK, ui('animation.aboutDistance', { distance: km }), '', 0, 24, true);
+  const stor = s.skylt(SKIVA.x - SKIVA.r * 0.8, SKIVA.y - SKIVA.r * 0.75, ui('animation.moonEnlarged'), '', -4, 0);
+  const havet = s.skylt(...FASTE, text(plats.name), '', -2, 0);
 
   return {
     langKlocka: true,
     rita(ms) {
-      const h = timme(ms, rader, landad), inne = mjuk(MOT + 500, RESA - 500, ms), i = kl(h / rader[2][TIMME]) * n;
+      const h = timme(ms, rader, landad), inne = mjuk(MOT + 1100, RESA - 300, ms), klot = 1 - mjuk(MOT + 500, MOT + 1100, ms), i = kl(h / rader[2][TIMME]) * n;
       // Klotet
       const p = bana.vid(i), bak = bana.vid(Math.max(0, i - 1)).sub(bana.vid(Math.min(n, i + 1))).normalize();
-      farkost.flytta(p, bak, mjuk(LYFT - 300, LYFT, ms) * (1 - inne));
-      vag.fram(ms <= LYFT ? 0 : i / n); vag.material.opacity = 0.9 * (1 - inne); vag.visible = inne < 1;
-      lyftskylt.visa(inne < 0.2); lyftskylt.tand(ms >= LYFT);
+      farkost.flytta(p, bak, mjuk(LYFT - 300, LYFT, ms) * klot);
+      vag.fram(ms <= LYFT ? 0 : i / n); vag.material.opacity = 0.9 * klot; vag.visible = klot > 0;
+      lyftskylt.visa(klot > 0.5); lyftskylt.tand(ms >= LYFT);
       // Resan
       s.tona(inne);
       const vid = kl((x(avstand(rader, Math.max(h, rader[2][TIMME]))) - X0 - JORD * skala) / (X1 - X0 - (JORD + MANE) * skala));
@@ -112,17 +115,17 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       landare.position.set(ex + (mal2[0] - ex) * q, ey + (mal2[1] - ey) * q, 0);
       landare.visible = ms >= FRAMME && (framfor || ner > 0 || Math.abs(ex - SKIVA.x) > SKIVA.r);
       ringen.material.opacity = 0.8 * inne * runt;
-      mark.material.opacity = inne * mjuk(NER, LANDAD, ms);
-      for (const l of [jord, luna, langd, stor]) l.visa(inne > 0.5);
+      mark.material.opacity = visare.material.opacity = inne * mjuk(NER, LANDAD, ms);
+      for (const l of [jord, luna, langd, stor]) l.visa(inne > 0.9);
       havet.visa(ms >= LANDAD); havet.tand(ms >= LANDAD);
       return klocka.format(new Date(start + h * 3600e3));
     },
     /** Först klotet med Florida och Stilla havet i bild, sedan skissen över platsen där motorn tänds mot månen. */
     kamera(ms) {
-      const k = mjuk(MOT - 200, RESA - 300, ms), g = mjuk(LYFT, MOT - 1500, ms), b = s.kamera();
-      const a = { lat: 18, lon: lon - 6 - 36 * g, zoom: smal() ? 0.86 : 0.95 - 0.13 * g };
+      const k = mjuk(MOT + 500, RESA - 500, ms), g = mjuk(LYFT, MOT - 1500, ms), b = s.kamera();
+      const a = { lat: 18, lon: lon - 6 - 36 * g, zoom: smal() ? 0.86 : 0.8 };
       const bl = a.lon + ((b.lon - a.lon + 540) % 360 - 180) * k;
-      return { lat: a.lat + (b.lat - a.lat) * k, lon: bl, zoom: a.zoom + (b.zoom - a.zoom) * k, max: b.max, utanMarkorer: true };
+      return { lat: a.lat + (b.lat - a.lat) * k, lon: bl, zoom: a.zoom + (b.zoom - a.zoom) * k, max: b.max, utanMarkorer: true, skiss: k > 0 };
     },
     /** Platt karta: varven runt jorden på kartan, och resan i en liten skiss. */
     platt(ctx, W, H, u) {
@@ -133,11 +136,11 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const [sx, sy] = xy(v.at(-1)), ring = (cx, cy, r, f) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = f; ctx.fill(); };
       ring(sx, sy, 5 * u, 'rgba(255,226,140,1)');
       // Skissen i Atlanten: jorden, månen och avståndet i samma skala
-      const bredd = (smal() ? 180 : 240) * u, [ax, ay] = xy([lon, lat]), x0 = ax + 24 * u, y0 = ay - 40 * u, l = bredd - 36 * u, my = y0 + 26 * u, sk = l / langst;
+      const bredd = (smal() ? 180 : 240) * u, [ax, ay] = xy([lon, lat]), x0 = ax + (smal() ? 69 : 24) * u, y0 = ay - 40 * u, l = bredd - 36 * u, my = y0 + 26 * u, sk = l / langst;
       ctx.fillStyle = 'rgba(12,24,44,0.96)'; ctx.strokeStyle = 'rgba(226,190,112,0.9)'; ctx.lineWidth = 1.5 * u;
       ctx.beginPath(); ctx.rect(x0, y0, bredd, 62 * u); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x0 + 18 * u, my); ctx.lineTo(x0 + 18 * u + l, my); ctx.strokeStyle = 'rgba(255,226,140,1)'; ctx.lineWidth = 2 * u; ctx.stroke();
-      ring(x0 + 18 * u, my, Math.max(JORD * sk, 2 * u), 'rgba(226,190,112,1)'); ring(x0 + 18 * u + l, my, Math.max(MANE * sk, 1.5 * u), 'rgba(243,232,207,1)');
+      ring(x0 + 18 * u, my, JORD * sk, 'rgba(226,190,112,1)'); ring(x0 + 18 * u + l, my, MANE * sk, 'rgba(243,232,207,1)');
       ctx.fillStyle = 'rgba(243,232,207,1)'; ctx.font = `600 ${11 * u}px sans-serif`;
       ctx.textAlign = 'left'; ctx.fillText(ui('journey.earth'), x0 + 10 * u, my + 24 * u); ctx.textAlign = 'right'; ctx.fillText(ui('journey.moon'), x0 + bredd - 10 * u, my + 24 * u);
       ctx.textAlign = 'center'; ctx.fillText(km, x0 + bredd / 2, my - 10 * u);

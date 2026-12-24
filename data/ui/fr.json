@@ -2382,6 +2382,7 @@
   "animation.engine": "Moteur",
   "animation.moonEnlarged": "La Lune, agrandie",
   "animation.about": "vers {time}",
+  "animation.aboutDistance": "environ {distance}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",
   "animation.elapsed": "{time} h après le décollage",

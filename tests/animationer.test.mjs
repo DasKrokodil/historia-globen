@@ -135,7 +135,7 @@ test('Apollo 11: den räknade banan runt jorden kommer fram till källans plats,
   const plats = las('data/rymd.json').items.find(x => x.id === 'apollo-11-landningsplats').coord;
   assert.deepEqual(tr.places[0].point.slice(0, 2).reverse(), plats);
   // TIDER i manfard.js: stegen börjar när rörelsen gör det
-  assert.deepEqual(post.steps.map(s => s.at), [0, 3600, 7700, 10400, 13800, 16600]);
+  assert.deepEqual(post.steps.map(s => s.at), [0, 3600, 7500, 10400, 13800, 16500]);
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {

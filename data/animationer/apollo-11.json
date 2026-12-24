@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Apollo 11 från uppskjutningen till landningen, källorna öppnade 2026-12-24. hour är timmar efter uppskjutningen 13.32.00 UTC, km avståndet från jorden. De tre första raderna har också platsen: uppskjutningen (händelsens plats), banan runt jorden (709,33 s, 32,672 N, 52,694 V, 626 909 fot; Earth Orbit Data) och motorstoppet på väg mot månen (2.50.13, 9,983 N, 164,837 V, 1 097 229 fot; Translunar Injection). lat och lon är 0 i de andra raderna, som inte har någon plats. 26,75 h är kurskorrigeringen (109 475 sjömil; Translunar Phase); de andra avstånden är Apollo Controls rapporter i Flight Journal, där 61,665 h är en förutsägelse och 72,437 h är mätt i ett foto. Sista raden är 75 h 49 min 50 s, när motorn tänds för bana runt månen: avståndet 395 000 km är ungefärligt, 378 000 km från jorden vid 72 h 26 min plus omkring 17 000 km kvar till månen (9 761 sjömil vid 72 h 7 min och 8 188 vid 72 h 45 min). hours är landningen, 102 h 45 min 40 s. places är landarens plats i data/rymd.json (0,67416 N, 23,47314 O).",
+  "notes": "Apollo 11 från uppskjutningen till landningen, källorna öppnade 2026-12-24. hour är timmar efter uppskjutningen 13.32.00 UTC, km höjden över jordytan. De tre första raderna har också platsen: uppskjutningen (händelsens plats), banan runt jorden (709,33 s, 32,672 N, 52,694 V, 626 909 fot; Earth Orbit Data) och motorstoppet på väg mot månen (2.50.13, 9,983 N, 164,837 V, 1 097 229 fot; Translunar Injection). lat och lon är 0 i de andra raderna, som inte har någon plats. 26,75 h är kurskorrigeringen (109 475 sjömil; Translunar Phase); de andra avstånden är Apollo Controls rapporter i Flight Journal (sidorna 03tde, 04nav-housekeep, 08day3-africa-breakfast, 10day3-flight-plan-update och 11day4-approach), där 61,665 h är en förutsägelse och 72,437 h är ungefärligt: avståndet är mätt i ett foto som verkar vara taget då. Sista raden är 75 h 49 min 50 s, när motorn tänds för bana runt månen: avståndet 390 000 km är uppskattat och står inte i någon källa. Månens mitt var omkring 394 500 km från jordens mitt (räknat med banberäkningen i Python-biblioteket ephem), och farkosten var på baksidan, 161 km över månytan: 394 500 + 1 737 + 161 - 6 371, avrundat. hours är landningen, 102 h 45 min 40 s. places är landarens plats i data/rymd.json (0,67416 N, 23,47314 O).",
   "columns": ["hour", "km", "lat", "lon"],
   "source": "nasa-apollo11-tidslinje",
   "start": "1969-07-16T13:32Z",
@@ -22,6 +22,6 @@
     [59.15, 337000, 0, 0],
     [61.665, 345281, 0, 0],
     [72.437, 378000, 0, 0],
-    [75.831, 395000, 0, 0]
+    [75.831, 390000, 0, 0]
   ]
 }

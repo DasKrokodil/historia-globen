@@ -16,7 +16,7 @@ const [VANSTER, HOGER, UPP, NER] = [66, 9, 25, 11]; // skissens kanter från sta
 const BREDD = VANSTER + HOGER, SKISS = 0.42; // skissens bredd i klotradier
 const LOKAL = LANG === 'en' ? 'en-GB' : LANG;
 
-export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const slut = post.track.rows.at(-1), T = slut[SEK] * 1000, NERE = LYFT + T;
   const b = bage({ hojd: slut[HOJD], avstand: slut[AVSTAND], vag: slut[VAG] }), langd = slut[LANGD] * RAKET;
   const e = data.byId[post.event], [lon, lat] = e.location.coordinates;
@@ -24,7 +24,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const dag = new Intl.DateTimeFormat(LOKAL, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${e.edtf}T00:00Z`));
 
   // Flykten går åt vänster från platsen, som ligger i skissens nollpunkt
-  const s = skiss({ globe, grupp, farg, etikett, smal, plats: [lon, lat], kanter: { vanster: VANSTER, hoger: HOGER, upp: UPP, ner: NER }, bredd: SKISS });
+  const s = skiss({ globe, grupp, farg, etikett, smal, fri, plats: [lon, lat], kanter: { vanster: VANSTER, hoger: HOGER, upp: UPP, ner: NER }, bredd: SKISS });
   const { plan, yta, ruta, skylt } = s;
   yta(ruta(-VANSTER + 3, -0.5, HOGER - 3, 0), '--parchment', 10, 0.75); // marken
 
