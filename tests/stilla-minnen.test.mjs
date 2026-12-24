@@ -11,6 +11,7 @@ const { moments } = las('data/moments.json'), byId = Object.fromEntries(las('dat
 const MINNEN = {
   'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
   'folkmordet-i-rwanda': { rows: [[1994, 4, 7]], period: [1994, 1994], forst: ['folkmordet på tutsier'], sist: ['kanske fler än en miljon', 'tutsier', 'hutuer'] },
+  'armeniska-folkmordet': { rows: [[1915, 4, 24]], period: [1915, 1916], forst: ['armeniska folkmordet'], sist: ['664 000', '1,2 miljoner', 'armenier'] },
 };
 
 for (const [id, { rows, period, annanPlats, forst, sist }] of Object.entries(MINNEN)) {

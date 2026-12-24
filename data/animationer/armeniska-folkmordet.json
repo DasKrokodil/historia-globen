@@ -1,0 +1,32 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En plats och ett datum: gripandena i Konstantinopel den 24 april 1915 (USHMM, In Depth, öppnad 2026-12-24). Läget är händelsens i data/handelser/. period är åren som USHMM:s antal gäller, våren 1915 till hösten 1916, och står i rubriken under texten om offren. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse, och deportationernas vägar visas inte.",
+  "source": "ushmm-armeniska-folkmordet",
+  "camera": [
+    [0, 42, 32, 2.2]
+  ],
+  "period": [1915, 1916],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Konstantinopel",
+        "en": "Constantinople",
+        "de": "Konstantinopel",
+        "es": "Constantinopla",
+        "fr": "Constantinople"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day"
+  ],
+  "rows": [
+    [41.0136, 28.955, 1915, 4, 24]
+  ]
+}
