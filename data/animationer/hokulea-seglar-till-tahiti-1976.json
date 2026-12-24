@@ -16,7 +16,7 @@
     {
       "row": 0,
       "side": "west",
-      "sideSmall": "east",
+      "dy": -40,
       "name": {
         "sv": "Honolua, Maui",
         "en": "Honolua, Maui",
@@ -42,7 +42,7 @@
       "row": 40,
       "reveal": "reached",
       "side": "east",
-      "dy": 18,
+      "dy": 30,
       "name": {
         "sv": "Papeʻete, Tahiti",
         "en": "Papeʻete, Tahiti",

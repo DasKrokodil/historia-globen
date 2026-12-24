@@ -23,10 +23,11 @@ const SILUETTER = {
     [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
     [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
   ],
-  canoe: [ // Hōkūleʻa från sidan: skrov med höga stävar och två segel som kräftklor
-    [[-0.84, 0.06], [-0.6, -0.16], [0.6, -0.16], [0.84, 0.06], [0.64, -0.42], [-0.64, -0.42]],
-    [[0.34, -0.08], [0.5, 0.34], [0.46, 0.8], [0.27, 0.44], [-0.02, 0.56], [0.06, 0.2]],
-    [[-0.28, -0.08], [-0.14, 0.3], [-0.18, 0.72], [-0.36, 0.38], [-0.64, 0.48], [-0.56, 0.14]],
+  canoe: [ // Hōkūleʻa från sidan: två skrov med höga stävar och två segel som kräftklor
+    [[-0.86, -0.2], [-0.62, -0.38], [0.62, -0.38], [0.86, -0.2], [0.64, -0.6], [-0.64, -0.6]],
+    [[-0.7, -0.2], [0.7, -0.2], [0.92, -0.04], [0.74, -0.3], [-0.74, -0.3], [-0.92, -0.04]],
+    [[0.42, -0.2], [0.54, 0.3], [0.48, 0.84], [0.32, 0.52], [0.02, 0.4], [0.18, 0.08]],
+    [[-0.22, -0.2], [-0.11, 0.26], [-0.16, 0.76], [-0.31, 0.46], [-0.59, 0.35], [-0.44, 0.06]],
   ],
   plane: [
     [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
@@ -110,7 +111,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
       const { aspect, fov } = globe.camera, bild = 2 * Math.tan(fov * Math.PI / 360), andel = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
       let avst = bredd / (bild * Math.min(aspect * andel, 1.2));
       // I mobil är den fria ytan låg: en väg i nord-sydlig riktning ska rymmas mellan sidhuvudet och rutan, med plats för figur och skylt
-      const yta = smal() && fri?.(), hojd = yta ? Math.max(90, yta[1] - yta[0] - 80) / globe.canvas.clientHeight : 0;
+      const yta = smal() && fri?.(), hojd = yta ? Math.max(50, yta[1] - yta[0] - 80) / globe.canvas.clientHeight : 0;
       if (hojd) avst = Math.max(avst, Math.abs(Math.asin(a.y) - Math.asin(b.y)) / (bild * hojd));
       const zoom = Math.max(hojd ? 0.45 : 0.8, Math.min(3.2, globe.baseDist / (R + avst)));
       return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
