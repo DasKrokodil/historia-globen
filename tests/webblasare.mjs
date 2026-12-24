@@ -3416,7 +3416,7 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Språklabbet (?prova=sprakbord): orden grupperas efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
+  await check('Provläget Språklabbet (?prova=sprakbord): orden trycks fram i rotspetsarna och binds ihop efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -3432,16 +3432,29 @@ async function run(browser, vp) {
       await tp.locator('#theme-menu .prova-ord-oppna').click();
       await tp.locator('#prova-ord[open]').waitFor({ timeout: T.step });
       if (await tp.locator('#theme-menu').isVisible()) throw new Error('Teman stod kvar');
-      const ord = await tp.locator('.prova-ord-ord').count();
-      for (let i = 0; i < ord; i++) {
-        await tp.locator('.prova-ord-ord').nth(i).click();
-        const s = await tp.evaluate(() => ({ former: document.querySelectorAll('.prova-ord-grupp li').length,
-          utanKalla: [...document.querySelectorAll('.prova-ord-grupp')].filter(g => !g.querySelector('.prova-ord-kalla a')).length,
-          bred: document.querySelector('#prova-ord').scrollWidth > document.querySelector('#prova-ord').clientWidth }));
-        if (s.former !== 5 || s.utanKalla || s.bred) throw new Error(`ord ${i}: ${JSON.stringify(s)}`);
+      // Orden trycks fram ett och ett i rotspetsarna (#4697); prickarna räknar dem och ligger kvar när man byter ord
+      const val = tp.locator('.prova-ord-val label');
+      for (let i = 0; i < await val.count(); i++) {
+        await val.nth(i).click();
+        const dolda = tp.locator('button.prova-ord-spets:not([aria-pressed])');
+        if (await dolda.count() !== 4 || await tp.locator('.prova-ord-spets .ord').count() !== 1) throw new Error(`ord ${i}: börjar inte med ett ord framme och fyra knoppar`);
+        while (await dolda.count()) await dolda.first().click();
+        const s = await tp.evaluate(() => { const d = document.querySelector('#prova-ord'); return { former: d.querySelectorAll('.prova-ord-spets .ord').length, prickar: d.querySelectorAll('label:has(:checked) .prickar .pa').length,
+          linjer: d.querySelectorAll('.prova-ord-jord .band').length, kalla: !!d.querySelector('.prova-ord-under .prova-ord-kalla a'),
+          utanKalla: [...d.querySelectorAll('.prova-ord-grupp')].filter(g => !g.querySelector('.prova-ord-kalla a')).length,
+          nycklar: (d.textContent.match(/prova\.ord\.\w+|\{\w+\}/g) ?? []).join(), bred: d.scrollWidth > d.clientWidth }; });
+        if (s.former !== 5 || s.prickar !== 5 || !s.linjer || !s.kalla || s.utanKalla || s.nycklar || s.bred) throw new Error(`ord ${i}: ${JSON.stringify(s)}`);
       }
       await tp.locator('[data-ord="hund"]').click();
-      if (await tp.locator('.prova-ord-grupp.is-lan').count() !== 1) throw new Error('lånet är inte märkt');
+      if (await tp.locator('.prova-ord-grupp.is-lan').count() !== 1 || await tp.locator('.prova-ord-jord .band.lan').count() !== 1) throw new Error('lånet är inte märkt');
+      // Börja om: förklaringen till hund nämner chien och väntar tills man vill läsa den
+      await tp.locator('.prova-ord-gor button').nth(1).click();
+      const fork = tp.locator('.prova-ord-under .forklaring');
+      if (/chien/.test(await fork.textContent())) throw new Error('förklaringen avslöjar ett ord som inte är framme');
+      await fork.locator('button').click();
+      if (!/chien/.test(await fork.textContent())) throw new Error('förklaringen gick inte att läsa ändå');
+      await tp.locator('.prova-ord-gor button').first().click();
+      if (await tp.locator('.prova-ord-spets .ord').count() !== 5) throw new Error('Visa alla visade inte alla ord');
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-sprakbord.png`) });
       await tp.keyboard.press('Escape');
       await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });

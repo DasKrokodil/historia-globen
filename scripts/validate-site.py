@@ -479,6 +479,16 @@ def ord_problems(doc, sources_by_id, audio_root=None):
     ett lån pekar på en annan grupp, källorna finns, inget ord är ett utkast, och ljudet har tillåten licens och en fil."""
     found = []
     seen = set()
+    # Släktträdet (#4698): varje språk står på en enda gren, med källa, och varje ordform hör till ett språk i trädet
+    in_tree = []
+    for family in (doc or {}).get('tree') or []:
+        for branch in (family.get('branches') or []) if isinstance(family, dict) else []:
+            for language in (branch.get('languages') or []) if isinstance(branch, dict) else []:
+                in_tree.append(language.get('lang'))
+                if language.get('source') not in sources_by_id:
+                    found.append(f"data/ord.json (tree): källan {language.get('source')} finns inte i sources.json")
+    for lang in sorted({x for x in in_tree if in_tree.count(x) > 1}):
+        found.append(f'data/ord.json (tree): språket {lang} står på flera grenar')
     for index, w in enumerate((doc or {}).get('words') or []):
         if not isinstance(w, dict):
             continue  # JSON Schema ger ett tydligare formfel.
@@ -496,6 +506,9 @@ def ord_problems(doc, sources_by_id, audio_root=None):
         langs = [f.get('lang') for f in forms]
         if len(langs) != len(set(langs)):
             found.append(f'{where}: samma språk finns flera gånger')
+        for lang in langs:
+            if lang not in in_tree:
+                found.append(f'{where}: språket {lang} saknas i tree')
         for g in groups:
             if g.get('id') not in {f.get('group') for f in forms}:
                 found.append(f"{where}: gruppen {g.get('id')} används inte av någon ordform")
