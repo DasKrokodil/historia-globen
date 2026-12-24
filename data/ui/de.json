@@ -2380,6 +2380,7 @@
   "animation.after": "{time} nach dem Leuchten",
   "animation.sketch": "Vergrößerte Skizze",
   "animation.engine": "Triebwerk",
+  "animation.moonEnlarged": "Der Mond, vergrößert",
   "animation.about": "ca. {time}",
   "animation.flat": "Die Bewegung ist auf dem Globus zu sehen, hier steht das Schlussbild.",
   "animation.sayDone": "Der Augenblick ist vorbei. {text}",

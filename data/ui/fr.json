@@ -2380,6 +2380,7 @@
   "animation.after": "{time} après l’éclat",
   "animation.sketch": "Croquis agrandi",
   "animation.engine": "Moteur",
+  "animation.moonEnlarged": "La Lune, agrandie",
   "animation.about": "vers {time}",
   "animation.flat": "Le mouvement est visible sur le globe ; voici l’image finale.",
   "animation.sayDone": "L’instant est terminé. {text}",
