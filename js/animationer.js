@@ -268,5 +268,5 @@ export async function createAnimationer(app) {
 
   // Direktlänk i provläget: ?prova=animationer&visa=<händelsens id> går till året och öppnar händelsens kort med spelknappen
   const visa = new URLSearchParams(location.search).get('visa');
-  if (poster.some(p => p.event === visa)) app.select(visa);
+  if (poster.some(p => p.event === visa) && data.byId[visa]) { timeline.year = data.byId[visa].start; app.refresh(); app.select(visa); } // året först: ett snabbt tryck på Spela stoppade annars resan dit halvvägs
 }
