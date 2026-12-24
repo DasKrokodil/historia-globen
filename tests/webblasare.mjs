@@ -4016,7 +4016,7 @@ async function run(browser, vp) {
           const slut = async var_ => {
             const text = await tp.locator('#animation').innerText();
             if ((await tp.locator('.animation-text').innerText()) !== steps.at(-1).text.sv) throw new Error(`${id}, ${var_}: fel sluttext`);
-            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || text.includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
+            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || (await tp.locator('.animation-klocka').innerText()).includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
           };
           await tp.locator('#detail [data-moment]').click({ timeout: T.load });
           if (!extra.reducedMotion) {
@@ -4079,6 +4079,7 @@ async function run(browser, vp) {
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
+      { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();

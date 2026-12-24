@@ -435,7 +435,97 @@
       ],
       "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     },
-    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"}
+    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"},
+    {
+      "event": "saltmarschen",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ghp-dandi-march-1930",
+        "wp-salt-march",
+        "geonames-indien",
+        "wikidata"
+      ],
+      "caption": {
+        "sv": "Datumen och byarna följer Gandhi Heritage Portal. Mellan rastplatserna är vägen förenklad, och många av byarna är inte med. Figuren står för hela gruppen. Wikipedia anger 385 km; dagsetapperna blir tillsammans cirka 410 km.",
+        "en": "The dates and villages follow the Gandhi Heritage Portal. The route between the halts is simplified, and many of the villages are left out. The figure stands for the whole group. Wikipedia gives 385 km; the daily stages add up to about 410 km.",
+        "de": "Daten und Dörfer folgen dem Gandhi Heritage Portal. Zwischen den Rastorten ist der Weg vereinfacht, und viele der Dörfer fehlen. Die Figur steht für die ganze Gruppe. Wikipedia nennt 385 km; die Tagesetappen ergeben zusammen etwa 410 km.",
+        "es": "Las fechas y las aldeas siguen el Gandhi Heritage Portal. El camino entre las paradas está simplificado y faltan muchas de las aldeas. La figura representa a todo el grupo. Wikipedia da 385 km; las etapas diarias suman unos 410 km.",
+        "fr": "Les dates et les villages suivent le Gandhi Heritage Portal. Entre les haltes, le trajet est simplifié et beaucoup de villages manquent. La figure représente tout le groupe. Wikipédia donne 385 km ; les étapes quotidiennes font au total environ 410 km."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "hour": 0,
+          "text": {
+            "sv": "Den 12 mars 1930 lämnar Gandhi ashramet i Sabarmati med 78 följeslagare.",
+            "en": "On 12 March 1930 Gandhi leaves the ashram at Sabarmati with 78 companions.",
+            "de": "Am 12. März 1930 verlässt Gandhi mit 78 Begleitern den Aschram in Sabarmati.",
+            "es": "El 12 de marzo de 1930, Gandhi sale del ashram de Sabarmati con 78 acompañantes.",
+            "fr": "Le 12 mars 1930, Gandhi quitte l’ashram de Sabarmati avec 78 compagnons."
+          }
+        },
+        {
+          "at": 4100,
+          "hour": 150,
+          "text": {
+            "sv": "De går från by till by i protest mot det brittiska saltmonopolet.",
+            "en": "They walk from village to village in protest against the British salt monopoly.",
+            "de": "Sie gehen von Dorf zu Dorf, aus Protest gegen das britische Salzmonopol.",
+            "es": "Van de aldea en aldea en protesta contra el monopolio británico de la sal.",
+            "fr": "Ils vont de village en village pour protester contre le monopole britannique du sel."
+          }
+        },
+        {
+          "at": 8400,
+          "hour": 341.5,
+          "text": {
+            "sv": "Den 26 mars når de Broach, dagens Bharuch, och korsar floden Narmada.",
+            "en": "On 26 March they reach Broach, today’s Bharuch, and cross the Narmada river.",
+            "de": "Am 26. März erreichen sie Broach, heute Bharuch, und überqueren die Narmada.",
+            "es": "El 26 de marzo llegan a Broach, hoy Bharuch, y cruzan el río Narmada.",
+            "fr": "Le 26 mars, ils arrivent à Broach, l’actuelle Bharuch, et passent la Narmada."
+          }
+        },
+        {
+          "at": 12400,
+          "hour": 491.5,
+          "text": {
+            "sv": "Den 1 april hålls ett stort möte i Surat.",
+            "en": "On 1 April a mass meeting is held in Surat.",
+            "de": "Am 1. April findet in Surat eine große Versammlung statt.",
+            "es": "El 1 de abril se celebra un gran mitin en Surat.",
+            "fr": "Le 1er avril, un grand rassemblement a lieu à Surat."
+          }
+        },
+        {
+          "at": 15400,
+          "hour": 578,
+          "text": {
+            "sv": "Den 5 april är de framme i Dandi vid havet.",
+            "en": "On 5 April they arrive at Dandi, by the sea.",
+            "de": "Am 5. April erreichen sie Dandi am Meer.",
+            "es": "El 5 de abril llegan a Dandi, junto al mar.",
+            "fr": "Le 5 avril, ils arrivent à Dandi, sur la côte."
+          }
+        },
+        {
+          "at": 17800,
+          "hour": 600,
+          "text": {
+            "sv": "Den 6 april bryter Gandhi mot saltlagen. Människor i hela Indien följer efter, och över 60 000 fängslas.",
+            "en": "On 6 April Gandhi breaks the salt law. People across India follow, and more than 60,000 are jailed.",
+            "de": "Am 6. April bricht Gandhi das Salzgesetz. Menschen in ganz Indien folgen ihm, und über 60.000 werden inhaftiert.",
+            "es": "El 6 de abril, Gandhi infringe la ley de la sal. Le siguen personas de toda la India, y más de 60 000 son encarceladas.",
+            "fr": "Le 6 avril, Gandhi enfreint la loi sur le sel. Dans toute l’Inde, on suit son exemple, et plus de 60 000 personnes sont emprisonnées."
+          }
+        }
+      ],
+      "track": "data/animationer/saltmarschen.json"
+    }
   ],
   "journeys": [
     {

@@ -65,7 +65,7 @@ export async function createAnimationer(app) {
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
   $('labels').after(etiketter);
 
-  let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
+  let nu = null; // { post, grupp, scen, lappar, matt, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
   function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false } = {}) {
@@ -210,7 +210,7 @@ export async function createAnimationer(app) {
     if (timeline.playing) timeline.pause();
     const forraZoom = nu?.forraZoom ?? globe.zoom, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
     nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
     slack(!!nu.scen.utanSken);
@@ -284,7 +284,7 @@ export async function createAnimationer(app) {
       const p = ogonblick.progress();
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
-    }
+    } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
     if (nu) placeraLappar();
   }, () => ogonblick.state === 'playing' && !!nu);
 
