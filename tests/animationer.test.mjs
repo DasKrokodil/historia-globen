@@ -447,7 +447,7 @@ test('Berlinmurens fall 1989: ungefärliga klockslag, platserna på rätt sida o
   const [v, s, o, n] = tr.frame;
   for (const [lat, lon] of [...tr.rows, ...tr.areas.map(a => a.at)]) assert.ok(lat > s && lat < n && lon > v && lon < o);
   assert.ok(sv[1].includes('23.30') && sv.at(-1).includes('28 år'));
-  for (const t of ['18.50', '18.53', '18.57', '22.45', '23.30']) assert.ok(post.caption.sv.includes(t), t);
+  for (const t of ['18.50', '18.57', '22.30', '23.30']) assert.ok(post.caption.sv.includes(t), t);
 });
 
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {

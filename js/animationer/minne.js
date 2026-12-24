@@ -19,16 +19,16 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     return { fran: post.steps[p.row].at + 1200, at: [r[LON], r[LAT]], namn: text(p.name), nar, klocka: `${lang.format(datum(r))}${tid}`,
       etikett: etikett([r[LON], r[LAT]], text(p.name), nar, { dx: p.side === 'west' ? -12 : 12, dy: (smal() ? p.dySmall : null) ?? p.dy ?? -14, ungefar: false, overst }) };
   });
-  if (!smal() || innerHeight >= 720) for (const a of tr.areas ?? []) { const e = etikett([a.at[1], a.at[0]], text(a.name), null, { mitt: true, dy: 0, overst }); e.visa(true); e.tack(true); } // bara namnet, ingen punkt; på en låg mobil finns ingen plats
+  for (const a of tr.areas ?? []) { const e = etikett([a.at[1], a.at[0]], text(a.name), null, { mitt: true, dy: 0, overst }); e.visa(true); e.tack(true); } // bara namnet, ingen punkt
   const linje = tr.line && stillaLinje({ grupp, farg }, tr.line);
   const [vast, syd, ost, nord] = tr.frame ?? [], ram = tr.frame && { type: 'Polygon', coordinates: [[[vast, syd], [ost, syd], [ost, nord], [vast, nord], [vast, syd]]] };
   const [, lat, lon, zoom] = tr.camera?.[0] ?? [];
   return {
     rita(ms) {
       linje?.(1 / globe.pxPerR());
-      const slut = post.steps[platser.length]?.at; // sluttexten handlar om hela året: då står året i rubriken, inte ett klockslag
+      const slut = post.steps[platser.length]?.at; // sluttexten handlar om hela året (eller dygnet, om allt hände samma dag): då står det i rubriken, inte ett klockslag
       for (const p of platser) { p.etikett.visa(ms >= p.fran); p.etikett.tand(ms >= p.fran); }
-      if (ms >= slut) return String(tr.rows.at(-1)[AR]);
+      if (ms >= slut) return sammaDag ? lang.format(datum(tr.rows[0])) : String(tr.rows.at(-1)[AR]);
       return (platser.findLast(p => ms >= p.fran - 1200) ?? platser[0]).klocka;
     },
     kamera: () => (ram ? { ram, ruta: { west: vast, south: syd, east: ost, north: nord } } : { lat, lon: lon + (smal() ? 3.5 : 0), zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true }), // står stilla; på mobil lite åt öster så att skyltarna får plats till höger om punkterna

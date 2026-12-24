@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Två platser den 9 november 1989, med ungefärliga klockslag (minuter efter midnatt i Berlin). Presskonferensen i Internationales Pressezentrum, Mohrenstraße 37/38, dagens justitieministerium: platsen enligt minnesskylten i berlin.de:s databas, läget enligt Wikidata (Q498251, adressen har bytt namn till Anton-Wilhelm-Amo-Straße 37). Källorna anger beskedet till 18.50 (Hertle, chronik-der-mauer.de), 18.53 (Wikipedia) och 18.57 (bpb); därför cirka 19.00 på kartan. Bornholmer Straße: Hertle och berlin.de anger cirka 23.30, Wikipedia nämner också 22.45; därför cirka 23.30. Läget är Wikipedias för gränsövergången. Linjen är murens yttre linje mot Västberlin och, där den avvek, den politiska gränsen, ur Berlins öppna data (tools/vastberlin.geojson, flygfoto från våren 1989, förenklad till cirka 40 m, utan de små exklaverna). Skyltarna Västberlin och Östberlin står bara ungefär mitt i områdena. Alla sidor öppnade 2026-12-24. Animationen har med avsikt ingen rörelse.",
+  "notes": "Två platser den 9 november 1989, med ungefärliga klockslag (minuter efter midnatt i Berlin). Presskonferensen i Internationales Pressezentrum, Mohrenstraße 37/38, dagens justitieministerium: platsen enligt minnesskylten i berlin.de:s databas, läget enligt Wikidata (Q498251, adressen har bytt namn till Anton-Wilhelm-Amo-Straße 37). Källorna anger beskedet till 18.50 (Hertle, chronik-der-mauer.de), 18.53 (Wikipedia) och 18.57 (bpb); därför cirka 19.00 på kartan. Bornholmer Straße: Hertle och berlin.de anger cirka 23.30, bpb anger 23.14, Landesdenkmalamt Berlin cirka 22.30 och Wikipedia nämner också 22.45; därför cirka 23.30. Redan cirka 21.20 släpptes enstaka personer ut med ogiltigstämplade pass (berlin.de); här avses när bommen öppnades för alla. Alla övergångar var öppna till midnatt (minnesskylten) eller två minuter efter (Hertle, återgiven av bpb); därför omkring midnatt. Läget är Wikipedias för gränsövergången. Linjen är murens yttre linje mot Västberlin och, där den avvek, den politiska gränsen, ur Berlins öppna data (tools/vastberlin.geojson, flygfoto från våren 1989, förenklad till cirka 40 m, utan de små exklaverna). Skyltarna Västberlin och Östberlin står bara ungefär mitt i områdena. Alla sidor öppnade 2026-12-24. Animationen har med avsikt ingen rörelse.",
   "source": "chronik-der-mauer-1989-11-09",
   "approx": true,
   "frame": [
@@ -1067,7 +1067,7 @@
     {
       "at": [
         52.533,
-        13.325
+        13.287
       ],
       "name": {
         "sv": "Västberlin",
@@ -1079,8 +1079,8 @@
     },
     {
       "at": [
-        52.553,
-        13.462
+        52.536,
+        13.5
       ],
       "name": {
         "sv": "Östberlin",
