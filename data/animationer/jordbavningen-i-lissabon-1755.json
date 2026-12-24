@@ -1,0 +1,25 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Restider för tsunamins första våg efter skalvet på förmiddagen den 1 november 1755, i minuter. Alla tider bygger på vittnen (mättyp 1 i NOAA:s databas), inga mätare fanns. Ur NOAA NCEI:s Global Historical Tsunami Database, händelse 456 (fälten travHours och travMins), öppnad 2026-12-24, utom Lissabon. Raderna i ordning: Lissabon; Lagos; Huelva; Cádiz; Corcubión; Newlyn; Kinsale; Funchal; Barbados (Carlisle Bay). Lissabon: databasen har ingen tid för själva staden (Carnaxide 23 minuter och fyren Bugio 30, båda vid Tejos mynning). 40 minuter står i Wikipedia, som i händelsens faktaruta, och NOAA Science On a Sphere säger ungefär en timme; därför säger bildtexten båda. Funchal: 90 minuter, plus eller minus 15, och Barbados 473 minuter står också i tabell 3 i tillägget till Martínez-Loriente m.fl. 2021. Newlyn: databasen 234 minuter, samma tabell 279. Kinsale: databasen 260 minuter, men Blanc 2011 (The Tsunami Threat, InTech) räknar med klockan 15 lokal tid, drygt fem timmar efter skalvet; därför säger steget fyra till fem timmar. Utelämnade: Porto Santo (60 minuter, stämmer inte med Funchal, som ligger strax intill, se Barkan m.fl. 2009); Angra på Azorerna (80 minuter, skulle kräva över 1 100 km/h); Antigua (598 minuter, två timmar efter Barbados trots att avståndet är lika långt); Penzance, Hayle, Mount's Bay och Plymouth (255 till 390 minuter, senare än Newlyn); samt fler orter i Portugal och Spanien intill dem som är med. origin: läget i databasen, 37 N 10 V. Var skalvet började är omstritt, därför kallas platsen trolig startpunkt. start saknas, så rutan visar tiden efter skalvet i stället för världstid: klockorna gick efter lokal soltid. stop: håll där ingen källa ger en ankomsttid (söderut mot Marocko, nordväst mot Nordamerika) ritas vågen bara nära startpunkten, och förbi Funchal och norr om Irland ritas den inte vidare. quiet: faktarutan och skenet döljs. camera: timme, latitud, longitud, zoom. places: platserna med namn.",
+  "source": "noaa-ncei-tsunami-1755",
+  "medium": "sea",
+  "origin": [37, -10],
+  "hours": 9,
+  "iso": 2,
+  "play": [2800, 17000],
+  "quiet": true,
+  "stop": [[100, 222, 420], [223, 243, 1000], [244, 277, 5900], [278, 344, 600], [345, 20, 1750]],
+  "camera": [[0, 38, -12, 1.5], [1.5, 40, -14, 1.35], [4, 40, -20, 1.15], [7, 28, -38, 1.0], [9, 28, -38, 1.0]],
+  "places": [
+    {"name": {"sv": "Trolig startpunkt", "en": "Probable starting point", "de": "Vermuteter Ausgangspunkt", "es": "Origen probable", "fr": "Origine probable"}, "side": "west", "dy": -10},
+    {"row": 0, "name": {"sv": "Lissabon", "en": "Lisbon", "de": "Lissabon", "es": "Lisboa", "fr": "Lisbonne"}},
+    {"row": 7, "name": {"sv": "Funchal, Madeira", "en": "Funchal, Madeira", "de": "Funchal, Madeira", "es": "Funchal, Madeira", "fr": "Funchal, Madère"}, "side": "west", "dy": 28},
+    {"row": 6, "name": {"sv": "Kinsale, Irland", "en": "Kinsale, Ireland", "de": "Kinsale, Irland", "es": "Kinsale, Irlanda", "fr": "Kinsale, Irlande"}, "side": "west"},
+    {"row": 8, "name": {"sv": "Barbados", "en": "Barbados", "de": "Barbados", "es": "Barbados", "fr": "Barbade"}}
+  ],
+  "columns": ["lat", "lon", "minutes"],
+  "rows": [
+    [38.708, -9.139, 40], [37.1, -8.667, 23], [37.25, -6.95, 55], [36.533, -6.3, 78], [42.94, -9.19, 135], [50.1, -5.554, 234],
+    [51.7, -8.533, 260], [32.64, -16.94, 90], [13.083, -59.617, 473]
+  ]
+}
