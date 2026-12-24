@@ -3303,20 +3303,18 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   });
-  await check('Klotet i rymddialogen (?prova=rymden, #4685): landningarna följer datan, ett tryck öppnar händelsen, allt frigörs, inget utan parametern (#1527)', async () => {
+  await check('Klotet i rymddialogen (#4685, #4692): standard utan parameter, val i Lager, landningarna följer datan, ett tryck öppnar händelsen, allt frigörs (#1527)', async () => {
     const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
     const { tp, tctx, errs } = await touchPage(vp, { reducedMotion: 'reduce' }); // klotet hoppar till platsen, så den valda pricken ligger mitt i rutan
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
-      await ladda(`${BASE}#y=1969`);
-      if (await tp.locator('[data-klot-oppna]').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /himlaklot/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
       const klar = () => tp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
       for (const [body, ar] of [['moon', 1969], ['mars', 1976]]) { // årets första landningar: fler kommer senare
-        await ladda(`${BASE}?prova=rymden&kropp=${body}#y=${ar}`);
+        await ladda(`${BASE}?kropp=${body}#y=${ar}`); // annan adress, så att sidan laddas om
         const poster = doc.items.filter(i => i.body === body && i.review !== 'draft');
         const oppna = tp.locator(`[data-klot-oppna="${body}"]`);
-        await oppna.click({ timeout: T.load });
+        const viaLager = async () => { await oppnaMenyval(tp, '#btn-layers'); await tp.click('#btn-layers'); await oppna.click({ timeout: T.load }); };
+        await viaLager();
         await klar();
         const val = tp.locator('.klot-val input');
         if (!await val.isChecked()) await val.check();
@@ -3342,10 +3340,11 @@ async function run(browser, vp) {
         await tp.keyboard.press('Escape');
         await tp.locator('#moon-dialog').waitFor({ state: 'hidden', timeout: T.step });
         await tp.waitForFunction(c => (c.getContext('webgl2') ?? c.getContext('webgl')).isContextLost(), gl, { timeout: T.step });
-        if (!await oppna.evaluate(e => e === document.activeElement)) throw new Error('fokus gick inte tillbaka till knappen');
+        const fokus = await tp.evaluate(() => document.activeElement?.id);
+        if (!['btn-layers', 'more-toggle'].includes(fokus)) throw new Error(`fokus gick inte tillbaka till Meny eller Lager: ${fokus}`);
         // En rad i listan öppnar händelsen; därifrån öppnas klotet med platsen i mitten, och ett tryck där leder tillbaka
         const mal = poster.at(-1);
-        await oppna.click();
+        await viaLager();
         await klar();
         await val.check(); // valet börjar om varje gång klotet öppnas
         await tp.locator(`[data-klot-plats="${mal.id}"]`).click();
@@ -29979,10 +29978,14 @@ async function run(browser, vp) {
       // Öppna: fokus på rubriken, bandet och jordens år syns, kartan har role="img" med textalternativ och bilden laddas, platsen står i listan
       await btn.click();
       await mp.waitForSelector('#moon-dialog:not([hidden])', { timeout: T.step });
-      await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
       await mp.waitForFunction(() => document.getElementById('moon-live').textContent.length > 0, null, { timeout: T.step });
       const st = await moonState(mp);
       if (st.focus !== 'moon-title') throw new Error(`fokus står på ${st.focus}, inte på rubriken`);
+      // Klotet visas först (#4692); resten gäller den platta kartan, ett tryck bort
+      await mp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
+      await mp.locator('.klot-byt').click();
+      await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+      await mp.locator('#moon-title').focus();
       if (st.detailShown) throw new Error('faktarutan syns bakom månvyn (ett kort i taget)');
       if (st.overflow > 0) throw new Error(`horisontell scroll: ${st.overflow} px`);
       const dlg = await mp.evaluate(() => {
@@ -29990,7 +29993,7 @@ async function run(browser, vp) {
         const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
         return {
           band: document.querySelector('.moon-band').textContent, year: document.querySelector('.moon-year').textContent, alt: f.getAttribute('aria-label'),
-          caption: document.querySelector('.moon-map figcaption').textContent, place: document.querySelector('#moon-body [data-moon-place]')?.textContent ?? '',
+          caption: document.querySelector('.moon-map:not(.himlaklot) figcaption').textContent, place: document.querySelector('#moon-body [data-moon-place]')?.textContent ?? '',
           // Punkten 23,47° Ö, 0,67° N ligger på (23,47 + 180) / 360 och (90 − 0,67) / 180 av kartan
           x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
           ff: getComputedStyle(document.getElementById('funfact')).visibility,
@@ -30000,7 +30003,7 @@ async function run(browser, vp) {
       if (!/Året är 1969, jordens tid/.test(dlg.year)) throw new Error(`året saknas: "${dlg.year}"`);
       if (!/Statio Tranquillitatis/.test(dlg.alt) || !/inte skalenlig/.test(dlg.alt)) throw new Error(`textalternativet är fel: "${dlg.alt}"`);
       const caption = (await (await context.request.get(`${BASE}data/rymd.json`)).json()).maps.moon.caption.sv;
-      if (dlg.caption.trim() !== caption || !await mp.locator('.moon-map figcaption').isVisible()) throw new Error(`bildtexten syns inte i sin helhet: "${dlg.caption}"`);
+      if (dlg.caption.trim() !== caption || !await mp.locator('.moon-map:not(.himlaklot) figcaption').isVisible()) throw new Error(`bildtexten syns inte i sin helhet: "${dlg.caption}"`);
       const sources = mp.locator('#moon-body details.detail-about');
       const summary = sources.locator('summary');
       const credit = sources.locator('.moon-credit');
@@ -30015,7 +30018,8 @@ async function run(browser, vp) {
       await mp.waitForTimeout(900); // adressen skrivs var 0,7 sekund (controllers/address.js)
       const during = await hashYear();
       if (during.b || during.y !== before.y) throw new Error(`adressen ändrades av månvyn: före ${JSON.stringify(before)}, under ${JSON.stringify(during)}`);
-      // Tab går till listans knapp, och knappen säger var platsen ligger
+      // Tab går via Visa klotet till listans knapp, och knappen säger var platsen ligger
+      await mp.keyboard.press('Tab');
       await mp.keyboard.press('Tab');
       if (!(await mp.evaluate(() => document.activeElement?.hasAttribute('data-moon-place')))) throw new Error('Tab från rubriken når inte platsens knapp');
       await mp.keyboard.press('Enter');
@@ -30254,6 +30258,10 @@ async function run(browser, vp) {
       await mp.setViewportSize({ width: 800, height: 360 });
       await mp.evaluate(() => document.querySelector('#detail [data-moon]').click());
       await mp.waitForSelector('#moon-dialog', { state: 'visible', timeout: T.step });
+      await mp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
+      const klot = await mp.evaluate(() => ({ ram: document.querySelector('#moon-body .klot-ram').getBoundingClientRect().bottom, foot: document.querySelector('#moon-dialog .moon-foot').getBoundingClientRect().top }));
+      if (klot.ram > klot.foot + 1) throw new Error(`klotet går under Tillbaka-raden: ${JSON.stringify(klot)}`);
+      await mp.locator('.klot-byt').click();
       await mp.waitForSelector('#moon-body .moon-frame.moon-loaded', { timeout: T.step });
       const g = await mp.evaluate(() => {
         const r = e => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), width: Math.round(b.width), height: Math.round(b.height) }; };
@@ -30275,14 +30283,18 @@ async function run(browser, vp) {
     try {
       await open('apollo-11');
       await mp.click('#detail [data-moon]');
-      await mp.waitForSelector('#moon-body [data-moon-missing]', { state: 'visible', timeout: T.step });
+      await mp.waitForSelector('#moon-body .himlaklot .moon-missing', { state: 'visible', timeout: T.step });
       const got = await mp.evaluate(() => ({
-        text: document.querySelector('#moon-body [data-moon-missing]').textContent, frame: !document.querySelector('#moon-body .moon-frame').hidden,
-        place: !!document.querySelector('#moon-body [data-moon-place]')?.offsetParent, back: !!document.getElementById('moon-back').offsetParent,
+        text: document.querySelector('#moon-body .himlaklot .moon-missing').textContent, frame: !!document.querySelector('#moon-body .klot-ram').offsetParent,
+        place: !!document.querySelector('#moon-body [data-klot-plats]')?.offsetParent, back: !!document.getElementById('moon-back').offsetParent,
       }));
-      if (!/kunde inte laddas/.test(got.text)) throw new Error(`texten saknas: "${got.text}"`);
-      if (got.frame) throw new Error('den tomma kartytan visas');
+      if (!/Klotet kunde inte visas/.test(got.text)) throw new Error(`texten saknas: "${got.text}"`);
+      if (got.frame) throw new Error('den tomma klotrutan visas');
       if (!got.place || !got.back) throw new Error(`listan eller knappen saknas: ${JSON.stringify(got)}`);
+      // Den platta kartan säger samma sak utan bild
+      await mp.locator('.klot-byt').click();
+      await mp.waitForSelector('#moon-body [data-moon-missing]', { state: 'visible', timeout: T.step });
+      if (!/kunde inte laddas/.test(await mp.locator('#moon-body [data-moon-missing]').textContent())) throw new Error('den platta kartans text saknas');
       await mp.click('#moon-back');
       await mp.waitForSelector('#moon-dialog', { state: 'hidden', timeout: T.step });
       const st = await moonState(mp);
@@ -30573,13 +30585,14 @@ async function run(browser, vp) {
       if (b.h < 44) throw new Error(`knappen är ${b.h} px hög (minst 44)`);
       await btn.click();
       await mp.waitForSelector('#moon-dialog:not([hidden])', { timeout: T.step });
+      await mp.locator('.klot-byt').click();
       await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
       const dlg = await mp.evaluate(() => {
         const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker'), i = document.querySelector('#moon-body .moon-img');
         const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
         return {
           band: document.querySelector('.moon-band').textContent, alt: f.getAttribute('aria-label'), src: i.getAttribute('src'), nat: i.naturalWidth,
-          caption: document.querySelector('.moon-map figcaption').textContent, note: document.querySelector('.moon-note').textContent,
+          caption: document.querySelector('.moon-map:not(.himlaklot) figcaption').textContent, note: document.querySelector('#moon-body > .moon-note').textContent,
           line: document.querySelector('#moon-body details.detail-about summary').textContent, announce: document.getElementById('moon-live').textContent,
           x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -30622,6 +30635,7 @@ async function run(browser, vp) {
         await btn.waitFor({ state: 'visible', timeout: T.step });
         if ((await btn.textContent()).trim() !== 'Visa på Mars') throw new Error(`${event}: knappen heter "${await btn.textContent()}"`);
         await btn.click();
+        await mp.locator('.klot-byt').click();
         await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
         const got = await mp.evaluate(() => {
           const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker');
