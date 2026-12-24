@@ -49,7 +49,7 @@
           "type": { "enum": ["pulse", "launch", "animation"], "description": "pulse är en ring; launch är ringen och en raket (js/uppskjutning.js); animation är en scen i js/animationer/ (#4739)." },
           "tragedy": { "type": "boolean", "description": "Bara animation: många människor dog i händelsen. Knappen heter då Visa tid och plats (beslut 2026-12-24)." },
           "from": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Händelsen vars plats ögonblicket spelas vid, när den inte är den egna (uppskjutningsplatsen för gagarin-vostok-1)." },
-          "duration": { "type": "integer", "minimum": 500, "maximum": 20000, "description": "Millisekunder; högst 4000 för pulse och launch (scripts/validate-site.py)." },
+          "duration": { "type": "integer", "minimum": 500, "maximum": 30000, "description": "Millisekunder; högst 20000 för en rörelse, längre bara för en stilla scen eller en katastrof som ska gå långsamt; högst 4000 för pulse och launch (scripts/validate-site.py)." },
           "replay": { "type": "boolean" },
           "scene": { "enum": ["manskugga", "rutt", "vag", "komet", "meteor", "minne", "nedfall", "raket", "manfard", "askmoln", "balte", "stjarnfall"], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
@@ -61,7 +61,7 @@
             "items": {
               "type": "object", "required": ["at", "text"], "additionalProperties": false,
               "properties": {
-                "at": { "type": "integer", "minimum": 0, "maximum": 20000 },
+                "at": { "type": "integer", "minimum": 0, "maximum": 30000 },
                 "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
                 "hour": { "type": "number", "minimum": 0, "description": "Scenen rutt: källans timme (hour i track) när steget börjar. Mellan två steg med hour går tiden jämnt." },
                 "text": { "$ref": "#/$defs/text" }
