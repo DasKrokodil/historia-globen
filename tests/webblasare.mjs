@@ -4080,6 +4080,7 @@ async function run(browser, vp) {
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },
+      { id: 'hokulea-seglar-till-tahiti-1976', scen: 'rutt' },
       { id: 'tambora-1815', scen: 'nedfall' },
     ];
     for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {

@@ -1,6 +1,6 @@
 // Animationen rutt (#4739): en eller flera figurer följer var sin väg över globen, och linjen ritas efter hand bakom dem. Lägen och tider kommer
 // ur track (data/animationer/), och hur fort tiden går ur hour i postens steps. Mellan två kända lägen går figuren i jämn fart längs
-// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927 och Columbus 1492; en ny rutt behöver bara en post och en fil med lägen.
+// storcirkeln. Används för Atlantkabeln 1858, Lindbergh 1927 och Columbus 1492; en ny rutt behöver bara en post och en fil med lägen. Hōkūleʻa 1976 går i nord-sydlig riktning, så kameran räknar även med höjden i mobil.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
@@ -23,6 +23,11 @@ const SILUETTER = {
     [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
     [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
   ],
+  canoe: [ // Hōkūleʻa från sidan: skrov med höga stävar och två segel som kräftklor
+    [[-0.84, 0.06], [-0.6, -0.16], [0.6, -0.16], [0.84, 0.06], [0.64, -0.42], [-0.64, -0.42]],
+    [[0.34, -0.08], [0.5, 0.34], [0.46, 0.8], [0.27, 0.44], [-0.02, 0.56], [0.06, 0.2]],
+    [[-0.28, -0.08], [-0.14, 0.3], [-0.18, 0.72], [-0.36, 0.38], [-0.64, 0.48], [-0.56, 0.14]],
+  ],
   plane: [
     [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
     [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
@@ -31,7 +36,7 @@ const SILUETTER = {
 };
 const VRIDS = new Set(['plane']);
 
-export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
   const { rows, figures, places = [], start } = post.track, slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
@@ -102,9 +107,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     kamera(ms) {
       const [a, b] = andar(timmeVid(post.steps, ms)), mitt = a.clone().add(b).normalize(), bredd = Math.max(MINST, a.angleTo(b)) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)
-      const { aspect, fov } = globe.camera, fri = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
-      const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
-      const zoom = Math.max(0.8, Math.min(3.2, globe.baseDist / (R + bredd / nara)));
+      const { aspect, fov } = globe.camera, bild = 2 * Math.tan(fov * Math.PI / 360), andel = smal() ? 0.95 : Math.max(0.35, 1 - 820 / globe.canvas.clientWidth);
+      let avst = bredd / (bild * Math.min(aspect * andel, 1.2));
+      // I mobil är den fria ytan låg: en väg i nord-sydlig riktning ska rymmas mellan sidhuvudet och rutan, med plats för figur och skylt
+      const yta = smal() && fri?.(), hojd = yta ? Math.max(90, yta[1] - yta[0] - 80) / globe.canvas.clientHeight : 0;
+      if (hojd) avst = Math.max(avst, Math.abs(Math.asin(a.y) - Math.asin(b.y)) / (bild * hojd));
+      const zoom = Math.max(hojd ? 0.45 : 0.8, Math.min(3.2, globe.baseDist / (R + avst)));
       return { lat: Math.asin(mitt.y) * 180 / Math.PI, lon: lonAv(mitt), zoom };
     },
     /** Slutbilden i Platt karta: linjerna, streckade om förbindelsen är tyst, och en ring vid varje plats. */

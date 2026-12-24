@@ -436,3 +436,15 @@ test('Eratosthenes: vinkeln, sträckorna och varvet är Kleomedes tal, och strå
   const kod = fs.readFileSync(new URL('../js/animationer/skugga.js', import.meta.url), 'utf8');
   assert.deepEqual(post.steps.slice(1).map(s => s.at), ['stralar', 'skugga', 'krymp'].map(k => Number(kod.match(new RegExp(`${k}: (\\d+)`))[1])));
 });
+
+test('Hōkūleʻa 1976: källans tre dagar, ingen instrumenthemresa, och vägen går från Maui förbi Mataiva till Papeʻete', () => {
+  const post = animationer.find(m => m.event === 'hokulea-seglar-till-tahiti-1976'), { rows, places, start, figures } = las(post.track);
+  const dag = timme => new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10), rad = namn => rows[places.find(p => p.name.sv.startsWith(namn)).row];
+  assert.deepEqual(['Honolua', 'Mataiva', 'Papeʻete'].map(n => dag(rad(n)[1])), ['1976-05-01', '1976-06-01', '1976-06-04']);
+  assert.deepEqual(figures, ['canoe']);
+  assert.ok(vinkel([rows.at(-1)[3], rows.at(-1)[2]], byId[post.event].location.coordinates) * 6371 < 5);
+  assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]));
+  assert.ok(rows.filter(r => r[1] >= post.steps[2].hour).every(r => r[2] < 0)); // steget om ekvatorn kommer när kanoten har passerat den
+  assert.match(post.caption.sv, /ungefärlig.*tre dagar.*uträknade.*stiltje.*Kawika Kapahulehua.*Hemresan gjordes med instrument/);
+  assert.ok(post.steps[1].text.sv.includes('Mau Piailug från ön Satawal'));
+});

@@ -261,6 +261,18 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text eller karta kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-finney-1976"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
+      "sourceIds": [
+        "pvs-thompson-1976"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)",
       "sourceIds": [
         "agris-santini-2022-nixtamalisering",
