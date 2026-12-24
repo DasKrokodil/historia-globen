@@ -12880,7 +12880,13 @@
     {
       "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
       "sourceIds": [
+        "nasa-bild-apollo-12",
+        "nasa-bild-apollo-14",
+        "nasa-bild-apollo-15",
+        "nasa-bild-apollo-16",
+        "nasa-bild-apollo-17",
         "nasa-bild-chandrayaan-1-skjuts-upp-2008",
+        "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
         "nasa-bild-hubble-skjuts-upp-1990",
         "nasa-bild-jwst-skjuts-upp-2021",
         "nasa-bild-mir-skjuts-upp-1986",
