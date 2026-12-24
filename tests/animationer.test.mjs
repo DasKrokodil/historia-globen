@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, raknaUt, storcirkel, bitarUtanDatumlinje, bage } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, bage, underBanan, raknaUt } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -120,6 +120,22 @@ test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och s
   const steg = post.steps.map(s => s.at);
   assert.equal(steg[2], 8600); assert.equal(steg[3], 11900);
   assert.equal(steg[4], 11900 + t * 1000);
+});
+
+test('Apollo 11: den räknade banan runt jorden kommer fram till källans plats, och avstånden ökar allt långsammare', () => {
+  const post = animationer.find(m => m.event === 'apollo-11'), tr = las(post.track), { rows } = tr, [, i, mot] = rows;
+  // Banan i Earth Orbit Data (lutning 32,521 grader, 88,18 minuter) mot platsen i Translunar Injection, två olika tabeller hos NASA
+  const slut = underBanan([i[3], i[2]], 32.521, 88.18, (mot[0] - i[0]) * 60);
+  assert.ok(vinkel(slut, [mot[3], mot[2]]) * 180 / Math.PI < 4, slut.join());
+  assert.deepEqual(rows[0].slice(2).reverse(), byId['apollo-11'].location.coordinates);
+  const fart = rows.slice(3).map((r, k, a) => (k ? (r[1] - a[k - 1][1]) / (r[0] - a[k - 1][0]) : Infinity));
+  assert.ok(fart.slice(0, -2).every((f, k) => !k || f < fart[k - 1])); // de två sista raderna: månen drar, och avståndet är avrundat
+  const landad = new Date(Date.parse('1969-07-16T13:32:00Z') + tr.hours * 3600e3).toISOString();
+  assert.equal(landad.slice(0, 16), '1969-07-20T20:17');
+  const plats = las('data/rymd.json').items.find(x => x.id === 'apollo-11-landningsplats').coord;
+  assert.deepEqual(tr.places[0].point.slice(0, 2).reverse(), plats);
+  // TIDER i manfard.js: stegen börjar när rörelsen gör det
+  assert.deepEqual(post.steps.map(s => s.at), [0, 3600, 7500, 10400, 13800, 16500]);
 });
 
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
