@@ -113,6 +113,13 @@ export function bitarUtanDatumlinje(punkter) {
   return bitar;
 }
 
+/** Askmoln och strömmar (askmoln.js): räckvidden i km åt hållet az (grader). km är den längsta, åt hållet riktning; bak är räckvidden åt motsatt håll.
+ *  Med bak 0 blir det en smal tunga, annars en jämn, sned rundel. */
+export function raknaUt(km, riktning, bak, az) {
+  const mot = (1 + Math.cos((az - riktning) * RAD)) / 2;
+  return bak + (km - bak) * (bak > 0 ? mot : mot ** 8);
+}
+
 // ---------- Nedfall (js/animationer/nedfall.js) ----------
 /** När en slöja når platsen [lon, lat] och hur tät den är där (0–1), ur platserna { at, dag }: de närmaste väger mest. Tätheten avtar från nara till borta kilometer från närmaste plats. */
 export function dagVid(platser, at, nara = 250, borta = 600) {

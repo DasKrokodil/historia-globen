@@ -1,0 +1,33 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tider, räckvidd och riktning för utbrottet dag 1 och 2, lokal tid i timmar från midnatt dag 1 (24+ är dag 2). kind 0 är askmolnet, 1 en ström av het gas och aska längs marken. reach är längsta räckvidden i km från kratern, bearing hållet (grader från norr) och back räckvidden åt motsatt håll. Ur texten hos Scarpati m.fl. 2025: molnet från 13.00 till 06.07 dag 2, första raset 18.45 åt nordväst, åtta strömmar under natten med i snitt cirka 80 minuter emellan och huvudriktningen för var och en, strömmen 06.07 åt alla håll, den största från 07.07 (25 km, cirka nio timmar), sedan mindre åt sydsydost och slut 20.05. Ur Doronzo m.fl. 2022: pimpstenen föll åt sydost, kvällens ström nådde cirka 7 km och Herculaneum, en ström stannade vid Pompejis kant och nästa gick in i staden, den största nådde över 15 km mot Neapel. Förenklat av oss: nattens exakta klockslag, att smala tungor mot nordväst utelämnas, räckvidden för raset 18.45 och för nattens och eftermiddagens strömmar, hur fort strömmarna växer, molnets storlek och alla former. Den första, svagare explosionen före kl. 13 visas inte. Källorna skiljer sig: Doronzo låter strömmen som stannade vid Pompejis kant komma cirka 6.30, den som gick in i staden 7.30 och den största cirka 8; Sigurdsson 1985 (enligt Michigan Tech) låter Herculaneum nås omkring kl. 1 på natten. Översättningen av Plinius brev anger mellan kl. 14 och 15 för när molnet sågs från Misenum. Molnet över Misenum dag 2 bygger på Plinius den yngres brev, utan klockslag. places: minuter från midnatt dag 1 då platsen nås i animationen, för Misenum ungefär. Lägen ur Pleiades.",
+  "source": "scarpati-2025-vesuvius",
+  "columns": ["kind", "from", "to", "reach", "bearing", "back"],
+  "frame": [14.03, 40.62, 14.72, 40.98],
+  "hours": 31.08,
+  "play": [2600, 18600],
+  "places": [
+    {"point": [40.8213963, 14.4261967, 0], "dy": -20, "name": {"sv": "Vesuvius", "en": "Vesuvius", "de": "Vesuv", "es": "Vesubio", "fr": "Vésuve"}},
+    {"point": [40.74941, 14.485429, 1859], "name": {"sv": "Pompeji", "en": "Pompeii", "de": "Pompeji", "es": "Pompeya", "fr": "Pompéi"}},
+    {"point": [40.805405, 14.347383, 1218], "side": "west", "name": {"sv": "Herculaneum", "en": "Herculaneum", "de": "Herculaneum", "es": "Herculano", "fr": "Herculanum"}, "dy": -26},
+    {"point": [40.70297, 14.498923, 1928], "dy": 14, "name": {"sv": "Stabiae", "en": "Stabiae", "de": "Stabiae", "es": "Estabia", "fr": "Stabiae"}},
+    {"point": [40.786279, 14.084884, 2040], "name": {"sv": "Misenum", "en": "Misenum", "de": "Misenum", "es": "Miseno", "fr": "Misène"}, "dy": 28}
+  ],
+  "rows": [
+    [0, 13, 30.12, 45, 135, 8],
+    [1, 18.75, 19.1, 4, 315, 0],
+    [1, 19.1, 20.4, 7, 180, 7],
+    [1, 20.5, 21.3, 8, 165, 0],
+    [1, 21.77, 22.57, 8, 200, 0],
+    [1, 23.03, 23.83, 8, 220, 0],
+    [1, 24.3, 25.1, 8, 170, 0],
+    [1, 25.57, 26.37, 8, 165, 0],
+    [1, 26.83, 27.63, 8, 190, 0],
+    [1, 28.1, 28.9, 9, 156, 0],
+    [1, 29.37, 30.17, 3, 295, 0],
+    [1, 30.12, 31.12, 10, 145, 9],
+    [1, 31.12, 40.1, 25, 155, 15],
+    [0, 31.5, 44.08, 50, 262, 30],
+    [1, 40.1, 44.08, 15, 160, 0]
+  ]
+}

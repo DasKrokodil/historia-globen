@@ -6,6 +6,7 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
+import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
 
@@ -16,6 +17,7 @@ const SCENER = {
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
+  askmoln: () => import('./animationer/askmoln.js'),
   nedfall: () => import('./animationer/nedfall.js'),
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
@@ -65,11 +67,11 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag); tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
-    const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side }));
+    const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side, transparent: overst })); // overst: ovanpå scenens genomskinliga ytor
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
@@ -100,13 +102,39 @@ export async function createAnimationer(app) {
     const tid = nu.scen.rita(ms), text = t(stegVid(nu.post.steps, ms).text);
     if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
+    if (!$('flat-view').hidden) return;
+    const k = nu.scen.kamera(ms);
+    if (k.ram) { visaRam(k); return; }
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
-    if (!$('flat-view').hidden || globe.lastUserInput > nu.start) return;
-    const k = nu.scen.kamera(ms), del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
+    if (globe.lastUserInput > nu.start) return;
+    const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max); nu.nara = !!k.skiss; if (nu.nara) lyft(); }
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
+  }
+  // ---------- Ett litet område (scenens kamera ger ram och ruta): globen flyger dit med regionvyns smala synfält (Globe.setRegion) ----------
+  let ram = null; // funktionen som räknar ramen, så länge spelaren har globens regionvy
+  const harRam = () => !!ram && globe.region?.frame === ram;
+  /** Den del av globen som inget täcker. */
+  function friYta() {
+    const yta = globe.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), document.querySelector('.timebar'), document.querySelector('.masthead'), document.querySelector('.top-actions')]
+      .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
+    return freeArea({ w: yta.width, h: yta.height }, rutor);
+  }
+  function visaRam(k) {
+    globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
+    if (harRam()) return;
+    ram = () => globeFrame(k.ram, k.ruta, friYta(), { fill: 0.96, fov: 2 }); // 2 grader: kameran står utanför skenet runt klotet också när bilden är några mil bred
+    globe.setRegion(ram, 2400);
+    app.animationNara = true; app.refresh(); // rikenas ytor skulle dölja landet och askan
+  }
+  function lamnaRam() {
+    if (!ram) return;
+    if (harRam()) globe.setRegion(null);
+    ram = null;
+    globe.arcGroup.visible = true;
+    app.animationNara = false; app.refresh();
   }
   function synkaKnappar() {
     const spelar = ogonblick.state === 'playing';
@@ -123,6 +151,7 @@ export async function createAnimationer(app) {
   }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
+    if (nu && harRam() && !globe.regionMoved) globe.resetRegion(300);
     if (!nu || !smalt.matches) return;
     // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
     const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
@@ -234,6 +263,7 @@ export async function createAnimationer(app) {
     }
     if (lage === 'idle') {
       if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
+      lamnaRam();
       stada();
       slack(false);
       ruta.hidden = true;

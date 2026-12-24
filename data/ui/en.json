@@ -2378,6 +2378,7 @@
   "animation.illustration": "Illustration, not to scale.",
   "animation.clock": "{time} Universal Time",
   "animation.after": "{time} after the flash",
+  "animation.day": "Day {day}, {time}",
   "animation.sketch": "Enlarged sketch",
   "animation.engine": "Engine",
   "animation.moonEnlarged": "The Moon, enlarged",
