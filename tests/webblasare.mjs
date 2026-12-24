@@ -3460,6 +3460,7 @@ async function run(browser, vp) {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const synliga = [
       { id: 'halleys-komet-over-england-1066', scen: 'komet', hash: 'y=1066&c=51,0,2&l=events,moments' },
+      { id: 'tjeljabinskmeteoren-2013', scen: 'meteor', hash: 'y=2013&c=55,61,2&l=events,moments' },
     ];
     for (const { id, scen, hash } of synliga) {
       const { tp, tctx, errs } = await touchPage();
