@@ -3,17 +3,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { earthTourProblems, maBetween } from '../js/ui/jordens-tur.js';
+import { hojdVid, linjeVid, terrang } from '../js/jordens-bergskedjor.js';
 import { kedja, kropp, skulptera } from '../js/jordens-skulptur.js';
 
 const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const src = json('data/sources.json');
 const sources = new Set((Array.isArray(src) ? src : Array.isArray(src.sources) ? src.sources : Object.values(src.sources)).map(s => s.id));
+const bergskedjor = json('data/jordens/bergskedjor.json').items;
+const ranges = new Set(bergskedjor.map(b => b.id));
 const dir = new URL('../data/turer/jordens/', import.meta.url);
 
 for (const f of fs.readdirSync(dir)) {
   const tour = json(`data/turer/jordens/${f}`);
   test(`${f}: hel på fem språk, med källor som finns`, () => {
-    assert.deepEqual(earthTourProblems(tour, { sources }), []);
+    assert.deepEqual(earthTourProblems(tour, { sources, ranges }), []);
     assert.equal(`${tour.id}.json`, f);
   });
   test(`${f}: förbjudna formuleringar (#1518) och fast mellanslag på franska`, () => {
@@ -114,4 +117,40 @@ test('skulpturen (#4709): en sluten yta med normaler utåt, färg per punkt och 
   for (let i = 0; i < index.length; i += 3) for (let k = 0; k < 3; k++) { const a = index[i + k], b = index[i + (k + 1) % 3]; kanter.set(`${a},${b}`, (kanter.get(`${a},${b}`) ?? 0) + 1); }
   for (const [k, n] of kanter) { const [a, b] = k.split(','); assert.equal(kanter.get(`${b},${a}`), n, 'ytan har ett hål'); }
   for (let i = 0; i < pos.length; i += 3) assert.ok(f(pos[i] + norm[i] * 0.01, pos[i + 1] + norm[i + 1] * 0.01, pos[i + 2] + norm[i + 2] * 0.01) > 0, 'normalen pekar inåt');
+});
+
+test('Bergskedjorna (#4720): spannet, källorna och läget är datans, och varje kedja syns i sitt steg', () => {
+  const tour = json('data/turer/jordens/bergskedjorna.json');
+  const underlag = json('data/utkast/jordens-historia/urval-bergskedjor.json').bergskedjor;
+  const kartsteg = json('data/forntida-kartsteg.json').steps;
+  assert.deepEqual([...ranges], ['appalacherna', 'himalaya', 'alperna']);
+  for (const b of bergskedjor) {
+    const u = underlag.find(x => x.id === b.id);
+    assert.deepEqual(b.span, u.spann);
+    assert.equal(b.review, 'source-checked');
+    for (const id of b.sources) assert.ok(sources.has(id), id);
+    assert.deepEqual(Object.keys(b.lines).map(Number), kartsteg.filter(m => m <= b.span.oldest), `${b.id}: ett läge per kartsteg`);
+    for (const l of Object.values(b.lines)) for (const [lon, lat, halv] of l) assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 90 && halv > 0 && halv < 5, b.id);
+  }
+  for (const s of tour.steps) for (const id of s.ranges) {
+    const b = bergskedjor.find(x => x.id === id);
+    assert.ok(s.ma <= b.span.oldest, `${s.id}: ${id} finns inte än`);
+    assert.ok(b.lines[s.ma], `${s.id}: tiden är ett kartsteg`);
+  }
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.match(tour.figureNote[l], /^Illustration, |^Ilustración, /);
+  assert.match(tour.figureNote.sv, /inte skalenlig/);
+});
+
+test('bergskedjornas relief (#4720): inget före spannet, växer genom det och är lägre i dag när kollisionen är slut', () => {
+  const span = { oldest: 325, youngest: 260 };
+  assert.equal(hojdVid(span, 330), 0);
+  const upp = [325, 310, 290, 270, 260].map(ma => hojdVid(span, ma));
+  assert.ok(upp[0] > 0 && upp.every((h, i) => !i || h > upp[i - 1]));
+  assert.equal(upp.at(-1), 1);
+  assert.ok(hojdVid(span, 0) < 0.6 && hojdVid(span, 0) > 0);
+  assert.equal(hojdVid({ oldest: 50, youngest: 0 }, 0), 1);
+  assert.equal(linjeVid({ 10: 'a', 20: 'b' }, 15), 'a');
+  assert.equal(linjeVid({ 10: 'a', 20: 'b' }, 16), 'b');
+  for (const [u, v] of [[0, 0], [1, 0], [0.5, 1], [0.5, -1]]) assert.ok(terrang(u, v) < 1e-9, 'kanten ligger på marken');
+  assert.ok(terrang(0.5, 0) > 0.2);
 });

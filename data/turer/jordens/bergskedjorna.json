@@ -1,0 +1,323 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "bergskedjorna",
+ "domain": "geologic",
+ "title": {
+  "sv": "Bergskedjorna reser sig",
+  "en": "The mountain ranges rise",
+  "de": "Die Gebirge erheben sich",
+  "es": "Las cordilleras se elevan",
+  "fr": "Les chaînes de montagnes s’élèvent"
+ },
+ "start": {
+  "sv": "Tur: Bergskedjorna",
+  "en": "Tour: Mountain ranges",
+  "de": "Tour: Gebirge",
+  "es": "Recorrido: Cordilleras",
+  "fr": "Visite : les montagnes"
+ },
+ "summary": {
+  "sv": "Sex steg från 325 miljoner år sedan till i dag: Appalacherna, Himalaya och Alperna reser sig när kontinenter kolliderar.",
+  "en": "Six steps from 325 million years ago to today: the Appalachians, the Himalayas and the Alps rise when continents collide.",
+  "de": "Sechs Schritte von vor 325 Millionen Jahren bis heute: Die Appalachen, der Himalaya und die Alpen erheben sich, wenn Kontinente zusammenstoßen.",
+  "es": "Seis pasos desde hace 325 millones de años hasta hoy: los Apalaches, el Himalaya y los Alpes se elevan cuando chocan los continentes.",
+  "fr": "Six étapes, d’il y a 325 millions d’années à aujourd’hui : les Appalaches, l’Himalaya et les Alpes s’élèvent quand des continents entrent en collision."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "figureMark": {
+  "sv": "Illustration, inte skalenlig",
+  "en": "Illustration, not to scale",
+  "de": "Illustration, nicht maßstabsgetreu",
+  "es": "Ilustración, no a escala",
+  "fr": "Illustration, non à l’échelle"
+ },
+ "figureNote": {
+  "sv": "Illustration, inte skalenlig. Bergens höjd och form är påhittade och kraftigt överdrivna, och bara läget och tiden kommer ur källor. Läget är dagens bergskedja flyttad med kartans modell. Alperna följer den adriatiska plattan; med den europeiska skulle de ligga cirka 300 km bort för 35 miljoner år sedan.",
+  "en": "Illustration, not to scale. The height and shape of the mountains are invented and greatly exaggerated; only the position and the time come from sources. The position is today’s range moved with the map’s model. The Alps follow the Adriatic plate; with the European plate they would lie about 300 km away 35 million years ago.",
+  "de": "Illustration, nicht maßstabsgetreu. Höhe und Form der Berge sind erfunden und stark übertrieben; nur Lage und Zeit stammen aus Quellen. Die Lage ist das heutige Gebirge, mit dem Modell der Karte verschoben. Die Alpen folgen der Adriatischen Platte; mit der Europäischen lägen sie vor 35 Millionen Jahren etwa 300 km entfernt.",
+  "es": "Ilustración, no a escala. La altura y la forma de las montañas son inventadas y muy exageradas; solo la posición y la época proceden de fuentes. La posición es la de la cordillera actual desplazada con el modelo del mapa. Los Alpes siguen la placa adriática; con la europea estarían a unos 300 km hace 35 millones de años.",
+  "fr": "Illustration, non à l’échelle. La hauteur et la forme des montagnes sont inventées et très exagérées ; seules la position et l’époque proviennent de sources. La position est celle de la chaîne actuelle, déplacée avec le modèle de la carte. Les Alpes suivent la plaque adriatique ; avec la plaque européenne, elles seraient à environ 300 km de là il y a 35 millions d’années."
+ },
+ "steps": [
+  {
+   "id": "kontinenter-mots",
+   "ma": 325,
+   "camera": {
+    "lat": -17,
+    "lon": -20,
+    "zoom": 1.9
+   },
+   "status": "belagt",
+   "ranges": [
+    "appalacherna"
+   ],
+   "title": {
+    "sv": "Kontinenter möts, och bergen växer igen",
+    "en": "Continents meet, and the mountains grow again",
+    "de": "Kontinente treffen aufeinander, und die Berge wachsen wieder",
+    "es": "Los continentes se encuentran y las montañas vuelven a crecer",
+    "fr": "Des continents se rencontrent, et les montagnes grandissent de nouveau"
+   },
+   "text": {
+    "sv": "Här, i det som i dag är östra Nordamerika, reser sig Appalacherna. Bergen hade börjat bildas långt tidigare, i flera omgångar. Den sista stora kollisionen, mellan Gondwana och urkontinenten Laurentia, dateras till cirka 325–260 miljoner år sedan. Andra sidor från USA:s nationalparksmyndighet anger 310–245 eller 300–245.",
+    "en": "Here, in what is now eastern North America, the Appalachians are rising. The mountains had begun to form much earlier, in several phases. The last great collision, between Gondwana and the ancient continent Laurentia, is dated to about 325–260 million years ago. Other pages from the US National Park Service give 310–245 or 300–245.",
+    "de": "Hier, im heutigen Osten Nordamerikas, erheben sich die Appalachen. Die Berge hatten sich schon viel früher zu bilden begonnen, in mehreren Phasen. Die letzte große Kollision, zwischen Gondwana und dem Urkontinent Laurentia, wird auf vor etwa 325–260 Millionen Jahren datiert. Andere Seiten der US-Nationalparkbehörde nennen 310–245 oder 300–245.",
+    "es": "Aquí, en lo que hoy es el este de Norteamérica, se elevan los Apalaches. Las montañas habían empezado a formarse mucho antes, en varias fases. La última gran colisión, entre Gondwana y el antiguo continente Laurentia, se data hace unos 325–260 millones de años. Otras páginas del Servicio de Parques Nacionales de EE. UU. indican 310–245 o 300–245.",
+    "fr": "Ici, dans l’est de l’actuelle Amérique du Nord, s’élèvent les Appalaches. Les montagnes avaient commencé à se former bien plus tôt, en plusieurs phases. La dernière grande collision, entre le Gondwana et l’ancien continent Laurentia, est datée d’il y a environ 325 à 260 millions d’années. D’autres pages du Service des parcs nationaux des États-Unis indiquent 310–245 ou 300–245."
+   },
+   "sources": [
+    "nps-geodiversity-northeast",
+    "nps-great-smoky-geology",
+    "nps-geodiversity-appalachian-highlands",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "appalacherna-pangea",
+   "ma": 260,
+   "camera": {
+    "lat": -2,
+    "lon": -11,
+    "zoom": 1.9
+   },
+   "status": "omtvistat",
+   "ranges": [
+    "appalacherna"
+   ],
+   "title": {
+    "sv": "Appalacherna i Pangea",
+    "en": "The Appalachians in Pangea",
+    "de": "Die Appalachen in Pangäa",
+    "es": "Los Apalaches en Pangea",
+    "fr": "Les Appalaches dans la Pangée"
+   },
+   "text": {
+    "sv": "Kollisionen fogar ihop kontinenterna till Pangea. Källorna skiljer sig om när den var klar: för cirka 260–245 miljoner år sedan, eller tidigare. När bergen var som störst hade de troligen toppar lika höga som i dagens bergszon från Himalaya till Alperna. Det är en uppskattning.",
+    "en": "The collision joins the continents into Pangea. The sources differ on when it was complete: about 260–245 million years ago, or earlier. At their greatest, the mountains probably had peaks as high as those in today’s mountain zone from the Himalayas to the Alps. That is an estimate.",
+    "de": "Die Kollision fügt die Kontinente zu Pangäa zusammen. Die Quellen sind uneins, wann sie abgeschlossen war: vor etwa 260–245 Millionen Jahren oder früher. In ihrer größten Zeit hatten die Berge wahrscheinlich so hohe Gipfel wie die heutige Gebirgszone vom Himalaya bis zu den Alpen. Das ist eine Schätzung.",
+    "es": "La colisión une los continentes en Pangea. Las fuentes difieren sobre cuándo terminó: hace unos 260–245 millones de años, o antes. En su apogeo, las montañas probablemente tenían cumbres tan altas como las de la actual zona montañosa que va del Himalaya a los Alpes. Es una estimación.",
+    "fr": "La collision réunit les continents en une Pangée. Les sources divergent sur la date de sa fin : il y a environ 260 à 245 millions d’années, ou plus tôt. À leur apogée, les montagnes avaient probablement des sommets aussi hauts que ceux de la zone montagneuse actuelle allant de l’Himalaya aux Alpes. C’est une estimation."
+   },
+   "sources": [
+    "nps-geodiversity-northeast",
+    "nps-great-smoky-geology",
+    "nps-geodiversity-appalachian-highlands",
+    "nps-collisional-ranges",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "indien-asien",
+   "ma": 50,
+   "camera": {
+    "lat": -2,
+    "lon": 77,
+    "zoom": 1.9
+   },
+   "status": "omtvistat",
+   "ranges": [
+    "himalaya"
+   ],
+   "title": {
+    "sv": "Indien möter Asien",
+    "en": "India meets Asia",
+    "de": "Indien trifft auf Asien",
+    "es": "La India se encuentra con Asia",
+    "fr": "L’Inde rencontre l’Asie"
+   },
+   "text": {
+    "sv": "Indien har rört sig norrut och stöter ihop med Asien. Landet trycks uppåt, och Himalaya börjar bildas. När kollisionen började är osäkert. USGS skriver för 40–50 miljoner år sedan, en studie från 2015 cirka 55, och förslagen går från 70 till 34. På kartan skiljer ett smalt hav ännu Indien från Asien. Kartan är en rekonstruktion, och bergen ritas på den indiska plattan.",
+    "en": "India has moved north and collides with Asia. The land is pushed upwards, and the Himalayas begin to form. When the collision began is uncertain. The USGS says 40–50 million years ago, a study from 2015 about 55, and suggestions range from 70 to 34. On the map a narrow sea still separates India from Asia. The map is a reconstruction, and the mountains are drawn on the Indian plate.",
+    "de": "Indien hat sich nach Norden bewegt und stößt mit Asien zusammen. Das Land wird nach oben gedrückt, und der Himalaya beginnt sich zu bilden. Wann die Kollision begann, ist unsicher. Der USGS nennt vor 40–50 Millionen Jahren, eine Studie von 2015 etwa 55, und die Vorschläge reichen von 70 bis 34. Auf der Karte trennt noch ein schmales Meer Indien von Asien. Die Karte ist eine Rekonstruktion, und die Berge sind auf der Indischen Platte gezeichnet.",
+    "es": "La India se ha desplazado hacia el norte y choca con Asia. El terreno es empujado hacia arriba y el Himalaya empieza a formarse. No se sabe con certeza cuándo comenzó la colisión. El USGS indica hace 40–50 millones de años, un estudio de 2015 unos 55, y las propuestas van de 70 a 34. En el mapa, un mar estrecho separa todavía la India de Asia. El mapa es una reconstrucción y las montañas se dibujan sobre la placa india.",
+    "fr": "L’Inde s’est déplacée vers le nord et entre en collision avec l’Asie. Le terrain est poussé vers le haut, et l’Himalaya commence à se former. La date du début de la collision est incertaine. L’USGS indique il y a 40 à 50 millions d’années, une étude de 2015 environ 55, et les propositions vont de 70 à 34. Sur la carte, une mer étroite sépare encore l’Inde de l’Asie. La carte est une reconstitution, et les montagnes sont dessinées sur la plaque indienne."
+   },
+   "sources": [
+    "usgs-himalaya",
+    "zhu-2015-india-asia",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "alperna-borjar",
+   "ma": 35,
+   "camera": {
+    "lat": 38,
+    "lon": 9,
+    "zoom": 2.4
+   },
+   "status": "belagt",
+   "ranges": [
+    "alperna",
+    "himalaya"
+   ],
+   "title": {
+    "sv": "Alperna börjar resa sig",
+    "en": "The Alps begin to rise",
+    "de": "Die Alpen beginnen sich zu erheben",
+    "es": "Los Alpes empiezan a elevarse",
+    "fr": "Les Alpes commencent à s’élever"
+   },
+   "text": {
+    "sv": "I Europa kolliderar två plattor, den adriatiska och den europeiska. Den stora fasen i Alpernas bildning började för cirka 35 miljoner år sedan, eller tidigare. Då växte bergen snabbt.",
+    "en": "In Europe two plates collide, the Adriatic and the European. The main phase in the formation of the Alps began about 35 million years ago, or earlier. The mountains then grew rapidly.",
+    "de": "In Europa stoßen zwei Platten zusammen, die Adriatische und die Europäische. Die Hauptphase der Alpenbildung begann vor etwa 35 Millionen Jahren oder früher. Damals wuchsen die Berge schnell.",
+    "es": "En Europa chocan dos placas, la adriática y la europea. La fase principal de la formación de los Alpes empezó hace unos 35 millones de años, o antes. Entonces las montañas crecieron con rapidez.",
+    "fr": "En Europe, deux plaques entrent en collision, l’adriatique et l’européenne. La phase principale de la formation des Alpes a commencé il y a environ 35 millions d’années, ou plus tôt. Les montagnes ont alors grandi rapidement."
+   },
+   "sources": [
+    "valla-2021-alps",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "alperna-hoga",
+   "ma": 15,
+   "camera": {
+    "lat": 41,
+    "lon": 10,
+    "zoom": 2.4
+   },
+   "status": "omtvistat",
+   "ranges": [
+    "alperna",
+    "himalaya"
+   ],
+   "title": {
+    "sv": "Alperna har blivit höga",
+    "en": "The Alps have become high",
+    "de": "Die Alpen sind hoch geworden",
+    "es": "Los Alpes ya son altos",
+    "fr": "Les Alpes sont devenues hautes"
+   },
+   "text": {
+    "sv": "Källorna skiljer sig om när Alperna nådde sin höjd. En studie uppskattar att de inte har blivit högre sedan för cirka 20 miljoner år sedan. En annan anger att västra Alperna tidigt var ungefär lika höga som i dag, men att de centrala delarna blev höga i mitten av miocen, för cirka 16–12 miljoner år sedan.",
+    "en": "The sources differ on when the Alps reached their height. One study estimates that they have not become higher since about 20 million years ago. Another says that the Western Alps were about as high as today early on, but that the central parts became high in the middle of the Miocene, about 16–12 million years ago.",
+    "de": "Die Quellen sind uneins, wann die Alpen ihre Höhe erreichten. Eine Studie schätzt, dass sie seit etwa 20 Millionen Jahren nicht höher geworden sind. Eine andere gibt an, dass die Westalpen schon früh etwa so hoch waren wie heute, die zentralen Teile aber erst im mittleren Miozän hoch wurden, vor etwa 16–12 Millionen Jahren.",
+    "es": "Las fuentes difieren sobre cuándo alcanzaron los Alpes su altura. Un estudio estima que no han crecido desde hace unos 20 millones de años. Otro indica que los Alpes occidentales tuvieron pronto una altura parecida a la actual, pero que las partes centrales se hicieron altas a mediados del Mioceno, hace unos 16–12 millones de años.",
+    "fr": "Les sources divergent sur le moment où les Alpes ont atteint leur altitude. Une étude estime qu’elles ne se sont pas élevées davantage depuis environ 20 millions d’années. Une autre indique que les Alpes occidentales étaient très tôt à peu près aussi hautes qu’aujourd’hui, mais que les parties centrales sont devenues hautes au milieu du Miocène, il y a environ 16 à 12 millions d’années."
+   },
+   "sources": [
+    "schlunegger-2015-alps",
+    "valla-2021-alps",
+    "ics-chart-2026-06",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "gamla-och-unga-berg",
+   "ma": 0,
+   "camera": {
+    "lat": 48,
+    "lon": 12,
+    "zoom": 1
+   },
+   "status": "belagt",
+   "ranges": [
+    "appalacherna",
+    "alperna",
+    "himalaya"
+   ],
+   "title": {
+    "sv": "I dag: gamla och unga berg",
+    "en": "Today: old and young mountains",
+    "de": "Heute: alte und junge Berge",
+    "es": "Hoy: montañas viejas y jóvenes",
+    "fr": "Aujourd’hui : montagnes anciennes et jeunes"
+   },
+   "text": {
+    "sv": "Himalaya höjs fortfarande, eftersom Indien fortsätter att tryckas mot Asien. Appalacherna är mycket äldre. Där har kollisionen upphört, och bergen har nötts ned sedan dess, enligt USA:s nationalparksmyndighet i omkring 300 miljoner år. Därför är de lägre i dag än de en gång var.",
+    "en": "The Himalayas are still rising, because India continues to press against Asia. The Appalachians are much older. There the collision has ended, and the mountains have been worn down since then, for about 300 million years according to the US National Park Service. That is why they are lower today than they once were.",
+    "de": "Der Himalaya hebt sich noch immer, weil Indien weiter gegen Asien drückt. Die Appalachen sind viel älter. Dort ist die Kollision beendet, und die Berge werden seitdem abgetragen, laut der US-Nationalparkbehörde seit etwa 300 Millionen Jahren. Deshalb sind sie heute niedriger als früher.",
+    "es": "El Himalaya sigue elevándose, porque la India continúa empujando contra Asia. Los Apalaches son mucho más antiguos. Allí la colisión ha terminado y las montañas se han desgastado desde entonces, durante unos 300 millones de años según el Servicio de Parques Nacionales de EE. UU. Por eso hoy son más bajas que en el pasado.",
+    "fr": "L’Himalaya s’élève toujours, car l’Inde continue de pousser contre l’Asie. Les Appalaches sont beaucoup plus anciennes. Là, la collision a pris fin, et les montagnes s’usent depuis, depuis environ 300 millions d’années selon le Service des parcs nationaux des États-Unis. C’est pourquoi elles sont moins hautes aujourd’hui qu’autrefois."
+   },
+   "sources": [
+    "usgs-himalaya",
+    "nps-collisional-ranges",
+    "paleocoastlines-v7-3"
+   ],
+   "question": {
+    "sv": "Vilken av de tre bergskedjorna är äldst?",
+    "en": "Which of the three mountain ranges is the oldest?",
+    "de": "Welches der drei Gebirge ist das älteste?",
+    "es": "¿Cuál de las tres cordilleras es la más antigua?",
+    "fr": "Laquelle des trois chaînes de montagnes est la plus ancienne ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Appalacherna. De bildades vid kollisioner för cirka 500–300 miljoner år sedan. Himalaya började bildas långt senare.",
+     "en": "The Appalachians. They formed during collisions about 500–300 million years ago. The Himalayas began to form much later.",
+     "de": "Die Appalachen. Sie entstanden bei Kollisionen vor etwa 500–300 Millionen Jahren. Der Himalaya begann sich viel später zu bilden.",
+     "es": "Los Apalaches. Se formaron en colisiones hace unos 500–300 millones de años. El Himalaya empezó a formarse mucho después.",
+     "fr": "Les Appalaches. Elles se sont formées lors de collisions il y a environ 500 à 300 millions d’années. L’Himalaya a commencé à se former bien plus tard."
+    },
+    "sources": [
+     "nps-collisional-ranges",
+     "usgs-himalaya"
+    ]
+   }
+  }
+ ],
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 15,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans och låt klassen se bergen växa medan tiden går. Säg tydligt att figurerna är illustrationer: ingen vet exakt hur höga bergen var. Jämför de olika årtalen i texterna och prata om varför forskare kan komma fram till olika svar. Förslag på tid: 3 minuter start, 9 minuter tur och 3 minuter för den avslutande frågan.",
+   "en": "Go through the tour together and let the class watch the mountains grow as time passes. Make clear that the figures are illustrations: no one knows exactly how high the mountains were. Compare the different dates in the texts and talk about why researchers can reach different answers. Suggested time: 3 minutes to start, 9 minutes for the tour and 3 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse beobachten lassen, wie die Berge mit der Zeit wachsen. Deutlich sagen, dass die Figuren Illustrationen sind: Niemand weiß genau, wie hoch die Berge waren. Die verschiedenen Zeitangaben in den Texten vergleichen und darüber sprechen, warum Forschende zu unterschiedlichen Antworten kommen können. Zeitvorschlag: 3 Minuten Einstieg, 9 Minuten Tour und 3 Minuten für die Abschlussfrage.",
+   "es": "Recorrer la visita en grupo y dejar que la clase vea crecer las montañas con el paso del tiempo. Aclarar que las figuras son ilustraciones: nadie sabe con exactitud qué altura tenían las montañas. Comparar las distintas fechas de los textos y hablar de por qué los investigadores pueden llegar a respuestas diferentes. Tiempo sugerido: 3 minutos de introducción, 9 minutos de recorrido y 3 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble et laisser la classe regarder les montagnes grandir au fil du temps. Préciser que les figures sont des illustrations : personne ne sait exactement quelle était la hauteur des montagnes. Comparer les différentes dates des textes et discuter des raisons pour lesquelles les chercheurs peuvent arriver à des réponses différentes. Durée suggérée : 3 minutes d’introduction, 9 minutes de visite et 3 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Vad har Appalacherna, Himalaya och Alperna gemensamt i hur de bildades?",
+   "en": "What do the Appalachians, the Himalayas and the Alps have in common in how they formed?",
+   "de": "Was haben die Appalachen, der Himalaya und die Alpen in ihrer Entstehung gemeinsam?",
+   "es": "¿Qué tienen en común los Apalaches, el Himalaya y los Alpes en su formación?",
+   "fr": "Qu’ont en commun les Appalaches, l’Himalaya et les Alpes dans leur formation ?"
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "Alla tre bildades när två kontinenter eller plattor kolliderade och landet trycktes ihop och uppåt.",
+    "en": "All three formed when two continents or plates collided and the land was squeezed together and upwards.",
+    "de": "Alle drei entstanden, als zwei Kontinente oder Platten zusammenstießen und das Land zusammen- und nach oben gedrückt wurde.",
+    "es": "Las tres se formaron cuando dos continentes o placas chocaron y el terreno fue comprimido y empujado hacia arriba.",
+    "fr": "Toutes trois se sont formées lorsque deux continents ou plaques sont entrés en collision et que le terrain a été comprimé et poussé vers le haut."
+   },
+   "sources": [
+    "nps-collisional-ranges",
+    "usgs-himalaya",
+    "valla-2021-alps"
+   ]
+  }
+ }
+}

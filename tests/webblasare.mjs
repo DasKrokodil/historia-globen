@@ -21174,6 +21174,40 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Turen Bergskedjorna (#4720): reliefet finns i stegen, växer mellan två steg och försvinner när turen slutar
+  await check('jordens läge: turen Bergskedjorna reser reliefet med tiden och zoomar tillbaka efteråt (#4720)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/bergskedjorna.json')).json()).steps.map(s => ({ title: s.title.sv, ranges: s.ranges })));
+      const card = cp.locator('.geo-tour[data-tour="bergskedjorna"]'), start = cp.locator('.geo-tour-start[data-tour="bergskedjorna"]');
+      await start.waitFor({ state: 'attached', timeout: T.load });
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) await mer.click();
+      await start.click({ timeout: T.step });
+      const lage = () => cp.evaluate(() => Object.fromEntries((document.querySelector('canvas[data-bergskedjor]')?.dataset.bergskedjor ?? '').split(' ').filter(Boolean).map(x => x.split(':')).map(([id, h]) => [id, Number(h)])));
+      const hojder = [];
+      for (const [i, s] of steps.entries()) {
+        await cp.waitForFunction(([title, ids]) => document.querySelector('.geo-tour[data-tour="bergskedjorna"] .geo-tour-title')?.textContent === title
+          && (document.querySelector('canvas[data-bergskedjor]')?.dataset.bergskedjor ?? '').split(' ').map(x => x.split(':')[0]).join() === ids, [s.title, s.ranges.join()], { timeout: T.step });
+        if (i === 1) await cp.waitForFunction(() => document.querySelector('canvas[data-bergskedjor]').dataset.bergskedjor === 'appalacherna:1.00', null, { timeout: T.step });
+        hojder.push(await lage());
+        const v = await cp.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, not: document.querySelector('.geo-tour[data-tour="bergskedjorna"] .geo-tour-note')?.textContent ?? '' }));
+        if (v.over > 0 || !/inte skalenlig/.test(v.not)) throw new Error(`steg ${i + 1}: ${JSON.stringify(v)}`);
+        await card.locator('.geo-play').click({ timeout: T.step }); // Nästa, och Klar i sista steget
+      }
+      if (!(hojder[0].appalacherna < hojder[1].appalacherna)) throw new Error(`bergen växte inte: ${JSON.stringify(hojder)}`);
+      await cp.waitForFunction(() => document.querySelector('canvas[data-bergskedjor]').dataset.bergskedjor === '', null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${steps.length} steg, Appalacherna ${hojder[0].appalacherna} till ${hojder[1].appalacherna}`;
+    } finally { await cp.close(); }
+  });
+
   // Jordens läge, översiktsraden (#1519): hela jordens historia på en rad i ärlig skala; ett drag flyttar tiden också före fanerozoikum, där en förklaring
   // om att kartan saknas står synlig; människans historia ritas inte som ett streck utan förklaras i text.
   await check('jordens läge: översiktsraden visar hela jordens historia, flyttar tiden före fanerozoikum med förklaring och säger att människans historia inte ryms (#1519)', async () => {
