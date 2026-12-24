@@ -1841,6 +1841,8 @@
   "geo.switch.earth": "Histoire de la Terre",
   "geo.crumbs.label": "Niveau de l’histoire de la Terre",
   "geo.crumbs.root": "Histoire de la Terre",
+  "geo.crumbs.rootShort": "Terre",
+  "geo.more": "Plus",
   "geo.crumbs.show": "Afficher {name}",
   "geo.span": "Intervalle de temps : {from} → {to}",
   "geo.mark.today": "Le globe montre la côte actuelle, pas la Terre telle qu’elle était alors. Les continents se trouvaient ailleurs.",
@@ -2209,5 +2211,6 @@
   "prova.rymden.note": "Orbites schématiques, ni positions ni altitudes réelles",
   "prova.rymden.stop": "Arrêter les orbites",
   "prova.rymden.start": "Relancer les orbites",
-  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations"
+  "prova.rymden.rocket": "La fusée et sa trajectoire sont des illustrations",
+  "theme.start.more": "En savoir plus sur le thème"
 }

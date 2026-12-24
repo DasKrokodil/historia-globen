@@ -1841,6 +1841,8 @@
   "geo.switch.earth": "Historia de la Tierra",
   "geo.crumbs.label": "Nivel de la historia de la Tierra",
   "geo.crumbs.root": "Historia de la Tierra",
+  "geo.crumbs.rootShort": "Tierra",
+  "geo.more": "Más",
   "geo.crumbs.show": "Mostrar {name}",
   "geo.span": "Intervalo de tiempo: {from} → {to}",
   "geo.mark.today": "El globo muestra la costa actual, no cómo era la Tierra entonces. Los continentes estaban en otros lugares.",
@@ -2209,5 +2211,6 @@
   "prova.rymden.note": "Órbitas esquemáticas, no posiciones ni alturas reales",
   "prova.rymden.stop": "Detener las órbitas",
   "prova.rymden.start": "Iniciar las órbitas",
-  "prova.rymden.rocket": "El cohete y su trayectoria son ilustraciones"
+  "prova.rymden.rocket": "El cohete y su trayectoria son ilustraciones",
+  "theme.start.more": "Más sobre el tema"
 }
