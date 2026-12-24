@@ -19,6 +19,7 @@ const SCENER = {
   meteor: () => import('./animationer/meteor.js'),
   askmoln: () => import('./animationer/askmoln.js'),
   nedfall: () => import('./animationer/nedfall.js'),
+  minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
   manfard: () => import('./animationer/manfard.js'),
 };
@@ -140,7 +141,9 @@ export async function createAnimationer(app) {
     const spelar = ogonblick.state === 'playing';
     spela.textContent = ui(spelar ? 'animation.stop' : 'moment.replay');
     spela.dataset.state = ogonblick.state;
-    spela.hidden = !spelar && lugn();
+    const fokus = spela === document.activeElement;
+    spela.hidden = !spelar && (lugn() || !!nu?.scen.stilla); // en stilla scen visas en gång, utan Spela om
+    if (spela.hidden && fokus) stang.focus({ preventScroll: true });
   }
   /** Händelsernas färgade sken på kartan släcks för en scen som vill det (utanSken), och tänds igen efteråt. */
   function slack(pa) {
@@ -181,7 +184,7 @@ export async function createAnimationer(app) {
     if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
     om.replaceChildren(mark, ' ', resten);
     resten.append(`${t(post.caption)} `);
-    if (!$('flat-view').hidden) resten.append(`${ui('animation.flat')} ${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
+    if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
     const antal = {};
@@ -220,12 +223,14 @@ export async function createAnimationer(app) {
     rubrik.style.minHeight = '';
     const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
     // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
-    if (smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop();
+    if (!nu.scen.stilla && smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop(); // en stilla scen har ingen rörelse att skymma: där ska kartan stå still
     rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
+    $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (forstaGang && fokusIKort && utanKort.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+    // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
+    if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
   const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
@@ -267,7 +272,7 @@ export async function createAnimationer(app) {
       stada();
       slack(false);
       ruta.hidden = true;
-      $('app').classList.remove('animerar');
+      $('app').classList.remove('animerar', 'utan-kort');
       app.relift?.();
     }
     globe.invalidate();

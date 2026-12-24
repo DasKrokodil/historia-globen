@@ -312,3 +312,15 @@ test('katastroferna: sista steget säger att det var en tragedi, och ett spann a
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(slut[l].includes(ord), l);
   for (const k of ['who-2005-tjernobyl', 'iarc-2006-tjernobyl']) assert.ok(post.sources.includes(k));
 });
+
+test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen rörelse, och dödstalen som spann', () => {
+  const post = animationer.find(m => m.event === 'atombomberna-hiroshima-nagasaki'), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
+  assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), [[1945, 8, 6, '08:15'], [1945, 8, 9, '11:02']]);
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5);
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv[0].includes('8.15') && sv[1].includes('11.02'));
+  for (const t of ['tragedi', '90 000–166 000', '60 000–80 000']) assert.ok(sv.at(-1).includes(t), t);
+  for (const t of ['140 000', '74 000', '110 000']) assert.ok(post.caption.sv.replaceAll('\u00a0', ' ').includes(t), t); // källorna som skiljer sig redovisas
+  const kod = fs.readFileSync(new URL('../js/animationer/minne.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
+});
