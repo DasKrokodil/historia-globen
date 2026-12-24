@@ -91,6 +91,7 @@ export async function createAnimationer(app) {
     // En pixel vid prickens avstånd, inte vid klotets mitt: annars växer prickarna när kameran går nära (1,3 håller storleken i den vanliga vyn)
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
+    const kort = $('detail').hidden || utanKort.matches || nu.scen.utanKort ? null : $('detail').getBoundingClientRect(), duk = kort && globe.canvas.getBoundingClientRect();
     for (const l of nu.lappar) {
       const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
@@ -98,7 +99,8 @@ export async function createAnimationer(app) {
       l.el.style.visibility = fram ? '' : 'hidden';
       if (!fram) continue;
       const b = l.el.offsetWidth, x = l.mitt ? p.x - b / 2 : l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
-      l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(nu.fri ? kl(p.y + l.dy - 14, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : p.y + l.dy - 14)}px)`;
+      const hoger = kort && p.x < kort.left - duk.left && p.y + l.dy + 14 > kort.top - duk.top ? kort.left - duk.left : bredd; // en skylt går inte in under faktarutan
+      l.el.style.transform = `translate(${Math.round(kl(x, 8, hoger - b - 8))}px, ${Math.round(nu.fri ? kl(p.y + l.dy - 14, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : p.y + l.dy - 14)}px)`;
     }
   }
 
@@ -126,6 +128,21 @@ export async function createAnimationer(app) {
     const yta = globe.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), document.querySelector('.timebar'), document.querySelector('.masthead'), document.querySelector('.top-actions')]
       .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
     return freeArea({ w: yta.width, h: yta.height }, rutor);
+  }
+  /**
+   * Samma sak i Platt karta, som andelar av kartbilden (left, top, width, height) och hur stor en skärmpixel är där (px, py). Räknas en gång per
+   * visning, så att en skiss som ritas där ligger still på kartan när man drar i den.
+   */
+  function friKarta(former) {
+    const f = app.flatMap;
+    if (f.hidden || f.region || !f.w || ruta.hidden) return null;
+    if (nu.karta?.for !== innerWidth * 1e4 + innerHeight) {
+      const yta = f.canvas.getBoundingClientRect(), rutor = [ruta, utanKort.matches ? null : $('detail'), ...document.querySelectorAll('.timebar, .masthead, .top-actions, .flat-zoom')]
+        .map(el => el?.getBoundingClientRect()).filter(r => r?.width && r.height).map(r => ({ x0: r.left - yta.left - 8, y0: r.top - yta.top - 8, x1: r.right - yta.left + 8, y1: r.bottom - yta.top + 8 }));
+      const a = freeArea({ w: f.w, h: f.h }, rutor, former), grad = f.degPerPx(), px = grad.lon / 360, py = grad.lat / 180, mitt = f.center;
+      nu.karta = { for: innerWidth * 1e4 + innerHeight, px, py, left: mitt.x + (a.x - f.w / 2) * px, top: mitt.y + (a.y - f.h / 2) * py, width: a.w * px, height: a.h * py };
+    }
+    return nu.karta;
   }
   function visaRam(k) {
     globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
@@ -217,7 +234,7 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri });
+    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -234,6 +251,7 @@ export async function createAnimationer(app) {
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
+    if (!$('flat-view').hidden) { nu.karta = null; app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
     // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
     if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
@@ -302,7 +320,7 @@ export async function createAnimationer(app) {
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
-  new MutationObserver(() => { if (!nu) return; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!nu) return; nu.karta = null; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
   for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
 

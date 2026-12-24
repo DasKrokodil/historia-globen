@@ -15,6 +15,7 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
@@ -70,6 +71,12 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9"
       ]
     },
     {
@@ -1262,6 +1269,7 @@
         "ucdp-prio-acd-261",
         "uee-old-nubian-2024",
         "vallebueno-2023-majs-paredones",
+        "vidal-2016-samalas",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
         "vinther-2016-psittacosaurus",
@@ -5469,6 +5477,7 @@
         "wp-iznik-pottery",
         "wp-ja-kemari",
         "wp-ja-kogyoku",
+        "wp-ja-nagashino",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
@@ -14422,6 +14431,8 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "aichi-nagashino-bafusaku",
+        "chadwick-isandlwana",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
@@ -14431,7 +14442,8 @@
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
-        "tepapa-kalaniopuu-2020"
+        "tepapa-kalaniopuu-2020",
+        "thompson-isandlwana-2007"
       ]
     },
     {
@@ -15158,6 +15170,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",
