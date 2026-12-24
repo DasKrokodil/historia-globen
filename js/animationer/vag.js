@@ -64,7 +64,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   // En plats utan row är där vågen började; point är en plats vars tid inte ska påverka farten (motpunkten)
   const platser = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const r = p.point ? { at: [p.point[1], p.point[0]], h: p.point[2] / 60 } : p.row == null ? { at: fran, h: 0 } : rader[p.row], minuter = borjan.getUTCHours() * 60 + borjan.getUTCMinutes() + Math.round(r.h * 60);
-    return { ...r, etikett: etikett(r.at, text(p.name), p.time ? text(p.time) : klockslag(minuter), { ungefar: !p.time, dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, overst: !!tr.frame }) };
+    return { ...r, namn: `${text(p.name)} ${p.time ? text(p.time) : klockslag(minuter)}`, etikett: etikett(r.at, text(p.name), p.time ? text(p.time) : klockslag(minuter), { ungefar: !p.time, dx: p.side === 'west' ? -12 : 12, dy: p.dy ?? -14, overst: !!tr.frame }) };
   });
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', timeZone: 'UTC' });
   // Fronten som punkter i kartans grader, delad där den bryts av land eller datumlinjen
@@ -80,12 +80,14 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   };
 
   return {
+    platser: tr.frame ? platser.map(p => p.namn).join(', ') : undefined, // för skärmläsare och Platt karta: tiderna som bara står på skyltarna
     egenKlocka: !!tr.clock, langKlocka: !!tr.clock, // ett skalv utan säkert klockslag: rutan räknar timmarna efteråt
     utanKort: !!tr.quiet, utanSken: !!tr.quiet,
     rita(ms) {
       const h = timme(ms), nu = new Date(borjan.getTime() + h * 3600e3), u = skal.material.uniforms;
       u.t.value = h; u.px.value = (tr.frame ? 1 / globe.pxPerR() : globe._pxWorld()) / R;
       for (const p of platser) p.etikett.tand(h >= p.h);
+      if (tr.clockUnit === 'minutes' && h * 12 < 1) return '\u00a0'; // före de första fem minuterna säger skylten 0 min
       if (tr.clock) return text(tr.clock).replace('{time}', tr.clockUnit === 'minutes' ? String(Math.floor(h * 12 + 1e-6) * 5) : formatDecimal(Math.floor(h + 1e-6)));
       return `${datum.format(nu)} ${klockslag(nu.getUTCHours() * 60 + nu.getUTCMinutes())}`;
     },

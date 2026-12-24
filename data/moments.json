@@ -680,11 +680,11 @@
         "wp-365-crete-earthquake"
       ],
       "caption": {
-        "sv": "Ingen mätte vågen. Tiderna är beräknade i nutida modeller, som skiljer sig åt: cirka 80 till 95 minuter till Alexandria. Jordbävningens läge är ungefärligt. Mellan Sicilien och Alexandria är fronten förenklad. Det är osäkert hur svårt själva Alexandria skadades.",
-        "en": "No one measured the wave. The times are calculated in present-day models, which differ: about 80 to 95 minutes to Alexandria. The position of the earthquake is approximate. Between Sicily and Alexandria the front is simplified. How badly Alexandria itself was damaged is uncertain.",
-        "de": "Niemand hat die Welle gemessen. Die Zeiten stammen aus heutigen Modellrechnungen, die voneinander abweichen: etwa 80 bis 95 Minuten bis Alexandria. Die Lage des Bebens ist nur ungefähr bekannt. Zwischen Sizilien und Alexandria ist die Front vereinfacht. Wie schwer Alexandria selbst beschädigt wurde, ist unsicher.",
-        "es": "Nadie midió la ola. Los tiempos están calculados con modelos actuales, que difieren entre sí: entre unos 80 y 95 minutos hasta Alejandría. La posición del terremoto es aproximada. Entre Sicilia y Alejandría el frente está simplificado. No se sabe con certeza cuánto daño sufrió la propia Alejandría.",
-        "fr": "Personne n’a mesuré la vague. Les temps sont calculés par des modèles actuels, qui diffèrent : environ 80 à 95 minutes jusqu’à Alexandrie. La position du séisme est approximative. Entre la Sicile et Alexandrie, le front est simplifié. On ignore à quel point Alexandrie elle-même fut endommagée."
+        "sv": "Ingen mätte vågen. Tiderna är beräknade i nutida modeller, som skiljer sig åt: cirka 80 till 95 minuter till Alexandria. Jordbävningens läge är ungefärligt. Linjerna visar varje halvtimme, inte vågens höjd, och fronten är förenklad. Det är osäkert hur svårt själva Alexandria skadades.",
+        "en": "No one measured the wave. The times are calculated in present-day models, which differ: about 80 to 95 minutes to Alexandria. The position of the earthquake is approximate. The lines mark each half hour, not the height of the wave, and the front is simplified. How badly Alexandria itself was damaged is uncertain.",
+        "de": "Niemand hat die Welle gemessen. Die Zeiten stammen aus heutigen Modellrechnungen, die voneinander abweichen: etwa 80 bis 95 Minuten bis Alexandria. Die Lage des Bebens ist nur ungefähr bekannt. Die Linien zeigen jede halbe Stunde, nicht die Höhe der Welle, und die Front ist vereinfacht. Wie schwer Alexandria selbst beschädigt wurde, ist unsicher.",
+        "es": "Nadie midió la ola. Los tiempos están calculados con modelos actuales, que difieren entre sí: entre unos 80 y 95 minutos hasta Alejandría. La posición del terremoto es aproximada. Las líneas marcan cada media hora, no la altura de la ola, y el frente está simplificado. No se sabe con certeza cuánto daño sufrió la propia Alejandría.",
+        "fr": "Personne n’a mesuré la vague. Les temps sont calculés par des modèles actuels, qui diffèrent : environ 80 à 95 minutes jusqu’à Alexandrie. La position du séisme est approximative. Les lignes marquent chaque demi-heure, pas la hauteur de la vague, et le front est simplifié. On ignore à quel point Alexandrie elle-même fut endommagée."
       },
       "steps": [
         {
