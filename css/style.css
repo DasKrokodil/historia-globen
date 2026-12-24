@@ -6513,6 +6513,6 @@ button.prova-ord-spets { cursor: pointer; }
 @media (max-width: 760px) {
   .animation-ruta { left: 12px; right: 12px; width: auto; }
   .animation-knappar button { flex: 1; justify-content: center; }
-  .app.animerar .detail-card { visibility: hidden; }
 }
+@media (max-width: 1200px) { .app.animerar .detail-card { visibility: hidden; } } /* utanKort i js/animationer.js: där ryms inte rutan, faktarutan och rörelsen */
 @media print { .animation-ruta, #animation-etiketter { display: none; } }

@@ -10433,6 +10433,7 @@
       "sourceIds": [
         "jpl-fireball-2013",
         "jpl-horizons-1p-1066",
+        "jpl-horizons-sol-1066",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
         "jpl-sbdb-c1577-v1",
@@ -13127,6 +13128,7 @@
         "bellows-1923-poetic-edda-intro",
         "bellows-1923-voluspo",
         "wikisource-asc-giles-1066",
+        "wikisource-asc-giles-1066-s138",
         "wikisource-lee-1829-ibn-batuta",
         "ws-es-marti-nuestra-america",
         "ws-es-morelos-sentimientos",

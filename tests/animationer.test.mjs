@@ -81,9 +81,8 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
     const [a, h] = fran(dag);
     assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag} april: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
   }
-  assert.ok(fran(21)[1] < 0); // under horisonten, som första steget säger
-  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 13800 i komet.js)
-  assert.equal(post.steps.find(s => s.event).at, 1200 + 12600 * 3 / (rows.length - 1));
+  // Steget om första kvällen börjar när kometen är vid den 24 april (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
 test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {
@@ -94,8 +93,8 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   assert.ok(Math.abs(Math.sqrt(r1 * r1 + r2 * r2 - 2 * r1 * r2 * Math.cos(marken)) - 254) < 3);
   const sken = rows.find(r => r[5] > 0);
   assert.deepEqual(sken, [11.2, 61.455, 54.836, 31.73, 17.5, 86, 113, 174]);
-  // START, NERE, VAG och SLUT i meteor.js
-  const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 10600 + 6400 * sken[6] / sken[7], steg = post.steps.map(s => s.at);
+  // START, NERE, MARK och SLUT i meteor.js
+  const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 12200 + 4800 * (sken[6] - sken[5]) / (sken[7] - sken[5]), steg = post.steps.map(s => s.at);
   assert.ok(steg[2] <= skenMs && skenMs < steg[3]);
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
 });

@@ -17,7 +17,7 @@ const SCENER = {
 };
 const LAGEN = '.touring, .focusing, .lesson, .comparing, .duk, .region-view'; // lägen med egen kamera eller egna kort: ingen knapp där
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
-const smalt = matchMedia('(max-width: 760px)');
+const smalt = matchMedia('(max-width: 760px)'), utanKort = matchMedia('(max-width: 1200px)'); // utanKort: faktarutan är dold bakom, som i css/style.css
 
 const provyta = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 /** En CSS-variabel ur css/style.css som färg i three.js (webbläsaren räknar ut color-mix). */
@@ -59,7 +59,7 @@ export async function createAnimationer(app) {
   let nu = null; // { post, grupp, scen, lappar, start, forraZoom, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag; tand(true) när animationen har nått dit. */
-  function etikett(at, namn, tid, { dx = 12, dy = -14, ungefar = true } = {}) {
+  function etikett(at, namn, tid, { dx = 12, dy = -14, ungefar = true, dold = false } = {}) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = ungefar ? ui('animation.about', { time: tid }) : tid; span.hidden = true;
     el.append(b, span); etiketter.append(el);
@@ -67,9 +67,9 @@ export async function createAnimationer(app) {
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
-    const lapp = { el, prick, kant, dx, dy, tand: false };
+    const lapp = { el, prick, kant, dx, dy, dold, tand: false }; // dold: syns först när den tänds
     nu.lappar.push(lapp);
-    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     const vy = globe.camera, bredd = globe.canvas.clientWidth, varld = new THREE.Vector3();
@@ -78,7 +78,9 @@ export async function createAnimationer(app) {
     for (const l of nu.lappar) {
       const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = p.facing > 0.12 && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
-      l.el.style.visibility = fram ? '' : 'hidden';
+      const syns = !l.dold || l.tand;
+      l.prick.visible = l.kant.visible = syns;
+      l.el.style.visibility = fram && syns ? '' : 'hidden';
       if (!fram) continue;
       const b = l.el.offsetWidth, x = l.dx < 0 ? p.x + l.dx - b : p.x + l.dx;
       l.el.style.transform = `translate(${Math.round(kl(x, 8, bredd - b - 8))}px, ${Math.round(p.y + l.dy - 14)}px)`;
@@ -151,7 +153,7 @@ export async function createAnimationer(app) {
     $('app').classList.add('animerar');
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (forstaGang && fokusIKort && smalt.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
+    if (forstaGang && fokusIKort && utanKort.matches) (spela.hidden ? stang : spela).focus({ preventScroll: true }); // faktarutan är dold bakom
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
   const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
@@ -184,7 +186,7 @@ export async function createAnimationer(app) {
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
     if (lage === 'still') {
       rita(nu.post.duration);
-      say(ui('animation.sayDone', { text: rubrik.textContent }), 'ogonblick', { priority: 1, immediate: true });
+      say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
       if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
