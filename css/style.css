@@ -5411,7 +5411,7 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-words { grid-column: 1 / -1; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
 .geo-words[hidden], .geo-words [hidden] { display: none; }
 .geo-words-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.geo-words-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-5); }
+.geo-words-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-4); }
 .geo-words-title:focus { outline: none; }
 .geo-words-list { max-height: min(20vh, 200px); overflow-y: auto; font-size: var(--fs-2); line-height: 1.45; }
 .geo-words-list:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
