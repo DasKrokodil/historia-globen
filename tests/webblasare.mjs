@@ -4075,6 +4075,7 @@ async function run(browser, vp) {
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
+      { id: 'attackerna-11-september-2001', scen: 'minne' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
@@ -4090,7 +4091,7 @@ async function run(browser, vp) {
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
         await kort.waitFor({ state: 'visible', timeout: T.load });
         // Katastroferna säger inte Spela (beslut 2026-12-24)
-        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
+        const knapptext = ['vesuvius-79', 'tjernobylkatastrofen', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001'].includes(id) ? 'Visa tid och plats' : 'Spela ögonblick';
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: knappen heter ${await kort.innerText()}`);
         if (!(await kort.getAttribute('aria-label')).startsWith(`${knapptext}: `)) throw new Error(`${id}: skärmläsarnamnet är ${await kort.getAttribute('aria-label')}`);
         /** Antalet bildpunkter i animationens gula färg (--lamp) där klotets yta ligger överst. */
@@ -4118,7 +4119,7 @@ async function run(browser, vp) {
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
         await tp.waitForTimeout(500);
         const efter = await gula();
-        await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${scen}.png`) });
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
         if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);

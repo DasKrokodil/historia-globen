@@ -435,7 +435,84 @@
       ],
       "track": "data/animationer/southern-cross-over-stilla-havet-1928.json"
     },
-    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"}
+    {"event": "tsunamin-i-indiska-oceanen-2004", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2004", "noaa-sos-sumatra-2004", "wp-2004-indian-ocean-tsunami"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland mer på andra platser. En linje för varannan timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes more elsewhere. One line for every two hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehr. Eine Linie je zwei Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces más en otros lugares. Una línea cada dos horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois davantage ailleurs. Une ligne toutes les deux heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 26 december 2004 utlöser ett jordskalv utanför norra Sumatra en tsunami.", "en": "On 26 December 2004 an earthquake off northern Sumatra sets off a tsunami.", "de": "Am 26. Dezember 2004 löst ein Erdbeben vor Nordsumatra einen Tsunami aus.", "es": "El 26 de diciembre de 2004, un terremoto frente al norte de Sumatra provoca un tsunami.", "fr": "Le 26 décembre 2004, un séisme au large du nord de Sumatra déclenche un tsunami."}}, {"at": 4591, "text": {"sv": "Efter knappt två timmar når vågen Phuket i Thailand, och efter drygt två och en halv timme Chennai i Indien.", "en": "After just under two hours the wave reaches Phuket in Thailand, and after just over two and a half hours Chennai in India.", "de": "Nach knapp zwei Stunden erreicht die Welle Phuket in Thailand, nach gut zweieinhalb Stunden Chennai in Indien.", "es": "Tras casi dos horas, la ola llega a Phuket, en Tailandia, y tras algo más de dos horas y media, a Chennai, en la India.", "fr": "En près de deux heures, la vague atteint Phuket, en Thaïlande, et en un peu plus de deux heures et demie, Chennai, en Inde."}}, {"at": 10654, "text": {"sv": "Efter drygt sju timmar når den Seychellerna. Havet saknade varningssystem.", "en": "After just over seven hours it reaches Seychelles. This ocean had no warning system.", "de": "Nach gut sieben Stunden erreicht sie die Seychellen. Für diesen Ozean gab es kein Warnsystem.", "es": "Tras algo más de siete horas llega a Seychelles. Este océano no tenía sistema de alerta.", "fr": "Après plus de sept heures, elle atteint les Seychelles. Cet océan n’avait pas de système d’alerte."}}, {"at": 14999, "text": {"sv": "Efter drygt elva timmar når den Sydafrikas kust.", "en": "After just over eleven hours it reaches the coast of South Africa.", "de": "Nach gut elf Stunden erreicht sie die Küste Südafrikas.", "es": "Tras algo más de once horas llega a la costa de Sudáfrica.", "fr": "Après plus de onze heures, elle atteint la côte de l’Afrique du Sud."}}, {"at": 18100, "text": {"sv": "Det var en tragedi. Människor dog i minst 14 länder runt havet.", "en": "It was a tragedy. People died in at least 14 countries around the ocean.", "de": "Es war eine Tragödie. In mindestens 14 Ländern rund um den Ozean starben Menschen.", "es": "Fue una tragedia. Murieron personas en al menos 14 países en torno al océano.", "fr": "Ce fut une tragédie. Des personnes sont mortes dans au moins 14 pays autour de l’océan."}}], "track": "data/animationer/tsunamin-i-indiska-oceanen-2004.json"},
+    {
+      "event": "attackerna-11-september-2001",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "usa-911-kommissionen-kap1",
+        "usa-911-kommissionen-noter",
+        "usa-911-kommissionen-kap9",
+        "wp-september-11-attacks",
+        "wp-the-pentagon",
+        "wp-flight-93-national-memorial"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats, i östamerikansk sommartid. Planens väg visas inte. De startade från Boston klockan 7.59 och 8.14, Dulles utanför Washington 8.20 och Newark 8.42. En seismisk studie anger 10.06 för Shanksville. Kommissionen som utredde attackerna bedömde den som för osäker och anger 10.03.",
+        "en": "The dots show only time and place, in US Eastern Daylight Time. The planes’ routes are not shown. They took off from Boston at 7.59 and 8.14 a.m., Dulles near Washington at 8.20 and Newark at 8.42. A seismic study gives 10.06 for Shanksville. The commission that investigated the attacks judged it too uncertain and gives 10.03.",
+        "de": "Die Punkte zeigen nur Zeit und Ort, in Sommerzeit der US-Ostküste. Die Flugwege sind nicht gezeigt. Die Flugzeuge starteten in Boston um 7.59 und 8.14 Uhr, in Dulles bei Washington um 8.20 Uhr und in Newark um 8.42 Uhr. Eine seismische Studie nennt für Shanksville 10.06 Uhr. Die Kommission, die die Anschläge untersuchte, hielt sie für zu unsicher und nennt 10.03 Uhr.",
+        "es": "Los puntos muestran solo la hora y el lugar, en hora de verano del este de Estados Unidos. No se muestra la ruta de los aviones. Despegaron de Boston a las 7:59 y a las 8:14, de Dulles, cerca de Washington, a las 8:20 y de Newark a las 8:42. Un estudio sísmico indica las 10:06 para Shanksville. La comisión que investigó los atentados lo consideró demasiado incierto e indica las 10:03.",
+        "fr": "Les points montrent seulement l’heure et le lieu, à l’heure d’été de l’Est des États-Unis. Le trajet des avions n’est pas montré. Ils ont décollé de Boston à 7 h 59 et 8 h 14, de Dulles, près de Washington, à 8 h 20 et de Newark à 8 h 42. Une étude sismique donne 10 h 06 pour Shanksville. La commission d’enquête l’a jugée trop incertaine et donne 10 h 03."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 11 september 2001 kapar al-Qaida fyra passagerarplan i USA. Klockan 8.46 flygs ett in i World Trade Centers norra torn.",
+            "en": "On 11 September 2001, al-Qaeda hijacks four passenger planes in the USA. At 8.46 a.m. one is flown into the World Trade Center’s north tower.",
+            "de": "Am 11. September 2001 entführt al-Qaida vier Passagierflugzeuge in den USA. Um 8.46 Uhr wird eines in den Nordturm des World Trade Center gesteuert.",
+            "es": "El 11 de septiembre de 2001, al-Qaeda secuestra cuatro aviones de pasajeros en EE. UU. A las 8:46, uno es estrellado contra la torre norte del World Trade Center.",
+            "fr": "Le 11 septembre 2001, al-Qaida détourne quatre avions de ligne aux États-Unis. À 8 h 46, l’un est précipité sur la tour nord du World Trade Center."
+          }
+        },
+        {
+          "at": 7700,
+          "text": {
+            "sv": "Klockan 9.03 flygs ett andra plan in i det södra tornet.",
+            "en": "At 9.03 a second plane is flown into the south tower.",
+            "de": "Um 9.03 Uhr wird ein zweites in den Südturm gesteuert.",
+            "es": "A las 9:03, otro es estrellado contra la torre sur.",
+            "fr": "À 9 h 03, un deuxième est précipité sur la tour sud."
+          }
+        },
+        {
+          "at": 10600,
+          "text": {
+            "sv": "Klockan 9.37 flygs ett tredje in i Pentagon i Arlington.",
+            "en": "At 9.37 a third is flown into the Pentagon in Arlington.",
+            "de": "Um 9.37 Uhr wird ein drittes in das Pentagon in Arlington gesteuert.",
+            "es": "A las 9:37, un tercero, contra el Pentágono, en Arlington.",
+            "fr": "À 9 h 37, un troisième est précipité sur le Pentagone, à Arlington."
+          }
+        },
+        {
+          "at": 13900,
+          "text": {
+            "sv": "På det fjärde gör passagerarna uppror. Det störtar vid Shanksville klockan 10.03.",
+            "en": "On the fourth, the passengers fight back. It crashes near Shanksville at 10.03.",
+            "de": "Im vierten wehren sich die Passagiere. Es stürzt um 10.03 Uhr bei Shanksville ab.",
+            "es": "En el cuarto, los pasajeros se rebelan. Se estrella cerca de Shanksville a las 10:03.",
+            "fr": "Dans le quatrième, les passagers se révoltent. Il s’écrase près de Shanksville à 10 h 03."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "Det var en tragedi. Passagerare och besättningar dödades, liksom människor i tornen och i Pentagon, och brandmän, poliser och andra som kom för att hjälpa.",
+            "en": "It was a tragedy. Passengers and crews were killed, as were people in the towers and the Pentagon, and firefighters, police officers and others who came to help.",
+            "de": "Es war eine Tragödie. Passagiere und Besatzungen wurden getötet, Menschen in den Türmen und im Pentagon sowie Feuerwehrleute, Polizisten und andere, die helfen wollten.",
+            "es": "Fue una tragedia. Murieron pasajeros y tripulantes, personas que estaban en las torres y en el Pentágono, y bomberos, policías y otros que acudieron a ayudar.",
+            "fr": "Ce fut une tragédie. Des passagers et des équipages ont été tués, ainsi que des personnes présentes dans les tours et au Pentagone, et des pompiers, des policiers et d’autres venus porter secours."
+          }
+        }
+      ],
+      "track": "data/animationer/attackerna-11-september-2001.json"
+    }
   ],
   "journeys": [
     {
