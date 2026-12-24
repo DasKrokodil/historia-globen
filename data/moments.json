@@ -235,6 +235,27 @@
       "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
     },
     {
+      "event": "ibn-battuta-resa",
+      "type": "animation",
+      "scene": "rutt",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-ibn-battuta", "wp-rihla"],
+      "caption": {"sv": "Linjen följer hans egen berättelse, dikterad ur minnet efter resorna. Forskare tror inte att han såg alla platser, och en del är lånat från andra författare. Streckat: resan till Kina, som vissa forskare ifrågasätter. De tvivelaktiga besöken i Sanaa och Bolghar är utelämnade. Åren är ungefärliga och vägen är förenklad.", "en": "The line follows his own account, dictated from memory after his travels. Scholars do not believe he saw every place, and parts are borrowed from other writers. Dashed: the journey to China, which some scholars question. The doubtful visits to Sana’a and Bolghar are left out. The years are approximate and the route is simplified.", "de": "Die Linie folgt seinem eigenen Bericht, nach den Reisen aus dem Gedächtnis diktiert. Forscher glauben nicht, dass er alle Orte sah, und manches ist von anderen Autoren übernommen. Gestrichelt: die Reise nach China, die manche Forscher anzweifeln. Die zweifelhaften Besuche in Sanaa und Bolghar fehlen. Die Jahre sind ungefähr, der Weg ist vereinfacht.", "es": "La línea sigue su propio relato, dictado de memoria tras los viajes. Los investigadores no creen que viera todos los lugares, y una parte procede de otros autores. En trazos: el viaje a China, que algunos investigadores ponen en duda. Se omiten las visitas dudosas a Saná y Bolghar. Los años son aproximados y la ruta está simplificada.", "fr": "La ligne suit son propre récit, dicté de mémoire après ses voyages. Les chercheurs ne croient pas qu’il ait vu tous les lieux, et une partie est empruntée à d’autres auteurs. En tirets : le voyage en Chine, que certains chercheurs mettent en doute. Les visites douteuses à Sanaa et à Bolghar sont omises. Les années sont approximatives et le trajet est simplifié."},
+      "steps": [
+        {"at": 0, "text": {"sv": "14 juni 1325: Ibn Battuta, 21 år, lämnar Tanger och ska till Mecka.", "en": "14 June 1325: Ibn Battuta, 21, leaves Tangier, bound for Mecca.", "de": "14. Juni 1325: Ibn Battuta, 21, verlässt Tanger, Ziel ist Mekka.", "es": "14 de junio de 1325: Ibn Battuta, de 21 años, sale hacia La Meca.", "fr": "14 juin 1325 : Ibn Battûta, 21 ans, quitte Tanger pour La Mecque."}},
+        {"at": 3214, "text": {"sv": "Efter Mecka reser han vidare, år efter år.", "en": "After Mecca he travels on, year after year.", "de": "Nach Mekka reist er weiter, Jahr um Jahr.", "es": "Tras La Meca sigue viajando, año tras año.", "fr": "Après La Mecque, il repart, année après année."}},
+        {"at": 5628, "text": {"sv": "Han berättar ur minnet långt senare, och årtalen går inte ihop.", "en": "He tells it from memory much later, and the years do not fit.", "de": "Er erzählt viel später aus dem Gedächtnis. Die Jahre passen nicht.", "es": "Lo cuenta de memoria mucho después, y los años no cuadran.", "fr": "Il raconte de mémoire, bien plus tard. Les années se contredisent."}},
+        {"at": 9086, "text": {"sv": "I Delhi stannar han i flera år.", "en": "In Delhi he stays for several years.", "de": "In Delhi bleibt er mehrere Jahre.", "es": "En Delhi se queda varios años.", "fr": "À Delhi, il reste plusieurs années."}},
+        {"at": 11014, "text": {"sv": "Kom han till Kina? Vissa forskare tvivlar.", "en": "Did he reach China? Some scholars doubt it.", "de": "Kam er bis China? Manche Forscher zweifeln.", "es": "¿Llegó a China? Algunos estudiosos lo dudan.", "fr": "A-t-il vu la Chine ? Des chercheurs en doutent."}},
+        {"at": 13441, "text": {"sv": "På hemvägen är han i Damaskus 1348, när pesten härjar.", "en": "On his way home he is in Damascus in 1348, amid the plague.", "de": "Auf dem Heimweg ist er 1348 in Damaskus, als die Pest wütet.", "es": "De regreso está en Damasco en 1348, durante la peste.", "fr": "Au retour, il est à Damas en 1348, en pleine peste."}},
+        {"at": 16143, "text": {"sv": "1349 är han hemma igen. 1352 korsar han Sahara.", "en": "Home in 1349. In 1352 he crosses the Sahara.", "de": "1349 ist er zurück, 1352 quert er die Sahara.", "es": "En 1349 vuelve. En 1352 cruza el Sahara.", "fr": "Retour en 1349. Traversée du Sahara en 1352."}},
+        {"at": 18300, "text": {"sv": "Hemma dikterar han sin bok, Rihla. Den är en viktig källa, men inte allt i den är självupplevt.", "en": "Back home he dictates his book, the Rihla. It is a key source, but not all of it is first-hand.", "de": "Zu Hause diktiert er sein Buch, die Rihla. Sie ist eine wichtige Quelle, aber nicht alles darin hat er selbst erlebt.", "es": "En casa dicta su libro, la Rihla. Es una fuente clave, pero no todo lo vivió él mismo.", "fr": "De retour, il dicte son livre, la Rihla. C’est une source majeure, mais il n’a pas tout vécu lui-même."}}
+      ],
+      "track": "data/animationer/ibn-battuta-resa.json"
+    },
+    {
       "event": "tjernobylkatastrofen",
       "type": "animation",
       "tragedy": true,
@@ -357,6 +378,84 @@
         }
       ],
       "track": "data/animationer/atombomberna-hiroshima-nagasaki.json"
+    },
+    {
+      "event": "attackerna-11-september-2001",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 26000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "usa-911-kommissionen-kap1",
+        "usa-911-kommissionen-noter",
+        "usa-911-kommissionen-kap9",
+        "wp-september-11-attacks",
+        "wp-world-trade-center-1973-2001",
+        "wp-the-pentagon",
+        "wp-flight-93-national-memorial"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tid och plats, i östamerikansk sommartid. Planens väg visas inte. De startade från Boston klockan 7.59 och 8.14, Dulles utanför Washington 8.20 och Newark 8.42. En seismisk studie anger 10.06 för Shanksville. Kommissionen som utredde attackerna anger 10.03, efter färdskrivare och radar, och bedömde studien som för osäker.",
+        "en": "The dots show only time and place, in US Eastern Daylight Time. The planes’ routes are not shown. They took off from Boston at 7.59 and 8.14 a.m., Dulles near Washington at 8.20 and Newark at 8.42. A seismic study gives 10.06 for Shanksville. The commission that investigated the attacks gives 10.03, from flight recorders and radar, and judged the study too uncertain.",
+        "de": "Die Punkte zeigen nur Zeit und Ort, in Sommerzeit der US-Ostküste. Die Flugwege sind nicht gezeigt. Die Flugzeuge starteten in Boston um 7.59 und 8.14 Uhr, in Dulles bei Washington um 8.20 Uhr und in Newark um 8.42 Uhr. Eine seismische Studie nennt für Shanksville 10.06 Uhr. Die Kommission, die die Anschläge untersuchte, nennt nach Flugschreibern und Radar 10.03 Uhr und hielt die Studie für zu unsicher.",
+        "es": "Los puntos muestran solo la hora y el lugar, en hora de verano del este de Estados Unidos. No se muestra la ruta de los aviones. Despegaron de Boston a las 7:59 y a las 8:14, de Dulles, cerca de Washington, a las 8:20 y de Newark a las 8:42. Un estudio sísmico indica las 10:06 para Shanksville. La comisión que investigó los atentados indica las 10:03, según los registradores de vuelo y el radar, y consideró el estudio demasiado incierto.",
+        "fr": "Les points montrent seulement l’heure et le lieu, à l’heure d’été de l’Est des États-Unis. Le trajet des avions n’est pas montré. Ils ont décollé de Boston à 7 h 59 et 8 h 14, de Dulles, près de Washington, à 8 h 20 et de Newark à 8 h 42. Une étude sismique donne 10 h 06 pour Shanksville. La commission d’enquête donne 10 h 03, d’après les enregistreurs de vol et les radars, et a jugé l’étude trop incertaine."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 11 september 2001 kapar al-Qaida fyra passagerarplan i USA. Klockan 8.46 flygs ett in i World Trade Centers norra torn.",
+            "en": "On 11 September 2001, al-Qaeda hijacks four passenger planes in the USA. At 8.46 a.m. one is flown into the World Trade Center’s north tower.",
+            "de": "Am 11. September 2001 entführt al-Qaida vier Passagierflugzeuge in den USA. Um 8.46 Uhr wird eines in den Nordturm des World Trade Center gesteuert.",
+            "es": "El 11 de septiembre de 2001, al-Qaeda secuestra cuatro aviones de pasajeros en EE. UU. A las 8:46, uno es estrellado contra la torre norte del World Trade Center.",
+            "fr": "Le 11 septembre 2001, al-Qaida détourne quatre avions de ligne aux États-Unis. À 8 h 46, l’un est précipité sur la tour nord du World Trade Center."
+          }
+        },
+        {
+          "at": 8500,
+          "text": {
+            "sv": "Klockan 9.03 flygs ett andra plan in i det södra tornet.",
+            "en": "At 9.03 a second plane is flown into the south tower.",
+            "de": "Um 9.03 Uhr wird ein zweites in den Südturm gesteuert.",
+            "es": "A las 9:03, otro es estrellado contra la torre sur.",
+            "fr": "À 9 h 03, un deuxième est précipité sur la tour sud."
+          }
+        },
+        {
+          "at": 13000,
+          "text": {
+            "sv": "Klockan 9.37 flygs ett tredje in i Pentagon i Arlington.",
+            "en": "At 9.37 a third is flown into the Pentagon in Arlington.",
+            "de": "Um 9.37 Uhr wird ein drittes in das Pentagon in Arlington gesteuert.",
+            "es": "A las 9:37, un tercero es estrellado contra el Pentágono, en Arlington.",
+            "fr": "À 9 h 37, un troisième est précipité sur le Pentagone, à Arlington."
+          }
+        },
+        {
+          "at": 17500,
+          "text": {
+            "sv": "På det fjärde gör de ombord uppror. Kaparna störtar planet vid Shanksville klockan 10.03.",
+            "en": "On the fourth, those on board fight back. The hijackers crash it near Shanksville at 10.03.",
+            "de": "Im vierten wehren sich die Menschen. Die Entführer lassen es um 10.03 Uhr bei Shanksville abstürzen.",
+            "es": "En el cuarto, las personas a bordo se rebelan. Los secuestradores lo estrellan en Shanksville a las 10:03.",
+            "fr": "Dans le quatrième, les occupants se révoltent. Les pirates l’écrasent près de Shanksville à 10 h 03."
+          }
+        },
+        {
+          "at": 23000,
+          "text": {
+            "sv": "Det var en tragedi. Alla passagerare och besättningar dödades, liksom människor i tornen och i Pentagon, och brandmän, poliser och andra som kom för att hjälpa.",
+            "en": "It was a tragedy. All the passengers and crews were killed, as were people in the towers and the Pentagon, and firefighters, police officers and others who came to help.",
+            "de": "Es war eine Tragödie. Alle Passagiere und Besatzungen wurden getötet, ebenso Menschen in den Türmen und im Pentagon sowie Feuerwehrleute, Polizisten und andere, die zu Hilfe kamen.",
+            "es": "Fue una tragedia. Mataron a todos los pasajeros y tripulantes, a personas que estaban en las torres y en el Pentágono, y a bomberos, policías y otros que acudieron a ayudar.",
+            "fr": "Ce fut une tragédie. Tous les passagers et les équipages ont été tués, ainsi que des personnes présentes dans les tours et au Pentagone, et des pompiers, des policiers et d’autres venus porter secours."
+          }
+        }
+      ],
+      "track": "data/animationer/attackerna-11-september-2001.json"
     },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
