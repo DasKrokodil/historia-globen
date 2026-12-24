@@ -4073,6 +4073,7 @@ async function run(browser, vp) {
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tjeljabinskmeteoren-2013', scen: 'meteor' },
+      { id: 'tunguskaexplosionen', scen: 'meteor', ar: 1908 },
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
