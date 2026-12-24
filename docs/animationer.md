@@ -37,7 +37,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Skugga längs en bana (byggd) | `manskugga` | minut, latitud, longitud, solens höjd och riktning, bredd | en bantabell | Månskuggan 1919 |
 | Våg eller ringar från en punkt | `vag` | minut, latitud, longitud för varje plats vågen når | ankomsttider på namngivna platser | Tsunamin 1960, Hunga Tonga 2022, Krakatau 1883 |
 | Askmoln eller utbrott (byggd) | `askmoln` | sort, från, till, räckvidd, riktning, räckvidd bakåt | tider, räckvidd och riktning, med spann | Vesuvius 79, Tambora 1815, Thera |
-| Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Sputnik 1 |
+| Bana i rymden eller runt jorden | `bana` | tid och läge på banan | banans mått eller lägen per datum | Halleys komet 1066, Tebbutts komet 1861 (`komet`: raderna kan vara utvalda dagar, och `camera` kan följa med: radens nummer, latitud, longitud, zoom), Sputnik 1 |
 | Rutt med figur (byggd) | `rutt` | figur, timme, latitud, longitud och valfri signal ([datamodell.md](datamodell.md)) | belagda platser med tid eller datum | Lindbergh 1927, Hōkūleʻa 1976, Atlantkabeln 1858 |
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats, eller avståndet till fyndplatserna när dagen är okänd | Tjernobyl 1986, askan från Campi Flegrei |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
