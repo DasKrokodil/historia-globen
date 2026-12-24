@@ -15,11 +15,13 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "agmi-armeniska-folkmordet",
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
         "bulletin-2020-dodstal",
+        "chatfield-kometen-1861",
         "de-jong-boers-1995-tambora",
         "guo-2004-pinatubo-partiklar",
         "guo-2004-pinatubo-so2",
@@ -34,6 +36,7 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "thony-2017-eratosthenes",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -69,6 +72,12 @@
       "license": "Bara länkad källa (FN), ingen text kopierad",
       "sourceIds": [
         "untc-clrtap"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Sveriges riksdag), ingen text kopierad",
+      "sourceIds": [
+        "riksdagen-2009-10-uu9"
       ]
     },
     {
@@ -929,6 +938,7 @@
         "geonames-786714",
         "geonames-864994",
         "geonames-cities15000",
+        "geonames-indien",
         "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
@@ -1250,6 +1260,7 @@
         "ucdp-prio-acd-261",
         "uee-old-nubian-2024",
         "vallebueno-2023-majs-paredones",
+        "vidal-2016-samalas",
         "vijande-vila-2026-trafalgar",
         "vinca-belo-brdo-slut",
         "vinther-2016-psittacosaurus",
@@ -5458,6 +5469,7 @@
         "wp-iznik-pottery",
         "wp-ja-kemari",
         "wp-ja-kogyoku",
+        "wp-ja-nagashino",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
@@ -11224,7 +11236,9 @@
       "sourceIds": [
         "jpl-fireball-2013",
         "jpl-horizons-1p-1066",
+        "jpl-horizons-c1861j1",
         "jpl-horizons-sol-1066",
+        "jpl-horizons-sol-1861",
         "jpl-sbdb-1p-halley",
         "jpl-sbdb-c-43-k1",
         "jpl-sbdb-c1577-v1",
@@ -12395,6 +12409,7 @@
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
+        "kleomedes-botsford-sihler-1915",
         "ks-lag-nationalparken-bjeshket-e-nemuna",
         "la-loubere-1693-siam",
         "lacaille-stjarnkatalog-1847",
@@ -12456,6 +12471,7 @@
         "pg-noli-me-tangere",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
+        "plinius-naturalis-historia-2-eratosthenes",
         "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
@@ -14393,6 +14409,7 @@
         "cbet-3423-chelyabinsk",
         "clark-goddard-1926",
         "esa-shrbeny-chelyabinsk-catalog",
+        "ghp-dandi-march-1930",
         "hawaii-aviation-kingsford-smith",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
@@ -14409,6 +14426,8 @@
     {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
+        "aichi-nagashino-bafusaku",
+        "chadwick-isandlwana",
         "faulkner-mhm-crecy",
         "fordham-oau-charter",
         "froissart-crecy-fordham",
@@ -14418,7 +14437,8 @@
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",
-        "tepapa-kalaniopuu-2020"
+        "tepapa-kalaniopuu-2020",
+        "thompson-isandlwana-2007"
       ]
     },
     {
@@ -15184,6 +15204,7 @@
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-armeniska-folkmordet",
         "ushmm-auschwitz",
         "ushmm-babyn-yar",
         "ushmm-belzec",
