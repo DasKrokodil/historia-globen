@@ -9,7 +9,7 @@ import { kedja, kropp, skulptera } from '../js/jordens-skulptur.js';
 const json = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const src = json('data/sources.json');
 const sources = new Set((Array.isArray(src) ? src : Array.isArray(src.sources) ? src.sources : Object.values(src.sources)).map(s => s.id));
-const bergskedjor = json('data/jordens/bergskedjor.json').items;
+const bergskedjor = json('data/jordens-bergskedjor.json').items;
 const ranges = new Set(bergskedjor.map(b => b.id));
 const dir = new URL('../data/turer/jordens/', import.meta.url);
 

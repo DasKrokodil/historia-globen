@@ -69,7 +69,7 @@ export async function mountGeologicPreview({ store, host, app = null, prova = fa
   // Dinosauriefigurerna (#4709) hämtas bara när det finns ett klot att ställa dem på
   const figures = prova && app?.globe ? (await import('./jordens-figurer.js')).createJordensFigurer(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) : null;
   // Bergskedjorna (#4720) reser sig med tiden i turen Bergskedjorna
-  const ranges = figures ? (await import('./jordens-bergskedjor.js')).createBergskedjor(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, (await load('data/jordens/bergskedjor.json')).items, () => player.ma) : null;
+  const ranges = figures ? (await import('./jordens-bergskedjor.js')).createBergskedjor(app.globe, () => app.globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches, (await load('data/jordens-bergskedjor.json')).items, () => player.ma) : null;
   const tours = turer.map(tour => new EarthTour({ tour, labels: turord.labels, root, host: slider.tourHost, player, store, globe: app?.globe, figures, ranges, openSources, onShow: () => fit?.() }));
   return { scale, player, slider, root, modeSwitch, tours };
 }

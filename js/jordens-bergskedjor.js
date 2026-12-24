@@ -1,5 +1,5 @@
 // Bergskedjorna i turen Bergskedjorna reser sig (#4720, bara ?prova=jorden): ett lågt relief som växer fram på klotet medan tiden går.
-// Läget (linjen och bredden vid varje kartsteg) och spannet kommer ur data/jordens/bergskedjor.json. Formen är en illustration i kod, inte
+// Läget (linjen och bredden vid varje kartsteg) och spannet kommer ur data/jordens-bergskedjor.json. Formen är en illustration i kod, inte
 // skalenlig: höjden är kraftigt överdriven och kammarna är brus, inte riktiga toppar. Inga fakta står här.
 // Lugnt läge och prefers-reduced-motion: reliefet står direkt i den höjd som hör till tiden.
 import { THREE, R, latLonToVec3 } from './globe.js';

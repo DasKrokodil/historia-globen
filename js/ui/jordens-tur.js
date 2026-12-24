@@ -11,7 +11,7 @@ export function maBetween(from, to, k) {
   return k >= 1 ? to : Math.round(from + (to - from) * Math.max(0, k));
 }
 
-/** Problem i en jordtur, som text (tom lista när turen är hel). known.sources: mängden id i data/sources.json, known.ranges: id i data/jordens/bergskedjor.json. */
+/** Problem i en jordtur, som text (tom lista när turen är hel). known.sources: mängden id i data/sources.json, known.ranges: id i data/jordens-bergskedjor.json. */
 export function earthTourProblems(tour, { sources = null, ranges = null, langs = ['sv', 'en', 'de', 'es', 'fr'] } = {}) {
   const out = [];
   const full = (v, where) => { for (const l of langs) if (!v?.[l]?.trim()) out.push(`${where}: text saknas på ${l}`); };

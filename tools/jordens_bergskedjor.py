@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger data/jordens/bergskedjor.json: var bergskedjorna i turen Bergskedjorna reser sig ligger vid varje kartsteg (#4720).
+"""Bygger data/jordens-bergskedjor.json: var bergskedjorna i turen Bergskedjorna reser sig ligger vid varje kartsteg (#4720).
 
 Läget kommer ur två källor och skrivs aldrig för hand:
   1. bergskedjans yta i dag ur Natural Earth 1:10m (ne_10m_geography_regions_polys, public domain). Ytan skärs tvärs över sin
@@ -23,7 +23,7 @@ import forntida_rotation as fr  # noqa: E402
 
 URVAL = ROT / 'data/utkast/jordens-historia/urval-bergskedjor.json'
 STEG = ROT / 'data/forntida-kartsteg.json'
-UT = ROT / 'data/jordens/bergskedjor.json'
+UT = ROT / 'data/jordens-bergskedjor.json'
 
 
 def linje(ring, delar):
