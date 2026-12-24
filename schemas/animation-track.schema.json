@@ -23,6 +23,7 @@
         "properties": {
           "row": { "type": "integer", "minimum": 0 },
           "name": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } },
+          "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart." },
           "wide": { "type": "boolean" }, "left": { "type": "boolean" }, "dy": { "type": "integer" }
         }
       }
