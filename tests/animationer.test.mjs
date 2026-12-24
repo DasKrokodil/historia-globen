@@ -263,6 +263,21 @@ test('Krakatau 1883: Stracheys klockslag, stegen följer dem, och den utjämnade
   assert.ok(Math.abs(mitt.reduce((a, b) => a + b) / 360 - steg) < 0.25, `${mitt.reduce((a, b) => a + b) / 360}`);
 });
 
+test('Kaskadiazonen 1700: simuleringens timlinjer, tio timmar till Kuwagasaki, och klockan visar timmar efter skalvet', () => {
+  const { m, tr, fran } = vagor.find(v => v.m.event === 'jordbavningen-i-kaskadiazonen-1700'), japan = tr.places.find(p => p.row != null), sista = tr.rows.length - 1;
+  assert.equal(japan.row, sista);
+  assert.deepEqual(tr.rows[sista], [39.65, 141.967, 600]);
+  assert.ok(tr.rows.slice(0, sista).every(r => r[2] % 60 === 0 && r[2] >= 240 && r[2] <= 600)); // hela timmar, linje 4 till 10
+  const at = h => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * h / tr.hours);
+  assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), [at(0), at(5), at(10)]);
+  assert.ok(Object.values(tr.clock).every(x => x.includes('{time}')));
+  const platser = tr.rows.map(([lat, lon, min], i) => ({ d: vinkel(fran, [lon, lat]), az: riktning(fran, [lon, lat]), h: min / 60, vikt: i === sista ? 6 : 1 }));
+  const fart = fartRunt(platser.map(p => ({ ...p, fart: p.d / p.h })));
+  for (const [i, p] of platser.entries()) assert.ok(Math.abs(p.d / fart[Math.round(p.az) % 360] - p.h) < (i === sista ? 0.5 : 1), `rad ${i}: ${(p.d / fart[Math.round(p.az) % 360]).toFixed(2)} mot ${p.h} h`);
+  const hawaii = [-157, 20.5], h = vinkel(fran, hawaii) / fart[Math.round(riktning(fran, hawaii)) % 360];
+  assert.ok(Math.abs(h - 5) < 0.5, `Hawaii efter ${h.toFixed(1)} h`);
+});
+
 const kabel = animationer.find(m => m.event === 'atlantkabeln-1858'), kabelTrack = las(kabel.track);
 const agamemnon = kabelTrack.rows.filter(r => r[0] === 0), niagara = kabelTrack.rows.filter(r => r[0] === 1);
 const sjomil = v => v * 180 / Math.PI * 60;
@@ -372,14 +387,15 @@ test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på sa
   assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
   const dag = r => dagMitt(r[2], r[3], 1), nar = d => new Date(Date.parse(tr.start) + d * 864e5).toISOString().slice(5, 13);
   const ort = namn => nar(dag(tr.rows[tr.places.find(p => p.name.sv === namn).row]));
-  assert.deepEqual(['Tambora', 'Banyuwangi', 'Makassar'].map(ort), ['04-10T18', '04-11T14', '04-12T11']);
+  assert.deepEqual(['Tambora', 'Banyuwangi', 'Makassar'].map(ort), ['04-10T18', '04-11T14', '04-11T11']);
+  assert.match(post.caption.sv, /Makassar är en tolkning/); // rapporten skriver den 12 april, men dess egna tider pekar på den 11
   const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: dagMitt(r[2], r[3], i) }));
+  assert.ok(dagVid(platser, [108.56, -6.73], ...tr.reach).tat < 0.01 && dagVid(platser, [110.42, -6.99], ...tr.reach).tat < 0.35); // väster om Semarang skymdes solen inte
   for (const p of platser) assert.ok(Math.abs(dagVid(platser, p.at).dag - p.dag) < 0.25, String(p.at)); // utjämningen flyttar ingen ort mer än sex timmar
   const vid = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
   assert.equal(nar(vid(post.steps[1].at)).slice(0, 5), '04-10');
   assert.equal(nar(vid(post.steps[2].at)).slice(0, 5), '04-12');
   assert.ok(post.tragedy && post.steps.at(-1).text.sv.includes('tragedi'));
-  assert.ok(Math.abs(vinkel(platser[0].at, platser[5].at) * 6371 - 380) < 20); // "nästan 40 mil" till Makassar
   assert.equal(dagMitt(1, 1, 1), 1.5); // hela dygn räknas mitt på dagen, som i Tjernobyl
 });
 

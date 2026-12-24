@@ -23,6 +23,7 @@
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
         "jungers-2016-body-size",
+        "klingaman-2013-tambora",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
@@ -14001,6 +14002,12 @@
       "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "ws-id-proklamasi-1945"
+      ]
+    },
+    {
+      "license": "Public domain i USA (NOAA, federal myndighet)",
+      "sourceIds": [
+        "noaa-ncei-tsunami-1700"
       ]
     },
     {
