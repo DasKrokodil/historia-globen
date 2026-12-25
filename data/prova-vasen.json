@@ -369,12 +369,12 @@
         "en": "Sweden and Norway"
       },
       "tale": {
-        "sv": "Hon bestämmer över skogen och djuren där. Framifrån ser hon ut som en vacker kvinna, men ryggen är ihålig som en murken trädstam, och ibland har hon svans. Hon kan få män att gå vilse. En jägare kan få hennes hjälp, eller hennes straff.",
-        "en": "She rules the forest and its animals. From the front she looks like a beautiful woman, but her back is hollow like a rotten tree trunk, and sometimes she has a tail. She can make men lose their way. A hunter may get her help, or her punishment."
+        "sv": "Hon bestämmer över skogen och djuren där. Framifrån är hon en vacker kvinna, men vänder hon sig om syns det att ryggen är ihålig, som om hon vore gjord av gammalt trä. Ibland har hon svans. Hon kan få män att gå vilse. En jägare kan få hennes hjälp, eller hennes straff.",
+        "en": "She rules the forest and its animals. From the front she is a beautiful woman, but when she turns around you see that her back is hollow, as if she were made of old wood. Sometimes she has a tail. She can make men lose their way. A hunter may get her help, or her punishment."
       },
       "origin": {
-        "sv": "I Sverige berättades det mest om henne i söder och i mitten av landet. Ett rå är ett väsen som har makt över en plats, och det fanns också bergsrån, sjörån och gruvrån. I Norge heter hon hulder och kan bergta folk: locka till sig dem och inte släppa dem. Klänningen är påhittad.",
-        "en": "In Sweden most stories about her come from the south and the middle of the country. A rå is a being with power over a place, and there were also rår of mountains, lakes and mines. In Norway she is called hulder and can lure people to her and not let them go. The dress is made up."
+        "sv": "I Sverige berättades det mest om henne i söder och i mitten av landet. Ett rå är ett väsen som har makt över en plats, och även berg, sjöar och gruvor kunde ha sina egna. I Norge finns ett liknande väsen, hulder (huldra). Hon kan bergta folk: den som lockas med kan bli kvar hos henne för alltid. Klänningen är påhittad.",
+        "en": "In Sweden most stories about her come from the south and the middle of the country. A rå is a being with power over a place, and mountains, lakes and mines could have their own. Norway has a similar being, the hulder (huldra). She can lure people into the forest or the mountain, and they may have to stay for ever. The dress is made up."
       },
       "review": "source-checked",
       "sources": [
@@ -448,8 +448,8 @@
         "en": "A small bearded shoemaker who would rather be left alone and likes to play tricks on people. He is said to have his own pot of gold, often where the rainbow ends."
       },
       "origin": {
-        "sv": "Berättelser om sådana här väsen går tillbaka till 700-talet. I dag ritas han oftast i grönt, men i äldre berättelser var kläderna röda. Därför har figuren röd rock.",
-        "en": "Stories about beings like him go back to the 700s. Today he is mostly drawn in green, but in older versions his clothes were red. That is why the figure wears a red coat."
+        "sv": "Väsen som liknar honom finns i berättelser från 700-talet. I dag ritas han oftast i grönt. Enligt Live Science var tidiga varianter klädda i rött, medan EBSCO beskriver en grön dräkt. Figuren här är en tolkning och har röd rock efter Live Science.",
+        "en": "Beings like him appear in stories from the 700s. Today he is mostly drawn in green. According to Live Science, early versions were dressed in red, while EBSCO describes a green outfit. The figure here is an interpretation, with a red coat after Live Science."
       },
       "review": "source-checked",
       "sources": [
@@ -461,7 +461,11 @@
           "title": "Leprechauns: Facts About the Irish Trickster Fairy, Live Science",
           "url": "https://www.livescience.com/37626-leprechauns.html"
         }
-      ]
+      ],
+      "note": {
+        "sv": "Källorna skiljer sig om färgen på kläderna.",
+        "en": "The sources differ on the colour of his clothes."
+      }
     },
     {
       "id": "minotauros",
@@ -506,12 +510,12 @@
         "en": "Ancient Egypt"
       },
       "tale": {
-        "sv": "Efter döden vägdes hjärtat mot sanningen. Bredvid vågen väntade Ammut, med krokodilens huvud, lejonets kropp och flodhästens bakdel. Den som inte klarade provet blev uppslukad.",
-        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut, with the head of a crocodile, the body of a lion and the hindquarters of a hippopotamus. Anyone who failed the test was swallowed."
+        "sv": "Efter döden vägdes hjärtat mot sanningen. Bredvid vågen väntade Ammut. Hon var delvis krokodil, delvis lejon och delvis flodhäst. Den som inte klarade provet blev uppslukad.",
+        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut. She was part crocodile, part lion and part hippopotamus. Anyone who failed the test was swallowed."
       },
       "origin": {
-        "sv": "Hon finns på bilder i Dödsboken, till det som kallas kapitel 125. Namnet betyder ungefär den som slukar de döda. Platsen på kartan, vid Luxor, är vald.",
-        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. The place on the map, near Luxor, is a choice."
+        "sv": "Hon finns på bilder i Dödsboken, till det som kallas formel 125. Namnet betyder ungefär den som slukar de döda. Föreställningarna skiftade: i senare tid kunde hon i stället straffa med kniv eller spruta eld. Platsen på kartan, vid Luxor, är vald.",
+        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. Beliefs varied: in later times she could instead punish with a knife or spit fire. The place on the map, near Luxor, is a choice."
       },
       "review": "source-checked",
       "sources": [
@@ -548,12 +552,12 @@
         "en": "Chiloé, Chile"
       },
       "tale": {
-        "sv": "Ett spökskepp med trollkarlar ombord som far fram i dimman om natten, med ljus och festmusik. Jagar någon skeppet kan det förvandla sig till en klippa, en stock eller tång.",
-        "en": "A ghost ship crewed by sorcerers that sails through the fog at night, with lights and party music. If anyone chases it, it can turn into a rock, a log or seaweed."
+        "sv": "Enligt sägnen far ett spökskepp med trollkarlar ombord fram i dimman om natten, med ljus och festmusik. Det sägs att skeppet kan förvandla sig till en klippa, en stock eller tång om någon jagar det.",
+        "en": "According to the legend, a ghost ship crewed by sorcerers sails through the fog at night, with lights and party music. It is said that the ship can turn into a rock, a log or seaweed if anyone chases it."
       },
       "origin": {
-        "sv": "Sägnen kommer från öarna i Chiloé i södra Chile. Blev en köpman plötsligt rik sades det att han gjorde affärer med skeppet. Författaren Magdalena Petit skrev en roman om det, som fick pris 1946.",
-        "en": "The legend comes from the islands of Chiloé in southern Chile. If a merchant suddenly grew rich, people said he was doing business with the ship. The writer Magdalena Petit wrote a novel about it, which won a prize in 1946."
+        "sv": "Sägnen kommer från öarna i Chiloé i södra Chile och återges här efter Chile Travel. Blev en köpman plötsligt rik sades det att han gjorde affärer med skeppet. Enligt Memoria Chilena skrev författaren Magdalena Petit en roman om det, som fick Premio Municipal 1946. Vi har inte kontrollerat om den är levande tro i dag.",
+        "en": "The legend comes from the islands of Chiloé in southern Chile and is retold here from Chile Travel. If a merchant suddenly grew rich, people said he was doing business with the ship. According to Memoria Chilena, the writer Magdalena Petit wrote a novel about it, which won the Premio Municipal in 1946. We have not checked whether it is living belief today."
       },
       "review": "source-checked",
       "sources": [
