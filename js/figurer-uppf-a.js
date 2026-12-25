@@ -77,15 +77,5 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       }
       stenDel(fig, new THREE.TorusGeometry(0.075, 0.03, 6, 14), MORKT, 0, 0.66, 0.02, false).rotation.x = Math.PI / 2;
     },
-    // Slipade stenyxan: blank yxegg i klyvt träskaft
-    'hafted-axe'(fig) {
-      sockel(fig, 0.6, 0.35, 0xb7a380);
-      ror(fig, [0.22, 0.06, 0], [0.0, 1.06, 0], 0.055, TRA);
-      for (const z of [-0.075, 0.075]) ror(fig, [0.01, 1.0, z * 0.3], [-0.04, 1.26, z], 0.035, TRA);
-      const egg = stenDel(fig, platt([[0.25, -0.09], [0.22, 0.09], [-0.18, 0.19], [-0.36, 0.14], [-0.42, 0], [-0.36, -0.16], [-0.18, -0.2]], 0.12), 0x4f6660, -0.07, 1.04, 0);
-      egg.material.flatShading = false; egg.material.emissive.set(0x25342f);
-      stenDel(fig, platt([[-0.36, 0.14], [-0.42, 0], [-0.36, -0.16], [-0.32, 0]], 0.13), 0xbfd4cc, -0.07, 1.04, 0, false);
-      for (const y of [0.9, 1.18]) stenDel(fig, new THREE.TorusGeometry(0.075, 0.025, 6, 14), 0xc9a878, y > 1 ? -0.02 : 0.035, y, 0, false).rotation.x = Math.PI / 2;
-    },
   };
 }

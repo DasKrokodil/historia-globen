@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac,
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, STEN = 0xcfc4ac,
     JARN = 0x7d7a74, ROTT = 0xb23b2a, VATTEN = 0x3f7fa6, GRONT = 0x5f8a3f;
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r, kant = false) => {
@@ -20,21 +20,8 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
     m.rotation.x = Math.PI / 2;
     return m;
   };
-  const ring = (fig, r, t, farg, x, y, z, bage = Math.PI * 2) => stenDel(fig, new THREE.TorusGeometry(r, t, 6, 24, bage), farg, x, y, z, false);
 
   return {
-    // Universitetet: en uppslagen bok på en pulpet
-    'open-book-lectern'(fig) {
-      sockel(fig, 0.6, 0.45, TRA);
-      stenDel(fig, stolpe(0.07, 0.1, 0.52, 8), TRA, 0, 0.33, 0);
-      const bok = new THREE.Group(); bok.position.set(0, 0.74, 0.02); bok.rotation.x = -0.55; fig.add(bok);
-      stenDel(bok, lada(1.08, 0.66, 0.05), ROTT, 0, 0, -0.03);
-      for (const s of [-1, 1]) {
-        const sida = stenDel(bok, lada(0.48, 0.58, 0.07), VITT, s * 0.245, 0, 0.03); sida.rotation.y = -s * 0.18;
-        for (let i = 0; i < 5; i++) stenDel(sida, lada(0.34, 0.028, 0.005), MORKT, 0, 0.19 - i * 0.095, 0.039, false);
-      }
-      stenDel(fig, lada(0.8, 0.06, 0.12), TRA, 0, 0.49, 0.22);
-    },
     // Algebran: bokstaven x i en kvadrat
     'x-in-square'(fig) {
       sockel(fig, 0.6, 0.3);
@@ -68,19 +55,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const v = i * Math.PI / 3, r = i < 6 ? 0.075 : 0;
         skiva(snett, 0.036, 0.04, 0xe08a45, Math.cos(v) * r, Math.sin(v) * r, 0.21, false);
       }
-    },
-    // Fonautografen: en stor tratt med ett stift mot en vals
-    'phonautograph-funnel'(fig) {
-      sockel(fig, 1.25, 0.45, TRA);
-      stenDel(fig, new THREE.CylinderGeometry(0.34, 0.07, 0.6, 18, 1, true), MASSING, -0.3, 0.55, 0).rotation.z = Math.PI / 2 + 0.15;
-      stenDel(fig, new THREE.CircleGeometry(0.3, 18), MORKT, -0.53, 0.585, 0, false).rotation.y = -Math.PI / 2;
-      ror(fig, [-0.25, 0.06, 0], [-0.25, 0.45, 0], 0.035, TRA);
-      ror(fig, [0, 0.51, 0], [0.24, 0.56, 0], 0.012, SVART);
-      stenDel(fig, stolpe(0.2, 0.2, 0.48, 20), SVART, 0.42, 0.5, -0.04).rotation.x = Math.PI / 2;
-      ring(fig, 0.203, 0.008, VITT, 0.42, 0.5, 0.05);
-      ring(fig, 0.203, 0.008, VITT, 0.42, 0.5, -0.1);
-      for (const z of [-0.33, 0.25]) stenDel(fig, lada(0.14, 0.46, 0.04), TRA, 0.42, 0.29, z);
-      ror(fig, [0.42, 0.5, -0.34], [0.42, 0.5, 0.34], 0.022, JARN);
     },
     // Oljeborrtorn av trä
     'oil-derrick'(fig) {
