@@ -815,6 +815,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'samalas-utbrottet-1257',
     'spanska-sjukan',
     'storeggaskredet',
+    'taget-over-balt-1658',
     'tambora-1815',
     'titanic-sjunker',
     'tjernobylkatastrofen',

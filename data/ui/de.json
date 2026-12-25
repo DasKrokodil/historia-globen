@@ -1674,6 +1674,8 @@
   "moment.played": "Augenblick abgespielt",
   "moment.playLabel": "Augenblick abspielen: {title}",
   "moment.showLabel": "Zeit und Ort anzeigen: {title}",
+  "moment.again": "Noch einmal zeigen",
+  "moment.againLabel": "Noch einmal zeigen: {title}",
   "moment.sayPlaying": "Der Augenblick läuft auf der Karte: {title}",
   "moment.sayDone": "Der Augenblick ist vorbei. Der Ort bleibt auf der Karte markiert: {title}",
   "moment.hint": "Der Ring zeigt, wo es geschah. Wählen Sie ein anderes Ereignis oder schließen Sie das Faktenfeld, um ihn zu entfernen.",

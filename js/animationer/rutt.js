@@ -10,6 +10,7 @@ import { skattskepp, atlantangare } from '../figurer-skepp.js';
 import { FARDER } from '../figurer-farder.js';
 import { farkoster } from '../figurer-farkoster.js';
 import { vandraren } from '../figurer-vandrare.js';
+import { truppform } from '../figurer-trupper.js';
 import { kollision } from './kollision.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
 
@@ -33,6 +34,17 @@ const fard = (namn, bygg = FARDER[namn]) => fig => {
   const { min, max } = new THREE.Box3().setFromObject(hel), langd = max.x - min.x;
   hel.scale.setScalar(1 / langd); hel.position.x = -(min.x + max.x) / 2 / langd;
   fig.add(hel);
+};
+/** En här på väg (#4925): ryttare och fotfolk ur js/figurer-trupper.js i en gles rad med ansiktet mot +x, krympt till längden 1. */
+const vinterhar = fig => {
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, color: new THREE.Color(1.7, 1.65, 1.55) }), hel = new THREE.Group();
+  for (const [namn, x, z, h] of [['cuirassier-horse', 0.95, 0.1, 0.95], ['cuirassier-horse', 0.3, -0.4, 0.95], ['pike-foot', -0.35, 0.25, 0.7], ['musketeer-foot', -0.62, -0.25, 0.7], ['musketeer-foot', -0.95, 0.2, 0.7]]) {
+    const geo = truppform(namn, '#4c6076', 0.02); geo.computeBoundingBox();
+    const m = new THREE.Mesh(geo, mat), langre = namn === 'pike-foot' ? 1.45 : 1;
+    m.scale.setScalar(h * langre / (geo.boundingBox.max.y - geo.boundingBox.min.y)); m.position.set(x, -geo.boundingBox.min.y * m.scale.y, z); m.rotation.y = Math.PI / 2; hel.add(m);
+  }
+  const { min, max } = new THREE.Box3().setFromObject(hel), langd = max.x - min.x;
+  hel.scale.setScalar(1 / langd); hel.position.x = -(min.x + max.x) / 2 / langd; fig.add(hel);
 };
 /** Med frame ritas linjen utan djup: figuren ritas då efter den, så att linjen inte går över skrovet. */
 const overst = bygg => fig => { bygg(fig); fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 8; } }); };
@@ -58,9 +70,31 @@ const FIGURER_3D = {
   'jupiter-locomotive': { bygg: fard('jupiter-locomotive'), px: [76, 58], hog: 0.4 },
   'up119-locomotive': { bygg: fard('up119-locomotive'), px: [76, 58], hog: 0.4 },
   'envoy-rider': { bygg: fard('envoy-rider'), px: [80, 62], hog: 0.55 },
+  'winter-army': { bygg: vinterhar, px: [104, 84], hog: 0.6 },
 };
+/** Is på vattnet längs vägen (ice i track, km åt var sida): en mjuk ljus yta med sprickor, där landet skärs bort med samma kustkarta som utsnittet. Schematisk. */
+function isyta(globe, [v, s, o, n], rader, km) {
+  const B = 1280, H = Math.round(B * (n - s) / (o - v) / Math.cos((s + n) * Math.PI / 360)), duk = document.createElement('canvas'); duk.width = B; duk.height = H;
+  const ctx = duk.getContext('2d'), x = lon => (lon - v) / (o - v) * B, y = lat => (n - lat) / (n - s) * H, bredd = km / 111.2 / (n - s) * H;
+  const karta = new THREE.CanvasTexture(duk), geo = new THREE.BufferGeometry(), N = 24, pos = [], uv = [], index = []; karta.colorSpace = THREE.SRGBColorSpace;
+  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { pos.push(...latLonToVec3(s + (n - s) * j / N, v + (o - v) * i / N, R * 1.0003).toArray()); uv.push(i / N, j / N); if (i < N && j < N) { const a = j * (N + 1) + i; index.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1); } }
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(index); geo.addEventListener('dispose', () => karta.dispose());
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: karta, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide })); m.renderOrder = 1; m.visible = false;
+  globe.detail.loadFineLand().then(land => {
+    if (!land) return; // utan kustkartan skulle isen täcka land
+    const vag = () => { ctx.beginPath(); rader.forEach((r, i) => ctx[i ? 'lineTo' : 'moveTo'](x(r[LON]), y(r[LAT]))); };
+    ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(226,236,240,0.16)';
+    for (let i = 0; i < 9; i++) { vag(); ctx.lineWidth = bredd * 2 * (1 - i * 0.07); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-atop'; ctx.strokeStyle = 'rgba(92,124,146,0.5)'; ctx.lineWidth = 1.2; // sprickor, samma varje gång
+    for (let i = 0; i < 420; i++) { let a = (i * 0.61803 % 1) * B, b = (i * 0.75488 % 1) * H, w = i * 2.4; ctx.beginPath(); ctx.moveTo(a, b); for (let k = 0; k < 4; k++) { w += Math.sin(i * 7.1 + k * 3.3) * 0.9; a += Math.cos(w) * 13; b += Math.sin(w) * 13; ctx.lineTo(a, b); } ctx.stroke(); }
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+    const kx = B / (o - v) * 360 / land.width, ky = H / (n - s) * 180 / land.height; ctx.setTransform(kx, 0, 0, ky, x(-180), y(90)); ctx.fill(new Path2D(land.path)); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    karta.needsUpdate = true; m.visible = true; globe.invalidate();
+  });
+  return m;
+}
 const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
-const TILL_LANDS = new Set(['walker', 'envoy-rider', 'northumbrian-locomotive', 'jupiter-locomotive', 'up119-locomotive']);
+const TILL_LANDS = new Set(['walker', 'envoy-rider', 'winter-army', 'northumbrian-locomotive', 'jupiter-locomotive', 'up119-locomotive']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) {
@@ -74,6 +108,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   // Med frame visas ett litet område stilla: där räknas måtten vid klotets yta, och linjen byggs om när kameran flyger in så att den är lika tjock på skärmen
   const pixel = () => (frame ? 1 / globe.pxPerR() : globe._pxWorld());
   const ram = frame && { type: 'Polygon', coordinates: [[[frame[0], frame[1]], [frame[2], frame[1]], [frame[2], frame[3]], [frame[0], frame[3]], [frame[0], frame[1]]]] };
+  if (frame && post.track.ice) grupp.add(isyta(globe, frame, rows, post.track.ice));
   const farger = { linje: farg('--lamp'), tyst: farg('--parchment-dim') };
   const material = (color, mer) => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, ...mer });
 

@@ -225,7 +225,7 @@ export async function createAnimationer(app) {
   }
   function synkaKnappar() {
     const spelar = ogonblick.state === 'playing';
-    spela.textContent = ui(spelar ? 'animation.stop' : nu?.post.tragedy ? 'moment.show' : 'moment.replay');
+    spela.textContent = ui(spelar ? 'animation.stop' : nu?.post.scene === 'slagfalt' ? 'moment.again' : nu?.post.tragedy ? 'moment.show' : 'moment.replay');
     spela.dataset.state = ogonblick.state;
     const fokus = spela === document.activeElement;
     spela.hidden = !spelar && (lugn() || !!nu?.scen.stilla); // en stilla scen visas en gång, utan Spela om
@@ -379,7 +379,7 @@ export async function createAnimationer(app) {
   panel.momentFor = e => {
     if (!arAnimation(e.id)) return forutMoment(e);
     const m = $('app').matches(LAGEN) ? null : ogonblick.momentFor(e.id);
-    return m && { state: ogonblick.eventId === e.id ? ogonblick.state : 'idle', replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy };
+    return m && { state: ogonblick.eventId === e.id ? ogonblick.state : 'idle', replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy, battle: ogonblick.items.get(e.id).scene === 'slagfalt' };
   };
   panel.onMoment = e => {
     if (!arAnimation(e.id)) return forutTryck(e);
@@ -389,7 +389,7 @@ export async function createAnimationer(app) {
     const id = ogonblick.eventId;
     if (!nu && !arAnimation(id)) return forutLage(lage);
     const e = data.byId[$('detail').dataset.eventId];
-    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy });
+    if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy, battle: ogonblick.items.get(e.id).scene === 'slagfalt' });
     globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
     synkaKnappar();
     if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
