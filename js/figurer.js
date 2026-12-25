@@ -12,7 +12,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
-import { FARDER } from './figurer-farder.js';
+import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
@@ -32,6 +32,7 @@ import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
+import { verk } from './figurer-verk.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -98,20 +99,6 @@ function byggSkepp(farg) {
  * ungefär 1. Formerna är förenklade efter händelsernas egna foton och är illustrationer, inga rekonstruktioner.
  */
 export const FORMER = {
-  // Åttondelsnot (#4723): snett ovalt nothuvud, skaft och flagga
-  'music-note'(fig) {
-    const mork = 0x33261a;
-    const huvud = stenDel(fig, new THREE.SphereGeometry(0.24, 16, 10), mork, -0.12, 0.2, 0, false);
-    huvud.scale.set(1.25, 0.8, 0.6);
-    huvud.rotation.z = 0.35;
-    stenDel(fig, stolpe(0.035, 0.035, 0.95, 8), mork, 0.14, 0.7, 0, false);
-    const flagga = new THREE.Shape();
-    flagga.moveTo(0, 0); flagga.quadraticCurveTo(0.06, -0.22, 0.3, -0.34); flagga.quadraticCurveTo(0.42, -0.5, 0.28, -0.7);
-    flagga.quadraticCurveTo(0.32, -0.5, 0.18, -0.42); flagga.quadraticCurveTo(0.06, -0.34, 0, -0.32);
-    const geo = new THREE.ExtrudeGeometry(flagga, { depth: 0.06, bevelEnabled: false });
-    geo.translate(0, 0, -0.03);
-    stenDel(fig, geo, mork, 0.15, 1.17, 0, false);
-  },
   // Flygel (#4723): svängd kropp med uppfällt lock, klaviatur framtill och tre ben
   'grand-piano'(fig) {
     const lack = 0x3a2a1c;
@@ -299,29 +286,6 @@ export const FORMER = {
     for (let i = 0; i < 6; i++) { const v = i / 6 * Math.PI * 2 + 0.5; pelare(Math.sin(v) * 0.45, Math.cos(v) * 0.45, 0.27, v); }
     for (const x of [-0.14, 0.14]) pelare(x, 0, 0.55, 0.3);
   },
-  // Vasa: högt örlogsskepp med hög akter, tre master och segel, på en sockel
-  galleon(fig) {
-    const tra = 0x6e4a26, duk = 0xf1e3c0;
-    stenDel(fig, lada(0.6, 0.08, 0.3), 0x2f5d78, 0, 0.04, 0);
-    const skrov = new THREE.Shape();
-    [[-0.55, 0.52], [-0.34, 0.5], [-0.3, 0.34], [0.3, 0.32], [0.62, 0.44], [0.4, 0.1], [-0.4, 0.1]].forEach(([x, y], i) => skrov[i ? 'lineTo' : 'moveTo'](x, y));
-    const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.22, bevelEnabled: false }); geo.translate(0, 0, -0.11);
-    stenDel(fig, geo, tra);
-    for (let i = 0; i < 6; i++) stenDel(fig, lada(0.045, 0.045, 0.235), 0xd6b06a, -0.26 + i * 0.1, 0.23, 0, false);
-    for (const [x, h] of [[-0.3, 0.62], [0.02, 0.92], [0.33, 0.74]]) {
-      stenDel(fig, stolpe(0.012, 0.016, h, 6), 0x3b2813, x, 0.3 + h / 2, 0, false);
-      for (const [y, b, hs] of [[0.5, 0.23, 0.22], [0.82, 0.17, 0.17]]) stenDel(fig, lada(b, h * hs, 0.02), duk, x, 0.3 + h * y, 0.02);
-    }
-  },
-  // Jellingestenen: stor rundad sten med runrader som streck (ingen påhittad text och ingen Kristusbild)
-  runestone(fig) {
-    stenDel(fig, stolpe(0.45, 0.5, 0.07, 10), 0x6d8850, 0, 0.035, 0);
-    const form = new THREE.Shape();
-    [[-0.36, 0], [0.4, 0], [0.38, 0.5], [0.2, 0.8], [-0.04, 0.92], [-0.28, 0.7], [-0.4, 0.34]].forEach(([x, y], i) => form[i ? 'lineTo' : 'moveTo'](x, y));
-    const geo = new THREE.ExtrudeGeometry(form, { depth: 0.22, bevelEnabled: false }); geo.translate(0, 0, -0.11);
-    stenDel(fig, geo, 0xa7a196, 0, 0.06, 0);
-    for (const [y, b] of [[0.2, 0.62], [0.34, 0.62], [0.48, 0.6], [0.62, 0.48]]) stenDel(fig, lada(b, 0.045, 0.012), 0x8a3a2a, 0, y, 0.118, false);
-  },
   // Sputnik 1: blankt klot med fyra långa bakåtriktade antenner, på en smal stolpe
   satellite(fig) {
     stenDel(fig, stolpe(0.014, 0.02, 0.3, 6), 0x3b2813, 0, 0.15, 0, false);
@@ -419,7 +383,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, fordon); // fordon efter riktiga förebilder (#4906)
@@ -457,7 +421,7 @@ export const VRIDNING = {
   'viking-ship': 0.15,
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
   painting: 0,
-  galleon: 0.25,
+  galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,
   'treasure-junk': 0.3,
   'ocean-liner': 0.35,
   locomotive: -0.6,
