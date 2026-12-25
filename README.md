@@ -105,9 +105,11 @@ js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ä
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
+js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
+js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
