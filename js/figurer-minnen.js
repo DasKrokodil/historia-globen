@@ -24,6 +24,11 @@ function sadeltak(b, h, d) {
   s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h);
   return new THREE.ExtrudeGeometry(s, { depth: b, bevelEnabled: false }).translate(0, 0, -b / 2).rotateY(Math.PI / 2);
 }
+/** Sänker formen så att den lägsta punkten står på marken (y = 0): ingen fot, ingen platta (#4906). */
+function paMarken(fig) {
+  const botten = new THREE.Box3().setFromObject(fig).min.y;
+  for (const del of fig.children) del.position.y -= botten;
+}
 
 export const MINNEN = {
   // Grindbyggnaden i Auschwitz-Birkenau sedd inifrån lägret, som på Stanisław Muchas foto efter befrielsen 1945: ett torn med valvport och fönsterband,
@@ -70,9 +75,71 @@ export const MINNEN = {
     stenDel(fig, stolpe(0.08, 0.17, 0.1, 16), GLAS, 0.24, 0.47, 0, false);
     stenDel(fig, stolpe(0.1, 0.1, 0.09, 16), GRATT, 0.24, 0.56, 0, false);
   },
+  // Hiroshima: ruinen av industrihallen som den står bevarad, med kupolens stålskelett. Ingen eld och ingen rök
+  'dome-ruin'(fig) {
+    const VAGG = 0xb3a48c, TEGEL = 0x93735c, STAL2 = 0x5d5650;
+    for (const [x, h, b] of [[-0.46, 0.3, 0.2], [-0.27, 0.42, 0.18], [0.27, 0.46, 0.18], [0.46, 0.26, 0.2]]) { // ytterväggarna, olika höga
+      stenDel(fig, lada(b, h, 0.3), x < 0 ? VAGG : TEGEL, x, 0.05 + h / 2, 0);
+      stenDel(fig, lada(0.08, 0.13, 0.01), MORKT, x, 0.19, 0.153, false);
+    }
+    stenDel(fig, stolpe(0.2, 0.22, 0.68, 12), VAGG, 0, 0.39, 0.03);
+    for (const v of [-0.6, 0, 0.6]) for (const y of [0.22, 0.52]) stenDel(fig, lada(0.07, 0.14, 0.02), MORKT, Math.sin(v) * 0.212, y, 0.03 + Math.cos(v) * 0.212, false).rotation.y = v;
+    for (let k = 0; k < 6; k++) stenDel(fig, new THREE.TorusGeometry(0.2, 0.011, 5, 16, Math.PI), STAL2, 0, 0.73, 0.03, false).rotation.y = k * Math.PI / 6; // spanten
+    for (const [r, y] of [[0.2, 0.73], [0.165, 0.845], [0.095, 0.906]]) stenDel(fig, new THREE.TorusGeometry(r, 0.01, 5, 20), STAL2, 0, y, 0.03, false).rotation.x = Math.PI / 2;
+    paMarken(fig);
+  },
+  // Nagasaki: den trekantiga svarta stenpelaren som märker ut platsen under explosionen
+  'black-pillar'(fig) {
+    const pelare = stenDel(fig, stolpe(0.17, 0.17, 1.05, 3), 0x2b2c30, 0, 0.635, 0);
+    pelare.children[0].material.color.set(0x77787c); // ljus kant, annars syns inte att den är trekantig
+    paMarken(fig);
+  },
+  // World Trade Center före den 11 september 2001: två hela, lika breda torn, antenn bara på det norra
+  'square-towers'(fig) {
+    for (const [x, z, h] of [[-0.2, -0.1, 1.2], [0.2, 0.1, 1.195]]) {
+      stenDel(fig, lada(0.24, h, 0.24), 0xc9cdcf, x, 0.05 + h / 2, z);
+      for (let k = -2; k <= 2; k++) { // de smala fönstren mellan pelarna
+        stenDel(fig, lada(0.014, h - 0.06, 0.004), 0x7d868c, x + k * 0.044, 0.05 + h / 2, z + 0.122, false);
+        stenDel(fig, lada(0.004, h - 0.06, 0.014), 0x7d868c, x - 0.122, 0.05 + h / 2, z + k * 0.044, false);
+      }
+    }
+    stenDel(fig, stolpe(0.006, 0.014, 0.3, 6), 0x6b7074, -0.2, 1.4, -0.1, false);
+    paMarken(fig);
+  },
+  // Phnom Penh: ett av skolhusen som blev fängelset S-21, tre våningar med öppna korridorer. Ingen taggtråd, inga fångar
+  'school-block'(fig) {
+    const PUTS = 0xd8d2c0, KORRIDOR = 0x7a7468;
+    stenDel(fig, lada(1.1, 0.72, 0.26), KORRIDOR, 0, 0.4, -0.05);
+    for (let v = 0; v <= 3; v++) stenDel(fig, lada(1.14, 0.035, 0.4), PUTS, 0, 0.06 + v * 0.235, 0);
+    for (let v = 0; v < 3; v++) {
+      if (v) stenDel(fig, lada(1.12, 0.075, 0.02), PUTS, 0, 0.115 + v * 0.235, 0.185, false); // räcket
+      for (let i = 0; i < 7; i++) stenDel(fig, lada(0.035, 0.2, 0.035), PUTS, -0.54 + i * 0.18, 0.178 + v * 0.235, 0.18, false);
+      for (let i = 0; i < 6; i++) stenDel(fig, lada(0.07, 0.15, 0.01), MORKT, -0.45 + i * 0.18, 0.155 + v * 0.235, 0.083, false);
+    }
+    for (const x of [-0.56, 0.56]) stenDel(fig, lada(0.03, 0.74, 0.4), PUTS, x, 0.41, 0);
+    paMarken(fig);
+  },
+  // Ouidah: det portugisiska fortet, låg fyrkant med ett torn i varje hörn, kyrka och bostadshus, som det är restaurerat
+  'corner-tower-fort'(fig) {
+    const KALK = 0xe9e2d0, TAK = 0x9a5a42;
+    for (const z of [-0.42, 0.42]) stenDel(fig, lada(0.96, 0.2, 0.06), KALK, 0, 0.14, z);
+    for (const x of [-0.5, 0.5]) stenDel(fig, lada(0.06, 0.2, 0.8), KALK, x, 0.14, 0);
+    for (const x of [-0.5, 0.5]) for (const z of [-0.42, 0.42]) {
+      stenDel(fig, stolpe(0.11, 0.12, 0.36, 12), KALK, x, 0.22, z);
+    }
+    stenDel(fig, lada(0.16, 0.15, 0.02), MORKT, 0, 0.115, 0.452, false); // porten
+    const hus = (b, h, d, x, z) => {
+      stenDel(fig, lada(b, h, d), KALK, x, 0.04 + h / 2, z);
+      const gavel = new THREE.Shape(); gavel.moveTo(-d / 2 - 0.02, 0); gavel.lineTo(d / 2 + 0.02, 0); gavel.lineTo(0, 0.13);
+      const geo = new THREE.ExtrudeGeometry(gavel, { depth: b + 0.04, bevelEnabled: false }); geo.translate(0, 0, -b / 2 - 0.02); geo.rotateY(Math.PI / 2);
+      stenDel(fig, geo, TAK, x, 0.04 + h, z);
+    };
+    hus(0.52, 0.34, 0.26, -0.08, -0.12); hus(0.2, 0.22, 0.24, 0.33, 0.1);
+    paMarken(fig);
+  },
 };
 
-const BREDD = 176, HOJD = 110, SMAL = 120 / 176, LUFT = 15; // figurens största bredd och höjd på skärmen, hur mycket mindre den är på smal skärm, och avståndet från punkten upp till den, px
+const BREDD = 176, HOJD = 110, HOJD_LAG = 60, SMAL = 120 / 176, LUFT = 15; // figurens största bredd och höjd på skärmen, höjden på en låg mobil, hur mycket mindre den är på smal skärm, och avståndet från punkten upp till den, px
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på
  * skärmen i varje fönster och vänd mot platsen dit scenens kamera ska, inte mot klotets läge just nu, så att den aldrig rör sig.
@@ -82,9 +149,9 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
   const hus = new THREE.Group();
   MINNEN[form](hus);
   grupp.add(hus);
-  const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y, storlek = Math.min(BREDD / (max.x - min.x), HOJD / topp);
+  const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y;
   const stall = () => {
-    const { lat, lon } = kamera(), k = smal() ? SMAL : 1, px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
+    const { lat, lon } = kamera(), k = smal() ? SMAL : 1, storlek = Math.min(BREDD / (max.x - min.x), (smal() && globe.canvas.clientHeight < 720 ? HOJD_LAG : HOJD) / topp), px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
     const mot = latLonToVec3(lat, lon).normalize(), skarmUpp = new THREE.Vector3(0, 1, 0).addScaledVector(mot, -mot.y).normalize();
     const upp = mot.clone().multiplyScalar(0.3).add(skarmUpp).normalize(), fram = mot.clone().addScaledVector(upp, -mot.dot(upp)).normalize();
     hus.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram));

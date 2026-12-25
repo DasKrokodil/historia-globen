@@ -32,8 +32,9 @@
     },
     {
       "row": 2,
-      "step": 0,
+      "figure": "corner-tower-fort",
       "side": "west",
+      "step": 0,
       "name": {
         "sv": "Ouidah",
         "en": "Ouidah",
