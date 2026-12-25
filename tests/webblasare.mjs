@@ -4251,6 +4251,54 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   });
+  await check('Provläget Animationer: den stilla byggnaden i minnet av Auschwitz rör sig inte och täcks inte av skylten eller en andra figur (#4904)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=figurer,animationer&visa=auschwitz-befrias&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stillaPunkter?.startsWith('auschwitz-befrias:'), null, { timeout: T.load });
+      await tp.locator('#detail[data-event-id="auschwitz-befrias"] [data-moment]').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'minne:playing' && document.getElementById('globe-canvas').dataset.stillaPunkter === '', null, { timeout: T.load });
+      await tp.waitForFunction(() => document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
+      const lage = () => tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
+      await tp.waitForTimeout(2500);
+      const a = await lage();
+      await tp.waitForTimeout(1500);
+      const b = await lage();
+      if (Math.abs(a.x - b.x) > 1 || Math.abs(a.topp - b.topp) > 1) throw new Error(`byggnaden rör sig: ${JSON.stringify([a, b])}`);
+      if (b.skylt < b.bas) throw new Error(`skylten täcker byggnaden: ${JSON.stringify(b)}`);
+      if (vp.width < 760 && b.topp < b.huvud) throw new Error(`tornet ligger under sidhuvudet: ${JSON.stringify(b)}`);
+      // Med all text öppen ryms rutan under sidhuvudet, texten rullar och Stäng syns (#4904)
+      await tp.evaluate(() => { const d = document.querySelector('.animation-om details'); if (d) d.open = true; });
+      await tp.waitForTimeout(500);
+      const r = await tp.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(); return { ruta: q('#animation').top, botten: q('#animation').bottom, stang: q('#animation-stang').bottom, huvud: q('.masthead').bottom, hojd: innerHeight }; });
+      if (r.ruta < r.huvud - 1 || r.stang > r.botten + 1) throw new Error(`rutan ryms inte under sidhuvudet: ${JSON.stringify(r)}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
+    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.emulateMedia({ reducedMotion: 'reduce' });
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).click();
+        await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.figurer && document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const l = await tp.evaluate(() => {
+          const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [[x, topp], [, bas]] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).map(([a, b]) => [a + r.x, b + r.y]);
+          const over = [...document.querySelectorAll('.animation-etikett')].filter(e => { const q = e.getBoundingClientRect(); return e.checkVisibility() && q.left < x && q.right > x && q.top < bas - 2 && q.bottom > topp + 2; }).map(e => e.textContent);
+          return { topp, bas, over, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom, ruta: document.querySelector('#animation').getBoundingClientRect().top };
+        });
+        if (vp.width < 760 && (l.topp < l.huvud - 1 || l.bas > l.ruta)) throw new Error(`${id}: figuren skyms: ${JSON.stringify(l)}`);
+        if (l.over.length) throw new Error(`${id}: en skylt täcker figuren: ${JSON.stringify(l)}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

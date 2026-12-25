@@ -702,7 +702,10 @@
         "nagasaki-stad-dodstal",
         "rerf-faq-dodstal",
         "bulletin-2020-dodstal",
-        "wp-hiroshima-nagasaki"
+        "wp-hiroshima-nagasaki",
+        "wp-hiroshima-peace-memorial",
+        "wp-nagasaki-peace-park",
+        "nagasaki-atombombsmuseet-hypocentrum"
       ],
       "caption": {
         "sv": "Punkterna visar bara tid och plats, i japansk tid. Spannen är RERF:s och gäller två till fyra månader. Städerna själva anger omkring 140 000 och 74 000 till slutet av 1945. Beräkningar från 1940-talet är lägre, omkring 110 000 tillsammans.",
@@ -814,6 +817,7 @@
         "bpb-mauerfall-hertle",
         "berlin-de-mauerfall",
         "landesdenkmalamt-bornholmer-strasse",
+        "landesdenkmalamt-niederkirchnerstrasse",
         "berlin-de-gedenktafel-reisefreiheit",
         "spiegel-jaeger-2009",
         "wp-bornholmer-strasse-crossing",
@@ -877,7 +881,8 @@
         "ushmm-auschwitz",
         "ushmm-roma-genocide",
         "yad-vashem-fragor",
-        "un-a-res-60-7"
+        "un-a-res-60-7",
+        "commons-bild-dodsmarscherna-1944-1945"
       ],
       "caption": {
         "sv": "Punkten visar bara tid och plats. Antalen är uppskattningar från Auschwitzmuseet och USHMM; Yad Vashem anger fler i lägret. I hela Förintelsen mördades omkring sex miljoner judar (Yad Vashem: fem till sex). Också romer och sinti utsattes för folkmord. Den 27 januari är FN:s minnesdag för Förintelsens offer.",
@@ -965,7 +970,8 @@
         "wp-atlantic-slave-trade",
         "wp-luanda",
         "wp-ouidah",
-        "wp-bonny-nigeria"
+        "wp-bonny-nigeria",
+        "wp-sao-joao-baptista-de-ajuda"
       ],
       "caption": {
         "sv": "Punkterna visar bara tre av många hamnar. Ingen resa visas. Från de tre fördes omkring 2,2 miljoner människor bort, varav 1,3 miljoner från Luanda. Antalen är SlaveVoyages uppskattningar; en annan är 12,75 miljoner ombord. Den första kända direkta resan gick 1519, den sista 1867; en källa nämner 1873. På ungefär var tionde resa gjorde de fångna ett stort uppror.",
@@ -1009,7 +1015,9 @@
       "sources": [
         "ushmm-kambodja",
         "un-news-eccc-2018",
-        "wp-cambodian-genocide"
+        "wp-cambodian-genocide",
+        "tuol-sleng-museet-omradet",
+        "wp-tuol-sleng"
       ],
       "caption": {
         "sv": "Punkten visar huvudstaden; dödandet skedde i hela landet. De flesta beräkningar ligger mellan 1,5 och 2 miljoner döda. En domstol som Kambodja och FN inrättade dömde 2018 två av ledarna för folkmord på vietnameser, och en av dem även för folkmord på cham. Ordet används ofta om allt som hände, men forskare är oense om det.",
@@ -1565,7 +1573,7 @@
     },
     {
       "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
-      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "fenner-memoar-wha-1980", "geonames-cities15000"],
+      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "wp-bifurcated-needle", "fenner-memoar-wha-1980", "geonames-cities15000"],
       "caption": {
         "sv": "Punkterna visar bara tid och plats. I Merca vaccinerades 54 777 personer på två veckor. I Birmingham visas dödsdagen; den sista kända sjuka var fotografens mor, som blev frisk.",
         "en": "The dots show only time and place. In Merca 54,777 people were vaccinated in two weeks. For Birmingham the date is that of the death; the last known patient was the photographer’s mother, who recovered.",
