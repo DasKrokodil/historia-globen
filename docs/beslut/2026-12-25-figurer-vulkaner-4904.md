@@ -8,6 +8,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 3. **Uppspelaren äger kameran.** Hjälpen `js/animationer/figur.js` ger bara lägen per tidpunkt, så Stoppa, Stäng och Spela om återställer som för alla scener.
 4. **Inga människor och inga offer.** Texterna om de döda är oförändrade.
 5. **Tiderna.** Animationerna börjar 3 till 4 sekunder senare än förut för att utbrottet ska hinna synas. Källornas tider är desamma, bara takten är ändrad.
+6. **Inte leksaker.** DasKrokodil 2026-12-25: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Marken är en sammanhängande yta med raviner och åsar som tonar ut i kartan, utan platta, sockel eller konturlinjer. Askmolnet är en enda bolmande yta, inte klot. Färgerna är dämpade. Ytorna räknas ut i `js/figurer-terrang.js`.
 
 ## Vad varje figur bygger på
 Sidorna öppnades 2026-12-25.
@@ -24,10 +25,10 @@ Sidorna öppnades 2026-12-25.
 | `ash-layer`, `askan-fran-campi-flegrei-nar-don` | I animationen, och på kartan vid `kampanska-ignimbriten`, visas `eruption-campi-flegrei`. Asklagret ligger över en del av fynden ([Wikipedia](https://en.wikipedia.org/wiki/Kostyonki–Borshchyovo_archaeological_complex)). Dagens kaldera är cirka 12 × 15 km och rymmer även en yngre ([Wikipedia](https://en.wikipedia.org/wiki/Campanian_Ignimbrite_eruption)) | Händelsen ligger vid Don, så på kartan står ett uppskuret stycke jord där, inte en vulkan. Lagrens tjocklek, ljushet och jämnhet och stenarna är tecknade; på en av boplatserna verkar askan omlagrad. Hur Campi Flegrei såg ut före utbrottet har vi ingen källa för, så marken är platt |
 | `quake-subsidence`, `jordbavningen-i-valdivia-1960` | Marken sjönk vid jordbävningen, Valdivias skydd mot översvämning förstördes och nya våtmarker bildades, bland annat vid Río Cruces ([Wikipedia](https://en.wikipedia.org/wiki/1960_Valdivia_earthquake)) | Husen, träden och hur mycket marken sjunker i figuren. Husen står kvar, men sättningarna förstörde också byggnader. Figuren står vid epicentrum, där händelsen ligger |
 | `tsunami-seabed`, `tsunamin-i-indiska-oceanen-2004` | Havsbottnen steg flera meter och trängde undan cirka 30 km³ vatten; den indiska plattan gled under Burmaplattan ([Wikipedia](https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami)) | Höjderna är kraftigt överdrivna och de två vågtopparna är lika höga. I öster drog sig havet först undan på flera håll, och en del öar sjönk. Det visas inte |
-| `tsunami-seawall`, `jordbavningen-och-tsunamin-i-tohoku-2011` | Vågen tog sig över havsmurar och portar på många håll längs kusten ([Wikipedia](https://en.wikipedia.org/wiki/2011_Tōhoku_earthquake_and_tsunami)) | Muren och huset är påhittade och visar ingen bestämd plats. De står kvar i figuren, men en del murar rasade och i de värst drabbade orterna stod nästan inget kvar |
+| `tsunami-seawall`, `jordbavningen-och-tsunamin-i-tohoku-2011` | Vågen tog sig över havsmurar och portar på många håll längs kusten ([Wikipedia](https://en.wikipedia.org/wiki/2011_Tōhoku_earthquake_and_tsunami)) | Muren och husen är påhittade och visar ingen bestämd plats. De står kvar i figuren, men en del murar rasade och i de värst drabbade orterna stod nästan inget kvar |
 | `undersea-slide`, `storeggaskredet` | Kanten av kontinentalsockeln rasade ned i Norska havet ([Wikipedia](https://en.wikipedia.org/wiki/Storegga_Slide)). Havet sjönk först vid Norges kust och steg sedan ([Bondevik 2005 och 2024](../../data/sources.json)) | Höjderna är kraftigt överdrivna och skredets form är tecknad. Källorna räknar upp tre skred; bara ett visas. I figuren glider allt samtidigt, som i Bondeviks modell, men skredet började troligen långt ned och fortsatte uppåt sluttningen (Bondevik 2005) |
 
-Färgerna är valda för att figurerna ska synas och är inte ur källorna.
+Raviner, åsar, växtlighet och färger är tecknade och är inte ur källorna.
 
 Vrider besökaren klotet under närbilden glider kameran ändå ut, och den som själv zoomar behåller sin zoom. Skyltarna göms i närbilden, händelsens egen ring döljs medan figuren visas, och på en låg skärm visar slutbilden bara vulkanens skylt.
 

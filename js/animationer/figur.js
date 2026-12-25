@@ -28,7 +28,6 @@ export function medFigur(skapa, args) {
   FORMER[form](fig, handelse, () => globe.invalidate());
   fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 7; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
   let nara = 0, slut = false, dolt = false;
-  const ram = !!post.track.frame;
   const marke = globe.markerGroup.children.find(m => m.userData.event?.id === post.event); // händelsens ring skulle sticka fram under figuren
   const fri = () => { const f = args.fri(); return smal() && f ? f[1] - f[0] : Infinity; };
   const stor = () => Math.min(smal() ? NARA_PX_SMAL : NARA_PX, Math.max(LITEN_PX_SMAL, fri() / HOJD));
@@ -72,9 +71,12 @@ export function medFigur(skapa, args) {
       globe.canvas.dataset.animationsfigur = `${Math.round(mitt.x)},${Math.round(mitt.y)}`; // var figuren står, för proven
       const px = globe._pxWorld() * fig.getWorldPosition(varld).distanceTo(globe.camera.position) / globe.camera.position.z;
       const liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
-      fig.scale.setScalar(px * (liten + (stor() - liten) * nara));
-      // I ett litet område siktar kameran inte på figuren: i mobilen står den lite längre ned medan den är stor, så att molnet inte går in under sidhuvudet
-      const f = smal() && ram && nara && args.fri(), y = f && globe.project(pos).y;
+      const bredd = px * (liten + (stor() - liten) * nara);
+      fig.scale.setScalar(bredd);
+      // Lite mot kameran längs synlinjen, så att klotet inte skär av markens bakkant; på skärmen står figuren kvar på platsen
+      fig.position.addScaledVector(globe.camera.position.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert()).sub(pos).normalize(), bredd * 0.7);
+      // I mobilen står figuren lite längre ned medan den är stor, om molnet annars skulle gå in under sidhuvudet
+      const f = smal() && nara && args.fri(), y = f && globe.project(pos).y;
       if (f) fig.position.addScaledVector(skarmUpp, -px * nara * Math.max(0, Math.min(f[1] - 24 - y, f[0] + stor() * HOJD - y)));
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */

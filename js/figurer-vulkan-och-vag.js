@@ -3,246 +3,187 @@
 // docs/beslut/2026-12-25-figurer-vulkaner-4904.md. Inga människor, inget som blinkar.
 // Varje form ställer in fig.userData.rorelse(utbrott, efter, ms): utbrott 0–1 är hur långt askmolnet har stigit, efter 0–1 hur mycket av vulkanen
 // som har rasat, och ms driver molnets lugna vridning. Allt är en ren funktion av talen. Som stilla figur står den mitt i utbrottet.
-import { stenDel, lada, stolpe } from './figurer-delar.js';
 import { THREE } from './globe.js';
+import { blanda, brus, brus3, del, kl, mark, mix, mjuk, moln, skal, snitt, vatten, vulkan, yta } from './figurer-terrang.js';
 
 /** Händelsens figur (fältet figure) och formen som visas i dess animation (js/animationer/figur.js). Askan vid Don står som jordlager på sin plats, men animationen börjar vid vulkanen. */
 export const RORLIGA = new Map([...['krakatoa', 'thera', 'tambora', 'hunga-tonga', 'vesuvius', 'samalas', 'pinatubo'].map(n => [`eruption-${n}`, `eruption-${n}`]), ['ash-layer', 'eruption-campi-flegrei'],
   ...['quake-subsidence', 'tsunami-seabed', 'tsunami-seawall', 'undersea-slide'].map(n => [n, n])]);
 
-const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-
 export function vulkanOchVag() {
-  const HAV = 0x2c6e94, BERG = 0x6b5747, MORKT = 0x4c4038, GRONT = 0x66804a, GLOD = 0xd9642c, SVARTASK = 0x57504b, GRAASK = 0x8f8a83, VITANGA = 0xd9d5cc;
-  const hav = (fig, r = 0.6) => stenDel(fig, stolpe(r, r, 0.05, 28), HAV, 0, 0.025, 0, false);
-  const boll = (fig, r, farg) => stenDel(fig, new THREE.IcosahedronGeometry(r, 1), farg, 0, 0, 0, false);
-  /** Ett berg med avhuggen topp och en matt glöd i kratern. */
-  const kagla = (fig, rTopp, rBas, h, farg, x, z, y = 0.04) => {
-    const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g);
-    stenDel(g, stolpe(rTopp, rBas, h, 11), farg, 0, h / 2, 0);
-    stenDel(g, stolpe(rTopp * 0.75, rTopp * 0.75, 0.012, 11), GLOD, 0, h + 0.004, 0, false);
-    return g;
-  };
-  /** Askmolnet: en pelare av tussar från (x, y0, z) och ett eller flera paraplyer: [höjd, radie, tjocklek]. Ger en funktion som ställer in det. */
-  function moln(fig, { fran: [x, y0, z], topp, tjock = 0.075, farg, paraply, fler = [] }) {
-    const N = 9, pelare = Array.from({ length: N }, (_, i) => ({ i, del: i / (N - 1), m: boll(fig, 1, farg) }));
-    const kronor = paraply.map(([h, r, t]) => ({ h, r, t, m: [boll(fig, 1, farg), ...Array.from({ length: 9 }, () => boll(fig, 1, farg))] }));
-    const sido = fler.map(([sx, sy, sz]) => Array.from({ length: 4 }, (_, i) => ({ a: [sx, sy, sz], del: i / 4, m: boll(fig, 1, farg) }))).flat(); // pelare som går ihop med den första
-    return (u, ms) => {
-      const hojd = y0 + (topp - y0) * mjuk(0, 0.75, u);
-      for (const { i, del, m } of pelare) {
-        const y = y0 + (hojd - y0) * del, vrid = i * 2.4 + ms * 0.00025;
-        m.visible = u > 0.02;
-        m.position.set(x + Math.sin(vrid) * 0.022, y, z + Math.cos(vrid) * 0.022);
-        m.scale.setScalar(Math.max(0.001, tjock * (0.8 + 0.7 * del) * mjuk(0, 0.25, u)));
-      }
-      for (const { a, del, m } of sido) {
-        const mal = y0 + 0.3; // där pelarna möts
-        m.visible = u > 0.02;
-        m.position.set(a[0] + (x - a[0]) * del, a[1] + (mal - a[1]) * del * mjuk(0, 0.4, u), a[2] + (z - a[2]) * del);
-        m.scale.setScalar(Math.max(0.001, tjock * (0.65 + 0.3 * del) * mjuk(0, 0.25, u)));
-      }
-      for (const k of kronor) {
-        const b = mjuk(0.75 * (k.h - y0) / (topp - y0) * 0.8, 1, u); // paraplyet breder ut sig när pelaren har nått dit
-        k.m.forEach((m, i) => {
-          const v = i / 9 * Math.PI * 2 + ms * 0.00012, r = i ? k.r * 0.66 * b : 0, s = Math.max(0.001, (i ? 0.42 : 0.62) * k.r * b);
-          m.visible = b > 0.01;
-          m.position.set(x + Math.sin(v) * r, k.h + (i % 2 ? 0.012 : -0.008), z + Math.cos(v) * r);
-          m.scale.set(s, Math.max(0.001, k.t * b), s);
-        });
-      }
-    };
-  }
-  // Skalv och vågor: ett genomskuret stycke hav och botten, sett från sidan. Höjderna är kraftigt överdrivna
-  const DJUP = 0.5, VATTEN = 0x3d85ad, SAND = 0xb39a6b, BOTTEN = 0x7a6146, UNDER = 0x54483d;
-  /** Ett stycke mark med profilen [x, y]..., från vänster till höger. */
-  const mark = (fig, profil, farg, z = 0, djup = DJUP) => { const m = stenDel(fig, new THREE.ExtrudeGeometry(new THREE.Shape(profil.map(([a, b]) => new THREE.Vector2(a, b))), { depth: djup, bevelEnabled: false }), farg, 0, 0, z - djup / 2); return m; };
-  /** Vattnet mellan x0 och x1. Ger en funktion som ställer in ytan yta(x) och bottnen botten(x); där ytan ligger under bottnen är det torrt. */
-  function vatten(fig, x0, x1, botten, djup = DJUP - 0.02) {
-    const N = 48, geo = new THREE.BufferGeometry(), pos = new Float32Array((N + 1) * 12), index = [];
-    for (let i = 0; i < N; i++) { const a = i * 4, b = a + 4; index.push(a, b, a + 1, a + 1, b, b + 1, a + 2, b + 2, a, a, b + 2, b, a + 1, b + 1, a + 3, a + 3, b + 1, b + 3); } // ovansida, framsida, baksida
-    index.push(0, 1, 2, 2, 1, 3, N * 4, N * 4 + 2, N * 4 + 1, N * 4 + 1, N * 4 + 2, N * 4 + 3);
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(index);
-    const m = stenDel(fig, geo, VATTEN, 0, 0, 0, false);
-    m.material.side = THREE.DoubleSide; m.material.transparent = true; m.material.opacity = 0.82; m.frustumCulled = false;
-    return yta => {
-      for (let i = 0; i <= N; i++) {
-        const x = x0 + (x1 - x0) * i / N, b = botten(x), y = Math.max(b, yta(x));
-        for (const [j, h, z] of [[0, y, djup / 2], [1, y, -djup / 2], [2, b, djup / 2], [3, b, -djup / 2]]) pos.set([x, h, z], (i * 4 + j) * 3);
-      }
-      geo.attributes.position.needsUpdate = true;
-    };
-  }
-  /** Höjden vid x på en profil [x, y]... */
-  const langs = profil => x => { const n = profil.findIndex(q => q[0] >= x), i = n < 0 ? profil.length - 1 : Math.max(1, n), [a, b] = [profil[i - 1], profil[i]]; return a[1] + (b[1] - a[1]) * kl((x - a[0]) / (b[0] - a[0] || 1)); };
-  const topp = (x, mitt, bredd) => Math.exp(-(((x - mitt) / bredd) ** 2));
-  const hus = (fig, x, y, z, farg, b = 0.1, h = 0.07) => { const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g); stenDel(g, lada(b, h, b * 0.8), farg, 0, h / 2, 0); const tak = stenDel(g, stolpe(0.001, b * 0.78, h * 0.75, 4), 0x7a4a38, 0, h * 1.37, 0); tak.rotation.y = Math.PI / 4; return g; };
+  const SKOG = 0x5d6b48, TORR = 0x857a5c, BERG = 0x6f6152, ASKA = 0x4b443e, GRAASKA = 0x9b958b, GLOD = 0xa85a34, KLIPPA = 0x8d7963;
   const klar = (fig, rorelse) => { fig.userData.rorelse = rorelse; rorelse(1, 0, 0); };
+  /** Bergets färger: skog nederst, sedan berg och aska mot toppen. */
+  const bergton = (c, x, z, y, { skog = 0.1, topp = 0.4, lag = SKOG, hog = ASKA } = {}) => { const b = brus3(x * 9 + 3, z * 9, 1) - 0.5; return blanda(c, lag, [TORR, mjuk(skog * 0.4, skog, y + b * 0.14)], [BERG, mjuk(skog, skog + 0.12, y + b * 0.16)], [hog, mjuk(topp * 0.5, topp, y + b * 0.18)], [0x2f2a26, 0.5 * kl(0.5 - brus3(x * 22, z * 22, 5))]); };
+  const pelare = (r, y0, topp, bredd, tjock = 0.27) => [[r, y0], [r * 1.15, mix(y0, topp, 0.3)], [r * 1.5, mix(y0, topp, 0.62)], [r * 2.6, topp - tjock * 0.75], [bredd * 0.8, topp - tjock * 0.42], [bredd, topp - tjock * 0.05], [bredd * 0.72, topp + tjock * 0.38], [bredd * 0.3, topp + tjock * 0.58], [0.001, topp + tjock * 0.62]];
+  const MORKT = { ljus: 0x8b837a, mork: 0x3b3632 }, GRATT = { ljus: 0xb5aea4, mork: 0x5d5750 }, LJUST = { ljus: 0xcbc5ba, mork: 0x7d776e };
+
+  const topp = (x, mitt, bredd) => Math.exp(-(((x - mitt) / bredd) ** 2));
+  /** Ett träd. Barrträd har grenvarv som hänger, rund = lövträd. dor = kronan faller och en grå stam med grenstumpar blir kvar. */
+  function trad(fig, x, z, h, { bred = 0.3, rund = false, dor = false, fro = 0 } = {}) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = fro; fig.add(g);
+    const stam = del(g, skal(8, 6, (s, t) => { const a = t * Math.PI * 2, r = h * 0.03 * (1 - 0.85 * s) * (1 + 0.5 * mjuk(0.12, 0, s)); return [Math.sin(a) * r + 0.012 * h * Math.sin(s * 5 + fro), s * h * (rund ? 0.6 : 0.97), Math.cos(a) * r]; }), yta(0x6a5544, { grov: 40 }));
+    const krona = del(g, skal(rund ? 12 : 26, 14, (s, t) => { const a = t * Math.PI * 2, b = brus3(Math.sin(a) * 2.2 + fro, Math.cos(a) * 2.2 + 9, s * 6), varv = 1 - ((s * 7) % 1); const r = rund ? h * bred * Math.sin(Math.PI * Math.min(0.999, s * 0.97 + 0.03)) ** 0.7 * (0.7 + 0.6 * b) : h * bred * 0.62 * (1 - s) ** 0.85 * (0.5 + 0.5 * varv) * (0.55 + 0.9 * b); return [Math.sin(a) * r, h * (rund ? 0.32 + 0.68 * s : 0.16 + 0.86 * s) - (rund ? 0 : r * 0.35), Math.cos(a) * r]; }), yta(rund ? 0x56663f : 0x3e4f38, { grov: 60 }));
+    if (!dor) return g;
+    const stump = Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, y = h * (0.35 + 0.06 * i), l = h * (0.11 - 0.008 * i); const m = del(g, new THREE.CylinderGeometry(0.0012, 0.003, l, 4), stam.material, Math.sin(a) * l * 0.45, y, Math.cos(a) * l * 0.45); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.sin(a), 0.25, Math.cos(a)).normalize()); return m; });
+    const bark = new THREE.Color(0x6a5544), gra = new THREE.Color(0xb9b3a8), gron = krona.material.color.clone(), brun = new THREE.Color(0x7d6a4c);
+    g.userData.do = d => { stam.material.color.copy(bark).lerp(gra, d); krona.material.color.copy(gron).lerp(brun, kl(d * 1.6)); krona.visible = d < 0.97; krona.scale.set(1 - 0.8 * d, 1, 1 - 0.8 * d); for (const m of stump) m.visible = d > 0.3; };
+    return g;
+  }
+  const DUNKEL = new THREE.MeshLambertMaterial({ color: 0x35302b });
+  /** Ett litet trähus med sadeltak, takutsprång, skorsten och fönster. */
+  function vattenHus(fig, x, z, vrid) {
+    const g = new THREE.Group(), b = 0.11, d = 0.08, h = 0.055; g.position.set(x, 0, z); g.rotation.y = vrid; fig.add(g);
+    const gavel = new THREE.Shape([[-d / 2, -0.03], [d / 2, -0.03], [d / 2, h], [0, h + 0.042], [-d / 2, h]].map(([a, c]) => new THREE.Vector2(a, c)));
+    del(g, new THREE.ExtrudeGeometry(gavel, { depth: b, bevelEnabled: false }), yta(0xa28a68, { skift: 0.009, grov: 40 }), -b / 2, 0, 0).rotation.y = Math.PI / 2;
+    del(g, skal(1, 2, (s, t) => [(s - 0.5) * (b + 0.022), h + 0.046 - Math.abs(t - 0.5) * 0.11, (t - 0.5) * (d + 0.026)]), yta(0x6b5148, { grov: 50 }));
+    del(g, new THREE.BoxGeometry(0.012, 0.035, 0.012), yta(0x7d5a49), b * 0.25, h + 0.045, 0.01);
+    for (const [a, w, k] of [[-0.03, 0.014, 0.018], [0, 0.015, 0.036], [0.03, 0.014, 0.018]]) for (const s of [-1, 1]) del(g, new THREE.BoxGeometry(w, k, 0.003), DUNKEL, a, k > 0.03 ? 0.018 : 0.032, s * (d / 2 + 0.001));
+    return g;
+  }
+  /** Ett japanskt trähus i två våningar med svängda, valmade tegeltak. */
+  function japansktHus(fig, x, y, z, k, vrid) {
+    const g = new THREE.Group(), VAGG = yta(0xb3a992, { grov: 30 }), TEGEL = yta(0x565b5e, { skift: 0.008, grov: 40 }), TRA = yta(0x5f4c3b); g.position.set(x, y - 0.01, z); g.scale.setScalar(k); g.rotation.y = vrid; fig.add(g);
+    const tak = (b, d, ut, h, y0, ns) => { for (const s of [0, 1, 2, 3]) { const lang = s % 2 ? b : d, tvar = s % 2 ? d : b; const m = del(g, skal(8, 8, (i, j) => { const q = j, w = mix(lang / 2 + ut, s % 2 ? ns / 2 : 0, q), svang = 0.012 * (2 * i - 1) ** 4 * (1 - q) ** 2; return [(tvar / 2 + ut) * (1 - q) + (s % 2 ? 0 : ns / 2) * q, y0 + h * q ** 1.25 + svang, (2 * i - 1) * w]; }), TEGEL); m.rotation.y = s * Math.PI / 2; } };
+    del(g, new THREE.BoxGeometry(0.17, 0.075, 0.13), VAGG, 0, 0.0375, 0); tak(0.17, 0.13, 0.024, 0.03, 0.068, 0.12);
+    del(g, new THREE.BoxGeometry(0.13, 0.065, 0.095), VAGG, 0, 0.118, 0); tak(0.13, 0.095, 0.02, 0.045, 0.146, 0.08);
+    for (const s of [-1, 1]) { for (const a of [-0.05, 0, 0.05]) del(g, new THREE.BoxGeometry(0.034, 0.04, 0.003), DUNKEL, a, 0.036, s * 0.0655); for (const a of [-0.032, 0.032]) del(g, new THREE.BoxGeometry(0.03, 0.025, 0.003), DUNKEL, a, 0.124, s * 0.048); del(g, new THREE.BoxGeometry(0.17, 0.004, 0.004), TRA, 0, 0.06, s * 0.066); }
+    return g;
+  }
 
   return {
     // Krakatau 1883: en ö med tre vulkankäglor och svart askmoln. Efteråt är bara den södra tredjedelen kvar, med en brant där resten av kägeln fanns
     'eruption-krakatoa'(fig) {
-      hav(fig);
-      const norra = [kagla(fig, 0.05, 0.2, 0.17, MORKT, -0.3, 0.04), kagla(fig, 0.055, 0.22, 0.24, MORKT, -0.05, -0.02)];
-      const sodra = kagla(fig, 0.05, 0.26, 0.42, BERG, 0.24, 0);
-      const brant = stenDel(fig, new THREE.CylinderGeometry(0.05, 0.26, 0.42, 11, 1, false, 0, Math.PI), BERG, 0.24, 0.25, 0); // halva kägeln, med branten åt norr
-      const vagg = new THREE.Shape([[-0.26, 0], [0.26, 0], [0.05, 0.42], [-0.05, 0.42]].map(([a, b]) => new THREE.Vector2(a, b)));
-      const snitt = stenDel(fig, new THREE.ShapeGeometry(vagg), 0x8a6e58, 0.24, 0.04, 0);
-      snitt.material.side = THREE.DoubleSide; snitt.rotation.y = -Math.PI / 2;
-      const rita = moln(fig, { fran: [-0.05, 0.3, -0.02], topp: 1.1, farg: SVARTASK, paraply: [[1.1, 0.42, 0.1]] });
-      klar(fig, (u, efter, ms) => {
-        rita(u, ms);
-        for (const g of norra) { g.position.y = 0.04 - 0.3 * efter; g.visible = efter < 0.98; }
-        sodra.visible = efter < 0.5; brant.visible = snitt.visible = !sodra.visible;
-      });
+      const sodra = (x, z) => vulkan(x, z, { x: 0.24, z: 0.02, r: 0.34, h: 0.5, krater: 0.03, djup: 0.03, fro: 3 });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hav: true, kant: 0.9, hojd: (x, z, e) => {
+        const norra = Math.max(vulkan(x, z, { x: -0.31, z: 0.04, r: 0.24, h: 0.2, krater: 0.03, djup: 0.03, fro: 11 }), vulkan(x, z, { x: -0.06, z: 0, r: 0.29, h: 0.31, krater: 0.045, djup: 0.05, fro: 7 }));
+        const brant = mjuk(0.19, 0.25, x + 0.05 * (brus3(z * 9, x * 9, 4) - 0.5) + 0.25 * z * z);
+        return mix(Math.max(norra, sodra(x, z)), sodra(x, z) * brant - 0.05 * (1 - brant), e) - 0.012;
+      }, ton: (c, x, z, y, e) => { bergton(c, x, z, y, { skog: 0.12, topp: 0.42 }); const b = e * (1 - mjuk(0.26, 0.31, x)); c.lerp(blanda(c.clone(), KLIPPA, [BERG, brus3(y * 30, z * 4, 2)]), b); if (Math.hypot(x + 0.06, z) < 0.04) c.lerp(new THREE.Color(GLOD), 0.8 * (1 - e)); } });
+      const rok = moln(fig, { x: -0.06, profil: pelare(0.055, 0, 1.08, 0.4), ...MORKT });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
     // Thera: en ö som en nästan sluten ring runt en lagun, öppen mot norr (bakåt), med en ö i mitten. Efteråt är mittön borta och ringen bruten
     'eruption-thera'(fig) {
-      hav(fig, 0.64);
-      const n = 17, sjunker = [];
-      for (let i = 0; i < n; i++) {
-        const v = Math.PI + 0.35 + i / (n - 1) * (Math.PI * 2 - 0.7), h = 0.13 + 0.05 * Math.sin(i * 1.9);
-        const bit = stenDel(fig, stolpe(0.07, 0.115, h, 7), i % 3 ? 0x8a6a50 : 0xa08468, Math.sin(v) * 0.45, 0.04 + h / 2, Math.cos(v) * 0.45, false);
-        bit.scale.set(1.15, 1, 1.15);
-        if ([4, 5, 7].includes(i)) sjunker.push([bit, bit.position.y]); // ringen bröts i väster och sydväst
-      }
-      const mitten = kagla(fig, 0.05, 0.17, 0.13, MORKT, 0, 0);
-      const rita = moln(fig, { fran: [0, 0.2, 0], topp: 1.1, farg: GRAASK, paraply: [[1.1, 0.42, 0.1]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.18 * efter; mitten.visible = efter < 0.98; for (const [b, y] of sjunker) { b.position.y = y - 0.25 * efter; b.visible = efter < 0.98; } });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hav: true, kant: 0.96, r: 0.64, hojd: (x, z, e) => {
+        const v = Math.atan2(x, z), d = Math.hypot(x, z) + 0.05 * (brus3(x * 6, z * 6, 8) - 0.5), ut = d - 0.37;
+        const vagg = ut < 0 ? mjuk(-0.045, 0, ut) : (1 - kl(ut / 0.21)) ** 1.2; // brant in mot lagunen, flackt utåt
+        const oppen = 1 - mjuk(2.62, 2.9, Math.abs(v)), bruten = 1 - e * (1 - mjuk(0.16, 0.3, Math.abs(v + 1.15))) - e * (1 - mjuk(0.1, 0.2, Math.abs(v + 1.95)));
+        const ring = 0.2 * (0.72 + 0.6 * brus3(Math.sin(v) * 3 + 5, Math.cos(v) * 3 + 5, 6)) * vagg * oppen * Math.max(0, bruten) * (1 - 0.22 * brus3(x * 16, z * 16, 3));
+        return Math.max(ring, vulkan(x, z, { r: 0.2, h: 0.17, krater: 0.03, djup: 0.03, fro: 5 }) * (1 - 1.2 * e)) - 0.01;
+      }, ton: (c, x, z, y, e) => { const d = Math.hypot(x, z), inre = 1 - mjuk(0.36, 0.4, d); blanda(c, 0x8a805f, [TORR, mjuk(0.04, 0.12, y)], [0x9a8a70, mjuk(0.1, 0.2, y)], [brus3(y * 40, x, z) > 0.5 ? 0x7a4f3c : 0x5a4a40, 0.75 * inre], [ASKA, d < 0.21 ? 0.7 : 0], [GRAASKA, 0.7 * e]); if (d < 0.03) c.lerp(new THREE.Color(GLOD), 0.8 * (1 - e)); } });
+      const rok = moln(fig, { profil: pelare(0.055, 0, 1.08, 0.4), ...GRATT });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
     // Tambora 1815: ett högt berg där tre pelare steg och gick ihop. Efteråt är toppen, en tredjedel av höjden, borta
     'eruption-tambora'(fig) {
-      stenDel(fig, stolpe(0.58, 0.62, 0.05, 18), GRONT, 0, 0.025, 0);
-      stenDel(fig, stolpe(0.19, 0.54, 0.38, 13), BERG, 0, 0.24, 0);
-      stenDel(fig, stolpe(0.165, 0.165, 0.012, 13), GLOD, 0, 0.434, 0, false); // kalderans botten, dold tills toppen har rasat
-      const topp = stenDel(fig, stolpe(0.06, 0.19, 0.19, 13), MORKT, 0, 0.525, 0);
-      const rita = moln(fig, { fran: [0, 0.62, 0], topp: 1.22, tjock: 0.065, farg: SVARTASK, paraply: [[1.22, 0.45, 0.1]], fler: [[-0.13, 0.54, 0.06], [0.13, 0.54, 0.06]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); topp.position.y = 0.525 - 0.2 * efter; topp.visible = efter < 0.98; });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hojd: (x, z, e) => {
+        const h = vulkan(x, z, { r: 0.64, h: 0.66, krater: 0.035, djup: 0.03, brant: 1.6, fro: 21 }), d = Math.hypot(x, z);
+        const kant = 0.42 * (1 + 0.09 * (brus3(x * 8, z * 8, 9) - 0.5));
+        return mix(h, h > kant ? Math.min(kant, mix(0.29, kant, mjuk(0.1, 0.14, d))) : h, e);
+      }, ton: (c, x, z, y, e) => { bergton(c, x, z, y, { skog: 0.2, topp: 0.6 }); c.lerp(new THREE.Color(GRAASKA), 0.55 * e * mjuk(0.05, 0.3, y)); if (Math.hypot(x, z) < 0.03) c.lerp(new THREE.Color(GLOD), 0.8 * (1 - e)); } });
+      const rok = moln(fig, { profil: pelare(0.05, 0.28, 1.2, 0.42), ...MORKT });
+      const sido = [[-0.11, 0.05], [0.11, 0.05]].map(([x, z]) => ({ x, m: moln(fig, { x, z, varv: 28, rader: 30, profil: [[0.028, 0.44], [0.036, 0.62], [0.045, 0.82], [0.03, 0.95], [0.001, 0.98]], ...MORKT }) }));
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); for (const { m } of sido) m(u * (1 - efter), ms); });
     },
     // Hunga Tonga 2022: två smala öar som en låg vulkankägla hade fogat ihop, och ett moln med två paraplyer på olika höjd. Efteråt är käglan borta och öarna mindre
     'eruption-hunga-tonga'(fig) {
-      hav(fig, 0.62);
-      const oar = [];
-      for (const [x, z, v, l] of [[-0.27, -0.12, 1.25, 1], [0.22, -0.2, -0.35, 0.85]]) { const o = stenDel(fig, stolpe(0.045, 0.085, 0.09, 7), 0x7d7a5a, x, 0.09, z); o.scale.set(0.85, 1, 2.3 * l); o.rotation.y = v; oar.push([o, l]); }
-      const mitten = kagla(fig, 0.06, 0.24, 0.11, MORKT, 0, 0.02);
-      const rita = moln(fig, { fran: [0, 0.18, 0.02], topp: 1.15, tjock: 0.085, farg: VITANGA, paraply: [[0.68, 0.3, 0.07], [1.02, 0.46, 0.09]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; for (const [o, l] of oar) o.scale.set(0.85 - 0.25 * efter, 1, 2.3 * l * (1 - 0.45 * efter)); });
+      const o = (x, z, x0, z0, v, l, b, h) => { const dx = x - x0, dz = z - z0, a = (dx * Math.cos(v) + dz * Math.sin(v)) / l, t = (dz * Math.cos(v) - dx * Math.sin(v)) / b + 0.35 * a * a; return h * mjuk(1, 0.45, Math.hypot(a, t) + 0.5 * (brus3(x * 9, z * 9, 2) - 0.5)); };
+      const land = mark(fig, { lagen: [0, 0.5, 1], hav: true, kant: 0.96, hojd: (x, z, e) => {
+        const k = 1 - 0.32 * e;
+        return Math.max(o(x, z, -0.27, -0.12, 1.15, 0.3 * k, 0.11 * k, 0.11), o(x, z, 0.2, -0.22, -0.2, 0.3 * k, 0.1 * k, 0.11), vulkan(x, z, { x: 0, z: 0.03, r: 0.29, h: 0.17, krater: 0.06, djup: 0.07, brant: 1.3, fro: 4 }) * (1 - 1.2 * e)) - 0.012;
+      }, ton: (c, x, z, y, e) => { const kon = 1 - mjuk(0.2, 0.28, Math.hypot(x, z - 0.03)); blanda(c, 0x6e6a4c, [KLIPPA, 1 - mjuk(0.02, 0.06, y)], [ASKA, 0.85 * kon * (1 - e)], [GRAASKA, 0.6 * e], [0x2f2a26, 0.5 * kl(0.5 - brus3(x * 22, z * 22, 5))]); } });
+      const rok = moln(fig, { z: 0.03, profil: [[0.075, 0], [0.09, 0.35], [0.13, 0.5], [0.26, 0.58], [0.32, 0.67], [0.2, 0.77], [0.12, 0.78], [0.15, 0.88], [0.34, 0.96], [0.47, 1.05], [0.34, 1.14], [0.14, 1.18], [0.001, 1.19]], ...LJUST });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
     // Vesuvius 79: ett brett berg med en öppen kaldera i toppen (hur det såg ut före är osäkert), och ett moln som en pinje: en hög stam som grenar ut sig. Sedan rasar delar av molnet nedför sidorna
     'eruption-vesuvius'(fig) {
-      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
-      stenDel(fig, stolpe(0.2, 0.56, 0.27, 13), 0x6f6350, 0, 0.18, 0);
-      stenDel(fig, stolpe(0.13, 0.13, 0.012, 13), GLOD, 0, 0.32, 0, false);
-      for (let i = 0; i < 8; i++) { const v = Math.PI - 1.35 + i / 7 * 2.7; stenDel(fig, stolpe(0.03, 0.065, 0.09 + 0.02 * Math.sin(i * 2), 6), BERG, Math.sin(v) * 0.17, 0.35, Math.cos(v) * 0.17, false); } // kalderans högre kant i norr
-      const rita = moln(fig, { fran: [0, 0.32, 0], topp: 1.25, tjock: 0.06, farg: GRAASK, paraply: [[1.12, 0.34, 0.08], [1.25, 0.46, 0.09]] });
+      const berg = (x, z) => { const d = Math.hypot(x, z), h = vulkan(x, z, { r: 0.64, h: 0.6, krater: 0.001, djup: 0, brant: 1.55, fro: 31 }), v = Math.abs(Math.atan2(x, -z)), kant = 0.29 + 0.1 * (1 - mjuk(0.9, 1.7, v)) + 0.03 * (brus3(x * 12, z * 12, 4) - 0.5); return h > kant ? mix(0.24, kant, mjuk(0.13, 0.19, d)) : h; }; // kalderans högre kant i norr
+      const land = mark(fig, { hojd: berg, ton: (c, x, z, y) => { bergton(c, x, z, y, { skog: 0.18, topp: 0.55 }); if (Math.hypot(x, z) < 0.05) c.lerp(new THREE.Color(GLOD), 0.8); } });
+      const strom = mark(fig, { kant: 0.96, hojd: (x, z, e, m) => berg(x, z) + 0.012 + 0.05 * Math.sqrt(Math.abs(2 * brus3(x * 11, z * 11, m) - 1)), ton: (c, x, z, y, e, m) => { const d = Math.hypot(x, z), front = 0.13 + 0.42 * e * (0.7 + 0.6 * brus3(x / (d + 0.01) * 2 + 4, z / (d + 0.01) * 2 + 4, 6)); blanda(c, 0x6b645c, [0xb0a89c, 1.6 * Math.sqrt(Math.abs(2 * brus3(x * 11, z * 11, m) - 1)) - 0.2]); return 0.95 * mjuk(0, 0.15, e) * (1 - mjuk(front - 0.05, front, d)); } });
+      const rok = moln(fig, { profil: [[0.045, 0.2], [0.05, 0.5], [0.065, 0.78], [0.13, 0.92], [0.27, 1.0], [0.38, 1.1], [0.42, 1.2], [0.3, 1.31], [0.12, 1.36], [0.001, 1.37]], ...GRATT });
       fig.userData.efterVid = 2775; // det första raset kom kl. 18.45, knappt sex timmar in (data/animationer/vesuvius-79.json)
-      const strommar = Array.from({ length: 18 }, (_, i) => ({ v: i * 2.4, del: (i % 6 + 1) / 6, m: boll(fig, 1, 0xa39a8e) }));
-      klar(fig, (u, efter, ms) => {
-        rita(u, ms);
-        for (const { v, del, m } of strommar) {
-          const ut = 0.16 + 0.4 * del * efter; // följer bergets sida ned
-          m.visible = efter > 0.02;
-          m.position.set(Math.sin(v) * ut, 0.345 - 0.27 * (ut - 0.16) / 0.36, Math.cos(v) * ut); m.scale.set(0.085, 0.045, 0.085).multiplyScalar(Math.max(0.001, mjuk(0, 0.4, efter)));
-        }
-      });
+      klar(fig, (u, efter, ms) => { land(); strom(efter, efter ? Math.round(ms / 100) * 0.02 : 0); rok(u, ms); });
     },
     // Samalas 1257: det högre av två berg intill varandra. Efteråt är Samalas borta, med en vid kaldera i stället, och Rinjani står kvar i öster
     'eruption-samalas'(fig) {
-      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
-      stenDel(fig, stolpe(0.27, 0.46, 0.19, 13), BERG, -0.12, 0.14, 0);
-      stenDel(fig, stolpe(0.21, 0.21, 0.012, 13), 0x8a6e58, -0.12, 0.237, 0, false); // kalderans botten, dold tills berget har rasat
-      const rinjani = kagla(fig, 0.035, 0.26, 0.46, MORKT, 0.3, 0.02), samalas = stenDel(fig, stolpe(0.055, 0.27, 0.35, 13), BERG, -0.12, 0.41, 0);
-      rinjani.children[1].visible = false; // bara Samalas har utbrott
-      const rita = moln(fig, { fran: [-0.12, 0.56, 0], topp: 1.25, tjock: 0.075, farg: VITANGA, paraply: [[1.25, 0.46, 0.1]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); samalas.position.y = 0.41 - 0.38 * efter; samalas.visible = efter < 0.98; });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hojd: (x, z, e) => {
+        const samalas = vulkan(x, z, { x: -0.13, r: 0.5, h: 0.72, krater: 0.035, djup: 0.03, brant: 1.7, fro: 41 }), rinjani = vulkan(x, z, { x: 0.27, z: 0.02, r: 0.36, h: 0.56, krater: 0.03, djup: 0.02, fro: 12 }), d = Math.hypot(x + 0.13, (z - 0.01) * 1.15), kant = 0.27 + 0.05 * (brus3(x * 8, z * 8, 9) - 0.5);
+        return Math.max(mix(samalas, samalas > kant ? mix(0.1, kant, mjuk(0.17, 0.215, d)) : samalas, e), rinjani * mix(1, mjuk(0.17, 0.23, d), e));
+      }, ton: (c, x, z, y, e) => { bergton(c, x, z, y, { skog: 0.2, topp: 0.6 }); const d = Math.hypot(x + 0.13, z); c.lerp(new THREE.Color(GRAASKA), 0.6 * e * mjuk(0.02, 0.2, y + 0.1 * (0.3 - d))); if (d < 0.03) c.lerp(new THREE.Color(GLOD), 0.8 * (1 - e)); } });
+      const rok = moln(fig, { x: -0.13, profil: pelare(0.055, 0.08, 1.24, 0.42), ...LJUST });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
     // Pinatubo 1991: ett grönt berg vars topp rasar ihop till en kaldera medan heta strömmar fyller dalarna med aska, så att sidorna blir grå
     'eruption-pinatubo'(fig) {
-      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
-      const berg = stenDel(fig, stolpe(0.2, 0.54, 0.3, 11), GRONT, 0, 0.2, 0), gron = berg.material.color.clone(), gra = new THREE.Color(0xa9a297);
-      for (let i = 0; i < 5; i++) stenDel(fig, stolpe(0.03, 0.1, 0.16, 6), 0x5c7043, Math.sin(i * 1.26 + 0.5) * 0.4, 0.12, Math.cos(i * 1.26 + 0.5) * 0.4, false); // åsar mellan dalarna
-      stenDel(fig, stolpe(0.17, 0.17, 0.012, 11), 0x6f665d, 0, 0.352, 0, false);
-      const topp = stenDel(fig, stolpe(0.07, 0.2, 0.13, 11), 0x5c7043, 0, 0.415, 0);
-      const rita = moln(fig, { fran: [0, 0.46, 0], topp: 1.15, tjock: 0.1, farg: VITANGA, paraply: [[1.15, 0.52, 0.11]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); berg.material.color.copy(gron).lerp(gra, efter); topp.position.y = 0.415 - 0.15 * efter; topp.visible = efter < 0.98; });
+      const fore = (x, z) => vulkan(x, z, { r: 0.64, h: 0.55, krater: 0.04, djup: 0.04, brant: 1.45, fro: 52, ravin: 0.32 });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hojd: (x, z, e) => { const h = fore(x, z), jamn = vulkan(x, z, { r: 0.64, h: 0.5, krater: 0.001, djup: 0, brant: 1.5, fro: 52, ravin: 0.06 }), kant = 0.33 + 0.04 * (brus3(x * 8, z * 8, 3) - 0.5), fyllt = Math.max(h, jamn * 0.88); return mix(h, fyllt > kant ? mix(0.2, kant, mjuk(0.1, 0.15, Math.hypot(x, z))) : fyllt, e); },
+        ton: (c, x, z, y, e) => { bergton(c, x, z, y, { skog: 0.5, topp: 0.9 }); const d = Math.hypot(x, z), dal = mjuk(0.02, -0.03, fore(x, z) - 0.85 * vulkan(x, z, { r: 0.64, h: 0.5, krater: 0.001, djup: 0, brant: 1.5, fro: 52, ravin: 0 })); c.lerp(new THREE.Color(0xaaa49a), 0.92 * mjuk(d - 0.12, d + 0.02, e * 0.75) * mix(0.72, 1, dal)); } });
+      const rok = moln(fig, { profil: pelare(0.08, 0.18, 1.12, 0.48, 0.3), ...LJUST });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
-    // Campi Flegrei för cirka 40 000 år sedan: vi har ingen källa för hur området såg ut före, så marken är platt. Efteråt har den sjunkit till en vid, avlång kaldera
+    // Campi Flegrei för cirka 40 000 år sedan: vi har ingen källa för hur området såg ut före, så marken är låg och jämn. Efteråt har den sjunkit till en vid, avlång kaldera
     'eruption-campi-flegrei'(fig) {
-      stenDel(fig, stolpe(0.62, 0.64, 0.04, 24), 0x4c4038, 0, 0.02, 0);
-      const kant = new THREE.Shape(); kant.absellipse(0, 0, 0.62, 0.62, 0, Math.PI * 2);
-      const hal = new THREE.Path(); hal.absellipse(0, 0, 0.4, 0.32, 0, Math.PI * 2); kant.holes.push(hal);
-      const mark = stenDel(fig, new THREE.ExtrudeGeometry(kant, { depth: 0.12, bevelEnabled: false, curveSegments: 20 }), GRONT, 0, 0.04, 0); mark.rotation.x = -Math.PI / 2;
-      const lock = stenDel(fig, stolpe(1, 1, 0.12, 28), GRONT, 0, 0.1, 0, false), oppning = stenDel(fig, stolpe(0.1, 0.1, 0.012, 14), GLOD, 0, 0.166, 0, false);
-      lock.scale.set(0.4, 1, 0.32);
-      const rita = moln(fig, { fran: [0, 0.17, 0], topp: 1.15, tjock: 0.1, farg: GRAASK, paraply: [[1.15, 0.52, 0.11]] });
-      const gron = lock.material.color.clone(), gra = new THREE.Color(0x8f8a83);
-      klar(fig, (u, efter, ms) => { rita(u, ms); lock.position.y = 0.1 - 0.09 * efter; oppning.position.y = 0.166 - 0.09 * efter; oppning.visible = efter < 0.98; lock.material.color.copy(gron).lerp(gra, efter); });
+      const land = mark(fig, { lagen: [0, 0.5, 1], hojd: (x, z, e) => { const b = brus3(x * 5 + 7, z * 5, 6), d = Math.hypot(x / 0.4, z / 0.31) + 0.16 * (brus3(x * 7, z * 7, 1) - 0.5), ut = 1 - mjuk(0.36, 0.6, Math.hypot(x, z)); return (0.1 + 0.07 * b) * ut * mix(1, mix(0.18, 1.1, mjuk(0.84, 1.02, d)), e); },
+        ton: (c, x, z, y, e) => { const d = Math.hypot(x / 0.4, z / 0.31); bergton(c, x, z, y, { skog: 0.3, topp: 0.6 }); c.lerp(new THREE.Color(GRAASKA), 0.85 * e * (1 - mjuk(0.9, 1.6, d))); if (Math.hypot(x, z) < 0.05) c.lerp(new THREE.Color(GLOD), 0.6 * (1 - e)); } });
+      const rok = moln(fig, { profil: pelare(0.095, 0, 1.08, 0.5, 0.3), ...GRATT });
+      klar(fig, (u, efter, ms) => { land(efter); rok(u, ms); });
     },
-    // Askan vid Don: ett uppskuret stycke jord med vulkanaskan som ett ljust lager, och bitar av slagen sten under det. Står stilla
+    // Askan vid Don: jordlager i en utgrävd vägg, med vulkanaskan som ett ljust lager och bitar av slagen sten under det. Står stilla
     'ash-layer'(fig) {
-      let y = 0;
-      for (const [h, farg] of [[0.24, 0x5a4532], [0.09, 0x6d543c], [0.08, 0xd8d2c4], [0.17, 0x7a6146], [0.09, 0x4a3a2a]]) { stenDel(fig, new THREE.BoxGeometry(0.95, h, 0.5), farg, 0, y + h / 2, 0); y += h; }
-      stenDel(fig, new THREE.BoxGeometry(0.97, 0.035, 0.52), GRONT, 0, y + 0.0175, 0, false);
-      for (const [x, h, v] of [[-0.3, 0.2, 0.4], [-0.02, 0.13, -0.5], [0.27, 0.22, 1.1]]) { const flisa = stenDel(fig, new THREE.OctahedronGeometry(0.05), 0xb9b4a8, x, h, 0.25); flisa.scale.set(0.7, 1.3, 0.4); flisa.rotation.z = v; }
+      const NX = 90, NY = 60, geo = new THREE.PlaneGeometry(1.1, 0.72, NX, NY), p = geo.attributes.position, col = new Float32Array(p.count * 4), c = new THREE.Color(), LAGER = [[0.24, 0x5a4a39], [0.34, 0x6d5a45], [0.43, 0xcfc9bb], [0.58, 0x7a6750], [0.67, 0x4a3d30], [1, 0x66704c]];
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i) + 0.36, d = y + 0.05 * (brus3(x * 3, 1, 1) - 0.5) + 0.018 * (brus3(x * 14, y * 14, 2) - 0.5), lag = LAGER.find(l => d < l[0]) ?? LAGER.at(-1), b = brus3(x * 26, y * 34, 4), ov = 0.7 - 0.05 * brus3(x * 6, 3, 3);
+        blanda(c, lag[1], [0x2f261d, 0.55 * kl(0.55 - b)], [0xe6dfd0, 0.35 * kl(b - 0.55)]); col.set([c.r, c.g, c.b, 1 - mjuk(0.4, 0.53, Math.abs(x) + 0.12 * (brus3(y * 7, x * 3, 8) - 0.5))], i * 4);
+        p.setXYZ(i, x, Math.min(y, ov), 0.09 * (brus3(x * 7, y * 7, 5) - 0.5) + 0.05 * (b - 0.5) - 0.16 * y);
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 4)); geo.computeVertexNormals();
+      fig.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide })));
+      for (const [x, y, v] of [[-0.26, 0.2, 0.4], [-0.02, 0.13, -0.5], [0.24, 0.22, 1.1], [0.1, 0.27, 2]]) { const g = new THREE.IcosahedronGeometry(0.034, 1), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const k = 0.75 + 0.5 * brus3(q.getX(i) * 60 + x * 40, q.getY(i) * 60, 3); q.setXYZ(i, q.getX(i) * k * 0.7, q.getY(i) * k * 1.45, q.getZ(i) * 0.35); } g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x8f8a80, flatShading: true })); m.position.set(x, y, 0.045 - 0.16 * y); m.rotation.z = v; fig.add(m); }
     },
     // Valdivia 1960: marken sjönk vid jordbävningen, och låga områden vid floden blev våtmark. Husen står kvar, i vatten
     'quake-subsidence'(fig) {
-      const profil = [[-0.5, 0.26], [-0.12, 0.27], [-0.06, 0.17], [0.1, 0.17], [0.16, 0.26], [0.5, 0.34]];
-      const land = new THREE.Group(); fig.add(land);
-      mark(land, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), BOTTEN);
-      for (const [a, b, y, l] of [[-0.5, -0.13, 0.268, 0], [0.17, 0.5, 0.305, 0.235]]) stenDel(land, lada(Math.hypot(b - a, (b - a) * l), 0.02, DJUP), GRONT, (a + b) / 2, y, 0, false).rotation.z = Math.atan(l);
-      hus(land, -0.38, 0.275, -0.1, 0xb98d5a); hus(land, -0.22, 0.275, 0.1, 0xa9764a); hus(land, 0.38, 0.32, 0, 0xb98d5a);
-      for (const [x, y, z] of [[-0.42, 0.275, 0.15], [-0.2, 0.275, -0.16], [0.24, 0.29, 0.14], [0.27, 0.295, -0.14]]) { stenDel(land, stolpe(0.02, 0.026, 0.1, 5), 0x6e5238, x, y + 0.04, z, false); stenDel(land, stolpe(0.001, 0.055, 0.17, 7), 0x48603a, x, y + 0.15, z, false); }
-      const ner = 0.085, b = langs(profil), stall = vatten(fig, -0.5, 0.5, x => b(x) + land.position.y, DJUP + 0.012);
-      klar(fig, (u, efter, ms) => {
-        land.position.y = ner * (1 - mjuk(0.15, 0.85, u));
-        stall(x => ner + 0.222 + 0.003 * Math.sin(x * 22 + ms * 0.0012));
-      });
+      const alv = (x, z) => x - 0.12 * Math.sin(z * 5) - 0.02, land = new THREE.Group(), NER = 0.075; fig.add(land);
+      const h = (x, z) => { const d = Math.abs(alv(x, z)); return 0.115 + 0.018 * (brus3(x * 6, z * 6, 2) - 0.5) + 0.16 * mjuk(0.3, 0.6, x) - 0.1 * (1 - mjuk(0.05, 0.12, d)); };
+      const jord = mark(fig, { lagen: [0, 1], hojd: (x, z, n) => h(x, z) - NER * n, ton: (c, x, z, y, n) => { const b = brus3(x * 12, z * 12, 7), d = Math.abs(alv(x, z)); blanda(c, 0x6c7850, [0x8b8459, 1.4 * (b - 0.35)], [0x6d5b45, 1 - mjuk(0.05, 0.1, d)], [0x5b6647, 0.7 * n * (1 - mjuk(0.2, 0.4, x))]); } });
+      const alla = [vattenHus(land, -0.33, 0.08, 0.5), vattenHus(land, -0.2, -0.17, -0.3), vattenHus(land, -0.12, 0.3, 0.9), vattenHus(land, 0.42, -0.02, 0.2)];
+      alla.forEach(o => { o.userData.y = h(o.position.x, o.position.z); });
+      for (const [x, z, k] of [[-0.44, -0.08, 1], [-0.38, -0.2, 0.8], [0.3, 0.22, 1], [0.38, 0.2, 0.8], [0.27, -0.25, 1.1]]) { const t = trad(land, x, z, 0.17 * k, { bred: 0.34, rund: true }); t.userData.y = h(x, z); alla.push(t); }
+      const v = vatten(fig, { yta: (x, z, n, t) => 0.072 + 0.0025 * Math.sin(x * 26 + t) * Math.sin(z * 19 - t), botten: (x, z, n) => h(x, z) - NER * n });
+      klar(fig, (u, efter, ms) => { const n = mjuk(0.15, 0.85, u); jord(n); alla.forEach(o => { o.position.y = o.userData.y - NER * n; }); v(n, Math.round(ms / 70) * 0.08); });
     },
-    // Indiska oceanen 2004: havsbottnen reser sig vid förkastningen, vattnet ovanför lyfts och två vågor går åt var sitt håll
+    // Indiska oceanen 2004: havsbottnen reser sig vid förkastningen, vattnet ovanför lyfts och två vågor går åt var sitt håll. Havsytan är genomskinlig
     'tsunami-seabed'(fig) {
-      stenDel(fig, lada(1, 0.04, DJUP), UNDER, 0, 0.02, 0, false);
-      mark(fig, [[-0.5, 0.03], [-0.5, 0.17], [-0.06, 0.17], [0.5, 0.11], [0.5, 0.03]].reverse(), 0x5e5247); // plattan som glider in under
-      const platta = mark(fig, [[-0.05, 0.17], [0.03, 0.2], [0.5, 0.25], [0.5, 0.05]].reverse(), SAND, 0, DJUP - 0.004);
-      const lyft = u => 0.08 * mjuk(0.05, 0.35, u), stall = vatten(fig, -0.5, 0.5, x => 0.165);
-      const y0 = 0.44;
-      klar(fig, (u, efter, ms) => {
-        const l = lyft(u), t = mjuk(0.05, 0.3, u), bort = 0.62 * kl((u - 0.3) / 0.7) + 0.4 * efter;
-        platta.position.y = l;
-        stall(x => y0 + 0.13 * t * (1 - efter) * (topp(x, 0.08 - bort, 0.13) + topp(x, 0.08 + bort, 0.13)) / (1 + topp(bort, 0, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
-      });
+      const FOG = -0.12, golv = (x, l) => 0.15 + 0.012 * brus3(x * 8, 3) + (0.03 + 0.1 * l) * mjuk(FOG, FOG + 0.06, x) * (1 - 0.35 * mjuk(0.1, 0.55, x)) - 0.035 * topp(x, FOG - 0.02, 0.05);
+      const rita = snitt(fig, { botten: (x, l) => golv(x, l), yta: (x, z, l, u, e, t) => { const bort = 0.62 * kl((u - 0.3) / 0.7) + 0.4 * e, a = 0.13 * mjuk(0.05, 0.3, u) * (1 - e) / (1 + topp(bort, 0, 0.1)), q = x - 0.03 + 0.2 * z * z; return 0.42 + a * (topp(q, -bort, 0.1) + topp(q, bort, 0.1)) + 0.004 * Math.sin(x * 26 + t) * Math.sin(z * 21 - t); },
+        berg: (c, x, y, djup, l) => { // plattan som glider in under, och kilen ovanför som reser sig
+          const under = 0.135 - 0.2 * Math.max(0, x - FOG) - y, b = brus3(x * 20, y * 40, 2), lag = brus(3, (djup + 0.02 * brus3(x * 5, 2)) * 60, 1);
+          if (under > 0) blanda(c, 0x57524c, [0x3f3b37, 1.4 * (b - 0.35)], [0x7c7568, x < FOG ? 1 - mjuk(0.01, 0.03, djup) : 0]); else blanda(c, 0x9a8a6b, [0x77684f, lag], [0xb3a486, 1 - mjuk(0.004, 0.02, djup)]);
+          if (x > FOG) c.lerp(new THREE.Color(0x2b2622), 0.85 * topp(under, 0, 0.006));
+        } });
+      klar(fig, (u, efter, ms) => rita(mjuk(0.05, 0.35, u), u, efter, Math.round(ms / 70) * 0.09));
     },
-    // Tōhoku 2011: vågen går över en havsmur. En förenklad mur och ett tomt hus, inte en bestämd plats
+    // Tōhoku 2011: vågen går över en havsmur. En förenklad mur och tomma hus, inte en bestämd plats
     'tsunami-seawall'(fig) {
-      const profil = [[-0.5, 0.05], [-0.12, 0.13], [0.02, 0.19], [0.5, 0.22]];
-      mark(fig, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), BOTTEN);
-      stenDel(fig, lada(0.33, 0.018, DJUP), GRONT, 0.33, 0.215, 0, false).rotation.z = 0.06;
-      mark(fig, [[0, 0.16], [0.035, 0.37], [0.075, 0.37], [0.12, 0.16]].reverse(), 0xb9b5ab);
-      const h = stenDel(fig, lada(0.15, 0.17, 0.2), 0xd6cdb8, 0.35, 0.3, -0.06); h.rotation.y = 0; stenDel(fig, lada(0.17, 0.02, 0.22), 0x59616a, 0.35, 0.39, -0.06);
-      const havet = vatten(fig, -0.5, 0.055, langs(profil)), inne = vatten(fig, 0.055, 0.5, langs(profil), DJUP - 0.022);
-      klar(fig, (u, efter, ms) => {
-        const upp = mjuk(0.1, 0.7, u) * (1 - efter), over = mjuk(0.55, 1, u) * (1 - 0.85 * efter), vag = x => 0.004 * Math.sin(x * 20 - ms * 0.0014);
-        havet(x => 0.25 + 0.17 * upp * (0.75 + 0.25 * mjuk(-0.5, 0.05, x)) + vag(x));
-        inne(x => (over < 0.01 ? 0 : Math.max(0.19 + 0.09 * over + vag(x), 0.42 * upp * mjuk(0.16, 0.055, x)) - (x > 0.055 + 0.6 * over ? 1 : 0)));
-      });
+      const strand = (x, z) => -0.02 + 0.16 * mjuk(-0.34, 0.1, x + 0.03 * Math.sin(z * 6)) + 0.012 * brus3(x * 9, z * 9, 2) + 0.1 * mjuk(0.38, 0.6, x);
+      const mur = x => 0.31 * mjuk(-0.075, -0.015, x) * (1 - mjuk(0.015, 0.075, x)), h = (x, z) => Math.max(strand(x, z), mur(x));
+      const land = mark(fig, { rader: 64, varv: 128, hojd: h, ton: (c, x, z) => { if (mur(x) > strand(x, z)) blanda(c, 0x9a968c, [0x77736a, 1.3 * (brus3(x * 20, z * 12, 4) - 0.4)], [0x5f5b54, Math.abs((z * 9 + 50) % 1 - 0.5) > 0.47 ? 0.6 : 0]); else blanda(c, 0xa39a80, [0x707653, mjuk(0.08, 0.16, x)], [0x8b8459, x > 0.1 ? 1.2 * (brus3(x * 12, z * 12, 7) - 0.4) : 0]); } });
+      land();
+      for (const [x, z, k, v] of [[0.27, 0.12, 1.15, 0.1], [0.36, -0.17, 0.95, -0.15]]) japansktHus(fig, x, strand(x, z), z, k, v);
+      const v = vatten(fig, { rader: 48, varv: 96, valv: 0.05, kant: 0.7, botten: h, yta: (x, z, a, o, t) => {
+        const n = 0.02 * (brus3(z * 7 + t * 0.3, x * 7 - t * 0.5, 3) - 0.5), ute = 0.03 + 0.32 * a * (0.72 + 0.28 * mjuk(-0.5, -0.03, x)) + n * (0.3 + a);
+        if (x < 0) return ute;
+        const front = 0.62 * o + 0.05 * (brus3(z * 8, 5, 1) - 0.5); return o < 0.01 ? 0 : Math.max(mix(ute, 0, mjuk(0, 0.13, x)), (strand(x, z) + 0.075 * o + n) * (1 - mjuk(front - 0.05, front, x)));
+      }, skum: (x, z, a, o, t) => { const b = brus3(x * 16 - t, z * 16, t * 0.4); return kl(1.6 * b - 0.35) * (topp(x, 0.05, 0.09) * o * a + 0.7 * o * topp(x, 0.6 * o, 0.09) + 0.35 * a * topp(x, -0.08, 0.06)); } });
+      klar(fig, (u, efter, ms) => v(mjuk(0.1, 0.7, u) * (1 - efter), mjuk(0.55, 1, u) * (1 - 0.85 * efter), Math.round(ms / 70) * 0.08));
     },
     // Storegga: kanten av kontinentalsockeln brister och massorna glider ned mot djuphavet. Vattnet sjunker först över ärret och reser sig sedan
     'undersea-slide'(fig) {
-      const fore = [[-0.5, 0.4], [-0.14, 0.38], [0.22, 0.1], [0.5, 0.07]], efterat = [[-0.5, 0.4], [-0.3, 0.39], [-0.26, 0.29], [0.1, 0.1], [0.5, 0.07]];
-      mark(fig, [[-0.5, 0], ...efterat, [0.5, 0]].reverse(), BOTTEN);
-      const fran = langs(fore), till = langs(efterat), N = 7;
-      const block = Array.from({ length: N }, (_, i) => { const a = -0.28 + i / N * 0.46, b = a + 0.46 / N, h = Math.max(0.03, (fran((a + b) / 2) - till((a + b) / 2))); return { x: (a + b) / 2, h, b: b - a, i, m: stenDel(fig, lada(b - a, 1, DJUP + 0.01), i % 2 ? 0xe0c78c : 0xc9ab6e, 0, 0, 0) }; });
-      const stall = vatten(fig, -0.5, 0.5, x => Math.min(till(x), 0.4));
-      klar(fig, (u, efter, ms) => {
-        const g = mjuk(0.1, 1, u);
-        for (const { x, h, b, i, m } of block) {
-          const nu = x + g * (0.24 + 0.02 * i), platt = 1 - 0.55 * g, hojd = h * platt; // massorna breder ut sig nedför sluttningen
-          m.position.set(Math.min(0.45, nu), till(nu) + hojd / 2, 0); m.scale.set(1 + 0.25 * g, hojd, 1);
-          m.rotation.z = -0.25 * Math.sin(Math.PI * g);
-        }
-        const sank = topp(u, 0.45, 0.25) * (1 - efter), ut = mjuk(0.15, 0.7, u) * (1 - efter), res = mjuk(0.5, 1, u) * (1 - efter); // vågen utåt börjar medan havet sjunker vid kusten
-        stall(x => 0.55 - 0.08 * sank * topp(x, -0.22, 0.16) + 0.1 * (ut * topp(x, 0.12 + 0.18 * u, 0.13) + 0.7 * res * topp(x, -0.4, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
-      });
+      const slutt = x => 0.13 + 0.25 * (1 - mjuk(-0.24, 0.3, x)) + 0.012 * brus3(x * 9, 2), klump = (x, g) => { const m = mix(-0.08, 0.3, g); return mix(0.1, 0.062, g) * topp(x, m, mix(0.13, 0.2, g)) * mix(1, 0.65 + 0.7 * brus3((x - m) * 16, 4), mjuk(0, 0.3, g)); };
+      const kvar = x => slutt(x) - 0.1 * topp(x, -0.08, 0.13) - 0.02 * mjuk(-0.3, -0.25, x) * (1 - mjuk(0.05, 0.2, x)); // ärret under massorna
+      const rita = snitt(fig, { botten: (x, g) => kvar(x) + klump(x, g), yta: (x, z, g, u, e, t) => { const sank = topp(u, 0.45, 0.25) * (1 - e), ut = mjuk(0.15, 0.7, u) * (1 - e), res = mjuk(0.5, 1, u) * (1 - e), q = x + 0.2 * z * z; return 0.52 - 0.07 * sank * topp(q, -0.2, 0.15) + 0.095 * (ut * topp(q, 0.12 + 0.18 * u, 0.1) + 0.7 * res * topp(q, -0.4, 0.09)) + 0.004 * Math.sin(x * 26 + t) * Math.sin(z * 21 - t); }, // vågen utåt börjar medan havet sjunker vid kusten
+        berg: (c, x, y, djup, g) => { const los = klump(x, g) - djup, lag = brus(3, (slutt(x) - y + 0.015 * brus3(x * 5, 2)) * 55, 1), b = brus3((x - 0.38 * g) * 26, (y + 0.1 * g) * 26, 5); blanda(c, 0x7a6d58, [0x5b5041, lag]); if (los > 0) blanda(c, 0xa8987a, [0x6f614c, 1.8 * (b - 0.38)], [0x3a322a, topp(los, 0, 0.005)]); } });
+      klar(fig, (u, efter, ms) => rita(mjuk(0.1, 1, u), u, efter, Math.round(ms / 70) * 0.09));
     },
   };
 }
