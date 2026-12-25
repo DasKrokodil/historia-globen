@@ -1,0 +1,194 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Zeitung_Derenburg_1555_crop.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombs_of_the_builders_of_the_pyramids.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Oc%2CG.T.1461%2C_Mana_Expedition_to_Easter_Island%2C_British_Museum.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-moai-k.jpg",
+   "bytes": 95523,
+   "sha256": "f6b342096cd7446a2915bc4bb6700eba18d1ceb424daaa81042b7062aa996e1f",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Oc%2CG.T.1461%2C_Mana_Expedition_to_Easter_Island%2C_British_Museum.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Rano_Raraku_Moai_body.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-moai-k2.jpg",
+   "bytes": 156390,
+   "sha256": "de5b78142d0a47286e48d8ff12bb0cd2e6e3fa6239843b66cc63e6635082b685",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rano_Raraku_Moai_body.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_%28cropped%29.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gossuin_de_Metz_-_L%27image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie-Antoinette_cropped.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-marie-m.jpg",
+   "bytes": 234397,
+   "sha256": "cfbb8a8f11b881aa7868875bbc5f553d6869c209d8e929b09f7bc0a4a917ff7a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie-Antoinette_cropped.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonaparte_ante_la_Esfinge%2C_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Norden%2C_1755_%282%29.png?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-sfinx-k.png",
+   "bytes": 542619,
+   "sha256": "abc3ceb4503b51b81d9b1dbd958e99a798333571e7b1a3cda1adf83f17acf4d0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Norden%2C_1755_%282%29.png?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Soapstone_birds_on_pedestals.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-zimb-k.jpg",
+   "bytes": 208593,
+   "sha256": "c293e5e712ec48ed3c47c886269513a2b9924a73e95b1f5bed1887cbdc344316",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Soapstone_birds_on_pedestals.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/BNF_Fr2810_f136v_Frontispice_Grant_Kaan_de_Cathay.jpeg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-pasta-m.jpg",
+   "bytes": 1427162,
+   "sha256": "552209f91301323f76dbb55a32c9994bd2a8a1c1b172d5146c3dd2d596654a48",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/BNF_Fr2810_f136v_Frontispice_Grant_Kaan_de_Cathay.jpeg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/6-alimenti%2C_pasta%2CTaccuino_Sanitatis%2C_Casanatense_4182..jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-pasta-k.jpg",
+   "bytes": 309802,
+   "sha256": "6ccbd6568ebfa33d9af89cd5e55d63d2a95bb76d5172661a70ef432433ace368",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/6-alimenti%2C_pasta%2CTaccuino_Sanitatis%2C_Casanatense_4182..jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_Stuart_-_George_Washington_%28The_Athenaeum_Portrait%29_-_Google_Art_Project.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Washington%27s_teeth.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-wash-k.jpg",
+   "bytes": 47433,
+   "sha256": "e9fec3ad8ab77a64d727c85e14a9d478584465436ce790240f4c5e8aa0b1f722",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Washington%27s_teeth.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Baptist_Tavernier%2C_by_Nicolas_de_Largilli%C3%A8re.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal%2C_2011-12-28.JPG?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Possible_site_of_the_fabled_%22Black_Taj%22.JPG?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/1599_Guyana_Hondius.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_Museum%2C_Bogota_%2836145671394%29.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Chatham_Island_Tree_Carving.JPG?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Vexillum-Pushkin_Museum_of_Fine_Arts.png?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-spqr-k.png",
+   "bytes": 851961,
+   "sha256": "f92ead3499d5a68acdcc35d8781485fa4af1d3e19bcd6ffe713cc0aa7f18eb0f",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vexillum-Pushkin_Museum_of_Fine_Arts.png?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Standard-Bearer_of_the_Tenth_Legion.jpg?width=1280",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-spqr-m.jpg",
+   "bytes": 64448,
+   "sha256": "ef780410aafced17a6def5b68e67e0651763f552f24a66bf3b62d7881f6f537d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Standard-Bearer_of_the_Tenth_Legion.jpg?width=1280",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Roman_Empire.svg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  }
+ ],
+ "stoppad": null
+}

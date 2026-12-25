@@ -1,0 +1,14 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-25; kör igen med --lista
+https://commons.wikimedia.org/wiki/Special:FilePath/Zeitung_Derenburg_1555_crop.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Tombs_of_the_builders_of_the_pyramids.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_%28cropped%29.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Gossuin_de_Metz_-_L%27image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Bonaparte_ante_la_Esfinge%2C_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_Stuart_-_George_Washington_%28The_Athenaeum_Portrait%29_-_Google_Art_Project.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Baptist_Tavernier%2C_by_Nicolas_de_Largilli%C3%A8re.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal%2C_2011-12-28.JPG?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Possible_site_of_the_fabled_%22Black_Taj%22.JPG?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/1599_Guyana_Hondius.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Gold_Museum%2C_Bogota_%2836145671394%29.jpg?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Chatham_Island_Tree_Carving.JPG?width=1280
+https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Roman_Empire.svg?width=1280
