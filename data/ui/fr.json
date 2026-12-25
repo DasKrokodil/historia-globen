@@ -2442,5 +2442,13 @@
   "animation.figure.flu-virus": "La figure est un virus de la grippe, très agrandi. Elle est placée dans l’océan et n’indique aucune origine.",
   "animation.figure.dimple-pot": "La figure est un pot de type Urewe, de la région du lac Victoria. Le lien avec les langues bantoues est une interprétation, et le pot ne représente pas toutes les personnes qui les parlaient.",
   "prova.relief.on": "Montagnes actuelles : oui",
-  "prova.relief.off": "Montagnes actuelles : non"
+  "prova.relief.off": "Montagnes actuelles : non",
+  "prova.vasen.title": "Créatures",
+  "prova.vasen.open": "Voir la liste des créatures",
+  "prova.vasen.intro": "Créatures du folklore et des légendes. Ce sont des récits, pas des événements. Les figures sont des interprétations.",
+  "prova.vasen.all": "Toutes les créatures",
+  "prova.vasen.show": "Montrer sur le globe",
+  "prova.vasen.tale": "Le récit",
+  "prova.vasen.origin": "D’où il vient",
+  "prova.vasen.alt": "{name} en figure 3D, une interprétation"
 }

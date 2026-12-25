@@ -323,11 +323,12 @@ python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
 # Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
 python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
 
-# Tidsresenärens egna sida (#472) med sina AI-illustrationer: bara i bygget för dev, aldrig i produktion.
+# Tidsresenärens egna sida (#472) med sina AI-illustrationer, och texterna till provläget Väsen (#5019): bara i bygget för dev, aldrig i produktion.
 if grep -q '^export const PROVLAGE = true;' "$DIST/js/prova-bygge.js"; then
   copy spel.html
   copy css/spel.css
   for f in images/resa/*.webp; do copy "$f"; done
+  copy data/prova-vasen.json
 fi
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

@@ -1,0 +1,35 @@
+// Provläget Väsen (#5019): varje väsen har figur, plats, texter och källa, och figurerna står på marken och byggs i små steg.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { THREE } from '../js/globe.js';
+import { vasen } from '../js/figurer-vasen.js';
+import { KARTSTEG } from '../js/figurer-vasen-yta.js';
+
+const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const { beings } = JSON.parse(las('data/prova-vasen.json'));
+
+test('varje väsen har figur, plats, texter på svenska och engelska och en öppen källa', () => {
+  const beslut = las('docs/beslut/2026-12-25-vasen-prov-5019.md').split('\n');
+  assert.equal(new Set(beings.map(b => b.id)).size, beings.length);
+  assert.deepEqual(beings.map(b => b.figure).sort(), Object.keys(vasen).sort());
+  for (const b of beings) {
+    assert.ok(Math.abs(b.lat) <= 90 && Math.abs(b.lon) <= 180, b.id);
+    for (const f of ['name', 'place', 'tale', 'origin']) for (const l of ['sv', 'en']) assert.ok(b[f][l]?.trim(), `${b.id} ${f} ${l}`);
+    assert.ok(['draft', 'source-checked'].includes(b.review), b.id);
+    assert.ok(b.sources.length && b.sources.every(s => s.title && /^https:\/\//.test(s.url)), b.id);
+    assert.match(beslut.find(r => r.startsWith(`| \`${b.figure}\``)) ?? '', /https:\/\//, `${b.figure} saknas i beslutsfilen`);
+  }
+});
+
+test('figurerna står på marken och byggs i små steg', () => {
+  for (const [namn, form] of Object.entries(vasen)) {
+    const g = new THREE.Group(); let steg = 0, n = 0; g.userData.steg = KARTSTEG; // kartans lättare version
+    for (const _ of form(g)) steg++;
+    g.traverse(o => { if (o.isMesh) { const a = o.geometry; n += (a.index?.count ?? a.attributes.position.count) / 3; assert.ok(!a.attributes.position.array.some(Number.isNaN), namn); } });
+    const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
+    assert.ok(steg > 5 && n > 1000 && n < 62000, `${namn}: ${steg} steg, ${n} trianglar`);
+    assert.ok(Math.abs(b.min.y) < 1e-3, `${namn}: ${b.min.y}`);
+    assert.ok(s.y > 0.7 && Math.max(s.x, s.y, s.z) < 2.1, `${namn}: ${s.toArray()}`);
+  }
+});

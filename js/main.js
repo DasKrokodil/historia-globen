@@ -1356,6 +1356,11 @@ async function start() {
     try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
+  // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
+  if (isProva('vasen')) {
+    try { await (await import('./vasen.js')).createVasen(app); }
+    catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
+  }
   // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
   if (isProva('missforstand')) {
     try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }

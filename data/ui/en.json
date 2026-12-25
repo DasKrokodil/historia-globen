@@ -2442,5 +2442,13 @@
   "animation.figure.flu-virus": "The figure is an influenza virus, greatly enlarged. It stands in the ocean and does not point to any origin.",
   "animation.figure.dimple-pot": "The figure is a pot of the Urewe type, from the area around Lake Victoria. The link to the Bantu languages is an interpretation, and the pot does not stand for everyone who spoke them.",
   "prova.relief.on": "Today’s mountains: on",
-  "prova.relief.off": "Today’s mountains: off"
+  "prova.relief.off": "Today’s mountains: off",
+  "prova.vasen.title": "Creatures",
+  "prova.vasen.open": "Show the list of creatures",
+  "prova.vasen.intro": "Creatures from folklore and legend. These are stories, not events. The figures are interpretations.",
+  "prova.vasen.all": "All creatures",
+  "prova.vasen.show": "Show on the globe",
+  "prova.vasen.tale": "The story",
+  "prova.vasen.origin": "Where it comes from",
+  "prova.vasen.alt": "{name} as a 3D figure, an interpretation"
 }

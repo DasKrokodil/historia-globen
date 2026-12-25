@@ -2317,5 +2317,13 @@
   "animation.figure.flu-virus": "Figuren är ett influensavirus, starkt förstorat. Den står i havet och pekar inte ut något ursprung.",
   "animation.figure.dimple-pot": "Figuren är ett lerkärl av urewetyp, från trakten kring Victoriasjön. Kopplingen till bantuspråken är en tolkning, och kärlet står inte för alla som talade dem.",
   "prova.relief.on": "Dagens berg: på",
-  "prova.relief.off": "Dagens berg: av"
+  "prova.relief.off": "Dagens berg: av",
+  "prova.vasen.title": "Väsen",
+  "prova.vasen.open": "Visa listan över väsen",
+  "prova.vasen.intro": "Väsen ur folktro och sägner. Det här är berättelser, inte händelser. Figurerna är tolkningar.",
+  "prova.vasen.all": "Alla väsen",
+  "prova.vasen.show": "Visa på globen",
+  "prova.vasen.tale": "Berättelsen",
+  "prova.vasen.origin": "Varifrån den kommer",
+  "prova.vasen.alt": "{name} som 3D-figur, en tolkning"
 }
