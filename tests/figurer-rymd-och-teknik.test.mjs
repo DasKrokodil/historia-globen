@@ -18,7 +18,7 @@ test('händelserna i animationerna har en figur som scenen känner till', () => 
 
 test('de stilla formerna finns i schemat och används av exakt en händelse', () => {
   const schema = las('schemas/event.schema.json');
-  assert.equal(former(stilla).length, 5);
+  assert.equal(former(stilla).length, 6);
   for (const form of former(stilla)) {
     assert.ok(schema.includes(`"${form}"`), form);
     assert.equal(events.filter(e => e.figure === form).length, 1, form);
