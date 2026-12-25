@@ -570,6 +570,138 @@
           "url": "https://www.memoriachilena.gob.cl/602/w3-article-96776.html"
         }
       ]
+    },
+    {
+      "id": "kraken",
+      "figure": "kraken",
+      "lat": 65.6,
+      "lon": 9.6,
+      "name": {
+        "sv": "Kraken",
+        "en": "The Kraken"
+      },
+      "place": {
+        "sv": "Havet utanför Norge",
+        "en": "The sea off Norway"
+      },
+      "tale": {
+        "sv": "Fiskare berättade att havet kunde bli grundare under båten. Då var kraken på väg upp, och det gällde att ro i land fort. Sjöfolk kunde ta ryggen för en ö, och när odjuret dök igen kunde virveln suga ner hela skepp.",
+        "en": "Fishermen told of the sea growing shallower beneath the boat. That meant the kraken was rising, and they had to row ashore fast. Sailors could take its back for an island, and when the monster dived again the whirlpool could suck down whole ships."
+      },
+      "origin": {
+        "sv": "Redan den norska skriften Kongespeilet från mitten av 1200-talet beskriver odjuret och kallar det hafgufa. Prästen Erik Pontoppidan skrev om kraken 1752–1753 efter vad fiskare hade berättat. Från slutet av 1700-talet beskrevs den ofta som en jättebläckfisk, som figuren här. Sägnerna levde kvar vid kusten in på 1900-talet.",
+        "en": "The Norwegian text Kongespeilet from the mid-1200s already describes the monster and calls it the hafgufa. The clergyman Erik Pontoppidan wrote about the kraken in 1752–1753, based on what fishermen had told him. From the late 1700s it was often described as a giant octopus, like the figure here. The legends lived on along the coast into the 1900s."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "kraken, Store norske leksikon",
+          "url": "https://snl.no/kraken"
+        }
+      ]
+    },
+    {
+      "id": "tarasque",
+      "figure": "tarasque",
+      "lat": 43.8,
+      "lon": 4.66,
+      "name": {
+        "sv": "Tarasque",
+        "en": "The Tarasque"
+      },
+      "place": {
+        "sv": "Tarascon, Frankrike",
+        "en": "Tarascon, France"
+      },
+      "tale": {
+        "sv": "Enligt legenden höll odjuret till vid floden Rhône och sänkte båtar för dem som ville över. Andedräkten var giftig. Det gick på sex ben med björnklor, bar sköldpaddsskal och hade lejonhuvud och ormsvans.",
+        "en": "According to the legend, the monster lurked by the river Rhône and sank the boats of those who tried to cross. Its breath was poisonous. It walked on six legs with bear claws, carried a turtle's shell and had a lion's head and a snake's tail."
+      },
+      "origin": {
+        "sv": "Odjuret finns i den medeltida samlingen Legenda aurea, där helgonet Marta möter det. Ungefär på 1400-talet fanns det sexfotade djuret med sköldpaddsskal på staden Tarascons sigill. Enligt traditionen lät René av Anjou det vara med vid pingstfesten 1474, men enligt Wikipedia har årtalet inte gått att spåra till något underlag.",
+        "en": "The monster appears in the medieval collection the Golden Legend, where Saint Martha encounters it. Around the 1400s the six-footed animal with a turtle shell was on the seal of the town of Tarascon. According to tradition, René of Anjou brought it into the Pentecost festival in 1474, but according to Wikipedia the date has not been traced to any underlying record."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tarasque, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tarasque"
+        },
+        {
+          "title": "Processional giants and dragons in Belgium and France, UNESCO",
+          "url": "https://ich.unesco.org/en/RL/processional-giants-and-dragons-in-belgium-and-france-00153"
+        }
+      ],
+      "note": {
+        "sv": "Festen med odjuret är en levande tradition i Tarascon. Den hålls varje år sedan 1946, och Unesco tog upp den 2005 bland processionsjättar och drakar i Belgien och Frankrike.",
+        "en": "The festival with the monster is a living tradition in Tarascon. It has been held every year since 1946, and in 2005 UNESCO included it among the processional giants and dragons of Belgium and France."
+      }
+    },
+    {
+      "id": "alicanto",
+      "figure": "alicanto",
+      "lat": -24.5,
+      "lon": -69.25,
+      "name": {
+        "sv": "Alicanto",
+        "en": "The Alicanto"
+      },
+      "place": {
+        "sv": "Atacamaöknen, Chile",
+        "en": "The Atacama Desert, Chile"
+      },
+      "tale": {
+        "sv": "Enligt sägnen springer en fågel genom öknen om natten, och vingarna lyser i mörkret. Fågeln lever av malm: guld gör vingarna gyllene och silver gör dem silvriga. Den som följer efter utan att bli sedd kan hitta en rik malmåder. Märker fågeln förföljaren kan den i stället leda hen mot ett stup.",
+        "en": "According to the legend, a bird races across the desert after dark, its wings lighting up the night. It lives on ore: gold turns the wings golden and silver turns them silvery. Anyone who follows it unseen may find a rich vein of ore. If the bird notices its pursuer, it may instead lead them towards a precipice."
+      },
+      "origin": {
+        "sv": "Vingarna är det inget fel på, säger sägnen, men fågeln har ätit sig för tung av malm för att lyfta. Folkloristen Julio Vicuña Cifuentes gav ut en beskrivning av den 1914 och igen 1915, och den finns också i den engelska utgåvan av Jorge Luis Borges bok om påhittade väsen från 1969.",
+        "en": "There is nothing wrong with its wings, the legend says, but the bird has eaten so much ore that it is too heavy to take off. The folklorist Julio Vicuña Cifuentes published an account of it in 1914 and again in 1915, and it also appears in the 1969 English edition of Jorge Luis Borges's Book of Imaginary Beings."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Alicanto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Alicanto"
+        }
+      ]
+    },
+    {
+      "id": "jersey-devil",
+      "figure": "jersey-devil",
+      "lat": 39.75,
+      "lon": -74.6,
+      "name": {
+        "sv": "Jersey Devil",
+        "en": "The Jersey Devil"
+      },
+      "place": {
+        "sv": "Pine Barrens, New Jersey, USA",
+        "en": "Pine Barrens, New Jersey, USA"
+      },
+      "tale": {
+        "sv": "Mrs Leeds fick sitt trettonde barn, säger sägnen. Strax efter födseln förvandlades det till ett odjur med vingar, flög sin väg och gömde sig i skogarna och träsken. Där ska det fortfarande skrika om nätterna.",
+        "en": "Mrs Leeds had her thirteenth child, the legend says. Soon after birth it turned into a winged monster, flew away and hid in the woods and swamps. There it is still said to shriek at night."
+      },
+      "origin": {
+        "sv": "Källorna är inte överens om när sägnen utspelar sig: Live Science skriver tidigt 1700-tal, EBSCO mitten av 1700-talet. Beskrivningarna varierar också. Ofta har odjuret hästhuvud, horn och klövar, men svansen är omstridd. År 1909 kom en rad rapporter om iakttagelser och klövspår. Folkloristen Angus Kress Gillespie berättar att en affärsman i Philadelphia då målade en känguru grön, satte vingar på den och ställde ut den. Poddaren Brian Dunning skriver att det inte verkar finnas några samtida källor som kopplar Daniel Leeds eller hans fruar till en djävulsliknande gestalt.",
+        "en": "The sources disagree on when the legend is set: Live Science says the early 1700s, EBSCO the mid-1700s. Descriptions vary too. The monster often has a horse's head, horns and hooves, but the tail is disputed. In 1909 there was a string of reports of sightings and hoofprints. The folklorist Angus Kress Gillespie relates that a Philadelphia businessman then painted a kangaroo green, put wings on it and exhibited it. The podcaster Brian Dunning writes that there seem to be no contemporary sources linking Daniel Leeds or his wives to a devil-like figure."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jersey Devil (cryptozoology), EBSCO",
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/jersey-devil-cryptozoology"
+        },
+        {
+          "title": "Jersey Devil: Impossible Animal of Story & Legend, Live Science",
+          "url": "https://www.livescience.com/28167-jersey-devil.html"
+        },
+        {
+          "title": "The Jersey Devil and Folklore, Pinelands Alliance",
+          "url": "https://pinelandsalliance.org/learn-about-the-pinelands/pinelands-history-and-culture/the-jersey-devil-and-folklore/"
+        }
+      ]
     }
   ]
 }
