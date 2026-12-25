@@ -1,0 +1,28 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Frithjof%2C_the_viking_of_Norway_-_and_Roland%2C_the_paladin_of_France_%281899%29_%2814597699920%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "viking-horn-1899.jpg",
+   "bytes": 891073,
+   "sha256": "44bb407ca4c2efcdd473841a62265e601d96bc405c9b22c155ac2c96848126fc",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frithjof%2C_the_viking_of_Norway_-_and_Roland%2C_the_paladin_of_France_%281899%29_%2814597699920%29.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Vikinghjelm%2C_Gjermundbu.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "viking-gjermundbu.jpg",
+   "bytes": 1946448,
+   "sha256": "062f6238b72b5fce990fd972dabb99f9cf6f9e5e8626b5bb45e14e32d0f11437",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vikinghjelm%2C_Gjermundbu.jpg",
+   "datum": "2026-12-25"
+  }
+ ],
+ "stoppad": null
+}
