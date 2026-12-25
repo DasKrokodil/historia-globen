@@ -80,7 +80,7 @@ export function serierB({ stenDel, lada, stolpe }) {
       stenDel(fig, stolpe(0.06, 0.085, 0.13, 10), SVART, 0.44, 0.145, 0.16);
       ror(fig, [0.44, 0.16, 0.16], [0.56, 0.66, 0.06], 0.014, MASSING, 0.02);
     },
-    // Brasiliens flagga från september 1822: grön duk med gul romb. Vapnet i mitten är bara antytt som en sköld
+    // Brasiliens flagga från september 1822: grön duk med gul romb. Vapnet är förenklat till en sköld med blå bård och en krona
     'brazil-1822-flag'(fig) {
       stang(fig);
       falt(fig, -DUK.h / 2, DUK.h / 2, 0x1f7a46);
@@ -93,8 +93,10 @@ export function serierB({ stenDel, lada, stolpe }) {
       }
       romb.dispose();
       const skold = s => [[-0.085, 0.1], [0.085, 0.1], [0.085, -0.02], [0.05, -0.08], [0, -0.11], [-0.05, -0.08], [-0.085, -0.02]].map(([x, y]) => [x * s, y * s]);
-      stenDel(fig, platt(skold(1.2), 0.06), 0x9c6f1e, DUK.x, DUK.y, 0, false);
-      stenDel(fig, platt(skold(0.9), 0.075), 0x1f7a46, DUK.x, DUK.y, 0, false);
+      stenDel(fig, platt(skold(1.2), 0.06), 0x2a4f9c, DUK.x, DUK.y - 0.03, 0, false); // den blå bården
+      stenDel(fig, platt(skold(0.82), 0.075), 0x1f7a46, DUK.x, DUK.y - 0.03, 0, false);
+      const krona = [[-0.08, 0], [0.08, 0], [0.1, 0.09], [0.045, 0.05], [0, 0.11], [-0.045, 0.05], [-0.1, 0.09]];
+      stenDel(fig, platt(krona, 0.07), 0x9c6f1e, DUK.x, DUK.y + 0.1, 0, false);
     },
   };
 }
