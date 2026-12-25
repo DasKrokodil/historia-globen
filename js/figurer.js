@@ -15,7 +15,6 @@ import { ui } from './i18n.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
-import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restBygg } from './figurer-rest-bygg.js';
@@ -33,6 +32,7 @@ import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
 import { verk } from './figurer-verk.js';
 import { omgang3 } from './figurer-omgang3.js';
+import { omgang4 } from './figurer-omgang4.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -340,7 +340,6 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  skulpturer,
   restBygg,
   restOvrigt,
   restUnder,
@@ -351,7 +350,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
@@ -403,7 +402,7 @@ export const VRIDNING = {
   satellite: 0.2,
   trilithon: 0.4,
   'long-wall': 0.2,
-  wheel: 0.4,
+  wheel: 0.95,
   'printing-press': 0.3,
   telescope: 0.25,
   'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, 'dugout-canoe': -0.35, 'buried-logboat': -0.35, 'outrigger-logboat': -0.4, 'turtle-waka': -0.3, 'double-hull-canoe': -0.4, 'dhow-wreck': -0.3, 'viking-ship': -0.4, // fören åt +x (#4906)

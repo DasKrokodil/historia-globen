@@ -98,20 +98,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.15, 0.11, 0.06), 0x9a7a24, 0.11, 0.56, 0.17, false);
       stenDel(fig, new THREE.ConeGeometry(0.05, 0.11, 4), 0x9a7a24, -0.07, 0.8, 0.15, false);
     },
-    // Det mekaniska uret: öppet järnverk med två kugghjul och lod
-    'iron-clockwork'(fig) {
-      for (const x of [-0.44, 0.44]) stenDel(fig, lada(0.08, 1.2, 0.2), SVART, x, 0.6, -0.04);
-      for (const y of [0.42, 1.18]) stenDel(fig, lada(0.96, 0.08, 0.2), SVART, 0, y, -0.04);
-      for (const [x, y, r, n, farg] of [[-0.12, 0.8, 0.24, 14, 0x9a968e], [0.22, 0.64, 0.13, 9, MASSING]]) {
-        stenDel(fig, new THREE.TorusGeometry(r, r * 0.14, 5, 22), farg, x, y, 0.08, false);
-        for (let i = 0; i < n; i++) { const v = i / n * Math.PI * 2; stenDel(fig, lada(r * 0.18, r * 0.25, 0.05), farg, x + Math.sin(v) * r * 1.2, y + Math.cos(v) * r * 1.2, 0.08, false).rotation.z = -v; }
-        for (let i = 0; i < 2; i++) stenDel(fig, lada(r * 2, r * 0.14, 0.04), farg, x, y, 0.08, false).rotation.z = i * Math.PI / 2;
-      }
-      for (const [x, y] of [[-0.26, 0.14], [0.24, 0.24]]) {
-        ror(fig, [x, y, 0.08], [x, 0.78, 0.08], 0.01, MORKT);
-        stenDel(fig, stolpe(0.09, 0.09, 0.2, 10), JARN, x, y, 0.08);
-      }
-    },
     // Elektromagnetismen: spole av koppartråd kring en järnstav
     'coil-magnet'(fig) {
       sockel(fig, 1.0, 0.45, TRA);

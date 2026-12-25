@@ -155,15 +155,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0.5, 0.95, -0.2], [0.17, 0.52, -0.07], 0.01, 0xf08a2e, 0.075);
       klot(fig, 0.1, 0x4a3a28, 0.14, 0.48, -0.06, [1, 1, 1], true);
     },
-    // Rosettastenen: mörk skiva med avbrutet hörn och tre textfält
-    'rosetta-slab'(fig) {
-      sockel(fig, 0.8, 0.4, STEN);
-      platta(fig, [[-0.36, 0.07], [0.37, 0.07], [0.4, 0.8], [0.26, 1.0], [0.18, 1.14], [-0.1, 1.1], [-0.18, 0.92], [-0.38, 0.78]], 0.16, 0x45464a);
-      for (const [y, n, h, b] of [[0.92, 3, 0.035, 0.32], [0.62, 4, 0.02, 0.6], [0.32, 4, 0.02, 0.62]]) for (let i = 0; i < n; i++) {
-        const delar = h > 0.03 ? 5 : 3;
-        for (let j = 0; j < delar; j++) stenDel(fig, lada(b / delar * 0.72, h, 0.012), VITT, (h > 0.03 ? 0.04 : 0) - b / 2 + (j + 0.5) * b / delar, y - i * 0.058, 0.085, false);
-      }
-    },
     // Mozart: violin med stråke
     violin(fig) {
       const LACK = 0xa4521f;
