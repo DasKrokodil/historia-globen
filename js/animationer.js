@@ -3,9 +3,11 @@
 // (arkitekturbeslut 4), och lagerbilden ritas inte om medan den spelas.
 // Inget startar av sig självt. Knappen i provmärkningen går till året, öppnar händelsen och spelar (#4772). Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
 // visar slutbilden. Lugn rörelse, prefers-reduced-motion och Platt karta: slutbilden direkt. Byter man år, händelse eller läge stängs animationen.
+import { skyltlage, utanKrock } from './animationer/skyltlage.js';
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
+import { isProva } from './prova.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
@@ -30,6 +32,7 @@ const SCENER = {
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
+  sjoslag: () => import('./animationer/sjoslag.js'), // försöket krig3d (#4904), bara ur data/prova-krig3d.json
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),
   samtidighet: () => import('./animationer/samtidighet.js'),
@@ -55,6 +58,11 @@ export async function createAnimationer(app) {
   const { $, data, globe, layers, panel, registry, state, store, timeline, surfaces } = app;
   const ogonblick = registry.get('moments');
   const doc = await loadMoments();
+  // Försöket med ett slag i 3D (#4904): ?prova=animationer,krig3d byter ut Midways animation. Utan krig3d hämtas varken filen eller scenen
+  if (isProva('krig3d')) {
+    const prov = await loadTrack('data/prova-krig3d.json').catch(err => { console.warn('Provet krig3d kunde inte laddas', err); return { moments: [] }; });
+    doc.moments = doc.moments.map(m => (m.type === 'animation' && prov.moments.find(p => p.event === m.event)) || m);
+  }
   const poster = doc.moments.filter(m => m.type === 'animation' && SCENER[m.scene] && isVisibleReview(m.review));
   if (!poster.length) return;
   const lugn = () => state.calm || reducerad.matches || !$('flat-view').hidden;
@@ -90,7 +98,7 @@ export async function createAnimationer(app) {
     for (const m of [kant, prick]) { m.position.copy(punkt ?? latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
-    return { visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { matt: () => [el.offsetWidth, el.offsetHeight], visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats
@@ -100,6 +108,7 @@ export async function createAnimationer(app) {
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     const kort = $('detail').hidden || utanKort.matches || nu.scen.utanKort ? null : $('detail').getBoundingClientRect(), duk = kort && globe.canvas.getBoundingClientRect();
+    const lagda = nu.scen.skiljSkyltar ? [] : null; // serierna: skyltar som redan ligger i bilden (skyltlage.js)
     const tagna = []; // glesa: rutor som ingen skylt får täcka: figurerna, spelarens ruta och skyltarna som redan har fått sin plats (den senast nådda först)
     const prickar = nu.scen.glesa ? nu.lappar.filter(l => !l.dold).map(l => ({ l, ...globe.project(l.prick.position) })).filter(p => p.facing > 0.12) : [];
     const pjaser = nu.scen.glesa ? nu.scen.figurer().map(v => globe.project(v)) : [];
@@ -118,6 +127,10 @@ export async function createAnimationer(app) {
       const hoger = kort && p.x < kort.left - duk.left && p.y + l.dy + 14 > kort.top - duk.top ? kort.left - duk.left : bredd; // en skylt går inte in under faktarutan
       const plats = ([dx, dy]) => ({ x: Math.round(kl(l.mitt ? p.x - b / 2 : dx < 0 ? p.x + dx - b : p.x + dx, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(p.y + dy - 14, nu.fri[0], nu.fri[1] - h) : p.y + dy - 14) });
       let val = plats([l.dx, l.dy]);
+      if (lagda && !l.mitt) {
+        const [x, y] = utanKrock(skyltlage({ x: p.x, y: p.y, b, h, dx: l.dx, dy: l.dy, hoger }), b, h, lagda);
+        lagda.push([x, y, b, h]); val = { x: Math.round(x), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) };
+      }
       if (nu.scen.glesa && b) { // skyltarna läggs aldrig på varandra eller på en figur: annan sida eller höjd, och får en ingen plats står bara pricken kvar (#4901)
         // Skylten hör till den prick den står närmast: den egna ska vara både nära och närmast, annars pekar namnet på fel plats
         const till = (v, q) => Math.hypot(Math.max(v.x - q.x, 0, q.x - v.x - b), Math.max(v.y - q.y, 0, q.y - v.y - h));
@@ -229,6 +242,7 @@ export async function createAnimationer(app) {
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
     globe.markerGroup.visible = true;
+    delete globe.canvas.dataset.figurer;
     etiketter.replaceChildren();
     nu = null;
   }
@@ -332,7 +346,7 @@ export async function createAnimationer(app) {
     if (lage === 'still') {
       rita(nu.post.duration);
       lyft();
-      if (nu.nara) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
+      if (nu.nara || nu.scen.narbild) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
