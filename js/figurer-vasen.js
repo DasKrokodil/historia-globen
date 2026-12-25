@@ -114,20 +114,6 @@ export const vasen = {
     foremal: [[svarvad([[0.001, 0], [0.07, 0.01], [0.13, 0.07], [0.142, 0.13], [0.115, 0.19], [0.07, 0.225], [0.066, 0.25], [0.092, 0.28], [0.086, 0.282], [0.058, 0.25], [0.001, 0.24]], [0, 0.46, -0.24], 40), 0x7a4a30], ...par(d => [[stav([d * 0.09, 0.35, -0.12], [d * 0.12, 0.6, -0.22], 0.006), 0x8a7550], [stav([d * 0.12, 0.35, -0.36], [d * 0.12, 0.6, -0.26], 0.006), 0x8a7550]])],
   }),
 
-  // Curupira: liten hårig skogsväktare med eldrött hår och fötterna bakåt. Hårig kropp är en av varianterna; inga kläder och föremål, så att figuren
-  // inte liknar en människa ur ett verkligt folk
-  curupira: fig => levande(fig, {
-    former: [
-      ...gestalt({ hoft: [0, 0.44, -0.02], brost: [0, 0.76, 0.05], grov: 1.12, delar: { hand: 'hud', fot: 'hud' }, ben: [[[-0.12, 0.27, 0.07], [-0.13, 0.07, 0.03], [-0.15, 0.03, -0.17]], [[0.12, 0.25, 0.09], [0.14, 0.07, 0.05], [0.16, 0.03, -0.15]]], arm: [[[-0.25, 0.58, 0.02], [-0.24, 0.4, 0.13]], [[0.25, 0.6, 0.06], [0.2, 0.63, 0.26]]] }),
-      ...par(d => [-1, 0, 1].map(i => kedja([[d * 0.15 + i * 0.024, 0.026, -0.15, 0.02], [d * 0.155 + i * 0.034, 0.017, -0.215, 0.012]], { k: 0.012, del: 'hud' }))),
-      ...anlete([0, 0.93, 0.1], 0.086, { bred: 1, nasa: 1.15, lapp: 1.1, del: 'hud', oga: 1 }), kedja([[0, 0.77, 0.05, 0.055], [0, 0.88, 0.08, 0.05]], { k: 0.04 }),
-      ...par(d => kedja([[d * 0.08, 0.93, 0.08, 0.018], [d * 0.12, 0.97, 0.06, 0.018, 0.6], [d * 0.145, 1.02, 0.05, 0.004]], { k: 0.01, del: 'hud' })),
-      kedja([[0, 1.02, 0.06, 0.07, 1.05], [0, 0.98, 0.02, 0.09, 1.05], [0, 0.84, -0.04, 0.085, 1.2], [0, 0.66, -0.07, 0.04, 1.4]], { k: 0.03, del: 'har' }),
-      ...Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 2 * PI, x = sin(a), z = cos(a); return kedja([[x * 0.045, 1.03, 0.07 + z * 0.04, 0.03], [x * 0.075, 1.075, 0.03 + z * 0.05, 0.02], [x * 0.1, 1.11 + 0.02 * (i % 3), -0.02 + z * 0.05, 0.005]], { k: 0.025, del: 'har' }); })],
-    ytor: { kropp: { farg: 0x3b2d1e, farg2: 0x5d4a30, sort: 'pals' }, hud: { farg: 0x5f5540, farg2: 0x7b6e52, sort: 'hud' }, har: { farg: 0x7c2c10, farg2: 0xb5531a, sort: 'har' }, bryn: { farg: 0x5b5039, sort: 'hud' }, lapp: { farg: 0x574536 }, lock: { farg: 0x544a37 }, oga: { farg: 0xb08f34 } },
-    har: { kropp: { tat: 0.4, langd: 0.05, bredd: 0.0045 }, har: { tat: 0.6, langd: 0.1, bredd: 0.005, res: 0.45, hang: 0.15, dar: (x, y, z) => y > 1.0 || z < 0.09, mot: (x, y) => (y > 1.0 ? [x * 4, 0.5, -1.2] : [x * 3, -1, -0.6]) } },
-  }),
-
   // Simorg: den väldiga fågeln som en verklig rovfågel, med breda vingar och lång stjärt, på sin klippa
   simorg: fig => levande(fig, {
     former: [plagg([[0, 0.27, 0.22], [0.1, 0.2, 0.17, 0.02], [0.2, 0.15, 0.13, -0.01], [0.26, 0.09, 0.09]], { k: 0.05, del: 'klippa' }),

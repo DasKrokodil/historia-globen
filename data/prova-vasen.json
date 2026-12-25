@@ -15,12 +15,12 @@
         "en": "Loch Ness, Scotland"
       },
       "tale": {
-        "sv": "Ett stort okänt djur sägs leva i sjön. Den som har tur får se det rulla och dyka vid ytan.",
-        "en": "A large unknown animal is said to live in the lake. The lucky few see it roll and dive at the surface."
+        "sv": "Något stort och okänt sägs gömma sig i sjön och ibland visa sig vid ytan.",
+        "en": "Something large and unknown is said to hide in the lake and now and then show itself."
       },
       "origin": {
-        "sv": "Den moderna sägnen är från 1933. En ny väg gav fri sikt över sjön, och ett par berättade att de hade sett ett enormt djur. Lokaltidningen kallade det ett monster. Redan i en berättelse om helgonet Columba, som ska utspela sig år 565, hejdar han ett stort odjur vid sjön.",
-        "en": "The modern legend dates from 1933. A new road opened up the view of the lake, and a couple said they had seen an enormous animal. The local paper called it a monster. An older story, set in AD 565, tells how Saint Columba stopped a large beast by the lake."
+        "sv": "Den moderna sägnen är från 1933. Då blev en väg längs stranden klar, och ett par som körde där berättade att de hade sett ett enormt djur. Lokaltidningen kallade det ett monster. Redan i en berättelse om helgonet Columba, som ska utspela sig år 565, hejdar han ett stort odjur vid sjön.",
+        "en": "The modern legend dates from 1933. A road along the shore had just been finished, and a couple driving there said they had seen a huge creature. The local paper called it a monster. In a much older story, set in AD 565, Saint Columba stops a large beast by the lake."
       },
       "review": "source-checked",
       "sources": [
@@ -44,8 +44,8 @@
         "en": "Norway"
       },
       "tale": {
-        "sv": "Trollen hör till vättarna, de övernaturliga väsen som sades hålla till i naturen. De kunde vara stora eller små, onda eller goda. I Norge är de ofta stora och monsterlika.",
-        "en": "Trolls belong to the supernatural beings said to live out in nature. They could be large or small, evil or good. In Norway they are often big and monstrous."
+        "sv": "Troll bor ofta uppe i fjällen eller djupt inne i skogen. En del är snälla och andra farliga, och storleken växlar. I Norge tänker man sig dem helst stora och skräckinjagande.",
+        "en": "Trolls often live up in the mountains or deep in the forest. Some are kind and others dangerous, and their size varies. In Norway people mostly picture them as huge and frightening."
       },
       "origin": {
         "sv": "Ordet har troligen norrönt ursprung, men forskarna är osäkra på vad det först betydde. Bilden av det norska trollet formades på 1800-talet, framför allt av konstnären Theodor Kittelsen. Troll finns också i svensk och dansk tradition.",
@@ -73,8 +73,8 @@
         "en": "Sweden"
       },
       "tale": {
-        "sv": "Näcken höll till i vattnet och var både musikalisk och farlig. Han kunde lära ut fiolspel mot en gåva, men också locka ner folk i djupet. Ofta såg han ut som en gammal gubbe med långt grönt eller vitt hår, grå kläder och röd luva. Han kunde också bli en häst, en hund eller en timmerstock.",
-        "en": "Näcken lived in the water and was both musical and dangerous. He could teach the fiddle in return for a gift, but also lure people into the depths. He often looked like an old man with long green or white hair, grey clothes and a red cap. He could also turn into a horse, a dog or a log."
+        "sv": "Näcken höll till i vattnet och var både musikalisk och farlig. Den som ville lära sig spela fiol kunde gå till honom och ge ett offer, till exempel en svart katt eller tre droppar blod. Men han kunde också locka ner folk i djupet. Ofta såg han ut som en gammal gubbe med långt grönt eller vitt hår, grå kläder och röd luva. Han kunde också bli en häst, en hund eller en timmerstock.",
+        "en": "Näcken lived in the water and was both musical and dangerous. Anyone who wanted to learn the fiddle could go to him with a sacrifice, such as a black cat or three drops of blood. But he could also lure people into the depths. He often looked like an old man with long green or white hair, grey clothes and a red cap. He could also turn into a horse, a dog or a log."
       },
       "origin": {
         "sv": "Berättelserna finns i Isofs folkminnesarkiv. Han hade många namn, till exempel strömkarlen i Småland och forskarl längre norrut. Den vackre nakne spelmannen är framför allt konstens och litteraturens bild.",
@@ -127,16 +127,16 @@
         "en": "Baba Yaga"
       },
       "place": {
-        "sv": "Östslaviska sagor: Ukraina, Belarus och Ryssland",
-        "en": "East Slavic tales: Ukraine, Belarus and Russia"
+        "sv": "Östslaviska sagor",
+        "en": "East Slavic tales"
       },
       "tale": {
-        "sv": "Baba Jaga bor i ett hus som står på hönsben och kan vända sig om. Hon färdas i en mortel, skjuter på med stöten och sopar igen spåren med en kvast. I vissa sagor hotar hon att äta upp besökaren, i andra hjälper hon till.",
-        "en": "Baba Yaga lives in a hut that stands on chicken legs and can turn around. She rides in a mortar, pushes herself along with the pestle and sweeps away her tracks with a broom. In some tales she threatens to eat the visitor, in others she helps."
+        "sv": "Baba Jagas hus går på hönsben och vrider sig när någon ber om det. Själv åker hon i en mortel. Stöten driver den framåt, och med en kvast gömmer hon spåren efter sig. En del besökare hotar hon att äta, andra får hennes hjälp.",
+        "en": "Baba Yaga’s hut has the legs of a hen and turns when someone asks it to. She herself travels in a mortar. The pestle drives it forward, and a broom hides the trail behind her. Some visitors she threatens to eat, others get her help."
       },
       "origin": {
-        "sv": "Hon finns i folksagor, gåtor och ramsor. Baba betyder gammal kvinna eller mormor. Var ordet Jaga kommer ifrån vet ingen säkert. Figuren på kartan är hennes hus.",
-        "en": "She appears in folk tales, riddles and rhymes. Baba means old woman or grandmother. Nobody knows for certain where the word Yaga comes from. The figure on the map is her hut."
+        "sv": "Hon finns i folksagor, gåtor och ramsor i flera länder i Central- och Östeuropa. Sagorna hör inte till en bestämd plats, så punkten på kartan är vald. Baba betyder gammal kvinna eller mormor. Var ordet Jaga kommer ifrån vet ingen säkert. Figuren på kartan är hennes hus.",
+        "en": "She appears in folk tales, riddles and rhymes in several countries of central and eastern Europe. The tales do not belong to one particular place, so the point on the map is a choice. Baba means old woman or grandmother. Nobody knows for certain where the word Yaga comes from. The figure on the map is her hut."
       },
       "review": "source-checked",
       "sources": [
@@ -197,8 +197,8 @@
         "en": "The Akan people of West Africa"
       },
       "tale": {
-        "sv": "Ananse är listig och klok och vaktar berättelserna. En gång lade han all visdom i en kruka, men den var för stor att bära. När hans son föreslog att han skulle ta den på ryggen förstod Ananse att all visdom inte fanns i krukan.",
-        "en": "Ananse is cunning and wise and keeps the stories. Once he put all wisdom in a pot, but it was too big to carry. When his son suggested carrying it on his back, Ananse realised that not all wisdom was in the pot."
+        "sv": "Ananse är både lurig och klok. En gång försökte han samla världens visdom i en enda kruka, men orkade inte få med sig den. Då kom sonen med ett gott råd: bär den på ryggen! Så förstod Ananse att det fanns klokhet utanför krukan också.",
+        "en": "Ananse is both a trickster and wise. Once he tried to gather the world’s wisdom in a single pot, but could not manage to take it with him. Then his son had good advice: put it on your back! That is how Ananse understood that there was wisdom outside the pot too."
       },
       "origin": {
         "sv": "Ananse, eller Anansi, kommer ur akanfolkets berättelser och är en folkhjälte också i den västafrikanska diasporan. Ofta beskrivs han som hälften människa och hälften spindel. Här är han en spindel med krukan på ryggen.",
@@ -211,37 +211,8 @@
           "url": "https://nhm.ac.uk/discover/ananse.html"
         },
         {
-          "title": "Spiders in West Africa, Australian Museum",
-          "url": "https://australianmuseum.net.au/spiders-in-west-africa"
-        }
-      ]
-    },
-    {
-      "id": "curupira",
-      "figure": "curupira",
-      "lat": -6.5,
-      "lon": -56,
-      "name": {
-        "sv": "Curupira",
-        "en": "Curupira"
-      },
-      "place": {
-        "sv": "Brasilien",
-        "en": "Brazil"
-      },
-      "tale": {
-        "sv": "Curupira vaktar skogen och straffar den som skadar den. Fötterna sitter bakåt. I övrigt skiftar bilden: ofta har han eldrött hår, och i vissa trakter är hela kroppen hårig.",
-        "en": "The Curupira guards the forest and punishes those who harm it. The feet point backwards. The rest varies: he often has fiery red hair, and in some regions his whole body is hairy."
-      },
-      "origin": {
-        "sv": "Det äldsta kända skriftliga vittnesbördet är ett brev av jesuiten José de Anchieta från maj 1560. Han kallar curupira en demon och skriver att urfolken lämnade gåvor längs vägen. Enligt en forskare gjorde kolonisatörerna väsendet mer ondskefullt än det var.",
-        "en": "The oldest known written account is a letter by the Jesuit José de Anchieta from May 1560. He calls the curupira a demon and writes that Indigenous people left gifts along the path. According to one scholar, the colonisers made the being more evil than it was."
-      },
-      "review": "source-checked",
-      "sources": [
-        {
-          "title": "Curupira, ComCiência",
-          "url": "https://www.comciencia.br/curupira-e-a-criatura-que-antecipou-a-necessidade-de-preservacao-ambiental/"
+          "title": "Spiders in West Africa, Australian Museum (berättelsen om krukan)",
+          "url": "https://australian.museum/learn/animals/spiders/spiders-in-west-africa/"
         }
       ]
     },
@@ -288,12 +259,12 @@
         "en": "Douglas, Wyoming, USA"
       },
       "tale": {
-        "sv": "En hare med horn som jägare i den amerikanska västern sägs jaga men sällan får se. Staden Douglas delar ut jaktlicenser på den till turister.",
-        "en": "A hare with antlers that hunters in the American West are said to chase but seldom see. The town of Douglas hands out jackalope hunting licences to tourists."
+        "sv": "En hare med horn, som sägs kunna härma människors röst. Staden Douglas delar ut jaktlicenser på den till turister, men jakten är bara tillåten den 31 juni.",
+        "en": "A hare with antlers, said to be able to imitate the human voice. The town of Douglas hands out hunting licences to tourists, but hunting is only allowed on 31 June."
       },
       "origin": {
-        "sv": "Det är ett skämt som blev en sägen. Bröderna Ralph och Doug Herrick stoppade upp djur. En kväll lade de en skjuten hare bredvid ett par horn och monterade ihop dem. Staden anger året 1934, men andra uppger andra år.",
-        "en": "It is a joke that became a legend. The brothers Ralph and Doug Herrick stuffed animals. One evening they put a dead hare beside a pair of antlers and mounted them together. The town gives the year as 1934, but others name other years."
+        "sv": "Djuret är påhittat. Enligt Ralph Herrick, som stoppade upp djur i Douglas, skapade han och brodern Doug det 1934. En kväll hamnade en nyss dödad kanin bredvid ett par horn på verkstadsgolvet, och då satte de ihop dem.",
+        "en": "The animal is made up. According to Ralph Herrick, a taxidermist in Douglas, he and his brother Doug created it in 1934. One evening a freshly killed rabbit ended up next to a pair of antlers on the workshop floor, and so they put them together."
       },
       "review": "source-checked",
       "sources": [
@@ -321,8 +292,8 @@
         "en": "A predatory relative of the koala, as big as a leopard, that drops from the trees onto whoever walks below."
       },
       "origin": {
-        "sv": "Djuret finns inte. Australian Museum har en egen sida om det, skriven som om det vore på riktigt, men kallar det också en vandringssägen.",
-        "en": "The animal does not exist. The Australian Museum has a page about it, written as if it were real, but also calls it an urban legend."
+        "sv": "Det är en skämtsam vandringssägen. Australian Museum har en egen sida om djuret, skriven nästan som om det vore på riktigt.",
+        "en": "It is a tongue-in-cheek urban legend. The Australian Museum has a page about the animal, written almost as if it were real."
       },
       "review": "source-checked",
       "sources": [
