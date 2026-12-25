@@ -187,14 +187,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.16, 0xa4672f, 0.24, 0.23, 0.05, [1, 1, 1], true);
       ring(fig, 0.162, 0.008, MORKT, 0.24, 0.23, 0.05);
     },
-    // Everest 1953: snöklädd topp med flagga
-    'snow-summit'(fig) {
-      kon(fig, 0.55, 0.9, JARN, 0, 0.45, 0, 7);
-      kon(fig, 0.25, 0.4, VITT, 0, 0.705, 0, 7).scale.set(1.05, 1.02, 1.05);
-      kon(fig, 0.3, 0.45, 0x8d8a84, -0.32, 0.225, 0.12, 6);
-      ror(fig, [0, 0.88, 0], [0, 1.22, 0], 0.012, MORKT);
-      platta(fig, [[0, 1.06], [0.24, 1.1], [0.2, 1.15], [0.24, 1.2], [0, 1.22]], 0.012, ROTT);
-    },
     // Santa Ana-La Florida: kakaofrukt och ett kärl med stigbygelpip
     'cacao-and-vessel'(fig) {
       sockel(fig, 0.9, 0.45, 0x6e5236);
@@ -244,14 +236,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
         const delar = h > 0.03 ? 5 : 3;
         for (let j = 0; j < delar; j++) stenDel(fig, lada(b / delar * 0.72, h, 0.012), VITT, (h > 0.03 ? 0.04 : 0) - b / 2 + (j + 0.5) * b / delar, y - i * 0.058, 0.085, false);
       }
-    },
-    // Thera: vulkanö i havet med askpelare och glöd
-    'erupting-island'(fig) {
-      vatten(fig);
-      stenDel(fig, stolpe(0.13, 0.46, 0.4, 9), 0x6f5a45, 0, 0.24, 0);
-      ring(fig, 0.11, 0.03, 0xf0702a, 0, 0.44, 0).rotation.x = Math.PI / 2;
-      for (const [x, y, r] of [[0, 0.55, 0.1], [0.04, 0.7, 0.13], [-0.02, 0.88, 0.17], [-0.19, 1.02, 0.15], [0.17, 1.03, 0.17], [0, 1.12, 0.16]]) klot(fig, r, 0x8b8882, x, y, 0);
-      for (const [x, y] of [[-0.28, 0.6], [0.26, 0.68], [0.36, 0.45]]) klot(fig, 0.035, 0xf0702a, x, y, 0.08);
     },
     // Mozart: violin med stråke
     violin(fig) {

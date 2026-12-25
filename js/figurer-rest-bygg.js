@@ -351,23 +351,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.035, 0.035, 0.13, ROTT, -0.15, 0.33, 0, 10);
       for (const x of [-0.27, 0.13]) cyl(fig, 0.008, 0.008, 0.32, MORKT, x, 0.34, 0, 5, false);
     },
-    // Inkavägen: stensatt väg som klättrar i trappor över bergen, med en lama som bär last
-    'inca-road'(fig) {
-      bas(fig, 1.2, 0.8, GRONT);
-      kon(fig, 0.3, 0.62, 0x5f7a45, -0.32, 0.37, -0.2, 7);
-      kon(fig, 0.24, 0.44, GRONT, 0.36, 0.28, -0.22, 6);
-      const vag = new THREE.CatmullRomCurve3([[-0.52, 0.3], [-0.2, 0.16], [0.02, 0.26], [0.24, 0.05], [0.04, -0.18], [0.1, -0.36]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
-      for (let i = 0; i < 26; i++) {
-        const t = i / 25, p = vag.getPoint(t), d = vag.getTangent(t), h = 0.03 + Math.max(0, t - 0.45) * 0.3;
-        box(fig, 0.065, h, 0.14, i % 2 ? STEN : 0xb3a98f, p.x, 0.06 + h / 2, p.z).rotation.y = -Math.atan2(d.z, d.x);
-      }
-      const l = grupp(fig, -0.24, 0.09, 0.175), ull = 0xe9dcc0;
-      for (const x of [-0.06, 0.06]) for (const z of [-0.035, 0.035]) box(l, 0.025, 0.12, 0.025, ull, x, 0.06, z, false);
-      box(l, 0.19, 0.09, 0.11, ull, 0, 0.16, 0);
-      box(l, 0.045, 0.16, 0.055, ull, 0.09, 0.25, 0);
-      box(l, 0.1, 0.055, 0.06, ull, 0.12, 0.34, 0);
-      box(l, 0.1, 0.06, 0.14, ROTT, -0.01, 0.23, 0);
-    },
     // Aztekernas solsten: rund skiva med ett ansikte i mitten, fyra fält och taggar runt om
     'aztec-sun-disc'(fig) {
       const s = 0xa89a85, m = 0x6f665a;

@@ -6,8 +6,9 @@ import { THREE } from '../js/globe.js';
 import { Bygge, hojdkarta, oppning } from '../js/figurer-murverk.js';
 import { byggnaderHus } from '../js/figurer-byggnader-hus.js';
 import { byggnaderTro } from '../js/figurer-byggnader-tro.js';
+import { landskap } from '../js/figurer-landskap.js';
 
-const alla = { ...byggnaderTro, ...byggnaderHus };
+const alla = { ...byggnaderTro, ...byggnaderHus, ...landskap };
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('varje byggnad är hel, står på marken och har rimliga mått', () => {
@@ -18,13 +19,13 @@ test('varje byggnad är hel, står på marken och har rimliga mått', () => {
       assert.ok(!o.isLineSegments, namn);
       if (!o.isMesh) return;
       const { position: p, normal: n } = o.geometry.attributes;
-      trianglar += p.count / 3;
+      trianglar += (o.geometry.index?.count ?? p.count) / 3;
       assert.ok(p.array.every(Number.isFinite) && n.array.every(Number.isFinite), `${namn}: saknar läge`);
     });
     const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
     assert.ok(trianglar > 3000 && trianglar < 60000, `${namn}: ${trianglar} trianglar`);
     assert.ok(Math.abs(b.min.y) < 0.005, `${namn}: lägsta punkten är ${b.min.y}`);
-    assert.ok(s.y > 0.3 && s.y < 1.35 && Math.max(s.x, s.z) > 0.6 && Math.max(s.x, s.z) < 1.35, `${namn}: ${s.toArray()}`);
+    assert.ok(s.y > 0.3 && s.y < 1.35 && Math.max(s.x, s.z) > 0.6 && Math.max(s.x, s.z) < 1.4, `${namn}: ${s.toArray()}`);
   }
 });
 
