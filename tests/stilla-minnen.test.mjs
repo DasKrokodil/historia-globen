@@ -41,6 +41,12 @@ test('Figurerna i de stilla minnena (#4904): formen finns, texten finns på fem 
   assert.deepEqual(platsen('berlinmurens-fall'), [null, 'concrete-wall']);
   assert.deepEqual(platsen('sydafrikas-forsta-fria-val'), ['ballot-box', null]);
   assert.deepEqual(platsen('smittkoppor-utrotas'), ['bifurcated-needle', null, null, null]);
+  assert.deepEqual(platsen('atombomberna-hiroshima-nagasaki'), ['dome-ruin', 'black-pillar']);
+  assert.deepEqual(platsen('attackerna-11-september-2001'), ['square-towers', null, null, null]); // Pentagon och Shanksville har bara sina punkter
+  assert.deepEqual(platsen('folkmordet-i-kambodja'), ['school-block']);
+  assert.deepEqual(platsen('atlantiska-slavhandeln'), [null, null, 'corner-tower-fort']); // ett fort, inget skepp
+  for (const id of ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) assert.ok(!byId[id].figure, id); // bara i minnet, inte bland figurerna
+  for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.school-block'], /1976.*S-21|S-21.*1976/, sprak);
   // DasKrokodils ja 2026-12-25 gäller också att de här fem inte får någon figur
   for (const id of ['babyn-jar-1941', 'holodomor', 'herero-och-nama-folkmordet', 'armeniska-folkmordet', 'folkmordet-i-rwanda']) {
     assert.ok(!byId[id].figure && platsen(id).every(f => !f), id);

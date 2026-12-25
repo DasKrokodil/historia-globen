@@ -57,6 +57,8 @@ function del(fig, geo, struktur, x = 0, y = 0, z = 0) {
   m.material.map = struktur; m.material.emissive.set(0x0c0907);
   return m;
 }
+/** En del i en enda dämpad färg, också den utan konturlinjer. */
+const sten = (fig, geo, farg, x, y, z) => stenDel(fig, geo, farg, x, y, z, false);
 /** Ett fönster med ljus karm och spröjs, på framsidan z. */
 function fonster(fig, x, y, z, b, h, rutor = 2) {
   stenDel(fig, lada(b, h, 0.004), KARM, x, y, z, false);
@@ -78,6 +80,19 @@ function sadeltak(b, h, d) {
   const s = new THREE.Shape();
   s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h);
   return new THREE.ExtrudeGeometry(s, { depth: b, bevelEnabled: false }).translate(0, 0, -b / 2).rotateY(Math.PI / 2);
+}
+/** Ett valmat tak med takfot: alla fyra sidor lutar. */
+function valmtak(b, h, d) {
+  const x = b / 2, z = d / 2, n = Math.max(0, x - z * 0.9), a = [-x, 0, z], e = [x, 0, z], f = [x, 0, -z], g = [-x, 0, -z], v = [-n, h, 0], o = [n, h, 0], plats = [], uv = [];
+  for (const [t, langs] of [[[a, e, o], 0], [[a, o, v], 0], [[f, g, v], 0], [[f, v, o], 0], [[e, f, o], 2], [[g, a, v], 2]]) for (const p of t) { plats.push(...p); uv.push(p[langs], p[1] * 2); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(plats, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
+  return geo;
+}
+/** Sänker formen så att den lägsta punkten står på marken (y = 0): ingen fot, ingen platta (#4906). */
+function paMarken(fig) {
+  const botten = new THREE.Box3().setFromObject(fig).min.y;
+  for (const del of fig.children) del.position.y -= botten;
 }
 
 // Naturliga ytor i stället för enfärgade klossar (#4906): fina korn och svaga fläckar, och på väggar (vader: antal regnspår) också mörkare nertill
@@ -112,17 +127,19 @@ function spand(rader) {
   geo.setIndex(hor); geo.computeVertexNormals();
   return geo;
 }
+/** En murskiva med ojämnt krön och öppna fönsterhål: kron är punkter från vänster till höger, hal är [x, y, b, h]. */
+function murskiva(kron, hal, d) {
+  const s = new THREE.Shape(); s.moveTo(kron[0][0], 0);
+  for (const [x, y] of kron) s.lineTo(x, y);
+  s.lineTo(kron.at(-1)[0], 0);
+  for (const [x, y, b, h] of hal) { const p = new THREE.Path(); p.moveTo(x - b / 2, y); p.lineTo(x + b / 2, y); p.lineTo(x + b / 2, y + h * 0.85); p.quadraticCurveTo(x, y + h * 1.12, x - b / 2, y + h * 0.85); p.lineTo(x - b / 2, y); s.holes.push(p); }
+  return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }).translate(0, 0, -d / 2);
+}
 /** En låda med lätt rundade kanter. */
 function rundad(b, h, d, r) {
   const s = new THREE.Shape(), x = b / 2 - r, y = d / 2 - r;
   s.absarc(x, y, r, 0, Math.PI / 2); s.absarc(-x, y, r, Math.PI / 2, Math.PI); s.absarc(-x, -y, r, Math.PI, Math.PI * 1.5); s.absarc(x, -y, r, Math.PI * 1.5, Math.PI * 2);
   return new THREE.ExtrudeGeometry(s, { depth: h - r, bevelEnabled: true, bevelThickness: r / 2, bevelSize: r / 2, bevelOffset: -r / 2, bevelSegments: 3, curveSegments: 6 }).rotateX(-Math.PI / 2).translate(0, r / 2, 0);
-}
-
-/** Sänker formen så att den lägsta punkten står på marken (y = 0): ingen fot, ingen platta (#4906). */
-function paMarken(fig) {
-  const botten = new THREE.Box3().setFromObject(fig).min.y;
-  for (const del of fig.children) del.position.y -= botten;
 }
 
 export const MINNEN = {
@@ -186,9 +203,94 @@ export const MINNEN = {
     paMarken(fig);
     markskugga(fig, 1.05, 0.6, 0.02, 0.03);
   },
+  // Hiroshima: ruinen av industrihallen som den står bevarad: tomma fönsterhål, avbrutna murar och kupolens stålskelett. Ingen eld och ingen rök
+  'dome-ruin'(fig) {
+    const PUTS = korn('ruinputs', '#a3978a', 1.6), TEGEL = korn('ruintegel', '#93867a', 1.6), JARN = 0x57504a;
+    const hal = (x0, n, b, rader) => rader.flatMap(y => [...Array(n)].map((_, i) => [x0 + i * b, y, 0.052, 0.095]));
+    // Framsidans och baksidans murar, med ojämna krön
+    slat(fig, murskiva([[-0.62, 0.21], [-0.6, 0.27], [-0.55, 0.26], [-0.52, 0.31], [-0.44, 0.33], [-0.42, 0.4], [-0.35, 0.39], [-0.31, 0.44], [-0.24, 0.43], [-0.19, 0.47]], [...hal(-0.55, 4, 0.1, [0.06]), ...hal(-0.45, 3, 0.1, [0.21])], 0.045), PUTS, 0, 0, 0.13);
+    slat(fig, murskiva([[0.19, 0.49], [0.25, 0.47], [0.28, 0.5], [0.34, 0.42], [0.4, 0.43], [0.43, 0.34], [0.5, 0.31], [0.53, 0.24], [0.6, 0.25], [0.62, 0.19]], [...hal(0.25, 4, 0.1, [0.06]), ...hal(0.25, 3, 0.1, [0.21])], 0.045), TEGEL, 0, 0, 0.13);
+    slat(fig, murskiva([[-0.62, 0.3], [-0.5, 0.36], [-0.44, 0.31], [-0.3, 0.5], [-0.1, 0.46], [0.1, 0.52], [0.28, 0.4], [0.38, 0.45], [0.5, 0.29], [0.62, 0.33]], hal(-0.5, 11, 0.1, [0.06, 0.21]), 0.045), TEGEL, 0, 0, -0.17);
+    for (const [x, h] of [[-0.6, 0.2], [0.6, 0.17]]) slat(fig, murskiva([[-0.13, h + 0.07], [-0.03, h + 0.02], [0.02, h + 0.05], [0.13, h]], [[0, 0.06, 0.055, 0.095]], 0.045).rotateY(Math.PI / 2), x < 0 ? PUTS : TEGEL, x, 0, -0.02);
+    // Mittdelen under kupolen: oval och fem våningar hög, med fönster i varje våning. Kupolens spant är bara stål
+    const mitt = new THREE.Group(); mitt.position.z = -0.01; mitt.scale.z = 0.82; fig.add(mitt);
+    slat(mitt, new THREE.CylinderGeometry(0.187, 0.195, 0.72, 48, 1, true), korn('trapphus', '#a3988a', 1, 24), 0, 0.36, 0);
+    for (let vaning = 0; vaning < 5; vaning++) for (let k = -3; k <= 3; k++) { const v = k * 0.4, y = 0.035 + vaning * 0.138, r = 0.1945 - y * 0.011; slat(mitt, rundad(0.04, 0.08, 0.006, 0.0028), 0x2b2621, Math.sin(v) * r, y, Math.cos(v) * r).rotation.y = v; }
+    for (const y of [0.29, 0.565, 0.72]) slat(mitt, new THREE.TorusGeometry(0.1965 - y * 0.009, 0.006, 6, 48), 0x8b8174, 0, y, 0).rotation.x = Math.PI / 2; // listerna
+    for (let k = 0; k < 9; k++) slat(mitt, new THREE.TorusGeometry(0.18, 0.0042, 5, 28, Math.PI), JARN, 0, 0.725, 0).rotation.y = k * Math.PI / 9; // spanten
+    for (const v of [0.02, 0.35, 0.68, 1, 1.28]) slat(mitt, new THREE.TorusGeometry(0.18 * Math.cos(v), 0.0036, 5, 36), JARN, 0, 0.725 + 0.18 * Math.sin(v), 0).rotation.x = Math.PI / 2;
+    paMarken(fig);
+    markskugga(fig, 1.5, 0.6, 0.04, 0);
+  },
+  // Nagasaki: den trekantiga svarta stenpelaren som märker ut platsen under explosionen
+  'black-pillar'(fig) {
+    del(fig, stolpe(0.15, 0.15, 1.08, 3), korn('svartsten', '#303236', 1, 1), 0, 0.54, 0);
+    paMarken(fig);
+    markskugga(fig, 0.5, 0.42, 0.03, 0.01);
+  },
+  // World Trade Center före den 11 september 2001: två hela, lika breda torn, antenn bara på det norra
+  'square-towers'(fig) {
+    // Fasaden: täta pelare med smala fönster emellan, som på håll blir en ljus grå yta
+    const FASAD = yta('fasad', '#a9aeb0', 1, (ctx, n) => {
+      for (let x = 0; x < n; x += 8) { ctx.fillStyle = 'rgba(52,60,68,0.62)'; ctx.fillRect(x + 2, 0, 3, n); }
+      for (let y = 0; y < n; y += 4) { ctx.fillStyle = 'rgba(190,196,198,0.18)'; ctx.fillRect(0, y, n, 1); }
+      const ljus = ctx.createLinearGradient(0, 0, 0, n); ljus.addColorStop(0, 'rgba(226,230,230,0.2)'); ljus.addColorStop(1, 'rgba(40,46,54,0.28)'); ctx.fillStyle = ljus; ctx.fillRect(0, 0, n, n);
+    });
+    for (const [x, z, h] of [[-0.17, -0.1, 1.2], [0.17, 0.1, 1.195]]) {
+      del(fig, lada(0.18, h, 0.18), FASAD, x, h / 2, z);
+      sten(fig, lada(0.183, 0.014, 0.183), 0x9a9fa1, x, h - 0.004, z);
+      sten(fig, lada(0.15, 0.004, 0.15), 0x5f6467, x, h + 0.004, z);
+    }
+    slat(fig, stolpe(0.002, 0.007, 0.29, 10), 0x6b7074, -0.17, 1.34, -0.1);
+    paMarken(fig);
+    markskugga(fig, 0.8, 0.6, 0.05, 0.02);
+  },
+  // Phnom Penh: ett av skolhusen som blev fängelset S-21, tre våningar med öppna korridorer. Ingen taggtråd, inga fångar
+  'school-block'(fig) {
+    const PUTS = korn('skolputs', '#bdb5a2', 1, 24), VAGG = korn('skolvagg', '#7f776a', 1), n = 10, b = 1.36, dela = b / n, vh = 0.19;
+    del(fig, lada(b, vh * 3, 0.24), VAGG, 0, vh * 1.5, -0.06);
+    for (let v = 0; v <= 3; v++) del(fig, lada(v === 3 ? b + 0.07 : b + 0.02, 0.018, v === 3 ? 0.43 : 0.37), PUTS, 0, v * vh + 0.009, v === 3 ? 0.01 : 0.005); // bjälklagen och takets utsprång
+    for (let v = 0; v < 3; v++) {
+      if (v) del(fig, lada(b, 0.055, 0.012), PUTS, 0, v * vh + 0.045, 0.178); // korridorens räcke
+      for (let i = 0; i <= n; i++) del(fig, lada(0.018, vh, 0.022), PUTS, -b / 2 + i * dela, (v + 0.5) * vh, 0.176);
+      for (let i = 0; i < n; i++) { // varannan dörr, varannan ett fönster med luckor
+        const x = -b / 2 + (i + 0.5) * dela, dorr = i % 2 === 0;
+        sten(fig, lada(dorr ? 0.048 : 0.08, dorr ? 0.125 : 0.075, 0.004), 0x2c2722, x, v * vh + (dorr ? 0.081 : 0.105), 0.0615);
+        if (!dorr) for (const s of [-1, 1]) sten(fig, lada(0.018, 0.075, 0.006), 0x6a675c, x + s * 0.05, v * vh + 0.105, 0.064);
+      }
+    }
+    for (const s of [-1, 1]) del(fig, lada(0.016, vh * 3, 0.36), PUTS, s * (b / 2 + 0.002), vh * 1.5, 0);
+    paMarken(fig);
+    markskugga(fig, 1.68, 0.62, 0.04, 0.02);
+  },
+  // Ouidah: det portugisiska fortet, som det är restaurerat: en låg vitkalkad mur med ett torn i varje hörn, ett entréhus i två våningar med rak port och tegeltak,
+  // och ett bostadshus med valmat tak på gården. Tornens runda form är fritt vald, källorna säger bara att de står i hörnen
+  'corner-tower-fort'(fig) {
+    const KALK = korn('fortkalk', '#aea698', 1, 24), SOCKEL = 0x3d3833, LUCKA = 0x4f3b2d, TAK = yta('forttak', '#5f5148', 9, (ctx, n, slump) => {
+      for (let y = 0; y < n; y += 32) for (let x = 0; x < n; x += 32) { ctx.fillStyle = `rgba(${slump() > 0.5 ? '28,22,18' : '150,130,114'},${0.05 + slump() * 0.1})`; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = 'rgba(24,18,14,0.3)'; ctx.fillRect(x, y, 6, 32); }
+    }), a = 0.62, d = 0.46;
+    for (const s of [-1, 1]) { del(fig, lada(2 * a, 0.13, 0.04), KALK, 0, 0.065, s * d); del(fig, lada(0.04, 0.13, 2 * d), KALK, s * a, 0.065, 0); }
+    sten(fig, lada(2 * a, 0.02, 0.044), SOCKEL, 0, 0.01, d);
+    for (const x of [-a, a]) for (const z of [-d, d]) { slat(fig, stolpe(0.074, 0.08, 0.165, 40), KALK, x, 0.0825, z); slat(fig, stolpe(0.0805, 0.081, 0.02, 40), SOCKEL, x, 0.01, z); }
+    /** Ett vitkalkat hus i två våningar. fonsterN fönster med bruna luckor per våning, utom där porten är. */
+    const hus = (b, djup, x, z, fonsterN, port) => {
+      const h = 0.25, fram = z + djup / 2;
+      del(fig, lada(b, h, djup), KALK, x, h / 2, z);
+      sten(fig, lada(b + 0.004, 0.022, djup + 0.004), SOCKEL, x, 0.011, z);
+      del(fig, valmtak(b + 0.06, 0.075, djup + 0.06), TAK, x, h, z);
+      for (let i = 0; i < fonsterN; i++) for (const y of [0.075, 0.195]) {
+        const fx = x - b / 2 + (i + 0.5) * b / fonsterN;
+        if (!(port && y < 0.1 && Math.abs(fx - x) < 0.08)) sten(fig, lada(0.032, 0.055, 0.004), LUCKA, fx, y, fram + 0.001);
+      }
+      if (port) sten(fig, lada(0.088, 0.115, 0.005), 0x292420, x, 0.0575, fram + 0.003); // den raka porten
+    };
+    hus(0.62, 0.17, 0, d - 0.055, 5, true); hus(0.5, 0.26, -0.16, -0.16, 5, false);
+    paMarken(fig);
+    markskugga(fig, 1.6, 1.25, 0.03, 0.02);
+  },
 };
 
-const BREDD = { 'camp-gatehouse': 240 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
+const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
 const SMAL = { 'camp-gatehouse': 158 / 214 }; // så mycket mindre är figuren på smal skärm (annars 120 / 176)
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på

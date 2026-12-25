@@ -264,11 +264,13 @@ export async function createAnimationer(app) {
     const lag = smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui(nu?.scen?.stilla ? 'animation.facts' : 'detail.imageAbout'); resten.append(s); }
     om.classList.toggle('kort', lag && !!nu?.scen?.kortRuta); // märkningen och Om bilden på samma rad (#4901)
-    om.replaceChildren(mark, ' ', resten);
+    // Vad en figur är står först och alltid framme, utom på en låg mobil: annars står den oförklarad på kartan. Figuren finns bara på jordgloben.
+    const figur = nu?.scen?.figurText && $('flat-view').hidden ? `${nu.scen.figurText} ` : '', framme = !(smalt.matches && innerHeight < 720);
+    om.replaceChildren(mark, ' ', framme ? figur : '', resten);
     if (nu?.scen?.stilla && lugn() && kortText()) resten.append(`${post.steps.slice(0, -1).map(s => t(s.text)).join(' ')} `);
+    if (!framme) resten.append(figur);
     resten.append(`${t(post.caption)} `);
     for (const li of stegen.querySelectorAll('[data-figur]')) li.hidden = !$('flat-view').hidden;
-    if (nu?.scen?.figurText && $('flat-view').hidden) resten.append(`${nu.scen.figurText} `); // figuren finns bara på jordgloben
     if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser.replace(/\.$/, '')}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
