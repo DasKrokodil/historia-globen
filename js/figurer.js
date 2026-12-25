@@ -31,6 +31,7 @@ import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
+import { verk } from './figurer-verk.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -504,7 +505,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
@@ -542,7 +543,7 @@ export const VRIDNING = {
   'viking-ship': 0.15,
   biplane: 0.75,
   painting: 0,
-  galleon: 0.25,
+  galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,
   'treasure-junk': 0.3,
   'ocean-liner': 0.35,
   locomotive: 0.25,

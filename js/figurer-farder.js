@@ -350,6 +350,29 @@ export const FARDER = {
     spira(fig, [0.46, 0.38, 0], [0.86, 0.73, 0], 0.013);
     vimpel(fig, 0, 0.92, 0.18, 0.045); // kaptenens röda flagga vid mastkorgen
   },
+  // Vasa (#4906): tre master, akterkastell i tre våningar, två kanondäck med öppna portar och lejonet i fören. Skrovets färg och antalet portar är inte belagda i källan
+  galleon(fig) {
+    const bord = s => (s < 0.3 ? MORK_EK : Math.abs(s - 0.6) < 0.04 || s > 0.9 ? MORK_EK : EK);
+    const pa = skrov(fig, [[-0.56, 0.075, 0.4, 0.09], [-0.42, 0.12, 0.34, 0.02], [-0.14, 0.145, 0.265, 0], [0.14, 0.142, 0.25, 0], [0.34, 0.108, 0.275, 0.02], [0.46, 0.05, 0.305, 0.08], [0.53, 0.004, 0.32, 0.16]], bord);
+    for (const [x0, h, b] of [[-0.18, 0.4, 0.13], [-0.32, 0.49, 0.112], [-0.44, 0.58, 0.09]]) skrov(fig, [[-0.6 - (h - 0.4) * 0.35, b * 0.72, h + 0.075, h - 0.07], [(x0 - 0.6) / 2, b * 0.95, h + 0.02, h - 0.12], [x0, b * 1.06, h - 0.02, h - 0.16]], s => (s > 0.8 ? MORK_EK : LJUS_EK), { dack: 0.03, rak: true }); // de tre våningarna akterut
+    skrov(fig, [[0.27, 0.118, 0.35, 0.24], [0.38, 0.092, 0.36, 0.26], [0.47, 0.045, 0.375, 0.29]], s => (s > 0.8 ? MORK_EK : LJUS_EK), { dack: 0.03, rak: true });
+    for (const sida of [-1, 1]) for (const [s, n, x0, x1] of [[0.44, 11, -0.42, 0.36], [0.74, 11, -0.4, 0.38]]) for (let i = 0; i < n; i++) { // två rader portar, luckorna uppfällda och ett kanonrör i varje
+      const x = blanda(x0, x1, i / (n - 1)), [px, py, pz] = pa(x, s, sida);
+      lada(fig, [0.03, 0.027, 0.008], 0x1c1713, [px, py, pz + sida * 0.002]);
+      lada(fig, [0.032, 0.005, 0.026], MORK_EK, [px, py + 0.019, pz + sida * 0.015]);
+      spira(fig, [px, py - 0.003, pz], [px, py - 0.001, pz + sida * 0.032], 0.0065, 0x3a3a36, 0.85);
+    }
+    for (let r = 0; r < 3; r++) for (const z of [-0.036, 0, 0.036]) lada(fig, [0.008, 0.045, 0.024], r === 1 ? 0x1c1713 : 0x2b2720, [-0.606 - r * 0.03, 0.4 + r * 0.088, z]); // fönstren i akterspegeln
+    roder(fig, -0.56, 0.3);
+    spira(fig, [0.44, 0.27, 0], [0.68, 0.33, 0], 0.026, EK, 0.6); // galjonen och lejonet, sträckt framåt
+    tub(fig, [[0.62, 0.335, 0, 0.018], [0.675, 0.352, 0, 0.026], [0.71, 0.385, 0, 0.024], [0.735, 0.4, 0, 0.012]], LJUS_EK); for (const s of [-1, 1]) spira(fig, [0.69, 0.355, s * 0.014], [0.745, 0.35, s * 0.012], 0.008, LJUS_EK, 0.8);
+    spira(fig, [0.32, 0.27, 0], [0.325, 1.12, 0], 0.014); spira(fig, [-0.02, 0.18, 0], [-0.025, 1.28, 0], 0.018); spira(fig, [-0.36, 0.42, 0], [-0.37, 1.02, 0], 0.011); spira(fig, [0.42, 0.33, 0], [0.86, 0.6, 0], 0.013);
+    vant(fig, 0.32, 0.76, 0.3, 0.11, { antal: 5 }); vant(fig, -0.02, 0.84, 0.25, 0.145, { antal: 6 }); vant(fig, -0.36, 0.78, 0.47, 0.108, { antal: 4 });
+    linor(fig, [[[0.32, 1.1, 0], [0.86, 0.6, 0]], [[0.32, 0.8, 0], [0.62, 0.45, 0]], [[-0.02, 1.26, 0], [0.32, 0.8, 0]], [[-0.37, 1, 0], [-0.02, 0.6, 0]], [[-0.37, 1, 0], [-0.62, 0.68, 0]]]);
+    rasegel(fig, 0.32, 0.6, 0.38, 0.27); rasegel(fig, 0.32, 0.89, 0.26, 0.2, { smalare: 0.68 }); rasegel(fig, -0.02, 0.63, 0.46, 0.34); rasegel(fig, -0.02, 0.99, 0.32, 0.25, { smalare: 0.68 });
+    latinsegel(fig, [-0.2, 0.56], [-0.5, 0.98], [-0.62, 0.7]);
+    korg(fig, -0.02, 0.83); korg(fig, 0.32, 0.755, 0.03);
+  },
   // Magellan och Elcano: Victoria efter Ortelius karta över Stilla havet, med ett stort råsegel, litet toppsegel, latinsegel och röda vimplar
   'ortelius-carrack'(fig) {
     skrov(fig, [[-0.52, 0.085, 0.42, 0.09], [-0.38, 0.135, 0.34, 0.02], [-0.1, 0.16, 0.24, 0], [0.14, 0.155, 0.225, 0], [0.34, 0.11, 0.27, 0.02], [0.46, 0.045, 0.33, 0.1], [0.52, 0.004, 0.36, 0.18]], ekskrov());
@@ -539,4 +562,4 @@ export const FARDER = {
     linor(fig, [[[-0.42, 1.56, 0], [0.1, 1.38, 0.05]], [[0.1, 1.38, 0.05], [0.75, 1.52, 0.1]], [[2.46, 1.56, 0.06], [1.58, 1.69, 0.08]], [[2.46, 1.56, -0.06], [1.58, 1.69, -0.08]]]);
   },
 };
-for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe', 'agamemnon-cable-ship', 'niagara-cable-frigate', 'colonia-cable-steamer', 'anglia-cable-steamer', 'aigle-paddle-yacht', 'ancon-steamer']) FARDER[namn] = iVattnet(FARDER[namn]);
+for (const namn of ['square-caravel', 'castled-carrack', 'galleon', 'ortelius-carrack', 'hokulea-canoe', 'agamemnon-cable-ship', 'niagara-cable-frigate', 'colonia-cable-steamer', 'anglia-cable-steamer', 'aigle-paddle-yacht', 'ancon-steamer']) FARDER[namn] = iVattnet(FARDER[namn]);
