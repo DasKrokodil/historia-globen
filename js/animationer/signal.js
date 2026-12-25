@@ -5,7 +5,7 @@ import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
 import { mjuk, storcirkel, vinkel, signalVid } from './bana.js';
 
-const HOJD = 0.05, STRECK = 0.03; // bågens högsta höjd i klotradier och ett strecks längd i radianer
+const HOJD = 0.05, STRECK = 0.03, SLUT = [0.41, 0.5, 0.59]; // bågens högsta höjd i klotradier, ett strecks längd i radianer och punkternas plats i slutbilden: mitt på vägen
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const tr = post.track, [fran, till] = tr.rows.map(([lat, lon]) => [lon, lat]);
@@ -29,16 +29,17 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     return { m, storlek };
   }));
   // På smal skärm är vägen kort: den västra skylten står under den, så att den inte täcker punkterna
-  const skyltar = tr.places.map(s => ({ ms: s.row ? signalVid(tr.play).framme : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { dx: s.side === 'west' ? -12 : 12, dy: smal() && s.side === 'west' ? 20 : s.dy ?? -14, overst: true }) }));
-  const lagen = ms => (ms >= post.duration ? [0.44, 0.5, 0.56] : signalVid(tr.play, ms).lagen); // slutbilden: tre punkter mitt på vägen
+  // Mottagaren tänds aldrig: då skulle bilden säga att signalen kom fram
+  const skyltar = tr.places.map(s => ({ ms: s.row ? Infinity : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { dx: s.side === 'west' ? -12 : 12, dy: smal() && s.side === 'west' ? 20 : s.dy ?? -14, overst: true }) }));
+  const slut = ms => ms >= post.duration - 500; // då tonar slutbildens punkter fram
 
   return {
     egenKlocka: true, utanSken: true, utanKort: true,
-    platser: tr.places.map(s => text(s.name)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    platser: tr.places.map(s => text(s.name)).join('; '), // för skärmläsare och Platt karta, där skyltarna inte syns
     rita(ms) {
       for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(tr.play[0], signalVid(tr.play).framme, ms);
       const px = globe._pxWorld();
-      lagen(ms).forEach((u, i) => { for (const { m, storlek } of prickar[i]) { m.visible = u !== null; if (u === null) continue; m.position.copy(punkt(u)); m.scale.setScalar((smal() ? 5 : 6) * storlek * px); } });
+      (slut(ms) ? SLUT : signalVid(tr.play, ms).lagen).forEach((u, i) => { for (const { m, storlek } of prickar[i]) { m.visible = u !== null; if (u === null) continue; m.material.opacity = slut(ms) ? mjuk(post.duration - 500, post.duration, ms) : Math.min(1, u / 0.06, (1 - u) / 0.06); m.position.copy(punkt(u)); m.scale.setScalar((smal() ? 5 : 6) * storlek * px); } });
       for (const { ms: nar, lapp } of skyltar) lapp.tand(ms >= nar);
       return datum;
     },
@@ -50,8 +51,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 4 * u; ctx.stroke();
       ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2 * u; ctx.stroke();
       ctx.setLineDash([]);
-      for (const d of [0, 0.44, 0.5, 0.56, 1]) {
-        ctx.beginPath(); ctx.arc(...xy(d), 4 * u, 0, Math.PI * 2);
+      for (const d of [0, ...SLUT, 1]) {
+        ctx.beginPath(); ctx.arc(...xy(d), (d % 1 ? 4 : 3) * u, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(12,24,44,0.85)'; ctx.lineWidth = 3 * u; ctx.stroke();
         ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill();
       }

@@ -259,7 +259,7 @@ export function tidForAr(klocka, ar) {
  * Scenen signal: var de tre korta tecknen (S i morse) är på vägen, 0 till 1, eller null när de inte är ute. En ny signal går när den förra är framme,
  * och alla hinner fram före slutet av play. framme: millisekunden då det första tecknet är framme.
  */
-export function signalVid([start, slut], ms = start, { resa = 2200, lucka = 150 } = {}) {
+export function signalVid([start, slut], ms = start, { resa = 2200, lucka = 200 } = {}) {
   const varv = resa + 3 * lucka, antal = Math.max(1, Math.floor((slut - start) / varv)), nr = Math.floor((ms - start) / varv);
   const lagen = [0, 1, 2].map(i => { const u = (ms - start - nr * varv - i * lucka) / resa; return nr < 0 || nr >= antal || u < 0 || u > 1 ? null : u; });
   return { lagen, framme: start + resa };
