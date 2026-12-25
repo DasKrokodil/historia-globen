@@ -58,6 +58,28 @@ typsnitt, textstorlekar, färger, former, knappar, paneler och kartans utseende,
 Agenterna kan inte generera bilder. Skisserna görs i kod (HTML och SVG). Kräver en riktning nya illustrationer skriver agenterna
 några provpromptar, och DasKrokodil genererar proverna innan riktningen väljs.
 
+## Sju tillägg (2026-12-25, kväll)
+
+Beslutade av DasKrokodil ("Lägg till alla sju", på tillsynens förslag). Beslut: [2026-12-25-storstadningen-sju-tillagg.md](../beslut/2026-12-25-storstadningen-sju-tillagg.md).
+
+1. **Provlägen.** Varje provläge (`?prova=relief`, `vasen`, `missforstand`, `figurer`, `animationer`, `medaljer`, `latin` och
+   eventuella fler) blir en rad i täckningslistan med ett förslag: bli standard, parkeras eller tas bort. DasKrokodil väljer.
+2. **Prestanda och datamängd.** Mät laddtid vid första besöket, antal filer och bytes i `dist/`, storleken på datafilerna och
+   minnet, per skärm. Rörelsegranskaren har tidigare uppmätt cirka 6 bilder per sekund i en animation på mobil (N88, Cannae).
+   Agenterna kan inte mäta riktiga telefoner, så den lämnar också en kort checklista för DasKrokodils egen telefon.
+3. **Faktarevision av det som lagts till de senaste dagarna.** `historiker` med `forhistoriker`, `geograf` och `antropolog`
+   går igenom allt nytt innehåll i batch, med öppnade källor: bland annat #4979, #5013, Simorg, leprechaunen och de minnesutkast
+   som ligger kvar i `data/utkast/minne/`. Resultatet är en daterad rapport i `docs/granskningar/`.
+4. **Licensgranskning av alla bilder.** Varje bild ska ha licens, upphovsperson och källa i `images/licenses.json` och
+   `THIRD-PARTY-NOTICES.md`. Bilderna till väsenprovet (`images/vasen/`) finns inte där än.
+5. **Testernas täckning.** Genomgången föreslår att enhetsproven ingår i den obligatoriska kontrollen, eftersom ett rött
+   typografiprov (franskan, #1715) kom till `main` den 2026-12-25 trots grön kontroll. En ändring av arbetsflödet kräver
+   DasKrokodils ok och görs inte av agenterna.
+6. **Alla öppna `beslut-krävs`-issues sorteras** när genomgången är klar: avgjorda, parkerade eller stängda, med DasKrokodils val
+   sammanställda i en lista.
+7. **Leksaksutseendet är ett eget kriterium** för Formspråksgranskaren. DasKrokodil har flera gånger sagt att figurer och
+   animationer ser ut som leksaker eller dockor. Det prövas för människor, djur, väsen, krigare och slag, med bild före och efter.
+
 ## Varför den fortfarande känns rörig
 
 Mätt 2026-12-23 (Chromium, första besöket):
