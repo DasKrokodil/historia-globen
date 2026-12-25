@@ -8,7 +8,7 @@ import { THREE } from './globe.js';
 
 /** Händelsens figur (fältet figure) och formen som visas i dess animation (js/animationer/figur.js). Askan vid Don står som jordlager på sin plats, men animationen börjar vid vulkanen. */
 export const RORLIGA = new Map([...['krakatoa', 'thera', 'tambora', 'hunga-tonga', 'vesuvius', 'samalas', 'pinatubo'].map(n => [`eruption-${n}`, `eruption-${n}`]), ['ash-layer', 'eruption-campi-flegrei'],
-  ...['quake-subsidence', 'tsunami-seabed', 'tsunami-seawall', 'undersea-slide'].map(n => [n, n])]);
+  ...['quake-subsidence', 'tsunami-seabed', 'tsunami-seawall', 'undersea-slide', 'ruined-church', 'ghost-forest', 'ship-on-roof'].map(n => [n, n])]);
 
 const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -67,7 +67,7 @@ export function vulkanOchVag() {
     m.material.side = THREE.DoubleSide; m.material.transparent = true; m.material.opacity = 0.82; m.frustumCulled = false;
     return yta => {
       for (let i = 0; i <= N; i++) {
-        const x = x0 + (x1 - x0) * i / N, b = botten(x), y = Math.max(b, yta(x));
+        const x = x0 + (x1 - x0) * i / N, b = botten(x) - 0.012, y = Math.max(b, yta(x)); // torrt: ytan ligger strax under marken
         for (const [j, h, z] of [[0, y, djup / 2], [1, y, -djup / 2], [2, b, djup / 2], [3, b, -djup / 2]]) pos.set([x, h, z], (i * 4 + j) * 3);
       }
       geo.attributes.position.needsUpdate = true;
@@ -242,6 +242,77 @@ export function vulkanOchVag() {
         }
         const sank = topp(u, 0.45, 0.25) * (1 - efter), res = mjuk(0.4, 1, u) * (1 - efter);
         stall(x => 0.55 - 0.08 * sank * topp(x, -0.22, 0.16) + 0.1 * res * (topp(x, 0.2 + 0.1 * u, 0.13) + 0.7 * topp(x, -0.4, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
+      });
+    },
+    // Lissabon 1755: karmelitkyrkan. Stentaket över mittskeppet rasade och byggdes aldrig upp igen, bara spetsbågarna mellan pelarna står kvar
+    'ruined-church'(fig) {
+      const STEN = 0xcdbf9f, LJUS = 0xdfd3b8, TAK = 0xa8674a;
+      stenDel(fig, lada(1, 0.05, 0.56), 0x9a8d73, 0, 0.025, 0);
+      const bage = (bredd, hojd) => { const f = new THREE.Shape(); f.moveTo(-bredd / 2, 0); f.lineTo(-bredd / 2, hojd * 0.55); f.quadraticCurveTo(-bredd / 2, hojd * 0.85, 0, hojd); f.quadraticCurveTo(bredd / 2, hojd * 0.85, bredd / 2, hojd * 0.55); f.lineTo(bredd / 2, 0); return f; };
+      const fasad = new THREE.Shape([[-0.24, 0], [0.24, 0], [0.24, 0.42], [0, 0.58], [-0.24, 0.42]].map(([a, b]) => new THREE.Vector2(a, b))); fasad.holes.push(bage(0.13, 0.24));
+      const front = stenDel(fig, new THREE.ExtrudeGeometry(fasad, { depth: 0.05, bevelEnabled: false }), LJUS, 0.42, 0.05, 0); front.rotation.y = Math.PI / 2;
+      stenDel(fig, lada(0.05, 0.4, 0.48), STEN, -0.45, 0.25, 0);
+      for (const x of [-0.27, -0.09, 0.09, 0.27]) { // bågarna tvärs över mittskeppet
+        const f = bage(0.46, 0.45), h = bage(0.36, 0.39); f.holes.push(h);
+        stenDel(fig, new THREE.ExtrudeGeometry(f, { depth: 0.045, bevelEnabled: false }), LJUS, x, 0.05, 0).rotation.y = Math.PI / 2;
+      }
+      for (const z of [-0.23, 0.23]) stenDel(fig, lada(0.88, 0.14, 0.03), STEN, -0.01, 0.12, z);
+      const tak = [-1, 1].map(sida => { const t = stenDel(fig, lada(0.86, 0.03, 0.32), TAK, 0, 0.53, sida * 0.125); t.rotation.x = sida * 0.55; return { sida, t }; });
+      const sten = Array.from({ length: 12 }, (_, i) => { const m = stenDel(fig, new THREE.IcosahedronGeometry(0.035 + 0.012 * (i % 3), 0), i % 2 ? STEN : TAK, -0.36 + (i * 0.37 % 0.74), 0.07, -0.13 + (i * 0.17 % 0.27), false); return m; });
+      klar(fig, u => {
+        const ner = mjuk(0.35, 0.9, u);
+        for (const { sida, t } of tak) { t.position.y = 0.53 - 0.42 * ner; t.rotation.x = sida * 0.55 * (1 - ner); t.visible = ner < 0.97; }
+        for (const m of sten) { m.visible = ner > 0.9; }
+      });
+    },
+    // Kaskadiazonen 1700: kustskogen sjönk ned i tidvattnet och dog. De döda, grå stammarna står kvar som en spökskog
+    'ghost-forest'(fig) {
+      const profil = [[-0.5, 0.06], [-0.34, 0.2], [0.3, 0.25], [0.5, 0.4]], land = new THREE.Group(); fig.add(land);
+      mark(land, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), BOTTEN);
+      const b = langs(profil), GRA = new THREE.Color(0xc4beb2), BARK = new THREE.Color(0x6b4a34);
+      stenDel(land, lada(0.64, 0.018, DJUP), GRONT, -0.02, 0.228, 0, false).rotation.z = 0.078;
+      stenDel(land, lada(0.25, 0.018, DJUP), GRONT, 0.4, 0.328, 0, false).rotation.z = 0.64;
+      const trad = [[-0.27, 0.13, 1], [-0.2, -0.13, 1.15], [-0.07, 0.05, 1.25], [0.05, -0.16, 1], [0.08, 0.17, 1.1], [0.2, 0, 1.2], [0.4, 0.14, 0.9], [0.43, -0.1, 1]].map(([x, z, k], i) => {
+        const y = b(x), dor = i < 6;
+        const stam = stenDel(land, stolpe(0.009, 0.024, 0.42 * k, 6), 0x6b4a34, x, y + 0.21 * k, z, false);
+        const kronor = [0, 1, 2].map(n => stenDel(land, stolpe(0.001, (0.085 - 0.02 * n) * k, 0.17 * k, 7), 0x3f5f3c, x, y + (0.17 + 0.11 * n) * k, z, false));
+        const grenar = dor ? [0, 1, 2].map(n => { const g = stenDel(land, stolpe(0.004, 0.006, 0.09, 4), 0xc4beb2, x, y + (0.2 + 0.07 * n) * k, z, false); g.rotation.set(0, n * 2.1, 1.2); return g; }) : [];
+        return { dor, stam, kronor, grenar };
+      });
+      const stall = vatten(fig, -0.5, 0.5, x => b(x) + land.position.y, DJUP + 0.012);
+      klar(fig, (u, efter, ms) => {
+        const ner = mjuk(0.15, 0.55, u), dod = mjuk(0.6, 0.95, u);
+        land.position.y = 0.11 * (1 - ner);
+        for (const t of trad) if (t.dor) {
+          t.stam.material.color.copy(BARK).lerp(GRA, dod);
+          for (const k of t.kronor) { k.visible = dod < 0.95; k.scale.setScalar(1 - 0.8 * dod); }
+          for (const g of t.grenar) g.visible = dod > 0.5;
+        }
+        stall(x => 0.285 + 0.003 * Math.sin(x * 22 + ms * 0.0012));
+      });
+    },
+    // Alexandria 365: havet drar sig tillbaka och återvänder, och ett stort fartyg blir stående på ett hustak, som Ammianus Marcellinus skriver
+    'ship-on-roof'(fig) {
+      const profil = [[-0.5, 0.05], [-0.12, 0.1], [0, 0.17], [0.5, 0.19]];
+      mark(fig, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), SAND);
+      const VAGG = 0xd9c9a4;
+      for (const [x, z, w, h, d] of [[0.24, 0.03, 0.34, 0.2, 0.3], [0.41, -0.17, 0.15, 0.12, 0.14]]) { stenDel(fig, lada(w, h, d), VAGG, x, 0.17 + h / 2, z); stenDel(fig, lada(w + 0.02, 0.018, d + 0.02), 0xb98f66, x, 0.18 + h, z); }
+      stenDel(fig, lada(0.05, 0.1, 0.005), 0x4a3a2a, 0.2, 0.23, 0.182, false); for (const x of [0.12, 0.32]) stenDel(fig, lada(0.035, 0.035, 0.005), 0x4a3a2a, x, 0.29, 0.182, false);
+      // Skrovet: en skål med spetsig för och högre akter, en mast och ett hoprullat segel
+      const skepp = new THREE.Group(); fig.add(skepp);
+      const sida = new THREE.Shape(); sida.moveTo(-0.2, 0.1); sida.quadraticCurveTo(-0.17, 0, -0.08, 0); sida.lineTo(0.09, 0); sida.quadraticCurveTo(0.18, 0.01, 0.22, 0.13); sida.quadraticCurveTo(0, 0.06, -0.2, 0.1);
+      const skrov = stenDel(skepp, new THREE.ExtrudeGeometry(sida, { depth: 0.09, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.025, bevelSegments: 2 }), 0x7a5232, 0, 0, -0.045);
+      skrov.castShadow = false;
+      stenDel(skepp, stolpe(0.008, 0.011, 0.3, 6), 0x5a3c24, 0, 0.21, 0, false);
+      const ra = stenDel(skepp, stolpe(0.014, 0.014, 0.26, 6), 0xe5dcc4, 0, 0.32, 0, false); ra.rotation.x = Math.PI / 2; ra.rotation.z = 0.5;
+      const havet = vatten(fig, -0.5, 0.5, langs(profil));
+      klar(fig, (u, efter, ms) => {
+        const ut = mjuk(0.05, 0.3, u) * (1 - mjuk(0.4, 0.55, u)), in_ = mjuk(0.45, 0.75, u) * (1 - Math.max(mjuk(0.86, 1, u), efter)), vag = x => 0.004 * Math.sin(x * 20 - ms * 0.0014);
+        const yta = 0.155 - 0.095 * ut + 0.275 * in_;
+        havet(x => yta + vag(x));
+        const resa = mjuk(0.55, 0.82, u); // vattnet bär fartyget in över taket och lämnar det där
+        skepp.position.set(-0.3 + 0.53 * resa, Math.max(0.07, resa > 0.95 ? 0.4 : Math.max(yta - 0.035, 0)), 0.03);
+        skepp.rotation.z = -0.1 * ut + 0.09 * mjuk(0.82, 0.95, u);
       });
     },
   };

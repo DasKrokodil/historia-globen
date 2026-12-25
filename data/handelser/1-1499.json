@@ -699,7 +699,7 @@
       "wikidata": "Q2088356",
       "sources": ["wp-monastery-of-saint-anthony", "wikidata"],
       "review": "two-sources" },
-    { "id": "tsunamin-365-alexandria", "category": "katastrofer", "start": 365, "end": 365, "precision": 11, "edtf": "0365-07-21",
+    { "id": "tsunamin-365-alexandria", "figure": "ship-on-roof", "category": "katastrofer", "start": 365, "end": 365, "precision": 11, "edtf": "0365-07-21",
       "location": {"type": "Point", "coordinates": [29.8925, 31.1975]},
       "place": {"sv": "Alexandria och Nildeltat (jordbävningens centrum nära Kreta)", "en": "Alexandria and the Nile Delta (earthquake centre near Crete)", "de": "Alexandria und das Nildelta (Zentrum des Bebens bei Kreta)", "es": "Alejandría y el delta del Nilo (epicentro cerca de Creta)", "fr": "Alexandrie et le delta du Nil (épicentre près de la Crète)"},
       "title": {"sv": "Tsunamin 365 slår mot Alexandria", "en": "The tsunami of 365 strikes Alexandria", "de": "Der Tsunami von 365 trifft Alexandria", "es": "El tsunami del 365 golpea Alejandría", "fr": "Le tsunami de 365 frappe Alexandrie"},
