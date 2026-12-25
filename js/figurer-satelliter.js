@@ -76,6 +76,29 @@ export const satelliter = {
     yield* fardig(ut, fig, 1.25 / 250, LYFT);
   },
 
+  // Omid, i cm: en kub med 40 cm sida. Ljusa kanter, mässingsfärgad ram med skruvar, mörka lådor innanför, åtta raka antenner och kontakter
+  *'cube-satellite'(ut) {
+    const fig = new THREE.Group(), g = lutad(fig, 0.12, 0.15, 0.1), h = 20;
+    balk(g, [36.5, 36.5, 36.5], 0x35332f, [0, 0, 0]);
+    for (let k = 0; k < 4; k++) { // sidorna
+      const s = new THREE.Group(); s.rotation.y = k * PI / 2; g.add(s);
+      for (const q of [-1, 1]) {
+        balk(s, [35, 3.4, 0.9], MASSING, [0, q * 16.4, 18.7]); balk(s, [3.4, 29.6, 0.9], MASSING, [q * 15.8, 0, 18.7]);
+        balk(s, [40, 1.6, 1.6], VITT, [0, q * 19.2, 19.2]);
+        for (let i = 0; i < 7; i++) { ror(s, [-15 + i * 5, q * 16.4, 19], [-15 + i * 5, q * 16.4, 19.9], 0.55, STAL); if (i > 0 && i < 6) ror(s, [q * 15.8, -15 + i * 5, 19], [q * 15.8, -15 + i * 5, 19.9], 0.55, STAL); }
+      }
+      balk(s, [1.6, 38, 1.6], VITT, [19.2, 0, 19.2]);
+      balk(s, [k % 2 ? 24 : 14, 25, 1.4], SVART, [k % 2 ? 0 : -6, 0, 18.6]); if (k % 2 === 0) balk(s, [11, 19, 1], 0x3f3d3a, [7.5, -2, 18.5]);
+      for (const [x, y] of k % 2 ? [[-6, 5], [7, -6]] : [[4, 7], [4, -3]]) { ror(s, [x, y, 19], [x, y, 22.6], 1.5, MASSING); ror(s, [x, y, 22.4], [x, y, 23.4], 1.9, STAL); }
+      yield;
+    }
+    for (const q of [-1, 1]) { balk(g, [38, 0.9, 38], q > 0 ? 0xbcb8ab : 0x8d897d, [0, q * 19.4, 0]); for (let i = 0; i < 16; i++) { const a = -15 + (i % 4) * 10, r = i >> 2, [x, z] = [[a, 17.5], [a, -17.5], [17.5, a], [-17.5, a]][r]; ror(g, [x, q * 19.6, z], [x, q * 20.4, z], 0.55, STAL); } }
+    svarv(g, [[0.001, 0], [11, 0], [11, -2], [13, -2.4], [13, -4], [0.001, -4]], MASSING, [0, -h, 0]);
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { balk(g, [2.6, 2.6, 2.6], VITT, [x * 12, h + 0.9, z * 12]); ror(g, [x * 12, h + 1.5, z * 12], [x * 24, h + 18, z * 24], 0.42, STAL); } // fyra på ovansidan
+    for (const y of [-13, 13]) for (const s of [-1, 1]) { balk(g, [2.6, 3, 2.6], VITT, [s * 20.6, y, 9]); ror(g, [s * 21, y, 9], [s * 43, y, 9], 0.42, STAL); }
+    yield* fardig(ut, fig, 1.15 / 88, LYFT);
+  },
+
   // Early Bird (Intelsat I), i cm: en trumma klädd med solceller, antennen i en burk uppe på mitten, motorn under och fyra smala stavar vid sidan
   *'drum-comsat'(ut) {
     const fig = new THREE.Group(), g = lutad(fig, 0.12, 0, -0.14), r = 36, N = 44, M = 21, H = 59;

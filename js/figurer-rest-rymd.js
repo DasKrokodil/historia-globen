@@ -159,13 +159,5 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
         for (const x of [-0.22, 0.37]) ror(g, [x, s * 0.12, 0], [x, s * 0.23, 0], 0.012, MORKGRA);
       }
     },
-    // Omid: liten kubformad satellit med fyra antenner
-    'cube-satellite'(fig) {
-      const g = stativ(fig, 0.6);
-      g.rotation.y = 0.55;
-      stenDel(g, lada(0.5, 0.5, 0.5), SILVER, 0, 0, 0);
-      for (const s of [-1, 1]) { stenDel(g, lada(0.36, 0.36, 0.015), GULD, 0, 0, s * 0.255); stenDel(g, lada(0.015, 0.36, 0.36), GULD, s * 0.255, 0, 0); }
-      for (const [x, z] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { ror(g, [x * 0.23, 0.23, z * 0.23], [x * 0.5, 0.62, z * 0.5], 0.01, VITT); klot(g, 0.022, ROTT, x * 0.5, 0.62, z * 0.5); }
-    },
   };
 }
