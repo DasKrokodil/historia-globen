@@ -14,20 +14,14 @@ import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
-import { uppfinningar } from './figurer-uppfinningar.js';
-import { uppfinningarA } from './figurer-uppf-a.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
-import { restOvrigt } from './figurer-rest-ovrigt.js';
-import { kanda } from './figurer-kanda.js';
 import { himmel } from './figurer-himmel.js';
-import { uppfinningarB } from './figurer-uppf-b.js';
-import { uppfinningarC } from './figurer-uppf-c.js';
 import { serierB } from './figurer-serier-b.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { seder } from './figurer-seder.js';
 import { statyer } from './figurer-statyer.js';
-import { djur } from './figurer-djur.js';
+import { djur, roddbat } from './figurer-djur.js';
 import { verk } from './figurer-verk.js';
 import { omgang3 } from './figurer-omgang3.js';
 import { omgang4 } from './figurer-omgang4.js';
@@ -141,49 +135,18 @@ export const FORMER = {
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
   },
-  // Borobudur: trappade fyrkantiga plattformar, runda plattformar med små stupor och en stor kupol överst
-  stupa(fig) {
-    for (const [i, b] of [1.15, 0.94, 0.76].entries()) stenDel(fig, lada(b, 0.11, b), i % 2 ? 0x84807a : 0x6f6c66, 0, 0.055 + i * 0.11, 0);
-    for (const [r, y, n] of [[0.3, 0.37, 10], [0.21, 0.45, 7]]) {
-      stenDel(fig, stolpe(r, r, 0.08, 18), 0x8d8982, 0, y, 0);
-      for (let i = 0; i < n; i++) stenDel(fig, new THREE.ConeGeometry(0.045, 0.11, 8), 0xa8a39a, Math.sin(i / n * Math.PI * 2) * (r - 0.045), y + 0.095, Math.cos(i / n * Math.PI * 2) * (r - 0.045), false);
-    }
-    stenDel(fig, halvklot(0.13), 0xbbb5aa, 0, 0.49, 0, false).scale.y = 1.2;
-    stenDel(fig, stolpe(0.008, 0.035, 0.22, 8), 0xbbb5aa, 0, 0.73, 0, false);
-  },
-  // Saturn V: hög vit raket i steg med svarta band och fenor, på en platta
-  rocket(fig) {
-    stenDel(fig, lada(0.6, 0.06, 0.4), 0x8d8478, 0, 0.03, 0);
-    for (const [r1, r2, h, y] of [[0.13, 0.13, 0.55, 0.36], [0.095, 0.13, 0.08, 0.675], [0.095, 0.095, 0.32, 0.875], [0.05, 0.095, 0.12, 1.095], [0.05, 0.05, 0.1, 1.205], [0, 0.05, 0.11, 1.31]]) stenDel(fig, stolpe(r1, r2, h, 12), 0xf6f3ea, 0, y, 0);
-    for (const y of [0.16, 0.56, 0.74]) stenDel(fig, stolpe(y > 0.7 ? 0.098 : 0.133, y > 0.7 ? 0.098 : 0.133, 0.07, 12), 0x26221d, 0, y, 0, false);
-    stenDel(fig, stolpe(0.006, 0.012, 0.18, 5), 0x8a2f1f, 0, 1.45, 0, false);
-    for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2 + Math.PI / 4; stenDel(fig, lada(0.12, 0.18, 0.02), 0x26221d, Math.cos(v) * 0.17, 0.15, Math.sin(v) * 0.17, false).rotation.y = -v; }
-  },
-  // Shwezigon: förgylld klockformad stupa på avsatser med spetsig topp och små hörnstupor
-  'golden-stupa'(fig) {
-    const guld = 0xe6b73c;
-    for (const [i, b] of [1.05, 0.84, 0.66].entries()) stenDel(fig, lada(b, 0.1, b), 0xd7a632, 0, 0.05 + i * 0.1, 0);
-    const profil = [[0.3, 0], [0.27, 0.08], [0.18, 0.18], [0.15, 0.3], [0.08, 0.4], [0.07, 0.48], [0.03, 0.62], [0.008, 0.86]];
-    stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 16), guld, 0, 0.3, 0);
-    for (const x of [-0.42, 0.42]) for (const z of [-0.42, 0.42]) stenDel(fig, new THREE.ConeGeometry(0.075, 0.24, 8), guld, x, 0.22, z);
-  },
 };
 
 Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
 for (const f of [
-  uppfinningar,
-  uppfinningarA,
-  uppfinningarB,
-  uppfinningarC,
-  restOvrigt,
   serierB,
-  kanda,
   rymdOchTeknik,
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang12, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
+FORMER['rowing-boat'] = roddbat; // tre roddare i en smal båt
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i animationen av Midway (#4904)
 Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
@@ -238,7 +201,6 @@ export const VRIDNING = {
   trilithon: 0.4,
   'long-wall': 0.2,
   wheel: 0.95,
-  'printing-press': 0.3,
   telescope: 0.25,
   'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, 'dugout-canoe': -0.35, 'buried-logboat': -0.35, 'outrigger-logboat': -0.4, 'turtle-waka': -0.3, 'double-hull-canoe': -0.4, 'dhow-wreck': -0.3, 'viking-ship': -0.4, // fören åt +x (#4906)
   'diesel-locomotive': -0.7,
@@ -246,7 +208,6 @@ export const VRIDNING = {
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
   'round-theatre': 0.15, 'cottonwood-and-arbour': 0.2, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15, 'tea-kettle-and-bowl': 0.2, 'gelede-helmet-mask': 0.3, 'kimchi-jar': 0.15, 'maize-mortar': 0.15, 'pumpkin-soup': 0.2,
-  'radio-masts': 0.2,
   'film-projector': 0.3,
   'ghana-flag': 0.25,
   'brazil-1822-flag': 0.25,
@@ -254,8 +215,6 @@ export const VRIDNING = {
   'petition-roll': 0.3,
   cinematographe: 0.35,
   gears: 0.15,
-  cow: 0.25,
-  'sextant-arc': 0.15,
   'mobile-phone': 0.35,
   'opera-shells': 0.2,
   columns: 0.3,

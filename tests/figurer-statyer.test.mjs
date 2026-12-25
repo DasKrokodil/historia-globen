@@ -23,7 +23,7 @@ test('varje omgjord figur är en hel yta som står på marken, utan konturlinjer
 });
 
 test('formerna finns bara en gång: de äldre med samma namn är borttagna', () => {
-  for (const fil of ['figurer.js', 'figurer-uppfinningar.js', 'figurer-uppf-b.js', 'figurer-kanda.js', 'figurer-rest-ovrigt.js', 'figurer-serier-b.js', 'figurer-minnen.js']) {
+  for (const fil of ['figurer.js', 'figurer-serier-b.js', 'figurer-minnen.js']) {
     const t = readFileSync(new URL(`../js/${fil}`, import.meta.url), 'utf8');
     for (const namn of Object.keys(alla)) assert.ok(!t.includes(`'${namn}'(fig`) && !new RegExp(`^\\s+${namn}\\(fig`, 'm').test(t), `${namn} i ${fil}`);
   }
