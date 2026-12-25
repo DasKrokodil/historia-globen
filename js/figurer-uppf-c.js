@@ -175,19 +175,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         laga.rotation.z = -x * 2; laga.material.emissive.set(0x8a3a00);
       }
     },
-    // Porjus: en damm med tre vattenstrålar och vatten bakom
-    'hydro-dam'(fig) {
-      stenDel(fig, lada(1.2, 0.07, 0.8), VATTEN, 0, 0.035, 0.05);
-      stenDel(fig, lada(1.1, 0.62, 0.2), STEN, 0, 0.38, -0.08);
-      stenDel(fig, lada(1.1, 0.54, 0.22), VATTEN, 0, 0.34, -0.29, false);
-      stenDel(fig, lada(1.18, 0.07, 0.26), 0x8d8478, 0, 0.72, -0.08);
-      for (const x of [-0.33, 0, 0.33]) {
-        stenDel(fig, lada(0.15, 0.11, 0.02), SVART, x, 0.56, 0.025, false);
-        ror(fig, [x, 0.56, 0.04], [x, 0.43, 0.2], 0.06, 0xd8f0fa, 0.07);
-        ror(fig, [x, 0.43, 0.2], [x, 0.07, 0.3], 0.07, 0xd8f0fa, 0.095);
-      }
-      for (const x of [-0.53, 0.53]) stenDel(fig, lada(0.14, 0.9, 0.28), 0xb56a4a, x, 0.45, -0.08);
-    },
     // Oljeborrtorn av trä
     'oil-derrick'(fig) {
       sockel(fig, 0.9, 0.8, 0xb08a5a);
