@@ -296,27 +296,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (const [R, z, f] of [[0.46, 0.12, VITT], [0.4, -0.02, STEN], [0.33, -0.15, TRA]]) stenDel(fig, new THREE.TorusGeometry(R, 0.035, 8, 24, Math.PI), f, 0, 0.16, z, false);
       return sangare(fig);
     },
-    // Sambatrumma med fjäderplym
-    'carnival-drum'(fig) {
-      bas(fig, 0.85, 0.6);
-      cyl(fig, 0.24, 0.24, 0.34, ROTT, -0.1, 0.23, 0.05, 20);
-      for (const y of [0.07, 0.4]) cyl(fig, 0.255, 0.255, 0.035, GULD, -0.1, y, 0.05, 20);
-      cyl(fig, 0.23, 0.23, 0.01, VITT, -0.1, 0.422, 0.05, 20, false);
-      [0x2e8b45, GULD, BLA, ROTT, TURKOS].forEach((f, i) => {
-        const a = (i - 2) * 0.38, x = 0.24, y = 0.5;
-        ror(fig, [0.24, 0.06, -0.12], [x, y, -0.12], 0.012, TRA);
-        klot(fig, 0.06, f, x + Math.sin(a) * 0.23, y + Math.cos(a) * 0.23, -0.12).scale.set(0.7, 2.3, 0.3);
-        fig.children[fig.children.length - 1].rotation.z = -a;
-      });
-    },
-    // Stor ölsejdel
-    'beer-stein'(fig) {
-      bas(fig, 0.65, 0.5, TRA);
-      cyl(fig, 0.21, 0.23, 0.55, GULD, -0.05, 0.335, 0, 14);
-      for (const y of [0.11, 0.56]) cyl(fig, 0.245, 0.245, 0.05, GRA, -0.05, y, 0, 14);
-      ring(fig, 0.15, 0.035, GRA, 0.2, 0.34, 0, 18);
-      for (const [x, z, r] of [[-0.14, 0.05, 0.11], [0.02, 0.07, 0.12], [-0.02, -0.08, 0.13], [0.07, -0.02, 0.09]]) klot(fig, r, VITT, x, 0.65, z);
-    },
     // Château Frontenac: tegelslott med gröna spetstak
     'chateau-hotel'(fig) {
       bas(fig, 1.1, 0.7, GRONT);

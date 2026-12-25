@@ -240,21 +240,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [0.02, 0.31]) stenDel(fig, lada(0.035, 0.845, 0.045), 0xbcd0e8, x, 0.66, 0, false);
       for (let i = 0; i < 12; i++) stenDel(fig, lada(0.022, 0.09, 0.02), 0x2b4f8f, -0.4 + i * 0.073, 0.195, 0, false);
     },
-    // Ölbryggningen: träkar fullt med skum
-    'foaming-vat'(fig) {
-      stenDel(fig, stolpe(0.45, 0.37, 0.68, 16), TRA, 0, 0.34, 0);
-      for (const [y, r] of [[0.14, 0.39], [0.52, 0.435]]) ring(fig, r, 0.025, SVART, 0, y, 0, true);
-      stenDel(fig, stolpe(0.43, 0.43, 0.04, 16), 0xd99a2b, 0, 0.69, 0, false);
-      for (const [x, y, z, r] of [[0, 0.76, 0, 0.23], [-0.25, 0.72, 0.08, 0.16], [0.24, 0.73, -0.06, 0.18], [0.12, 0.72, 0.23, 0.14], [-0.1, 0.74, -0.22, 0.15], [0.05, 0.96, 0.02, 0.13], [0.4, 0.62, 0.18, 0.09], [0.43, 0.46, 0.2, 0.06]])
-        stenDel(fig, new THREE.SphereGeometry(r, 10, 8), 0xfff6dc, x, y, z, false);
-    },
-    // Saltutvinningen: hög av vita saltblock
-    'salt-cubes'(fig) {
-      stenDel(fig, stolpe(0.62, 0.66, 0.05, 10), 0x6f665a, 0, 0.025, 0);
-      [[-0.32, 0.2, 0.08, 0.3, 0.2], [0.03, 0.21, 0.13, 0.32, -0.15], [0.36, 0.19, 0, 0.28, 0.4], [-0.15, 0.2, -0.22, 0.3, -0.3], [0.2, 0.2, -0.22, 0.3, 0.1],
-        [-0.17, 0.49, 0, 0.27, 0.5], [0.17, 0.5, -0.02, 0.29, 0.15], [0.02, 0.76, -0.02, 0.24, -0.4]].forEach(([x, y, z, s, v], i) =>
-        { stenDel(fig, lada(s, s, s), i % 3 ? 0xf8f6f1 : 0xe6e1ea, x, y, z).rotation.y = v; });
-    },
     // Stridsvagnen: låg korg på två ekerhjul med tistel
     'spoked-chariot'(fig) {
       for (const z of [-0.3, 0.3]) {

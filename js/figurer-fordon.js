@@ -16,7 +16,7 @@ const { PI, cos, sin, abs, sign } = Math;
  */
 export function* fardig(ut, fig, skala) {
   fig.updateMatrixWorld(true);
-  const lada = new THREE.Box3().setFromObject(fig), mitt = lada.getCenter(new THREE.Vector3());
+  const lada = new THREE.Box3().setFromObject(fig, true), mitt = lada.getCenter(new THREE.Vector3());
   const m = new THREE.Matrix4().makeScale(skala, skala, skala).multiply(new THREE.Matrix4().makeTranslation(-mitt.x, -lada.min.y, -mitt.z)), n3 = new THREE.Matrix3();
   const pos = [], norm = [], farg = [], lin = [], v = new THREE.Vector3(), c = new THREE.Color(), rgb = {};
   const delar = []; fig.traverse(o => { if (o.geometry) delar.push(o); });

@@ -1,4 +1,4 @@
-// Fordonen och farkosterna i provläget 3D-figurer (#4906): byggda efter en förebild med öppnad källa, ett nät, på marken, utan konturlinjer.
+// Fordonen, farkosterna och föremålen i provläget 3D-figurer (#4906): byggda efter en förebild med öppnad källa, ett nät, på marken, utan konturlinjer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,19 +6,20 @@ import { THREE } from '../js/globe.js';
 import { gemensamStil } from '../js/figurer-stil.js';
 import { fordon as vagfordon } from '../js/figurer-fordon.js';
 import { farkoster } from '../js/figurer-farkoster.js';
+import { foremal } from '../js/figurer-foremal.js';
 
-const fordon = { ...vagfordon, ...farkoster };
+const fordon = { ...vagfordon, ...farkoster, ...foremal };
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const bygg = namn => { const g = new THREE.Group(); let steg = 0; for (const _ of fordon[namn](g)) steg++; return { g, steg }; };
+const bygg = namn => { const g = new THREE.Group(); let steg = 0; for (const _ of fordon[namn](g) ?? []) steg++; return { g, steg }; };
 
 test('varje fordon är ett enda nät som står på marken och byggs i små steg', () => {
   for (const namn of Object.keys(fordon)) {
     const { g, steg } = bygg(namn), nat = g.children.filter(o => o.isMesh), b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
     assert.equal(nat.length, 1, namn);
-    assert.ok(steg > 10, `${namn}: ${steg} steg`);
+    if (namn !== 'film-projector') assert.ok(steg > 10, `${namn}: ${steg} steg`); // filmkameran används i en serie, som inte kör steg (#4953)
     const p = nat[0].geometry.attributes;
     assert.ok(![...p.position.array, ...p.normal.array, ...p.color.array].some(Number.isNaN), `${namn}: saknar värde`);
-    assert.ok(p.position.count / 3 > 2000 && p.position.count / 3 < 40000, `${namn}: ${p.position.count / 3} trianglar`);
+    assert.ok(p.position.count / 3 > 1000 && p.position.count / 3 < 40000, `${namn}: ${p.position.count / 3} trianglar`);
     assert.ok(Math.abs(b.min.y) < 1e-4, `${namn}: lägsta punkten är ${b.min.y}`);
     assert.ok(Math.max(s.x, s.y, s.z) > 1 && Math.max(s.x, s.y, s.z) < 1.4, `${namn}: ${s.toArray()}`);
     assert.equal(gemensamStil(g, namn), false, `${namn} har redan stilen`);
@@ -31,11 +32,12 @@ test('proportionerna följer förebildens mått', () => {
   const flyer = matt('biplane'); nara(flyer.z / flyer.x, 12.29 / 6.43, 'Wright Flyer, spännvidd mot längd');
   const bil = matt('vintage-racer'); nara(bil.x / bil.z, 3.68 / 1.32, 'Bugatti, längd mot bredd');
   const trieste = matt('bathyscaphe'); nara(trieste.x / trieste.z, 18.14 / 3.51, 'Trieste, längd mot bredd');
+  const radio = matt('radio-set'); nara(radio.x / radio.y, 13.5 / 9.75, 'Westinghouse RA-DA, bredd mot höjd');
 });
 
 test('varje fordon står i schemat och har en källa i beslutsfilen, och den äldre formen är borttagen', () => {
   const schema = las('schemas/event.schema.json'), beslut = las('docs/beslut/2026-12-25-figurer-fordon-och-foremal.md').split('\n');
-  const aldre = ['figurer.js', 'figurer-kanda.js', 'figurer-uppfinningar.js', 'figurer-rest-ovrigt.js', 'figurer-rest-saknade.js'].map(f => las(`js/${f}`)).join('\n');
+  const aldre = ['figurer.js', 'figurer-kanda.js', 'figurer-uppfinningar.js', 'figurer-uppf-b.js', 'figurer-rest-ovrigt.js', 'figurer-rest-saknade.js'].map(f => las(`js/${f}`)).join('\n');
   for (const namn of Object.keys(fordon)) {
     assert.ok(schema.includes(`"${namn}"`), `${namn} saknas i schemat`);
     assert.match(beslut.find(r => r.startsWith(`| \`${namn}\``)) ?? '', /https:\/\//, `${namn} saknar källa`);

@@ -83,6 +83,7 @@ js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står p�
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-farkoster.js       provläget 3D-figurer: farkoster till sjöss efter riktiga förebilder: Trieste, Endeavour, egyptiskt skepp, Fultons ångbåt (#4906)
+js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga förebilder: radio, telefon, filmkamera, ENIAC, sejdel, bryggeri, bärsäck, surdo (#4906)
 js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, Wright Flyer (#4906)
 js/figurer-skulpturer.js       provläget 3D-figurer: Gundestrupkitteln (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
