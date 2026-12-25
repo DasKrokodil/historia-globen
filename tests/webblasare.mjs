@@ -4000,6 +4000,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
+    const skepp3d = new Set(['zheng-hes-resor']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4035,12 +4036,14 @@ async function run(browser, vp) {
             const antal = await tp.evaluate(async b64 => {
               const b = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])), g = new OffscreenCanvas(b.width, b.height).getContext('2d');
               g.drawImage(b, 0, 0);
-              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, alla: b.width * b.height };
-              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; }
+              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, matta: 0, tra: 0, alla: b.width * b.height };
+              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; if (d[i] > 150 && d[i] - d[i + 2] > 8 && d[i] - d[i + 2] < 60) n.matta++; else if (d[i] > 40 && d[i] < 140 && d[i] > d[i + 1] && d[i] - d[i + 2] > 14) n.tra++; }
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            if (antal.morkt < antal.alla * 0.08 || antal.ljust < antal.alla * 0.015) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska skrovets trä och seglens matta synas
+            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.08 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
           await lage('still');

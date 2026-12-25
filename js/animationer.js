@@ -112,9 +112,9 @@ export async function createAnimationer(app) {
     const lagda = nu.scen.skiljSkyltar ? [] : null; // serierna: skyltar som redan ligger i bilden (skyltlage.js)
     const tagna = []; // glesa: rutor som ingen skylt får täcka: figurerna, spelarens ruta och skyltarna som redan har fått sin plats (den senast nådda först)
     const prickar = nu.scen.glesa ? nu.lappar.filter(l => !l.dold).map(l => ({ l, ...globe.project(l.prick.position) })).filter(p => p.facing > 0.12) : [];
-    const pjaser = nu.scen.glesa ? nu.scen.figurer().map(v => globe.project(v)) : [];
+    const pjaser = nu.scen.glesa ? nu.scen.rutor() : [];
     if (nu.scen.glesa) {
-      for (const p of pjaser) { tagna.push({ x: p.x - 16, y: p.y - 16, b: 32, h: 32 }); }
+      for (const p of pjaser) tagna.push(p.ruta);
       const s = ruta.getBoundingClientRect(), d = globe.canvas.getBoundingClientRect();
       tagna.push({ x: s.left - d.left, y: s.top - d.top, b: s.width, h: s.height });
     }
@@ -395,7 +395,7 @@ export async function createAnimationer(app) {
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
     } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
-    if (nu) { nu.scen.folj?.(); placeraLappar(); }
+    if (nu) { nu.scen.bild?.(); placeraLappar(); }
   }, () => ogonblick.state === 'playing' && !!nu);
 
   spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });

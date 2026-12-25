@@ -30,6 +30,7 @@ import { uppfinningarC } from './figurer-uppf-c.js';
 import { serierB } from './figurer-serier-b.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
+import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
@@ -513,7 +514,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE);
+Object.assign(FORMER, KRIGARE, fartyg);
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
@@ -533,6 +534,10 @@ export const VRIDNING = {
   'castled-carrack': -0.35,
   'ortelius-carrack': -0.35,
   'hokulea-canoe': -0.45,
+  'agamemnon-cable-ship': -0.35,
+  'colonia-cable-steamer': -0.3,
+  'silver-monoplane': -0.6,
+  'southern-cross-trimotor': -0.6,
   viking: 0.2,
   legionary: 0.2,
   samurai: 0.25,
@@ -546,6 +551,7 @@ export const VRIDNING = {
   biplane: 0.75,
   painting: 0,
   galleon: 0.25,
+  'treasure-junk': 0.3,
   locomotive: 0.25,
   'torch-statue': 0,
   runestone: 0.3,

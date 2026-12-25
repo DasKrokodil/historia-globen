@@ -153,6 +153,14 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 ## Rutten vid en katastrof: `rutt`
 Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas märken och deras sken. `gone` är timmen då figuren stilla tonas bort; punkten och skylten står kvar. Rita inget annat vid platsen. `liner` är figuren för en stor ångare.
 
+## En 3D-figur i rutten: `rutt`
+Zheng Hes resor är förlagan (`junk`, #4904). Står figurens namn i `FIGURER_3D` i `js/animationer/rutt.js` ritas en 3D-figur i stället för den runda brickan med siluett; data ändras inte.
+
+- Figuren byggs i kod med delarna i `js/figurer-delar.js` och delas med provläget 3D-figurer. +y är upp, fören ligger åt +x, basen i y = 0 och längden är 1.
+- Den är lika lång på skärmen i alla zoomlägen (`px`: bred och smal skärm), står rakt upp i bilden och vänds högst en dryg tredjedel in i eller ut ur bilden, så att siluetten går att läsa på 400 px.
+- Den förstorade figuren täcker mycket av kartan. Händelsernas märken döljs, och en ortsskylt viker medan figuren är framför den.
+- Vad figuren bygger på och vad som är osäkert skrivs i en beslutsfil, och det besökaren behöver veta i `caption`.
+
 ## Utbrottet: `askmoln`
 Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas och aska går ut längs marken. Askan ligger kvar där strömmarna har gått fram, med en linje längst ut. Vesuvius 79 är förlagan.
 
