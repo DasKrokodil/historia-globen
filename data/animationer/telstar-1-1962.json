@@ -1,0 +1,12 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "NASA (Telstar Opened Era of Global Satellite Television, öppnad 2026-12-25) anger banan 593 x 3 503 miles, alltså 954 x 5 637 km, och att satelliten bara gick att använda omkring 18 minuter åt gången. Wikipedia (Telstar 1) anger 952 x 5 933 km, 44,8 graders lutning och 2 timmar 37 minuter per varv. NASA:s högsta höjd stämmer med varvtiden enligt Keplers tredje lag (158 minuter), Wikipedias ger 161; därför ritas NASA:s högsta höjd med Wikipedias lägsta, 952 km. Uppskjutningen var från LC-17B (Wikipedia), läget ur artikeln om Launch Complex 17. Banans läge är antaget: den går mot nordost från starten med lägsta punkten vid uppskjutningsplatsen. När tv-länken användes visas inte på kartan, eftersom läget är antaget. De första bilderna, som inte var offentliga, gick den 11 juli.",
+  "columns": ["year", "month", "day", "lat", "lon", "lowest", "highest", "inclination", "minutes"],
+  "source": "nasa-telstar-era",
+  "places": [
+    {"row": 0, "dy": -22, "name": {"sv": "Telstar 1", "en": "Telstar 1", "de": "Telstar 1", "es": "Telstar 1", "fr": "Telstar 1"}}
+  ],
+  "rows": [
+    [1962, 7, 10, 28.4467, -80.5661, 952, 5637, 44.8, 157]
+  ]
+}

@@ -258,6 +258,35 @@ export const omgang4 = {
     m.klar(fig, yta('o4-himmelsbla', { farg: '#7f9fb0', korn: 0.6, flack: 0.3 })); sv.klar(fig, yta('o4-svartlack', { farg: '#2b2926', korn: 0.5, flack: 0.3, glans: 14 })); gr.klar(fig, yta('o4-gra', { farg: '#83837f', korn: 0.6, flack: 0.3, glans: 20 })); li.klar(fig, rep());
   },
 
+  // Vails telegrafnyckel 1844: en hävarm av mässing på en träplatta. Lagerbock och axel nära ena änden, två räfflade ställskruvar genom armen mot sina
+  // kontakter, en bandfjäder under armen och en rund platta för fingret ytterst
+  'telegraph-key'(fig) {
+    const g = grupp(fig, 0, 0, 0), tr = new Samling(), ma = new Samling(), mo = new Samling(), Y = 0.335, lut = 0.045, arm = x => Y + (x + 0.3) * lut; g.rotation.y = 0.35;
+    tr.lagg(ojamn(new THREE.BoxGeometry(1, 0.125, 0.25, 40, 5, 10), 0.003, 8, 3), [0, 0.0625, 0]);
+    const ram = (s, p, d, z) => { const f = new THREE.Shape(p.map(q => new THREE.Vector2(...q))); s.lagg(new THREE.ExtrudeGeometry(f, { depth: d, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2, curveSegments: 20 }).translate(0, 0, -d / 2), [0, 0, z]); };
+    mo.lada(0.17, 0.022, 0.2, -0.335, 0.136, 0); ma.lada(0.24, 0.02, 0.1, -0.13, 0.135, 0);
+    for (const z of [-0.055, 0.055]) { // lagerbockens två kinder, rundade upptill
+      const k = [[-0.37, 0.145], [-0.23, 0.145], [-0.23, 0.29]]; for (let i = 0; i <= 14; i++) { const v = i / 14 * Math.PI; k.push([-0.3 + Math.cos(v) * 0.07, 0.29 + Math.sin(v) * 0.07]); } ram(mo, k, 0.016, z);
+    }
+    ma.stav([-0.3, 0.29, -0.085], [-0.3, 0.29, 0.085], 0.024, 0.024, 20); for (const s of [-1, 1]) ma.stav([-0.3, 0.29, s * 0.064], [-0.3, 0.29, s * 0.076], 0.042, 0.042, 24);
+    ma.lagg(new THREE.BoxGeometry(0.86, 0.042, 0.05), [0.0, arm(0), 0], [0, 0, lut]); ma.lada(0.07, 0.1, 0.07, -0.3, 0.3, 0);
+    for (const [x, r] of [[-0.43, 0.043], [-0.15, 0.046]]) ma.stav([x, arm(x) - 0.024, 0], [x, arm(x) + 0.024, 0], r, r, 28);
+    ma.stav([0.45, arm(0.45) - 0.02, 0], [0.45, arm(0.45) + 0.02, 0], 0.066, 0.066, 36); ma.stav([0.45, arm(0.45) + 0.019, 0], [0.45, arm(0.45) + 0.024, 0], 0.02, 0.018, 20);
+    const skruv = (x, topp, r, h) => { // gängad skruv med räfflat huvud, låsmutter och kontakt
+      mo.stav([x, 0.19, 0], [x, topp, 0], 0.012, 0.012, 14); for (let y = 0.24; y < topp - 0.01; y += 0.011) mo.ring(0.0125, 0.003, [x, y, 0], [Math.PI / 2, 0, 0], 14);
+      mo.stav([x, 0.145, 0], [x, 0.21, 0], 0.032, 0.03, 24); ma.stav([x, arm(x) + 0.026, 0], [x, arm(x) + 0.045, 0], 0.026, 0.026, 24);
+      ma.svarv([[0, 0], [r * 0.5, 0], [r * 0.95, h * 0.2], [r, h * 0.35], [r, h * 0.85], [r * 0.93, h], [0, h]], [x, topp, 0], [0, 0, 0], 40);
+      for (let k = 0; k < 40; k++) { const v = k * TV / 40; ma.lagg(new THREE.BoxGeometry(0.004, h * 0.5, r * 0.06), [x + Math.sin(v) * r, topp + h * 0.6, Math.cos(v) * r], [0, v, 0]); }
+    };
+    skruv(-0.43, 0.42, 0.042, 0.03); skruv(-0.15, 0.435, 0.066, 0.036);
+    ma.svarv([[0, 0], [0.012, 0], [0.012, 0.03], [0.035, 0.036], [0.035, 0.06], [0, 0.064]], [-0.045, 0.145, 0], [0, 0, 0], 28); // klämman för ledningen
+    // Fjädern: ett band från plattan upp mot armens undersida
+    const bana = new THREE.CatmullRomCurve3([[0.36, 0.131], [0.22, 0.133], [0.12, 0.16], [0.03, 0.24], [-0.03, 0.315]].map(([x, y]) => V(x, y, 0))), P = bana.getPoints(30), N = P.map((q, i) => { const e = P[Math.min(30, i + 1)], f = P[Math.max(0, i - 1)]; return Math.atan2(e.y - f.y, e.x - f.x); });
+    P.slice(1).forEach((q, i) => mo.lagg(new THREE.BoxGeometry(q.distanceTo(P[i]) * 1.15, 0.008, 0.05 + 0.03 * Math.max(0, 1 - i / 14)), [(q.x + P[i].x) / 2, (q.y + P[i].y) / 2, 0], [0, 0, N[i + 1]]));
+    for (const x of [0.27, 0.34]) ma.stav([x, 0.134, 0], [x, 0.142, 0], 0.018, 0.015, 20); for (const z of [-0.085, 0.085]) ma.stav([-0.4, 0.146, z], [-0.4, 0.152, z], 0.013, 0.011, 16);
+    tr.klar(g, tra('o4-nyckeltra', '#6a3d28')); ma.klar(g, yta('o4-nyckelmassing', { farg: '#8a7147', korn: 0.4, flack: 0.35, glans: 40 })); mo.klar(g, yta('o4-nyckelmork', { farg: '#5c4d36', korn: 0.5, flack: 0.35, glans: 32 }));
+  },
+
   // Edisons lampa 1879: lufttom glaskolv med en förkolnad bomullstråd mellan platinatrådar, på en träfot utan skruvsockel
   'light-bulb'(fig) {
     const tr = new Samling().svarv([[0, 0], [0.25, 0], [0.262, 0.02], [0.262, 0.045], [0.235, 0.065], [0.2, 0.072], [0.12, 0.085], [0.085, 0.12], [0.078, 0.19], [0.09, 0.215], [0.08, 0.232], [0, 0.232]], [0, 0, 0], [0, 0, 0], 48); tr.klar(fig, tra('o4-fot', '#5a3d28'));

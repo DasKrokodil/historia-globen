@@ -45,6 +45,7 @@
         "kek-first-www-japan",
         "klingaman-2013-tambora",
         "merseytimes-huskisson",
+        "morsemad-vail-key",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
         "nikhef-and-the-www",
@@ -3589,6 +3590,7 @@
         "wp-cao-wei",
         "wp-caodaism",
         "wp-cap-haitien",
+        "wp-cape-canaveral-lc-17",
         "wp-cape-canaveral-space-force-station",
         "wp-cape-canaveral-space-launch-complex-40",
         "wp-cape-canaveral-space-launch-complex-41",
@@ -6386,6 +6388,7 @@
         "wp-lightning-rod",
         "wp-ligo",
         "wp-liliuokalani",
+        "wp-lille",
         "wp-lima",
         "wp-lima-culture",
         "wp-lincoln",
@@ -6821,6 +6824,7 @@
         "wp-mount-aso",
         "wp-mount-batur",
         "wp-mount-churchill",
+        "wp-mount-clare-shops",
         "wp-mount-elizabeth-station",
         "wp-mount-everest",
         "wp-mount-fuji",
@@ -12820,7 +12824,8 @@
     {
       "license": "Public domain (NASA)",
       "sourceIds": [
-        "nasa-sts-47"
+        "nasa-sts-47",
+        "nasa-telstar-era"
       ]
     },
     {
@@ -14165,7 +14170,8 @@
         "nasa-nssdca-viking-2",
         "nasa-nssdca-voyager-2",
         "nasa-octavia-e-butler-landing",
-        "nlm-kejsarsnitt-historia"
+        "nlm-kejsarsnitt-historia",
+        "senate-morse-telegraph-capitol"
       ]
     },
     {
