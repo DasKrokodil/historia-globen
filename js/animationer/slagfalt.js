@@ -153,7 +153,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
         if (e > 0) for (const varv of [-WW, 0, WW]) {
           ctx.save(); ctx.translate(varv, 0); ctx.strokeStyle = farg('--brass').getStyle(); ctx.lineWidth = 1.5 * sx; ctx.beginPath(); ctx.moveTo(...m); ctx.lineTo(ppx, py); ctx.stroke();
           ctx.translate(...m); ctx.scale(e * sx, e * sy); ctx.drawImage(duk.image, -VIDD / 2 - KANT, -DJUP / 2 - KANT, VIDD + 2 * KANT, DJUP + 2 * KANT);
-          for (const q of enheter) { const nu = vid(q, post.duration), a = nu.riktning * Math.PI / 180, r = 0.017 * (q.F.hojd > 9 ? 2 : 1); if (syns(q.u, post.duration) < 0.5) continue; ctx.globalAlpha = 1 - 0.55 * nu.los;
+          ctx.beginPath(); ctx.rect(-VIDD / 2, -DJUP / 2, VIDD, DJUP); ctx.clip(); // skepp som har lämnat skissen ritas inte på kartan
+          for (const q of enheter) { const nu = vid(q, post.duration), a = nu.riktning * Math.PI / 180, r = 0.021 * (q.F.hojd > 9 ? 2 : 1); if (syns(q.u, post.duration) < 0.5) continue; ctx.globalAlpha = 1 - 0.55 * nu.los;
             for (const s of q.plats) { const x = nu.x + Math.cos(a) * s.p + Math.sin(a) * s.q, y = nu.y - Math.sin(a) * s.p + Math.cos(a) * s.q; ctx.save(); ctx.translate((x - mx) * E, -(y - my) * E); ctx.rotate(a); ctx.beginPath(); if (q.u.side) ctx.rect(-r * 0.8, -r * 0.8, r * 1.6, r * 1.6); else { ctx.moveTo(0, -r * 1.4); ctx.lineTo(r, r); ctx.lineTo(-r, r); ctx.closePath(); } ctx.fillStyle = S.sidor[q.u.side]; ctx.fill(); ctx.strokeStyle = S.linje[0]; ctx.lineWidth = 0.005; ctx.stroke(); ctx.restore(); } }
           ctx.globalAlpha = 1; ctx.restore();
         }
