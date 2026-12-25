@@ -8,10 +8,10 @@ import { bland, brus, mjuk } from './jordens-skulptur.js';
 const KANT = 0x3b2813; // konturlinjernas färg i stenDel
 /** Figurer där första delen hör till förlagan (terrass, podium, ram, vatten i en anläggning), eller där inget står utan den. */
 export const MED_GRUND = new Set(['stupa', 'golden-stupa',
-  'printing-press', 'simple-microscope', 'irrigation-channels', 'coil-magnet', 'glowing-tubes', 'stepped-reservoir',
+  'printing-press', 'simple-microscope', 'coil-magnet', 'glowing-tubes',
   'ether-inhaler', 'pendulum-fax', 'phonautograph-funnel', 'tiered-water-clock', 'thermometer', 'open-book-lectern',
   'home-computer', 'sphinx', 'monolith', 'poseidon', 'alhambra-court', 'graphite-pile', 'sextant-arc',
-  'sundial-gnomon', 'torch-statue', 'king-statue', 'crater-lake']);
+  'sundial-gnomon', 'torch-statue', 'king-statue']);
 /** Farkoster i rymden: även stolpen de satt på tas bort, så att de hänger fritt ovanför sin skugga. */
 export const FRITT = new Set(['skylab-station', 'tiangong-station']);
 

@@ -121,6 +121,7 @@ js/figurer-byggnader-heligt.js  moskéer, kyrkor och mausoleer i provläget 3D-f
 js/figurer-stenmonument.js  gravar och stenmonument i provläget 3D-figurer (#4906)
 js/figurer-broar-och-murar.js  broar, akvedukter och murar i provläget 3D-figurer (#4906)
 js/figurer-torn-och-palats.js  torn, fyrar, palats och andra kända hus i provläget 3D-figurer (#4906)
+js/figurer-anlaggningar.js  vatten, gruvor och andra anläggningar i provläget 3D-figurer (#4906)
 js/figurer-byggnader-tro.js  provläget 3D-figurer: kyrkor, moskéer och gravmonument efter mått och foton (#4906)
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)

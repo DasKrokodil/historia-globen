@@ -44,6 +44,7 @@ import { byggnaderHeligt } from './figurer-byggnader-heligt.js';
 import { stenmonument } from './figurer-stenmonument.js';
 import { broarOchMurar } from './figurer-broar-och-murar.js';
 import { tornOchPalats } from './figurer-torn-och-palats.js';
+import { anlaggningar } from './figurer-anlaggningar.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -341,7 +342,7 @@ export const VRIDNING = {
   stele: 0.3, 'izapa-stele': 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, anlaggningar, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

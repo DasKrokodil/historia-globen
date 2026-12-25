@@ -30,16 +30,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Qanaten: genomskuren mark med rad av schakthål och en svagt lutande vattentunnel
-    'shaft-tunnel'(fig) {
-      skiva(fig, [[-0.6, 0], [0.6, 0], [0.6, 0.5], [-0.6, 0.86]], 0.22, 0xc59a62);
-      ror(fig, [-0.6, 0.27, 0.12], [0.6, 0.12, 0.12], 0.065, VATTEN);
-      for (const x of [-0.42, -0.12, 0.18, 0.45]) {
-        const topp = 0.68 - x * 0.3, botten = 0.195 - x * 0.125;
-        stenDel(fig, lada(0.06, topp - botten, 0.02), SVART, x, (topp + botten) / 2, 0.115, false);
-        ring(fig, 0.09, 0.04, SAND, x, topp, 0, true);
-      }
-    },
     // Bronsgjutning: två halvor av en gjutform med en yxas fördjupning
     'casting-mold'(fig) {
       sockel(fig, 1.1, 0.45);
@@ -184,17 +174,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.04, 0.34, 0.44), ROTT, 0.08, 0.66, 0);
       ror(fig, [0, 0.45, 0], [0.62, 0.55, 0], 0.028, TRA);
       ror(fig, [0.62, 0.55, -0.25], [0.62, 0.55, 0.25], 0.028, TRA);
-    },
-    // Dholaviras vattenmagasin: trappad bassäng, öppen framåt så att trappstegen syns
-    'stepped-reservoir'(fig) {
-      stenDel(fig, lada(1.1, 0.08, 0.9), 0xa88a62, 0, 0.04, 0);
-      stenDel(fig, lada(0.55, 0.05, 0.45), VATTEN, 0, 0.105, 0.05, false);
-      for (let i = 0; i < 3; i++) {
-        const y = 0.08 + (i + 1) * 0.065, h = (i + 1) * 0.13, b = 0.34 + i * 0.1;
-        for (const s of [-1, 1]) stenDel(fig, lada(0.1, h, 0.9), i % 2 ? SAND : STEN, s * b, y, 0);
-        stenDel(fig, lada(b * 2 - 0.1, h, 0.09), i % 2 ? SAND : STEN, 0, y, -0.2 - i * 0.1);
-        stenDel(fig, lada(b * 2 - 0.1, (3 - i) * 0.04, 0.08), STEN, 0, 0.08 + (3 - i) * 0.02, 0.3 + i * 0.07);
-      }
     },
   };
 }

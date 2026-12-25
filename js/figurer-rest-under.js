@@ -33,22 +33,5 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
       kon(fig, 0.045, 0.07, 0xaeb6bb, 0, y + 0.175, 0, 8);
       cyl(fig, 0.006, 0.012, 0.24, 0x9aa0a4, 0, y + 0.32, 0, 5, false);
     },
-    // Babylons hängande trädgårdar: terrasser på valv med grönska och rinnande vatten
-    'terraced-gardens'(fig) {
-      bas(fig, 1.15, 0.9, SAND, 0.04);
-      for (let i = 0; i < 4; i++) {
-        const b = 1 - i * 0.2, d = 0.72 - i * 0.14, y = 0.04 + i * 0.21, z = -i * 0.05;
-        box(fig, b, 0.17, d, 0xc9a06a, 0, y + 0.085, z);
-        box(fig, b + 0.04, 0.04, d + 0.04, STEN, 0, y + 0.19, z);
-        for (let x = -b / 2 + 0.1; x <= b / 2 - 0.09; x += 0.16) if (Math.abs(x) > 0.07) box(fig, 0.07, 0.11, 0.01, MORKT, x, y + 0.065, z + d / 2 + 0.003, false);
-        box(fig, 0.06, 0.21, 0.012, VATTEN, 0, y + 0.105, z + d / 2 + 0.026, false);
-        for (let k = 0; k <= 4 - i; k++) {
-          const x = -b / 2 + 0.04 + k * (b - 0.08) / (4 - i || 1);
-          if (Math.abs(x) > 0.06) klot(fig, 0.055, k % 2 ? GRONT : 0x4f7a3a, x, y + 0.25, z + d / 2 - 0.04);
-          klot(fig, 0.04, 0x86a35a, x * 0.96, y + 0.19, z + d / 2 + 0.02).scale.y = 1.7;
-        }
-      }
-      for (const x of [-0.1, 0.1]) { cyl(fig, 0.012, 0.018, 0.14, MORKT, x, 0.95, -0.15, 6, false); klot(fig, 0.075, GRONT, x, 1.05, -0.15); }
-    },
   };
 }
