@@ -1,0 +1,149 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Zeitung_Derenburg_1555_crop.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-salem-m.jpg",
+   "bytes": 942406,
+   "sha256": "aad9b667a04b6343b3617342bce63ed66cd7bd9d21f7705fbab1659e2d9a1645",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zeitung_Derenburg_1555_crop.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombs_of_the_builders_of_the_pyramids.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-cheops-k.jpg",
+   "bytes": 2900694,
+   "sha256": "e9f268c2ad23674ab24c355f6465966c4eeb7f814f5bfc483dfc19ef688ea425",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombs_of_the_builders_of_the_pyramids.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-tasm-k.jpg",
+   "bytes": 4554908,
+   "sha256": "c095f356a847f359cf55408e6c4308f3ce30b9a3b4034703af4de0af4eea3e1a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_%28cropped%29.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gossuin_de_Metz_-_L%27image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-platt-k.jpg",
+   "bytes": 4342191,
+   "sha256": "8bf641d09cb723807aa39036c6f5e35d4be1d398e9d1602296e0ac5dff57035d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gossuin_de_Metz_-_L%27image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonaparte_ante_la_Esfinge%2C_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-sfinx-m.jpg",
+   "bytes": 492990,
+   "sha256": "a96bf9da84fc705f4ae19a1e6b0991de3828181d8045f8db28a735d8896351c3",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonaparte_ante_la_Esfinge%2C_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_Stuart_-_George_Washington_%28The_Athenaeum_Portrait%29_-_Google_Art_Project.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-wash-m.jpg",
+   "bytes": 10557669,
+   "sha256": "7a2d471d2b1d61985dc711b3016aca1404d89f3f9a9f64eb3de0bab33fb3699c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilbert_Stuart_-_George_Washington_%28The_Athenaeum_Portrait%29_-_Google_Art_Project.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Herzog_Anton_Ulrich-Museum%2C_Nicolas_de_Largilli%C3%A8re%2C_Bildnis_von_Jean-Baptiste_Tavernier.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-taj-m.jpg",
+   "bytes": 2762036,
+   "sha256": "11f9a8a5c60f111c0165734803098db96984335df4151c835a772b4e151f4ed1",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Herzog_Anton_Ulrich-Museum%2C_Nicolas_de_Largilli%C3%A8re%2C_Bildnis_von_Jean-Baptiste_Tavernier.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal%2C_2011-12-28.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-taj-k.jpg",
+   "bytes": 5048998,
+   "sha256": "4acc76b575ccb3a3cdf3b0c5eef7b3fe6577a654770855306bdf95f79f91c7bf",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal%2C_2011-12-28.JPG",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Possible_site_of_the_fabled_%22Black_Taj%22.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-taj-k2.jpg",
+   "bytes": 2582554,
+   "sha256": "4955a0aacd340dab4e6729ff9b14deea05a789858f42215b2f6f9b3ce45436d5",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Possible_site_of_the_fabled_%22Black_Taj%22.JPG",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/1599_Guyana_Hondius.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-eldo-m.jpg",
+   "bytes": 2571152,
+   "sha256": "0334ae5e2ea49214fddad438cc9552751c50dd13b6404385c3c6b9583f900092",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1599_Guyana_Hondius.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_Museum%2C_Bogota_%2836145671394%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-eldo-k.jpg",
+   "bytes": 4254633,
+   "sha256": "804732b2fe6d893caf956c5bebadf770dcd6ed51c5b9d0e4ffd2fd2b58e3c644",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_Museum%2C_Bogota_%2836145671394%29.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Chatham_Island_Tree_Carving.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-moriori-k.jpg",
+   "bytes": 398897,
+   "sha256": "04a25e9746e9e3a8e0f03b4a4805451590980af5ca1c1abbc4d05e4d3457f4cb",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chatham_Island_Tree_Carving.JPG",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Roman_Empire.svg",
+   "id": null,
+   "status": "ok",
+   "fil": "myt-spqr-m2.svg",
+   "bytes": 151158,
+   "sha256": "bc3ffb670d93c82b95283c3599f9ac9581f4c699eb545dee490b6147f7c20c08",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Roman_Empire.svg",
+   "datum": "2026-12-25"
+  }
+ ],
+ "stoppad": null
+}
