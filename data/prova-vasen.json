@@ -570,6 +570,159 @@
           "url": "https://www.memoriachilena.gob.cl/602/w3-article-96776.html"
         }
       ]
+    },
+    {
+      "id": "kraken",
+      "figure": "kraken",
+      "lat": 65.6,
+      "lon": 9.6,
+      "name": {
+        "sv": "Kraken",
+        "en": "The Kraken"
+      },
+      "place": {
+        "sv": "Havet utanför Norge",
+        "en": "The sea off Norway"
+      },
+      "tale": {
+        "sv": "Fiskare berättade att havet kunde bli grundare under båten. Då var kraken på väg upp, och det gällde att ro i land fort. Ryggen såg ut som en ö, och när odjuret dök igen kunde virveln suga ner hela skepp.",
+        "en": "Fishermen told of the sea growing shallower beneath the boat. That meant the kraken was rising, and they had to row ashore fast. Its back looked like an island, and when the monster dived again the whirlpool could suck down whole ships."
+      },
+      "origin": {
+        "sv": "Ett liknande odjur, hafgufa, nämns i den norska skriften Kongespeilet från mitten av 1200-talet. Prästen Erik Pontoppidan skrev om kraken 1752–1753 efter vad fiskare hade berättat. Först mot slutet av 1700-talet blev den oftast en jättebläckfisk, som figuren här. Sägnerna levde kvar vid kusten in på 1900-talet.",
+        "en": "A similar monster, the hafgufa, is mentioned in the Norwegian text Kongespeilet from the mid-1200s. The clergyman Erik Pontoppidan wrote about the kraken in 1752–1753, based on what fishermen had told him. Only towards the end of the 1700s did it usually become a giant octopus, like the figure here. The legends lived on along the coast into the 1900s."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "kraken, Store norske leksikon",
+          "url": "https://snl.no/kraken"
+        }
+      ]
+    },
+    {
+      "id": "yeti",
+      "figure": "yeti",
+      "lat": 28.2,
+      "lon": 85.6,
+      "name": {
+        "sv": "Yeti",
+        "en": "The Yeti"
+      },
+      "place": {
+        "sv": "Himalaya",
+        "en": "The Himalayas"
+      },
+      "tale": {
+        "sv": "I berättelser från Himalaya är yetin en farlig varelse uppe bland bergen. Sensmoralen är ofta att man ska akta sig för vilda djur och hålla ihop med de andra i byn.",
+        "en": "In tales from the Himalayas, the yeti is a dangerous creature up among the mountains. The moral is often to beware of wild animals and to stick together with the others in the village."
+      },
+      "origin": {
+        "sv": "Yetin beskrivs på olika sätt, ofta som muskulös, ungefär 1,8 meter lång och täckt av mörkt grått eller rödbrunt hår. Namnet \"den avskyvärda snömannen\" kom till 1921, när journalisten Henry Newman översatte ett ord fel. Bergsbestigaren Reinhold Messner menade att björnar och björnspår ofta har tagits för yetin. Vi har inte kontrollerat om yetin är levande tro i dag.",
+        "en": "The yeti is described in different ways, often as muscular, about 1.8 metres tall and covered in dark grey or reddish-brown hair. The name \"Abominable Snowman\" arose in 1921, when the journalist Henry Newman mistranslated a word. The mountaineer Reinhold Messner concluded that bears and bear tracks have often been taken for the yeti. We have not checked whether the yeti is living belief today."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Yeti: The Abominable Snowman, Live Science",
+          "url": "https://www.livescience.com/25072-yeti-abominable-snowman.html"
+        }
+      ]
+    },
+    {
+      "id": "tarasque",
+      "figure": "tarasque",
+      "lat": 43.8,
+      "lon": 4.66,
+      "name": {
+        "sv": "Tarasque",
+        "en": "The Tarasque"
+      },
+      "place": {
+        "sv": "Tarascon, Frankrike",
+        "en": "Tarascon, France"
+      },
+      "tale": {
+        "sv": "Enligt legenden höll odjuret till vid floden Rhône och sänkte båtar för dem som ville över. Det hade huvud som ett lejon, skal som en sköldpadda, sex ben med björnklor och en orms svans, och dess andedräkt var giftig.",
+        "en": "According to the legend, the monster lurked by the river Rhône and sank the boats of those who tried to cross. It had a head like a lion, a shell like a turtle, six legs with bear claws and the tail of a serpent, and its breath was poisonous."
+      },
+      "origin": {
+        "sv": "Odjuret finns i den medeltida samlingen Legenda aurea, där helgonet Marta möter det. Omkring 1400-talet fanns det sexfotade djuret med sköldpaddsskal på staden Tarascons sigill. Enligt traditionen lät René av Anjou det vara med vid pingstfesten 1474, och staden firar fortfarande en fest med odjuret varje år.",
+        "en": "The monster appears in the medieval collection the Golden Legend, where Saint Martha encounters it. Around the 1400s the six-footed animal with a turtle shell was on the seal of the town of Tarascon. According to tradition, René of Anjou brought it into the Pentecost festival in 1474, and the town still holds a festival with the monster every year."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tarasque, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tarasque"
+        }
+      ]
+    },
+    {
+      "id": "alicanto",
+      "figure": "alicanto",
+      "lat": -24.5,
+      "lon": -69.25,
+      "name": {
+        "sv": "Alicanto",
+        "en": "The Alicanto"
+      },
+      "place": {
+        "sv": "Atacamaöknen, Chile",
+        "en": "The Atacama Desert, Chile"
+      },
+      "tale": {
+        "sv": "Om natten springer en fågel genom öknen med utbredda vingar som skimrar. Den äter malm: guld ger gyllene vingar och silver ger silverglans. Den som följer efter utan att bli sedd kan hitta en rik malmåder. Märker fågeln förföljaren kan den i stället leda hen mot ett stup.",
+        "en": "At night a bird runs through the desert with outspread, shimmering wings. It eats ore: gold gives golden wings and silver gives a silver sheen. Anyone who follows it unseen may find a rich vein of ore. If the bird notices its pursuer, it may instead lead them towards a precipice."
+      },
+      "origin": {
+        "sv": "Alicanton kan inte flyga, för malmen i krävan väger för mycket. Folkloristen Julio Vicuña Cifuentes gav ut en beskrivning av den 1914–1915, och den finns också i den engelska utgåvan av Jorge Luis Borges bok om påhittade väsen från 1969.",
+        "en": "The alicanto cannot fly, because the ore in its crop weighs too much. The folklorist Julio Vicuña Cifuentes published an account of it in 1914–1915, and it also appears in the 1969 English edition of Jorge Luis Borges's Book of Imaginary Beings."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Alicanto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Alicanto"
+        }
+      ]
+    },
+    {
+      "id": "jersey-devil",
+      "figure": "jersey-devil",
+      "lat": 39.75,
+      "lon": -74.6,
+      "name": {
+        "sv": "Jersey Devil",
+        "en": "The Jersey Devil"
+      },
+      "place": {
+        "sv": "Pine Barrens, New Jersey, USA",
+        "en": "Pine Barrens, New Jersey, USA"
+      },
+      "tale": {
+        "sv": "Mrs Leeds fick sitt trettonde barn, säger sägnen. Strax efter födseln förvandlades det till ett odjur med vingar, flög sin väg och gömde sig i skogarna och träsken. Där ska det fortfarande skrika om nätterna.",
+        "en": "Mrs Leeds had her thirteenth child, the legend says. Soon after birth it turned into a winged monster, flew away and hid in the woods and swamps. There it is still said to shriek at night."
+      },
+      "origin": {
+        "sv": "Sägnen utspelar sig på 1700-talet. Vittnen har beskrivit lång nos, horn, vingar, svans och klövar. År 1909 skrev tidningarna om en mängd iakttagelser och spår, och en affärsman i Philadelphia visade upp en grönmålad känguru med lösa vingar som om den vore odjuret. Inga källor från familjen Leeds egen tid har hittats som styrker berättelsen.",
+        "en": "The legend is set in the 1700s. Witnesses have described a long snout, horns, wings, a tail and hooves. In 1909 newspapers wrote about a wave of sightings and tracks, and a Philadelphia businessman exhibited a kangaroo painted green, with fake wings, as if it were the monster. No sources from the Leeds family's own time have been found to support the story."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jersey Devil (cryptozoology), EBSCO",
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/jersey-devil-cryptozoology"
+        },
+        {
+          "title": "Jersey Devil: Impossible Animal of Story & Legend, Live Science",
+          "url": "https://www.livescience.com/28167-jersey-devil.html"
+        },
+        {
+          "title": "The Jersey Devil and Folklore, Pinelands Alliance",
+          "url": "https://pinelandsalliance.org/learn-about-the-pinelands/pinelands-history-and-culture/the-jersey-devil-and-folklore/"
+        }
+      ]
     }
   ]
 }
