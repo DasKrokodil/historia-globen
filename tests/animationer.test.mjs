@@ -750,6 +750,18 @@ test('meddelandena (#4964): svaret går efter meddelandet, och Telstars varvtid 
   assert.ok(Math.abs(2 * Math.PI * Math.sqrt((6378 + (lagst + hogst) / 2) ** 3 / 398600) / 60 - varv) < 1.5);
 });
 
+test('tryckpressen och vaccinet (#4964): åren följer källorna, bågarna går framåt i tiden och barnen nämns', () => {
+  const ar = (id, facit) => {
+    const post = animationer.find(m => m.event === id), { rows, places, start } = las(post.track);
+    for (const [namn, y] of facit) assert.equal(Number(start.slice(0, 4)) + Math.floor(rows[places.find(p => p.name.en === namn).row][0] / 12), y, namn);
+    rows.forEach((r, i) => assert.ok(r[3] < i && (r[3] < 0 || rows[r[3]][0] < r[0]), `${id} rad ${i}`));
+    return post;
+  };
+  ar('gutenberg', [['Strasbourg', 1460], ['Subiaco', 1465], ['Venice', 1469], ['Paris', 1470], ['Kraków', 1473], ['Westminster', 1476], ['Stockholm', 1483], ['Constantinople', 1493]]);
+  const vaccin = ar('jenners-vaccin', [['Berkeley, England', 1796], ['A Coruña', 1803], ['Venezuela', 1804], ['Cuba', 1804], ['Mexico', 1804], ['Manila', 1805], ['Canton', 1805], ['Lima', 1806]]);
+  assert.match(vaccin.steps.map(s => s.text.sv).join(' '), /föräldralösa pojkar.*förslavade flickor.*mexikanska pojkar/);
+});
+
 test('uppfinningarna (#4964): tiderna stämmer med källorna, och osäkra tider står som spann', () => {
   const post = id => animationer.find(m => m.event === id), rad = (tr, namn) => tr.rows[tr.places.find(p => p.name.sv === namn).row], ar = r => 105 + r[0] / 12;
   const fulton = las(post('north-river-steamboat-1807').track).rows.map(r => r[1]);

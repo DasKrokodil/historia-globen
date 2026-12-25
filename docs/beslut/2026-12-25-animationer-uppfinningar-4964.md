@@ -44,3 +44,15 @@ Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag 
 - **Telstars bana** ritas med NASA:s högsta höjd, 5 637 km, eftersom den nästan stämmer med varvtiden 157 minuter (uträknat 158). Wikipedias 5 933 km ger 161. Båda står i bildtexten.
 - **Telegrafnyckeln** (`telegraph-key`) är omritad också i provläget 3D-figurer, efter [foton av en nyckel av Vails modell från 1844](http://www.morsemad.com/vail.htm) (öppnad 2026-12-25): träplatta, hävarm, lagerbock, två räfflade ställskruvar, bandfjäder och rund fingerplatta. Mått och träslag är antagna efter fotona.
 - **Granskning:** `historiker` och ett språkpass läste omgången 2026-12-25. Inga måste-fel; bör-punkterna är åtgärdade.
+
+## Omgång 3
+| Händelse | Scen | Vad som rör sig |
+|---|---|---|
+| Gutenbergs tryckpress | `spridning` | första kända tryck i tolv orter, 1440–1493, med pressen i Mainz |
+| Jenners vaccin | `spridning` | den spanska vaccinexpeditionen 1803–1806 |
+
+- **Barnen nämns i stegen, inte bara i bildtexten.** Vaccinet hölls levande i barn som vaccinerades efter varandra: 22 föräldralösa pojkar, tre förslavade flickor och 26 mexikanska pojkar.
+- **Expeditionen var inte alltid först.** Vaccinet fanns redan i bland annat Puerto Rico, Kuba, Mexiko och Lima; bildtexten säger det. Ingen båge går från Berkeley, för källorna säger inte att expeditionens vaccin kom därifrån.
+- **Lösa typer fanns i Asien före Gutenberg.** Bildtexten nämner Jikji 1377.
+- **Bågarna i tryckpressens animation** visar bara tryckare som källorna säger flyttade: Subiaco–Rom, Brygge–Westminster och Odense–Stockholm.
+- **Vaccinet har ingen 3D-figur:** kon i provläget (`dairy-cow`) håller inte samma kvalitet som de omritade figurerna.

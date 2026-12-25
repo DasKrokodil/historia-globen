@@ -46,6 +46,7 @@
         "jungers-2016-body-size",
         "kek-first-www-japan",
         "klingaman-2013-tambora",
+        "mark-rigau-perez-2009-vaccine-expedition",
         "mattie-2023-plague-costume",
         "merseytimes-huskisson",
         "morsemad-vail-key",
@@ -330,6 +331,12 @@
       "license": "Bara länkad källa (© The Nobel Foundation), ingen text kopierad",
       "sourceIds": [
         "nobel-marconi-1909"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, inga data kopierade (licens ej angiven)",
+      "sourceIds": [
+        "folger-spread-of-printing"
       ]
     },
     {
@@ -3173,6 +3180,7 @@
         "wp-baliceaux",
         "wp-ballets-russes",
         "wp-balls-pyramid",
+        "wp-balmis-expedition",
         "wp-baltic-ice-lake",
         "wp-baltic-sea",
         "wp-baltic-way",
@@ -4975,6 +4983,7 @@
         "wp-glasgow-royal-infirmary",
         "wp-glasnost",
         "wp-glasses",
+        "wp-global-spread-of-the-printing-press",
         "wp-globalization",
         "wp-globe-of-gottorf",
         "wp-glorious-revolution",
@@ -9515,6 +9524,7 @@
         "wp-wik-v-queensland",
         "wp-willapa-bay",
         "wp-willem-janszoon",
+        "wp-william-caxton",
         "wp-william-dawes",
         "wp-william-hobson",
         "wp-william-rowan-hamilton",

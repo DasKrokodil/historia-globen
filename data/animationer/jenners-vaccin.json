@@ -1,0 +1,46 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En rad per plats. month är månader efter start (januari 1796 = 0). from är raden expeditionen kom ifrån. Alla sidor öppnade 2026-12-25. Mark och Rigau-Pérez 2009, tabell 2 och texten: avresa från A Coruña 30 november 1803 med 22 föräldralösa pojkar, 3-9 år (Wikipedia: 3-10 år), Kanarieöarna 9 december 1803, Puerto Rico 9 februari 1804, Venezuela 20 mars 1804, där expeditionen delades, Kuba 26 maj, Mexiko 25 juni 1804, Manila 15 april 1805 med 26 mexikanska pojkar (Wikipedia: 25 barn), Macao september 1805, Kanton oktober 1805, S:t Helena juni 1806. Salvanys grupp: Bogotá december 1804, Quito juli 1805, Lima maj 1806. Vaccinet fanns redan i Puerto Rico (november 1803, från S:t Thomas), Kuba (februari 1804), Mexiko (april 1804), Macao (maj 1805, från Manila, men gick förlorat), Kanton (mitten av 1805) och Lima (oktober 1805). De tre förslavade flickorna från Kuba: Wikipedia, Balmis Expedition. Punkterna för Kanarieöarna, Puerto Rico, Venezuela, Kuba och Mexiko är Santa Cruz de Tenerife, San Juan, Caracas, Havanna och Mexico City. Ingen båge från Berkeley: källorna säger inte att expeditionens vaccin kom därifrån. Koordinaterna är Wikipedias och Wikidatas.",
+  "columns": ["month", "lat", "lon", "from", "precision", "proposed"],
+  "source": "mark-rigau-perez-2009-vaccine-expedition",
+  "start": "1796-01-01T00:00Z",
+  "camera": [
+    [0, 46, -5, 1.7],
+    [93, 38, -14, 1.5],
+    [96, 24, -50, 1.25],
+    [104, 14, -85, 1.25],
+    [109, 14, -120, 1.0],
+    [112, 14, 150, 1.05],
+    [118, 14, 125, 1.2],
+    [126, 0, -75, 1.2]
+  ],
+  "places": [
+    {"row": 0, "name": {"sv": "Berkeley, England", "en": "Berkeley, England", "de": "Berkeley, England", "es": "Berkeley, Inglaterra", "fr": "Berkeley, Angleterre"}},
+    {"row": 1, "reveal": "reached", "side": "west", "dy": 8, "name": {"sv": "A Coruña", "en": "A Coruña", "de": "A Coruña", "es": "La Coruña", "fr": "La Corogne"}},
+    {"row": 3, "reveal": "reached", "wide": true, "dy": -12, "name": {"sv": "Puerto Rico", "en": "Puerto Rico", "de": "Puerto Rico", "es": "Puerto Rico", "fr": "Porto Rico"}},
+    {"row": 4, "reveal": "reached", "dy": 10, "name": {"sv": "Venezuela", "en": "Venezuela", "de": "Venezuela", "es": "Venezuela", "fr": "Venezuela"}},
+    {"row": 5, "reveal": "reached", "wide": true, "dy": -14, "name": {"sv": "Kuba", "en": "Cuba", "de": "Kuba", "es": "Cuba", "fr": "Cuba"}},
+    {"row": 6, "reveal": "reached", "side": "west", "dy": 4, "name": {"sv": "Mexiko", "en": "Mexico", "de": "Mexiko", "es": "México", "fr": "Mexique"}},
+    {"row": 8, "reveal": "reached", "dy": 10, "name": {"sv": "Manila", "en": "Manila", "de": "Manila", "es": "Manila", "fr": "Manille"}},
+    {"row": 9, "reveal": "reached", "wide": true, "side": "west", "dy": 12, "name": {"sv": "Quito", "en": "Quito", "de": "Quito", "es": "Quito", "fr": "Quito"}},
+    {"row": 11, "reveal": "reached", "side": "west", "dy": -14, "name": {"sv": "Kanton", "en": "Canton", "de": "Kanton", "es": "Cantón", "fr": "Canton"}},
+    {"row": 12, "reveal": "reached", "side": "west", "dy": 8, "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}},
+    {"row": 13, "reveal": "reached", "side": "west", "wide": true, "name": {"sv": "S:t Helena", "en": "Saint Helena", "de": "St. Helena", "es": "Santa Elena", "fr": "Sainte-Hélène"}}
+  ],
+  "rows": [
+    [4, 51.691, -2.459, -1, 10, 0],
+    [94, 43.37111, -8.39611, -1, 10, 0],
+    [95, 28.467, -16.25, 1, 10, 0],
+    [97, 18.40639, -66.06389, 2, 10, 0],
+    [98, 10.50611, -66.91444, 3, 10, 0],
+    [100, 23.13667, -82.35889, 4, 10, 0],
+    [101, 19.433, -99.133, 5, 10, 0],
+    [107, 4.71111, -74.07222, 4, 10, 0],
+    [111, 14.5958, 120.9772, 6, 10, 0],
+    [114, -0.22, -78.5125, 7, 10, 0],
+    [116, 22.19, 113.53806, 8, 10, 0],
+    [117, 23.13, 113.26, 10, 10, 0],
+    [124, -12.06, -77.0375, 9, 10, 0],
+    [125, -15.92444, -5.71806, 11, 10, 0]
+  ]
+}

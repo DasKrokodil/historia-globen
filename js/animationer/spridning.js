@@ -8,11 +8,12 @@ import { LANG, ui } from '../i18n.js';
 import { figur, harFigur, stall } from '../figurer-rymd-och-teknik.js';
 import { verk } from '../figurer-verk.js';
 import { pestdoktorn } from '../figurer-pestdoktorn.js';
+import { serierA } from '../figurer-serier-a.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
 
 const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
 const NARA = 0.065; // radianer: så nära får en daterad skylt ersätta skylten för ett föreslaget ursprung
-const FLER = { 'hyperlink-screen': verk['hyperlink-screen'], ...pestdoktorn }; // figurer ur andra filer som scenen också får visa
+const FLER = { 'hyperlink-screen': verk['hyperlink-screen'], 'wooden-press': serierA()['wooden-press'], ...pestdoktorn }; // figurer ur andra filer som scenen också får visa
 const SKEN = 0.06, STRECK = 0.03; // skenets radie och ett strecks längd, i radianer (samma för alla platser)
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {

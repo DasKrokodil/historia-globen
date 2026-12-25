@@ -4227,6 +4227,8 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
+      { id: 'gutenberg', scen: 'spridning', ar: 1440 },
+      { id: 'jenners-vaccin', scen: 'spridning', ar: 1796 },
       { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
       { id: 'www', scen: 'spridning', ar: 1989 },
       { id: 'justinianska-pesten-541', scen: 'spridning', ar: 541 },
