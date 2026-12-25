@@ -6623,7 +6623,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-myt::backdrop { background: rgba(5, 9, 13, .72); }
 .prova-myt header { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); }
 .prova-myt h2 { flex: 1; margin: 0; font: 400 22px/1.15 var(--f-display); }
-.prova-myt :is(header, .prova-myt-text) button { min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: none; color: inherit; font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
+.prova-myt :is(header, .prova-myt-text, .prova-myt-forvarning) button { min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: none; color: inherit; font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
 .prova-myt :is(button, a):focus-visible, .prova-myt-mini:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .prova-myt h3:focus { outline: none; }
 .prova-myt-kropp { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 0; }
@@ -6641,6 +6641,9 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-myt-par:is(.liggande, .ensam) { grid-template-columns: minmax(0, 1fr); }
 .prova-myt-par:is(.liggande, .ensam) .prova-myt-ram { aspect-ratio: auto; }
 .prova-myt-par:is(.liggande, .ensam) .prova-myt-ram img { height: auto; max-height: 46dvh; object-fit: contain; }
+.prova-myt-forvarning { display: grid; justify-items: start; gap: 12px; padding: 16px; }
+.prova-myt-forvarning p { margin: 0; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.prova-myt-ram img:focus { outline: none; }
 .prova-myt-par figcaption { font: 400 var(--fs-2)/1.45 var(--f-body); }
 .prova-myt-par small { display: block; margin-top: 4px; color: var(--parchment-dim); font-size: var(--fs-1, 12px); }
 .prova-myt-par small a { color: inherit; }

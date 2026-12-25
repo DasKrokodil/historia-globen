@@ -678,6 +678,12 @@
       ]
     },
     {
+      "license": "Begränsad återanvändning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lexdk-vikingehjelme-horn"
+      ]
+    },
+    {
       "license": "CC BY",
       "sourceIds": [
         "burley-2012-nukuleka",
@@ -1083,6 +1089,7 @@
         "cochrane-2024-falefa",
         "commons-bild-allosaurus",
         "commons-bild-anaweka-kanoten",
+        "commons-bild-argungufestivalen-1934",
         "commons-bild-atlantkabeln-1858",
         "commons-bild-ayutthaya-grundas-1351",
         "commons-bild-barumkvinnan",
@@ -1117,6 +1124,7 @@
         "commons-bild-nederlandarna-till-dejima",
         "commons-bild-sabeltandade-kattungen-i-jakutien",
         "commons-bild-sammetsrevolutionen",
+        "commons-bild-seollal-blir-helg-igen-1989",
         "commons-bild-sibudu-pil-och-bage",
         "commons-bild-stegosaurus",
         "commons-bild-tambora-1815",
@@ -2109,6 +2117,7 @@
         "commons-bild-sesklo",
         "commons-bild-shwezigonpagoden",
         "commons-bild-sichote-alin-meteoriten-1947",
+        "commons-bild-sigd-nationell-helgdag-2008",
         "commons-bild-sigiriya-kassapas-huvudstad",
         "commons-bild-silvret-i-sala",
         "commons-bild-simmarnas-grotta",
@@ -2357,6 +2366,7 @@
         "commons-bild-delfinmynt-i-olbia",
         "commons-bild-denisovaner",
         "commons-bild-devin-i-stora-mahren",
+        "commons-bild-dia-de-los-muertos-unesco-2003",
         "commons-bild-diolkos-vid-korinth",
         "commons-bild-djinguereber-moskeen-i-timbuktu",
         "commons-bild-dosarna-i-gochang",
@@ -2442,6 +2452,7 @@
         "commons-bild-nalanda",
         "commons-bild-nationalparken-bjeshket-e-nemuna",
         "commons-bild-nationalparken-orhei",
+        "commons-bild-nauryz-firas-igen-1988",
         "commons-bild-nazcalinjerna",
         "commons-bild-nazcas-puquios",
         "commons-bild-nevali-cori-kultbyggnad",
@@ -2537,6 +2548,7 @@
         "commons-bild-urnes-stavkyrka",
         "commons-bild-vapenstillestand-egypten-israel-1949",
         "commons-bild-via-appia-byggs",
+        "commons-bild-vodun-helgdag-i-benin-1996",
         "commons-bild-wave-hill-strejken",
         "commons-bild-wienkongressen",
         "commons-bild-wiens-universitet-grundas",
@@ -12226,6 +12238,7 @@
         "commons-bild-hondius-guyana",
         "commons-bild-hudiksvall-grundas",
         "commons-bild-huian-ses-for-sista-gangen-1907",
+        "commons-bild-hula-vid-kalakauas-kroning-1883",
         "commons-bild-humboldt-i-amerika",
         "commons-bild-hundarna-pa-zjochovon",
         "commons-bild-hungersnoden-i-indien-1876",
@@ -12538,6 +12551,7 @@
         "commons-bild-rifrepubliken-utropas",
         "commons-bild-rodriguessolitaren-dor-ut",
         "commons-bild-rousseau-ramsay",
+        "commons-bild-rydbergs-tomten-1881",
         "commons-bild-sagan-om-genji",
         "commons-bild-said-bin-sultan-flyttar-till-zanzibar",
         "commons-bild-salem-1876",
@@ -15171,6 +15185,12 @@
       ]
     },
     {
+      "license": "© Fondation Napoléon (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "fondation-napoleon-taille"
+      ]
+    },
+    {
       "license": "© Förenta nationerna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-member-south-sudan",
@@ -15415,6 +15435,12 @@
         "lu-2009-cishan-hirs",
         "spooner-2005-potato",
         "zuo-2017-shangshan-ris"
+      ]
+    },
+    {
+      "license": "© Nationalmuseet (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "natmus-viking-helmets"
       ]
     },
     {

@@ -2136,6 +2136,8 @@
   "prova.myt.signSources": "Ce que disent les sources",
   "prova.myt.signPeriod": "Image de l’époque",
   "prova.myt.signPlace": "Sur place",
+  "prova.myt.deceased": "Avertissement aux Aborigènes et aux insulaires du détroit de Torres : l’image montre une personne décédée.",
+  "prova.myt.showImage": "Afficher l’image",
   "prova.par.play": "Lire la paire",
   "prova.par.label": "Lecture d’une paire",
   "prova.par.place": "Lieu {current} sur {total}",
