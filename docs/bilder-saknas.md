@@ -2334,3 +2334,17 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `kebra-nagast-skrivs` | #4323: `File:Saba ephiop 02.jpg` (PD-Art) är en målning i kategorin etiopisk-ortodoxa ikoner. Den användes inte, eftersom omgången inte tar med bilder av heligt material. |
 | `stora-mosken-i-touba-invigs-1963` | #4323: `File:Touba 034 (45718877585).jpg` (CC BY 2.0) visar moskén som huvudmotiv. Senegal har ingen panoramafrihet för kommersiellt bruk enligt Commons (Copyright rules by territory/Senegal, läst 2026-12-22), och byggnaden är från 1900-talet. Därför användes den inte. |
 | `basilikan-yamoussoukro-1985-1990` | #4323: `File:Portail de Basilique notre Dame de la Paix de Yamoussoukro.jpg` (CC0) visar basilikan, byggd 1985–1990, som huvudmotiv. Reglerna om panoramafrihet för Elfenbenskusten på Commons gick inte att läsa 2026-12-22 (Commons svarade 429). Därför användes den inte. |
+
+## Seder, högtider och folktro, omgång A (#4981, 2026-12-25)
+
+108 kandidater från Commons bedömdes (grenen `inkommande/seder-omgang-a`, licensmallarna i `inkommande/seder-omgang-a-licens`). Åtta händelser fick bild. Sju fick ingen:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `soldansen-forbjuds-1883` | Två kandidater visar ett uppträdande av själva riten och används inte av respekt. Porträtten, kartan och powwow-bilderna visar inte händelsen. |
+| `taziye-takiye-dowlat-1868` | Alla foton av Takiye Dowlat anger "okänd källa". Det enda som sägs visa sorgespelet där har en byggnad med raka väggar, fast teatern var rund. |
+| `mawlid-i-erbil-1207` | Bara nutida möten på andra håll och en minaret som filsidan inte namnger. |
+| `conti-ser-lampfesten-1420` | Fotot av ett tempel i Vijayanagar (1896) har etiketten "No restrictions", som ska bedömas av en människa. Övriga visar andra platser eller senare personer. |
+| `holi-och-diwali-begransas-1665` | Filsidan anger "eget verk" (CC BY-SA) och Chester Beatty Library, men Google Arts & Culture anger enligt granskaren ett annat museum. Licens och museum är inte belagda. Borttagen efter granskning i #5018. |
+| `wien-varnar-for-krampus-1953` | Vykortets upphovsperson är okänd och dateringen uppskattad, så PD-old är inte belagt. Borttagen efter granskning i #5018. |
+| `christkindl-postkontor-1950` | Fotot från 1953 har mallen PD-USGov-USIA, men är taget på uppdrag av en okänd fotograf. Borttagen efter granskning i #5018. Förslag till nästa omgång: `File:Sonderpostamt Christkindl.jpg` (2009, Christoph Waghubinger, CC BY-SA 3.0). |
