@@ -1,10 +1,11 @@
-// Andra och tredje omgången omgjorda figurer (#4906): föremål med material, på marken, utan konturlinjer, och bara en form per namn.
+// Andra, tredje och fjärde omgången omgjorda figurer (#4906): föremål med material, på marken, utan konturlinjer, och bara en form per namn.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { verk } from '../js/figurer-verk.js';
 import { omgang3 } from '../js/figurer-omgang3.js';
+import { omgang4 } from '../js/figurer-omgang4.js';
 import { vasa } from '../js/figurer-farder.js';
 
 // Ytorna ritas på en canvas, som inte finns i Node: en attrapp räcker för att mäta formerna
@@ -14,7 +15,7 @@ globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const { FORMER } = await import('../js/figurer.js');
 
 test('varje figur står på marken, har rimliga mått och saknar konturlinjer', () => {
-  for (const [namn, bygg] of Object.entries({ ...verk, ...omgang3 })) {
+  for (const [namn, bygg] of Object.entries({ ...verk, ...omgang3, ...omgang4 })) {
     const g = new THREE.Group();
     const steg = bygg(g); if (steg?.next) for (const _ of steg); // de skulpterade byggs i små steg
     let delar = 0;
@@ -27,9 +28,9 @@ test('varje figur står på marken, har rimliga mått och saknar konturlinjer', 
 });
 
 test('formerna används i provläget, och de äldre med samma namn är borttagna', () => {
-  const nya = { ...verk, ...omgang3, galleon: vasa };
+  const nya = { ...verk, ...omgang3, ...omgang4, galleon: vasa };
   for (const [namn, bygg] of Object.entries(nya)) assert.equal(FORMER[namn], bygg, namn);
-  for (const fil of readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f) && !['figurer-verk.js', 'figurer-omgang3.js'].includes(f))) {
+  for (const fil of readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f) && !['figurer-verk.js', 'figurer-omgang3.js', 'figurer-omgang4.js'].includes(f))) {
     const t = readFileSync(new URL(`../js/${fil}`, import.meta.url), 'utf8');
     for (const namn of Object.keys(nya)) assert.ok(!new RegExp(`^\\s+'?${namn}'?\\(fig`, 'm').test(t), `${namn} i ${fil}`);
   }
