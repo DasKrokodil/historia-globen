@@ -428,6 +428,7 @@ Vad många tror, vad källorna säger och var missuppfattningen kom ifrån (besl
 | `claim`, `truth`, `origin` | Texter per språk: vad många tror, vad källorna säger och var det kom ifrån. Är källorna oense skrivs det öppet i `truth` |
 | `trueClaim` | Valfritt (#3540, beslut 2026-12-13): samma uppgift som `truth` formulerad som ett sant påstående, text per språk (alla fem), för Sant eller myt? i quizet; varannan fråga använder den. Säger bara det som `truth` och källorna säger |
 | `young` | Valfritt (#1316, beslut 2026-11-27): enklare texter i du-form för elever till och med 13 år, `{ claim?, truth, origin? }` per språk. Faktarutan använder dem i en lektion för åk 4–6 (eller F–3); en del som saknas visas med vuxentexten. Samma källor som posten, inga nya påståenden |
+| `compare` | Valfritt (#4977, beslut 2026-12-25): figurerna i Myten och källorna (`?prova=missforstand`). `view` är `split` (samma kropp, delad av ett reglage) eller `pair` (två hela figurer). `myth` och `sources` har var sin `figure` (ett namn i `MYTFIGURER`, `js/myt-figurer.js`), `alt` (beskrivning för skärmläsare, alla fem språk) och valfritt `caption` (bildtext, alla fem språk). Används bara när skillnaden syns i bild, aldrig för känsliga ämnen |
 | `originKinds` | Hur den uppstod, minst ett av `satire`, `propaganda`, `misreading`, `media`, `folk`, `other`. Eget fält, ingen ny kategori |
 | `sources`, `review` | Som för händelser. Bara sådant historiker är överens om; helst forskning eller referenslitteratur som källa |
 

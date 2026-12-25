@@ -4441,6 +4441,41 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Myten och källorna (#4977): bara i provläget, samling, delad figur, fokus och faktarutans bild, utan sidledsrullning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#btn-myter').count()) throw new Error('vyn finns utan provläget');
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await ladda(`${BASE}?prova=missforstand`);
+      const oppna = tp.locator('#prova-note .prova-off').last(), d = tp.locator('#prova-myt');
+      await tp.locator('#btn-myter').waitFor({ state: 'attached', timeout: T.load });
+      await oppna.click();
+      await tp.locator('#prova-myt[open]').waitFor({ timeout: T.step });
+      const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
+      const samling = await skick();
+      if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
+      const id = 'vikingar-hade-horn-pa-hjalmen';
+      await d.locator(`[data-myt="${id}"]`).click();
+      await d.locator('.prova-myt-duk[data-klar]').waitFor({ timeout: T.load });
+      const kort = await skick();
+      if (kort.bred || kort.nycklar || !await d.locator('.prova-myt-kallor a').count()) throw new Error(`kortet: ${JSON.stringify(kort)}`);
+      // Myten får aldrig täcka hela bilden, inte ens med reglaget längst ut
+      await d.locator('.prova-myt-duk input').focus(); await tp.keyboard.press('End');
+      await tp.waitForFunction(() => Number(document.querySelector('#prova-myt .prova-myt-duk input').value) === 86, null, { timeout: T.step });
+      await d.locator('.prova-myt-val button').last().click();
+      await d.locator('.prova-myt-skylt[data-sida="myth"].dold').waitFor({ state: 'attached', timeout: T.step });
+      await d.locator('[data-alla]').click();
+      if (await tp.evaluate(() => document.activeElement.dataset.myt) !== id) throw new Error('fokus går inte tillbaka till kortet');
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      if (!await oppna.evaluate(x => x === document.activeElement)) throw new Error('fokus går inte tillbaka till knappen');
+      await oppna.click(); await d.locator(`[data-myt="${id}"]`).click(); await d.locator('[data-glob]').click();
+      await tp.locator('#detail .prova-myt-mini').waitFor({ state: 'attached', timeout: T.load });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

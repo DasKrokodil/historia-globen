@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/missuppfattningar@1",
-  "note": "Vanliga historiska missuppfattningar (#838, beslut 2026-11-07): vad många tror (claim), vad källorna säger (truth) och var missuppfattningen kom ifrån (origin). Faktarutan visar posterna för händelserna i events (#838); poster utan events visas inte än. events pekar på befintliga händelser; saknas händelse anges year. Är källorna oense skrivs det öppet i truth. trueClaim (#3540, valfritt): samma uppgift som truth, formulerad som ett sant påstående för Sant eller myt? i quizet; texten säger bara det som truth och källorna säger.",
+  "note": "Vanliga historiska missuppfattningar (#838, beslut 2026-11-07): vad många tror (claim), vad källorna säger (truth) och var missuppfattningen kom ifrån (origin). Faktarutan visar posterna för händelserna i events (#838); poster utan events visas inte än. events pekar på befintliga händelser; saknas händelse anges year. Är källorna oense skrivs det öppet i truth. trueClaim (#3540, valfritt): samma uppgift som truth, formulerad som ett sant påstående för Sant eller myt? i quizet; texten säger bara det som truth och källorna säger. compare (#4977, valfritt): figurerna i Myten och källorna; visas bara i provläget ?prova=missforstand.",
   "misconceptions": [
     {
       "id": "napoleon-var-kort",
@@ -34,6 +34,43 @@
         "de": "Britische Karikaturisten, vor allem James Gillray, stellten Napoleon immer wieder als klein dar, um ihn und seine Eroberungspläne zu verspotten. Die britische Presse nannte ihn „Little Boney“, und eine von Gillrays Karikaturen aus dem Jahr 1803 zeigt ihn als klein von Statur. Der Begriff „Napoleon-Komplex“ für kleinwüchsige Männer, die als aggressiv wahrgenommen werden, ist nach ihm benannt. Laut HISTORY ist die Legende zum großen Teil das Werk eines einzigen Mannes: Gillrays Karikatur „Maniac-raving's-or-Little Boney in a strong fit“ (1803) machte Napoleon winzig, und der Name „Little Boney“ blieb haften.",
         "es": "Los caricaturistas británicos, sobre todo James Gillray, representaron a Napoleón una y otra vez como bajo para burlarse de él y de sus planes de conquista. La prensa británica lo llamaba «Little Boney», y una de las caricaturas de Gillray de 1803 lo muestra de baja estatura. El término «complejo de Napoleón», para los hombres de baja estatura que se perciben como agresivos, lleva su nombre. Según HISTORY, la leyenda es en gran parte obra de un solo hombre: la caricatura de Gillray «Maniac-raving's-or-Little Boney in a strong fit» (1803) hizo diminuto a Napoleón, y el nombre «Little Boney» se quedó.",
         "fr": "Des caricaturistes britanniques, surtout James Gillray, ont représenté Napoléon à maintes reprises comme petit pour se moquer de lui et de ses projets de conquête. La presse britannique l’appelait « Little Boney », et une caricature de Gillray de 1803 le montre de petite taille. Le terme « complexe de Napoléon », pour les hommes de petite taille perçus comme agressifs, porte son nom. Selon HISTORY, la légende est en grande partie l’œuvre d’un seul homme : la caricature de Gillray « Maniac-raving's-or-Little Boney in a strong fit » (1803) a rendu Napoléon minuscule, et le nom « Little Boney » est resté."
+      },
+      "compare": {
+        "view": "pair",
+        "myth": {
+          "figure": "hat-man-157",
+          "caption": {
+            "sv": "5 fot 2 tum i engelskt mått: 157 cm",
+            "en": "5 feet 2 inches in imperial measure: 157 cm",
+            "de": "5 Fuß 2 Zoll im englischen Maß: 157 cm",
+            "es": "5 pies 2 pulgadas en medida inglesa: 157 cm",
+            "fr": "5 pieds 2 pouces en mesure anglaise : 157 cm"
+          },
+          "alt": {
+            "sv": "En stenfärgad man i tvåhörnad hatt bredvid en mätstock. Hans höjd är märkt vid 157 cm.",
+            "en": "A stone-coloured man in a bicorne hat beside a measuring rod. His height is marked at 157 cm.",
+            "de": "Ein steinfarbener Mann mit Zweispitz neben einem Messstab. Seine Größe ist bei 157 cm markiert.",
+            "es": "Un hombre de color piedra con bicornio junto a una vara de medir. Su estatura está marcada en 157 cm.",
+            "fr": "Un homme couleur pierre coiffé d’un bicorne à côté d’une toise. Sa taille est marquée à 157 cm."
+          }
+        },
+        "sources": {
+          "figure": "hat-man-168",
+          "caption": {
+            "sv": "5 fot 2 tum i franskt mått: cirka 168 cm",
+            "en": "5 feet 2 inches in French measure: about 168 cm",
+            "de": "5 Fuß 2 Zoll im französischen Maß: etwa 168 cm",
+            "es": "5 pies 2 pulgadas en medida francesa: unos 168 cm",
+            "fr": "5 pieds 2 pouces en mesure française : environ 168 cm"
+          },
+          "alt": {
+            "sv": "Samma man, något längre. Hans höjd är märkt vid 168 cm.",
+            "en": "The same man, slightly taller. His height is marked at 168 cm.",
+            "de": "Derselbe Mann, etwas größer. Seine Größe ist bei 168 cm markiert.",
+            "es": "El mismo hombre, algo más alto. Su estatura está marcada en 168 cm.",
+            "fr": "Le même homme, un peu plus grand. Sa taille est marquée à 168 cm."
+          }
+        }
       },
       "originKinds": [
         "satire"
@@ -237,6 +274,29 @@
           "de": "Die Hörner kamen lange nach der Wikingerzeit auf, im 19. Jahrhundert. Damals malten Künstler Wikinger mit Hörnern, und als in den 1870er Jahren eine berühmte Oper von Richard Wagner aufgeführt wurde, bekamen die Wikinger darin Helme mit Hörnern. Wenn du heute einen Wikinger mit Hörnern siehst, stammt das Bild also aus dem 19. Jahrhundert.",
           "es": "Los cuernos aparecieron mucho después de la época vikinga, en el siglo XIX. Entonces algunos artistas pintaron vikingos con cuernos, y cuando se estrenó una famosa ópera de Richard Wagner en la década de 1870, los vikingos de la obra llevaron cascos con cuernos. Así que, si hoy ves un vikingo con cuernos, la imagen viene del siglo XIX.",
           "fr": "Les cornes sont apparues bien après l’époque viking, au XIXe siècle. Des artistes peignaient alors des Vikings à cornes, et quand un célèbre opéra de Richard Wagner a été monté dans les années 1870, les Vikings y portaient des casques à cornes. Donc, si tu vois aujourd’hui un Viking avec des cornes, l’image vient du XIXe siècle."
+        }
+      },
+      "compare": {
+        "view": "split",
+        "myth": {
+          "figure": "viking-horned",
+          "alt": {
+            "sv": "En vikingakrigare med två horn på hjälmen, rund sköld och yxa.",
+            "en": "A Viking warrior with two horns on his helmet, a round shield and an axe.",
+            "de": "Ein Wikingerkrieger mit zwei Hörnern am Helm, rundem Schild und Axt.",
+            "es": "Un guerrero vikingo con dos cuernos en el casco, escudo redondo y hacha.",
+            "fr": "Un guerrier viking avec deux cornes au casque, un bouclier rond et une hache."
+          }
+        },
+        "sources": {
+          "figure": "viking",
+          "alt": {
+            "sv": "Samma krigare med en rund järnhjälm utan horn.",
+            "en": "The same warrior with a round iron helmet without horns.",
+            "de": "Derselbe Krieger mit einem runden Eisenhelm ohne Hörner.",
+            "es": "El mismo guerrero con un casco de hierro redondo sin cuernos.",
+            "fr": "Le même guerrier avec un casque de fer rond sans cornes."
+          }
         }
       },
       "originKinds": [
@@ -842,6 +902,86 @@
         "commons-flag-roman-empire",
         "cambridge-rostovtzeff-1942",
         "smith-1875-signa-militaria"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "pestdoktorns-nabbmask",
+      "events": [
+        "digerdoden"
+      ],
+      "claim": {
+        "sv": "Läkare med näbbmask gick runt under digerdöden.",
+        "en": "Doctors in beaked masks walked the streets during the Black Death.",
+        "de": "Ärzte mit Schnabelmasken gingen während des Schwarzen Todes umher.",
+        "es": "Durante la peste negra había médicos con máscaras de pico.",
+        "fr": "Pendant la peste noire, des médecins circulaient avec un masque à bec."
+      },
+      "truth": {
+        "sv": "Under digerdöden, 1347–1351, bar läkare ingen mask mot pesten. De höll påsar med örter i vinäger framför näsan. Näbbmasken är känd först från 1600-talet, och bara från Frankrike och Italien. Den äldsta säkra bilden är ett stick tryckt i Rom och Perugia 1656. Forskarna är oense om hur mycket masken användes: en skribent som har gått igenom bilder och bevarade masker menar att den fanns men troligen var ovanlig, en forskare kallar den välkända dräkten mycket tveksam.",
+        "en": "During the Black Death, 1347–1351, doctors wore no mask against the plague. They held bags of herbs in vinegar in front of their noses. The beaked mask is known only from the 17th century, and only from France and Italy. The oldest certain picture is a print made in Rome and Perugia in 1656. Researchers disagree on how much the mask was used: one writer who has gone through pictures and surviving masks holds that it existed but was probably rare, while one scholar calls the well-known costume very dubious.",
+        "de": "Während des Schwarzen Todes, 1347–1351, trugen Ärzte keine Maske gegen die Pest. Sie hielten sich Beutel mit Kräutern in Essig vor die Nase. Die Schnabelmaske ist erst aus dem 17. Jahrhundert bekannt, und nur aus Frankreich und Italien. Das älteste sichere Bild ist ein Stich, der 1656 in Rom und Perugia gedruckt wurde. Die Forschung ist sich uneinig, wie oft die Maske benutzt wurde: Ein Autor, der Bilder und erhaltene Masken durchgesehen hat, meint, es habe sie gegeben, sie sei aber wohl selten gewesen; ein Forscher nennt das bekannte Kostüm sehr zweifelhaft.",
+        "es": "Durante la peste negra, entre 1347 y 1351, los médicos no llevaban máscara contra la peste. Sostenían ante la nariz bolsas con hierbas en vinagre. La máscara de pico solo se conoce desde el siglo XVII, y únicamente en Francia e Italia. La imagen segura más antigua es un grabado impreso en Roma y Perugia en 1656. Los investigadores no coinciden en cuánto se usó: un autor que ha revisado imágenes y máscaras conservadas sostiene que existió, pero que probablemente era rara; un investigador considera muy dudoso el conocido traje.",
+        "fr": "Pendant la peste noire, de 1347 à 1351, les médecins ne portaient pas de masque contre la peste. Ils tenaient devant leur nez des sachets d’herbes trempées dans du vinaigre. Le masque à bec n’est connu qu’à partir du XVIIe siècle, et seulement en France et en Italie. La plus ancienne image sûre est une gravure imprimée à Rome et à Pérouse en 1656. Les chercheurs ne s’accordent pas sur son usage : un auteur qui a examiné les images et les masques conservés estime qu’il a existé mais qu’il était sans doute rare ; un chercheur juge le célèbre costume très douteux."
+      },
+      "trueClaim": {
+        "sv": "Den äldsta säkra bilden av pestdoktorns näbbmask är från 1656, långt efter digerdöden.",
+        "en": "The oldest certain picture of the plague doctor’s beaked mask dates from 1656, long after the Black Death.",
+        "de": "Das älteste sichere Bild der Schnabelmaske des Pestarztes stammt von 1656, lange nach dem Schwarzen Tod.",
+        "es": "La imagen segura más antigua de la máscara de pico del médico de la peste es de 1656, mucho después de la peste negra.",
+        "fr": "La plus ancienne image sûre du masque à bec du médecin de peste date de 1656, bien après la peste noire."
+      },
+      "origin": {
+        "sv": "Källorna säger inte när masken började förknippas med digerdöden. En forskare menar att dagens bild av pestdoktorn är hopsatt av minst tre olika källor: stick från 1656, en levnadsteckning över läkaren Charles de Lorme och en bok om pesten från 1721. Masken lever också vidare i karneval och teater.",
+        "en": "The sources do not say when the mask came to be linked with the Black Death. One scholar holds that today’s image of the plague doctor is put together from at least three different sources: prints from 1656, a biography of the physician Charles de Lorme and a book on the plague from 1721. The mask also lives on in carnival and theatre.",
+        "de": "Die Quellen sagen nicht, seit wann die Maske mit dem Schwarzen Tod verbunden wird. Ein Forscher meint, das heutige Bild des Pestarztes sei aus mindestens drei verschiedenen Quellen zusammengesetzt: Stichen von 1656, einer Lebensbeschreibung des Arztes Charles de Lorme und einem Buch über die Pest von 1721. Die Maske lebt auch in Karneval und Theater weiter.",
+        "es": "Las fuentes no dicen desde cuándo se relaciona la máscara con la peste negra. Un investigador sostiene que la imagen actual del médico de la peste se ha formado a partir de al menos tres fuentes distintas: grabados de 1656, una biografía del médico Charles de Lorme y un libro sobre la peste de 1721. La máscara sigue viva también en el carnaval y el teatro.",
+        "fr": "Les sources ne disent pas depuis quand le masque est associé à la peste noire. Selon un chercheur, l’image actuelle du médecin de peste est composée d’au moins trois sources différentes : des gravures de 1656, une biographie du médecin Charles de Lorme et un livre sur la peste de 1721. Le masque survit aussi dans le carnaval et au théâtre."
+      },
+      "compare": {
+        "view": "pair",
+        "myth": {
+          "figure": "beak-doctor",
+          "caption": {
+            "sv": "Dräkten: efter en bild från Rom 1656",
+            "en": "Costume: after a picture from Rome, 1656",
+            "de": "Kostüm: nach einem Bild aus Rom, 1656",
+            "es": "Traje: según una imagen de Roma, 1656",
+            "fr": "Costume : d’après une image de Rome, 1656"
+          },
+          "alt": {
+            "sv": "En läkare i lång rock, hatt och huva med glasögon och lång näbb. Han håller en käpp.",
+            "en": "A doctor in a long coat, hat and hood with eyeglasses and a long beak. He holds a stick.",
+            "de": "Ein Arzt in langem Mantel, Hut und Haube mit Brille und langem Schnabel. Er hält einen Stock.",
+            "es": "Un médico con abrigo largo, sombrero y capucha con anteojos y un pico largo. Sostiene un bastón.",
+            "fr": "Un médecin en long manteau, chapeau et cagoule à lunettes et à long bec. Il tient un bâton."
+          }
+        },
+        "sources": {
+          "figure": "herb-doctor",
+          "caption": {
+            "sv": "1347–1351: örtpåse för näsan. Dräkten är en tolkning",
+            "en": "1347–1351: herb bag at the nose. The clothes are an interpretation",
+            "de": "1347–1351: Kräuterbeutel vor der Nase. Die Kleidung ist eine Deutung",
+            "es": "1347-1351: bolsa de hierbas ante la nariz. La ropa es una interpretación",
+            "fr": "1347-1351 : sachet d’herbes, tenue interprétée"
+          },
+          "alt": {
+            "sv": "En läkare utan mask, i lång röd och blå dräkt. Han håller en påse med örter framför näsan.",
+            "en": "A doctor without a mask, in long red and blue clothes. He holds a bag of herbs in front of his nose.",
+            "de": "Ein Arzt ohne Maske in langer rot-blauer Kleidung. Er hält sich einen Kräuterbeutel vor die Nase.",
+            "es": "Un médico sin máscara, con ropa larga roja y azul. Sostiene una bolsa de hierbas ante la nariz.",
+            "fr": "Un médecin sans masque, en longs vêtements rouges et bleus. Il tient un sachet d’herbes devant son nez."
+          }
+        }
+      },
+      "originKinds": [
+        "other"
+      ],
+      "sources": [
+        "uni-muenster-pestdoktorn",
+        "bshistorian-pestdoktorn",
+        "mattie-2023-pestdrakten"
       ],
       "review": "source-checked"
     }

@@ -31,6 +31,22 @@
             },
             "additionalProperties": false
           },
+          "compare": {
+            "type": "object",
+            "required": ["view", "myth", "sources"],
+            "properties": {
+              "view": { "type": "string", "enum": ["split", "pair"] },
+              "myth": { "type": "object", "required": ["figure", "alt"], "additionalProperties": false, "properties": {
+                "figure": { "type": "string", "enum": ["viking", "viking-horned", "hat-man-157", "hat-man-168", "beak-doctor", "herb-doctor"] },
+                "alt": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } },
+              "sources": { "type": "object", "required": ["figure", "alt"], "additionalProperties": false, "properties": {
+                "figure": { "type": "string", "enum": ["viking", "viking-horned", "hat-man-157", "hat-man-168", "beak-doctor", "herb-doctor"] },
+                "alt": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } }
+            },
+            "additionalProperties": false
+          },
           "originKinds": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["satire", "propaganda", "misreading", "media", "folk", "other"] } },
           "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
           "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] }
