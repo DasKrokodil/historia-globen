@@ -72,6 +72,13 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 - **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
 - **`manskugga` har två lägen:** utan `frame` visas hela banan, med kameran satt för förmörkelsen 1919. Med `frame` (väst, syd, öst, nord) i `track` visas ett litet område stilla, bandet ritas som en svag yta och skylten visar när skuggan når och lämnar platsen, räknat med `skuggtid` i `bana.js`. `play` är millisekunderna för första och sista raden. Sobral 1919 är förlagan. Tabellen måste ha en rad per minut.
 
+## Kameran efter animationen (#4901)
+Besökaren kan alltid vrida och zooma klotet, och uppspelaren sköter resten för alla scener:
+- **Stäng och Escape** ger tillbaka zoomen och vridningen från före animationen, också när besökaren har rört klotet. Byter man år eller händelse ges bara zoomen tillbaka.
+- **Spela om** minns vyn från före den första spelningen.
+- **I mobil** står klotet kvar ovanför rutan när man rör det (`app.liftAnimation` går före faktarutans lyft i `js/main.js`).
+- **Besökarens zoom** börjar där animationen ställde kameran, även om det är utanför de vanliga gränserna.
+
 ## Scenens gränssnitt
 
 ```js
