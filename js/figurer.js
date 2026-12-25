@@ -23,6 +23,7 @@ import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
 import { restUnder } from './figurer-rest-under.js';
+import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
@@ -554,6 +555,7 @@ const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: ra
 Object.assign(FORMER, KRIGARE);
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
+Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 // En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
 const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24], VANDRARE_VRID = -0.55; // snett från sidan: käppen och säcken syns
 
@@ -859,7 +861,7 @@ export function createFigurer(app, { bara = null } = {}) {
         s.skugga = markskugga(s.mesh, vrid);
         grupp.add(s.skugga, s.mesh);
       }
-      s.mesh.visible = s.skugga.visible = true;
+      s.mesh.visible = true; s.skugga.visible = !s.mesh.userData.iLuften; // det som syns på himlen har ingen skugga på marken (#4904)
       const normal = s.e._pos.clone().normalize();
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() || MINNEN[s.e.figure] ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
