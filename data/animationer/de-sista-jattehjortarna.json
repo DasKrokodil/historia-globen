@@ -1,0 +1,170 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. Fynd, kol-14-åldrar, medianer och koordinater: Rey-Iglesia m.fl. 2021, tabell S1 och S2 (CC BY 4.0). Spannen (95 procent) har vi räknat fram ur tabellens kol-14-åldrar med kalibreringskurvan IntCal20; tabellens medianer är räknade med IntCal13. Kol-14 når bara cirka 50 000 år bakåt. De flesta raderna är ett enda fynd. Där är last lika med slutet på fyndets spann och gone upp till 5 000 år senare, så att området hinner synas; det är en visning, ingen uppgift om när arten försvann. Rad 0: Settepolesini, median 51 879 och 29 044. Rad 1: Les Plumettes 50 701 och 44 340. Rad 2: Vindija 47 538. Rad 3: Labeko Koba 42 030. Rad 4: Goyet 35 472. Rad 5: Baranica 27 669. Rad 6: Sjulgovka 27 238. Rad 7: Sandalja 17 055. Rad 8: Isle of Man, troligen Ballaugh 15 704, och Glen Wyllin 13 012. Rad 9: Belfast 12 837. Rad 10: Islay 13 844 och River Cree i Galloway 12 359, som saknar koordinat i källan; punkten är Islay. Rad 11: Køge Bugt 13 865 och Fladmosen 12 848. Rad 12: Lübeck 13 902. Rad 13: Uluir 11 508. Rad 14: Tjernigovo 11 577. Rad 15: Preobrazjenka 8 692. Rad 16: Redut 7 879 och Kamysjlov 7 712; punkten är Kamysjlov. Rad 17: Maloarchangelsk 7 658. Rad 18: Mysy 47 479 och 42 904. Tabellerna har småfel: provnumren ari170 och ari171 (Redut och Kamysjlov) är omkastade mellan S1 och S2, men ort, labbnummer och ålder är lika; Fladmosen har två olika koordinater. Få fynd är mellan 25 000 och 17 000 år gamla, vilket studien tolkar som att arten drog sig undan istidens kallaste tid. walk: figuren går i tidsordning mellan Vindija, Sandalja, Uluir, Preobrazjenka och Kamysjlov. Ingen sådan vandring är känd. Källorna öppnade 2026-12-25.",
+  "source": "rey-iglesia-2021-jattehjort-data",
+  "tone": "#d08a4a",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [0, -51000],
+    [5400, -34000],
+    [7000, -24000],
+    [8700, -15700],
+    [12600, -10300],
+    [15000, -7200],
+    [17200, -5850],
+    [18200, -5530]
+  ],
+  "camera": [
+    [-50400, 50, 22, 1.3],
+    [-15400, 53, 20, 1.3],
+    [-10600, 55, 30, 1.25],
+    [-7500, 55, 60, 1.4],
+    [-5800, 54, 46, 1.45]
+  ],
+  "walk": {
+    "form": "giant-deer",
+    "points": [
+      [-45588, 46.264, 16.161],
+      [-15105, 44.882, 13.897],
+      [-9558, 55.13, 58.63],
+      [-6742, 55.5, 76.958],
+      [-5762, 56.92, 62.73]
+    ],
+    "gone": [-5670, -5530]
+  },
+  "places": [
+    {
+      "row": 9,
+      "name": {
+        "sv": "Belfast",
+        "en": "Belfast",
+        "de": "Belfast",
+        "es": "Belfast",
+        "fr": "Belfast"
+      },
+      "time": {
+        "sv": "ca 12 800 år sedan",
+        "en": "c. 12,800 years ago",
+        "de": "vor ca. 12.800 Jahren",
+        "es": "hace unos 12 800 años",
+        "fr": "il y a environ 12 800 ans"
+      },
+      "side": "west",
+      "dy": -16
+    },
+    {
+      "row": 7,
+      "name": {
+        "sv": "Šandalja",
+        "en": "Šandalja",
+        "de": "Šandalja",
+        "es": "Šandalja",
+        "fr": "Šandalja"
+      },
+      "time": {
+        "sv": "ca 17 100 år sedan",
+        "en": "c. 17,100 years ago",
+        "de": "vor ca. 17.100 Jahren",
+        "es": "hace unos 17 100 años",
+        "fr": "il y a environ 17 100 ans"
+      },
+      "dy": 26
+    },
+    {
+      "row": 15,
+      "name": {
+        "sv": "Preobrazjenka",
+        "en": "Preobrazhenka",
+        "de": "Preobraschenka",
+        "es": "Preobrazhenka",
+        "fr": "Preobrajenka"
+      },
+      "time": {
+        "sv": "ca 8 700 år sedan",
+        "en": "c. 8,700 years ago",
+        "de": "vor ca. 8.700 Jahren",
+        "es": "hace unos 8700 años",
+        "fr": "il y a environ 8 700 ans"
+      },
+      "wide": true,
+      "dy": 30
+    },
+    {
+      "row": 16,
+      "name": {
+        "sv": "Kamysjlov",
+        "en": "Kamyshlov",
+        "de": "Kamyschlow",
+        "es": "Kamyshlov",
+        "fr": "Kamychlov"
+      },
+      "time": {
+        "sv": "ca 7 700 år sedan",
+        "en": "c. 7,700 years ago",
+        "de": "vor ca. 7.700 Jahren",
+        "es": "hace unos 7700 años",
+        "fr": "il y a environ 7 700 ans"
+      },
+      "keep": true,
+      "dy": 26,
+      "dySmall": -22
+    },
+    {
+      "row": 17,
+      "name": {
+        "sv": "Maloarchangelsk",
+        "en": "Maloarkhangelsk",
+        "de": "Maloarchangelsk",
+        "es": "Maloarjánguelsk",
+        "fr": "Maloarkhangelsk"
+      },
+      "time": {
+        "sv": "ca 7 700 år sedan",
+        "en": "c. 7,700 years ago",
+        "de": "vor ca. 7.700 Jahren",
+        "es": "hace unos 7700 años",
+        "fr": "il y a environ 7 700 ans"
+      },
+      "keep": true,
+      "sideSmall": "west",
+      "dy": 30,
+      "dySmall": 26
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to",
+    "last",
+    "gone"
+  ],
+  "rows": [
+    [44.9, 11.45, 450, -49929, -49929, -27870, -26890],
+    [46.4, 0.717, 500, -48751, -48751, -43430, -40410],
+    [46.264, 16.161, 450, -49100, -41230, -41230, -36050],
+    [43.064, -2.497, 350, -41320, -40130, -40130, -35050],
+    [50.446, 5.013, 400, -34350, -33500, -33500, -29050],
+    [43.6, 22.26, 450, -25900, -25460, -25460, -23250],
+    [48.75, 34.38, 500, -25390, -25080, -25080, -23050],
+    [44.882, 13.897, 450, -15380, -14980, -14980, -13250],
+    [54.31, -4.55, 300, -13840, -13170, -11200, -10970],
+    [54.6, -5.9, 350, -11110, -10820, -10820, -10050],
+    [55.58, -6.0, 300, -12100, -11670, -10660, -10150],
+    [55.6, 12.3, 350, -12100, -11820, -11120, -10750],
+    [53.87, 10.69, 350, -12120, -11850, -11850, -10750],
+    [55.13, 58.63, 500, -9780, -9370, -9370, -8150],
+    [55.2, 86.4, 500, -9860, -9400, -9400, -8150],
+    [55.5, 76.958, 500, -7030, -6650, -6650, -5950],
+    [56.92, 62.73, 600, -6000, -5870, -5870, -5670],
+    [52.395, 36.477, 600, -5770, -5640, -5640, -5530],
+    [52.442, 44.253, 600, -48880, -41140, -41134, -39602]
+  ]
+}

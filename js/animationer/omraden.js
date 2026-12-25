@@ -72,7 +72,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
     rita(ms) {
       ritad = ms;
-      const ar = arVid(tr.years, ms), kvarglans = 0.6 * efter(ms);
+      const ar = arVid(tr.years, ms), kvarglans = 0.75 * efter(ms);
       figur?.(ar >= (tr.figure.from ?? -Infinity));
       omraden.forEach((o, i) => { skal.material.uniforms.styrka.value[i] = Math.max(art ? omradeStyrka(tider[i], ms) : omradeStyrka(o, ar), kvarglans); });
       if (vandrare) {
@@ -82,8 +82,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       }
 
       // Skyltarna visas när språket har nått dit. På smal skärm ryms bara de senaste, och i slutet den första och den sista
+      // En art: när alla skyltar som ska stå kvar är nådda visas just de, så att platsen där de sista dör har sitt namn
+      const allaKvar = art && skyltar.some(p => p.kvar) && skyltar.every(p => !p.kvar || ar >= p.o.fran);
       const senaste = Math.max(...skyltar.filter(p => ar >= p.o.fran).map(p => p.o.fran));
-      for (const p of skyltar) { const nadd = ar >= p.o.fran, borta = p.o.borta != null && ar >= p.o.borta && !efter(ms); p.etikett.tand(nadd); p.etikett.visa(nadd && !borta && ((!smal() && !(efter(ms) && !p.kvar)) || (ar >= slutar ? p.kvar : p.o.fran === senaste))); }
+      for (const p of skyltar) { const nadd = ar >= p.o.fran, borta = p.o.borta != null && ar >= p.o.borta && !efter(ms); p.etikett.tand(nadd); p.etikett.visa(nadd && !borta && ((!smal() && !(efter(ms) && !p.kvar)) || (ar >= slutar || allaKvar ? p.kvar : p.o.fran === senaste))); }
       senast = (art && ar <= -10000 ? formatYear(ar < -100000 ? Math.round(ar / 10000) * 10000 : Math.round(ar)) : arhundrade(ar)) ?? senast; // år 0 finns inte
       return text(tr.clock).replace('{time}', senast);
     },
