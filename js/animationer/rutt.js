@@ -120,8 +120,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
-    const dx = (vast ? -1 : 1) * (quiet ? 24 : 12), dy = p.dy ?? -18;
-    return { ms: tidForTimme(takt, r[TIMME]), dx, dy, bredd: 18 + 7.5 * text(p.name).length, sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx, dy, overst: !!frame }) };
+    return { ms: tidForTimme(takt, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: (vast ? -1 : 1) * 24, dy: p.dy ?? -18, overst: !!frame }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -141,7 +140,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   };
 
   return {
-    hogFigur: rutter.some(r => r.figur), egenKlocka: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
+    egenKlocka: true, kortRuta: true, glesa: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
       const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px, gap = (mots ? 15.5 : 19) * px / R; // gap: brickornas avstånd till en gemensam start eller ett gemensamt mål
       for (const r of rutter) {
@@ -174,7 +173,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         if (r.figur) { r.figur.placera(p, r.figur.px[smal() ? 1 : 0], r.figur.vrid(ms)); r.figur.tona(syns); }
         for (const d of r.delar) d.material.opacity = syns;
       }
+      // I mobil är klotet litet: medan resan går visas bara namnet på platsen som senast nåddes, prickarna står kvar (#4901). Slutbilden visar alla som får plats
+      const senast = smal() && vag && !frame && !quiet && ms < slut ? skyltar.findLast(s => ms >= s.ms) : null;
       for (const s of skyltar) {
+        s.lapp.skylt(!senast || s === senast);
         if (s.sen) s.lapp.visa(ms >= s.ms); // skylten kommer när figuren är framme, så att den inte hamnar bakom panelerna innan dess
         s.lapp.tack(rutter.some(r => r.bricka.visible && r.mitt.distanceTo(s.lage) < 20 * px));
         s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
@@ -185,15 +187,13 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       if (dates === 'month') return manad.format(new Date(Date.parse(start) + timme * 3600e3));
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
-    /** 3D-figurerna följer kameran, och en skylt viker medan ett skepp seglar förbi den. */
-    bild() {
-      for (const r of rutter) r.figur?.bild();
-      const tak = rutter.filter(r => r.figur?.fig.visible).map(r => ({ ...globe.project(r.figur.fig.position), b: r.figur.px[smal() ? 1 : 0] / 2 }));
-      if (rutter.some(r => r.figur)) for (const s of skyltar) {
-        const p = globe.project(s.lage), x = p.x + s.dx, f0 = smal() && friYta?.(), y0 = p.y + s.dy, y = f0 ? Math.max(f0[0] + 14, Math.min(f0[1] - 14, y0)) : y0, vast = s.dx < 0; // skylten är ungefär 28 px hög, och så bred som namnet är långt
-        s.lapp.skylt(!tak.some(f => (vast ? x - s.bredd : x) < f.x + f.b && (vast ? x : x + s.bredd) > f.x - f.b && y - 14 < f.y + 8 && y + 14 > f.y - f.b * 1.8));
-      }
-    },
+    /** 3D-figurerna följer kameran. */
+    bild() { for (const r of rutter) r.figur?.bild(); },
+    /** Platsen på skärmen för varje synlig figur och rutan den täcker, i pixlar: där får ingen skylt stå. Ett 3D-skepp står på sin plats, en bricka ligger mitt över den. */
+    rutor: () => rutter.filter(r => r.bricka.visible).map(r => {
+      const p = globe.project(r.mitt), b = r.figur?.px[smal() ? 1 : 0];
+      return { ...p, ruta: b ? { x: p.x - b / 2, y: p.y - b * 0.95, b, h: b * 0.95 + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
+    }),
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => r.figur?.mitt() ?? new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
     /** Kameran visar det som är ritat hittills och backar när linjen växer. En lång rutt med stora svängar har egna lägen i camera. */

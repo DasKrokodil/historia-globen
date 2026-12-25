@@ -18,6 +18,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js`, `meteor.js` och `luftexplosion.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
+| `js/figurer-rymd-och-teknik.js` | 3D-figurerna i `raket`, `uppfart`, `satellit` och `signal`, se nedan |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
 ## Lägga till en animation
@@ -262,7 +263,10 @@ En skeppsdagbok från 1400- eller 1500-talet ger ofta kurs och distans per dygn 
 **Kameran** räknas ur startplatsen och figuren. Det räcker för en rutt som går ungefär rakt. Svänger den långt ut åt sidan, som runt Afrika, ges lägena i `camera`.
 
 ## Uppskjutningen som slutar i en olycka: `uppfart`
-En punkt stiger längs en höjdskala och stannar där färden tog slut (Challenger 1986). Inget annat ritas: ingen farkost, eld eller rök och inget som bryts sönder. Datumet står stilla i rutan och ingen klocka räknar sekunderna; tiden visas först på skylten vid slutet, och den tonas ner när namnen på de omkomna står i rutan. Lägg inte till något av det här, och ingen bild av besättningen.
+En punkt stiger längs en höjdskala och stannar där färden tog slut (Challenger 1986). Farkosten är en 3D-figur (#4904) som står hel vid starten, följer med den första biten och har tonats bort innan texten berättar om felet. Inget annat ritas: ingen eld eller rök, inget som bryts sönder och inga människor. Datumet står stilla i rutan och ingen klocka räknar sekunderna; tiden visas först på skylten vid slutet, och den tonas ner när namnen på de omkomna står i rutan. Lägg inte till något av det här, och ingen bild av besättningen.
+
+## 3D-figurer i scenerna: rymd och teknik (#4904)
+`figur(namn)` i `js/figurer-rymd-och-teknik.js` ger en 3D-figur med `tona(0–1)`, och `stall` ställer den på klotet sedd från sidan. Filen kan hämtas av en scen utan att hela provläget 3D-figurer följer med. `uppfart`, `satellit` och `signal` tar namnet ur händelsens fält `figure` och ritar som förut när figuren saknas; `raket` ritar alltid Goddards raket och ställning, och `signal` alltid draken hos mottagaren. En ny figur: lägg formen i `FRIA`, och i `rymdOchTeknik` och `schemas/event.schema.json` om den också ska synas i `?prova=figurer`. Skriv i filens `notes` vilken källa formen följer.
 
 ## Skissen: `raket`
 En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.
@@ -297,3 +301,13 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Tempot i en rutt: `rutt`
+Måtten är desamma för alla resor ([beslut 2026-12-25](beslut/2026-12-25-resornas-tempo.md)), och provet "rutterna går att följa" i `tests/animationer.test.mjs` faller om en ny rutt bryter mot dem:
+
+- **Texten:** minst en sekund plus en sekund per 17 tecken för varje steg, på språket med längst text.
+- **Farten:** högst cirka 1 800 km i sekunden på kartan.
+- **Stopp:** 1,5 sekunder vid varje plats i `places` för en ensam resenär. Lägg två punkter med samma timme i `pace`. Flög eller seglade någon förbi utan att stanna läggs händelsen som undantag i provet.
+- **Längden:** högst 65 sekunder (`duration`).
+
+Skyltarna läggs aldrig på varandra: uppspelaren provar en annan sida eller höjd, och får skylten ändå ingen plats står bara pricken kvar (`glesa` i scenen). I mobil visas bara namnet på platsen som senast nåddes medan resan går, och bildtexten ligger under "Om bilden och källan" (`kortRuta`).
