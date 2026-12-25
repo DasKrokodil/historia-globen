@@ -237,21 +237,6 @@ const FRIA = {
     linjer(fig, [[0.03, 1.04, 0], [0.6, 0.34, 0], [0.03, 1.04, 0], [-0.55, 0.36, 0], ...[-1, 1].flatMap(s => [[0.03, 1.0, 0], [-0.08, 0.2, s * 0.165], [0.03, 1.0, 0], [0.08, 0.2, s * 0.165]]), q(0, 1), [-0.3, 0.24, -0.14], q(1, 1), [-0.2, 0.22, 0.16]], 0x4a3d2e); // stagen och skoten
     for (const z of [-1, 1]) { ror(fig, [-0.42, 0.34, z * 0.13], [-0.56, 0.02, z * 0.2], 0.009, 0x46382a); const blad = del(fig, lada(0.05, 0.16, 0.01), 0x54432f, -0.545, 0.05, z * 0.195); blad.rotation.set(-z * 0.2, 0, -0.41); }
   },
-  // Papperet: karet med massa, formen som just har lyfts med ett vått ark på, och en trave färdiga ark. En allmän bild av handgjort papper, ingen avbildning från år 105
-  'paper-sheets'(fig) {
-    const KAR = 0x6f563c, KANT = 0x54402c, MASSA = 0xcfc6ad, ARK = 0xe3dac2;
-    for (const s of [-1, 1]) { del(fig, lada(0.72, 0.3, 0.035), KAR, -0.14, 0.17, s * 0.23); del(fig, lada(0.035, 0.3, 0.46), KAR, -0.14 + s * 0.345, 0.17, 0); }
-    for (const s of [-1, 1]) { del(fig, lada(0.77, 0.03, 0.055), KANT, -0.14, 0.33, s * 0.23); del(fig, lada(0.055, 0.03, 0.5), KANT, -0.14 + s * 0.345, 0.33, 0); for (const y of [0.1, 0.2]) linjer(fig, [[-0.5, y, s * 0.249], [0.22, y, s * 0.249]], KANT); }
-    for (const x of [-0.44, 0.16]) for (const z of [-0.19, 0.19]) del(fig, lada(0.05, 0.06, 0.05), KANT, x, 0.03, z);
-    del(fig, lada(0.66, 0.01, 0.43), MASSA, -0.14, 0.285, 0);
-    const form = new THREE.Group(); form.position.set(-0.14, 0.62, 0.02); form.rotation.set(0.62, 0, 0.1); fig.add(form); // formen lutar, så att vattnet rinner av
-    for (const s of [-1, 1]) { del(form, lada(0.6, 0.028, 0.028), KANT, 0, 0, s * 0.2); del(form, lada(0.028, 0.028, 0.42), KANT, s * 0.3, 0, 0); }
-    del(form, lada(0.575, 0.008, 0.375), 0xa8925f, 0, -0.002, 0); del(form, lada(0.52, 0.007, 0.32), ARK, 0, 0.008, 0);
-    linjer(form, Array.from({ length: 27 }, (_, i) => [[-0.26 + i * 0.02, 0.0125, -0.16], [-0.26 + i * 0.02, 0.0125, 0.16]]).flat(), 0xcdc2a4); // spåren efter bambuspjälorna
-    for (const s of [-1, 1]) ror(fig, [-0.14 + s * 0.33, 0.33, -0.23], [-0.14 + s * 0.3, 0.74, -0.15], 0.012, KANT); // stöden som håller formen
-    for (let i = 0; i < 16; i++) { const m = del(fig, lada(0.3, 0.009, 0.22), i % 3 ? ARK : 0xd3c8ac, 0.48 + Math.sin(i * 5) * 0.006, 0.075 + i * 0.0105, 0.05 + Math.cos(i * 7) * 0.006); m.rotation.y = Math.sin(i * 3) * 0.035; }
-    del(fig, lada(0.36, 0.03, 0.28), KAR, 0.48, 0.055, 0.05); for (const x of [0.34, 0.62]) del(fig, lada(0.04, 0.04, 0.26), KANT, x, 0.02, 0.05);
-  },
   // Satelliterna i bana flyger åt +x och har mitten i nollpunkten. Namnen är desamma som händelsernas stilla figurer i provläget.
   // Sputnik 1: ett blankt klot, 58 cm brett, med fyra spröt som är 2,4 och 2,9 meter långa
   satellite(fig) {
@@ -294,7 +279,6 @@ export function rymdOchTeknik() {
     'shuttle-orange-tank': FRIA['shuttle-orange-tank'],
     'shuttle-stack': FRIA['shuttle-stack'],
     'fan-antenna': FRIA['fan-antenna'],
-    'paper-sheets': FRIA['paper-sheets'],
     'grain-ship': FRIA['grain-ship'],
   };
 }
