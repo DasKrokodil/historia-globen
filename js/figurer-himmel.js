@@ -39,11 +39,11 @@ function svans({ langd, r0, r1, boj = 0, farg, styrka, runt = 28, delar = 28 }) 
 /** En komet: kantig kärna, ett sken runt den och två svansar. flytta(punkt, bort, styrka, bak, vrid): bort pekar från solen, bak mot kometens väg. */
 export function komet3d({ radie, langd, bredd, avlang = false }) {
   const g = new THREE.Group();
-  const karna = new THREE.Mesh(sten(radie, { skala: avlang ? [0.8, 1.5, 0.8] : [1, 1.1, 0.95], fro: avlang ? 3 : 7 }), matt(KARNA, 0x3a3026));
+  const karna = new THREE.Mesh(sten(radie, { skala: avlang ? [0.8, 1.5, 0.8] : [1, 1.1, 0.95], fro: avlang ? 3 : 7 }), matt(avlang ? 0x3a322c : KARNA, avlang ? 0x15110d : 0x3a3026));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 3.4, 32, 24), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.6) * 0.62'));
   const stoft = svans({ langd, r0: radie * 1.5, r1: bredd, boj: langd * 0.5, farg: STOFT, styrka: 0.8 }), gas = svans({ langd: langd * 1.2, r0: radie * 0.7, r1: bredd * 0.24, farg: GAS, styrka: 0.95 });
   const svansar = new THREE.Group(); svansar.add(stoft, gas);
-  [gas, stoft, karna, sken].forEach((d, i) => { d.renderOrder = 5 + i; }); // skenet sist: kärnan syns genom det
+  (avlang ? [gas, stoft, sken, karna] : [gas, stoft, karna, sken]).forEach((d, i) => { d.renderOrder = 5 + i; }); // Halleys kärna är mycket mörk (NASA) och ritas ovanpå skenet, de andra syns genom det
   g.add(svansar, karna, sken);
   const M = new THREE.Matrix4();
   g.flytta = (punkt, bort, styrka = 1, bak = null, vrid = 0) => {
@@ -100,7 +100,8 @@ export function skog3d({ mitt, R, radie, hojd, antal = 64 }) {
   const lutad = mitt.clone().multiplyScalar(0.8).addScaledVector(norr, 0.6).normalize(); // träden lutar mot skärmens överkant, så att de syns från sidan
   const trad = Array.from({ length: antal }, (_, i) => {
     const d = Math.sqrt((i + 0.5) / antal), v = i * Math.PI * (3 - Math.sqrt(5)), ut = ost.clone().multiplyScalar(Math.cos(v)).addScaledVector(norr, Math.sin(v));
-    return { d, fot: mitt.clone().addScaledVector(ut, d * radie * 0.94).normalize().multiplyScalar(R * 1.0007), mal: ut.clone().addScaledVector(mitt, 0.1).normalize(), h: hojd * (0.8 + 0.4 * ((i * 0.618) % 1)), star: d < 0.26 };
+    const h = hojd * (0.6 + 0.3 * ((i * 0.618) % 1)); // topparna ska sluta vid cirkelns kant
+    return { d, fot: mitt.clone().addScaledVector(ut, d * (radie - h * 1.02)).normalize().multiplyScalar(R * 1.0007), mal: ut.clone().addScaledVector(mitt, 0.1).normalize(), h, star: d < 0.26 };
   });
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gron = new THREE.Color(GRON), brand = new THREE.Color(BRAND), F = new THREE.Color();
   g.framme = (andel, syns = 1) => {
