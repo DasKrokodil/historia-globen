@@ -25,9 +25,9 @@ Formerna är förenklade illustrationer, inte skalenliga. Källorna öppnades 20
 | `lotus-spire` | Pha That Luang | Wikipedia: tre avsatser, små stupor runt om, förgylld | Förstördes 1828; dagens form är från 1900-talet. Spetsens form är förenklad |
 | `stupa-wall` | Erdene Zuu | Wikipedia: mur med stupor, gröna tegeltak | Sju stupor i stället för omkring hundra. Muren är yngre än grundandet (1734–1806 enligt Wondermondo) |
 | `cliff-monastery` | Taktsang | Wikipedia och Rubin Museum: hus på avsatser i en klippvägg, gyllene torn | Husens och takens färger står inte i källorna |
-| `terrace-temple` | Borobudur | Wikipedia: grå sten, sex fyrkantiga och tre runda avsatser, 72 små stupor kring en stor. Händelsens bild | Relieferna är utelämnade |
-| `gilded-cone-stupa` | Shwezigon | Wikipedia: förgylld kon på fem fyrkantiga avsatser, trappor från fyra håll, små stupor i hörnen. Händelsens bild | Som i dag, inte som på 1000-talet |
-| `lion-stater` | Lydiens mynt | Händelsens bild: små ojämna klumpar med ett lejonhuvud | Lejonet är förenklat |
+| `terrace-temple` | Borobudur | Wikipedia: grå sten, sex fyrkantiga och tre runda avsatser, 72 små stupor kring en stor. Händelsens bild | Relieferna är utelämnade och höjden är något överdriven. Den ursprungliga toppens form är okänd |
+| `gilded-cone-stupa` | Shwezigon | Wikipedia: förgylld kon på fem fyrkantiga avsatser och en åttkantig plattform, trappor från fyra håll, små stupor i hörnen. Händelsens bild | Som i dag, inte som på 1000-talet |
+| `lion-stater` | Lydiens mynt | Händelsens bild: små ojämna klumpar av elektrum med ett lejonhuvud | Lejonet är förenklat |
 | `dolphin-coin` | Olbia | Händelsens bild | |
 | `rider-coin` | Biatec | Wikipedia: baksidan har ofta en ryttare | |
 | `grain-coin` | Aksum | Wikipedia: två sädesax, skiva och månskära | Kungens huvud är utelämnat |
@@ -36,10 +36,10 @@ Formerna är förenklade illustrationer, inte skalenliga. Källorna öppnades 20
 | `token-coins` | Tughluq | Reserve Bank of India: mässing och koppar med skrift | |
 | `large-silver-coin` | Hall 1486 | Wikipedia: riddare till häst med fana | Det lilla myntet är bara en jämförelse |
 | `metal-type` | Jikji | Wikipedia: lösa gjutna metalltyper, rader som inte är raka | Typernas mått och form står inte i källan |
-| `wooden-press` | Mainz, Mexico City, Safed | Wikipedia om tryckpressen: skruv med lång stång, tryckplatta, bädd som förs in under den och ram över papperet | Samma press för alla tre. Hur pressarna i Mainz, Mexico City och Safed såg ut står inte i källorna |
+| `wooden-press` | Mainz, Mexico City, Safed | Wikipedia om tryckpressen: skruv med lång stång, tryckplatta, bädd som förs in under den och ram över papperet | Samma press för alla tre. Skruven är av trä; metallskruvar kom omkring 1550. Ramen över papperet är osäker för 1440. Hur pressarna i Mainz, Mexico City och Safed såg ut står inte i källorna |
 | `printed-book` | Cetinje, Manila, Cambridge, Tranquebar | Cetinje: tryck i svart och rött | Samma bok för alla fyra; röda rubriker bara på Cetinje. Manila 1593 var ett oinbundet blocktryck |
 | `stone-print` | Teheran | Händelsens bild | Att tidningen är stentryck kommer från seriens källa (Iranica), som svarade 403 den här gången. Stenens form är tecknad |
-| `clay-tablet` | Uruk | Händelsens bild: lertavla med rutor och intryckta tecken | Kilarna är inte avritade |
+| `clay-tablet` | Uruk | Händelsens bild: lertavla med rutor och ristade bildtecken. Wikipedia: de tidigaste tecknen saknar kilform | Tecknen är inte avritade, bara antydda med streck |
 | `inscribed-lid` | Feniciska alfabetet, Byblos | Wikipedia om Ahirams sarkofag: kalksten, inskrift på kanten och locket. Händelsens bild | Relieferna med människor och lejon är utelämnade. Dateringen är omstridd |
 | `pierced-tags` | Abydos | Piquette (LibreTexts): genomborrade plattor av ben, elfenben och trä | Hålets plats varierar |
 | `stamp-seal` | Harappa | Händelsens bild | |

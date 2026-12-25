@@ -263,13 +263,15 @@ export function serierA() {
     // Lydien: små klumpar av elektrum, stämplade med ett lejonhuvud på ena sidan
     'lion-stater'(fig) {
       const bild = (c, N) => {
-        for (const [n, r, l] of [[15, 0.31, 0.12], [12, 0.21, 0.1]]) for (let i = 0; i < n; i++) { const v = 1.25 + i / (n - 1) * 3.75; c.save(); c.translate((0.44 + Math.cos(v) * r) * N, (0.48 + Math.sin(v) * r) * N); c.rotate(v); c.fillStyle = i % 2 ? '#f0f0f0' : '#c8c8c8'; c.beginPath(); c.ellipse(0, 0, l * N * 0.62, 0.032 * N, 0, 0, 7); c.fill(); c.restore(); } // manen
-        form(c, [[0.36, 0.34], [0.5, 0.24], [0.64, 0.26], [0.7, 0.36], [0.85, 0.39], [0.9, 0.46], [0.86, 0.54], [0.72, 0.55], [0.66, 0.6], [0.8, 0.64], [0.78, 0.73], [0.6, 0.76], [0.42, 0.68], [0.34, 0.5]], '#dedede'); // panna, bred nos och underkäke
-        rund(c, 0.4, 0.27, 0.062, '#f4f4f4'); rund(c, 0.4, 0.27, 0.03, '#484848'); rund(c, 0.62, 0.38, 0.036, '#505050'); rund(c, 0.62, 0.38, 0.02, '#fff'); rund(c, 0.86, 0.44, 0.018, '#404040');
-        linje(c, [[0.56, 0.32], [0.7, 0.35]], 0.024, '#fff'); linje(c, [[0.6, 0.6], [0.7, 0.585], [0.82, 0.59]], 0.03, '#303030');
+        form(c, [[0.12, 0.3], [0.3, 0.1], [0.55, 0.1], [0.62, 0.28], [0.5, 0.6], [0.5, 0.86], [0.3, 0.9], [0.1, 0.7]], '#a4a4a4');
+        for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) { const v = 1.5 + i / 8 * 3.3, q = 0.2 + r * 0.075, x = 0.47 + Math.cos(v) * q, y = 0.47 + Math.sin(v) * q * 1.02; c.save(); c.translate(x * N, y * N); c.rotate(v); c.fillStyle = (i + r) % 2 ? '#ececec' : '#cfcfcf'; c.beginPath(); c.ellipse(0, 0, 0.05 * N, 0.03 * N, 0, 0, 7); c.fill(); c.restore(); } // tät man
+        form(c, [[0.4, 0.3], [0.52, 0.2], [0.66, 0.24], [0.76, 0.33], [0.84, 0.36], [0.85, 0.48], [0.76, 0.5], [0.6, 0.5], [0.42, 0.54]], '#e4e4e4');      // panna och kort, hög nos
+        form(c, [[0.42, 0.56], [0.56, 0.66], [0.74, 0.7], [0.8, 0.66], [0.8, 0.78], [0.62, 0.82], [0.42, 0.74]], '#dcdcdc');                             // underkäken
+        form(c, [[0.54, 0.52], [0.82, 0.5], [0.78, 0.66], [0.6, 0.63]], '#262626'); linje(c, [[0.75, 0.5], [0.755, 0.575]], 0.03, '#fff'); linje(c, [[0.73, 0.68], [0.735, 0.62]], 0.028, '#fff'); // vidöppet gap
+        rund(c, 0.4, 0.27, 0.05, '#f4f4f4'); rund(c, 0.4, 0.27, 0.024, '#484848'); rund(c, 0.62, 0.35, 0.036, '#484848'); rund(c, 0.62, 0.35, 0.02, '#fff'); rund(c, 0.82, 0.4, 0.018, '#383838'); linje(c, [[0.55, 0.29], [0.69, 0.31]], 0.026, '#fff');
       };
-      const val = { rita: bild, ojamn: 0.05, tjock: 0.2, djup: 1.9 }, m = mynt(fig, 'lejonstater', '#a58d58', 0.36, val); m.scale.set(1.15, 0.95, 1); m.position.set(-0.05, 0.33, 0.02); m.rotation.x = -0.35;
-      for (const [x, z, r, v] of [[0.42, 0.12, 0.17, 0.5], [0.3, -0.25, 0.22, 2], [-0.4, -0.2, 0.2, 4], [-0.02, -0.3, 0.24, 1]]) { const k = mynt(fig, 'lejonstater', '#a58d58', r, val); k.position.set(x, 0.09, z); k.rotation.set(-Math.PI / 2 + 0.06, 0, v); k.scale.z = 0.8; }
+      const val = { rita: bild, ojamn: 0.055, tjock: 0.17, djup: 1.9 }, m = mynt(fig, 'lejonstater', '#a58d58', 0.36, val); m.scale.set(1.15, 0.95, 1); m.position.set(-0.05, 0.33, 0.02); m.rotation.x = -0.35;
+      for (const [x, z, r, v] of [[0.42, 0.12, 0.17, 0.5], [0.3, -0.25, 0.22, 2], [-0.4, -0.2, 0.2, 4], [-0.02, -0.3, 0.24, 1]]) { const k = mynt(fig, 'lejonstater', '#a58d58', r, val); k.position.set(x, 0.055, z); k.rotation.set(-Math.PI / 2 + 0.05, 0, v); k.scale.set(1.25, 0.85, 0.6); }
     },
     // Olbia: gjutna bronspengar formade som delfiner. En lutar mot de andra så att formen syns
     'dolphin-coin'(fig) {
@@ -356,12 +358,17 @@ export function serierA() {
       };
       platta(0.24, 0, -0.16, -0.32, -0.1, 0.5, 0.56, 1); platta(-0.28, 0, -0.06, -0.38, 0.08, 0.48, 0.52, 2); platta(0.06, 0, 0.14, -0.5, -0.03, 0.54, 0.5, 0);
     },
-    // Uruk: lertavla med intryckta kiltecken, buktig och nött i kanterna
+    // Uruk: lertavla med ristade streck i rutor, buktig och nött i kanterna. Kilformen kom senare
     'clay-tablet'(fig) {
       const kilar = yta('kiltavla', { farg: '#a88b68', N: 512, korn: 0.8, flack: 0.28, djup: 1.7, rita: (c, N) => {
-        for (const x of [0.36, 0.67]) linje(c, [[x, 0.05], [x, 0.95]], 0.008, '#404040'); for (let r = 1; r < 5; r++) linje(c, [[0.05, r * 0.2], [0.95, r * 0.2 + 0.005]], 0.008, '#404040');
-        const kil = (x, y, v, l) => { c.save(); c.translate(x * N, y * N); c.rotate(v); c.fillStyle = '#0c0c0c'; c.beginPath(); c.moveTo(-0.018 * N, 0); c.lineTo(0.018 * N, 0); c.lineTo(0.004 * N, 0.024 * N); c.lineTo(0, l * N); c.lineTo(-0.004 * N, 0.024 * N); c.fill(); c.restore(); };
-        for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) for (let i = 0; i < 6; i++) { const s = q => { const v = Math.sin((r * 18 + k * 6 + i) * 12.9 + q * 78.2) * 4375; return v - Math.floor(v); }; if (s(1) < 0.14) continue; kil(0.09 + k * 0.31 + (i % 3) * 0.08 + s(2) * 0.03, 0.05 + r * 0.2 + Math.floor(i / 3) * 0.07 + s(3) * 0.025, [0, 0, -Math.PI / 2, -Math.PI / 2, 0.75, -0.75][Math.floor(s(4) * 6)], 0.05 + s(5) * 0.045); }
+        linje(c, [[0.52, 0.05], [0.53, 0.95]], 0.01, '#303030'); for (const y of [0.33, 0.64]) linje(c, [[0.05, y], [0.95, y + 0.01]], 0.01, '#303030');
+        const bage = (x, y, rx, ry, a, b) => { c.beginPath(); c.ellipse(x * N, y * N, rx * N, ry * N, 0.2, a, b); c.stroke(); };
+        for (let k = 0; k < 6; k++) { // enkla streck och bågar, inga avritade bildtecken
+          const x = 0.28 + (k % 2) * 0.47, y = 0.19 + Math.floor(k / 2) * 0.31; c.save(); c.translate(x * N, y * N); c.rotate([0, 2.6, 1.4, 3.9, 0.7, 5.2][k]); c.translate(-x * N, -y * N); c.strokeStyle = '#141414'; c.lineWidth = 0.013 * N;
+          bage(x - 0.07, y - 0.02, 0.055, 0.075, 0.4 + k, 4.6 + k); if (k % 3) bage(x + 0.09, y + 0.03, 0.04, 0.06, k, k + 3.4);
+          for (let i = 0; i < 3 + k % 2; i++) linje(c, [[x + 0.03 + i * 0.035, y - 0.09], [x + 0.02 + i * 0.04, y - 0.02]], 0.012, '#141414'); linje(c, [[x - 0.13, y + 0.08], [x - 0.02, y + 0.085]], 0.012, '#141414');
+          for (let i = 0; i < 1 + k % 3; i++) rund(c, x + 0.02 + i * 0.05, y + 0.095, 0.017, '#101010'); c.restore();
+        }
       } });
       const g = grupp(fig, 0, 0, 0.05); g.rotation.x = -0.3;
       const geo = new THREE.SphereGeometry(0.5, 40, 30), p = geo.attributes.position, uv = geo.attributes.uv; // superellipsoid: en kudde med runda hörn
@@ -430,20 +437,21 @@ export function serierA() {
     'terrace-temple'(fig) {
       const m = yta('andesit', { farg: '#77746c', rita: mur(10, 9), korn: 1, flack: 0.36, djup: 0.9 }), s = Y.gra(); let y = 0;
       for (let i = 0; i < 6; i++) {
-        const b = 1.18 - i * 0.105, h = i ? 0.062 : 0.05; box(fig, b, h, b * 0.72, m, 0, y + h / 2); box(fig, b * 0.72, h, b, m, 0, y + h / 2); box(fig, b * 0.88, h, b * 0.88, m, 0, y + h / 2); // brutna hörn
-        if (i) for (let k = 0; k < 9; k++) for (const t of [-1, 1]) { const u = (k / 8 - 0.5) * b * 0.68; for (const [x, z] of [[u, t * b * 0.485], [t * b * 0.485, u]]) svarv(fig, [[0.015, 0], [0.012, 0.018], [0.002, 0.042]], s, x, y + h, z, 6); }
+        const b = 1.18 - i * 0.105, h = 0.026; box(fig, b, h, b * 0.72, m, 0, y + h / 2); box(fig, b * 0.72, h, b, m, 0, y + h / 2); box(fig, b * 0.88, h, b * 0.88, m, 0, y + h / 2); // brutna hörn
+        if (i) for (let k = 0; k < 9; k++) for (const t of [-1, 1]) { const u = (k / 8 - 0.5) * b * 0.68; for (const [x, z] of [[u, t * b * 0.485], [t * b * 0.485, u]]) svarv(fig, [[0.011, 0], [0.009, 0.01], [0.002, 0.021]], s, x, y + h, z, 6); }
         y += h;
       }
-      for (const t of [-1, 1]) for (let i = 0; i < 12; i++) { const h = 0.028 * (i + 1), u = 0.6 - i * 0.022; box(fig, 0.075, h, 0.03, s, 0, h / 2, t * u); box(fig, 0.03, h, 0.075, s, t * u, h / 2); }
-      [[0.29, 32], [0.215, 24], [0.145, 16]].forEach(([r, n], i) => { cyl(fig, r + 0.025, r + 0.03, 0.028, m, 0, y + 0.014 + i * 0.028, 0, 40); for (let k = 0; k < n; k++) svarv(fig, [[0.021, 0], [0.021, 0.02], [0.012, 0.034], [0.006, 0.037], [0.001, 0.062]], s, Math.cos(k / n * 6.283) * r, y + (i + 1) * 0.028, Math.sin(k / n * 6.283) * r, 7); });
-      svarv(fig, [[0.1, 0], [0.1, 0.03], [0.088, 0.045], [0.09, 0.09], [0.062, 0.14], [0.03, 0.155], [0.03, 0.18], [0.018, 0.19], [0.004, 0.32]], s, 0, y + 0.084, 0, 24);
+      for (const t of [-1, 1]) for (let i = 0; i < 12; i++) { const h = 0.013 * (i + 1), u = 0.6 - i * 0.022; box(fig, 0.075, h, 0.03, s, 0, h / 2, t * u); box(fig, 0.03, h, 0.075, s, t * u, h / 2); }
+      [[0.29, 32], [0.215, 24], [0.145, 16]].forEach(([r, n], i) => { cyl(fig, r + 0.025, r + 0.03, 0.02, m, 0, y + 0.01 + i * 0.02, 0, 40); for (let k = 0; k < n; k++) svarv(fig, [[0.017, 0], [0.017, 0.012], [0.01, 0.022], [0.004, 0.025], [0.001, 0.036]], s, Math.cos(k / n * 6.283) * r, y + (i + 1) * 0.02, Math.sin(k / n * 6.283) * r, 7); });
+      svarv(fig, [[0.085, 0], [0.085, 0.02], [0.074, 0.03], [0.077, 0.06], [0.054, 0.09], [0.026, 0.1], [0.024, 0.115], [0.012, 0.12], [0.004, 0.16]], s, 0, y + 0.06, 0, 24);
     },
     // Shwezigon: förgylld kon på branta fyrkantiga avsatser, med trappor och små stupor i hörnen
     'gilded-cone-stupa'(fig) {
       const g = Y.guld(), band = yta('guldband', { farg: '#9f8450', glans: 35, djup: 0.9, rita: (c, N) => { for (let i = 0; i < 5; i++) { c.fillStyle = '#d8d8d8'; c.fillRect(0, i * N / 5, N, N / 16); c.fillStyle = '#4a4a4a'; for (let k = 0; k < 14; k++) c.fillRect((k + 0.3) * N / 14, (i + 0.45) * N / 5, N / 32, N / 14); } } }); let y = 0;
       for (let i = 0; i < 5; i++) { const b = 1.12 - i * 0.12, h = 0.082; box(fig, b, h, b * 0.86, band, 0, y + h / 2); box(fig, b * 0.86, h, b, band, 0, y + h / 2); box(fig, b * 0.93 + 0.02, 0.014, b * 0.93 + 0.02, g, 0, y + h); y += h; if (i > 1) for (const sx of [-1, 1]) for (const sz of [-1, 1]) svarv(fig, [[0.04, 0], [0.042, 0.03], [0.026, 0.06], [0.014, 0.085], [0.002, 0.15]], g, sx * b * 0.41, y, sz * b * 0.41, 12); }
       for (const t of [-1, 1]) for (let i = 0; i < 14; i++) { const h = 0.028 * (i + 1), u = 0.6 - i * 0.023; box(fig, 0.1, h, 0.034, g, 0, h / 2, t * u); box(fig, 0.034, h, 0.1, g, t * u, h / 2); }
-      const p = [[0.3, 0], [0.3, 0.03], [0.265, 0.05], [0.245, 0.08], [0.235, 0.1], [0.225, 0.13], [0.215, 0.2], [0.195, 0.25]]; for (let i = 0; i < 8; i++) { const r = 0.18 - i * 0.0185; p.push([r, 0.265 + i * 0.03], [r + 0.004, 0.28 + i * 0.03]); } p.push([0.05, 0.51], [0.04, 0.57], [0.05, 0.6], [0.03, 0.66], [0.012, 0.76], [0.001, 0.86]);
+      cyl(fig, 0.31, 0.33, 0.04, band, 0, y + 0.02, 0, 8); y += 0.04; // åttkantig plattform
+      const p = [[0.285, 0], [0.285, 0.025], [0.265, 0.05], [0.245, 0.08], [0.235, 0.1], [0.225, 0.13], [0.215, 0.2], [0.195, 0.25]]; for (let i = 0; i < 8; i++) { const r = 0.18 - i * 0.0185; p.push([r, 0.265 + i * 0.03], [r + 0.004, 0.28 + i * 0.03]); } p.push([0.05, 0.51], [0.04, 0.57], [0.05, 0.6], [0.03, 0.66], [0.012, 0.76], [0.001, 0.86]);
       svarv(fig, p, g, 0, y, 0, 36); for (let i = 0; i < 2; i++) svarv(fig, [[0.02, 0.02], [0.062 - i * 0.02, 0], [0.058 - i * 0.02, -0.012]], g, 0, y + 0.53 + i * 0.12, 0, 20);
     },
     // Jikji: gjutna typer av metall som ligger lösa och en rad som står, med tecken i relief som streck. Lite sneda, som raderna i boken
@@ -452,12 +460,12 @@ export function serierA() {
       for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) typ(-0.36 + i * 0.235 + (r ? 0.015 : 0), 0.12 + r * 0.235, -0.12 - r * 0.075, -0.32, 0.03 * Math.sin(i * 3 + r), 0.05 * Math.sin(i * 5 + r * 2), i + r * 4);
       typ(-0.2, 0.09, 0.24, -1.5, 0, 0.5, 2); typ(0.12, 0.09, 0.3, -1.5, 0, -0.3, 5); typ(0.44, 0.09, 0.16, -1.45, 0, 0.9, 1);
     },
-    // Tidig tryckpress av trä: ram, skruv med lång stång, tryckplatta och en bädd med papper som skjuts in under
+    // Tidig tryckpress av trä: ram, skruv av trä (metallskruvar kom omkring 1550) med lång stång, tryckplatta och en bädd med papper som skjuts in under
     'wooden-press'(fig) {
       const t = Y.tra(), m = Y.morktra(), j = yta('jarn', { farg: '#4a4742', korn: 0.8, glans: 25 });
       for (const s of [-1, 1]) { box(fig, 0.09, 1.2, 0.13, t, s * 0.27, 0.6); box(fig, 0.11, 0.07, 0.62, m, s * 0.27, 0.035, 0); box(fig, 0.05, 0.3, 0.05, t, s * 0.27, 0.16, 0.2).rotation.x = 0.75; }
       box(fig, 0.72, 0.12, 0.16, t, 0, 1.15); box(fig, 0.66, 0.02, 0.2, m, 0, 1.22); box(fig, 0.52, 0.1, 0.12, t, 0, 0.93); box(fig, 0.52, 0.07, 0.12, t, 0, 0.42);                    // tvärbjälkar
-      cyl(fig, 0.034, 0.034, 0.32, j, 0, 0.93, 0, 16); for (let i = 0; i < 7; i++) { const r = del(fig, new THREE.TorusGeometry(0.036, 0.006, 6, 18), j, 0, 0.99 + i * 0.016, 0); r.rotation.x = Math.PI / 2 + 0.12; }
+      cyl(fig, 0.04, 0.04, 0.32, t, 0, 0.93, 0, 16); for (let i = 0; i < 7; i++) { const r = del(fig, new THREE.TorusGeometry(0.043, 0.007, 6, 18), m, 0, 0.99 + i * 0.016, 0); r.rotation.x = Math.PI / 2 + 0.12; }
       const st = cyl(fig, 0.012, 0.02, 0.56, j, 0.17, 0.83, 0.17, 10); st.rotation.set(Math.PI / 2, 0, -0.8); klot(fig, 0.028, t, 0.37, 0.83, 0.365, 1, 1, 1.6);                       // stången
       box(fig, 0.13, 0.13, 0.12, m, 0, 0.72); box(fig, 0.34, 0.05, 0.26, m, 0, 0.635);                                                                                           // tryckplattan
       for (const s of [-1, 1]) box(fig, 0.035, 0.035, 1.02, m, s * 0.15, 0.475, 0.2); box(fig, 0.05, 0.46, 0.05, t, 0.15, 0.23, 0.66); box(fig, 0.05, 0.46, 0.05, t, -0.15, 0.23, 0.66); box(fig, 0.36, 0.04, 0.05, t, 0, 0.2, 0.66);
@@ -470,7 +478,7 @@ export function serierA() {
       const k = yta('kalksten', { farg: '#b7a283', korn: 1.3, flack: 0.34 }), rad = (rader, fro, mat) => yta(mat, { farg: '#b29d7e', N: 512, korn: 1, flack: 0.3, djup: 1.8, rita: c => { c.strokeStyle = '#0c0c0c'; streck(c, 0.04, 0.2, 0.92, 0.6, rader, 15, 0.016, fro); } });
       sten(fig, new THREE.BoxGeometry(1.16, 0.4, 0.52, 36, 14, 16), k, 0.01, 6, 0, 0.21, 0, 3); box(fig, 1.2, 0.035, 0.56, k, 0, 0.395); box(fig, 1.2, 0.05, 0.56, k, 0, 0.025);
       const list = yta('replist', { farg: '#ad9879', korn: 0.6, djup: 1.6, rita: (c, N) => { for (let i = -2; i < 22; i++) linje(c, [[i / 20, 0], [i / 20 + 0.06, 1]], 0.014, '#303030'); } }); skiva(fig, 1.16, 0.035, list, 0, 0.35, 0.272);
-      const lock = new THREE.BoxGeometry(1.22, 0.2, 0.6, 40, 10, 18), p = lock.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getY(i) / 0.2 + 0.5, z = p.getZ(i) / 0.3, x = p.getX(i) / 0.61; p.setY(i, p.getY(i) + 0.05 * u * (1 - z * z) - 0.03 * u * Math.pow(Math.abs(x), 8)); p.setZ(i, p.getZ(i) * (1 - 0.18 * u * u)); }
+      const lock = new THREE.BoxGeometry(1.22, 0.2, 0.6, 40, 10, 18), p = lock.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getY(i) / 0.2 + 0.5, z = p.getZ(i) / 0.3, x = p.getX(i) / 0.61; p.setY(i, p.getY(i) + 0.012 * u * (1 - z * z) - 0.035 * u * (Math.pow(Math.abs(z), 6) + Math.pow(Math.abs(x), 10))); p.setZ(i, p.getZ(i) * (1 - 0.07 * u * u)); }
       sten(fig, lock, k, 0.011, 6, 0, 0.52, 0, 14); const s = skiva(fig, 1.1, 0.1, rad(1, 61, 'ahiram'), 0, 0.485, 0.313); s.rotation.x = -0.1;
     },
   };
