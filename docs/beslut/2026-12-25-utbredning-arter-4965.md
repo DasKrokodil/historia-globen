@@ -30,11 +30,16 @@
 | Neandertalare | bred nedre bröstkorg och höft (Gómez-Olivencia m.fl. 2018), breda kroppar och korta lemmar (Weaver 2009), enkla, osydda kläder som en poncho (Wales 2012, en modell; Gilligan m.fl. 2024) | skinnets snitt och färg, fotbeklädnaden |
 | Homo sapiens | smalare kropp (Weaver 2009), sydda kläder enligt fynd av sylar (cirka 70 000 år) och nålar (cirka 40 000 år) (Gilligan m.fl. 2024) | plaggens snitt och färg |
 | Ullhårsmammut | figuren som redan finns i `js/figurer-djur.js` | pälsens färg |
+| Jättehjort | skovelhorn, hög manke med puckel och långa ben enligt skelettfynd | pälsens färg |
+| Grottbjörn | brant panna, stort huvud och kraftig kropp enligt skelettfynd | pälsens färg; mankhöjden är inte belagd |
 
 Gissningen står i animationens ruta. Människofigurernas text börjar med "Tolkning, inte en historisk bild".
 
 ## Källor i rutan
 I artanimationerna fälls bildtext och källor ihop under "Om bilden och källan" även på dator. Annars blir de en vägg av länkar bredvid kartan.
+
+## Ullhårig noshörning väntar
+De flesta öppna raderna är DNA i sediment, en koordinat i källan är troligen fel, och dateringarna från Europas fastland har en licens som inte får användas som data. Kartan skulle få ett hål där arten levde. Därför byggs den inte förrän bättre öppna data finns.
 
 ## Varför
 Rörelsen och osäkerheten är desamma som i bantuexpansionen. En egen scen hade dubblerat koden för skuggning, skyltar och Platt karta.

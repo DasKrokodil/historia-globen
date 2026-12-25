@@ -51,7 +51,7 @@
       "time": {
         "sv": "ca 16 000 år sedan",
         "en": "c. 16,000 years ago",
-        "de": "vor ca. 16 000 Jahren",
+        "de": "vor ca. 16.000 Jahren",
         "es": "hace unos 16 000 años",
         "fr": "il y a environ 16 000 ans"
       },
@@ -69,7 +69,7 @@
       "time": {
         "sv": "till ca 11 000 år sedan",
         "en": "until c. 11,000 years ago",
-        "de": "bis vor ca. 11 000 Jahren",
+        "de": "bis vor ca. 11.000 Jahren",
         "es": "hasta hace unos 11 000 años",
         "fr": "jusqu’à il y a environ 11 000 ans"
       },
@@ -87,7 +87,7 @@
       "time": {
         "sv": "till ca 13 200 år sedan",
         "en": "until c. 13,200 years ago",
-        "de": "bis vor ca. 13 200 Jahren",
+        "de": "bis vor ca. 13.200 Jahren",
         "es": "hasta hace unos 13 200 años",
         "fr": "jusqu’à il y a environ 13 200 ans"
       },
@@ -106,7 +106,7 @@
       "time": {
         "sv": "till ca 5 600 år sedan",
         "en": "until c. 5,600 years ago",
-        "de": "bis vor ca. 5600 Jahren",
+        "de": "bis vor ca. 5.600 Jahren",
         "es": "hasta hace unos 5600 años",
         "fr": "jusqu’à il y a environ 5 600 ans"
       },
@@ -126,13 +126,14 @@
       "time": {
         "sv": "till ca 4 000 år sedan",
         "en": "until c. 4,000 years ago",
-        "de": "bis vor ca. 4000 Jahren",
+        "de": "bis vor ca. 4.000 Jahren",
         "es": "hasta hace unos 4000 años",
         "fr": "jusqu’à il y a environ 4 000 ans"
       },
       "keep": true,
       "dy": 20,
-      "sideSmall": "west"
+      "sideSmall": "west",
+      "dySmall": -22
     }
   ],
   "columns": [
