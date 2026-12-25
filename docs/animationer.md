@@ -230,7 +230,7 @@ Järnvägen över USA 1863–1869 är förlagan (`data/animationer/transkontinen
 - Figuren `train` är ett ånglok. Är källans datum glesa får klockan bara visa månaden (`dates: "month"`).
 
 ## En kanal på nära håll: `rutt`
-Suezkanalen 1869 är förlagan (`data/animationer/suezkanalen-oppnas.json`). `frame` visar kanalen stilla, linjen är kanalens i Natural Earth 1:10m och `pace` låter ett dygns uppehåll gå fort. Ge bara klockslag i `rows` som källan har, och skriv i `notes` och `caption` vilka tider som är antagna.
+Suezkanalen 1869 är förlagan (`data/animationer/suezkanalen-oppnas.json`), och Panamakanalen 1914 är gjord på samma sätt. `frame` visar kanalen stilla, linjen är kanalens i Natural Earth 1:10m och `pace` låter ett dygns uppehåll gå fort. Ge bara klockslag i `rows` som källan har, och skriv i `notes` och `caption` vilka tider som är antagna.
 
 ## Rutten ur en skeppsdagbok
 En skeppsdagbok från 1400- eller 1500-talet ger ofta kurs och distans per dygn men inga lägen. Då läggs dygnens sträckor efter varandra från den sista kända hamnen, och hela vägen skalas och vrids så att den slutar vid nästa kända plats (Columbus 1492 är förlagan). Skriv skalan och vridningen i `notes`, räkna om dem i ett prov och säg i `caption` att vägen är beräknad och anpassad.
