@@ -86,7 +86,7 @@ export const FARDER = {
     ror(fig, [0.48, 0.3, 0], [0.7, 0.46, 0], 0.012);
     vimpel(fig, -0.02, 0.98);
   },
-  // Vasco da Gama: São Gabriel, en karack med höga kastell i för och akter, tre master, bogspröt och Kristusordens kors på seglen
+  // Vasco da Gama: São Gabriel, en karack med tydliga kastell i för och akter, tre master, bogspröt och Kristusordens kors på alla segel
   'castled-carrack'(fig) {
     skrov(fig, [[-0.5, 0.13, 0.36, 0.1], [-0.28, 0.185, 0.28, 0.01], [0.04, 0.2, 0.24, 0], [0.32, 0.17, 0.28, 0.02], [0.5, 0.04, 0.38, 0.14]], TRA);
     stenDel(fig, lada(0.34, 0.12, 0.3), LJUSTRA, -0.35, 0.38, 0);
@@ -99,10 +99,11 @@ export const FARDER = {
     rasegel(fig, 0, 1.0, 0.29, 0.21, { kors: true, smalare: 0.7 });
     korg(fig, 0, 0.87); korg(fig, 0.36, 0.815);
     latinsegel(fig, [-0.2, 0.58], [-0.54, 1.0], [-0.64, 0.6]);
+    for (const [b, h] of [[0.045, 0.2], [0.16, 0.05]]) stenDel(fig, lada(b, h, 0.026), ROTT, -0.5, 0.72, 0.03, false);
     ror(fig, [0.46, 0.44, 0], [0.74, 0.66, 0], 0.014);
-    vimpel(fig, 0, 1.2);
+    vimpel(fig, 0, 0.9); // kaptenens röda flagga vid mastkorgen
   },
-  // Magellan och Elcano: Victoria efter Ortelius karta 1589, med ett stort råsegel, litet toppsegel, latinsegel och röda vimplar
+  // Magellan och Elcano: Victoria efter Ortelius karta över Stilla havet, med ett stort råsegel, litet toppsegel, latinsegel och röda vimplar
   'ortelius-carrack'(fig) {
     skrov(fig, [[-0.54, 0.1, 0.46, 0.17], [-0.3, 0.16, 0.34, 0.02], [0.04, 0.175, 0.24, 0], [0.3, 0.15, 0.27, 0.02], [0.47, 0.05, 0.36, 0.12]], MORKT);
     skrov(fig, [[-0.55, 0.11, 0.5, 0.42], [-0.3, 0.17, 0.4, 0.32], [0.04, 0.185, 0.27, 0.2], [0.3, 0.16, 0.31, 0.24], [0.49, 0.06, 0.4, 0.33]], LJUSTRA);
@@ -140,8 +141,8 @@ export const FARDER = {
       const bom = new THREE.QuadraticBezierCurve3(...[[0, 0], [0.72, 0.26], [1.02, 0.94]].map(([u, v]) => new THREE.Vector3(...p(u, v), 0.022)));
       stenDel(fig, new THREE.TubeGeometry(bom, 12, 0.012, 5), MORKT, 0, 0, 0, false);
     };
-    klo(0.25, 0.86, 0.38);
-    klo(-0.16, 0.62, 0.32);
+    klo(0.25, 0.82, 0.38);
+    klo(-0.16, 0.76, 0.35);
     ror(fig, [-0.42, 0.28, 0], [-0.74, 0.04, 0], 0.013, LJUSTRA); // styråran
   },
 };
