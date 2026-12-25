@@ -30,11 +30,14 @@ import { uppfinningarC } from './figurer-uppf-c.js';
 import { serierB } from './figurer-serier-b.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
+import { statyer } from './figurer-statyer.js';
+import { djur } from './figurer-djur.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
+import { gemensamStil } from './figurer-stil.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -415,19 +418,6 @@ export const FORMER = {
       a.quaternion.setFromUnitVectors(UP, d.normalize());
     }
   },
-  // Frihetsgudinnan: grön staty på hög sockel, facklan i höjd arm, taggig krona. Inget ansikte.
-  'torch-statue'(fig) {
-    const gron = 0x6fae9a;
-    stenDel(fig, lada(0.62, 0.12, 0.5), 0xb7ad9a, 0, 0.06, 0);
-    stenDel(fig, stolpe(0.2, 0.27, 0.42, 4), 0xc9bfa8, 0, 0.33, 0).rotation.y = Math.PI / 4;
-    stenDel(fig, stolpe(0.09, 0.17, 0.52, 8), gron, 0, 0.8, 0);
-    stenDel(fig, new THREE.SphereGeometry(0.085, 10, 8), gron, 0, 1.13, 0, false);
-    for (let i = -2; i <= 2; i++) stenDel(fig, new THREE.ConeGeometry(0.02, 0.1, 4), gron, Math.sin(i * 0.55) * 0.12, 1.13 + Math.cos(i * 0.55) * 0.12, 0, false).rotation.z = -i * 0.55;
-    stenDel(fig, stolpe(0.033, 0.045, 0.46, 6), gron, 0.18, 1.19, 0).rotation.z = -0.35;
-    stenDel(fig, stolpe(0.065, 0.03, 0.09, 8), gron, 0.265, 1.43, 0);
-    stenDel(fig, new THREE.ConeGeometry(0.05, 0.14, 8), 0xf2b632, 0.265, 1.54, 0, false);
-    stenDel(fig, lada(0.11, 0.17, 0.05), gron, -0.14, 0.9, 0.08).rotation.z = 0.3;
-  },
   // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
   lighthouse(fig) {
     const sten = 0xe4d9be;
@@ -514,7 +504,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg);
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
@@ -780,6 +770,7 @@ export function createFigurer(app, { bara = null } = {}) {
     const fig = new THREE.Group(), steg = FORMER[s.e.figure](fig, s.e, () => globe.invalidate());
     const klar = () => {
       fig.remove(...fig.children.filter(d => d.userData.skugga)); // minnenas egen skugga (#4904): här ligger skuggan på marken i stället
+      gemensamStil(fig, s.e.figure);
       s.hojd = new THREE.Box3().setFromObject(fig).max.y;
       s.skugga = markskugga(fig, vrid);
       s.skugga.visible = fig.visible = false;

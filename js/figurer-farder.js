@@ -211,8 +211,8 @@ function kabelhjul(fig, x, y, r = 0.026) {
 }
 /** Ett kabelfartyg av järn och stål från omkring 1900: fyra master, en hög skorsten och en överbyggnad midskepps. */
 function kabelangare(fig, { skorsten, master, ljust, stav = 0 }) {
-  const skrovfarg = s => (s > 0.9 ? 0x55524b : 0x2f3236);
-  const pa = skrov(fig, [[-0.62, 0.022, 0.2, 0.13], [-0.55, 0.055, 0.185, 0.05], [-0.35, 0.082, 0.165, 0], [0.1, 0.086, 0.155, 0], [0.36, 0.068, 0.17, 0], [0.54, 0.024, 0.2, 0.02], [0.62, 0.003, 0.225, 0.1]], skrovfarg, { dack: 0.012, reling: 0x55524b, stav, band: ljust ? { h: 0.022, farg: VITT } : { h: 0.008, farg: 0x5f3d33 } });
+  const skrovfarg = s => (s > 0.86 ? 0x9a9382 : 0x4a4f55);
+  const pa = skrov(fig, [[-0.62, 0.022, 0.2, 0.13], [-0.55, 0.055, 0.185, 0.05], [-0.35, 0.082, 0.165, 0], [0.1, 0.086, 0.155, 0], [0.36, 0.068, 0.17, 0], [0.54, 0.024, 0.2, 0.02], [0.62, 0.003, 0.225, 0.1]], skrovfarg, { dack: 0.012, reling: 0x9a9382, stav, band: ljust ? { h: 0.022, farg: VITT } : { h: 0.012, farg: 0x8a5a48 } });
   for (const sida of [-1, 1]) for (let i = 0; i < 16; i++) { const [x, y, z] = pa(-0.44 + i * 0.056, 0.65, sida); lada(fig, [0.008, 0.008, 0.004], 0x0f1113, [x, y, z]); } // ventiler
   dackshus(fig, [0.34, 0.035, 0.12], [skorsten + 0.05, 0.148]);
   dackshus(fig, [0.16, 0.032, 0.095], [skorsten + 0.13, 0.185]);
@@ -414,7 +414,7 @@ export const FARDER = {
   // Atlantkabeln 1858: Niagara, en lång mörk ångfregatt med två skorstenar för om stormasten och kabelhjulet i aktern
   'niagara-cable-frigate'(fig) {
     const pa = skrov(fig, [[-0.6, 0.05, 0.24, 0.055], [-0.5, 0.08, 0.215, 0.01], [-0.2, 0.096, 0.19, 0], [0.15, 0.096, 0.185, 0], [0.4, 0.072, 0.205, 0.01], [0.55, 0.026, 0.235, 0.07], [0.63, 0.003, 0.26, 0.15]],
-      s => (s > 6 / 13 && s < 7 / 13 ? 0x7d6d55 : 0x2c2824), { reling: 0x2c2824, band: { h: 0.01, farg: 0x5a4334 } });
+      s => (s > 6 / 13 && s < 7 / 13 ? 0xb39f7c : 0x4a4239), { reling: 0x9a8a6c, band: { h: 0.014, farg: 0x8a6a4e } });
     for (const sida of [-1, 1]) for (let i = 0; i < 11; i++) { const [x, y, z] = pa(-0.42 + i * 0.08, 9 / 13, sida); lada(fig, [0.016, 0.014, 0.006], 0x14120f, [x, y, z]); }
     rigg(fig, -0.36, 0.18, 0.72, 0.085, [[0.36, 0.28], [0.62, 0.22], [0.82, 0.15]]);
     rigg(fig, -0.03, 0.17, 0.92, 0.095, [[0.36, 0.4], [0.62, 0.3], [0.82, 0.2]]);
@@ -432,7 +432,7 @@ export const FARDER = {
   'anglia-cable-steamer'(fig) { kabelangare(fig, { skorsten: -0.15, master: [[0.44, 0.56], [0.2, 0.58], [-0.26, 0.54], [-0.48, 0.48]], ljust: true }); },
   // Lindbergh 1927: Spirit of St. Louis, ett silverfärgat enmotorigt högvingat plan utan framruta
   'silver-monoplane'(fig) {
-    const silver = 0x8f9597; // mörkare än i verkligheten, så att planet syns mot ljust land
+    const silver = 0xc3cacd;
     kropp(fig, [[-0.5, 0.006, 0.225, 0.195], [-0.34, 0.026, 0.25, 0.17], [-0.1, 0.05, 0.285, 0.135], [0.1, 0.058, 0.3, 0.118], [0.24, 0.057, 0.292, 0.12]], silver);
     svarv(fig, [[0.076, 0], [0.074, 0.05], [0.062, 0.1], [0.04, 0.13]], 0x7f8587, [0.235, 0.206, 0], true); // nosens blankpolerade plåt
     stjarnmotor(fig, [0.35, 0.206, 0], 0.075, 0.15);
@@ -451,7 +451,7 @@ export const FARDER = {
   },
   // Southern Cross 1928: Fokker med tre motorer, en i nosen och en under varje vinghalva, och en tjock hög vinge
   'southern-cross-trimotor'(fig) {
-    const bla = 0x33465f, silver = 0xb7b9b6;
+    const bla = 0x4d6c94, silver = 0xb7b9b6;
     kropp(fig, [[-0.55, 0.008, 0.262, 0.215], [-0.36, 0.034, 0.285, 0.165], [-0.08, 0.062, 0.315, 0.115], [0.16, 0.066, 0.325, 0.1], [0.3, 0.056, 0.29, 0.108], [0.38, 0.034, 0.245, 0.135]], bla, 4);
     stjarnmotor(fig, [0.4, 0.19, 0], 0.062, 0.12);
     vinge(fig, [[-0.81, 0.16, -0.02, 0], [-0.8, 0.165, -0.025, 0.022], [-0.3, 0.215, -0.065, 0.048], [0, 0.225, -0.075, 0.056], [0.3, 0.215, -0.065, 0.048], [0.8, 0.165, -0.025, 0.022], [0.81, 0.16, -0.02, 0]], 0.32, silver);

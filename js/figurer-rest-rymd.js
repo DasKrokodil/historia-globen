@@ -78,7 +78,7 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4; klot(g, 0.055, GULD, 0.19, Math.cos(v) * 0.25, Math.sin(v) * 0.25); }
       tunna(g, 0.27, 0.09, 0.28, VITT, 0.35);
       tunna(g, 0.07, 0.1, 0.07, MORKGRA, 0.52);
-      for (const [y, z] of [[1, 0.3], [-1, 0.3], [0.5, -1], [-0.3, -1]]) ror(g, [-0.3, y * 0.15, z * 0.2], [-0.7, y * 0.38, z * 0.4], 0.007, VITT);
+      for (const [y, z] of [[1, 0.3], [-1, 0.3], [0.5, -1], [-0.3, -1]]) ror(g, [-0.3, y * 0.15, z * 0.2], [-0.62, y * 0.27, z * 0.36], 0.007, VITT);
     },
     // Early Bird: trumma klädd med solceller och en antennmast
     'drum-comsat'(fig) {
@@ -168,8 +168,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
     },
     // Buran: rymdfärjan ensam, på väg att landa på banan
     'glider-shuttle'(fig) {
-      stenDel(fig, lada(1.3, 0.04, 0.5), MORKGRA, 0, 0.02, 0);
-      for (const x of [-0.45, -0.15, 0.15, 0.45]) stenDel(fig, lada(0.16, 0.005, 0.03), VITT, x, 0.043, 0, false);
       const g = new THREE.Group(); g.position.set(0, 0.34, 0); g.rotation.z = 0.12; fig.add(g);
       tunna(g, 0.13, 0.13, 0.76, VITT, -0.07);
       tunna(g, 0.13, 0.05, 0.22, VITT, 0.42);

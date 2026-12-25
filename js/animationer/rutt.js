@@ -117,7 +117,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const { langd: l } = ruttVid(rader, timmeVid(takt, ms)), [a, b] = [l - 0.02, l + 0.02].map(x => ruttVid(rader, null, Math.max(0, Math.min(langd, x))));
       return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
     };
-    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut, tredje.uppifran && { mest: Math.PI / 2 }), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark, lut: tredje.uppifran ? 1.3 : 0.45 });
+    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut, tredje.uppifran && { mest: Math.PI / 2, hall: 0 }), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark, lut: tredje.uppifran ? 1.3 : 0.45 });
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
     const siluett = !tredje && new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
@@ -164,7 +164,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         // Linjen bleknar när förbindelsen gör det (kolumnen signal: 1 fungerar, 0 tyst)
         r.linje.material.color.copy(farger.tyst).lerp(farger.linje, lage.rad[SIGNAL] ?? 1);
         // Figurer som startar på samma plats ritas intill varandra, så att båda syns, och likaså när de möts: en dryg halv figur från platsen (gap)
-        const gap = (r.figur ? r.figur.px[smal() ? 1 : 0] * 0.54 : mots ? 15.5 : 19) * px / R;
+        const gap = r.figur ? r.figur.px[smal() ? 1 : 0] * 0.54 / globe.pxPerR() / R : (mots ? 15.5 : 19) * px / R; // 3D-figuren mäts vid klotets yta
         const ritad = rutter.length > 1 ? ruttVid(r.rader, null, mots ? Math.min(lage.langd, r.langd - gap) : Math.max(lage.langd, gap)) : lage;
         const p = latLonToVec3(ritad.lat, ritad.lon, R * (frame ? 1.001 : 1.012)), upp = p.clone().normalize();
         const ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
@@ -219,7 +219,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       if (frame) return { ram, ruta: { west: frame[0], south: frame[1], east: frame[2], north: frame[3] } };
       if (camera) {
         const k = kameraVid(camera, timmeVid(takt, ms));
-        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom, utanMarkorer: mots };
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom, utanMarkorer: mots || rutter.some(r => r.figur) };
       }
       const v = vy(timmeVid(takt, ms)), { mitt } = v, bredd = Math.max(MINST, v.bredd) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)

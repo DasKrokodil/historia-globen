@@ -178,17 +178,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0.04, 0.02, 0.09], [0.01, 0.66, 0.09], 0.018, JARN, 0.004);
       for (let i = 0; i < 5; i++) stenDel(fig, new THREE.TorusGeometry(0.035, 0.012, 5, 10), JARN, 0.04, 0.14 + i * 0.05, 0.09, false).rotation.x = Math.PI / 2;
     },
-    // Kokopporna: en fläckig mjölkko (Jenners vaccin kom från kokoppor)
-    cow(fig) {
-      stenDel(fig, stolpe(0.6, 0.66, 0.05, 10), 0x6d8850, 0, 0.025, 0);
-      stenDel(fig, lada(0.74, 0.36, 0.34), VITT, -0.05, 0.54, 0);
-      for (const [x, y, b, h] of [[-0.22, 0.6, 0.2, 0.18], [0.12, 0.47, 0.17, 0.14], [0.16, 0.66, 0.12, 0.1]]) stenDel(fig, lada(b, h, 0.35), SVART, x, y, 0, false);
-      for (const x of [-0.36, 0.26]) for (const z of [-0.11, 0.11]) stenDel(fig, lada(0.08, 0.34, 0.08), VITT, x, 0.2, z);
-      stenDel(fig, lada(0.24, 0.24, 0.22), VITT, 0.44, 0.72, 0);
-      stenDel(fig, lada(0.1, 0.11, 0.18), 0xe0a3a0, 0.59, 0.68, 0);
-      for (const z of [-0.12, 0.12]) stenDel(fig, new THREE.ConeGeometry(0.028, 0.13, 6), 0xc9b183, 0.42, 0.9, z, false);
-      stenDel(fig, halvklot(0.09), 0xe0a3a0, -0.12, 0.37, 0, false).rotation.x = Math.PI;
-    },
     // Ulugh Begs sextant: en stor båge av sten mellan två murar
     'sextant-arc'(fig) {
       sockel(fig, 1.2, 0.5, 0xb7a380);
