@@ -5,14 +5,14 @@ Beställt: DasKrokodil 2026-12-25, i #4925: "Animationen blev superbra! Jag vill
 ## Beslut
 1. **En stil per tidsålder, samma i hela världen:**
 
-| Tidsålder | Stil | `style` | Första slaget |
+| Tidsålder | Stil | `style` | Slag |
 |---|---|---|---|
-| Antiken | väggmålning på puts | `mural` | Cannae 216 f.Kr. |
+| Antiken | väggmålning på puts | `mural` | Cannae 216 f.Kr., Salamis 480 f.Kr. |
 | Medeltiden | målad sida i en handskrift | `manuscript` | Hattin 1187 |
-| Tidigmodern tid | handkolorerat kopparstick | `engraving` | Hansan 1592 |
-| 1800-talet | litografi | `lithograph` | Riachuelo 1865 |
-| Världskrigen | svartvitt foto | `photo` | El Alamein 1942 (nästa omgång) |
-| Efter 1945 | blekt färgfilm | `film` | Inchon 1950 (nästa omgång) |
+| Tidigmodern tid | handkolorerat kopparstick | `engraving` | Hansan 1592, Panipat 1526 |
+| 1800-talet | litografi | `lithograph` | Riachuelo 1865, Gettysburg 1863, Adwa 1896 |
+| Världskrigen | svartvitt foto | `photo` | El Alamein 1942 |
+| Efter 1945 | blekt färgfilm | `film` | Inchon 1950 |
 
 2. **En scen, `slagfalt`, för alla.** Den läser samma sorts fil som `strid` och lägger slaget som ett uppslag på klotet, med terräng i 3D och skulpterade trupper. Stilen är ett filter på samma form: skuggning, kontur, papper, ram och rök.
 3. **Stilen är ett uttryck för tiden, ingen kopia.** Ingen verklig bild är förlaga, och texten under bilden säger det. Flera av teknikerna är europeiska. För slag i andra delar av världen säger texten att det är globens gemensamma stil och inte hur slaget avbildades där.

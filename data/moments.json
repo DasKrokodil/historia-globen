@@ -596,6 +596,286 @@
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
     {
+      "event": "neandertalare",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "higham-2014-neandertal",
+        "demuro-2019-sima",
+        "harvati-2019-apidima",
+        "profico-2023-altamura",
+        "jacobs-2025-denisova-chronology",
+        "cerrito-2022-krapina",
+        "deviese-2017-vindija",
+        "peyregne-2019-neandertal",
+        "deviese-2021-belgien",
+        "andreeva-2022-mezmaiskaya",
+        "pinhasi-2011-mezmaiskaya",
+        "pomeroy-2026-shanidar",
+        "ekshtain-2019-ein-qashish",
+        "heydari-guran-2021-bawa-yawan",
+        "mafessoni-2020-chagyrskaya",
+        "pigott-2025-krim",
+        "coco-2025-neandertal-rutter",
+        "galvan-2014-el-salt",
+        "zilhao-2017-cueva-anton",
+        "wood-2013-iberia",
+        "gomez-olivencia-2018-kebara",
+        "weaver-2009-neandertal",
+        "wales-2012-neandertal-klader",
+        "gilligan-2024-klader",
+        "sumer-2025-ranis-genomes"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd och arvsmassa. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Att ett område lyser mellan sina fynd är vårt antagande. Tomma ytor kan sakna fynd, inte människor. Europa är bäst utgrävt. Figurens väg följer två datormodeller, och kusten är dagens. Slutbilden visar alla områden där de har funnits, inte var de fanns då. Slutet är omstritt: för cirka 40 000 år sedan, eller några tusen år senare i Spanien. De fick barn med vår art, och spår av det finns i arvsmassan hos människor utanför Afrika.",
+        "en": "An interpretation of dated finds and DNA. The areas are approximate and are not borders, and we chose their size. That an area stays lit between its finds is our assumption. Empty areas may lack finds, not people. Europe is the best excavated. The figure’s route follows two computer models, and the coastline is today’s. The final image shows every area where they once lived, not where they were at that time. The end is disputed: about 40,000 years ago, or a few thousand years later in Spain. They had children with our species, and traces of this are found in the DNA of people outside Africa.",
+        "de": "Eine Deutung aus datierten Funden und Erbgut. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Dass ein Gebiet zwischen seinen Funden leuchtet, ist unsere Annahme. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. Europa ist am besten erforscht. Der Weg der Figur folgt zwei Computermodellen, die Küste ist die heutige. Das Schlussbild zeigt alle Gebiete, in denen sie einst lebten, nicht, wo sie zu dieser Zeit waren. Das Ende ist umstritten: vor etwa 40 000 Jahren oder in Spanien einige Tausend Jahre später. Sie hatten Kinder mit unserer Art, und Spuren davon finden sich im Erbgut der Menschen außerhalb Afrikas.",
+        "es": "Una interpretación a partir de hallazgos datados y ADN. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. Que una zona siga encendida entre sus hallazgos es una suposición nuestra. En las zonas vacías pueden faltar hallazgos, no personas. Europa es la mejor excavada. La ruta de la figura sigue dos modelos informáticos y la costa es la actual. La imagen final muestra todas las zonas donde vivieron, no dónde estaban entonces. El final se discute: hace unos 40 000 años, o unos miles de años después en España. Tuvieron hijos con nuestra especie, y quedan rastros de ello en el ADN de las personas de fuera de África.",
+        "fr": "Une interprétation à partir de vestiges datés et de l’ADN. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Qu’une zone reste allumée entre ses vestiges est notre hypothèse. Les zones vides manquent peut-être de vestiges, pas d’habitants. L’Europe est la mieux fouillée. Le trajet de la figure suit deux modèles informatiques, et la côte est celle d’aujourd’hui. L’image finale montre toutes les zones où ils ont vécu, non où ils étaient alors. La fin fait débat : il y a environ 40 000 ans, ou quelques milliers d’années plus tard en Espagne. Ils eurent des enfants avec notre espèce, et des traces en subsistent dans l’ADN des humains hors d’Afrique."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: i Spanien finns en tidig form på neandertalarnas linje.",
+            "en": "An interpretation, not borders: Spain has an early form of the Neanderthal line.",
+            "de": "Eine Deutung, keine Grenzen: In Spanien lebte eine frühe Form der Neandertalerlinie.",
+            "es": "Interpretación, no fronteras: en España, una forma temprana del linaje neandertal.",
+            "fr": "Interprétation, pas des frontières : en Espagne, une forme ancienne de leur lignée."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "Senare finns fynd från Medelhavet till Altajbergen i Sibirien.",
+            "en": "Later there are finds from the Mediterranean to the Altai Mountains in Siberia.",
+            "de": "Später gibt es Funde vom Mittelmeer bis zum Altai in Sibirien.",
+            "es": "Más tarde hay hallazgos desde el Mediterráneo hasta el Altái, en Siberia.",
+            "fr": "Plus tard, des vestiges vont de la Méditerranée à l’Altaï, en Sibérie."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "De nådde Altaj flera gånger. Figuren visar en av dem. Vägen är okänd.",
+            "en": "They reached the Altai several times. The figure shows one of them. The route is unknown.",
+            "de": "Sie erreichten den Altai mehrmals. Die Figur zeigt eine Wanderung. Der Weg ist unbekannt.",
+            "es": "Llegaron al Altái varias veces. La figura muestra una de ellas. La ruta se desconoce.",
+            "fr": "Ils gagnèrent l’Altaï plusieurs fois. La figure en montre une. Le trajet est inconnu."
+          }
+        },
+        {
+          "at": 12600,
+          "text": {
+            "sv": "För omkring 50 000 år sedan börjar spåren ta slut, trakt för trakt.",
+            "en": "Around 50,000 years ago the traces begin to end, region by region.",
+            "de": "Vor rund 50 000 Jahren enden erste Spuren, Region für Region.",
+            "es": "Hace unos 50 000 años empiezan a acabarse los rastros.",
+            "fr": "Il y a environ 50 000 ans, les traces commencent à disparaître."
+          }
+        },
+        {
+          "at": 15600,
+          "text": {
+            "sv": "För cirka 40 000 år sedan är nästan alla borta.",
+            "en": "By about 40,000 years ago almost all are gone.",
+            "de": "Vor etwa 40 000 Jahren sind fast alle fort.",
+            "es": "Hace unos 40 000 años casi no quedan.",
+            "fr": "Il y a environ 40 000 ans, il n’en reste guère."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "Svag färg: där de har funnits.",
+            "en": "Faint colour: where they lived.",
+            "de": "Blasse Farbe: wo sie lebten.",
+            "es": "Color tenue: donde vivieron.",
+            "fr": "Couleur pâle : là où ils vivaient."
+          }
+        }
+      ],
+      "track": "data/animationer/neandertalare.json"
+    },
+    {
+      "event": "jebel-irhoud",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "hallett-2025-human-niche",
+        "harvati-2022-homo-mlp",
+        "berger-hawks-2023-florisbad",
+        "hershkovitz-2018-misliya",
+        "sharp-2018-misliya",
+        "freidline-2023-tam-pa-ling",
+        "vallini-2024-persian-plateau",
+        "sumer-2025-ranis-genomes",
+        "jacobs-2025-denisova-chronology",
+        "wedage-2019-fa-hien-lena",
+        "shang-2007-tianyuan",
+        "gandini-2025-sahul",
+        "davis-madsen-2026-coopers-ferry",
+        "prates-2020-sydamerika",
+        "politis-2016-arroyo-seco",
+        "springer-2026-white-sands",
+        "gilligan-2024-klader",
+        "harvati-2019-apidima"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Tomma ytor kan sakna fynd, inte människor. Väst- och Centralafrika bygger på en modell. Det var många grupper och flera vågor, men bara en figur visas. Ingen vet exakt hur människorna gick. Flera fynd och dateringar är omstridda, bland dem Apidima, Misliya, Florisbad, Madjedbebe och Cooper’s Ferry, och därmed när människor kom till Australien och Amerika. Det sista året är för 13 000 år sedan, och kusten är dagens.",
+        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. Empty areas may lack finds, not people. West and Central Africa are based on a model. There were many groups and several waves, but only one figure is shown. Nobody knows exactly how people travelled. Several finds and dates are disputed, among them Apidima, Misliya, Florisbad, Madjedbebe and Cooper’s Ferry, and so is when people came to Australia and the Americas. The last year shown is 13,000 years ago, and the coastline is today’s.",
+        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. West- und Zentralafrika beruhen auf einem Modell. Es waren viele Gruppen und mehrere Wellen, gezeigt wird nur eine Figur. Niemand weiß genau, wie die Menschen zogen. Mehrere Funde und Datierungen sind umstritten, darunter Apidima, Misliya, Florisbad, Madjedbebe und Cooper’s Ferry, und damit auch, wann Menschen nach Australien und Amerika kamen. Das letzte gezeigte Jahr liegt 13 000 Jahre zurück, und die Küste ist die heutige.",
+        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. África occidental y central se basan en un modelo. Hubo muchos grupos y varias oleadas, pero solo se muestra una figura. Nadie sabe con exactitud cómo se desplazaron. Varios hallazgos y dataciones se discuten, entre ellos Apidima, Misliya, Florisbad, Madjedbebe y Cooper’s Ferry, y con ello cuándo llegaron a Australia y América. El último año mostrado corresponde a hace 13 000 años y la costa es la actual.",
+        "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Les zones vides manquent peut-être de vestiges, pas d’habitants. L’Afrique de l’Ouest et l’Afrique centrale reposent sur un modèle. Il y eut de nombreux groupes et plusieurs vagues, mais une seule figure est montrée. Nul ne sait exactement comment les humains se sont déplacés. Plusieurs vestiges et datations font débat, dont Apidima, Misliya, Florisbad, Madjedbebe et Cooper’s Ferry, et donc la date d’arrivée en Australie et en Amérique. La dernière année montrée remonte à 13 000 ans, et la côte est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: vår arts äldsta fynd ligger på flera håll i Afrika.",
+            "en": "An interpretation, not borders: our species’ oldest finds lie in several parts of Africa.",
+            "de": "Eine Deutung, keine Grenzen: Älteste Funde unserer Art liegen an mehreren Orten Afrikas.",
+            "es": "Una interpretación, no fronteras: los hallazgos más antiguos son de varias zonas de África.",
+            "fr": "Interprétation, pas des frontières : les plus anciens vestiges sont dispersés en Afrique."
+          }
+        },
+        {
+          "at": 4400,
+          "text": {
+            "sv": "Grupper når tidigt Grekland och Mellanöstern. Spåren tar slut för en tid.",
+            "en": "Groups reach Greece and the Middle East early. The traces end for a time.",
+            "de": "Gruppen erreichen früh Griechenland und Vorderasien. Die Spuren enden für eine Zeit.",
+            "es": "Algunos llegan pronto a Grecia y Oriente Próximo. Los rastros cesan un tiempo.",
+            "fr": "Des groupes gagnent tôt la Grèce et le Proche-Orient. Les traces cessent un temps."
+          }
+        },
+        {
+          "at": 8400,
+          "text": {
+            "sv": "Den stora utvandringen börjar. Källorna säger 70 000–50 000 år sedan.",
+            "en": "The main dispersal begins. The sources say 70,000–50,000 years ago.",
+            "de": "Die große Auswanderung beginnt, laut Quellen vor 70 000–50 000 Jahren.",
+            "es": "Empieza la gran salida. Las fuentes dicen: hace 70 000–50 000 años.",
+            "fr": "La grande sortie commence. Selon les sources : il y a 70 000–50 000 ans."
+          }
+        },
+        {
+          "at": 12000,
+          "text": {
+            "sv": "De når Europa, Asien och Australien i flera vågor.",
+            "en": "They reach Europe, Asia and Australia in several waves.",
+            "de": "In Wellen erreichen sie Europa, Asien und Australien.",
+            "es": "En varias oleadas llegan a Europa, Asia y Australia.",
+            "fr": "Par vagues, ils gagnent l’Europe, l’Asie et l’Australie."
+          }
+        },
+        {
+          "at": 14700,
+          "text": {
+            "sv": "För cirka 16 000 år sedan finns de i Amerika. Äldre spår är omstridda.",
+            "en": "By about 16,000 years ago they are in the Americas. Older traces are disputed.",
+            "de": "Vor etwa 16 000 Jahren sind sie in Amerika. Ältere Spuren sind umstritten.",
+            "es": "Hace unos 16 000 años están en América. Los rastros más antiguos se discuten.",
+            "fr": "Il y a environ 16 000 ans, ils sont en Amérique. Les traces plus anciennes font débat."
+          }
+        }
+      ],
+      "track": "data/animationer/jebel-irhoud.json"
+    },
+    {
+      "event": "mammutar-wrangel",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "nogues-bravo-2008-mammut",
+        "emery-wetherell-2017-megafauna",
+        "pmc-graham-2016-st-paul-mammutar",
+        "pmc-pecnerova-2017",
+        "wang-2021-arktis-dna",
+        "miller-simpson-2022-mammut",
+        "wang-2022-svar-mammut"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Färgen tänds vid ett av de äldsta fynden i tabellen, inte när djuren kom, och att den lyser mellan fynden är vårt antagande. I Alaska tänds den för sent, för där har vi bara de sista dateringarna. Mörka områden betyder inte att mammutar saknades; fynd finns också bland annat i södra Sibirien. DNA i sediment kan tyda på att några levde kvar på fastlandet till för cirka 4 000 år sedan, men det är omstritt. Orsaken diskuteras: klimat, människor eller båda. Under hela animationen gäller att kusten är dagens.",
+        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. The colour lights up at one of the oldest finds in the table, not when the animals arrived; that it stays lit between finds is our assumption. In Alaska it lights up too late, because there we have only the last dates. Dark areas do not mean that there were no mammoths; there are finds in southern Siberia too, among other places. DNA in sediment may suggest that some survived on the mainland until about 4,000 years ago, but this is disputed. The cause is debated: climate, humans or both. Throughout the animation, the coastline shown is today’s.",
+        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Die Farbe erscheint bei einem der ältesten Funde der Tabelle, nicht bei der Ankunft der Tiere; dass sie zwischen den Funden leuchtet, ist unsere Annahme. In Alaska erscheint sie zu spät, denn von dort haben wir nur die letzten Datierungen. Dunkle Gebiete bedeuten nicht, dass es dort keine Mammuts gab; Funde gibt es unter anderem auch in Südsibirien. DNA in Sedimenten könnte darauf hindeuten, dass einige auf dem Festland bis vor etwa 4000 Jahren lebten, doch das ist umstritten. Über die Ursache wird diskutiert: Klima, Menschen oder beides. In der gesamten Animation ist die heutige Küste zu sehen.",
+        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. El color se enciende con uno de los hallazgos más antiguos de la tabla, no cuando llegaron los animales; que siga encendido entre hallazgos es una suposición nuestra. En Alaska se enciende demasiado tarde, porque de allí solo tenemos las últimas dataciones. Las zonas oscuras no significan que no hubiera mamuts; también hay hallazgos, entre otros lugares, en el sur de Siberia. El ADN en sedimentos podría indicar que algunos vivieron en el continente hasta hace unos 4000 años, pero se discute. La causa se debate: el clima, los humanos o ambos. Durante toda la animación se muestra la costa actual.",
+        "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. La couleur s’allume à l’un des plus anciens vestiges du tableau, non à l’arrivée des animaux ; qu’elle reste allumée entre deux vestiges est notre hypothèse. En Alaska, elle s’allume trop tard, car nous n’y avons que les dernières datations. Les zones sombres ne signifient pas qu’il n’y avait pas de mammouths ; il existe aussi des vestiges, entre autres, dans le sud de la Sibérie. L’ADN des sédiments pourrait indiquer que certains vécurent sur le continent jusqu’à il y a environ 4 000 ans, mais cela fait débat. La cause est discutée : le climat, les humains ou les deux. Pendant toute l’animation, la côte montrée est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: fynd av mammutar från istiden.",
+            "en": "An interpretation, not borders: finds of mammoths from the Ice Age.",
+            "de": "Eine Deutung, keine Grenzen: Mammutfunde aus der Eiszeit.",
+            "es": "Una interpretación, no fronteras: hallazgos de mamuts de la glaciación.",
+            "fr": "Interprétation, pas des frontières : des restes de mammouths de l’ère glaciaire."
+          }
+        },
+        {
+          "at": 3900,
+          "text": {
+            "sv": "De levde från Spanien till Sibirien och Japan, och även i Nordamerika.",
+            "en": "They lived from Spain to Siberia and Japan, and in North America too.",
+            "de": "Sie lebten von Spanien bis Sibirien und Japan und auch in Nordamerika.",
+            "es": "Vivieron desde España hasta Siberia y Japón, y también en Norteamérica.",
+            "fr": "Ils vivaient de l’Espagne à la Sibérie et au Japon, et aussi en Amérique du Nord."
+          }
+        },
+        {
+          "at": 8700,
+          "text": {
+            "sv": "När istiden går mot sitt slut försvinner spåren, trakt för trakt.",
+            "en": "As the Ice Age draws to a close the traces vanish, region by region.",
+            "de": "Als die Eiszeit zu Ende geht, enden die Spuren, Region für Region.",
+            "es": "Al acercarse el fin de la glaciación, los rastros se acaban por regiones.",
+            "fr": "Vers la fin de l’ère glaciaire, les traces cessent, région par région."
+          }
+        },
+        {
+          "at": 12200,
+          "text": {
+            "sv": "Efter fastlandets sista fossil finns bara fynd från två öar.",
+            "en": "After the last mainland fossils, only two islands have finds.",
+            "de": "Nach den letzten Festlandfossilien: Funde nur auf zwei Inseln.",
+            "es": "Tras los últimos fósiles del continente, solo hay en dos islas.",
+            "fr": "Après les derniers fossiles du continent, seules deux îles en ont."
+          }
+        },
+        {
+          "at": 15300,
+          "text": {
+            "sv": "På Wrangelön dör de sista för cirka 4 000 år sedan.",
+            "en": "On Wrangel Island the last die about 4,000 years ago.",
+            "de": "Auf Wrangel sterben die letzten vor etwa 4000 Jahren.",
+            "es": "En Wrangel mueren los últimos hace unos 4000 años.",
+            "fr": "À Wrangel, les derniers meurent il y a environ 4 000 ans."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "Svag färg: där de har funnits.",
+            "en": "Faint colour: where they lived.",
+            "de": "Blasse Farbe: wo sie lebten.",
+            "es": "Color tenue: donde vivieron.",
+            "fr": "Couleur pâle : là où ils vivaient."
+          }
+        }
+      ],
+      "track": "data/animationer/mammutar-wrangel.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",
@@ -1513,6 +1793,44 @@
         {"at": 32100, "text": {"sv": "Sydstaterna drar sig tillbaka. På båda sidor tillsammans är 46 000–51 000 döda, sårade, fångade eller saknade. Flera sydstater hade lämnat USA för att försvara slaveriet.", "en": "The Confederates withdraw. On both sides together, 46,000–51,000 are dead, wounded, captured or missing. Several Southern states had left the USA to defend slavery.", "de": "Die Südstaaten ziehen ab. Auf beiden Seiten zusammen sind 46.000–51.000 tot, verwundet, gefangen oder vermisst. Mehrere Südstaaten hatten die USA verlassen, um die Sklaverei zu verteidigen.", "es": "Los confederados se retiran. Entre ambos bandos hay 46 000–51 000 muertos, heridos, capturados o desaparecidos. Varios estados del Sur habían dejado EE. UU. para defender la esclavitud.", "fr": "Les confédérés se retirent. Dans les deux camps réunis, 46 000–51 000 hommes sont morts, blessés, capturés ou disparus. Plusieurs États du Sud avaient quitté les États-Unis pour défendre l’esclavage."}}
       ],
       "track": "data/animationer/slaget-vid-gettysburg.json"
+    },
+    {
+      "event": "forsta-slaget-vid-panipat",
+      "type": "animation",
+      "scene": "slagfalt",
+      "duration": 44600,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["baburnama-beveridge", "wp-first-panipat"],
+      "caption": {"sv": "Ritad som ett kopparstick, men ingen verklig bild är förlaga. Lägen, antal, dräkter och takt är schematiska. Det mesta bygger på Baburs egen berättelse, alltså segrarens. Hans egna förluster står inte där. Senare hörde han att 40 000–50 000 hade dött. Källorna skiljer sig om datumet (20 eller 21 april) och om hur stor sultanens här var.", "en": "Drawn like a copper engraving, but no real picture is the model. Positions, numbers, clothes and pace are schematic. Most of it rests on Babur’s own account, that is, the victor’s. It does not give his own losses. Later he heard that 40,000–50,000 had died. The sources differ on the date (20 or 21 April) and on the size of the sultan’s army.", "de": "Gezeichnet wie ein Kupferstich, doch kein wirkliches Bild ist das Vorbild. Positionen, Anzahl, Kleidung und Tempo sind schematisch. Das meiste beruht auf Baburs eigenem Bericht, also dem des Siegers. Seine eigenen Verluste stehen dort nicht. Später hörte er von 40.000–50.000 Toten. Die Quellen unterscheiden sich beim Datum (20. oder 21. April) und bei der Größe des Sultansheeres.", "es": "Dibujada como un grabado en cobre, pero ninguna imagen real sirve de modelo. Posiciones, número, ropa y ritmo son esquemáticos. Casi todo se basa en el relato del propio Babur, es decir, del vencedor. No indica sus propias pérdidas. Después oyó hablar de 40 000–50 000 muertos. Las fuentes difieren en la fecha (20 o 21 de abril) y en el tamaño del ejército del sultán.", "fr": "Dessinée comme une gravure sur cuivre, mais aucune image réelle ne sert de modèle. Positions, nombre, vêtements et rythme sont schématiques. L’essentiel repose sur le récit de Babur lui-même, donc du vainqueur. Il ne donne pas ses propres pertes. Plus tard, il entendit parler de 40 000–50 000 morts. Les sources divergent sur la date (20 ou 21 avril) et sur la taille de l’armée du sultan."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Babur, härskare i Kabul, vill ta Delhi. Hans män skyddas av 700 hopbundna vagnar. På ena sidan ligger Panipat, på andra ett dike.", "en": "Babur, ruler of Kabul, wants to take Delhi. His men are protected by 700 carts tied together. On one side lies Panipat, on the other a ditch.", "de": "Babur, Herrscher von Kabul, will Delhi einnehmen. 700 verbundene Wagen schützen seine Männer. Auf der einen Seite liegt Panipat, auf der anderen ein Graben.", "es": "Babur, señor de Kabul, quiere tomar Delhi. Lo protegen 700 carros atados. A un lado está Panipat; al otro, un foso.", "fr": "Babur, souverain de Kaboul, veut prendre Delhi. Ses hommes sont protégés par 700 chariots liés. D’un côté, Panipat ; de l’autre, un fossé."}},
+        {"at": 10300, "text": {"sv": "Delhis sultan Ibrahim Lodi rycker fram med en mycket större här och krigselefanter. Framför vagnarna stannar den upp.", "en": "The Sultan of Delhi, Ibrahim Lodi, advances with a much larger army and war elephants. In front of the carts it halts.", "de": "Der Sultan von Delhi, Ibrahim Lodi, rückt mit einem viel größeren Heer und Kriegselefanten vor. Vor den Wagen stockt es.", "es": "El sultán de Delhi, Ibrahim Lodi, avanza con un ejército mucho mayor y elefantes de guerra. Ante los carros se detiene.", "fr": "Le sultan de Delhi, Ibrahim Lodi, avance avec une armée bien plus grande et des éléphants de guerre. Devant les chariots, elle s’arrête."}},
+        {"at": 19400, "text": {"sv": "Baburs ryttare rider runt på båda sidor och skjuter pilar bakifrån. Från mitten skjuter kanoner och musköter.", "en": "Babur’s horsemen ride round on both sides and shoot arrows from behind. Cannon and muskets fire from the centre.", "de": "Baburs Reiter umgehen das Heer auf beiden Seiten und schießen von hinten Pfeile. Aus der Mitte feuern Kanonen und Musketen.", "es": "Los jinetes de Babur rodean por ambos lados y disparan flechas por detrás. Desde el centro disparan cañones y mosquetes.", "fr": "Les cavaliers de Babur contournent des deux côtés et tirent des flèches par-derrière. Au centre tirent canons et mousquets."}},
+        {"at": 27800, "text": {"sv": "Sultanens här trängs ihop. Den kommer varken framåt eller bort.", "en": "The sultan’s army is crowded together. It can move neither forward nor away.", "de": "Das Heer des Sultans wird zusammengedrängt. Es kommt weder vorwärts noch weg.", "es": "El ejército del sultán queda apiñado. No puede avanzar ni escapar.", "fr": "L’armée du sultan est entassée. Elle ne peut ni avancer ni s’échapper."}},
+        {"at": 34600, "text": {"sv": "Ibrahim Lodi och omkring 20 000 av hans män dör, kanske fler. Babur tar Delhi. Hans släkt, mogulerna, börjar styra i Indien.", "en": "Ibrahim Lodi and about 20,000 of his men die, perhaps more. Babur takes Delhi. His family, the Mughals, begins to rule in India.", "de": "Ibrahim Lodi und etwa 20.000 seiner Männer sterben, vielleicht mehr. Babur nimmt Delhi ein. Seine Familie, die Moguln, beginnt in Indien zu herrschen.", "es": "Mueren Ibrahim Lodi y unos 20 000 de sus hombres, quizá más. Babur toma Delhi. Su familia, los mogoles, empieza a gobernar en la India.", "fr": "Ibrahim Lodi et environ 20 000 de ses hommes meurent, peut-être plus. Babur prend Delhi. Sa famille, les Moghols, commence à régner en Inde."}}
+      ],
+      "track": "data/animationer/forsta-slaget-vid-panipat.json"
+    },
+    {
+      "event": "slaget-vid-adwa",
+      "type": "animation",
+      "scene": "slagfalt",
+      "duration": 41300,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": ["wylde-modern-abyssinia", "wp-adwa", "wp-eritrean-ascari"],
+      "caption": {"sv": "Ritad som en litografi från 1800-talet, men ingen verklig bild är förlaga. Lägen, antal och takt är schematiska. Efter slaget lät etiopiska ledare stympa omkring 800 eritreanska fångar, som de såg som förrädare. Källorna skiljer sig om klockslagen och förlusterna.", "en": "Drawn like a 19th-century lithograph, but no real picture is the model. Positions, numbers and pace are schematic. After the battle Ethiopian leaders had about 800 Eritrean prisoners mutilated, seeing them as traitors. The sources differ on the times and the losses.", "de": "Gezeichnet wie eine Lithografie des 19. Jahrhunderts, doch kein wirkliches Bild ist das Vorbild. Positionen, Anzahl und Tempo sind schematisch. Nach der Schlacht ließen äthiopische Anführer etwa 800 eritreische Gefangene verstümmeln, die sie als Verräter ansahen. Die Quellen unterscheiden sich bei den Uhrzeiten und Verlusten.", "es": "Dibujada como una litografía del siglo XIX, pero ninguna imagen real sirve de modelo. Posiciones, número y ritmo son esquemáticos. Tras la batalla, jefes etíopes hicieron mutilar a unos 800 prisioneros eritreos, a los que veían como traidores. Las fuentes difieren en las horas y las pérdidas.", "fr": "Dessinée comme une lithographie du XIXe siècle, mais aucune image réelle ne sert de modèle. Positions, nombre et rythme sont schématiques. Après la bataille, des chefs éthiopiens firent mutiler environ 800 prisonniers érythréens, qu’ils considéraient comme des traîtres. Les sources divergent sur les heures et les pertes."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Italien vill styra över Etiopien. På natten går Italiens här i tre skilda grupper genom bergen mot Adwa.", "en": "Italy wants to control Ethiopia. At night Italy’s army moves through the mountains towards Adwa in three separate groups.", "de": "Italien will über Äthiopien bestimmen. Nachts zieht Italiens Heer in drei getrennten Gruppen durch die Berge nach Adua.", "es": "Italia quiere controlar Etiopía. De noche, su ejército avanza en tres grupos separados por las montañas hacia Adwa.", "fr": "L’Italie veut dominer l’Éthiopie. La nuit, son armée avance en trois groupes séparés à travers les montagnes vers Adwa."}},
+        {"at": 8300, "text": {"sv": "Kejsar Meneliks trupper anfaller gruppen i söder, långt från de andra. De flesta i den är från Italiens koloni Eritrea.", "en": "Emperor Menelik’s troops attack the southern group, far from the others. Most of its men are from Italy’s colony of Eritrea.", "de": "Kaiser Meneliks Truppen greifen die Gruppe im Süden an, weit weg von den anderen. Die meisten dort stammen aus Italiens Kolonie Eritrea.", "es": "Las tropas del emperador Menelik atacan al grupo del sur, lejos de los demás. La mayoría procede de Eritrea, colonia de Italia.", "fr": "Les troupes de l’empereur Ménélik attaquent le groupe du sud, loin des autres. La plupart viennent d’Érythrée, colonie de l’Italie."}},
+        {"at": 17400, "text": {"sv": "Gruppen omringas och besegras. Sedan anfaller etiopierna Italiens mittgrupp, som flyr.", "en": "The group is surrounded and defeated. Then the Ethiopians attack Italy’s middle group, which flees.", "de": "Die Gruppe wird umzingelt und besiegt. Dann greifen die Äthiopier Italiens mittlere Gruppe an, die flieht.", "es": "El grupo es rodeado y derrotado. Después los etíopes atacan al grupo central de Italia, que huye.", "fr": "Le groupe est encerclé et vaincu. Puis les Éthiopiens attaquent le groupe central de l’Italie, qui fuit."}},
+        {"at": 24800, "text": {"sv": "Gruppen i norr är ensam kvar i en dal. Den trängs från flera håll, och de som kan tar sig därifrån.", "en": "The northern group is left alone in a valley. It is pressed from several sides, and those who can get away.", "de": "Die Gruppe im Norden ist allein in einem Tal. Sie wird von mehreren Seiten bedrängt, und wer kann, entkommt.", "es": "El grupo del norte queda solo en un valle. Lo acosan por varios lados, y quienes pueden escapan.", "fr": "Le groupe du nord reste seul dans une vallée. Il est pressé de plusieurs côtés, et ceux qui le peuvent s’échappent."}},
+        {"at": 32700, "text": {"sv": "Etiopien segrar och förblir självständigt. Omkring 6 000 dör på Italiens sida och 4 000–7 000 på Etiopiens.", "en": "Ethiopia wins and stays independent. About 6,000 die on Italy’s side and 4,000–7,000 on Ethiopia’s.", "de": "Äthiopien siegt und bleibt unabhängig. Etwa 6.000 sterben auf Italiens Seite und 4.000–7.000 auf Äthiopiens.", "es": "Etiopía vence y sigue siendo independiente. Mueren unos 6000 del lado de Italia y 4000–7000 del de Etiopía.", "fr": "L’Éthiopie gagne et reste indépendante. Environ 6 000 hommes meurent du côté de l’Italie et 4 000–7 000 du côté de l’Éthiopie."}}
+      ],
+      "track": "data/animationer/slaget-vid-adwa.json"
     },
     {
       "event": "slaget-vid-midway",
