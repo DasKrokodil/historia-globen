@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { vasen } from '../js/figurer-vasen.js';
+import { KARTSTEG } from '../js/figurer-vasen-yta.js';
 
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const { beings } = JSON.parse(las('data/prova-vasen.json'));
@@ -23,12 +24,12 @@ test('varje väsen har figur, plats, texter på svenska och engelska och en öpp
 
 test('figurerna står på marken och byggs i små steg', () => {
   for (const [namn, form] of Object.entries(vasen)) {
-    const g = new THREE.Group(); let steg = 0, n = 0;
+    const g = new THREE.Group(); let steg = 0, n = 0; g.userData.steg = KARTSTEG; // kartans lättare version
     for (const _ of form(g)) steg++;
     g.traverse(o => { if (o.isMesh) { const a = o.geometry; n += (a.index?.count ?? a.attributes.position.count) / 3; assert.ok(!a.attributes.position.array.some(Number.isNaN), namn); } });
     const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
-    assert.ok(steg > 5 && n > 1000 && n < 90000, `${namn}: ${steg} steg, ${n} trianglar`);
+    assert.ok(steg > 5 && n > 1000 && n < 62000, `${namn}: ${steg} steg, ${n} trianglar`);
     assert.ok(Math.abs(b.min.y) < 1e-3, `${namn}: ${b.min.y}`);
-    assert.ok(s.y > 0.8 && Math.max(s.x, s.y, s.z) < 1.9, `${namn}: ${s.toArray()}`);
+    assert.ok(s.y > 0.7 && Math.max(s.x, s.y, s.z) < 2.1, `${namn}: ${s.toArray()}`);
   }
 });

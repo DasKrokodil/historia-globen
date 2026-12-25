@@ -126,6 +126,7 @@ js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): rin
 js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json; figurerna ritas av js/figurer.js (#4723)
 js/vasen.js               provläget Väsen (?prova=vasen): figurer ur folktro och sägner på klotet, med kort och lista, ur data/prova-vasen.json (#5019)
 js/figurer-vasen.js       provläget Väsen: de skulpterade figurerna (#5019)
+js/figurer-vasen-yta.js   provläget Väsen: ytan på figurerna, med strån, fjädrar, hud, tyg och bark (#5019)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)

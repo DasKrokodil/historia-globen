@@ -6696,3 +6696,5 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen ul { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .prova-vasen .prova-myt-text li button { display: grid; gap: 2px; width: 100%; margin: 0; padding: 8px 14px; text-align: left; }
 .prova-vasen li small { color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-vasen-bild { aspect-ratio: 25 / 16; margin-bottom: 14px; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%, #d9c79c, #a78f62 75%, #7f6a45); }
+.prova-vasen-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
