@@ -107,23 +107,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.15, 0.11, 0.06), 0x9a7a24, 0.11, 0.56, 0.17, false);
       stenDel(fig, new THREE.ConeGeometry(0.05, 0.11, 4), 0x9a7a24, -0.07, 0.8, 0.15, false);
     },
-    // Sedlarna: avlång lapp med röd stämpel
-    'paper-banknote'(fig) {
-      sockel(fig, 0.6, 0.3, TRA);
-      stenDel(fig, lada(0.62, 1.22, 0.05), 0xe8d9b0, 0, 0.68, 0);
-      for (const x of [-0.25, 0.25]) stenDel(fig, lada(0.025, 1.08, 0.008), SVART, x, 0.68, 0.029, false);
-      for (const y of [1.22, 1.06, 0.14]) stenDel(fig, lada(0.52, 0.025, 0.008), SVART, 0, y, 0.029, false);
-      for (const x of [-0.12, 0, 0.12]) for (let i = 0; i < 3; i++) stenDel(fig, lada(0.05, 0.075, 0.008), SVART, x, 0.96 - i * 0.11, 0.029, false);
-      stenDel(fig, lada(0.34, 0.34, 0.012), ROTT, 0.02, 0.45, 0.033, false).rotation.z = 0.06;
-      stenDel(fig, lada(0.18, 0.18, 0.012), 0xe8d9b0, 0.02, 0.45, 0.037, false).rotation.z = 0.06;
-      stenDel(fig, lada(0.08, 0.08, 0.012), ROTT, 0.02, 0.45, 0.041, false);
-    },
-    // Nollan: stor ring på en stenplatta
-    'zero-slab'(fig) {
-      sockel(fig, 0.95, 0.4, 0x8d8478);
-      stenDel(fig, platt([[-0.44, 0.07], [0.44, 0.07], [0.44, 1.02], [0.3, 1.18], [-0.3, 1.18], [-0.44, 1.02]], 0.16), 0xc4a27c);
-      stenDel(fig, new THREE.TorusGeometry(0.25, 0.075, 8, 28), MORKT, 0, 0.62, 0.09, false).scale.set(0.9, 1.25, 0.8);
-    },
     // Det mekaniska uret: öppet järnverk med två kugghjul och lod
     'iron-clockwork'(fig) {
       for (const x of [-0.44, 0.44]) stenDel(fig, lada(0.08, 1.2, 0.2), SVART, x, 0.6, -0.04);
@@ -178,14 +161,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, stolpe(0.4, 0.4, 0.07, 20), 0x55585e, 0, 0.64, 0);
       stenDel(fig, stolpe(0.34, 0.34, 0.45, 20), 0x6d737c, 0, 0.9, 0);
       stenDel(fig, lada(0.12, 0.07, 0.14), 0x55585e, 0.42, 0.64, 0);
-    },
-    // Internet: tre noder förbundna med streck
-    'network-nodes'(fig) {
-      sockel(fig, 0.9, 0.35);
-      const noder = [[-0.45, 0.3, 0], [0.45, 0.36, 0], [0, 1.14, 0]];
-      noder.forEach((p, i) => ror(fig, p, noder[(i + 1) % 3], 0.035, MORKT));
-      for (const x of [-0.45, 0.45]) ror(fig, [x * 0.7, 0.05, 0], [x, 0.3, 0], 0.025, JARN);
-      noder.forEach((p, i) => klot(fig, 0.17, [BLATT, ROTT, MASSING][i], ...p, [1, 1, 1], false));
     },
     // Pil och båge: spänd båge med pil
     'bow-arrow'(fig) {

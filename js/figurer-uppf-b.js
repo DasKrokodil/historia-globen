@@ -50,18 +50,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         stenDel(g, lada(0.05, 0.16, 0.02), SVART, 0, 0.77, 0.085, false);
       }
     },
-    // Wootzstål: smältdegel med lock och en vattrad klinga
-    'crucible-blade'(fig) {
-      sockel(fig, 1.0, 0.45);
-      const d = new THREE.Group(); d.position.x = -0.22; fig.add(d);
-      svarv(d, [[0, 0], [0.14, 0], [0.23, 0.18], [0.22, 0.44], [0.2, 0.48]], LERA, 0.07);
-      stenDel(d, halvklot(0.21), 0x8a4a2c, 0, 0.55, 0);
-      stenDel(d, stolpe(0.04, 0.05, 0.08, 8), 0x8a4a2c, 0, 0.78, 0);
-      skiva(fig, [[0.2, 0.34], [0.32, 0.34], [0.38, 0.9], [0.48, 1.3], [0.24, 1.0]], 0.05, 0xc3cbd2);
-      for (let i = 0; i < 5; i++) stenDel(fig, lada(0.1, 0.022, 0.06), 0x55524c, 0.29 + i * 0.012, 0.46 + i * 0.13, 0, false).rotation.z = i % 2 ? 0.4 : -0.4;
-      stenDel(fig, lada(0.24, 0.06, 0.09), MASSING, 0.26, 0.32, 0);
-      stenDel(fig, lada(0.07, 0.24, 0.07), MORKT, 0.26, 0.18, 0);
-    },
     // Alfabetet: krukskärva med tre stora tecken (alef, bet, gimel, förenklade)
     'letter-shard'(fig) {
       sockel(fig, 0.9, 0.35);
@@ -133,18 +121,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       svarv(fig, profil, VITT, 0.07, 22);
       for (const [y, r, t] of [[0.15, 0.225, 0.025], [0.4, 0.33, 0.05], [0.55, 0.325, 0.05], [0.87, 0.115, 0.022], [1.22, 0.17, 0.018]]) ring(fig, r, t, BLATT, 0, 0.07 + y, 0, true);
     },
-    // Zhang Hengs seismoskop: bronsurna med drakhuvuden och paddor runt om
-    'dragon-urn'(fig) {
-      svarv(fig, [[0, 0.1], [0.2, 0.12], [0.34, 0.4], [0.33, 0.65], [0.22, 0.88], [0.1, 0.96]], BRONS);
-      stenDel(fig, stolpe(0.2, 0.26, 0.12, 14), BRONS, 0, 0.06, 0);
-      stenDel(fig, new THREE.SphereGeometry(0.09, 10, 8), MASSING, 0, 1.02, 0, false);
-      for (let i = 0; i < 8; i++) {
-        const g = new THREE.Group(); g.rotation.y = i * Math.PI / 4; fig.add(g);
-        ror(g, [0, 0.68, 0.3], [0, 0.54, 0.47], 0.055, MASSING, 0.035);
-        stenDel(g, new THREE.SphereGeometry(0.035, 7, 5), MORKT, 0, 0.5, 0.47, false);
-        stenDel(g, lada(0.13, 0.09, 0.13), 0x6f7d4e, 0, 0.045, 0.48);
-      }
-    },
     // Lösa metalltyper: tre fyrkantiga stilar med upphöjda tecken
     'movable-type'(fig) {
       sockel(fig, 1.15, 0.5, TRA);
@@ -190,26 +166,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         ring(fig, 0.095, 0.018, JARN, x, 1.05 + y, 0, true);
       }
     },
-    // DNA: dubbelspiral med tvärpinnar
-    'double-helix'(fig) {
-      sockel(fig, 0.6, 0.6);
-      const p = (i, fas) => { const v = i * Math.PI / 6 + fas; return [Math.cos(v) * 0.3, 0.14 + i * 0.063, Math.sin(v) * 0.3]; };
-      for (let i = 0; i < 19; i++) {
-        if (i < 18) { ror(fig, p(i, 0), p(i + 1, 0), 0.05, BLATT); ror(fig, p(i, Math.PI), p(i + 1, Math.PI), 0.05, ROTT); }
-        if (i % 2) ror(fig, p(i, 0), p(i, Math.PI), 0.022, VITT);
-      }
-    },
-    // Kärnklyvningen: en kärna av kulor som delas i två, med en neutron emellan
-    'split-nucleus'(fig) {
-      sockel(fig, 0.5, 0.3);
-      ror(fig, [0, 0.07, 0], [0, 0.34, 0], 0.025, JARN);
-      for (const s of [-1, 1]) {
-        const g = new THREE.Group(); g.position.set(s * 0.34, 0.72, 0); g.rotation.z = -s * 0.25; fig.add(g);
-        [[0, 0, 0.06], [0, 0.15, 0], [0, -0.15, 0], [-s * 0.02, 0.08, 0.12], [-s * 0.02, -0.08, 0.12], [s * 0.14, 0.05, 0], [s * 0.11, -0.12, 0.02], [s * 0.09, 0.16, 0.02]]
-          .forEach(([x, y, z], i) => stenDel(g, new THREE.SphereGeometry(0.11, 9, 7), i % 2 ? ROTT : 0xd9a12f, x, y, z, false));
-      }
-      for (const [x, y] of [[0, 0.72], [-0.07, 1.16], [0.09, 0.4]]) stenDel(fig, new THREE.SphereGeometry(0.055, 8, 6), VITT, x, y, 0, false);
-    },
     // Fibertekniken: tjockt tvinnat rep i en ögla med knut
     'rope-loop'(fig) {
       const bana = [[-0.55, 0.08], [-0.2, 0.14], [0.14, 0.42], [0.36, 0.78], [0.2, 1.12], [-0.14, 1.14], [-0.34, 0.82], [-0.16, 0.44], [0.2, 0.14], [0.55, 0.08]];
@@ -252,15 +208,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.04, 0.34, 0.44), ROTT, 0.08, 0.66, 0);
       ror(fig, [0, 0.45, 0], [0.62, 0.55, 0], 0.028, TRA);
       ror(fig, [0.62, 0.55, -0.25], [0.62, 0.55, 0.25], 0.028, TRA);
-    },
-    // Vägbygget: plankväg som smalnar av bakåt
-    'plank-road'(fig) {
-      stenDel(fig, lada(1.1, 0.06, 1.15), 0x5f7a45, 0, 0.03, 0);
-      for (let i = 0; i < 7; i++) {
-        const t = i / 6, z = 0.48 - i * 0.16;
-        stenDel(fig, lada(0.95 - t * 0.55, 0.07, 0.125), i % 2 ? 0x9a6f3e : 0xb58a52, 0, 0.13 + t * 0.42, z);
-        if (i % 2 === 0) for (const s of [-1, 1]) stenDel(fig, stolpe(0.02, 0.025, 0.08 + t * 0.42, 6), MORKT, s * (0.42 - t * 0.25), 0.08 + t * 0.21, z, false);
-      }
     },
     // Dholaviras vattenmagasin: trappad bassäng, öppen framåt så att trappstegen syns
     'stepped-reservoir'(fig) {

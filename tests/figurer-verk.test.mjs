@@ -1,0 +1,35 @@
+// Andra omgången omgjorda figurer (#4906): föremål med material, på marken, utan konturlinjer, och bara en form per namn.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { THREE } from '../js/globe.js';
+import { verk } from '../js/figurer-verk.js';
+import { vasa } from '../js/figurer-farder.js';
+
+// Ytorna ritas på en canvas, som inte finns i Node: en attrapp räcker för att mäta formerna
+const penna = new Proxy({}, { get: (m, k) => m[k] ?? (k === 'getImageData' || k === 'createImageData' ? (...a) => { const [w, h] = a.slice(-2); return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h }; } : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => {}), set: (m, k, v) => { m[k] = v; return true; } });
+globalThis.document ??= { createElement: () => { const c = { width: 0, height: 0 }; c.getContext = () => { penna.canvas = c; return penna; }; return c; } };
+globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
+const { FORMER } = await import('../js/figurer.js');
+
+test('varje figur står på marken, har rimliga mått och saknar konturlinjer', () => {
+  for (const [namn, bygg] of Object.entries(verk)) {
+    const g = new THREE.Group();
+    const steg = bygg(g); if (steg?.next) for (const _ of steg); // de skulpterade byggs i små steg
+    let delar = 0;
+    g.traverse(o => { assert.ok(!o.isLineSegments, namn); if (o.isMesh) { delar++; assert.ok(!o.geometry.attributes.position.array.some(Number.isNaN), `${namn}: saknar läge`); } });
+    const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
+    assert.ok(delar > 0, namn);
+    assert.ok(s.y > 0.1 && s.y < 1.7 && Math.max(s.x, s.z) < 1.7, `${namn}: ${s.toArray()}`);
+    assert.ok(g.userData.iLuften ? b.min.y > 0.2 : b.min.y > -0.12 && b.min.y < 0.12, `${namn}: lägsta punkten är ${b.min.y}`);
+  }
+});
+
+test('formerna används i provläget, och de äldre med samma namn är borttagna', () => {
+  const nya = { ...verk, galleon: vasa };
+  for (const [namn, bygg] of Object.entries(nya)) assert.equal(FORMER[namn], bygg, namn);
+  for (const fil of readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f) && f !== 'figurer-verk.js')) {
+    const t = readFileSync(new URL(`../js/${fil}`, import.meta.url), 'utf8');
+    for (const namn of Object.keys(nya)) assert.ok(!new RegExp(`^\\s+'?${namn}'?\\(fig`, 'm').test(t), `${namn} i ${fil}`);
+  }
+});

@@ -22,7 +22,10 @@ const staende = o => gestalt({ hoft: [0, 0.765, 0], brost: [0, 1.125, 0], huvud:
 export const statyer = {
   // David: naken man i kontrapost, vänster hand mot axeln
   'david-statue': fig => skulpt(fig, {
-    former: [...staende({ blick: [0.55, 0, 0.8], har: 'kort', arm: [[[-0.215, 0.9, -0.01], [-0.215, 0.68, 0.05]], [[0.225, 0.93, 0.07], [0.165, 1.11, 0.1]]] }),
+    former: [...staende({ blick: [0.55, 0, 0.8], har: 'kort', ben: [], arm: [[[-0.215, 0.9, -0.01], [-0.215, 0.68, 0.05]], [[0.225, 0.93, 0.07], [0.165, 1.11, 0.1]]] }),
+      ...[[-0.066, -0.08, -0.086, 0.012, -0.01, -1], [0.066, 0.108, 0.13, 0.062, 0.02, 1]].flatMap(([hx, kx, vx, kz, vz, d]) => [ // bara ben: lår, knä, vad, smal vrist och fot med häl
+        kedja([[hx, 0.755, 0, 0.07], [(hx + kx) / 2, 0.59, kz * 0.6 + 0.012, 0.06], [kx, 0.43, kz, 0.041]], { k: 0.05 }), kedja([[kx, 0.44, kz + 0.006, 0.04], [kx + 0.004 * d, 0.32, (kz + vz) / 2 - 0.014, 0.044], [(kx + vx) / 2, 0.19, vz + (kz - vz) * 0.3 - 0.006, 0.03], [vx, 0.075, vz - 0.006, 0.021]], { k: 0.035 }),
+        kedja([[vx, 0.07, vz - 0.006, 0.021], [vx - 0.001 * d, 0.03, vz - 0.022, 0.026]], { k: 0.02 }), kedja([[vx, 0.055, vz, 0.022], [vx + 0.012 * d, 0.028, vz + 0.055, 0.024], [vx + 0.022 * d, 0.016, vz + 0.105, 0.016]], { k: 0.025 })]),
       lem([[-0.11, 0, -0.07], [-0.1, 0.2, -0.06], [-0.1, 0.38, -0.05]], 0.05, 'kropp', 0.035)], // stödet bakom benet
     farger: { kropp: marmor, har: MARMOR_M },
   }),
@@ -54,6 +57,7 @@ export const statyer = {
   // Tänkaren: sittande på en sten, hakan i handen
   thinker: fig => skulpt(fig, {
     former: [...gestalt({ hoft: [-0.13, 0.5, 0], brost: [0.09, 0.8, 0], huvud: [0.2, 0.94, 0], fram: [1, -0.1, 0], blick: [0.85, -0.55, 0], grov: 1.16, har: 'kort', delar: { har: 'kropp' }, ben: [[[0.24, 0.52, 0.11], [0.2, 0.07, 0.1]], [[0.25, 0.51, -0.1], [0.14, 0.09, -0.11]]], arm: [[[0.25, 0.57, -0.04], [0.23, 0.83, 0.01]], [[0.16, 0.57, -0.16], [0.27, 0.57, -0.03]]] }),
+      kedja([[0.03, 0.79, -0.13, 0.07], [0.02, 0.8, 0, 0.085], [0.03, 0.79, 0.13, 0.07]], { k: 0.09 }), kedja([[-0.08, 0.66, 0, 0.115], [0.02, 0.79, 0, 0.1]], { k: 0.06 }), // den krökta ryggen
       ...klippa([-0.16, 0.22, 0], [0.2, 0.22, 0.19])],
     farger: { kropp: BRONS, sten: STEN },
   }),
