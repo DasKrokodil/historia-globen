@@ -32,7 +32,7 @@ måttstocken) och en källa att öppna. En kandidat ur minnet är bara en kandid
 Genomgången ska också leta ur ett historiskt perspektiv efter det som **inte har tänkts på**: mytologiska varelser och väsen,
 andra myter och berättelser, och andra ämnen som kan bli teman. Lika viktigt är vad som ska **slås ihop eller strykas**.
 
-- Folktro och väsen är redan föreslaget som eget tema (#4981) och prövas tillsammans med Myter och gudaberättelser.
+- Väsen och folktro blir ett eget tema (beslutat, #4981). Genomgången prövar hur det hänger ihop med Myter och gudaberättelser.
 - Uppslag att pröva, inte beslut: sjöfarare och pirater, djuren och människan, döden och begravningar, olösta gåtor och
   försvunna platser, pengar och handel.
 - Per förslag: vad det är, exempel med källa att öppna, om det räcker till ett tema, vad det slås ihop med eller ersätter, och en
