@@ -780,15 +780,22 @@ export function createFigurer(app, { bara = null } = {}) {
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }
 
-  /** Figurerna på skärmen: fotpunkten (x, y) och bredd och höjd i px. */
-  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.plats), b: s.bredd, h: s.bredd * s.hojd }));
+  /** Figurerna på skärmen: foten och toppen, och rutan runt dem (mitt x, underkant y, bredd b och höjd h i px). Figuren lutar med klotet (#4906). */
+  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => {
+    const fot = globe.project(s.plats), topp = globe.project(new THREE.Vector3(0, s.hojd, 0).applyQuaternion(s.mesh.quaternion).multiplyScalar(s.mesh.scale.x).add(s.mesh.position));
+    return { s, fot, topp, x: (fot.x + topp.x) / 2, y: Math.max(fot.y, topp.y), b: s.bredd + Math.abs(topp.x - fot.x), h: Math.max(s.bredd * 0.5, Math.abs(topp.y - fot.y)) };
+  });
   // Klustren (controllers/labels.js): en händelse med figur slås aldrig ihop, och en klusterring som skulle täcka en figur flyttas ner
   app.figurer = { har: id => stilla.some(s => s.e.id === id && s.mesh?.visible), rutor };
   // Hela figuren går att trycka på och öppnar samma kort som markören
   const pick = globe.pick.bind(globe);
   globe.pick = (clientX, clientY, objekt) => {
     const r = globe.canvas.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
-    const traff = rutor().find(f => Math.abs(x - f.x) <= Math.max(TRYCK_MIN, f.b) / 2 && y <= f.y + 6 && y >= f.y - Math.max(TRYCK_MIN, f.h));
+    // Avståndet till linjen från foten till toppen, och den närmaste vinner när två figurer står tätt
+    const traff = rutor().map(f => {
+      const dx = f.topp.x - f.fot.x, dy = f.topp.y - f.fot.y, u = Math.max(0, Math.min(1, ((x - f.fot.x) * dx + (y - f.fot.y) * dy) / (dx * dx + dy * dy || 1)));
+      return { s: f.s, d: Math.hypot(x - f.fot.x - u * dx, y - f.fot.y - u * dy), nog: Math.max(TRYCK_MIN, f.s.bredd) / 2 };
+    }).filter(f => f.d <= f.nog).sort((a, b) => a.d - b.d)[0];
     const sprite = traff && handelser.byId.get(traff.s.e.id);
     return sprite && objekt.includes(sprite) ? sprite : pick(clientX, clientY, objekt);
   };
