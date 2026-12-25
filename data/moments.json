@@ -516,6 +516,27 @@
       "track": "data/animationer/lindberghs-flygning-new-york-paris-1927.json"
     },
     {
+      "event": "lydiska-mynt",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["wp-lydia", "sardis-kroll-coins", "bm-olbia-dolphin-money", "seton-hall-olbia-dolphin", "rottger-2015-biatec", "libretexts-aksumite-coins", "west-aksumite-coinage", "treccani-fiorino", "smb-prager-groschen", "rbi-tughluq-tokens", "khm-guldiner-1486"],
+      "events": ["lydiska-mynt", "delfinmynt-i-olbia", "biatec-mynten", "aksums-mynt", "florinen-praglas", "pragergroschen", "tughluq-tokenvaluta-1330", "guldengroschen-myntas-i-hall-1486"],
+      "caption": {"sv": "Punkterna är ett urval av händelserna på Historia-globen. Kina och Indiens äldre mynt saknas än. Året eller spannet är när mynten gavs ut eller började ges ut, och ett spann kan visa osäkerhet; andra platser kan ha haft mynt tidigare. Dateringarna är osäkra och källorna oense: Lydiens spann är vitt, fynden i Efesos är från slutet av 600-talet f.Kr.; Olbias delfiner förs till 500- eller 400-talet f.Kr., Biatecmynten till olika delar av sista århundradet f.Kr., Aksums mynt till omkring 270 eller 290 och sultanens till 1329–1332. Var sultanens mynt slogs säger källorna inte. Åren går olika fort.", "en": "The dots are a selection of the events on Historia-globen. China and India’s older coins are still missing. The year or span is when the coins were issued or began to be issued, and a span can show uncertainty; other places may have had coins earlier. The dates are uncertain and the sources disagree: Lydia’s span is wide, the finds at Ephesus are from the late 7th century BC; Olbia’s dolphins are placed in the 6th or 5th century BC, the Biatec coins in different parts of the last century BC, Aksum’s coins around 270 or 290 and the sultan’s in 1329–1332. The sources do not say where the sultan’s coins were struck. The years pass at varying speed.", "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen. China und Indiens ältere Münzen fehlen noch. Jahr oder Zeitspanne nennen, wann die Münzen ausgegeben wurden oder ihre Ausgabe begann, und eine Zeitspanne kann Unsicherheit zeigen; anderswo kann es früher Münzen gegeben haben. Die Datierungen sind unsicher und die Quellen uneinig: Lydiens Zeitspanne ist weit, die Funde in Ephesos stammen aus dem späten 7. Jahrhundert v. Chr.; Olbias Delfine werden ins 6. oder 5. Jahrhundert v. Chr. gesetzt, die Biatec-Münzen in verschiedene Teile des letzten Jahrhunderts v. Chr., Aksums Münzen um 270 oder 290 und die des Sultans in die Jahre 1329–1332. Wo die Münzen des Sultans geprägt wurden, sagen die Quellen nicht. Die Jahre vergehen verschieden schnell.", "es": "Los puntos son una selección de los acontecimientos de Historia-globen. Faltan aún China y las monedas indias anteriores. El año o el intervalo indica cuándo se emitieron o empezaron a emitirse, y un intervalo puede indicar incertidumbre; en otros lugares pudo haber monedas antes. Las dataciones son inciertas y las fuentes discrepan: el intervalo de Lidia es amplio, los hallazgos de Éfeso son de finales del siglo VII a. C.; los delfines de Olbia se sitúan en el siglo VI o V a. C.; las monedas de Biatec, en distintos momentos del último siglo a. C.; las de Aksum, hacia 270 o 290, y las del sultán, en 1329–1332. Las fuentes no dicen dónde se acuñaron las del sultán. Los años pasan a distinta velocidad.", "fr": "Les points sont une sélection des événements de Historia-globen. La Chine et les monnaies plus anciennes de l’Inde manquent encore. L’année ou l’intervalle indique quand les pièces ont été émises ou ont commencé à l’être, et un intervalle peut marquer une incertitude ; d’autres lieux ont pu en avoir plus tôt. Les datations sont incertaines et les sources divergent : l’intervalle de la Lydie est large, les trouvailles d’Éphèse datent de la fin du VIIe siècle av. J.-C. ; les dauphins d’Olbia sont placés au VIe ou au Ve siècle av. J.-C., les pièces de Biatec à divers moments du dernier siècle av. J.-C., celles d’Aksoum vers 270 ou 290 et celles du sultan en 1329–1332. Les sources ne disent pas où furent frappées celles du sultan. Les années défilent à vitesse variable."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Lydien, i dagens Turkiet: små stämplade mynt av elektrum, guld blandat med silver.", "en": "Lydia, in today’s Turkey: small stamped coins of electrum, gold mixed with silver.", "de": "Lydien, in der heutigen Türkei: kleine gestempelte Münzen aus Elektrum, Gold mit Silber.", "es": "Lidia, en la actual Turquía: pequeñas monedas selladas de electro, oro con plata.", "fr": "Lydie, dans la Turquie actuelle : de petites pièces en électrum, or mêlé d’argent."}},
+        {"at": 5000, "text": {"sv": "Olbia vid Svarta havet: pengar gjutna i brons, formade som delfiner.", "en": "Olbia on the Black Sea: money cast in bronze, shaped like dolphins.", "de": "Olbia am Schwarzen Meer: Geld aus Bronze, gegossen in Form von Delfinen.", "es": "Olbia, en el mar Negro: dinero fundido en bronce con forma de delfín.", "fr": "Olbia, sur la mer Noire : de la monnaie coulée en bronze, en forme de dauphin."}},
+        {"at": 9400, "text": {"sv": "Där Bratislava ligger i dag präglar kelter mynt med namnet Biatec.", "en": "Where Bratislava lies today, Celts strike coins with the name Biatec.", "de": "Wo heute Bratislava liegt, prägen Kelten Münzen mit dem Namen Biatec.", "es": "Donde hoy está Bratislava, los celtas acuñan monedas con el nombre Biatec.", "fr": "Là où se trouve Bratislava, des Celtes frappent des pièces au nom de Biatec."}},
+        {"at": 13700, "text": {"sv": "Aksum i dagens Etiopien: kung Endybis präglar guld- och silvermynt.", "en": "Aksum in today’s Ethiopia: King Endybis strikes gold and silver coins.", "de": "Aksum, heute Äthiopien: König Endybis prägt Gold- und Silbermünzen.", "es": "Aksum, en la actual Etiopía: el rey Endybis acuña monedas de oro y plata.", "fr": "Aksoum, dans l’Éthiopie actuelle : le roi Endybis frappe or et argent."}},
+        {"at": 17400, "text": {"sv": "Florens 1252: guldmyntet florin. Kutná Hora cirka 1300: Pragergroschen.", "en": "Florence 1252: the gold florin. Kutná Hora around 1300: the Prague groschen.", "de": "Florenz 1252: der goldene Florin. Kutná Hora um 1300: der Prager Groschen.", "es": "Florencia, 1252: el florín de oro. Kutná Hora, hacia 1300: el gros de Praga.", "fr": "Florence, 1252 : le florin d’or. Kutná Hora, vers 1300 : le gros de Prague."}},
+        {"at": 21400, "text": {"sv": "Delhi 1330: mynt av mässing och koppar, som sedan förfalskas.", "en": "Delhi 1330: brass and copper coins, which are then forged.", "de": "Delhi 1330: Messing- und Kupfermünzen, die dann gefälscht werden.", "es": "Delhi, 1330: monedas de latón y cobre, que luego se falsifican.", "fr": "Delhi, 1330 : des pièces en laiton et cuivre, ensuite falsifiées."}},
+        {"at": 24900, "text": {"sv": "Hall i Tyrolen 1486: ett stort silvermynt. Åtta platser, åtta sorters mynt.", "en": "Hall in Tyrol 1486: a large silver coin. Eight places, eight kinds of coin.", "de": "Hall in Tirol 1486: eine große Silbermünze. Acht Orte, acht Arten von Münzen.", "es": "Hall, en el Tirol, 1486: una gran moneda de plata. Ocho lugares, ocho tipos de moneda.", "fr": "Hall, au Tyrol, 1486 : une grande pièce d’argent. Huit lieux, huit sortes de pièces."}}
+      ],
+      "track": "data/animationer/lydiska-mynt.json"
+    },
+    {
       "event": "ibn-battuta-resa",
       "type": "animation",
       "scene": "rutt",
@@ -842,6 +863,49 @@
           }
         }
       ]
+    },
+    {
+      "event": "babyn-jar-1941",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-babyn-yar",
+        "wp-babi-yar"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. 33 771 är förövarnas egen siffra, i en rapport till Berlin. En sovjetisk utredning 1943 uppskattade att omkring 100 000 människor mördades där under hela ockupationen, judar och andra; antalet är osäkert. Monumentet från 1976 nämnde inte att många av de mördade var judar.",
+        "en": "The dot shows only time and place. 33,771 is the perpetrators’ own figure, in a report to Berlin. A Soviet investigation in 1943 estimated that about 100,000 people, Jews and others, were murdered there during the whole occupation; the number is uncertain. The monument from 1976 did not mention that many of the murdered were Jews.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. 33.771 ist die Zahl der Täter selbst, aus einer Meldung nach Berlin. Eine sowjetische Untersuchung schätzte 1943, dass dort während der ganzen Besatzung rund 100.000 Menschen, Juden und andere, ermordet wurden; die Zahl ist unsicher. Das Denkmal von 1976 erwähnte nicht, dass viele der Ermordeten Juden waren.",
+        "es": "El punto muestra solo la fecha y el lugar. 33 771 es la cifra de los propios perpetradores, en un informe a Berlín. Una investigación soviética de 1943 calculó que allí fueron asesinadas unas 100 000 personas, judíos y otros, durante toda la ocupación; la cifra es incierta. El monumento de 1976 no mencionaba que muchos de los asesinados eran judíos.",
+        "fr": "Le point montre seulement la date et le lieu. 33 771 est le chiffre des auteurs du massacre, dans un rapport envoyé à Berlin. Une enquête soviétique de 1943 a estimé qu’environ 100 000 personnes, juives et autres, y ont été assassinées pendant toute l’occupation ; le nombre est incertain. Le monument de 1976 ne mentionnait pas que beaucoup des personnes assassinées étaient juives."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 29–30 september 1941 mördar SS, tysk polis och deras medhjälpare 33 771 judar vid ravinen Babyn Jar utanför Kyiv, i det tyskockuperade Ukraina.",
+            "en": "On 29–30 September 1941 the SS, German police and their auxiliaries murder 33,771 Jews at the Babyn Yar ravine outside Kyiv, in German-occupied Ukraine.",
+            "de": "Am 29. und 30. September 1941 ermorden SS, deutsche Polizei und ihre Helfer 33.771 Juden an der Schlucht Babyn Jar bei Kiew, in der deutsch besetzten Ukraine.",
+            "es": "El 29 y 30 de septiembre de 1941 las SS, la policía alemana y sus auxiliares asesinan a 33 771 judíos en el barranco de Babyn Yar, a las afueras de Kiev, en la Ucrania ocupada por Alemania.",
+            "fr": "Les 29 et 30 septembre 1941, la SS, la police allemande et leurs auxiliaires assassinent 33 771 Juifs au ravin de Babyn Yar, près de Kyiv, dans l’Ukraine occupée par l’Allemagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "De flesta judar som var kvar i Kyiv var kvinnor, barn, äldre och sjuka. Fram till 1943 mördades där också romer, sovjetiska krigsfångar, andra civila och patienter från ett psykiatriskt sjukhus.",
+            "en": "Most of the Jews who remained in Kyiv were women, children, elderly or ill. Until 1943, Roma, Soviet prisoners of war, other civilians and patients from a psychiatric hospital were also murdered there.",
+            "de": "Die meisten in Kiew verbliebenen Juden waren Frauen, Kinder, Alte und Kranke. Bis 1943 wurden dort auch Roma, sowjetische Kriegsgefangene, andere Zivilisten und Patienten einer Psychiatrie ermordet.",
+            "es": "Los judíos que quedaban en Kiev eran sobre todo mujeres, niños, ancianos o enfermos. Hasta 1943 asesinaron allí también a romaníes, prisioneros de guerra soviéticos, otros civiles y pacientes psiquiátricos.",
+            "fr": "Les Juifs restés à Kyiv étaient surtout des femmes, enfants, personnes âgées et malades. Jusqu’en 1943, Roms, prisonniers de guerre soviétiques, autres civils et patients psychiatriques y ont été assassinés."
+          }
+        }
+      ],
+      "track": "data/animationer/babyn-jar-1941.json"
     },
     {
       "event": "atlantiska-slavhandeln",
@@ -1847,25 +1911,99 @@
       "track": "data/animationer/lei-aurea-1888.json"
     },
     {
-      "event": "lydiska-mynt",
+      "event": "brasiliens-sjalvstandighet",
       "type": "animation",
       "scene": "serie",
-      "duration": 30000,
+      "duration": 25000,
       "replay": true,
       "review": "source-checked",
-      "sources": ["wp-lydia", "sardis-kroll-coins", "bm-olbia-dolphin-money", "seton-hall-olbia-dolphin", "rottger-2015-biatec", "libretexts-aksumite-coins", "west-aksumite-coinage", "treccani-fiorino", "smb-prager-groschen", "rbi-tughluq-tokens", "khm-guldiner-1486"],
-      "events": ["lydiska-mynt", "delfinmynt-i-olbia", "biatec-mynten", "aksums-mynt", "florinen-praglas", "pragergroschen", "tughluq-tokenvaluta-1330", "guldengroschen-myntas-i-hall-1486"],
-      "caption": {"sv": "Punkterna är ett urval av händelserna på Historia-globen. Kina och Indiens äldre mynt saknas än. Året eller spannet är när mynten gavs ut eller började ges ut, och ett spann kan visa osäkerhet; andra platser kan ha haft mynt tidigare. Dateringarna är osäkra och källorna oense: Lydiens spann är vitt, fynden i Efesos är från slutet av 600-talet f.Kr.; Olbias delfiner förs till 500- eller 400-talet f.Kr., Biatecmynten till olika delar av sista århundradet f.Kr., Aksums mynt till omkring 270 eller 290 och sultanens till 1329–1332. Var sultanens mynt slogs säger källorna inte. Åren går olika fort.", "en": "The dots are a selection of the events on Historia-globen. China and India’s older coins are still missing. The year or span is when the coins were issued or began to be issued, and a span can show uncertainty; other places may have had coins earlier. The dates are uncertain and the sources disagree: Lydia’s span is wide, the finds at Ephesus are from the late 7th century BC; Olbia’s dolphins are placed in the 6th or 5th century BC, the Biatec coins in different parts of the last century BC, Aksum’s coins around 270 or 290 and the sultan’s in 1329–1332. The sources do not say where the sultan’s coins were struck. The years pass at varying speed.", "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen. China und Indiens ältere Münzen fehlen noch. Jahr oder Zeitspanne nennen, wann die Münzen ausgegeben wurden oder ihre Ausgabe begann, und eine Zeitspanne kann Unsicherheit zeigen; anderswo kann es früher Münzen gegeben haben. Die Datierungen sind unsicher und die Quellen uneinig: Lydiens Zeitspanne ist weit, die Funde in Ephesos stammen aus dem späten 7. Jahrhundert v. Chr.; Olbias Delfine werden ins 6. oder 5. Jahrhundert v. Chr. gesetzt, die Biatec-Münzen in verschiedene Teile des letzten Jahrhunderts v. Chr., Aksums Münzen um 270 oder 290 und die des Sultans in die Jahre 1329–1332. Wo die Münzen des Sultans geprägt wurden, sagen die Quellen nicht. Die Jahre vergehen verschieden schnell.", "es": "Los puntos son una selección de los acontecimientos de Historia-globen. Faltan aún China y las monedas indias anteriores. El año o el intervalo indica cuándo se emitieron o empezaron a emitirse, y un intervalo puede indicar incertidumbre; en otros lugares pudo haber monedas antes. Las dataciones son inciertas y las fuentes discrepan: el intervalo de Lidia es amplio, los hallazgos de Éfeso son de finales del siglo VII a. C.; los delfines de Olbia se sitúan en el siglo VI o V a. C.; las monedas de Biatec, en distintos momentos del último siglo a. C.; las de Aksum, hacia 270 o 290, y las del sultán, en 1329–1332. Las fuentes no dicen dónde se acuñaron las del sultán. Los años pasan a distinta velocidad.", "fr": "Les points sont une sélection des événements de Historia-globen. La Chine et les monnaies plus anciennes de l’Inde manquent encore. L’année ou l’intervalle indique quand les pièces ont été émises ou ont commencé à l’être, et un intervalle peut marquer une incertitude ; d’autres lieux ont pu en avoir plus tôt. Les datations sont incertaines et les sources divergent : l’intervalle de la Lydie est large, les trouvailles d’Éphèse datent de la fin du VIIe siècle av. J.-C. ; les dauphins d’Olbia sont placés au VIe ou au Ve siècle av. J.-C., les pièces de Biatec à divers moments du dernier siècle av. J.-C., celles d’Aksoum vers 270 ou 290 et celles du sultan en 1329–1332. Les sources ne disent pas où furent frappées celles du sultan. Les années défilent à vitesse variable."},
-      "steps": [
-        {"at": 0, "text": {"sv": "Lydien, i dagens Turkiet: små stämplade mynt av elektrum, guld blandat med silver.", "en": "Lydia, in today’s Turkey: small stamped coins of electrum, gold mixed with silver.", "de": "Lydien, in der heutigen Türkei: kleine gestempelte Münzen aus Elektrum, Gold mit Silber.", "es": "Lidia, en la actual Turquía: pequeñas monedas selladas de electro, oro con plata.", "fr": "Lydie, dans la Turquie actuelle : de petites pièces en électrum, or mêlé d’argent."}},
-        {"at": 5000, "text": {"sv": "Olbia vid Svarta havet: pengar gjutna i brons, formade som delfiner.", "en": "Olbia on the Black Sea: money cast in bronze, shaped like dolphins.", "de": "Olbia am Schwarzen Meer: Geld aus Bronze, gegossen in Form von Delfinen.", "es": "Olbia, en el mar Negro: dinero fundido en bronce con forma de delfín.", "fr": "Olbia, sur la mer Noire : de la monnaie coulée en bronze, en forme de dauphin."}},
-        {"at": 9400, "text": {"sv": "Där Bratislava ligger i dag präglar kelter mynt med namnet Biatec.", "en": "Where Bratislava lies today, Celts strike coins with the name Biatec.", "de": "Wo heute Bratislava liegt, prägen Kelten Münzen mit dem Namen Biatec.", "es": "Donde hoy está Bratislava, los celtas acuñan monedas con el nombre Biatec.", "fr": "Là où se trouve Bratislava, des Celtes frappent des pièces au nom de Biatec."}},
-        {"at": 13700, "text": {"sv": "Aksum i dagens Etiopien: kung Endybis präglar guld- och silvermynt.", "en": "Aksum in today’s Ethiopia: King Endybis strikes gold and silver coins.", "de": "Aksum, heute Äthiopien: König Endybis prägt Gold- und Silbermünzen.", "es": "Aksum, en la actual Etiopía: el rey Endybis acuña monedas de oro y plata.", "fr": "Aksoum, dans l’Éthiopie actuelle : le roi Endybis frappe or et argent."}},
-        {"at": 17400, "text": {"sv": "Florens 1252: guldmyntet florin. Kutná Hora cirka 1300: Pragergroschen.", "en": "Florence 1252: the gold florin. Kutná Hora around 1300: the Prague groschen.", "de": "Florenz 1252: der goldene Florin. Kutná Hora um 1300: der Prager Groschen.", "es": "Florencia, 1252: el florín de oro. Kutná Hora, hacia 1300: el gros de Praga.", "fr": "Florence, 1252 : le florin d’or. Kutná Hora, vers 1300 : le gros de Prague."}},
-        {"at": 21400, "text": {"sv": "Delhi 1330: mynt av mässing och koppar, som sedan förfalskas.", "en": "Delhi 1330: brass and copper coins, which are then forged.", "de": "Delhi 1330: Messing- und Kupfermünzen, die dann gefälscht werden.", "es": "Delhi, 1330: monedas de latón y cobre, que luego se falsifican.", "fr": "Delhi, 1330 : des pièces en laiton et cuivre, ensuite falsifiées."}},
-        {"at": 24900, "text": {"sv": "Hall i Tyrolen 1486: ett stort silvermynt. Åtta platser, åtta sorters mynt.", "en": "Hall in Tyrol 1486: a large silver coin. Eight places, eight kinds of coin.", "de": "Hall in Tirol 1486: eine große Silbermünze. Acht Orte, acht Arten von Münzen.", "es": "Hall, en el Tirol, 1486: una gran moneda de plata. Ocho lugares, ocho tipos de moneda.", "fr": "Hall, au Tyrol, 1486 : une grande pièce d’argent. Huit lieux, huit sortes de pièces."}}
+      "sources": [
+        "hsg-paraguay",
+        "abc-color-paraguay-1842",
+        "hsg-argentina",
+        "hsg-venezuela",
+        "hsg-kuba",
+        "snl-haitis-historie",
+        "snl-venezuelas-historie",
+        "elperuano-trujillo-1820",
+        "snl-perus-historie",
+        "unam-mexiko-1821-1824",
+        "cndh-chilpancingo-1813",
+        "snl-brasils-historie",
+        "snl-cubas-historie",
+        "herodote-kuba-1868"
       ],
-      "track": "data/animationer/lydiska-mynt.json"
+      "events": [
+        "haitis-sjalvstandighet",
+        "paraguays-sjalvstandighet-1811",
+        "venezuelas-sjalvstandighetsforklaring-1811",
+        "argentinas-sjalvstandighet-1816",
+        "trujillo-forklarar-sig-sjalvstandigt-1820",
+        "sjalvstandigheten-utropas-i-lima-1821",
+        "freden-i-cordoba-1821",
+        "brasiliens-sjalvstandighet",
+        "ropet-i-yara-1868"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Chile, Colombia och Centralamerika saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas fördraget i Córdoba 1821; upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen; Chile, Colombia and Central America are among those missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico the Treaty of Córdoba of 1821 is shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlen Chile, Kolumbien und Mittelamerika. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko ist der Vertrag von Córdoba von 1821 gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; faltan, entre otros, Chile, Colombia y Centroamérica. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestra el Tratado de Córdoba, de 1821; los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres le Chili, la Colombie et l’Amérique centrale. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre le traité de Córdoba de 1821 ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1804: efter en revolution förklarar sig Haiti självständigt från Frankrike.",
+            "en": "1804: after a revolution, Haiti declares its independence from France.",
+            "de": "1804: Nach einer Revolution erklärt sich Haiti für unabhängig von Frankreich.",
+            "es": "1804: tras una revolución, Haití se declara independiente de Francia.",
+            "fr": "1804 : après une révolution, Haïti se déclare indépendante de la France."
+          }
+        },
+        {
+          "at": 4300,
+          "text": {
+            "sv": "1811 bryter Paraguay och Venezuela med Spanien. I Venezuela fortsätter kriget.",
+            "en": "1811: Paraguay and Venezuela break with Spain. In Venezuela the war goes on.",
+            "de": "1811: Paraguay und Venezuela brechen mit Spanien. In Venezuela weiter Krieg.",
+            "es": "1811: Paraguay y Venezuela rompen con España. En Venezuela sigue la guerra.",
+            "fr": "1811 : le Paraguay et le Venezuela rompent avec l’Espagne. Guerre au Venezuela."
+          }
+        },
+        {
+          "at": 8100,
+          "text": {
+            "sv": "I Peru utropas självständigheten i Trujillo 1820 och i Lima 1821. Kriget avgörs 1824.",
+            "en": "In Peru, independence is proclaimed in Trujillo in 1820 and Lima in 1821. War is decided in 1824.",
+            "de": "In Peru wird die Unabhängigkeit 1820 in Trujillo und 1821 in Lima ausgerufen. Entscheidung: 1824.",
+            "es": "En Perú se proclama la independencia en Trujillo en 1820 y en Lima en 1821. La guerra se decide en 1824.",
+            "fr": "Au Pérou, l’indépendance est proclamée à Trujillo en 1820 et à Lima en 1821. Victoire décisive en 1824."
+          }
+        },
+        {
+          "at": 13300,
+          "text": {
+            "sv": "1822 förklarar prins Pedro Brasilien självständigt från Portugal.",
+            "en": "1822: Prince Pedro declares Brazil independent from Portugal.",
+            "de": "1822 erklärt Prinz Pedro Brasilien für unabhängig von Portugal.",
+            "es": "1822: el príncipe Pedro declara a Brasil independiente de Portugal.",
+            "fr": "1822 : le prince Pedro déclare le Brésil indépendant du Portugal."
+          }
+        },
+        {
+          "at": 16800,
+          "text": {
+            "sv": "Kuba utropas som självständigt 1868, men förblir spanskt. På flera håll fortsatte krigen efter förklaringen. I Brasilien fanns slaveriet kvar till 1888.",
+            "en": "Cuba is proclaimed independent in 1868 but remains Spanish. In several places war went on after the declaration. In Brazil slavery lasted until 1888.",
+            "de": "Kuba wird 1868 für unabhängig erklärt, bleibt aber spanisch. Mancherorts ging der Krieg nach der Erklärung weiter. In Brasilien blieb die Sklaverei bis 1888.",
+            "es": "Cuba se proclama independiente en 1868, pero sigue siendo española. En varios lugares la guerra siguió tras la declaración. En Brasil hubo esclavitud hasta 1888.",
+            "fr": "Cuba est proclamée indépendante en 1868, mais reste espagnole. En plusieurs lieux, la guerre a continué après. Au Brésil, l’esclavage a duré jusqu’en 1888."
+          }
+        }
+      ],
+      "track": "data/animationer/brasiliens-sjalvstandighet.json"
     },
     {
       "event": "kvinnlig-rostratt-nya-zeeland",
