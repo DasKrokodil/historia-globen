@@ -290,6 +290,24 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "banglapedia-somapura",
+        "gandhari-texts-kanishkaskrinet",
+        "iseas-that-luang",
+        "iwamoto-1981-borobudur",
+        "jpsearch-horyuji",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (får spridas fritt enligt utgivaren)",
+      "sourceIds": [
+        "dhammika-asoka-1993"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
       "sourceIds": [
         "pvs-thompson-1976"
@@ -14599,6 +14617,12 @@
       ]
     },
     {
+      "license": "© Archaeological Institute of America (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-bamiyan-2011"
+      ]
+    },
+    {
       "license": "© Arizona Board of Regents (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "fitzpatrick-2011-barbados"
@@ -15009,6 +15033,13 @@
       ]
     },
     {
+      "license": "© Rubin Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rubin-erdeni-juu",
+        "rubin-taktsang"
+      ]
+    },
+    {
       "license": "© Scientific American (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "sciam-nicaragua-sign"
@@ -15311,6 +15342,7 @@
         "unesco-613",
         "unesco-707",
         "unesco-817",
+        "unesco-av-haeinsa",
         "unesco-ich-ceebu-jen",
         "unesco-ich-durga-puja",
         "unesco-ich-gada",
