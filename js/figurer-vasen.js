@@ -280,7 +280,7 @@ export const vasen = {
     });
   },
 
-  // Yetin: muskulös, 1,8 m, rödbrun lång päls, fyrkantigt huvud utan synliga öron och sluttande axlar. Snön är vald
+  // Yetin: muskulös, 1,8 m, rödbrun lång päls. Huvudet utan synliga öron och de sluttande axlarna följer en enda påstådd iakttagelse 1942. Snön är vald
   yeti: fig => levande(fig, {
     former: [plagg([[0, 0.38, 0.32], [0.04, 0.33, 0.27, 0.01], [0.075, 0.24, 0.19, 0.0]], { k: 0.05, del: 'sno' }), plagg([[0, 0.12, 0.1, 0.24, -0.12], [0.16, 0.05, 0.05, 0.25, -0.12]], { k: 0.05, del: 'sno' }),
       kedja([[0, 0.5, -0.02, 0.135, 1.15], [0, 0.63, -0.01, 0.145, 1.2], [0, 0.79, 0.01, 0.135, 1.45], [0, 0.88, 0.01, 0.09, 1.6]], { k: 0.07 }),
