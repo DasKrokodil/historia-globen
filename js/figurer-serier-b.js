@@ -4,7 +4,7 @@
 import { THREE } from './globe.js';
 
 export function serierB({ stenDel, lada, stolpe }) {
-  const TRA = 0x6e4a26, SVART = 0x26221d, MASSING = 0xd6a844, PAPPER = 0xf6f0e2, BLACK = 0x4a3a2a, STEN = 0xcfc4ac, GRONT = 0x5f8a3c;
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, PAPPER = 0xf6f0e2, BLACK = 0x4a3a2a, STEN = 0xcfc4ac, GRONT = 0x5f8a3c;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -97,6 +97,55 @@ export function serierB({ stenDel, lada, stolpe }) {
       stenDel(fig, platt(skold(0.82), 0.075), 0x1f7a46, DUK.x, DUK.y - 0.03, 0, false);
       const krona = [[-0.08, 0], [0.08, 0], [0.1, 0.09], [0.045, 0.05], [0, 0.11], [-0.045, 0.05], [-0.1, 0.09]];
       stenDel(fig, platt(krona, 0.07), 0x9c6f1e, DUK.x, DUK.y + 0.1, 0, false);
+    },
+    // Namninsamlingen från 1893: hopfogade ark i en enda lång rulle, delvis utrullad
+    'petition-roll'(fig) {
+      stenDel(fig, lada(0.92, 0.06, 1.16), TRA, 0, 0.03, 0.1);
+      const r = 0.27, y = 0.06 + r, z = -0.2, b = 0.66;
+      stenDel(fig, stolpe(r, r, b, 26), PAPPER, 0, y, z).rotation.z = Math.PI / 2;
+      for (const x of [-b / 2, b / 2]) for (const k of [0.92, 0.7, 0.48, 0.26]) stenDel(fig, new THREE.TorusGeometry(r * k, 0.009, 4, 24), 0x9a8a6c, x, y, z, false).rotation.y = Math.PI / 2;
+      // Papperet går över rullens framsida och ut över bordet
+      const kurva = new THREE.CatmullRomCurve3([[0, r], [0.14, r * 0.86], [0.23, r * 0.5], [0.275, 0.02], [0.3, -0.13], [0.38, -0.225], [0.55, -0.25], [0.82, -0.25]].map(([dz, dy]) => v3([0, y + dy + 0.012, z + dz])));
+      const n = 30, lage = [], index = [];
+      for (let i = 0; i <= n; i++) { const q = kurva.getPoint(i / n); lage.push(-b / 2, q.y, q.z, b / 2, q.y, q.z); if (i) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(lage, 3)); geo.setIndex(index); geo.computeVertexNormals();
+      stenDel(fig, geo, PAPPER, 0, 0, 0, false).material.side = THREE.DoubleSide;
+      for (let i = 1; i < 11; i++) { // rader med namn, som streck
+        const q = kurva.getPoint(0.1 + i * 0.08), d = kurva.getTangent(0.1 + i * 0.08), rad = new THREE.Group();
+        rad.position.copy(q); rad.rotation.x = Math.atan2(-d.y, d.z); fig.add(rad);
+        for (const [x, l] of [[-0.17, 0.2 + (i % 3) * 0.03], [0.15, 0.22 - (i % 2) * 0.05]]) stenDel(rad, lada(l, 0.014, 0.022), i % 4 ? BLACK : 0x1f2f55, x, 0.006, 0, false);
+      }
+    },
+    // Lapitakeramik: kärl med skarp skuldra, röd yta och ett band av instämplade mönster runt halsen
+    'lapita-pot'(fig) {
+      const monster = 0xf1e3c0, runt = (v, r, y) => [Math.sin(v) * r, y, Math.cos(v) * r];
+      stenDel(fig, stolpe(0.2, 0.24, 0.05, 16), STEN, 0, 0.025, 0);
+      const profil = [[0, 0.04], [0.16, 0.05], [0.34, 0.16], [0.47, 0.34], [0.5, 0.44], [0.41, 0.54], [0.36, 0.68], [0.38, 0.8], [0.46, 0.9], [0.42, 0.9], [0.33, 0.78]];
+      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 28), 0xa8492e, 0, 0, 0, false).material.side = THREE.DoubleSide;
+      for (const [r, y, farg] of [[0.5, 0.44, MORKT], [0.43, 0.53, monster], [0.4, 0.82, monster]]) stenDel(fig, new THREE.TorusGeometry(r, 0.012, 5, 32), farg, 0, y, 0, false).rotation.x = Math.PI / 2;
+      for (let i = 0; i < 16; i++) { // sicksack av korta streck, som av en tandad stämpel
+        const [a, m, c] = [0, 0.5, 1].map(d => (i + d) / 16 * Math.PI * 2);
+        ror(fig, runt(a, 0.405, 0.57), runt(m, 0.385, 0.76), 0.013, monster);
+        ror(fig, runt(m, 0.385, 0.76), runt(c, 0.405, 0.57), 0.013, monster);
+        stenDel(fig, new THREE.SphereGeometry(0.02, 6, 5), monster, ...runt(a, 0.385, 0.74), false);
+      }
+    },
+    // Bandoneon: två fyrkantiga lådor med knappar och en lång bälg i en båge emellan
+    bandoneon(fig) {
+      const n = 13, spann = 1.05, R = 0.72;
+      stenDel(fig, lada(0.7, 0.06, 0.42), 0x8d8478, 0, 0.03, 0);
+      const plats = v => [Math.sin(v) * R, 0.36 + (Math.cos(v) - Math.cos(spann / 2 + 0.16)) * R];
+      for (let i = 0; i < n; i++) { // bälgens veck
+        const v = (i / (n - 1) - 0.5) * spann, s = i % 2 ? 0.4 : 0.47, [x, y] = plats(v);
+        stenDel(fig, lada(0.052, s, s), i % 2 ? 0x5d1d17 : 0x9a3528, x, y, 0, i % 2 === 0).rotation.z = -v;
+      }
+      for (const s of [-1, 1]) {
+        const v = s * (spann / 2 + 0.16), [x, y] = plats(v), del = new THREE.Group();
+        del.position.set(x, y, 0); del.rotation.z = -v; fig.add(del);
+        stenDel(del, lada(0.17, 0.52, 0.52), 0x3a2114, 0, 0, 0);
+        for (const k of [-1, 1]) stenDel(del, lada(0.18, 0.02, 0.53), MASSING, 0, k * 0.2, 0, false);
+        for (let r = 0; r < 4; r++) for (let k = 0; k < 5; k++) stenDel(del, stolpe(0.021, 0.021, 0.03, 8), PAPPER, s * 0.098, -0.13 + r * 0.085, -0.17 + k * 0.085, false).rotation.z = Math.PI / 2;
+      }
     },
   };
 }
