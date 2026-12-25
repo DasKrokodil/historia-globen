@@ -12,13 +12,13 @@ test('händelserna i animationerna har en figur som scenen känner till', () => 
   const steg = moments.find(m => m.event === 'sputnik' && m.type === 'animation').steps.map(s => s.event).filter(Boolean);
   for (const id of ['goddards-raket-auburn-1926', 'challenger-olyckan-1986', 'marconis-radiosignal-over-atlanten-1901', 'apollo-11', 'justinianska-pesten-541', 'cai-lun-papper', ...steg]) {
     const { figure } = events.find(e => e.id === id);
-    assert.ok(former(fria).includes(figure), `${id}: ${figure}`);
+    assert.ok(former(fria).includes(figure) || (figure === 'paper-sheets' && las('js/figurer-omgang8.js').includes("'paper-sheets'(fig)") && las('js/animationer/spridning.js').includes("omgang8['paper-sheets'](g)")), `${id}: ${figure}`); // papperet ligger i åttonde omgången
   }
 });
 
 test('de stilla formerna finns i schemat och används av exakt en händelse', () => {
   const schema = las('schemas/event.schema.json');
-  assert.equal(former(stilla).length, 6);
+  assert.equal(former(stilla).length, 5);
   for (const form of former(stilla)) {
     assert.ok(schema.includes(`"${form}"`), form);
     assert.equal(events.filter(e => e.figure === form).length, 1, form);

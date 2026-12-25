@@ -99,21 +99,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.2, 0.08, 0.2), MORKT, 0, 1.23, 0);
       stenDel(fig, new THREE.ConeGeometry(0.1, 0.22, 8), SVART, 0, 0.18, 0, false);
     },
-    // Artemisinin: en kvist sommarmalört med fint delade blad och små gula knoppar
-    'wormwood-sprig'(fig) {
-      stenDel(fig, stolpe(0.24, 0.18, 0.2, 12), 0xb56a4a, 0, 0.1, 0);
-      ror(fig, [0, 0.18, 0], [0.03, 1.3, 0], 0.028, 0x4f6b2a, 0.012);
-      for (const [y, l] of [[0.38, 0.48], [0.62, 0.4], [0.86, 0.3], [1.06, 0.2]]) for (const s of [-1, 1]) {
-        const slut = [s * l, y + l * 0.6 + (s > 0 ? 0.04 : 0), 0.02];
-        ror(fig, [0.01, y, 0], slut, 0.016, 0x4f6b2a);
-        for (const t of [0.4, 0.65, 0.9]) {
-          const x = s * l * t, yy = y + (slut[1] - y) * t;
-          stenDel(fig, new THREE.OctahedronGeometry(0.065), 0x7fae4a, x, yy + 0.04, 0.03, false).scale.set(0.7, 1.3, 0.5);
-        }
-        stenDel(fig, new THREE.SphereGeometry(0.033, 8, 6), 0xf2d032, ...slut, false);
-      }
-      stenDel(fig, new THREE.SphereGeometry(0.045, 8, 6), 0xf2d032, 0.03, 1.32, 0, false);
-    },
     // Chicago Pile-1: staplade svarta grafitblock i förskjutna lager, med stavar
     'graphite-pile'(fig) {
       sockel(fig, 1.15, 0.8, TRA);
