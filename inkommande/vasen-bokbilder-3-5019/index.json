@@ -1,0 +1,96 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bilibin._Baba_Yaga.jpg/1280px-Bilibin._Baba_Yaga.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "babajaga.jpg",
+   "bytes": 946743,
+   "sha256": "2f62148e791b159d828c4d0b21cc5fa411602ef75bdb008e049715c9e60a435a",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bilibin._Baba_Yaga.jpg/1280px-Bilibin._Baba_Yaga.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Theodor_Severin_Kittelsen_%28Norwegian%2C_1857-1914%29_Da_Huldra_forsvant_%281908%29%2C_watercolor_and_pencil_on_paper.jpg/1280px-Theodor_Severin_Kittelsen_%28Norwegian%2C_1857-1914%29_Da_Huldra_forsvant_%281908%29%2C_watercolor_and_pencil_on_paper.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "huldra.jpg",
+   "bytes": 290184,
+   "sha256": "a0650763a9d509c4c906ae50732d29e1e8d9403934ba8c075128770da81e4a69",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Theodor_Severin_Kittelsen_%28Norwegian%2C_1857-1914%29_Da_Huldra_forsvant_%281908%29%2C_watercolor_and_pencil_on_paper.jpg/1280px-Theodor_Severin_Kittelsen_%28Norwegian%2C_1857-1914%29_Da_Huldra_forsvant_%281908%29%2C_watercolor_and_pencil_on_paper.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg/1280px-Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tomte.jpg",
+   "bytes": 1322287,
+   "sha256": "7fd48d77a9de89cdb2769c536d7c549b5a74872541a7a0eadd6d95440e9569fd",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg/1280px-Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/%22Zal_in_the_Simurgh%27s_Nest%22%2C_Folio_from_a_Shahnama_%28Book_of_Kings%29_MET_DP108551.jpg/1280px-%22Zal_in_the_Simurgh%27s_Nest%22%2C_Folio_from_a_Shahnama_%28Book_of_Kings%29_MET_DP108551.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "simorg.jpg",
+   "bytes": 828757,
+   "sha256": "d8fcd885f74b079cba34a6df4af3d213de815f0a96a1c382d073c33b012dd747",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/%22Zal_in_the_Simurgh%27s_Nest%22%2C_Folio_from_a_Shahnama_%28Book_of_Kings%29_MET_DP108551.jpg/1280px-%22Zal_in_the_Simurgh%27s_Nest%22%2C_Folio_from_a_Shahnama_%28Book_of_Kings%29_MET_DP108551.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Kittelsen%20Skogtroll&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "troll.json",
+   "bytes": 34367,
+   "sha256": "b8bb86c5e0320c5c3e771c012ef1592849245d8a355edea964891a49010252ef",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Kittelsen%20Skogtroll&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Toriyama%20Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Skovgaard%20Maren&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Theseus%20Minotaur%20kylix&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Ammit%20papyrus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "ammut.json",
+   "bytes": 21897,
+   "sha256": "9e46dfaa328846e168c23312bcf53fa65b169f3a46a3ac1aed1da16096d2a943",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Ammit%20papyrus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  }
+ ],
+ "stoppad": null
+}
