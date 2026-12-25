@@ -4147,13 +4147,13 @@ async function run(browser, vp) {
       const fore = await avstand();
       await tp.locator('#detail [data-moment]').click();
       await tp.waitForFunction(z => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) < z * 0.6, fore, { timeout: T.load });
-      const nara = await avstand();
       await tp.evaluate(async x => {
         const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect();
         c.setPointerCapture = () => {}; // påhittade fingrar går inte att fånga
         for (const [typ, dy] of [['down', 150], ['move', 165], ['move', 165], ['up', 165]]) { c.dispatchEvent(new PointerEvent(`pointer${typ}`, { pointerId: 11, isPrimary: true, pointerType: 'touch', clientX: y.left + x, clientY: y.top + dy, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30)); }
       }, Math.round(vp.width / 2));
-      await tp.waitForFunction(z => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) > z * 1.4, nara, { timeout: 15000 }).catch(() => { throw new Error(`kameran står kvar vid figuren efter ett drag (${nara}, före ${fore})`); });
+      // Det närmaste läget räknas medan provet väntar: draget kan komma innan kameran är framme
+      await tp.waitForFunction(() => { const z = Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]); window.narmast = Math.min(window.narmast ?? z, z); return z > window.narmast * 1.4; }, null, { timeout: 15000 }).catch(async () => { throw new Error(`kameran står kvar vid figuren efter ett drag (${await avstand()}, före ${fore})`); });
       await tp.locator('#animation-stang').click();
       await tp.waitForFunction(z => Math.abs(Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) - z) < 0.02, fore, { timeout: 5000 }).catch(async () => { throw new Error(`Stäng gav inte tillbaka zoomen: ${await avstand()}, före ${fore}`); });
       if (errs.length) throw new Error(errs.join(' | '));
