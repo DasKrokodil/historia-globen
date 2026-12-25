@@ -155,6 +155,8 @@
     { "id": "wp-apollo-16", "title": "Apollo 16 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Apollo_16", "license": "CC BY-SA 4.0", "checked": "2026-12-17" },
     { "id": "nasa-nssdca-apollo-17", "title": "NASA NSSDCA: Apollo 17 (uppskjutning, landning och landningsplats)", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo17info.html", "license": "Public domain (USA:s federala myndighet)", "checked": "2026-12-17" },
     { "id": "wp-apollo-17", "title": "Apollo 17 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Apollo_17", "license": "CC BY-SA 4.0", "checked": "2026-12-17" },
+    { "id": "wp-robert-goddard", "title": "Robert H. Goddard – Wikipedia", "url": "https://en.wikipedia.org/wiki/Robert_H._Goddard", "license": "CC BY-SA 4.0", "checked": "2026-12-25" },
+    { "id": "wp-shuttle-external-tank", "title": "Space Shuttle external tank – Wikipedia", "url": "https://en.wikipedia.org/wiki/Space_Shuttle_external_tank", "license": "CC BY-SA 4.0", "checked": "2026-12-25" },
     { "id": "wp-sputnik", "title": "Sputnik 1 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sputnik_1", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
     {"id": "gcat-mcdowell", "title": "J. McDowell, General Catalog of Artificial Space Objects (GCAT): satcat och launch, med uppskjutningstid, höjd, lutning och slut för varje satellit", "url": "https://planet4589.org/space/gcat/index.html", "license": "CC BY 4.0", "checked": "2026-12-24"},
     {"id": "nasa-sputnik-historia", "title": "NASA History: The Dawn of the Space Age (Sputnik 1, 83,6 kg, cirka 98 minuter per varv)", "url": "https://www.nasa.gov/history/dawn-of-the-space-age/", "license": "Public domain i USA enligt NASA:s riktlinjer för media", "checked": "2026-12-24"},
