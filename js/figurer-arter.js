@@ -143,10 +143,10 @@ function* moa(fig) {
   const yta = function* (g, former, steg) { yield* skulpt(g, { former, farger, steg, fri: true }); };
   const H = 0.66, bal = led(fig, 0, H, 0), tofs = (x, y, z, l, w) => kedja([[x, y, z, w], [x * 1.05, y - l * 0.5, z - l * 0.32, w * 0.8], [x * 0.98, y - l, z - l * 0.7, w * 0.45]], { k: 0.05, del: 'dun' });
   yield* yta(bal, [
-    kedja([[0, -0.06, -0.42, 0.1, 1.1], [0, 0.04, -0.26, 0.23, 1.0], [0, 0.07, -0.02, 0.272, 0.96], [0, 0.05, 0.2, 0.215, 0.94], [0, 0.03, 0.34, 0.13, 0.95]], { k: 0.06, del: 'dun' }),
+    kedja([[0, -0.05, -0.42, 0.09, 1.1], [0, 0.04, -0.26, 0.2, 1.0], [0, 0.065, -0.02, 0.236, 0.96], [0, 0.05, 0.2, 0.19, 0.94], [0, 0.03, 0.34, 0.12, 0.95]], { k: 0.06, del: 'dun' }),
     ...[-1, 1].flatMap(t => [kedja([[t * 0.12, 0.0, 0.02, 0.15], [t * 0.135, -0.13, 0.05, 0.115], [t * 0.13, -0.24, 0.04, 0.075]], { k: 0.06, del: 'dun' }), // låren göms i fjäderdräkten
-      ...Array.from({ length: 11 }, (_, i) => tofs(t * (0.19 + 0.012 * Math.sin(i * 1.9) - 0.006 * Math.max(0, i - 6)), -0.05, 0.16 - i * 0.05, 0.1 + 0.018 * Math.sin(i * 2.7), 0.056)),
-      ...Array.from({ length: 6 }, (_, i) => tofs(t * (0.155 + 0.02 * Math.sin(i * 2.3)), 0.17 - 0.012 * i, 0.14 - i * 0.095, 0.17, 0.042))]),
+      ...Array.from({ length: 11 }, (_, i) => tofs(t * (0.166 + 0.012 * Math.sin(i * 1.9) - 0.006 * Math.max(0, i - 6)), -0.05, 0.16 - i * 0.05, 0.1 + 0.018 * Math.sin(i * 2.7), 0.056)),
+      ...Array.from({ length: 6 }, (_, i) => tofs(t * (0.135 + 0.018 * Math.sin(i * 2.3)), 0.145 - 0.012 * i, 0.14 - i * 0.095, 0.17, 0.042))]),
     ...Array.from({ length: 7 }, (_, i) => tofs((i - 3) * 0.042, -0.02, -0.41 + 0.008 * (i - 3) ** 2, 0.12 + 0.015 * (i % 2), 0.055)),
   ], 0.0125);
   const hals = led(bal, 0, 0.05, 0.32);
@@ -160,7 +160,7 @@ function* moa(fig) {
     if (t < 0) {
       yield* yta(b, [kedja([[0, 0, 0, 0.088], [0, -0.13, -0.036, 0.072], [0, ...L1, 0.05]], { k: 0.03, del: 'ben' })], 0.0105);
       yield* yta(u, [kedja([[0, 0, 0, 0.05], [0, -0.13, 0.013, 0.044], [0, L2[0] + 0.02, L2[1], 0.046]], { k: 0.02, del: 'ben' }), ...Array.from({ length: 5 }, (_, i) => kedja([[Math.sin(i * 1.26) * 0.03, -0.12, 0.02 + Math.cos(i * 1.26) * 0.03, 0.026], [Math.sin(i * 1.26) * 0.052, -0.235, 0.03 + Math.cos(i * 1.26) * 0.048, 0.008]], { k: 0.02, del: 'ben' }))], 0.009);
-      yield* yta(f, [kedja([[0, 0.02, -0.005, 0.04], [0, -0.004, 0.01, 0.036, 1.2]], { k: 0.02, del: 'ben' }), ...[[-0.42, 0.135], [0, 0.18], [0.42, 0.14]].flatMap(([v, l]) => { const p = (d, y, q) => [Math.sin(v) * d, y, Math.cos(v) * d, q]; return [kedja([p(0.02, -0.002, 0.029), p(l * 0.55, -0.01, 0.023), p(l, -0.013, 0.018)], { k: 0.014, del: 'ta' }), kedja([p(l, -0.012, 0.014), p(l + 0.038, -0.02, 0.005)], { k: 0.004, del: 'klo' })]; })], 0.0075);
+      yield* yta(f, [kedja([[0, 0.02, -0.005, 0.04], [0, -0.004, 0.01, 0.036, 1.2]], { k: 0.02, del: 'ben' }), ...[[-0.42, 0.165], [0, 0.215], [0.42, 0.17]].flatMap(([v, l]) => { const p = (d, y, q) => [Math.sin(v) * d, y, Math.cos(v) * d, q]; return [kedja([p(0.02, -0.004, 0.026), p(l * 0.55, -0.013, 0.019), p(l, -0.017, 0.014)], { k: 0.014, del: 'ta' }), kedja([p(l, -0.012, 0.014), p(l + 0.038, -0.02, 0.005)], { k: 0.004, del: 'klo' })]; })], 0.0075);
     } else for (const [g, n] of [[b, 'ben'], [u, 'tars'], [f, 'fot']]) { const sp = led(g, 0, 0, 0); sp.scale.x = -1; for (const m of leder[n][0].children) if (m.isMesh) sp.add(m.clone()); }
     leder.ben.push(b); leder.tars.push(u); leder.fot.push(f);
   }
@@ -175,7 +175,7 @@ function* moa(fig) {
     bal.rotation.set(0.02 + 0.015 * sin(2 * fas) * styrka, 0, 0.03 * cos(fas) * styrka);
     hals.rotation.set(0.05 * sin(2 * fas + 0.6) * styrka + (1 - styrka) * 0.12, 0.05 * sin(fas) * styrka + 0.18 * (1 - styrka), 0); // huvudet gungar i takt med stegen
     const ner = max(...[0, 1].map(i => { const a = leder.ben[i].rotation.x; const b = a + leder.tars[i].rotation.x, ta = b + leder.fot[i].rotation.x;
-      return -hojd(L1, a) - hojd(L2, b) + max(0.032 * cos(ta), 0.03 * cos(ta) + 0.2 * sin(ta)); }));
+      return -hojd(L1, a) - hojd(L2, b) + max(0.032 * cos(ta), 0.03 * cos(ta) + 0.235 * sin(ta)); }));
     for (const g of leder.ben) g.position.y = ner;
     bal.position.y = ner + 0.12;
   };
@@ -210,7 +210,7 @@ export const ARTER = {
 };
 
 // Bergsmoan: figuren och källan för varje drag står i docs/beslut/2026-12-25-utbredning-arter-4965.md
-ARTER.moa = { px: [118, 88], bygg: moa };
+ARTER.moa = { px: [112, 66], bygg: moa };
 // Djuren finns redan i js/figurer-djur.js: fram är +x, och de hämtas först när de behövs
 ARTER.mammoth = { px: [96, 74], djur: 'woolly-mammoth' };
 ARTER['giant-deer'] = { px: [116, 74], istid: 'giant-deer' };

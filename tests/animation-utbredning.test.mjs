@@ -90,5 +90,7 @@ test('Moafåglarna: modellen och fynden hålls isär, och texten säger att fär
   assert.deepEqual(fynd.map(r => r.slice(5)), [[1287, 1391], [1370, 1400], [1300, 1420]]); // Wood m.fl. 2012, Wood och Wilmshurst 2019, Anderson m.fl. 2010
   assert.equal(Math.max(...modell.map(r => r[6])), 1567); // Tomlinson m.fl. 2023
   assert.ok(m.places.every(p => fynd.includes(m.rows[p.row])), 'bara fynd får skylt');
-  for (const [l, ord] of Object.entries({ sv: 'datormodell', en: 'computer model', de: 'Computermodell', es: 'modelo informático', fr: 'modèle informatique' })) assert.ok(post.caption[l].includes(ord) && post.steps[2].text[l].includes(ord), l);
+  for (const [l, ord] of Object.entries({ sv: 'datormodell', en: 'computer model', de: 'Computermodell', es: 'modelo informático', fr: 'modèle informatique' })) assert.ok(post.caption[l].includes(ord) && post.steps[0].text[l].includes(ord), l);
+  const prickar = post.steps[2]; // steget om prickarna visas medan de syns
+  assert.ok(prickar.text.sv.startsWith('Prickarna') && m.years.find(y => y[0] === prickar.at)[1] < Math.min(...fynd.map(r => r[6])));
 });
