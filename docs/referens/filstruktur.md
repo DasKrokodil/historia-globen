@@ -73,7 +73,9 @@ js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för sky
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp, Titanic och isberget; används av provläget 3D-figurer och av scenen rutt (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-byggdelar.js  provläget 3D-figurer: naturstenar, klippa, pelare och trappor som flera byggnader delar (#4906)
 js/figurer-byggnader-hus.js  provläget 3D-figurer: palats, hus, broar och torn efter mått och foton (#4906)
+js/figurer-byggnader-tempel.js  provläget 3D-figurer: tempel, pyramider och heliga platser efter mått och foton (#4906)
 js/figurer-byggnader-tro.js  provläget 3D-figurer: kyrkor, moskéer och gravmonument efter mått och foton (#4906)
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
@@ -88,6 +90,8 @@ js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#469
 js/figurer-farkoster.js       provläget 3D-figurer: farkoster till sjöss efter riktiga förebilder: Trieste, Endeavour, egyptiskt skepp, Fultons ångbåt (#4906)
 js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga förebilder: radio, telefon, filmkamera, ENIAC, sejdel, bryggeri, bärsäck, surdo (#4906)
 js/figurer-satelliter.js      provläget 3D-figurer: tio små satelliter efter riktiga förebilder, från Sputnik 1 till Omid (#4906)
+js/figurer-rymdskepp.js       provläget 3D-figurer: Vostok, Saljut 1, Mirs kärnmodul, Shenzhou, Zarja och Buran efter riktiga förebilder (#4906)
+js/figurer-batar.js           provläget 3D-figurer: Pesse-, Dufuna-, La Marmotta- och Anawekakanoterna, den polynesiska kanoten, Belitungvraket och Osebergskeppet (#4906)
 js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, diesellok, Wright Flyer (#4906)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)

@@ -40,24 +40,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
         box(fig, 0.04, 0.06, 0.01, MORKT, x, y + 0.06, z + 0.083, false);
       }
     },
-    // Petra: fasad uthuggen i röd klippa, pelare nedtill, delad gavel och rund paviljong med urna upptill
-    'petra-facade'(fig) {
-      bas(fig, 1.1, 0.55, SAND, 0.04);
-      box(fig, 1.05, 1.3, 0.16, 0xa9603f, 0, 0.69, -0.14);
-      for (const x of [-0.45, 0.45]) box(fig, 0.17, 1.22, 0.3, 0xb46a48, x, 0.65, -0.02);
-      for (const x of [-0.29, -0.11, 0.11, 0.29]) cyl(fig, 0.032, 0.036, 0.46, ROSA, x, 0.27, 0.05, 10);
-      box(fig, 0.7, 0.08, 0.16, ROSA, 0, 0.54, 0.01);
-      platt(fig, [[-0.24, 0], [0.24, 0], [0, 0.13]], 0.1, ROSA, 0, 0.58, 0.02);
-      box(fig, 0.13, 0.3, 0.02, MORKT, 0, 0.19, -0.05, false);
-      for (const s of [-1, 1]) {
-        for (const x of [0.17, 0.31]) cyl(fig, 0.025, 0.028, 0.27, ROSA, s * x, 0.85, 0.02, 8);
-        box(fig, 0.2, 0.05, 0.14, ROSA, s * 0.24, 1.01, 0);
-        platt(fig, [[0, 0], [s * 0.2, 0], [0, 0.11]], 0.12, ROSA, s * 0.14, 1.035, 0);
-      }
-      cyl(fig, 0.095, 0.095, 0.3, ROSA, 0, 0.87, 0.02, 12);
-      kon(fig, 0.13, 0.12, ROSA, 0, 1.08, 0.02, 12);
-      klot(fig, 0.045, ROSA, 0, 1.17, 0.02);
-    },
     // Big Ben: smalt klocktorn med urtavlor och spetsigt tak
     'clock-tower-london'(fig) {
       const s = 0xcdb27a, tak = 0x4f5d5a;
