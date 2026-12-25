@@ -45,7 +45,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const px = globe._pxWorld();
       (slut(ms) ? SLUT : signalVid(tr.play, ms).lagen).forEach((u, i) => { for (const { m, storlek } of prickar[i]) { m.visible = u !== null; if (u === null) continue; m.material.opacity = slut(ms) ? mjuk(post.duration - 500, post.duration, ms) : Math.min(1, u / 0.06, (1 - u) / 0.06); m.position.copy(punkt(u)); m.scale.setScalar((smal() ? 5 : 6) * storlek * px); } });
       const { lat, lon } = scen.kamera(), uppat = latLonToVec3(lat + 90, lon).normalize();
-      for (const { fig, at } of figurer) stall(fig, latLonToVec3(at[0], at[1], R * 1.004), uppat, (smal() ? 40 : 56) * px);
+      for (const { fig, at } of figurer) stall(fig, latLonToVec3(at[0], at[1], R * 1.004), uppat, (smal() ? 52 : 66) * px);
       for (const { ms: nar, lapp } of skyltar) lapp.tand(ms >= nar);
       return datum;
     },

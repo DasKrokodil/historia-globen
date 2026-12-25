@@ -52,7 +52,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   /** Hur långt kameran har backat, 0 till 1. */
   const ute = ms => (sista.hog ? mjuk(sista.fran, sista.fran + 2200, ms) : 0);
 
-  const STORLEK = () => (smal() ? 46 : 58); // figurernas mått i pixlar
+  const STORLEK = () => (smal() ? 46 : 58); // figurernas mått i pixlar; de låga har långa, tunna spröt och ritas större
   const scen = {
     egenKlocka: true, utanSken: true,
     rita(ms) {
@@ -76,7 +76,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
           const [lo2, la2] = satellitVid(s.b, tid + 0.5), fram = latLonToVec3(la2, lo2 - jordvridning(tid), p.length()).sub(p).normalize(), upp = s.hog ? uppat.clone() : p.clone().normalize();
           const x = fram.addScaledVector(upp, -fram.dot(upp)).normalize();
           s.fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, upp, x.clone().cross(upp)));
-          s.fig.position.copy(p); s.fig.scale.setScalar(STORLEK() * px); s.fig.tona(syns ? kvar : 0);
+          s.fig.position.copy(p); s.fig.scale.setScalar(STORLEK() * (s.hog ? 1 : 1.55) * px); s.fig.tona(syns ? kvar : 0);
         }
         if (s.lod) { // linjen rakt ner till platsen som satelliten står över
           const mark = p.clone().setLength(R), l = p.clone().sub(mark);
