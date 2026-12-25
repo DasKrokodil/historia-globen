@@ -594,6 +594,99 @@
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
     {
+      "event": "neandertalare",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "higham-2014-neandertal",
+        "demuro-2019-sima",
+        "harvati-2019-apidima",
+        "profico-2023-altamura",
+        "jacobs-2025-denisova-chronology",
+        "cerrito-2022-krapina",
+        "deviese-2017-vindija",
+        "peyregne-2019-neandertal",
+        "deviese-2021-belgien",
+        "andreeva-2022-mezmaiskaya",
+        "pinhasi-2011-mezmaiskaya",
+        "pomeroy-2026-shanidar",
+        "ekshtain-2019-ein-qashish",
+        "heydari-guran-2021-bawa-yawan",
+        "mafessoni-2020-chagyrskaya",
+        "pigott-2025-krim",
+        "coco-2025-neandertal-rutter",
+        "galvan-2014-el-salt",
+        "zilhao-2017-cueva-anton",
+        "wood-2013-iberia",
+        "gomez-olivencia-2018-kebara",
+        "weaver-2009-neandertal",
+        "wales-2012-neandertal-klader"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd och arvsmassa. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Tomma ytor kan sakna fynd, inte människor. Europa är bäst utgrävt. Figurens väg är ritad av oss, och kusten är dagens. Forskarna är oense om slutet: för cirka 40 000 år sedan, eller några tusen år senare i Spanien.",
+        "en": "An interpretation of dated finds and DNA. The areas are approximate and are not borders, and we chose their size. Empty areas may lack finds, not people. Europe is the best excavated. We drew the figure’s route, and the coastline is today’s. Scholars disagree on the end: about 40,000 years ago, or a few thousand years later in Spain.",
+        "de": "Eine Deutung aus datierten Funden und Erbgut. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. Europa ist am besten erforscht. Den Weg der Figur haben wir gezeichnet, die Küste ist die heutige. Die Forschung ist uneins über das Ende: vor etwa 40 000 Jahren oder in Spanien einige Tausend Jahre später.",
+        "es": "Una interpretación a partir de hallazgos datados y ADN. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. Europa es la mejor excavada. La ruta de la figura la hemos trazado nosotros y la costa es la actual. Los investigadores discrepan sobre el final: hace unos 40 000 años, o unos miles de años después en España.",
+        "fr": "Une interprétation à partir de vestiges datés et de l’ADN. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Les zones vides manquent peut-être de vestiges, pas d’habitants. L’Europe est la mieux fouillée. Nous avons tracé le trajet de la figure, et la côte est celle d’aujourd’hui. Les chercheurs divergent sur la fin : il y a environ 40 000 ans, ou quelques milliers d’années plus tard en Espagne."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: de äldsta fynden här ligger i Spanien.",
+            "en": "An interpretation, not borders: the oldest finds here are in Spain.",
+            "de": "Eine Deutung, keine Grenzen: Die ältesten Funde hier liegen in Spanien.",
+            "es": "Una interpretación, no fronteras: los hallazgos más antiguos están en España.",
+            "fr": "Une interprétation, pas des frontières : les plus anciens vestiges sont en Espagne."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "Senare finns fynd från Medelhavet till Altajbergen i Sibirien.",
+            "en": "Later there are finds from the Mediterranean to the Altai Mountains in Siberia.",
+            "de": "Später gibt es Funde vom Mittelmeer bis zum Altai in Sibirien.",
+            "es": "Más tarde hay hallazgos desde el Mediterráneo hasta el Altái, en Siberia.",
+            "fr": "Plus tard, des vestiges vont de la Méditerranée à l’Altaï, en Sibérie."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "Arvsmassan visar att en grupp rörde sig österut till Altaj. Vägen är okänd.",
+            "en": "DNA shows that one group moved east to the Altai. The route is unknown.",
+            "de": "Das Erbgut zeigt: Eine Gruppe zog nach Osten zum Altai. Der Weg ist unbekannt.",
+            "es": "El ADN muestra que un grupo fue hacia el este, al Altái. La ruta se desconoce.",
+            "fr": "L’ADN montre qu’un groupe gagna l’Altaï, à l’est. Le trajet est inconnu."
+          }
+        },
+        {
+          "at": 12800,
+          "text": {
+            "sv": "För omkring 50 000 år sedan börjar spåren ta slut, trakt för trakt.",
+            "en": "Around 50,000 years ago the traces begin to end, region by region.",
+            "de": "Vor rund 50 000 Jahren enden die Spuren nach und nach, Region für Region.",
+            "es": "Hace unos 50 000 años los rastros empiezan a acabarse, región por región.",
+            "fr": "Il y a environ 50 000 ans, les traces cessent peu à peu, région par région."
+          }
+        },
+        {
+          "at": 16200,
+          "text": {
+            "sv": "För cirka 40 000 år sedan är nästan alla borta. Slutet i Spanien är omstritt.",
+            "en": "By about 40,000 years ago almost all are gone. The end in Spain is disputed.",
+            "de": "Vor etwa 40 000 Jahren sind fast alle fort. Das Ende in Spanien ist umstritten.",
+            "es": "Hace unos 40 000 años casi todos han desaparecido. El final en España se discute.",
+            "fr": "Il y a environ 40 000 ans, presque tous ont disparu. La fin en Espagne fait débat."
+          }
+        }
+      ],
+      "track": "data/animationer/neandertalare.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",

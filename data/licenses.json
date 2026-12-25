@@ -632,20 +632,24 @@
     {
       "license": "CC BY (enligt Europe PMC)",
       "sourceIds": [
+        "andreeva-2022-mezmaiskaya",
         "arenas-2020-philippines-mtdna",
         "beyer-2021-climatic-windows",
         "borrell-2019-gava",
         "bradshaw-2021-sahul",
         "clarkson-2020-dhaba",
+        "coco-2025-neandertal-rutter",
         "curnoe-2025-gua-dagang",
         "davis-madsen-2026-coopers-ferry",
         "dillehay-2015-monte-verde",
+        "ekshtain-2019-ein-qashish",
         "florin-2020-madjedbebe",
         "freidline-2023-tam-pa-ling",
         "fu-2025-harbin-mtdna",
         "fuentes-2025-naledi-elife",
         "gandini-2025-sahul",
         "gandini-2025-sahul-genomik",
+        "gomez-olivencia-2018-kebara",
         "hallett-2025-human-niche",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
@@ -654,10 +658,13 @@
         "kennedy-2026-mustatil-khaybar",
         "louys-2022-lida-ajer",
         "petrovic-2025-zvejnieki",
+        "pigott-2025-krim",
         "pmc-oleni-ostrov-paleodiet-2026",
         "politis-2016-arroyo-seco",
+        "pomeroy-2026-shanidar",
         "posth-2023-hunter-gatherers",
         "prates-2020-sydamerika",
+        "profico-2023-altamura",
         "shipton-2024-timor",
         "shipton-2026-miniaturization",
         "shriner-keita-2016-route-unresolved",
@@ -667,7 +674,8 @@
         "vidal-2022-omo-kibish",
         "wedage-2019-fa-hien-lena",
         "wooller-2018-bering",
-        "xia-2024-baishiya"
+        "xia-2024-baishiya",
+        "zilhao-2017-cueva-anton"
       ]
     },
     {
@@ -1496,6 +1504,7 @@
         "chatters-2024-anzick-mammut",
         "haas-2020-wilamaya-patjxa",
         "magnavita-2020-tie",
+        "peyregne-2019-neandertal",
         "richards-2015-leluh",
         "salazar-2022-atacama-tsunami",
         "seidensticker-2021-kongo"
@@ -1557,6 +1566,7 @@
       "license": "CC BY-NC-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "logan-2024-ile-ife",
+        "mafessoni-2020-chagyrskaya",
         "magnavita-2023-tie-parlor"
       ]
     },
@@ -11456,6 +11466,22 @@
       "sourceIds": [
         "humanities-institute-hirak",
         "stust-wulingchun"
+      ]
+    },
+    {
+      "license": "Ingen öppen licens (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "cerrito-2022-krapina",
+        "demuro-2019-sima",
+        "deviese-2017-vindija",
+        "deviese-2021-belgien",
+        "galvan-2014-el-salt",
+        "harvati-2019-apidima",
+        "higham-2014-neandertal",
+        "pinhasi-2011-mezmaiskaya",
+        "wales-2012-neandertal-klader",
+        "weaver-2009-neandertal",
+        "wood-2013-iberia"
       ]
     },
     {

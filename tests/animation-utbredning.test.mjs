@@ -1,0 +1,56 @@
+// Proven för arternas utbredning (#4965): scenen omraden med tone. De gemensamma proven ligger i animationer.test.mjs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { omradeStyrka, vandringVid, tidForAr, arVid } from '../js/animationer/bana.js';
+
+const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+const animationer = las('data/moments.json').moments.filter(m => m.scene === 'omraden').map(m => ({ m, tr: las(m.track) }));
+const arter = animationer.filter(a => a.tr.tone);
+const spar = id => arter.find(a => a.m.event === id).tr;
+const bp = y => 1950 - y, sedan = y => 2001 - y; // kalibrerade BP och år sedan, astronomisk årsräkning
+
+test('Ett område tonar in under sitt spann, ut när arten försvinner, och står kvar när slutet är null', () => {
+  const o = { fran: -5000, till: -4000, sist: -2000, borta: -1000 };
+  assert.deepEqual([-5000, -4000, -3000, -2000, -1000].map(ar => omradeStyrka(o, ar)), [0, 1, 1, 1, 0]);
+  assert.equal(omradeStyrka({ fran: -5000, till: -4000, sist: null, borta: null }, 2000), 1);
+  assert.equal(omradeStyrka({ fran: -5000, till: -4000 }, 2000), 1); // bantuexpansionen har inget slut
+});
+
+test('Figuren står still före första och efter sista platsen och är på platserna rätt år', () => {
+  const p = [[-3000, 10, 20], [-2000, 30, 40], [-1000, 50, 80]];
+  const nara = (ar, lat, lon) => { const q = vandringVid(p, ar); assert.ok(Math.abs(q.lat - lat) < 0.01 && Math.abs(q.lon - lon) < 0.01, `${ar}: ${q.lat}, ${q.lon}`); };
+  nara(-9000, 10, 20); nara(-3000, 10, 20); nara(-2000, 30, 40); nara(-1000, 50, 80); nara(0, 50, 80);
+  const mitt = vandringVid(p, -2500); assert.ok(mitt.lat > 10 && mitt.lat < 31 && mitt.lon > 20 && mitt.lon < 40);
+});
+
+for (const { m, tr } of arter) test(`Utbredningen ${m.event}: spannen stämmer, slutbilden hinner fram och texten säger att det är en tolkning`, () => {
+  const kol = Object.fromEntries(tr.columns.map((k, i) => [k, i])), slut = tr.years.at(-1);
+  assert.ok(m.duration >= slut[0] + 900, 'slutbilden behöver 900 ms');
+  assert.ok(tr.rows.length <= 18, 'skuggningen rymmer 18 områden');
+  for (const r of tr.rows) {
+    assert.ok(r[kol.from] < r[kol.to], `${r}`);
+    if (r[kol.last] === null) { assert.equal(r[kol.gone], null); continue; }
+    assert.ok(r[kol.to] <= r[kol.last] && r[kol.last] < r[kol.gone] && r[kol.gone] <= slut[1], `${r}`);
+  }
+  assert.ok(tr.rows.every(r => r[kol.from] >= tr.years[0][1]));
+  if (tr.walk) {
+    const ar = tr.walk.points.map(p => p[0]); assert.deepEqual(ar, ar.toSorted((a, b) => a - b));
+    const ordlista = las('data/ui/sv.json'); assert.ok(ordlista[`animation.figure.${tr.walk.form}`]);
+  }
+  for (const [l, ord] of Object.entries({ sv: 'tolkning', en: 'interpretation', de: 'Deutung', es: 'interpretación', fr: 'interprétation' })) for (const s of [m.steps[0].text, m.caption]) assert.ok(s[l].includes(ord), l);
+  assert.ok(m.caption.sv.includes('inga gränser') && m.caption.sv.includes('kusten är dagens'));
+  const art = las('data/arter.json').species.find(s => s.id === m.event || s.id === { 'jebel-irhoud': 'sapiens' }[m.event]);
+  if (art) assert.equal(tr.tone, art.color, 'samma färg som i data/arter.json');
+});
+
+test('Neandertalarna: spannen är källornas', () => {
+  const tr = spar('neandertalare'), r = tr.rows;
+  assert.deepEqual(r[0].slice(3, 5), [sedan(460000), sedan(430000)]); // Demuro m.fl. 2019
+  assert.deepEqual(r[0].slice(5), [bp(41030), bp(39260)]); // Higham m.fl. 2014
+  assert.deepEqual(r[4].slice(3, 5), [sedan(130000), sedan(120000)]); // Cerrito m.fl. 2022
+  assert.deepEqual(r[5].slice(5), [bp(44200), bp(40600)]); // Devièse m.fl. 2021
+  assert.deepEqual(r[10].slice(3, 5), [bp(46130), -43040]); // Pigott m.fl. 2025
+  assert.equal(r[12][6], bp(37100)); // Zilhão m.fl. 2017
+  assert.ok(arVid(tr.years, tidForAr(tr.years, -57000)) >= -57001);
+});
