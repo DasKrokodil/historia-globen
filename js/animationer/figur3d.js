@@ -23,7 +23,7 @@ export function figur3d(bygg, { globe, grupp, mark = false }) {
       if (!lage) return;
       const { p, px, vridning } = lage;
       const tillbaka = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), { camera } = globe;
-      fig.visible = syns > 0 && globe.project(p).facing > 0.02;
+      fig.visible = syns > 0 && globe.project(p).facing > (mark ? 0.1 : 0.02); // den som går skulle längre ut se ut att stå utanför klotet
       if (skugga) skugga.visible = fig.visible;
       if (!fig.visible) return;
       const till = globe.group.worldToLocal(camera.position.clone()).sub(p), avstand = till.length(), mot = till.normalize();

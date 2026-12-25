@@ -197,7 +197,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const p = globe.project(r.mitt), b = r.figur?.px[smal() ? 1 : 0];
       if (r.figur?.mark) { // lutar efter marken: rutan går från fötterna till huvudet
         const t = globe.project(r.figur.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
-        return { ...p, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
+        return { ...p, bredvid: true, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
       }
       return { ...p, ruta: b ? { x: p.x - b / 2, y: p.y - b * 0.95, b, h: b * 0.95 + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
     }),

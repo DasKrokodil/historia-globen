@@ -4059,9 +4059,11 @@ async function run(browser, vp) {
             const figurer = (c.dataset.figurer || '').split(' ').filter(Boolean).map(par);
             return alla.flatMap(e => {
               const r = e.getBoundingClientRect(), till = ([x, y]) => Math.hypot(Math.max(r.left - d.left - x, 0, x - r.right + d.left), Math.max(r.top - d.top - y, 0, y - r.bottom + d.top)), a = till(par(e.dataset.prick));
-              return a > 42 || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
+              const p = par(e.dataset.prick), hog = figurer.some(f => Math.hypot(f[0] - p[0], f[1] - p[1]) < 60); // intill en hög figur får skylten stå lite längre bort
+              return a > (hog ? 62 : 42) || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
             }).join(', ');
           });
+          if (id === 'ibn-battuta-resa' && !await tp.evaluate(() => [...document.querySelectorAll('.animation-etikett')].some(e => e.textContent.includes('Tanger') && e.offsetWidth && e.style.visibility !== 'hidden'))) throw new Error('startorten Tanger saknar namn i slutbilden'); // figuren står intill
           if (fel) throw new Error(`${id}: skyltar vid fel prick eller på en figur: ${fel}`);
           const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
             const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];
