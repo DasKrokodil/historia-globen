@@ -47,27 +47,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0, 0.64, 0], [0, 1.18, 0], 0.033, LJUSTRA);
       klot(fig, 0.055, LJUSTRA, 0, 1.19, 0, [1.3, 0.8, 0.8]);
     },
-    // Anaweka-kanoten: skrov med spant och en havssköldpadda på utsidan
-    'turtle-waka'(fig) {
-      vatten(fig);
-      platta(fig, [[-0.62, 0.55], [-0.42, 0.48], [0.42, 0.48], [0.62, 0.55], [0.45, 0.07], [-0.45, 0.07]], 0.22, TRA);
-      stenDel(fig, lada(0.94, 0.04, 0.02), MORKT, 0, 0.45, 0.12, false);
-      klot(fig, 0.11, 0xd9bd82, 0, 0.27, 0.125, [1, 1.2, 0.25], true);
-      klot(fig, 0.04, 0xd9bd82, 0, 0.42, 0.13, [1, 1, 0.3]);
-      for (const sx of [-1, 1]) for (const sy of [-1, 1]) klot(fig, 0.055, 0xd9bd82, sx * 0.13, 0.27 + sy * 0.09, 0.125, [1.3, 0.55, 0.25]).rotation.z = sx * sy * 0.6;
-    },
-    // Belitungvraket: arabisk dhow på havsbotten, lutad, med krukor
-    'dhow-wreck'(fig) {
-      sockel(fig, 1.05, 0.6, 0xc7ae78);
-      const g = new THREE.Group(); g.rotation.z = -0.14; g.position.y = 0.08; fig.add(g);
-      skrov(g, TRA);
-      ror(g, [-0.05, 0.24, 0], [0.04, 0.82, 0], 0.022, MORKT);
-      ror(g, [-0.28, 0.55, 0.03], [0.34, 0.9, 0.03], 0.016, MORKT);
-      for (const [x, z, f] of [[-0.3, 0.24, 0x7f9a72], [-0.1, 0.25, LERA], [0.3, 0.23, 0x7f9a72]]) {
-        klot(fig, 0.08, f, x, 0.15, z, [1, 1.15, 1], true);
-        ring(fig, 0.033, 0.012, f, x, 0.245, z).rotation.x = Math.PI / 2;
-      }
-    },
     // Columbus: karavell med två råsegel och rött kors
     'cross-caravel'(fig) {
       vatten(fig);
@@ -80,38 +59,12 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       platta(fig, [[-0.1, 1.08], [0.1, 1.13], [-0.1, 1.18]], 0.012, ROTT);
       ror(fig, [-0.1, 1.05, 0], [-0.1, 1.18, 0], 0.008, MORKT);
     },
-    // Dufunakanoten: lång, smal stock som ligger i sanden vid en brunn
-    'buried-logboat'(fig) {
-      sockel(fig, 1.15, 0.6, 0xc7ae78);
-      platta(fig, [[-0.62, 0.3], [-0.45, 0.24], [0.45, 0.24], [0.62, 0.3], [0.5, 0.09], [-0.5, 0.09]], 0.2, 0x7a3f25);
-      stenDel(fig, lada(0.86, 0.015, 0.11), MORKT, 0, 0.248, 0, false);
-      ring(fig, 0.11, 0.045, STEN, 0.38, 0.12, -0.21).rotation.x = Math.PI / 2;
-      for (const [x, z] of [[-0.4, 0.2], [-0.1, 0.22], [0.25, 0.2]]) klot(fig, 0.08, 0xd9bd82, x, 0.08, z, [1.4, 0.55, 0.8]);
-    },
-    // La Marmotta: urholkad ek med tvärslåar och en utriggare
-    'outrigger-logboat'(fig) {
-      vatten(fig);
-      platta(fig, [[-0.57, 0.3], [0.57, 0.3], [0.46, 0.08], [-0.46, 0.08]], 0.2, TRA, -0.1);
-      stenDel(fig, lada(0.94, 0.015, 0.12), MORKT, 0, 0.306, -0.1, false);
-      ror(fig, [-0.4, 0.13, 0.22], [0.4, 0.13, 0.22], 0.05, LJUSTRA);
-      for (const x of [-0.25, 0.25]) bage(fig, [[x, 0.3, -0.1], [x, 0.34, 0.08], [x, 0.15, 0.22]], 0.022, LJUSTRA);
-      for (const x of [-0.14, 0.14]) stenDel(fig, lada(0.045, 0.05, 0.18), LJUSTRA, x, 0.31, -0.1);
-    },
     // H3 i Kuwait: båt av buntad vass tätad med svart bitumen
     'reed-boat'(fig) {
       vatten(fig);
       stenDel(fig, lada(0.64, 0.1, 0.24), SVART, 0, 0.11, 0);
       for (const [z, y] of [[-0.14, 0.22], [0, 0.17], [0.14, 0.22]]) bage(fig, [[-0.55, 0.62, 0], [-0.4, y + 0.1, z * 0.7], [0, y, z], [0.4, y + 0.1, z * 0.7], [0.55, 0.62, 0]], 0.065, VASS);
       for (const x of [-0.27, 0, 0.27]) stenDel(fig, lada(0.035, 0.14, 0.43), MORKT, x, 0.21, 0, false);
-    },
-    // Polynesierna: dubbelkanot med klosegel
-    'double-hull-canoe'(fig) {
-      vatten(fig);
-      for (const z of [-0.17, 0.17]) platta(fig, [[-0.55, 0.36], [-0.38, 0.22], [0.38, 0.22], [0.55, 0.36], [0.38, 0.07], [-0.38, 0.07]], 0.11, TRA, z);
-      stenDel(fig, lada(0.52, 0.035, 0.45), LJUSTRA, 0, 0.245, 0);
-      ror(fig, [0.04, 0.26, 0], [0.04, 0.48, 0], 0.02, MORKT);
-      platta(fig, [[0.04, 0.32], [-0.34, 1.12], [-0.08, 0.92], [0.06, 0.88], [0.2, 0.94], [0.42, 1.14]], 0.025, 0xd9bd82);
-      for (const x of [-0.34, 0.42]) ror(fig, [0.04, 0.3, 0], [x, 1.13, 0], 0.014, MORKT);
     },
     // Cuju: läderboll framför två stolpar med ett nät och en rund öppning
     'cuju-goal'(fig) {

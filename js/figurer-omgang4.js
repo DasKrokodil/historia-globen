@@ -8,7 +8,7 @@ import { TVA, UPP, V, TV, del, grupp, ojamn, tavla } from './figurer-omgang3.js'
 import { Bygge, PUTS, KVADER, TEGEL, PLAT, TRA } from './figurer-murverk.js';
 
 /** Samlar många små delar med samma yta i ett enda nät, så att figuren går fort att rita. */
-class Samling {
+export class Samling {
   pos = []; norm = []; uv = [];
   lagg(geo, pos = [0, 0, 0], rot = [0, 0, 0], skala = [1, 1, 1]) {
     const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, v = V(0, 0, 0);
@@ -51,10 +51,10 @@ function ekerhjul(ring, eker, r, tjock, n, [x, y, z], navl) {
   for (let k = 0; k < n; k++) { const v = k * TV / n, s = k % 2 ? 1 : -1; eker.stav([x + Math.cos(v) * 0.018, y + Math.sin(v) * 0.018, z + s * navl * 0.35], [x + Math.cos(v) * (r - tjock * 2), y + Math.sin(v) * (r - tjock * 2), z], 0.0032, 0.0032, 5); }
   eker.stav([x, y, z - navl / 2], [x, y, z + navl / 2], 0.022, 0.022, 14);
 }
-const smide = (namn = 'o4-smide') => yta(namn, { farg: '#45403a', korn: 1, flack: 0.4, glans: 18 });
-const massing = () => yta('o4-massing', { farg: '#9a7c42', korn: 0.4, flack: 0.3, glans: 45 });
+export const smide = (namn = 'o4-smide') => yta(namn, { farg: '#45403a', korn: 1, flack: 0.4, glans: 18 });
+export const massing = () => yta('o4-massing', { farg: '#9a7c42', korn: 0.4, flack: 0.3, glans: 45 });
 const jarn = () => yta('o4-jarn', { farg: '#5b5a57', korn: 0.8, flack: 0.35, glans: 28 });
-const tra = (namn, farg) => yta(namn, { farg, korn: 0.6, adring: 1.3, flack: 0.32 });
+export const tra = (namn, farg) => yta(namn, { farg, korn: 0.6, adring: 1.3, flack: 0.32 });
 const rep = () => yta('o4-rep', { farg: '#85714e', korn: 0.8, flack: 0.3, rita: (c, N) => { c.strokeStyle = '#4c4c4c'; c.lineWidth = N * 0.05; for (let i = -2; i < 12; i++) { c.beginPath(); c.moveTo(0, i * N / 8); c.lineTo(N, (i + 1.6) * N / 8); c.stroke(); } } });
 
 export const omgang4 = {
