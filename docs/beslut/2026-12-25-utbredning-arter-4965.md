@@ -7,7 +7,7 @@
 2. **Fyra nya, frivilliga fält** i filerna i `data/animationer/`. Utan dem är scenen exakt som förut:
    - `last` och `gone` (två nya kolumner): spannet då arten försvinner ur området. Då krymper det och tonar bort. De är tomma (`null`) när arten finns kvar.
    - `tone`: artens färg. Finns arten i `data/arter.json` används samma färg som där.
-   - `walk`: en figur (`form`) och daterade platser (`points`: år, latitud, longitud) som den går mellan.
+   - `walk`: en figur (`form`) och daterade platser (`points`: år, latitud, longitud) som den går mellan. `gone` är spannet då gruppen är borta och figuren tonar ut.
    - `camera` får ha flera lägen (år, latitud, longitud, zoom), så att kameran kan följa spridningen.
 3. **Inga nya kategorier och inget nytt lager.** Animationen hänger på en befintlig händelse när det finns en.
 4. **Figurerna** ligger i en egen fil, `js/figurer-arter.js`.
@@ -21,6 +21,16 @@
 - Figurens väg är förenklad, och det står i bildtexten. Är ingen riktning belagd (denisovaner) går ingen figur.
 - Slutbilden visar hela den forna utbredningen svagt, annars vore kartan tom när arten är borta.
 - Kartan visar dagens kust, också under istiden.
+
+## Figurerna av människoarter och beslut #1105
+[Beslutet om rekonstruktioner](2026-11-14-rekonstruktioner-av-manniskoarter.md) säger att inget får visas som ingen källa stöder. Därför har figurerna inget hår och inga ansiktsdrag, huvud och händer har samma stenton som statyerna, och hållningen är rak. Detta har de stöd för:
+
+| Figur | Vad källan ger | Vad som är en gissning |
+|---|---|---|
+| Neandertalare | bred nedre bröstkorg och höft (Gómez-Olivencia m.fl. 2018), breda kroppar och korta lemmar (Weaver 2009), enkla, osydda kläder som en poncho (Wales 2012, en modell; Gilligan m.fl. 2024) | skinnets snitt och färg, fotbeklädnaden |
+| Homo sapiens | smalare kropp (Weaver 2009), sydda kläder enligt fynd av sylar och nålar (Gilligan m.fl. 2024) | plaggens snitt och färg |
+
+Gissningen står i animationens ruta.
 
 ## Varför
 Rörelsen och osäkerheten är desamma som i bantuexpansionen. En egen scen hade dubblerat koden för skuggning, skyltar och Platt karta.
