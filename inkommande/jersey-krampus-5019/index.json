@@ -1,0 +1,39 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/1/13/Jersey_Devil_Philadelphia_Post_1909.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "jersey-devil-1909.jpg",
+   "bytes": 77012,
+   "sha256": "fac4f8fa87f28aa01cb090569626876125124e634a034c70b99c2d6099a3fe80",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Jersey_Devil_Philadelphia_Post_1909.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=content&rvslots=main&titles=File:Jersey_Devil_Philadelphia_Post_1909.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "jerseydevil-filsida.json",
+   "bytes": 643,
+   "sha256": "9641da04f871d4dc6926374191df6724c913eb8ea5918719c9a3f135ad0bec05",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=content&rvslots=main&titles=File:Jersey_Devil_Philadelphia_Post_1909.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=revisions%7Cglobalusage%7Cimageinfo&iiprop=url%7Csize%7Cextmetadata&rvprop=content&rvslots=main&titles=File:Gruss_vom_Krampus.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "krampus-filsida.json",
+   "bytes": 4614,
+   "sha256": "e9e9d0bc4b9b9192791d031a4538510c87ffa1c2fcdf74feede7e50feaf2a4f9",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=revisions%7Cglobalusage%7Cimageinfo&iiprop=url%7Csize%7Cextmetadata&rvprop=content&rvslots=main&titles=File:Gruss_vom_Krampus.jpg",
+   "datum": "2026-12-25"
+  }
+ ],
+ "stoppad": null
+}
