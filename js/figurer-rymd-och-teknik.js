@@ -79,6 +79,33 @@ function csm(g) {
   for (const [x, z] of [[-0.42, 0], [0.42, 0], [0, -0.42], [0, 0.42]]) del(g, svarv([[0.05, 0], [0.3, 0.09], [0.38, 0.2]], 16), VITT, 3.1 + x, -0.9, z).material.side = THREE.DoubleSide; // riktantennen
 }
 
+/** Rymdfärjan på startplattan. tank: tankens färg, mellandel: ringen mellan tankens två kärl. */
+function rymdfarja(fig, tank, mellandel) {
+  const M = 0.0241; // figurens mått per meter
+  const g = new THREE.Group(); g.scale.setScalar(M); fig.add(g);
+  del(g, svarv([[0, 9], [2.8, 9.4], [4.2, 11], [4.2, 41], ...nos(4.2, 41, 15, 0.25), [0, 56.4]]), tank, 0, 0, -3.5);
+  del(g, svarv([[4.24, 34.1], [4.24, 41]]), mellandel, 0, 0, -3.5);
+  for (const x of [-6.35, 6.35]) {
+    del(g, svarv([[2.4, 0], [1.9, 3], [1.85, 4], [1.85, 39], [1.1, 43.5], [0.35, 45.2], [0, 45.4]]), VITT, x, 0, -3.5);
+    for (const y of [4.2, 13, 22, 31]) del(g, svarv([[1.88, y], [1.88, y + 0.35]]), STAL, x, 0, -3.5);
+  }
+  const o = new THREE.Group(); o.position.set(0, 5.5, 4.1); g.add(o); // färjan med nosen uppåt och buken mot tanken
+  del(o, svarv([[2.4, 2], [2.75, 5], [2.75, 27.5], [2.6, 30], [2.1, 33.2], [1.4, 35.6], [0.6, 36.9], [0, 37.2]]), VITT, 0, 0, 0.2);
+  del(o, svarv([[1.48, 35.45], [0.62, 36.95], [0, 37.3]]), 0x4c4a48, 0, 0, 0.2); // nosen av kolfiber
+  const vinge = k => [[0, 2], [11.9 + k, 3], [11.9 + k, 7 + k], [5.6 + k, 13.6 + k], [2.6, 28 + k], [0, 28]];
+  for (const x of [-1, 1]) {
+    platt(o, vinge(0).map(([a, b]) => [a * x, b]), 0.7, VITT, -1.6);
+    platt(o, vinge(0.35).map(([a, b]) => [a * x, b]), 0.35, MORKT, -2.1); // den svarta undersidan och framkanten
+    del(o, svarv([[0.9, 1.5], [1.5, 3], [1.5, 6.5], [0.7, 9.5], [0, 10]]), VITT, x * 2.1, 0, 2.2); // motorgondolen
+    del(o, stolpe(0.75, 1.2, 2.6), MORKT, x * 1.45, 0.9, -0.4);
+    platt(o, [[x * 0.25, 31.3], [x * 1.9, 30.6], [x * 1.7, 32], [x * 0.25, 32.9]], 0.3, MORKT, 2.42).rotation.x = -0.02; // fönstren
+  }
+  del(o, stolpe(0.75, 1.2, 2.6), MORKT, 0, 0.9, 1.9);
+  linjer(o, [[[0, 9, 2.97], [0, 27.4, 2.97]], ...[9, 18, 27.4].flatMap(y => [[[-1.7, y, 2.4], [0, y, 2.98]], [[0, y, 2.98], [1.7, y, 2.4]]])].flat(), STAL); // lastrummets dörrar
+  const fena = new THREE.Group(); fena.position.z = 0; fena.rotation.y = -Math.PI / 2; o.add(fena);
+  platt(fena, [[2.4, 3.2], [10.6, 0.2], [10.6, 3], [2.6, 12]], 0.55, VITT); platt(fena, [[2.6, 2.6], [10.62, -0.4], [10.62, 0.6], [2.6, 3.9]], 0.6, 0x9a9a97);
+}
+
 /** Figurerna till scenerna, utan sockel och stativ. */
 const FRIA = {
   // Goddards raket 1926 efter NASA:s ritning och fotot från uppskjutningsdagen, med längden 1: motorn överst, tankarna underst under en skyddande kon,
@@ -103,31 +130,9 @@ const FRIA = {
     }
   },
   // Rymdfärjan på startplattan, i skala efter måtten: tanken 47 m hög och 8,4 m bred, startraketerna 45 m och 3,7 m, färjan 37 m lång och 24 m mellan vingspetsarna
-  'shuttle-orange-tank'(fig) {
-    const M = 0.0241; // figurens mått per meter
-    const g = new THREE.Group(); g.scale.setScalar(M); fig.add(g);
-    del(g, svarv([[0, 9], [2.8, 9.4], [4.2, 11], [4.2, 41], ...nos(4.2, 41, 15, 0.25), [0, 56.4]]), SKUM, 0, 0, -3.5);
-    del(g, svarv([[4.24, 34.1], [4.24, 41]]), 0x96583a, 0, 0, -3.5);
-    for (const x of [-6.35, 6.35]) {
-      del(g, svarv([[2.4, 0], [1.9, 3], [1.85, 4], [1.85, 39], [1.1, 43.5], [0.35, 45.2], [0, 45.4]]), VITT, x, 0, -3.5);
-      for (const y of [4.2, 13, 22, 31]) del(g, svarv([[1.88, y], [1.88, y + 0.35]]), STAL, x, 0, -3.5);
-    }
-    const o = new THREE.Group(); o.position.set(0, 5.5, 4.1); g.add(o); // färjan med nosen uppåt och buken mot tanken
-    del(o, svarv([[2.4, 2], [2.75, 5], [2.75, 27.5], [2.6, 30], [2.1, 33.2], [1.4, 35.6], [0.6, 36.9], [0, 37.2]]), VITT, 0, 0, 0.2);
-    del(o, svarv([[1.48, 35.45], [0.62, 36.95], [0, 37.3]]), 0x4c4a48, 0, 0, 0.2); // nosen av kolfiber
-    const vinge = k => [[0, 2], [11.9 + k, 3], [11.9 + k, 7 + k], [5.6 + k, 13.6 + k], [2.6, 28 + k], [0, 28]];
-    for (const x of [-1, 1]) {
-      platt(o, vinge(0).map(([a, b]) => [a * x, b]), 0.7, VITT, -1.6);
-      platt(o, vinge(0.35).map(([a, b]) => [a * x, b]), 0.35, MORKT, -2.1); // den svarta undersidan och framkanten
-      del(o, svarv([[0.9, 1.5], [1.5, 3], [1.5, 6.5], [0.7, 9.5], [0, 10]]), VITT, x * 2.1, 0, 2.2); // motorgondolen
-      del(o, stolpe(0.75, 1.2, 2.6), MORKT, x * 1.45, 0.9, -0.4);
-      platt(o, [[x * 0.25, 31.3], [x * 1.9, 30.6], [x * 1.7, 32], [x * 0.25, 32.9]], 0.3, MORKT, 2.42).rotation.x = -0.02; // fönstren
-    }
-    del(o, stolpe(0.75, 1.2, 2.6), MORKT, 0, 0.9, 1.9);
-    linjer(o, [[[0, 9, 2.97], [0, 27.4, 2.97]], ...[9, 18, 27.4].flatMap(y => [[[-1.7, y, 2.4], [0, y, 2.98]], [[0, y, 2.98], [1.7, y, 2.4]]])].flat(), STAL); // lastrummets dörrar
-    const fena = new THREE.Group(); fena.position.z = 0; fena.rotation.y = -Math.PI / 2; o.add(fena);
-    platt(fena, [[2.4, 3.2], [10.6, 0.2], [10.6, 3], [2.6, 12]], 0.55, VITT); platt(fena, [[2.6, 2.6], [10.62, -0.4], [10.62, 0.6], [2.6, 3.9]], 0.6, 0x9a9a97);
-  },
+  'shuttle-orange-tank'(fig) { rymdfarja(fig, SKUM, 0x96583a); },
+  // STS-1: de två första färdernas tank var målad vit (#4906)
+  'shuttle-stack'(fig) { rymdfarja(fig, VITT, 0xd2cfc6); },
   // Poldhu i december 1901: två master med en lina emellan, 48 meter höga och 60 meter isär som Marconi själv anger (Wikipedia säger 61 meter höga), och trådar i solfjäderform ner till stationshuset. De var omkring femtio; tretton är ritade, så att de går att se var för sig
   'fan-antenna'(fig) {
     const topp = 0.8;
@@ -272,6 +277,7 @@ export function rymdOchTeknik() {
       FRIA['goddard-frame'](g); FRIA['goddard-rocket'](g);
     },
     'shuttle-orange-tank': FRIA['shuttle-orange-tank'],
+    'shuttle-stack': FRIA['shuttle-stack'],
     'fan-antenna': FRIA['fan-antenna'],
     'grain-ship': FRIA['grain-ship'],
   };
