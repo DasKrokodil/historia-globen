@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']), vandrare3d = new Set(['ibn-battuta-resa']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4031,6 +4031,7 @@ async function run(browser, vp) {
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
             // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
             // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            if (skepp3d.has(id)) await tp.waitForTimeout(1000); // skeppet vänder just efter stegbytet och syns då rakt framifrån en kort stund
             await tp.evaluate(() => { window.frysTid = performance.now(); });
             await tp.waitForTimeout(500);
             const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
@@ -4046,8 +4047,8 @@ async function run(browser, vp) {
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas
-            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas. Vandraren (#4901) har en brun mantel och ingen ljus siluett
+            const syns = vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
             if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
@@ -4064,9 +4065,11 @@ async function run(browser, vp) {
             const figurer = (c.dataset.figurer || '').split(' ').filter(Boolean).map(par);
             return alla.flatMap(e => {
               const r = e.getBoundingClientRect(), till = ([x, y]) => Math.hypot(Math.max(r.left - d.left - x, 0, x - r.right + d.left), Math.max(r.top - d.top - y, 0, y - r.bottom + d.top)), a = till(par(e.dataset.prick));
-              return a > 42 || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
+              const p = par(e.dataset.prick), hog = figurer.some(f => Math.hypot(f[0] - p[0], f[1] - p[1]) < 60); // intill en hög figur får skylten stå lite längre bort
+              return a > (hog ? 62 : 42) || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
             }).join(', ');
           });
+          if (id === 'ibn-battuta-resa' && !await tp.evaluate(() => [...document.querySelectorAll('.animation-etikett')].some(e => e.textContent.includes('Tanger') && e.offsetWidth && e.style.visibility !== 'hidden'))) throw new Error('startorten Tanger saknar namn i slutbilden'); // figuren står intill
           if (fel) throw new Error(`${id}: skyltar vid fel prick eller på en figur: ${fel}`);
           const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
             const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];

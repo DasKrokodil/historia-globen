@@ -2892,11 +2892,6 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
-.prova-vandrare { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; } /* förslagen på en vandrare (#4901) */
-.prova-vandrare span { display: inline-flex; gap: 4px; }
-.prova-vandrare button { min-width: 32px; min-height: 32px; font: inherit; text-align: center; justify-content: center; }
-.prova-vandrare button[aria-pressed="true"] { background: var(--brass); color: var(--night); border-radius: 6px; text-decoration: none; }
-@media (max-width: 760px) { .prova-vandrare button { min-width: 44px; min-height: 44px; } }
 body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: none; } /* annars täcks raden om att figuren inte är en verklig person (#4695) */
 #prova-folj, #prova-resa { min-height: 32px; font: inherit; }
 #prova-resa[hidden] { display: none; }
