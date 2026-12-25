@@ -47,6 +47,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986, Tambora 1815, Thera, Campi Flegrei |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
+| Långsam spridning utan känd väg (byggd) | `omraden` | latitud, longitud, radie i km, från och till vilket år området nås | ungefärliga områden och årtal, helst med spann | Bantuexpansionen |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
