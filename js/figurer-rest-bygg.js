@@ -117,20 +117,5 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, m = port(t, 0.045, 0.09, MORKT, Math.sin(a) * 0.137, 1.11, Math.cos(a) * 0.137); m.rotation.y = a; }
       cyl(t, 0.15, 0.15, 0.025, VITT, 0, 1.248, 0, 14);
     },
-    // Ambumstenen: liten blank mörk stenfigur, sittande med lång nos och armar runt en rund kropp
-    'ambum-figure'(fig) {
-      const s = 0x4f4a44, m = 0x3b3732;
-      bas(fig, 0.7, 0.5, 0x8d8478, 0.1);
-      const klot = (x, y, r, sx, sy, sz) => stenDel(fig, new THREE.SphereGeometry(r, 14, 10), s, x, y, 0, false).scale.set(sx, sy, sz);
-      klot(-0.04, 0.38, 0.28, 0.95, 1.05, 0.8);
-      bage(fig, [[-0.08, 0.55, 0], [-0.1, 0.8, 0], [0, 0.95, 0]], 0.09, s, 10);
-      klot(0.02, 0.96, 0.13, 1.1, 0.9, 0.9);
-      bage(fig, [[0.08, 0.96, 0], [0.24, 0.9, 0], [0.33, 0.78, 0]], 0.048, s, 10);
-      for (const z of [-0.2, 0.2]) {
-        bage(fig, [[-0.14, 0.66, z * 0.6], [0.04, 0.48, z * 1.15], [0.23, 0.34, z * 0.7]], 0.045, m, 14);
-        stenDel(fig, new THREE.SphereGeometry(0.022, 8, 6), MORKT, 0.07, 1.01, z * 0.54, false);
-      }
-      klot(0.03, 0.15, 0.13, 1.5, 0.5, 1.2);
-    },
   };
 }

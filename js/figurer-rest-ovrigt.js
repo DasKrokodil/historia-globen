@@ -40,13 +40,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Paddeln från Åkermyra: långsmalt blad och skaft, stående i mossen
-    'bog-paddle'(fig) {
-      sockel(fig, 0.6, 0.35, 0x4d3d25);
-      platta(fig, [[0, 0.07], [0.12, 0.18], [0.15, 0.4], [0.1, 0.58], [0.03, 0.68], [-0.03, 0.68], [-0.1, 0.58], [-0.15, 0.4], [-0.12, 0.18]], 0.05, LJUSTRA);
-      ror(fig, [0, 0.64, 0], [0, 1.18, 0], 0.033, LJUSTRA);
-      klot(fig, 0.055, LJUSTRA, 0, 1.19, 0, [1.3, 0.8, 0.8]);
-    },
     // Columbus: karavell med två råsegel och rött kors
     'cross-caravel'(fig) {
       vatten(fig);
