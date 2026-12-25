@@ -7,11 +7,11 @@ import { bland, brus, mjuk } from './jordens-skulptur.js';
 
 const KANT = 0x3b2813; // konturlinjernas färg i stenDel
 /** Figurer där första delen hör till förlagan (terrass, podium, ram, vatten i en anläggning), eller där inget står utan den. */
-export const MED_GRUND = new Set(['stupa', 'white-dome', 'golden-stupa', 'opera-shells', 'temple-of-heaven', 'five-roof-temple', 'mountain-terraces',
+export const MED_GRUND = new Set(['stupa', 'golden-stupa', 'opera-shells', 'temple-of-heaven', 'five-roof-temple', 'mountain-terraces',
   'printing-press', 'telephone', 'steam-engine', 'simple-microscope', 'irrigation-channels', 'coil-magnet', 'glowing-tubes', 'stepped-reservoir',
   'floating-gardens', 'split-river-islet', 'ether-inhaler', 'pendulum-fax', 'phonautograph-funnel', 'tiered-water-clock', 'thermometer', 'open-book-lectern', 'numeral-book-page',
   'eye-pinhole-ray', 'home-computer', 'sphinx', 'monolith', 'poseidon', 'dragon-urn', 'ionic-great-temple', 'stepped-mausoleum', 'alhambra-court', 'graphite-pile', 'sextant-arc',
-  'sundial-gnomon', 'torch-statue', 'king-statue', 'steam-train', 'gundestrup-cauldron', 'crater-lake', 'amphitheatre', 'plank-road']);
+  'sundial-gnomon', 'torch-statue', 'king-statue', 'gundestrup-cauldron', 'crater-lake', 'amphitheatre', 'plank-road']);
 /** Farkoster i rymden: även stolpen de satt på tas bort, så att de hänger fritt ovanför sin skugga. */
 export const FRITT = new Set(['satellite', 'pencil-satellite', 'vostok-sphere', 'drum-comsat', 'top-satellite', 'stage-satellite', 'antenna-ball', 'salyut-station', 'octagon-satellite',
   'polyhedron-satellite', 'mir-core', 'space-telescope', 'zarya-module', 'shenzhou-craft', 'cube-satellite', 'faceted-satellite', 'skylab-station', 'tiangong-station', 'planet-orb']);

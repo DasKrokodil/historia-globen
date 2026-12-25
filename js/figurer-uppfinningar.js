@@ -94,17 +94,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       }
       stenDel(fig, halvklot(0.05), MASSING, 0, 0.19, 0, false);
     },
-    // Första Shinkansen: vit nos med blått band, två vagnar
-    'bullet-train'(fig) {
-      for (const z of [-0.12, 0.12]) stenDel(fig, lada(1.4, 0.03, 0.03), JARN, 0, 0.02, z, false);
-      for (const [x, b] of [[-0.42, 0.46], [0.1, 0.5]]) {
-        stenDel(fig, lada(b, 0.3, 0.3), VITT, x, 0.26, 0);
-        stenDel(fig, lada(b + 0.005, 0.075, 0.305), 0x2457a8, x, 0.3, 0, false);
-        stenDel(fig, lada(b, 0.06, 0.26), SVART, x, 0.09, 0, false);
-      }
-      ror(fig, [0.35, 0.25, 0], [0.68, 0.23, 0], 0.17, VITT, 0.05);
-      stenDel(fig, halvklot(0.06), 0x2457a8, 0.68, 0.23, 0, false).rotation.z = -Math.PI / 2;
-    },
     // Enkel knapptelefon med skärm, som M-Pesa användes på
     'mobile-phone'(fig) {
       sockel(fig, 0.5, 0.3);
