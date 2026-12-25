@@ -48,6 +48,19 @@ function svans({ langd, r0, r1, boj = 0, farg, styrka, intona = 0, runt = 28, de
   return new THREE.Mesh(geo, mjukYta(new THREE.Color(farg), {}, `pow(mot, 1.5) * l * l * ${styrka.toFixed(2)}${intona ? ` * smoothstep(0.0, ${intona.toFixed(2)}, 1.0 - l)` : ''}`));
 }
 
+/** Meteorens spår längs banan k: mjuka kanter, smalt och svagt i början och starkare framåt. fram(andel) visar det till och med andelen 0-1, styrka(v) tonar det. */
+export function rokspar({ kurva, farg, radie, styrka, delar = 240 }) {
+  const geo = new THREE.TubeGeometry(kurva, delar, radie, 14), p = geo.attributes.position, uv = geo.attributes.uv, mitt = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= delar; i++) {
+    kurva.getPointAt(i / delar, mitt);
+    for (let j = 0; j <= 14; j++) { const n = i * 15 + j; v.fromBufferAttribute(p, n).sub(mitt).multiplyScalar(0.35 + 0.65 * mjuk(i / delar / 0.6)).add(mitt); p.setXYZ(n, v.x, v.y, v.z); uv.setY(n, i / delar); }
+  }
+  const m = new THREE.Mesh(geo, mjukYta(farg, {}, `min(1.0, pow(mot, 1.1) * 1.25) * smoothstep(0.0, 0.06, l) * (0.35 + 0.65 * smoothstep(0.0, 0.5, l)) * ${styrka.toFixed(2)}`)), per = geo.index.count / delar;
+  m.fram = andel => geo.setDrawRange(0, Math.floor(delar * Math.max(0, Math.min(1, andel))) * per);
+  m.styrka = a => { m.material.uniforms.a.value = a; };
+  return m;
+}
+
 /** En komet: kantig kärna, ett sken runt den och två svansar. flytta(punkt, bort, styrka, bak, vrid): bort pekar från solen, bak mot kometens väg. */
 export function komet3d({ radie, langd, bredd, avlang = false }) {
   const g = new THREE.Group();
@@ -79,7 +92,7 @@ export function meteor3d({ radie, langd, bitar = 0 }) {
   const hel = new THREE.Mesh(sten(radie, { skala: [1.1, 1, 0.9], fro: 5 }), matt(KARNA, HETT));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 2.5, 32, 24), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.4) * 0.8'));
   const eld = new THREE.Group();
-  eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1 }));
+  eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1, intona: 0.14 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1, intona: 0.14 }));
   const stora = bitar ? [0, 1].map(i => new THREE.Mesh(sten(radie * (i ? 0.62 : 0.74), { skala: [1, 1.15, 0.9], fro: 9 + i }), matt(KARNA, HETT))) : [];
   const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 3 }), matt(KARNA, 0x5a220a)));
   kropp.add(hel, ...stora, ...sma); g.add(eld, kropp, sken);
@@ -142,17 +155,21 @@ const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSki
 /** Skuggan på marken, så att det som ligger där inte ser ut att sväva. */
 const markskugga = (fig, r, styrka) => { const m = mjukSkiva(styrka, 3); m.scale.set(r, 1, r); m.position.y = 0.01; fig.add(m); };
 
+/** En komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans. Gas och stoft döljer kärnan. */
+const kometPaHimlen = (fig, lut, boj) => {
+  natthimmel(fig, 0, 0.66, 0.85, 1);
+  const k = new THREE.Group(); k.position.set(0.22, 0.2, 0); k.rotation.z = Math.PI + lut; fig.add(k);
+  k.add(svans({ langd: 1.15, r0: 0.05, r1: 0.05, farg: GAS, styrka: 2.4 }), svans({ langd: 1.05, r0: 0.07, r1: 0.2, boj, farg: STOFT, styrka: 2.2 }));
+  for (const [r, a] of [[0.2, 'pow(mot, 2.4) * 0.8'], [0.085, 'min(1.0, pow(mot, 0.7) * 1.5)']]) k.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mjukYta(new THREE.Color(0xfff6df), {}, a)));
+  k.children.forEach((d, i) => { d.renderOrder = 5 + i; });
+};
+
 /** Formerna i provläget ?prova=figurer. Det som hör till himlen har ingen fot: det syns i luften ovanför platsen. */
 export function himmel() {
   return {
-    // Tebbutts komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans
-    'two-tailed-comet'(fig) {
-      natthimmel(fig, 0, 0.66, 0.85, 1);
-      const k = new THREE.Group(); k.position.set(0.22, 0.2, 0); k.rotation.z = Math.PI + 0.42; fig.add(k);
-      k.add(svans({ langd: 1.15, r0: 0.05, r1: 0.05, farg: GAS, styrka: 2.4 }), svans({ langd: 1.05, r0: 0.07, r1: 0.2, boj: -0.38, farg: STOFT, styrka: 2.2 }));
-      for (const [r, a] of [[0.2, 'pow(mot, 2.4) * 0.8'], [0.085, 'min(1.0, pow(mot, 0.7) * 1.5)']]) k.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mjukYta(new THREE.Color(0xfff6df), {}, a)));
-      k.children.forEach((d, i) => { d.renderOrder = 5 + i; });
-    },
+    // Halleys komet 1066 och Tebbutts komet 1861
+    'hairy-star'(fig) { kometPaHimlen(fig, 0.6, -0.28); },
+    'two-tailed-comet'(fig) { kometPaHimlen(fig, 0.42, -0.38); },
     // Meteoren över Tjeljabinsk: en het sten med eld bakom sig, just när den bryts sönder
     'meteor-fireball'(fig) {
       const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m);

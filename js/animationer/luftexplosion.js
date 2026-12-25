@@ -5,8 +5,8 @@ import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDecimal } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, radVid, vinkel, flytta } from './bana.js';
-import { kurva, spar } from './kropp.js';
-import { meteor3d, skog3d } from '../figurer-himmel.js';
+import { kurva } from './kropp.js';
+import { rokspar, meteor3d, skog3d } from '../figurer-himmel.js';
 
 const [SEK, LON, LAT, KM] = [0, 1, 2, 3], JORDRADIE = 6371; // kolumnerna i track
 /** Nedfarten mellan START och NERE, ringen över skogen till FALLD och ut till den yttersta platsen till SLUT (millisekunder). */
@@ -15,7 +15,7 @@ export const START = 3600, NERE = 9000, FALLD = 12600, SLUT = 17000;
 export function luftexplosion({ globe, grupp, post, farg, etikett, smal }) {
   const { rows: rader, burst, places } = post.track, sista = rader.length - 1, mal = rader[sista], mitt = [mal[LON], mal[LAT]];
   const bana = kurva(rader.map(r => latLonToVec3(r[LAT], r[LON], R * (1 + r[KM] / JORDRADIE))));
-  const rok = spar(bana, { color: farg('--parchment'), radie: 0.0004, opacity: 1 }), kant = spar(bana, { color: farg('--night'), radie: 0.0009, opacity: 0.8 });
+  const rok = rokspar({ kurva: bana, farg: farg('--parchment'), radie: 0.0006, styrka: 1 }), kant = rokspar({ kurva: bana, farg: farg('--night'), radie: 0.0014, styrka: 0.6 });
   kant.renderOrder = 4; rok.renderOrder = 5;
   const meteor = meteor3d({ radie: 0.0015, langd: 0.011 });
   grupp.add(kant, rok, meteor);
@@ -44,7 +44,7 @@ export function luftexplosion({ globe, grupp, post, farg, etikett, smal }) {
       meteor.flytta(p, bak, mjuk(START - 400, START, ms) * (1 - mjuk(NERE + 500, NERE + 2200, ms)), ms / 900);
       meteor.blossa(1 + 2.4 * mjuk(NERE - 900, NERE + 500, ms)); // skenet växer och tonar mjukt, inget blinkar
       for (const s of [rok, kant]) s.fram(ms <= START ? 0 : f / sista);
-      rok.material.opacity = 1 - 0.65 * mjuk(NERE, FALLD, ms); kant.material.opacity = 0.8 * rok.material.opacity; // spåret tonas ner, så att träden i mitten syns
+      for (const s of [rok, kant]) s.styrka(1 - 0.85 * mjuk(NERE, FALLD, ms)); // spåret tonas ner, så att träden i mitten syns
       kil.material.opacity = 0.28 * mjuk(1800, START, ms) * (1 - 0.25 * mjuk(NERE, FALLD, ms));
       const km = ms < FALLD ? burst.radius * kl((ms - NERE) / (FALLD - NERE)) : burst.radius + (ytterst * 1.25 - burst.radius) * kl((ms - FALLD) / (SLUT - FALLD));
       const skala = d => Math.max(1e-6, Math.tan(d / JORDRADIE));
