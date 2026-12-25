@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8;
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -29,13 +29,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Stenverktyget: droppformad handkil med flisade kanter
-    'teardrop-handaxe'(fig) {
-      sockel(fig, 0.6, 0.35, 0xb7a380);
-      stenDel(fig, platt([[-0.12, 0.08], [0.16, 0.08], [0.34, 0.22], [0.4, 0.44], [0.31, 0.64], [0.24, 0.84], [0.12, 0.99], [0.02, 1.18], [-0.1, 0.98], [-0.24, 0.83], [-0.3, 0.62], [-0.39, 0.42], [-0.31, 0.21]], 0.14), 0x8a8478);
-      for (const [x, y, b, h, v, farg] of [[-0.12, 0.45, 0.2, 0.36, 0.3, 0xa7a196], [0.14, 0.55, 0.19, 0.3, -0.4, 0x6f6a60], [0.02, 0.84, 0.13, 0.28, 0.1, 0xa7a196], [0.05, 0.25, 0.26, 0.18, -0.2, 0x9b958a]])
-        stenDel(fig, platt([[-b / 2, 0], [0, -h / 2], [b / 2, 0], [0, h / 2]], 0.02), farg, x, y, 0.078, false).rotation.z = v;
-    },
     // Skriften: lertavla med tre kilar
     'wedge-tablet'(fig) {
       sockel(fig, 0.8, 0.4, 0xb7a380);
@@ -86,28 +79,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.15, 0x9a7a24, -0.03, 0.62, 0.14, [1, 1, 0.45]);
       stenDel(fig, lada(0.15, 0.11, 0.06), 0x9a7a24, 0.11, 0.56, 0.17, false);
       stenDel(fig, new THREE.ConeGeometry(0.05, 0.11, 4), 0x9a7a24, -0.07, 0.8, 0.15, false);
-    },
-    // Narkosen: glaskula med slang och mask
-    'ether-inhaler'(fig) {
-      sockel(fig, 1.0, 0.45, TRA);
-      const glas = klot(fig, 0.33, 0xbfe3f2, -0.24, 0.45, 0, [1, 1, 1], false);
-      glas.material.transparent = true; glas.material.opacity = 0.65; glas.material.depthWrite = false;
-      stenDel(fig, new THREE.TorusGeometry(0.33, 0.012, 5, 28), 0x3d6e86, -0.24, 0.45, 0, false);
-      klot(fig, 0.17, 0xd9a23c, -0.24, 0.25, 0, [1.4, 0.7, 1.4]);
-      stenDel(fig, stolpe(0.08, 0.09, 0.12, 10), MASSING, -0.24, 0.81, 0);
-      bage(fig, [[-0.24, 0.86, 0], [-0.08, 1.08, 0.02], [0.22, 0.98, 0.05], [0.24, 0.55, 0.08], [0.36, 0.34, 0.12]], 0.05, SVART);
-      stenDel(fig, stolpe(0.07, 0.2, 0.24, 14), MASSING, 0.42, 0.22, 0.14).rotation.z = 0.35;
-    },
-    // Penicillinet: odlingsskål lutad mot betraktaren, med mögelfläck och bakteriekolonier
-    'petri-dish'(fig) {
-      sockel(fig, 0.6, 0.35, TRA);
-      const g = new THREE.Group(); g.position.set(0, 0.6, 0); g.rotation.x = 1.15; fig.add(g);
-      stenDel(g, stolpe(0.55, 0.55, 0.08, 28), 0xe8c98a, 0, 0, 0);
-      stenDel(g, new THREE.TorusGeometry(0.55, 0.035, 6, 32), 0xd6ecf2, 0, 0.055, 0, false).rotation.x = Math.PI / 2;
-      stenDel(g, stolpe(0.19, 0.19, 0.03, 11), 0x4f7d5a, -0.14, 0.05, -0.16, false);
-      stenDel(g, stolpe(0.11, 0.11, 0.03, 9), VITT, -0.14, 0.065, -0.16, false);
-      for (const [x, z] of [[0.3, 0.05], [0.18, 0.3], [-0.12, 0.34], [0.36, -0.2], [-0.37, 0.19], [0.08, 0.14], [0.3, 0.25]]) stenDel(g, stolpe(0.042, 0.042, 0.03, 8), 0xa8742c, x, 0.055, z, false);
-      stenDel(fig, lada(0.1, 0.4, 0.08), 0x8a5f32, 0, 0.24, -0.12);
     },
     // Pil och båge: spänd båge med pil
     'bow-arrow'(fig) {

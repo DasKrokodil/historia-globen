@@ -156,6 +156,7 @@ js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sj
 js/figurer-omgang4.js        provläget 3D-figurer: Rosettastenen, Gundestrupkitteln, Benz vagn, Watts maskin och andra omgjorda äldre figurer (#4906)
 js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till exempel Galileis kikare, vattenuret i Seoul och den första transistorn (#4906)
 js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
+js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
