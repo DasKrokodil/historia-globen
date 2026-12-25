@@ -602,6 +602,81 @@
       ],
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
+    {
+      "event": "bantuexpansionen",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "koile-2022-bantu",
+        "fortes-lima-2024-bantu",
+        "grollemund-2015-bantu",
+        "seidensticker-2021-kongo",
+        "wp-bantu-expansion"
+      ],
+      "caption": {
+        "sv": "En tolkning av språk, fynd och arvsmassa. Områdena är ungefärliga och inga gränser, och folk bodde också utanför dem. Forskarna är oense om starten och om vägen gick genom regnskogen eller längs savannkorridorer. En studie menar att folkmängden i Kongos regnskog rasade omkring 400–600 e.Kr. Det visas inte.",
+        "en": "An interpretation of languages, finds and DNA. The areas are approximate and are not borders, and people lived outside them too. Scholars disagree on the start and on whether the way led through the rainforest or along savannah corridors. One study argues that the population of the Congo rainforest collapsed around 400–600 AD. This is not shown.",
+        "de": "Eine Deutung aus Sprachen, Funden und Erbgut. Die Gebiete sind ungefähr und keine Grenzen, und auch außerhalb lebten Menschen. Die Forschung ist uneins über den Beginn und darüber, ob der Weg durch den Regenwald oder entlang von Savannenkorridoren führte. Laut einer Studie brach die Bevölkerung im Regenwald des Kongo um 400–600 n. Chr. ein. Das wird nicht gezeigt.",
+        "es": "Una interpretación a partir de lenguas, hallazgos y ADN. Las zonas son aproximadas y no son fronteras, y también vivía gente fuera de ellas. Los investigadores discrepan sobre el inicio y sobre si el camino pasó por la selva o por corredores de sabana. Según un estudio, la población de la selva del Congo se desplomó hacia 400–600 d. C. Esto no se muestra.",
+        "fr": "Une interprétation à partir des langues, des vestiges et de l’ADN. Les zones sont approximatives et ne sont pas des frontières, et des gens vivaient aussi ailleurs. Les chercheurs divergent sur le début et sur le chemin, par la forêt ou par des couloirs de savane. Selon une étude, la population de la forêt du Congo s’effondra vers 400–600 apr. J.-C. Cela n’est pas montré."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: bantuspråken sprids över Afrika under flera tusen år.",
+            "en": "An interpretation, not borders: the Bantu languages spread across Africa over millennia.",
+            "de": "Eine Deutung, keine Grenzen: Die Bantusprachen breiten sich über Jahrtausende in Afrika aus.",
+            "es": "Una interpretación, no fronteras: las lenguas bantúes se extienden por África durante milenios.",
+            "fr": "Une interprétation, pas des frontières : les langues bantoues gagnent l’Afrique en plusieurs millénaires."
+          }
+        },
+        {
+          "at": 4500,
+          "text": {
+            "sv": "Det börjar kring Kamerun och Nigeria, för 6 000 till 4 000 år sedan.",
+            "en": "It begins around Cameroon and Nigeria, 6,000 to 4,000 years ago.",
+            "de": "Es beginnt um Kamerun und Nigeria, vor 6000 bis 4000 Jahren.",
+            "es": "Empieza en torno a Camerún y Nigeria, hace entre 6000 y 4000 años.",
+            "fr": "Tout commence vers le Cameroun et le Nigeria, il y a 6 000 à 4 000 ans."
+          }
+        },
+        {
+          "at": 8300,
+          "text": {
+            "sv": "Språken når regnskogen. Vägen vidare är omstridd.",
+            "en": "The languages reach the rainforest. The way onward is disputed.",
+            "de": "Die Sprachen erreichen den Regenwald. Der weitere Weg ist umstritten.",
+            "es": "Las lenguas llegan a la selva. Su ruta posterior se discute.",
+            "fr": "Les langues atteignent la forêt. La suite du chemin fait débat."
+          }
+        },
+        {
+          "at": 11500,
+          "text": {
+            "sv": "Omkring 500 f.Kr. når de Angola och trakten väster om Victoriasjön.",
+            "en": "Around 500 BC they reach Angola and the area west of Lake Victoria.",
+            "de": "Um 500 v. Chr. erreichen sie Angola und das Land westlich des Victoriasees.",
+            "es": "Hacia 500 a. C. llegan a Angola y al oeste del lago Victoria.",
+            "fr": "Vers 500 av. J.-C., elles atteignent l’Angola et l’ouest du lac Victoria."
+          }
+        },
+        {
+          "at": 14600,
+          "text": {
+            "sv": "Omkring 300 e.Kr. finns de i Sydafrika. På vägen fick många talare barn med folk som redan bodde där.",
+            "en": "By about 300 AD they are in South Africa. Along the way many speakers had children with people already there.",
+            "de": "Um 300 n. Chr. sind sie in Südafrika. Unterwegs bekamen viele Sprecher Kinder mit Menschen, die schon dort lebten.",
+            "es": "Hacia 300 d. C. están en Sudáfrica. Por el camino, muchos hablantes tuvieron hijos con gente que ya vivía allí.",
+            "fr": "Vers 300 apr. J.-C., elles sont en Afrique du Sud. En chemin, bien des locuteurs eurent des enfants avec les habitants."
+          }
+        }
+      ],
+      "track": "data/animationer/bantuexpansionen.json"
+    },
     {"event": "askan-fran-campi-flegrei-nar-don", "type": "animation", "scene": "nedfall", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["marti-2016-kampanska-utbrottet", "pmc-fitzsimmons-2013-kampanska-askan", "giaccio-2017-kampanska-utbrottet", "wp-kostjonki-borsjtjovo", "wp-campi-flegrei", "geonames-urluia"], "caption": {"sv": "Slöjan är ritad kring tolv platser där forskare har hittat askan och visar inte hur mycket som föll. Vi har ingen källa för när den kom fram: platserna tänds efter avståndet från vulkanen. Fler fyndplatser finns, så en tom karta betyder inte att det saknas aska. Dateringarna skiljer sig: cirka 39 300 och cirka 39 850 år.", "en": "The veil is drawn around twelve sites where researchers have found the ash and does not show how much fell. We have no source for when it arrived: the sites light up by distance from the volcano. More sites exist, so an empty map does not mean there is no ash. The datings differ: about 39,300 and about 39,850 years.", "de": "Der Schleier ist um zwölf Orte gezeichnet, an denen Forschende die Asche gefunden haben, und zeigt nicht, wie viel fiel. Wir haben keine Quelle dafür, wann sie ankam: Die Orte leuchten nach der Entfernung vom Vulkan auf. Es gibt weitere Fundorte; eine leere Karte bedeutet also nicht, dass dort keine Asche liegt. Die Datierungen weichen voneinander ab: etwa 39.300 und etwa 39.850 Jahre.", "es": "El velo se dibuja alrededor de doce lugares donde se ha encontrado la ceniza y no muestra cuánta cayó. No tenemos ninguna fuente sobre cuándo llegó: los lugares se encienden según su distancia al volcán. Hay más hallazgos: un mapa vacío no significa que no haya ceniza. Las dataciones difieren: unos 39 300 y unos 39 850 años.", "fr": "Le voile est tracé autour de douze sites où l’on a retrouvé les cendres et ne montre pas la quantité tombée. Nous n’avons aucune source sur le moment de leur arrivée : les sites s’allument selon leur distance au volcan. D’autres sites existent : une carte vide ne signifie pas l’absence de cendres. Les datations divergent : environ 39 300 et environ 39 850 ans."}, "steps": [{"at": 0, "text": {"sv": "För omkring 39 000–40 000 år sedan får Campi Flegrei vid Neapel Europas största vulkanutbrott på 200 000 år.", "en": "Some 39,000–40,000 years ago Campi Flegrei, near Naples, has Europe’s largest eruption in 200,000 years.", "de": "Vor etwa 39.000–40.000 Jahren haben die Phlegräischen Felder bei Neapel Europas größten Ausbruch seit 200.000 Jahren.", "es": "Hace unos 39 000–40 000 años, los Campos Flégreos, junto a Nápoles, sufren la mayor erupción de Europa en 200 000 años.", "fr": "Il y a 39 000 à 40 000 ans environ, les champs Phlégréens (Naples) connaissent la plus grande éruption d’Europe en 200 000 ans."}}, {"at": 6300, "text": {"sv": "I borrkärnor från Medelhavets botten är asklagret 2,5–15 centimeter tjockt.", "en": "In cores from the Mediterranean seabed the ash layer is 2.5–15 centimetres thick.", "de": "In Bohrkernen vom Grund des Mittelmeers ist die Ascheschicht 2,5–15 Zentimeter dick.", "es": "En testigos del fondo del Mediterráneo la capa de ceniza mide 2,5–15 centímetros.", "fr": "Dans des carottes du fond de la Méditerranée, la couche mesure 2,5 à 15 centimètres."}}, {"at": 10300, "text": {"sv": "I Rumänien, cirka 1 200 km bort, är lagret på ett ställe upp till en meter tjockt.", "en": "In Romania, about 1,200 km away, the layer is up to one metre thick at one site.", "de": "In Rumänien, etwa 1.200 km entfernt, ist die Schicht an einer Stelle bis zu einem Meter dick.", "es": "En Rumanía, a unos 1200 km, la capa alcanza en un lugar hasta un metro de espesor.", "fr": "En Roumanie, à environ 1 200 km, la couche atteint à un endroit un mètre d’épaisseur."}}, {"at": 16000, "text": {"sv": "Vid Kostjonki vid Don, cirka 2 200 km bort, finns samma aska bland spåren av en boplats. Hur utbrottet drabbade människorna är oklart: fynden pekar åt olika håll. Enligt en datormodell varade det i ungefär ett dygn.", "en": "At Kostyonki on the Don, about 2,200 km away, the same ash lies among the traces of a settlement. How the eruption affected people is unclear: the finds point in different directions. According to a computer model it lasted about a day.", "de": "In Kostjonki am Don, etwa 2.200 km entfernt, liegt dieselbe Asche zwischen den Spuren eines Siedlungsplatzes. Wie der Ausbruch die Menschen traf, ist unklar: Die Funde weisen in verschiedene Richtungen. Nach einem Computermodell dauerte er etwa einen Tag.", "es": "En Kostionki, a orillas del Don, a unos 2200 km, la misma ceniza aparece entre los restos de un asentamiento. No está claro cómo afectó la erupción a las personas: los hallazgos apuntan en direcciones distintas. Según un modelo informático, duró aproximadamente un día.", "fr": "À Kostienki, sur le Don, à environ 2 200 km, les mêmes cendres se trouvent parmi les traces d’un site d’habitat. On ignore au juste comment l’éruption toucha les habitants : les découvertes vont dans des sens différents. Selon un modèle informatique, elle dura environ une journée."}}], "track": "data/animationer/askan-fran-campi-flegrei-nar-don.json"},
     {
       "event": "samalas-utbrottet-1257",
