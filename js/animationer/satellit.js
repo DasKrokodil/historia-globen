@@ -85,7 +85,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
         }
         // Skylten sitter där den ritade banan når högst eller lägst i bilden, inte på satelliten: då står den stilla och går att läsa
         const y = new THREE.Vector3(0, 1, 0), langst = s.prover.slice(0, 1 + Math.floor(nar * 60)).reduce((h, q) => { const v = q.clone().applyAxisAngle(y, vrid * RAD), x = v.dot(uppat) * (s.upptill ? 1 : -1); return x > h.x ? { x, v } : h; }, { x: -Infinity });
-        if (s.hog && s.fig) langst.v.addScaledVector(uppat, 0.75 * STORLEK() * px); // den höga satelliten passerar själv banans topp: skylten står över dess mast
+        if (s.fig) langst.v.addScaledVector(uppat, (s.hog ? 0.75 : s.upptill ? 0.4 : -0.35) * STORLEK() * px); // satelliten passerar själv den punkten: skylten står utanför dess mast och spröt
         s.lapp.flytta(langst.v); s.lapp.tack(true); s.lapp.visa(s.hog ? ms >= s.fran + 1800 : syns && ms >= s.fran + 500 && far < 0.3); s.lapp.tand(true); // långt bort skulle de lågas skyltar täcka jorden och den stora banan
       }
       const [ar, man, dag] = denna.rad;

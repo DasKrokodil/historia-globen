@@ -9,6 +9,6 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 5. **Apollo 11:** Saturn V lyfter från Florida, farkosten följer banan och resan, och månlandaren går ner medan resten stannar i banan. Bara farkosterna: inga astronauter och ingen ritad månyta, enligt [beslutet 2026-12-23](2026-12-23-apollo-11-inga-figurer-4133.md). Månens yta är som förut den riktiga månkartan. Det beslutet har rubriken ”inga ritade figurer”, men dess punkt 1 gäller astronauter och månyta; att farkosterna nu får figurer är en precisering efter DasKrokodils önskan.
 6. **Justinianska pesten:** ett spannmålsfartyg står stilla vid Konstantinopel när texten berättar att smittan kanske kom så. Det visar inte vägen.
 
-Figurerna ska inte se ut som leksaker (DasKrokodil samma dag: "jag inte vill att animationerna och figurerna ser ut som leksaker"). Därför är de ritade efter föremålens verkliga mått, med jämna ytor i stället för kantiga, dämpade materialfärger och varken ritade konturer eller sockel.
+Figurerna ska inte se ut som leksaker (DasKrokodil samma dag: "jag inte vill att animationerna och figurerna ser ut som leksaker"). Därför är de ritade efter verkliga mått där källorna anger dem, annars efter foton och ritningar (drakens proportioner är inte belagda), med jämna ytor i stället för kantiga, dämpade materialfärger och varken ritade konturer eller sockel.
 
 Figurerna är förenklade illustrationer. Källorna till formerna står i `notes` i `data/animationer/`.

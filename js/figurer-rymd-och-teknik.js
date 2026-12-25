@@ -5,7 +5,7 @@
 import { THREE } from './globe.js';
 
 // Dämpade materialfärger, inga rena kulörer: målad plåt, aluminium, stål, isolerskum, solceller, duk och trä
-const VITT = 0xe4e2dc, PLAT = 0xc3c8cc, STAL = 0x8f969b, MORKT = 0x2b2c2e, SKUM = 0xa8653a, MASSING = 0x9a7f4a, SOLCELL = 0x2c3647, RODBRUN = 0x6b4034, DUK = 0xd8cdb2, TRA = 0x5f4a36, STEN = 0x8c867c, SKIFFER = 0x55575a;
+const VITT = 0xe4e2dc, PLAT = 0xc3c8cc, STAL = 0x8f969b, MORKT = 0x2b2c2e, SKUM = 0xa8653a, SOLCELL = 0x2c3647, RODBRUN = 0x6b4034, DUK = 0xd8cdb2, TRA = 0x5f4a36, STEN = 0x8c867c, SKIFFER = 0x55575a;
 const UPP = new THREE.Vector3(0, 1, 0);
 
 /** En del utan ritad kontur: jämna ytor får sin form av ljuset. blank ger metallen en matt högdager. */
@@ -81,21 +81,25 @@ function csm(g) {
 
 /** Figurerna till scenerna, utan sockel och stativ. */
 const FRIA = {
-  // Goddards raket 1926: motorn med sitt långa munstycke överst, de smala tankarna underst med en skyddande kon över, och två tunna rör som bär alltihop
+  // Goddards raket 1926 efter NASA:s ritning och fotot från uppskjutningsdagen, med längden 1: motorn överst, tankarna underst under en skyddande kon,
+  // och två raka rör emellan som böjer in mot motorn. Rören, tankarna och motorn är ritade grövre än de var, annars syns de inte på en mobil
   'goddard-rocket'(fig) {
-    del(fig, svarv([[0, 0.02], [0.034, 0.03], [0.036, 0.045], [0.036, 0.2], [0.03, 0.215], [0.03, 0.235], [0.036, 0.25], [0.036, 0.36], [0.028, 0.375]]), PLAT, 0, 0, 0, 0.5);
-    del(fig, svarv([[0.075, 0.37], [0.012, 0.44], [0, 0.445]]), STAL, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
-    for (const x of [-1, 1]) bojt(fig, [[x * 0.036, 0.05, 0], [x * 0.08, 0.2, 0], [x * 0.088, 0.5, 0], [x * 0.08, 0.82, 0], [x * 0.02, 0.95, 0]], 0.0075, STAL);
-    for (const y of [0.33, 0.7]) ror(fig, [-0.085, y, 0], [0.085, y, 0], 0.005, STAL);
-    del(fig, svarv([[0.034, 0.66], [0.014, 0.8], [0.03, 0.83], [0.032, 0.92], [0.02, 0.945], [0.008, 0.97], [0.008, 1], [0, 1]]), MASSING, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
+    ror(fig, [0, 0, 0], [0, 0.09, 0], 0.006, STAL);
+    del(fig, svarv([[0, 0.085], [0.017, 0.09], [0.017, 0.19], [0.009, 0.198], [0.009, 0.208], [0.025, 0.215], [0.025, 0.335], [0, 0.34]]), PLAT, 0, 0, 0, 0.5);
+    del(fig, svarv([[0.032, 0.345], [0, 0.41]]), STAL, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
+    for (const x of [-1, 1]) { ror(fig, [x * 0.02, 0.325, 0], [x * 0.056, 0.345, 0], 0.0055, STAL); ror(fig, [x * 0.056, 0.342, 0], [x * 0.056, 0.812, 0], 0.0055, STAL); ror(fig, [x * 0.056, 0.81, 0], [x * 0.018, 0.94, 0], 0.0055, STAL); }
+    ror(fig, [-0.056, 0.81, 0], [0.056, 0.81, 0], 0.0045, STAL); ror(fig, [-0.03, 0.94, 0], [0.03, 0.94, 0], 0.007, STAL);
+    del(fig, svarv([[0.019, 0.77], [0.008, 0.85], [0.016, 0.855], [0.016, 0.94], [0, 0.945]]), 0x4a4947, 0, 0, 0, 0.3).material.side = THREE.DoubleSide;
+    ror(fig, [0, 0.94, 0], [0, 1, 0], 0.004, MORKT);
   },
-  // Ställningen som raketen stod i: en smal pyramid av tunna metallrör
+  // Ställningen som raketen stod i: två bågar av metallrör med raka ben, bredare nertill, och ett tvärrör i höjd med tankarnas topp. Motorn sticker upp ovanför
   'goddard-frame'(fig) {
-    const horn = [[-1, -1], [1, -1], [1, 1], [-1, 1]], vid = y => 0.3 - 0.2 * y / 1.12;
-    for (const [i, [x, z]] of horn.entries()) {
-      const [nx, nz] = horn[(i + 1) % 4], p = (sx, sz, y) => [sx * vid(y), y, sz * vid(y)];
-      ror(fig, p(x, z, 0), p(x, z, 1.12), 0.009, STAL);
-      for (const y of [0.42, 0.8, 1.12]) ror(fig, p(x, z, y), p(nx, nz, y), 0.006, STAL);
+    const hylsa = [[0.25, 0], [0.25, 0.12], [0.177, 0.345], [0.09, 0.627]]; // halva bredden och höjden
+    for (const z of [-1, 1]) {
+      for (const x of [-1, 1]) for (let i = 1; i < hylsa.length; i++) { const [a, b] = [hylsa[i - 1], hylsa[i]]; ror(fig, [x * a[0], a[1], z * a[0] * 0.8], [x * b[0], b[1], z * b[0] * 0.8], 0.0085, STAL); }
+      ror(fig, [-0.09, 0.627, z * 0.072], [0.09, 0.627, z * 0.072], 0.0085, STAL);
+      ror(fig, [-0.177, 0.345, z * 0.1416], [0.177, 0.345, z * 0.1416], 0.007, STAL);
+      ror(fig, [z * 0.177, 0.345, -0.1416], [z * 0.177, 0.345, 0.1416], 0.007, STAL);
     }
   },
   // Rymdfärjan på startplattan, i skala efter måtten: tanken 47 m hög och 8,4 m bred, startraketerna 45 m och 3,7 m, färjan 37 m lång och 24 m mellan vingspetsarna
@@ -103,7 +107,7 @@ const FRIA = {
     const M = 0.0241; // figurens mått per meter
     const g = new THREE.Group(); g.scale.setScalar(M); fig.add(g);
     del(g, svarv([[0, 9], [2.8, 9.4], [4.2, 11], [4.2, 41], ...nos(4.2, 41, 15, 0.25), [0, 56.4]]), SKUM, 0, 0, -3.5);
-    del(g, svarv([[4.24, 38.5], [4.24, 41]]), 0x96583a, 0, 0, -3.5);
+    del(g, svarv([[4.24, 34.1], [4.24, 41]]), 0x96583a, 0, 0, -3.5);
     for (const x of [-6.35, 6.35]) {
       del(g, svarv([[2.4, 0], [1.9, 3], [1.85, 4], [1.85, 39], [1.1, 43.5], [0.35, 45.2], [0, 45.4]]), VITT, x, 0, -3.5);
       for (const y of [4.2, 13, 22, 31]) del(g, svarv([[1.88, y], [1.88, y + 0.35]]), STAL, x, 0, -3.5);
@@ -124,16 +128,16 @@ const FRIA = {
     const fena = new THREE.Group(); fena.position.z = 0; fena.rotation.y = -Math.PI / 2; o.add(fena);
     platt(fena, [[2.4, 3.2], [10.6, 0.2], [10.6, 3], [2.6, 12]], 0.55, VITT); platt(fena, [[2.6, 2.6], [10.62, -0.4], [10.62, 0.6], [2.6, 3.9]], 0.6, 0x9a9a97);
   },
-  // Poldhu i december 1901: två 61 meter höga master med en lina emellan, och trådar i solfjäderform ner till stationshuset. De var femtio; varannan är ritad, så att de går att se var för sig
+  // Poldhu i december 1901: två master med en lina emellan, 48 meter höga och 60 meter isär som Marconi själv anger (Wikipedia säger 61 meter höga), och trådar i solfjäderform ner till stationshuset. De var omkring femtio; tretton är ritade, så att de går att se var för sig
   'fan-antenna'(fig) {
-    const topp = 1.05;
+    const topp = 0.8;
     for (const x of [-0.5, 0.5]) {
-      ror(fig, [x, 0, 0], [x, topp * 0.55, 0], 0.017, TRA, 0.013); ror(fig, [x, topp * 0.52, 0.012], [x, topp + 0.05, 0.012], 0.011, TRA, 0.006);
+      ror(fig, [x, 0, 0], [x, topp * 0.55, 0], 0.022, 0x3d3024, 0.017); ror(fig, [x, topp * 0.52, 0.012], [x, topp + 0.05, 0.012], 0.015, 0x3d3024, 0.009);
       linjer(fig, [0.55, 0.98].flatMap(h => [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([a, b]) => [[x, topp * h, 0], [x + a * 0.16, 0, b * 0.24]])), 0x4a4238);
     }
     const lina = u => [-0.5 + u, topp - 0.05 * Math.sin(Math.PI * u), 0.006]; // linan hänger lite mellan masterna
     bojt(fig, [0, 0.25, 0.5, 0.75, 1].map(lina), 0.005, MORKT);
-    linjer(fig, Array.from({ length: 25 }, (_, i) => [lina(0.06 + 0.88 * i / 24), [-0.1 + 0.2 * i / 24, 0.16, 0.006]]).flat(), 0x6b5a45);
+    linjer(fig, Array.from({ length: 13 }, (_, i) => [lina(0.06 + 0.88 * i / 12), [-0.1 + 0.2 * i / 12, 0.16, 0.006]]).flat(), 0x5d625c);
     del(fig, lada(0.34, 0.1, 0.15), STEN, 0, 0.05, 0);
     const tak = platt(fig, [[-0.09, 0], [0.09, 0], [0, 0.065]], 0.37, SKIFFER); tak.rotation.y = Math.PI / 2; tak.position.y = 0.1;
     for (const x of [-0.12, 0.12]) del(fig, lada(0.024, 0.06, 0.03), STEN, x, 0.16, 0);
@@ -235,7 +239,7 @@ const FRIA = {
     const skarv = del(fig, new THREE.TorusGeometry(0.1305, 0.0035, 6, 40), STAL, 0.4, 0, 0); skarv.rotation.y = Math.PI / 2;
     for (const y of [-1, 1]) for (const z of [-1, 1]) {
       const l = y > 0 ? 1.29 : 1.07, v = 0.6, rikt = [-Math.cos(v), y * Math.sin(v) * Math.SQRT1_2, z * Math.sin(v) * Math.SQRT1_2], p = t => [0.4 + rikt[0] * t, rikt[1] * t, rikt[2] * t];
-      ror(fig, p(0.12), p(0.19), 0.016, STAL, 0.009); ror(fig, p(0.18), p(0.13 + l * 0.8), 0.011, PLAT, 0.006);
+      ror(fig, p(0.12), p(0.19), 0.016, STAL, 0.009); ror(fig, p(0.18), p(0.13 + l), 0.011, PLAT, 0.006);
     }
   },
   // Explorer 1: två meter lång och 15 cm bred. Den tomma raketmotorn sitter kvar baktill, instrumenten framtill, och fyra tunna spröt slänger ut från mitten
@@ -245,7 +249,7 @@ const FRIA = {
     for (const [a, b] of [[-0.5, -0.475], [-0.02, 0.05], [0.28, 0.31]]) del(g, svarv([[0.049, a], [0.049, b]]), RODBRUN);
     del(g, svarv([[0.047, 0.05], [0.047, 0.4], ...nos(0.047, 0.4, 0.2, 0.008), [0, 0.602]]), STAL, 0, 0, 0, 0.5);
     for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4, m = del(g, lada(0.012, 0.23, 0.004), VITT, Math.sin(v) * 0.0465, 0.165, Math.cos(v) * 0.0465); m.rotation.y = v; } // vita ränder
-    for (const [x, z] of [[1, 0.2], [-1, -0.2], [0.2, -1], [-0.2, 1]]) bojt(g, [[x * 0.045, 0.02, z * 0.045], [x * 0.2, 0.03, z * 0.2], [x * 0.36, -0.03, z * 0.36], [x * 0.48, -0.14, z * 0.48]], 0.005, MASSING);
+    for (const [x, z] of [[1, 0.2], [-1, -0.2], [0.2, -1], [-0.2, 1]]) bojt(g, [[x * 0.045, 0.02, z * 0.045], [x * 0.2, 0.03, z * 0.2], [x * 0.34, -0.03, z * 0.34], [x * 0.43, -0.13, z * 0.43]], 0.005, PLAT);
   },
   // Early Bird: en trumma, 76 x 61 cm, klädd med mörka solceller i rutnät, och en smal antennmast
   'drum-comsat'(fig) {
@@ -254,7 +258,7 @@ const FRIA = {
     const rut = [], v = i => i / 40 * Math.PI * 2, p = (i, y) => [Math.sin(v(i)) * r * 1.004, y, Math.cos(v(i)) * r * 1.004];
     for (let i = 0; i < 40; i++) { rut.push(p(i, y0), p(i, y0 + h)); for (let k = 1; k < 9; k++) rut.push(p(i, y0 + h * k / 9), p(i + 1, y0 + h * k / 9)); }
     linjer(fig, rut, 0x46536a);
-    for (const y of [y0, y0 + h / 2, y0 + h]) del(fig, svarv([[r * 1.012, y - 0.012], [r * 1.012, y + 0.012]], 40), STAL);
+    for (const y of [y0, y0 + h]) del(fig, svarv([[r * 1.012, y - 0.012], [r * 1.012, y + 0.012]], 40), STAL);
     del(fig, svarv([[r, y0 + h], [0.2, y0 + h + 0.02], [0.1, y0 + h + 0.05], [0.035, y0 + h + 0.07]]), STAL, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
     ror(fig, [0, y0 + h + 0.05, 0], [0, 0.56, 0], 0.03, VITT, 0.022);
   },

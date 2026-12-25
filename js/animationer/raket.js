@@ -42,7 +42,11 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const kropp = figur('goddard-rocket', { ordning: 14 }), stallning = figur('goddard-frame', { ordning: 13 });
   kropp.rotation.y = stallning.rotation.y = 0.5; stallning.scale.setScalar(langd);
   raket.add(kropp); plan.add(stallning);
-  const eld = yta(new THREE.ShapeGeometry(new THREE.Shape([[-0.045, 0.71], [0.045, 0.71], [0.09, 0.56], [0, 0.4], [-0.09, 0.56]].map(p => new THREE.Vector2(...p)))), '--lamp', 15, 1, raket);
+  // Lågan: tre mjuka, genomskinliga lager från munstycket som smalnar av ovanför skyddskonen
+  const eld = [[0.03, 0.45, '--lamp', 0.35], [0.021, 0.54, '--lamp', 0.6], [0.011, 0.63, '--parchment', 0.95]].map(([r, spets, ton, styrka], i) => {
+    const f = new THREE.Shape(); f.moveTo(-0.012, 0.775); f.bezierCurveTo(-r, 0.74, -r, 0.69, 0, spets); f.bezierCurveTo(r, 0.69, r, 0.74, 0.012, 0.775);
+    return { m: yta(new THREE.ShapeGeometry(f, 24), ton, 15 + i, 1, raket), styrka };
+  });
 
   const orten = skylt(HOGER, UPP, text(e.place).split(',')[0], smal() ? '' : dag, -8, 20), rubrik = skylt(-VANSTER, UPP, ui('animation.sketch'), '', 8, 20), motor = skylt(0, langd * 0.85, ui('animation.engine'), '', -14, 0);
   const hojdskylt = skylt(xt, slut[HOJD] / 2, `${tal(slut[HOJD], 1)} m`, '', 8, 0), avstandsskylt = skylt(av / 2, -2.5, `${tal(slut[AVSTAND], 0)} m`, '', 0, 16, true);
@@ -59,7 +63,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       raket.rotation.z = vinkel;
       raket.position.set(-p.x + Math.sin(vinkel) * langd * v, p.y - Math.cos(vinkel) * langd * v, 0); // står på marken vid starten, slår ner med nosen
       kropp.tona(inne * (ater > 0 ? ater : 1 - borta)); stallning.tona(inne);
-      eld.material.opacity = inne * mjuk(TAND, TAND + 600, ms) * (1 - mjuk(NERE - 200, NERE, ms));
+      for (const { m, styrka } of eld) m.material.opacity = styrka * inne * mjuk(TAND, TAND + 600, ms) * (1 - mjuk(NERE - 200, NERE, ms));
       hojd.visible = ms >= NERE + 700;
       for (const l of [orten, rubrik, avstandsskylt]) l.visa(inne > 0.5); // avståndet syns från början, så att skissen inte läses som en färd över landet
       motor.visa(ms >= 4800 && ms < TAND); hojdskylt.visa(hojd.visible);
