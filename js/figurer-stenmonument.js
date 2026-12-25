@@ -1,7 +1,7 @@
 // Gravar och stenmonument i provläget 3D-figurer (#4906), omritade efter måtten och kännetecknen i källorna: se tabellen i
 // docs/beslut/2026-12-25-figurer-byggnader-4906.md. Reliefer, gestalter och skrift är bara antydda, så att inget på en verklig sten återges fel.
 import { Bygge, PUTS, KVADER, BERG } from './figurer-murverk.js';
-import { klippa, lerkropp, skal, sten, stenmur, trappa } from './figurer-byggdelar.js';
+import { lerkropp, skal, sten, stenmur } from './figurer-byggdelar.js';
 import { brus3 } from './figurer-terrang.js';
 
 const PI = Math.PI;

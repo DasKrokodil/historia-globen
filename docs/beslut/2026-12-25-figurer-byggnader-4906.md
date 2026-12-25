@@ -127,3 +127,16 @@ De tolv byggs med byggdelarna i `js/figurer-byggdelar.js` (kolonner, trappor, st
 | `roman-lighthouse` | `herkules-torn-i-a-coruna` | Romersk kärna på 34 m och en överdel på 21 m från 1700-talet ([Wikipedia](https://en.wikipedia.org/wiki/Tower_of_Hercules)) | Visas som i dag, eftersom det romerska ytterhöljet inte är bevarat. Tornets bredd, listerna och fönstren (foto) |
 | `royal-chateau` | `slottet-i-versailles-byggs` | Ludvig XIII:s slott i tegel, sten och skiffer, inneslutet av en ny byggnad 1668–1671 ([Wikipedia](https://en.wikipedia.org/wiki/Palace_of_Versailles)) | Bara mittpartiet kring marmorgården. Mått och fönsterantal är valda, detaljer efter foto |
 | `windmill` | `persiska-vaderkvarnar-800-talet` | Stående vingar kring en lodrät axel, vägg med öppningar runt om ([Wikipedia](https://en.wikipedia.org/wiki/Panemone_windmill)) | Lermurarna, stockarna och raden av kvarnar (foto från Nashtifan). Åtta vingar är valda, källan anger fyra till åtta. Den gamla figuren visade en europeisk kvarn |
+
+## Vatten, gruvor och andra anläggningar
+
+| Figur | Händelse | Ur källan | Valt eller avläst ur foto |
+|---|---|---|---|
+| `crater-lake` | `meteoritkratern-elgygytgyn` | Krater 18 km bred, sjö omkring 12 km bred, utlopp mot sydost ([Wikipedia](https://en.wikipedia.org/wiki/Lake_El%27gygytgyn)) | Höjderna är överdrivna. Meteoriten som hängde över den gamla figuren är borttagen |
+| `dish-array` | `meerkat-invigs-2018` | 64 antenner, 13,5 m breda, med hjälpspegeln vid sidan om (offset) ([Wikipedia](https://en.wikipedia.org/wiki/MeerKAT)) | Fyra antenner visas, närmare varandra än i verkligheten. Pelaren, fackverket och marken (foto) |
+| `irrigation-channels` | `bevattningskanalerna-i-nanchoc` | Små kanaler från bäcken till odlingar på låga terrasser; jordnötter, squash och maniok ([Wikipedia](https://en.wikipedia.org/wiki/Nanchoc_District)) | Ingen bild finns. Kanalernas lägen, stenarna och plantorna är valda |
+| `shaft-furnace` | `koppar-vid-akjoujt` | Malakit bröts och smältes ([Wikipedia](https://en.wikipedia.org/wiki/Copper_metallurgy_in_Africa)) | **Källan beskriver inte ugnarna.** En låg lerugn med blåsrör är vald, med malm, kol och slagg bredvid |
+| `shaft-tunnel` | `qanaterna-i-gonabad` | Svagt sluttande tunnel med lodräta schakt, vattnet rinner ut med självfall ([Wikipedia](https://en.wikipedia.org/wiki/Qanat)) | Marken är genomskuren. Ringarna av jord, fälten och antalet schakt är valda; i Gonabad finns 427 brunnar |
+| `ship-lock` | `panamakanalen-oppnas` | Kamrar 33,5 × 320 m, två i bredd, mittvägg 18 m, stålportar, ellok på väggarna ([Wikipedia](https://en.wikipedia.org/wiki/Panama_Canal_locks)) | Kammaren är avkortad. Fartyget är inget porträtt av SS Ancon. Huset på mittväggen (foto) |
+| `stepped-reservoir` | `dholaviras-vattenmagasin` | Uthuggna lodrätt i sten, omkring 7 m djupa och 79 m långa ([Wikipedia](https://en.wikipedia.org/wiki/Dholavira)) | Bredden, trappans läge, vattennivån och tilloppet är valda. Kanten ligger ovanför marken för att synas på kartan |
+| `terraced-gardens` | `babylons-hangande-tradgardar` | Kvadratiska terrasser av tegel med djup jord och träd, enligt antika texter ([Wikipedia](https://en.wikipedia.org/wiki/Hanging_Gardens_of_Babylon)) | **Inga säkra spår finns.** Valven, antalet terrasser och växterna är valda. Vattenfallen är borttagna |
