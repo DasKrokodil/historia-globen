@@ -290,6 +290,24 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "banglapedia-somapura",
+        "gandhari-texts-kanishkaskrinet",
+        "iseas-that-luang",
+        "iwamoto-1981-borobudur",
+        "jpsearch-horyuji",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (får spridas fritt enligt utgivaren)",
+      "sourceIds": [
+        "dhammika-asoka-1993"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
       "sourceIds": [
         "pvs-thompson-1976"
@@ -451,8 +469,20 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "europaradet-romer-valakiet-moldavien",
+        "fn-obokata-mauretanien-2023",
+        "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
-        "johns-2014-anaweka-waka"
+        "jenne-china-slavery",
+        "johns-2014-anaweka-waka",
+        "mjp-dekretet-1848",
+        "mjp-sonthonax-1793",
+        "nationaal-archief-slavenregisters",
+        "planalto-lei-3353-1888",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet"
       ]
     },
     {
@@ -468,12 +498,16 @@
         "snl-empire-state-building",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
+        "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
         "snl-samojediske-sprak",
+        "snl-slaveri",
+        "snl-surinams-historie",
+        "snl-thailands-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -965,6 +999,7 @@
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
         "garza-2023-dobs-linn",
+        "gcat-mcdowell",
         "geonames-3183719",
         "geonames-3183875",
         "geonames-3184935",
@@ -12498,6 +12533,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-13th-amendment",
         "nara-declaration-transcript",
         "nasa-apollo-jordbana",
         "nasa-apollo-tli",
@@ -14256,6 +14292,7 @@
         "nasa-iss-construction-20-years",
         "nasa-new-horizons",
         "nasa-sputnik-65-ar",
+        "nasa-sputnik-historia",
         "nasa-sts-1",
         "nasa-tunguska-115-ar",
         "nasa-webb-bana",
@@ -14573,6 +14610,12 @@
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
+      ]
+    },
+    {
+      "license": "© Archaeological Institute of America (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-bamiyan-2011"
       ]
     },
     {
@@ -14986,6 +15029,13 @@
       ]
     },
     {
+      "license": "© Rubin Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rubin-erdeni-juu",
+        "rubin-taktsang"
+      ]
+    },
+    {
       "license": "© Scientific American (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "sciam-nicaragua-sign"
@@ -15282,6 +15332,7 @@
         "unesco-613",
         "unesco-707",
         "unesco-817",
+        "unesco-av-haeinsa",
         "unesco-ich-ceebu-jen",
         "unesco-ich-durga-puja",
         "unesco-ich-gada",

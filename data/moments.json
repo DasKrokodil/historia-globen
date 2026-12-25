@@ -355,6 +355,124 @@
       "track": "data/animationer/zhang-qian-sidenvagen.json"
     },
     {
+      "event": "asokas-inskrifter",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "dhammika-asoka-1993",
+        "gandhari-texts-kanishkaskrinet",
+        "archaeology-bamiyan-2011",
+        "jpsearch-horyuji",
+        "iwamoto-1981-borobudur",
+        "banglapedia-somapura",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon",
+        "unesco-av-haeinsa",
+        "iseas-that-luang",
+        "rubin-erdeni-juu",
+        "rubin-taktsang",
+        "wp-shwezigon-pagoda",
+        "wp-kanishka-stupa"
+      ],
+      "events": [
+        "asokas-inskrifter",
+        "kanishkas-stupa-peshawar",
+        "bamiyans-buddhastatyer-huggs-ut",
+        "horyu-ji-byggs-607",
+        "borobudur-byggs",
+        "somapura-mahavihara",
+        "diamantsutran-trycks",
+        "shwezigonpagoden",
+        "tripitaka-koreana",
+        "pha-that-luang-1566",
+        "erdene-zuu-klostret-1585",
+        "klostret-taktsang-1692"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval: ett daterat buddhistiskt verk per land, utan vägar emellan. Året är när arbetet tidigast började, för texten från Dunhuang när den blev klar. Buddhismen är ofta äldre i landet: att Sri Lanka, Nepal och Tibet saknas och att Kina kommer sent beror på urvalet. Asoka styrde från 268 f.Kr.; inskrifterna i Girnar dateras till 257–256 f.Kr. Osäkert är om fyndplatsen i Peshawar är Kanishkas stupa, när Horyu-ji öppnade, om Shwezigon i Bagan blev klar 1086 eller 1102 och om Erdene Zuu grundades 1582 eller 1585. Åren går olika fort.",
+        "en": "The dots are a selection: one dated Buddhist work per country, with no routes between them. The year is the earliest that work began, or for the text from Dunhuang when it was finished. Buddhism is often older in the country: that Sri Lanka, Nepal and Tibet are missing and that China comes late is due to the selection. Ashoka ruled from 268 BC; the Girnar inscriptions are dated to 257–256 BC. It is uncertain whether the site in Peshawar is Kanishka’s stupa, when Horyu-ji opened, whether Shwezigon in Bagan was finished in 1086 or 1102 and whether Erdene Zuu was founded in 1582 or 1585. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl: ein datiertes buddhistisches Werk pro Land, ohne Wege dazwischen. Das Jahr nennt den frühesten Beginn der Arbeit, beim Text aus Dunhuang die Fertigstellung. Der Buddhismus ist im Land oft älter: Dass Sri Lanka, Nepal und Tibet fehlen und China spät erscheint, liegt an der Auswahl. Ashoka herrschte ab 268 v. Chr.; die Inschriften in Girnar werden auf 257–256 v. Chr. datiert. Unsicher ist, ob der Fundort in Peschawar Kanischkas Stupa ist, wann Horyu-ji eröffnet wurde, ob Shwezigon in Bagan 1086 oder 1102 fertig wurde und ob Erdene Zuu 1582 oder 1585 gegründet wurde. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección: una obra budista fechada por país, sin rutas entre ellas. El año es el del comienzo más temprano de la obra o, en el texto de Dunhuang, el de su terminación. El budismo suele ser más antiguo en el país: que falten Sri Lanka, Nepal y el Tíbet y que China aparezca tarde se debe a la selección. Ashoka reinó desde 268 a. C.; las inscripciones de Girnar se fechan en 257–256 a. C. No es seguro que el yacimiento de Peshawar sea la estupa de Kanishka, ni cuándo se abrió Horyu-ji, ni si Shwezigon, en Bagan, se terminó en 1086 o 1102, ni si Erdene Zuu se fundó en 1582 o 1585. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection : une œuvre bouddhique datée par pays, sans itinéraire entre elles. L’année est celle du début le plus ancien des travaux ou, pour le texte de Dunhuang, celle de son achèvement. Le bouddhisme est souvent plus ancien dans le pays : l’absence du Sri Lanka, du Népal et du Tibet et l’arrivée tardive de la Chine tiennent à la sélection. Ashoka règne à partir de 268 av. J.-C. ; les inscriptions de Girnar sont datées de 257–256 av. J.-C. On ne sait pas avec certitude si le site de Peshawar est le stupa de Kanishka, quand le Horyu-ji a ouvert, si Shwezigon, à Bagan, fut achevé en 1086 ou en 1102, ni si Erdene Zuu fut fondé en 1582 ou en 1585. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Kejsar Asoka låter hugga in inskrifter på klippor och pelare. En av platserna är Girnar i Indien.",
+            "en": "Emperor Ashoka has inscriptions carved on rocks and pillars. One of the places is Girnar in India.",
+            "de": "Kaiser Ashoka lässt Inschriften in Felsen und Säulen hauen. Einer der Orte ist Girnar in Indien.",
+            "es": "El emperador Ashoka hace grabar inscripciones en rocas y pilares. Uno de los lugares es Girnar, en la India.",
+            "fr": "L’empereur Ashoka fait graver des inscriptions sur des rochers et des piliers, notamment à Girnar, en Inde."
+          }
+        },
+        {
+          "at": 6000,
+          "text": {
+            "sv": "Under 100-talet byggs en stupa för buddhistiska reliker i dagens Peshawar.",
+            "en": "In the 2nd century a stupa for Buddhist relics is built in what is now Peshawar.",
+            "de": "Im 2. Jahrhundert entsteht im heutigen Peschawar ein Stupa für buddhistische Reliquien.",
+            "es": "En el siglo II se construye una estupa para reliquias budistas en la actual Peshawar.",
+            "fr": "Au IIe siècle, un stupa destiné à des reliques bouddhiques est bâti dans l’actuelle Peshawar."
+          }
+        },
+        {
+          "at": 10800,
+          "text": {
+            "sv": "I Bamiyan huggs Buddhastatyer ut ur klippan. I Japan grundas Horyu-ji.",
+            "en": "In Bamiyan, Buddha statues are carved from the cliff. In Japan, Horyu-ji is founded.",
+            "de": "In Bamiyan werden Buddhastatuen aus dem Fels gehauen. In Japan entsteht Horyu-ji.",
+            "es": "En Bamiyán se tallan budas en el acantilado. En Japón se funda Horyu-ji.",
+            "fr": "À Bamiyan, on taille des bouddhas dans la falaise. Au Japon naît le Horyu-ji."
+          }
+        },
+        {
+          "at": 15000,
+          "text": {
+            "sv": "På Java byggs Borobudur, och i Bengalen klostret Somapura.",
+            "en": "Borobudur is built on Java, and the Somapura monastery in Bengal.",
+            "de": "Auf Java entsteht Borobudur, in Bengalen das Kloster Somapura.",
+            "es": "En Java se alza Borobudur; en Bengala, el monasterio de Somapura.",
+            "fr": "À Java, on bâtit Borobudur ; au Bengale, le monastère Somapura."
+          }
+        },
+        {
+          "at": 18300,
+          "text": {
+            "sv": "En tryckt text, funnen i Dunhuang, är daterad 868.",
+            "en": "A printed text found at Dunhuang is dated 868.",
+            "de": "Ein gedruckter Text aus Dunhuang ist auf 868 datiert.",
+            "es": "Un texto impreso hallado en Dunhuang data de 868.",
+            "fr": "Un texte imprimé trouvé à Dunhuang est daté de 868."
+          }
+        },
+        {
+          "at": 21000,
+          "text": {
+            "sv": "I Bagan byggs en stupa. I Korea skärs texter i trä.",
+            "en": "A stupa rises in Bagan. In Korea, texts are carved in wood.",
+            "de": "In Bagan entsteht ein Stupa. In Korea werden Texte in Holz geschnitten.",
+            "es": "En Bagan se alza una estupa. En Corea se tallan textos en madera.",
+            "fr": "À Bagan s’élève un stupa. En Corée, on grave des textes sur bois."
+          }
+        },
+        {
+          "at": 24600,
+          "text": {
+            "sv": "Senare byggs en stupa i Laos och kloster i Mongoliet och Bhutan.",
+            "en": "Later come a stupa in Laos and monasteries in Mongolia and Bhutan.",
+            "de": "Später entstehen ein Stupa in Laos und Klöster in der Mongolei und in Bhutan.",
+            "es": "Después se construyen una estupa en Laos y monasterios en Mongolia y Bután.",
+            "fr": "Plus tard : un stupa au Laos, des monastères en Mongolie et au Bhoutan."
+          }
+        }
+      ],
+      "track": "data/animationer/asokas-inskrifter.json"
+    },
+    {
       "event": "zheng-hes-resor",
       "type": "animation",
       "scene": "rutt",
@@ -1194,6 +1312,7 @@
       ],
       "track": "data/animationer/smittkoppor-utrotas.json"
     },
+    {"event": "sputnik", "type": "animation", "scene": "satellit", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["gcat-mcdowell", "wp-sputnik", "wp-explorer-1", "wp-intelsat-i", "nasa-sputnik-historia", "nasa-sputnik-65-ar"], "caption": {"sv": "Banornas storlek stämmer mot jordens; satelliter och linjer är förstorade. Banornas läge är antaget, och vägen upp är förenklad. För Early Bird går tiden snabbare. Källorna anger mellan 90 och 98 minuter per varv för Sputnik 1.", "en": "The orbits are to scale with the Earth; satellites and lines are enlarged. The position of the orbits is assumed and the way up is simplified. Time runs faster for Early Bird. Sources give between 90 and 98 minutes per orbit for Sputnik 1.", "de": "Die Bahnen sind maßstäblich zur Erde; Satelliten und Linien sind vergrößert. Die Lage der Bahnen ist angenommen, der Aufstieg vereinfacht. Bei Early Bird läuft die Zeit schneller. Die Quellen nennen für Sputnik 1 zwischen 90 und 98 Minuten pro Umlauf.", "es": "Las órbitas están a escala con la Tierra; satélites y líneas, ampliados. La posición de las órbitas es supuesta y el ascenso está simplificado. Con el Early Bird el tiempo va más rápido. Las fuentes dan entre 90 y 98 minutos por vuelta para el Sputnik 1.", "fr": "Les orbites sont à l’échelle de la Terre ; satellites et lignes sont agrandis. La position des orbites est supposée et la montée simplifiée. Le temps va plus vite pour Early Bird. Les sources donnent entre 90 et 98 minutes par tour pour Spoutnik 1."}, "steps": [{"at": 0, "event": "sputnik", "text": {"sv": "Den 4 oktober 1957 skjuts Sputnik 1 upp, den första konstgjorda satelliten.", "en": "On 4 October 1957 Sputnik 1 is launched, the first artificial satellite.", "de": "Am 4. Oktober 1957 startet Sputnik 1, der erste künstliche Satellit der Erde.", "es": "El 4 de octubre de 1957 despega el Sputnik 1, el primer satélite artificial.", "fr": "Le 4 octobre 1957, Spoutnik 1 décolle : c’est le premier satellite artificiel."}}, {"at": 4000, "text": {"sv": "Ett varv tar ungefär 96 minuter. Under tiden vrider sig jorden.", "en": "One orbit takes about 96 minutes. Meanwhile, the Earth turns.", "de": "Ein Umlauf dauert rund 96 Minuten. Derweil dreht sich die Erde.", "es": "Una vuelta dura unos 96 minutos. Mientras tanto, la Tierra gira.", "fr": "Un tour dure environ 96 minutes. Pendant ce temps, la Terre tourne."}}, {"at": 7400, "event": "explorer-1", "text": {"sv": "1958 kommer USA:s första satellit, Explorer 1. Den når över 2 500 km höjd.", "en": "In 1958 comes the first US satellite, Explorer 1. It climbs above 2,500 km.", "de": "1958 folgt Explorer 1, der erste US-Satellit. Er erreicht über 2500 km Höhe.", "es": "En 1958 llega el Explorer 1, el primero de EE. UU. Supera los 2500 km de altura.", "fr": "En 1958, Explorer 1, premier satellite américain, monte à plus de 2 500 km."}}, {"at": 11400, "event": "early-bird-intelsat-i-1965", "text": {"sv": "1965 får Early Bird sin plats nästan 36 000 km ut, över Atlanten.", "en": "In 1965 Early Bird takes its place almost 36,000 km out, over the Atlantic.", "de": "1965 erreicht Early Bird seinen Platz: fast 36.000 km hoch über dem Atlantik.", "es": "En 1965, el Early Bird se sitúa a casi 36 000 km, sobre el Atlántico.", "fr": "En 1965, Early Bird se place à près de 36 000 km, au-dessus de l’Atlantique."}}, {"at": 15300, "text": {"sv": "Där tar varvet ett dygn. Satelliten följer jorden och står nästan still över samma plats.", "en": "There, one orbit takes a day. The satellite stays over almost the same spot.", "de": "Dort dauert ein Umlauf einen Tag. Der Satellit bleibt fast über demselben Ort.", "es": "Allí, una vuelta dura un día. El satélite sigue casi sobre el mismo punto.", "fr": "Là, un tour dure un jour. Le satellite reste presque au-dessus du même point."}}, {"at": 19800, "text": {"sv": "Sputnik 1 brann upp i atmosfären i januari 1958. Explorer 1 stannade i bana till 1970.", "en": "Sputnik 1 burned up in the atmosphere in January 1958. Explorer 1 stayed in orbit until 1970.", "de": "Sputnik 1 verglühte im Januar 1958 in der Atmosphäre. Explorer 1 blieb bis 1970 in der Umlaufbahn.", "es": "El Sputnik 1 se quemó en la atmósfera en enero de 1958. El Explorer 1 siguió en órbita hasta 1970.", "fr": "Spoutnik 1 a brûlé dans l’atmosphère en janvier 1958. Explorer 1 est resté en orbite jusqu’en 1970."}}], "track": "data/animationer/sputnik.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
     {"event": "eratosthenes-mater-jordens-omkrets", "type": "animation", "scene": "skugga", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["kleomedes-botsford-sihler-1915", "thony-2017-eratosthenes", "plinius-naturalis-historia-2-eratosthenes", "wp-earths-circumference"], "caption": {"sv": "Skissen följer Kleomedes, som förenklade och skrev långt senare, oklart när: Eratosthenes egen bok är förlorad. Vinkeln ritas först tre och en halv gånger för stor och krymper sedan till en femtiondel av varvet. Ingen vet hur lång hans stadie var, och Plinius anger hans resultat till 252 000 stadier.", "en": "The sketch follows Cleomedes, who simplified and wrote long after, though it is unclear when: Eratosthenes’ own book is lost. The angle is first drawn three and a half times too large and then shrinks to one fiftieth of the circle. Nobody knows how long his stade was, and Pliny gives his result as 252,000 stades.", "de": "Die Skizze folgt Kleomedes, der vereinfachte und lange danach schrieb, unklar wann: Das Buch des Eratosthenes selbst ist verloren. Der Winkel ist zuerst dreieinhalbmal so groß gezeichnet und schrumpft dann auf ein Fünfzigstel des Kreises. Niemand weiß, wie lang sein Stadion war, und Plinius nennt als sein Ergebnis 252.000 Stadien.", "es": "El esquema sigue a Cleomedes, que simplificó y escribió mucho después, no se sabe cuándo: el libro del propio Eratóstenes se ha perdido. El ángulo se dibuja primero tres veces y media mayor y luego se reduce a una cincuentava parte del círculo. Nadie sabe cuánto medía su estadio, y Plinio da como resultado suyo 252 000 estadios.", "fr": "Le schéma suit Cléomède, qui simplifiait et écrivait bien plus tard, on ne sait pas exactement quand : le livre d’Ératosthène lui-même est perdu. L’angle est d’abord dessiné trois fois et demie trop grand, puis réduit à un cinquantième du cercle. Nul ne sait quelle était la longueur de son stade, et Pline donne comme son résultat 252 000 stades."}, "steps": [{"at": 0, "text": {"sv": "Eratosthenes räknar ut hur stor jorden är. Så här berättar Kleomedes långt senare.", "en": "Eratosthenes works out the size of the Earth. Cleomedes tells how, long afterwards.", "de": "Eratosthenes berechnet die Größe der Erde. So erzählt es lange danach Kleomedes.", "es": "Eratóstenes calcula el tamaño de la Tierra. Así lo cuenta Cleomedes mucho después.", "fr": "Ératosthène calcule la taille de la Terre. Cléomède le raconte bien plus tard."}}, {"at": 4200, "text": {"sv": "Mitt på dagen vid sommarsolståndet står solen rakt över Syene. En pinne ger ingen skugga.", "en": "At noon on the summer solstice the sun is straight above Syene. A stick casts no shadow.", "de": "Am Mittag der Sommersonnenwende steht die Sonne über Syene. Ein Stab wirft keinen Schatten.", "es": "A mediodía del solsticio de verano, el sol está justo sobre Syene. Un palo no da sombra.", "fr": "À midi, au solstice d’été, le soleil est droit au-dessus de Syène. Un bâton n’a pas d’ombre."}}, {"at": 8800, "text": {"sv": "I Alexandria blir det skugga. Vinkeln är en femtiondel av varvet, som vid jordens mitt. Här ritas den förstorad.", "en": "Alexandria has a shadow. Its angle is one fiftieth of a circle, as at the Earth’s centre. Drawn enlarged here.", "de": "In Alexandria fällt ein Schatten. Sein Winkel ist ein Fünfzigstel des Kreises, wie im Erdmittelpunkt. Hier vergrößert.", "es": "En Alejandría hay sombra. Su ángulo es un cincuentavo del círculo, como en el centro de la Tierra. Aquí, ampliado.", "fr": "À Alexandrie, il y a une ombre. Son angle vaut un cinquantième du cercle, comme au centre de la Terre. Ici, agrandi."}}, {"at": 14600, "text": {"sv": "Kleomedes räknar med 5 000 stadier mellan städerna. Femtio sådana sträckor blir ett varv: 250 000 stadier.", "en": "Cleomedes takes the cities to be 5,000 stades apart. Fifty such stretches make a full circle: 250,000 stades.", "de": "Kleomedes rechnet mit 5.000 Stadien zwischen den Städten. Fünfzig solche Strecken ergeben einen Kreis: 250.000 Stadien.", "es": "Cleomedes cuenta 5000 estadios entre las ciudades. Cincuenta de esos tramos dan la vuelta: 250 000 estadios.", "fr": "Cléomède compte 5 000 stades entre les villes. Cinquante de ces distances font le tour : 250 000 stades."}}], "track": "data/animationer/eratosthenes-mater-jordens-omkrets.json"},
     {"event": "columbus", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["bourne-northmen-columbus-1906", "wp-columbus", "wp-guanahani", "wp-san-salvador-island"], "caption": {"sv": "Vägen över Atlanten är beräknad ur skeppsdagbokens kurser och distanser och anpassad så att den slutar vid San Salvador. I övrigt är den förenklad. Skeppet står för alla tre och är förstorat.", "en": "The route across the Atlantic is calculated from the courses and distances in the ship’s log and adjusted to end at San Salvador. The rest is simplified. The ship stands for all three and is enlarged.", "de": "Der Weg über den Atlantik ist aus den Kursen und Distanzen des Bordbuchs berechnet und so angepasst, dass er bei San Salvador endet. Der Rest ist vereinfacht. Das Schiff steht für alle drei und ist vergrößert.", "es": "La ruta por el Atlántico está calculada con los rumbos y las distancias del diario de a bordo y ajustada para terminar en San Salvador. El resto está simplificado. El barco representa a los tres y está ampliado.", "fr": "La route à travers l’Atlantique est calculée d’après les caps et les distances du journal de bord, puis ajustée pour finir à San Salvador. Le reste est simplifié. Le navire représente les trois et il est agrandi."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 3 augusti 1492 lämnar Christofer Columbus Palos med tre skepp.", "en": "On 3 August 1492 Christopher Columbus leaves Palos with three ships.", "de": "Am 3. August 1492 verlässt Christoph Kolumbus Palos mit drei Schiffen.", "es": "El 3 de agosto de 1492, Cristóbal Colón zarpa de Palos con tres barcos.", "fr": "Le 3 août 1492, Christophe Colomb quitte Palos avec trois navires."}}, {"at": 3700, "hour": 148, "text": {"sv": "På Kanarieöarna lagas Pinta. Den 6 september seglar de vidare.", "en": "The Pinta is repaired in the Canaries. On 6 September they sail on.", "de": "Auf den Kanaren wird die Pinta repariert. Am 6. September geht es weiter.", "es": "En Canarias se repara la Pinta. El 6 de septiembre siguen viaje.", "fr": "Aux Canaries, on répare la Pinta. Le 6 septembre, ils repartent."}}, {"at": 7400, "hour": 877, "text": {"sv": "I en månad går kursen mest rakt västerut.", "en": "For a month they mostly steer due west.", "de": "Einen Monat lang geht es meist genau nach Westen.", "es": "Durante un mes navegan casi siempre hacia el oeste.", "fr": "Pendant un mois, ils vont surtout plein ouest."}}, {"at": 10000, "hour": 1569, "text": {"sv": "Den 7 oktober svänger de mot västsydväst, efter fåglarna.", "en": "On 7 October they turn west-southwest, following the birds.", "de": "Am 7. Oktober drehen sie nach Westsüdwest, den Vögeln nach.", "es": "El 7 de octubre viran al oeste-suroeste, tras las aves.", "fr": "Le 7 octobre, cap à l’ouest-sud-ouest, à la suite des oiseaux."}}, {"at": 13100, "hour": 1684, "text": {"sv": "Den 12 oktober går de i land på lucayernas ö Guanahaní.", "en": "On 12 October they land on Guanahani, an island of the Lucayans.", "de": "Am 12. Oktober landen sie auf Guanahaní, einer Insel der Lukayer.", "es": "El 12 de octubre desembarcan en Guanahaní, isla de los lucayos.", "fr": "Le 12 octobre, ils débarquent à Guanahaní, île des Lucayens."}}, {"at": 16500, "text": {"sv": "Forskarna är oense om vilken ö det var. San Salvador är vanligast.", "en": "Scholars disagree on which island it was. San Salvador is the usual view.", "de": "Welche Insel es war, ist umstritten. Meist wird San Salvador genannt.", "es": "Se discute qué isla era. La más citada es San Salvador.", "fr": "L’île exacte est débattue. San Salvador est la plus souvent citée."}}], "track": "data/animationer/columbus.json"},
@@ -1612,6 +1731,120 @@
         }
       ],
       "track": "data/animationer/ghanas-sjalvstandighet.json"
+    },
+    {
+      "event": "lei-aurea-1888",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "mjp-sonthonax-1793",
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet",
+        "mjp-dekretet-1848",
+        "europaradet-romer-valakiet-moldavien",
+        "nationaal-archief-slavenregisters",
+        "snl-surinams-historie",
+        "nara-13th-amendment",
+        "galvan-patronato-kuba",
+        "planalto-lei-3353-1888",
+        "snl-thailands-historie",
+        "jenne-china-slavery",
+        "fn-obokata-mauretanien-2023",
+        "snl-mauritanias-historie",
+        "hansard-1942-abolition-of-slavery",
+        "snl-slaveri"
+      ],
+      "events": [
+        "slaveriet-avskaffas-1793",
+        "mexiko-bekraftar-slaveriets-avskaffande-1829",
+        "slaveriet-avskaffas-i-brittiska-imperiet-1834",
+        "tunisien-avskaffar-slaveriet-1846",
+        "slaveriet-avskaffas-1848",
+        "romernas-slaveri-avskaffas-1856",
+        "slaveriet-avskaffas-i-surinam-1863",
+        "slaveriet-avskaffas-i-usa",
+        "slaveriet-avskaffas-pa-kuba-1886",
+        "lei-aurea-1888",
+        "siam-slutlag-mot-slaveriet-1905",
+        "kina-avskaffar-slaveriet-1910",
+        "slaveriet-forbjuds-i-etiopien-1942",
+        "mauretanien-avskaffar-slaveriet-1981"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla stater. Året är när ett förbud mot slaveriet började gälla. I London och Paris fattades besluten, men de gällde kolonierna, och den brittiska lagen undantog bland annat Ostindiska kompaniets områden. Frankrike beslutade 1802 att återinföra slaveriet. Förbuden kom ofta stegvis, så källorna räknar olika: Store norske leksikon anger 1804 för Haiti och 1980 för Mauretanien. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every state. The year is when a ban on slavery took effect. The decisions were made in London and Paris but applied to the colonies, and the British act exempted the East India Company’s territories, among others. In 1802 France decided to restore slavery. Bans often came in stages, so sources count differently: Store norske leksikon gives 1804 for Haiti and 1980 for Mauritania. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Staaten. Das Jahr nennt, wann ein Verbot der Sklaverei in Kraft trat. In London und Paris fielen die Beschlüsse, sie galten aber den Kolonien, und das britische Gesetz nahm unter anderem die Gebiete der Ostindien-Kompanie aus. 1802 beschloss Frankreich, die Sklaverei wieder einzuführen. Verbote kamen oft in Schritten, daher zählen Quellen verschieden: Store norske leksikon nennt 1804 für Haiti und 1980 für Mauretanien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los Estados. El año es cuando entró en vigor una prohibición de la esclavitud. En Londres y París se tomaron las decisiones, pero se aplicaban a las colonias, y la ley británica excluía, entre otros, los territorios de la Compañía de las Indias Orientales. En 1802 Francia decidió restablecer la esclavitud. Las prohibiciones llegaron a menudo por etapas y las fuentes difieren: Store norske leksikon da 1804 para Haití y 1980 para Mauritania. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les États. L’année est celle où une interdiction de l’esclavage est entrée en vigueur. Les décisions ont été prises à Londres et à Paris, mais visaient les colonies, et la loi britannique excluait notamment les territoires de la Compagnie des Indes orientales. En 1802, la France décida de rétablir l’esclavage. Les interdictions sont souvent venues par étapes, et les sources divergent : Store norske leksikon donne 1804 pour Haïti et 1980 pour la Mauritanie. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1793: efter de förslavades uppror utropas frihet i Saint-Domingue (Haiti).",
+            "en": "1793: after a revolt by the enslaved, freedom is proclaimed in Saint-Domingue.",
+            "de": "1793: Nach dem Aufstand Versklavter wird in Saint-Domingue Freiheit verkündet.",
+            "es": "1793: tras la rebelión de los esclavizados, libertad en Saint-Domingue (Haití).",
+            "fr": "1793 : après la révolte des personnes asservies, liberté à Saint-Domingue."
+          }
+        },
+        {
+          "at": 3900,
+          "text": {
+            "sv": "1834: brittisk lag gäller, men många är ofria till 1838–1840. Bara ägarna får ersättning.",
+            "en": "1834: British law applies, but many stay unfree until 1838–1840. Only owners are paid.",
+            "de": "1834 gilt das britische Gesetz, viele bleiben bis 1838–1840 unfrei. Geld nur für Besitzer.",
+            "es": "1834: rige la ley británica; muchos no son libres hasta 1838-1840. Solo cobran los dueños.",
+            "fr": "1834 : la loi britannique vaut, la liberté attend 1838-1840. Seuls les maîtres sont payés."
+          }
+        },
+        {
+          "at": 8400,
+          "text": {
+            "sv": "1855–1856 blir de sista förslavade romerna fria. Surinam: förbud 1863, full frihet 1873.",
+            "en": "1855–1856: the last enslaved Roma are freed. Suriname: ban in 1863, full freedom in 1873.",
+            "de": "1855–1856: Die letzten versklavten Roma werden frei. Suriname: Verbot 1863, frei ab 1873.",
+            "es": "1855-1856: libres los últimos romaníes esclavizados. Surinam: ley 1863, libertad 1873.",
+            "fr": "1855-1856 : les derniers Roms asservis sont libres. Suriname : loi 1863, liberté 1873."
+          }
+        },
+        {
+          "at": 12900,
+          "text": {
+            "sv": "Kuba: lag 1880, men ofrihet kvar till 1886. Brasilien förbjuder slaveriet 1888.",
+            "en": "Cuba: a law in 1880, but unfreedom lasts until 1886. Brazil bans slavery in 1888.",
+            "de": "Kuba: Gesetz 1880, doch Unfreiheit bis 1886. Brasilien verbietet die Sklaverei 1888.",
+            "es": "Cuba: ley en 1880, pero sin libertad plena hasta 1886. Brasil prohíbe la esclavitud en 1888.",
+            "fr": "Cuba : loi en 1880, mais pleine liberté en 1886. Le Brésil interdit l’esclavage en 1888."
+          }
+        },
+        {
+          "at": 17400,
+          "text": {
+            "sv": "Kinas förbud 1910 möter motstånd. Etiopien förbjuder slaveriet 1942 och Mauretanien 1981.",
+            "en": "China’s ban of 1910 meets resistance. Ethiopia bans slavery in 1942 and Mauritania in 1981.",
+            "de": "Chinas Verbot von 1910 stößt auf Widerstand. Äthiopien folgt 1942, Mauretanien 1981.",
+            "es": "China prohíbe la esclavitud en 1910, con resistencia. Etiopía, en 1942, y Mauritania, en 1981.",
+            "fr": "L’interdiction chinoise de 1910 rencontre des résistances. Éthiopie : 1942, Mauritanie : 1981."
+          }
+        },
+        {
+          "at": 22300,
+          "text": {
+            "sv": "Förbud och verklig frihet föll inte alltid samman. I Mauretanien blev slaveri ett brott i lagen först 2007, och slaveri finns kvar i världen.",
+            "en": "A ban did not always mean real freedom. In Mauritania slavery became a crime in law only in 2007, and slavery still exists in the world.",
+            "de": "Verbot und wirkliche Freiheit fielen nicht immer zusammen. In Mauretanien ist Sklaverei erst seit 2007 strafbar, und es gibt sie weiterhin.",
+            "es": "Prohibición y libertad real no siempre coincidieron. En Mauritania la esclavitud no fue delito hasta 2007, y aún existe en el mundo.",
+            "fr": "Interdiction et liberté réelle n’ont pas toujours coïncidé. En Mauritanie, l’esclavage n’est puni que depuis 2007, et il existe encore dans le monde."
+          }
+        }
+      ],
+      "track": "data/animationer/lei-aurea-1888.json"
     },
     {
       "event": "lydiska-mynt",

@@ -959,6 +959,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
     I `rutt` kan `frame` (`[väst, syd, öst, nord]`) visa ett litet område stilla.
   - Scenen `manskugga` kan ha `frame` (`[väst, syd, öst, nord]`, ett litet område som visas stilla) och `play`; utan dem visas hela banan.
   - Scenen `rutt` vid en katastrof: `quiet` döljer faktarutan, händelsernas märken och sken, och `gone` är timmen då figuren tonas bort. Figuren `liner` är en stor ångare.
+  - Scenen `satellit` (satelliter i bana runt jorden): `year`, `month`, `day` (0 = okänd dag), `lat`, `lon`, `lowest` och `highest` (höjd i km), `inclination` (grader) och `minutes` (per varv), en rad per satellit, och `places[]` med skyltarna.
   - Scenen `askmoln` (ett vulkanutbrott) har också `hours`, `play`, `places` och `frame`, se [animationer.md](animationer.md).
   - Scenen `strid` (ett slag som schematisk skiss, [beslut 2026-12-24](beslut/2026-12-24-krigsanimationer-forsok-4739.md)) har också `era`, `frame`, `sides`, `terrain`, `units` och `times`, och `rows` med `unit`, `action`, `from`, `to`, `x`, `y` och `facing`, se [animationer.md](animationer.md).
   - Scenen `raket` (en kort flykt från sidan): `seconds`, `height`, `distance`, `path` och `rocketLength` i sekunder och meter; första raden är starten, den andra hela flykten.
