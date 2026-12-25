@@ -4091,6 +4091,7 @@ async function run(browser, vp) {
       { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
       { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
+      { id: 'challenger-olyckan-1986', scen: 'uppfart', ar: 1986 },
       { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },

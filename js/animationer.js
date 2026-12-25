@@ -25,6 +25,7 @@ const SCENER = {
   spridning: () => import('./animationer/spridning.js'),
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
+  uppfart: () => import('./animationer/uppfart.js'),
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
