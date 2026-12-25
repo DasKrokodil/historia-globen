@@ -64,7 +64,7 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
 
   // Olmsted skiljer på streck och stora eldklot med spår: ungefär var femtionde meteor ritas som en 3D-figur som faller långsammare
   const franPlatser = ({ p }) => tr.places.every(q => p.angleTo(latLonToVec3(q.point[0], q.point[1], 1)) > 0.12); // eldkloten ska inte förväxlas med platsernas prickar
-  const stora = meteorer.filter(franPlatser).filter((_, i) => i % 50 === 25).map((m, i) => ({ ...m, vrid: i, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) })), sista5 = kvar.filter(franPlatser).filter((_, i) => i % 10 === 5).map((m, i) => ({ ...m, vrid: i, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) }));
+  const stora = meteorer.filter(franPlatser).filter((_, i) => i % 50 === 25).map(m => ({ ...m, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) })), sista5 = kvar.filter(franPlatser).filter((_, i) => i % 10 === 5).map(m => ({ ...m, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) }));
   grupp.add(...stora.map(s => s.fig), ...sista5.map(s => s.fig));
   const lyft = ({ p, fran }, d) => P.copy(p).multiplyScalar(YTA + 0.012).addScaledVector(fran, d);
 
@@ -81,8 +81,8 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       });
       faller.instanceMatrix.needsUpdate = true;
       star.material.opacity = 0.75 * mjuk(SLUT - 200, SLUT + 1200, ms); star.visible = ms > SLUT - 200;
-      for (const s of stora) { const u = (ms - s.ms) / (FALL * 2.6); s.fig.flytta(lyft(s, 0.42 * (1 - u)), s.fran, u > 0 && u < 1 ? mjuk(0, 0.2, u) * (1 - mjuk(0.75, 1, u)) : 0, s.vrid + ms / 700); }
-      for (const s of sista5) s.fig.flytta(lyft(s, 0), s.fran, mjuk(SLUT - 200, SLUT + 1200, ms), s.vrid);
+      for (const s of stora) { const u = (ms - s.ms) / (FALL * 2.6); s.fig.flytta(lyft(s, 0.42 * (1 - u)), s.fran, u > 0 && u < 1 ? mjuk(0, 0.2, u) * (1 - mjuk(0.75, 1, u)) : 0); }
+      for (const s of sista5) s.fig.flytta(lyft(s, 0), s.fran, mjuk(SLUT - 200, SLUT + 1200, ms));
       platser.forEach(p => p.lapp.tand(minut >= p.minut));
       return klockslag(Math.floor(minut / 5) * 5);
     },

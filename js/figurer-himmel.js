@@ -48,6 +48,19 @@ function svans({ langd, r0, r1, boj = 0, farg, styrka, intona = 0, runt = 28, de
   return new THREE.Mesh(geo, mjukYta(new THREE.Color(farg), {}, `pow(mot, 1.5) * l * l * ${styrka.toFixed(2)}${intona ? ` * smoothstep(0.0, ${intona.toFixed(2)}, 1.0 - l)` : ''}`));
 }
 
+/** Meteorens spår längs banan k: mjuka kanter, smalt och svagt i början och starkare framåt. fram(andel) visar det till och med andelen 0-1, styrka(v) tonar det. */
+export function rokspar({ kurva, farg, radie, styrka, delar = 240 }) {
+  const geo = new THREE.TubeGeometry(kurva, delar, radie, 14), p = geo.attributes.position, uv = geo.attributes.uv, mitt = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= delar; i++) {
+    kurva.getPointAt(i / delar, mitt);
+    for (let j = 0; j <= 14; j++) { const n = i * 15 + j; v.fromBufferAttribute(p, n).sub(mitt).multiplyScalar(0.35 + 0.65 * mjuk(i / delar / 0.6)).add(mitt); p.setXYZ(n, v.x, v.y, v.z); uv.setY(n, i / delar); }
+  }
+  const m = new THREE.Mesh(geo, mjukYta(farg, {}, `min(1.0, pow(mot, 1.1) * 1.25) * smoothstep(0.0, 0.06, l) * (0.35 + 0.65 * smoothstep(0.0, 0.5, l)) * ${styrka.toFixed(2)}`)), per = geo.index.count / delar;
+  m.fram = andel => geo.setDrawRange(0, Math.floor(delar * Math.max(0, Math.min(1, andel))) * per);
+  m.styrka = a => { m.material.uniforms.a.value = a; };
+  return m;
+}
+
 /** En komet: kantig kärna, ett sken runt den och två svansar. flytta(punkt, bort, styrka, bak, vrid): bort pekar från solen, bak mot kometens väg. */
 export function komet3d({ radie, langd, bredd, avlang = false }) {
   const g = new THREE.Group();
@@ -79,7 +92,7 @@ export function meteor3d({ radie, langd, bitar = 0 }) {
   const hel = new THREE.Mesh(sten(radie, { skala: [1.1, 1, 0.9], fro: 5 }), matt(KARNA, HETT));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 2.5, 32, 24), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.4) * 0.8'));
   const eld = new THREE.Group();
-  eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1 }));
+  eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1, intona: 0.14 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1, intona: 0.14 }));
   const stora = bitar ? [0, 1].map(i => new THREE.Mesh(sten(radie * (i ? 0.62 : 0.74), { skala: [1, 1.15, 0.9], fro: 9 + i }), matt(KARNA, HETT))) : [];
   const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 3 }), matt(KARNA, 0x5a220a)));
   kropp.add(hel, ...stora, ...sma); g.add(eld, kropp, sken);
@@ -178,12 +191,19 @@ const langs = (fig, r, n, farg, x, y, z0, z1, lut = 0) => {
 };
 /** En bock av trä under röret. */
 const bock = (fig, x, z, h, b) => { for (const s of [-1, 1]) { const m = bit(fig, new THREE.BoxGeometry(0.028, h * 1.06, 0.028), TRA, x + s * b * 0.5, h / 2, z); m.rotation.z = s * 0.2; } bit(fig, new THREE.BoxGeometry(b * 1.1, 0.026, 0.04), TRA, x, h * 0.97, z); bit(fig, new THREE.BoxGeometry(b * 1.05, 0.02, 0.022), TRA, x, h * 0.35, z); };
+/** Ett V-format trästöd som röret vilar i. y: rörets mitt, r: dess radie. */
+const vstod = (fig, x, y, z, r) => { for (const s of [-1, 1]) bit(fig, new THREE.BoxGeometry(r * 0.95, 0.022, 0.05), TRA, x + s * r * 0.72, y - r * 0.8, z).rotation.z = s * 0.72; bit(fig, new THREE.BoxGeometry(r * 1.9, 0.024, 0.055), TRA, x, y - r * 1.32, z); };
+/** En packlåda av brädor. */
+const packlada = (fig, x, z, b, h, d) => {
+  for (let i = 0; i < 4; i++) bit(fig, new THREE.BoxGeometry(b, h / 4 * 0.93, d), new THREE.Color(0x85694a).multiplyScalar(0.85 + 0.25 * tal(i, z * 10, 4)), x, h * (i + 0.5) / 4, z);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) bit(fig, new THREE.BoxGeometry(0.026, h, 0.012), 0x6d5439, x + sx * (b / 2 - 0.014), h / 2, z + sz * (d / 2 + 0.005));
+};
 /** Coelostaten: en rund spegel i en gaffel på en murad pelare. Spegeln är vänd mot röret och uppåt, så att den kastar in solens ljus; framifrån syns mest den mörka baksidan. */
 const coelostat = (fig, r, x, z, hojd, farg) => {
   mur(fig, r * 2.1, hojd, r * 1.7, farg, x, z, 0.055);
   bit(fig, new THREE.CylinderGeometry(r * 0.42, r * 0.55, r * 0.3, 18), MORK, x, hojd + r * 0.15, z, true);
   for (const s of [-1, 1]) bit(fig, new THREE.BoxGeometry(r * 0.12, r * 1.25, r * 0.26), 0x4b4a45, x + s * r * 1.08, hojd + r * 0.75, z);
-  const g = new THREE.Group(); g.position.set(x, hojd + r * 1.25, z); g.rotation.x = Math.PI / 2 - 0.75; fig.add(g); // y är spegelns baksida
+  const g = new THREE.Group(); g.position.set(x, hojd + r * 1.25, z); g.rotation.x = Math.PI / 2 + 0.4; fig.add(g); // y är spegelns baksida
   bit(g, new THREE.CylinderGeometry(r, r, r * 0.22, 32), 0x3d3c39, 0, 0, 0, true); bit(g, new THREE.CylinderGeometry(r * 0.5, r * 0.62, r * 0.14, 24), 0x55534d, 0, r * 0.16, 0, true);
   for (let i = 0; i < 6; i++) bit(g, new THREE.CylinderGeometry(r * 0.06, r * 0.06, r * 0.1, 8), 0x8b8676, Math.cos(i * 1.047) * r * 0.78, r * 0.14, Math.sin(i * 1.047) * r * 0.78, true);
   bit(g, new THREE.CylinderGeometry(r * 0.9, r * 0.9, 0.012, 32), SPEGEL, 0, -r * 0.12, 0, true);
@@ -202,14 +222,15 @@ export const INSTRUMENT = {
     const gavel = new THREE.Shape([[-0.35, 0], [0.35, 0], [0, 0.185]].map(p => new THREE.Vector2(...p))); tyg(fig, new THREE.ShapeGeometry(gavel), 0x8a836e, 0, 0.43, -0.66);
     bit(fig, new THREE.BoxGeometry(0.7, 0.022, 0.022), TRA, 0, 0.435, -0.06); bit(fig, new THREE.CylinderGeometry(0.01, 0.01, 0.68, 7).rotateX(Math.PI / 2), TRA, 0, 0.615, -0.36);
     langs(fig, 0.095, 28, STAL, -0.14, 0.3, -0.45, 0.2); langs(fig, 0.095, 4, 0x7d6040, 0.15, 0.3, -0.5, 0.22);
-    for (const x of [-0.14, 0.15]) bock(fig, x, 0.1, 0.21, 0.17);
+    for (const z of [-0.36, 0.06]) { mur(fig, 0.2, 0.17, 0.1, KALK, -0.14, z, 0.05); vstod(fig, -0.14, 0.3, z, 0.095); } // stålröret ligger i trästöd på murade pelare, träröret på bockar
+    for (const z of [-0.4, 0.1]) bock(fig, 0.15, z, 0.21, 0.17);
     coelostat(fig, 0.13, -0.17, 0.47, 0.17, KALK); coelostat(fig, 0.085, 0.15, 0.47, 0.2, KALK);
   },
   // Príncipe: ett liggande stålrör som pekar lite nedåt, en spegel på stenpelare, en duk mot solen och en låg mur
   'eclipse-telescope'(fig) {
     markskugga(fig, 0.75, 0.5);
     mur(fig, 0.95, 0.19, 0.07, STEN, 0, -0.52, 0.06); mur(fig, 0.72, 0.19, 0.07, STEN, -0.47, -0.17, 0.06, Math.PI / 2);
-    for (const z of [-0.32, 0.06]) bock(fig, 0.02, z, 0.24 - (z > 0 ? 0.03 : 0), 0.2);
+    for (const z of [-0.32, 0.08]) { const y = 0.34 - (z + 0.11) * 0.06; packlada(fig, 0.02, z, 0.26, y - 0.155, 0.14); vstod(fig, 0.02, y, z, 0.11); } // trästöd ovanpå packlådor
     langs(fig, 0.11, 28, STAL, 0.02, 0.34, -0.42, 0.2, 0.06);
     for (const z of [-0.36, 0.1]) for (const x of [-0.24, 0.28]) bit(fig, new THREE.CylinderGeometry(0.009, 0.013, 0.6, 7), TRA, x, 0.3, z, true);
     const tak = tyg(fig, duk(0.54, 0.48, 0.05, 3), 0xb5ad97, 0.02, 0.595, -0.13); tak.rotation.x = -Math.PI / 2;
@@ -227,8 +248,8 @@ export function sol3d() {
   g.rita(1.2);
   return g;
 }
-/** Instrumenten med sol och måne ovanför, vid platsen [lon, lat] som enhetsvektor. stall(px, bredd): px är en bildpunkt i klotradier. */
-export function formorkelse3d(form, plats, R) {
+/** Instrumenten med sol och måne ovanför, vid platsen [lon, lat] som enhetsvektor. stall(px, bredd): px är en bildpunkt i klotradier. sida: hur många bredder från platsen instrumenten står, [öster, norr]. */
+export function formorkelse3d(form, plats, R, sida = [0.72, 0]) {
   const g = new THREE.Group(), fig = new THREE.Group(), himmel = sol3d(), ost = UPP.clone().cross(plats).normalize(), norr = plats.clone().cross(ost);
   INSTRUMENT[form](fig); g.add(fig, himmel);
   fig.traverse(o => { if (o.isMesh) o.renderOrder = o.material.uniforms ? 5 : 6; });
@@ -236,21 +257,21 @@ export function formorkelse3d(form, plats, R) {
   fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram)); fig.rotateY(0.45);
   himmel.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ost, norr, plats));
   g.stall = (px, bredd) => {
-    g.scale.setScalar(px * bredd); g.position.copy(plats).multiplyScalar(R * 1.004).addScaledVector(ost, px * bredd * 0.72);
+    g.scale.setScalar(px * bredd); g.position.copy(plats).multiplyScalar(R * 1.004).addScaledVector(ost, px * bredd * sida[0]).addScaledVector(norr, px * bredd * sida[1]);
     himmel.position.copy(norr).multiplyScalar(1.08);
   };
   g.visa = (v, syns, total) => { himmel.rita(v, syns, total); tona(fig, syns); };
   return g;
 }
 
-/** Ett stjärnfall som är stort nog att se som ett eldklot: en ljus sten med lysande spår. */
+/** Ett stjärnfall som är stort nog att se som ett eldklot: en ljuskärna utan synlig sten, med lysande spår. */
 export function stjarna3d({ radie, langd }) {
-  const g = new THREE.Group(), klot = new THREE.Mesh(sten(radie, { fro: 4 }), matt(0xd9c9a2, 0xa8936a));
+  const g = new THREE.Group(), klot = new THREE.Mesh(new THREE.SphereGeometry(radie * 1.25, 24, 18), mjukYta(new THREE.Color(0xfffaf0), {}, 'min(1.0, pow(mot, 0.8) * 1.5)'));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 2.6, 24, 18), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.6) * 0.6')), spar = svans({ langd, r0: radie * 0.9, r1: radie * 0.15, farg: HET, styrka: 1, runt: 16, delar: 16 });
   [spar, sken, klot].forEach((m, i) => { m.renderOrder = 5 + i; g.add(m); });
-  g.flytta = (punkt, bak, styrka, vrid = 0) => {
-    g.visible = styrka > 0.01; g.position.copy(punkt); spar.quaternion.setFromUnitVectors(NER, bak); klot.rotation.set(vrid, vrid * 0.6, 0);
-    klot.material.opacity = styrka; sken.material.uniforms.a.value = spar.material.uniforms.a.value = styrka;
+  g.flytta = (punkt, bak, styrka) => {
+    g.visible = styrka > 0.01; g.position.copy(punkt); spar.quaternion.setFromUnitVectors(NER, bak);
+    klot.material.uniforms.a.value = sken.material.uniforms.a.value = spar.material.uniforms.a.value = styrka;
   };
   return g;
 }
@@ -278,6 +299,15 @@ export function brunn3d() {
   return g;
 }
 
+/** En komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans. Gas och stoft döljer kärnan. */
+const kometPaHimlen = (fig, lut, boj) => {
+  natthimmel(fig, 0, 0.66, 0.85, 1);
+  const k = new THREE.Group(); k.position.set(0.22, 0.2, 0); k.rotation.z = Math.PI + lut; fig.add(k);
+  k.add(svans({ langd: 1.15, r0: 0.05, r1: 0.05, farg: GAS, styrka: 2.4 }), svans({ langd: 1.05, r0: 0.07, r1: 0.2, boj, farg: STOFT, styrka: 2.2 }));
+  for (const [r, a] of [[0.2, 'pow(mot, 2.4) * 0.8'], [0.085, 'min(1.0, pow(mot, 0.7) * 1.5)']]) k.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mjukYta(new THREE.Color(0xfff6df), {}, a)));
+  k.children.forEach((d, i) => { d.renderOrder = 5 + i; });
+};
+
 /** Formerna i provläget ?prova=figurer. Det som hör till himlen har ingen fot: det syns i luften ovanför platsen. */
 export function himmel() {
   return {
@@ -288,26 +318,25 @@ export function himmel() {
       natthimmel(fig, 0, 0.66, 0.95, 0.95);
       const mitt = new THREE.Vector3(0, 1.02, 0);
       for (const [x, y, r] of [[-0.55, 0.62, 0.042], [-0.3, 0.24, 0.05], [0.1, 0.14, 0.055], [0.5, 0.42, 0.046], [0.42, 0.95, 0.032], [-0.42, 1.12, 0.03], [0.2, 0.55, 0.026], [-0.14, 0.62, 0.026]]) {
-        const d = stjarna3d({ radie: r, langd: 0.75 * Math.hypot(x, y - mitt.y) }), p = new THREE.Vector3(x, y, 0); d.flytta(p, mitt.clone().sub(p).normalize(), 1, x * 9); fig.add(d);
+        const d = stjarna3d({ radie: r, langd: 0.75 * Math.hypot(x, y - mitt.y) }), p = new THREE.Vector3(x, y, 0); d.flytta(p, mitt.clone().sub(p).normalize(), 1); fig.add(d);
       }
     },
     // Eratosthenes: ett solur med en skål i sten och en visare, som Kleomedes beskriver det. Visarens spets är i höjd med skålens kant
     'bowl-sundial'(fig) {
       markskugga(fig, 0.7, 0.55);
-      const block = new THREE.BoxGeometry(0.84, 0.4, 0.74, 14, 8, 14), p = block.attributes.position; // huggen sten med ojämna ytor och nötta hörn
-      for (let i = 0; i < p.count; i++) { const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], n = 0.03 * (brus(x * 9, y * 9 + 5, z * 9) - 0.5), k = 1 - 0.09 * Math.max(0, Math.hypot(x / 0.42, z / 0.37) - 1); p.setXYZ(i, x * k * (1 + n), y + n, z * k * (1 + n)); }
-      block.computeVertexNormals(); bit(fig, block, 0xb3a486, 0, 0.2, 0);
-      const skal = bit(fig, new THREE.LatheGeometry([[0.2, 0], [0.31, 0.06], [0.4, 0.2], [0.42, 0.33], [0.36, 0.34], [0.33, 0.22], [0.24, 0.11], [0.12, 0.06], [0, 0.05]].map(([x, y]) => new THREE.Vector2(x, y)), 36), 0xc2b394, 0, 0.38, 0, true); skal.material.side = THREE.DoubleSide;
-      bit(fig, new THREE.CylinderGeometry(0.008, 0.016, 0.3, 10), 0x4a4136, 0, 0.58, 0, true);
+      const block = new THREE.BoxGeometry(0.84, 0.44, 0.74, 44, 10, 40), p = block.attributes.position, ton = []; // huggen sten med ojämna ytor och nötta hörn, och skålen huggen direkt i ovansidan
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 0.05 * (brus(x * 6, y * 6 + 5, z * 6) - 0.5) + 0.018 * (brus(x * 21, y * 21, z * 21 + 3) - 0.5), k = 1 - 0.1 * Math.max(0, Math.hypot(x / 0.42, z / 0.37) - 1);
+        const djup = y > 0.219 ? Math.sqrt(Math.max(0, 0.095 - x * x - z * z)) * 0.95 : 0;
+        p.setXYZ(i, x * k * (1 + n), y - djup + (djup ? n * 0.3 : n), z * k * (1 + n));
+        const v = (0.72 + 0.5 * brus(x * 9 + 2, y * 9, z * 9)) * (1 - 0.9 * djup) * (0.86 + 0.14 * Math.min(1, (y + 0.22) / 0.2)); ton.push(v, v, v * 0.97);
+      }
+      block.setAttribute('color', new THREE.Float32BufferAttribute(ton, 3)); block.computeVertexNormals(); bit(fig, block, 0xb3a486, 0, 0.22, 0).material.vertexColors = true;
+      bit(fig, new THREE.CylinderGeometry(0.008, 0.016, 0.31, 10), 0x4a4136, 0, 0.29, 0, true);
     },
-    // Tebbutts komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans
-    'two-tailed-comet'(fig) {
-      natthimmel(fig, 0, 0.66, 0.85, 1);
-      const k = new THREE.Group(); k.position.set(0.22, 0.2, 0); k.rotation.z = Math.PI + 0.42; fig.add(k);
-      k.add(svans({ langd: 1.15, r0: 0.05, r1: 0.05, farg: GAS, styrka: 2.4 }), svans({ langd: 1.05, r0: 0.07, r1: 0.2, boj: -0.38, farg: STOFT, styrka: 2.2 }));
-      for (const [r, a] of [[0.2, 'pow(mot, 2.4) * 0.8'], [0.085, 'min(1.0, pow(mot, 0.7) * 1.5)']]) k.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mjukYta(new THREE.Color(0xfff6df), {}, a)));
-      k.children.forEach((d, i) => { d.renderOrder = 5 + i; });
-    },
+    // Halleys komet 1066 och Tebbutts komet 1861
+    'hairy-star'(fig) { kometPaHimlen(fig, 0.6, -0.28); },
+    'two-tailed-comet'(fig) { kometPaHimlen(fig, 0.42, -0.38); },
     // Meteoren över Tjeljabinsk: en het sten med eld bakom sig, just när den bryts sönder
     'meteor-fireball'(fig) {
       const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m);

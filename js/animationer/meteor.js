@@ -6,8 +6,8 @@ import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, radVid, vinkel } from './bana.js';
-import { kurva, spar } from './kropp.js';
-import { meteor3d } from '../figurer-himmel.js';
+import { kurva } from './kropp.js';
+import { rokspar, meteor3d } from '../figurer-himmel.js';
 import { luftexplosion } from './luftexplosion.js';
 
 const [SEK, LON, LAT, KM, FORSTA, TIDIGAST, SENAST] = [0, 1, 2, 3, 5, 6, 7], JORDRADIE = 6371; // kolumnerna i track
@@ -27,8 +27,8 @@ export function skapa(allt) {
   const avstand = vinkel(at, stad); // från punkten under skenet till staden, radianer
 
   // En mörk kant under spåret och ringen, så att de syns mot det ljusa landet
-  const rok = spar(bana, { color: farg('--parchment'), radie: 0.0006, opacity: 1 }), kant = spar(bana, { color: farg('--night'), radie: 0.0012, opacity: 0.8 });
-  kant.renderOrder = 2;
+  const rok = rokspar({ kurva: bana, farg: farg('--parchment'), radie: 0.0011, styrka: 1 }), kant = rokspar({ kurva: bana, farg: farg('--night'), radie: 0.0024, styrka: 0.75 });
+  kant.renderOrder = 2; rok.renderOrder = 3;
   const meteor = meteor3d({ radie: 0.0025, langd: 0.015, bitar: 9 });
   grupp.add(kant, rok, meteor);
   // Tryckvågen: en ring på marken runt punkten under skenet

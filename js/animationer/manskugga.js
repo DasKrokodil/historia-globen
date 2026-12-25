@@ -76,10 +76,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const platser = post.steps.filter(s => s.event).map((s, i) => {
     const e = data.byId[s.event], at = e.location.coordinates, tid = frame && skuggtid(rader, at), rad = tid ? tid[0] - rader[0][MIN] : narmast(rader, at, [LON, LAT]);
     // Instrumenten på platsen, efter händelsens figure, med solen och månen ovanför
-    const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R);
+    const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R, e.figure === 'eclipse-instruments' ? (frame || smal() ? [-0.8, -0.92] : [-0.45, -1.3]) : undefined); // Sobral ligger nära kusten: instrumenten står in över land, och skylten ovanför
     if (fig) grupp.add(fig);
     return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 12, // hela bandet går så fort att solen annars bara skulle vara täckt en tredjedels sekund
-      ton: tid ? 0.4 : 7, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: smal() && i ? 0 : -12, mitt: smal() && !!i && !frame, dy: frame || !(smal() || i) ? -52 : 34, overst: !!frame }) };
+      ton: tid ? 0.4 : 7, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: smal() && i ? 0 : -12, mitt: smal() && !!i && !frame, dy: frame || !i ? -56 : 34, overst: !!frame }) };
   });
 
   return {
@@ -95,7 +95,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         p.etikett.tand(f >= p.rad);
         if (!p.fig) continue;
         const t = f - p.mitt, syns = frame ? mjuk(400, 1600, ms) : mjuk(-32, -16, t); // instrumenten syns strax innan skuggan kommer, och står kvar
-        p.fig.stall(px, smal() ? 62 : 78);
+        p.fig.stall(px, smal() ? 62 : frame ? 78 : 68);
         p.fig.visa(Math.abs(t) <= p.halv ? 0.02 * t / p.halv : Math.sign(t) * (0.02 + (Math.abs(t) - p.halv) / 72), syns, mjuk(p.halv, p.halv - p.ton, Math.abs(t))); // månen glider över solen, långsamt som i verkligheten
       }
       return klockslag(rader[0][MIN] + f);
@@ -106,8 +106,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const nara = mjuk(0, 1200, ms) * (1 - mjuk(9000, 10400, ms)), f = mjuk(START, STOPP, ms);
       // Smal skärm: den fria ytan mellan sidhuvudet och rutan är låg, så där följer kameran också skuggans latitud (#4772)
       const lat = smal() ? -4 + (vid(kl((ms - START) / (STOPP - START)) * sista)[LAT] + 4) * 0.85 * nara : -4 - 2 * nara;
-      return { lat, lon: (smal() ? -17 : -11) + (76 * f - (smal() ? 43 : 52)) * nara * 0.62, // bred skärm: instrumenten på Príncipe går fria från faktarutan
-        zoom: 1.05 + 0.7 * nara };
+      return { lat, lon: (smal() ? -17 : -12.5) + (76 * f - (smal() ? 43 : 49.5)) * nara * 0.62, // bred skärm: instrumenten på Príncipe går fria från faktarutan
+        zoom: smal() ? 1.05 + 0.7 * nara : 0.98 + 0.77 * nara };
     },
     /** Slutbilden i Platt karta: mittlinjen och en ring vid varje plats. */
     platt(ctx, W, H, u) {
