@@ -1,6 +1,6 @@
 # Provläget 3D-figurer: elfte omgången äldre figurer (#4906)
 
-Datum: 2026-12-25. Fortsätter [tionde omgången](2026-12-25-figurer-tionde-omgangen.md) med samma regler, med stöd av DasKrokodils "Ja till #4929, rita om de äldre figurerna". Här är åtta byggnader och broar. Efter omgången återstår sex: två cyklar, två rymdstationer, en vassbåt och en oljebrunn.
+Datum: 2026-12-25. Fortsätter [tionde omgången](2026-12-25-figurer-tionde-omgangen.md) med samma regler, med stöd av DasKrokodils "Ja till #4929, rita om de äldre figurerna". Här är åtta byggnader och broar. Efter omgången återstår åtta: två cyklar, två rymdstationer, en vassbåt, en oljebrunn, Eiffeltornet och Burj Khalifa.
 
 ## Fel som rättas
 - **Alhambra 1238** visades med Lejongården, som byggdes 1362–1391. Nu visas borgen Alcazaba, som Muhammad I lät bygga först.
