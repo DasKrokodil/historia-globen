@@ -1,0 +1,33 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En rad per server. month är månader efter start (november 1990 = 0). from är 0 (CERN) bara när källan säger att servern kom till genom kontakt med CERN, annars -1. Alla sidor öppnade 2026-12-25. CERN november 1990 och SLAC den 12 december 1991: W3C, A Little History of the World Wide Web, och Physics World. Nikhef i Amsterdam februari 1992: Nikhefs egen sida; att den skulle vara världens tredje skrivs inte, för källorna räknar olika. Fermilab utanför Chicago juni 1992. DESY i Hamburg juni eller september 1992 beroende på källa (inwx är en svag källa), efter kontakt med Berners-Lee på CERN (inwx); i tabellen september. KEK i Tsukuba den 30 september 1992, efter kontakt med CERN: KEK:s egen sida, som kallar det Japans första webbsida. W3C:s lista från november 1992 skriver att KEK bara är ett försök, med hypertext över FTP och en webbserver senare. Lyon (IN2P3:s datacentral i Villeurbanne): CNRS skriver att sidan kom ungefär två veckor efter en konferens i Annecy i september 1992; i tabellen början av oktober. W3C räknar 26 någorlunda pålitliga servrar i november 1992. Koordinaterna är Wikidatas, för Fermilab Wikipedias och för Lyon orten Villeurbannes, eftersom datacentralen saknar läge i Wikidata.",
+  "columns": ["month", "lat", "lon", "from", "precision", "proposed"],
+  "source": "w3c-little-history-www",
+  "start": "1990-11-01T00:00Z",
+  "camera": [
+    [0, 44, 2, 1.6],
+    [12, 52, -20, 1.05],
+    [14.6, 52, -45, 1.1],
+    [21.5, 55, -35, 1.15],
+    [22.9, 74, 5, 0.9],
+    [24, 77, 6, 0.9]
+  ],
+  "places": [
+    {"row": 0, "side": "west", "name": {"sv": "CERN, Genève", "en": "CERN, Geneva", "de": "CERN, Genf", "es": "CERN, Ginebra", "fr": "CERN, Genève"}},
+    {"row": 1, "reveal": "reached", "name": {"sv": "SLAC", "en": "SLAC", "de": "SLAC", "es": "SLAC", "fr": "SLAC"}},
+    {"row": 2, "side": "west", "dy": -22, "reveal": "reached", "wide": true, "name": {"sv": "Amsterdam", "en": "Amsterdam", "de": "Amsterdam", "es": "Ámsterdam", "fr": "Amsterdam"}},
+    {"row": 3, "reveal": "reached", "name": {"sv": "Fermilab", "en": "Fermilab", "de": "Fermilab", "es": "Fermilab", "fr": "Fermilab"}},
+    {"row": 4, "dy": -26, "reveal": "reached", "wide": true, "time": {"sv": "juni eller sept. 1992", "en": "June or Sept 1992", "de": "Juni oder Sept. 1992", "es": "junio o sept. de 1992", "fr": "juin ou sept. 1992"}, "name": {"sv": "Hamburg", "en": "Hamburg", "de": "Hamburg", "es": "Hamburgo", "fr": "Hambourg"}},
+    {"row": 5, "side": "west", "sideSmall": "east", "dy": 30, "reveal": "reached", "name": {"sv": "Tsukuba", "en": "Tsukuba", "de": "Tsukuba", "es": "Tsukuba", "fr": "Tsukuba"}},
+    {"row": 6, "dy": 34, "reveal": "reached", "wide": true, "time": {"sv": "hösten 1992", "en": "autumn 1992", "de": "Herbst 1992", "es": "otoño de 1992", "fr": "automne 1992"}, "name": {"sv": "Lyon", "en": "Lyon", "de": "Lyon", "es": "Lyon", "fr": "Lyon"}}
+  ],
+  "rows": [
+    [0, 46.234, 6.055, -1, 10, 0],
+    [13.4, 37.4175, -122.2025, 0, 10, 0],
+    [15, 52.3558, 4.9511, -1, 10, 0],
+    [19, 41.8319, -88.2572, -1, 10, 0],
+    [22, 53.5758, 9.8794, 0, 10, 0],
+    [22.95, 36.1486, 140.0769, 0, 10, 0],
+    [23.2, 45.7661, 4.8794, 0, 10, 0]
+  ]
+}
