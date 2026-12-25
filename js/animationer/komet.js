@@ -22,7 +22,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const solar = kurva(rader.map(r => latLonToVec3(r[SOLLAT], r[SOLLON], R)));
   const dag = r => datum.format(new Date(Date.UTC(2000, r[MANAD] - 1, r[DAG])));
 
-  const vag = spar(himmel, { color: farg('--lamp'), radie: smal() ? 0.0045 : 0.0022, opacity: smal() ? 0.9 : 0.7 });
+  const vag = spar(himmel, { color: farg('--lamp'), radie: smal() ? 0.0055 : 0.0022, opacity: smal() ? 1 : 0.7 });
   const komet = komet3d({ radie: smal() ? 0.03 : 0.024, langd: 0.5, bredd: smal() ? 0.12 : 0.1, avlang: !!post.track.long });
   // Lodlinjen från kometen ner till punkten på jorden som har den i zenit
   const lod = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, R * (HOJD - 1.004), 6), new THREE.MeshBasicMaterial({ color: farg('--brass-light'), transparent: true, opacity: 0.5, depthWrite: false }));
@@ -30,7 +30,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   grupp.add(vag, lod, komet);
   // En liten kula för varje kväll på kometens väg
   const kvallar = rader.map((_, i) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(smal() ? 0.011 : 0.0065, 12, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp') }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(smal() ? 0.014 : 0.0065, 12, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp') }));
     m.position.copy(himmel.vid(i)); m.renderOrder = 4; grupp.add(m);
     return m;
   });
