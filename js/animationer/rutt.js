@@ -7,6 +7,7 @@ import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { figur3d } from './figur3d.js';
 import { skattskepp, atlantangare } from '../figurer-skepp.js';
+import { FARDER } from '../figurer-farder.js';
 import { vandraren } from '../figurer-vandrare.js';
 import { kollision } from './kollision.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
@@ -16,23 +17,11 @@ const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal
 
 /** Figurernas siluetter i en ruta från -1 till 1, med fören åt höger: skeppen och tåget från sidan, planet uppifrån (det vrids åt färdriktningen). */
 const SILUETTER = {
-  canoe: [ // Hōkūleʻa från sidan: två skrov med höga stävar och två segel som kräftklor
-    [[-0.86, -0.2], [-0.62, -0.38], [0.62, -0.38], [0.86, -0.2], [0.64, -0.6], [-0.64, -0.6]],
-    [[-0.7, -0.2], [0.7, -0.2], [0.92, -0.04], [0.74, -0.3], [-0.74, -0.3], [-0.92, -0.04]],
-    [[0.42, -0.2], [0.54, 0.3], [0.48, 0.84], [0.32, 0.52], [0.02, 0.4], [0.18, 0.08]],
-    [[-0.22, -0.2], [-0.11, 0.26], [-0.16, 0.76], [-0.31, 0.46], [-0.59, 0.35], [-0.44, 0.06]],
-  ],
   ship: [
     [[-0.62, -0.18], [0.72, -0.18], [0.52, -0.46], [-0.52, -0.46]], // skrovet
     [[-0.44, -0.12], [-0.39, -0.12], [-0.39, 0.5], [-0.44, 0.5]], [[0.34, -0.12], [0.39, -0.12], [0.39, 0.5], [0.34, 0.5]], // masterna
     [[-0.12, -0.12], [0.1, -0.12], [0.1, 0.24], [-0.12, 0.24]], // skorstenen
     [[-0.36, -0.02], [-0.36, 0.44], [-0.16, 0.06]], [[0.42, -0.04], [0.42, 0.44], [0.7, -0.06]], // seglen
-  ],
-  caravel: [ // seglen, skrovet med högt akterskepp, och masterna
-    [[-0.74, 0.02], [-0.44, 0.02], [-0.38, -0.14], [0.5, -0.14], [0.78, 0.02], [0.52, -0.48], [-0.56, -0.48]],
-    [[-0.05, -0.14], [0, -0.14], [0, 0.74], [-0.05, 0.74]], [[0.4, -0.14], [0.45, -0.14], [0.45, 0.56], [0.4, 0.56]], [[-0.5, 0.02], [-0.46, 0.02], [-0.46, 0.5], [-0.5, 0.5]],
-    [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
-    [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
   ],
   liner: [ // fyra skorstenar och två master, för en stor ångare
     [[-0.82, -0.14], [0.86, -0.14], [0.76, -0.4], [-0.72, -0.4]], [[-0.56, -0.12], [0.5, -0.12], [0.44, 0.04], [-0.5, 0.04]], // skrovet och däcken
@@ -65,11 +54,23 @@ const SILUETTER = {
     [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
   ],
 };
+/** En figur ur js/figurer-farder.js, krympt till längden 1 och med mitten på platsen. */
+const fard = namn => fig => {
+  const hel = new THREE.Group();
+  FARDER[namn](hel);
+  const { min, max } = new THREE.Box3().setFromObject(hel), langd = max.x - min.x;
+  hel.scale.setScalar(1 / langd); hel.position.x = -(min.x + max.x) / 2 / langd;
+  fig.add(hel);
+};
 /** Figurer i 3D (#4904) i stället för en bricka med siluett: figurens namn i track och funktionen som bygger den, med längden på skärmen (px, bred och smal skärm). mark: går på land, är hög i stället för lång (px är höjden) och vänder sig lite mot betraktaren. */
 const FIGURER_3D = {
   junk: { bygg: skattskepp, px: [104, 76] },
   walker: { bygg: vandraren, px: [72, 62], mark: true },
   liner: { bygg: atlantangare, px: [96, 80], hog: 0.45 }, // hog: höjden över platsen i figurens längder, annars 0,95
+  'square-caravel': { bygg: fard('square-caravel'), px: [96, 72], hog: 0.75 },
+  'castled-carrack': { bygg: fard('castled-carrack'), px: [96, 72], hog: 0.8 },
+  'ortelius-carrack': { bygg: fard('ortelius-carrack'), px: [96, 72], hog: 0.85 },
+  'hokulea-canoe': { bygg: fard('hokulea-canoe'), px: [96, 72], hog: 0.8 },
 };
 const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
 const VRIDS = new Set(['plane']), TILL_LANDS = new Set(['walker', 'rider', 'train']);
@@ -210,7 +211,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         const t = globe.project(r.figur.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
         return { ...p, bredvid: true, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
       }
-      return { ...p, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
+      return { ...p, bredvid: !!b, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
     }),
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => r.figur?.mitt() ?? new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
