@@ -25,7 +25,7 @@
     {"row": 11, "dy": 24, "reveal": "reached", "wide": true, "name": {"sv": "Boston", "en": "Boston", "de": "Boston", "es": "Boston", "fr": "Boston"}},
     {"row": 12, "side": "west", "reveal": "reached", "name": {"sv": "Freetown", "en": "Freetown", "de": "Freetown", "es": "Freetown", "fr": "Freetown"}},
     {"row": 13, "reveal": "reached", "name": {"sv": "Sydafrika", "en": "South Africa", "de": "Südafrika", "es": "Sudáfrica", "fr": "Afrique du Sud"}},
-    {"row": 14, "reveal": "reached", "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}},
+    {"row": 14, "sideSmall": "west", "dySmall": 30, "reveal": "reached", "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}},
     {"row": 15, "reveal": "reached", "name": {"sv": "Nairobi", "en": "Nairobi", "de": "Nairobi", "es": "Nairobi", "fr": "Nairobi"}}
   ],
   "rows": [

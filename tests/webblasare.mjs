@@ -4261,8 +4261,11 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
-    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
+  for (const [vilka, ids] of [
+    ['figurerna i de stilla minnena', ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']],
+    ['figurerna i spridningarna', ['digerdoden', 'spanska-sjukan', 'bantuexpansionen']],
+  ]) await check(`Provläget Animationer: ${vilka} syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)`, async () => {
+    for (const id of ids) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });
