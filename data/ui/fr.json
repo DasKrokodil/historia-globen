@@ -1674,6 +1674,8 @@
   "moment.played": "Instant terminé",
   "moment.playLabel": "Lancer l’instant : {title}",
   "moment.showLabel": "Afficher la date et le lieu : {title}",
+  "moment.again": "Revoir",
+  "moment.againLabel": "Revoir : {title}",
   "moment.sayPlaying": "L’instant se déroule sur la carte : {title}",
   "moment.sayDone": "L’instant est terminé. Le lieu reste marqué sur la carte : {title}",
   "moment.hint": "L’anneau montre où cela s’est passé. Choisissez un autre événement ou fermez la fiche pour le retirer.",

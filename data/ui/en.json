@@ -1674,6 +1674,8 @@
   "moment.played": "Moment played",
   "moment.playLabel": "Play moment: {title}",
   "moment.showLabel": "Show time and place: {title}",
+  "moment.again": "Show again",
+  "moment.againLabel": "Show again: {title}",
   "moment.sayPlaying": "The moment is playing on the map: {title}",
   "moment.sayDone": "The moment is over. The place stays marked on the map: {title}",
   "moment.hint": "The ring shows where it happened. Choose another event or close the card to remove it.",

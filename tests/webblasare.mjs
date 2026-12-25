@@ -4271,6 +4271,7 @@ async function run(browser, vp) {
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
+      { id: 'taget-over-balt-1658', scen: 'rutt', ar: 1658 },
       { id: 'pinatubos-utbrott-1991', scen: 'balte', figur: true },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },

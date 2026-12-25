@@ -1674,6 +1674,8 @@
   "moment.played": "Instante reproducido",
   "moment.playLabel": "Reproducir instante: {title}",
   "moment.showLabel": "Mostrar fecha y lugar: {title}",
+  "moment.again": "Ver de nuevo",
+  "moment.againLabel": "Ver de nuevo: {title}",
   "moment.sayPlaying": "El instante se reproduce en el mapa: {title}",
   "moment.sayDone": "El instante ha terminado. El lugar sigue marcado en el mapa: {title}",
   "moment.hint": "El anillo muestra dónde ocurrió. Elija otro acontecimiento o cierre la ficha para quitarlo.",

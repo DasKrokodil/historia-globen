@@ -1550,6 +1550,8 @@
   "moment.played": "Ögonblicket är spelat",
   "moment.playLabel": "Spela ögonblick: {title}",
   "moment.showLabel": "Visa tid och plats: {title}",
+  "moment.again": "Visa igen",
+  "moment.againLabel": "Visa igen: {title}",
   "moment.sayPlaying": "Ögonblicket spelas på kartan: {title}",
   "moment.sayDone": "Ögonblicket är klart. Platsen står markerad på kartan: {title}",
   "moment.hint": "Ringen visar var det hände. Välj en annan händelse eller stäng rutan för att ta bort den.",
