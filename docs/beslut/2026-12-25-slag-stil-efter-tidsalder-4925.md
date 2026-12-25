@@ -1,0 +1,29 @@
+# Krig och slag ritas i tidsålderns bildstil (#4925)
+
+Beställt: DasKrokodil 2026-12-25, i #4925: "Animationen blev superbra! Jag vill att andra krig och slag också får animationer och att dessa följer stilar anpassade för tidsåldern." **Datum:** 2026-12-25 · **Del av:** #4925, #4739, #436 · Bygger vidare på [krigsanimationerna](2026-12-24-krigsanimationer-forsok-4739.md) och [Midway i 3D](2026-12-25-midway-3d-forsok-4904.md).
+
+## Beslut
+1. **En stil per tidsålder, samma i hela världen:**
+
+| Tidsålder | Stil | `style` | Första slaget |
+|---|---|---|---|
+| Antiken | väggmålning på puts | `mural` | Cannae 216 f.Kr. |
+| Medeltiden | målad sida i en handskrift | `manuscript` | Hattin 1187 |
+| Tidigmodern tid | handkolorerat kopparstick | `engraving` | Hansan 1592 |
+| 1800-talet | litografi | `lithograph` | Riachuelo 1865 |
+| Världskrigen | svartvitt foto | `photo` | El Alamein 1942 (nästa omgång) |
+| Efter 1945 | blekt färgfilm | `film` | Inchon 1950 (nästa omgång) |
+
+2. **En scen, `slagfalt`, för alla.** Den läser samma sorts fil som `strid` och lägger slaget som ett uppslag på klotet, med terräng i 3D och skulpterade trupper. Stilen är ett filter på samma form: skuggning, kontur, papper, ram och rök.
+3. **Stilen är ett uttryck för tiden, ingen kopia.** Ingen verklig bild är förlaga, och texten under bilden säger det. Flera av teknikerna är europeiska. För slag i andra delar av världen säger texten att det är globens gemensamma stil och inte hur slaget avbildades där.
+4. **Trupperna är människor utan ansikten** (som krigarna i figurserien), med utrustning som källorna beskriver. Saknar källorna något hålls det allmänt, och `notes` säger vad som är antaget. Sidans färg visar bara sidan. Det ersätter "inga människor" i punkt 5 i beslutet 2026-12-24 för den här scenen.
+5. **Tonen är oförändrad:** ingen skada i bild, inget blod, inga dödstal i bilden, inget ljud och ingen vinnarskylt. Den som slås ut bleknar in i marken. Sista texten säger hur det gick och vilka som drabbades, och osäkra tal visas som spann. Knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte.
+6. **Tempot följer texten:** varje steg står minst en sekund plus en sekund per 17 tecken, som i resorna, så ett slag får ta upp till 45 sekunder. Gränsen för andra scener är oförändrad.
+7. **Urvalet är balanserat** över världsdelar och tider, och varje slag kräver en öppnad källa för uppställning och ordning. Högst fyra slag per pull request.
+
+## Övervägt och valt bort
+- **En stil per kultur** (till exempel japanska träsnitt för Hansan): rikare, men lätt att göra till en karikatyr, och varje slag har minst två sidor. En stil per tidsålder är också lättare att känna igen.
+- **Allt i samma realistiska 3D som Midway:** då syns inte tidsåldern.
+
+## DasKrokodil bedömer
+Stilarna, och om Crécy, Nagashino och Isandlwana ska ritas om i sin tidsålders stil.

@@ -1,0 +1,67 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss i 3D, inga uppmätta lägen. Enheterna är skissens egna och norr är uppåt. Antalet skepp i bilden säger inget om hur många de var. rows: skeppsgrupp, vad den gör (0 seglar, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ur källorna: 73 japanska skepp (36 stora, 24 medelstora och 13 små) låg i det smala sundet Gyeonnaeryang, där de koreanska skeppen hade svårt att röra sig. Fem eller sex koreanska skepp anföll och drog sig tillbaka, de japanska följde efter ut på öppet vatten vid Hansan, och den koreanska flottan vände och bildade en halvcirkel, tranvingen, som slöt sig medan kanonerna sköt. 47 skepp förstördes och 12 togs, alltså 59 av 73 (Encyclopedia of Korean Culture). Koreas skepp var 55 (encyklopedin) eller 56 (engelska Wikipedia). Källtexterna anger inga väderstreck: att sundet ligger i norr är läst ur ortnamnens lägen, och kustlinjerna är påhittade för skissen. Vägarna, avstånden och takten är förenklade. Sköldpaddsskeppen är två, som i händelsens text; källorna säger två eller tre, och encyklopedins artikel om slaget nämner dem inte. Deras tak ritas med piggar men inte som järn, eftersom det är omstritt (engelska Wikipedia, Turtle ship). Panokseon: flat botten, däck med roddare under och soldater ovanpå, torn, åror och segel (engelska Wikipedia, Panokseon). De stora japanska skeppen är ritade som flytande borgar med åror (engelska Wikipedia, Atakebune); de mindre har samma form utan torn, och det är vår förenkling. Kopparsticket är en europeisk teknik; valet är globens gemensamma bildstil för tidig modern tid, inte hur slaget avbildades i Korea eller Japan.",
+  "source": "encykorea-hansando-daecheop",
+  "style": "engraving",
+  "ground": "sea",
+  "scale": 0.82,
+  "frame": [-50, -32, 50, 32],
+  "sides": [
+    {"name": {"sv": "Koreas flotta", "en": "Korea’s fleet", "de": "Koreas Flotte", "es": "La flota de Corea", "fr": "La flotte de Corée"}, "at": [-36, -18]},
+    {"name": {"sv": "Japans flotta", "en": "Japan’s fleet", "de": "Japans Flotte", "es": "La flota de Japón", "fr": "La flotte du Japon"}, "at": [14, 25]}
+  ],
+  "terrain": [
+    {"kind": "area", "ground": "grass", "points": [[-51, 33], [-15, 33], [-14, 25], [-20, 19], [-33, 17], [-41, 21], [-51, 16]]},
+    {"kind": "area", "ground": "grass", "points": [[51, 33], [15, 33], [14, 24], [22, 18], [34, 20], [40, 14], [51, 12]]},
+    {"kind": "area", "ground": "grass", "points": [[-51, -33], [-51, -24], [-42, -22], [-34, -26], [-31, -33]], "name": {"sv": "Hansan", "en": "Hansan", "de": "Hansan", "es": "Hansan", "fr": "Hansan"}, "at": [-45, -20]},
+    {"kind": "hill", "points": [[-34, 30]], "size": [17, 11], "height": 5},
+    {"kind": "hill", "points": [[36, 30]], "size": [17, 13], "height": 6},
+    {"kind": "hill", "points": [[-46, -31]], "size": [14, 8], "height": 4},
+    {"kind": "prop", "prop": "tree", "points": [[-44, 24, 0, 0.6], [-26, 23, 40, 0.6], [-22, 26, 70, 0.55], [24, 23, 10, 0.6], [45, 20, 80, 0.65], [30, 24, 30, 0.55], [-47, -27, 0, 0.6], [-38, -28, 50, 0.5]]}
+  ],
+  "units": [
+    {"side": 0, "figure": "panokseon", "at": [0, 2], "facing": 0, "size": [3, 1]},
+    {"side": 0, "figure": "panokseon", "at": [-31, -8], "facing": 20, "size": [2, 1]},
+    {"side": 0, "figure": "panokseon", "at": [31, -8], "facing": 340, "size": [2, 1]},
+    {"side": 0, "figure": "panokseon", "at": [-19, -19], "facing": 0, "size": [1, 1]},
+    {"side": 0, "figure": "panokseon", "at": [19, -19], "facing": 0, "size": [1, 1]},
+    {"side": 0, "figure": "turtle-ship", "at": [0, -24], "facing": 0, "size": [2, 1]},
+    {"side": 1, "figure": "atakebune", "at": [0, 13], "facing": 180, "size": [2, 1]},
+    {"side": 1, "figure": "sekibune", "at": [0, 21], "facing": 180, "size": [3, 1]},
+    {"side": 1, "figure": "atakebune", "at": [-5, 29], "facing": 180, "size": [1, 1]},
+    {"side": 1, "figure": "sekibune", "at": [6, 29], "facing": 180, "size": [1, 1]}
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "15 augusti 1592", "en": "15 August 1592", "de": "15. August 1592", "es": "15 de agosto de 1592", "fr": "15 août 1592"}}
+  ],
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "rows": [
+    [0, 0, 1650, 5950, 0, 4.5, 0],
+    [0, 0, 6900, 8300, 0, 2, 180],
+    [0, 0, 8300, 14200, 0, -13, 180],
+    [0, 0, 14300, 15900, 0, -14, 0],
+    [0, 1, 20000, 26500, 0, -1, 0],
+    [1, 0, 14200, 19150, -28, 6, 90],
+    [1, 1, 19800, 26500, -6, 6, 90],
+    [1, 0, 20400, 26000, -22, 6, 90],
+    [2, 0, 14200, 19150, 28, 6, 270],
+    [2, 1, 19800, 26500, 6, 6, 270],
+    [2, 0, 20400, 26000, 22, 6, 270],
+    [3, 0, 14200, 18950, -20, -9, 45],
+    [3, 1, 20000, 26500, -4, 0, 45],
+    [3, 0, 20400, 26000, -17, -7, 45],
+    [4, 0, 14200, 18950, 20, -9, 315],
+    [4, 1, 20000, 26500, 4, 0, 315],
+    [4, 0, 20400, 26000, 17, -7, 315],
+    [5, 0, 14650, 18700, 0, -25, 0],
+    [6, 0, 7600, 14850, 0, -1, 180],
+    [6, 3, 21400, 25000, 0, -1, 180],
+    [7, 0, 7850, 15050, 0, 8, 180],
+    [7, 3, 22450, 26000, 0, 8, 180],
+    [8, 0, 8100, 15300, -5, 17, 180],
+    [8, 3, 23450, 27250, -5, 17, 180],
+    [9, 0, 8300, 15500, 6, 17, 180],
+    [9, 0, 20600, 22050, 6, 18, 0],
+    [9, 0, 22050, 25300, 5, 30, 0]
+  ]
+}

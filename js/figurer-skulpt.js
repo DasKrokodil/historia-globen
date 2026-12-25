@@ -130,9 +130,9 @@ export class Foremal {
 
 /**
  * Bygger figuren i små steg (en generator, så att kartan inte hackar). former: kedjor, plagg och plattor; farger: ytans namn → hexvärde
- * eller funktion({ x, y, z, nx, ny, nz, n }) → [r, g, b]; foremal: funktion som fyller ett Foremal.
+ * eller funktion({ x, y, z, nx, ny, nz, n }) → [r, g, b]; foremal: funktion som fyller ett Foremal. fig.userData.steg: grövre nät för trupper (js/figurer-trupper.js).
  */
-export function* skulpt(fig, { former, farger, foremal = null, steg = 0.0105 }) {
+export function* skulpt(fig, { former, farger, foremal = null, steg = fig.userData.steg ?? 0.0105 }) {
   const f = kropp(former), slitet = hex(0x3a3128);
   f.lo = f.lo.map(v => v - 0.015); f.hi = f.hi.map(v => v + 0.015); // mjuka övergångar buktar ut lite utanför formernas egna lådor
   const m = yield* skulptera(f, q => {
