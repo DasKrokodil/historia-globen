@@ -23,6 +23,7 @@ import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { krigare } from './figurer-krigare.js';
+import { FARDER } from './figurer-farder.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -527,14 +528,14 @@ const FORMER = {
 
 for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE);
+Object.assign(FORMER, KRIGARE, FARDER);
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
-const VRIDNING = { viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
+const VRIDNING = { 'square-caravel': -0.35, 'castled-carrack': -0.35, 'ortelius-carrack': -0.35, 'hokulea-canoe': -0.45, viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
