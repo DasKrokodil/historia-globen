@@ -203,7 +203,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const v = i * Math.PI / 3, r = i < 6 ? 0.075 : 0;
         skiva(snett, 0.036, 0.04, 0xe08a45, Math.cos(v) * r, Math.sin(v) * r, 0.21, false);
       }
-      for (const y of [0.9, 1.11]) for (let i = 0; i < 3; i++) ring(fig, 0.19, 0.035, VATTEN, -0.36 + i * 0.36, y - 0.11, -0.05, Math.PI * 0.8).rotation.z = Math.PI * 0.1;
     },
     // Bains fax: en pendel som sveper över ett papper
     'pendulum-fax'(fig) {
@@ -364,7 +363,7 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       sockel(fig, 0.6, 0.45);
       ror(fig, [0, 0.06, 0], [0, 0.55, 0], 0.17, 0x2457a8, 0.17, true);
       ror(fig, [0, 0.5, 0], [0, 0.6, 0], 0.185, JARN, 0.185, true);
-      const FARG = [0x4fe0ff, 0xff6ad5, 0xffe45c, 0x7dff8a];
+      const FARG = [0xa9c4cc, 0xc9b3a4, 0xd9cda0, 0xb3c4a6];
       for (let i = 0; i < 11; i++) {
         const v = i * 2.4, r = 0.26 + (i % 3) * 0.13;
         const mitt = [Math.cos(v) * r * 0.4, 0.92, Math.sin(v) * r * 0.4], topp = [Math.cos(v) * r * 1.3, 1.28 - r * 0.45, Math.sin(v) * r * 0.8];

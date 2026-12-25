@@ -458,21 +458,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, new THREE.TorusGeometry(0.085, 0.025, 6, 20), m, 0, 0.57, 0.335, false).scale.y = 0.45;
       bage(fig, [[0, 0.96, 0.33], [0, 1.15, 0.2], [0, 1.23, 0], [0, 1.15, -0.2]], 0.02, m, 14);
     },
-    // San Agustín: bred stenstaty med stort huvud, breda ögon, huggtänder och armarna över magen
-    'agustin-guardian'(fig) {
-      const s = 0x9a917f, m = 0x6f665a;
-      bas(fig, 0.75, 0.5, GRONT);
-      for (const x of [-0.13, 0.13]) box(fig, 0.18, 0.18, 0.24, s, x, 0.15, 0);
-      box(fig, 0.5, 0.38, 0.24, s, 0, 0.43, 0);
-      box(fig, 0.58, 0.46, 0.28, s, 0, 0.85, 0);
-      box(fig, 0.66, 0.1, 0.3, 0x877e6c, 0, 1.13, 0);
-      for (const x of [-0.14, 0.14]) { box(fig, 0.17, 0.1, 0.03, 0xc4bba6, x, 0.94, 0.145); box(fig, 0.06, 0.06, 0.02, MORKT, x, 0.94, 0.165, false); }
-      box(fig, 0.13, 0.14, 0.06, s, 0, 0.84, 0.16);
-      box(fig, 0.36, 0.11, 0.03, MORKT, 0, 0.71, 0.145);
-      for (const x of [-0.1, 0.1]) kon(fig, 0.03, 0.09, VITT, x, 0.72, 0.17, 4, false).rotation.x = Math.PI;
-      for (const x of [-0.04, 0.04]) kon(fig, 0.022, 0.05, VITT, x, 0.69, 0.17, 4, false);
-      for (const x of [-1, 1]) { ror(fig, [x * 0.25, 0.58, 0.08], [x * 0.21, 0.38, 0.15], 0.05, m); ror(fig, [x * 0.21, 0.38, 0.15], [x * 0.03, 0.44, 0.16], 0.045, m); }
-    },
     // Sjigiridolen: hög smal träplanka med ansikte överst, sicksackmönster och fler ansikten längs kroppen
     'larch-idol'(fig) {
       const t = 0x8a6238;

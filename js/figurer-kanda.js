@@ -1,6 +1,7 @@
 // Provläget 3D-figurer: kända byggnader, upptäckter, sport och kultur. Samma regler som i figurer.js: +y upp, +z fram,
 // basen i y = 0, bredden ungefär 1. Mycket förenklade former för att kännas igen i litet format; illustrationer, inga rekonstruktioner.
 import { THREE } from './globe.js';
+import { roddbat, sangare } from './figurer-djur.js';
 
 export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
@@ -316,14 +317,7 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.26, 0.27]) for (const z of [-0.2, 0.2]) { hjul(fig, 0.12, 0x222222, x, 0.15, z); hjul(fig, 0.045, GRA, x, 0.15, z * 1.08); }
     },
     // Tre roddare i en smal båt
-    'rowing-boat'(fig) {
-      box(fig, 1.15, 0.03, 0.75, VATTEN, 0, 0.015, 0);
-      platt(fig, [[-0.55, 0.14], [-0.35, 0.04], [0.35, 0.04], [0.55, 0.14]], 0.13, TRA);
-      for (const [i, x] of [-0.24, 0, 0.24].entries()) {
-        cyl(fig, 0.04, 0.05, 0.16, i % 2 ? BLA : 0x1f5a86, x, 0.22, 0, 8); klot(fig, 0.045, 0xd8a77c, x, 0.35, 0);
-        const s = i % 2 ? 1 : -1; ror(fig, [x, 0.22, 0], [x - 0.08, 0.05, s * 0.38], 0.01, SAND); box(fig, 0.09, 0.01, 0.045, VITT, x - 0.08, 0.05, s * 0.38);
-      }
-    },
+    'rowing-boat': roddbat,
     // Dykfarkosten Trieste: stor flottör med en kula under
     'bathyscaphe'(fig) {
       bas(fig, 0.9, 0.5, 0x1d3f5e, 0.04);
@@ -360,26 +354,12 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       ring(fig, 0.19, 0.012, 0xb8892a, 0, 0.32, 0.028);
       klot(fig, 0.08, 0xc99a30, 0, 0.32, 0.015);
     },
-    // Scenmasker (komedi och tragedi)
-    'theatre-masks'(fig) {
-      bas(fig, 0.85, 0.4);
-      for (const [x, y, farg, glad] of [[-0.19, 0.55, VITT, true], [0.2, 0.42, SAND, false]]) {
-        cyl(fig, 0.015, 0.015, y - 0.2, TRA, x, (y - 0.2) / 2 + 0.06, 0, 6);
-        klot(fig, 0.21, farg, x, y, 0).scale.set(1, 1.2, 0.45);
-        for (const s of [-1, 1]) klot(fig, 0.033, MORKT, x + s * 0.075, y + 0.06, 0.092);
-        const mun = stenDel(fig, new THREE.TorusGeometry(0.075, 0.014, 6, 12, Math.PI), MORKT, x, y + (glad ? -0.05 : -0.14), 0.095, false);
-        if (glad) mun.rotation.z = Math.PI;
-      }
-    },
     // Sångarbåge: snäckformad scen för sångfester och konserter
     'song-shell'(fig) {
       bas(fig, 1.15, 0.7, GRONT);
       box(fig, 0.9, 0.1, 0.45, SAND, 0, 0.11, 0);
       for (const [R, z, f] of [[0.46, 0.12, VITT], [0.4, -0.02, STEN], [0.33, -0.15, TRA]]) stenDel(fig, new THREE.TorusGeometry(R, 0.035, 8, 24, Math.PI), f, 0, 0.16, z, false);
-      for (let r = 0; r < 2; r++) for (let i = 0; i < 6 - r; i++) {
-        const x = -0.25 + i * 0.1 + r * 0.05, y = 0.16 + r * 0.07, z = 0.08 - r * 0.13;
-        cyl(fig, 0.025, 0.04, 0.1, r ? BLA : ROTT, x, y + 0.05, z, 8); klot(fig, 0.03, 0xd8a77c, x, y + 0.13, z);
-      }
+      return sangare(fig);
     },
     // Sambatrumma med fjäderplym
     'carnival-drum'(fig) {
@@ -411,15 +391,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       spets(fig, 0.34, 0.32, 0x4f8a76, -0.06, 0.78, -0.02);
       for (const x of [-0.43, 0.43]) { cyl(fig, 0.1, 0.1, 0.48, TEGEL, x, 0.3, 0.12, 10); kon(fig, 0.13, 0.24, 0x4f8a76, x, 0.66, 0.12, 10); }
       for (const x of [-0.28, -0.13, 0.02, 0.17, 0.3]) box(fig, 0.05, 0.09, 0.005, MORKT, x, 0.2, 0.173, false);
-    },
-    // Hjärta med stora kärl
-    'heart'(fig) {
-      bas(fig, 0.55, 0.45, VITT);
-      cyl(fig, 0.015, 0.015, 0.2, GRA, 0, 0.16, 0, 6);
-      for (const s of [-1, 1]) klot(fig, 0.19, ROTT, s * 0.11, 0.62, 0);
-      const s = kon(fig, 0.283, 0.36, ROTT, 0, 0.4, 0, 18, false); s.rotation.x = Math.PI; s.scale.z = 0.66;
-      cyl(fig, 0.055, 0.055, 0.22, ROTT, 0.02, 0.85, 0, 10);
-      cyl(fig, 0.04, 0.04, 0.18, BLA, -0.13, 0.82, 0, 10).rotation.z = 0.4;
     },
     // Lång fackverksbro i två plan med tornpyloner
     'truss-bridge'(fig) {

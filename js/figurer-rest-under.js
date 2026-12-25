@@ -134,33 +134,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
       for (const s of [-1, 1]) ror(fig, [s * 0.56, 0.74, 0.375], [0, 0.945, 0.375], 0.018, 0xa9603f);
       box(fig, 0.14, 0.34, 0.01, MORKT, 0, 0.32, 0.175, false);
     },
-    // Zeus i Olympia: sittande gud på tron med spira och en liten segergudinna i handen
-    'seated-zeus'(fig) {
-      const hud = 0xf1e6cc, tron = 0x6e4a26;
-      bas(fig, 0.85, 0.85, SOCKEL, 0.12);
-      box(fig, 0.56, 0.36, 0.4, tron, 0, 0.3, -0.12);
-      box(fig, 0.56, 0.72, 0.08, tron, 0, 0.84, -0.3);
-      for (const x of [-0.28, 0.28]) { klot(fig, 0.045, GULD, x, 1.22, -0.3); box(fig, 0.07, 0.2, 0.34, tron, x, 0.58, -0.11); }
-      box(fig, 0.34, 0.15, 0.32, GULD, 0, 0.55, 0.01);
-      for (const x of [-0.1, 0.1]) {
-        cyl(fig, 0.075, 0.09, 0.4, GULD, x, 0.36, 0.17, 10);
-        box(fig, 0.11, 0.05, 0.16, hud, x, 0.145, 0.22);
-      }
-      cyl(fig, 0.16, 0.13, 0.42, hud, 0, 0.83, -0.12, 10);
-      ror(fig, [0.14, 1.0, -0.14], [-0.1, 0.64, 0.02], 0.045, GULD);
-      klot(fig, 0.11, hud, 0, 1.17, -0.1);
-      klot(fig, 0.085, GULD, 0, 1.1, -0.04);
-      cyl(fig, 0.105, 0.105, 0.03, GRONT, 0, 1.24, -0.1, 14, false);
-      for (const s of [-1, 1]) {
-        ror(fig, [s * 0.15, 0.99, -0.12], [s * 0.27, 0.73, -0.06], 0.045, hud);
-        ror(fig, [s * 0.27, 0.73, -0.06], [s * 0.3, 0.73, 0.15], 0.038, hud);
-      }
-      cyl(fig, 0.014, 0.014, 1.24, GULD, 0.32, 0.74, 0.17, 6, false);
-      klot(fig, 0.04, GULD, 0.32, 1.39, 0.17);
-      kon(fig, 0.04, 0.14, GULD, -0.3, 0.83, 0.17, 8);
-      klot(fig, 0.025, hud, -0.3, 0.92, 0.17);
-      for (const s of [-1, 1]) platt(fig, [[0, 0], [s * 0.09, 0.09], [s * 0.02, -0.04]], 0.012, GULD, -0.3, 0.86, 0.15, false);
-    },
     // Mausoleet i Halikarnassos: högt podium, kolonnad, trappstegspyramid och fyrspann överst
     'stepped-mausoleum'(fig) {
       bas(fig, 1.05, 0.9);
@@ -179,26 +152,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
         box(fig, 0.028, 0.065, 0.035, SAND, x, 1.51, 0.1, false);
       }
       for (const x of [-0.02, 0.02]) klot(fig, 0.025, SAND, x, 1.525, -0.03);
-    },
-    // Kolossen på Rhodos: bronsstaty med strålkrona och fackla, stående med båda fötterna på ett och samma fundament
-    'harbour-colossus'(fig) {
-      cyl(fig, 0.5, 0.52, 0.03, VATTEN, 0, 0.015, 0, 24, false);
-      box(fig, 0.46, 0.1, 0.4, SOCKEL, 0, 0.08, 0);
-      box(fig, 0.36, 0.2, 0.3, STEN, 0, 0.23, 0);
-      for (const s of [-1, 1]) {
-        ror(fig, [s * 0.07, 0.35, 0], [s * 0.05, 0.74, 0], 0.046, BRONS);
-        box(fig, 0.085, 0.04, 0.14, BRONS, s * 0.07, 0.35, 0.025);
-      }
-      cyl(fig, 0.1, 0.09, 0.1, 0x8d5f30, 0, 0.77, 0, 10);
-      cyl(fig, 0.13, 0.085, 0.34, BRONS, 0, 0.99, 0, 10);
-      klot(fig, 0.08, BRONS, 0, 1.26, 0);
-      for (let i = -3; i <= 3; i++) ror(fig, [Math.sin(i * 0.4) * 0.07, 1.26 + Math.cos(i * 0.4) * 0.07, 0], [Math.sin(i * 0.4) * 0.17, 1.26 + Math.cos(i * 0.4) * 0.17, 0], 0.01, GULD);
-      ror(fig, [0.11, 1.12, 0], [0.22, 1.3, 0], 0.035, BRONS);
-      ror(fig, [0.22, 1.3, 0], [0.23, 1.5, 0], 0.03, BRONS);
-      kon(fig, 0.045, 0.12, GULD, 0.23, 1.58, 0, 8).rotation.x = Math.PI;
-      kon(fig, 0.035, 0.09, 0xe8722a, 0.23, 1.68, 0, 8, false);
-      ror(fig, [-0.11, 1.12, 0], [-0.2, 0.93, 0.02], 0.035, BRONS);
-      ror(fig, [-0.2, 0.93, 0.02], [-0.19, 0.75, 0.08], 0.03, BRONS);
     },
   };
 }

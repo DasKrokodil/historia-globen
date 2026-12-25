@@ -104,7 +104,7 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
         if (i > 1) { platt(fig, [[-0.14, 0], [0.04, 0], [0.04, 0.17], [-0.12, 0.17]], 0.16, 0x2f4a3a, x, 0.33, 0); box(fig, 0.08, 0.07, 0.165, 0xbfe0e8, x - 0.05, 0.44, 0, false); }
       });
       box(fig, 0.11, 0.3, 0.09, BLA, -0.2, 0.21, -0.22);
-      stenDel(fig, new THREE.SphereGeometry(0.06, 10, 8), 0xd9a878, -0.2, 0.43, -0.22, false);
+      stenDel(fig, new THREE.SphereGeometry(0.043, 10, 8), 0x989590, -0.2, 0.41, -0.22, false);
       ror(fig, [-0.2, 0.33, -0.2], [-0.07, 0.36, -0.07], 0.02, BLA);
       for (const x of [-0.63, 0.63]) box(fig, 0.035, 0.7, 0.035, GRA, x, 0.41, -0.25);
       box(fig, 1.3, 0.05, 0.05, GRA, 0, 0.76, -0.25);

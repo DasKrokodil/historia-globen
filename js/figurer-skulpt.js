@@ -10,7 +10,7 @@ export const hex = h => [(h >> 16) / 255, ((h >> 8) & 255) / 255, (h & 255) / 25
 export const STEN = 0x989590;
 
 /** Alla färger dras mot en gemensam varm gråton, så att figurerna hör ihop och läses som typer. */
-const dampa = ([r, g, b]) => { const l = 0.3 * r + 0.59 * g + 0.11 * b; return bland([r, g, b], [l * 1.04, l * 0.985, l * 0.9], 0.36); };
+export const dampa = ([r, g, b]) => { const l = 0.3 * r + 0.59 * g + 0.11 * b; return bland([r, g, b], [l * 1.04, l * 0.985, l * 0.9], 0.36); };
 
 /** En form i eget läge: avståndet räknas i formens koordinater. halv är halva måttet på lådan runt formen. */
 function iLage(avstand, halv, mitt, { pos = [0, 0, 0], rot = [0, 0, 0], ordning = 'XYZ' }, resten) {
@@ -134,6 +134,7 @@ export class Foremal {
  */
 export function* skulpt(fig, { former, farger, foremal = null, steg = 0.0105 }) {
   const f = kropp(former), slitet = hex(0x3a3128);
+  f.lo = f.lo.map(v => v - 0.015); f.hi = f.hi.map(v => v + 0.015); // mjuka övergångar buktar ut lite utanför formernas egna lådor
   const m = yield* skulptera(f, q => {
     const n = brus(q.x * 26, q.y * 26, q.z * 26), c = farger[q.del] ?? STEN, bas = dampa(typeof c === 'function' ? c({ ...q, n }) : hex(c));
     return bland(bas, slitet, 0.1 * mjuk(0.45, 0.95, n) + 0.22 * (1 - mjuk(0, 0.35, q.y))); // lite slitet, och mörkare nertill mot marken

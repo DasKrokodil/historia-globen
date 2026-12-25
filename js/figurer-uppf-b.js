@@ -30,23 +30,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Tamhästen: hästhuvud och hals i profil
-    'horse-head'(fig) {
-      sockel(fig, 0.75, 0.35);
-      skiva(fig, [[-0.34, 0.07], [0.16, 0.07], [0.1, 0.45], [0.16, 0.74], [0.44, 0.6], [0.54, 0.72], [0.3, 1.06], [0.14, 1.13], [0.12, 1.34], [0.0, 1.14], [-0.18, 1.0], [-0.32, 0.6]], 0.2, 0x8a5a2e);
-      skiva(fig, [[-0.34, 0.2], [-0.45, 0.62], [-0.3, 1.02], [0.04, 1.18], [-0.18, 0.95], [-0.29, 0.6]], 0.23, SVART);
-      for (const z of [-0.11, 0.11]) stenDel(fig, lada(0.06, 0.05, 0.02), SVART, 0.19, 0.96, z, false);
-    },
-    // Lama och alpacka: ullig kropp, lång hals och raka öron
-    llama(fig) {
-      stenDel(fig, lada(0.62, 0.34, 0.34), 0xe8dcc0, -0.12, 0.52, 0);
-      for (const x of [-0.36, 0.1]) for (const z of [-0.11, 0.11]) stenDel(fig, lada(0.08, 0.36, 0.08), 0xc9ad84, x, 0.18, z);
-      ror(fig, [0.1, 0.55, 0], [0.28, 1.1, 0], 0.11, 0xe8dcc0, 0.09);
-      stenDel(fig, lada(0.28, 0.17, 0.19), 0xe8dcc0, 0.35, 1.13, 0);
-      stenDel(fig, lada(0.08, 0.09, 0.14), MORKT, 0.51, 1.1, 0);
-      for (const z of [-0.07, 0.07]) stenDel(fig, new THREE.ConeGeometry(0.045, 0.2, 5), 0x8a6a42, 0.27, 1.29, z);
-      stenDel(fig, lada(0.1, 0.16, 0.14), 0xe8dcc0, -0.46, 0.62, 0).rotation.z = 0.5;
-    },
     // Qanaten: genomskuren mark med rad av schakthål och en svagt lutande vattentunnel
     'shaft-tunnel'(fig) {
       skiva(fig, [[-0.6, 0], [0.6, 0], [0.6, 0.5], [-0.6, 0.86]], 0.22, 0xc59a62);
