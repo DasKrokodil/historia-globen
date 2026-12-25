@@ -1,4 +1,4 @@
-# Animationer för uppfinningar, omgång 1 (#4964)
+# Animationer för uppfinningar (#4964)
 
 Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag uppfinningar." Gäller bara provläget `?prova=animationer`. Förslaget med alla kandidater står i [#4964](https://github.com/DasKrokodil/historia-globen/issues/4964#issuecomment-8067264882).
 
@@ -30,3 +30,17 @@ Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag 
 
 ## Granskning
 `historiker` granskade texterna, spåren och källorna 2026-12-25, och ett språkpass läste de fem språken. Måste- och bör-punkterna är åtgärdade: vilket lok som drog hertigen den sista biten, papperet i Spanien redan på 900-talet, vad 1282 gäller i Xàtiva och webbsidan i Japan. Pappersorternas lägen gick inte att kontrollera en andra gång mot Wikidata samma dag (för många anrop).
+
+## Omgång 2
+| Händelse | Scen | Vad som rör sig |
+|---|---|---|
+| Morse 1844 | `signal` | meddelandet från Washington till Baltimore och svaret tillbaka |
+| Chappe 1794 | `signal` | nyheten om Condé från Lille till Paris |
+| Telstar 1 1962 | `satellit` | satelliten i sin avlånga bana |
+
+- **Ingen ny scen.** `signal` ritade alltid Marconis S och drake. Nu kan den också visa ett säkert mottaget meddelande, ett svar, andra figurer och ett litet område. Marconis animation är oförändrad.
+- **Restiden 1794 visas som osäker.** Källorna anger 2, 9 eller 32 minuter, för ett tecken eller ett helt meddelande, och 15 eller 22 stationer. Tornens lägen ritas inte.
+- **Morse var inte ensam eller först.** Det står i animationen, och bildtexten säger att platsen i Kapitolium är osäker.
+- **Telstars bana** ritas med NASA:s högsta höjd, 5 637 km, eftersom den nästan stämmer med varvtiden 157 minuter (uträknat 158). Wikipedias 5 933 km ger 161. Båda står i bildtexten.
+- **Telegrafnyckeln** (`telegraph-key`) är omritad också i provläget 3D-figurer, efter [foton av en nyckel av Vails modell från 1844](http://www.morsemad.com/vail.htm) (öppnad 2026-12-25): träplatta, hävarm, lagerbock, två räfflade ställskruvar, bandfjäder och rund fingerplatta. Mått och träslag är antagna efter fotona.
+- **Granskning:** `historiker` och ett språkpass läste omgången 2026-12-25. Inga måste-fel; bör-punkterna är åtgärdade.

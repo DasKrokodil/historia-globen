@@ -6,12 +6,12 @@ import { yta } from './figurer-yta.js';
 import { TVA, V, TV, del, grupp, ojamn } from './figurer-omgang3.js';
 import { Samling, massing, smide, tra } from './figurer-omgang4.js';
 
-const glas = (op = 0.4, sida = TVA) => new THREE.MeshPhongMaterial({ color: 0xdfe3d6, transparent: true, opacity: op, shininess: 110, specular: 0xb0aea2, side: sida, depthWrite: false });
+export const glas = (op = 0.4, sida = TVA) => new THREE.MeshPhongMaterial({ color: 0xdfe3d6, transparent: true, opacity: op, shininess: 110, specular: 0xb0aea2, side: sida, depthWrite: false });
 const stal = () => yta('o5-stal', { farg: '#8a8882', korn: 0.3, flack: 0.25, glans: 45 });
 /** Naturlig sten som ett platt föremål lutar mot, så att det syns från sidan. */
-const lutsten = (fig, x, z, [b, h, d], fro) => { const m = del(fig, ojamn(new THREE.IcosahedronGeometry(0.5, 5), 0.15, 2.3, fro), yta('o5-lutsten', { farg: '#7d776b', korn: 1.5, flack: 0.45 }), x, h * 0.42, z); m.scale.set(b, h, d); return m; };
+export const lutsten = (fig, x, z, [b, h, d], fro) => { const m = del(fig, ojamn(new THREE.IcosahedronGeometry(0.5, 5), 0.15, 2.3, fro), yta('o5-lutsten', { farg: '#7d776b', korn: 1.5, flack: 0.45 }), x, h * 0.42, z); m.scale.set(b, h, d); return m; };
 /** Skiva med rundade kanter ur en kontur, med texturen i konturens egna mått. */
-function rundskiva(g, kontur, mat, tjock, fas, skala = 1) {
+export function rundskiva(g, kontur, mat, tjock, fas, skala = 1) {
   const geo = new THREE.ExtrudeGeometry(new THREE.Shape(kontur.map(q => new THREE.Vector2(...q))), { depth: tjock, bevelEnabled: true, bevelSize: fas, bevelOffset: -fas, bevelThickness: fas * 0.6, bevelSegments: 5 }).translate(0, 0, -tjock / 2);
   const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * skala + 0.5, p.getY(i) * skala);
   return del(g, geo, mat);

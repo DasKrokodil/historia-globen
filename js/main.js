@@ -1388,6 +1388,10 @@ async function start() {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
   }
+  // Provläget Relief (#4966): bara med ?prova=relief i dev-bygget. Väntas inte in, så att bergen hämtas vid sidan om starten
+  if (isProva('relief')) {
+    import('./prov-relief.js').then(m => m.createRelief(app)).catch(err => console.error('Provläget Relief kunde inte startas', err));
+  }
   // Provläget Animationer (#4739): bara med ?prova=animationer i dev-bygget
   if (isProva('animationer')) {
     try { await (await import('./animationer.js')).createAnimationer(app); }
