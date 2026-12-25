@@ -3,6 +3,30 @@
 **Datum:** 2026-12-23. **Status:** godkänd av DasKrokodil ([beslut](../beslut/2026-12-23-storstadningen.md)), inte startad. Inget är byggt.
 Tar över och breddar #4103 (UX-studie 2) och #4456 (göra sidan mindre tråkig).
 
+## Huvudfrågan: ett tema i taget (tillägg 2026-12-25)
+
+**Ska besökaren välja ett tema (krig, religion, kultur, språkhistoria …) i stället för att tända många lager samtidigt, och hur
+hänger helheten då ihop?** Allt annat i planen är underordnat den frågan.
+
+I dag finns fyra sätt att välja vad man ser: 22 lager, 8 förval, 22 teman och 36 turer. Hypotesen att pröva är att de blir
+**ett** val: ett tema är en egen vy med sin egen form (språkhistoria visar till exempel ord och släktskap, inte ännu ett lager),
+och fri blandning av lager försvinner.
+
+Varje koncept ska visa:
+
+- hur man väljer tema, byter och hittar hem, och hur menyerna delas upp,
+- **bilden först:** ett kort visar högst två meningar, resten bakom "mer",
+- källorna bakom en diskret knapp, fortfarande ett tryck bort,
+- hur något kan berättas i steg, med animation,
+- vad medaljerna (provläget `?prova=medaljer`) kan bära.
+
+## Saknas-listan (tillägg 2026-12-25)
+
+Medan allt gås igenom samlas det som **saknas** i en lista i `docs/`: en stor världshändelse, en viktig person, ett kort, en
+animation, en 3D-figur, en bild eller en medalj. Per rad: vad, vilket tema, vilken form, varför det är viktigt (enligt
+måttstocken) och en källa att öppna. En kandidat ur minnet är bara en kandidat och förs inte in i `data/` förrän källan är
+öppnad. Agenten **Luckletaren** letar luckor per tema och **Gestaltaren** föreslår formen. Listan blir egna issues efter valet.
+
 ## Varför den fortfarande känns rörig
 
 Mätt 2026-12-23 (Chromium, första besöket):
@@ -26,18 +50,31 @@ att "lager" försvinner som begrepp. Den ska prövas mot andra idéer, inte anta
 
 Version 8, Rymden och "Senare"-milstolparna behöver inte vara klara.
 
+## Täckningslistan: så vet vi att allt är genomgånget (tillägg 2026-12-25)
+
+Fas 0 gör en lista där **varje** funktion, knapp, meny, undermeny, lager, läge, dialog, animation och tom eller trasig vy är en
+rad. Kolumnerna är testad, grafik, interaktion, rörelse, språk och urval. Varje ruta ska ha ett bevis (bild, film eller mätning)
+eller "inte provat" med skäl. Genomgången är inte klar förrän alla rutor är ifyllda. En egen agent, **Revisorn**, stickprovar
+bevisen och skickar tillbaka tomma eller tunna rutor. Nya funktioner som tillkommit läggs till som rader när fas 0 körs.
+
 ## Faser
 
 | Fas | Vad | Resultat |
 |---|---|---|
 | 0. Kartläggning | Varje knapp, funktion, lager och läge, och vägen dit. Mått: synliga kontroller vid start, antal tryck för 8 vanliga uppgifter, andel fri glob. | Före-siffror och funktionslista |
 | 1. Tortyrtest | Skript provar lager × lägen × språk × skärm i par, plus slumpklickning med fasta krav. Bygger på `tools/anvandartest/`. | En fellista |
-| 2. Kritiken | Oberoende kritiker går igenom helheten. | Vad som stör, med bevis |
+| 2. Kritiken | Oberoende kritiker går igenom helheten, urvalet, grafiken, interaktionen, rörelsen och språket. | Vad som stör, med bevis, och ett utslag per ämne |
 | 3. Vilda idéer | Sju formgivare med var sitt tvång, blinda för varandra. Klickbara prototyper på `prototyp/…`. | Sju koncept |
 | 4. Domstolen | Koncepten attackeras och vägs ihop. | Högst 3 hela koncept, vart och ett med slaktlista. **DasKrokodil väljer genom att prova.** |
 | 5. Bygg och pröva om | Byggs i etapper. Fas 0 och 1 körs om. | Före/efter-siffror, release |
 
 Fel från fas 1 rättas inte direkt, utom krascher, faktafel och sådant som stänger ute en besökare. Mycket kan försvinna i fas 4.
+
+### Vad som provas i fas 1 (ändrat 2026-12-25)
+
+Alla blandningar av lager provas **inte**, eftersom målet är teman. Fas 1 provar varje lager för sig, varje förval, tema och tur,
+allt på samtidigt (värsta fallet), varje meny och undermeny i varje läge, och teman × språk × skärm. När ett koncept är valt
+provas dess teman grundligt.
 
 ## Agenterna
 
@@ -46,7 +83,7 @@ Fel från fas 1 rättas inte direkt, utom krascher, faktafel och sådant som st�
 | Agent | Uppdrag |
 |---|---|
 | Kartläggaren | Funktionslistan och måtten |
-| Kombinatören | Parvisa kombinationer av lager, lägen, språk och skärmar |
+| Kombinatören | Varje lager, förval, tema, tur och meny, i alla lägen, språk och skärmar |
 | Kaosapan | Slumpklick, snabba tryck, vridning, bakåtknappen, omladdning mitt i ett läge |
 | Tumtestaren | Riktiga pekhändelser på 400 px, liggande telefon och surfplatta |
 | Återvändaren | Delade länkar, sparade val, långsamt nät, avbruten laddning |
@@ -65,9 +102,44 @@ lämnar ett läge kommer man tillbaka dit man var.
 | Benchmarkaren | Kartor, tidslinjer, spel och museer på nätet (kräver att vissa domäner öppnas) |
 | `larare`, `ux-tillganglighet` | Klassrum respektive mobil, tangentbord och läsbarhet |
 
+### Urvalet: hur mycket ska finnas? (fas 2, tillägg 2026-12-25)
+
+Läget 2026-12-25: 4 346 händelser, 106 Visste du?-kort, 36 turer, 742 riken och områden. Krig är 659 händelser (15 %) men 164
+av de 500 som är märkta som viktiga (33 %).
+
+**Frågan per ämne:** ska allt visas som i dag (A), bara det viktigaste först med resten bakom "visa mer" (B), eller ska bara det
+viktigaste finnas kvar (C)?
+
+Ämnena är alla kategorier (krig, civilisationer, kultur, vetenskap och uppfinningar, ekonomi, religion, människan, natur, hälsa,
+katastrofer, upptäckter, sport, rymden, klimat, barn) samt riken, lager, bildlager, turer, Visste du?-kort och textmängden.
+
+| Agent | Uppdrag |
+|---|---|
+| Måttstocken | Föreslår före allt annat **hur** "viktigast" avgörs, med yttre mått och deras skevheter, till exempel läroplanen, antalet språkversioner på Wikipedia och balansen mellan världsdelar. Inte smak och inte minnet. |
+| Nedskäraren | Argumenterar per ämne för en kort kärna (till exempel 10, 25 eller 50) och visar vad som faller bort |
+| Försvararen | Argumenterar för det som hotas: vad förlorar besökaren, eleven och läraren? |
+| `historiker`, `forhistoriker`, `antropolog`, `geograf` | Prövar kärnlistorna: saknas något självklart, blir det europeiskt eller manligt snedvridet? |
+
+Resultatet är ett utslag per ämne (A, B eller C) med kärnlista, vad som försvinner, balans per världsdel och en bild av globen
+före och efter. Krig prövas först. Ingen data ändras eller raderas under genomgången.
+
+### Design, rörelse och språk (fas 2, tillägg 2026-12-25)
+
+| Agent | Uppdrag |
+|---|---|
+| Grafikkritikern | Mycket hård: typografi, färger (även 15 kategorifärger), ikoner, symboler, luft, hierarki, bildstilar, kartans utseende och enhetlighet. Varje vy på mobil, dator och projektor, i en bildvägg. |
+| Interaktionskritikern | Mycket hård: varje tryck, drag och gest, vad som öppnas och stängs, bakåt, fokus, återvändsgränder, och var samma sak görs på flera sätt. |
+| Rörelsegranskaren | Varje animation: kameraflygningar, årsbyten, markörer, paneler, ark, uppspelning, filmer och figurer. Filmar, mäter hack, trycker mitt i rörelsen, provar två rörelser samtidigt och Lugn rörelse. Säger vilka som ska bort. |
+| Språkgranskaren och `sprak-en`, `-de`, `-es`, `-fr` | Varje synlig text: klarspråk, samma ord för samma sak, ålder, för lång text, text som inte får plats. |
+
+Allt körs i molnmiljön; ingen egen dator kopplas in (2026-12-25). Den saknar grafikkort, så Rörelsegranskaren bedömer filmer och
+mätningar men kan inte lova att rörelserna **flyter** på en riktig enhet. Den lämnar en kort checklista som kan gås igenom på telefon.
+
 ### Vilda idéer (fas 3), ett tvång var
 
-1. **En sak i taget:** inga lager.
+Alla sju svarar på huvudfrågan om teman, var och en med sitt tvång.
+
+1. **Temat som egen värld:** varje tema ser ut och fungerar på sitt eget sätt.
 2. **Inga knappar:** bara globen och gester.
 3. **Ingen glob i mitten:** vad om globen inte är huvudsaken?
 4. **Allt är spel.**
@@ -112,6 +184,12 @@ Syntesen (högst tre koncept).
 ### Syntesen
 
 14. Inga listor med småbeslut att säga ja till. Högst tre hela koncept, med slaktlista, före/efter-siffror och prototyp.
+
+### Design, rörelse, språk och urval
+
+15. "Det ser bra ut" godtas inte. Säg vad som prövades, och rangordna de värsta felen.
+16. Varje fynd har ett bevis (bild, film eller mätning) och en rad i täckningslistan.
+17. Urvalet motiveras med måttstocken, aldrig med smak eller minnet. Siffror räknas ur datafilerna.
 
 ## Begränsningar
 

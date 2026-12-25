@@ -195,20 +195,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0, 0.88, 0], [0, 1.22, 0], 0.012, MORKT);
       platta(fig, [[0, 1.06], [0.24, 1.1], [0.2, 1.15], [0.24, 1.2], [0, 1.22]], 0.012, ROTT);
     },
-    // Halleys komet 1066: stjärna med bred svans, över ett litet torn
-    'hairy-star'(fig) {
-      sockel(fig, 0.6, 0.35, GRONT);
-      stenDel(fig, lada(0.18, 0.28, 0.18), STEN, -0.22, 0.21, 0);
-      kon(fig, 0.15, 0.18, ROTT, -0.22, 0.44, 0, 4).rotation.y = Math.PI / 4;
-      ror(fig, [0.02, 0.07, -0.05], [0.14, 0.82, -0.05], 0.012, JARN);
-      const c = [0.28, 0.86, 0];
-      klot(fig, 0.13, 0xffe38a, ...c);
-      for (let i = 0; i < 8; i++) {
-        const a = i * Math.PI / 4;
-        ror(fig, c, [c[0] + Math.cos(a) * 0.22, c[1] + Math.sin(a) * 0.22, 0], 0.026, MASSING, 0.003);
-      }
-      for (const [x, y] of [[-0.48, 1.2], [-0.54, 1.02], [-0.5, 0.82]]) ror(fig, c, [x, y, 0], 0.055, 0xf0c95a, 0.006);
-    },
     // Zjochovön: sittande slädhund med spetsiga öron och svans
     'sled-dog'(fig) {
       const P = 0x8d8a84;

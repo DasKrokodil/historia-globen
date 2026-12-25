@@ -47,6 +47,7 @@
   --bio-7: #d55e00;       /* BIOME 6000 (#3803): öken, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --bio-8: #bbbbbb;       /* BIOME 6000 (#3803): tundra, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --lamp: #ffcf6b;          /* Tidsresenären (#472): lampvakternas sken i Ljusarkivet */
+  --toxic: #b6f03c;         /* Tjernobyl (#4904): radioaktiviteten i animationen, ljust giftgrön. Formen har dessutom en mörk kantlinje och en skylt */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2835,7 +2836,7 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
 .prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
-@media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
+@media (max-width: 760px) { .prova-note { margin-top: 16px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929) */
 .app.duk .prova-note { display: none; }
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
@@ -6563,7 +6564,7 @@ button.prova-ord-spets { cursor: pointer; }
 
 /* Provläget Animationer (#4739): allt här finns bara när js/animationer.js har startat. Rutan står nere till vänster, ovanför tidsraden;
    i smal skärm över hela bredden, och faktarutan bakom den döljs tills man trycker Stäng. Kartans namn och knappar viker medan rutan är öppen. */
-.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); }
+.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); overflow-y: auto; } /* höjden sätts i js/animationer.js */
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
 .animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
@@ -6576,7 +6577,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-om.kort { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 0 !important; } /* rutter i mobil: klotet får platsen (#4901) */
 .animation-om.kort details[open] { flex-basis: 100%; max-height: 30vh; overflow-y: auto; }
 .animation-om.kort + .animation-knappar { margin-top: 0; }
-.animation-knappar { display: flex; gap: 8px; margin-top: 10px; }
+.animation-knappar { display: flex; gap: 8px; margin: 10px -16px -12px; padding: 4px 16px 12px; position: sticky; bottom: -12px; background: var(--night-2); } /* syns också när texten rullar */
 .animation-knappar button { min-height: 44px; margin: 0; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
