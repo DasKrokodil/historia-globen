@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'stillahavskabeln-blir-klar-1902', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4042,13 +4042,15 @@ async function run(browser, vp) {
             const antal = await tp.evaluate(async b64 => {
               const b = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])), g = new OffscreenCanvas(b.width, b.height).getContext('2d');
               g.drawImage(b, 0, 0);
-              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, matta: 0, tra: 0, alla: b.width * b.height };
-              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; if (d[i] > 150 && d[i] - d[i + 2] > 8 && d[i] - d[i + 2] < 60) n.matta++; else if (d[i] > 40 && d[i] < 140 && d[i] > d[i + 1] && d[i] - d[i + 2] > 14) n.tra++; }
+              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, matta: 0, tra: 0, alla: b.width * b.height }, farger = new Map();
+              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; if (d[i] > 150 && d[i] - d[i + 2] > 8 && d[i] - d[i + 2] < 60) n.matta++; else if (d[i] > 40 && d[i] < 140 && d[i] > d[i + 1] && d[i] - d[i + 2] > 14) n.tra++; const f = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | d[i + 2] >> 4; farger.set(f, (farger.get(f) ?? 0) + 1); }
+              n.farger = [...farger.values()].filter(v => v >= n.alla * 0.0015).length; // så många olika färger
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
             // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas. Vandraren (#4901) har en brun mantel och ingen ljus siluett
-            const syns = vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.03 && antal.tra + antal.matta >= antal.alla * 0.12 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            // Ett mörkt kabelfartyg eller ett grått plan känns igen på sina många färgtoner: hav, land och linje har få
+            const syns = farger3d.has(id) ? antal.farger >= 24 : vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.03 && antal.tra + antal.matta >= antal.alla * 0.12 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
             if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
