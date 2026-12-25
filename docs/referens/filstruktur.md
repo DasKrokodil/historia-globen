@@ -87,6 +87,7 @@ js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färda
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
 js/figurer-trupper.js    trupper, skepp och föremål till slagen i tidsålderns stil (js/animationer/slagfalt.js), lätta nog för hundratals kopior (#4925)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper, skulpterade i kod, utan ansiktsdrag (#4695, #4906)
+js/figurer-seder.js           provläget 3D-figurer: seder, högtider och folktro som föremål efter riktiga förebilder (#4981)
 js/figurer-landskap.js        provläget 3D-figurer: landskap, berg, vulkaner, vägar och tunnlar (#4906)
 js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng, fortet i Ouidah, galären, influensaviruset och lerkärlet (#4904)
 js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
@@ -156,6 +157,7 @@ js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sj
 js/figurer-omgang4.js        provläget 3D-figurer: Rosettastenen, Gundestrupkitteln, Benz vagn, Watts maskin och andra omgjorda äldre figurer (#4906)
 js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till exempel Galileis kikare, vattenuret i Seoul och den första transistorn (#4906)
 js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
+js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen

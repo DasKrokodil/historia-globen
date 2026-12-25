@@ -7,10 +7,10 @@ import { TVA, V, TV, del, grupp, ojamn } from './figurer-omgang3.js';
 import { Samling, massing, tra } from './figurer-omgang4.js';
 import { glas, lutsten, rundskiva } from './figurer-omgang5.js';
 
-const lathe = (fig, p, mat, x = 0, y = 0, z = 0, n = 44) => del(fig, new THREE.LatheGeometry(p.map(q => new THREE.Vector2(...q)), n), mat, x, y, z);
-const slump = i => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
+export const lathe = (fig, p, mat, x = 0, y = 0, z = 0, n = 44) => del(fig, new THREE.LatheGeometry(p.map(q => new THREE.Vector2(...q)), n), mat, x, y, z);
+export const slump = i => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
 /** Mjuk kurva genom punkter i planet, som lista. */
-const mjukt = (p, n) => new THREE.CatmullRomCurve3(p.map(([x, y]) => V(x, y, 0))).getPoints(n).map(q => [q.x, q.y]);
+export const mjukt = (p, n) => new THREE.CatmullRomCurve3(p.map(([x, y]) => V(x, y, 0))).getPoints(n).map(q => [q.x, q.y]);
 /** Blad längs en kurva: bredden bestäms av b(t), mitten ligger lägre än kanterna. */
 function blad(s, punkter, b, { n = 14, sida = null, vik = 0.25 } = {}) {
   const k = new THREE.CatmullRomCurve3(punkter.map(p => V(...p))), pos = [], uv = [], idx = [];
