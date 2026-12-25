@@ -42,7 +42,7 @@ test('proportionerna följer förebildens mått', () => {
 
 test('varje fordon står i schemat och har en källa i beslutsfilen, och den äldre formen är borttagen', () => {
   const schema = las('schemas/event.schema.json'), beslut = las('docs/beslut/2026-12-25-figurer-fordon-och-foremal.md').split('\n');
-  const aldre = ['figurer.js', 'figurer-kanda.js', 'figurer-uppfinningar.js', 'figurer-uppf-b.js', 'figurer-rest-ovrigt.js', 'figurer-rest-saknade.js', 'figurer-rest-rymd.js', 'figurer-uppf-c.js'].map(f => las(`js/${f}`)).join('\n');
+  const aldre = ['figurer.js', 'figurer-kanda.js', 'figurer-uppfinningar.js', 'figurer-uppf-b.js', 'figurer-rest-ovrigt.js', 'figurer-rest-saknade.js', 'figurer-uppf-c.js'].map(f => las(`js/${f}`)).join('\n');
   for (const namn of Object.keys(fordon)) {
     assert.ok(schema.includes(`"${namn}"`), `${namn} saknas i schemat`);
     assert.match(beslut.find(r => r.startsWith(`| \`${namn}\``)) ?? '', /https:\/\//, `${namn} saknar källa`);

@@ -130,9 +130,9 @@ const FRIA = {
     }
   },
   // Rymdfärjan på startplattan, i skala efter måtten: tanken 47 m hög och 8,4 m bred, startraketerna 45 m och 3,7 m, färjan 37 m lång och 24 m mellan vingspetsarna
-  'shuttle-orange-tank': fig => rymdfarja(fig, SKUM, 0x96583a),
+  'shuttle-orange-tank'(fig) { rymdfarja(fig, SKUM, 0x96583a); },
   // STS-1: de två första färdernas tank var målad vit (#4906)
-  'shuttle-stack': fig => rymdfarja(fig, VITT, 0xd2cfc6),
+  'shuttle-stack'(fig) { rymdfarja(fig, VITT, 0xd2cfc6); },
   // Poldhu i december 1901: två master med en lina emellan, 48 meter höga och 60 meter isär som Marconi själv anger (Wikipedia säger 61 meter höga), och trådar i solfjäderform ner till stationshuset. De var omkring femtio; tretton är ritade, så att de går att se var för sig
   'fan-antenna'(fig) {
     const topp = 0.8;

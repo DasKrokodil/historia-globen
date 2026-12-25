@@ -193,16 +193,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
         const s = p(i, 0); klot(fig, 0.055, 0x6f6c66, s[0], s[1], s[2]);
       }
     },
-    // Fiskkroken: J-formad vit krok av snäckskal
-    'fish-hook'(fig) {
-      sockel(fig, 0.7, 0.35, BLATT);
-      bage(fig, [[0.2, 1.14, 0], [0.22, 0.75, 0], [0.22, 0.46, 0], [0.1, 0.22, 0], [-0.12, 0.18, 0], [-0.3, 0.33, 0], [-0.32, 0.6, 0]], 0.09, VITT);
-      klot(fig, 0.09, VITT, 0.2, 1.14, 0);
-      stenDel(fig, new THREE.ConeGeometry(0.09, 0.24, 8), VITT, -0.322, 0.71, 0, false);
-      stenDel(fig, new THREE.ConeGeometry(0.045, 0.19, 5), VITT, -0.22, 0.56, 0, false).rotation.z = -2.45;
-      stenDel(fig, new THREE.TorusGeometry(0.105, 0.028, 6, 16), MORKT, 0.2, 1.07, 0, false).rotation.x = Math.PI / 2;
-      bage(fig, [[0.2, 1.08, 0.08], [0.34, 1.26, 0.05], [0.52, 1.3, 0]], 0.014, 0x8a6a42);
-    },
     // Slipade stenyxan: blank yxegg i klyvt träskaft
     'hafted-axe'(fig) {
       sockel(fig, 0.6, 0.35, 0xb7a380);
