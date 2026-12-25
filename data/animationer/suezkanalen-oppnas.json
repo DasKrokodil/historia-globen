@@ -1,0 +1,120 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar från den 17 november 1869 kl. 8 lokal tid i Port Said (2 timmar och 9 minuter före världstid, alltså 05.51). Klockslagen är den samtida skildringens (Nicole, Voyage des souverains, Project Gutenberg 53805, öppnad 2026-12-25): L'Aigle går in i kanalen den 17 november kl. 8, passerar Kantara kl. 13.15, lämnar Timsahsjön den 19 november kl. 12, går in i Bittersjöarna vid 17-tiden och ankrar på Suez redd den 20 november kl. 11.30 (yachtens loggbok, återgiven i boken). Antaget och inte ur någon källa: ankringen i Timsahsjön kl. 17 (källorna säger på kvällen, en säger på eftermiddagen), ankringen i Bittersjöarna kl. 18 och avfärden därifrån kl. 6. De klockslagen visas inte för besökaren. Källorna skiljer sig om avfärden från Ismailia den 19 november: Nicole anger kl. 12, Wikipedia morgonen. Nicole används. Figuren är L'Aigle. Enligt Wikipedia gick Péluse på grund vid infarten till Timsahsjön, så de flesta fartygen bakom fick ankra i själva kanalen till nästa morgon. Kanalens linje är Natural Earth 1:10m (ne_10m_rivers_lake_centerlines, Suez Canal), alltså dagens kanal i förenklad form, utan de parallella farlederna som har tillkommit. Kantaras latitud är Wikipedias, lagd på linjen. Slutpunkten är Port Tewfiks redd, avrundad ur Wikipedias läge för Suez och linjens sydligaste punkt. Mellan de kända klockslagen är farten jämn.",
+  "source": "nicole-voyage-des-souverains-1869",
+  "start": "1869-11-17T05:51Z",
+  "frame": [
+    31.55,
+    29.75,
+    33.25,
+    31.45
+  ],
+  "figures": [
+    "ship"
+  ],
+  "pace": [
+    [
+      0,
+      0
+    ],
+    [
+      8600,
+      9
+    ],
+    [
+      12000,
+      52
+    ],
+    [
+      15200,
+      58
+    ],
+    [
+      16400,
+      70
+    ],
+    [
+      19900,
+      76
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Port Said",
+        "en": "Port Said",
+        "de": "Port Said",
+        "es": "Puerto Saíd",
+        "fr": "Port-Saïd"
+      },
+      "dy": -18
+    },
+    {
+      "row": 8,
+      "name": {
+        "sv": "Ismailia",
+        "en": "Ismailia",
+        "de": "Ismailia",
+        "es": "Ismailía",
+        "fr": "Ismaïlia"
+      },
+      "side": "west",
+      "dy": -18
+    },
+    {
+      "row": 13,
+      "name": {
+        "sv": "Bittersjöarna",
+        "en": "Bitter Lakes",
+        "de": "Bitterseen",
+        "es": "Lagos Amargos",
+        "fr": "Lacs Amers"
+      },
+      "dy": -18
+    },
+    {
+      "row": 22,
+      "name": {
+        "sv": "Suez",
+        "en": "Suez",
+        "de": "Suez",
+        "es": "Suez",
+        "fr": "Suez"
+      },
+      "side": "west",
+      "dy": -18
+    }
+  ],
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "rows": [
+    [0, 0, 31.2727, 32.3139],
+    [0, 0.37, 31.2442, 32.3035],
+    [0, 5.25, 30.8556, 32.3166],
+    [0, 5.79, 30.8128, 32.3178],
+    [0, 6.68, 30.7447, 32.3416],
+    [0, 6.98, 30.7206, 32.3443],
+    [0, 7.93, 30.645, 32.3341],
+    [0, 8.66, 30.593, 32.3035],
+    [0, 9, 30.5664, 32.2966],
+    [0, 52, 30.5664, 32.2966],
+    [0, 53.1, 30.5406, 32.3228],
+    [0, 54.3, 30.5052, 32.3364],
+    [0, 57, 30.4239, 32.3597],
+    [0, 58, 30.3379, 32.3975],
+    [0, 70, 30.3379, 32.3975],
+    [0, 70.64, 30.2903, 32.4307],
+    [0, 70.98, 30.2735, 32.4594],
+    [0, 71.46, 30.2664, 32.5069],
+    [0, 71.87, 30.2426, 32.538],
+    [0, 72.28, 30.2093, 32.5547],
+    [0, 72.61, 30.1815, 32.5608],
+    [0, 74.56, 30.0114, 32.5777],
+    [0, 75.5, 29.9333, 32.55]
+  ]
+}
