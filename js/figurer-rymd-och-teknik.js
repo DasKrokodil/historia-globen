@@ -4,32 +4,37 @@
 // en figur som går att tona och ställa på klotet. Scenerna hämtar bara den här filen, inte hela provläget.
 import { THREE } from './globe.js';
 
-const VITT = 0xf6f3ea, SILVER = 0xdfe4e8, GRA = 0x8d8478, STAL = 0x8b949c, MORKT = 0x3b2813, SVART = 0x26221d, ORANGE = 0xc8702c, GULD = 0xd6a844, BLATT = 0x2457a8, TRA = 0x6e4a26, GRONT = 0x6d8850;
+// Dämpade materialfärger, inga rena kulörer: målad plåt, aluminium, stål, isolerskum, solceller, duk och trä
+const VITT = 0xe4e2dc, PLAT = 0xc3c8cc, STAL = 0x8f969b, MORKT = 0x2b2c2e, SKUM = 0xa8653a, MASSING = 0x9a7f4a, SOLCELL = 0x2c3647, RODBRUN = 0x6b4034, DUK = 0xd8cdb2, TRA = 0x5f4a36, STEN = 0x8c867c, SKIFFER = 0x55575a;
 const UPP = new THREE.Vector3(0, 1, 0);
 
-/** En del med mörk kant, som stenDel i figurer.js (den filen hämtas bara med provläget 3D-figurer). */
-function del(fig, geo, farg, x = 0, y = 0, z = 0, kant = true) {
-  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: farg, emissive: 0x241d12, flatShading: true }));
+/** En del utan ritad kontur: jämna ytor får sin form av ljuset. blank ger metallen en matt högdager. */
+function del(fig, geo, farg, x = 0, y = 0, z = 0, blank = 0) {
+  const mesh = new THREE.Mesh(geo, blank ? new THREE.MeshPhongMaterial({ color: farg, emissive: 0x14120e, specular: new THREE.Color(blank, blank, blank), shininess: 40 }) : new THREE.MeshLambertMaterial({ color: farg, emissive: 0x14120e }));
   mesh.position.set(x, y, z);
   fig.add(mesh);
-  if (kant) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: MORKT })));
   return mesh;
 }
 const lada = (b, h, d) => new THREE.BoxGeometry(b, h, d);
-const stolpe = (rTopp, rBas, h, n = 12) => new THREE.CylinderGeometry(rTopp, rBas, h, n);
-/** Ett rör mellan två punkter. */
-function ror(fig, a, b, r, farg) {
-  const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran), m = del(fig, stolpe(r, r, d.length(), 6), farg, 0, 0, 0, false);
+const stolpe = (rTopp, rBas, h, n = 28) => new THREE.CylinderGeometry(rTopp, rBas, h, n);
+/** En svarvad form ur en profil [radie, höjd], nerifrån och upp. */
+const svarv = (profil, n = 32) => new THREE.LatheGeometry(profil.map(p => new THREE.Vector2(...p)), n);
+/** En spetsbåge ovanpå en cylinder: från radien r vid höjden y till spetsen h högre upp. */
+const nos = (r, y, h, spets = 0) => Array.from({ length: 11 }, (_, i) => [spets + (r - spets) * Math.sqrt(1 - (i / 10) ** 2) ** 1.25, y + h * i / 10]);
+/** Ett rör mellan två punkter, som kan smalna av. */
+function ror(fig, a, b, r, farg, slut = r) {
+  const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran), m = del(fig, stolpe(slut, r, d.length(), 8), farg);
   m.position.copy(fran).addScaledVector(d, 0.5);
   m.quaternion.setFromUnitVectors(UPP, d.normalize());
   return m;
 }
-/** Ett klot med mörk kontur, så att det syns både mot land och mot rymden. */
-function klot(fig, r, farg, x, y, z) {
-  const m = del(fig, new THREE.SphereGeometry(r, 18, 12), farg, x, y, z, false);
-  m.material.flatShading = false;
-  m.add(new THREE.Mesh(new THREE.SphereGeometry(r * 1.07, 18, 12), new THREE.MeshBasicMaterial({ color: MORKT, side: THREE.BackSide })));
-  return m;
+/** Ett böjt rör genom punkterna. */
+const bojt = (fig, punkter, r, farg) => del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkter.map(p => new THREE.Vector3(...p))), 24, r, 6), farg);
+/** Tunna trådar och skarvar som linjer mellan punktpar. */
+function linjer(fig, par, farg) {
+  const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(par.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: farg }));
+  fig.add(l);
+  return l;
 }
 /** En platt form i x-y-planet med tjocklek d. */
 function platt(fig, punkter, d, farg, z = 0) {
@@ -38,161 +43,233 @@ function platt(fig, punkter, d, farg, z = 0) {
   return del(fig, geo, farg, 0, 0, z);
 }
 
+/** Månlandaren i meter, med fotplattorna i y = 0: åttkantigt landningssteg i folie, och ett kantigt uppstigningssteg i matt metall. Benen är infällda i dockat läge. */
+function manlandare(g, ben = true) {
+  const FOLIE = 0xa07c42, MATT = 0xa9a9a4;
+  const steg = del(g, stolpe(2.1, 2.1, 1.65, 8), FOLIE, 0, 2.45, 0, 0.35); steg.rotation.y = Math.PI / 8; steg.material.flatShading = true;
+  for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2, m = del(g, lada(1.5, 1.3, 0.06), i % 2 ? 0x3b3833 : 0x8c6c3a, Math.sin(v) * 1.95, 2.45, Math.cos(v) * 1.95); m.rotation.y = v; }
+  del(g, svarv([[0.75, 1.0], [0.45, 1.5], [0.25, 1.8]]), MORKT).material.side = THREE.DoubleSide;
+  // Uppstigningssteget: en liggande cylinder som kabin, raka sidopartier, luckan överst
+  const kabin = del(g, stolpe(1.17, 1.17, 2.2, 20), MATT, 0, 4.65, 0.5); kabin.rotation.x = Math.PI / 2;
+  del(g, lada(2.0, 1.9, 1.5), 0x9c9b95, 0, 4.4, -0.7); del(g, lada(3.7, 1.15, 1.1), MATT, 0, 4.15, -0.45); del(g, lada(1.5, 1.35, 0.5), 0x8d8c86, 0, 4.5, -1.7);
+  del(g, stolpe(0.42, 0.42, 0.6, 16), STAL, 0, 5.75, -0.2);
+  for (const x of [-1, 1]) {
+    platt(g, [[x * 0.25, 4.65], [x * 0.92, 5.05], [x * 0.85, 4.5]], 0.05, MORKT, 1.62); // fönstren
+    for (const z of [-1.55, 0.75]) { del(g, lada(0.3, 0.3, 0.3), STAL, x * 1.85, 4.75, z); ror(g, [x * 1.2, 4.6, z], [x * 1.85, 4.75, z], 0.05, STAL); for (const d of [-0.32, 0.32]) del(g, stolpe(0.06, 0.13, 0.24, 10), MORKT, x * 1.85, 4.75 + d, z); } // styrmotorerna
+  }
+  del(g, lada(0.8, 0.8, 0.04), MORKT, 0, 3.95, 1.62);
+  del(g, svarv([[0, 0], [0.3, 0.06], [0.36, 0.14]]), VITT, 1.2, 5.8, 0.4).material.side = THREE.DoubleSide; ror(g, [1.1, 5.2, 0.3], [1.2, 5.8, 0.4], 0.04, STAL);
+  if (!ben) return;
+  for (let i = 0; i < 4; i++) {
+    const v = i * Math.PI / 2, p = (r, y, u = 0) => [Math.sin(v) * r + Math.cos(v) * u, y, Math.cos(v) * r - Math.sin(v) * u];
+    ror(g, p(2.0, 3.2), p(4.2, 0.2), 0.11, FOLIE, 0.08);
+    for (const u of [-1, 1]) { ror(g, p(1.9, 1.7, u * 0.9), p(3.35, 1.35), 0.06, STAL); ror(g, p(2.0, 3.1, u * 0.7), p(2.9, 1.95), 0.05, STAL); }
+    del(g, svarv([[0, 0.06], [0.3, 0], [0.47, 0.1]], 20), STAL, ...p(4.2, 0.02)).material.side = THREE.DoubleSide;
+  }
+}
+/** Kommando- och servicemodulen i meter, nosen uppåt: servicemodulens botten i y = 0. */
+function csm(g) {
+  del(g, svarv([[1.2, -2.7], [0.95, -1.6], [0.35, -0.2], [0.3, 0]]), 0x6d6c69).material.side = THREE.DoubleSide;
+  del(g, svarv([[0, 0], [1.95, 0.02], [1.95, 4.5], [1.92, 4.55]]), PLAT, 0, 0, 0, 0.45);
+  for (const [a, b] of [[0.25, 1.0], [3.7, 4.3]]) del(g, svarv([[1.965, a], [1.965, b]]), VITT); // de ljusa kylpanelerna
+  linjer(g, Array.from({ length: 6 }, (_, i) => { const v = i * Math.PI / 3; return [[Math.sin(v) * 1.97, 0.05, Math.cos(v) * 1.97], [Math.sin(v) * 1.97, 4.45, Math.cos(v) * 1.97]]; }).flat(), 0x6f757a);
+  del(g, svarv([[1.95, 4.6], [1.9, 4.8], [0.55, 7.4], [0.42, 7.75], [0, 7.8]]), 0xb9bcbd, 0, 0, 0, 0.6);
+  for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2 + 0.6; for (const d of [-0.35, 0.35]) del(g, stolpe(0.07, 0.15, 0.26, 10), MORKT, Math.sin(v) * 2.15, 3.2 + d, Math.cos(v) * 2.15); del(g, lada(0.3, 0.35, 0.3), STAL, Math.sin(v) * 2.08, 3.2, Math.cos(v) * 2.08); }
+  ror(g, [1.7, 0.1, 0], [3.1, -0.9, 0], 0.06, STAL);
+  for (const [x, z] of [[-0.42, 0], [0.42, 0], [0, -0.42], [0, 0.42]]) del(g, svarv([[0.05, 0], [0.3, 0.09], [0.38, 0.2]], 16), VITT, 3.1 + x, -0.9, z).material.side = THREE.DoubleSide; // riktantennen
+}
+
 /** Figurerna till scenerna, utan sockel och stativ. */
 const FRIA = {
-  // Goddards raket 1926: motorn överst, tankarna underst med en skyddande kon över, och två rör som bär alltihop. Längden är 1.
+  // Goddards raket 1926: motorn med sitt långa munstycke överst, de smala tankarna underst med en skyddande kon över, och två tunna rör som bär alltihop
   'goddard-rocket'(fig) {
-    del(fig, stolpe(0.075, 0.075, 0.17), SILVER, 0, 0.085, 0);
-    del(fig, stolpe(0.075, 0.075, 0.13), SILVER, 0, 0.255, 0);
-    del(fig, stolpe(0.012, 0.09, 0.1), VITT, 0, 0.37, 0);
-    for (const x of [-0.085, 0.085]) { ror(fig, [x, 0.03, 0], [x, 0.93, 0], 0.014, VITT); ror(fig, [x, 0.93, 0], [0, 0.93, 0], 0.014, VITT); }
-    del(fig, stolpe(0.028, 0.05, 0.12), GULD, 0, 0.77, 0); // munstycket
-    del(fig, stolpe(0.05, 0.05, 0.13), SILVER, 0, 0.895, 0);
-    del(fig, stolpe(0.012, 0.05, 0.04), SILVER, 0, 0.98, 0);
+    del(fig, svarv([[0, 0.02], [0.034, 0.03], [0.036, 0.045], [0.036, 0.2], [0.03, 0.215], [0.03, 0.235], [0.036, 0.25], [0.036, 0.36], [0.028, 0.375]]), PLAT, 0, 0, 0, 0.5);
+    del(fig, svarv([[0.075, 0.37], [0.012, 0.44], [0, 0.445]]), STAL, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
+    for (const x of [-1, 1]) bojt(fig, [[x * 0.036, 0.05, 0], [x * 0.08, 0.2, 0], [x * 0.088, 0.5, 0], [x * 0.08, 0.82, 0], [x * 0.02, 0.95, 0]], 0.0075, STAL);
+    for (const y of [0.33, 0.7]) ror(fig, [-0.085, y, 0], [0.085, y, 0], 0.005, STAL);
+    del(fig, svarv([[0.034, 0.66], [0.014, 0.8], [0.03, 0.83], [0.032, 0.92], [0.02, 0.945], [0.008, 0.97], [0.008, 1], [0, 1]]), MASSING, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
   },
-  // Ställningen som raketen stod i: en smal pyramid av rör
+  // Ställningen som raketen stod i: en smal pyramid av tunna metallrör
   'goddard-frame'(fig) {
-    const horn = [[-1, -1], [1, -1], [1, 1], [-1, 1]], vid = y => 0.34 - 0.24 * y / 1.12;
+    const horn = [[-1, -1], [1, -1], [1, 1], [-1, 1]], vid = y => 0.3 - 0.2 * y / 1.12;
     for (const [i, [x, z]] of horn.entries()) {
       const [nx, nz] = horn[(i + 1) % 4], p = (sx, sz, y) => [sx * vid(y), y, sz * vid(y)];
-      ror(fig, p(x, z, 0), p(x, z, 1.12), 0.014, GRA);
-      for (const y of [0.42, 1.12]) ror(fig, p(x, z, y), p(nx, nz, y), 0.012, GRA);
+      ror(fig, p(x, z, 0), p(x, z, 1.12), 0.009, STAL);
+      for (const y of [0.42, 0.8, 1.12]) ror(fig, p(x, z, y), p(nx, nz, y), 0.006, STAL);
     }
   },
-  // Rymdfärjan med orange bränsletank och två vita startraketer
+  // Rymdfärjan på startplattan, i skala efter måtten: tanken 47 m hög och 8,4 m bred, startraketerna 45 m och 3,7 m, färjan 37 m lång och 24 m mellan vingspetsarna
   'shuttle-orange-tank'(fig) {
-    del(fig, stolpe(0.17, 0.17, 0.95, 16), ORANGE, 0, 0.62, -0.1);
-    del(fig, stolpe(0.02, 0.17, 0.3, 16), ORANGE, 0, 1.245, -0.1);
-    for (const x of [-0.255, 0.255]) {
-      del(fig, stolpe(0.075, 0.075, 0.98), VITT, x, 0.57, -0.1);
-      del(fig, stolpe(0.01, 0.075, 0.18), VITT, x, 1.15, -0.1);
-      del(fig, stolpe(0.07, 0.095, 0.08), SVART, x, 0.04, -0.1);
+    const M = 0.0241; // figurens mått per meter
+    const g = new THREE.Group(); g.scale.setScalar(M); fig.add(g);
+    del(g, svarv([[0, 9], [2.8, 9.4], [4.2, 11], [4.2, 41], ...nos(4.2, 41, 15, 0.25), [0, 56.4]]), SKUM, 0, 0, -3.5);
+    del(g, svarv([[4.24, 38.5], [4.24, 41]]), 0x96583a, 0, 0, -3.5);
+    for (const x of [-6.35, 6.35]) {
+      del(g, svarv([[2.4, 0], [1.9, 3], [1.85, 4], [1.85, 39], [1.1, 43.5], [0.35, 45.2], [0, 45.4]]), VITT, x, 0, -3.5);
+      for (const y of [4.2, 13, 22, 31]) del(g, svarv([[1.88, y], [1.88, y + 0.35]]), STAL, x, 0, -3.5);
     }
-    del(fig, stolpe(0.105, 0.105, 0.62), VITT, 0, 0.5, 0.17);
-    del(fig, stolpe(0.045, 0.105, 0.19), VITT, 0, 0.905, 0.17);
-    del(fig, new THREE.SphereGeometry(0.046, 12, 8), SVART, 0, 1.0, 0.17, false);
-    del(fig, lada(0.11, 0.05, 0.02), SVART, 0, 0.87, 0.255, false); // fönstren
-    platt(fig, [[-0.4, 0.18], [0.4, 0.18], [0.4, 0.27], [0.12, 0.66], [-0.12, 0.66], [-0.4, 0.27]], 0.04, VITT, 0.14);
-    const fena = new THREE.Group(); fena.position.z = 0.17; fena.rotation.y = -Math.PI / 2; fig.add(fena);
-    platt(fena, [[0.09, 0.2], [0.33, 0.12], [0.33, 0.24], [0.09, 0.46]], 0.03, VITT);
-    for (const x of [-0.055, 0.055]) del(fig, stolpe(0.03, 0.055, 0.08, 10), SVART, x, 0.15, 0.17);
+    const o = new THREE.Group(); o.position.set(0, 5.5, 4.1); g.add(o); // färjan med nosen uppåt och buken mot tanken
+    del(o, svarv([[2.4, 2], [2.75, 5], [2.75, 27.5], [2.6, 30], [2.1, 33.2], [1.4, 35.6], [0.6, 36.9], [0, 37.2]]), VITT, 0, 0, 0.2);
+    del(o, svarv([[1.48, 35.45], [0.62, 36.95], [0, 37.3]]), 0x4c4a48, 0, 0, 0.2); // nosen av kolfiber
+    const vinge = k => [[0, 2], [11.9 + k, 3], [11.9 + k, 7 + k], [5.6 + k, 13.6 + k], [2.6, 28 + k], [0, 28]];
+    for (const x of [-1, 1]) {
+      platt(o, vinge(0).map(([a, b]) => [a * x, b]), 0.7, VITT, -1.6);
+      platt(o, vinge(0.35).map(([a, b]) => [a * x, b]), 0.35, MORKT, -2.1); // den svarta undersidan och framkanten
+      del(o, svarv([[0.9, 1.5], [1.5, 3], [1.5, 6.5], [0.7, 9.5], [0, 10]]), VITT, x * 2.1, 0, 2.2); // motorgondolen
+      del(o, stolpe(0.75, 1.2, 2.6), MORKT, x * 1.45, 0.9, -0.4);
+      platt(o, [[x * 0.25, 31.3], [x * 1.9, 30.6], [x * 1.7, 32], [x * 0.25, 32.9]], 0.3, MORKT, 2.42).rotation.x = -0.02; // fönstren
+    }
+    del(o, stolpe(0.75, 1.2, 2.6), MORKT, 0, 0.9, 1.9);
+    linjer(o, [[[0, 9, 2.97], [0, 27.4, 2.97]], ...[9, 18, 27.4].flatMap(y => [[[-1.7, y, 2.4], [0, y, 2.98]], [[0, y, 2.98], [1.7, y, 2.4]]])].flat(), STAL); // lastrummets dörrar
+    const fena = new THREE.Group(); fena.position.z = 0; fena.rotation.y = -Math.PI / 2; o.add(fena);
+    platt(fena, [[2.4, 3.2], [10.6, 0.2], [10.6, 3], [2.6, 12]], 0.55, VITT); platt(fena, [[2.6, 2.6], [10.62, -0.4], [10.62, 0.6], [2.6, 3.9]], 0.6, 0x9a9a97);
   },
-  // Poldhu i december 1901: två höga master med en lina emellan, och trådar i solfjäderform ner till stationshuset
+  // Poldhu i december 1901: två 61 meter höga master med en lina emellan, och trådar i solfjäderform ner till stationshuset. De var femtio; varannan är ritad, så att de går att se var för sig
   'fan-antenna'(fig) {
-    const topp = 1.05, tra = 11;
-    for (const x of [-0.56, 0.56]) {
-      ror(fig, [x, 0, 0], [x, topp + 0.05, 0], 0.026, TRA);
-      for (const z of [-0.22, 0.22]) ror(fig, [x, topp * 0.75, 0], [x * 1.18, 0, z], 0.007, MORKT);
+    const topp = 1.05;
+    for (const x of [-0.5, 0.5]) {
+      ror(fig, [x, 0, 0], [x, topp * 0.55, 0], 0.017, TRA, 0.013); ror(fig, [x, topp * 0.52, 0.012], [x, topp + 0.05, 0.012], 0.011, TRA, 0.006);
+      linjer(fig, [0.55, 0.98].flatMap(h => [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([a, b]) => [[x, topp * h, 0], [x + a * 0.16, 0, b * 0.24]])), 0x4a4238);
     }
-    ror(fig, [-0.56, topp, 0], [0.56, topp, 0], 0.012, MORKT);
-    for (let i = 0; i < tra; i++) ror(fig, [-0.46 + 0.92 * i / (tra - 1), topp, 0], [0, 0.26, 0], 0.008, GULD);
-    del(fig, lada(0.36, 0.2, 0.24), VITT, 0, 0.1, 0);
-    del(fig, stolpe(0.02, 0.26, 0.12, 4), 0xa8432f, 0, 0.26, 0).rotation.y = Math.PI / 4;
+    const lina = u => [-0.5 + u, topp - 0.05 * Math.sin(Math.PI * u), 0.006]; // linan hänger lite mellan masterna
+    bojt(fig, [0, 0.25, 0.5, 0.75, 1].map(lina), 0.005, MORKT);
+    linjer(fig, Array.from({ length: 25 }, (_, i) => [lina(0.06 + 0.88 * i / 24), [-0.1 + 0.2 * i / 24, 0.16, 0.006]]).flat(), 0x6b5a45);
+    del(fig, lada(0.34, 0.1, 0.15), STEN, 0, 0.05, 0);
+    const tak = platt(fig, [[-0.09, 0], [0.09, 0], [0, 0.065]], 0.37, SKIFFER); tak.rotation.y = Math.PI / 2; tak.position.y = 0.1;
+    for (const x of [-0.12, 0.12]) del(fig, lada(0.024, 0.06, 0.03), STEN, x, 0.16, 0);
+    for (const x of [-0.11, -0.04, 0.04, 0.11]) del(fig, lada(0.022, 0.035, 0.004), MORKT, x, 0.055, 0.076);
   },
   // Signal Hill: en drake som håller upp mottagarens antenntråd. Förenklad sexhörning, som Baden-Powells Levitor; proportionerna är inte belagda
   'kite-antenna'(fig) {
-    del(fig, stolpe(0.16, 0.3, 0.1, 9), GRONT, 0, 0.05, 0);
-    const drake = new THREE.Group(); drake.position.set(0.2, 1.05, 0); drake.rotation.set(-0.35, 0, -0.3); fig.add(drake);
-    platt(drake, [[-0.17, -0.27], [0.17, -0.27], [0.25, 0], [0.17, 0.27], [-0.17, 0.27], [-0.25, 0]], 0.025, VITT);
-    for (const [a, b] of [[[0, -0.27, 0.02], [0, 0.27, 0.02]], [[-0.25, 0, 0.02], [0.25, 0, 0.02]]]) ror(drake, a, b, 0.012, TRA);
-    const lina = [[0, 0.1], [0.03, 0.38], [0.1, 0.68], [0.2, 1.0]];
-    for (let i = 1; i < lina.length; i++) ror(fig, [...lina[i - 1], 0], [...lina[i], 0], 0.012, GULD);
-  },
-  // Saturn V: vit raket i tre steg med svarta band, fenor och farkosten i den smala toppen
-  rocket(fig) {
-    for (const [r1, r2, h, y] of [[0.13, 0.13, 0.52, 0.28], [0.13, 0.13, 0.3, 0.69], [0.085, 0.13, 0.07, 0.875], [0.085, 0.085, 0.2, 1.01], [0.05, 0.085, 0.1, 1.16], [0.05, 0.05, 0.08, 1.25], [0.012, 0.05, 0.06, 1.32]]) del(fig, stolpe(r1, r2, h, 16), VITT, 0, y, 0);
-    for (const [r, y] of [[0.133, 0.08], [0.133, 0.5], [0.133, 0.8], [0.088, 0.96]]) del(fig, stolpe(r, r, 0.06, 16), SVART, 0, y, 0, false);
-    ror(fig, [0, 1.34, 0], [0, 1.47, 0], 0.012, VITT); // räddningstornet
-    for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.rotation.y = i * Math.PI / 2 + Math.PI / 4; fig.add(g); platt(g, [[0.12, 0.02], [0.23, 0.02], [0.12, 0.2]], 0.025, SVART); }
-    for (const [x, z] of [[0, 0], [0.07, 0.07], [-0.07, 0.07], [0.07, -0.07], [-0.07, -0.07]]) del(fig, stolpe(0.02, 0.04, 0.05, 8), GRA, x, -0.005, z, false);
-  },
-  // Apollofarkosten på väg till månen, med mitten i nollpunkten och månlandaren framåt (+x): servicemodul, kommandomodul, månlandare
-  'apollo-craft'(fig) {
-    const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; fig.add(g);
-    del(g, stolpe(0.05, 0.13, 0.17, 14), GRA, 0, -0.53, 0);  // motorns munstycke
-    del(g, stolpe(0.17, 0.17, 0.4, 16), SILVER, 0, -0.25, 0);
-    del(g, stolpe(0.04, 0.17, 0.2, 16), VITT, 0, 0.05, 0);
-    const l = new THREE.Group(); l.position.y = 0.52; l.rotation.x = Math.PI; l.scale.setScalar(0.62); fig.children[0].add(l);
-    FRIA['lunar-module'](l, false);
-    ror(g, [0.15, -0.42, 0], [0.3, -0.46, 0], 0.012, GRA);
-    del(g, stolpe(0.07, 0.02, 0.035, 10), VITT, 0.31, -0.46, 0); // riktantennen
-  },
-  // Månlandaren: åttkantig undre del klädd i guldfärgad folie, fyra ben och en kantig övre del
-  'lunar-module'(fig, ben = true) {
-    del(fig, stolpe(0.3, 0.3, 0.22, 8), GULD, 0, 0.33, 0);
-    del(fig, stolpe(0.06, 0.12, 0.12, 12), GRA, 0, 0.16, 0, false);
-    del(fig, stolpe(0.19, 0.24, 0.22, 8), SILVER, 0, 0.55, 0);
-    del(fig, stolpe(0.1, 0.17, 0.1, 8), SILVER, 0, 0.71, 0);
-    for (const x of [-0.07, 0.07]) del(fig, lada(0.07, 0.07, 0.02), SVART, x, 0.57, 0.215, false);
-    if (!ben) return;
-    for (let i = 0; i < 4; i++) {
-      const v = i * Math.PI / 2 + Math.PI / 4, p = (r, y) => [Math.sin(v) * r, y, Math.cos(v) * r];
-      ror(fig, p(0.28, 0.4), p(0.52, 0.03), 0.02, GULD); ror(fig, p(0.24, 0.24), p(0.45, 0.13), 0.013, GULD);
-      del(fig, stolpe(0.07, 0.055, 0.025, 12), GRA, ...p(0.52, 0.015));
+    const drake = new THREE.Group(); drake.position.set(0.26, 1.08, 0); drake.rotation.set(-0.5, 0.35, -0.22); drake.scale.setScalar(1.5); fig.add(drake);
+    // Duken buktar bakåt mellan spröten
+    const horn = [[-0.13, -0.25], [0.13, -0.25], [0.19, 0], [0.13, 0.25], [-0.13, 0.25], [-0.19, 0]], n = 6, punkter = [];
+    const vid = (x, y) => [x, y, -0.05 * (1 - (x / 0.19) ** 2) * (1 - (y / 0.3) ** 2)];
+    for (let h = 0; h < 6; h++) for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) {
+      const a = horn[h], b = horn[(h + 1) % 6], q = (rr, kk) => vid((a[0] + (b[0] - a[0]) * kk) * rr, (a[1] + (b[1] - a[1]) * kk) * rr), f = [q(r / n, k / n), q((r + 1) / n, k / n), q((r + 1) / n, (k + 1) / n), q(r / n, (k + 1) / n)];
+      punkter.push(...f[0], ...f[1], ...f[2], ...f[0], ...f[2], ...f[3]);
     }
+    const duk = new THREE.BufferGeometry(); duk.setAttribute('position', new THREE.Float32BufferAttribute(punkter, 3)); duk.computeVertexNormals();
+    del(drake, duk, DUK).material.side = THREE.DoubleSide;
+    for (const [a, b] of [[[0, -0.27, 0], [0, 0.27, 0]], [[-0.2, 0, 0], [0.2, 0, 0]]]) ror(drake, a, b, 0.0055, TRA);
+    linjer(drake, horn.flatMap((h, i) => [[...h, 0], [...horn[(i + 1) % 6], 0]]), TRA);
+    bojt(fig, [[0, 0, 0], [0.03, 0.3, 0], [0.1, 0.65, 0], [0.24, 1.0, 0.05]], 0.007, 0x7a5a34);
   },
-  // Spannmålsfartyg från sen antik tid: rundat skrov, råsegel, ett litet försegel och styråror akterut. Hur riggen såg ut på 500-talet är osäkert
+  // Saturn V i skala: 111 meter hög, 10 meter bred i de två nedre stegen och 6,6 i det tredje. Farkosten sitter i den smala toppen
+  rocket(fig) {
+    const g = new THREE.Group(); g.scale.setScalar(0.0133); fig.add(g);
+    del(g, svarv([[5.05, 0], [5.05, 66.5], [3.3, 72.5], [3.3, 85.5], [1.95, 94], [1.95, 101.5], [0.5, 104.8]]), VITT);
+    for (const [r, a, b] of [[5.1, 2, 9.5], [5.1, 24, 29], [5.1, 40.5, 44], [5.1, 62.5, 66.3], [3.35, 82.8, 85.2]]) del(g, svarv([[r, a], [r, b]]), MORKT);
+    for (const y of [18, 34, 48, 56, 78]) del(g, svarv([[y > 70 ? 3.34 : 5.08, y], [y > 70 ? 3.34 : 5.08, y + 0.35]]), STAL); // skarvar
+    del(g, svarv([[1.99, 95], [1.99, 100.5]]), PLAT, 0, 0, 0, 0.4);
+    ror(g, [0, 104.5, 0], [0, 107, 0], 0.28, STAL); ror(g, [0, 107, 0], [0, 111, 0], 0.36, VITT, 0.12);
+    for (let i = 0; i < 4; i++) {
+      const v = i * Math.PI / 2 + Math.PI / 4, f = new THREE.Group(); f.rotation.y = v; g.add(f);
+      platt(f, [[4.6, 0.5], [8.6, -0.6], [8.6, 1.6], [5, 7.5]], 0.5, 0x8f9090);
+      del(g, svarv([[1.8, -4.6], [1.3, -2.4], [0.6, 0.2]], 20), 0x55524e, Math.sin(v) * 3.1, 0, Math.cos(v) * 3.1).material.side = THREE.DoubleSide;
+    }
+    del(g, svarv([[1.8, -4.6], [1.3, -2.4], [0.6, 0.2]], 20), 0x55524e).material.side = THREE.DoubleSide;
+    g.position.y = 0.06;
+  },
+  // I banan runt jorden: raketens tredje steg med farkosten framåt (+x). Månlandaren ligger inne i den koniska delen
+  'apollo-parking'(fig) {
+    const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.scale.setScalar(0.033); g.position.x = -0.55; fig.add(g);
+    del(g, svarv([[1, -2.6], [0.75, -1.2], [0.3, 0.2]]), 0x55524e).material.side = THREE.DoubleSide;
+    del(g, svarv([[0, 0], [2.6, 0.4], [3.3, 1.6], [3.3, 14.5], [1.98, 23]]), VITT);
+    for (const [a, b] of [[1.8, 3.4], [11.6, 14.4]]) del(g, svarv([[3.34, a], [3.34, b]]), MORKT);
+    const c = new THREE.Group(); c.position.y = 23; g.add(c);
+    del(c, svarv([[1.95, 0], [1.95, 4.55]]), PLAT, 0, 0, 0, 0.45);
+    del(c, svarv([[1.95, 4.6], [1.9, 4.8], [0.55, 7.4], [0.42, 7.75], [0, 7.8]]), 0xb9bcbd, 0, 0, 0, 0.6);
+  },
+  // På väg till månen: månlandaren är dockad framtill (+x), med taket mot kommandomodulen
+  'apollo-craft'(fig) {
+    FRIA['apollo-csm'](fig);
+    const l = new THREE.Group(); l.position.y = 7.6 + 6; l.rotation.x = Math.PI; fig.children[0].add(l);
+    manlandare(l, false);
+  },
+  // Kvar i banan runt månen: kommando- och servicemodulen utan månlandare
+  'apollo-csm'(fig) {
+    const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.scale.setScalar(0.07); g.position.x = -0.38; fig.add(g);
+    csm(g);
+  },
+  // Månlandaren på väg ner och på marken, ungefär 1,7 gånger så stor som i dockat läge
+  'lunar-module'(fig) {
+    const g = new THREE.Group(); g.scale.setScalar(0.12); g.rotation.y = Math.PI / 5; fig.add(g);
+    manlandare(g);
+  },
+  // Spannmålsfartyg från sen antik tid, med stäven åt +x: rundat, slätt skrov med högt akterskepp, råsegel, ett litet försegel och två styråror. Hur riggen såg ut på 500-talet är osäkert
   'grain-ship'(fig) {
-    const n = 12, skrov = [];
-    for (const s of [1, -1]) for (let i = 0; i <= n; i++) { const u = (i / n * 2 - 1) * s; skrov.push([u * 0.58, s * 0.2 * (1 - u ** 4)]); }
-    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(skrov.map(p => new THREE.Vector2(...p))), { depth: 0.24, bevelEnabled: false });
-    geo.rotateX(-Math.PI / 2);
-    const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 0.58, y = p.getY(i); p.setXYZ(i, p.getX(i) * (y < 0.1 ? 0.72 : 1), y + 0.17 * u * u, p.getZ(i) * (y < 0.1 ? 0.6 : 1)); }
-    geo.computeVertexNormals();
-    del(fig, geo, TRA);
-    del(fig, lada(0.2, 0.09, 0.2), 0x8a6238, -0.34, 0.32, 0); // akterhytten
-    ror(fig, [0.02, 0.2, 0], [0.02, 1.05, 0], 0.02, MORKT); ror(fig, [0.4, 0.3, 0], [0.62, 0.68, 0], 0.014, MORKT);
-    const segel = (b, h, x, y, z0) => { const g = new THREE.PlaneGeometry(b, h, 8, 1), q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, 0.1 * (1 - (2 * q.getX(i) / b) ** 2)); g.rotateY(Math.PI / 2 - 0.75); g.computeVertexNormals(); const m = del(fig, g, 0xf1e3c0, x, y, z0); m.material.side = THREE.DoubleSide; };
-    segel(0.62, 0.5, 0.04, 0.74, 0); segel(0.2, 0.18, 0.6, 0.57, 0);
-    for (const z of [-0.2, 0.2]) ror(fig, [-0.36, 0.34, z], [-0.56, 0.0, z * 1.1], 0.016, MORKT);
+    const L = 0.6, NU = 36, NV = 14, vid = u => 0.17 * (1 - Math.abs(u) ** 2.6) ** 0.75, kol = u => 0.16 * Math.abs(u) ** 5, reling = u => 0.2 + (u < 0 ? 0.2 : 0.13) * Math.abs(u) ** 2.2;
+    const p = (u, v) => { const a = v * Math.PI / 2, b = 1 - Math.cos(a); return [u * L * (1 - 0.1 * (1 - b)), kol(u) + (reling(u) - kol(u)) * b ** 0.85, Math.sign(v) * vid(u) * Math.abs(Math.sin(a)) ** 0.8]; };
+    const nat = (f, nu, nv, farg) => { // ett nät av punkter blir en jämn yta
+      const g = new THREE.BufferGeometry(), pos = [], index = [];
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) pos.push(...f(i / nu, j / nv));
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j; index.push(a, a + 1, a + nv + 1, a + 1, a + nv + 2, a + nv + 1); }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(index); g.computeVertexNormals();
+      const m = del(fig, g, farg); m.material.side = THREE.DoubleSide; return m;
+    };
+    nat((a, b) => p(a * 2 - 1, b * 2 - 1), NU, NV, TRA);
+    nat((a, b) => { const u = (a * 2 - 1) * 0.94; return [u * L, reling(u) - 0.035, (b * 2 - 1) * vid(u) * 0.95]; }, NU, 2, 0x7d654a); // däcket
+    for (const v of [0.45, 0.6, 0.75, 0.88]) for (const s of [-1, 1]) linjer(fig, Array.from({ length: NU }, (_, i) => [i, i + 1].map(k => { const q = p(k / NU * 1.96 - 0.98, v * s); q[2] *= 1.012; return q; })).flat(), 0x3f3226); // bordläggningen
+    for (const s of [-1, 1]) bojt(fig, Array.from({ length: 9 }, (_, i) => p(i / 4 * 0.98 - 0.98, s)), 0.008, 0x46382a); // relingen
+    bojt(fig, [[-0.56, 0.2, 0], [-0.62, 0.42, 0], [-0.64, 0.52, 0], [-0.59, 0.58, 0]], 0.012, 0x46382a); // den uppsvängda akterstäven
+    bojt(fig, [[0.54, 0.18, 0], [0.61, 0.33, 0], [0.62, 0.38, 0]], 0.012, 0x46382a);
+    del(fig, lada(0.15, 0.075, 0.15), 0x6d573f, -0.36, 0.28, 0); del(fig, lada(0.17, 0.012, 0.17), 0x54432f, -0.36, 0.323, 0);
+    ror(fig, [0.03, 0.12, 0], [0.03, 1.06, 0], 0.013, 0x46382a, 0.007); ror(fig, [0.42, 0.24, 0], [0.66, 0.62, 0], 0.009, 0x46382a, 0.005);
+    const vrid = 0.6, rikt = [Math.sin(vrid), Math.cos(vrid)]; // rårna är vridna så att seglen syns från sidan
+    const segel = (x, topp, b, h, buk) => {
+      const q = (a, c) => { const t = a * 2 - 1, bukt = buk * (1 - t * t) * Math.sin(Math.PI * Math.min(1, c * 0.85 + 0.12)), l = t * b / 2 * (1 - 0.06 * c); return [x + l * rikt[0] + bukt * rikt[1], topp - h * c + 0.03 * h * t * t * c, l * rikt[1] - bukt * rikt[0]]; };
+      nat(q, 16, 10, DUK);
+      ror(fig, [x - b * 0.54 * rikt[0], topp, -b * 0.54 * rikt[1]], [x + b * 0.54 * rikt[0], topp, b * 0.54 * rikt[1]], 0.008, 0x46382a, 0.006);
+      linjer(fig, [0.2, 0.4, 0.6, 0.8].flatMap(a => Array.from({ length: 10 }, (_, i) => [q(a, i / 10), q(a, (i + 1) / 10)]).flat()), 0xa8997b); // skotlinorna i duken
+      return q;
+    };
+    const q = segel(0.05, 0.94, 0.66, 0.52, 0.12); segel(0.63, 0.6, 0.24, 0.19, 0.04);
+    linjer(fig, [[0.03, 1.04, 0], [0.6, 0.34, 0], [0.03, 1.04, 0], [-0.55, 0.36, 0], ...[-1, 1].flatMap(s => [[0.03, 1.0, 0], [-0.08, 0.2, s * 0.165], [0.03, 1.0, 0], [0.08, 0.2, s * 0.165]]), q(0, 1), [-0.3, 0.24, -0.14], q(1, 1), [-0.2, 0.22, 0.16]], 0x4a3d2e); // stagen och skoten
+    for (const z of [-1, 1]) { ror(fig, [-0.42, 0.34, z * 0.13], [-0.56, 0.02, z * 0.2], 0.009, 0x46382a); const blad = del(fig, lada(0.05, 0.16, 0.01), 0x54432f, -0.545, 0.05, z * 0.195); blad.rotation.set(-z * 0.2, 0, -0.41); }
   },
   // Satelliterna i bana flyger åt +x och har mitten i nollpunkten. Namnen är desamma som händelsernas stilla figurer i provläget.
-  // Sputnik 1: blankt klot med fyra långa antenner bakåt
+  // Sputnik 1: ett blankt klot, 58 cm brett, med fyra spröt som är 2,4 och 2,9 meter långa
   satellite(fig) {
-    klot(fig, 0.25, SILVER, 0.2, 0, 0);
-    for (const y of [-1, 1]) for (const z of [-1, 1]) ror(fig, [0.08, y * 0.13, z * 0.13], [-0.75, y * 0.36, z * 0.36], 0.026, VITT);
+    del(fig, new THREE.SphereGeometry(0.13, 36, 24), PLAT, 0.4, 0, 0, 0.9);
+    const skarv = del(fig, new THREE.TorusGeometry(0.1305, 0.0035, 6, 40), STAL, 0.4, 0, 0); skarv.rotation.y = Math.PI / 2;
+    for (const y of [-1, 1]) for (const z of [-1, 1]) {
+      const l = y > 0 ? 1.29 : 1.07, v = 0.6, rikt = [-Math.cos(v), y * Math.sin(v) * Math.SQRT1_2, z * Math.sin(v) * Math.SQRT1_2], p = t => [0.4 + rikt[0] * t, rikt[1] * t, rikt[2] * t];
+      ror(fig, p(0.12), p(0.19), 0.016, STAL, 0.009); ror(fig, p(0.18), p(0.13 + l * 0.8), 0.011, PLAT, 0.006);
+    }
   },
-  // Explorer 1: smal pennformad satellit av blästrat stål med vita ränder och fyra piskantenner
+  // Explorer 1: två meter lång och 15 cm bred. Den tomma raketmotorn sitter kvar baktill, instrumenten framtill, och fyra tunna spröt slänger ut från mitten
   'pencil-satellite'(fig) {
     const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; fig.add(g);
-    del(g, stolpe(0.1, 0.1, 0.9), STAL, 0, 0, 0);
-    del(g, stolpe(0.01, 0.1, 0.24), STAL, 0, 0.57, 0);
-    for (const y of [-0.32, -0.18, 0.16, 0.3]) del(g, stolpe(0.105, 0.105, 0.06), VITT, 0, y, 0, false);
-    for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [x * 0.08, 0, z * 0.08], [x * 0.5, -0.1, z * 0.5], 0.015, GULD);
+    del(g, svarv([[0.045, -0.66], [0.02, -0.6], [0.02, -0.585], [0.042, -0.57], [0.047, -0.56], [0.047, -0.02]]), VITT).material.side = THREE.DoubleSide;
+    for (const [a, b] of [[-0.5, -0.475], [-0.02, 0.05], [0.28, 0.31]]) del(g, svarv([[0.049, a], [0.049, b]]), RODBRUN);
+    del(g, svarv([[0.047, 0.05], [0.047, 0.4], ...nos(0.047, 0.4, 0.2, 0.008), [0, 0.602]]), STAL, 0, 0, 0, 0.5);
+    for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4, m = del(g, lada(0.012, 0.23, 0.004), VITT, Math.sin(v) * 0.0465, 0.165, Math.cos(v) * 0.0465); m.rotation.y = v; } // vita ränder
+    for (const [x, z] of [[1, 0.2], [-1, -0.2], [0.2, -1], [-0.2, 1]]) bojt(g, [[x * 0.045, 0.02, z * 0.045], [x * 0.2, 0.03, z * 0.2], [x * 0.36, -0.03, z * 0.36], [x * 0.48, -0.14, z * 0.48]], 0.005, MASSING);
   },
-  // Early Bird: trumma klädd med solceller och en antennmast
+  // Early Bird: en trumma, 76 x 61 cm, klädd med mörka solceller i rutnät, och en smal antennmast
   'drum-comsat'(fig) {
-    del(fig, stolpe(0.38, 0.38, 0.46, 20), BLATT, 0, -0.1, 0);
-    for (const y of [-0.33, -0.1, 0.13]) del(fig, stolpe(0.388, 0.388, 0.035, 20), SILVER, 0, y, 0, false);
-    del(fig, stolpe(0.2, 0.3, 0.07, 14), GULD, 0, 0.17, 0);
-    ror(fig, [0, 0.2, 0], [0, 0.6, 0], 0.035, VITT);
+    const r = 0.36, h = 0.56, y0 = -0.38;
+    del(fig, stolpe(r, r, h, 40), SOLCELL, 0, y0 + h / 2, 0, 0.35);
+    const rut = [], v = i => i / 40 * Math.PI * 2, p = (i, y) => [Math.sin(v(i)) * r * 1.004, y, Math.cos(v(i)) * r * 1.004];
+    for (let i = 0; i < 40; i++) { rut.push(p(i, y0), p(i, y0 + h)); for (let k = 1; k < 9; k++) rut.push(p(i, y0 + h * k / 9), p(i + 1, y0 + h * k / 9)); }
+    linjer(fig, rut, 0x46536a);
+    for (const y of [y0, y0 + h / 2, y0 + h]) del(fig, svarv([[r * 1.012, y - 0.012], [r * 1.012, y + 0.012]], 40), STAL);
+    del(fig, svarv([[r, y0 + h], [0.2, y0 + h + 0.02], [0.1, y0 + h + 0.05], [0.035, y0 + h + 0.07]]), STAL, 0, 0, 0, 0.4).material.side = THREE.DoubleSide;
+    ror(fig, [0, y0 + h + 0.05, 0], [0, 0.56, 0], 0.03, VITT, 0.022);
   },
 };
 
-/** Provlägets stilla former (händelsens fält figure), med sockel. */
+/** Provlägets stilla former (händelsens fält figure). De står direkt på marken, utan sockel. */
 export function rymdOchTeknik() {
   return {
     'goddard-rocket'(fig) {
-      del(fig, stolpe(0.5, 0.55, 0.05, 12), GRONT, 0, 0.025, 0);
-      const g = new THREE.Group(); g.position.y = 0.05; g.scale.setScalar(1.2); fig.add(g);
+      const g = new THREE.Group(); g.scale.setScalar(1.2); fig.add(g);
       FRIA['goddard-frame'](g); FRIA['goddard-rocket'](g);
     },
-    'shuttle-orange-tank'(fig) {
-      del(fig, lada(0.8, 0.07, 0.6), GRA, 0, 0.035, 0);
-      const g = new THREE.Group(); g.position.y = 0.07; fig.add(g);
-      FRIA['shuttle-orange-tank'](g);
-    },
-    'fan-antenna'(fig) {
-      del(fig, stolpe(0.66, 0.72, 0.06, 12), GRONT, 0, 0.03, 0);
-      const g = new THREE.Group(); g.position.y = 0.06; fig.add(g);
-      FRIA['fan-antenna'](g);
-    },
-    'grain-ship'(fig) {
-      del(fig, stolpe(0.62, 0.66, 0.05, 20), 0x2f5d78, 0, 0.025, 0).scale.z = 0.6; // vattnet
-      const g = new THREE.Group(); g.position.y = 0.02; fig.add(g);
-      FRIA['grain-ship'](g);
-    },
+    'shuttle-orange-tank': FRIA['shuttle-orange-tank'],
+    'fan-antenna': FRIA['fan-antenna'],
+    'grain-ship': FRIA['grain-ship'],
   };
 }
 

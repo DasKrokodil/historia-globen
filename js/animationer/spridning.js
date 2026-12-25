@@ -61,6 +61,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   // 3D-figuren (#4904), när händelsens fält figure har en: den står stilla vid händelsens plats och tonas fram när texten kommer dit
   const e = data.byId[post.event], fig = harFigur(e.figure) ? figur(e.figure) : null, [flon, flat] = e.location.coordinates, figMs = post.steps.find(s => s.event === post.event)?.at ?? 0;
   const figPlats = fig && platser.find(p => vinkel(p.at, [flon, flat]) < 0.01); // platsens skylt står under figuren
+  // På smal skärm får skylten för platsen före plats för figurens skylt bara tills nästa steg börjar
+  const forre = figPlats && platser[tr.rows[platser.indexOf(figPlats)][k.from]], nasta = post.steps.find(s => s.at > figMs)?.at ?? Infinity;
   if (fig) grupp.add(fig);
   const skyltar = tr.places.map(s => {
     const p = platser[s.row];
@@ -80,11 +82,11 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
         if (bage) for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
       }
-      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (p.forslag && ms > forsta))) && !(p.forslag && skyltar.some(o => !o.p.forslag && ms >= o.p.ms && vinkel(o.p.at, p.at) < NARA))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
+      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (forre && p === forre && ms >= nasta) || (p.forslag && ms > forsta))) && !(p.forslag && skyltar.some(o => !o.p.forslag && ms >= o.p.ms && vinkel(o.p.at, p.at) < NARA))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
       for (const { p, lapp } of prickar) { lapp.visa(ms >= p.ms); lapp.tand(ms >= p.ms); }
       if (fig) {
         const k = scen.kamera(ms), uppat = latLonToVec3(k.lat + 90, k.lon).normalize();
-        stall(fig, latLonToVec3(flat, flon, R * 1.004), uppat, (smal() ? 40 : 54) * globe._pxWorld(), 0.3); fig.tona(mjuk(figMs, figMs + TON, ms));
+        stall(fig, latLonToVec3(flat, flon, R * 1.004), uppat, (smal() ? 40 : 54) * globe._pxWorld(), 0.1); fig.tona(mjuk(figMs, figMs + TON, ms));
       }
       const m = timmeVid(post.steps, ms, 'month');
       return lang ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m));
