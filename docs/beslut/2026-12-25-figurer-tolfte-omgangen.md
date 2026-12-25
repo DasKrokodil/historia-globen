@@ -19,6 +19,7 @@ Datum: 2026-12-25. Fortsätter [elfte omgången](2026-12-25-figurer-elfte-omgang
 | Tianhe | 16,6 m lång, 4,2 m bred, dockningsnod, smalt och brett parti, två solvingar, robotarm | partiernas längd, vingarnas mått och fäste, färgen; vingarna är mindre än källans 134 m² för att få plats | [Tiangong](https://en.wikipedia.org/wiki/Tiangong_space_station), [Tianhe](https://en.wikipedia.org/wiki/Tianhe_core_module) |
 | Eiffeltornet 1889 | kvadratisk bas på 125 m, fackverk, första planet på 57 m, översta plattformen på 276 m, mjukt krökt form, rödbrun färg från början | andra planets höjd, bågarnas form, toppens utseende 1889, fundamenten | [Wikipedia](https://en.wikipedia.org/wiki/Eiffel_Tower) |
 | Burj Khalifa | 828 m, tre flyglar i Y-form runt en kärna, 27 avsatser i spiral, spira på 244 m, fasad av glas och rostfritt stål med lodräta lister | flyglarnas mått, avsatsernas höjd, rundade flygelspetsar | [Wikipedia](https://en.wikipedia.org/wiki/Burj_Khalifa) |
+| Flygeln | Conrad Graf, Wien, omkring 1838: 125 × 237,5 cm, låda fanerad med valnöt, vita tangenter av elfenben och svarta av ebenholts, omfång från kontra-C till f, raka strängar, svarvade ben med trissor, notställ, lyra med fyra pedaler | lådans och benens höjd, lockets vinkel, antalet synliga strängar | [Metropolitan Museum, foto CC0](https://commons.wikimedia.org/wiki/File:Fortepiano_MET_DP225542.jpg), [Wikipedia](https://en.wikipedia.org/wiki/Conrad_Graf) |
 
 ## Valt
 Skylab visas som i juni 1973, när den första besättningen hade satt upp solskyddet och fällt ut solvingen. Vid uppskjutningen den 14 maj satt vingen fast, och den andra slets av.
@@ -29,3 +30,6 @@ Skylab visas som i juni 1973, när den första besättningen hade satt upp solsk
 
 ## Städat
 `js/figurer-rest-saknade.js` var tom efter omgången och är borttagen.
+
+## Tillägg: flygeln
+`grand-piano` används av fem stycken i `data/musik.json`, inte av någon händelse, och missades därför i räkningen ovan. Den är omritad efter en flygel av Conrad Graf, vars instrument både Beethoven och Chopin spelade på. Samma flygel visas också för Debussy 1905 och Joplin 1899, som kom efter Grafs tid; deras instrument såg annorlunda ut. Därmed är alla former med den gamla stilen som någon data använder omritade, utom tavelramen `painting`.
