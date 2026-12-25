@@ -37,21 +37,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const hjul = (fig, r, farg, x, y, z) => { cyl(fig, r, r, 0.04, farg, x, y, z, 14).rotation.x = Math.PI / 2; };
 
   return {
-    // Córdobas moské: rader av dubbla bågar i rött och vitt
-    'arch-hall'(fig) {
-      bas(fig, 1.1, 0.55);
-      for (const z of [-0.16, 0.16]) {
-        for (let i = 0; i < 5; i++) cyl(fig, 0.028, 0.032, 0.36, STEN, -0.44 + i * 0.22, 0.24, z, 8);
-        for (let i = 0; i < 4; i++) for (const [y, r] of [[0.42, 0.11], [0.57, 0.11]]) {
-          for (let k = 0; k < 7; k++) {
-            const a = (k + 0.5) / 7 * Math.PI;
-            box(fig, 0.055, 0.045, 0.06, k % 2 ? VITT : ROTT, -0.33 + i * 0.22 + Math.cos(a) * r, y + Math.sin(a) * r * 0.8, z, false).rotation.z = a + Math.PI / 2;
-          }
-        }
-        box(fig, 0.96, 0.08, 0.07, SAND, 0, 0.71, z);
-      }
-      box(fig, 0.98, 0.05, 0.42, TEGEL, 0, 0.775, 0);
-    },
     // Berlinmuren: betongmur med rundad krön och vakttorn
     'wall-watchtower'(fig) {
       bas(fig, 1.15, 0.6, 0xb7a98a, 0.04);
@@ -73,16 +58,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.11, 0xd9772b, 0.22, 0.15, 0.1);
       ring(fig, 0.111, 0.005, MORKT, 0.22, 0.15, 0.1);
     },
-    // Lerarkitektur i Timbuktu: kägelformad minaret med utstickande trästockar
-    'mud-minaret'(fig) {
-      const l = 0xb98b57;
-      bas(fig, 1.05, 0.7, SAND);
-      box(fig, 0.6, 0.26, 0.42, l, 0.15, 0.19, 0);
-      for (let i = 0; i < 6; i++) kon(fig, 0.035, 0.12, l, -0.1 + i * 0.1, 0.38, 0.19, 6);
-      cyl(fig, 0.07, 0.21, 0.78, l, -0.27, 0.45, 0, 4).rotation.y = Math.PI / 4;
-      for (const y of [0.3, 0.46, 0.62]) for (const x of [-0.06, 0.06]) box(fig, 0.02, 0.02, 0.44 - y * 0.35, TRA, -0.27 + x, y, 0, false);
-      port(fig, 0.1, 0.17, MORKT, 0.15, 0.06, 0.212);
-    },
     // Romersk fyr: högt fyrkantigt torn med lanterna
     'roman-lighthouse'(fig) {
       bas(fig, 0.75, 0.75, GRONT);
@@ -92,27 +67,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.1, 0.1, 0.14, GULD, 0, 1.07, 0, 8);
       kupol(fig, 0.12, MORKT, 0, 1.14, 0, 0.7);
       for (const y of [0.35, 0.57, 0.79]) box(fig, 0.05, 0.09, 0.005, MORKT, 0, y, 0.153, false);
-    },
-    // Koutoubia: högt fyrkantigt minarettorn med liten överdel och förgyllda klot
-    'square-minaret'(fig) {
-      bas(fig, 0.75, 0.75, SAND);
-      box(fig, 0.3, 0.95, 0.3, 0xc48a68, 0, 0.535, 0);
-      box(fig, 0.33, 0.07, 0.33, TURKOS, 0, 0.96, 0);
-      box(fig, 0.15, 0.2, 0.15, 0xc48a68, 0, 1.11, 0);
-      kupol(fig, 0.085, 0xc48a68, 0, 1.21, 0);
-      for (const [y, r] of [[1.32, 0.035], [1.38, 0.025], [1.42, 0.017]]) klot(fig, r, GULD, 0, y, 0);
-      for (const y of [0.25, 0.5, 0.73]) port(fig, 0.08, 0.14, MORKT, 0, y, 0.152);
-    },
-    // Stavkyrka: trätak i flera våningar
-    'stave-church'(fig) {
-      bas(fig, 0.9, 0.7, GRONT);
-      box(fig, 0.62, 0.2, 0.42, TRA, 0, 0.16, 0);
-      tak(fig, 0.74, 0.46, 0.22, MORKT, 0, 0.26, 0);
-      box(fig, 0.3, 0.22, 0.26, TRA, 0, 0.51, 0);
-      tak(fig, 0.4, 0.3, 0.2, MORKT, 0, 0.62, 0);
-      box(fig, 0.11, 0.14, 0.11, TRA, 0, 0.81, 0);
-      spets(fig, 0.14, 0.22, MORKT, 0, 0.88, 0);
-      port(fig, 0.1, 0.16, 0x1f150a, 0, 0.06, 0.212);
     },
     // Olympisk fackla och de fem ringarna
     'olympic-torch'(fig) {

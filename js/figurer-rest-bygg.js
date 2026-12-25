@@ -38,31 +38,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
   const tak = (fig, b, h, farg, y) => { cyl(fig, b * 0.28, b * 0.75, h, farg, 0, y, 0, 4).rotation.y = Math.PI / 4; };
 
   return {
-    // Brunelleschis kupol: åttakantig röd kupol med vita ribbor på en trumma (lanternan kom senare och visas inte)
-    'octagon-dome'(fig) {
-      bas(fig, 0.95, 0.95);
-      cyl(fig, 0.44, 0.44, 0.36, 0xe4d9be, 0, 0.24, 0, 8);
-      for (let i = 0; i < 8; i++) {
-        const a = (i + 0.5) / 8 * Math.PI * 2, o = stenDel(fig, new THREE.CircleGeometry(0.065, 12), MORKT, Math.sin(a) * 0.41, 0.26, Math.cos(a) * 0.41, false);
-        o.rotation.y = a;
-      }
-      const profil = [[0.45, 0], [0.43, 0.17], [0.37, 0.33], [0.27, 0.48], [0.13, 0.59]];
-      svarv(fig, profil, 0xb85a38, 0, 0.42, 0, 8);
-      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; bage(fig, profil.map(([r, y]) => [Math.sin(a) * r, 0.42 + y, Math.cos(a) * r]), 0.022, VITT, 12); }
-      cyl(fig, 0.14, 0.15, 0.06, VITT, 0, 1.03, 0, 8);
-      cyl(fig, 0.08, 0.08, 0.01, MORKT, 0, 1.065, 0, 8, false);
-    },
-    // Buranatornet som det byggdes: hög avsmalnande tegelminaret med mönsterband
-    'brick-minaret'(fig) {
-      bas(fig, 0.75, 0.75, 0xb7a380);
-      cyl(fig, 0.23, 0.26, 0.2, TEGEL, 0, 0.16, 0, 8);
-      cyl(fig, 0.11, 0.21, 1.15, 0xb8764e, 0, 0.83, 0, 14);
-      for (const y of [0.45, 0.72, 0.99, 1.25]) cyl(fig, 0.215 - (y - 0.26) * 0.087, 0.22 - (y - 0.26) * 0.087, 0.07, SAND, 0, y, 0, 14, false);
-      cyl(fig, 0.15, 0.12, 0.05, SAND, 0, 1.43, 0, 12);
-      cyl(fig, 0.1, 0.1, 0.16, TEGEL, 0, 1.53, 0, 10);
-      kupol(fig, 0.11, TEGEL, 0, 1.61, 0);
-      port(fig, 0.08, 0.13, MORKT, 0, 0.1, 0.245);
-    },
     // Kukulcáns tempel: fyrsidig trappstegspyramid med trappor på alla sidor och ett tempel överst
     'castillo-pyramid'(fig) {
       bas(fig, 1.2, 1.2, GRONT, 0.03);
@@ -89,50 +64,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       }
       box(fig, 0.22, 0.28, 0.2, s, 0.08, 0.66, -0.04);
       for (const x of [-0.21, 0, 0.21]) port(fig, 0.09, 0.17, MORKT, x, x ? 0.19 : 0.06, 0.182);
-    },
-    // Gur-e Amir: räfflad turkos kupol på hög trumma över en åttakantig byggnad med portal
-    'ribbed-turquoise-dome'(fig) {
-      bas(fig, 1, 0.9);
-      cyl(fig, 0.42, 0.42, 0.34, SAND, 0, 0.23, 0, 8);
-      cyl(fig, 0.27, 0.27, 0.3, 0xd2b47a, 0, 0.55, 0, 16);
-      cyl(fig, 0.28, 0.28, 0.08, BLA, 0, 0.62, 0, 16, false);
-      const profil = [[0.28, 0], [0.34, 0.1], [0.32, 0.24], [0.23, 0.37], [0.09, 0.45], [0.015, 0.52]];
-      svarv(fig, profil, TURKOS, 0, 0.7, 0, 20);
-      for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; bage(fig, profil.slice(0, 5).map(([r, y]) => [Math.sin(a) * r, 0.7 + y, Math.cos(a) * r]), 0.017, 0x45b3b0, 10); }
-      cyl(fig, 0.008, 0.015, 0.12, GULD, 0, 1.27, 0, 6, false);
-      box(fig, 0.36, 0.52, 0.1, SAND, 0, 0.32, 0.4);
-      port(fig, 0.2, 0.38, BLA, 0, 0.06, 0.452);
-    },
-    // Kilwas norra bönehall: låg hall av korallsten med pelarrader och platt tak (den stora kupoldelen kom senare)
-    'coral-prayer-hall'(fig) {
-      const s = 0xd8d0bc;
-      bas(fig, 1.15, 0.85, SAND);
-      box(fig, 0.9, 0.42, 0.06, s, 0, 0.27, -0.32);
-      for (const x of [-0.45, 0.45]) box(fig, 0.06, 0.42, 0.62, s, x, 0.27, -0.03);
-      for (const x of [-0.27, -0.09, 0.09, 0.27]) for (const z of [-0.14, 0.06, 0.26]) cyl(fig, 0.028, 0.032, 0.42, 0xb9ae96, x, 0.27, z, 8);
-      box(fig, 1, 0.06, 0.4, s, 0, 0.51, -0.16);
-      for (const z of [0.06, 0.26]) box(fig, 0.96, 0.04, 0.05, TRA, 0, 0.5, z);
-      port(fig, 0.14, 0.28, 0x8d8478, 0, 0.06, -0.288);
-    },
-    // Nuri: smala, branta stenpyramider i sanden med små kapell framför
-    'nubian-pyramids'(fig) {
-      bas(fig, 1.15, 0.8, SAND);
-      for (const [x, z, h] of [[-0.3, -0.16, 0.8], [0.18, -0.2, 0.62], [0.08, 0.14, 0.45], [0.42, 0.12, 0.36], [-0.34, 0.2, 0.34]]) {
-        kon(fig, h * 0.36, h, 0xb98f5e, x, 0.06 + h / 2, z, 4).rotation.y = Math.PI / 4;
-        box(fig, h * 0.2, h * 0.2, h * 0.14, 0xa87c4e, x, 0.06 + h * 0.1, z + h * 0.29);
-      }
-    },
-    // Leluh: låg pyramid av staplade korallblock med gravkammare i mitten
-    'coral-tomb'(fig) {
-      bas(fig, 1.15, 0.9, GRONT);
-      [[0.9, 0.66], [0.72, 0.5], [0.54, 0.36]].forEach(([b, d], lager) => {
-        const y = 0.12 + lager * 0.12;
-        box(fig, b - 0.1, 0.11, d - 0.1, 0xb9ae96, 0, y, 0, false);
-        const nx = Math.round(b / 0.13), nz = Math.round(d / 0.13);
-        for (let i = 0; i < nx; i++) for (const z of [-1, 1]) box(fig, b / nx - 0.012, 0.11, 0.09, (i + lager) % 2 ? 0xe4dcc8 : 0xd0c6ae, -b / 2 + (i + 0.5) * b / nx, y, z * (d / 2 - 0.045));
-        for (let i = 1; i < nz - 1; i++) for (const x of [-1, 1]) box(fig, 0.09, 0.11, d / nz - 0.012, 0xd8cfb8, x * (b / 2 - 0.045), y, -d / 2 + (i + 0.5) * d / nz);
-      });
-      box(fig, 0.22, 0.03, 0.16, MORKT, 0, 0.425, 0, false);
     },
     // Öresundsförbindelsen: snedkabelbro med höga pyloner, konstgjord ö och tunnelmynning
     'strait-link'(fig) {
@@ -195,18 +126,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.5, 0.5]) flygel(0.26, 0.2, x, -0.14);
       box(fig, 0.18, 0.09, 0.19, s, 0, 0.455, -0.14);
       cyl(fig, 0.004, 0.02, 0.09, GULD, 0, 0.545, -0.14, 6, false);
-    },
-    // Djennémoskén: lertegel med tre spetsiga torn, pilastrar och utstickande träpinnar
-    'mud-mosque'(fig) {
-      const lera = 0xc08a58;
-      bas(fig, 1.2, 0.65, 0xa87c4e, 0.1);
-      box(fig, 0.98, 0.42, 0.36, lera, 0, 0.31, -0.04);
-      for (let i = 0; i < 11; i++) { const x = -0.47 + i * 0.094; box(fig, 0.035, 0.48, 0.035, lera, x, 0.34, 0.15); kon(fig, 0.025, 0.08, lera, x, 0.62, 0.15, 6, false); }
-      for (const [x, h] of [[-0.3, 0.68], [0, 0.82], [0.3, 0.68]]) {
-        platt(fig, [[-0.085, 0], [0.085, 0], [0.065, h], [-0.065, h]], 0.14, lera, x, 0.1, 0.14);
-        for (const dx of [-0.04, 0.04]) kon(fig, 0.03, 0.13, lera, x + dx, 0.1 + h + 0.065, 0.14, 6);
-        for (let r = 0; r < 3; r++) for (const dx of [-0.035, 0.035]) ror(fig, [x + dx, 0.1 + h - 0.08 - r * 0.11, 0.2], [x + dx, 0.1 + h - 0.08 - r * 0.11, 0.28], 0.009, MORKT);
-      }
     },
     // Sydney Harbour Bridge: stor stålbåge med hängande körbana mellan fyra stentorn
     'harbour-arch'(fig) {
