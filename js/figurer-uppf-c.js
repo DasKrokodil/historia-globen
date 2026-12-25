@@ -35,21 +35,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       const geo = new THREE.ExtrudeGeometry(form, { depth: 0.26, bevelEnabled: false, curveSegments: 10 }); geo.translate(0, 0, -0.13);
       stenDel(fig, geo, STEN, 0, 0.05, 0);
     },
-    // Bimaristan: en spetsbågig port med skål och stav framför
-    'hospital-gate'(fig) {
-      sockel(fig, 1.0, 0.55, STEN);
-      const form = new THREE.Shape();
-      form.moveTo(-0.45, 0); form.lineTo(0.45, 0); form.lineTo(0.45, 1.1); form.lineTo(-0.45, 1.1);
-      const hal = new THREE.Path();
-      hal.moveTo(-0.27, 0.01); hal.lineTo(-0.27, 0.6); hal.quadraticCurveTo(-0.24, 0.85, 0, 0.96); hal.quadraticCurveTo(0.24, 0.85, 0.27, 0.6); hal.lineTo(0.27, 0.01);
-      form.holes.push(hal);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.16, bevelEnabled: false, curveSegments: 8 }); geo.translate(0, 0, -0.08);
-      stenDel(fig, geo, 0xd8b98c, 0, 0.07, -0.08);
-      stenDel(fig, lada(0.96, 0.08, 0.2), 0x2f6f8a, 0, 1.2, -0.08);
-      const skal = stenDel(fig, halvklot(0.19), VITT, -0.05, 0.3, 0.12); skal.rotation.x = Math.PI;
-      stenDel(fig, stolpe(0.07, 0.11, 0.06, 10), VITT, -0.05, 0.1, 0.12);
-      ror(fig, [-0.02, 0.2, 0.12], [0.2, 0.62, 0.12], 0.028, MORKT, 0.04);
-    },
     // Universitetet: en uppslagen bok på en pulpet
     'open-book-lectern'(fig) {
       sockel(fig, 0.6, 0.45, TRA);
@@ -62,20 +47,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       }
       stenDel(fig, lada(0.8, 0.06, 0.12), TRA, 0, 0.49, 0.22);
     },
-    // Optiken: ljusstråle genom ett hål i en skärm in i ett stort öga
-    'eye-pinhole-ray'(fig) {
-      sockel(fig, 1.2, 0.35, TRA);
-      stenDel(fig, lada(0.08, 0.8, 0.34), MORKT, 0, 0.47, 0);
-      skiva(fig, 0.055, 0.1, 0xffe27a, 0, 0.55, 0.14, false);
-      ror(fig, [-0.55, 0.82, 0.19], [0, 0.55, 0.19], 0.022, 0xffd23f);
-      ror(fig, [0, 0.55, 0.19], [0.34, 0.38, 0.19], 0.022, 0xffd23f);
-      stenDel(fig, new THREE.SphereGeometry(0.11, 12, 8), 0xffd23f, -0.55, 0.82, 0.19, false);
-      for (const [s, y] of [[1, 0.42], [-1, 0.42]]) ror(fig, [0.14, y, 0.1], [0.39, y + s * 0.19, 0.1], 0.025, MORKT);
-      for (const s of [-1, 1]) ror(fig, [0.39, 0.42 + s * 0.19, 0.1], [0.64, 0.42, 0.1], 0.025, MORKT);
-      skiva(fig, 0.155, 0.03, VITT, 0.39, 0.42, 0.09, false);
-      skiva(fig, 0.085, 0.03, 0x2457a8, 0.37, 0.42, 0.11, false);
-      skiva(fig, 0.04, 0.02, SVART, 0.37, 0.42, 0.13, false);
-    },
     // Algebran: bokstaven x i en kvadrat
     'x-in-square'(fig) {
       sockel(fig, 0.6, 0.3);
@@ -83,21 +54,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const y of [0.11, 1.01]) stenDel(fig, lada(1.02, 0.07, 0.13), 0x2f6f8a, 0, y, 0);
       for (const x of [-0.475, 0.475]) stenDel(fig, lada(0.07, 0.95, 0.13), 0x2f6f8a, x, 0.56, 0);
       for (const v of [0.72, -0.72]) stenDel(fig, lada(0.14, 0.74, 0.04), ROTT, 0, 0.56, 0.07).rotation.z = v;
-    },
-    // Arabiska siffrorna: en stor boksida med 1 2 3
-    'numeral-book-page'(fig) {
-      sockel(fig, 0.9, 0.35, TRA);
-      stenDel(fig, lada(1.1, 0.82, 0.07), TRA, 0, 0.5, -0.04);
-      stenDel(fig, lada(1.02, 0.74, 0.05), VITT, 0, 0.5, 0.01);
-      const streck = (x1, y1, x2, y2) => {
-        const dx = x2 - x1, dy = y2 - y1;
-        stenDel(fig, lada(Math.hypot(dx, dy) + 0.05, 0.06, 0.03), SVART, (x1 + x2) / 2, (y1 + y2) / 2, 0.05, false).rotation.z = Math.atan2(dy, dx);
-      };
-      const H = 0.7, M = 0.5, L = 0.3;
-      streck(-0.31, L, -0.31, H); streck(-0.4, 0.6, -0.31, H); // 1
-      streck(-0.1, H, 0.09, H); streck(0.09, H, 0.09, M + 0.04); streck(0.09, M + 0.04, -0.1, L); streck(-0.1, L, 0.1, L); // 2
-      for (const y of [H, M, L]) streck(0.24, y, 0.41, y); // 3
-      streck(0.41, L, 0.41, H);
     },
     // Soluret: en skiva med timstreck och snedställd visare
     'sundial-gnomon'(fig) {
@@ -278,17 +234,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       ring(fig, 0.14, 0.022, ROTT, 0.34, 0.95, 0, Math.PI);
       ror(fig, [0.48, 0.95, 0], [0.56, 0.1, 0.05], 0.022, ROTT);
     },
-    // P-pillret: rund tablettkarta
-    'pill-blister-disc'(fig) {
-      sockel(fig, 0.5, 0.3);
-      skiva(fig, 0.55, 0.08, 0xf2a7b8, 0, 0.61, 0);
-      skiva(fig, 0.2, 0.03, VITT, 0, 0.61, 0.05);
-      for (let i = 0; i < 14; i++) {
-        const v = i / 14 * Math.PI * 2;
-        const p = stenDel(fig, halvklot(0.08), i % 7 ? VITT : 0xf2c232, Math.sin(v) * 0.4, 0.61 + Math.cos(v) * 0.4, 0.04);
-        p.rotation.x = Math.PI / 2;
-      }
-    },
     // Artemisinin: en kvist sommarmalört med fint delade blad och små gula knoppar
     'wormwood-sprig'(fig) {
       stenDel(fig, stolpe(0.24, 0.18, 0.2, 12), 0xb56a4a, 0, 0.1, 0);
@@ -323,18 +268,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       ring(fig, 0.47, 0.045, MASSING, 0, 0.74, 0).rotation.x = Math.PI / 2 + 0.12;
       ror(fig, [0, 1.18, 0], [0, 1.4, 0], 0.014, SVART);
       for (const s of [-1, 1]) ror(fig, [s * 0.4, 0.95, 0], [s * 0.62, 1.12, 0], 0.012, SVART);
-    },
-    // Webben: en skärm med understrukna länkar
-    'hyperlink-screen'(fig) {
-      sockel(fig, 0.6, 0.4, 0xb9b4a6);
-      stenDel(fig, lada(0.16, 0.2, 0.1), 0xb9b4a6, 0, 0.16, -0.04);
-      stenDel(fig, lada(1.15, 0.84, 0.14), 0xd9d4c6, 0, 0.66, -0.02);
-      stenDel(fig, lada(1.0, 0.69, 0.02), VITT, 0, 0.66, 0.055);
-      stenDel(fig, lada(0.6, 0.065, 0.01), SVART, -0.14, 0.91, 0.072, false);
-      for (const [y, b, lank] of [[0.77, 0.82, false], [0.64, 0.56, true], [0.48, 0.82, false], [0.37, 0.4, true]]) {
-        stenDel(fig, lada(b, lank ? 0.06 : 0.035, 0.01), lank ? 0x1d4fd0 : 0x8d8478, -0.44 + b / 2, y, 0.072, false);
-        if (lank) stenDel(fig, lada(b, 0.022, 0.01), 0x1d4fd0, -0.44 + b / 2, y - 0.058, 0.072, false);
-      }
     },
     // Fiberkabeln: en mantel med ett knippe glödande trådar
     'glowing-fiber-bundle'(fig) {

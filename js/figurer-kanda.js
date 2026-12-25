@@ -1,7 +1,7 @@
 // Provläget 3D-figurer: kända byggnader, upptäckter, sport och kultur. Samma regler som i figurer.js: +y upp, +z fram,
 // basen i y = 0, bredden ungefär 1. Mycket förenklade former för att kännas igen i litet format; illustrationer, inga rekonstruktioner.
 import { THREE } from './globe.js';
-import { roddbat, sangare } from './figurer-djur.js';
+import { roddbat } from './figurer-djur.js';
 
 export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
@@ -81,20 +81,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; ror(fig, [Math.sin(a) * 0.13, 0.83, 0.03 + Math.cos(a) * 0.13], [Math.sin(a + 0.4) * 0.07, 0.62, 0.03 + Math.cos(a + 0.4) * 0.07], 0.006, VITT); }
       klot(fig, 0.11, 0xd9772b, 0.22, 0.15, 0.1);
       ring(fig, 0.111, 0.005, MORKT, 0.22, 0.15, 0.1);
-    },
-    // Sanxingdui: bronsmask med utstående ögon och stora öron
-    'bronze-mask'(fig) {
-      const b = 0x4f7d68;
-      bas(fig, 0.6, 0.4);
-      box(fig, 0.12, 0.14, 0.12, SOCKEL, 0, 0.13, -0.02);
-      platt(fig, [[-0.26, 0.55], [-0.2, 0.22], [0, 0.17], [0.2, 0.22], [0.26, 0.55]], 0.16, b);
-      for (const s of [-1, 1]) {
-        platt(fig, [[s * 0.25, 0.3], [s * 0.52, 0.34], [s * 0.55, 0.6], [s * 0.25, 0.52]], 0.04, b);
-        cyl(fig, 0.045, 0.06, 0.2, b, s * 0.11, 0.45, 0.16, 10).rotation.x = Math.PI / 2;
-        box(fig, 0.17, 0.025, 0.02, GULD, s * 0.11, 0.53, 0.09, false);
-      }
-      box(fig, 0.05, 0.14, 0.06, b, 0, 0.36, 0.1);
-      box(fig, 0.24, 0.02, 0.02, MORKT, 0, 0.25, 0.085, false);
     },
     // Lerarkitektur i Timbuktu: kägelformad minaret med utstickande trästockar
     'mud-minaret'(fig) {
@@ -187,13 +173,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
         ring(fig, 0.045, 0.009, MORKT, s * 0.33, 0.14, 0.12, 12).rotation.x = Math.PI / 2;
       }
     },
-    // Segrarpokal på sockel
-    'trophy-cup'(fig) {
-      bas(fig, 0.55, 0.55);
-      box(fig, 0.34, 0.14, 0.34, MORKT, 0, 0.13, 0);
-      stenDel(fig, new THREE.LatheGeometry([[0.14, 0], [0.05, 0.06], [0.04, 0.2], [0.13, 0.28], [0.22, 0.45], [0.23, 0.6]].map(p => new THREE.Vector2(...p)), 18), GULD, 0, 0.2, 0, false);
-      for (const s of [-1, 1]) ring(fig, 0.09, 0.018, GULD, s * 0.25, 0.68, 0, 16);
-    },
     // Tre roddare i en smal båt
     'rowing-boat': roddbat,
     // Dykfarkosten Trieste: stor flottör med en kula under
@@ -205,29 +184,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.05, 0.05, 0.12, GRA, 0, 0.37, 0, 8);
       klot(fig, 0.15, 0x777c80, 0, 0.22, 0);
       klot(fig, 0.035, MORKT, 0, 0.22, 0.14);
-    },
-    // Planet med ringbana och liten måne
-    'planet-orb'(fig) {
-      bas(fig, 0.5, 0.5);
-      cyl(fig, 0.02, 0.02, 0.3, GRA, 0, 0.21, 0, 8);
-      klot(fig, 0.26, 0x3d6fd0, 0, 0.6, 0);
-      const bana = ring(fig, 0.44, 0.008, GULD, 0, 0.6, 0, 40); bana.rotation.x = Math.PI / 2 - 0.35; bana.rotation.y = 0.2;
-      klot(fig, 0.06, STEN, 0.41, 0.69, 0.14);
-    },
-    // Nobelmedalj i band
-    'gold-medal'(fig) {
-      bas(fig, 0.55, 0.35);
-      for (const s of [-1, 1]) platt(fig, [[s * 0.22, 1], [s * 0.08, 1], [-s * 0.02, 0.55], [s * 0.08, 0.52]], 0.02, BLA, 0, 0, s * 0.012);
-      cyl(fig, 0.25, 0.25, 0.05, GULD, 0, 0.32, 0, 28).rotation.x = Math.PI / 2;
-      ring(fig, 0.19, 0.012, 0xb8892a, 0, 0.32, 0.028);
-      klot(fig, 0.08, 0xc99a30, 0, 0.32, 0.015);
-    },
-    // Sångarbåge: snäckformad scen för sångfester och konserter
-    'song-shell'(fig) {
-      bas(fig, 1.15, 0.7, GRONT);
-      box(fig, 0.9, 0.1, 0.45, SAND, 0, 0.11, 0);
-      for (const [R, z, f] of [[0.46, 0.12, VITT], [0.4, -0.02, STEN], [0.33, -0.15, TRA]]) stenDel(fig, new THREE.TorusGeometry(R, 0.035, 8, 24, Math.PI), f, 0, 0.16, z, false);
-      return sangare(fig);
     },
     // Sambatrumma med fjäderplym
     'carnival-drum'(fig) {

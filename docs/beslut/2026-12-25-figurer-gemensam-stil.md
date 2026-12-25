@@ -23,7 +23,7 @@ Människor, statyer och djur som var byggda av rör och klot räckte det inte at
 
 - **Statyer och skulpturer:** David (Michelangelo), Venus från Milo, Nike, Nefertiti, Tänkaren, Sfinxen, Tutankhamuns mask, Pietà, terrakottaarmén, Laokoongruppen, Venus från Willendorf, Lejonmänniskan, Kristusstatyn, Augustus, Diskuskastaren, David (Donatello), Apollo och Daphne, Teresas extas, Ifehuvudet, Beninplattan, Nokhuvudet, Olmekhuvudet, Amor och Psyche, Degas dansös, Monoliten, Dansande Shiva, Kungastatyn, Poseidon, Bältespännarna, Den lilla sjöjungfrun, Jason, Den fredlöse, Sankt Göran, Solvagnen, Frihetsgudinnan, Kolossen på Rhodos, Zeus i Olympia, Lewiskungen, väktaren i San Agustín.
 - **Djur:** ko, lama, slädhund, kamel, mammut, hästhuvud.
-- **Övrigt:** teatermasker, hjärta, roddbåt, kören i sångarbågen. Människor i små scener har samma stenton på huvudet som krigarna, ingen hudfärg.
+- **Övrigt:** teatermasker, hjärta, roddbåt. Människor i små scener har samma stenton på huvudet som krigarna, ingen hudfärg.
 
 Verken som är huvuden eller masker har enkla ansiktsdrag, eftersom dragen är verket. Regeln om inga ansiktsdrag gäller krigartyperna.
 

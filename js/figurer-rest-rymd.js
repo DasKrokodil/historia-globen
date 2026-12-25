@@ -52,22 +52,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
       stenDel(g, stolpe(0.06, 0.075, 0.08, 10), MORKGRA, 0, -0.44, 0);
       for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [x * 0.08, 0, z * 0.08], [x * 0.5, -0.12, z * 0.5], 0.01, GULD);
     },
-    // Sputnik 2: spetsig konstruktion med klot och hundkabin med fönster
-    'dog-capsule'(fig) {
-      stenDel(fig, stolpe(0.34, 0.4, 0.09, 14), GRA, 0, 0.045, 0);
-      stenDel(fig, stolpe(0.26, 0.26, 0.48, 16), SILVER, 0, 0.33, 0);
-      stenDel(fig, new THREE.TorusGeometry(0.135, 0.028, 6, 20), MORKGRA, 0, 0.33, 0.255, false);
-      stenDel(fig, new THREE.CircleGeometry(0.13, 20), SVART, 0, 0.33, 0.264, false);
-      klot(fig, 0.065, HUND, 0, 0.32, 0.275);
-      klot(fig, 0.035, VITT, 0, 0.3, 0.335);
-      klot(fig, 0.014, SVART, 0, 0.31, 0.37);
-      for (const s of [-1, 1]) stenDel(fig, new THREE.ConeGeometry(0.028, 0.085, 6), HUND, s * 0.048, 0.39, 0.29, false).rotation.z = -s * 0.35;
-      klot(fig, 0.19, SILVER, 0, 0.76, 0, true);
-      stenDel(fig, stolpe(0.09, 0.12, 0.2, 12), VITT, 0, 1.0, 0);
-      stenDel(fig, new THREE.ConeGeometry(0.09, 0.22, 12), SILVER, 0, 1.21, 0);
-      for (const s of [-1, 1]) for (const z of [-0.18, 0.18]) ror(fig, [s * 0.24, 0.08, z], [0, 1.1, 0], 0.012, MORKGRA);
-      for (const s of [-1, 1]) ror(fig, [s * 0.14, 0.82, 0], [s * 0.5, 0.56, 0], 0.008, GULD);
-    },
     // Vostok: klotformad landningskapsel framför en dubbelkonisk utrustningsdel
     'vostok-sphere'(fig) {
       const g = stativ(fig, 0.6, 0.2);

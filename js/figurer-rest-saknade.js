@@ -91,24 +91,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(g, 0.075, 0.03, 0.07, ROTT, Math.cos(a) * 0.19, Math.sin(a) * 0.19, 0).rotation.z = a; }
       platt(fig, Array.from({ length: 9 }, (_, i) => [Math.cos(i / 8 * Math.PI) * 0.25, Math.sin(i / 8 * Math.PI) * 0.25]), 0.02, VITT, 0, 0.26, 0.225);
     },
-    // Löpande band: band med bilkarosser i olika skeden och en arbetare
-    'assembly-line'(fig) {
-      bas(fig, 1.35, 0.6);
-      box(fig, 1.3, 0.06, 0.24, SVART, 0, 0.21, 0);
-      for (let i = 0; i < 9; i++) cyl(fig, 0.035, 0.035, 0.27, STAL, -0.6 + i * 0.15, 0.175, 0, 10).rotation.x = Math.PI / 2;
-      for (const x of [-0.55, 0, 0.55]) box(fig, 0.04, 0.12, 0.2, GRA, x, 0.12, 0);
-      [-0.42, 0.02, 0.46].forEach((x, i) => {
-        box(fig, 0.3, 0.04, 0.16, SVART, x, 0.31, 0);
-        for (const dx of [-0.11, 0.11]) for (const z of [-0.095, 0.095]) hjul(fig, 0.045, x + dx, 0.29, z, MORKT, 0.014, 2);
-        if (i > 0) box(fig, 0.11, 0.08, 0.15, 0x2f4a3a, x + 0.08, 0.37, 0);
-        if (i > 1) { platt(fig, [[-0.14, 0], [0.04, 0], [0.04, 0.17], [-0.12, 0.17]], 0.16, 0x2f4a3a, x, 0.33, 0); box(fig, 0.08, 0.07, 0.165, 0xbfe0e8, x - 0.05, 0.44, 0, false); }
-      });
-      box(fig, 0.11, 0.3, 0.09, BLA, -0.2, 0.21, -0.22);
-      stenDel(fig, new THREE.SphereGeometry(0.043, 10, 8), 0x989590, -0.2, 0.41, -0.22, false);
-      ror(fig, [-0.2, 0.33, -0.2], [-0.07, 0.36, -0.07], 0.02, BLA);
-      for (const x of [-0.63, 0.63]) box(fig, 0.035, 0.7, 0.035, GRA, x, 0.41, -0.25);
-      box(fig, 1.3, 0.05, 0.05, GRA, 0, 0.76, -0.25);
-    },
     // Traktor: stora bakhjul, små framhjul, motorhuv, avgasrör och förarsäte
     'farm-tractor'(fig) {
       const rod = 0xb8382a;
