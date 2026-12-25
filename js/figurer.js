@@ -7,6 +7,7 @@
 // (5) Spela resan (#4679): följer resan, så att tiden räknas i dagar, och ger varje sjöetapp LEG_SECONDS sekunder.
 // (6) Det platta skeppstecknet döljs för de skepp som ritas i 3D (inte i Platt karta, där inga 3D-skepp finns).
 // (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
+// Hur de står på marken (lutning och skugga) ligger i js/figurer-mark.js (#4906).
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
@@ -22,8 +23,10 @@ import { kanda } from './figurer-kanda.js';
 import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
+import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { serierA } from './figurer-serier-a.js';
+import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -526,7 +529,7 @@ export const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, serierA]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, rymdOchTeknik, serierA]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
 
@@ -726,13 +729,13 @@ export function createFigurer(app, { bara = null } = {}) {
    * Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. Finns fler än taket
    * tillåter får de som är vända mest mot betraktaren figur; övriga har kvar sin vanliga markör.
    */
-  function ritaStilla(px, skarmUpp) {
+  function ritaStilla(px, skarmUpp, kamera) {
     const nu = performance.now(), valda = [];
     for (const s of stilla) {
       const markor = handelser.byId.get(s.e.id), aktiv = !!markor?.userData.active; // också när markören ingår i ett kluster
       if (aktiv && !s.aktiv) s.t0 = nu; // reser sig när året kommer till händelsen, inte när klotet vrids
       s.aktiv = aktiv;
-      if (s.mesh) s.mesh.visible = false;
+      if (s.mesh) s.mesh.visible = s.skugga.visible = false;
       const vand = aktiv ? globe.project(s.e._pos).facing : 0;
       if (vand > 0.05) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
@@ -744,28 +747,28 @@ export function createFigurer(app, { bara = null } = {}) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
       markor.material.visible = i >= tak;
       if (i >= tak) continue;
-      if (!s.mesh) { s.mesh = new THREE.Group(); FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate()); s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y; grupp.add(s.mesh); }
-      s.mesh.visible = true;
+      const vrid = VRIDNING[s.e.figure] ?? 0.5; // två sidor syns, så att formen går att läsa
+      if (!s.mesh) {
+        s.mesh = new THREE.Group();
+        FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate());
+        s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y;
+        s.skugga = markskugga(s.mesh, vrid);
+        grupp.add(s.skugga, s.mesh);
+      }
+      s.mesh.visible = s.skugga.visible = true;
       const normal = s.e._pos.clone().normalize();
-      const upp = normal.clone().multiplyScalar(0.45).add(skarmUpp.clone().multiplyScalar(0.9)).normalize();
-      const fram = normal.clone().addScaledVector(upp, -normal.dot(upp));
-      if (fram.lengthSq() < 1e-9) fram.set(1, 0, 0).addScaledVector(upp, -upp.x);
-      fram.normalize();
-      const sida = upp.clone().cross(fram);
-      s.mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sida, upp, fram));
-      s.mesh.rotateY(VRIDNING[s.e.figure] ?? 0.5); // två sidor syns, så att formen går att läsa
-      s.mesh.position.copy(s.e._pos);
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
-      s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
       s.bredd = bredd / px;
       // Två figurer på nästan samma plats (till exempel två verk i samma byggnad) ställs bredvid varandra, så att båda går att trycka på
       const hoger = skarmUpp.clone().cross(normal).normalize();
-      let p = globe.project(s.mesh.position);
+      s.plats = normal.clone().multiplyScalar(MARK); // på marken, inte på markörens höjd ovanför den (#4906)
+      let p = globe.project(s.plats);
       for (let k = 0; k < 3 && upptagna.some(q => Math.hypot(q.x - p.x, q.y - p.y) < s.bredd * 0.8); k++) {
-        s.mesh.position.addScaledVector(hoger, bredd * 1.5).setLength(s.e._pos.length());
-        p = globe.project(s.mesh.position);
+        s.plats.addScaledVector(hoger, bredd * 1.5).setLength(MARK);
+        p = globe.project(s.plats);
       }
+      stallPaMarken(s.mesh, s.skugga, { plats: s.plats, mot: kamera.clone().sub(s.plats).normalize(), skarmUpp, bredd, hojd: Math.max(0.02, 1 - (1 - f) ** 3), vrid });
       upptagna.push(p);
       punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }
@@ -779,15 +782,22 @@ export function createFigurer(app, { bara = null } = {}) {
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }
 
-  /** Figurerna på skärmen: fotpunkten (x, y) och bredd och höjd i px. */
-  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => ({ s, ...globe.project(s.mesh.position), b: s.bredd, h: s.bredd * s.hojd }));
+  /** Figurerna på skärmen: foten och toppen, och rutan runt dem (mitt x, underkant y, bredd b och höjd h i px). Figuren lutar med klotet (#4906). */
+  const rutor = () => stilla.filter(s => s.mesh?.visible).map(s => {
+    const fot = globe.project(s.plats), topp = globe.project(new THREE.Vector3(0, s.hojd, 0).applyQuaternion(s.mesh.quaternion).multiplyScalar(s.mesh.scale.x).add(s.mesh.position));
+    return { s, fot, topp, x: (fot.x + topp.x) / 2, y: Math.max(fot.y, topp.y), b: s.bredd + Math.abs(topp.x - fot.x), h: Math.max(s.bredd * 0.5, Math.abs(topp.y - fot.y)) };
+  });
   // Klustren (controllers/labels.js): en händelse med figur slås aldrig ihop, och en klusterring som skulle täcka en figur flyttas ner
   app.figurer = { har: id => stilla.some(s => s.e.id === id && s.mesh?.visible), rutor };
   // Hela figuren går att trycka på och öppnar samma kort som markören
   const pick = globe.pick.bind(globe);
   globe.pick = (clientX, clientY, objekt) => {
     const r = globe.canvas.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
-    const traff = rutor().find(f => Math.abs(x - f.x) <= Math.max(TRYCK_MIN, f.b) / 2 && y <= f.y + 6 && y >= f.y - Math.max(TRYCK_MIN, f.h));
+    // Avståndet till linjen från foten till toppen, och den närmaste vinner när två figurer står tätt
+    const traff = rutor().map(f => {
+      const dx = f.topp.x - f.fot.x, dy = f.topp.y - f.fot.y, u = Math.max(0, Math.min(1, ((x - f.fot.x) * dx + (y - f.fot.y) * dy) / (dx * dx + dy * dy || 1)));
+      return { s: f.s, d: Math.hypot(x - f.fot.x - u * dx, y - f.fot.y - u * dy), nog: Math.max(TRYCK_MIN, f.s.bredd) / 2 };
+    }).filter(f => f.d <= f.nog).sort((a, b) => a.d - b.d)[0];
     const sprite = traff && handelser.byId.get(traff.s.e.id);
     return sprite && objekt.includes(sprite) ? sprite : pick(clientX, clientY, objekt);
   };
@@ -797,7 +807,7 @@ export function createFigurer(app, { bara = null } = {}) {
     const px = pxVidYtan(), nu = performance.now();
     const gunga = timeline.playing && !lugn();
     // Skärmens uppåt i klotets koordinater: masterna lutas dit, så att skeppet ses snett och inte rakt uppifrån
-    const skarmUpp = UP.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert());
+    const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = UP.clone().applyQuaternion(in1);
     for (const [i, s] of skepp.entries()) {
       const normal = s.pos.clone().normalize();
       const upp = normal.clone().multiplyScalar(0.6).add(skarmUpp.clone().multiplyScalar(0.8)).normalize();
@@ -811,7 +821,7 @@ export function createFigurer(app, { bara = null } = {}) {
       s.mesh.scale.setScalar(px * SHIP_PX);
       s.mesh.userData.kol.visible = gunga;
     }
-    ritaStilla(px, skarmUpp);
+    ritaStilla(px, skarmUpp, globe.camera.position.clone().applyQuaternion(in1));
     for (let i = pulser.length - 1; i >= 0; i--) {
       const p = pulser[i], f = (nu - p.t0) / PULSE_MS;
       if (f >= 1 || lugn()) { slang(p.mesh); pulser.splice(i, 1); continue; }
