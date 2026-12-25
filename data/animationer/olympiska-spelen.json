@@ -1,0 +1,19 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om de olympiska spelen. Plats, år och spann kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att olympiska spel, sommar eller vinter, hölls på orten det året eller under spannet. Spelen i Innsbruck 1964, Sapporo 1972, Seoul 1988, Barcelona 1992 och Nagano 1998 finns också som händelser men är utelämnade för att skyltarna ska gå att läsa; de ligger nära andra platser i serien.",
+  "view": "world",
+  "years": [[900, -775], [4600, 393], [6400, 1896.26], [8300, 1920.62], [10000, 1924.07], [12500, 1956.9], [14300, 1964.78], [16700, 1968.78], [18500, 1980.55], [21100, 2000.71], [22900, 2008.6], [25200, 2016.6]],
+  "labels": [
+    {"event": "olympiska-spelen", "name": {"sv": "Olympia", "en": "Olympia", "de": "Olympia", "es": "Olimpia", "fr": "Olympie"}, "side": "west", "dy": -22, "keep": "wide"},
+    {"event": "olympiska-spelen-1896", "name": {"sv": "Aten", "en": "Athens", "de": "Athen", "es": "Atenas", "fr": "Athènes"}, "dy": 8},
+    {"event": "olympiska-spelen-1920", "name": {"sv": "Antwerpen", "en": "Antwerp", "de": "Antwerpen", "es": "Amberes", "fr": "Anvers"}, "side": "west", "dy": -14},
+    {"event": "forsta-vinter-os-1924", "name": {"sv": "Chamonix", "en": "Chamonix", "de": "Chamonix", "es": "Chamonix", "fr": "Chamonix"}, "side": "west", "dy": 8},
+    {"event": "os-i-melbourne-1956", "name": {"sv": "Melbourne", "en": "Melbourne", "de": "Melbourne", "es": "Melbourne", "fr": "Melbourne"}, "side": "west", "dy": 8, "keep": "wide"},
+    {"event": "olympiska-spelen-tokyo-1964", "name": {"sv": "Tokyo", "en": "Tokyo", "de": "Tokio", "es": "Tokio", "fr": "Tokyo"}, "side": "west", "dy": -14},
+    {"event": "olympiska-spelen-i-mexico-city-1968", "name": {"sv": "Mexico City", "en": "Mexico City", "de": "Mexiko-Stadt", "es": "Ciudad de México", "fr": "Mexico"}, "dy": 8, "keep": "all"},
+    {"event": "olympiska-spelen-i-moskva-1980", "name": {"sv": "Moskva", "en": "Moscow", "de": "Moskau", "es": "Moscú", "fr": "Moscou"}, "dy": -14},
+    {"event": "olympiska-sommarspelen-i-sydney-2000", "name": {"sv": "Sydney", "en": "Sydney", "de": "Sydney", "es": "Sídney", "fr": "Sydney"}, "side": "west", "dy": -14},
+    {"event": "olympiska-spelen-i-peking-2008", "name": {"sv": "Peking", "en": "Beijing", "de": "Peking", "es": "Pekín", "fr": "Pékin"}, "side": "west", "dy": -14, "keep": "wide"},
+    {"event": "os-i-rio-2016", "name": {"sv": "Rio de Janeiro", "en": "Rio de Janeiro", "de": "Rio de Janeiro", "es": "Río de Janeiro", "fr": "Rio de Janeiro"}, "dy": 8, "keep": "all"}
+  ]
+}
