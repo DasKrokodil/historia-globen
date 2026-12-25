@@ -12,8 +12,6 @@ const RX = [Math.PI / 2, 0, 0], RZ = [0, 0, Math.PI / 2];
 const jarn = () => yta('o6-jarn', { farg: '#55534f', korn: 0.6, flack: 0.35, glans: 35 });
 const vatska = (farg, op = 0.85) => new THREE.MeshPhongMaterial({ color: farg, transparent: op < 1, opacity: op, shininess: 60, specular: 0x555048 });
 const etikett = (namn, rader = 4) => yta(namn, { farg: '#c9b88e', korn: 0.4, flack: 0.25, mala: (c, N) => { c.strokeStyle = '#4b3a26'; c.lineWidth = N * 0.025; c.strokeRect(N * 0.06, N * 0.08, N * 0.88, N * 0.84); for (let i = 0; i < rader; i++) { c.beginPath(); c.moveTo(N * (0.2 + 0.05 * slump(i)), N * (0.26 + i * 0.5 / rader)); c.lineTo(N * (0.8 - 0.12 * slump(i + 4)), N * (0.26 + i * 0.5 / rader)); c.stroke(); } } });
-/** Veckat tyg som ligger på marken. */
-function duk(fig, b, d, x, z, ry, mat) { const o = new THREE.PlaneGeometry(b, d, 40, 40).rotateX(-Math.PI / 2), p = o.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / b, w = p.getZ(i) / d; p.setXYZ(i, p.getX(i) + 0.02 * Math.sin(w * 7), 0.012 + 0.012 * Math.max(0, Math.sin(u * 13 + w * 5) + Math.sin(w * 11 - u * 4)) * (0.35 + Math.abs(u) + Math.abs(w)), p.getZ(i) + 0.02 * Math.sin(u * 8)); } o.computeVertexNormals(); const m = del(fig, o, mat, x, 0, z); m.rotation.y = ry; return m; }
 const linne = (namn, farg = '#c4b99c') => yta(namn, { farg, korn: 0.5, flack: 0.2, sidor: TVA, rita: (c, N) => { c.lineWidth = N * 0.004; for (let i = 0; i < 64; i++) { c.strokeStyle = i % 2 ? '#767676' : '#8a8a8a'; c.beginPath(); c.moveTo(0, i * N / 64); c.lineTo(N, i * N / 64); c.moveTo(i * N / 64, 0); c.lineTo(i * N / 64, N); c.stroke(); } } });
 
 export const omgang7 = {

@@ -4,7 +4,7 @@
   "description": "data/animationer/<händelse>.json: rörelsens tal ur en öppnad källa, en rad per tidpunkt eller plats. columns namnger talen i varje rad. Att varje rad har lika många tal som columns och att källan visas kontrolleras i scripts/validate-site.py.",
   "type": "object",
   "required": ["schema", "notes"],
-  "anyOf": [{ "required": ["columns", "source", "rows"] }, { "required": ["view", "labels", "years"] }],
+  "anyOf": [{ "required": ["columns", "source", "rows"] }, { "required": ["view", "labels", "years"] }, { "required": ["source", "places", "times"] }],
   "additionalProperties": false,
   "properties": {
     "schema": { "type": "string", "pattern": "^historia-globen/animation-track@1$" },
@@ -97,7 +97,7 @@
       }
     },
     "times": {
-      "description": "Scenerna strid och slagfalt: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
+      "description": "Scenerna strid, slagfalt och sjoslag: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
       "type": "array", "minItems": 1, "maxItems": 8,
       "items": { "type": "object", "required": ["at", "text"], "additionalProperties": false, "properties": { "at": { "type": "integer", "minimum": 0, "maximum": 45000 }, "text": { "$ref": "#/$defs/text" } } }
     },

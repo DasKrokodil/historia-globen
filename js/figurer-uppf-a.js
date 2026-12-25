@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8;
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -76,17 +76,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
         ror(fig, m, [b[0] + (x1 - x0) * 0.08, 1.35, z], 0.038, 0xd9b477, 0.002);
       }
       stenDel(fig, new THREE.TorusGeometry(0.075, 0.03, 6, 14), MORKT, 0, 0.66, 0.02, false).rotation.x = Math.PI / 2;
-    },
-    // Fiskenätet: rutnät i en båge med flöten överst och sänken nertill
-    'fishing-net'(fig) {
-      sockel(fig, 0.8, 0.35, BLATT);
-      const rep = 0x8a6a42, p = (i, j) => [-0.52 + i * 0.173, 0.2 + j * 0.17 - Math.sin(i / 6 * Math.PI) * 0.08, Math.sin(i / 6 * Math.PI) * 0.1];
-      for (let j = 0; j <= 5; j++) bage(fig, [0, 1, 2, 3, 4, 5, 6].map(i => p(i, j)), 0.014, rep);
-      for (let i = 0; i <= 6; i++) ror(fig, p(i, 0), p(i, 5), 0.014, rep);
-      for (let i = 0; i <= 6; i += 2) {
-        const [x, y, z] = p(i, 5); klot(fig, 0.085, 0xc98a4b, x, y + 0.03, z, [1.2, 1, 1]);
-        const s = p(i, 0); klot(fig, 0.055, 0x6f6c66, s[0], s[1], s[2]);
-      }
     },
     // Slipade stenyxan: blank yxegg i klyvt träskaft
     'hafted-axe'(fig) {

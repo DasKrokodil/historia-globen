@@ -9,7 +9,7 @@
 import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, loadAllEventDetails, region } from '../model.js';
 import { dailyQuestion } from '../daily-question.js';
 import { ui, LANG } from '../i18n.js';
-import { nextQuestion, nextMythQuestion, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
+import { quizPool, nextQuestion, nextMythQuestion, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
 
 // Världsdelen för felsvaren (#1314): ur händelsens punkt, annars null (då räknas bara kategori och avstånd i tid)
 const regionOf = e => {
@@ -59,9 +59,17 @@ export class Quiz {
     this.opener = opener;
     this.root.hidden = false;
     loadMisconceptions(); // laddas medan den första frågan läses; utan dem blir alla frågor om samtidighet
-    loadQuizPosts();
-    this.ask();
+    if (this.data.quizExclude) { this.ask(); return; }
+    // Första gången: vänta in listan över händelser som aldrig används i quizet, så att ingen av dem hinner dyka upp
+    const request = this.request;
+    this.event.hidden = true; this.result.hidden = true; this.next.hidden = true;
+    this.question.textContent = ''; this.options.replaceChildren();
+    this.closeBtn.focus({ preventScroll: true });
+    loadQuizPosts().then(() => { if (request === this.request && !this.root.hidden && !this.daily) this.ask(); });
   }
+
+  /** Datan som frågorna byggs av: utan händelserna i exclude, eller null när listan inte gick att ladda. */
+  get pool() { return this.data.quizExclude ? quizPool(this.data, this.data.quizExclude) : null; }
 
   /** En fråga, utan poäng eller nästa-runda. Källorna laddas innan frågan visas. */
   async openDaily(opener = null, date = new Date()) {
@@ -76,9 +84,10 @@ export class Quiz {
     this.options.replaceChildren(); this.question.textContent = ui('daily.loading');
     this.closeBtn.focus({ preventScroll: true });
     try {
-      await Promise.all([loadAllEventDetails(), loadSources()]);
+      await Promise.all([loadAllEventDetails(), loadSources(), loadQuizPosts()]);
       if (request !== this.request || this.root.hidden || !this.daily) return;
-      const { funfacts, byId, events } = this.data;
+      if (!this.pool) throw new Error('data/quiz.json saknas');
+      const { funfacts } = this.data, { byId, events } = this.pool;
       this.showQuestion(dailyQuestion(funfacts, byId, events, isVisibleReview, date, regionOf), false);
     } catch {
       if (request !== this.request || this.root.hidden || !this.daily) return;
@@ -101,9 +110,10 @@ export class Quiz {
 
   /** Ställer nästa fråga. Fun facterna kommer i blandad ordning och upprepas inte förrän alla har kommit. */
   ask() {
-    const { funfacts, byId, events } = this.data;
+    if (!this.pool) { this.showQuestion(null); return; }
+    const { funfacts } = this.data, { byId, events, misconceptions } = this.pool;
     const kind = turnKind(this.count);
-    const myth = kind === 'myth' ? nextMythQuestion(this.data.misconceptions, isVisibleReview, this.askedMyths, this.mythTurns) : null;
+    const myth = kind === 'myth' ? nextMythQuestion(misconceptions, isVisibleReview, this.askedMyths, this.mythTurns) : null;
     const time = kind === 'time' ? nextTime(this.data.quizPosts, byId, isVisibleReview, this.askedTimes) : null;
     const order = kind === 'order' ? nextOrder(this.data.quizPosts, byId, isVisibleReview, this.askedOrders) : null;
     this.count += 1;
