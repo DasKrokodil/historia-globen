@@ -33,17 +33,31 @@
           },
           "compare": {
             "type": "object",
-            "required": ["view", "myth", "sources"],
+            "required": ["myth", "sources"],
             "properties": {
-              "view": { "type": "string", "enum": ["split", "pair"] },
-              "myth": { "type": "object", "required": ["figure", "alt"], "additionalProperties": false, "properties": {
-                "figure": { "type": "string", "enum": ["viking", "viking-horned", "hat-man-157", "hat-man-168", "beak-doctor", "herb-doctor"] },
+              "myth": { "type": "object", "required": ["image", "caption", "alt"], "additionalProperties": false, "properties": {
+                "image": { "type": "object", "required": ["file", "kind", "credit", "license", "source"], "additionalProperties": false, "properties": {
+                  "file": { "type": "string", "pattern": "^images/myter/[a-z0-9-]+\\.webp$" },
+                  "kind": { "type": "string", "enum": ["historisk"] },
+                  "credit": { "type": "string", "pattern": ".+" },
+                  "license": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+                  "source": { "type": "string", "pattern": ".+" },
+                  "focusY": { "type": "integer", "minimum": 0, "maximum": 100 } } },
+                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
                 "alt": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
-                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } },
-              "sources": { "type": "object", "required": ["figure", "alt"], "additionalProperties": false, "properties": {
-                "figure": { "type": "string", "enum": ["viking", "viking-horned", "hat-man-157", "hat-man-168", "beak-doctor", "herb-doctor"] },
+                "height": { "type": "object", "required": ["cm", "label"], "additionalProperties": false, "properties": { "cm": { "type": "integer", "minimum": 1 }, "label": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } } } },
+              "sources": { "type": "object", "required": ["image", "caption", "alt"], "additionalProperties": false, "properties": {
+                "image": { "type": "object", "required": ["file", "kind", "credit", "license", "source"], "additionalProperties": false, "properties": {
+                  "file": { "type": "string", "pattern": "^images/myter/[a-z0-9-]+\\.webp$" },
+                  "kind": { "type": "string", "enum": ["historisk"] },
+                  "credit": { "type": "string", "pattern": ".+" },
+                  "license": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+                  "source": { "type": "string", "pattern": ".+" },
+                  "focusY": { "type": "integer", "minimum": 0, "maximum": 100 } } },
+                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
                 "alt": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
-                "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } }
+                "sign": { "type": "string", "enum": ["period"] },
+                "height": { "type": "object", "required": ["cm", "label"], "additionalProperties": false, "properties": { "cm": { "type": "integer", "minimum": 1 }, "label": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } } } } }
             },
             "additionalProperties": false
           },

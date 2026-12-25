@@ -24,6 +24,7 @@
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
+#   images/myter/         bilderna i Myten och källorna som data/missuppfattningar.json pekar på (compare, #4977)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
@@ -192,6 +193,12 @@ copy data/turer/jordens/rekordjattarna.json
 copy data/turer/jordens/bergskedjorna.json
 # Bergskedjornas läge per kartsteg (#4720)
 copy data/jordens-bergskedjor.json
+# Bilderna i Myten och källorna (#4977): misconceptions[].compare.{myth,sources}.image.file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values()})))
+PY
+)
 # Bilderna i jordens turer (#4709): steps[].images[].file
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import glob, json

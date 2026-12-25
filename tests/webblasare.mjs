@@ -4441,7 +4441,7 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Myten och källorna (#4977): bara i provläget, samling, delad figur, fokus och faktarutans bild, utan sidledsrullning', async () => {
+  await check('Myten och källorna (#4977): bara i provläget, samling, två bilder, kort utan bild, fokus och faktarutans bild, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
@@ -4456,16 +4456,16 @@ async function run(browser, vp) {
       const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
       const samling = await skick();
       if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
-      const id = 'vikingar-hade-horn-pa-hjalmen';
+      // Vikingen har ingen jämförelse än: kortet är bara text
+      await d.locator('[data-myt="vikingar-hade-horn-pa-hjalmen"]').click();
+      if (await d.locator('.prova-myt-scen').count() || !await d.locator('.prova-myt-kropp.utan h3').count()) throw new Error('kortet utan bild visar en jämförelse');
+      await d.locator('[data-alla]').click();
+      const id = 'pestdoktorns-nabbmask';
       await d.locator(`[data-myt="${id}"]`).click();
-      await d.locator('.prova-myt-duk[data-klar]').waitFor({ timeout: T.load });
+      await tp.waitForFunction(() => { const b = [...document.querySelectorAll('#prova-myt .prova-myt-ram img')]; return b.length === 2 && b.every(x => x.complete && x.naturalWidth > 0 && x.alt); }, null, { timeout: T.load });
+      await d.locator('.prova-myt-par small a').nth(1).waitFor({ timeout: T.load });
       const kort = await skick();
       if (kort.bred || kort.nycklar || !await d.locator('.prova-myt-kallor a').count()) throw new Error(`kortet: ${JSON.stringify(kort)}`);
-      // Myten får aldrig täcka hela bilden, inte ens med reglaget längst ut
-      await d.locator('.prova-myt-duk input').focus(); await tp.keyboard.press('End');
-      await tp.waitForFunction(() => Number(document.querySelector('#prova-myt .prova-myt-duk input').value) === 86, null, { timeout: T.step });
-      await d.locator('.prova-myt-val button').last().click();
-      await d.locator('.prova-myt-skylt[data-sida="myth"].dold').waitFor({ state: 'attached', timeout: T.step });
       await d.locator('[data-alla]').click();
       if (await tp.evaluate(() => document.activeElement.dataset.myt) !== id) throw new Error('fokus går inte tillbaka till kortet');
       await tp.keyboard.press('Escape');
