@@ -1,0 +1,104 @@
+// Provlägena 3D-figurer och Animationer (#4904): vulkaner som får utbrott. Samma regler som i figurer.js: +y upp, +z fram, basen i y = 0,
+// bredden ungefär 1. Illustrationer, inga rekonstruktioner och inte skalenliga. Vad varje form bygger på och vad som är tillagt står i
+// docs/beslut/2026-12-25-figurer-vulkaner-4904.md. Inga människor, inget som blinkar.
+// Varje form ställer in fig.userData.rorelse(utbrott, efter, ms): utbrott 0–1 är hur långt askmolnet har stigit, efter 0–1 hur mycket av vulkanen
+// som har rasat, och ms driver molnets lugna vridning. Allt är en ren funktion av talen. Som stilla figur står den mitt i utbrottet.
+import { THREE } from './globe.js';
+
+/** Formerna som också visas i händelsens animation (js/animationer/figur.js). */
+export const RORLIGA = new Set(['eruption-krakatoa', 'eruption-thera', 'eruption-tambora', 'eruption-hunga-tonga']);
+
+const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+export function vulkanOchVag({ stenDel, stolpe }) {
+  const HAV = 0x2c6e94, BERG = 0x6b5747, MORKT = 0x4c4038, GRONT = 0x66804a, GLOD = 0xd9642c, SVARTASK = 0x57504b, GRAASK = 0x8f8a83, VITANGA = 0xd9d5cc;
+  const hav = (fig, r = 0.6) => stenDel(fig, stolpe(r, r, 0.05, 28), HAV, 0, 0.025, 0, false);
+  const boll = (fig, r, farg) => stenDel(fig, new THREE.IcosahedronGeometry(r, 1), farg, 0, 0, 0, false);
+  /** Ett berg med avhuggen topp och en matt glöd i kratern. */
+  const kagla = (fig, rTopp, rBas, h, farg, x, z, y = 0.04) => {
+    const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g);
+    stenDel(g, stolpe(rTopp, rBas, h, 11), farg, 0, h / 2, 0);
+    stenDel(g, stolpe(rTopp * 0.75, rTopp * 0.75, 0.012, 11), GLOD, 0, h + 0.004, 0, false);
+    return g;
+  };
+  /** Askmolnet: en pelare av tussar från (x, y0, z) och ett eller flera paraplyer: [höjd, radie, tjocklek]. Ger en funktion som ställer in det. */
+  function moln(fig, { fran: [x, y0, z], topp, tjock = 0.075, farg, paraply, fler = [] }) {
+    const N = 9, pelare = Array.from({ length: N }, (_, i) => ({ i, del: i / (N - 1), m: boll(fig, 1, farg) }));
+    const kronor = paraply.map(([h, r, t]) => ({ h, r, t, m: [boll(fig, 1, farg), ...Array.from({ length: 9 }, () => boll(fig, 1, farg))] }));
+    const sido = fler.map(([sx, sy, sz]) => Array.from({ length: 4 }, (_, i) => ({ a: [sx, sy, sz], del: i / 4, m: boll(fig, 1, farg) }))).flat(); // pelare som går ihop med den första
+    return (u, ms) => {
+      const hojd = y0 + (topp - y0) * mjuk(0, 0.75, u);
+      for (const { i, del, m } of pelare) {
+        const y = y0 + (hojd - y0) * del, vrid = i * 2.4 + ms * 0.00025;
+        m.visible = u > 0.02;
+        m.position.set(x + Math.sin(vrid) * 0.022, y, z + Math.cos(vrid) * 0.022);
+        m.scale.setScalar(Math.max(0.001, tjock * (0.8 + 0.7 * del) * mjuk(0, 0.25, u)));
+      }
+      for (const { a, del, m } of sido) {
+        const mal = y0 + 0.3; // där pelarna möts
+        m.visible = u > 0.02;
+        m.position.set(a[0] + (x - a[0]) * del, a[1] + (mal - a[1]) * del * mjuk(0, 0.4, u), a[2] + (z - a[2]) * del);
+        m.scale.setScalar(Math.max(0.001, tjock * (0.65 + 0.3 * del) * mjuk(0, 0.25, u)));
+      }
+      for (const k of kronor) {
+        const b = mjuk(0.75 * (k.h - y0) / (topp - y0) * 0.8, 1, u); // paraplyet breder ut sig när pelaren har nått dit
+        k.m.forEach((m, i) => {
+          const v = i / 9 * Math.PI * 2 + ms * 0.00012, r = i ? k.r * 0.66 * b : 0, s = Math.max(0.001, (i ? 0.42 : 0.62) * k.r * b);
+          m.visible = b > 0.01;
+          m.position.set(x + Math.sin(v) * r, k.h + (i % 2 ? 0.012 : -0.008), z + Math.cos(v) * r);
+          m.scale.set(s, Math.max(0.001, k.t * b), s);
+        });
+      }
+    };
+  }
+  const klar = (fig, rorelse) => { fig.userData.rorelse = rorelse; rorelse(1, 0, 0); };
+
+  return {
+    // Krakatau 1883: en ö med tre kratrar och svart askmoln. Efteråt är bara den södra tredjedelen kvar, med en brant där resten av kägeln fanns
+    'eruption-krakatoa'(fig) {
+      hav(fig);
+      const norra = [kagla(fig, 0.05, 0.2, 0.17, MORKT, -0.3, 0.04), kagla(fig, 0.055, 0.22, 0.24, MORKT, -0.05, -0.02)];
+      const sodra = kagla(fig, 0.05, 0.26, 0.42, BERG, 0.24, 0);
+      const brant = stenDel(fig, new THREE.CylinderGeometry(0.05, 0.26, 0.42, 11, 1, false, 0, Math.PI), BERG, 0.24, 0.25, 0); // halva kägeln, med branten åt norr
+      const vagg = new THREE.Shape([[-0.26, 0], [0.26, 0], [0.05, 0.42], [-0.05, 0.42]].map(([a, b]) => new THREE.Vector2(a, b)));
+      const snitt = stenDel(fig, new THREE.ShapeGeometry(vagg), 0x8a6e58, 0.24, 0.04, 0);
+      snitt.material.side = THREE.DoubleSide; snitt.rotation.y = -Math.PI / 2;
+      const rita = moln(fig, { fran: [-0.05, 0.3, -0.02], topp: 1.1, farg: SVARTASK, paraply: [[1.1, 0.42, 0.1]] });
+      klar(fig, (u, efter, ms) => {
+        rita(u, ms);
+        for (const g of norra) { g.position.y = 0.04 - 0.3 * efter; g.visible = efter < 0.98; }
+        sodra.visible = efter < 0.5; brant.visible = snitt.visible = !sodra.visible;
+      });
+    },
+    // Thera: en nästan sluten ring av öar runt en vattenfylld kaldera, med en liten ö i mitten där utbrottet började
+    'eruption-thera'(fig) {
+      hav(fig, 0.64);
+      const n = 13;
+      for (let i = 0; i < n; i++) { // öppningen i ringen vetter snett framåt
+        const v = 0.62 + i / (n - 1) * (Math.PI * 2 - 0.7), h = 0.13 + 0.05 * Math.sin(i * 1.9);
+        const bit = stenDel(fig, stolpe(0.07, 0.115, h, 7), i % 3 ? 0x8a6a50 : 0xa08468, Math.sin(v) * 0.45, 0.04 + h / 2, Math.cos(v) * 0.45, false);
+        bit.scale.set(1.15, 1, 1.15);
+      }
+      const mitten = kagla(fig, 0.05, 0.13, 0.12, MORKT, 0, 0);
+      const rita = moln(fig, { fran: [0, 0.19, 0], topp: 1.1, farg: GRAASK, paraply: [[1.1, 0.42, 0.1]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; });
+    },
+    // Tambora 1815: ett högt berg där tre pelare steg och gick ihop. Efteråt är toppen, en tredjedel av höjden, borta
+    'eruption-tambora'(fig) {
+      stenDel(fig, stolpe(0.58, 0.62, 0.05, 18), GRONT, 0, 0.025, 0);
+      stenDel(fig, stolpe(0.19, 0.54, 0.38, 13), BERG, 0, 0.24, 0);
+      stenDel(fig, stolpe(0.165, 0.165, 0.012, 13), GLOD, 0, 0.434, 0, false); // kalderans botten, dold tills toppen har rasat
+      const topp = stenDel(fig, stolpe(0.06, 0.19, 0.19, 13), MORKT, 0, 0.525, 0);
+      const rita = moln(fig, { fran: [0, 0.62, 0], topp: 1.22, tjock: 0.065, farg: SVARTASK, paraply: [[1.22, 0.45, 0.1]], fler: [[-0.13, 0.54, 0.06], [0.13, 0.54, 0.06]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); topp.position.y = 0.525 - 0.2 * efter; topp.visible = efter < 0.98; });
+    },
+    // Hunga Tonga 2022: två smala öar som en låg askkägla hade fogat ihop, och ett moln med två paraplyer på olika höjd. Efteråt är det mesta borta
+    'eruption-hunga-tonga'(fig) {
+      hav(fig, 0.62);
+      for (const [x, z, v, l] of [[-0.27, -0.12, 1.25, 1], [0.22, -0.2, -0.35, 0.85]]) { const o = stenDel(fig, stolpe(0.045, 0.085, 0.09, 7), 0x7d7a5a, x, 0.09, z); o.scale.set(0.85, 1, 2.3 * l); o.rotation.y = v; }
+      const mitten = kagla(fig, 0.06, 0.24, 0.11, MORKT, 0, 0.02);
+      const rita = moln(fig, { fran: [0, 0.18, 0.02], topp: 1.15, tjock: 0.085, farg: VITANGA, paraply: [[0.68, 0.3, 0.07], [1.02, 0.46, 0.09]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; });
+    },
+  };
+}

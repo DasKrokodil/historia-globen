@@ -9,6 +9,7 @@ import { ui } from './i18n.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
+import { RORLIGA } from './figurer-vulkan-och-vag.js';
 
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
@@ -238,7 +239,7 @@ export async function createAnimationer(app) {
     const rad = ogonblick.momentFor(e.id);
     if (hamtar || rad?.type !== 'animation') return;
     hamtar = true;
-    const [modul, track] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
+    const [modul, track, , figur] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources(), RORLIGA.has(e.figure) && import('./animationer/figur.js')]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
     hamtar = false;
     if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
     const post = { ...rad, track };
@@ -247,7 +248,8 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
+    const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
+    nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -322,7 +324,7 @@ export async function createAnimationer(app) {
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
     } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
-    if (nu) placeraLappar();
+    if (nu) { nu.scen.folj?.(); placeraLappar(); }
   }, () => ogonblick.state === 'playing' && !!nu);
 
   spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });
