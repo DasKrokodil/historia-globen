@@ -13,8 +13,9 @@
   "places": [
     {
       "row": 0,
+      "figure": "bifurcated-needle",
       "side": "east",
-      "dy": -14,
+      "dy": 28,
       "name": {
         "sv": "Merca",
         "en": "Merca",

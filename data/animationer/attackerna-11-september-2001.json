@@ -3,16 +3,14 @@
   "notes": "Fyra klockslag i östamerikansk sommartid (EDT), minuter efter midnatt den 11 september 2001, ur 9/11-kommissionens rapport, kapitel 1 (öppnad 2026-12-24): World Trade Centers norra torn 8.46.40, södra tornet 9.03.11, Pentagon 9.37.46 och Shanksville 10.03.11, avrundade nedåt till hel minut. Not 168 redovisar en seismisk studie med 10.06.05, som kommissionen avvisar. Lägena är ur Wikipedia (World Trade Center, The Pentagon, Flight 93 National Memorial). Flygvägarna ritas med avsikt inte.",
   "source": "usa-911-kommissionen-kap1",
   "camera": [
-    [
-      0,
-      42.2,
-      -77.3,
-      3.4
-    ]
+    [0, 42.2, -77.3, 3.4]
   ],
   "places": [
     {
       "row": 0,
+      "figure": "square-towers",
+      "side": "east",
+      "dy": 28,
       "name": {
         "sv": "New York",
         "en": "New York",
@@ -20,11 +18,12 @@
         "es": "Nueva York",
         "fr": "New York"
       },
-      "side": "east",
-      "dy": -14
+      "dySmall": 14
     },
     {
       "row": 1,
+      "side": "east",
+      "dy": 28,
       "name": {
         "sv": "New York",
         "en": "New York",
@@ -32,8 +31,7 @@
         "es": "Nueva York",
         "fr": "New York"
       },
-      "side": "east",
-      "dy": -14
+      "dySmall": 14
     },
     {
       "row": 2,
@@ -45,7 +43,8 @@
         "fr": "Arlington, Pentagone"
       },
       "side": "east",
-      "dy": 16
+      "dy": 16,
+      "dySmall": 24
     },
     {
       "row": 3,

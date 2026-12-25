@@ -62,22 +62,34 @@ const VATTEN = 0.05; // skroven skärs här, så att skeppen ligger i vattnet oc
 const BORD = [0, 0.05, -0.04, 0.03, -0.06, 0.02, 0.05, -0.03, 0.04, -0.05, 0.01, 0.04, -0.02, 0.03]; // borden skiftar lite i ton
 /**
  * Ett skrov ur tvärsnitt [x, halva bredden, relingens höjd, kölens höjd] från aktern till fören. Runt midskepps, skarpare mot ändarna, med däck
- * innanför relingen. rak: raka sidor och en vägg förut, för kastell. farg(andel, x) ger bordets färg vid den andelen av höjden. Returnerar funktionen som ger relingens höjd och bredd vid ett x.
+ * innanför relingen. rak: raka sidor och en vägg förut, för kastell. farg(andel, x) ger bordets färg vid den andelen av höjden. stav: hur långt stäven lutar ut
+ * framåt upptill. band: { h, farg }, en jämn rand närmast vattnet; farg gäller då bordet ovanför den. Returnerar funktionen som ger punkten på bordet
+ * vid ett x, en andel av höjden och en sida (-1 eller 1).
  */
-function skrov(fig, snitt, farg, { z = 0, dack = 0.035, reling = LJUS_EK, dackfarg = DACK, rak = false } = {}) {
-  const S = mjuka(snitt, 36).map(([x, b, t, k]) => [x, Math.max(0.002, b), t, k]), bmax = Math.max(...S.map(s => s[1])), ROW = 14;
+function skrov(fig, snitt, farg, { z = 0, dack = 0.035, reling = LJUS_EK, dackfarg = DACK, rak = false, stav = 0, band = null } = {}) {
+  const S = mjuka(snitt, 36).map(([x, b, t, k]) => [x, Math.max(0.002, b), t, k]), bmax = Math.max(...S.map(s => s[1])), ROW = 14, framst = S.at(-1)[0];
+  const ut = (x, y, t) => x + stav * (Math.max(0, x - 0.3) / (framst - 0.3)) ** 2 * Math.max(0, (y - VATTEN) / (t - VATTEN)) ** 1.3;
+  const ton = (j, x) => (band ? (j ? farg((j - 0.5) / (ROW - 1), x) : band.farg) : farg((j + 0.5) / ROW, x));
   const vid = ([x, b, t, k], s, sida) => {
     if (rak) return [x, k + (t - k) * s, z + sida * b * (0.97 + 0.03 * s)];
+    if (band) { // raderna följer höjden över vattnet: den första är randen, resten delar jämnt upp till relingen
+      const j = s * ROW, y = j < 1 ? VATTEN + band.h * j : blanda(VATTEN + band.h, t, (j - 1) / (ROW - 1));
+      s = Math.max(0, (y - k) / (t - k));
+    }
     const fyllig = Math.min(1, b / bmax), rund = (1 - (1 - s) ** 2.6) ** 0.55 * (1 - 0.07 * Math.max(0, s - 0.6) / 0.4);
-    return [x, Math.max(VATTEN, k + (t - k) * s), z + sida * b * blanda(s ** 0.75, rund, fyllig ** 1.5)];
+    const y = Math.max(VATTEN, k + (t - k) * s);
+    return [ut(x, y, t), y, z + sida * b * blanda(s ** 0.75, rund, fyllig ** 1.5)];
   };
-  for (const sida of [-1, 1]) nat(fig, S.map(s => Array.from({ length: ROW + 1 }, (_, j) => vid(s, j / ROW, sida))), (i, j) => [farg((j + 0.5) / ROW, S[i][0]), 1 + BORD[j]]);
+  for (const sida of [-1, 1]) nat(fig, S.map(s => Array.from({ length: ROW + 1 }, (_, j) => vid(s, j / ROW, sida))), (i, j) => [ton(j, S[i][0]), 1 + BORD[j]]);
   for (const ande of rak ? [S[0], S.at(-1)] : [S[0]]) { // akterspegeln, och kastellets vägg
-    nat(fig, [-1, 1].map(sida => Array.from({ length: ROW + 1 }, (_, j) => vid(ande, j / ROW, sida))), (_, j) => [farg((j + 0.5) / ROW, ande[0]), 0.88 + BORD[j]]);
+    nat(fig, [-1, 1].map(sida => Array.from({ length: ROW + 1 }, (_, j) => vid(ande, j / ROW, sida))), (_, j) => [ton(j, ande[0]), 0.88 + BORD[j]]);
   }
-  if (dack !== null) nat(fig, S.map(s => [-0.94, 0, 0.94].map(d => [s[0], s[2] - dack, z + d * s[1] * 0.93])), i => [dackfarg, i % 2 ? 1 : 0.96]);
+  if (dack !== null) nat(fig, S.map(s => [-0.94, 0, 0.94].map(d => [ut(s[0], s[2] - dack, s[2]), s[2] - dack, z + d * s[1] * 0.93])), i => [dackfarg, i % 2 ? 1 : 0.96]);
   if (reling) for (const sida of [-1, 1]) del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(S.map(s => V(...vid(s, 1, sida)))), 40, 0.007, 5), reling);
-  return x => { const i = Math.max(0, S.findIndex(s => s[0] >= x)); return { y: S[i][2], b: S[i][1] }; };
+  return (x, s, sida) => {
+    const i = Math.max(1, S.findIndex(q => q[0] >= x)), f = (x - S[i - 1][0]) / (S[i][0] - S[i - 1][0]);
+    return vid(S[i - 1].map((v, k) => blanda(v, S[i][k], f)), band ? (1 + s * (ROW - 1)) / ROW : s, sida);
+  };
 }
 
 /** Ett råsegel som buktar framåt, sytt av våder. Rån är vriden, så att seglet syns också från sidan. kors: Kristusordens kors, målat på duken. */
@@ -140,6 +152,109 @@ const ekskrov = (bas = EK) => s => (s < 0.36 ? MORK_EK : (s > 0.55 && s < 0.63) 
 
 /** Sänker ett färdigt skepp, så att vattenlinjen ligger i y = 0. */
 const iVattnet = bygg => fig => { bygg(fig); for (const c of fig.children) c.position.y -= VATTEN; };
+
+const VITT = 0xd8d2c2, SVART = 0x26241f, STAL = 0x8d9294, MASSING = 0xa58a50, GLAS = 0x2d3942;
+/** En rundad kropp ur tvärsnitt [x, halva bredden, överkant, underkant]: flygplanskroppar. kantig: 2 är en ellips, högre är mer fyrkantigt. */
+function kropp(fig, snitt, farg, kantig = 3.2) {
+  const S = mjuka(snitt, 26), n = 20, av = v => Math.sign(v) * Math.abs(v) ** (2 / kantig);
+  return nat(fig, S.map(([x, b, t, k]) => Array.from({ length: n + 1 }, (_, j) => { const v = j / n * Math.PI * 2; return [x, (t + k) / 2 + (t - k) / 2 * av(Math.sin(v)), b * av(Math.cos(v))]; })), () => [farg]);
+}
+/** Ett böjt rör med skiftande tjocklek: punkter [x, y, z, radie]. Ben, halsar, svansar och armar. bred: tjocklek i sidled mot radien. */
+function tub(fig, punkter, farg, bred = 1) {
+  const S = mjuka(punkter, Math.max(8, punkter.length * 4)), n = 10;
+  return nat(fig, S.map(([x, y, z, r], i) => {
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], t = V(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    const sida = Math.abs(t.z) > 0.9 ? V(1, 0, 0) : V(0, 0, 1).addScaledVector(t, -t.z).normalize(), upp = sida.clone().cross(t);
+    return Array.from({ length: n + 1 }, (_, j) => { const v = j / n * Math.PI * 2; return [0, 1, 2].map(k => [x, y, z][k] + r * (Math.cos(v) * sida.getComponent(k) * bred + Math.sin(v) * upp.getComponent(k))); });
+  }), () => [farg]);
+}
+/** En svarvad form runt en lodrät axel, eller längs x (liggande): profil [radie, höjd]. */
+function svarv(fig, profil, farg, [x, y, z], liggande = false) {
+  const m = del(fig, new THREE.LatheGeometry(profil.map(([r, h]) => new THREE.Vector2(r, h)), 24), farg);
+  m.position.set(x, y, z);
+  if (liggande) m.rotation.z = -Math.PI / 2;
+  return m;
+}
+/** Ett däckshus: väggar, en rad fönster och ett tak som skjuter ut lite. y är golvet. */
+function dackshus(fig, [l, h, b], [x, y], farg = VITT, tak = 0xb3a88f) {
+  lada(fig, [l, h, b], farg, [x, y + h / 2, 0]);
+  lada(fig, [l + 0.018, 0.007, b + 0.018], tak, [x, y + h, 0]);
+  const n = Math.max(2, Math.round(l / 0.035));
+  for (let i = 0; i < n; i++) lada(fig, [0.014, h * 0.34, b + 0.004], GLAS, [x - l / 2 + (i + 0.5) * l / n, y + h * 0.56, 0]);
+}
+/** En livbåt i sina dävertar. */
+function livbat(fig, x, y, z) {
+  const m = del(fig, new THREE.SphereGeometry(1, 12, 8), VITT);
+  m.position.set(x, y, z); m.scale.set(0.045, 0.013, 0.015);
+  linor(fig, [-0.03, 0.03].map(d => [[x + d, y - 0.03, z * 0.92], [x + d, y + 0.028, z]]));
+}
+/** En mast med rår och beslagna (hoprullade) segel, stänger och vant, som på bilden av kabelfartygen under arbetet. */
+function rigg(fig, x, bas, topp, b, rar) {
+  const h = topp - bas;
+  spira(fig, [x, bas, 0], [x - 0.012, topp, 0], 0.012, SPIRA, 0.35);
+  vant(fig, x, bas + h * 0.5, bas, b, { antal: 5, steg: 0.018 });
+  vant(fig, x, bas + h * 0.76, bas + h * 0.47, b * 0.3, { antal: 3, steg: 0.01 });
+  for (const [andel, l] of rar) {
+    const y = bas + h * andel, v = 0.85, u = [Math.sin(v), 0, Math.cos(v)]; // rårna är vridna, så att de syns från sidan
+    for (const s of [-1, 1]) {
+      spira(fig, [x + 0.012, y, 0], [x + 0.012 + s * u[0] * l / 2, y, s * u[2] * l / 2], 0.0065);
+      tub(fig, [0, 0.3, 0.6, 0.92].map((t, i) => [x + 0.012 + s * u[0] * l / 2 * t, y + 0.012, s * u[2] * l / 2 * t, [0.012, 0.011, 0.009, 0.004][i]]), DUK);
+    }
+    linor(fig, [-1, 1].map(s => [[x, y + l * 0.2, 0], [x + s * u[0] * l / 2, y, s * u[2] * l / 2]]));
+  }
+}
+/** Hjulet i fartygets ände, som kabeln löper över, mellan två utskjutande balkar. */
+function kabelhjul(fig, x, y, r = 0.026) {
+  const ut = Math.sign(x), m = del(fig, new THREE.TorusGeometry(r, 0.006, 8, 22), STAL);
+  m.position.set(x, y, 0);
+  for (const z of [-0.014, 0.014]) spira(fig, [x - ut * 0.1, y - 0.025, z * 1.6], [x + ut * 0.012, y, z], 0.007, MORK_EK, 0.8);
+}
+/** Ett kabelfartyg av järn och stål från omkring 1900: fyra master, en hög skorsten och en överbyggnad midskepps. */
+function kabelangare(fig, { skorsten, master, ljust, stav = 0 }) {
+  const skrovfarg = s => (s > 0.9 ? 0x55524b : 0x2f3236);
+  const pa = skrov(fig, [[-0.62, 0.022, 0.2, 0.13], [-0.55, 0.055, 0.185, 0.05], [-0.35, 0.082, 0.165, 0], [0.1, 0.086, 0.155, 0], [0.36, 0.068, 0.17, 0], [0.54, 0.024, 0.2, 0.02], [0.62, 0.003, 0.225, 0.1]], skrovfarg, { dack: 0.012, reling: 0x55524b, stav, band: ljust ? { h: 0.022, farg: VITT } : { h: 0.008, farg: 0x5f3d33 } });
+  for (const sida of [-1, 1]) for (let i = 0; i < 16; i++) { const [x, y, z] = pa(-0.44 + i * 0.056, 0.65, sida); lada(fig, [0.008, 0.008, 0.004], 0x0f1113, [x, y, z]); } // ventiler
+  dackshus(fig, [0.34, 0.035, 0.12], [skorsten + 0.05, 0.148]);
+  dackshus(fig, [0.16, 0.032, 0.095], [skorsten + 0.13, 0.185]);
+  dackshus(fig, [0.07, 0.028, 0.11], [skorsten + 0.17, 0.219]);
+  dackshus(fig, [0.12, 0.03, 0.08], [-0.48, 0.172]);
+  svarv(fig, [[0.027, 0], [0.026, 0.22], [0.0275, 0.22], [0.0275, 0.262], [0.02, 0.262]], 0xa1814f, [skorsten, 0.18, 0]).rotation.z = 0.05;
+  svarv(fig, [[0.0278, 0.222], [0.0278, 0.264]], SVART, [skorsten, 0.18, 0]).rotation.z = 0.05;
+  for (const s of [-1, 1]) for (const x of [-0.07, 0.03]) livbat(fig, skorsten + x, 0.215, s * 0.068);
+  for (const [x, topp] of master) {
+    spira(fig, [x, 0.15, 0], [x - 0.02, topp, 0], 0.008, SPIRA, 0.45);
+    linor(fig, [-1, 1].flatMap(s => [-0.04, 0.01].map(d => [[x + d, 0.17, s * 0.075], [x - 0.017, topp * 0.9, 0]])));
+  }
+  linor(fig, [...master.slice(0, -1).map(([x, t], i) => [[x - 0.02, t, 0], [master[i + 1][0] - 0.02, master[i + 1][1], 0]]), [[0.62 + stav, 0.22, 0], [master[0][0] - 0.02, master[0][1], 0]], [[-0.62, 0.2, 0], [master[3][0] - 0.02, master[3][1], 0]]]);
+  for (const x of [master[0][0], master[2][0]]) spira(fig, [x, 0.21, 0], [x + 0.12, 0.33, 0.03], 0.005); // bommar
+  kabelhjul(fig, 0.668 + stav, 0.232);
+}
+/** En vinge ur snitt [z, framkant, bakkant, tjocklek], med välvd ovansida och rundade spetsar. y är undersidan. */
+function vinge(fig, snitt, y, farg) {
+  const S = mjuka(snitt, 32), n = 9;
+  nat(fig, S.map(([z, f, b, t]) => Array.from({ length: 2 * n + 1 }, (_, j) => { const uppe = j <= n, u = uppe ? j / n : 2 - j / n; return [blanda(f, b, u), y + (uppe ? t * 2.6 * Math.sqrt(u) * (1 - u) : -t * 0.15 * Math.sin(Math.PI * u)), z]; })), i => [farg, i % 4 ? 1 : 0.95]);
+}
+/** En lodrät stjärtfena med mjuk eller kantig kontur. */
+function fena(fig, punkter, farg, kantig = false) {
+  const form = new THREE.Shape((kantig ? punkter.map(([x, y]) => V(x, y, 0)) : new THREE.CatmullRomCurve3(punkter.map(([x, y]) => V(x, y, 0)), true, 'catmullrom', 0.4).getPoints(40)).map(p => new THREE.Vector2(p.x, p.y)));
+  const geo = new THREE.ExtrudeGeometry(form, { depth: 0.008, bevelEnabled: false });
+  geo.translate(0, 0, -0.004);
+  del(fig, geo, farg);
+}
+/** En luftkyld stjärnmotor med nio cylindrar och en tvåbladig propeller. */
+function stjarnmotor(fig, [x, y, z], r, blad) {
+  svarv(fig, [[r * 0.42, 0], [r * 0.42, 0.03], [r * 0.2, 0.05], [0.004, 0.06]], 0x6b6f71, [x - 0.005, y, z], true);
+  for (let i = 0; i < 9; i++) { const v = i / 9 * Math.PI * 2, c = Math.cos(v), s = Math.sin(v); spira(fig, [x + 0.012, y + c * r * 0.35, z + s * r * 0.35], [x + 0.012, y + c * r * 1.15, z + s * r * 1.15], 0.009, 0x34373a, 0.85); }
+  for (const s of [-1, 1]) {
+    const m = del(fig, new THREE.SphereGeometry(1, 12, 8), 0x77797a), v = 0.6;
+    m.scale.set(0.004, blad / 2, 0.011); m.position.set(x + 0.06, y + s * Math.cos(v) * blad / 2, z + s * Math.sin(v) * blad / 2); m.rotation.x = v;
+  }
+}
+/** Ett flygplanshjul: gummidäck och en tygklädd skiva. */
+function dack(fig, [x, y, z], r) {
+  const m = del(fig, new THREE.TorusGeometry(r * 0.8, r * 0.2, 8, 24), 0x2a2927); m.position.set(x, y, z);
+  const c = del(fig, new THREE.CylinderGeometry(r * 0.75, r * 0.75, 0.01, 20), 0x7c7f80); c.rotation.x = Math.PI / 2; c.position.set(x, y, z);
+}
 
 /** Formerna. Namnen är värdena i händelsernas fält figure. */
 export const FARDER = {
@@ -222,5 +337,79 @@ export const FARDER = {
     const blad = lada(fig, [0.17, 0.05, 0.012], LJUS_EK, [-0.715, 0.069, 0]);
     blad.rotation.z = Math.atan2(0.17, 0.3);
   },
+  // Atlantkabeln 1858: Agamemnon, ett linjeskepp med ånga. Två ljusa band med kanonportar, tre master med beslagna segel, en skorsten och kabelhjul i aktern
+  'agamemnon-cable-ship'(fig) {
+    const pa = skrov(fig, [[-0.55, 0.085, 0.31, 0.055], [-0.46, 0.115, 0.285, 0.015], [-0.2, 0.128, 0.255, 0], [0.15, 0.128, 0.25, 0], [0.38, 0.1, 0.265, 0.01], [0.5, 0.045, 0.285, 0.06], [0.56, 0.004, 0.3, 0.13]],
+      s => ((s > 5 / 13 && s < 7 / 13) || (s > 9 / 13 && s < 11 / 13) ? 0xcfc6b0 : 0x2f2a25), { reling: 0x2f2a25, band: { h: 0.01, farg: 0x5d4636 } });
+    for (const s of [6 / 13, 10 / 13]) for (const sida of [-1, 1]) for (let i = 0; i < 15; i++) { const [x, y, z] = pa(-0.44 + i * 0.06, s, sida); lada(fig, [0.02, 0.016, 0.006], SVART, [x, y, z]); }
+    rigg(fig, -0.33, 0.25, 0.78, 0.115, [[0.36, 0.3], [0.62, 0.24], [0.82, 0.16]]);
+    rigg(fig, 0, 0.24, 0.98, 0.125, [[0.36, 0.42], [0.62, 0.32], [0.82, 0.21]]);
+    rigg(fig, 0.33, 0.25, 0.9, 0.11, [[0.36, 0.38], [0.62, 0.29], [0.82, 0.19]]);
+    spira(fig, [0.5, 0.27, 0], [0.84, 0.44, 0], 0.012);
+    linor(fig, [[[0.84, 0.44, 0], [0.32, 0.88, 0]], [[0.7, 0.37, 0], [0.32, 0.6, 0]], [[0.33, 0.6, 0], [0, 0.96, 0]], [[0, 0.62, 0], [-0.33, 0.76, 0]], [[0.33, 0.28, 0], [0, 0.62, 0]]]);
+    svarv(fig, [[0.026, 0], [0.026, 0.13], [0.03, 0.13], [0.03, 0.142], [0.02, 0.142]], SVART, [-0.12, 0.23, 0]);
+    spira(fig, [-0.35, 0.36, 0], [-0.66, 0.42, 0], 0.007); // mesanbommen
+    roder(fig, -0.55, 0.28);
+    kabelhjul(fig, -0.625, 0.31);
+  },
+  // Atlantkabeln 1858: Niagara, en lång mörk ångfregatt med två skorstenar för om stormasten och kabelhjulet i aktern
+  'niagara-cable-frigate'(fig) {
+    const pa = skrov(fig, [[-0.6, 0.05, 0.24, 0.055], [-0.5, 0.08, 0.215, 0.01], [-0.2, 0.096, 0.19, 0], [0.15, 0.096, 0.185, 0], [0.4, 0.072, 0.205, 0.01], [0.55, 0.026, 0.235, 0.07], [0.63, 0.003, 0.26, 0.15]],
+      s => (s > 6 / 13 && s < 7 / 13 ? 0x7d6d55 : 0x2c2824), { reling: 0x2c2824, band: { h: 0.01, farg: 0x5a4334 } });
+    for (const sida of [-1, 1]) for (let i = 0; i < 11; i++) { const [x, y, z] = pa(-0.42 + i * 0.08, 9 / 13, sida); lada(fig, [0.016, 0.014, 0.006], 0x14120f, [x, y, z]); }
+    rigg(fig, -0.36, 0.18, 0.72, 0.085, [[0.36, 0.28], [0.62, 0.22], [0.82, 0.15]]);
+    rigg(fig, -0.03, 0.17, 0.92, 0.095, [[0.36, 0.4], [0.62, 0.3], [0.82, 0.2]]);
+    rigg(fig, 0.36, 0.18, 0.84, 0.08, [[0.36, 0.36], [0.62, 0.27], [0.82, 0.18]]);
+    spira(fig, [0.56, 0.23, 0], [0.92, 0.35, 0], 0.011);
+    linor(fig, [[[0.92, 0.35, 0], [0.35, 0.82, 0]], [[0.76, 0.3, 0], [0.35, 0.52, 0]], [[0.36, 0.52, 0], [-0.03, 0.9, 0]], [[-0.03, 0.55, 0], [-0.36, 0.7, 0]]]);
+    for (const x of [0.1, 0.2]) svarv(fig, [[0.024, 0], [0.024, 0.12], [0.028, 0.12], [0.028, 0.132], [0.018, 0.132]], SVART, [x, 0.16, 0]);
+    spira(fig, [-0.38, 0.29, 0], [-0.68, 0.34, 0], 0.007);
+    roder(fig, -0.6, 0.22);
+    kabelhjul(fig, -0.665, 0.24);
+  },
+  // Stillahavskabeln 1902: Colonia efter fotot från 1909
+  'colonia-cable-steamer'(fig) { kabelangare(fig, { skorsten: -0.1, master: [[0.4, 0.68], [0.14, 0.64], [-0.24, 0.56], [-0.46, 0.5]], ljust: false, stav: 0.1 }); },
+  // Stillahavskabeln 1902: Anglia efter fotot, med ljust band vid vattenlinjen och skorstenen längre akterut
+  'anglia-cable-steamer'(fig) { kabelangare(fig, { skorsten: -0.15, master: [[0.44, 0.56], [0.2, 0.58], [-0.26, 0.54], [-0.48, 0.48]], ljust: true }); },
+  // Lindbergh 1927: Spirit of St. Louis, ett silverfärgat enmotorigt högvingat plan utan framruta
+  'silver-monoplane'(fig) {
+    const silver = 0x8f9597; // mörkare än i verkligheten, så att planet syns mot ljust land
+    kropp(fig, [[-0.5, 0.006, 0.225, 0.195], [-0.34, 0.026, 0.25, 0.17], [-0.1, 0.05, 0.285, 0.135], [0.1, 0.058, 0.3, 0.118], [0.24, 0.057, 0.292, 0.12]], silver);
+    svarv(fig, [[0.076, 0], [0.074, 0.05], [0.062, 0.1], [0.04, 0.13]], 0x7f8587, [0.235, 0.206, 0], true); // nosens blankpolerade plåt
+    stjarnmotor(fig, [0.35, 0.206, 0], 0.075, 0.15);
+    vinge(fig, [[-0.81, 0.13, 0.0, 0.008], [-0.78, 0.18, -0.03, 0.02], [0, 0.18, -0.03, 0.026], [0.78, 0.18, -0.03, 0.02], [0.81, 0.13, 0.0, 0.008]], 0.297, silver);
+    for (const s of [-1, 1]) {
+      for (const x of [0.14, 0.0]) spira(fig, [x + 0.01, 0.135, s * 0.05], [x, 0.305, s * 0.4], 0.006, 0x7f8587, 1);
+      lada(fig, [0.055, 0.045, 0.004], GLAS, [-0.03, 0.245, s * 0.056]);
+      spira(fig, [0.15, 0.13, s * 0.05], [0.17, 0.052, s * 0.15], 0.006, 0x7f8587, 1);
+      spira(fig, [0.06, 0.13, s * 0.05], [0.17, 0.052, s * 0.15], 0.005, 0x7f8587, 1);
+      spira(fig, [0.17, 0.052, s * 0.15], [0.12, 0.3, s * 0.2], 0.005, 0x7f8587, 1);
+      dack(fig, [0.17, 0.05, s * 0.158], 0.044);
+    }
+    vinge(fig, [[-0.21, -0.45, -0.5, 0.004], [-0.17, -0.41, -0.53, 0.01], [0, -0.38, -0.53, 0.012], [0.17, -0.41, -0.53, 0.01], [0.21, -0.45, -0.5, 0.004]], 0.222, silver);
+    fena(fig, [[-0.37, 0.235], [-0.43, 0.33], [-0.48, 0.355], [-0.54, 0.34], [-0.57, 0.27], [-0.56, 0.2], [-0.5, 0.195]], silver);
+    spira(fig, [-0.47, 0.2, 0], [-0.52, 0.14, 0], 0.005, SVART, 1); // sporren
+  },
+  // Southern Cross 1928: Fokker med tre motorer, en i nosen och en under varje vinghalva, och en tjock hög vinge
+  'southern-cross-trimotor'(fig) {
+    const bla = 0x33465f, silver = 0xb7b9b6;
+    kropp(fig, [[-0.55, 0.008, 0.262, 0.215], [-0.36, 0.034, 0.285, 0.165], [-0.08, 0.062, 0.315, 0.115], [0.16, 0.066, 0.325, 0.1], [0.3, 0.056, 0.29, 0.108], [0.38, 0.034, 0.245, 0.135]], bla, 4);
+    stjarnmotor(fig, [0.4, 0.19, 0], 0.062, 0.12);
+    vinge(fig, [[-0.81, 0.16, -0.02, 0], [-0.8, 0.165, -0.025, 0.022], [-0.3, 0.215, -0.065, 0.048], [0, 0.225, -0.075, 0.056], [0.3, 0.215, -0.065, 0.048], [0.8, 0.165, -0.025, 0.022], [0.81, 0.16, -0.02, 0]], 0.32, silver);
+    for (const s of [-1, 1]) {
+      const z = s * 0.24;
+      kropp({ add: m => { m.position.z = z; fig.add(m); } }, [[0.03, 0.004, 0.19, 0.175], [0.13, 0.028, 0.212, 0.152], [0.22, 0.032, 0.216, 0.15]], 0x6e7376, 2);
+      stjarnmotor(fig, [0.24, 0.183, z], 0.058, 0.115);
+      for (const x of [0.07, 0.19]) spira(fig, [x, 0.2, z], [x - 0.01, 0.335, z], 0.006, 0x6e7376, 1);
+      spira(fig, [0.15, 0.16, z], [0.15, 0.055, z], 0.009, 0x6e7376, 1);
+      spira(fig, [0.16, 0.11, s * 0.06], [0.15, 0.055, z], 0.006, 0x6e7376, 1); spira(fig, [0.04, 0.11, s * 0.06], [0.15, 0.055, z], 0.006, 0x6e7376, 1);
+      dack(fig, [0.15, 0.055, z + s * 0.014], 0.055);
+      for (let i = 0; i < 4; i++) lada(fig, [0.03, 0.034, 0.005], GLAS, [-0.05 + i * 0.045, 0.262, s * 0.0645]);
+      lada(fig, [0.05, 0.035, 0.005], GLAS, [0.25, 0.262, s * 0.058]);
+    }
+    vinge(fig, [[-0.23, -0.46, -0.54, 0.005], [-0.18, -0.42, -0.57, 0.012], [0, -0.39, -0.57, 0.016], [0.18, -0.42, -0.57, 0.012], [0.23, -0.46, -0.54, 0.005]], 0.262, silver);
+    fena(fig, [[-0.4, 0.27], [-0.5, 0.345], [-0.61, 0.352], [-0.625, 0.225], [-0.54, 0.22]], bla, true);
+    spira(fig, [-0.5, 0.22, 0], [-0.55, 0.15, 0], 0.006, SVART, 1);
+  },
 };
-for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe']) FARDER[namn] = iVattnet(FARDER[namn]);
+for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe', 'agamemnon-cable-ship', 'niagara-cable-frigate', 'colonia-cable-steamer', 'anglia-cable-steamer']) FARDER[namn] = iVattnet(FARDER[namn]);

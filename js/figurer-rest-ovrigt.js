@@ -139,17 +139,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       platta(fig, [[0.04, 0.32], [-0.34, 1.12], [-0.08, 0.92], [0.06, 0.88], [0.2, 0.94], [0.42, 1.14]], 0.025, 0xd9bd82);
       for (const x of [-0.34, 0.42]) ror(fig, [0.04, 0.3, 0], [x, 1.13, 0], 0.014, MORKT);
     },
-    // Zheng He: stort högakterskepp med ribbade röda segel
-    'treasure-junk'(fig) {
-      vatten(fig);
-      platta(fig, [[-0.56, 0.52], [-0.34, 0.46], [-0.3, 0.3], [0.4, 0.3], [0.58, 0.4], [0.42, 0.07], [-0.46, 0.07]], 0.34, TRA);
-      for (const [x, topp, b] of [[-0.24, 0.92, 0.22], [0.05, 1.18, 0.3], [0.36, 0.9, 0.2]]) {
-        ror(fig, [x, 0.28, 0], [x, topp + 0.05, 0], 0.018, MORKT);
-        const h = topp - 0.46;
-        platta(fig, [[x - b / 2, 0.44], [x + b / 2, 0.46], [x + b / 2 + 0.02, topp - 0.08], [x - b / 2 + 0.04, topp]], 0.025, ROTT, 0.035);
-        for (let i = 1; i < 4; i++) stenDel(fig, lada(b + 0.03, 0.014, 0.012), MASSING, x + 0.01, 0.45 + h * i / 4, 0.055, false);
-      }
-    },
     // Cuju: läderboll framför två stolpar med ett nät och en rund öppning
     'cuju-goal'(fig) {
       sockel(fig, 1.0, 0.55, 0xb7a380);
@@ -205,20 +194,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       kon(fig, 0.3, 0.45, 0x8d8a84, -0.32, 0.225, 0.12, 6);
       ror(fig, [0, 0.88, 0], [0, 1.22, 0], 0.012, MORKT);
       platta(fig, [[0, 1.06], [0.24, 1.1], [0.2, 1.15], [0.24, 1.2], [0, 1.22]], 0.012, ROTT);
-    },
-    // Halleys komet 1066: stjärna med bred svans, över ett litet torn
-    'hairy-star'(fig) {
-      sockel(fig, 0.6, 0.35, GRONT);
-      stenDel(fig, lada(0.18, 0.28, 0.18), STEN, -0.22, 0.21, 0);
-      kon(fig, 0.15, 0.18, ROTT, -0.22, 0.44, 0, 4).rotation.y = Math.PI / 4;
-      ror(fig, [0.02, 0.07, -0.05], [0.14, 0.82, -0.05], 0.012, JARN);
-      const c = [0.28, 0.86, 0];
-      klot(fig, 0.13, 0xffe38a, ...c);
-      for (let i = 0; i < 8; i++) {
-        const a = i * Math.PI / 4;
-        ror(fig, c, [c[0] + Math.cos(a) * 0.22, c[1] + Math.sin(a) * 0.22, 0], 0.026, MASSING, 0.003);
-      }
-      for (const [x, y] of [[-0.48, 1.2], [-0.54, 1.02], [-0.5, 0.82]]) ror(fig, c, [x, y, 0], 0.055, 0xf0c95a, 0.006);
     },
     // Zjochovön: sittande slädhund med spetsiga öron och svans
     'sled-dog'(fig) {

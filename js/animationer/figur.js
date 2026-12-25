@@ -60,7 +60,8 @@ export function medFigur(skapa, args) {
       return tid;
     },
     /** Varje bildruta, också när besökaren vrider på slutbilden: figuren står upp på skärmen och är lika stor i alla zoomlägen. */
-    folj() {
+    bild() {
+      inre.bild?.();
       if (marke?.visible) { marke.visible = false; dolt = true; }
       const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
       const px = globe._pxWorld() * pos.distanceTo(kamera) / globe.camera.position.z, liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
