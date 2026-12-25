@@ -740,6 +740,16 @@ test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den
   assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
 });
 
+test('meddelandena (#4964): svaret går efter meddelandet, och Telstars varvtid stämmer med banan', () => {
+  for (const id of ['morses-telegraf-washington-baltimore-1844', 'chappes-telegraf-paris-lille']) {
+    const post = animationer.find(m => m.event === id), { play, reply, received, pulses } = las(post.track);
+    assert.ok(received && pulses === 1 && play[1] - play[0] >= 2800, id); // minst ett helt meddelande hinner fram
+    if (reply) assert.ok(play[1] <= reply[0] && reply[1] - reply[0] >= 2800 && reply[1] <= post.duration, id);
+  }
+  const [, , , , , lagst, hogst, , varv] = las(animationer.find(m => m.event === 'telstar-1-1962').track).rows[0];
+  assert.ok(Math.abs(2 * Math.PI * Math.sqrt((6378 + (lagst + hogst) / 2) ** 3 / 398600) / 60 - varv) < 1.5);
+});
+
 test('uppfinningarna (#4964): tiderna stämmer med källorna, och osäkra tider står som spann', () => {
   const post = id => animationer.find(m => m.event === id), rad = (tr, namn) => tr.rows[tr.places.find(p => p.name.sv === namn).row], ar = r => 105 + r[0] / 12;
   const fulton = las(post('north-river-steamboat-1807').track).rows.map(r => r[1]);
