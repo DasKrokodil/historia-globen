@@ -9,6 +9,7 @@
 // (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
 // Hur de står på marken (lutning och skugga) ligger i js/figurer-mark.js (#4906).
 import { THREE, R, latLonToVec3 } from './globe.js';
+import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { FARDER } from './figurer-farder.js';
@@ -607,6 +608,9 @@ export const VRIDNING = {
   stele: 0.3,
 };
 
+Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
+VRIDNING['camp-gatehouse'] = 0.22;
+
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
@@ -836,7 +840,8 @@ export function createFigurer(app, { bara = null } = {}) {
       if (aktiv && !s.aktiv) s.t0 = nu; // reser sig när året kommer till händelsen, inte när klotet vrids
       s.aktiv = aktiv;
       if (s.mesh) s.mesh.visible = s.skugga.visible = false;
-      const vand = aktiv ? globe.project(s.e._pos).facing : 0;
+      // En animation som döljer händelsernas märken döljer också figurerna, som står i deras ställe (#4904)
+      const vand = aktiv && globe.markerGroup.visible ? globe.project(s.e._pos).facing : 0;
       if (vand > 0.05) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
     }
@@ -851,6 +856,7 @@ export function createFigurer(app, { bara = null } = {}) {
       if (!s.mesh) {
         s.mesh = new THREE.Group();
         FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate());
+        s.mesh.remove(...s.mesh.children.filter(d => d.userData.skugga)); // minnenas egen skugga (#4904): här ligger skuggan på marken i stället
         s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y;
         s.skugga = markskugga(s.mesh, vrid);
         grupp.add(s.skugga, s.mesh);
@@ -858,7 +864,7 @@ export function createFigurer(app, { bara = null } = {}) {
       s.mesh.visible = true; s.skugga.visible = !s.mesh.userData.iLuften; // det som syns på himlen har ingen skugga på marken (#4904)
       const normal = s.e._pos.clone().normalize();
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
-      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
+      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() || MINNEN[s.e.figure] ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.bredd = bredd / px;
       // Två figurer på nästan samma plats (till exempel två verk i samma byggnad) ställs bredvid varandra, så att båda går att trycka på
       const hoger = skarmUpp.clone().cross(normal).normalize();

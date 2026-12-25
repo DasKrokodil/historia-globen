@@ -75,6 +75,7 @@ js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar oc
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldklotet och skogen i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
+js/figurer-minnen.js         3D-figurer för de stilla minnena: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna och vaccinationsnålen mot smittkoppor (#4904)
 js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)

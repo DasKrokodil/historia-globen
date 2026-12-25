@@ -149,7 +149,7 @@ export async function createAnimationer(app) {
 
   // ---------- Förloppet: allt är en funktion av tiden (ms), så att slutbilden är exakt den sista bildrutan ----------
   function rita(ms) {
-    const tid = nu.scen.rita(ms), text = nu.scen.stilla && lugn() && !(smalt.matches && innerHeight < 720) ? nu.post.steps.map(s => t(s.text)).join(' ') : t(stegVid(nu.post.steps, ms).text); // en stilla scen utan förlopp visar hela texten, annars syns bara det sista steget (på en låg mobil skulle den täcka platsen)
+    const tid = nu.scen.rita(ms), text = nu.scen.stilla && lugn() && !kortText() ? nu.post.steps.map(s => t(s.text)).join(' ') : t(stegVid(nu.post.steps, ms).text); // en stilla scen utan förlopp visar hela texten, annars syns bara det sista steget (på en mobil kan den täcka platsen, se kortText)
     if (klocka.dataset.tid !== tid) { klocka.dataset.tid = tid; klocka.textContent = nu.scen.egenKlocka ? tid : ui('animation.clock', { time: tid }); klocka.classList.toggle('lang', !!nu.scen.langKlocka || klocka.textContent.length > 18); }
     if (rubrik.textContent !== text) rubrik.textContent = text;
     if (!$('flat-view').hidden) return;
@@ -220,8 +220,15 @@ export async function createAnimationer(app) {
     handelser.utanSken = pa;
     requestAnimationFrame(() => app.refresh()); // efter den pågående uppdateringen, som kan vara den som stänger animationen
   }
+  /** Rutan slutar under sidhuvudet, och på smal skärm under byggnaden i ett stilla minne. Är texten längre rullar den, så att inget hamnar utanför skärmen (#4904). */
+  function begransa() {
+    if (!nu || ruta.hidden) return;
+    const under = document.querySelector('.masthead').getBoundingClientRect().bottom + (smalt.matches && nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4);
+    ruta.style.maxHeight = `${Math.max(170, Math.round(ruta.getBoundingClientRect().bottom - under))}px`;
+  }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
   function lyft() {
+    begransa();
     if (nu && harRam() && !globe.regionMoved) globe.resetRegion(Math.max(300, framme - performance.now())); // en inflygning som pågår får ta sin tid
     if (!nu || !smalt.matches) return;
     // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
@@ -246,16 +253,22 @@ export async function createAnimationer(app) {
     etiketter.replaceChildren();
     nu = null;
   }
+  /** Utan rörelse visas alla stegens text, men på en låg mobil, och i ett minne med en figur och flera steg, skulle den skymma kartan: där står bara det sista framme och resten under Mer fakta och källor. */
+  const kortText = () => smalt.matches && (innerHeight < 720 || (!!nu.scen.figurText && nu.post.steps.length > 2));
   function visaOm(post) {
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
     // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
+    // Ett minne med en byggnad har en rad till, och då skulle rutan nå upp över provmärkningen på en vanlig dator när hela texten visas, och skjuta upp byggnaden under sidhuvudet på en vanlig mobil.
     // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
-    const lag = smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())), resten = document.createElement(lag ? 'details' : 'span');
-    if (lag) { const s = document.createElement('summary'); s.textContent = ui('detail.imageAbout'); resten.append(s); }
+    const lag = smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
+    if (lag) { const s = document.createElement('summary'); s.textContent = ui(nu?.scen?.stilla ? 'animation.facts' : 'detail.imageAbout'); resten.append(s); }
     om.classList.toggle('kort', lag && !!nu?.scen?.kortRuta); // märkningen och Om bilden på samma rad (#4901)
     om.replaceChildren(mark, ' ', resten);
+    if (nu?.scen?.stilla && lugn() && kortText()) resten.append(`${post.steps.slice(0, -1).map(s => t(s.text)).join(' ')} `);
     resten.append(`${t(post.caption)} `);
+    for (const li of stegen.querySelectorAll('[data-figur]')) li.hidden = !$('flat-view').hidden;
+    if (nu?.scen?.figurText && $('flat-view').hidden) resten.append(`${nu.scen.figurText} `); // figuren finns bara på jordgloben
     if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser.replace(/\.$/, '')}. ` : ''}`);
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
@@ -292,6 +305,7 @@ export async function createAnimationer(app) {
     // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
     stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
     if (nu.scen.platser) { const li = document.createElement('li'); li.textContent = nu.scen.platser; stegen.append(li); }
+    if (nu.scen.figurText) { const li = document.createElement('li'); li.textContent = nu.scen.figurText; li.dataset.figur = ''; li.hidden = !$('flat-view').hidden; stegen.append(li); }
     rubrik.style.minHeight = '';
     const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
     // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden

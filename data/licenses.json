@@ -3346,6 +3346,7 @@
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
+        "wp-bifurcated-needle",
         "wp-big-ben",
         "wp-big-delta",
         "wp-big-hole",
@@ -14674,6 +14675,7 @@
         "ghp-dandi-march-1930",
         "hawaii-aviation-kingsford-smith",
         "landesdenkmalamt-bornholmer-strasse",
+        "landesdenkmalamt-niederkirchnerstrasse",
         "spiegel-jaeger-2009",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
@@ -15520,6 +15522,12 @@
         "unesco-sodra-oland",
         "unesco-whc-19",
         "unesco-whc-decision-konso"
+      ]
+    },
+    {
+      "license": "© USHMM, begränsad användning (bara länkad, ingen text eller bild kopierad)",
+      "sourceIds": [
+        "ushmm-birkenau-entre"
       ]
     },
     {
