@@ -216,7 +216,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       let upp = 0;
       if (f) {
         const lp = lat(hogt.mitt.clone().normalize()), lm = Math.asin(mitt.y), fokal = globe.canvas.clientHeight / (2 * Math.tan(fov * Math.PI / 360)), dist = globe.baseDist / zoom;
-        const topp = u => fokal * R * Math.sin(lp - lm - u) / (dist - R * Math.cos(lp - lm - u)) + hogt.figur.px[1] * 0.95; // pixlar över mitten av den fria ytan
+        const topp = u => fokal * R * Math.sin(lp - lm - u) / (dist - R * Math.cos(lp - lm - u)) + hogt.figur.px[1] * 0.95 + 26; // pixlar över mitten av den fria ytan
         let hog = 0.5;
         for (let i = 0; i < 16; i++) { const u = (upp + hog) / 2; if (topp(u) > (f[1] - f[0]) / 2) upp = u; else hog = u; }
         upp *= 180 / Math.PI;
