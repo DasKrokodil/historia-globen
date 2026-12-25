@@ -143,16 +143,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         for (let r = 0; r < 3; r++) for (const dx of [-0.045, 0.045]) box(fig, 0.045, 0.06, 0.01, MORKT, x + dx, 0.2 + r * 0.14, 0.105, false);
       });
     },
-    // Kalta Minor: bred, kort minaret klädd i kakelband i vitt, grönt och turkost
-    'stub-minaret'(fig) {
-      bas(fig, 0.85, 0.85, 0xb7a380);
-      const farger = [TURKOS, VITT, 0x2f7a55, TURKOS, BLA, VITT, TURKOS, 0x2f7a55, VITT];
-      farger.forEach((f, i) => {
-        const h = i % 3 === 1 ? 0.06 : 0.12, y = 0.06 + farger.slice(0, i).reduce((a, _, k) => a + (k % 3 === 1 ? 0.06 : 0.12), 0);
-        cyl(fig, 0.35 - (y + h) * 0.09, 0.35 - y * 0.09, h, f, 0, y + h / 2, 0, 20, false);
-      });
-      cyl(fig, 0.26, 0.26, 0.03, TEGEL, 0, 0.975, 0, 20);
-    },
     // Kilwas norra bönehall: låg hall av korallsten med pelarrader och platt tak (den stora kupoldelen kom senare)
     'coral-prayer-hall'(fig) {
       const s = 0xd8d0bc;
@@ -195,20 +185,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         for (let i = 1; i < nz - 1; i++) for (const x of [-1, 1]) box(fig, 0.09, 0.11, d / nz - 0.012, 0xd8cfb8, x * (b / 2 - 0.045), y, -d / 2 + (i + 0.5) * d / nz);
       });
       box(fig, 0.22, 0.03, 0.16, MORKT, 0, 0.425, 0, false);
-    },
-    // Mir-i Arab: hög portal med spetsbåge mellan två blå kupoler
-    'twin-dome-madrasa'(fig) {
-      bas(fig, 1.2, 0.65);
-      box(fig, 1.05, 0.42, 0.4, SAND, 0, 0.27, -0.04);
-      for (const x of [-0.34, 0.34]) {
-        cyl(fig, 0.14, 0.14, 0.18, 0xd2b47a, x, 0.57, -0.06, 14);
-        cyl(fig, 0.145, 0.145, 0.05, BLA, x, 0.61, -0.06, 14, false);
-        svarv(fig, [[0.14, 0], [0.18, 0.08], [0.16, 0.18], [0.09, 0.26], [0.008, 0.31]], TURKOS, x, 0.66, -0.06);
-        for (const dx of [-0.09, 0.09]) port(fig, 0.11, 0.22, BLA, x + dx, 0.11, 0.163);
-      }
-      box(fig, 0.42, 0.78, 0.14, SAND, 0, 0.45, 0.19);
-      box(fig, 0.34, 0.66, 0.01, BLA, 0, 0.39, 0.262, false);
-      platt(fig, [[-0.12, 0], [0.12, 0], [0.12, 0.4], [0.07, 0.5], [0, 0.56], [-0.07, 0.5], [-0.12, 0.4]], 0.01, MORKT, 0, 0.06, 0.272, false);
     },
     // Nyatapola: fem tak över varandra på en trappad sockel med trappa
     'five-roof-temple'(fig) {

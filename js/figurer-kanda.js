@@ -60,19 +60,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       }
       box(fig, 0.98, 0.05, 0.42, TEGEL, 0, 0.775, 0);
     },
-    // Gotisk katedral: två höga spetsiga västtorn och långhus
-    'gothic-twin-spires'(fig) {
-      const s = 0x8d877a;
-      bas(fig, 0.9, 0.85);
-      box(fig, 0.34, 0.42, 0.62, s, 0, 0.27, -0.06);
-      tak(fig, 0.34, 0.62, 0.22, 0x55606a, 0, 0.48, -0.06);
-      for (const x of [-0.2, 0.2]) {
-        box(fig, 0.22, 0.75, 0.22, s, x, 0.435, 0.24);
-        spets(fig, 0.2, 0.55, 0x777164, x, 0.81, 0.24);
-        for (const y of [0.45, 0.65]) port(fig, 0.06, 0.13, MORKT, x, y, 0.352);
-      }
-      port(fig, 0.12, 0.2, MORKT, 0, 0.06, 0.253);
-    },
     // Karlsbron: stenbro på valv med brotorn
     'bridge-tower'(fig) {
       box(fig, 1.15, 0.03, 0.5, VATTEN, 0, 0.015, 0);
@@ -139,16 +126,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
         cyl(fig, 0.022, 0.03, 0.34, TRA, x, 0.21, z, 6);
         kupol(fig, 0.15, 0x3f6338, x, 0.37, z, 0.6);
       }
-    },
-    // Moské med stor kupol och två smala minareter
-    'domed-mosque'(fig) {
-      bas(fig, 1.15, 0.75);
-      box(fig, 0.66, 0.3, 0.48, STEN, 0, 0.21, 0);
-      cyl(fig, 0.2, 0.2, 0.08, STEN, 0, 0.4, 0, 12);
-      kupol(fig, 0.21, TURKOS, 0, 0.44, 0, 1.1);
-      cyl(fig, 0.004, 0.02, 0.1, GULD, 0, 0.72, 0, 6, false);
-      for (const x of [-0.44, 0.44]) { cyl(fig, 0.04, 0.05, 0.74, VITT, x, 0.43, 0.1, 10); cyl(fig, 0.065, 0.065, 0.03, STEN, x, 0.66, 0.1, 10); kon(fig, 0.048, 0.17, TURKOS, x, 0.885, 0.1, 10); }
-      for (const x of [-0.2, 0, 0.2]) port(fig, 0.09, x ? 0.16 : 0.22, MORKT, x, 0.06, 0.242);
     },
     // Lerarkitektur i Timbuktu: kägelformad minaret med utstickande trästockar
     'mud-minaret'(fig) {
