@@ -131,13 +131,14 @@ export class Foremal {
 /**
  * Bygger figuren i små steg (en generator, så att kartan inte hackar). former: kedjor, plagg och plattor; farger: ytans namn → hexvärde
  * eller funktion({ x, y, z, nx, ny, nz, n }) → [r, g, b]; foremal: funktion som fyller ett Foremal. fig.userData.steg: grövre nät för trupper (js/figurer-trupper.js).
+ * fri: en kroppsdel i egna koordinater, utan mörkare ton mot marken (js/figurer-arter.js).
  */
-export function* skulpt(fig, { former, farger, foremal = null, steg = fig.userData.steg ?? 0.0105 }) {
+export function* skulpt(fig, { former, farger, foremal = null, steg = fig.userData.steg ?? 0.0105, fri = false }) {
   const f = kropp(former), slitet = hex(0x3a3128);
   f.lo = f.lo.map(v => v - 0.015); f.hi = f.hi.map(v => v + 0.015); // mjuka övergångar buktar ut lite utanför formernas egna lådor
   const m = yield* skulptera(f, q => {
     const n = brus(q.x * 26, q.y * 26, q.z * 26), c = farger[q.del] ?? STEN, bas = dampa(typeof c === 'function' ? c({ ...q, n }) : hex(c));
-    return bland(bas, slitet, 0.1 * mjuk(0.45, 0.95, n) + 0.22 * (1 - mjuk(0, 0.35, q.y))); // lite slitet, och mörkare nertill mot marken
+    return bland(bas, slitet, 0.1 * mjuk(0.45, 0.95, n) * (fri ? 0.4 : 1) + (fri ? 0 : 0.22 * (1 - mjuk(0, 0.35, q.y)))); // lite slitet, och mörkare nertill mot marken
   }, { steg, skrovlig: 0.0007, korn: 120 });
   const yta = new THREE.BufferGeometry();
   yta.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
