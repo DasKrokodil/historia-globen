@@ -3,6 +3,30 @@
 **Datum:** 2026-12-23. **Status:** godkänd av DasKrokodil ([beslut](../beslut/2026-12-23-storstadningen.md)), inte startad. Inget är byggt.
 Tar över och breddar #4103 (UX-studie 2) och #4456 (göra sidan mindre tråkig).
 
+## Huvudfrågan: ett tema i taget (tillägg 2026-12-25)
+
+**Ska besökaren välja ett tema (krig, religion, kultur, språkhistoria …) i stället för att tända många lager samtidigt, och hur
+hänger helheten då ihop?** Allt annat i planen är underordnat den frågan.
+
+I dag finns fyra sätt att välja vad man ser: 22 lager, 8 förval, 22 teman och 36 turer. Hypotesen att pröva är att de blir
+**ett** val: ett tema är en egen vy med sin egen form (språkhistoria visar till exempel ord och släktskap, inte ännu ett lager),
+och fri blandning av lager försvinner.
+
+Varje koncept ska visa:
+
+- hur man väljer tema, byter och hittar hem, och hur menyerna delas upp,
+- **bilden först:** ett kort visar högst två meningar, resten bakom "mer",
+- källorna bakom en diskret knapp, fortfarande ett tryck bort,
+- hur något kan berättas i steg, med animation,
+- vad medaljerna (provläget `?prova=medaljer`) kan bära.
+
+## Saknas-listan (tillägg 2026-12-25)
+
+Medan allt gås igenom samlas det som **saknas** i en lista i `docs/`: en stor världshändelse, en viktig person, ett kort, en
+animation, en 3D-figur, en bild eller en medalj. Per rad: vad, vilket tema, vilken form, varför det är viktigt (enligt
+måttstocken) och en källa att öppna. En kandidat ur minnet är bara en kandidat och förs inte in i `data/` förrän källan är
+öppnad. Agenten **Luckletaren** letar luckor per tema och **Gestaltaren** föreslår formen. Listan blir egna issues efter valet.
+
 ## Varför den fortfarande känns rörig
 
 Mätt 2026-12-23 (Chromium, första besöket):
@@ -46,17 +70,11 @@ bevisen och skickar tillbaka tomma eller tunna rutor. Nya funktioner som tillkom
 
 Fel från fas 1 rättas inte direkt, utom krascher, faktafel och sådant som stänger ute en besökare. Mycket kan försvinna i fas 4.
 
-### Kombinationerna i fas 1
+### Vad som provas i fas 1 (ändrat 2026-12-25)
 
-Sidan hade 22 lager att slå på 2026-12-25. Alla blandningar av dem är över 4 miljoner och går inte att prova. Därför:
-
-- **alla par** av lager (231) på mobil, surfplatta och dator,
-- **alla tre** (1 540) automatiskt på en skärm,
-- alla förval, och allt på samtidigt,
-- lager × lägen (tur, lektion, fokus, jämför, intervall, platt karta, gammal karta, jordens historia) × språk × skärm i par,
-- varje meny och undermeny öppnad i varje läge, och sedan stängd.
-
-Bilder som instrumentet flaggar granskas av en agent. Antalet körda och flaggade kombinationer redovisas.
+Alla blandningar av lager provas **inte**, eftersom målet är teman. Fas 1 provar varje lager för sig, varje förval, tema och tur,
+allt på samtidigt (värsta fallet), varje meny och undermeny i varje läge, och teman × språk × skärm. När ett koncept är valt
+provas dess teman grundligt.
 
 ## Agenterna
 
@@ -65,7 +83,7 @@ Bilder som instrumentet flaggar granskas av en agent. Antalet körda och flaggad
 | Agent | Uppdrag |
 |---|---|
 | Kartläggaren | Funktionslistan och måtten |
-| Kombinatören | Parvisa kombinationer av lager, lägen, språk och skärmar |
+| Kombinatören | Varje lager, förval, tema, tur och meny, i alla lägen, språk och skärmar |
 | Kaosapan | Slumpklick, snabba tryck, vridning, bakåtknappen, omladdning mitt i ett läge |
 | Tumtestaren | Riktiga pekhändelser på 400 px, liggande telefon och surfplatta |
 | Återvändaren | Delade länkar, sparade val, långsamt nät, avbruten laddning |
@@ -114,12 +132,14 @@ före och efter. Krig prövas först. Ingen data ändras eller raderas under gen
 | Rörelsegranskaren | Varje animation: kameraflygningar, årsbyten, markörer, paneler, ark, uppspelning, filmer och figurer. Filmar, mäter hack, trycker mitt i rörelsen, provar två rörelser samtidigt och Lugn rörelse. Säger vilka som ska bort. |
 | Språkgranskaren och `sprak-en`, `-de`, `-es`, `-fr` | Varje synlig text: klarspråk, samma ord för samma sak, ålder, för lång text, text som inte får plats. |
 
-Molnmiljön saknar grafikkort, så att rörelserna **flyter** kan bara avgöras på en riktig dator och telefon. Koppla in datorn vid
-körningen (Remote Control) eller gå igenom Rörelsegranskarens checklista själv.
+Allt körs i molnmiljön; ingen egen dator kopplas in (2026-12-25). Den saknar grafikkort, så Rörelsegranskaren bedömer filmer och
+mätningar men kan inte lova att rörelserna **flyter** på en riktig enhet. Den lämnar en kort checklista som kan gås igenom på telefon.
 
 ### Vilda idéer (fas 3), ett tvång var
 
-1. **En sak i taget:** inga lager.
+Alla sju svarar på huvudfrågan om teman, var och en med sitt tvång.
+
+1. **Temat som egen värld:** varje tema ser ut och fungerar på sitt eget sätt.
 2. **Inga knappar:** bara globen och gester.
 3. **Ingen glob i mitten:** vad om globen inte är huvudsaken?
 4. **Allt är spel.**
