@@ -1,6 +1,6 @@
-// Provläget 3D-figurer (#4901): vandraren med käpp, som DasKrokodil valde (förslag B) och som ska ersätta brickan i rutterna när han har godkänt
-// formen. +y upp, +z fram. Ingen fotplatta: skorna är lägst, i y = 0,05, och skuggan på marken ritas av den som ställer ut figuren. En resenär i
-// allmänhet, inte en verklig person: inga ansiktsdrag och inga tecken för ett visst folk eller en viss tro (docs/beslut/2026-12-25-vandrarfigur-forslag.md).
+// Vandraren med käpp (#4901), vald och godkänd av DasKrokodil: går i Ibn Battutas resa (FIGURER_3D i js/animationer/rutt.js). +y är upp, han går åt +x,
+// skorna står i y = 0 och höjden är 1. En resenär i allmänhet, inte en verklig person: inga ansiktsdrag och inga tecken för ett visst folk eller en
+// viss tro (docs/beslut/2026-12-25-vandrarfigur-forslag.md).
 import { THREE } from './globe.js';
 
 /** Värdet vid x mellan punkterna [x, ...värden], mjukt mellan dem. */
@@ -41,8 +41,11 @@ const kula = (fig, [x, y, z], [a, b, c], farg, ljus = () => 1) => yta(fig, (u, v
   return [x + Math.sin(u * TAU) * s * a, y + h * b, z + Math.cos(u * TAU) * s * c, ljus(u, v)];
 }, farg, 20, 14);
 
-/** Vandraren: cirka 1,5 hög, huvudet en sjundedel av längden. Ansiktet ligger i skugga och har inga drag: ingen verklig person. */
-export function vandraren(fig) {
+/** Byggs cirka 1,6 hög och vänd åt +z, och skalas sedan: huvudet en sjundedel av längden. Ansiktet ligger i skugga och har inga drag: ingen verklig person. */
+export function vandraren(figur) {
+  const fig = new THREE.Group();
+  fig.scale.setScalar(1 / 1.57); fig.position.y = -0.045 / 1.57; fig.rotation.y = Math.PI / 2;
+  figur.add(fig);
   const MANTEL = 0x7d5139, DRAKT = 0xb39d72, SJAL = 0xc4b189, SKINN = 0x8f6544, STOVEL = 0x3d2b1d, TRA = 0x76532f, SACK = 0xa08a60;
   const lut = y => 0.13 * Math.max(0, (y - 0.3) / 1.1) ** 1.3; // hela kroppen lutar framåt i steget
   // Benen i ett långt steg: hälen i marken fram, tån kvar bak
