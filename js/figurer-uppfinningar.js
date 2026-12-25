@@ -44,30 +44,11 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.6, 0.07, 0.42), 0x8a5f32, 0, 0.36, 0.04);
       stenDel(fig, lada(0.34, 0.012, 0.28), VITT, 0, 0.4, 0.08, false);
     },
-    // Tidigt linsteleskop: långt smalnande rör på ett stativ
-    telescope(fig) {
-      for (const [x, z] of [[-0.3, 0.2], [0.3, 0.2], [0, -0.3]]) ror(fig, [0, 0.55, 0], [x, 0, z], 0.022, MORKT);
-      ror(fig, [-0.55, 0.42, 0], [0.55, 0.94, 0], 0.05, TRA, 0.09);
-      for (const [a, b] of [[0.0, 0.07], [0.46, 0.53], [0.93, 1.0]]) {
-        const p = t => [-0.55 + 1.1 * t, 0.42 + 0.52 * t, 0];
-        ror(fig, p(a), p(b), 0.06 + 0.04 * a, MASSING, 0.06 + 0.04 * b);
-      }
-    },
     // Pappersark som hänger på tork
     'paper-sheets'(fig) {
       for (const x of [-0.55, 0.55]) stenDel(fig, stolpe(0.03, 0.03, 0.85, 8), TRA, x, 0.425, 0);
       stenDel(fig, lada(1.14, 0.04, 0.04), TRA, 0, 0.85, 0);
       for (const [x, h] of [[-0.34, 0.5], [0.02, 0.56], [0.37, 0.46]]) stenDel(fig, lada(0.29, h, 0.015), VITT, x, 0.83 - h / 2, 0);
-    },
-    // Kompass: rund dosa med röd och vit nål
-    compass(fig) {
-      stenDel(fig, stolpe(0.5, 0.46, 0.14, 24), TRA, 0, 0.07, 0);
-      stenDel(fig, stolpe(0.43, 0.43, 0.02, 24), VITT, 0, 0.15, 0, false);
-      for (const [r, farg] of [[0, ROTT], [Math.PI, SVART]]) {
-        const spets = stenDel(fig, new THREE.ConeGeometry(0.085, 0.38, 4), farg, Math.sin(r + 0.5) * 0.19, 0.19, Math.cos(r + 0.5) * 0.19, false);
-        spets.rotation.set(Math.PI / 2, 0, -(r + 0.5), 'XYZ'); spets.scale.z = 0.35;
-      }
-      stenDel(fig, halvklot(0.05), MASSING, 0, 0.19, 0, false);
     },
     // Enkel knapptelefon med skärm, som M-Pesa användes på
     'mobile-phone'(fig) {
@@ -88,15 +69,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.24, 0, 0.24]) ror(fig, [x, 1.16, 0], [x * 0.2, 0.3, 0], 0.007, MORKT);
       stenDel(fig, lada(0.34, 0.22, 0.24), STEN, 0, 0.18, 0.04);
       stenDel(fig, new THREE.ConeGeometry(0.25, 0.14, 4), ROTT, 0, 0.36, 0.04).rotation.y = Math.PI / 4;
-    },
-    // Leeuwenhoeks enlinsmikroskop: liten mässingsplatta med lins, nål och skruv
-    'simple-microscope'(fig) {
-      sockel(fig, 0.6, 0.35, TRA);
-      stenDel(fig, lada(0.4, 0.82, 0.05), MASSING, 0, 0.52, 0);
-      stenDel(fig, new THREE.TorusGeometry(0.075, 0.025, 6, 18), MORKT, 0, 0.72, 0.03, false);
-      stenDel(fig, halvklot(0.06), 0xbfe3f2, 0, 0.72, 0.03, false).rotation.x = Math.PI / 2;
-      ror(fig, [0.04, 0.02, 0.09], [0.01, 0.66, 0.09], 0.018, JARN, 0.004);
-      for (let i = 0; i < 5; i++) stenDel(fig, new THREE.TorusGeometry(0.035, 0.012, 5, 10), JARN, 0.04, 0.14 + i * 0.05, 0.09, false).rotation.x = Math.PI / 2;
     },
     // Ulugh Begs sextant: en stor båge av sten mellan två murar
     'sextant-arc'(fig) {

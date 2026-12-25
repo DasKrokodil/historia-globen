@@ -18,6 +18,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans (`manfard.js`). `komet.js`, `meteor.js` och `luftexplosion.js` använder kurvan och spåret och hämtar kroppen i `js/figurer-himmel.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
+| `js/animationer/slagfalt.js` | Scenen för slagen i tidsålderns stil; `tidsstil.js` äger stilarna och `js/figurer-trupper.js` trupperna och skeppen |
 | `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
 | `js/animationer/sjoslag.js` | Försöket Midway i 3D, bara med `krig3d` |
 | `js/figurer-rymd-och-teknik.js` | 3D-figurerna i `raket`, `uppfart`, `satellit`, `signal`, `manfard` och `spridning`, se nedan |
@@ -37,7 +38,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 
 `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `uppfart`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
-`strid` (ett slag som schematisk skiss) är också byggd, se "Slaget: strid" längre ned.
+`strid` (ett slag som schematisk skiss) och `slagfalt` (ett slag i tidsålderns stil) är också byggda, se avsnitten längre ned.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -56,6 +57,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
+| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Hattin 1187, Hansan 1592, Riachuelo 1865 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
@@ -320,6 +322,20 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Slaget i tidsålderns stil: `slagfalt`
+Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i tidsålderns bildteknik (#4925, [beslut 2026-12-25](beslut/2026-12-25-slag-stil-efter-tidsalder-4925.md)). Filen har samma fält som `strid` (`frame`, `sides`, `terrain`, `units`, `rows`, `times`), men i stället för `era` och `kind`:
+
+- `style`: `mural` (väggmålning, antiken), `manuscript` (handskrift, medeltiden), `engraving` (kopparstick, tidigmodern tid), `lithograph` (litografi, 1800-talet), `photo` (svartvitt foto, världskrigen) och `film` (blekt färgfilm, efter 1945). En stil per tidsålder i hela världen; `js/animationer/tidsstil.js` äger färger, linjer, papper och ram.
+- `ground`: `grass`, `sand`, `earth`, `snow` eller `sea`. På `sea` blir en `area` med eget `ground` land.
+- `figure` för varje trupp: figuren i `js/figurer-trupper.js`. Där står också om den skjuter pilar, kastar spjut eller ger rök. En ny figur läggs till där och i `figure` i `schemas/animation-track.schema.json`.
+- **Fanorna:** varje trupp har en fana, trekantig för den första sidan och fyrkantig för den andra, så att sidorna skiljs åt utan färg. Samma tecken står i skylten med sidans namn och i Platt karta. Lägg skyltarna (`at` i `sides`) strax norr om skissen, så att de aldrig täcker en trupp.
+- `night`: från och till vilken millisekund det är natt i bilden.
+- `name` och `named` på en trupp: ett fartygs eget namn och när det visas, när texten handlar om just det. Aldrig en person.
+- `scale`: mindre figurer när de annars går in i varandra.
+- `terrain` har också `hill` (`size` är radien i två led, `height` höjden), `prop` (`tree`, `bush`, `tent`, `palisade`; varje punkt är x, y, vridning och storlek) och `smoke` (rök ur gräs under `show`).
+
+En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Reglerna för källorna och tonen är samma som för `strid`, utom att trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut lämnar en svag form. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.
 
 ## Försöket med ett slag i 3D: `sjoslag`
 `?prova=animationer,krig3d&visa=slaget-vid-midway` ([beslut 2026-12-25](beslut/2026-12-25-midway-3d-forsok-4904.md)). Utan `krig3d` spelas den vanliga skissen och varken filen eller scenen hämtas. Posten, texterna och klockslagen (`times`) står i `data/prova-krig3d.json` och ersätter Midways post ur `data/moments.json`; sluttexten ska vara densamma i båda. Varje steg är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Bygg inga fler slag så förrän DasKrokodil har bestämt sig.
