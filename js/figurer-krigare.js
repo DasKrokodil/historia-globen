@@ -166,19 +166,21 @@ export function krigare() {
       };
       return skulpt(fig, {
         former: [
-          ...manniska(h, { delar: { bal: 'pals', overarm: 'pals', underarm: 'pals', lar: 'pals', vad: 'pals', fot: 'sandal' }, tjock: { bal: 0.02, overarm: 0.014, underarm: 0.012, lar: 0.014, vad: 0.012 } }),
+          ...manniska(h, { delar: { bal: 'pals', overarm: 'pals', underarm: 'pals', lar: 'pals', vad: 'pals' }, tjock: { bal: 0.02, overarm: 0.014, underarm: 0.012, lar: 0.014, vad: 0.012 } }),
           plagg([[0.68, 0.15, 0.122], [0.82, 0.13, 0.104], [1.0, 0.145, 0.108], [1.1, 0.14, 0.09], [1.17, 0.07, 0.058]], { veck: { n: 6, djup: 0.005 }, k: 0.03, del: 'pals' }),
-          // Hjälmen: skalle, överkäke och underkäke runt bärarens ansikte
-          kedja([[0, 1.29, -0.045, 0.098], [0, 1.365, -0.01, 0.098, 1.02]], { k: 0.02, del: 'pals' }),
-          kedja([[0, 1.395, 0.05, 0.06, 1.15], [0, 1.385, 0.125, 0.044, 1.25], [0, 1.372, 0.165, 0.034, 1.2]], { k: 0.03, del: 'pals' }),
-          kedja([[0, 1.38, 0.2, 0.014, 1.4], [0, 1.372, 0.203, 0.01, 1]], { k: 0.006, del: 'nos' }),
-          kedja([[-0.076, 1.24, 0.0, 0.028], [-0.055, 1.205, 0.085, 0.024], [0, 1.2, 0.13, 0.022, 1.3], [0.055, 1.205, 0.085, 0.024], [0.076, 1.24, 0.0, 0.028]], { k: 0.015, del: 'pals' }),
-          ...[-1, 1].map(s => kedja([[s * 0.068, 1.435, -0.03, 0.03, 1.1], [s * 0.082, 1.472, -0.032, 0.016]], { k: 0.01, del: 'pals' })),
-          ...[-1, 1].map(s => kedja([[s * 0.05, 1.425, 0.082, 0.013], [s * 0.051, 1.426, 0.084, 0.013]], { k: 0.002, del: 'nos' })),
+          // Hjälmen: bärarens ansikte syns i det öppna gapet, nosen sitter ovanför pannan och underkäken under hakan
+          kedja([[0, 1.24, -0.055, 0.06, 1.15], [0, 1.33, -0.06, 0.08, 1.05], [0, 1.4, -0.03, 0.078, 1.1]], { k: 0.02, del: 'pals' }),
+          kedja([[0, 1.43, 0.02, 0.056, 1.25], [0, 1.432, 0.085, 0.042, 1.35], [0, 1.42, 0.125, 0.033, 1.35]], { k: 0.025, del: 'pals' }),
+          kedja([[0, 1.428, 0.158, 0.012, 1.6], [0, 1.42, 0.16, 0.009, 1.2]], { k: 0.005, del: 'nos' }),
+          ...[-1, 1].map(s => kedja([[s * 0.078, 1.38, -0.01, 0.022], [s * 0.08, 1.29, -0.012, 0.02], [s * 0.066, 1.215, 0.02, 0.02], [0, 1.196, 0.075, 0.018]], { k: 0.012, del: 'pals' })),
+          ...[-1, 1].map(s => kedja([[s * 0.066, 1.47, -0.035, 0.028, 1.1], [s * 0.08, 1.508, -0.037, 0.015]], { k: 0.01, del: 'pals' })),
+          ...[-1, 1].map(s => kedja([[s * 0.046, 1.472, 0.045, 0.012], [s * 0.047, 1.473, 0.047, 0.012]], { k: 0.002, del: 'nos' })),
+          ...[0, 1].map(i => platta([0.042, 0.012, 0.106], { r: 0.01, pos: [(h.vrist[i][0] + h.ta[i][0]) / 2, 0.01, (h.vrist[i][2] + h.ta[i][2]) / 2], rot: [0, Math.atan2(h.ta[i][0] - h.vrist[i][0], h.ta[i][2] - h.vrist[i][2]), 0], del: 'sandal' })),
+          ...[0, 1].map(i => kedja([[...h.vrist[i].map((v, k) => v + (k === 1 ? 0.004 : 0)), 0.039], [...h.vrist[i].map((v, k) => v + (k === 1 ? 0.03 : 0)), 0.039]], { k: 0.003, del: 'sandal' })),
         ],
-        farger: { pals, nos: 0x211a15, sandal: STEN },
+        farger: { pals, nos: 0x211a15, sandal: 0x84483a },
         foremal(b) {
-          for (const s of [-1, 1]) { b.lagg(new THREE.ConeGeometry(0.011, 0.05, 6), 0xd8cfb8, { pos: [s * 0.038, 1.325, 0.155], rot: [Math.PI, 0, 0] }); b.lagg(new THREE.ConeGeometry(0.009, 0.036, 6), 0xd8cfb8, { pos: [s * 0.036, 1.232, 0.128] }); }
+          for (const s of [-1, 1]) b.lagg(new THREE.ConeGeometry(0.008, 0.03, 6), 0xd8cfb8, { pos: [s * 0.042, 1.385, 0.125], rot: [Math.PI, 0, 0] });
           const p = [0.265, 0.84, 0.205], rot = [-0.05, 0.3, 0], o = new THREE.Object3D(); o.position.set(...p); o.rotation.set(...rot); o.updateMatrix();
           const pa = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(o.matrix).toArray();
           b.lagg(skalad(0.2, 0.2, 0.012, () => 1, 26, 80), (x, y) => { const r = Math.hypot(x, y); return r > 0.178 ? 0x4e7672 : y > 0.02 && Math.abs(y - 0.085) < 0.018 ? 0xb39a55 : y < -0.02 && Math.abs(y + 0.045 - x * x * 3) < 0.02 ? 0xb39a55 : 0x87453a; }, { pos: p, rot });
@@ -198,16 +200,15 @@ export function krigare() {
     'zulu-warrior'(fig) {
       const h = hallning({ bage: [[-0.2, 0.895, 0.0], [0.21, 0.9, 0.02]], hand: [[-0.245, 0.74, 0.14], [0.25, 0.8, 0.14]] });
       const FRANS = 0xbdb196;
-      const frans = q => { const v = Math.atan2(q.x, q.z); return ton(FRANS, 0.88 + 0.2 * Math.sin(v * 22 + brus(v * 5, q.y * 5, 0) * 2)); };
+      const frans = q => { const v = Math.atan2(q.x, q.z); return ton(FRANS, 0.9 + 0.17 * Math.sin(v * 26 + brus(v * 5, q.y * 5, 0) * 2)); };
       const manschett = (i, a, b, r0, r1) => kedja([[...a, r0], [...b, r1]], { k: 0.003, del: i });
       const m = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
       return skulpt(fig, {
         former: [
           ...manniska(h),
-          plagg([[0.47, 0.19, 0.155, 0.012, 0.018], [0.6, 0.165, 0.134, 0.006, 0.01], [0.85, 0.118, 0.094]], { veck: { n: 22, djup: 0.007 }, k: 0.003, del: 'frans' }),
-          plagg([[0.6, 0.18, 0.148, 0.006, 0.01], [0.74, 0.146, 0.118], [0.87, 0.118, 0.094]], { veck: { n: 22, djup: 0.007, fas: 1 }, k: 0.003, del: 'frans' }),
-          plagg([[0.83, 0.135, 0.11], [0.98, 0.144, 0.108], [1.1, 0.126, 0.086], [1.18, 0.06, 0.052]], { veck: { n: 22, djup: 0.006, fas: 2 }, k: 0.003, del: 'frans' }),
-          ...[0, 1].flatMap(i => [manschett('frans', m(h.axel[i], h.bage[i], 0.42), m(h.axel[i], h.bage[i], 0.86), 0.05, 0.057), manschett('frans', m(h.kna[i], h.vrist[i], 0.06), m(h.kna[i], h.vrist[i], 0.46), 0.052, 0.062)]),
+          plagg([[0.47, 0.19, 0.155, 0.012, 0.018], [0.6, 0.165, 0.134, 0.006, 0.01], [0.85, 0.118, 0.094]], { veck: { n: 26, djup: 0.004 }, k: 0.003, del: 'frans' }),
+          plagg([[0.83, 0.135, 0.11], [0.98, 0.144, 0.108], [1.1, 0.126, 0.086], [1.18, 0.06, 0.052]], { veck: { n: 26, djup: 0.004, fas: 2 }, k: 0.003, del: 'frans' }),
+          ...[0, 1].flatMap(i => [manschett('frans', m(h.axel[i], h.bage[i], 0.42), m(h.axel[i], h.bage[i], 0.86), 0.043, 0.047), manschett('frans', m(h.kna[i], h.vrist[i], 0.06), m(h.kna[i], h.vrist[i], 0.4), 0.05, 0.052)]),
           kedja([[0, 1.335, -0.018, 0.071, 0.92], [0, 1.35, -0.012, 0.067, 0.92]], { k: 0.004, del: 'har' }),
           ...[0, 1].map(i => kedja([[...m(h.bage[i], h.hand[i], 0.76), 0.03], [...m(h.bage[i], h.hand[i], 0.8), 0.03]], { k: 0.003, del: 'ring' })),
         ],
@@ -231,12 +232,12 @@ export function krigare() {
       return skulpt(fig, {
         former: [
           ...manniska(h, { delar: { bal: 'vit', overarm: 'vit', underarm: 'vit', lar: 'byxa', vad: 'byxa' }, tjock: { overarm: 0.012, underarm: 0.009, lar: 0.016, vad: 0.013 } }),
-          plagg([[0.46, 0.2, 0.158, 0.014, 0.018], [0.65, 0.158, 0.126, 0.006, 0.01], [0.85, 0.12, 0.095]], { veck: { n: 11, djup: 0.017 }, del: 'vit' }),
+          plagg([[0.33, 0.212, 0.168, 0.022, 0.022], [0.6, 0.168, 0.134, 0.008, 0.012], [0.85, 0.12, 0.095]], { veck: { n: 11, djup: 0.017 }, del: 'vit' }),
           plagg([[0.85, 0.122, 0.096], [0.99, 0.143, 0.106, 0, 0.004], [1.1, 0.147, 0.09], [1.175, 0.066, 0.055]], { veck: { n: 6, djup: 0.004 }, k: 0.02, del: 'vit' }),
           plagg([[0.805, 0.134, 0.11], [0.84, 0.138, 0.114], [0.88, 0.132, 0.107]], { ring: { hojd: 0.025, djup: 0.006 }, del: 'skarp' }),
           kedja([[0.09, 1.145, 0.07, 0.009, 2], [0.03, 1.05, 0.118, 0.009, 2.2], [-0.05, 0.95, 0.114, 0.009, 2.2], [-0.115, 0.87, 0.075, 0.009, 2]], { k: 0.003, del: 'lader' }),
           kedja([[0.09, 1.145, 0.05, 0.009, 2], [0.07, 1.165, -0.01, 0.009, 2], [0, 1.05, -0.1, 0.009, 2.2], [-0.115, 0.87, -0.06, 0.009, 2]], { k: 0.003, del: 'lader' }),
-          plagg([[1.318, 0.078, 0.09], [1.345, 0.083, 0.095], [1.385, 0.083, 0.092], [1.41, 0.068, 0.076], [1.418, 0.03, 0.034]], { del: 'mossa' }),
+          plagg([[1.33, 0.071, 0.081], [1.355, 0.073, 0.083], [1.385, 0.07, 0.079], [1.4, 0.052, 0.058], [1.405, 0.02, 0.022]], { del: 'mossa' }),
         ],
         farger: { vit: VIT, byxa: 0xb7af9b, skarp: 0x7d4439, lader: LADER, mossa: 0x3c414b },
         foremal(b) {

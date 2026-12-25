@@ -7,7 +7,7 @@ import { kedja, kropp, skulptera, bland, brus, mjuk } from './jordens-skulptur.j
 
 export const hex = h => [(h >> 16) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 /** Kroppens ton på huvud, händer och bara ben: en och samma stenton för alla figurer. Den är ingen hudfärg. */
-export const STEN = 0x857c6d;
+export const STEN = 0x989590;
 
 /** Alla färger dras mot en gemensam varm gråton, så att figurerna hör ihop och läses som typer. */
 const dampa = ([r, g, b]) => { const l = 0.3 * r + 0.59 * g + 0.11 * b; return bland([r, g, b], [l * 1.04, l * 0.985, l * 0.9], 0.36); };
