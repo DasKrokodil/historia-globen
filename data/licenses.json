@@ -459,12 +459,16 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "abc-color-paraguay-1842",
         "chnm-slaveriet-haiti",
+        "cndh-chilpancingo-1813",
         "cndh-guerrero-1829",
+        "elperuano-trujillo-1820",
         "europaradet-romer-valakiet-moldavien",
         "fn-obokata-mauretanien-2023",
         "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
+        "herodote-kuba-1868",
         "jenne-china-slavery",
         "johns-2014-anaweka-waka",
         "mjp-dekretet-1848",
@@ -472,6 +476,7 @@
         "nationaal-archief-slavenregisters",
         "planalto-lei-3353-1888",
         "slavery-abolition-act-1833-lagtext",
+        "unam-mexiko-1821-1824",
         "unesco-tunisien-slaveriet"
       ]
     },
@@ -485,12 +490,16 @@
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "snl-avkolonisering",
+        "snl-brasils-historie",
+        "snl-cubas-historie",
         "snl-empire-state-building",
+        "snl-haitis-historie",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
         "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
+        "snl-perus-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
@@ -498,6 +507,7 @@
         "snl-slaveri",
         "snl-surinams-historie",
         "snl-thailands-historie",
+        "snl-venezuelas-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -12492,9 +12502,13 @@
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
+        "hsg-argentina",
         "hsg-cypern",
         "hsg-erkannanden",
+        "hsg-kuba",
         "hsg-malta",
+        "hsg-paraguay",
+        "hsg-venezuela",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
