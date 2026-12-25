@@ -7,7 +7,7 @@ import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
-const utanSlag = animationer.filter(m => !['strid', 'slagfalt'].includes(m.scene)); // slagen har egna prov
+const utanSlag = animationer.filter(m => !['strid', 'slagfalt', 'sjoslag'].includes(m.scene)); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
@@ -24,7 +24,7 @@ test('mätvärdena ligger i egna filer: varje track finns och har rader enligt c
     assert.equal(m.track, `data/animationer/${m.event}.json`);
     if (m.events) continue; // en serie har inga mätvärden, se provet för serien
     const { columns, rows, source } = las(m.track);
-    assert.ok(rows.every(r => r.length === columns.length), m.event);
+    if (m.scene !== 'sjoslag') assert.ok(rows.every(r => r.length === columns.length), m.event);
     assert.ok(m.sources.includes(source), m.event);
   }
 });

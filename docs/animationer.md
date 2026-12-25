@@ -20,7 +20,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
 | `js/animationer/slagfalt.js` | Scenen för slagen i tidsålderns stil; `tidsstil.js` äger stilarna och `js/figurer-trupper.js` trupperna och skeppen |
 | `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
-| `js/animationer/sjoslag.js` | Försöket Midway i 3D, bara med `krig3d` |
+| `js/animationer/sjoslag.js` | Slaget vid Midway i 3D: en egen scen per steg på öppet hav |
 | `js/figurer-rymd-och-teknik.js` | 3D-figurerna i `raket`, `uppfart`, `satellit`, `signal`, `manfard` och `spridning`, se nedan |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
@@ -57,7 +57,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
-| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
+| Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879 |
 | Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Panipat 1526, Hansan 1592, Gettysburg 1863, Riachuelo 1865, Adwa 1896, El Alamein 1942, Inchon 1950 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
@@ -339,8 +339,8 @@ Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i 
 
 En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Reglerna för källorna och tonen är samma som för `strid`, utom att trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut lämnar en svag form. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.
 
-## Försöket med ett slag i 3D: `sjoslag`
-`?prova=animationer,krig3d&visa=slaget-vid-midway` ([beslut 2026-12-25](beslut/2026-12-25-midway-3d-forsok-4904.md)). Utan `krig3d` spelas den vanliga skissen och varken filen eller scenen hämtas. Posten, texterna och klockslagen (`times`) står i `data/prova-krig3d.json` och ersätter Midways post ur `data/moments.json`; sluttexten ska vara densamma i båda. Varje steg är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Bygg inga fler slag så förrän DasKrokodil har bestämt sig.
+## Midway i 3D: `sjoslag`
+`?prova=animationer&visa=slaget-vid-midway`. Började som ett försök ([beslut](beslut/2026-12-25-midway-3d-forsok-4904.md)) och ersatte skissen av samma slag ([beslut](beslut/2026-12-25-midway-3d-ersatter-4925.md)). Varje steg i `data/moments.json` är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Fyra steg och sluttexten krävs. Spåret har bara `source`, `places` (skylten i början) och `times` (rutans klockslag), inga rader. Andra slag byggs i `slagfalt`, i tidsålderns bildstil.
 
 ## Tempot i en rutt: `rutt`
 Måtten är desamma för alla resor ([beslut 2026-12-25](beslut/2026-12-25-resornas-tempo.md)), och provet "rutterna går att följa" i `tests/animationer.test.mjs` faller om en ny rutt bryter mot dem:
