@@ -50,3 +50,11 @@ Lagret "Människans spridning" (`data/spridning.json`) lämnas orört. Det visar
 
 ## Berör
 `js/animationer.js`, `js/animationer/omraden.js`, `js/animationer/bana.js`, `js/figurer-arter.js`, `schemas/animation-track.schema.json`, `docs/datamodell.md`, `docs/animationer.md`. Bygger på [ramverket](2026-12-24-animationer-ramverk-4739.md).
+
+## Omgång 3: Homo erectus och denisovaner
+- **Homo erectus** visas som öar, för fynden är få. Ett ensamt fynd lyser upp till 120 000 år efter sin tid så att det hinner synas. Det är en visning och står i bildtexten.
+- **Denisovaner** visas bara som platser som tänds och slocknar. Ingen figur går, för ingen vet hur de flyttade.
+- **Taiwansundet:** käken är antingen 190 000–130 000 eller 70 000–10 000 år. Området följer det yngre spannet men slocknar redan för 30 000 år sedan, och skylten säger att åldern är omstridd.
+- **Utelämnat:** Kocabaş och Sima del Elefante, eftersom arten är osäker, och Panxian Dadong, eftersom studien inte är granskad än.
+- **Källor med NC-licens eller utan öppen licens** är bara länkade och använda för årtal och plats, enligt regeln i CLAUDE.md. Ingen text eller datatabell är kopierad.
+- **Grottlejonet väntar.** Tio av elva rader är ett enda djur, så slocknande områden skulle visa var man har letat, inte var arten försvann.

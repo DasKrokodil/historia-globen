@@ -699,16 +699,23 @@
       "license": "CC BY (enligt Europe PMC)",
       "sourceIds": [
         "andreeva-2022-mezmaiskaya",
+        "ao-2017-xujiayao",
         "arenas-2020-philippines-mtdna",
+        "baab-2013-kranier",
+        "bastir-2022-brostkorg",
+        "berger-2017-naledi-evolution",
         "beyer-2021-climatic-windows",
         "borrell-2019-gava",
         "bradshaw-2021-sahul",
         "clarkson-2020-dhaba",
         "coco-2025-neandertal-rutter",
+        "curnoe-2011-kranier",
         "curnoe-2025-gua-dagang",
         "davis-madsen-2026-coopers-ferry",
+        "demeter-2022-laos",
         "dillehay-2015-monte-verde",
         "ekshtain-2019-ein-qashish",
+        "finestone-2022-centralasien",
         "florin-2020-madjedbebe",
         "freidline-2023-tam-pa-ling",
         "fu-2025-harbin-mtdna",
@@ -717,14 +724,21 @@
         "gandini-2025-sahul-genomik",
         "gilligan-2024-klader",
         "gomez-olivencia-2018-kebara",
+        "guo-2019-yiyuan",
         "hallett-2025-human-niche",
+        "hammond-2021-turkana",
         "harvati-2022-homo-mlp",
+        "hatala-2016-ileret",
         "heydari-guran-2021-bawa-yawan",
         "holliday-2025-neandertal-kyla",
+        "hublin-2026-casablanca",
+        "husson-2022-java",
         "jacobs-2025-denisova-chronology",
         "kaifu-2024-mata-menge",
         "kennedy-2026-mustatil-khaybar",
+        "lacruz-2013-ansikte",
         "louys-2022-lida-ajer",
+        "malherbe-2025-cradle",
         "miller-simpson-2022-mammut",
         "petrovic-2025-zvejnieki",
         "pigott-2025-krim",
@@ -740,13 +754,17 @@
         "shriner-keita-2016-route-unresolved",
         "springer-2026-white-sands",
         "sumer-2025-ranis-genomes",
+        "tattersall-2023-endokranial",
         "vallini-2024-persian-plateau",
         "vidal-2022-omo-kibish",
+        "villmoare-2019-ileret",
         "wang-2021-arktis-dna",
         "wang-2022-svar-mammut",
         "wedage-2019-fa-hien-lena",
+        "will-2017-kroppslangd",
         "wooller-2018-bering",
         "xia-2024-baishiya",
+        "xing-2014-hexian",
         "zilhao-2017-cueva-anton"
       ]
     },
@@ -1591,7 +1609,9 @@
         "peyregne-2019-neandertal",
         "richards-2015-leluh",
         "salazar-2022-atacama-tsunami",
-        "seidensticker-2021-kongo"
+        "seidensticker-2021-kongo",
+        "semaw-2020-gona",
+        "tu-2026-yunxian"
       ]
     },
     {
@@ -1655,11 +1675,17 @@
     {
       "license": "CC BY-NC-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "baab-2025-dan5",
         "dannemann-2017-hudton",
+        "fu-2026-erectus-proteiner",
         "logan-2024-ile-ife",
         "mafessoni-2020-chagyrskaya",
         "magnavita-2023-tie-parlor",
-        "perretti-2025-hudton"
+        "perretti-2025-hudton",
+        "rao-2026-bianfu",
+        "shao-2021-harbin",
+        "westaway-2026-guangxi",
+        "xing-2026-xujiayao"
       ]
     },
     {
@@ -1714,6 +1740,7 @@
     {
       "license": "CC BY-NC-SA (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "chang-2015-penghu",
         "whe-aztec-civilization",
         "whe-babylon",
         "whe-byzantine-empire",
@@ -11651,7 +11678,16 @@
     {
       "license": "Ingen öppen licens angiven (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "haeusler-2019-hallning"
+        "argue-2025-dmanisi",
+        "asfaw-2002-bouri",
+        "feng-2025-yunxian",
+        "ferring-2011-dmanisi",
+        "haeusler-2019-hallning",
+        "herries-2020-drimolen",
+        "matsuura-2020-sangiran",
+        "pan-2022-gongwangling",
+        "shen-2009-zhoukoudian",
+        "zhang-2020-baishiya-dna"
       ]
     },
     {
