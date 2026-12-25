@@ -54,22 +54,6 @@ export function restSaknade({ stenDel, lada, stolpe }) {
       box(fig, 0.14, 0.045, 0.08, TRA, -0.04, 0.9, 0);
       for (const s of [-1, 1]) { ror(fig, [0.17, 0.43, s * 0.06], [0.17 + s * 0.11, 0.43, s * 0.09], 0.012, STAL); box(fig, 0.08, 0.025, 0.06, SVART, 0.17 + s * 0.11, 0.43, s * 0.11, false); }
     },
-    // Traktor: stora bakhjul, små framhjul, motorhuv, avgasrör och förarsäte
-    'farm-tractor'(fig) {
-      const rod = 0xb8382a;
-      for (const z of [-0.23, 0.23]) { hjul(fig, 0.27, -0.25, 0.32, z, SVART, 0.055, 4, GULD); hjul(fig, 0.14, 0.34, 0.175, z * 0.8, SVART, 0.035, 3, GULD); }
-      ror(fig, [-0.25, 0.32, -0.23], [-0.25, 0.32, 0.23], 0.03, SVART);
-      ror(fig, [0.34, 0.175, -0.18], [0.34, 0.175, 0.18], 0.022, SVART);
-      box(fig, 0.5, 0.2, 0.2, rod, 0.22, 0.38, 0);
-      box(fig, 0.34, 0.14, 0.24, rod, -0.17, 0.34, 0);
-      box(fig, 0.02, 0.16, 0.17, SVART, 0.48, 0.38, 0, false);
-      cyl(fig, 0.02, 0.02, 0.3, SVART, 0.28, 0.63, 0.04, 8);
-      for (const z of [-0.23, 0.23]) bage(fig, [[0.06, 0.45, z], [-0.1, 0.63, z], [-0.33, 0.65, z], [-0.55, 0.45, z]], 0.035, rod, 16);
-      box(fig, 0.11, 0.04, 0.13, SVART, -0.34, 0.5, 0);
-      box(fig, 0.035, 0.13, 0.13, SVART, -0.4, 0.57, 0);
-      ror(fig, [-0.02, 0.4, 0], [-0.13, 0.64, 0], 0.012, SVART);
-      ring(fig, 0.07, 0.012, SVART, -0.13, 0.64, 0).rotation.set(Math.PI / 2, 0.45, 0, 'YXZ');
-    },
     // Kylskåp: vitt skåp med rundade hörn, frysfack överst och handtag
     refrigerator(fig) {
       bas(fig, 0.75, 0.55);
