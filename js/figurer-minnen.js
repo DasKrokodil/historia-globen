@@ -171,7 +171,7 @@ export const MINNEN = {
     const flaska = new THREE.Group(); flaska.position.set(0.16, 0, 0); fig.add(flaska);
     const profil = kurva([[0.002, 0.012], [0.15, 0.006], [0.185, 0.03], [0.19, 0.12], [0.19, 0.46], [0.178, 0.54], [0.115, 0.6], [0.09, 0.64], [0.09, 0.7]], 60);
     const glas = slat(flaska, new THREE.LatheGeometry(profil, 40), 0xa8947a);
-    glas.material = new THREE.MeshPhongMaterial({ color: 0x9a7d55, emissive: 0x1a120a, specular: 0xb8b0a0, shininess: 70, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+    glas.material = new THREE.MeshPhongMaterial({ color: 0x9a7d55, emissive: 0x1a120a, specular: 0x5c5850, shininess: 40, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
     slat(flaska, stolpe(0.17, 0.165, 0.2, 32), 0xcfc6b0, 0, 0.115, 0); // vaccinet
     const etikett = yta('etikett', '#d9d2c0', 1, (ctx, n) => { ctx.fillStyle = 'rgba(70,62,52,0.5)'; for (let i = 0; i < 6; i++) for (const x of [10, 138]) ctx.fillRect(x, 40 + i * 32, 60 + i * 41 % 50, 7); });
     slat(flaska, new THREE.CylinderGeometry(0.1925, 0.1925, 0.23, 40, 1, true), etikett, 0, 0.32, 0);
