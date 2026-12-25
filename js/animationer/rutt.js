@@ -106,7 +106,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       linje.kant.renderOrder = 2.5; grupp.add(linje.kant);
     }
     // Saltmarschen (frame) behåller brickan: den medeltida vandraren i mantel och huva passar inte där (#4901)
-    const tredje = !(sort === 'walker' && frame) && FIGURER_3D[sort], kurs = ms => { // färdriktningen, mot öster och norr
+    const tredje = sort === 'walker' && frame ? undefined : FIGURER_3D[sort], kurs = ms => { // färdriktningen, mot öster och norr
       const { langd: l } = ruttVid(rader, timmeVid(takt, ms)), [a, b] = [l - 0.02, l + 0.02].map(x => ruttVid(rader, null, Math.max(0, Math.min(langd, x))));
       return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
     };
