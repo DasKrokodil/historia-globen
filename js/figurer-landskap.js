@@ -5,8 +5,8 @@ import { Bygge, oppning, PUTS, KVADER, PLAT, TRA, GLAS, BERG } from './figurer-m
 import { blanda, brus3, kl, mark, mix, mjuk, moln, vulkan } from './figurer-terrang.js';
 
 const GRAS = 0x727850, SKOG = 0x59634a, TORR = 0x8f8562, SNO = 0xdfe0dc, VATTEN = 0x5d7f86, JORD = 0x6b5540, TV = Math.PI * 2;
-/** Hur brant marken är i (x, z), 0 = platt. */
-const lutning = (h, x, z, e = 0.008) => Math.hypot(h(x + e, z) - h(x - e, z), h(x, z + e) - h(x, z - e)) / (2 * e);
+/** Hur brant marken är i (x, z), där höjden är y. 0 = platt. */
+const lutning = (h, x, z, y, e = 0.012) => Math.hypot(h(x + e, z) - y, h(x, z + e) - y) / e;
 /** Lövklunga: en ojämn rundad kropp. */
 const krona = (b, x, y, z, r, h, farg, fro = 0, n = 14) => { const R = 7, P = (i, k) => { const v = i / R * Math.PI, u = (k % n) / n * TV, s = 1 + 0.42 * (brus3(Math.cos(u) * 2.4 + fro, Math.sin(u) * 2.4 + 9, i * 0.8 + fro) - 0.5); return [x + Math.sin(v) * Math.sin(u) * r * s, y - Math.cos(v) * h * (0.9 + 0.1 * s), z + Math.sin(v) * Math.cos(u) * r * s]; };
   for (let i = 0; i < R; i++) for (let k = 0; k < n; k++) { const f = new THREE.Color(farg).multiplyScalar(0.82 + 0.3 * brus3(i * 1.7 + fro, k * 1.3, 2)).getHex(); if (i) b.tri(P(i, k), P(i, k + 1), P(i + 1, k), f, PUTS); if (i < R - 1) b.tri(P(i, k + 1), P(i + 1, k + 1), P(i + 1, k), f, PUTS); } };
@@ -14,13 +14,14 @@ const krona = (b, x, y, z, r, h, farg, fro = 0, n = 14) => { const R = 7, P = (i
 const spar = (b, x, z0, z1, vidd = 0.055) => { const n = Math.round((z1 - z0) / 0.027); for (let k = 0; k < n; k++) b.lada(vidd * 1.75, 0.008, 0.012, x, 0.004, z0 + (k + 0.5) * (z1 - z0) / n, 0x5d4c3c, TRA, 0.001); b.par(s => b.lada(0.005, 0.01, z1 - z0, x + s * vidd / 2, 0.012, (z0 + z1) / 2, 0x8b8b88, PLAT, 0.001)); };
 /** En spetsig bergstopp med tre eller fyra sidor: riktningar är sidornas väderstreck i grader (0 = framåt, 90 = höger) och hur flacka de är. */
 const topp = (x, z, { x: x0 = 0, z: z0 = 0, r, h, sidor, fro = 0, brant = 1.15, grov = 0.16 }) => {
+  if (Math.hypot(x - x0, z - z0) > r * 1.9) return 0;
   const dx = x - x0 + 0.05 * (brus3(x * 6 + fro, z * 6, 3) - 0.5), dz = z - z0 + 0.05 * (brus3(x * 6, z * 6 + fro, 8) - 0.5); let t = 0;
   for (const [v, flack = 1] of sidor) t = Math.max(t, (dx * Math.sin(v * Math.PI / 180) + dz * Math.cos(v * Math.PI / 180)) / flack);
   t /= r; if (t >= 1) return 0;
   const as = 1 - Math.abs(2 * brus3(x * 13 + fro, z * 13, 5) - 1);
   return h * (1 - t) ** brant * (1 - grov * (1 - as) * mjuk(0, 0.25, t)) + 0.016 * (brus3(x * 34, z * 34, 2) - 0.5) * mjuk(0, 0.2, t) * (1 - t);
 };
-const bergsnat = { r: 0.62, rader: 84, varv: 190 };
+const bergsnat = { r: 0.62, rader: 72, varv: 160 };
 
 export const landskap = {
   // Machu Picchu: staden på en sadel mellan två toppar, gröna terrasser med stödmurar av sten och taklösa hus av kallmurad sten, som på händelsens foto
@@ -28,8 +29,8 @@ export const landskap = {
     const steg = 0.032, vidd = (x, z) => Math.hypot(x * 1.12, (z - 0.13) * 0.92) + 0.05 * (brus3(x * 5, z * 5, 4) - 0.5);
     const sadel = (x, z) => { const t = 0.36 * (1 - mjuk(0.16, 0.64, vidd(x, z))), k = t / steg, f = Math.floor(k); return mix(t, (f + mjuk(0.72, 1, k - f)) * steg, 1 - mjuk(0.5, 0.58, vidd(x, z))); };
     const h = (x, z) => Math.max(sadel(x, z), topp(x, z, { x: 0.07, z: -0.24, r: 0.3, h: 0.86, sidor: [[15], [100, 0.8], [190, 0.9], [285, 0.75]], brant: 1.02, fro: 3, grov: 0.2 }), topp(x, z, { x: -0.17, z: -0.13, r: 0.18, h: 0.5, sidor: [[20], [130], [250]], brant: 0.95, fro: 9 }));
-    mark(fig, { ...bergsnat, rader: 110, varv: 230, kant: 0.8, hojd: h, ton: (c, x, z, y) => {
-      const s = sadel(x, z), l = lutning(h, x, z, 0.004);
+    mark(fig, { ...bergsnat, rader: 92, varv: 190, kant: 0.8, hojd: h, ton: (c, x, z, y) => {
+      const s = sadel(x, z), l = lutning(h, x, z, y, 0.006);
       if (y > s + 0.002) blanda(c, 0x5f6a4c, [0x77705f, mjuk(1.5, 3.2, l + 1.6 * (brus3(x * 14, z * 14, 2) - 0.5))], [0x8d8674, 0.7 * mjuk(0.62, 0.7, brus3(x * 22, y * 9, z * 22))]);
       else blanda(c, 0x7f8752, [0x9b8f79, mjuk(0.9, 1.6, l)], [TORR, 0.5 * mjuk(0.5, 0.7, brus3(x * 12, z * 12, 1))], [SKOG, mjuk(0.5, 0.58, vidd(x, z))]);
     } })();
@@ -47,7 +48,7 @@ export const landskap = {
     const vag = x => 0.1 + 0.1 * Math.sin(x * 4 + 0.6), hv = x => 0.23 + 0.09 * mjuk(0.18, 0.46, x) - 0.05 * mjuk(-0.2, -0.46, x), B = 0.052, G = 0.17;
     const ravin = x => 1 - (1 - mjuk(G * 0.72, G, Math.abs(x + 0.02 * Math.sin(x * 30))));
     const h = (x, z) => { const dz = z - vag(x), bas = hv(x) + (dz < 0 ? 0.3 * (1 - Math.exp(-3.6 * Math.max(0, -dz - B * 1.25))) * (0.75 + 0.6 * brus3(x * 5, z * 5, 2)) : -0.85 * Math.max(0, dz - B * 1.25) * (0.8 + 0.5 * brus3(x * 5, z * 5, 6))), kant = 1 - mjuk(0.5, 0.62, Math.hypot(x, z)); return Math.max(0, mix(0.015, bas + 0.03 * (brus3(x * 14, z * 14, 3) - 0.5) * mjuk(B, B * 2, Math.abs(dz)), ravin(x) * (0.25 + 0.75 * kant)) * mjuk(0.62, 0.53, Math.hypot(x, z))); };
-    mark(fig, { ...bergsnat, kant: 0.86, hojd: h, ton: (c, x, z, y) => { const l = lutning(h, x, z), r = 1 - ravin(x); blanda(c, 0x8b8455, [0x7b6f5b, mjuk(0.9, 1.9, l + brus3(x * 18, z * 18, 4) - 0.5)], [0x9b8f78, 0.7 * mjuk(0.6, 0.75, brus3(x * 20, y * 16, z * 20))], [0x6b8587, r * mjuk(0.06, 0.02, y)]); } })();
+    mark(fig, { ...bergsnat, kant: 0.86, hojd: h, ton: (c, x, z, y) => { const l = lutning(h, x, z, y), r = 1 - ravin(x); blanda(c, 0x8b8455, [0x7b6f5b, mjuk(0.9, 1.9, l + brus3(x * 18, z * 18, 4) - 0.5)], [0x9b8f78, 0.7 * mjuk(0.6, 0.75, brus3(x * 20, y * 16, z * 20))], [0x6b8587, r * mjuk(0.06, 0.02, y)]); } })();
     const b = new Bygge(), N = 34; for (const s of [-1, 1]) for (let k = 0; k < N; k++) {
       const x0 = s * mix(G - 0.012, 0.47, k / N), x1 = s * mix(G - 0.012, 0.47, (k + 1) / N), [a, c] = s > 0 ? [x0, x1] : [x1, x0], y = Math.max(hv(a), hv(c)) + 0.006, z = vag((a + c) / 2), v = Math.atan2(vag(c) - vag(a), c - a);
       b.i((a + c) / 2, 0, z, -v, () => { b.lada((c - a) * 1.12, 0.045, B * 2, 0, y - 0.045, 0, k % 2 ? 0xb3a78f : 0xa89c86, KVADER, 0.002); b.par(q => b.lada((c - a) * 1.12, 0.062, 0.017, 0, y - 0.04, q * (B + 0.006), 0x92866f, KVADER, 0.003)); });
@@ -86,7 +87,7 @@ export const landskap = {
     mark(fig, { ...bergsnat, r: 0.66, hojd: h, kant: 0.76, ton: (c, x, z, y) => {
       const vat = y < 0.0115, d = Math.abs(Math.abs(x - M(z)) - halv(z)), skum = Math.max(mjuk(0.07, 0, Math.hypot(x - M(0.3), (z - 0.315) * 0.8)), 0.8 * mjuk(0.03, 0.004, d) * mjuk(0.35, 0.2, z)) ;
       if (vat) { blanda(c, x > M(z) ? 0x55777a : 0x6f8c8a, [0xa9bab4, 0.55 * mjuk(0.5, 0.75, brus3(x * 34, z * 7, 4))], [0xd6dbd3, skum]); return 0.95; }
-      const l = lutning(h, x, z); blanda(c, 0x6f7a50, [0x9a8e78, mjuk(0.5, 1.1, l)], [SKOG, mjuk(0.08, 0.16, y)], [0x877a68, mjuk(0.1, 0.16, y) * mjuk(1.8, 3.2, l)], [0xa2967e, mjuk(0.05, 0.2, z) * holme(x, z)]);
+      const l = lutning(h, x, z, y); blanda(c, 0x6f7a50, [0x9a8e78, mjuk(0.5, 1.1, l)], [SKOG, mjuk(0.08, 0.16, y)], [0x877a68, mjuk(0.1, 0.16, y) * mjuk(1.8, 3.2, l)], [0xa2967e, mjuk(0.05, 0.2, z) * holme(x, z)]);
     } })();
     const b = new Bygge(), KORG = 0xa08f68, korg = (x, y, z, l, v, r = 0.0125) => b.i(x, y, z, v, () => { b.i(0, 0, 0, [0, 0, Math.PI / 2], () => b.svarv([[r * 0.7, -l / 2], [r, -l / 2 + 0.008], [r, l / 2 - 0.008], [r * 0.7, l / 2], [0, l / 2]], 0, 0, 0, KORG, KVADER, { n: 8 })); for (let k = 0; k < 6; k++) b.i(-l / 2 + 0.012 + k * (l - 0.024) / 5, 0, 0, [0, 0, Math.PI / 2], () => b.svarv([[r * 1.08, 0], [r * 1.08, 0.003]], 0, 0, 0, 0x7c6b48, TRA, { n: 8 })); });
     for (let k = 0; k < 16; k++) { const z = 0.285 - (k >> 1) * 0.05, s = k % 2 ? 1 : -1, w = halv(z), v = s * Math.atan2(w - halv(z + 0.05), 0.05); for (let r = 0; r < 3; r++) korg(M(z) + s * (w * 0.94 - r * 0.012), 0.014 + r * 0.02, z - 0.012, 0.052, Math.PI / 2 + v * 0.6); }
@@ -121,13 +122,13 @@ export const landskap = {
   'snow-summit'(fig) {
     const E = { x: 0.03, z: -0.1, r: 0.56, h: 0.96, sidor: [[-28, 0.95], [70, 0.9], [185, 0.85], [262, 0.95]], brant: 1.22, fro: 5 };
     const h = (x, z) => Math.max(topp(x, z, E), topp(x, z, { x: -0.2, z: 0.17, r: 0.36, h: 0.56, sidor: [[15], [140, 0.9], [262]], brant: 1.12, fro: 14 }), topp(x, z, { x: 0.1, z: 0.19, r: 0.34, h: 0.46, sidor: [[-10], [110, 1.3], [230, 1.3]], brant: 1.1, fro: 22 }), topp(x, z, { x: 0.32, z: 0.06, r: 0.3, h: 0.5, sidor: [[10], [100], [235, 1.1]], brant: 1.15, fro: 31 }));
-    mark(fig, { ...bergsnat, hojd: h, kant: 0.8, ton: (c, x, z, y) => { const l = lutning(h, x, z), e = topp(x, z, E) >= y - 0.001 && y > 0.42, br = brus3(x * 17, y * 26, z * 17); const sno = e ? mjuk(0.58, 0.72, br + 0.24 * (1.6 - l)) * 0.85 : mjuk(0.27, 0.42, brus3(x * 30, y * 16, z * 30) + 0.2 * (2 - l)) * mjuk(0.03, 0.14, y); blanda(c, e ? 0x5c5852 : 0x7a7166, [0x8d7d64, e ? mjuk(0.012, 0.004, Math.abs(y - 0.79 - 0.05 * x)) + mjuk(0.012, 0.004, Math.abs(y - 0.84)) : 0], [SNO, sno]); } })();
+    mark(fig, { ...bergsnat, hojd: h, kant: 0.8, ton: (c, x, z, y) => { const l = lutning(h, x, z, y), e = topp(x, z, E) >= y - 0.001 && y > 0.42, br = brus3(x * 17, y * 26, z * 17); const sno = e ? mjuk(0.58, 0.72, br + 0.24 * (1.6 - l)) * 0.85 : mjuk(0.27, 0.42, brus3(x * 30, y * 16, z * 30) + 0.2 * (2 - l)) * mjuk(0.03, 0.14, y); blanda(c, e ? 0x5c5852 : 0x7a7166, [0x8d7d64, e ? mjuk(0.012, 0.004, Math.abs(y - 0.79 - 0.05 * x)) + mjuk(0.012, 0.004, Math.abs(y - 0.84)) : 0], [SNO, sno]); } })();
   },
 
   // K2: en ensam, jämnt brant pyramid av mörk sten och is, med en axel på åsen mot sydost (Abruzzikammen, till höger framåt)
   'k2-summit'(fig) {
     const h = (x, z) => Math.max(topp(x, z, { r: 0.47, h: 1.08, sidor: [[-8], [82], [175], [268]], brant: 1.16, fro: 41, grov: 0.2 }), topp(x, z, { x: 0.12, z: 0.11, r: 0.36, h: 0.6, sidor: [[0], [90], [180], [270]], brant: 1.05, fro: 8 }), topp(x, z, { x: -0.3, z: -0.05, r: 0.25, h: 0.36, sidor: [[20], [140], [260]], brant: 1.1, fro: 17 }));
-    mark(fig, { ...bergsnat, hojd: h, kant: 0.8, ton: (c, x, z, y) => { const l = lutning(h, x, z), br = brus3(x * 19, y * 15, z * 19), v = brus3(x * 26 + 5, y * 4, z * 26); blanda(c, 0x625a51, [0x7d6e5e, mjuk(0.45, 0.65, brus3(x * 8, y * 30, z * 8))], [SNO, mjuk(0.5, 0.64, 0.5 * br + 0.5 * v + 0.13 * (2.3 - l) + 0.05 * y)], [0xc9cfce, mjuk(0.09, 0.03, y) * 0.8]); } })();
+    mark(fig, { ...bergsnat, hojd: h, kant: 0.8, ton: (c, x, z, y) => { const l = lutning(h, x, z, y), br = brus3(x * 19, y * 15, z * 19), v = brus3(x * 26 + 5, y * 4, z * 26); blanda(c, 0x625a51, [0x7d6e5e, mjuk(0.45, 0.65, brus3(x * 8, y * 30, z * 8))], [SNO, mjuk(0.5, 0.64, 0.5 * br + 0.5 * v + 0.13 * (2.3 - l) + 0.05 * y)], [0xc9cfce, mjuk(0.09, 0.03, y) * 0.8]); } })();
   },
 
   // Etna 122 f.Kr.: bred vulkan med flacka sidor och ett explosivt utbrott från toppen. Molnets form är vald
@@ -149,14 +150,14 @@ export const landskap = {
   'rift-eruption'(fig) {
     const tak = (x, z) => { const t = Math.max(...[[-0.28, 0.02, 0.2, 0.2], [0, -0.03, 0.25, 0.25], [0.28, 0.01, 0.2, 0.21]].map(([a, c, r, hh]) => { const d = Math.hypot(x - a, (z - c) * 1.1) * (1 + 0.22 * (brus3(x * 8, z * 8, 3) - 0.5)); return hh * mjuk(r * 1.45, r * 0.3, d) ** 0.85; })); return t * (0.92 + 0.16 * brus3(x * 16, z * 16, 6)); };
     const spr = (x, z) => Math.abs(z + 0.01 - 0.03 * Math.sin(x * 9)) + 0.12 * mjuk(0.36, 0.46, Math.abs(x)), h = (x, z) => Math.max(0, tak(x, z) - 0.09 * mjuk(0.045, 0.012, spr(x, z)) + 0.004);
-    mark(fig, { ...bergsnat, rader: 74, varv: 170, r: 0.66, hojd: h, kant: 0.76, ton: (c, x, z, y) => { const l = lutning(h, x, z), sjo = mjuk(0.29, 0.31, z + 0.05 * Math.sin(x * 7) + 0.03 * brus3(x * 9, z * 9, 2)) * mjuk(0.012, 0.006, y); blanda(c, 0x5f694b, [0x80745f, mjuk(0.05, 0.14, y)], [0x6c6058, mjuk(1, 2, l)], [0x57504a, mjuk(0.14, 0.22, y)], [0xb05f36, 0.95 * mjuk(0.032, 0.01, spr(x, z)) * mjuk(0.05, 0.12, y)], [VATTEN, sjo], [0x93a7a6, 0.5 * sjo * mjuk(0.5, 0.7, brus3(x * 10, z * 34, 3))]); } })();
+    mark(fig, { ...bergsnat, rader: 74, varv: 170, r: 0.66, hojd: h, kant: 0.76, ton: (c, x, z, y) => { const l = lutning(h, x, z, y), sjo = mjuk(0.29, 0.31, z + 0.05 * Math.sin(x * 7) + 0.03 * brus3(x * 9, z * 9, 2)) * mjuk(0.012, 0.006, y); blanda(c, 0x5f694b, [0x80745f, mjuk(0.05, 0.14, y)], [0x6c6058, mjuk(1, 2, l)], [0x57504a, mjuk(0.14, 0.22, y)], [0xb05f36, 0.95 * mjuk(0.032, 0.01, spr(x, z)) * mjuk(0.05, 0.12, y)], [VATTEN, sjo], [0x93a7a6, 0.5 * sjo * mjuk(0.5, 0.7, brus3(x * 10, z * 34, 3))]); } })();
     for (const [x, t, r, v] of [[-0.26, 0.78, 0.12, -0.015], [0, 1.02, 0.17, 0.03], [0.26, 0.86, 0.13, 0.05]]) { const y0 = h(x, 0); moln(fig, { x, z: -0.01, varv: 54, rader: 44, profil: [[0.024, y0], [0.04, y0 + (t - y0) * 0.35], [0.058, y0 + (t - y0) * 0.62], [r * 0.85, t - 0.2], [r, t - 0.11], [r * 0.7, t - 0.03], [0.001, t]], ljus: 0x8d857b, mork: 0x453f3a, vind: v })(1, 0, y0); }
   },
 
   // Gotthardtunneln: portal av huggen sten i en brant bergssida, åtta meter bred och med dubbelspår
   'tunnel-portal'(fig) {
     const Z = 0.02, h = (x, z) => { const inne = mjuk(Z + 0.05, Z - 0.02, z + 0.3 * Math.max(0, 0.02 - Math.abs(x)) + (Math.abs(x) > 0.25 ? -0.75 * (Math.abs(x) - 0.25) : 0)), y = 0.34 + 0.75 * (Z - z) + 0.09 * (brus3(x * 6, z * 6, 3) - 0.5); return Math.max(0, inne * y * mjuk(0.63, 0.4, Math.hypot(x, z))) * (0.94 + 0.14 * brus3(x * 18, z * 18, 7)) + 0.003; };
-    mark(fig, { ...bergsnat, kant: 0.86, hojd: (x, z) => Math.abs(x) < 0.16 && z > -0.2 && z < Z + 0.05 ? (z > Z - 0.08 ? 0.003 : Math.max(0.35, h(x, z))) : h(x, z), ton: (c, x, z, y) => { const l = lutning(h, x, z), a = Math.abs(x); blanda(c, 0x66714d, [0x847b6c, mjuk(1.1, 2.1, l + 1.2 * (brus3(x * 15, y * 11, z * 15) - 0.5))], [0xa1988a, 0.6 * mjuk(0.62, 0.74, brus3(x * 24, y * 20, z * 24))], [0x8b8272, mjuk(0.03, 0.01, y) * mjuk(0.17, 0.14, a) * mjuk(0, 0.02, z)]); } })();
+    mark(fig, { ...bergsnat, kant: 0.86, hojd: (x, z) => Math.abs(x) < 0.16 && z > -0.2 && z < Z + 0.05 ? (z > Z - 0.08 ? 0.003 : Math.max(0.35, h(x, z))) : h(x, z), ton: (c, x, z, y) => { const l = lutning(h, x, z, y), a = Math.abs(x); blanda(c, 0x66714d, [0x847b6c, mjuk(1.1, 2.1, l + 1.2 * (brus3(x * 15, y * 11, z * 15) - 0.5))], [0xa1988a, 0.6 * mjuk(0.62, 0.74, brus3(x * 24, y * 20, z * 24))], [0x8b8272, mjuk(0.03, 0.01, y) * mjuk(0.17, 0.14, a) * mjuk(0, 0.02, z)]); } })();
     const b = new Bygge(), MUR = 0xb0a692, LJ = 0xc6bda9, w = 0.21, hh = 0.2, f = oppning(w, hh, 'rund');
     b.i(0, 0, Z, 0, () => {
       b.skiva([[-0.215, 0], [0.215, 0], [0.215, 0.34], [-0.215, 0.34]], 0.07, -0.045, MUR, KVADER, [f.map(([x, y]) => [x, y]).reverse()]); b.lada(0.46, 0.018, 0.095, 0, 0.34, -0.008, LJ, KVADER); b.lada(0.4, 0.03, 0.06, 0, 0.358, -0.012, MUR, KVADER);
