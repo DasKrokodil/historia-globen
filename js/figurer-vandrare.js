@@ -12,15 +12,16 @@ export function mellan(punkter, x) {
 
 /** En mjuk yta: punkt(u, v) ger [x, y, z, ljus]. Ljuset (cirka 0,5–1,1) målar vecken och skuggorna, så att tyget syns även när figuren är liten. */
 export function yta(fig, punkt, farg, nu = 48, nv = 20) {
-  const lage = [], ton = [], index = [], bas = new THREE.Color(farg);
+  const lage = [], ton = [], uv = [], index = [], bas = new THREE.Color(farg);
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
     const [x, y, z, ljus = 1] = punkt(i / nu, j / nv);
-    lage.push(x, y, z); ton.push(bas.r * ljus, bas.g * ljus, bas.b * ljus);
+    lage.push(x, y, z); uv.push(i / nu, j / nv); ton.push(bas.r * ljus, bas.g * ljus, bas.b * ljus);
     if (i < nu && j < nv) { const a = j * (nu + 1) + i, b = a + nu + 1; index.push(a, a + 1, b, b, a + 1, b + 1); }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(lage, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(ton, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(index); geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x140e08, side: THREE.DoubleSide }));
   fig.add(m);
