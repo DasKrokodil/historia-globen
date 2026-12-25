@@ -11,6 +11,7 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
+import { FARDER } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
@@ -21,12 +22,16 @@ import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
 import { restUnder } from './figurer-rest-under.js';
+import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
+import { karnkraftverk } from './figurer-kraftverk.js';
+import { stortbombplanIFlykt } from './figurer-sjoslag.js';
+import { serierA } from './figurer-serier-a.js';
 import { vandraren } from './figurer-vandrare.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -86,7 +91,7 @@ function byggSkepp(farg) {
  * Stilla figurer (#4681, #4695): händelsens fält figure väljer formen. +y är upp, +z fram, basen ligger i y = 0 och bredden är
  * ungefär 1. Formerna är förenklade efter händelsernas egna foton och är illustrationer, inga rekonstruktioner.
  */
-const FORMER = {
+export const FORMER = {
   // Åttondelsnot (#4723): snett ovalt nothuvud, skaft och flagga
   'music-note'(fig) {
     const mork = 0x33261a;
@@ -511,9 +516,27 @@ const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, rymdOchTeknik]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
+for (const f of [
+  uppfinningar,
+  uppfinningarA,
+  uppfinningarB,
+  uppfinningarC,
+  skulpturer,
+  restRymd,
+  restBygg,
+  restOvrigt,
+  restUnder,
+  restSaknade,
+  kanda,
+  rymdOchTeknik,
+  serierA,
+]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
+FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
+Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 // En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
 const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24], VANDRARE_VRID = -0.55; // snett från sidan: käppen och säcken syns
 
@@ -522,7 +545,49 @@ const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
-const VRIDNING = { viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
+export const VRIDNING = {
+  'nuclear-plant': -0.42,
+  'dive-bomber': 0.6,
+  'square-caravel': -0.35,
+  'castled-carrack': -0.35,
+  'ortelius-carrack': -0.35,
+  'hokulea-canoe': -0.45,
+  viking: 0.2,
+  legionary: 0.2,
+  samurai: 0.25,
+  mamluk: 0.15,
+  'jaguar-warrior': 0.2,
+  'zulu-warrior': 0.15,
+  gurkha: 0.15,
+  janissary: 0.45,
+  'conical-tower': 0,
+  'viking-ship': 0.15,
+  biplane: 0.75,
+  painting: 0,
+  galleon: 0.25,
+  locomotive: 0.25,
+  'torch-statue': 0,
+  runestone: 0.3,
+  satellite: 0.2,
+  trilithon: 0.4,
+  'long-wall': 0.2,
+  wheel: 0.4,
+  'printing-press': 0.3,
+  telescope: 0.25,
+  'bullet-train': 0.25,
+  'motor-wagon': 0.25,
+  'steam-engine': 0.2,
+  'radio-masts': 0.2,
+  'film-projector': 0.3,
+  gears: 0.15,
+  cow: 0.25,
+  'sextant-arc': 0.15,
+  'mobile-phone': 0.35,
+  'opera-shells': 0.2,
+  columns: 0.3,
+  'rock-church': 0.6,
+  stele: 0.3,
+};
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
@@ -806,7 +871,7 @@ export function createFigurer(app, { bara = null } = {}) {
         if (!byggFigur(s, vrid)) { markor.material.visible = true; continue; } // skulpteras fortfarande: markören står kvar så länge
         s.t0 = nu;
       }
-      s.mesh.visible = s.skugga.visible = true;
+      s.mesh.visible = true; s.skugga.visible = !s.mesh.userData.iLuften; // det som syns på himlen har ingen skugga på marken (#4904)
       const normal = s.e._pos.clone().normalize();
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
       const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
