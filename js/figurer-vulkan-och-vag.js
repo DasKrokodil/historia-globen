@@ -54,7 +54,7 @@ export function vulkanOchVag({ stenDel, stolpe }) {
   const klar = (fig, rorelse) => { fig.userData.rorelse = rorelse; rorelse(1, 0, 0); };
 
   return {
-    // Krakatau 1883: en ö med tre kratrar och svart askmoln. Efteråt är bara den södra tredjedelen kvar, med en brant där resten av kägeln fanns
+    // Krakatau 1883: en ö med tre vulkankäglor och svart askmoln. Efteråt är bara den södra tredjedelen kvar, med en brant där resten av kägeln fanns
     'eruption-krakatoa'(fig) {
       hav(fig);
       const norra = [kagla(fig, 0.05, 0.2, 0.17, MORKT, -0.3, 0.04), kagla(fig, 0.055, 0.22, 0.24, MORKT, -0.05, -0.02)];
@@ -70,18 +70,19 @@ export function vulkanOchVag({ stenDel, stolpe }) {
         sodra.visible = efter < 0.5; brant.visible = snitt.visible = !sodra.visible;
       });
     },
-    // Thera: en nästan sluten ring av öar runt en vattenfylld kaldera, med en liten ö i mitten där utbrottet började
+    // Thera: en ö som en nästan sluten ring runt en lagun, öppen mot norr (bakåt), med en ö i mitten. Efteråt är mittön borta och ringen bruten
     'eruption-thera'(fig) {
       hav(fig, 0.64);
-      const n = 13;
-      for (let i = 0; i < n; i++) { // öppningen i ringen vetter snett framåt
-        const v = 0.62 + i / (n - 1) * (Math.PI * 2 - 0.7), h = 0.13 + 0.05 * Math.sin(i * 1.9);
+      const n = 17, sjunker = [];
+      for (let i = 0; i < n; i++) {
+        const v = Math.PI + 0.35 + i / (n - 1) * (Math.PI * 2 - 0.7), h = 0.13 + 0.05 * Math.sin(i * 1.9);
         const bit = stenDel(fig, stolpe(0.07, 0.115, h, 7), i % 3 ? 0x8a6a50 : 0xa08468, Math.sin(v) * 0.45, 0.04 + h / 2, Math.cos(v) * 0.45, false);
         bit.scale.set(1.15, 1, 1.15);
+        if ([4, 5, 7].includes(i)) sjunker.push([bit, bit.position.y]); // ringen bröts i väster och sydväst
       }
-      const mitten = kagla(fig, 0.05, 0.13, 0.12, MORKT, 0, 0);
-      const rita = moln(fig, { fran: [0, 0.19, 0], topp: 1.1, farg: GRAASK, paraply: [[1.1, 0.42, 0.1]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; });
+      const mitten = kagla(fig, 0.05, 0.17, 0.13, MORKT, 0, 0);
+      const rita = moln(fig, { fran: [0, 0.2, 0], topp: 1.1, farg: GRAASK, paraply: [[1.1, 0.42, 0.1]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.18 * efter; mitten.visible = efter < 0.98; for (const [b, y] of sjunker) { b.position.y = y - 0.25 * efter; b.visible = efter < 0.98; } });
     },
     // Tambora 1815: ett högt berg där tre pelare steg och gick ihop. Efteråt är toppen, en tredjedel av höjden, borta
     'eruption-tambora'(fig) {
@@ -92,13 +93,14 @@ export function vulkanOchVag({ stenDel, stolpe }) {
       const rita = moln(fig, { fran: [0, 0.62, 0], topp: 1.22, tjock: 0.065, farg: SVARTASK, paraply: [[1.22, 0.45, 0.1]], fler: [[-0.13, 0.54, 0.06], [0.13, 0.54, 0.06]] });
       klar(fig, (u, efter, ms) => { rita(u, ms); topp.position.y = 0.525 - 0.2 * efter; topp.visible = efter < 0.98; });
     },
-    // Hunga Tonga 2022: två smala öar som en låg askkägla hade fogat ihop, och ett moln med två paraplyer på olika höjd. Efteråt är det mesta borta
+    // Hunga Tonga 2022: två smala öar som en låg vulkankägla hade fogat ihop, och ett moln med två paraplyer på olika höjd. Efteråt är käglan borta och öarna mindre
     'eruption-hunga-tonga'(fig) {
       hav(fig, 0.62);
-      for (const [x, z, v, l] of [[-0.27, -0.12, 1.25, 1], [0.22, -0.2, -0.35, 0.85]]) { const o = stenDel(fig, stolpe(0.045, 0.085, 0.09, 7), 0x7d7a5a, x, 0.09, z); o.scale.set(0.85, 1, 2.3 * l); o.rotation.y = v; }
+      const oar = [];
+      for (const [x, z, v, l] of [[-0.27, -0.12, 1.25, 1], [0.22, -0.2, -0.35, 0.85]]) { const o = stenDel(fig, stolpe(0.045, 0.085, 0.09, 7), 0x7d7a5a, x, 0.09, z); o.scale.set(0.85, 1, 2.3 * l); o.rotation.y = v; oar.push([o, l]); }
       const mitten = kagla(fig, 0.06, 0.24, 0.11, MORKT, 0, 0.02);
       const rita = moln(fig, { fran: [0, 0.18, 0.02], topp: 1.15, tjock: 0.085, farg: VITANGA, paraply: [[0.68, 0.3, 0.07], [1.02, 0.46, 0.09]] });
-      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; });
+      klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; for (const [o, l] of oar) o.scale.set(0.85 - 0.25 * efter, 1, 2.3 * l * (1 - 0.45 * efter)); });
     },
   };
 }

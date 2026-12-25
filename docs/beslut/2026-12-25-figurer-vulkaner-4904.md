@@ -7,16 +7,16 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 2. **Nära först, sedan ut.** Kameran börjar nära medan askmolnet stiger och glider ut innan våg eller aska sprids. Figuren blir då liten och står kvar. Ingen skakning, blixt eller annan effekt. Lugn rörelse visar bara slutbilden, utan inzoomning.
 3. **Uppspelaren äger kameran.** Hjälpen `js/animationer/figur.js` ger bara lägen per tidpunkt, så Stoppa, Stäng och Spela om återställer som för alla scener.
 4. **Inga människor och inga offer.** Texterna om de döda är oförändrade.
-5. **Tiderna.** Animationerna börjar 3 till 4,5 sekunder senare än förut för att utbrottet ska hinna synas. Källornas tider är desamma, bara takten är ändrad.
+5. **Tiderna.** Animationerna börjar 3 till 4 sekunder senare än förut för att utbrottet ska hinna synas. Källornas tider är desamma, bara takten är ändrad.
 
 ## Vad varje figur bygger på
 Sidorna öppnades 2026-12-25.
 
 | Figur och händelse | Drag och källa | Tillagt eller osäkert |
 |---|---|---|
-| `eruption-krakatoa`, `krakatau-1883` | Tre kratrar, svart askmoln, bara den södra tredjedelen kvar, en brant där en del av Rakata försvann ([Wikipedia](https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa)) | Kratrarnas storlek och avstånd. Källan nämner också små rester i norr, som inte är med |
-| `eruption-thera`, `vulkanutbrottet-pa-thera` | Nästan sluten ring av öar runt en kaldera, utbrott från en liten ö i mitten ([Wikipedia](https://en.wikipedia.org/wiki/Minoan_eruption)) | Ingen vet exakt hur ön såg ut. Klippornas form är påhittad och det står i bildtexten |
+| `eruption-krakatoa`, `krakatau-1883` | Tre vulkankäglor, svart askmoln, bara den södra tredjedelen kvar, en brant där en del av Rakata försvann ([Wikipedia](https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa)) | Käglornas storlek och avstånd. Källan nämner också små rester i norr, som inte är med |
+| `eruption-thera`, `vulkanutbrottet-pa-thera` | Nästan sluten ring runt en grund lagun, med en ö i mitten som försvann ([Karátson 2018](https://doi.org/10.1038/s41598-018-25301-2), [Nomikou 2016](https://doi.org/10.1038/ncomms13332)). Den sydvästra öppningen kom till vid utbrottet ([Karstens 2023](https://doi.org/10.1038/s41467-023-38176-3)) | Ingen vet exakt hur ön såg ut, och det står i bildtexten. Klippornas form är tecknad. Källorna skiljer sig om var utbrottet började: Wikipedia säger på ön i mitten, Nomikou och Karstens utanför lagunen. Figuren visar molnet från mitten |
 | `eruption-tambora`, `tambora-1815` | Tre pelare som gick ihop, höjden minskade från cirka 4 300 till 2 851 m och en kaldera bildades ([Wikipedia](https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora)) | Bergets branthet och paraplyet |
-| `eruption-hunga-tonga`, `utbrottet-i-hunga-tonga-2022` | Två paraplyer, på 17 och 31 km ([Wikipedia](https://en.wikipedia.org/wiki/2022_Hunga_Tonga–Hunga_Haʻapai_eruption_and_tsunami)). Två öar som en askkägla hade fogat ihop, det mesta borta efteråt ([Wikipedia](https://en.wikipedia.org/wiki/Hunga_Tonga–Hunga_Haʻapai)) | Molnets ljusa färg är vald för att synas. Toppen på 58 km är inte med |
+| `eruption-hunga-tonga`, `utbrottet-i-hunga-tonga-2022` | Två paraplyer, på 17 och 31 km ([Wikipedia](https://en.wikipedia.org/wiki/2022_Hunga_Tonga–Hunga_Haʻapai_eruption_and_tsunami)). Två öar som en vulkankägla hade fogat ihop ([Wikipedia](https://en.wikipedia.org/wiki/Hunga_Tonga–Hunga_Haʻapai)). Efteråt var käglan och stora delar av öarna borta ([NASA](https://science.nasa.gov/earth/earth-observatory/dramatic-changes-at-hunga-tonga-hunga-haapai-149367)) | Molnets ljusa färg är vald för att synas. Toppen på 58 km är inte med. En del av ön förstördes redan den 14 januari, vilket inte visas |
 
 Färgerna är valda för att figurerna ska synas och är inte ur källorna.
