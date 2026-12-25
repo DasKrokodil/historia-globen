@@ -195,7 +195,8 @@ En sjukdom eller en uppfinning som når plats efter plats. Digerdöden är förl
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
 - `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året (kort månad om berättelsen ryms inom tre år).
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
-- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `UR_VERK` i scenen.
+- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `FLER` i scenen.
+- **Pesten i Rom 1656** (`pesten-i-rom-1656`, [beslut](beslut/2026-12-25-pestdoktorn-rom-1656.md)): läkaren med näbbmask (`js/figurer-pestdoktorn.js`) kommer i steget om gravyren, och nästa steg säger att forskare är oense om masken. Använd figuren bara där en källa från platsen visar den: inte i London 1665 eller Marseille 1720.
 
 ## Signalen: `signal`
 Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren till mottagaren. Marconis radiosignal över Atlanten 1901 (`marconis-radiosignal-over-atlanten-1901`) är förlagan.

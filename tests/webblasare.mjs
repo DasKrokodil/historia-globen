@@ -4226,6 +4226,7 @@ async function run(browser, vp) {
       { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
       { id: 'www', scen: 'spridning', ar: 1989 },
       { id: 'justinianska-pesten-541', scen: 'spridning', ar: 541 },
+      { id: 'pesten-i-rom-1656', scen: 'spridning', ar: 1656 },
       { id: 'morses-telegraf-washington-baltimore-1844', scen: 'signal' },
       { id: 'chappes-telegraf-paris-lille', scen: 'signal', ar: 1794 },
       { id: 'telstar-1-1962', scen: 'satellit' },
