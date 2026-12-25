@@ -6,6 +6,7 @@
     "js/animationer/serie.js": "Provläget ?prova=animationer (#4739): året i serien; animationen stängs när jordens läge slås på.",
     "js/animationer/rutt.js": "Årsklockan för en rutt med startYear (Zhang Qian): spelas bara från en händelse i människans läge.",
     "js/animationer.js": "startknappen i provläget ?prova=animationer visar händelsens år; knappen är dold i jordens läge (#4772)",
+    "js/animationer/omraden.js": "animationen visar året i en arts utbredning (#4965) för en händelse i människans läge; startknappen är dold i jordens läge",
     "js/animationer/nedfall.js": "animationen visar året för en händelse i människans läge; startknappen är dold i jordens läge (#4739)",
     "js/animationer/skugga.js": "animationen visar året för en händelse i människans läge; startknappen är dold i jordens läge (#4739)",
     "js/platsruta.js": "Platsrutan (#4767), bara i människans tid: rubriken är året som rikena ritas för (areaYear).",

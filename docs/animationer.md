@@ -53,12 +53,13 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Uppskjutning som slutar i en olycka (byggd) | `uppfart` | sekund, höjd (meter) | tid och höjd för starten och slutet | Challenger 1986 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
 | Långsam spridning utan känd väg (byggd) | `omraden` | latitud, longitud, radie i km, från och till vilket år området nås | ungefärliga områden och årtal, helst med spann | Bantuexpansionen |
+| En arts utbredning (byggd) | `omraden` med `tone` | som ovan, och från och till vilket år arten försvinner ur området | daterade fynd, och helst ett daterat slut | Neandertalare, Homo sapiens, ullhårsmammut |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Korta flygningar i samma skala (byggd) | `flygningar` | klockslag, sekunder, längd, största höjd (meter) | tid och längd för varje flygning | Bröderna Wright 1903 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
-| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Hansan 1592, Gettysburg 1863, Riachuelo 1865, El Alamein 1942, Inchon 1950 |
+| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Panipat 1526, Hansan 1592, Gettysburg 1863, Riachuelo 1865, Adwa 1896, El Alamein 1942, Inchon 1950 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
