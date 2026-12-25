@@ -59,16 +59,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       streck([-0.04, 0.3], [-0.04, 0.7]); streck([-0.04, 0.7], [0.13, 0.61]); streck([0.13, 0.61], [-0.04, 0.5]);
       streck([0.24, 0.3], [0.33, 0.7]); streck([0.33, 0.7], [0.47, 0.54]);
     },
-    // Khipu: ett huvudsnöre med hängande, knutna snören
-    'knot-cords'(fig) {
-      for (const x of [-0.56, 0.56]) stenDel(fig, stolpe(0.028, 0.035, 1.08, 6), TRA, x, 0.54, 0);
-      ror(fig, [-0.58, 1.04, 0], [0.58, 1.04, 0], 0.04, 0xd8b98c);
-      [[0.78, 0xd8b98c], [0.62, ROTT], [0.86, 0x8a5f32], [0.55, VITT], [0.72, BLATT], [0.66, 0xd8b98c]].forEach(([l, farg], i) => {
-        const x = -0.42 + i * 0.168;
-        ror(fig, [x, 1.04, 0], [x, 1.04 - l, 0], 0.018, farg);
-        for (const t of i % 2 ? [0.45, 0.8] : [0.3, 0.62, 0.95]) stenDel(fig, new THREE.SphereGeometry(0.043, 8, 6), farg, x, 1.04 - l * t, 0, false);
-      });
-    },
     // Kalendern: hjul delat i tolv fält
     'calendar-wheel'(fig) {
       sockel(fig, 0.6, 0.3, STEN);

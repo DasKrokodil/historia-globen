@@ -89,7 +89,6 @@ js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga fö
 js/figurer-satelliter.js      provläget 3D-figurer: tio små satelliter efter riktiga förebilder, från Sputnik 1 till Omid (#4906)
 js/figurer-rymdskepp.js       provläget 3D-figurer: Vostok, Saljut 1, Mirs kärnmodul, Shenzhou, Zarja och Buran efter riktiga förebilder (#4906)
 js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, diesellok, Wright Flyer (#4906)
-js/figurer-skulpturer.js       provläget 3D-figurer: Gundestrupkitteln (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, på som standard i dev): öppnar listan världsdel, land, region (#4767)
@@ -139,6 +138,7 @@ js/figurer-statyer.js        provläget 3D-figurer: statyer och skulpturer, skul
 js/figurer-djur.js           provläget 3D-figurer: djur, kolosser, masker och små scener med människor, skulpterade i kod (#4906)
 js/figurer-verk.js           provläget 3D-figurer: skrifter, stenar, instrument och andra föremål som ersätter äldre symboler (#4906)
 js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sjigiridolen, Hubble och andra omgjorda äldre figurer (#4906)
+js/figurer-omgang4.js        provläget 3D-figurer: Rosettastenen, Gundestrupkitteln, Benz vagn, Watts maskin och andra omgjorda äldre figurer (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
