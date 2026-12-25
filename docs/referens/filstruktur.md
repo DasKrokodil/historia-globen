@@ -63,6 +63,7 @@ js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå 
 js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster, byggnader och övrigt (#4695)
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-kraftverk.js   kärnkraftverket i Tjernobyl som 3D-figur, i provläget 3D-figurer och animationen nedfall (#4904)
+js/figurer-ytor.js        ytor till 3D-figurerna: betong, tak, markskugga och mjuk rök, ritade i en canvas (#4904)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)

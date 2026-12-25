@@ -1,45 +1,74 @@
-// Kärnkraftverket i Tjernobyl som 3D-figur (#4904): provläget 3D-figurer och animationen nedfall. Förenklat efter händelsens eget flygfoto
-// (IAEA Imagebank): block 3 och block 4 på var sin sida om en randig skorsten i en fackverksställning, och en lång låg turbinhall längs framsidan.
-// Fotot är svartvitt, så färgerna är valda här. En illustration, ingen skalmodell. Inga människor. Reglerna för en figur står i js/figurer-delar.js.
+// Kärnkraftverket i Tjernobyl som 3D-figur (#4904): provläget 3D-figurer och animationen nedfall. Efter händelsens eget flygfoto (IAEA Imagebank): block 3
+// och 4 med flera nivåer, reaktorhallarna, den smala skorstenen med breda band i en ljus fackverksbur, den långa låga turbinhallen med platt tak och
+// trapptornet vid block 4. Fotot är svartvitt, så färgerna är valda här. En illustration, ingen skalmodell. Inga människor.
 import { THREE } from './globe.js';
-import { stenDel, lada, stolpe } from './figurer-delar.js';
+import { hus, markskugga, malad, yta, slumpfro } from './figurer-ytor.js';
 
-const VAGG = 0xd8d2c4, TAK = 0x5d5a55, MORK = 0x2b2622, MARK = 0x8d8478, BLOCK = 0.52; // BLOCK: blockens avstånd från skorstenen
+const BLOCK = 0.5, HALL = 0.47; // blockens avstånd från skorstenen och reaktorhallens golv
+
+/** En oregelbunden skärva betong eller plåt: en låda med rubbade hörn. */
+export function skarva(b, h, d, r) {
+  const g = new THREE.BoxGeometry(b, h, d).toNonIndexed(), p = g.attributes.position, rubb = {};
+  for (let i = 0; i < p.count; i++) { const k = `${p.getX(i) > 0}${p.getY(i) > 0}${p.getZ(i) > 0}`, q = rubb[k] ??= [r() - 0.5, r() - 0.5, r() - 0.5]; p.setXYZ(i, p.getX(i) + q[0] * b * 0.7, p.getY(i) + q[1] * h * 0.7, p.getZ(i) + q[2] * d * 0.7); }
+  g.computeVertexNormals();
+  return g;
+}
+const linjer = (fig, punkter, farg, opacity = 1) => { const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(punkter), new THREE.LineBasicMaterial({ color: farg, transparent: opacity < 1, opacity })); fig.add(l); return l; };
 
 /** Kraftverket. userData.hel är taket och de övre väggarna på block 4, userData.trasig det som är kvar när de är borta (dolt från början). */
 export function karnkraftverk(fig) {
-  const del = (b, h, d, farg, x, y, z, kant = true, i = fig) => stenDel(i, lada(b, h, d), farg, x, y, z, kant);
-  del(1.9, 0.03, 0.96, MARK, 0, 0.015, 0);
-  // Turbinhallen: lång och låg, med ett band av fönster
-  del(1.72, 0.2, 0.28, VAGG, 0, 0.13, 0.28);
-  del(1.74, 0.025, 0.3, TAK, 0, 0.24, 0.28);
-  del(1.66, 0.045, 0.01, MORK, 0, 0.15, 0.422, false);
-  // Reaktorblocken, med en högre sal över reaktorn
+  const r = slumpfro(7), hel = new THREE.Group(), trasig = new THREE.Group(), slat = (farg, extra) => new THREE.MeshLambertMaterial({ color: farg, emissive: 0x15130f, flatShading: true, ...extra });
+  markskugga(fig, 2.9, 1.42, { z: 0.14, mark: '139,126,101', styrka: 0.6 });
+  // Turbinhallen: lång och låg, med platt tak
+  hus(fig, 2.15, 0.19, 0.3, 0, 0, 0.31, { fonster: [[0.72, 0.2], [0.34, 0.12]], fro: 21, tak: 78 });
+  hus(fig, 2.02, 0.026, 0.11, 0, 0.19, 0.31, { ton: 120, fro: 23, tak: 104 }); // takets ljusinsläpp
+  // Mellanbyggnaden mellan hallen och blocken
+  hus(fig, 1.72, 0.28, 0.13, 0, 0, 0.1, { fonster: [[0.9, 0.08], [0.62, 0.08]], fro: 25, tak: 92 });
+  // Blocken i nivåer: en bred nederdel, en smalare överdel och reaktorhallen högst upp
   for (const x of [-BLOCK, BLOCK]) {
-    del(0.62, 0.38, 0.4, VAGG, x, 0.22, -0.07);
-    for (const y of [0.29, 0.35]) del(0.54, 0.022, 0.01, MORK, x, y, 0.134, false);
+    const f = x < 0 ? 31 : 41, ut = Math.sign(x);
+    hus(fig, 0.6, 0.3, 0.42, x, 0, -0.17, { fonster: [[0.88, 0.06], [0.68, 0.06], [0.48, 0.06]], fro: f, tak: 96 });
+    hus(fig, 0.46, 0.17, 0.33, x - ut * 0.03, 0.3, -0.16, { ton: 176, fonster: [[0.72, 0.1]], fro: f + 2, tak: 88 });
+    hus(fig, 0.09, 0.4, 0.13, x + ut * 0.32, 0, -0.3, { ton: 196, fonster: [[0.86, 0.04], [0.66, 0.04], [0.46, 0.04], [0.26, 0.04]], fro: f + 4, tak: 110 }); // trapptornet
+    hus(fig, 0.1, 0.035, 0.08, x + ut * 0.13, 0.47, -0.27, { ton: 150, fro: f + 6 });
   }
-  const sal = i => { del(0.4, 0.2, 0.32, VAGG, 0, 0.1, 0, true, i); del(0.42, 0.025, 0.34, TAK, 0, 0.21, 0, true, i); };
-  const block3 = new THREE.Group(), hel = new THREE.Group(), trasig = new THREE.Group();
-  block3.position.set(-BLOCK, 0.41, -0.09); hel.position.set(BLOCK, 0.41, -0.09); trasig.position.copy(hel.position);
-  sal(block3); sal(hel);
-  // Block 4 efteråt: ett mörkt hål, resterna av väggarna och bråte
-  del(0.36, 0.012, 0.28, MORK, 0, 0.007, 0, false, trasig);
-  for (const [b, h, d, x, z, v] of [[0.09, 0.15, 0.025, -0.16, -0.15, 0.1], [0.12, 0.08, 0.025, 0.02, -0.15, -0.14], [0.06, 0.12, 0.025, 0.17, -0.15, 0.2], [0.025, 0.1, 0.12, -0.2, -0.07, 0.12], [0.025, 0.06, 0.1, 0.2, 0.03, -0.2], [0.13, 0.055, 0.025, -0.12, 0.15, 0.1], [0.08, 0.035, 0.025, 0.12, 0.15, -0.2]])
-    del(b, h, d, VAGG, x, h / 2, z, true, trasig).rotation.z = v;
-  for (const [x, z, v] of [[-0.1, 0.02, 0.5], [0.05, -0.06, -0.7], [0.13, 0.07, 0.3], [-0.03, 0.1, -0.35]]) del(0.17, 0.014, 0.018, TAK, x, 0.035, z, false, trasig).rotation.set(0.2, v, v * 0.6);
+  const hallen = (i, f) => { hus(i, 0.3, 0.19, 0.27, 0, 0, 0, { ton: 194, fonster: [[0.9, 0.07]], fro: f, tak: 82 }); hus(i, 0.07, 0.03, 0.05, 0.05, 0.19, 0.02, { ton: 140, fro: f + 1 }); };
+  const block3 = new THREE.Group(); block3.position.set(-BLOCK + 0.04, HALL, -0.17); hel.position.set(BLOCK - 0.04, HALL, -0.17); trasig.position.copy(hel.position);
+  hallen(block3, 51); hallen(hel, 55);
+  // Block 4 efteråt: ett sotigt hål, väggrester med ojämn överkant, böjda balkar och bråte som har rasat ut
+  const sot = yta(128, 128, (g, w, h) => { const q = g.createRadialGradient(w / 2, h / 2, w * 0.12, w / 2, h / 2, w / 2); q.addColorStop(0, 'rgba(10,9,8,1)'); q.addColorStop(0.55, 'rgba(22,20,17,0.9)'); q.addColorStop(1, 'rgba(30,27,22,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); });
+  malad(trasig, new THREE.PlaneGeometry(0.5, 0.4), sot, 0, 0.004, 0, { transparent: true, depthWrite: false }).rotation.x = -Math.PI / 2;
+  const rest = (langd, x, z, vrid, topp) => { // en vägg med trasig överkant
+    const s = new THREE.Shape(); s.moveTo(-langd / 2, 0); const N = 9; for (let i = 0; i <= N; i++) s.lineTo(-langd / 2 + langd * i / N, topp * (0.25 + 0.75 * r()) * (i === 0 || i === N ? 1 : 0.75)); s.lineTo(langd / 2, 0);
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }), slat(0x9d9788, { side: THREE.DoubleSide })); m.position.set(x, 0, z); m.rotation.y = vrid; trasig.add(m);
+  };
+  rest(0.3, 0, -0.14, 0, 0.15); rest(0.25, -0.15, 0, Math.PI / 2, 0.13); rest(0.25, 0.15, 0, Math.PI / 2, 0.08); rest(0.12, -0.09, 0.13, 0, 0.07);
+  const bit = slat(0x857f71), bit2 = slat(0x57524a);
+  for (let i = 0; i < 74; i++) {
+    const v = r() * Math.PI * 2, u = 0.05 + 0.2 * Math.sqrt(r()), s = 0.012 + 0.03 * r() * r(), utanfor = i > 44, m = new THREE.Mesh(skarva(s * 1.6, s * 0.7, s, r), i % 3 ? bit : bit2);
+    m.position.set(utanfor ? (r() - 0.5) * 0.44 : Math.cos(v) * u, utanfor ? (r() > 0.5 ? -0.17 : -0.19) + 0.008 : 0.008 + 0.02 * r(), utanfor ? 0.19 + 0.13 * r() : Math.sin(v) * u * 0.8); m.rotation.set(r() * 3, r() * 3, r() * 3); trasig.add(m);
+  }
+  const balk = []; for (let i = 0; i < 30; i++) { const x = (r() - 0.5) * 0.3, z = (r() - 0.5) * 0.24, a = new THREE.Vector3(x, 0.01, z), b = new THREE.Vector3(x + (r() - 0.5) * 0.16, 0.03 + 0.12 * r(), z + (r() - 0.5) * 0.14); balk.push(a, b, b, new THREE.Vector3(b.x + (r() - 0.5) * 0.08, b.y - 0.03 * r(), b.z + 0.05 * (r() - 0.5))); }
+  linjer(trasig, balk, 0x4a4238);
   trasig.visible = false;
   fig.add(block3, hel, trasig);
-  // Mellandelen och skorstenen: breda ljusa och mörka band, och ställningen runt den
-  del(0.42, 0.42, 0.34, VAGG, 0, 0.24, -0.09);
-  del(0.44, 0.025, 0.36, TAK, 0, 0.46, -0.09);
-  const FOT = 0.47, HOJD = 0.78, BAND = 8, Z = -0.09;
-  for (let i = 0; i < BAND; i++) stenDel(fig, stolpe(0.05, 0.05, HOJD / BAND, 14), i % 2 ? 0x8a2f25 : 0xf1ece0, 0, FOT + (i + 0.5) * HOJD / BAND, Z, false);
-  const bredd = u => 0.13 - 0.055 * u, horn = (k, u) => { const v = (k + 0.5) * Math.PI / 2, r = bredd(u) * Math.SQRT2 * 0.8; return new THREE.Vector3(Math.cos(v) * r, FOT + u * HOJD * 0.86, Z + Math.sin(v) * r); };
-  const linjer = [], N = 5;
-  for (let k = 0; k < 4; k++) for (let j = 0; j < N; j++) linjer.push(horn(k, j / N), horn(k, (j + 1) / N), horn(k, j / N), horn(k + 1, (j + 1) / N), horn(k, (j + 1) / N), horn(k + 1, (j + 1) / N));
-  fig.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(linjer), new THREE.LineBasicMaterial({ color: 0x3b2813 })));
-  // Benen är också smala stolpar, så att ställningen syns på en liten skärm
-  for (let k = 0; k < 4; k++) { const a = horn(k, 0), b = horn(k, 1), m = stenDel(fig, stolpe(0.007, 0.009, a.distanceTo(b), 5), MORK, 0, 0, 0, false); m.position.copy(a).lerp(b, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); }
-  Object.assign(fig.userData, { hel, trasig });
+  // Mellandelen och skorstenen: smal, med breda ljusa och mörka band, i en avsmalnande bur av ljusa stänger
+  hus(fig, 0.4, 0.44, 0.33, 0, 0, -0.17, { ton: 170, fonster: [[0.8, 0.05]], fro: 61, tak: 80 });
+  hus(fig, 0.24, 0.05, 0.22, 0, 0.44, -0.17, { ton: 150, fro: 63, tak: 74 });
+  const FOT = 0.49, HOJD = 0.86, Z = -0.17;
+  const band = yta(64, 512, (g, w, h, q) => {
+    for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? '#6d4a42' : '#cfcabc'; g.fillRect(0, i * h / 9, w, h / 9 + 1); }
+    for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(48,42,36,${0.05 + 0.1 * q()})`; g.fillRect(q() * w, q() * h, 1 + q() * 2, 14 + 50 * q()); }
+    const s = g.createLinearGradient(0, 0, 0, h * 0.12); s.addColorStop(0, 'rgba(20,18,16,0.7)'); s.addColorStop(1, 'rgba(20,18,16,0)'); g.fillStyle = s; g.fillRect(0, 0, w, h * 0.12);
+  }, 71);
+  malad(fig, new THREE.CylinderGeometry(0.036, 0.04, HOJD, 24, 1, true), band, 0, FOT + HOJD / 2, Z);
+  const mynning = new THREE.Mesh(new THREE.CircleGeometry(0.036, 24).rotateX(-Math.PI / 2), slat(0x1c1a17)); mynning.position.set(0, FOT + HOJD - 0.004, Z); fig.add(mynning);
+  const N = 9, K = 8, radie = u => 0.052 + 0.055 * (1 - u) ** 2.2, horn = (k, j) => { const v = k * Math.PI * 2 / K, u = j / N; return new THREE.Vector3(Math.cos(v) * radie(u), FOT + u * HOJD * 0.93, Z + Math.sin(v) * radie(u)); }, bur = [], stang = new THREE.MeshLambertMaterial({ color: 0xb9b4a6, emissive: 0x24211b });
+  for (let k = 0; k < K; k++) for (let j = 0; j < N; j++) {
+    bur.push(horn(k, j + 1), horn(k + 1, j + 1), horn(k, j), horn(k + 1, j + 1));
+    if (k % 2) continue;
+    const a = horn(k, j), b = horn(k, j + 1), m = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, a.distanceTo(b), 5), stang); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); fig.add(m);
+  }
+  linjer(fig, bur, 0xa39d8e, 0.75);
+  fig.userData = { hel, trasig };
 }
