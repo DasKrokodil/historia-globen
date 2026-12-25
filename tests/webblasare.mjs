@@ -4476,8 +4476,8 @@ async function run(browser, vp) {
       const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
       const samling = await skick();
       if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
-      // Vikingen har ingen jämförelse än: kortet är bara text
-      await d.locator('[data-myt="vikingar-hade-horn-pa-hjalmen"]').click();
+      // En myt utan bilder: kortet är bara text
+      await d.locator('[data-myt="cheopspyramiden-byggdes-av-slavar"]').click();
       if (await d.locator('.prova-myt-scen').count() || !await d.locator('.prova-myt-kropp.utan h3').count()) throw new Error('kortet utan bild visar en jämförelse');
       await d.locator('[data-alla]').click();
       const id = 'pestdoktorns-nabbmask';

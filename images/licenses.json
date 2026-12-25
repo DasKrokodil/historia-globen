@@ -24407,6 +24407,36 @@
         "license": "No known restrictions on publication",
         "checked": "2026-12-25"
       }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "myth",
+      "file": "images/myter/viking-horn-1908.webp",
+      "kind": "historisk",
+      "credit": "Monro Orr / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-viking-horn-1908",
+        "title": "Leif Ericson on the shore of Vinland – Monro Orr, ur Mary MacGregor, Stories of the Vikings, 1908 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leif_Ericson_on_the_shore_of_Vinland.gif",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "sources",
+      "file": "images/myter/viking-gjermundbu.webp",
+      "kind": "historisk",
+      "credit": "John Erling Blad / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-viking-gjermundbu",
+        "title": "Vikinghjelm, Gjermundbu – John Erling Blad (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vikinghjelm,_Gjermundbu.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
     }
   ]
 }
