@@ -17,11 +17,9 @@ import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
-import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
-import { restUnder } from './figurer-rest-under.js';
 import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
@@ -248,9 +246,7 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  restBygg,
   restOvrigt,
-  restUnder,
   restSaknade,
   serierB,
   kanda,
