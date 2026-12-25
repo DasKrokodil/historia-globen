@@ -179,7 +179,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         if (r.figur) {
           const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v = r.figur.vrid(ms);
           if (krock) { krock.rita(ms, k); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
-          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.13 * k); r.figur.tona(syns);
+          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.13 * k, 0.6 + 0.6 * k); r.figur.tona(syns);
         }
         for (const d of r.delar) d.material.opacity = syns;
       }

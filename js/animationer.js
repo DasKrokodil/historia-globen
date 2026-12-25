@@ -120,6 +120,7 @@ export async function createAnimationer(app) {
     if (!$('flat-view').hidden) return;
     const k = nu.scen.kamera(ms);
     if (k.ram) { visaRam(k); return; }
+    globe.foljFinger = k.inne > 0;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
     if (globe.lastUserInput > nu.start) {
       // Är kameran inne på nära håll (inne) går den ut som planerat, bara vridningen är besökarens. Var den ute går den aldrig in
@@ -213,6 +214,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    globe.foljFinger = false;
     globe.markerGroup.visible = true;
     etiketter.replaceChildren();
     nu = null;

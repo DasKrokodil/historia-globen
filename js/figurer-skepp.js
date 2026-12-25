@@ -111,7 +111,7 @@ export function atlantangare(fig) {
     [0x232428, 0x26282c, 0x2a2c31, 0x2d3036, 0x31343a, 0x34373d, 0x8f8b80], DACK, { rund: 7, under: 0.003 });
   const del = (geo, farg, x, y, z = 0, f = fig) => stenDel(f, geo, farg, x, y, z, false);
   // Däcken: kortare ju högre upp, med rundad front och rader av fönster. Taket är trä
-  for (const [x0, x1, y, h, d, n] of [[-0.33, 0.27, 0.038, 0.011, 0.094, 60], [-0.27, 0.245, 0.049, 0.01, 0.088, 52], [-0.25, 0.23, 0.059, 0.0085, 0.08, 44]]) {
+  for (const [x0, x1, y, h, d, n] of [[-0.335, 0.28, 0.038, 0.011, 0.094, 60], [-0.302, 0.265, 0.049, 0.01, 0.088, 56], [-0.302, 0.263, 0.059, 0.0085, 0.08, 52]]) {
     const l = x1 - x0, form = new THREE.Shape(); // sett uppifrån
     form.moveTo(-l / 2, -d / 2); form.lineTo(l / 2 - 0.02, -d / 2); form.quadraticCurveTo(l / 2 + 0.006, 0, l / 2 - 0.02, d / 2); form.lineTo(-l / 2, d / 2);
     const geo = new THREE.ExtrudeGeometry(form, { depth: h - 0.0012, bevelEnabled: false, curveSegments: 8 }); geo.rotateX(-Math.PI / 2);
@@ -120,12 +120,12 @@ export function atlantangare(fig) {
     del(tak, DACK, (x0 + x1) / 2, y + h - 0.0009);
     for (const s of [-1, 1]) fonsterrad(fig, x0 + 0.006, x1 - 0.026, y + h * 0.5, h * 0.42, s * (d / 2 + 0.0004), n, VITT, RUTA);
   }
-  del(lada(0.024, 0.009, 0.062), VITT, 0.215, 0.072); // bryggan
-  for (const [x, b] of [[0.11, 0.06], [-0.01, 0.05], [-0.13, 0.06], [-0.215, 0.03]]) del(lada(b, 0.006, 0.03), VITT, x, 0.0705);
+  del(lada(0.024, 0.009, 0.062), VITT, 0.235, 0.072); // bryggan
+  for (const [x, b] of [[0.11, 0.06], [-0.01, 0.05], [-0.13, 0.06], [-0.24, 0.05]]) del(lada(b, 0.006, 0.03), VITT, x, 0.0705);
   del(lada(0.055, 0.012, 0.062), VITT, -0.405, 0.046); // däckshuset akterut
   for (const [x, b] of [[0.31, 0.03], [0.37, 0.022], [-0.36, 0.024]]) del(lada(b, 0.004, 0.026), 0x6d6455, x, 0.044); // lastluckorna
   // Livbåtarna: på varje sida fyra förut och fyra akterut
-  for (const s of [-1, 1]) for (const x of [0.2, 0.175, 0.15, 0.125, -0.13, -0.155, -0.18, -0.205]) {
+  for (const s of [-1, 1]) for (const x of [0.217, 0.192, 0.167, 0.142, -0.205, -0.23, -0.255, -0.28]) {
     const bat = del(new THREE.SphereGeometry(1, 8, 6), 0xe4e0d4, x, 0.0705, s * 0.0365); bat.scale.set(0.0105, 0.0032, 0.0042);
   }
   for (const x of [0.165, 0.055, -0.055, -0.165]) { // skorstenarna: ovala, lite bakåtlutade
@@ -136,14 +136,14 @@ export function atlantangare(fig) {
   }
   const mast = (x, topp) => { const m = del(stolpe(0.0011, 0.0024, topp - 0.04, 8), 0x7a6244, x - (topp - 0.04) * 0.05, (topp + 0.04) / 2); m.rotation.z = 0.1; return [x - (topp - 0.04) * 0.1, topp, 0]; };
   const [a, b] = [mast(0.325, 0.225), mast(-0.315, 0.22)];
-  // Stagen: från masterna till för och akter, och mellan topparna
-  const stag = new THREE.BufferGeometry(); stag.setAttribute('position', new THREE.Float32BufferAttribute([...a, 0.48, 0.055, 0, ...b, -0.48, 0.05, 0, ...a, ...b, ...a, 0.25, 0.06, 0.04, ...a, 0.25, 0.06, -0.04, ...b, -0.27, 0.05, 0.04, ...b, -0.27, 0.05, -0.04], 3));
+  // Stagen från masterna till för, akter och sidor. Mellan topparna: antenntrådarna, förenklade till en
+  const stag = new THREE.BufferGeometry(); stag.setAttribute('position', new THREE.Float32BufferAttribute([...a, 0.48, 0.055, 0, ...b, -0.48, 0.05, 0, ...a, ...b, ...a, 0.288, 0.045, 0.038, ...a, 0.288, 0.045, -0.038, ...b, -0.345, 0.042, 0.036, ...b, -0.345, 0.042, -0.036], 3));
   fig.add(new THREE.LineSegments(stag, new THREE.LineBasicMaterial({ color: 0x46525b })));
 }
 
 /** Isberget i samma skala (1 = 269 m): 125 m långt och 26 m högt med två toppar. Långsidan mot fartyget ligger åt -z, med närmaste punkten i origo. */
 export function isberg(fig) {
-  const L = 0.232, H = 26 / 269, D = 0.15, RINGAR = 12, N = 44;
+  const L = 0.2455, H = 26 / 269, D = 0.15, RINGAR = 12, N = 44;
   const brus = (x, y) => Math.sin(x * 5.1 + y * 3.3) * 0.5 + Math.sin(x * 11.7 - y * 8.1 + 1.3) * 0.3 + Math.sin(x * 23 + y * 19 + 0.4) * 0.2;
   const topp = (u, v, tu, tv, bu, bv) => Math.max(0, 1 - Math.hypot((u - tu) / bu, (v - tv) / bv)) ** 0.85;
   const rader = Array.from({ length: RINGAR + 1 }, (_, r) => Array.from({ length: N + 1 }, (_, i) => {
@@ -157,7 +157,7 @@ export function isberg(fig) {
   for (const p of rader.flat()) p[1] *= H / hogst;
   const is = yta(fig, rader, (r, i) => blek.clone().lerp(bla, Math.max(0, 0.75 - rader[r][i][1] / H * 1.5) + 0.12 * brus(i * 0.9, r * 1.7)), true);
   is.material.emissive.set(0x24343c);
-  const skum = new THREE.Group(); skum.position.z = D / 2 * 1.02; fig.add(skum); vattenlinje(skum, L * 2, D, 0x9cc0cc, 0.45);
+  const skum = new THREE.Group(); skum.position.z = D / 2 * 1.02; fig.add(skum); vattenlinje(skum, L * 1.86, D, 0x9cc0cc, 0.45);
 }
 
 /** Formerna i provläget 3D-figurer (händelsens fält figure). */
