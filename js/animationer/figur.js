@@ -37,8 +37,8 @@ export function medFigur(skapa, args) {
   const skyltar = [];
   const inre = skapa({ ...args, etikett(plats, namn, tid, val) {
     const egen = vinkel(plats, at) <= 0.003;
-    const lapp = args.etikett(plats, namn, tid, egen ? { ...val, dx: (val?.dx < 0 ? -1 : 1) * 28 } : val), rad = { lapp, egen, pa: true };
-    if (egen) lapp.tack(true);
+    const lapp = args.etikett(plats, namn, tid, egen ? { ...val, dx: (val?.dx < 0 ? -1 : 1) * 28, dy: smal() && `${namn} ${tid}`.length > 28 ? 30 : val?.dy } : val), rad = { lapp, egen, pa: true };
+    if (egen) lapp.tack(true); // en lång skylt får inte plats bredvid i mobilen och står under figuren
     skyltar.push(rad);
     return { ...lapp, visa(pa) { rad.pa = pa; visaSkylt(rad); } };
   } });
