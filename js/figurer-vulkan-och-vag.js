@@ -3,11 +3,12 @@
 // docs/beslut/2026-12-25-figurer-vulkaner-4904.md. Inga människor, inget som blinkar.
 // Varje form ställer in fig.userData.rorelse(utbrott, efter, ms): utbrott 0–1 är hur långt askmolnet har stigit, efter 0–1 hur mycket av vulkanen
 // som har rasat, och ms driver molnets lugna vridning. Allt är en ren funktion av talen. Som stilla figur står den mitt i utbrottet.
-import { stenDel, stolpe } from './figurer-delar.js';
+import { stenDel, lada, stolpe } from './figurer-delar.js';
 import { THREE } from './globe.js';
 
 /** Händelsens figur (fältet figure) och formen som visas i dess animation (js/animationer/figur.js). Askan vid Don står som jordlager på sin plats, men animationen börjar vid vulkanen. */
-export const RORLIGA = new Map([...['krakatoa', 'thera', 'tambora', 'hunga-tonga', 'vesuvius', 'samalas', 'pinatubo'].map(n => [`eruption-${n}`, `eruption-${n}`]), ['ash-layer', 'eruption-campi-flegrei']]);
+export const RORLIGA = new Map([...['krakatoa', 'thera', 'tambora', 'hunga-tonga', 'vesuvius', 'samalas', 'pinatubo'].map(n => [`eruption-${n}`, `eruption-${n}`]), ['ash-layer', 'eruption-campi-flegrei'],
+  ...['quake-subsidence', 'tsunami-seabed', 'tsunami-seawall', 'undersea-slide'].map(n => [n, n])]);
 
 const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -52,6 +53,30 @@ export function vulkanOchVag() {
       }
     };
   }
+  // Skalv och vågor: ett genomskuret stycke hav och botten, sett från sidan. Höjderna är kraftigt överdrivna
+  const DJUP = 0.5, VATTEN = 0x3d85ad, SAND = 0xb39a6b, BOTTEN = 0x7a6146, UNDER = 0x54483d;
+  /** Ett stycke mark med profilen [x, y]..., från vänster till höger. */
+  const mark = (fig, profil, farg, z = 0, djup = DJUP) => { const m = stenDel(fig, new THREE.ExtrudeGeometry(new THREE.Shape(profil.map(([a, b]) => new THREE.Vector2(a, b))), { depth: djup, bevelEnabled: false }), farg, 0, 0, z - djup / 2); return m; };
+  /** Vattnet mellan x0 och x1. Ger en funktion som ställer in ytan yta(x) och bottnen botten(x); där ytan ligger under bottnen är det torrt. */
+  function vatten(fig, x0, x1, botten, djup = DJUP - 0.02) {
+    const N = 48, geo = new THREE.BufferGeometry(), pos = new Float32Array((N + 1) * 12), index = [];
+    for (let i = 0; i < N; i++) { const a = i * 4, b = a + 4; index.push(a, b, a + 1, a + 1, b, b + 1, a + 2, b + 2, a, a, b + 2, b, a + 1, b + 1, a + 3, a + 3, b + 1, b + 3); } // ovansida, framsida, baksida
+    index.push(0, 1, 2, 2, 1, 3, N * 4, N * 4 + 2, N * 4 + 1, N * 4 + 1, N * 4 + 2, N * 4 + 3);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(index);
+    const m = stenDel(fig, geo, VATTEN, 0, 0, 0, false);
+    m.material.side = THREE.DoubleSide; m.material.transparent = true; m.material.opacity = 0.82; m.frustumCulled = false;
+    return yta => {
+      for (let i = 0; i <= N; i++) {
+        const x = x0 + (x1 - x0) * i / N, b = botten(x), y = Math.max(b, yta(x));
+        for (const [j, h, z] of [[0, y, djup / 2], [1, y, -djup / 2], [2, b, djup / 2], [3, b, -djup / 2]]) pos.set([x, h, z], (i * 4 + j) * 3);
+      }
+      geo.attributes.position.needsUpdate = true;
+    };
+  }
+  /** Höjden vid x på en profil [x, y]... */
+  const langs = profil => x => { const n = profil.findIndex(q => q[0] >= x), i = n < 0 ? profil.length - 1 : Math.max(1, n), [a, b] = [profil[i - 1], profil[i]]; return a[1] + (b[1] - a[1]) * kl((x - a[0]) / (b[0] - a[0] || 1)); };
+  const topp = (x, mitt, bredd) => Math.exp(-(((x - mitt) / bredd) ** 2));
+  const hus = (fig, x, y, z, farg, b = 0.1, h = 0.07) => { const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g); stenDel(g, lada(b, h, b * 0.8), farg, 0, h / 2, 0); const tak = stenDel(g, stolpe(0.001, b * 0.78, h * 0.75, 4), 0x7a4a38, 0, h * 1.37, 0); tak.rotation.y = Math.PI / 4; return g; };
   const klar = (fig, rorelse) => { fig.userData.rorelse = rorelse; rorelse(1, 0, 0); };
 
   return {
@@ -159,6 +184,65 @@ export function vulkanOchVag() {
       for (const [h, farg] of [[0.24, 0x5a4532], [0.09, 0x6d543c], [0.08, 0xd8d2c4], [0.17, 0x7a6146], [0.09, 0x4a3a2a]]) { stenDel(fig, new THREE.BoxGeometry(0.95, h, 0.5), farg, 0, y + h / 2, 0); y += h; }
       stenDel(fig, new THREE.BoxGeometry(0.97, 0.035, 0.52), GRONT, 0, y + 0.0175, 0, false);
       for (const [x, h, v] of [[-0.3, 0.2, 0.4], [-0.02, 0.13, -0.5], [0.27, 0.22, 1.1]]) { const flisa = stenDel(fig, new THREE.OctahedronGeometry(0.05), 0xb9b4a8, x, h, 0.25); flisa.scale.set(0.7, 1.3, 0.4); flisa.rotation.z = v; }
+    },
+    // Valdivia 1960: marken sjönk vid jordbävningen, och låga områden vid floden blev våtmark. Husen står kvar, i vatten
+    'quake-subsidence'(fig) {
+      const profil = [[-0.5, 0.26], [-0.12, 0.27], [-0.06, 0.17], [0.1, 0.17], [0.16, 0.26], [0.5, 0.34]];
+      const land = new THREE.Group(); fig.add(land);
+      mark(land, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), BOTTEN);
+      for (const [a, b, y, l] of [[-0.5, -0.13, 0.268, 0], [0.17, 0.5, 0.305, 0.235]]) stenDel(land, lada(Math.hypot(b - a, (b - a) * l), 0.02, DJUP), GRONT, (a + b) / 2, y, 0, false).rotation.z = Math.atan(l);
+      hus(land, -0.38, 0.275, -0.1, 0xb98d5a); hus(land, -0.22, 0.275, 0.1, 0xa9764a); hus(land, 0.38, 0.32, 0, 0xb98d5a);
+      for (const [x, y, z] of [[-0.42, 0.275, 0.15], [-0.2, 0.275, -0.16], [0.24, 0.29, 0.14], [0.27, 0.295, -0.14]]) { stenDel(land, stolpe(0.02, 0.026, 0.1, 5), 0x6e5238, x, y + 0.04, z, false); stenDel(land, stolpe(0.001, 0.055, 0.17, 7), 0x48603a, x, y + 0.15, z, false); }
+      const ner = 0.085, b = langs(profil), stall = vatten(fig, -0.5, 0.5, x => b(x) + land.position.y, DJUP + 0.012);
+      klar(fig, (u, efter, ms) => {
+        land.position.y = ner * (1 - mjuk(0.15, 0.85, u));
+        stall(x => ner + 0.222 + 0.003 * Math.sin(x * 22 + ms * 0.0012));
+      });
+    },
+    // Indiska oceanen 2004: havsbottnen reser sig vid förkastningen, vattnet ovanför lyfts och två vågor går åt var sitt håll
+    'tsunami-seabed'(fig) {
+      stenDel(fig, lada(1, 0.04, DJUP), UNDER, 0, 0.02, 0, false);
+      mark(fig, [[-0.5, 0.03], [-0.5, 0.17], [-0.06, 0.17], [0.5, 0.11], [0.5, 0.03]].reverse(), 0x5e5247); // plattan som glider in under
+      const platta = mark(fig, [[-0.05, 0.17], [0.03, 0.2], [0.5, 0.25], [0.5, 0.05]].reverse(), SAND, 0, DJUP - 0.004);
+      const lyft = u => 0.08 * mjuk(0.05, 0.35, u), stall = vatten(fig, -0.5, 0.5, x => 0.165);
+      const y0 = 0.44;
+      klar(fig, (u, efter, ms) => {
+        const l = lyft(u), t = mjuk(0.05, 0.3, u), bort = 0.62 * kl((u - 0.3) / 0.7) + 0.4 * efter;
+        platta.position.y = l;
+        stall(x => y0 + 0.13 * t * (1 - efter) * (topp(x, 0.08 - bort, 0.13) + topp(x, 0.08 + bort, 0.13)) / (1 + topp(bort, 0, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
+      });
+    },
+    // Tōhoku 2011: vågen går över en havsmur. En förenklad mur och ett tomt hus, inte en bestämd plats
+    'tsunami-seawall'(fig) {
+      const profil = [[-0.5, 0.05], [-0.12, 0.13], [0.02, 0.19], [0.5, 0.22]];
+      mark(fig, [[-0.5, 0], ...profil, [0.5, 0]].reverse(), BOTTEN);
+      stenDel(fig, lada(0.33, 0.018, DJUP), GRONT, 0.33, 0.215, 0, false).rotation.z = 0.06;
+      mark(fig, [[0, 0.16], [0.035, 0.37], [0.075, 0.37], [0.12, 0.16]].reverse(), 0xb9b5ab);
+      const h = stenDel(fig, lada(0.15, 0.17, 0.2), 0xd6cdb8, 0.35, 0.3, -0.06); h.rotation.y = 0; stenDel(fig, lada(0.17, 0.02, 0.22), 0x59616a, 0.35, 0.39, -0.06);
+      const havet = vatten(fig, -0.5, 0.055, langs(profil)), inne = vatten(fig, 0.055, 0.5, langs(profil), DJUP - 0.022);
+      klar(fig, (u, efter, ms) => {
+        const upp = mjuk(0.1, 0.7, u) * (1 - efter), over = mjuk(0.55, 1, u) * (1 - 0.85 * efter), vag = x => 0.004 * Math.sin(x * 20 - ms * 0.0014);
+        havet(x => 0.25 + 0.17 * upp * (0.75 + 0.25 * mjuk(-0.5, 0.05, x)) + vag(x));
+        inne(x => (over < 0.01 ? 0 : Math.max(0.19 + 0.09 * over + vag(x), 0.42 * upp * mjuk(0.16, 0.055, x)) - (x > 0.055 + 0.6 * over ? 1 : 0)));
+      });
+    },
+    // Storegga: kanten av kontinentalsockeln brister och massorna glider ned mot djuphavet. Vattnet sjunker först över ärret och reser sig sedan
+    'undersea-slide'(fig) {
+      const fore = [[-0.5, 0.4], [-0.14, 0.38], [0.22, 0.1], [0.5, 0.07]], efterat = [[-0.5, 0.4], [-0.3, 0.39], [-0.26, 0.29], [0.1, 0.1], [0.5, 0.07]];
+      mark(fig, [[-0.5, 0], ...efterat, [0.5, 0]].reverse(), BOTTEN);
+      const fran = langs(fore), till = langs(efterat), N = 7;
+      const block = Array.from({ length: N }, (_, i) => { const a = -0.28 + i / N * 0.46, b = a + 0.46 / N, h = Math.max(0.03, (fran((a + b) / 2) - till((a + b) / 2))); return { x: (a + b) / 2, h, b: b - a, i, m: stenDel(fig, lada(b - a, 1, DJUP + 0.01), i % 2 ? 0xe0c78c : 0xc9ab6e, 0, 0, 0) }; });
+      const stall = vatten(fig, -0.5, 0.5, x => Math.min(till(x), 0.4));
+      klar(fig, (u, efter, ms) => {
+        const g = mjuk(0.1, 1, u);
+        for (const { x, h, b, i, m } of block) {
+          const nu = x + g * (0.24 + 0.02 * i), platt = 1 - 0.55 * g, hojd = h * platt; // massorna breder ut sig nedför sluttningen
+          m.position.set(Math.min(0.45, nu), till(nu) + hojd / 2, 0); m.scale.set(1 + 0.25 * g, hojd, 1);
+          m.rotation.z = -0.25 * Math.sin(Math.PI * g);
+        }
+        const sank = topp(u, 0.45, 0.25) * (1 - efter), res = mjuk(0.4, 1, u) * (1 - efter);
+        stall(x => 0.55 - 0.08 * sank * topp(x, -0.22, 0.16) + 0.1 * res * (topp(x, 0.2 + 0.1 * u, 0.13) + 0.7 * topp(x, -0.4, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
+      });
     },
   };
 }
