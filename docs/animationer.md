@@ -58,7 +58,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
-| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Hansan 1592, Gettysburg 1863, Riachuelo 1865, El Alamein 1942, Inchon 1950 |
+| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Panipat 1526, Hansan 1592, Gettysburg 1863, Riachuelo 1865, Adwa 1896, El Alamein 1942, Inchon 1950 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
