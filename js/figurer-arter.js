@@ -70,7 +70,7 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
   const kr = (punkter, m, del) => kedja(punkter, { k: m, del });
   yield* yta(bal, [
     kr([[0, 0, 0, 0.085 * t, k.hoftbredd], [0, bl * 0.4, 0.01, 0.078 * t, k.hoftbredd * 0.98], [0, bl * 0.76, 0.012, 0.092 * t, k.brostbredd], [0, bl * 0.96, 0.004, 0.06 * t, k.brostbredd * 1.35]], 0.05, 'hud'),
-    ...[-1, 1].map(s => kr([[s * 0.05, bl * 1.02, -0.01, 0.036 * t], [s * k.axelbredd, bl - 0.012, 0, 0.038 * t]], 0.05, arm)),
+    ...[-1, 1].map(s => kr([[s * 0.05, bl * 1.02, -0.01, 0.036 * t], [s * k.axelbredd, bl - k.axelfall, 0, (0.05 - k.axelfall) * t]], 0.05, arm)),
     kr([[0, bl * 0.98, -0.012, 0.05 * t, 1.15], [0, bl + k.hals, 0.014 + k.fram * 0.6, 0.043 * t, 1.05]], 0.04, 'hud'), ...klader(H),
   ], 0.0108);
   const hv = led(bal, 0, bl + k.hals + R * 1.02, 0.014 + k.fram);
@@ -118,7 +118,7 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
 export const ARTER = {
   // Neandertalare: bred bål (Gómez-Olivencia m.fl. 2018), tung kropp, korta underben och underarmar (Holliday m.fl. 2025), i ett osytt skinn (Wales 2012, en modell)
   neanderthal: { px: [124, 96], bygg: fig => manniska(fig, {
-    k: { hoft: 0.69, kna: 0.35, vrist: 0.075, axel: 1.1, bage: 0.835, hand: 0.625, axelbredd: 0.152, hoftbredd: 1.62, brostbredd: 1.7, grov: 1.16, hals: 0.105, fram: 0.022, arm: 0.16 },
+    k: { hoft: 0.69, kna: 0.35, vrist: 0.075, axel: 1.1, bage: 0.835, hand: 0.625, axelbredd: 0.152, axelfall: 0.012, hoftbredd: 1.62, brostbredd: 1.7, grov: 1.16, hals: 0.105, fram: 0.022, arm: 0.16 },
     R: 0.07, huvudform: NEANDERTAL,
     // Skinnet: ett enda osytt stycke som hänger från axlarna, med en vikt kant över bröstet
     klader: H => [plagg([[0.42 - H, 0.205, 0.235, 0.012, 0.012], [0.56 - H, 0.202, 0.205, 0, 0.01], [0.7 - H, 0.192, 0.165, 0, 0.01], [0.86 - H, 0.182, 0.138, 0, 0.014], [0.98 - H, 0.186, 0.132, 0, 0.016], [1.09 - H, 0.17, 0.1, 0, 0.01], [1.145 - H, 0.09, 0.076, 0, 0.004]], { veck: { n: 7, djup: 0.02 }, del: 'skinn', k: 0.03 }),
@@ -127,7 +127,7 @@ export const ARTER = {
   }) },
   // Homo sapiens: smalare bål och längre underben (Holliday m.fl. 2025), i sydda skinnkläder. Sylar och nålar visar att kläder syddes (Gilligan m.fl. 2024), snittet är en gissning
   sapiens: { px: [130, 100], bygg: fig => manniska(fig, {
-    k: { hoft: 0.77, kna: 0.41, vrist: 0.075, axel: 1.165, bage: 0.88, hand: 0.635, axelbredd: 0.138, hoftbredd: 1.28, brostbredd: 1.42, grov: 0.96, hals: 0.075, fram: 0.012, arm: 0.1 },
+    k: { hoft: 0.77, kna: 0.41, vrist: 0.075, axel: 1.165, bage: 0.88, hand: 0.635, axelbredd: 0.138, axelfall: 0, hoftbredd: 1.28, brostbredd: 1.42, grov: 0.96, hals: 0.075, fram: 0.012, arm: 0.1 },
     R: 0.067, huvudform: SAPIENS, ben: 'ben', arm: 'skinn',
     klader: H => [plagg([[0.58 - H, 0.162, 0.175, 0.004, 0.004], [0.7 - H, 0.152, 0.138, 0, 0.004], [0.86 - H, 0.128, 0.1, 0, 0.004], [0.92 - H, 0.127, 0.098, 0, 0.008], [1.05 - H, 0.146, 0.106, 0, 0.012], [1.15 - H, 0.136, 0.082, 0, 0.004], [1.205 - H, 0.066, 0.06, 0, 0]], { veck: { n: 6, djup: 0.009 }, del: 'skinn', k: 0.02 })],
     farger: { hud: hud(0x6e4329), lapp: hud(0x6a3b30), oga: oga(0x140c08, 0.36, 0.13, 0.067), har: har(0x1f1713), skinn: skinn(0x9a7750, 0.45), ben: skinn(0x7a5d40, 0.4), fot: skinn(0x4d3a28, 0.4) },
