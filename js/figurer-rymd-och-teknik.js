@@ -4,7 +4,7 @@
 // en figur som går att tona och ställa på klotet. Scenerna hämtar bara den här filen, inte hela provläget.
 import { THREE } from './globe.js';
 
-const VITT = 0xf6f3ea, SILVER = 0xdfe4e8, GRA = 0x8d8478, MORKT = 0x3b2813, SVART = 0x26221d, ORANGE = 0xc8702c, GULD = 0xd6a844, BLATT = 0x2457a8, TRA = 0x6e4a26, GRONT = 0x6d8850;
+const VITT = 0xf6f3ea, SILVER = 0xdfe4e8, GRA = 0x8d8478, STAL = 0x8b949c, MORKT = 0x3b2813, SVART = 0x26221d, ORANGE = 0xc8702c, GULD = 0xd6a844, BLATT = 0x2457a8, TRA = 0x6e4a26, GRONT = 0x6d8850;
 const UPP = new THREE.Vector3(0, 1, 0);
 
 /** En del med mörk kant, som stenDel i figurer.js (den filen hämtas bara med provläget 3D-figurer). */
@@ -55,8 +55,8 @@ const FRIA = {
     const horn = [[-1, -1], [1, -1], [1, 1], [-1, 1]], vid = y => 0.34 - 0.24 * y / 1.12;
     for (const [i, [x, z]] of horn.entries()) {
       const [nx, nz] = horn[(i + 1) % 4], p = (sx, sz, y) => [sx * vid(y), y, sz * vid(y)];
-      ror(fig, p(x, z, 0), p(x, z, 1.12), 0.014, TRA);
-      for (const y of [0.42, 1.12]) ror(fig, p(x, z, y), p(nx, nz, y), 0.012, TRA);
+      ror(fig, p(x, z, 0), p(x, z, 1.12), 0.014, GRA);
+      for (const y of [0.42, 1.12]) ror(fig, p(x, z, y), p(nx, nz, y), 0.012, GRA);
     }
   },
   // Rymdfärjan med orange bränsletank och två vita startraketer
@@ -89,7 +89,7 @@ const FRIA = {
     del(fig, lada(0.36, 0.2, 0.24), VITT, 0, 0.1, 0);
     del(fig, stolpe(0.02, 0.26, 0.12, 4), 0xa8432f, 0, 0.26, 0).rotation.y = Math.PI / 4;
   },
-  // Signal Hill: en drake som håller upp mottagarens antenntråd. Drakens form är en enkel sexhörning, inte den verkliga modellens
+  // Signal Hill: en drake som håller upp mottagarens antenntråd. Förenklad sexhörning, som Baden-Powells Levitor; proportionerna är inte belagda
   'kite-antenna'(fig) {
     del(fig, stolpe(0.16, 0.3, 0.1, 9), GRONT, 0, 0.05, 0);
     const drake = new THREE.Group(); drake.position.set(0.2, 1.05, 0); drake.rotation.set(-0.35, 0, -0.3); fig.add(drake);
@@ -153,12 +153,12 @@ const FRIA = {
     klot(fig, 0.25, SILVER, 0.2, 0, 0);
     for (const y of [-1, 1]) for (const z of [-1, 1]) ror(fig, [0.08, y * 0.13, z * 0.13], [-0.75, y * 0.36, z * 0.36], 0.026, VITT);
   },
-  // Explorer 1: smal pennformad satellit med fyra piskantenner
+  // Explorer 1: smal pennformad satellit av blästrat stål med vita ränder och fyra piskantenner
   'pencil-satellite'(fig) {
     const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; fig.add(g);
-    del(g, stolpe(0.1, 0.1, 0.9), SILVER, 0, 0, 0);
-    del(g, stolpe(0.01, 0.1, 0.24), VITT, 0, 0.57, 0);
-    for (const y of [-0.32, -0.18, 0.16, 0.3]) del(g, stolpe(0.105, 0.105, 0.06), SVART, 0, y, 0, false);
+    del(g, stolpe(0.1, 0.1, 0.9), STAL, 0, 0, 0);
+    del(g, stolpe(0.01, 0.1, 0.24), STAL, 0, 0.57, 0);
+    for (const y of [-0.32, -0.18, 0.16, 0.3]) del(g, stolpe(0.105, 0.105, 0.06), VITT, 0, y, 0, false);
     for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [x * 0.08, 0, z * 0.08], [x * 0.5, -0.1, z * 0.5], 0.015, GULD);
   },
   // Early Bird: trumma klädd med solceller och en antennmast

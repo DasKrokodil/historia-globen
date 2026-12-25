@@ -52,6 +52,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   /** Hur långt kameran har backat, 0 till 1. */
   const ute = ms => (sista.hog ? mjuk(sista.fran, sista.fran + 2200, ms) : 0);
 
+  const STORLEK = () => (smal() ? 46 : 58); // figurernas mått i pixlar
   const scen = {
     egenKlocka: true, utanSken: true,
     rita(ms) {
@@ -75,7 +76,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
           const [lo2, la2] = satellitVid(s.b, tid + 0.5), fram = latLonToVec3(la2, lo2 - jordvridning(tid), p.length()).sub(p).normalize(), upp = s.hog ? uppat.clone() : p.clone().normalize();
           const x = fram.addScaledVector(upp, -fram.dot(upp)).normalize();
           s.fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, upp, x.clone().cross(upp)));
-          s.fig.position.copy(p); s.fig.scale.setScalar((smal() ? 46 : 58) * px); s.fig.tona(syns ? kvar : 0);
+          s.fig.position.copy(p); s.fig.scale.setScalar(STORLEK() * px); s.fig.tona(syns ? kvar : 0);
         }
         if (s.lod) { // linjen rakt ner till platsen som satelliten står över
           const mark = p.clone().setLength(R), l = p.clone().sub(mark);
@@ -84,7 +85,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
         }
         // Skylten sitter där den ritade banan når högst eller lägst i bilden, inte på satelliten: då står den stilla och går att läsa
         const y = new THREE.Vector3(0, 1, 0), langst = s.prover.slice(0, 1 + Math.floor(nar * 60)).reduce((h, q) => { const v = q.clone().applyAxisAngle(y, vrid * RAD), x = v.dot(uppat) * (s.upptill ? 1 : -1); return x > h.x ? { x, v } : h; }, { x: -Infinity });
-        s.lapp.flytta(langst.v); s.lapp.tack(true); s.lapp.visa(s.hog ? ms >= s.fran + 1200 : syns && ms >= s.fran + 500 && far < 0.3); s.lapp.tand(true); // långt bort skulle de lågas skyltar täcka jorden och den stora banan
+        if (s.hog && s.fig) langst.v.addScaledVector(uppat, 0.75 * STORLEK() * px); // den höga satelliten passerar själv banans topp: skylten står över dess mast
+        s.lapp.flytta(langst.v); s.lapp.tack(true); s.lapp.visa(s.hog ? ms >= s.fran + 1800 : syns && ms >= s.fran + 500 && far < 0.3); s.lapp.tand(true); // långt bort skulle de lågas skyltar täcka jorden och den stora banan
       }
       const [ar, man, dag] = denna.rad;
       return dag ? formatDate([String(ar), ...[man, dag].map(v => String(v).padStart(2, '0'))].join('-')) : String(ar);
@@ -100,7 +102,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const { clientWidth: w, clientHeight: h } = globe.canvas, [topp, botten] = (smal() && fri()) || [0, h * 0.7], bredd = smal() ? w * 0.92 : Math.max(w * 0.34, w - 830);
       /** Zoomen då en bana med radien r (i klotradier) får plats på matt pixlar. */
       const zoom = (r, matt) => globe.baseDist * matt * Math.tan(globe.camera.fov * RAD / 2) / (r * h);
-      const inne = Math.min(1, zoom(Math.max(...satelliter.filter(s => !s.hog).map(s => s.storst)) * 1.08, Math.min(bredd, botten - topp))), z = inne * (zoom(sista.storst * 1.12, bredd) / inne) ** ute(ms);
+      const inne = Math.min(1, zoom(Math.max(...satelliter.filter(s => !s.hog).map(s => s.storst)) * 1.08, Math.min(bredd, botten - topp))), z = inne * (zoom(sista.storst * 1.12, bredd - STORLEK()) / inne) ** ute(ms);
       return { lat: forra.lat + (till.lat - forra.lat) * k, lon: forra.lon + ((till.lon - forra.lon + 540) % 360 - 180) * k - vridet, zoom: z, min: 0.05, utanMarkorer: true };
     },
     /** Platt karta: vägen på marken under varje satellit, och en ring där den höga står stilla. */
