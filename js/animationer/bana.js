@@ -293,7 +293,7 @@ export function vridningar(kurs, slut, { steg = 40, mjukt = 260, mest = 0.6 } = 
  */
 export function girVid(s) {
   const GIR = Math.PI / 8, HALV = 0.052, FORLIG = 0.4, FART = 0.42;
-  const vag = u => (u < 0 ? u * FART : FART * 1.7 * (1 - Math.exp(-u / 1.7))), gir = l => GIR * mjuk(-0.95, -0.3, l);
+  const vag = u => (u < 0 ? u * FART : FART * 1.2 * (1 - Math.exp(-u / 1.2))), gir = l => GIR * mjuk(-0.95, -0.3, l);
   const l = vag(s), c = Math.cos(GIR), si = Math.sin(GIR);
   // Fartygets mitt när bogen rör isen, och därifrån längs kursen
   let x = -FORLIG * c - HALV * si, z = FORLIG * si - HALV * c;
@@ -301,4 +301,14 @@ export function girVid(s) {
   const n = Math.ceil(-l / 0.01), d = l / n;
   for (let i = 0; i < n; i++) { const h = gir(d * (i + 0.5)); x += d * Math.cos(h); z -= d * Math.sin(h); }
   return { x, z, gir: gir(l) };
+}
+
+/**
+ * Kollisionen vid tiden ms, när skrovet möter isen vid traff: k är hur nära kameran är (0–1), x, z och gir fartygets läge i den nära bilden och syns
+ * hur mycket av isberget som syns. Fartyget är på sin rätta plats innan berget syns, så att det aldrig seglar genom isen.
+ */
+export const naraVid = (ms, traff) => mjuk(traff - 3300, traff - 900, ms) * (1 - mjuk(traff + 2000, traff + 4300, ms));
+export function krockVid(ms, traff, k = naraVid(ms, traff)) {
+  const UTE = 0.55, { x, z, gir } = girVid((ms - traff) / 1000), p = mjuk(0, UTE, k);
+  return { k, x: x * p, z: z * p, gir: gir * p, p, syns: mjuk(UTE, 0.85, k) };
 }

@@ -77,8 +77,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   const { rows, figures, places = [], start, frame, startYear, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  let narhet = 0; // 1 när kameran är inne vid en kollision
+  let narhet = 0, ute = false; // narhet: 1 när kameran är inne vid en kollision. ute: besökaren styr klotet, och kameran går aldrig in
   const { gone, quiet } = post.track, krock = post.track.collision && kollision(post.track.collision); // på nära håll: kameran går in, och ut igen
+  const inne = ms => (ute ? 0 : krock.nara(ms));
   const mal = rows.filter((r, i) => r[FIGUR] !== rows[i + 1]?.[FIGUR]), mots = mal.length > 1 && mal.every(r => r[LAT] === mal[0][LAT] && r[LON] === mal[0][LON]); // figurer som möts
   // Med frame visas ett litet område stilla: där räknas måtten vid klotets yta, och linjen byggs om när kameran flyger in så att den är lika tjock på skärmen
   const pixel = () => (frame ? 1 / globe.pxPerR() : globe._pxWorld());
@@ -176,9 +177,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         const syns = (r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms)) * (mots ? mjuk(r.ivag - 3200, r.ivag - 2400, ms) : 1); // figurer som möts syns först strax innan de ger sig av
         r.bricka.visible = syns > 0;
         if (r.figur) {
-          const k = krock ? krock.nara(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], v = r.figur.vrid(ms);
-          if (krock) { krock.rita(ms); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
-          r.figur.placera(p, langd * (NARA[smal() ? 1 : 0] / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.35 * k); r.figur.tona(syns);
+          const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v = r.figur.vrid(ms);
+          if (krock) { krock.rita(ms, k); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
+          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.13 * k); r.figur.tona(syns);
         }
         for (const d of r.delar) d.material.opacity = syns;
       }
@@ -193,6 +194,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       if (dates === 'month') return manad.format(new Date(Date.parse(start) + timme * 3600e3));
       return formatDate(new Date(Date.parse(start) + timme * 3600e3).toISOString().slice(0, 10));
     },
+    /** Besökaren har tagit över klotet innan kameran gick in: fartyget förblir litet, och resten syns i texten. */
+    stannaUte() { ute = true; },
     /** 3D-figurerna följer kameran, och en skylt viker medan ett skepp seglar förbi den. */
     bild() {
       if (narhet > 0.1) { for (const s of skyltar) s.lapp.skylt(false); for (const r of rutter) r.figur?.bild(); return; } // på nära håll finns inga orter i bilden
@@ -221,9 +224,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
       const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + Math.max(bredd / nara, langt))));
       if (krock) { // in till platsen, och ut igen. Kameran sitter lite under klotets mitt: klotet vrids så att platsen ligger mitt i bilden (axel)
-        const k = krock.nara(ms), m = mitt.clone().lerp(rutter[0].mitt.clone().normalize(), 1 - (1 - k) ** 3).normalize(), under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI;
+        const k = inne(ms), m = mitt.clone().lerp(rutter[0].mitt.clone().normalize(), 1 - (1 - k) ** 3).normalize(), under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI;
         const at = smal() ? 0 : 90 * k / globe.pxPerR() * 180 / Math.PI; // på bred skärm lite åt höger, bort från rutan
-        return { lat: Math.asin(m.y) * 180 / Math.PI + under, lon: lonAv(m) - at, zoom: globe.baseDist / (R + (globe.baseDist / zoom - R) ** (1 - k) * (NARA_AVSTAND - R) ** k), min, max: globe.baseDist / NARA_AVSTAND, axel: true, utanMarkorer: true };
+        return { lat: Math.asin(m.y) * 180 / Math.PI + under, lon: lonAv(m) - at, zoom: globe.baseDist / (R + (globe.baseDist / zoom - R) ** (1 - k) * (NARA_AVSTAND - R) ** k), min, max: globe.baseDist / NARA_AVSTAND, inne: k, axel: true, utanMarkorer: true };
       }
       // Ett 3D-skepp är högt: i smal skärm vrids klotet så mycket att masterna går fria från sidhuvudet
       const hogt = smal() && rutter.find(r => r.figur), f = hogt && friYta?.();
