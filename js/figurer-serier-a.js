@@ -45,9 +45,10 @@ const rund = (c, x, y, r, farg) => { const N = c.canvas.width; c.fillStyle = far
 /** Ryttare till häst i präglad relief, som siluett. */
 function ryttare(c, fana) {
   const H = '#e6e6e6';
-  form(c, [[0.24, 0.5], [0.3, 0.43], [0.52, 0.45], [0.6, 0.4], [0.68, 0.27], [0.76, 0.27], [0.83, 0.38], [0.79, 0.42], [0.72, 0.38], [0.68, 0.5], [0.62, 0.6], [0.4, 0.6], [0.28, 0.62]], H);
-  for (const b of [[[0.29, 0.56], [0.2, 0.66], [0.24, 0.78]], [[0.35, 0.57], [0.36, 0.68], [0.31, 0.79]], [[0.6, 0.56], [0.7, 0.64], [0.66, 0.74]], [[0.57, 0.57], [0.6, 0.7], [0.56, 0.79]], [[0.25, 0.5], [0.16, 0.52], [0.13, 0.64]]]) linje(c, b, 0.032, H);
-  form(c, [[0.42, 0.48], [0.4, 0.3], [0.47, 0.25], [0.53, 0.32], [0.52, 0.48]], '#fff'); rund(c, 0.47, 0.2, 0.048, '#fff'); linje(c, [[0.47, 0.45], [0.51, 0.58], [0.48, 0.66]], 0.035, '#fff'); linje(c, [[0.5, 0.33], [0.6, 0.38]], 0.025, '#fff');
+  form(c, [[0.23, 0.47], [0.32, 0.43], [0.46, 0.46], [0.56, 0.42], [0.63, 0.32], [0.69, 0.23], [0.73, 0.24], [0.78, 0.31], [0.85, 0.37], [0.84, 0.42], [0.77, 0.41], [0.73, 0.42], [0.7, 0.52], [0.63, 0.61], [0.46, 0.63], [0.34, 0.61], [0.25, 0.6], [0.21, 0.54]], H); // häst i språng
+  for (const b of [[[0.23, 0.52], [0.34, 0.54], [0.31, 0.64], [0.24, 0.7], [0.17, 0.79], [0.13, 0.78], [0.18, 0.68]], [[0.29, 0.54], [0.39, 0.56], [0.37, 0.68], [0.31, 0.75], [0.27, 0.83], [0.23, 0.82], [0.27, 0.72]], [[0.59, 0.54], [0.69, 0.5], [0.75, 0.57], [0.83, 0.57], [0.85, 0.64], [0.81, 0.65], [0.79, 0.61], [0.71, 0.62]], [[0.55, 0.56], [0.65, 0.56], [0.67, 0.66], [0.74, 0.69], [0.73, 0.76], [0.69, 0.75], [0.67, 0.72], [0.6, 0.69]], [[0.24, 0.47], [0.18, 0.46], [0.11, 0.54], [0.08, 0.66], [0.13, 0.63], [0.18, 0.54]]]) form(c, b, H);
+  form(c, [[0.41, 0.48], [0.4, 0.38], [0.42, 0.28], [0.47, 0.26], [0.52, 0.28], [0.54, 0.36], [0.52, 0.48], [0.47, 0.5]], '#fff'); form(c, [[0.435, 0.2], [0.46, 0.155], [0.5, 0.16], [0.525, 0.2], [0.515, 0.24], [0.48, 0.265], [0.445, 0.245]], '#fff');
+  form(c, [[0.44, 0.45], [0.53, 0.45], [0.55, 0.55], [0.51, 0.65], [0.55, 0.69], [0.49, 0.7], [0.47, 0.64], [0.49, 0.55]], '#fff'); form(c, [[0.5, 0.31], [0.55, 0.35], [0.63, 0.35], [0.63, 0.385], [0.54, 0.4], [0.49, 0.36]], '#fff'); linje(c, [[0.62, 0.37], [0.74, 0.39]], 0.008, '#fff');
   if (fana) { linje(c, [[0.6, 0.42], [0.56, 0.1]], 0.014, '#fff'); form(c, [[0.56, 0.1], [0.36, 0.1], [0.28, 0.17], [0.4, 0.19], [0.58, 0.2]], '#ddd'); }
 }
 
@@ -127,20 +128,20 @@ export function serierA() {
   return {
     // Asoka: slät, polerad pelare med klockformad lotus, rund platta med hjul och fyra lejon rygg mot rygg (kapitälet från Sarnath)
     'lion-pillar'(fig) {
-      const p = Y.polerad(), man = yta('man', { farg: '#b59a74', glans: 20, djup: 0.9, rita: (c, N) => { for (let r = 0; r < 9; r++) for (let i = 0; i < 14; i++) { const x = (i + (r % 2) / 2) * N / 14, y = r * N / 9; c.fillStyle = '#e8e8e8'; c.beginPath(); c.ellipse(x, y + 8, N / 34, N / 17, 0, 0, 7); c.fill(); c.strokeStyle = '#383838'; c.lineWidth = 2; c.stroke(); } } });
-      const blad = yta('lotus', { farg: '#bfa47f', glans: 25, djup: 0.6, rita: (c, N) => { for (let i = 0; i < 16; i++) { const g = c.createLinearGradient(i * N / 16, 0, (i + 1) * N / 16, 0); g.addColorStop(0, '#303030'); g.addColorStop(0.5, '#eee'); g.addColorStop(1, '#303030'); c.fillStyle = g; c.fillRect(i * N / 16, 0, N / 16, N); } } });
+      const p = yta('pelarsten', { farg: '#a68a66', korn: 0.3, glans: 25 }), man = yta('man', { farg: '#97794f', glans: 20, djup: 0.9, rita: (c, N) => { for (let i = 0; i < 26; i++) for (let k = 0; k < 6; k++) { const x = (i + (k % 2) / 2) * N / 26, y = k * N / 6; c.strokeStyle = i % 2 ? '#dcdcdc' : '#5a5a5a'; c.lineWidth = N / 60; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + N / 40, y + N / 12, x - N / 90, y + N / 6); c.stroke(); } } });
+      const blad = yta('lotus', { farg: '#a58964', glans: 25, djup: 0.6, rita: (c, N) => { for (let i = 0; i < 16; i++) { const g = c.createLinearGradient(i * N / 16, 0, (i + 1) * N / 16, 0); g.addColorStop(0, '#303030'); g.addColorStop(0.5, '#eee'); g.addColorStop(1, '#303030'); c.fillStyle = g; c.fillRect(i * N / 16, 0, N / 16, N); } } });
       cyl(fig, 0.085, 0.115, 0.86, p, 0, 0.43, 0, 32);
       svarv(fig, [[0.09, 0], [0.12, 0.015], [0.175, 0.05], [0.185, 0.1], [0.15, 0.17], [0.115, 0.215], [0.12, 0.235]], blad, 0, 0.85, 0, 36);
-      const platta = yta('hjulplatta', { farg: '#bfa47f', glans: 25, djup: 1.5, rita: (c, N) => { for (let i = 0; i < 4; i++) { const x = (i + 0.5) * N / 4; c.strokeStyle = '#f4f4f4'; c.lineWidth = 7; c.beginPath(); c.ellipse(x, N / 2, N * 0.058, N * 0.36, 0, 0, 7); c.stroke(); c.lineWidth = 2; for (let k = 0; k < 12; k++) { c.beginPath(); c.moveTo(x, N / 2); c.lineTo(x + Math.cos(k * 0.5236) * N * 0.055, N / 2 + Math.sin(k * 0.5236) * N * 0.34); c.stroke(); } } c.fillStyle = '#eee'; c.fillRect(0, 0, N, 12); c.fillRect(0, N - 12, N, 12); } });
+      const platta = yta('hjulplatta', { farg: '#a58964', glans: 25, djup: 1.5, rita: (c, N) => { for (let i = 0; i < 4; i++) { const x = (i + 0.5) * N / 4; c.strokeStyle = '#f4f4f4'; c.lineWidth = 7; c.beginPath(); c.ellipse(x, N / 2, N * 0.058, N * 0.36, 0, 0, 7); c.stroke(); c.lineWidth = 2; for (let k = 0; k < 12; k++) { c.beginPath(); c.moveTo(x, N / 2); c.lineTo(x + Math.cos(k * 0.5236) * N * 0.055, N / 2 + Math.sin(k * 0.5236) * N * 0.34); c.stroke(); } } c.fillStyle = '#eee'; c.fillRect(0, 0, N, 12); c.fillRect(0, N - 12, N, 12); } });
       del(fig, new THREE.CylinderGeometry(0.2, 0.2, 0.105, 36), platta, 0, 1.135, 0);
       for (let i = 0; i < 4; i++) {
         const l = grupp(fig, 0, 1.187, 0); l.rotation.y = i * Math.PI / 2;
-        // Sittande lejons framdel: bröst, man som går ner över bringan, raka framben, bred nos
-        klot(l, 0.098, p, 0, 0.13, 0.06, 0.92, 1.4, 0.9); klot(l, 0.112, man, 0, 0.27, 0.05, 1.05, 1.3, 0.9); klot(l, 0.08, man, 0, 0.17, 0.095, 0.95, 1.25, 0.75);
-        for (const s of [-1, 1]) { cyl(l, 0.027, 0.03, 0.17, p, s * 0.052, 0.085, 0.145, 14); klot(l, 0.038, p, s * 0.053, 0.014, 0.17, 0.9, 0.5, 1.2); klot(l, 0.02, p, s * 0.066, 0.375, 0.095, 1, 0.9, 0.6); }
-        klot(l, 0.066, p, 0, 0.312, 0.118, 1, 1.02, 0.85); klot(l, 0.044, p, 0, 0.29, 0.163, 1.12, 0.8, 0.62); klot(l, 0.016, p, 0, 0.312, 0.186, 1.2, 0.8, 0.7);
-        klot(l, 0.022, Y.skinn(), 0, 0.27, 0.18, 1.25, 0.3, 0.6);
-        for (const s of [-1, 1]) klot(l, 0.014, Y.sandsten(), s * 0.03, 0.334, 0.158, 1.2, 0.7, 0.6);
+        // Sittande lejons framdel: bröstet går ner mellan bringan och benen, manen ligger i lockar, långt nosparti
+        klot(l, 0.1, man, 0, 0.215, 0.035, 1.0, 1.55, 1.0); klot(l, 0.085, p, 0, 0.09, 0.07, 1.0, 1.15, 0.85); klot(l, 0.082, man, 0, 0.31, 0.055, 1.12, 1.05, 0.92);
+        for (const s of [-1, 1]) { svarv(l, [[0.03, 0], [0.026, 0.04], [0.028, 0.1], [0.036, 0.16], [0.02, 0.2]], p, s * 0.05, 0.004, 0.122, 14); const t = klot(l, 0.032, p, s * 0.05, 0.014, 0.155, 0.95, 0.5, 1.35); t.rotation.x = 0; klot(l, 0.018, p, s * 0.05, 0.382, 0.07, 1, 1, 0.55); }
+        klot(l, 0.055, p, 0, 0.325, 0.105, 1, 0.95, 0.95); klot(l, 0.034, p, 0, 0.312, 0.155, 1.0, 0.8, 1.15); klot(l, 0.03, p, 0, 0.284, 0.14, 0.95, 0.55, 1.2); // panna, nos, underkäke
+        klot(l, 0.024, Y.skinn(), 0, 0.297, 0.158, 1.05, 0.28, 1.1); klot(l, 0.013, Y.gra(), 0, 0.326, 0.187, 1.25, 0.7, 0.6);
+        for (const s of [-1, 1]) klot(l, 0.0085, Y.skinn(), s * 0.026, 0.342, 0.146, 1.2, 0.7, 0.7);
       }
     },
     // Kanishkas stupa: korsformad stensockel, högt trätorn och förgyllda ringar överst (tornet är känt ur resenärers berättelser)
@@ -252,14 +253,14 @@ export function serierA() {
     // Taktsang: vita hus med gyllene tak på avsatser i en brant klippvägg
     'cliff-monastery'(fig) {
       const geo = new THREE.BoxGeometry(1.15, 1.35, 0.42, 30, 36, 12), p = geo.attributes.position;
-      for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 1.35 + 0.5, x = p.getX(i), smal = 1 - 0.3 * y * y; p.setX(i, x * smal); if (p.getZ(i) > 0) p.setZ(i, p.getZ(i) + (y < 0.36 ? 0.13 : y < 0.42 ? 0.13 * (0.42 - y) / 0.06 : 0)); if (y > 0.8) p.setY(i, p.getY(i) + (y - 0.8) * 1.2 * brus3(x * 3.2, 1, 0, 4)); }
+      for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 1.35 + 0.5, x = p.getX(i), smal = (1 - 0.42 * y * y) * (1 + 0.16 * brus3(y * 4, x > 0 ? 3 : 9, 1, 2)) * (1 - 0.35 * Math.pow(Math.abs(p.getZ(i)) / 0.21, 3) * 0.6); p.setX(i, x * smal); if (p.getZ(i) > 0) p.setZ(i, p.getZ(i) + (y < 0.36 ? 0.13 : y < 0.42 ? 0.13 * (0.42 - y) / 0.06 : 0)); if (y > 0.8) p.setY(i, p.getY(i) + (y - 0.8) * 1.2 * brus3(x * 3.2, 1, 0, 4)); }
       sten(fig, geo, Y.berg(), 0.045, 4.2, 0, 0.675, -0.14, 6);
       const hus = yta('klosterhus', { farg: '#d5cdbb', korn: 0.4, mala: (c, N) => { c.fillStyle = '#7a4a34'; c.fillRect(0, 0, N, N * 0.13); c.fillStyle = '#3b2c22'; for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) c.fillRect((i + 0.27) * N / 4, (0.22 + r * 0.36) * N, N / 9, N * 0.2); } });
       for (const [x, y, z, b, h, d] of [[-0.27, 0.46, 0.13, 0.24, 0.2, 0.18], [0.0, 0.47, 0.14, 0.26, 0.3, 0.2], [0.26, 0.46, 0.13, 0.2, 0.19, 0.17], [0.1, 0.84, 0.08, 0.2, 0.15, 0.14], [-0.15, 0.74, 0.08, 0.15, 0.13, 0.13]]) {
         del(fig, new THREE.BoxGeometry(b, h, d), hus, x, y + h / 2, z); tak(fig, b + 0.12, d + 0.1, 0.07, Y.guldtak(), x, y + h - 0.004, z, 0.42, 0.45); box(fig, b * 0.42, 0.035, d * 0.42, Y.rott(), x, y + h + 0.075, z); tak(fig, b * 0.7, d * 0.75, 0.05, Y.guldtak(), x, y + h + 0.088, z, 0.15, 0.45);
       }
       for (let i = 0; i < 9; i++) box(fig, 0.07, 0.02, 0.05, Y.gra(), 0.42 - i * 0.008, 0.3 + i * 0.018, 0.2 - i * 0.008);
-      for (const [x, y, z, h] of [[-0.47, 0.0, 0.26, 0.24], [-0.36, 0.0, 0.31, 0.18], [0.45, 0.0, 0.27, 0.26], [0.32, 0.0, 0.32, 0.17], [0.1, 0.0, 0.33, 0.13], [-0.44, 0.44, 0.1, 0.13]]) for (let k = 0; k < 3; k++) sten(fig, new THREE.ConeGeometry(h * (0.32 - k * 0.075), h * 0.5, 12, 3), Y.barr(), 0.008, 14, x, y + h * (0.27 + k * 0.24), z, k);
+      for (let i = 0; i < 34; i++) { const a = Math.sin(i * 12.9) * 0.5 + 0.5, b = Math.sin(i * 7.3 + 1) * 0.5 + 0.5, q = 0.022 + 0.022 * a; sten(fig, new THREE.SphereGeometry(q, 9, 7), Y.barr(), q * 0.35, 30, -0.5 + i * 0.03, 0.02 + b * b * 0.2, 0.3 - b * 0.09, i).scale.y = 1.25; } // skog vid foten
     },
 
     // Lydien: små klumpar av elektrum, stämplade med ett lejonhuvud på ena sidan
@@ -277,8 +278,8 @@ export function serierA() {
     },
     // Olbia: gjutna bronspengar formade som delfiner. En lutar mot de andra så att formen syns
     'dolphin-coin'(fig) {
-      const b = Y.brons(), kontur = [[-0.62, 0.14], [-0.44, 0.17], [-0.28, 0.27], [-0.1, 0.33], [-0.03, 0.44], [0.03, 0.455], [0.07, 0.35], [0.24, 0.3], [0.36, 0.22], [0.42, 0.16], [0.56, 0.1], [0.58, 0.06], [0.44, 0.065], [0.3, 0.06], [0.14, 0.1], [-0.08, 0.12], [-0.3, 0.08], [-0.46, 0.06], [-0.6, 0.07]];
-      const d = (x, y, z, rx, ry, rz, s) => { const g = grupp(fig, x, y, z); g.rotation.set(rx, ry, rz); g.scale.setScalar(s); platt(g, kontur, 0.13, b, 0, 0, 0, 0.045, true); klot(g, 0.016, Y.morkt(), 0.36, 0.17, 0.066); };
+      const b = Y.brons(), kontur = [[-0.66, 0.26], [-0.6, 0.24], [-0.53, 0.15], [-0.42, 0.16], [-0.26, 0.24], [-0.1, 0.29], [-0.06, 0.36], [-0.01, 0.385], [0.02, 0.3], [0.18, 0.28], [0.32, 0.22], [0.4, 0.165], [0.52, 0.13], [0.56, 0.1], [0.5, 0.085], [0.38, 0.09], [0.22, 0.07], [0.12, 0.06], [0.05, 0.0], [0.01, 0.02], [0.02, 0.075], [-0.14, 0.09], [-0.32, 0.075], [-0.48, 0.07], [-0.56, 0.02], [-0.64, -0.02], [-0.65, 0.02], [-0.59, 0.1]];
+      const d = (x, y, z, rx, ry, rz, s) => { const g = grupp(fig, x, y, z); g.rotation.set(rx, ry, rz); g.scale.setScalar(s); platt(g, kontur, 0.11, b, 0, 0, 0, 0.032, true); klot(g, 0.016, Y.morkt(), 0.36, 0.17, 0.066); };
       d(0.05, 0.08, -0.32, -1.5, 0.2, 0.2, 0.85); d(-0.15, 0.2, -0.32, -1.4, -0.3, 2.9, 0.8); d(0, 0.02, 0.02, -0.45, 0, 0.06, 1.05);
     },
     // Biatec: silvermynt med ryttare till häst, som enkel siluett
@@ -382,9 +383,11 @@ export function serierA() {
       const bild = yta('indussigill', { farg: '#c4b697', N: 512, korn: 0.45, flack: 0.26, djup: 1.8, rita: (c, N) => {
         c.fillStyle = '#a0a0a0'; c.fillRect(0, 0, N, N); c.fillStyle = '#c0c0c0'; c.fillRect(0.05 * N, 0.05 * N, 0.9 * N, 0.9 * N); const M = '#262626';
         c.strokeStyle = M; streck(c, 0.1, 0.09, 0.8, 0.18, 1, 6, 0.024, 6);
-        form(c, [[0.82, 0.5], [0.72, 0.44], [0.6, 0.43], [0.5, 0.36], [0.4, 0.42], [0.31, 0.4], [0.19, 0.42], [0.13, 0.52], [0.18, 0.58], [0.27, 0.55], [0.32, 0.62], [0.44, 0.69], [0.64, 0.67], [0.79, 0.68], [0.85, 0.58]], M); // tjuren med puckel
-        for (const b of [[[0.34, 0.62], [0.33, 0.78], [0.31, 0.9]], [[0.41, 0.65], [0.42, 0.78], [0.41, 0.9]], [[0.7, 0.64], [0.73, 0.77], [0.7, 0.9]], [[0.79, 0.62], [0.82, 0.77], [0.8, 0.9]]]) linje(c, b, 0.045, M);
-        linje(c, [[0.27, 0.42], [0.24, 0.33], [0.3, 0.27], [0.36, 0.3]], 0.022, M); linje(c, [[0.22, 0.42], [0.13, 0.36], [0.13, 0.29]], 0.02, M); linje(c, [[0.83, 0.52], [0.9, 0.62], [0.88, 0.78]], 0.018, M); linje(c, [[0.34, 0.6], [0.3, 0.68], [0.38, 0.7]], 0.026, M);
+        form(c, [[0.17, 0.52], [0.22, 0.46], [0.3, 0.44], [0.35, 0.37], [0.42, 0.33], [0.48, 0.38], [0.58, 0.43], [0.72, 0.42], [0.81, 0.46], [0.84, 0.56], [0.82, 0.68], [0.74, 0.7], [0.66, 0.66], [0.5, 0.68], [0.4, 0.72], [0.33, 0.68], [0.31, 0.6], [0.24, 0.62], [0.2, 0.6]], M); // kropp med puckel och sänkt huvud
+        form(c, [[0.15, 0.5], [0.24, 0.46], [0.28, 0.53], [0.25, 0.62], [0.21, 0.68], [0.16, 0.67], [0.15, 0.58]], M);
+        for (const b of [[[0.35, 0.64], [0.44, 0.66], [0.41, 0.78], [0.405, 0.88], [0.36, 0.9], [0.365, 0.78]], [[0.44, 0.64], [0.5, 0.66], [0.48, 0.78], [0.475, 0.87], [0.44, 0.88], [0.445, 0.76]], [[0.65, 0.6], [0.75, 0.64], [0.69, 0.76], [0.69, 0.88], [0.645, 0.89], [0.65, 0.76]], [[0.74, 0.56], [0.85, 0.6], [0.8, 0.74], [0.8, 0.88], [0.755, 0.9], [0.755, 0.76]]]) form(c, b, M);
+        c.strokeStyle = M; c.lineWidth = 0.026 * N; c.beginPath(); c.arc(0.2 * N, 0.36 * N, 0.095 * N, 0.5, 2.6); c.stroke(); c.lineWidth = 0.014 * N; c.beginPath(); c.moveTo(0.83 * N, 0.5 * N); c.quadraticCurveTo(0.9 * N, 0.6 * N, 0.87 * N, 0.8 * N); c.stroke();
+        rund(c, 0.195, 0.53, 0.009, '#b0b0b0'); c.strokeStyle = '#686868'; c.lineWidth = 0.008 * N; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc((0.3 + i * 0.022) * N, 0.55 * N, 0.09 * N, -0.6, 0.7); c.stroke(); } // hudveck
       } });
       const g = grupp(fig, 0, 0, 0.06); g.rotation.x = -0.32; platt(g, [[-0.38, 0.02], [0.38, 0.02], [0.38, 0.78], [-0.38, 0.78]], 0.16, yta('steatit', { farg: '#bfb091', korn: 0.5, flack: 0.26 }), 0, 0, 0, 0.022);
       skiva(g, 0.79, 0.79, bild, 0, 0.4, 0.082); klot(g, 0.17, Y.elfenben(), 0, 0.4, -0.08, 1, 1, 0.7);

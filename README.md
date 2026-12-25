@@ -91,6 +91,7 @@ js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/animationer.js       provläget Animationer (?prova=animationer): uppspelaren för animationer av händelser, scenerna ligger i js/animationer/ (#4739, docs/animationer.md)
 js/animationer/seriefigur.js  3D-figuren vid platsen som senast tändes i en serie; formerna ligger i js/figurer-*.js (#4904)
+js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för skylten och för 3D-figuren (#4904)
 js/figurer-yta.js        ytor med struktur till 3D-figurerna (sten, trä, metall, papper), ritade i kod (#4904)
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
