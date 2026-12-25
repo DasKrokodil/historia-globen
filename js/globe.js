@@ -497,8 +497,11 @@ export class Globe {
   /** Besökarens zoom med faktorn f: regionvyns zoom när den är öppen, annars globens. */
   zoomBy(f) {
     if (this.region) this._regionZoomTo(this.region.rz * f);
-    else this.setZoom(this.zoom * f);
+    else this._userZoom(this.zoom * f);
   }
+
+  /** Besökarens zoom utgår från där en animation har ställt kameran (#4739), också utanför de vanliga gränserna, så att bilden inte hoppar (#4901). */
+  _userZoom(z) { this.setZoom(z, Math.max(MAX_ZOOM, this.zoom), Math.min(0.8, this.zoom)); }
 
   /** Tid (performance.now) då användaren senast vred, zoomade eller tryckte på globen (#165). */
   lastUserInput = -Infinity;
@@ -696,11 +699,13 @@ export class Globe {
     let last = null, moved = 0, pinch0 = 0, zoom0 = 1, lastTap = null;
     el.addEventListener('pointerdown', e => {
       el.setPointerCapture(e.pointerId);
+      // Första fingret i en ny beröring: ett finger vars släpp aldrig kom fram (en systemgest i telefonen) skulle annars göra varje drag till en nypning (#4901)
+      if (e.isPrimary) pts.clear();
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       last = { x: e.clientX, y: e.clientY, t: performance.now() };
       moved = 0;
       this.autoRotate = false; this._fly = null; this.lastUserInput = performance.now();
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; }
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; }
       el.classList.add('dragging');
       this.invalidate();
     });
@@ -710,7 +715,7 @@ export class Globe {
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         const f = Math.hypot(a.x - b.x, a.y - b.y) / (pinch0 || 1);
-        if (this.region) this._regionZoomTo(zoom0 * f); else this.setZoom(zoom0 * f); // från nypningens början, inte stegvis
+        if (this.region) this._regionZoomTo(zoom0 * f); else this._userZoom(zoom0 * f); // från nypningens början, inte stegvis
         moved += 10; return;
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
@@ -728,6 +733,8 @@ export class Globe {
     const end = e => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
+      // Ett finger kvar efter en nypning: draget fortsätter därifrån. Annars räknas avståndet mellan fingrarna som ett drag, och klotet slår om mot polen (#4901)
+      if (pts.size) { last = { ...[...pts.values()].at(-1), t: performance.now() }; return; }
       el.classList.remove('dragging');
       if (moved < 6 && e.type === 'pointerup') {
         // Dubbeltryck med finger eller penna (#233): zooma in ett steg mot punkten. Sidan zoomas inte (touch-action och gesturestart-skyddet finns kvar).

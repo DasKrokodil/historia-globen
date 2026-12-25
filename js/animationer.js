@@ -77,7 +77,7 @@ export async function createAnimationer(app) {
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
   $('labels').after(etiketter);
 
-  let nu = null; // { post, grupp, scen, lappar, matt, start, forraZoom, ar }
+  let nu = null; // { post, grupp, scen, lappar, matt, start, forraVy, ar }
 
   /** En prick på platsen [lon, lat] med namn och ungefärligt klockslag (tid null: inget klockslag, rymd: en punkt ovanför klotet, som scenen flyttar); tand(true) när animationen har nått dit. */
   function etikett(at, namn, tid, { dx = 12, dy = -14, mitt = false, ungefar = true, overst = false, rymd = false, punkt = null } = {}) {
@@ -244,9 +244,9 @@ export async function createAnimationer(app) {
     if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
     const post = { ...rad, track };
     if (timeline.playing) timeline.pause();
-    const forraZoom = nu?.forraZoom ?? globe.zoom, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
+    const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraZoom, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year };
     globe.group.add(nu.grupp);
     const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
     nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
@@ -279,6 +279,15 @@ export async function createAnimationer(app) {
     if (fokus) kortknapp()?.focus({ preventScroll: true });
   }
 
+  /** Stäng och Escape: klotet vrids också tillbaka dit där det stod. Ett nytt år, en tur eller ett annat läge styr klotet själv. */
+  function stangOchVrid() {
+    const vy = nu?.forraVy;
+    stangAllt();
+    if (vy) globe.flyTo(vy.lat, vy.lon, 700, { force: true });
+  }
+  // Arket under rutan fälls ihop när man rör klotet, och då mäts lyftet om: klotet ska stå kvar ovanför rutan (#4901). En inflygning till ett område sköter sin egen ram
+  app.liftAnimation = () => { if (!nu || !smalt.matches) return false; if (!harRam()) lyft(); return true; };
+
   // ---------- Kopplingen till ögonblicken: knappen i faktarutan, läget och Platt karta ----------
   const forutMoment = panel.momentFor, forutTryck = panel.onMoment, forutLage = ogonblick.onChange;
   const arAnimation = id => ogonblick.items.get(id)?.type === 'animation';
@@ -306,7 +315,7 @@ export async function createAnimationer(app) {
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
-      if (globe.lastUserInput <= nu.start && Math.abs(globe.zoom - nu.forraZoom) > 1e-3) globe.setZoom(nu.forraZoom);
+      if (Math.abs(globe.zoom - nu.forraVy.zoom) > 1e-3) globe.setZoom(nu.forraVy.zoom); // också när besökaren har rört klotet: animationens zoom kan ligga utanför de vanliga gränserna (#4901)
       lamnaRam();
       stada();
       slack(false);
@@ -328,9 +337,9 @@ export async function createAnimationer(app) {
   }, () => ogonblick.state === 'playing' && !!nu);
 
   spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });
-  stang.addEventListener('click', stangAllt);
+  stang.addEventListener('click', stangOchVrid);
   // Escape stoppar först och stänger sedan; en öppnad dialog eller ett annat läge stoppar också
-  surfaces.register('animation', 'uppdrag', () => { if (ogonblick.state === 'playing') stoppa(); else stangAllt(); }, { isOpen: () => !ruta.hidden });
+  surfaces.register('animation', 'uppdrag', () => { if (ogonblick.state === 'playing') stoppa(); else stangOchVrid(); }, { isOpen: () => !ruta.hidden });
   timeline.addEventListener('change', () => { if (nu && timeline.year !== nu.ar) stangAllt(); });
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
