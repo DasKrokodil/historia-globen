@@ -171,7 +171,7 @@ export function sol3d() {
   const korona = new THREE.Mesh(new THREE.SphereGeometry(r * 2.3, 32, 24), mjukYta(new THREE.Color(0xfff6e0), {}, 'pow(mot, 2.4) * 1.0'));
   const sol = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd873, transparent: true })), mane = new THREE.Mesh(new THREE.IcosahedronGeometry(r * 1.05, 4), matt(0x3a3d44, 0x0c0d10)); // en rund måne: kanten ska täcka solen
   [korona, sol, mane].forEach((m, i) => { m.renderOrder = 8 + i; m.material.depthTest = false; g.add(m); });
-  g.rita = (v, syns = 1) => { mane.position.set(v * r * 2, v * r * 0.3, 0); const tackt = mjuk((0.036 - Math.abs(v)) / 0.014); korona.material.uniforms.a.value = syns * tackt; sol.material.opacity = syns; mane.material.opacity = syns; g.visible = syns > 0.01; };
+  g.rita = (v, syns = 1) => { mane.position.set(v * r * 2, v * r * 0.3, 0); const tackt = mjuk((0.036 - Math.abs(v)) / 0.014); korona.material.uniforms.a.value = syns * tackt; sol.material.opacity = syns; mane.material.opacity = syns * (1 - mjuk((Math.abs(v) - 0.85) / 0.35)); /* vid sidan av solen syns inte månen */ g.visible = syns > 0.01; };
   g.rita(1.2);
   return g;
 }

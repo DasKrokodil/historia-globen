@@ -78,7 +78,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     // Instrumenten på platsen, efter händelsens figure, med solen och månen ovanför
     const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R);
     if (fig) grupp.add(fig);
-    return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 2.5, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: -12, dy: frame ? -52 : smal() && !i ? 34 : -22, overst: !!frame }) };
+    return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 2.5, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: -12, dy: frame ? -52 : smal() ? 34 : -22, overst: !!frame }) };
   });
 
   return {
@@ -105,7 +105,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const nara = mjuk(0, 1200, ms) * (1 - mjuk(9000, 10400, ms)), f = mjuk(START, STOPP, ms);
       // Smal skärm: den fria ytan mellan sidhuvudet och rutan är låg, så där följer kameran också skuggans latitud (#4772)
       const lat = smal() ? -4 + (vid(kl((ms - START) / (STOPP - START)) * sista)[LAT] + 4) * 0.85 * nara : -4 - 2 * nara;
-      return { lat, lon: -17 + (76 * f - 43) * nara * 0.62, zoom: 1.05 + 0.7 * nara };
+      return { lat, lon: (smal() ? -17 : -11) + (76 * f - (smal() ? 43 : 52)) * nara * 0.62, // bred skärm: instrumenten på Príncipe går fria från faktarutan
+        zoom: 1.05 + 0.7 * nara };
     },
     /** Slutbilden i Platt karta: mittlinjen och en ring vid varje plats. */
     platt(ctx, W, H, u) {
