@@ -72,10 +72,6 @@ export const MINNEN = {
   // tornets tak, skorstenarna, spåren och allt i förgrunden är utelämnat.
   'camp-gatehouse'(fig) {
     const djup = 0.17, vh = 0.112, fram = djup / 2 + 0.001;
-    // Skuggan på marken: utan den ser huset ut att sväva
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.46).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: skugga(), transparent: true, depthWrite: false }));
-    mark.position.set(0.02, 0.002, 0.02);
-    fig.add(mark);
     del(fig, vagg(-0.8, -0.08, vh, djup), mur());
     del(fig, vagg(0.08, 0.8, vh, djup, { x: 0.41, b: 0.1, h: 0.088 }), mur());
     for (const x of [-0.445, 0.445]) del(fig, sadeltak(0.74, 0.082, djup + 0.045), tegeltak(), x, vh - 0.004);
@@ -96,6 +92,10 @@ export function stillByggnad({ globe, grupp, form, at, kamera, smal }) {
   if (!MINNEN[form]) return null;
   const hus = new THREE.Group();
   MINNEN[form](hus);
+  // Skuggan på marken: utan den ser huset ut att sväva. I provläget 3D-figurer lägger js/figurer-mark.js sin egen
+  const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.46).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: skugga(), transparent: true, depthWrite: false }));
+  mark.position.set(0.02, 0.002, 0.02);
+  hus.add(mark);
   grupp.add(hus);
   const topp = new THREE.Box3().setFromObject(hus).max.y;
   const stall = () => {

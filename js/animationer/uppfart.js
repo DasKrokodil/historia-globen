@@ -1,12 +1,14 @@
 // Animationen uppfart (#4739): en uppskjutning som en stilla höjdskala i en skiss på kartan vid händelsens plats. Varje rad i track är en
-// belagd punkt: sekunder efter starten och höjd i meter. En punkt stiger längs skalan och stannar vid den sista raden. Datumet står stilla i rutan, och tiden visas först vid slutet. Mer än så ritas inte:
-// ingen farkost, ingen eld, ingen rök och ingenting som bryts sönder. Uppåt i skissen är norrut på kartan; därför har den egen mörk botten.
+// belagd punkt: sekunder efter starten och höjd i meter. En punkt stiger längs skalan och stannar vid den sista raden. Datumet står stilla i rutan, och tiden visas först vid slutet. Farkosten (händelsens
+// fält figure, #4904) står hel vid starten och följer punkten en kort bit; den har tonats bort långt före olyckan. Mer än så ritas inte: ingen eld, ingen rök och ingenting som bryts sönder. Uppåt i skissen är norrut på kartan; därför har den egen mörk botten.
 import { THREE } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
 import { kl, mjuk } from './bana.js';
 import { skiss } from './skiss.js';
+import { figur, harFigur } from '../figurer-rymd-och-teknik.js';
 
+const BORTA = [0.1, 0.28]; // andelar av höjden: där tonas farkosten bort, innan texten berättar om felet
 const LOKAL = LANG === 'en' ? 'en-GB' : LANG;
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
@@ -21,8 +23,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   for (const v of steg) s.yta(s.ruta(-h * 3, v - h * 0.3, h * 3, v + h * 0.3), '--parchment', 10, 0.5);
   const spar = s.band(Array.from({ length: 121 }, (_, i) => [0, topp * i / 120]), '--lamp', 12, h * 0.6);
   const punkt = s.yta(new THREE.CircleGeometry(h * 2.6, 32), '--lamp', 13);
+  const farkost = harFigur(e.figure) ? figur(e.figure, { ordning: 14 }) : null, FARKOST = topp * (smal() ? 0.3 : 0.24); // farkostens storlek i skissen: förstorad, som märkningen säger
+  if (farkost) { farkost.scale.setScalar(FARKOST); farkost.rotation.set(0.12, 0.45, 0); s.plan.add(farkost); }
   const sista = s.yta(s.ruta(-h * 9, topp - h * 0.4, h * 9, topp + h * 0.4), '--brass-light', 11); // slutet: ett streck i skalan
-  const skalan = steg.map(v => s.skylt(0, v, v === steg.at(-1) ? `${text(tr.places[1].name)} ${km(v)}` : km(v), '', 14, 2)); // den översta säger vad skalan mäter
+  const skalan = steg.map(v => s.skylt(0, v, v === steg.at(-1) ? `${text(tr.places[1].name)} ${km(v)}` : km(v), '', farkost ? 34 : 14, 2)); // den översta säger vad skalan mäter
   const plats = s.skylt(0, 0, text(tr.places[0].name), '', 0, 24, true);
   const slutskylt = s.skylt(-h * 9, topp, `${km(topp)}, ${slut[SEK]}\u00a0s`, '', -8, 2);
   const lag = () => smal() && globe.canvas.clientHeight < 700; // låg skärm: bara den översta skylten i skalan får plats
@@ -35,6 +39,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     rita(ms) {
       const inne = mjuk(1000, 2200, ms), t = sekund(ms), y = hojd(t), framme = ms >= till;
       s.tona(inne); spar.fram(y / topp); punkt.position.y = y;
+      if (farkost) { farkost.position.y = y; farkost.tona(inne * (1 - mjuk(...BORTA, y / topp))); punkt.visible = ms >= fran; }
       sista.visible = framme;
       plats.visa(inne > 0.5); skalan.forEach((l, i) => l.visa(inne > 0.5 && (i === skalan.length - 1 || !lag())));
       slutskylt.visa(framme); slutskylt.tand(framme && ms < post.steps.at(-1).at);
