@@ -81,20 +81,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0.34, 0.56, 0.14], [0.36, 0.72, 0.14], 0.018, MORKT);
       stenDel(fig, lada(0.2, 0.12, 0.03), 0x5f7a45, 0.43, 0.68, 0.14).rotation.z = 0.4;
     },
-    // Akvedukten: två våningar valvbågar med ränna överst
-    'arched-aqueduct'(fig) {
-      const rad = (y, h, n, steg, r, ben) => {
-        const b = n * steg / 2 + 0.03;
-        const form = new THREE.Shape(); form.moveTo(-b, 0);
-        for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * steg; form.lineTo(x - r, 0); form.lineTo(x - r, ben); form.absarc(x, ben, r, Math.PI, 0, true); form.lineTo(x + r, 0); }
-        form.lineTo(b, 0); form.lineTo(b, h); form.lineTo(-b, h);
-        const geo = new THREE.ExtrudeGeometry(form, { depth: 0.18, bevelEnabled: false, curveSegments: 8 }); geo.translate(0, 0, -0.09);
-        stenDel(fig, geo, 0xd2ab78, 0, y, 0);
-      };
-      rad(0, 0.56, 3, 0.4, 0.14, 0.3);
-      rad(0.56, 0.36, 5, 0.24, 0.08, 0.16);
-      stenDel(fig, lada(1.3, 0.07, 0.24), STEN, 0, 0.955, 0);
-    },
     // Vattenkvarnen: skovelhjul i en stenränna
     'water-mill-wheel'(fig) {
       for (const z of [-0.17, 0.17]) stenDel(fig, lada(1.25, 0.22, 0.07), STEN, 0, 0.11, z);
