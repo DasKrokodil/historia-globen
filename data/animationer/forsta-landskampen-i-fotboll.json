@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om fotbollen. Plats och år kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att en eller flera landskamper i fotboll spelades på platsen det året. Utelämnat: Sheffield FC 1857 och Durand Cup 1888 (klubbar och lag, inte landskamper), cuju i Kina (en annan bollsport), Juba Stadium 1962 (en arena, ingen match) och fotbollskriget 1969 (ett krig).",
+  "view": "world",
+  "years": [[900, 1872.91], [4400, 1916.5], [6300, 1930.53], [8900, 1956.67], [10500, 1957.11], [13100, 1984.21], [15000, 1991.87], [17900, 2002.41], [20200, 2010.44], [22400, 2012.12]],
+  "labels": [
+    {"event": "forsta-landskampen-i-fotboll", "name": {"sv": "Glasgow", "en": "Glasgow", "de": "Glasgow", "es": "Glasgow", "fr": "Glasgow"}, "side": "west", "keep": "all"},
+    {"event": "sydamerikanska-mastarskapet-1916", "name": {"sv": "Buenos Aires", "en": "Buenos Aires", "de": "Buenos Aires", "es": "Buenos Aires", "fr": "Buenos Aires"}, "side": "west", "dy": -10},
+    {"event": "fotbolls-vm-1930", "name": {"sv": "Montevideo", "en": "Montevideo", "de": "Montevideo", "es": "Montevideo", "fr": "Montevideo"}, "dy": 8, "keep": "all"},
+    {"event": "asian-cup-hongkong-1956", "name": {"sv": "Hongkong", "en": "Hong Kong", "de": "Hongkong", "es": "Hong Kong", "fr": "Hong Kong"}, "side": "west", "dy": 14},
+    {"event": "forsta-afrikanska-mastarskapet-i-fotboll", "name": {"sv": "Khartoum", "en": "Khartoum", "de": "Khartum", "es": "Jartum", "fr": "Khartoum"}, "side": "west", "dy": -14, "keep": "wide"},
+    {"event": "afrikanska-masterskapet-final-1984", "name": {"sv": "Abidjan", "en": "Abidjan", "de": "Abidjan", "es": "Abiyán", "fr": "Abidjan"}, "side": "west"},
+    {"event": "forsta-damfotbolls-vm-1991", "name": {"sv": "Guangzhou", "en": "Guangzhou", "de": "Guangzhou", "es": "Cantón", "fr": "Canton"}, "side": "west", "dy": 14, "keep": "all"},
+    {"event": "fotbolls-vm-2002-sydkorea-japan", "name": {"sv": "Yokohama", "en": "Yokohama", "de": "Yokohama", "es": "Yokohama", "fr": "Yokohama"}, "side": "west", "dy": -14},
+    {"event": "fotbolls-vm-2010", "name": {"sv": "Johannesburg", "en": "Johannesburg", "de": "Johannesburg", "es": "Johannesburgo", "fr": "Johannesburg"}, "dy": 8, "keep": "wide"},
+    {"event": "afrikanska-masterskapet-final-2012", "name": {"sv": "Libreville", "en": "Libreville", "de": "Libreville", "es": "Libreville", "fr": "Libreville"}, "side": "west", "dy": 8}
+  ]
+}
