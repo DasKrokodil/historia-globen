@@ -291,3 +291,13 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Tempot i en rutt: `rutt`
+Måtten är desamma för alla resor ([beslut 2026-12-25](beslut/2026-12-25-resornas-tempo.md)), och provet "rutterna går att följa" i `tests/animationer.test.mjs` faller om en ny rutt bryter mot dem:
+
+- **Texten:** minst en sekund plus en sekund per 17 tecken för varje steg, på språket med längst text.
+- **Farten:** högst cirka 1 800 km i sekunden på kartan.
+- **Stopp:** 1,5 sekunder vid varje plats i `places` för en ensam resenär. Lägg två punkter med samma timme i `pace`. Flög eller seglade någon förbi utan att stanna läggs händelsen som undantag i provet.
+- **Längden:** högst 65 sekunder (`duration`).
+
+Skyltarna läggs aldrig på varandra: uppspelaren provar en annan sida eller höjd, och får skylten ändå ingen plats står bara pricken kvar (`glesa` i scenen). I mobil visas bara namnet på platsen som senast nåddes medan resan går, och bildtexten ligger under "Om bilden och källan" (`kortRuta`).
