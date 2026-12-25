@@ -205,7 +205,7 @@ export function skurtid([forsta, topp, sista], u) {
   return u < fore ? forsta + Math.sqrt(u * hela * (topp - forsta)) : sista - Math.sqrt((1 - u) * hela * (sista - topp));
 }
 
-// ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
+// ---------- Ett slag (js/animationer/slagfalt.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
 /** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
 export function truppVid(rader, nr, start, ms) {
   let [x, y] = start.at, riktning = start.facing, los = 0;

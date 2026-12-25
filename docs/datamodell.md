@@ -951,7 +951,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:
   - `scene`: vilken scen i `js/animationer/` som ritar (fast lista i schemat, i dag `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `minne`, `nedfall`, `raket`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet`).
-    `strid` finns också i listan.
+    `slagfalt` och `sjoslag` (slag) finns också i listan.
     `stjarnfall` (en meteorskur) finns också i listan.
     `signal` (en radiosignal från en plats till en annan) finns också i listan.
   - `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en).
@@ -965,7 +965,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - Scenen `rutt` vid en katastrof: `quiet` döljer faktarutan, händelsernas märken och sken, och `gone` är timmen då figuren tonas bort. Figuren `liner` är en stor ångare. `collision` är ögonblicket (ms från start) då den möter ett isberg: kameran går in till platsen strax före och ut igen efteråt (#4904), och `pace` låter klockan stå still under tiden.
   - Scenen `satellit` (satelliter i bana runt jorden): `year`, `month`, `day` (0 = okänd dag), `lat`, `lon`, `lowest` och `highest` (höjd i km), `inclination` (grader) och `minutes` (per varv), en rad per satellit, och `places[]` med skyltarna.
   - Scenen `askmoln` (ett vulkanutbrott) har också `hours`, `play`, `places` och `frame`, se [animationer.md](animationer.md).
-  - Scenen `strid` (ett slag som schematisk skiss, [beslut 2026-12-24](beslut/2026-12-24-krigsanimationer-forsok-4739.md)) har också `era`, `frame`, `sides`, `terrain`, `units` och `times`, och `rows` med `unit`, `action`, `from`, `to`, `x`, `y` och `facing`, se [animationer.md](animationer.md).
+  - Scenen `slagfalt` (ett slag i tidsålderns bildstil, [beslut 2026-12-25](beslut/2026-12-25-slag-stil-efter-tidsalder-4925.md)) har också `style`, `ground`, `frame`, `sides`, `terrain`, `units` och `times`, och `rows` med `unit`, `action`, `from`, `to`, `x`, `y` och `facing`, se [animationer.md](animationer.md).
   - Scenen `raket` (en kort flykt från sidan): `seconds`, `height`, `distance`, `path` och `rocketLength` i sekunder och meter; första raden är starten, den andra hela flykten.
   - Scenen `skugga` (skuggan av en pinne på två platser, i ett snitt genom jorden): kolumnerna latitud, longitud, `part` (delen av varvet) och `stadia` (avståndet i källans mått), och `exaggerate`, se [animationer.md](animationer.md).
   - Scenen `uppfart` (en uppskjutning som en stilla höjdskala, för en olycka): `seconds` och `height` i sekunder och meter; sista raden är slutet. `play` är när starten och slutet visas, `iso` är km mellan strecken i skalan, första platsen i `places` är startplatsen och den andra ordet som säger vad skalan mäter.
