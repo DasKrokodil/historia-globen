@@ -32,6 +32,7 @@ const PULSE_MS = 1400, BEAD_MS = 1800;
 const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetapp, oberoende av vald fart
 const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
+const TONA_MS = 400;       // en krigare tonar in i full höjd: en människa ska inte dras ut från platt (#4906)
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
 const TRYCK_MIN = 44;      // px: minsta tryckyta för en figur
 const FIGUR_ANDEL = 0.075; // en stilla figurs bredd som andel av klotets radie på skärmen
@@ -751,6 +752,14 @@ export function createFigurer(app, { bara = null } = {}) {
     return false;
   }
 
+  /** Figurens och skuggans synlighet, 0–1. */
+  function tona(s, styrka) {
+    if (s.styrka === styrka) return;
+    s.styrka = styrka;
+    s.mesh.traverse(o => { if (o.material) { o.material.transparent = styrka < 1; o.material.opacity = styrka; o.material.needsUpdate = true; } });
+    s.skugga.traverse(o => { if (o.material) o.material.opacity = styrka; });
+  }
+
   /**
    * Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. Finns fler än taket
    * tillåter får de som är vända mest mot betraktaren figur; övriga har kvar sin vanliga markör.
@@ -791,7 +800,9 @@ export function createFigurer(app, { bara = null } = {}) {
         s.plats.addScaledVector(hoger, bredd * 1.5).setLength(MARK);
         p = globe.project(s.plats);
       }
-      stallPaMarken(s.mesh, s.skugga, { plats: s.plats, mot: kamera.clone().sub(s.plats).normalize(), skarmUpp, bredd, hojd: Math.max(0.02, 1 - (1 - f) ** 3), vrid });
+      const krigartyp = !!KRIGARE[s.e.figure];
+      if (krigartyp) tona(s, lugn() ? 1 : Math.min(1, (nu - s.t0) / TONA_MS));
+      stallPaMarken(s.mesh, s.skugga, { plats: s.plats, mot: kamera.clone().sub(s.plats).normalize(), skarmUpp, bredd, hojd: krigartyp ? 1 : Math.max(0.02, 1 - (1 - f) ** 3), vrid });
       upptagna.push(p);
       punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }

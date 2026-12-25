@@ -31,7 +31,8 @@ Inga bilder av föremålen är kopierade till repot.
 ## Granskning
 - **Antropolog:** jaguarkrigarens ansikte syns nu i gapet, som på källbilderna, och han har sandaler. Zulukrigarens dräkt fick en enda rak franskjol. Gurkhans dräkt når nedanför knäna och huvudbonaden är lägre. Stentonen gjordes ljusare och gråare för alla åtta, och tabellen säger vems blick förlagorna är.
 - **Historiker:** vikingens långa yxa byttes mot en kort, som på stenen från Lindisfarne. Janitsarens källor är rättade: V&A:s akvarell visar inte den höga mössan. Mameluken fick stigbyglar och ljusa stövlar. Gurkhans rem går nu från höger axel, dräkten är längre och mössan rundad. Tabellen säger när källans föremål är från en annan tid.
-- **Öppet:** ingen har sökt efter zulu-, nahua- eller nepalesiska riktlinjer för hur krigare får avbildas. Det ska göras innan figurerna lämnar provläget. Raden på globen säger inte att klädseln bygger på bilder från andra tider än händelsen.
+- **UX och tillgänglighet:** inga måste-punkter. Vikingens tunika och samurajens pansar gjordes ljusare, så att de syns bättre i kartans storlek. Krigarna tonar in i full höjd i stället för att sträckas ut från platt.
+- **Öppet:** figurerna kan stå ovanpå en annan händelses runda markör, och klusterringar kan krocka vid foten (samlat i #4695). En tunn kantlinje eller en antydd panna och näsrygg kräver DasKrokodils ja. Ingen har heller sökt efter zulu-, nahua- eller nepalesiska riktlinjer för hur krigare får avbildas. Det ska göras innan figurerna lämnar provläget. Raden på globen säger inte att klädseln bygger på bilder från andra tider än händelsen.
 
 ## Teknik
 `js/figurer-skulpt.js` har byggdelarna (kropp, plagg med veck, plattor, hårda föremål) och använder samma matematik som dinosaurierna (`js/jordens-skulptur.js`). Inget nytt beroende. En figur byggs i små steg mellan bildrutorna, en i taget; under tiden står händelsens vanliga markör kvar.

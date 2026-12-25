@@ -48,7 +48,7 @@ export function krigare() {
           kedja([[-0.05, 1.302, 0.09, 0.009], [-0.024, 1.312, 0.1, 0.009], [0, 1.303, 0.103, 0.008], [0.024, 1.312, 0.1, 0.009], [0.05, 1.302, 0.09, 0.009]], { k: 0.004, del: 'band' }), // ögonbrynsbågarna
           platta([0.03, 0.036, 0.02], { r: 0.014, pos: [-0.1, 0.8, 0.075], rot: [0, -0.6, 0], del: 'lader' }), // pung vid bältet
         ],
-        farger: { tunika: 0x66694f, byxa: 0x574a3d, linda: band(0x8d7f66, 0.036), sko: LADER, lader: LADER, mantel: 0x74443a, hjalm: JARN, band: JARN_MORK },
+        farger: { tunika: 0x8d9272, byxa: 0x574a3d, linda: band(0x8d7f66, 0.036), sko: LADER, lader: LADER, mantel: 0x874c3f, hjalm: JARN, band: JARN_MORK },
         foremal(b) {
           const s = { pos: [0.285, 0.71, 0.185], rot: [-0.1, 0.32, 0] }, m = new THREE.Matrix4().compose(new THREE.Vector3(...s.pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...s.rot)), new THREE.Vector3(1, 1, 1));
           const pa = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(m).toArray();
@@ -94,7 +94,7 @@ export function krigare() {
     samurai(fig) {
       const h = hallning({ kna: [[-0.1, 0.41, 0.03], [0.125, 0.42, 0.06]], vrist: [[-0.115, 0.065, -0.01], [0.155, 0.065, 0.01]], ta: [[-0.155, 0.024, 0.125], [0.215, 0.024, 0.13]],
         bage: [[-0.22, 0.915, 0.0], [0.23, 0.9, -0.01]], hand: [[-0.3, 0.85, 0.18], [0.2, 0.78, 0.16]] });
-      const LACK = 0x4c525f, SNORE = 0x86463a;
+      const LACK = 0x636b7c, SNORE = 0xa3523f;
       const lack = (y0, steg) => q => (((q.y - y0) / steg % 1 + 1) % 1 > 0.74 ? hex(SNORE) : ton(LACK, 1.15));
       return skulpt(fig, {
         former: [
@@ -109,7 +109,7 @@ export function krigare() {
           plagg([[1.185, 0.152, 0.11, 0, -0.062], [1.25, 0.122, 0.09, 0, -0.045], [1.312, 0.094, 0.082, 0, -0.022]], { ring: { hojd: 0.0318, djup: 0.013 }, k: 0.003, del: 'nacke' }),
           platta([0.07, 0.005, 0.03], { r: 0.004, pos: [0, 1.312, 0.112], rot: [0.3, 0, 0], del: 'hjalm' }),
         ],
-        farger: { tyg: 0x6d6a5e, sko: 0x5b5142, skena: band(LACK, 0.045, 0.16, 1.6), pansar: lack(0.8, 0.057), flik: lack(0.59, 0.049), sode: lack(0.95, 0.04), nacke: lack(1.185, 0.0318), hjalm: LACK, skarp: 0x8d8468 },
+        farger: { tyg: 0x858069, sko: 0x5b5142, skena: band(LACK, 0.045, 0.16, 1.6), pansar: lack(0.8, 0.057), flik: lack(0.59, 0.049), sode: lack(0.95, 0.04), nacke: lack(1.185, 0.0318), hjalm: 0x474c58, skarp: 0xa79c7a },
         foremal(b) {
           b.stav([-0.315, 0.005, 0.24], [-0.297, 1.6, 0.16], 0.0115, 0x3a2b22).stav([-0.2985, 1.46, 0.167], [-0.2982, 1.485, 0.1655], 0.017, MASSING);
           b.blad([[0, 0.15], [0.016, 0.04], [0.012, 0], [-0.012, 0], [-0.016, 0.04]], 0.014, 0xaeb1af, { pos: [-0.297, 1.6, 0.16] }, 0.004);
