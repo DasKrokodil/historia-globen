@@ -1,0 +1,35 @@
+# Förslag: arters utbredning som färg som växer och krymper (#4965)
+
+**Datum:** 2026-12-25 · **Status: förslag, väntar på DasKrokodils ok.** Beställningen är hans (2026-12-25). Det som behöver ett ok är de nya fälten i datamodellen. Inget slås ihop före svaret.
+
+## Beslut (förslag)
+1. **Ingen ny scen.** Den befintliga scenen `omraden` (bantuexpansionen) byggs ut. Den ritar redan mjuka, ungefärliga områden bara på land.
+2. **Fyra nya, frivilliga fält** i filerna i `data/animationer/`. Utan dem är scenen exakt som förut:
+   - `last` och `gone` (två nya kolumner): spannet då arten försvinner ur området. Då krymper det och tonar bort. De är tomma (`null`) när arten finns kvar.
+   - `tone`: artens färg. Finns arten i `data/arter.json` används samma färg som där.
+   - `walk`: en figur (`form`) och daterade platser (`points`: år, latitud, longitud) som den går mellan.
+   - `camera` får ha flera lägen (år, latitud, longitud, zoom), så att kameran kan följa spridningen.
+3. **Inga nya kategorier och inget nytt lager.** Animationen hänger på en befintlig händelse när det finns en.
+4. **Figurerna** ligger i en egen fil, `js/figurer-arter.js`.
+
+## Så visas osäkerheten
+- Mjuk kant, halvgenomskinlig färg och glesa snedstreck. Aldrig en linje som ser ut som en gräns.
+- Årtal som spann eller "cirka". Klockan räknar i hela tusental före 10 000 f.Kr.
+- Varje område vilar på en daterad fyndplats eller en publicerad regional datering. Radien är vårt val och ingen källuppgift, och det står i bildtexten.
+- "Sista kända fynd", inte "dog ut", utom där källan daterar försvinnandet.
+- Är källorna oense står båda uppgifterna i texten.
+- Figurens väg är förenklad, och det står i bildtexten. Är ingen riktning belagd (denisovaner) går ingen figur.
+- Slutbilden visar hela den forna utbredningen svagt, annars vore kartan tom när arten är borta.
+- Kartan visar dagens kust, också under istiden.
+
+## Varför
+Rörelsen och osäkerheten är desamma som i bantuexpansionen. En egen scen hade dubblerat koden för skuggning, skyltar och Platt karta.
+
+Lagret "Människans spridning" (`data/spridning.json`) lämnas orört. Det visar läget ett visst år. Animationen visar förloppet.
+
+## Alternativ som valdes bort
+- **Ny scen `utbredning`:** samma datamodell, men mer kod att underhålla.
+- **Exakta kartor över utbredningen:** ser säkrare ut än forskningen är.
+
+## Berör
+`js/animationer/omraden.js`, `js/animationer/bana.js`, `schemas/animation-track.schema.json`, `docs/datamodell.md`, `docs/animationer.md`. Bygger på [ramverket](2026-12-24-animationer-ramverk-4739.md).
