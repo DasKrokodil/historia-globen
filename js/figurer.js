@@ -39,6 +39,7 @@ import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
 import { byggnaderHus } from './figurer-byggnader-hus.js';
 import { landskap } from './figurer-landskap.js';
+import { byggnaderTempel } from './figurer-byggnader-tempel.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -126,11 +127,6 @@ export const FORMER = {
     stenDel(fig, lada(0.12, 0.2, 0.02), 0x6f665a, 0, 0.2, 0.075, false);
     for (const y of [0.5, 0.72, 0.94]) stenDel(fig, lada(0.2, 0.05, 0.02), 0x8d8478, 0, y, 0.075, false);
   },
-  // Teotihuacan: bred trappstegspyramid med platt topp och en trappa framtill
-  'step-pyramid'(fig) {
-    for (const [i, b] of [1.1, 0.86, 0.64, 0.44].entries()) stenDel(fig, lada(b, 0.14, b), i % 2 ? 0xa48a68 : 0x8f7656, 0, 0.07 + i * 0.14, 0);
-    for (let i = 0; i < 8; i++) stenDel(fig, lada(0.18, 0.07, 0.07), 0xd8c39a, 0, 0.035 + i * 0.07, 0.57 - i * 0.048, false);
-  },
   // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
   painting(fig, e, klar) {
     const guld = 0xc79a4b, b = 1.3, h = b * 0.75, y = 0.12 + h / 2;
@@ -204,16 +200,6 @@ export const FORMER = {
     }
     stenDel(fig, stolpe(0.015, 0.02, 0.62, 6), 0x3b2813, 0, 0.5, 0, false);
     stenDel(fig, lada(0.4, 0.035, 0.035), 0xf1e3c0, 0, 0.72, 0);
-  },
-  // Akropolis: pelartempel med gavel på en hög klippa
-  'column-temple'(fig) {
-    stenDel(fig, stolpe(0.56, 0.66, 0.24, 9), 0x9c8a68, 0, 0.12, 0);
-    stenDel(fig, lada(0.86, 0.06, 0.5), 0xe4d9be, 0, 0.27, 0);
-    for (const z of [-0.2, 0.2]) for (let i = 0; i < 6; i++) stenDel(fig, stolpe(0.028, 0.032, 0.28, 8), 0xf1e8d2, -0.35 + i * 0.14, 0.44, z);
-    stenDel(fig, lada(0.84, 0.06, 0.48), 0xe4d9be, 0, 0.61, 0);
-    const gavel = new THREE.Shape(); gavel.moveTo(-0.42, 0); gavel.lineTo(0.42, 0); gavel.lineTo(0, 0.15);
-    const geo = new THREE.ExtrudeGeometry(gavel, { depth: 0.46, bevelEnabled: false }); geo.translate(0, 0, -0.23);
-    stenDel(fig, geo, 0xd9c9a4, 0, 0.64, 0);
   },
   // Sydneyoperan: vita skalformade tak i två rader på en sockel
   'opera-shells'(fig) {
@@ -453,7 +439,7 @@ export const VRIDNING = {
   stele: 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
