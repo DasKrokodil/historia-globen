@@ -9,7 +9,7 @@
 4. **Slaveriets avskaffande och självständigheterna:** bara ett sakligt föremål från tiden, lagen eller flaggan. Inga brutna kedjor, knutna nävar eller segergester.
 5. **Figurerna står direkt på marken**, utan sockel eller platta (DasKrokodil 2026-12-25, #4906).
 6. **Figurerna ska inte se ut som leksaker** (DasKrokodil 2026-12-25): dämpade färger, tunna och rimliga mått, inga konturlinjer. Det fina, som handstil, takpannor och Brasiliens vapen, målas på ytan med canvas i koden. Inga bildfiler läses in.
-7. Finns en form redan används den. Jordbrukets början (`grain-ear`), Lumière (`film-projector`), Angkor Wat (`temple-towers`) och Mohenjo-daro (`well-and-drain`) är oförändrade.
+7. Fyra av händelserna hade redan en figur i den äldre, klossiga stilen. `grain-ear`, `temple-towers` och `well-and-drain` är ombyggda under samma namn. Lumière får en egen, `cinematographe`; `film-projector` finns kvar för den kinesiska filmen 1905.
 
 ## Formerna
 | Form | Händelse | Bygger på | Förenklat |
@@ -21,6 +21,10 @@
 | `petition-roll` | `kvinnlig-rostratt-nya-zeeland` | [Wikipedia](https://en.wikipedia.org/wiki/1893_Women%27s_Suffrage_Petition): namninsamlingen 1893, över 500 ark hopfogade till en rulle på cirka 270 meter | Namnen är streck, och antalet rader är påhittat |
 | `lapita-pot` | `lapitakulturen-i-bismarckarkipelagen` | [Wikipedia](https://en.wikipedia.org/wiki/Lapita_culture): röd yta och mönster instämplade med en tandad stämpel. Skarp skuldra och kalkfyllda mönster finns bland [fynden från Mussau](https://dig.ucla.edu/talepakemalai/node/921) | Sammansatt av drag från flera kärl, ingen avbildning av ett visst. Mönstret är grövre än i verkligheten |
 | `bandoneon` | `la-cumparsita-1916` | [Wikipedia](https://en.wikipedia.org/wiki/La_cumparsita): tangons instrument. En bandoneonspelare var med på inspelningen i Buenos Aires i november 1916 | Antalet knappar och veck, och mönstret på lådorna. Källan säger inte vilka instrument som användes vid uruppförandet i Montevideo |
+| `temple-towers` | `angkor-wat` | [Wikipedia](https://en.wikipedia.org/wiki/Angkor_Wat): tre rektangulära gallerier, vart och ett högre än det förra, fem torn formade som lotusknoppar med det högsta i mitten, och branta trappor. Sandsten | Höjden är överdriven och det yttre galleriet förkortat, annars syns inte tornen. Vallgraven och ytterporten är utelämnade |
+| `well-and-drain` | `mohenjo-daro` | [Wikipedia](https://en.wikipedia.org/wiki/Mohenjo-daro): rätvinkliga hus av bränt tegel med innergård, en del i två våningar, runda tegelbrunnar och täckta avlopp längs de stora gatorna | Ett hus i allmänhet, inget visst. Tak, gluggar och dörr är antagna. Några täckstenar är avlyfta så att avloppet syns |
+| `grain-ear` | `jordbrukets-borjan` | [Wikipedia](https://en.wikipedia.org/wiki/Emmer): emmervete, ax med småax och långa borst, ett av de första odlade sädesslagen | Fyra ax på korta strån, så att axen syns. Färgen är antagen |
+| `cinematographe` | `lumiere-forsta-betalda-filmvisning` | [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co241514/lumiere-cinematographe): kamera och projektor av trä, mässing och glas, 285 × 187 × 125 mm, 1895/96 | Stativet är tillagt, och kassetten och vevens plats är förenklade |
 
 ## Varför inte en triumfbåge för Ghana
 Black Star Square stod färdigt först 1961 enligt [Wikipedia](https://en.wikipedia.org/wiki/Black_Star_Square). Flaggan hör till dagen händelsen handlar om.
