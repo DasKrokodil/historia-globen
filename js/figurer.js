@@ -207,7 +207,7 @@ export const VRIDNING = {
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
-  'round-theatre': 0.15, 'cottonwood-and-arbour': 0.2, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15, 'tea-kettle-and-bowl': 0.2, 'gelede-helmet-mask': 0.3, 'kimchi-jar': 0.15, 'maize-mortar': 0.15, 'pumpkin-soup': 0.2,
+  'quartz-passage-mound': 0.15, 'whitewashed-turf-church': -0.5, 'round-theatre': 0.15, 'cottonwood-and-arbour': 0.2, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15, 'tea-kettle-and-bowl': 0.2, 'gelede-helmet-mask': 0.3, 'kimchi-jar': 0.15, 'maize-mortar': 0.15, 'pumpkin-soup': 0.2,
   'film-projector': 0.3,
   'ghana-flag': 0.25,
   'brazil-1822-flag': 0.25,
