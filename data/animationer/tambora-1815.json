@@ -4,7 +4,7 @@
   "source": "raffles-1830-tambora",
   "start": "1815-04-10T12:00Z",
   "hours": 60,
-  "play": [3600, 15500],
+  "play": [6600, 18500],
   "dark": true,
   "fade": 0.12,
   "reach": [150, 320],

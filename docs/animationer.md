@@ -75,6 +75,9 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 - **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
 - **`manskugga` har två lägen:** utan `frame` visas hela banan, med kameran satt för förmörkelsen 1919. Med `frame` (väst, syd, öst, nord) i `track` visas ett litet område stilla, bandet ritas som en svag yta och skylten visar när skuggan når och lämnar platsen, räknat med `skuggtid` i `bana.js`. `play` är millisekunderna för första och sista raden. Sobral 1919 är förlagan. Tabellen måste ha en rad per minut.
 
+## En 3D-figur i animationen (#4904)
+En händelse vars `figure` finns i `RORLIGA` (`js/figurer-vulkan-och-vag.js`) får figuren i animationen, ovanpå vilken scen som helst med en vanlig kamera. `js/animationer/figur.js` går nära först och glider ut före `play[0]` i `track`: ge den minst cirka 4 800 ms. Formen ställer in `fig.userData.rorelse(utbrott, efter, ms)`, en ren funktion. Platsen är vågens startpunkt, nedfallets rad 0 eller händelsens plats. Scener med `frame` zoomas inte. Skriv i `caption` vad figuren visar, och källorna i en beslutsfil ([vulkanerna](beslut/2026-12-25-figurer-vulkaner-4904.md)).
+
 ## Kameran efter animationen (#4901)
 Besökaren kan alltid vrida och zooma klotet, och uppspelaren sköter resten för alla scener:
 - **Stäng och Escape** ger tillbaka zoomen och vridningen från före animationen, också när besökaren har rört klotet. Byter man år eller händelse ges bara zoomen tillbaka.
@@ -155,6 +158,7 @@ Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas mär
 Zheng Hes resor är förlagan (`junk`, #4904). Står figurens namn i `FIGURER_3D` i `js/animationer/rutt.js` ritas en 3D-figur i stället för den runda brickan med siluett; data ändras inte.
 
 - Figuren byggs i kod med delarna i `js/figurer-delar.js` och delas med provläget 3D-figurer. +y är upp, fören ligger åt +x, basen i y = 0 och längden är 1.
+- `mark: true` är för figurer som går på land (`walker`, vandraren i Ibn Battutas resa, #4901): px är då höjden, figuren får skugga och lutar lite med marken (`js/figurer-mark.js`). Saltmarschen har kvar brickan.
 - Den är lika lång på skärmen i alla zoomlägen (`px`: bred och smal skärm), står rakt upp i bilden och vänds högst en dryg tredjedel in i eller ut ur bilden, så att siluetten går att läsa på 400 px.
 - Den förstorade figuren täcker mycket av kartan. Händelsernas märken döljs, och en ortsskylt viker medan figuren är framför den.
 - Vad figuren bygger på och vad som är osäkert skrivs i en beslutsfil, och det besökaren behöver veta i `caption`.

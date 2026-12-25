@@ -7,6 +7,7 @@ import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { figur3d } from './figur3d.js';
 import { skattskepp, atlantangare } from '../figurer-skepp.js';
+import { vandraren } from '../figurer-vandrare.js';
 import { kollision } from './kollision.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
 
@@ -64,9 +65,10 @@ const SILUETTER = {
     [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
   ],
 };
-/** Figurer i 3D (#4904) i stället för en bricka med siluett: figurens namn i track och funktionen som bygger den, med längden på skärmen (px, bred och smal skärm). */
+/** Figurer i 3D (#4904) i stället för en bricka med siluett: figurens namn i track och funktionen som bygger den, med längden på skärmen (px, bred och smal skärm). mark: går på land, är hög i stället för lång (px är höjden) och vänder sig lite mot betraktaren. */
 const FIGURER_3D = {
   junk: { bygg: skattskepp, px: [104, 76] },
+  walker: { bygg: vandraren, px: [72, 62], mark: true },
   liner: { bygg: atlantangare, px: [96, 80], hog: 0.45 }, // hog: höjden över platsen i figurens längder, annars 0,95
 };
 const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
@@ -108,11 +110,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       linje.kant = new THREE.Mesh(ror(0.0055), material(farg('--night'), { opacity: 0.6, depthTest: !frame }));
       linje.kant.renderOrder = 2.5; grupp.add(linje.kant);
     }
-    const tredje = FIGURER_3D[sort], kurs = ms => { // färdriktningen, mot öster och norr
+    // Saltmarschen (frame) behåller brickan: den medeltida vandraren i mantel och huva passar inte där (#4901)
+    const tredje = sort === 'walker' && frame ? undefined : FIGURER_3D[sort], kurs = ms => { // färdriktningen, mot öster och norr
       const { langd: l } = ruttVid(rader, timmeVid(takt, ms)), [a, b] = [l - 0.02, l + 0.02].map(x => ruttVid(rader, null, Math.max(0, Math.min(langd, x))));
       return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
     };
-    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp }), { vrid: vridningar(kurs, slut), px: tredje.px, hog: tredje.hog ?? 0.95 });
+    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark });
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
     const siluett = !tredje && new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
@@ -176,7 +179,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         const syns = (r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms)) * (mots ? mjuk(r.ivag - 3200, r.ivag - 2400, ms) : 1); // figurer som möts syns först strax innan de ger sig av
         r.bricka.visible = syns > 0;
         if (r.figur) {
-          const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v = r.figur.vrid(ms);
+          const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v0 = r.figur.vrid(ms), v = r.figur.mark ? v0 - 0.5 * Math.cos(v0) : v0; // den som går vänder sig lite mot betraktaren
           if (krock) { krock.rita(ms, k); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
           r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.13 * k, 0.6 + 0.6 * k); r.figur.tona(syns);
         }
@@ -203,6 +206,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
     /** Platsen på skärmen för varje synlig figur och rutan den täcker, i pixlar: där får ingen skylt stå. Ett 3D-skepp står på sin plats, en bricka ligger mitt över den. */
     rutor: () => rutter.filter(r => r.bricka.visible).map(r => {
       const p = globe.project(r.mitt), b = r.figur?.px[smal() ? 1 : 0], h = b * r.figur?.hog;
+      if (r.figur?.mark) { // lutar efter marken: rutan går från fötterna till huvudet
+        const t = globe.project(r.figur.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
+        return { ...p, bredvid: true, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
+      }
       return { ...p, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
     }),
     /** De synliga figurernas lägen på klotet, för proven. */
